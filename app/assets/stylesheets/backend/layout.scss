@@ -1,6 +1,23 @@
+
 nav{
-    background-color: #d2cdcd !important;
+    background-color: $primary-color !important;
+    position: fixed;
+    top: 0px;
+    z-index: 10;
+
+    i{
+        color: white;
+    }
 }
+
+.content{
+    margin-top: 76px;
+}
+
 .sidenav-trigger{
     display: block !important;
+}
+
+a{
+    color: $primary-color !important;
 }

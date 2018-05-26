@@ -29,7 +29,7 @@
         <i class="material-icons prefix">home</i>
 
         <%= f.label :tag %>
-        <%= f.text_field :tag_name %>
+        <%= f.text_field :tag_name , class: 'autocomplete', id: 'autocomplete-input' %>
     </div>
 
     <label>
@@ -50,3 +50,14 @@
 
     <br>
 <% end %>
+
+<script type="text/javascript">
+     $(document).ready(function(){
+        $('input.autocomplete').autocomplete({
+          data: {
+            "Bepack": null,
+            "Tunisie Mandrin": null,
+          },
+        });
+      });
+</script>

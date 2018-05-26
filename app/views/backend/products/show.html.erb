@@ -1,14 +1,36 @@
 <p id="notice"><%= notice %></p>
 
-<p>
-  <strong>Name:</strong>
-  <%= @product.name %>
-</p>
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= @product.name %></h4>
+        <%= link_to edit_product_path(@product) do %>
+            <div class="action-box">
+                 <i class="material-icons">edit</i>
+            </div>
+        <% end %>
+        <div class="action-box">
+             <i class="material-icons">delete</i>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col s12 m6">
+                <dl class="info-caption">
+                    <dt><%= @product.name %></dt>
+                    <dd>Name</dd>
+                </dl>
+            </div>
+            <div class="col s12 m6">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @product.quantity %></dt>
+                    <dd>Quantite</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
 
-<p>
-  <strong>Quantity:</strong>
-  <%= @product.quantity %>
-</p>
 
-<%= link_to 'Edit', edit_product_path(@product) %> |
+
+|
 <%= link_to 'Back', products_path %>

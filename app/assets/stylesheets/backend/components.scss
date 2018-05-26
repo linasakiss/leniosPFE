@@ -52,9 +52,59 @@
             background-color: $secondary-color;
             color: #e8e8e8;
         }
+
+        .action-box{
+            padding: 4px;
+            color: $secondary-color;
+            float: right;
+            margin-top: -26px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
     }
 
     .panel-body{
         padding: 22px;
+    }
+}
+
+// search-bar
+
+.search-bar{
+    background-color: white !important;
+    border: solid 1px $secondary-color;
+
+    i{
+        color: $secondary-color !important;
+    }
+}
+
+// Info Caption
+
+.info-caption{
+    text-align: center;
+
+    dt{
+        margin: 0 !important;
+        font-size: 30px;
+        font-weight: 200;
+
+        &.green-indicator{
+           color: $secondary-color;
+        }
+
+        &.orange-indicator{
+            color: orange;
+        }
+
+        &.red-indicator{
+            color: red;
+        }
+    }
+
+    dd{
+        margin: 0 !important;
+        font-size: 11px;
+        font-weight: 700;
     }
 }
