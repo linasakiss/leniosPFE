@@ -1,5 +1,6 @@
 @import '../../materialize-src/sass/materialize';
 
+
 // Menu Card
 
 .menu-card{
@@ -49,6 +50,7 @@
 
         .badge{
             background-color: $secondary-color;
+            color: #e8e8e8;
         }
     }
 

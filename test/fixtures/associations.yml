@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  component_id: 1
+  final_product: 1
+  propotion: 1
+
+two:
+  component_id: 1
+  final_product: 1
+  propotion: 1
