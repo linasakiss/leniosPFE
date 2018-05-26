@@ -1,0 +1,89 @@
+AllCops:
+  TargetRubyVersion: 2.3
+  TargetRailsVersion: 4.2
+  Exclude:
+    - db/schema.rb
+    - db/seeds/*.rb
+
+Rails:
+  Enabled: true
+
+Rails/HasAndBelongsToMany:
+  Enabled: false
+
+Rails/CreateTableWithTimestamps:
+  Enabled: false
+
+Rails/SkipsModelValidations:
+  Blacklist:
+    - 'decrement!'
+    - 'decrement_counter'
+    - 'increment!'
+    - 'increment_counter'
+    - 'toggle!'
+    - 'touch'
+    # - 'update_all'
+    - 'update_attribute'
+    # - 'update_column'
+    # - 'update_columns'
+    - 'update_counters'
+Metrics/LineLength:
+  Enabled: false
+
+Metrics/AbcSize:
+  Max: 1000
+
+Metrics/BlockNesting:
+  Max: 7
+
+Metrics/BlockLength:
+  Max: 500
+
+Metrics/ClassLength:
+  Max: 1500
+
+Metrics/MethodLength:
+  Max: 1000
+
+Metrics/ModuleLength:
+  Max: 1000
+
+Metrics/CyclomaticComplexity:
+  Max: 200
+
+Metrics/PerceivedComplexity:
+  Max: 100
+
+
+Layout/IndentationWidth:
+  Width: 4
+  Exclude:
+    - 'db/**/*'
+
+
+Style/AsciiComments:
+  Enabled: false
+
+Style/BracesAroundHashParameters:
+  Enabled: false
+
+Style/GlobalVars:
+  Enabled: false
+
+Style/NumericLiterals:
+  Enabled: false
+
+Style/Documentation:
+  Enabled: false
+
+Style/RescueModifier:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/IfUnlessModifier:
+  Enabled: false
+
+Style/FormatStringToken:
+  Enabled: false

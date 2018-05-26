@@ -21,6 +21,16 @@
     <%= f.number_field :quantity %>
   </div>
 
+  <div class="field">
+    <%= f.label :tag %>
+    <%= f.text_field :tag_name %>
+  </div>
+
+  <div class="field">
+    <%= f.label :matiere_premiere %>
+    <%= f.check_box :is_raw_material %>
+  </div>
+
   <br>
 
   <div class="actions">

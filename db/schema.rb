@@ -18,8 +18,10 @@ ActiveRecord::Schema.define(version: 20180521201000) do
   create_table "products", force: :cascade do |t|
     t.string   "name"
     t.integer  "quantity"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.string   "tag_name"
+    t.boolean  "is_raw_material"
+    t.datetime "created_at",      null: false
+    t.datetime "updated_at",      null: false
   end
 
 end
