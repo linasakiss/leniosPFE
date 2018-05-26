@@ -1,50 +1,52 @@
 <%= form_for(@product) do |f| %>
-  <% if @product.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@product.errors.count, "error") %> prohibited this product from being saved:</h2>
+    <% if @product.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@product.errors.count, "error") %> prohibited this product from being saved:</h2>
 
-      <ul>
-      <% @product.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-      </ul>
-    </div>
-  <% end %>
+            <ul>
+                <% @product.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
 
-  <div class="input-field ">
-    <i class="material-icons prefix">bookmark_border</i>
+    <div class="input-field ">
+        <i class="material-icons prefix">bookmark_border</i>
+
         <%= f.label :name %>
-         <%= f.text_field :name %> 
-
-  </div>
-
-  <div class="input-field">
-        <i class="material-icons prefix">add_box</i>
-    
-    <%= f.label :quantity %>
-    <%= f.number_field :quantity %>
-  </div>
-
-  <div class="input-field">
-    <i class="material-icons prefix">home</i>
-    <%= f.label :tag %>
-    <%= f.text_field :tag_name %>
-  </div>
-
-  <label>
-    <div class="field">
-         <input type="checkbox" class="filled-in" checked="checked" />
-      <span> 
-        <b>  <%= f.label :matiere_premiere %> </b>
-          <%= f.check_box :is_raw_material %>
-        </span>
+        <%= f.text_field :name %>
     </div>
-  </label>
 
-  <br>
+    <div class="input-field">
+        <i class="material-icons prefix">add_box</i>
 
-  <div class="actions">
-    <%= f.submit class: 'btn' %>
-  </div>
-  <br>
+        <%= f.label :quantity %>
+        <%= f.number_field :quantity %>
+    </div>
+
+    <div class="input-field">
+        <i class="material-icons prefix">home</i>
+
+        <%= f.label :tag %>
+        <%= f.text_field :tag_name %>
+    </div>
+
+    <label>
+        <div class="field">
+             <input type="checkbox" class="filled-in" checked="checked" />
+            <span>
+                <b>  <%= f.label :matiere_premiere %> </b>
+                <%= f.check_box :is_raw_material %>
+            </span>
+        </div>
+    </label>
+
+    <br>
+
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+
+    <br>
 <% end %>
