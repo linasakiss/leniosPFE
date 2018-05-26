@@ -1,0 +1,58 @@
+@import '../../materialize-src/sass/materialize';
+
+// Menu Card
+
+.menu-card{
+    height: 40vh;
+    color: white;
+    font-weight: 200;
+
+    h2{
+        width: 100%;
+        clear: both;
+        line-height: 28px;
+        font-weight: 200;
+
+        .lead{
+            font-size: 18px;
+        }
+
+    }
+
+
+    &.trello{
+        background-color: rgb(75, 191, 107);
+    }
+}
+
+
+// Panel
+
+.panel{
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 3px 1px -2px rgba(0, 0, 0, 0.12), 0 1px 5px 0 rgba(0, 0, 0, 0.2);
+
+    .panel-heading{
+        min-height: 46px;
+        width: 100%;
+        border-bottom: solid 1px $secondary-color;
+        padding: 13px 15px;
+        border-top-right-radius: 3px;
+        border-top-left-radius: 3px;
+        background-color: #e8e8e8;
+
+        h4{
+            font-size: 18px;
+            font-weight: 600;
+            color: grey;
+            margin: 0;
+        }
+
+        .badge{
+            background-color: $secondary-color;
+        }
+    }
+
+    .panel-body{
+        padding: 22px;
+    }
+}
