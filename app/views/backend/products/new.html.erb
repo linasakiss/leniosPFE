@@ -1,13 +1,18 @@
 
-    <div class="row">
-        <div class="col s12 m6 offset-m3">
-        	<div class="panel  ">
-	            <h3 class="panel-heading ">Ajouter un Article</h3> 
-	            <%= render 'form', product: @product %>
-	            <%= link_to 'Back', products_path %>
-        	</div>
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4>Ajouter un Article</h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'form', product: @product %>
+            </div>
         </div>
+        <%= link_to 'Back', products_path %>
     </div>
+</div>
 
 
 
