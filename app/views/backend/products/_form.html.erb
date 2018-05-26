@@ -11,25 +11,35 @@
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :name %>
-    <%= f.text_field :name %>
+  <div class="input-field ">
+    <i class="material-icons prefix">bookmark_border</i>
+        <%= f.label :name %>
+         <%= f.text_field :name %> 
+
   </div>
 
-  <div class="field">
+  <div class="input-field">
+        <i class="material-icons prefix">add_box</i>
+    
     <%= f.label :quantity %>
     <%= f.number_field :quantity %>
   </div>
 
-  <div class="field">
+  <div class="input-field">
+    <i class="material-icons prefix">home</i>
     <%= f.label :tag %>
     <%= f.text_field :tag_name %>
   </div>
 
-  <div class="field">
-    <%= f.label :matiere_premiere %>
-    <%= f.check_box :is_raw_material %>
-  </div>
+  <label>
+    <div class="field">
+         <input type="checkbox" class="filled-in" checked="checked" />
+      <span> 
+        <b>  <%= f.label :matiere_premiere %> </b>
+          <%= f.check_box :is_raw_material %>
+        </span>
+    </div>
+  </label>
 
   <br>
 
