@@ -56,11 +56,7 @@ module Backend
         end
 
         def product_params
-<<<<<<< HEAD
-            params.require(:product).permit(:name, :quantity, :tag_name, :is_component)
-=======
             params.require(:product).permit(:name, :quantity, :is_component, :tag_name)
->>>>>>> BEP-1_product_show_styling
         end
     end
 end
