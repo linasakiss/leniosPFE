@@ -16,7 +16,7 @@ class Association < ApplicationRecord
     end
 
     def check_and_update_type
-        component.update(is_component: false) if Association.where(component_id: component_id).count.zero?
-        component.update(is_final_product: false) if Association.where(final_product_id: final_product_id).count.zero?
+        component.update(is_component: false) if self.class.where(component_id: component_id).count.zero?
+        component.update(is_final_product: false) if self.class.where(final_product_id: final_product_id).count.zero?
     end
 end

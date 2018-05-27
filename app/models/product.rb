@@ -9,9 +9,13 @@ class Product < ApplicationRecord
         return (current_scope || self) if params.nil?
         result = current_scope || self
 
-        # if params[:automatic].present?
-        #     result = result.where(automatic: params[:type])
-        # end
+        if params[:component].present?
+            result = result.where(is_component: true)
+        end
+
+        if params[:final].present?
+            result = result.where(is_final_product: true)
+        end
 
         if params[:search].present?
             result = result.where('name ilike :search', search: "%#{params[:search].strip}%")
