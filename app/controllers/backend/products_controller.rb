@@ -56,7 +56,7 @@ module Backend
         end
 
         def product_params
-            params.require(:product).permit(:name, :quantity, :is_raw_material, :tag_name)
+            params.require(:product).permit(:name, :quantity, :tag_name, :is_component)
         end
     end
 end
