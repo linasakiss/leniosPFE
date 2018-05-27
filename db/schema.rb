@@ -18,18 +18,19 @@ ActiveRecord::Schema.define(version: 20180526145440) do
   create_table "associations", force: :cascade do |t|
     t.integer  "component_id"
     t.integer  "final_product_id"
-    t.integer  "propotion"
+    t.float    "proportion"
     t.datetime "created_at",       null: false
     t.datetime "updated_at",       null: false
   end
 
   create_table "products", force: :cascade do |t|
     t.string   "name"
-    t.integer  "quantity"
+    t.integer  "quantity",         default: 0
     t.string   "tag_name"
-    t.boolean  "is_raw_material"
-    t.datetime "created_at",      null: false
-    t.datetime "updated_at",      null: false
+    t.boolean  "is_component"
+    t.boolean  "is_final_product"
+    t.datetime "created_at",                   null: false
+    t.datetime "updated_at",                   null: false
   end
 
 end

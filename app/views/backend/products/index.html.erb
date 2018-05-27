@@ -1,38 +1,79 @@
+<nav class="search-bar" style="position: relative;">
+    <div class="nav-wrapper">
+        <%= form_tag products_path, method: :get do %>
+            <div class="input-field">
+
+                 <!-- Product Taype Filter -->
+                <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+                    <% if params['component'] =='true' %>
+                        Matiere Premiere
+                    <% elsif params['final'] == 'true' %>
+                        Produit fini
+                    <% else %>
+                        Type de l'article
+                    <% end %>
+                </a>
+
+                <!-- Dropdown Structure -->
+                <ul id='dropdown1' class='dropdown-content'>
+                    <li><a href="/products?component=true">Matiere Premiere</a></li>
+                    <li><a href="/products?final=true">Produit fini</a></li>
+                </ul>
+
+                <%= text_field_tag :search, nil,id: 'search', type: 'search' %>
+
+                <label class="label-icon" for="search"><i class="material-icons">search</i></label>
+                <i class="material-icons" id="hide-search">close</i>
+            </div>
+        <% end %>
+    </div>
+</nav>
+
 <p id="notice"><%= notice %></p>
 
 <div class="panel">
     <div class="panel-heading">
         <h4>Liste des Articles</h4>
-        <span class="badge"><%= @products.count %></span>
+        <span class="badge">total  <%= @products.count %></span>
     </div>
     <div class="panel-body">
-        <table>
+        <table class="highlight">
           <thead>
             <tr>
               <th>Name</th>
               <th>Quantity</th>
-              <th colspan="3"></th>
+              <th colspan="2">Type<th>
             </tr>
           </thead>
 
           <tbody>
             <% @products.each do |product| %>
-              <tr>
-                <td><%= product.name %></td>
-                <td><%= product.quantity %></td>
-                <td><%= link_to 'Show', product %></td>
-                <td><%= link_to 'Edit', edit_product_path(product) %></td>
-                <td><%= link_to 'Destroy', product, method: :delete, data: { confirm: 'Are you sure?' } %></td>
-              </tr>
+              <%= link_to product do %>
+                <tr>
+                  <td><%= link_to product.name, product %></td>
+                  <td><%= product.quantity %></td>
+                  <td><%= 'Matiere Premiere' if product.is_component %></td>
+                  <td><%= 'Produit Fini' if product.is_final_product %></td>
+                </tr>
+              <% end %>
             <% end %>
           </tbody>
         </table>
     </div>
 </div>
 
-
-
-
 <br>
 
 <%= link_to 'Ajouter un Article', new_product_path %>
+
+<script type="text/javascript">
+
+    $(document).ready(function(){
+        $('.dropdown-trigger').dropdown();
+    })
+
+
+    $('#hide-search').click(function(){
+        window.location.href = '/products';
+    })
+</script>

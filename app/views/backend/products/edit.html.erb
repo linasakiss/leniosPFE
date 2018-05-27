@@ -1,6 +1,16 @@
-<h1>Editing Product</h1>
-
-<%= render 'form', backend_product: @product %>
-
-<%= link_to 'Show', @product %> |
-<%= link_to 'Back', products_path %>
+<div class="row">
+    <br>
+		<div class="col s12 m6 offset-m3">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 >Editing Product</h4>
+				</div>
+				<div class="panel-body">
+					<%= render 'form', backend_product: @product %>
+				</div>
+			</div>
+			<br>
+			<%= link_to 'Show', @product %> |
+			<%= link_to 'Back', products_path %>
+		</div>
+</div>

@@ -1,3 +1,11 @@
 // Place all the styles related to the backend/Products controller here.
 // They will automatically be included in application.css.
 // You can use Sass (SCSS) here: http://sass-lang.com/
+.result{
+    font-size: 30px;
+    font-weight: 200;
+}
+
+.product-component:hover{
+    background-color: #e6e4e4;
+}

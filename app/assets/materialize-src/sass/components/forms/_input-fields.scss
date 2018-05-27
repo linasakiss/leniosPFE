@@ -186,6 +186,7 @@ textarea.materialize-textarea {
     transform-origin: 0% 100%;
     text-align: initial;
     transform: translateY(12px);
+    z-index: -1;
 
     &:not(.label-icon).active {
       transform: translateY(-14px) scale(.8);

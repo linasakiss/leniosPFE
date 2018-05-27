@@ -1,40 +1,66 @@
 <%= form_for(@product) do |f| %>
-  <% if @product.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@product.errors.count, "error") %> prohibited this product from being saved:</h2>
+    <% if @product.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@product.errors.count, "error") %> prohibited this product from being saved:</h2>
 
-      <ul>
-      <% @product.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
-      </ul>
+            <ul>
+                <% @product.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field ">
+        <i class="material-icons prefix">bookmark_border</i>
+
+        <%= f.label :nom %>
+        <%= f.text_field :name %>
     </div>
-  <% end %>
 
-  <div class="field">
-    <%= f.label :name %>
-    <%= f.text_field :name %>
-  </div>
+    <div class="input-field">
+        <i class="material-icons prefix">add_box</i>
 
-  <div class="field">
-    <%= f.label :quantity %>
-    <%= f.number_field :quantity %>
-  </div>
+        <%= f.label :quantitées %>
+        <%= f.number_field :quantity %>
+    </div>
 
-  <div class="field">
-    <%= f.label :tag %>
-    <%= f.text_field :tag_name %>
-  </div>
+    <div class="input-field">
+        <i class="material-icons prefix">home</i>
 
-  <div class="field">
-    <%= f.label :matiere_premiere %>
-    <%= f.check_box :is_raw_material %>
-  </div>
+        <%= f.label :Libelle %>
+        <%= f.text_field :tag_name , class: 'autocomplete', id: 'autocomplete-input' %>
 
-  <br>
+    </div>
 
-  <div class="actions">
-    <%= f.submit class: 'btn' %>
-  </div>
-  <br>
+  
+        <div class="input-field">
+            <p>  
+            <label>
+                
+              <%= f.check_box :is_component %>     
+              <span> <b>  <%= f.label :matiere_premiere %> </b>   </span>  
+               </label>           
+            </p>
+        </div>
+
+
+    <br>
+
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+
+    <br>
 <% end %>
+
+<script type="text/javascript">
+     $(document).ready(function(){
+        $('input.autocomplete').autocomplete({
+          data: {
+            "Bepack": null,
+            "Tunisie Mandrin": null,
+          },
+        });
+      });
+</script>
