@@ -3,7 +3,7 @@ module Backend
         before_action :set_product, only: %i[show edit update destroy]
 
         def index
-            @products = Product.all
+            @products = Product.filtred_params(params).order(id: :asc)
         end
 
         def show
@@ -56,7 +56,11 @@ module Backend
         end
 
         def product_params
+<<<<<<< HEAD
             params.require(:product).permit(:name, :quantity, :tag_name, :is_component)
+=======
+            params.require(:product).permit(:name, :quantity, :is_component, :tag_name)
+>>>>>>> BEP-1_product_show_styling
         end
     end
 end
