@@ -8,19 +8,21 @@
                  <i class="material-icons">edit</i>
             </div>
         <% end %>
-        <div class="action-box">
-             <i class="material-icons">delete</i>
-        </div>
+        <%= link_to @product, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cet article?' } do %>
+            <div class="action-box">
+                 <i class="material-icons">delete</i>
+            </div>
+        <% end %>
     </div>
     <div class="panel-body">
         <div class="row">
-            <div class="col s12 m6">
+            <div class="col s6">
                 <dl class="info-caption">
                     <dt><%= @product.name %></dt>
                     <dd>Name</dd>
                 </dl>
             </div>
-            <div class="col s12 m6">
+            <div class="col s6">
                 <dl class="info-caption">
                     <dt class="orange-indicator"><%= @product.quantity %></dt>
                     <dd>Quantite</dd>
@@ -30,7 +32,67 @@
     </div>
 </div>
 
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Matiere Premiere</h4>
+    </div>
+    <div class="panel-body">
+        <% @product.final_product_associations.each_with_index do |association, i| %>
+            <%= '+' unless i.zero? %><br>
+            <div class="row product-component">
+                <div class="col s2 m1">
+                    <dl class="info-caption">
+                        <dt style="color: grey;" "><i class="material-icons">delete</i></dt>
+                    </dl>
+                </div>
+                <div class="col s2 m4">
+                    <dl class="info-caption">
+                        <dt class="orange-indicator"><%= association.proportion %></dt>
+                    </dl>
+                </div>
+                <div class="col s1 m2">
+                    <dl class="info-caption">
+                        <dt>X</dt>
+                    </dl>
+                </div>
+                <div class="col s7 m5">
+                    <dl class="info-caption">
+                        <dt><%= association.component.name %></dt>
+                    </dl>
+                </div>
+            </div>
+        <% end %>
+        <% if @product.components.any? %>
+            <hr>
+            <div class="result center-align"> <small>=</small> <%= @product.name %></div>
+            <br>
+        <% end %>
+        <div class="row center-align">
+            <button class="waves-effect waves-light btn modal-trigger" href="#modal1">Ajouter Matiere Premiere</button>
+        </div>
+    </div>
+</div>
 
 
-|
+<!-- Modal Structure -->
+<div id="modal1" class="modal">
+    <div class="modal-content">
+        <div class="container center-align">
+            <h6>Definisser la Matiere Premiere pour </h6><b><%= @product.name %></b><br><br>
+            <%= render 'backend/associations/form' %>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
+    </div>
+</div>
+
 <%= link_to 'Back', products_path %>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('.modal').modal();
+    });
+</script>
+

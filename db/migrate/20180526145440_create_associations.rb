@@ -3,7 +3,7 @@ class CreateAssociations < ActiveRecord::Migration[5.0]
     create_table :associations do |t|
       t.integer :component_id
       t.integer :final_product_id
-      t.integer :propotion
+      t.float :proportion
 
       t.timestamps
     end

@@ -6,7 +6,9 @@ module Backend
             @products = Product.all
         end
 
-        def show; end
+        def show
+            @association = Association.new
+        end
 
         def new
             @product = Product.new
