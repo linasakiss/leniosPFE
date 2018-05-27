@@ -31,6 +31,7 @@
         </div>
         <div class="row center-align">
             <%= 'Cet article est utilise comme Matiere premiere' if @product.is_component %>
+            <br>
             <%= 'Cet article est utilise comme Produit Fini' if @product.is_final_product %>
         </div>
     </div>
@@ -74,7 +75,7 @@
             <br>
         <% end %>
         <div class="row center-align">
-            <button class="waves-effect waves-light btn modal-trigger" href="#modal1">Ajouter Matiere Premiere</button>
+            <button class="waves-effect waves-light btn modal-trigger <%= 'btn-flat' if @product.components.any? %>" href="#modal1">Ajouter plus de matiere Premiere</button>
         </div>
     </div>
 </div>

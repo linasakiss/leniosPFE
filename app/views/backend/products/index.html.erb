@@ -4,7 +4,15 @@
             <div class="input-field">
 
                  <!-- Product Taype Filter -->
-                <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>Type</a>
+                <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+                    <% if params['component'] =='true' %>
+                        Matiere Premiere
+                    <% elsif params['final'] == 'true' %>
+                        Produit fini
+                    <% else %>
+                        Type de l'article
+                    <% end %>
+                </a>
 
                 <!-- Dropdown Structure -->
                 <ul id='dropdown1' class='dropdown-content'>
@@ -26,7 +34,7 @@
 <div class="panel">
     <div class="panel-heading">
         <h4>Liste des Articles</h4>
-        <span class="badge"><%= @products.count %></span>
+        <span class="badge">total  <%= @products.count %></span>
     </div>
     <div class="panel-body">
         <table class="highlight">
@@ -34,7 +42,7 @@
             <tr>
               <th>Name</th>
               <th>Quantity</th>
-              <th colspan="2"></th>
+              <th colspan="2">Type<th>
             </tr>
           </thead>
 
