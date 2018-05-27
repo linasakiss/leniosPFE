@@ -29,6 +29,10 @@
                 </dl>
             </div>
         </div>
+        <div class="row center-align">
+            <%= 'Cet article est utilise comme Matiere premiere' if @product.is_component %>
+            <%= 'Cet article est utilise comme Produit Fini' if @product.is_final_product %>
+        </div>
     </div>
 </div>
 
