@@ -4,4 +4,19 @@ class Product < ApplicationRecord
 
     has_many :final_products, through: :component_associations, source: :final_product
     has_many :final_product_associations, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
+
+    def self.filtred_params(params)
+        return (current_scope || self) if params.nil?
+        result = current_scope || self
+
+        # if params[:automatic].present?
+        #     result = result.where(automatic: params[:type])
+        # end
+
+        if params[:search].present?
+            result = result.where('name ilike :search', search: "%#{params[:search].strip}%")
+        end
+
+        result
+    end
 end

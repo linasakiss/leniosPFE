@@ -3,7 +3,7 @@ module Backend
         before_action :set_product, only: %i[show edit update destroy]
 
         def index
-            @products = Product.all
+            @products = Product.filtred_params(params).order(id: :asc)
         end
 
         def show
@@ -56,7 +56,7 @@ module Backend
         end
 
         def product_params
-            params.require(:product).permit(:name, :quantity, :is_raw_material, :tag_name)
+            params.require(:product).permit(:name, :quantity, :is_component, :tag_name)
         end
     end
 end
