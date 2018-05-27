@@ -42,7 +42,9 @@
             <div class="row product-component">
                 <div class="col s2 m1">
                     <dl class="info-caption">
-                        <dt style="color: grey;" "><i class="material-icons">delete</i></dt>
+                        <%= link_to association_path(association), method: :delete, data: { confirm: 'Etes vous sure?' } do %>
+                            <dt style="color: grey;" "><i class="material-icons">delete</i></dt>
+                        <% end %>
                     </dl>
                 </div>
                 <div class="col s2 m4">

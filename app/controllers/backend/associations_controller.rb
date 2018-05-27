@@ -1,6 +1,6 @@
 module Backend
     class AssociationsController < BackendController
-        before_action :set_product, only: %i[show edit update destroy]
+        before_action :set_association, only: %i[show edit update destroy]
 
         def index
             @associations = Association.all
@@ -46,9 +46,10 @@ module Backend
         end
 
         def destroy
+            product = @association.final_product
             @association.destroy
             respond_to do |format|
-                format.html { redirect_to associations_url, notice: 'association was successfully destroyed.' }
+                format.html { redirect_to product, notice: 'association was successfully destroyed.' }
                 format.json { head :no_content }
             end
         end
