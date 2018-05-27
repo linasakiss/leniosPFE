@@ -33,15 +33,17 @@
 
     </div>
 
-    <label>
-        <div class="field">
-             <input type="checkbox" class="filled-in" checked="checked" />
-            <span>
-                <b>  <%= f.label :matiere_premiere %> </b>
-                <%= f.check_box :is_component %>
-            </span>
+  
+        <div class="input-field">
+            <p>  
+            <label>
+                
+              <%= f.check_box :is_component %>     
+              <span> <b>  <%= f.label :matiere_premiere %> </b>   </span>  
+               </label>           
+            </p>
         </div>
-    </label>
+
 
     <br>
 
