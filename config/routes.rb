@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+    devise_for :users, controllers: {
+        sessions: 'users/sessions',
+        registrations: 'users/registrations'
+      }
     scope module: :backend do
         resources :products do
             resources :prices

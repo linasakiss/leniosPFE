@@ -18,6 +18,7 @@ gem 'uglifier', '>= 1.3.0'
 # Use CoffeeScript for .coffee assets and views
 gem "chartkick"
 gem 'coffee-rails', '~> 4.2'
+gem 'devise'
 
 gem 'groupdate'
 # See https://github.com/rails/execjs#readme for more supported runtimes
