@@ -9,7 +9,6 @@
     <%= csrf_meta_tags %>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
     <%= stylesheet_link_tag    'backend', media: 'all' %>
     <%= javascript_include_tag 'backend' %>
   </head>
@@ -17,9 +16,14 @@
   <body>
     <%= render partial: 'layouts/navs/sidenav' %>
     <div class="content">
-      <div class="container">
-        <%= yield %>
-      </div>
+        <div class="container">
+            <% flash.each do |key, value| %>
+                <div class="card-panel flash <%= flash_class(key) %>">
+                    <%= value %>
+                </div>
+            <% end %>
+           <%= yield %>
+        </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-beta/js/materialize.min.js"></script>

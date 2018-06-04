@@ -1,0 +1,63 @@
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Historique des prix de ventes</h4>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col s12 m6">
+                <table class="responsive-table highlight">
+                    <thead>
+                        <tr>
+                            <th>Prix de vente</th>
+                            <th>Date de creation</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% @product.prices.each do |price| %>
+                            <tr>
+                                <td><%= price.sell_price %> TND</td>
+                                <td><%= price.created_at %></td>
+                            </tr>
+                        <% end %>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col s12 m6">
+                <%= line_chart(@product.prices.pluck(:created_at, :sell_price).to_h) %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Historique des prix d'achats</h4>
+    </div>
+    <div class="panel-body">
+       <div class="row">
+            <div class="col s12 m6">
+                <table class="responsive-table highlight">
+                    <thead>
+                        <tr>
+                            <th>Prix d'achat</th>
+                            <th>Date de creation</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% @product.prices.each do |price| %>
+                            <tr>
+                                <td><%= price.buy_price %> TND</td>
+                                <td><%= price.created_at %></td>
+                            </tr>
+                        <% end %>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col s12 m6">
+                <%= line_chart(@product.prices.pluck(:created_at, :buy_price).to_h) %>
+            </div>
+        </div>
+    </div>
+</div>

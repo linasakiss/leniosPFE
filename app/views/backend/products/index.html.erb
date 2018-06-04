@@ -1,40 +1,57 @@
-<nav class="search-bar" style="position: relative;">
-    <div class="nav-wrapper">
-        <%= form_tag products_path, method: :get do %>
-            <div class="input-field">
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Articles' %>
+<% end %>
 
-                 <!-- Product Taype Filter -->
-                <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
-                    <% if params['component'] =='true' %>
-                        Matiere Premiere
-                    <% elsif params['final'] == 'true' %>
-                        Produit fini
-                    <% else %>
-                        Type de l'article
+<div class="search-bar-wrapper">
+    <div class="row">
+        <div class="col s11">
+            <nav class="search-bar" style="position: relative;z-index: 1;">
+                <div class="nav-wrapper">
+                    <%= form_tag products_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
+                        <div class="input-field">
+
+                            <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
+
+                            <label class="label-icon" for="search"><i class="material-icons">search</i></label>
+                            <i class="material-icons" id="hide-search">close</i>
+                        </div>
                     <% end %>
-                </a>
-
-                <!-- Dropdown Structure -->
-                <ul id='dropdown1' class='dropdown-content'>
-                    <li><a href="/products?component=true">Matiere Premiere</a></li>
-                    <li><a href="/products?final=true">Produit fini</a></li>
-                </ul>
-
-                <%= text_field_tag :search, nil,id: 'search', type: 'search' %>
-
-                <label class="label-icon" for="search"><i class="material-icons">search</i></label>
-                <i class="material-icons" id="hide-search">close</i>
-            </div>
-        <% end %>
+                </div>
+            </nav>
+        </div>
+        <div class="col s1 filter-icon center-align">
+            <i class="material-icons small" id="hide-search">filter_list</i>
+        </div>
     </div>
-</nav>
+    <div class="row filters <%= 'hide' if params.count < 3 %>">
+        <!-- Product Type Filter -->
+        <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+            <% if params['component'] =='true' %>
+                Matiere Premiere
+            <% elsif params['final'] == 'true' %>
+                Produit fini
+            <% else %>
+                Type de l'article
+            <% end %>
+        </a>
 
-<p id="notice"><%= notice %></p>
+        <!-- Dropdown Structure for Product Type -->
+        <ul id='dropdown1' class='dropdown-content'>
+            <li><a href="/products">Tous</a></li>
+            <li><a href="/products?component=true">Matiere Premiere</a></li>
+            <li><a href="/products?final=true">Produit fini</a></li>
+        </ul>
+    </div>
+</div>
 
 <div class="panel">
     <div class="panel-heading">
         <h4>Liste des Articles</h4>
         <span class="badge">total  <%= @products.count %></span>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_product_path %>
+        </div>
     </div>
     <div class="panel-body">
         <table class="highlight">
@@ -64,16 +81,43 @@
 
 <br>
 
-<%= link_to 'Ajouter un Article', new_product_path %>
 
 <script type="text/javascript">
 
+
     $(document).ready(function(){
         $('.dropdown-trigger').dropdown();
-    })
+
+        $('.filter-icon').click(function(){
+            $('.filters').toggleClass('hide');
+        })
+
+        // Autocomplete for Products
+
+        var obj = {};
+
+        $.get( "/products.json", function( products ) {
+
+            console.log(products);
+
+            for (const product of products) {
+                obj[product.name] = null;
+            }
+
+            $('input[type=search]').autocomplete({
+                data: obj,
+                onAutocomplete: function(){
+                    $('#seach-form').submit();
+                }
+            });
+        });
+
+        $('.label-icon').addClass('positioning-label');
+    });
 
 
     $('#hide-search').click(function(){
         window.location.href = '/products';
     })
+
 </script>

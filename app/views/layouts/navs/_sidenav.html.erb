@@ -1,6 +1,13 @@
 
 <nav>
-  <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+    <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+    <% if content_for? :breadcrumb %>
+        <div class="breadcrumb-wrapper">
+            <div class="center-align">
+                <%= yield :breadcrumb %>
+            </div>
+        </div>
+    <% end %>
 </nav>
 
 <ul id="slide-out" class="sidenav">

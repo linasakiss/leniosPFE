@@ -5,6 +5,8 @@ class Product < ApplicationRecord
     has_many :final_products, through: :component_associations, source: :final_product
     has_many :final_product_associations, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
 
+    has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
+
     def self.filtred_params(params)
         return (current_scope || self) if params.nil?
         result = current_scope || self
@@ -22,5 +24,33 @@ class Product < ApplicationRecord
         end
 
         result
+    end
+
+    def buy_price
+        prices.first.try(:buy_price)
+    end
+
+    def sell_price
+        prices.first.try(:sell_price)
+    end
+
+    def check_components_prices
+        return false unless components.any?
+        components.each do |component|
+            return true unless component.prices.any?
+        end
+        false
+    end
+
+    def components_total_price
+        total = 0
+        begin
+            final_product_associations.each do |association|
+                total += association.component.try(:buy_price) * association.proportion
+            end
+            return total.to_s + ' TND'
+        rescue NoMethodError
+            "Veuillez definir les prix d'achat de toutes les composantes"
+        end
     end
 end

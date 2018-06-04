@@ -1,0 +1,18 @@
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+        <div class="panel ">
+            <div class="panel-heading">
+                <h4>Ajouter un Prix de Vente est un Prix d'achat pour:</h4>
+            </div>
+            <div class="panel-body">
+                <div class="row center-align">
+                    <b><%= @product.name %></b>
+                </div>
+                <%= render 'form', price: @price %>
+            </div>
+        </div>
+        <br>
+        <%= link_to 'Back', product_path(@product) %>
+    </div>
+</div>
