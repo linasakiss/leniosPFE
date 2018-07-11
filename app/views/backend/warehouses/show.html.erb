@@ -3,7 +3,6 @@
     <%= bc_link 'Warehouses', products_path %>
     <%= bc_link @warehouse.name %>
 <% end %>
-
 <div class="panel">
     <div class="panel-heading">
         <h4><%= @warehouse.name %></h4>
@@ -33,13 +32,8 @@
                 </dl>
             </div>
         </div>
-
-
-
     </div>
-
 </div>
-
 <div class="panel">
     <div class="panel-heading">
         <h4>Transactions</h4>
@@ -47,18 +41,10 @@
     <div class="panel-body">
       <div class="row center-align">
           <button class="waves-effect waves-light btn modal-trigger <%= 'btn-flat'  %>" href="#modal1">Ajouter plus de  Transactions</button>
-
       </div>
-
     </div>
 </div>
-
-
-
-
-
 <%= link_to 'Back', warehouses_path %>
-
 <script type="text/javascript">
     $(document).ready(function(){
         $('.modal').modal();
