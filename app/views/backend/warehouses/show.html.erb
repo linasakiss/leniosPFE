@@ -1,0 +1,66 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Warehouses', products_path %>
+    <%= bc_link @warehouse.name %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= @warehouse.name %></h4>
+        <%= link_to edit_warehouse_path(@warehouse) do %>
+            <div class="action-box">
+                 <i class="material-icons">edit</i>
+            </div>
+        <% end %>
+        <%= link_to @product, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce warehouse?' } do %>
+            <div class="action-box">
+                 <i class="material-icons">delete</i>
+            </div>
+        <% end %>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= @warehouse.name %></dt>
+                    <dd>Name</dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @warehouse.description %></dt>
+                    <dd>description</dd>
+                </dl>
+            </div>
+        </div>
+
+
+
+    </div>
+
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Transactions</h4>
+    </div>
+    <div class="panel-body">
+      <div class="row center-align">
+          <button class="waves-effect waves-light btn modal-trigger <%= 'btn-flat'  %>" href="#modal1">Ajouter plus de  Transactions</button>
+
+      </div>
+
+    </div>
+</div>
+
+
+
+
+
+<%= link_to 'Back', warehouses_path %>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('.modal').modal();
+    });
+</script>
