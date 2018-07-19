@@ -3,21 +3,22 @@ class WarehousesController < BackendController
   before_action :find_warehouse, only: [:show, :edit, :update, :destroy]
 
   def index
-    @warehouses = Warehouse.where(user_id: current_user)
+    @warehouses = Warehouse.all
   end
 
   def show
+    @transaction = @warehouse.transactions.new
   end
 
   def new
-    @warehouse = current_user.warehouses.build
+    @warehouse = Warehouse.new
   end
 
   def edit
   end
 
   def create
-    @warehouse = current_user.warehouses.build(warehouse_params)
+    @warehouse = Warehouse.new(warehouse_params)
 		if @warehouse.save
 			redirect_to @warehouse
 		else

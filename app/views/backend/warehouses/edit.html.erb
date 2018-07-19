@@ -1,0 +1,23 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Warehouses', warehouses_path %>
+    <%= bc_link @warehouse.name, warehouse_path(@warehouse) %>
+    <%= bc_link 'Modifier' %>
+<% end %>
+
+<div class="row">
+    <br>
+		<div class="col s12 m6 offset-m3">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 >Editing Warehouse</h4>
+				</div>
+				<div class="panel-body">
+					<%= render 'form', backend_warehouse: @warehouse %>
+				</div>
+			</div>
+			<br>
+			<%= link_to 'Show', @warehouse %> |
+			<%= link_to 'Back', warehouses_path %>
+		</div>
+</div>

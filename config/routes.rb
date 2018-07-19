@@ -5,19 +5,19 @@ Rails.application.routes.draw do
       }
 
     scope module: :backend do
-      resources :warehouses
-      resources :transactions
-        resources :products do
-            resources :prices
-            member do
-                get 'price_history'
-            end
-        end
-        resources :associations
+      resources :warehouses do
+        resources :transactions, only: [:index, :new, :create, :show]
+      end
 
+      resources :products do
+          resources :prices
+          member do
+              get 'price_history'
+          end
+      end
+
+      resources :associations
     end
 
     root 'backend/pages#index'
-  
-
 end

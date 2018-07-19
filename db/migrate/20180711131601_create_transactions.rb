@@ -4,7 +4,7 @@ class CreateTransactions < ActiveRecord::Migration[5.0]
       t.float :quantity
       t.integer :transaction_type
       t.references :product, foreign_key: true
-
+      t.integer :warehouse_id, foreign_key: true
       t.timestamps
     end
   end

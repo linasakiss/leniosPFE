@@ -1,7 +1,7 @@
 module Backend
     class ProductsController < BackendController
         before_action :set_product, only: %i[show edit update destroy price_history]
-
+      
         def index
             @products = Product.filtred_params(params).order(id: :asc)
         end
