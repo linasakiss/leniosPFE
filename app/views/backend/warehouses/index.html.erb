@@ -24,31 +24,12 @@
             <i class="material-icons small" id="hide-search">filter_list</i>
         </div>
     </div>
-    <div class="row filters <%= 'hide' if params.count < 3 %>">
-        <!-- Product Type Filter -->
-        <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
-            <% if params['component'] =='true' %>
-                Matiere Premiere
-            <% elsif params['final'] == 'true' %>
-                Produit fini
-            <% else %>
-                Type de l'article
-            <% end %>
-        </a>
-
-        <!-- Dropdown Structure for Product Type -->
-        <ul id='dropdown1' class='dropdown-content'>
-            <li><a href="/products">Tous</a></li>
-            <li><a href="/products?component=true">Matiere Premiere</a></li>
-            <li><a href="/products?final=true">Produit fini</a></li>
-        </ul>
-    </div>
 </div>
 
 <div class="panel">
     <div class="panel-heading">
         <h4>Liste des Warehouses</h4>
-        <span class="badge">total  <%= @warehouses.count %></span>
+        <span class="badge">total <%= @warehouses.count %></span>
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_warehouse_path %>
         </div>
@@ -58,19 +39,16 @@
           <thead>
             <tr>
               <th>Name</th>
-
+              <th>Descriction</th>
             </tr>
           </thead>
-
           <tbody>
             <% @warehouses.each do |warehouse| %>
-              <%= link_to warehouse do %>
                 <tr>
                   <td><%= link_to warehouse.name, warehouse %></td>
                   <td><%= warehouse.description %></td>
                 </tr>
               <% end %>
-            <% end %>
           </tbody>
         </table>
     </div>
