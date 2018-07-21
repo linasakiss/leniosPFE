@@ -56,7 +56,7 @@ Metrics/PerceivedComplexity:
 
 
 Layout/IndentationWidth:
-  Width: 4
+  Width: 2
   Exclude:
     - 'db/**/*'
 
