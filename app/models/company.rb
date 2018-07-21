@@ -14,5 +14,4 @@ class Company < ApplicationRecord
   end
 
   has_and_belongs_to_many :users, join_table: 'company_users'
-
 end

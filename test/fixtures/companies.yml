@@ -2,10 +2,16 @@
 
 one:
   name: MyString
+<<<<<<< HEAD
   description: MyString
+=======
+>>>>>>> d738552c976eb0e292055e2a96acf2c3a6912426
   subdomain: MyString
 
 two:
   name: MyString
+<<<<<<< HEAD
   description: MyString
+=======
+>>>>>>> d738552c976eb0e292055e2a96acf2c3a6912426
   subdomain: MyString
