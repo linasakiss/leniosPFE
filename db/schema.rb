@@ -10,30 +10,35 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 20180527164428) do
+ActiveRecord::Schema.define(version: 20180711211601) do
 
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
-
-  create_table "associations", force: :cascade do |t|
+  create_table "associations", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
     t.integer  "component_id"
     t.integer  "final_product_id"
-    t.float    "proportion"
-    t.datetime "created_at",       null: false
-    t.datetime "updated_at",       null: false
+    t.float    "proportion",       limit: 24
+    t.datetime "created_at",                  null: false
+    t.datetime "updated_at",                  null: false
   end
 
-  create_table "prices", force: :cascade do |t|
+  create_table "companies", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
+    t.string   "name"
+    t.string   "description"
+    t.string   "subdomain"
+    t.datetime "created_at",  null: false
+    t.datetime "updated_at",  null: false
+  end
+
+  create_table "prices", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
     t.integer  "product_id"
-    t.float    "buy_price"
-    t.float    "sell_price"
+    t.float    "buy_price",  limit: 24
+    t.float    "sell_price", limit: 24
     t.boolean  "archived"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at",            null: false
+    t.datetime "updated_at",            null: false
     t.index ["product_id"], name: "index_prices_on_product_id", using: :btree
   end
 
-  create_table "products", force: :cascade do |t|
+  create_table "products", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
     t.string   "name"
     t.integer  "quantity",         default: 0
     t.string   "tag_name"
@@ -41,6 +46,20 @@ ActiveRecord::Schema.define(version: 20180527164428) do
     t.boolean  "is_final_product"
     t.datetime "created_at",                   null: false
     t.datetime "updated_at",                   null: false
+  end
+
+  create_table "table_company_users", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
+    t.integer "company_id"
+    t.integer "user_id"
+    t.index ["company_id"], name: "index_table_company_users_on_company_id", using: :btree
+    t.index ["user_id"], name: "index_table_company_users_on_user_id", using: :btree
+  end
+
+  create_table "warehouses", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
+    t.string   "name"
+    t.string   "description"
+    t.datetime "created_at",  null: false
+    t.datetime "updated_at",  null: false
   end
 
   add_foreign_key "prices", "products"
