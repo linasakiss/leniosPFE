@@ -1,20 +1,21 @@
 <% content_for :breadcrumb do %>
     <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Warehouses', products_path %>
+    <%= bc_link 'Warehouses', warehouses_path %>
     <%= bc_link @warehouse.name %>
 <% end %>
+
 <div class="panel">
     <div class="panel-heading">
         <h4><%= @warehouse.name %></h4>
         <%= link_to edit_warehouse_path(@warehouse) do %>
-            <div class="action-box">
-                 <i class="material-icons">edit</i>
-            </div>
+          <div class="action-box">
+               <i class="material-icons">edit</i>
+          </div>
         <% end %>
-        <%= link_to @product, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce warehouse?' } do %>
-            <div class="action-box">
-                 <i class="material-icons">delete</i>
-            </div>
+        <%= link_to @warehouse, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce warehouse?' } do %>
+          <div class="action-box">
+               <i class="material-icons">delete</i>
+          </div>
         <% end %>
     </div>
     <div class="panel-body">
@@ -40,10 +41,61 @@
     </div>
     <div class="panel-body">
       <div class="row center-align">
-          <button class="waves-effect waves-light btn modal-trigger <%= 'btn-flat'  %>" href="#modal1">Ajouter plus de  Transactions</button>
+          <button class="waves-effect waves-light btn modal-trigger" href="#modal2">Listes Des Transactions</button>
+      </div>
+      <div class="row center-align">
+          <button class="waves-effect waves-light btn modal-trigger" href="#modal1">Ajouter plus de  Transactions</button>
       </div>
     </div>
 </div>
+<div id="modal1" class="modal">
+    <div class="modal-content">
+        <div class="container center-align">
+            <h6>Definisser les transactions pour </h6><b><%= @warehouse.name %></b><br><br>
+            <%= render 'backend/transactions/form', transaction: @transaction %>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
+    </div>
+</div>
+
+<div id="modal2" class="modal">
+    <div class="modal-content">
+      <div class="container center-align">
+          <h6>Listes des transactions pour </h6><b><%= @warehouse.name %></b><br><br>
+            <%= render 'backend/transactions/index' , transaction: @transaction %>
+      </div>
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Listes des produits</h4>
+    </div>
+    <div class="panel-body">
+      <div class="row center-align">
+          <button class="waves-effect waves-light btn modal-trigger" href="#modal3">Listes Des Produits</button>
+      </div>
+    </div>
+</div>
+
+<div id="modal3" class="modal">
+    <div class="modal-content">
+      <div class="container center-align">
+          <h6>Listes des Produits pour </h6><b><%= @warehouse.name %></b><br><br>
+          <%= render 'backend/warehouses/produit' , transaction: @transaction, warehouse: @warehouse %>
+      </div>
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
+    </div>
+</div>
+
 <%= link_to 'Back', warehouses_path %>
 <script type="text/javascript">
     $(document).ready(function(){

@@ -11,10 +11,14 @@
 # It's strongly recommended that you check this file into your version control system.
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 ActiveRecord::Schema.define(version: 20180711211601) do
 =======
 ActiveRecord::Schema.define(version: 20180711143914) do
 >>>>>>> d738552c976eb0e292055e2a96acf2c3a6912426
+=======
+ActiveRecord::Schema.define(version: 20180719142944) do
+>>>>>>> 4b7af083b06ed4aa582d437091c5a69e0786335a
 
   create_table "associations", force: :cascade, options: "ENGINE=InnoDB DEFAULT CHARSET=utf8" do |t|
     t.integer  "component_id"
@@ -45,11 +49,19 @@ ActiveRecord::Schema.define(version: 20180711143914) do
   create_table "prices", force: :cascade do |t|
 >>>>>>> d738552c976eb0e292055e2a96acf2c3a6912426
     t.integer  "product_id"
+<<<<<<< HEAD
     t.float    "buy_price",  limit: 24
     t.float    "sell_price", limit: 24
     t.boolean  "archived"
     t.datetime "created_at",            null: false
     t.datetime "updated_at",            null: false
+=======
+    t.float    "buy_price"
+    t.float    "sell_price"
+    t.boolean  "archived",   default: false
+    t.datetime "created_at",                 null: false
+    t.datetime "updated_at",                 null: false
+>>>>>>> 4b7af083b06ed4aa582d437091c5a69e0786335a
     t.index ["product_id"], name: "index_prices_on_product_id", using: :btree
   end
 
@@ -77,8 +89,10 @@ ActiveRecord::Schema.define(version: 20180711143914) do
     t.float    "quantity"
     t.integer  "transaction_type"
     t.integer  "product_id"
+    t.integer  "warehouse_id"
     t.datetime "created_at",       null: false
     t.datetime "updated_at",       null: false
+    t.string   "note"
     t.index ["product_id"], name: "index_transactions_on_product_id", using: :btree
   end
 
@@ -117,9 +131,12 @@ ActiveRecord::Schema.define(version: 20180711143914) do
     t.datetime "created_at",  null: false
     t.datetime "updated_at",  null: false
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
     t.integer  "user_id"
 >>>>>>> d738552c976eb0e292055e2a96acf2c3a6912426
+=======
+>>>>>>> 4b7af083b06ed4aa582d437091c5a69e0786335a
   end
 
   add_foreign_key "prices", "products"
