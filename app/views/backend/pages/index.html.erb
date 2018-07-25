@@ -1,5 +1,5 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard' %>
+    <%= bc_link @current_company.name + ' Dashboard' %>
 <% end %>
 
 <div class="row">
@@ -32,5 +32,3 @@
         </div>
     </div>
 </div>
-
-

@@ -7,6 +7,8 @@ class Product < ApplicationRecord
 
     has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
 
+    belongs_to :company
+
     def self.filtred_params(params)
         return (current_scope || self) if params.nil?
         result = current_scope || self

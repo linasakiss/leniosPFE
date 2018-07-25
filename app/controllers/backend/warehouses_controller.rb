@@ -3,7 +3,7 @@ class WarehousesController < BackendController
   before_action :find_warehouse, only: [:show, :edit, :update, :destroy]
 
   def index
-    @warehouses = Warehouse.all
+    @warehouses = @current_company.warehouses.all
   end
 
   def show
@@ -11,14 +11,14 @@ class WarehousesController < BackendController
   end
 
   def new
-    @warehouse = Warehouse.new
+    @warehouse = @current_company.warehouses.new
   end
 
   def edit
   end
 
   def create
-    @warehouse = Warehouse.new(warehouse_params)
+    @warehouse = @current_company.warehouses.new(warehouse_params)
 		if @warehouse.save
 			redirect_to @warehouse
 		else
@@ -43,7 +43,7 @@ class WarehousesController < BackendController
   private
 
 	def find_warehouse
-		@warehouse = Warehouse.find(params[:id])
+		@warehouse = @current_company.warehouses.find(params[:id])
 	end
 
 	def warehouse_params

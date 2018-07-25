@@ -7,20 +7,19 @@ Rails.application.routes.draw do
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
     scope module: :backend do
-      scope module: :company do
-        resources :warehouses do
-          resources :transactions, only: %i[index new create show]
-        end
-
-        resources :products do
-          resources :prices
-          member do
-            get 'price_history'
-          end
-        end
-
-        resources :associations
+      resources :companies, only: %i[show edit]
+      resources :warehouses do
+        resources :transactions, only: %i[index new create show]
       end
+
+      resources :products do
+        resources :prices
+        member do
+          get 'price_history'
+        end
+      end
+
+      resources :associations, except: %i[index show edit update]
     end
   end
 end

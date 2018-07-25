@@ -1,3 +1,10 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Articles', products_path %>
+    <%= bc_link @product.name, product_path(@product) %>
+    <%= bc_link 'Historique des prix' %>
+<% end %>
+
 <div class="panel">
     <div class="panel-heading">
         <h4>Historique des prix de ventes</h4>

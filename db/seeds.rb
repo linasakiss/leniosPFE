@@ -7,4 +7,7 @@
 #   Character.create(name: 'Luke', movie: movies.first)
 
 bepack = Company.find_or_create_by(subdomain: 'bepack', name: 'Bepack Sarl', description: 'fabrication de tubes en carton')
-bepack.users.create(email: 'amine.belkhiria@yahoo.fr', password: 'test1234')
+bepack.employees.create(email: 'amine.belkhiria@yahoo.fr', password: 'test1234')
+
+dummy_company = Company.find_or_create_by(subdomain: 'dummy', name: 'Dummy Company', description: 'un example de societe')
+dummy_company.employees.create(email: 'dummy@company.com', password: 'test1234')
