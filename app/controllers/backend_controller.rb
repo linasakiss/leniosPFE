@@ -1,3 +1,4 @@
 class BackendController < ApplicationController
-    layout 'backend'
+  layout 'backend'
+  before_action :authenticate_user!
 end

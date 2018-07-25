@@ -1,5 +1,5 @@
 class Company < ApplicationRecord
-  EXCLUDED_SUBDOMAINS = %w(admin www administrator admins owner insights inception)
+  EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception].freeze
 
   validates_exclusion_of :subdomain, in: EXCLUDED_SUBDOMAINS,
     message: "n'est pas autorisé. veuillez choisir un autre sous-domaine"
@@ -13,5 +13,10 @@ class Company < ApplicationRecord
     self.subdomain = subdomain.to_s.downcase
   end
 
-  has_and_belongs_to_many :users, join_table: 'company_users'
+  has_and_belongs_to_many :employees, class_name: 'User', join_table: 'company_users'
+
+  def employee?(user)
+    return false if user.blank?
+    !!employees.find_by(id: user.id)
+  end
 end

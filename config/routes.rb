@@ -1,23 +1,26 @@
 Rails.application.routes.draw do
-    devise_for :users, controllers: {
-        sessions: 'users/sessions',
-        registrations: 'users/registrations'
-      }
+  devise_for :users, controllers: {
+    sessions: 'users/sessions',
+    registrations: 'users/registrations'
+  }
 
+  constraints(Constraints::SubdomainRequired) do
+    root 'backend/pages#index'
     scope module: :backend do
-      resources :warehouses do
-        resources :transactions, only: [:index, :new, :create, :show]
-      end
+      scope module: :company do
+        resources :warehouses do
+          resources :transactions, only: %i[index new create show]
+        end
 
-      resources :products do
+        resources :products do
           resources :prices
           member do
-              get 'price_history'
+            get 'price_history'
           end
+        end
+
+        resources :associations
       end
-
-      resources :associations
     end
-
-    root 'backend/pages#index'
+  end
 end
