@@ -24,7 +24,7 @@
             <i class="material-icons small" id="hide-search">filter_list</i>
         </div>
     </div>
-    <div class="row filters <%= 'hide' if params.count < 3 %>">
+    <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
         <!-- Product Type Filter -->
         <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
             <% if params['component'] =='true' %>

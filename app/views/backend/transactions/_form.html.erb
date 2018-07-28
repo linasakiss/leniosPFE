@@ -12,7 +12,7 @@
     <% end %>
     <div class="input-field">
       <p> <%= f.label :article %></p>
-        <%= f.collection_select :product_id, Product.all , :id, :name ,autocomplete: "off" %>
+        <%= f.collection_select :product_id, @current_company.products.all, :id, :name ,autocomplete: "off" %>
     </div>
     <div class="input-field">
         <i class="material-icons prefix">add_box</i>

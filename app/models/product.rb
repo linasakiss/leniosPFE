@@ -1,58 +1,58 @@
 class Product < ApplicationRecord
-    has_many :components, through: :final_product_associations, source: :component
-    has_many :component_associations, foreign_key: 'component_id', class_name: 'Association', dependent: :destroy, inverse_of: 'component'
+  has_many :final_product_associations, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
+  has_many :components, through: :final_product_associations, source: :component
+  has_many :component_associations, foreign_key: 'component_id', class_name: 'Association', dependent: :destroy, inverse_of: 'component'
 
-    has_many :final_products, through: :component_associations, source: :final_product
-    has_many :final_product_associations, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
+  has_many :final_products, through: :component_associations, source: :final_product
 
-    has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
+  has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
 
-    belongs_to :company
+  belongs_to :company
 
-    def self.filtred_params(params)
-        return (current_scope || self) if params.nil?
-        result = current_scope || self
+  def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+    result = current_scope || self
 
-        if params[:component].present?
-            result = result.where(is_component: true)
-        end
-
-        if params[:final].present?
-            result = result.where(is_final_product: true)
-        end
-
-        if params[:search].present?
-            result = result.where('name ilike :search', search: "%#{params[:search].strip}%")
-        end
-
-        result
+    if params[:component].present?
+      result = result.where(is_component: true)
     end
 
-    def buy_price
-        prices.first.try(:buy_price)
+    if params[:final].present?
+      result = result.where(is_final_product: true)
     end
 
-    def sell_price
-        prices.first.try(:sell_price)
+    if params[:search].present?
+      result = result.where('name ilike :search', search: "%#{params[:search].strip}%")
     end
 
-    def check_components_prices
-        return false unless components.any?
-        components.each do |component|
-            return true unless component.prices.any?
-        end
-        false
-    end
+    result
+  end
 
-    def components_total_price
-        total = 0
-        begin
-            final_product_associations.each do |association|
-                total += association.component.try(:buy_price) * association.proportion
-            end
-            return total.to_s + ' TND'
-        rescue NoMethodError
-            "Veuillez definir les prix d'achat de toutes les composantes"
-        end
+  def buy_price
+    prices.first.try(:buy_price)
+  end
+
+  def sell_price
+    prices.first.try(:sell_price)
+  end
+
+  def check_components_prices
+    return false unless components.any?
+    components.each do |component|
+      return true unless component.prices.any?
     end
+    false
+  end
+
+  def components_total_price
+    total = 0
+    begin
+      final_product_associations.each do |association|
+        total += association.component.try(:buy_price) * association.proportion
+      end
+      return total.to_s + ' TND'
+    rescue NoMethodError
+      "Veuillez definir les prix d'achat de toutes les composantes"
+    end
+  end
 end
