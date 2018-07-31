@@ -30,6 +30,57 @@ nav{
     display: block !important;
 }
 
-.flash{
-    color: white;
+.card-panel{
+  display: none;
+  padding: 0px !important;
+  height: 68px;
+  background-color: rgba(0, 0, 0, 0.08) !important;
+  position: relative;
+
+  .flash-icon{
+    height: 100%;
+    width: 68px;
+    display: inline-block;
+    padding: 19px;
+    background-color: white;
+
+
+    &.red-alert{
+      color: red;
+      border-right: 4px solid red;
+
+      i:after{
+        content: "error_outline";
+      }
+    }
+
+    &.blue-alert{
+      color: #039be5;
+      border-right: 4px solid #039be5;
+
+      i:after{
+        content: "info_outline";
+      }
+    }
+
+    &.green-alert{
+      color: #aed581;
+      border-right: 4px solid #aed581;
+
+      i:after{
+        content: "check_box";
+      }
+    }
+  }
+
+  .flash-message{
+    display: inline-block;
+    margin-left: 26px;
+    vertical-align: -webkit-baseline-middle;
+    color: black;
+    position: absolute;
+    left: 74px;
+    top: 21px;
+
+  }
 }

@@ -2,16 +2,24 @@ class Transaction < ApplicationRecord
   belongs_to :warehouse
   belongs_to :product
 
-  enum transaction_type: [:in, :out]
+  enum transaction_type: %i[in out]
 
   after_create :update_product_count
+  after_create :update_warehouse_product_relation
 
   def update_product_count
     if transaction_type == 'in'
-      product.quantity += self.quantity
+      product.quantity += quantity
     elsif transaction_type == 'out'
       product.quantity -= quantity
     end
     product.save
-  end 
+  end
+
+  def update_warehouse_product_relation
+    warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
+    warehouse_product.quantity += quantity if transaction_type == 'in'
+    warehouse_product.quantity -= quantity if transaction_type == 'out'
+    warehouse_product.save
+  end
 end

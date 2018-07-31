@@ -1,3 +1,4 @@
+<% @warehouse ||= warehouse %>
 <%= form_for [@warehouse, @transaction] do |f| %>
     <% if transaction.errors.any? %>
         <div id="error_explanation">
@@ -10,12 +11,19 @@
             </ul>
         </div>
     <% end %>
+    <% if @product.present? %>
+      <div class="input-field">
+        Article: <h5><b><%=  @product.name %></b></h5>
+        <%= f.hidden_field :product_id, value: @product.id %>
+      </div>
+    <% else %>
+      <div class="input-field">
+        <p> <%= f.label :article %></p>
+          <%= f.collection_select :product_id, @current_company.products.all, :id, :name ,autocomplete: "off" %>
+      </div>
+    <% end %>
     <div class="input-field">
-      <p> <%= f.label :article %></p>
-        <%= f.collection_select :product_id, @current_company.products.all, :id, :name ,autocomplete: "off" %>
-    </div>
-    <div class="input-field">
-        <i class="material-icons prefix">add_box</i>
+        <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
         <%= f.label :quantitées %>
         <%= f.number_field :quantity %>
     </div>
@@ -25,28 +33,23 @@
       </div>
     <div class="input-field">
         <p>
-          <%= f.select :transaction_type, Transaction.transaction_types.keys %> </b>
+          <%= f.hidden_field :transaction_type, value: transaction_type %> </b>
         </p>
     </div>
     <br>
     <div class="actions">
-        <%= f.submit class: 'btn' %>
+      <% if transaction_type == 'in' %>
+        <%= button_tag icon('add_box', 'left') + 'Entrée en stock', class: 'btn' %>
+      <% else %>
+        <%= button_tag icon('indeterminate_check_box', 'left') + 'Sortie de stock', class: 'btn red accent-2' %>
+      <% end %>
     </div>
 
     <br>
 <% end %>
 
 <script type="text/javascript">
-     $(document).ready(function(){
-        $('input.autocomplete').autocomplete({
-          data: {
-            "Bepack": null,
-            "Tunisie Mandrin": null,
-          },
-        });
-
-        $(document).ready(function(){
-          $('select').formSelect();
-        });
-      });
+    $(document).ready(function(){
+      $('select').formSelect();
+    });
 </script>

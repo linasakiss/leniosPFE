@@ -1,0 +1,19 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4>Liste des Produits <span class="badge">total <%= @warehouse.warehouses_products.count %></span></h4>
+  </div>
+  <div class="panel-body">
+    <% if @warehouse.warehouses_products.any? %>
+      <table class="highlight">
+        <%= render 'backend/products/header' %>
+        <tbody>
+          <%= render @warehouse.products %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="col s12 center-align">
+        Ajouter tout d'abord des articles ou des transactions au entrepot
+      </div>
+    <% end %>
+  </div>
+</div>

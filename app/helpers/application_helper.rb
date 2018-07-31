@@ -1,10 +1,10 @@
 module ApplicationHelper
     def flash_class(level)
         case level
-            when 'notice' then "light-blue lighten-2"
-            when 'success' then "light-green accent-2"
-            when 'error 'then "red accent-2"
-            when 'alert' then "red accent-1"
+        when 'info' then "blue-alert"
+        when 'notice' then "green-alert"
+        when 'error 'then "red-alert"
+        when 'alert' then "red-alert"
         end
     end
 
@@ -20,8 +20,8 @@ module ApplicationHelper
         end
     end
 
-    def icon(name)
-        content_tag :i, class: 'material-icons' do
+    def icon(name, add_class = '')
+        content_tag :i, class: "material-icons #{add_class}" do
             name
         end
     end

@@ -1,104 +1,88 @@
 <% content_for :breadcrumb do %>
     <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Warehouses', warehouses_path %>
+    <%= bc_link 'Depots', warehouses_path %>
     <%= bc_link @warehouse.name %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4><%= @warehouse.name %></h4>
-        <%= link_to edit_warehouse_path(@warehouse) do %>
-          <div class="action-box">
-               <i class="material-icons">edit</i>
-          </div>
-        <% end %>
-        <%= link_to @warehouse, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce warehouse?' } do %>
-          <div class="action-box">
-               <i class="material-icons">delete</i>
-          </div>
-        <% end %>
+        <h4>Depot</h4>
+        <div class="action-box">
+        <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
+      </div>
+        <div class="action-box">
+          <%= link_to icon('delete'), @warehouse, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce warehouse?' }, class: "btn-floating" %>
+        </div>
     </div>
     <div class="panel-body">
         <div class="row">
-            <div class="col s6">
+            <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @warehouse.name %></dt>
                     <dd>Name</dd>
                 </dl>
             </div>
-            <div class="col s6">
+            <div class="col s6 hide-on-small-only">
                 <dl class="info-caption">
                     <dt class="orange-indicator"><%= @warehouse.description %></dt>
                     <dd>description</dd>
                 </dl>
             </div>
         </div>
+        <div class="row center-align">
+          <br>
+          <div class="col m6 s12 center-align">
+            <%= link_to icon('add_box', 'left') + 'Entrée en stock', new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'),
+                                                             remote: true, class: 'waves-effect waves-light btn modal-trigge' %>
+            <br><br>
+          </div>
+          <div class="col m6 s12 center-align">
+            <%= link_to icon('indeterminate_check_box', 'left') + 'Sortie de stock', new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),
+                                                             remote: true, class: 'waves-effect waves-light btn modal-trigger red accent-2' %>
+              <br><br>
+          </div>
+        </div>
     </div>
 </div>
+
+<%= render 'backend/warehouses/products', warehouse: @warehouse %>
+
 <div class="panel">
     <div class="panel-heading">
         <h4>Transactions</h4>
     </div>
     <div class="panel-body">
-      <div class="row center-align">
-          <button class="waves-effect waves-light btn modal-trigger" href="#modal2">Listes Des Transactions</button>
-      </div>
-      <div class="row center-align">
-          <button class="waves-effect waves-light btn modal-trigger" href="#modal1">Ajouter plus de  Transactions</button>
-      </div>
-    </div>
-</div>
-<div id="modal1" class="modal">
-    <div class="modal-content">
-        <div class="container center-align">
-            <h6>Definisser les transactions pour </h6><b><%= @warehouse.name %></b><br><br>
-            <%= render 'backend/transactions/form', transaction: @transaction %>
+      <% if @warehouse.transactions.count.positive? %>
+        <table class="highlight responsive-table">
+          <%= render 'backend/transactions/header' %>
+          <tbody>
+              <%= render @warehouse.transactions.last(5) %>
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+            <%= link_to 'Liste de toutes les Transactions', warehouse_transactions_path(@warehouse), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger" %>
         </div>
-
-    </div>
-    <div class="modal-footer">
-        <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
-    </div>
-</div>
-
-<div id="modal2" class="modal">
-    <div class="modal-content">
-      <div class="container center-align">
-          <h6>Listes des transactions pour </h6><b><%= @warehouse.name %></b><br><br>
-            <%= render 'backend/transactions/index' , transaction: @transaction %>
-      </div>
-    </div>
-    <div class="modal-footer">
-        <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
+      <% else %>
+        <div class="row">
+          <div class="col s12 center-align">
+            Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
+          </div>
+        </div>
+      <% end %>
     </div>
 </div>
 
-<div class="panel">
-    <div class="panel-heading">
-        <h4>Listes des produits</h4>
-    </div>
-    <div class="panel-body">
-      <div class="row center-align">
-          <button class="waves-effect waves-light btn modal-trigger" href="#modal3">Listes Des Produits</button>
-      </div>
-    </div>
+<!-- ADD this for (remote) modal transaction forms -->
+<div id="modal-transaction" class="modal">
 </div>
+<!--  -->
 
-<div id="modal3" class="modal">
-    <div class="modal-content">
-      <div class="container center-align">
-          <h6>Listes des Produits pour </h6><b><%= @warehouse.name %></b><br><br>
-          <%= render 'backend/warehouses/produit' , transaction: @transaction, warehouse: @warehouse %>
-      </div>
-    </div>
-    <div class="modal-footer">
-        <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
-    </div>
-</div>
-
-<%= link_to 'Back', warehouses_path %>
 <script type="text/javascript">
     $(document).ready(function(){
-        $('.modal').modal();
+      $('.modal').modal();
     });
 </script>
+
+
+<%= link_to 'Back', warehouses_path %>

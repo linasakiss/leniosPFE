@@ -7,16 +7,12 @@
 <div class="panel">
     <div class="panel-heading">
         <h4><%= @product.name %></h4>
-        <%= link_to edit_product_path(@product) do %>
-            <div class="action-box">
-                 <i class="material-icons">edit</i>
-            </div>
-        <% end %>
-        <%= link_to @product, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cet article?' } do %>
-            <div class="action-box">
-                 <i class="material-icons">delete</i>
-            </div>
-        <% end %>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_product_path(@product), class: "btn-floating" %>
+        </div>
+        <div class="action-box">
+          <%= link_to icon('delete'), @product, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cet article?' }, class: "btn-floating" %>
+        </div>
     </div>
     <div class="panel-body">
         <div class="row">
@@ -34,10 +30,21 @@
             </div>
         </div>
 
+        <div class="row">
+          <% @product.warehouses_products.each do |warehouse_product| %>
+            <div class="col s6">
+                <dl class="info-caption">
+                  <i class="material-icons medium">home</i><br>
+                  <dt><%= warehouse_product.quantity %></dt>
+                  <dd><%= warehouse_product.warehouse.name %></dd>
+                </dl>
+            </div>
+          <% end %>
+        </div>
+
         <div class="row center-align">
-            <%= 'Cet article est utilise comme Matiere premiere' if @product.is_component %>
-            <br>
-            <%= 'Cet article est utilise comme Produit Fini' if @product.is_final_product %>
+          <%= 'Cet article est utilise comme Matiere premiere <br>'.html_safe if @product.is_component %>
+          <%= 'Cet article est utilise comme Produit Fini <br>'.html_safe if @product.is_final_product %>
         </div>
         <% if @product.prices.any? %>
             <div class="row">
@@ -157,4 +164,3 @@
         $('.modal').modal();
     });
 </script>
-

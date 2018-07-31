@@ -33,13 +33,13 @@
 
     .panel-heading{
         position: relative;
-        min-height: 46px;
+        min-height: 54px;
         width: 100%;
-        border-bottom: solid 1px $secondary-color;
-        padding: 13px 15px;
+        // border-bottom: solid 1px $secondary-color;
+        padding: 17px 8px 16px 25px;
         border-top-right-radius: 3px;
         border-top-left-radius: 3px;
-        background-color: #e8e8e8;
+        // background-color: #e8e8e8;
 
         h4{
             font-size: 18px;
@@ -49,18 +49,15 @@
         }
 
         .badge{
-            position: absolute;
-            right: 20px;
-            top: 60px;
             background-color: $secondary-color;
-            color: #e8e8e8;
+            color: white;
         }
 
         .action-box{
             padding: 4px;
             color: $secondary-color;
             float: right;
-            margin-top: -26px;
+            margin-top: -30px;
             font-weight: 700;
             margin-left: 8px;
 

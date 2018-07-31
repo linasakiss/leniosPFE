@@ -1,15 +1,28 @@
 Rails.application.routes.draw do
-  devise_for :users, controllers: {
-    sessions: 'users/sessions',
-    registrations: 'users/registrations'
+  devise_for :users, skip: [:registrations], controllers: {
+    sessions: 'users/sessions'
   }
+
+  constraints(Constraints::SubdomainNotRequired) do
+    devise_for :users, only: [:registrations], controllers: {
+      registrations: 'users/registrations'
+    }
+
+    root 'frontend/pages#index'
+    get 'inscription', to: 'frontend/signups#new'
+    resources :draft_companies, only: [:create]
+  end
 
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
     scope module: :backend do
       resources :companies, only: %i[show edit]
       resources :warehouses do
-        resources :transactions, only: %i[index new create show]
+        resources :transactions, only: %i[index new create show] do
+          collection do
+            get 'new_in_place'
+          end
+        end
       end
 
       resources :products do

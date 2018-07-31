@@ -1,0 +1,9 @@
+<div class="modal-content">
+    <div class="container center-align">
+        <h6>Ajouter un mouvement à </h6><b><%= @warehouse.name %></b><br><br>
+        <%= render 'backend/transactions/form', transaction: @transaction, transaction_type: transaction_type, product: @product %>
+    </div>
+</div>
+<div class="modal-footer">
+    <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
+</div>

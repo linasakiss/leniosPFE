@@ -1,5 +1,8 @@
 $(document).ready(function(){
-    setTimeout(function(){
-      $('.flash').fadeOut();
-    }, 4000);
+  $('.flash').fadeIn();
+  setTimeout(function(){
+    $('.flash').fadeOut();
+  }, 5000);
+
+  $('.modal').modal();
 });

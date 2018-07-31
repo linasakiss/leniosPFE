@@ -28,10 +28,10 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Warehouses</h4>
-        <span class="badge">total <%= @warehouses.count %></span>
+        <h4>Liste des Depots <span class="badge">total <%= @warehouses.count %></span></h4>
+
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_warehouse_path %>
+            <%= link_to icon('add_circle_outline'), new_warehouse_path, class: "btn-floating #{ 'pulse' unless @current_company.warehouses.any? }" %>
         </div>
     </div>
     <div class="panel-body">
