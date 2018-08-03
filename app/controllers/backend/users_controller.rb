@@ -6,8 +6,9 @@ before_action :find_employees, only: [:show, :edit, :update, :destroy]
     end
 
     def create
-      @user = @current_company.employees.build(employees_params)
+      @user = User.new(employees_params)
       if @user.save
+        @current_company.employees << @user
         redirect_to @user, notice: 'user registered'
       else
         render 'new', alert: 'an error has occured'
