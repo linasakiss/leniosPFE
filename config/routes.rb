@@ -17,6 +17,7 @@ Rails.application.routes.draw do
     root 'backend/pages#index'
     scope module: :backend do
       resources :companies, only: %i[show edit]
+      resources :users
       resources :warehouses do
         resources :transactions, only: %i[index new create show] do
           collection do

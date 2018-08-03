@@ -1,0 +1,61 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Users', warehouses_path %>
+    <%= bc_link @user.firstname %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Depot</h4>
+        <div class="action-box">
+        <%= link_to icon('edit'), edit_user_path(@user), class: "btn-floating" %>
+      </div>
+        <div class="action-box">
+          <%= link_to icon('delete'), @user, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce user?' }, class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @user.firstname %></dt>
+                    <dd>Name</dd>
+                </dl>
+            </div>
+            <div class="col s6 hide-on-small-only">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @user.email %></dt>
+                    <dd>Email</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="row center-align">
+          <br>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Transactions</h4>
+    </div>
+    <div class="panel-body">
+
+    </div>
+</div>
+
+<!-- ADD this for (remote) modal transaction forms -->
+<div id="modal-transaction" class="modal">
+</div>
+<!--  -->
+
+<script type="text/javascript">
+    $(document).ready(function(){
+      $('.modal').modal();
+    });
+</script>
+
+
+<%= link_to 'Back', users_path %>
