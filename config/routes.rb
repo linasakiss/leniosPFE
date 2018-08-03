@@ -16,7 +16,7 @@ Rails.application.routes.draw do
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
     scope module: :backend do
-      resources :companies, only: %i[show edit]
+      resources :companies, only: %i[show edit update]
       resources :warehouses do
         resources :transactions, only: %i[index new create show] do
           collection do
