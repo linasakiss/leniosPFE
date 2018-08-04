@@ -1,0 +1,24 @@
+version: '3'
+volumes:
+  postgres_data: {}
+services:
+  app:
+    build:
+      context: .
+      args:
+        secret_key: 11302bb26c861e1a3a7e2374784ae7ccf8b26a95d56538b0e7915969283cd25e9b1c424aedf4bbe732bd3f6a0f5f6af7db662973291bfc7b81a41f44d410b1de
+      dockerfile: ./docker/app/DockerFile
+    depends_on:
+      - db
+  db:
+    image: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  web:
+    build:
+      context: .
+      dockerfile: ./docker/web/DockerFile
+    depends_on:
+      - app
+    ports:
+      - 8080:80

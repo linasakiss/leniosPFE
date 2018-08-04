@@ -1,0 +1,35 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'configuration ' + @current_company.name %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Information de la société</h4>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_company_path(@current_company), class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @current_company.name %></dt>
+                    <dd>Name</dd>
+                </dl>
+            </div>
+            <div class="col s6 hide-on-small-only">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @current_company.description %></dt>
+                    <dd>description</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="row center-align">
+          <dl class="info-caption">
+              <dt><%= @current_company.subdomain %>.bivision.cloud</dt>
+              <dd>url</dd>
+          </dl>
+        </div>
+    </div>
+</div>
