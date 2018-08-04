@@ -1,2 +1,23 @@
-<h1>Users#edit</h1>
-<p>Find me in app/views/users/edit.html.erb</p>
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Users', users_path %>
+    <%= bc_link @user.firstname, user_path(@user) %>
+    <%= bc_link 'Modifier' %>
+<% end %>
+
+<div class="row">
+    <br>
+		<div class="col s12 m6 offset-m3">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 >Editing User</h4>
+				</div>
+				<div class="panel-body">
+					<%= render 'form', user: @user %>
+				</div>
+			</div>
+			<br>
+			<%= link_to 'Show', @user %> |
+			<%= link_to 'Back', users_path %>
+		</div>
+</div>

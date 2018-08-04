@@ -1,4 +1,8 @@
-
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Users', users_path %>
+    <%= bc_link 'New' %>
+<% end %>
 <div class="row">
     <br>
     <div class="col s12 m6 offset-m3">
@@ -7,46 +11,7 @@
             <h4>Sign up</h4>
           </div>
              <div class="panel-body">
-                 <%= form_for @user do |f| %>
-                 <% if @user.errors.any? %>
-                     <div id="error_explanation">
-                         <h2><%= pluralize(@user.errors.count, "error") %> prohibited this product from being saved:</h2>
-
-                         <ul>
-                             <% @user.errors.full_messages.each do |message| %>
-                                 <li><%= message %></li>
-                             <% end %>
-                         </ul>
-                     </div>
-                 <% end %>
-                  <div class="field">
-                      <%= f.label :email %><br />
-                      <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-                  </div>
-                  <div class="field">
-                      <%= f.label :first_name %><br />
-                      <%= f.text_field :firstname,autocomplete: "off" %>
-                  </div>
-                   <div class="field">
-                      <%= f.label :last_name %><br />
-                      <%= f.text_field :lastname ,autocomplete: "off"%>
-                  </div>
-
-                  <div class="field">
-                      <%= f.label :password %>
-                      <% if @minimum_password_length %>
-                      <em>(<%= @minimum_password_length %> characters minimum)</em>
-                      <% end %><br />
-                      <%= f.password_field :password, autocomplete: "off" %>
-                  </div>
-                  <div class="field">
-                    <%= f.label :password_confirmation %><br />
-                    <%= f.password_field :password_confirmation, autocomplete: "off" %>
-                  </div>
-                  <div class="actions">
-                    <%= f.submit "Sign up" %>
-                  </div>
-                <% end %>
+                <%= render 'form', user: @user %>
                   </div>
             <br>
         </div>
