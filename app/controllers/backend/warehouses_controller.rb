@@ -1,6 +1,6 @@
 module Backend
 class WarehousesController < BackendController
-  before_action :find_warehouse, only: [:show, :edit, :update, :destroy]
+  before_action :find_warehouse, only: [:show, :edit, :update, :create_warehouse_product, :destroy]
 
   def index
     @warehouses = @current_company.warehouses.all
@@ -14,8 +14,7 @@ class WarehousesController < BackendController
     @warehouse = @current_company.warehouses.new
   end
 
-  def edit
-  end
+  def edit; end
 
   def create
     @warehouse = @current_company.warehouses.new(warehouse_params)

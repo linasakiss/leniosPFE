@@ -3,30 +3,42 @@ module Backend
     before_action :set_product, only: %i[show edit update destroy price_history]
 
     def index
+      @cuu = 'hello'
       @products = @current_company.products.filtred_params(params).order(id: :asc)
     end
 
     def show
-        @association = Association.new
+      @association = Association.new
     end
 
     def new
-        @product = @current_company.products.new
+      @product = @current_company.products.new
     end
 
     def edit; end
 
     def create
-        @product = @current_company.products.new(product_params)
-        respond_to do |format|
-            if @product.save
-                format.html { redirect_to @product, notice: 'Product was successfully created.' }
-                format.json { render :show, status: :created, location: @product }
-            else
-                format.html { render :new }
-                format.json { render json: @product.errors, status: :unprocessable_entity }
-            end
+      @product = @current_company.products.new(product_params)
+      respond_to do |format|
+        if @product.save
+          format.html { redirect_to @product, notice: 'Product was successfully created.' }
+          format.json { render :show, status: :created, location: @product }
+        else
+          format.html { render :new }
+          format.json { render json: @product.errors, status: :unprocessable_entity }
         end
+      end
+    end
+
+    def create_warehouse_product
+      warehouse = Warehouse.find(params[:id])
+      product = @current_company.products.new(product_params)
+      if product.save
+        warehouse.products << product
+        redirect_to warehouse, notice: "l'article a été ajouté a l'entrepot #{warehouse.name}"
+      else
+        render :back, alert: "une erreur s'est produite, essayer encore une fois"
+      end
     end
 
     def update

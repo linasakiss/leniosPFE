@@ -5,6 +5,7 @@ default: &default
   # http://guides.rubyonrails.org/configuring.html#database-pooling
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
 
+
 development:
   <<: *default
   database: Bepack_development
@@ -73,5 +74,6 @@ test:
 production:
   <<: *default
   database: Bepack_production
+  host: db
   username: postgres
-  password: <%= ENV['BEPACK_DATABASE_PASSWORD'] %>
+  password: <%= Rails.application.credentials.bivision_db_password %>
