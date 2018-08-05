@@ -28,8 +28,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Users <span class="badge">total <%= @users.count %></span></h4>
-
+        <h4>Liste des Utilisateurs <span class="badge">total <%= @users.count %></span></h4>
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_user_path, class: "btn-floating #{ 'pulse' unless @current_company.employees.any? }" %>
         </div>
@@ -38,10 +37,10 @@
         <table class="highlight">
           <thead>
             <tr>
-              <th>Name</th>
-              <th>First name</th>
-              <th>Last name</th>
-              <th>Created at</th>
+              <th>Email</th>
+              <th>Prénom</th>
+              <th>Nom</th>
+              <th>Créer le</th>
             </tr>
           </thead>
           <tbody>

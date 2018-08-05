@@ -7,7 +7,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>User</h4>
+        <h4>Utilisateur</h4>
         <div class="action-box">
         <%= link_to icon('edit'), edit_user_path(@user), class: "btn-floating" %>
       </div>
@@ -20,13 +20,13 @@
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @user.firstname %></dt>
-                    <dd>First_Name</dd>
+                    <dd>Prénom</dd>
                 </dl>
             </div>
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @user.lastname %></dt>
-                    <dd>Last_Name</dd>
+                    <dd>Nom</dd>
                 </dl>
             </div>
             <div class="col s6 hide-on-small-only">
@@ -38,7 +38,7 @@
             <div class="col s6 hide-on-small-only">
                 <dl class="info-caption">
                     <dt class="orange-indicator"><%= @user.last_sign_in_at %></dt>
-                    <dd>Last Time seen</dd>
+                    <dd>Vu la dernière fois le </dd>
                 </dl>
             </div>
         </div>
@@ -59,7 +59,7 @@
       <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
       <div class="col s6 hide-on-small-only">
           <dl class="info-caption">
-            <dd>Number of sign_in</dd>
+            <dd>Nombre de connexions</dd>
         <div class="w3-light-grey w3-round">
           <div class="w3-container w3-round w3-blue" style="width:<%= @user.sign_in_count%>"><%= @user.sign_in_count%></div>
         </div>
@@ -73,33 +73,33 @@
           <div class="w3-container w3-round w3-red" style="width: <%=  Time.now.hour - @user.last_sign_in_at.hour %> "><%= Time.now.hour - @user.last_sign_in_at.hour %>Hours</div>
         </div>
         <% else %>
-          <dd>Never connected </dd>
+          <dd>Jamais connecté </dd>
         <% end %>
         </dl>
       </div>
       <!-- Regler avec les vrais valeurs apres l'association + conditions d'affichage -->
       <div class="col s6 hide-on-small-only">
           <dl class="info-caption">
-            <dd>Number of Products created</dd>
+            <dd>Nombre de Produits créés</dd>
         <div class="w3-light-grey w3-round">
           <% if @user.last_sign_in_at.nil? == false then  %>
           <div class="w3-container w3-round w3-red" style="width:0% "><%=0%>Products</div>
         </div>
         <% else %>
-          <dd>No products created </dd>
+          <dd>Aucun Produits </dd>
         <% end %>
         </dl>
       </div>
         <!-- Regler avec les vrais valeurs apres l'association + conditions d'affichage -->
       <div class="col s6 hide-on-small-only">
           <dl class="info-caption">
-            <dd>Number of transactions created</dd>
+            <dd>Nombre de Transactions créés</dd>
         <div class="w3-light-grey w3-round">
           <% if @user.last_sign_in_at.nil? == false then  %>
           <div class="w3-container w3-round w3-red" style="width:0% "><%=0%>Transactions</div>
         </div>
         <% else %>
-          <dd>No transaction created</dd>
+          <dd>Aucune Transaction</dd>
         <% end %>
         </dl>
       </div>
@@ -114,7 +114,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Products Created</h4>
+        <h4>Produits Créés</h4>
     </div>
     <div class="panel-body">
         <table class="highlight responsive-table">
@@ -136,7 +136,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Transactions Created</h4>
+        <h4>Transactions Créés</h4>
     </div>
     <div class="panel-body">
         <table class="highlight responsive-table">
@@ -153,7 +153,6 @@
           </div>
         </div>
         <!-- Element Showed -->
-
     </div>
 </div>
 
