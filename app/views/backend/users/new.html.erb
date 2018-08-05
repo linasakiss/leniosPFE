@@ -1,0 +1,19 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Users', users_path %>
+    <%= bc_link 'New' %>
+<% end %>
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+       <div class="panel ">
+          <div class="panel-heading">
+            <h4>S'inscrire</h4>
+          </div>
+             <div class="panel-body">
+                <%= render 'form', user: @user %>
+                  </div>
+            <br>
+        </div>
+    </div>
+</div>

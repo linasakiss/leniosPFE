@@ -1,0 +1,61 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Users' %>
+<% end %>
+
+<div class="search-bar-wrapper">
+    <div class="row">
+        <div class="col s11">
+            <nav class="search-bar" style="position: relative;z-index: 1;">
+                <div class="nav-wrapper">
+                    <%= form_tag users_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
+                        <div class="input-field">
+
+                            <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
+
+                            <label class="label-icon" for="search"><i class="material-icons">search</i></label>
+                            <i class="material-icons" id="hide-search">Fermer</i>
+                        </div>
+                    <% end %>
+                </div>
+            </nav>
+        </div>
+        <div class="col s1 filter-icon center-align">
+            <i class="material-icons small" id="hide-search">filter_list</i>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Liste des Utilisateurs <span class="badge">total <%= @users.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_user_path, class: "btn-floating #{ 'pulse' unless @current_company.employees.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Prénom</th>
+              <th>Nom</th>
+              <th>Créer le</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @users.each do |user| %>
+                <tr>
+                  <td><%= link_to user.email, user %></td>
+                  <td><%= user.firstname %></td>
+                  <td><%= user.lastname %></td>
+                  <td><%= user.created_at %></td>
+
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>
+
+<br>

@@ -17,6 +17,7 @@ Rails.application.routes.draw do
     root 'backend/pages#index'
     scope module: :backend do
       resources :companies, only: %i[show edit update]
+      resources :users
       resources :warehouses do
         member do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'

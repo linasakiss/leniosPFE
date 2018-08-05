@@ -1,0 +1,177 @@
+
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Users', users_path %>
+    <%= bc_link @user.firstname %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Utilisateur</h4>
+        <div class="action-box">
+        <%= link_to icon('edit'), edit_user_path(@user), class: "btn-floating" %>
+      </div>
+        <div class="action-box">
+          <%= link_to icon('delete'), @user, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce user?' }, class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @user.firstname %></dt>
+                    <dd>Prénom</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @user.lastname %></dt>
+                    <dd>Nom</dd>
+                </dl>
+            </div>
+            <div class="col s6 hide-on-small-only">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @user.email %></dt>
+                    <dd>Email</dd>
+                </dl>
+            </div>
+            <div class="col s6 hide-on-small-only">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @user.last_sign_in_at %></dt>
+                    <dd>Vu la dernière fois le </dd>
+                </dl>
+            </div>
+        </div>
+        <div class="row center-align">
+          <br>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Performance</h4>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+      <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+      <div class="col s6 hide-on-small-only">
+          <dl class="info-caption">
+            <dd>Nombre de connexions</dd>
+        <div class="w3-light-grey w3-round">
+          <div class="w3-container w3-round w3-blue" style="width:<%= @user.sign_in_count%>"><%= @user.sign_in_count%></div>
+        </div>
+        </dl>
+      </div>
+      <div class="col s6 hide-on-small-only">
+          <dl class="info-caption">
+            <dd>Absence</dd>
+        <div class="w3-light-grey w3-round">
+          <% if @user.last_sign_in_at.nil? == false then  %>
+          <div class="w3-container w3-round w3-red" style="width: <%=  Time.now.hour - @user.last_sign_in_at.hour %> "><%= Time.now.hour - @user.last_sign_in_at.hour %>Hours</div>
+        </div>
+        <% else %>
+          <dd>Jamais connecté </dd>
+        <% end %>
+        </dl>
+      </div>
+      <!-- Regler avec les vrais valeurs apres l'association + conditions d'affichage -->
+      <div class="col s6 hide-on-small-only">
+          <dl class="info-caption">
+            <dd>Nombre de Produits créés</dd>
+        <div class="w3-light-grey w3-round">
+          <% if @user.last_sign_in_at.nil? == false then  %>
+          <div class="w3-container w3-round w3-red" style="width:0% "><%=0%>Products</div>
+        </div>
+        <% else %>
+          <dd>Aucun Produits </dd>
+        <% end %>
+        </dl>
+      </div>
+        <!-- Regler avec les vrais valeurs apres l'association + conditions d'affichage -->
+      <div class="col s6 hide-on-small-only">
+          <dl class="info-caption">
+            <dd>Nombre de Transactions créés</dd>
+        <div class="w3-light-grey w3-round">
+          <% if @user.last_sign_in_at.nil? == false then  %>
+          <div class="w3-container w3-round w3-red" style="width:0% "><%=0%>Transactions</div>
+        </div>
+        <% else %>
+          <dd>Aucune Transaction</dd>
+        <% end %>
+        </dl>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!--Regler l'historique des transaction pour chaque user manque l'association de chaque user avec transactions -->
+<!-- rappel pour ajouter les conditions d'affichage -->
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Produits Créés</h4>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <%= render 'backend/products/header' %>
+          <tbody>
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+        </div>
+        <div class="row">
+          <div class="col s12 center-align">
+            Aucun Produits crée pour ce utilisateur .
+          </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Transactions Créés</h4>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <%= render 'backend/transactions/header' %>
+          <tbody>
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+        </div>
+        <div class="row">
+          <div class="col s12 center-align">
+            Aucun mouvement n'est enregistree pour cet utilisateur.
+          </div>
+        </div>
+        <!-- Element Showed -->
+    </div>
+</div>
+
+
+
+
+<!-- ADD this for (remote) modal transaction forms -->
+<div id="modal-transaction" class="modal">
+</div>
+<!--  -->
+
+<script type="text/javascript">
+    $(document).ready(function(){
+      $('.modal').modal();
+    });
+</script>
+
+
+
+
+
+<%= link_to 'Back', users_path %>

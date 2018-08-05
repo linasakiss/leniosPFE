@@ -1,6 +1,6 @@
 class User < ApplicationRecord
   has_and_belongs_to_many :companies, class_name: 'Company', join_table: 'company_users'
-
+  
   if Rails.env.production?
     devise :database_authenticatable, :registerable,
            :recoverable, :rememberable, :trackable, :validatable, :lockable, :timeoutable
