@@ -3,7 +3,7 @@ class User < ApplicationRecord
   
   if Rails.env.production?
     devise :database_authenticatable, :registerable,
-           :recoverable, :rememberable, :trackable, :validatable, :confirmable, :lockable, :timeoutable
+           :recoverable, :rememberable, :trackable, :validatable, :lockable, :timeoutable
   else
     devise :database_authenticatable, :registerable,
            :recoverable, :rememberable, :trackable, :validatable
