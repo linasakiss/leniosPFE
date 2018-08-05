@@ -46,6 +46,7 @@ gem 'slack-notifier'
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug', platform: :mri
+  gem 'coveralls', require: false
   gem 'faker'
   gem 'rspec-rails'
   gem 'rubocop'
@@ -63,7 +64,6 @@ end
 
 group :test do
   gem 'factory_bot_rails'
-  gem 'guard-rspec'
   gem 'launchy'
 end
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
