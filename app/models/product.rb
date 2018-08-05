@@ -11,6 +11,9 @@ class Product < ApplicationRecord
 
   belongs_to :company
 
+  validates :company, presence: true
+  validates :name, presence: true
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
     result = current_scope || self
