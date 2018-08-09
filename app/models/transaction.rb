@@ -1,6 +1,7 @@
 class Transaction < ApplicationRecord
   belongs_to :warehouse
   belongs_to :product
+  belongs_to :user
 
   enum transaction_type: %i[in out]
 
@@ -25,6 +26,7 @@ class Transaction < ApplicationRecord
   end
 
   def update_swiver
+    return unless Rails.env.production?
     return unless transaction_type == 'in'
     return unless warehouse.company.subdomain == 'bepack'
     Bepack::SwiverJobs::UpdateLotJob.perform_later(id)

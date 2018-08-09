@@ -22,15 +22,12 @@ module Backend
 
     def create
       @transaction = @warehouse.transactions.new(transaction_params)
+      @transaction.user = current_user
       if @transaction.save
         redirect_to @warehouse, notice: 'transaction has been created'
       else
         render :new, alert: 'an error has occured'
       end
-    end
-
-    def update
-      @transaction = @transaction.update(transaction_params)
     end
 
     private
