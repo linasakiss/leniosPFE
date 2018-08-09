@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
     <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Warehouses' %>
+    <%= bc_link 'Entrepots' %>
 <% end %>
 
 <div class="search-bar-wrapper">
@@ -28,7 +28,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Depots <span class="badge">total <%= @warehouses.count %></span></h4>
+        <h4>Liste des Entrepots <span class="badge">total <%= @warehouses.count %></span></h4>
 
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_warehouse_path, class: "btn-floating #{ 'pulse' unless @current_company.warehouses.any? }" %>

@@ -25,6 +25,7 @@ class Transaction < ApplicationRecord
     warehouse_product.save
   end
 
+  # Bepack Specific function
   def update_swiver
     return unless Rails.env.production?
     return unless transaction_type == 'in'
