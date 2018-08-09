@@ -23,9 +23,9 @@ module Backend
     def create
       @transaction = @warehouse.transactions.new(transaction_params)
       if @transaction.save
-        redirect_to @warehouse, notice: 'transaction has been created'
+        redirect_to @warehouse, notice: 'la transaction a été créée avec succès'
       else
-        render :new, alert: 'an error has occured'
+        render :new, alert: 'Une erreur a eu lieu'
       end
     end
 
