@@ -1,0 +1,12 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link @current_company.name, root_path %>
+    <%= bc_link 'Trello (Gestion de commandes)' %>
+<% end %>
+
+<div class="row">
+  <blockquote class="trello-board-compact">
+    <a href="https://trello.com/b/eNnOWQiJ/gestion-des-commandes}">Trello Board</a>
+  </blockquote>
+  <script src="https://p.trellocdn.com/embed.min.js"></script>
+  <!-- <iframe id="swiver" src="https://trello.com/b/eNnOWQiJ.html" width="100%" height="100%"></iframe> -->
+</div>

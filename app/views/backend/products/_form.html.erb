@@ -32,18 +32,20 @@
         <%= f.text_field :tag_name , class: 'autocomplete', id: 'autocomplete-input' %>
 
     </div>
-
-  
-        <div class="input-field">
-            <p>  
-            <label>
-                
-              <%= f.check_box :is_component %>     
-              <span> <b>  <%= f.label :matiere_premiere %> </b>   </span>  
-               </label>           
-            </p>
+    <div class="row input-field">
+        <div class="col s12 m5 offset-m2">
+          <label>
+            <%= f.check_box :is_component %>
+            <span> <b>  <%= f.label :matiere_premiere %> </b>   </span>
+           </label>
+         </div>
+         <div class="col s12 m5">
+           <label>
+             <%= f.check_box :is_final_product %>
+             <span> <b>  <%= f.label :produit_fini %> </b>   </span>
+            </label>
         </div>
-
+    </div>
 
     <br>
 

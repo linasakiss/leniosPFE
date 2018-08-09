@@ -70,7 +70,7 @@ module Backend
     end
 
     def product_params
-      params.require(:product).permit(:name, :quantity, :is_component, :tag_name)
+      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product)
     end
   end
 end

@@ -12,17 +12,22 @@
 
 <% unless controller_name == 'sessions' %>
   <ul id="slide-out" class="sidenav">
-    <li><div class="user-view">
-      <div class="background">
-        <%= image_tag 'account.jpg' %>
+
+    <li>
+      <div class="user-view">
+        <div class="background">
+          <%= image_tag 'account.jpg' %>
+        </div>
+        <a href="#user"><%= image_tag 'profile.png', width: '60' %></a>
+        <a href="#name"><span class="white-text name"> <%= "#{current_user.try(:firstname)} #{current_user.try(:lastname)}" %></span></a>
+        <a href="#email"><span class="white-text email"><%= current_user.email %></span></a>
+        <%= link_to icon('exit_to_app', 'vertical-mid-align') + ' Se déconnecter',  destroy_user_session_path, method: :delete, class: 'white-text left' %><br>
       </div>
-      <a href="#user"><%= image_tag 'profile.png', width: '60' %></a>
-      <a href="#name"><span class="white-text name"> <%= "#{current_user.try(:firstname)} #{current_user.try(:lastname)}" %></span></a>
-      <a href="#email"><span class="white-text email"><%= current_user.email %></span></a>
-    </div></li>
+    </li>
+
     <li><%= link_to root_path do %><i class="material-icons">dashboard</i>Tableau de Board<% end %></li>
     <li><%= link_to warehouses_path do %><i class="material-icons">home</i>Entrepots <%= content_tag :span, 'ajouter un depot', class: 'new badge' unless @current_company.warehouses.any? %><% end %></li>
-    <li><%= link_to products_path do %><i class="material-icons">adjust</i>Articles<% end %></li> 
+    <li><%= link_to products_path do %><i class="material-icons">adjust</i>Articles<% end %></li>
     <li><%= link_to users_path do %><i class="material-icons">supervisor_account</i>Employés / Utilisateurs</a><% end %></li>
     <li><a href="#!"><i class="material-icons">cloud</i>First Link With Icon</a></li>
   </ul>

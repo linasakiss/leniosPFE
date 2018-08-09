@@ -1,4 +1,7 @@
 class Product < ApplicationRecord
+  validates :name, uniqueness: { scope: :company,
+                                 message: "Le produit existe deja. Si vous voulez l'ajouter a un entrepot. ajouter directement une entree de stock." }
+
   has_many :final_product_associations, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
   has_many :components, through: :final_product_associations, source: :component
   has_many :component_associations, foreign_key: 'component_id', class_name: 'Association', dependent: :destroy, inverse_of: 'component'
@@ -34,11 +37,16 @@ class Product < ApplicationRecord
   end
 
   def buy_price
-    prices.first.try(:buy_price)
+    prices.find_by(price_type: 'buy').try(:amount)
+  end
+
+  def total_cost
+    raw_cost = components_total_price.is_a?(String) ? 0 : components_total_price
+    raw_cost + buy_price
   end
 
   def sell_price
-    prices.first.try(:sell_price)
+    prices.find_by(price_type: 'sell').try(:amount)
   end
 
   def check_components_prices
@@ -55,7 +63,7 @@ class Product < ApplicationRecord
       final_product_associations.each do |association|
         total += association.component.try(:buy_price) * association.proportion
       end
-      return total.to_s + ' TND'
+      return total
     rescue NoMethodError
       "Veuillez definir les prix d'achat de toutes les composantes"
     end

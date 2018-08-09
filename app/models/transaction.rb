@@ -6,6 +6,7 @@ class Transaction < ApplicationRecord
 
   after_create :update_product_count
   after_create :update_warehouse_product_relation
+  after_commit :update_swiver, on: :create
 
   def update_product_count
     if transaction_type == 'in'
@@ -21,5 +22,11 @@ class Transaction < ApplicationRecord
     warehouse_product.quantity += quantity if transaction_type == 'in'
     warehouse_product.quantity -= quantity if transaction_type == 'out'
     warehouse_product.save
+  end
+
+  def update_swiver
+    return unless transaction_type == 'in'
+    return unless warehouse.company.subdomain == 'bepack'
+    Bepack::SwiverJobs::UpdateLotJob.perform_later(id)
   end
 end

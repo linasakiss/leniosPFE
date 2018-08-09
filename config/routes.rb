@@ -15,6 +15,7 @@ Rails.application.routes.draw do
 
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
+
     scope module: :backend do
       resources :companies, only: %i[show edit update]
       resources :users
@@ -38,5 +39,20 @@ Rails.application.routes.draw do
 
       resources :associations, except: %i[index show edit update]
     end
+
+    # Bepack specific routes (out of project scope)
+    namespace :bepack do
+      get 'dashboard', to: 'pages#dashboard'
+
+      get 'trello', to: 'pages#trello'
+
+      # Swiver Module
+      get 'swiver', to: 'swiver#index'
+      get 'swiver_add_invoice', to: 'swiver#new_invoice'
+      get 'swiver_new_delivery', to: 'swiver#new_delivery'
+      post 'create_transaction',  to: 'swiver#create_transaction'
+      post 'update_transactions', to: 'swiver#update_transactions'
+    end
+    ### end###
   end
 end

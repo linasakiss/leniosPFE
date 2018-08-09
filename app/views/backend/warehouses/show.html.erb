@@ -33,12 +33,12 @@
           <br>
           <div class="col m6 s12 center-align">
             <%= link_to icon('add_box', 'left') + 'Entrée en stock', new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'),
-                                                             remote: true, class: 'waves-effect waves-light btn modal-trigge' %>
+                                                             remote: true, class: 'waves-effect waves-light btn' %>
             <br><br>
           </div>
           <div class="col m6 s12 center-align">
             <%= link_to icon('indeterminate_check_box', 'left') + 'Sortie de stock', new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),
-                                                             remote: true, class: 'waves-effect waves-light btn modal-trigger red accent-2' %>
+                                                             remote: true, class: 'waves-effect waves-light btn red accent-2' %>
               <br><br>
           </div>
         </div>
@@ -49,14 +49,14 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Transactions</h4>
+        <h4>Dernières Transactions</h4>
     </div>
     <div class="panel-body">
       <% if @warehouse.transactions.count.positive? %>
         <table class="highlight responsive-table">
           <%= render 'backend/transactions/header' %>
           <tbody>
-              <%= render @warehouse.transactions.last(5) %>
+              <%= render @warehouse.transactions.last(5).reverse %>
           </tbody>
         </table>
         <br>

@@ -21,9 +21,9 @@
                     </thead>
 
                     <tbody>
-                        <% @product.prices.each do |price| %>
+                        <% @product.prices.where(price_type: 'sell').each do |price| %>
                             <tr>
-                                <td><%= price.sell_price %> TND</td>
+                                <td><%= price.amount %> TND</td>
                                 <td><%= price.created_at %></td>
                             </tr>
                         <% end %>
@@ -31,7 +31,8 @@
                 </table>
             </div>
             <div class="col s12 m6">
-                <%= line_chart(@product.prices.pluck(:created_at, :sell_price).to_h) %>
+                <%= area_chart [{ name: "prix de vente", data: @product.prices.where(price_type: 'sell').pluck(:created_at, :amount).map { |e| [ e[0].strftime("%m/%d/%y %H:%M"), e[1] ] } },
+                                 { name: "prix d'achat", data: @product.prices.where(price_type: 'buy').pluck(:created_at, :amount).map { |e| [ e[0].strftime("%m/%d/%y %H:%M"), e[1] ] } }] %>
             </div>
         </div>
     </div>
@@ -53,9 +54,9 @@
                     </thead>
 
                     <tbody>
-                        <% @product.prices.each do |price| %>
+                        <% @product.prices.where(price_type: 'buy').each do |price| %>
                             <tr>
-                                <td><%= price.buy_price %> TND</td>
+                                <td><%= price.amount %> TND</td>
                                 <td><%= price.created_at %></td>
                             </tr>
                         <% end %>
@@ -63,7 +64,7 @@
                 </table>
             </div>
             <div class="col s12 m6">
-                <%= line_chart(@product.prices.pluck(:created_at, :buy_price).to_h) %>
+                <%= line_chart(@product.prices.where(price_type: 'buy').pluck(:created_at, :amount).to_h) %>
             </div>
         </div>
     </div>

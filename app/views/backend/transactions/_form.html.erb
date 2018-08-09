@@ -16,6 +16,7 @@
         Article: <h5><b><%=  @product.name %></b></h5>
         <%= f.hidden_field :product_id, value: @product.id %>
       </div>
+      <br>
     <% else %>
       <div class="input-field">
         <p> <%= f.label :article %></p>

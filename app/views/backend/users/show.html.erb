@@ -37,7 +37,7 @@
             </div>
             <div class="col s6 hide-on-small-only">
                 <dl class="info-caption">
-                    <dt class="orange-indicator"><%= @user.last_sign_in_at %></dt>
+                    <dt class="orange-indicator">25.2</dt>
                     <dd>Vu la dernière fois le </dd>
                 </dl>
             </div>
@@ -113,28 +113,6 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Produits Créés</h4>
-    </div>
-    <div class="panel-body">
-        <table class="highlight responsive-table">
-          <%= render 'backend/products/header' %>
-          <tbody>
-          </tbody>
-        </table>
-        <br>
-        <div class="row center-align">
-        </div>
-        <div class="row">
-          <div class="col s12 center-align">
-            Aucun Produits crée pour ce utilisateur .
-          </div>
-        </div>
-    </div>
-</div>
-
-
-<div class="panel">
-    <div class="panel-heading">
         <h4>Transactions Créés</h4>
     </div>
     <div class="panel-body">
@@ -154,23 +132,6 @@
         <!-- Element Showed -->
     </div>
 </div>
-
-
-
-
-<!-- ADD this for (remote) modal transaction forms -->
-<div id="modal-transaction" class="modal">
-</div>
-<!--  -->
-
-<script type="text/javascript">
-    $(document).ready(function(){
-      $('.modal').modal();
-    });
-</script>
-
-
-
 
 
 <%= link_to 'Back', users_path %>

@@ -8,12 +8,12 @@ module Backend
     end
 
     def create
-      last_price = @product.prices.first
       @price = @product.prices.new(price_params)
       product = @product.final_products.any? ? @product.final_products.first : @product
       respond_to do |format|
         if @price.save
-          last_price.update(archived: true) if last_price.present?
+          @product.prices.create(price_type: 'sell', amount: @product.sell_price) if price_params[:price_type] == 'buy'
+          @product.prices.create(price_type: 'buy', amount: @product.buy_price) if price_params[:price_type] == 'sell'
           format.html { redirect_to product, notice: 'Price was successfully updated.' }
           format.json { render :show, status: :created, location: @product }
         else
@@ -42,7 +42,7 @@ module Backend
     end
 
     def price_params
-      params.require(:price).permit(:buy_price, :sell_price, :product_id)
+      params.require(:price).permit(:amount, :price_type, :product_id)
     end
   end
 end
