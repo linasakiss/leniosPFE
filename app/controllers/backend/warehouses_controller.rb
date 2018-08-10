@@ -19,9 +19,9 @@ class WarehousesController < BackendController
   def create
     @warehouse = @current_company.warehouses.new(warehouse_params)
 		if @warehouse.save
-			redirect_to @warehouse
+			redirect_to @warehouse, notice: 'Entrepot créé avec succès'
 		else
-			render 'new'
+			render 'new', alert: 'une erreur a eu lieu'
 		end
   end
 
@@ -29,13 +29,13 @@ class WarehousesController < BackendController
     if @warehouse.update(warehouse_params)
 			redirect_to @warehouse
 		else
-			render 'edit'
+			render 'edit', alert: 'une erreur a eu lieu'
 		end
   end
 
   def destroy
     @warehouse.destroy
-		redirect_to warehouses_path
+		redirect_to warehouses_path, notice: 'Entrepot supprimé avec succès'
   end
 
 

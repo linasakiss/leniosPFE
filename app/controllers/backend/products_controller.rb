@@ -21,7 +21,7 @@ module Backend
       @product = @current_company.products.new(product_params)
       respond_to do |format|
         if @product.save
-          format.html { redirect_to @product, notice: 'Product was successfully created.' }
+          format.html { redirect_to @product, notice: 'Le produit a été créé avec succès' }
           format.json { render :show, status: :created, location: @product }
         else
           format.html { render :new }
@@ -44,7 +44,7 @@ module Backend
     def update
       respond_to do |format|
         if @product.update(product_params)
-          format.html { redirect_to @product, notice: 'Product was successfully updated.' }
+          format.html { redirect_to @product, notice: 'Le produit a été mis a jour avec succès.' }
           format.json { render :show, status: :ok, location: @product }
         else
           format.html { render :edit }
@@ -56,7 +56,7 @@ module Backend
     def destroy
       @product.destroy
       respond_to do |format|
-        format.html { redirect_to products_url, notice: 'Product was successfully destroyed.' }
+        format.html { redirect_to products_url, notice: 'Le produit a été détruit avec succès' }
         format.json { head :no_content }
       end
     end

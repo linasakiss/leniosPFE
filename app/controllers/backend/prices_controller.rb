@@ -14,7 +14,7 @@ module Backend
         if @price.save
           @product.prices.create(price_type: 'sell', amount: @product.sell_price) if price_params[:price_type] == 'buy'
           @product.prices.create(price_type: 'buy', amount: @product.buy_price) if price_params[:price_type] == 'sell'
-          format.html { redirect_to product, notice: 'Price was successfully updated.' }
+          format.html { redirect_to product, notice: 'Le prix a été mis a jour' }
           format.json { render :show, status: :created, location: @product }
         else
           format.html { render :new }
@@ -26,7 +26,7 @@ module Backend
     def destroy
       @price.destroy
       respond_to do |format|
-        format.html { redirect_to @product, notice: 'price was successfully destroyed.' }
+        format.html { redirect_to @product, notice: 'le prix a été detruit avec succès' }
         format.json { head :no_content }
       end
     end
