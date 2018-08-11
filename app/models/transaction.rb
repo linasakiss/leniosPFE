@@ -30,7 +30,6 @@ class Transaction < ApplicationRecord
     return unless Rails.env.production?
     return unless transaction_type == 'in'
     return unless warehouse.company.subdomain == 'bepack'
-    # Bepack::SwiverJobs::UpdateLotJob.perform_later(id)
-    Swiver::WebBot.new(product.name, quantity, warehouse.name, product.total_cost).call
+    Bepack::SwiverJobs::UpdateLotJob.perform_later(id)
   end
 end
