@@ -17,14 +17,15 @@ module Bepack
           @transactions << warehouse.transactions.create!(product: product,
                                                           quantity: transaction[1].permit(:quantity)[:quantity],
                                                           transaction_type: 'out',
-                                                          note: 'Swiver Bon Livraison/Facture N')
+                                                          note: 'Swiver Bon Livraison/Facture N',
+                                                          user_id: current_user.id)
           product.prices.create(price_type: 'sell', amount: transaction[1].permit(:price)[:price])
           product.prices.create(price_type: 'buy', amount: product.buy_price)
         rescue
           respond_to do |format|
             format.js do
-              @message = "!! Une Erreur s'est produit, veuillez verifier et ajouter les sortie de Stocks manuellement sur Bivision.cloud !!"
-              render status: 422, data: @message
+              @message = "!! Une Erreur s'est produite, veuillez verifier et ajouter les sortie de Stocks manuellement sur Bivision.cloud !!"
+              return render status: 422, data: @message
             end
           end
         end

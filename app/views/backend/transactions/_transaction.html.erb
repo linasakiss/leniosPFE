@@ -4,6 +4,7 @@
     <td><%= transaction.created_at.strftime('%A %d-%m-%Y %H:%M') %></td>
     <td><%= transaction.quantity %></td>
     <td><%= transaction_type_icon(transaction.transaction_type) %></td>
+    <td><%= "#{transaction.user.try(:firstname) } #{transaction.user.try(:lastname) }" %></td>
     <td><%= transaction.note %></td>
   </tr>
 <% end %>

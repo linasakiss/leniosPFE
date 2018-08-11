@@ -42,7 +42,10 @@ class Product < ApplicationRecord
 
   def total_cost
     raw_cost = components_total_price.is_a?(String) ? 0 : components_total_price
-    raw_cost + buy_price
+    unless buy_price.nil?
+      return raw_cost + buy_price
+    end
+    0
   end
 
   def sell_price

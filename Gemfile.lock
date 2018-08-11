@@ -336,7 +336,6 @@ DEPENDENCIES
   rspec-rails
   rubocop
   sass-rails (~> 5.0)
-  selenium-webdriver
   slack-notifier
   spring
   spring-watcher-listen (~> 2.0.0)
