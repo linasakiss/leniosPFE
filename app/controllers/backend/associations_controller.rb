@@ -15,7 +15,7 @@ module Backend
     def edit; end
 
     def create
-      return redirect_to :back, alert: 'no product selected' if params[:product].blank?
+      return redirect_to :back, alert: 'pas de produit sélectionné' if params[:product].blank?
       component = @current_company.products.find_or_create_by(name: params[:product])
       component.update(is_component: true)
       @association = Association.new(association_params)
@@ -23,7 +23,7 @@ module Backend
 
       respond_to do |format|
         if @association.save
-          format.html { redirect_to @association.final_product, notice: 'association was successfully created.' }
+          format.html { redirect_to @association.final_product, notice: 'association crée avec succès.' }
           format.json { render :show, status: :created, location: @association.final_product }
         else
           format.html { redirect_to @association.final_product, alert: 'Oups. Il y a eu un probleme. Essayer encore.' }
@@ -35,7 +35,7 @@ module Backend
     def update
       respond_to do |format|
         if @association.update(association_params)
-          format.html { redirect_to @association.final_product, notice: 'association was successfully updated.' }
+          format.html { redirect_to @association.final_product, notice: 'association a été mis a jour' }
           format.json { render :show, status: :ok, location: @association.final_product }
         else
           format.html { render :edit }
@@ -48,7 +48,7 @@ module Backend
       product = @association.final_product
       @association.destroy
       respond_to do |format|
-        format.html { redirect_to product, notice: 'association was successfully destroyed.' }
+        format.html { redirect_to product, notice: 'association a été detruite avec succès' }
         format.json { head :no_content }
       end
     end

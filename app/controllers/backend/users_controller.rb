@@ -10,16 +10,16 @@ module Backend
       @user = User.new(employees_params)
       if @user.save
         @current_company.employees << @user
-        redirect_to @user, notice: 'user registered'
+        redirect_to @user, notice: 'Utilisateur enregistré'
       else
-        render 'new', alert: 'an error has occured'
+        render 'new', alert: 'une erreur a eu lieu'
       end
     end
 
     def update
       respond_to do |format|
         if @user.update(employees_params)
-          format.html { redirect_to @user, notice: 'User was successfully updated.' }
+          format.html { redirect_to @user, notice: 'Utilisateur mis a jour avec succès' }
           format.json { render :show, status: :ok, location: @user }
         else
           format.html { render :edit }
@@ -34,7 +34,7 @@ module Backend
     def destroy
       @user.destroy
       respond_to do |format|
-        format.html { redirect_to users_url, notice: 'User was successfully Removed.' }
+        format.html { redirect_to users_url, notice: 'Utilisateur enlevé avec succès' }
         format.json { head :no_content }
       end
     end
