@@ -20,7 +20,7 @@
     <% else %>
       <div class="input-field">
         <p> <%= f.label :article %></p>
-          <%= f.collection_select :product_id, @current_company.products.all, :id, :name ,autocomplete: "off" %>
+          <%= f.collection_select :product_id, @current_company.products, :id, :name ,autocomplete: "off" %>
       </div>
     <% end %>
     <div class="input-field">
@@ -28,21 +28,38 @@
         <%= f.label :quantitées %>
         <%= f.number_field :quantity %>
     </div>
-      <div class="input-field">
-          <%= f.label :note %>
-          <%= f.text_field :note %>
+      <div class="input-field row">
+          <% if transaction_type == 'transfert' %>
+
+            <div class="col s6">
+              <%= f.text_field :note , value: 'Transfert interne vers '%>
+            </div>
+            <div class="col s6">
+              <%= select_tag :destination_warehouse_id, options_from_collection_for_select(@current_company.warehouses.where.not(id: @warehouse.id), "id", "name") %>
+            </div>
+          <% else %>
+            <%= f.label :note %>
+            <%= f.text_field :note %>
+          <% end %>
       </div>
     <div class="input-field">
         <p>
-          <%= f.hidden_field :transaction_type, value: transaction_type %> </b>
+          <% if transaction_type == 'transfert' %>
+              <%= f.hidden_field :transaction_type, value: 'out' %> </b>
+          <% else %>
+              <%= f.hidden_field :transaction_type, value: transaction_type %> </b>
+          <% end %>
+
         </p>
     </div>
     <br>
     <div class="actions">
       <% if transaction_type == 'in' %>
         <%= button_tag icon('add_box', 'left') + 'Entrée en stock', class: 'btn' %>
-      <% else %>
+      <% elsif transaction_type == 'out' %>
         <%= button_tag icon('indeterminate_check_box', 'left') + 'Sortie de stock', class: 'btn red accent-2' %>
+      <% elsif transaction_type == 'transfert' %>
+        <%= button_tag icon('swap_horiz', 'left') + 'transfert vers un autre stock', class: 'btn amber lighten-2' %>
       <% end %>
     </div>
 
