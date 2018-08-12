@@ -8,7 +8,7 @@
         <div class="col s11">
             <nav class="search-bar" style="position: relative;z-index: 1;">
                 <div class="nav-wrapper">
-                    <%= form_tag products_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
+                    <%= form_tag warehouses_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
                         <div class="input-field">
 
                             <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
