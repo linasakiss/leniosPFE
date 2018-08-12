@@ -35,7 +35,7 @@ module Manufacturing
       if @machine.destroy
         redirect_to machines_path, notice:'Machine supprimée avec succès'
       else
-        redirect_to @machine, alert:'une erreur a eu lieu'
+        redirect_to @machine, alert:'une erreur s\'est produite'
       end
     end
 
