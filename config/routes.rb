@@ -31,6 +31,8 @@ Rails.application.routes.draw do
         end
       end
 
+
+
       resources :products do
         resources :prices
         member do
@@ -52,6 +54,10 @@ Rails.application.routes.draw do
       end
     end
 
+    # Manufacturing :  Manufacturing Mangement
+    scope module: :manufacturing do
+      resources :machines
+    end
     # Bepack specific routes (out of project scope)
     namespace :bepack do
       get 'dashboard', to: 'pages#dashboard'

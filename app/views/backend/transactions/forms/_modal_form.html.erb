@@ -1,7 +1,7 @@
 
     <div class="modal-content">
         <div class="container center-align">
-            <h6>Definisser les transactions pour </h6><b><%= @warehouse.name %></b><br><br>
+            <h6>Ajouter un mouvement de Stock à </h6><b><%= @warehouse.name %></b><br><br>
             <%= render 'backend/transactions/form', transaction: @transaction, transaction_type: @transaction_type, warehouse: @warehouse %>
         </div>
     </div>

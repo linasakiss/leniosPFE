@@ -1,0 +1,61 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Machines', machines_path %>
+    <%= bc_link @machine.name %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Machine</h4>
+        <div class="action-box">
+        <%= link_to icon('edit'), edit_machine_path(@machine), class: "btn-floating" %>
+      </div>
+        <div class="action-box">
+          <%= link_to icon('delete'), @machine, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cette machine?' }, class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @machine.name %></dt>
+                    <dd>Nom</dd>
+                </dl>
+            </div>
+            <div class="col s6 hide-on-small-only">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @machine.description %></dt>
+                    <dd>description</dd>
+                </dl>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Revoir code apres ajout des productions -->
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Dernières Productions</h4>
+    </div>
+    <div class="panel-body">
+    <!--   if @machine.Productions.count.positive?  -->
+        <table class="highlight responsive-table">
+          <%= render 'backend/transactions/header' %>
+          <tbody>
+            <!--   render @machine.productions.last(5).reverse  -->
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+          <!--   link_to 'Liste de toutes les Productions', machine_productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  -->
+        </div>
+    <!--   else  -->
+        <div class="row">
+          <div class="col s12 center-align">
+            Aucun mouvement n'est enregistré sur cette machine.
+          </div>
+        </div>
+    <!--   end  -->
+    </div>
+</div>

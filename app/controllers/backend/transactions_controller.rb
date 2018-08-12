@@ -24,7 +24,8 @@ module Backend
       @transaction = @warehouse.transactions.new(transaction_params)
       @transaction.user = current_user
       if @transaction.save
-        redirect_to @warehouse, notice: 'la transaction a été créée avec succès'
+        update_destination_warehouse if params[:destination_warehouse_id]
+        redirect_to @warehouse, notice: 'le Mouvement de stock a été créée avec succès'
       else
         render :new, alert: 'Une erreur a eu lieu'
       end
@@ -48,6 +49,17 @@ module Backend
 
     def transaction_params
       params.require(:transaction).permit(:product_id, :quantity, :transaction_type, :note)
+    end
+
+    def update_destination_warehouse
+      destination_warehouse = @current_company.warehouses.find(params[:destination_warehouse_id])
+      @transaction.update(note: "transfert interne vers #{destination_warehouse.name}")
+      destination_warehouse.products << @transaction.product unless destination_warehouse.products.include?(@transaction.product)
+      destination_warehouse.transactions.create(product: @transaction.product,
+                                                quantity: @transaction.quantity,
+                                                transaction_type: 'in',
+                                                user: @current_user,
+                                                note: "transfert interne depuis #{@warehouse.name}")
     end
   end
 end
