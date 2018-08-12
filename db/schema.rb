@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_08_09_144804) do
+ActiveRecord::Schema.define(version: 2018_08_12_114934) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -38,11 +38,37 @@ ActiveRecord::Schema.define(version: 2018_08_09_144804) do
     t.index ["user_id"], name: "index_company_users_on_user_id"
   end
 
+  create_table "customers", force: :cascade do |t|
+    t.string "name"
+    t.string "contact_name"
+    t.string "telephone"
+    t.string "email"
+    t.bigint "company_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_customers_on_company_id"
+  end
+
   create_table "draft_companies", force: :cascade do |t|
     t.string "subdomain"
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.integer "number"
+    t.bigint "customer_id"
+    t.integer "step"
+    t.datetime "duedate"
+    t.string "priority"
+    t.string "note"
+    t.string "color"
+    t.bigint "company_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_orders_on_company_id"
+    t.index ["customer_id"], name: "index_orders_on_customer_id"
   end
 
   create_table "prices", id: :serial, force: :cascade do |t|
@@ -131,6 +157,9 @@ ActiveRecord::Schema.define(version: 2018_08_09_144804) do
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end
 
+  add_foreign_key "customers", "companies"
+  add_foreign_key "orders", "companies"
+  add_foreign_key "orders", "customers"
   add_foreign_key "prices", "products"
   add_foreign_key "products", "companies"
   add_foreign_key "transactions", "products"

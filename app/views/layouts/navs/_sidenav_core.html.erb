@@ -26,9 +26,11 @@
     </li>
 
     <li><%= link_to root_path do %><i class="material-icons">dashboard</i>Tableau de Board<% end %></li>
-    <li><%= link_to warehouses_path do %><i class="material-icons">home</i>Entrepots <%= content_tag :span, 'ajouter un depot', class: 'new badge' unless @current_company.warehouses.any? %><% end %></li>
-    <li><%= link_to products_path do %><i class="material-icons">adjust</i>Articles<% end %></li>
+    <% p '--------------' + controller.class.parent.name + '-------------------'%>
+    <%= render 'layouts/navs/ordering_nav' if controller.class.parent.name == 'Ordering' %>
+    <%= render 'layouts/navs/stock_nav' if controller.class.parent.name == 'Backend' %>
     <li><%= link_to users_path do %><i class="material-icons">supervisor_account</i>Employés / Utilisateurs</a><% end %></li>
+    <li><%= link_to company_path(@current_company) do %><i class="material-icons">business</i>Configuration de la société</a><% end %></li>
   </ul>
 <% end %>
 

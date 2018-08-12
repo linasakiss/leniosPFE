@@ -1,0 +1,2 @@
+Ordering	/Users/belkhiria/Documents/Fidor_Projects/Bepack/app/helpers/ordering/duedate_helper.rb	/^module Ordering::DuedateHelper$/;"	module	line:1
+duedate_to_color	/Users/belkhiria/Documents/Fidor_Projects/Bepack/app/helpers/ordering/duedate_helper.rb	/^  def duedate_to_color(duedate)$/;"	method	line:2	class:Ordering

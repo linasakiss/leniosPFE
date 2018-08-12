@@ -1,0 +1,48 @@
+<%= form_for(@order) do |f| %>
+    <% if @order.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@order.errors.count, "error") %> prohibited this warehouse from being saved:</h2>
+            <ul>
+              <% @order.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+              <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field ">
+        <i class="material-icons prefix">contacts</i>
+
+        <%= f.label :client %>
+        <%= f.collection_select(:customer_id, @current_company.customers, :id, :name, { include_blank: true }) %>
+    </div>
+
+    <div class="input-field">
+        <i class="material-icons prefix">timer</i>
+
+        <%= f.label :delais_de_livraison %>
+        <%= f.text_field :duedate, class: 'datepicker' %>
+    </div>
+
+    <div class="input-field">
+        <i class="material-icons prefix">note</i>
+
+        <%= f.label :note %>
+        <%= f.text_field :note %>
+    </div>
+
+    <br>
+
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+
+    <br>
+<% end %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('select').formSelect();
+    $('.datepicker').datepicker()
+  });
+</script>

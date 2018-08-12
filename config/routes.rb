@@ -16,6 +16,7 @@ Rails.application.routes.draw do
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
 
+    # Backend : Stock managament
     scope module: :backend do
       resources :companies, only: %i[show edit update]
       resources :users
@@ -38,6 +39,17 @@ Rails.application.routes.draw do
       end
 
       resources :associations, except: %i[index show edit update]
+    end
+
+    # Ordering : Orders Management
+    scope module: :ordering do
+      resources :customers
+      resources :orders do
+        member do
+          put 'set_to_production'
+          put 'set_to_pending'
+        end
+      end
     end
 
     # Bepack specific routes (out of project scope)

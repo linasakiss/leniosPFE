@@ -1,0 +1,39 @@
+module Ordering
+  class OrdersController < OrderingController
+    before_action :set_order, except: %w[index new create]
+    def index
+      @orders = @current_company.orders.order(duedate: :asc)
+    end
+
+    def new
+      @order = @current_company.orders.new
+    end
+
+    def create
+      order = @current_company.orders.new(order_params)
+      if order.save
+        redirect_to orders_path, notice: 'Commande a été ajouté avec succèss'
+      else
+        render :new, alert: 'Un Problème est survenu!'
+      end
+    end
+
+    def set_to_production
+      @order.production!
+    end
+
+    def set_to_pending
+      @order.pending!
+    end
+
+    private
+
+    def order_params
+      params.require(:order).permit(:customer_id, :duedate, :note)
+    end
+
+    def set_order
+      @order = @current_company.orders.find(params[:id])
+    end
+  end
+end
