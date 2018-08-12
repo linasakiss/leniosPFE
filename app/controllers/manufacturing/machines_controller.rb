@@ -6,16 +6,13 @@ module Manufacturing
       @machines = @current_company.machines.all
     end
 
-    def show
-      
-    end
+    def show ;end
 
     def new
       @machine = @current_company.machines.new
     end
 
-    def edit;
-    end
+    def edit ;end
 
     def create
       @machine = @current_company.machines.new(machine_params)
@@ -28,7 +25,7 @@ module Manufacturing
 
     def update
       if @machine.update(machine_params)
-        redirect_to @machine, notice: 'Machine mis a jour'
+        redirect_to @machine, notice: 'Machine mis a jour avec succès'
       else
         render 'edit', alert: 'une erreur a eu lieu'
       end
@@ -51,7 +48,6 @@ module Manufacturing
     def machine_params
       params.require(:machine).permit(:name, :description)
     end
-
 
   end
 end
