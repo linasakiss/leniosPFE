@@ -26,7 +26,6 @@
     </li>
 
     <li><%= link_to root_path do %><i class="material-icons">dashboard</i>Tableau de Board<% end %></li>
-    <% p '--------------' + controller.class.parent.name + '-------------------'%>
     <%= render 'layouts/navs/ordering_nav' if controller.class.parent.name == 'Ordering' %>
     <%= render 'layouts/navs/stock_nav' if controller.class.parent.name == 'Backend' %>
     <li><%= link_to users_path do %><i class="material-icons">supervisor_account</i>Employés / Utilisateurs</a><% end %></li>
