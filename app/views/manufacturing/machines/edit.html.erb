@@ -1,0 +1,23 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Machines', machines_path %>
+    <%= bc_link @machine.name, machine_path(@machine) %>
+    <%= bc_link 'Modifier' %>
+<% end %>
+
+<div class="row">
+    <br>
+		<div class="col s12 m6 offset-m3">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 >Mis a jour de la Machine</h4>
+				</div>
+				<div class="panel-body">
+					<%= render 'form', Manufacturing_machine: @machine %>
+				</div>
+			</div>
+			<br>
+			<%= link_to 'Show', @machine %> |
+			<%= link_to 'Back', machines_path %>
+		</div>
+</div>

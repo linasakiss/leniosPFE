@@ -16,6 +16,7 @@ class Company < ApplicationRecord
   has_and_belongs_to_many :employees, class_name: 'User', join_table: 'company_users'
   has_many :products, dependent: :destroy
   has_many :warehouses, dependent: :destroy
+  has_many :machines
 
   def employee?(user)
     return false if user.blank?
