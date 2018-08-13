@@ -31,8 +31,6 @@ Rails.application.routes.draw do
         end
       end
 
-
-
       resources :products do
         resources :prices
         member do
@@ -50,6 +48,13 @@ Rails.application.routes.draw do
         member do
           put 'set_to_production'
           put 'set_to_pending'
+          put 'set_to_stocked'
+          put 'set_to_delivered'
+        end
+      end
+      resources :workorders do
+        collection do
+          get 'add_local_form'
         end
       end
     end

@@ -24,38 +24,14 @@
     </div>
     <div class="col m3 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">home</i> En Stock</h5>
-      <div style="background-color:#" class="card">
-        <div class="card-content white-text">
-          <span class="card-title">Card Title</span>
-          <p>I am a very simple card. I am good at containing small bits of information.
-          </p>
-        </div>
-        <div class="card-content white">
-          <span class="card-title activator grey-text text-darken-4">Card Title<i class="material-icons right">more_vert</i></span>
-          <p><a href="#">This is a link</a></p>
-        </div>
-        <div class="card-reveal">
-          <span class="card-title grey-text text-darken-4">Card Title<i class="material-icons right">close</i></span>
-          <p>Here is some more information about this product that is only revealed once clicked on.</p>
-        </div>
+      <div class="stocked-cards">
+        <%= render @orders.where(step: 'stocked') %>
       </div>
     </div>
     <div class="col m3 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">local_shipping</i> Livrée</h5>
-      <div style="background-color:#" class="card">
-        <div class="card-content white-text">
-          <span class="card-title">Card Title</span>
-          <p>I am a very simple card. I am good at containing small bits of information.
-          </p>
-        </div>
-        <div class="card-content white">
-          <span class="card-title activator grey-text text-darken-4">Card Title<i class="material-icons right">more_vert</i></span>
-          <p><a href="#">This is a link</a></p>
-        </div>
-        <div class="card-reveal">
-          <span class="card-title grey-text text-darken-4">Card Title<i class="material-icons right">close</i></span>
-          <p>Here is some more information about this product that is only revealed once clicked on.</p>
-        </div>
+      <div class="delivered-cards">
+        <%= render @orders.where(step: 'delivered') %>
       </div>
     </div>
   </div>

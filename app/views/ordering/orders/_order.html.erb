@@ -11,15 +11,24 @@
       <div class="col s12">
         <% case order.step %>
         <% when 'pending' %>
-          <%= link_to icon('arrow_forward', 'right tiny vertical-mid-align') + 'En Produc.', set_to_production_order_path(order), class: 'btn-flat waves-effect waves-orange', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right vertical-mid-align') + icon('settings_applications'), set_to_production_order_path(order), class: 'btn waves-effect grey lighten-1', method: :put, remote: true %>
         <% when 'production' %>
-        <%= link_to icon('arrow_backward', 'left tiny vertical-mid-align') + 'En Attente', set_to_pending_order_path(order), class: 'btn-flat waves-effect waves-orange', method: :put, remote: true %>
+          <%= link_to icon('access_time', 'left'), set_to_pending_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right') + icon('home'), set_to_stocked_order_path(order), class: 'btn waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
+        <% when 'stocked' %>
+          <%= link_to icon('settings_applications', 'left'), set_to_production_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right') + icon('local_shipping'), set_to_delivered_order_path(order), class: 'btn waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
+        <% when 'delivered' %>
+          <%= link_to icon('home', 'left'), set_to_stocked_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
         <% end %>
       </div>
     </div>
   </div>
   <div class="card-reveal">
-    <span class="card-title grey-text text-darken-4">Card Title<i class="material-icons right">close</i></span>
-    <p>Here is some more information about this product that is only revealed once clicked on.</p>
+    <span class="card-title grey-text text-darken-4"># <%= order.number.to_s.rjust(4, '0') %><i class="material-icons right">close</i></span>
+    <br>
+    <% order.workorders.each do |workorder| %>
+      <%= workorder.product.name %> <span class="amber-text" style="float: right;"> <span class="black-text">|</span> <%= workorder.quantity.round(0) %></span><br>
+    <% end %>
   </div>
 </div>

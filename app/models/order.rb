@@ -1,6 +1,8 @@
 class Order < ApplicationRecord
   belongs_to :company
   belongs_to :customer
+  has_many :workorders, dependent: :destroy
+  accepts_nested_attributes_for :workorders, allow_destroy: true
 
   validates :customer, presence: true
   validates :duedate, presence: true

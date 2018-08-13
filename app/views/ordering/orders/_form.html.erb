@@ -32,6 +32,11 @@
     </div>
 
     <br>
+    <div class="workorders-form">
+      <%= render 'ordering/workorders/nested_form', order_form: f %>
+    </div>
+
+    <br><br>
 
     <div class="actions">
         <%= f.submit class: 'btn' %>

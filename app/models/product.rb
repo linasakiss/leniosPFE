@@ -9,6 +9,7 @@ class Product < ApplicationRecord
   has_many :final_products, through: :component_associations, source: :final_product
   has_many :warehouses_products, dependent: :destroy
   has_many :warehouses, through: :warehouses_products
+  has_many :workorders, dependent: :nullify
 
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
 

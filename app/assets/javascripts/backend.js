@@ -14,4 +14,5 @@
 //= require jquery_ujs
 //= require Chart.bundle
 //= require chartkick
+//= require select2
 //= require_tree ./backend

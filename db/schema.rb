@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_08_12_114934) do
+ActiveRecord::Schema.define(version: 2018_08_13_082841) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -166,6 +166,19 @@ ActiveRecord::Schema.define(version: 2018_08_12_114934) do
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end
 
+  create_table "workorders", force: :cascade do |t|
+    t.bigint "company_id"
+    t.bigint "order_id"
+    t.bigint "product_id"
+    t.float "quantity"
+    t.integer "number"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_workorders_on_company_id"
+    t.index ["order_id"], name: "index_workorders_on_order_id"
+    t.index ["product_id"], name: "index_workorders_on_product_id"
+  end
+
   add_foreign_key "customers", "companies"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
@@ -175,4 +188,7 @@ ActiveRecord::Schema.define(version: 2018_08_12_114934) do
   add_foreign_key "warehouses", "companies"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
+  add_foreign_key "workorders", "companies"
+  add_foreign_key "workorders", "orders"
+  add_foreign_key "workorders", "products"
 end
