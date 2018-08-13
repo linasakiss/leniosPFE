@@ -20,6 +20,8 @@ gem 'uglifier', '>= 1.3.0'
 # Use CoffeeScript for .coffee assets and views
 gem 'capybara'
 gem 'chartkick'
+gem 'color-generator'
+
 gem 'exception_notification'
 
 gem 'coffee-rails', '~> 4.2'

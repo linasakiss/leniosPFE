@@ -1,6 +1,4 @@
 class BackendController < ApplicationController
-  include Devise::Controllers::Helpers
-
   layout 'backend'
   before_action :find_company
   before_action :authenticate_user!

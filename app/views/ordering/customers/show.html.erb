@@ -1,0 +1,45 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Clients', customers_path %>
+    <%= bc_link @customer.name %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Information Client</h4>
+        <div class="action-box">
+          <%= link_to icon('delete'), @customer, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce Client definitivement?' }, class: "btn-floating red accent-2" %>
+        </div>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_customer_path(@customer), class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @customer.name %></dt>
+                    <dd>Nom</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @customer.contact_name %></dt>
+                    <dd>Nom du Contact</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @customer.email %></dt>
+                    <dd>Email</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @customer.telephone %></dt>
+                    <dd>Telephone</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

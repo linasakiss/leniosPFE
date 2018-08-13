@@ -153,6 +153,28 @@
     }
 }
 
+//Order card
+
+.card.order-card{
+  .card-content{
+    .btn-small{
+      display: inline-block;
+      vertical-align: top;
+      margin-right: 9px;
+    }
+
+    .card-title{
+      display: inline-block;
+
+      i.right {
+        margin-left: 10px !important;
+      }
+    }
+  }
+}
+
+// Solo Classes
+
 .vertical-mid-align{
     vertical-align: middle;
 }

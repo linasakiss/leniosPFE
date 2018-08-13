@@ -1,0 +1,29 @@
+class Order < ApplicationRecord
+  belongs_to :company
+  belongs_to :customer
+
+  validates :customer, presence: true
+  validates :duedate, presence: true
+
+  after_create :assign_number_and_status
+
+  enum step: %w[pending production stocked delivered]
+
+  def assign_number_and_status
+    number = if company.orders.last(2).first.number.nil?
+               1
+             else
+               company.orders.last(2).first.number + 1
+             end
+    update(number: number, color: set_color(number))
+    pending!
+  end
+
+  def set_color(number)
+    generator = ColorGenerator.new saturation: 0.73, lightness: 0.68
+    (number % 10).times do
+      generator.create_hex
+    end
+    generator.create_hex
+  end
+end

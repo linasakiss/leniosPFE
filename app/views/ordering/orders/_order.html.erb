@@ -1,0 +1,25 @@
+<div style="background-color:#<%= order.color %>" class="card order-card card-<%= order.id %>">
+  <div class="card-content white-text">
+    <span class="card-title"><%= order.customer.name %></span>
+    <p><%= order.note %>
+    </p>
+  </div>
+  <div class="card-content white">
+    <span class="waves-effect waves-light btn-small <%= duedate_to_color(order.duedate) %>"><i class="material-icons left">access_time</i><%= order.duedate.strftime('%d %b') %></span>
+    <span class="card-title activator grey-text text-darken-4"># <%= order.number.to_s.rjust(4, '0') %><i class="material-icons right">more_vert</i></span>
+    <div class="row" style="margin-bottom:0px;margin-top:7px">
+      <div class="col s12">
+        <% case order.step %>
+        <% when 'pending' %>
+          <%= link_to icon('arrow_forward', 'right tiny vertical-mid-align') + 'En Produc.', set_to_production_order_path(order), class: 'btn-flat waves-effect waves-orange', method: :put, remote: true %>
+        <% when 'production' %>
+        <%= link_to icon('arrow_backward', 'left tiny vertical-mid-align') + 'En Attente', set_to_pending_order_path(order), class: 'btn-flat waves-effect waves-orange', method: :put, remote: true %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <div class="card-reveal">
+    <span class="card-title grey-text text-darken-4">Card Title<i class="material-icons right">close</i></span>
+    <p>Here is some more information about this product that is only revealed once clicked on.</p>
+  </div>
+</div>

@@ -5,4 +5,7 @@ $(document).ready(function(){
   }, 5000);
 
   $('.modal').modal();
+
+  $('select').formSelect();
+  $('.datepicker').datepicker();
 });

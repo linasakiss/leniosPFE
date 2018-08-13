@@ -1,0 +1,2 @@
+<li><%= link_to warehouses_path do %><i class="material-icons">home</i>Entrepots <%= content_tag :span, 'ajouter un depot', class: 'new badge' unless @current_company.warehouses.any? %><% end %></li>
+<li><%= link_to products_path do %><i class="material-icons">adjust</i>Articles<% end %></li>
