@@ -52,11 +52,7 @@ Rails.application.routes.draw do
           put 'set_to_delivered'
         end
       end
-      resources :workorders do
-        collection do
-          get 'add_local_form'
-        end
-      end
+      resources :workorders
     end
 
     # Manufacturing :  Manufacturing Mangement
