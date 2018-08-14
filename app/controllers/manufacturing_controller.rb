@@ -7,7 +7,7 @@ class ManufacturingController < ApplicationController
 
   def default_url_options
     if Rails.env.production?
-      { host: "#{@current_company.subdomain}.bivision.cloud" }
+      { host: "#{@current_company.subdomain}.lvh.me:8080" }
     else
       {}
     end

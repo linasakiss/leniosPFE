@@ -17,11 +17,11 @@ class Order < ApplicationRecord
              else
                company.orders.last(2).first.number + 1
              end
-    update(number: number, color: set_color(number))
+    update(number: number, color: choose_color(number))
     pending!
   end
 
-  def set_color(number)
+  def choose_color(number)
     generator = ColorGenerator.new saturation: 0.73, lightness: 0.68
     (number % 10).times do
       generator.create_hex

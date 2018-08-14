@@ -7,10 +7,15 @@ module Ordering
 
     def new
       @order = @current_company.orders.new
+      @workorders = @order.workorders.new
+      @products = @current_company.products.where(is_final_product: true)
     end
 
     def create
       @order = @current_company.orders.new(order_params)
+      @order.workorders.each { |wo| wo.company = @current_company }
+      @products = @current_company.products.where(is_final_product: true)
+
       if @order.save
         redirect_to orders_path, notice: 'Commande a été ajouté avec succèss'
       else

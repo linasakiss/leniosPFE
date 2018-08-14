@@ -30,13 +30,17 @@
           <%= workorder_field.number_field :quantity %>
           <%= workorder_field.hidden_field :company_id, value: @current_company.id %>
         </div>
+        <br><br>
+        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
       </div>
     </div>
   <% end %>
 </div>
 
- <%= link_to 'Ajouter article', '#', class: 'btn light-blue accent-2', :id => 'add-to-workorders' %>
+ <%= link_to icon('add', 'left') + 'Ajouter article', '#', class: 'btn-flat', :id => 'add-to-workorders' %>
+
  <br><br>
+
 <script type="text/javascript">
   $(document).ready(function(){
     Numerous.init({
@@ -44,7 +48,13 @@
         'add' : function(form){
           $('.head-select').formSelect();
           $(form).find('input').first().css('display', 'contents');
-        }}
-      });
+        },
+        'remove' : function(form){
+            $(form).find('input').remove();
+            $('.numerous-remove-field').remove();
+          console.log('fdaljdfs');
+        }
+      }
+    });
   });
 </script>
