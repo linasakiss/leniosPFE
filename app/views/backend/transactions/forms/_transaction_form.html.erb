@@ -26,7 +26,7 @@
     <div class="input-field">
         <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
         <%= f.label :quantitées %>
-        <%= f.number_field :quantity %>
+        <%= f.number_field :quantity, required: true %>
     </div>
       <div class="input-field row">
           <% if transaction_type == 'transfert' %>
@@ -48,6 +48,9 @@
               <%= f.hidden_field :transaction_type, value: 'out' %> </b>
           <% else %>
               <%= f.hidden_field :transaction_type, value: transaction_type %> </b>
+              <%= f.label :numero_de_commande %>
+              <%= f.collection_select :order_id , @current_company.orders.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,selected: order_id if order_id %>
+              <%= f.collection_select :order_id , @current_company.orders.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,prompt: '' unless order_id %>
           <% end %>
 
         </p>

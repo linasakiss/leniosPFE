@@ -12,9 +12,7 @@
 
     <div class="input-field ">
         <i class="material-icons prefix">contacts</i>
-
-        <%= f.label :client %>
-        <%= f.collection_select(:customer_id, @current_company.customers, :id, :name, { include_blank: true }) %>
+        <%= f.collection_select(:customer_id, @current_company.customers, :id, :name, { prompt: 'Choisissez un Client' }) %>
     </div>
 
     <div class="input-field">

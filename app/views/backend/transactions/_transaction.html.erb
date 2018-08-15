@@ -5,6 +5,6 @@
     <td><%= transaction.quantity %></td>
     <td><%= transaction_type_icon(transaction.transaction_type) %></td>
     <td><%= "#{transaction.user.try(:firstname) } #{transaction.user.try(:lastname) }" %></td>
-    <td><%= transaction.note %></td>
+    <td><%= 'N. Commande # ' +  transaction.order.number.to_s if transaction.order %><%= transaction.note %></td>
   </tr>
 <% end %>

@@ -23,6 +23,18 @@ module Ordering
       end
     end
 
+    def edit
+      @products = @current_company.products.where(is_final_product: true)
+    end
+
+    def update
+      if @order.update(order_params)
+        redirect_to orders_path, notice: 'Commande a été modifier avec succèss'
+      else
+        render :new, alert: 'Un Problème est survenu!'
+      end
+    end
+
     def set_to_production
       @order.production!
     end

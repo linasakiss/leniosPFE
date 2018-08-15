@@ -1,6 +1,7 @@
 class Order < ApplicationRecord
   belongs_to :company
   belongs_to :customer
+  has_many :transactions, dependent: :nullify
   has_many :workorders, dependent: :destroy
   accepts_nested_attributes_for :workorders, allow_destroy: true
 
@@ -10,6 +11,10 @@ class Order < ApplicationRecord
   after_create :assign_number_and_status
 
   enum step: %w[pending production stocked delivered]
+
+  def beautiful_number
+    number.to_s.rjust(4, '0')
+  end
 
   def assign_number_and_status
     number = if company.orders.last(2).first.number.nil?
@@ -27,5 +32,10 @@ class Order < ApplicationRecord
       generator.create_hex
     end
     generator.create_hex
+  end
+
+  def partially_delivered?
+    return true if transactions.where(transaction_type: 'out').map(&:product).map(&:is_final_product).include?(true)
+    false
   end
 end
