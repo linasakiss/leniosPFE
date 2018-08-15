@@ -1,0 +1,24 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Entrepot', warehouses_path %>
+    <%= bc_link @warehouse.name, warehouse_path(@warehouse) %>
+    <%= bc_link 'Nouveau Mouvement', warehouse_path(@warehouse) %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4>Ajouter un Mouvement de Stock à <%= @warehouse.name %> </h4>
+            </div>
+            <div class="panel-body">
+              <% if false %>
+                  <%= render 'backend/transactions/forms/transaction_form', warehouse: @warehouse, transaction: @transaction %>
+              <% end %>
+            </div>
+        </div>
+        <br>
+        <%= link_to 'Back', warehouses_path %>
+    </div>
+</div>

@@ -10,25 +10,25 @@
   </div>
 
   <div class="row">
-    <div class=" col m3 center-align">
+    <div class=" col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">access_time</i> En Attente</h5>
       <div class="pending-cards">
         <%= render @orders.where(step: 'pending') %>
       </div>
     </div>
-    <div class="col m3 center-align">
-      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i> En Production</h5>
+    <div class="col m3 s12 center-align">
+      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i><%= @current_company.subdomain == 'sastra' ? ' En Cours' : ' En Production' %></h5>
       <div class="production-cards">
         <%= render @orders.where(step: 'production') %>
       </div>
     </div>
-    <div class="col m3 center-align">
+    <div class="col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">home</i> En Stock</h5>
       <div class="stocked-cards">
         <%= render @orders.where(step: 'stocked') %>
       </div>
     </div>
-    <div class="col m3 center-align">
+    <div class="col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">local_shipping</i> Livrée</h5>
       <div class="delivered-cards">
         <%= render @orders.where(step: 'delivered') %>

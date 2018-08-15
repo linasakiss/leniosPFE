@@ -21,13 +21,16 @@ module Backend
     def edit; end
 
     def create
+      product = @current_company.products.find_by(name: params[:product_name])
+      redirect_to @warehouse, alert: "L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme" if product.blank?
       @transaction = @warehouse.transactions.new(transaction_params)
+      @transaction.product = product
       @transaction.user = current_user
       if @transaction.save
         update_destination_warehouse if params[:destination_warehouse_id]
         redirect_to @warehouse, notice: 'le Mouvement de stock a été crée avec succès'
       else
-        render :new, alert: 'Une erreur a eu lieu'
+        redirect_to @warehouse, alert: 'Une erreur a eu lieu'
       end
     end
 

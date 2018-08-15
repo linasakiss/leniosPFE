@@ -47,19 +47,19 @@
     <span class="card-title"># <%= order.beautiful_number %></span>
     <p><%= order.note %></p>
   </div>
-  <div class="card-tabs">
+  <div class="card-tabs" >
     <ul id="tabs-<%= order.id %>" class="tabs tabs-fixed-width">
-      <li class="tab"><a class="active" href="#tab-<%= order.id %>-1">Articles</a></li>
-      <li class="tab"><a href="#tab-<%= order.id %>-2">Productions</a></li>
-      <li class="tab"><a href="#tab-<%= order.id %>-3" class="dropdown-inside">Livraisons</a></li>
+      <li class="tab"><a class="active" href="#tab-<%= order.id %>-1"><%= icon('local_offer', 'vertical-mid-align') %> Articles</a></li>
+      <li class="tab"><a href="#tab-<%= order.id %>-2"><%= icon('settings_applications', 'vertical-mid-align') %> Productions</a></li>
+      <li class="tab"><a href="#tab-<%= order.id %>-3" class="dropdown-inside"><%= icon('local_shipping', 'vertical-mid-align') %> Livraisons</a></li>
     </ul>
   </div>
   <div class="card-content grey lighten-4">
     <div id="tab-<%= order.id %>-1">
       <div class="row">
-        <%= link_to 'Modifier la commande', edit_order_path(order), class: 'btn' %>
+        <%= link_to icon('edit', 'left') + 'Modifier la commande', edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
       </div>
-      <table class="responsive-table">
+      <table class="responsive-table centered">
         <%= render 'ordering/workorders/header' %>
         <%= render order.workorders %>
       </table>
@@ -78,12 +78,19 @@
                                                            remote: true %>
         <% end %>
       </div>
-      <table class="responsive-table">
-        <%= render 'backend/transactions/header' %>
-        <% order.transactions.where(transaction_type: 1).each do |transaction| %>
-          <%= render 'backend/transactions/transaction', transaction: transaction if transaction.product.is_final_product %>
-        <% end %>
-      </table>
+      <% if order.partially_delivered? %>
+        <table class="responsive-table">
+          <%= render 'backend/transactions/header' %>
+
+            <% order.transactions.where(transaction_type: 1).each do |transaction| %>
+              <%= render 'backend/transactions/transaction', transaction: transaction if transaction.product.is_final_product %>
+            <% end %>
+        </table>
+      <% else %>
+        <div class="row">
+          <br>Aucune Livraison n'a été deja faite pour cette commande.
+        </div>
+      <% end %>
     </div>
   </div>
 </div>

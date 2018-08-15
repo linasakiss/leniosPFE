@@ -29,7 +29,9 @@
     <%= render 'layouts/navs/ordering_nav' if controller.class.parent.name == 'Ordering' %>
     <%= render 'layouts/navs/stock_nav' if controller.class.parent.name == 'Backend' %>
     <li><%= link_to users_path do %><i class="material-icons">supervisor_account</i>Employés / Utilisateurs</a><% end %></li>
-    <li><%= link_to machines_path do %><i class="material-icons">settings_applications</i> Machines</a><% end %></li>
+    <% unless @current_company.subdomain == 'sastra' %>
+      <li><%= link_to 'machines_path' do %><i class="material-icons">settings_applications</i> Machines</a><% end %></li>
+    <% end %>
     <li><%= link_to company_path(@current_company) do %><i class="material-icons">business</i>Configuration de la société</a><% end %></li>
   </ul>
 <% end %>

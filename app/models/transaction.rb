@@ -32,6 +32,7 @@ class Transaction < ApplicationRecord
   # Bepack Specific function
   def update_swiver
     return unless Rails.env.production?
+    return if order.blank?
     return unless transaction_type == 'in'
     return unless product.is_final_product
     return unless warehouse.company.subdomain == 'bepack'

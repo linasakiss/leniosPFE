@@ -20,7 +20,7 @@
     <% else %>
       <div class="input-field">
         <p> <%= f.label :article %></p>
-          <%= f.collection_select :product_id, @current_company.products, :id, :name ,autocomplete: "off" %>
+        <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off' %>
       </div>
     <% end %>
     <div class="input-field">
@@ -72,5 +72,21 @@
 <script type="text/javascript">
     $(document).ready(function(){
       $('select').formSelect();
+
+      // Autocomplete for Products
+
+      var obj = {};
+
+      $.get( "/products.json", function( products ) {
+
+
+          for (const product of products) {
+              obj[product.name] = null;
+          }
+
+          $('input[type=search]').autocomplete({
+              data: obj
+          });
+      });
     });
 </script>
