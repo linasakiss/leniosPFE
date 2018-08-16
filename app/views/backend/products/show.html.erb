@@ -166,7 +166,7 @@
         <table class="highlight responsive-table">
           <%= render 'backend/transactions/header', show_warehouse: true %>
           <tbody>
-              <%= render @product.transactions.paginate(:page => params[:page]), show_warehouse: true %>
+              <%= render @product.transactions, show_warehouse: true %>
           </tbody>
         </table>
         <br>
