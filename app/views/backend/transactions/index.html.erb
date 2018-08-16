@@ -32,7 +32,7 @@
         <h4>Liste des mouvements <span class="badge">total <%= @transactions.count %></span></h4>
     </div>
     <div class="panel-body">
-        <table class="highlight">
+        <table class="highlight responsive-table">
           <%= render 'header' ,show_warehouse: true%>
           <tbody>
             <%= render @transactions, show_warehouse: true %>
