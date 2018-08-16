@@ -39,23 +39,23 @@
         <h4>Dernières Productions</h4>
     </div>
     <div class="panel-body">
-    <!--   if @machine.Productions.count.positive?  -->
+    <%  if @machine.productions.count.positive?  %>
         <table class="highlight responsive-table">
-          <%= render 'backend/transactions/header' %>
+          <%= render 'manufacturing/productions/header' %>
           <tbody>
-            <!--   render @machine.productions.last(5).reverse  -->
+            <%=   render @machine.productions.last(5).reverse  %>
           </tbody>
         </table>
         <br>
         <div class="row center-align">
-          <!--   link_to 'Liste de toutes les Productions', machine_productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  -->
+          <%  link_to 'Liste de toutes les Productions', productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
         </div>
-    <!--   else  -->
+    <%  else  %>
         <div class="row">
           <div class="col s12 center-align">
-            Aucun mouvement n'est enregistré sur cette machine.
+            Aucune production n'est enregistrée sur cette machine.
           </div>
         </div>
-    <!--   end  -->
+    <%  end %>
     </div>
 </div>

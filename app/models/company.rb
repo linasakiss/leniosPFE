@@ -20,6 +20,8 @@ class Company < ApplicationRecord
   has_many :orders, dependent: :destroy
   has_many :machines, dependent: :destroy
   has_many :workorders, dependent: :destroy
+  has_many :productions, dependent: :destroy
+
 
   def employee?(user)
     return false if user.blank?

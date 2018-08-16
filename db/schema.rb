@@ -10,7 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+
 ActiveRecord::Schema.define(version: 2018_08_14_141826) do
+
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -88,6 +90,23 @@ ActiveRecord::Schema.define(version: 2018_08_14_141826) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["product_id"], name: "index_prices_on_product_id"
+  end
+
+  create_table "productions", force: :cascade do |t|
+    t.float "quantity"
+    t.float "duration"
+    t.bigint "product_id"
+    t.bigint "user_id"
+    t.bigint "company_id"
+    t.bigint "order_id"
+    t.bigint "machine_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_productions_on_company_id"
+    t.index ["machine_id"], name: "index_productions_on_machine_id"
+    t.index ["order_id"], name: "index_productions_on_order_id"
+    t.index ["product_id"], name: "index_productions_on_product_id"
+    t.index ["user_id"], name: "index_productions_on_user_id"
   end
 
   create_table "products", id: :serial, force: :cascade do |t|
@@ -185,6 +204,11 @@ ActiveRecord::Schema.define(version: 2018_08_14_141826) do
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
   add_foreign_key "prices", "products"
+  add_foreign_key "productions", "companies"
+  add_foreign_key "productions", "machines"
+  add_foreign_key "productions", "orders"
+  add_foreign_key "productions", "products"
+  add_foreign_key "productions", "users"
   add_foreign_key "products", "companies"
   add_foreign_key "transactions", "orders"
   add_foreign_key "transactions", "products"
