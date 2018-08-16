@@ -12,9 +12,7 @@
 
     <div class="input-field ">
         <i class="material-icons prefix">contacts</i>
-
-        <%= f.label :client %>
-        <%= f.collection_select(:customer_id, @current_company.customers, :id, :name, { include_blank: true }) %>
+        <%= f.collection_select(:customer_id, @current_company.customers, :id, :name, { prompt: 'Choisissez un Client' }) %>
     </div>
 
     <div class="input-field">
@@ -32,6 +30,11 @@
     </div>
 
     <br>
+    <div class="workorders-form">
+      <%= render 'ordering/workorders/nested_form', order_form: f %>
+    </div>
+
+    <br><br>
 
     <div class="actions">
         <%= f.submit class: 'btn' %>

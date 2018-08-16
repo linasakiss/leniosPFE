@@ -5,6 +5,7 @@ $(document).ready(function(){
   }, 5000);
 
   $('.modal').modal();
+  $('.tabs').tabs();
 
   $('select').formSelect();
   $('.datepicker').datepicker();

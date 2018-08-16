@@ -7,12 +7,29 @@ module Ordering
 
     def new
       @order = @current_company.orders.new
+      @workorders = @order.workorders.new
+      @products = @current_company.products.where(is_final_product: true)
     end
 
     def create
-      order = @current_company.orders.new(order_params)
-      if order.save
+      @order = @current_company.orders.new(order_params)
+      @order.workorders.each { |wo| wo.company = @current_company }
+      @products = @current_company.products.where(is_final_product: true)
+
+      if @order.save
         redirect_to orders_path, notice: 'Commande a été ajouté avec succèss'
+      else
+        render :new, alert: 'Un Problème est survenu!'
+      end
+    end
+
+    def edit
+      @products = @current_company.products.where(is_final_product: true)
+    end
+
+    def update
+      if @order.update(order_params)
+        redirect_to orders_path, notice: 'Commande a été modifier avec succèss'
       else
         render :new, alert: 'Un Problème est survenu!'
       end
@@ -26,10 +43,18 @@ module Ordering
       @order.pending!
     end
 
+    def set_to_stocked
+      @order.stocked!
+    end
+
+    def set_to_delivered
+      @order.delivered!
+    end
+
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note)
+      params.require(:order).permit(:customer_id, :duedate, :note, workorders_attributes: {})
     end
 
     def set_order

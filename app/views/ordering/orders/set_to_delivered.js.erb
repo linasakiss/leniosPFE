@@ -1,0 +1,4 @@
+$(document).ready(function(){
+  $('.card-<%= @order.id%>').fadeOut();
+  $('.delivered-cards').prepend(" <%= j render @order %>");
+});

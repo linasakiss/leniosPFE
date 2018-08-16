@@ -1,0 +1,60 @@
+<div id="fields-for-workorders" class="numerous">
+  <%= order_form.fields_for :workorders, @workorders, :child_index => 'replace_this' do |workorder_field| %>
+    <div class="input-field">
+      <div class="row">
+        <div class="col s7">
+          <%= workorder_field.label :article %>
+          <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, { class: 'head-select' } %>
+        </div>
+        <div class="col s4">
+          <%= workorder_field.label :quantite %>
+          <%= workorder_field.number_field :quantity %>
+          <%= workorder_field.hidden_field :company_id, value: @current_company.id %>
+        </div>
+        <br><br>
+        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+<div id="workorders">
+  <%= order_form.fields_for :workorders, @workorders, :child_index => 'replace_this' do |workorder_field| %>
+    <div class="input-field">
+      <div class="row">
+        <div class="col s7">
+          <%= workorder_field.label :article %>
+          <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' } %>
+        </div>
+        <div class="col s4">
+          <%= workorder_field.label :quantite %>
+          <%= workorder_field.number_field :quantity %>
+          <%= workorder_field.hidden_field :company_id, value: @current_company.id %>
+        </div>
+        <br><br>
+        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+ <%= link_to icon('add', 'left') + 'Ajouter article', '#', class: 'btn-flat', :id => 'add-to-workorders' %>
+
+ <br><br>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    Numerous.init({
+      'workorders' : {
+        'add' : function(form){
+          $('.head-select').formSelect();
+          $(form).find('input').first().css('display', 'contents');
+        },
+        'remove' : function(form){
+            $(form).find('input').remove();
+            $('.numerous-remove-field').remove();
+          console.log('fdaljdfs');
+        }
+      }
+    });
+  });
+</script>

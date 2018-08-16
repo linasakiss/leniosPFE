@@ -1,25 +1,105 @@
 <div style="background-color:#<%= order.color %>" class="card order-card card-<%= order.id %>">
-  <div class="card-content white-text">
-    <span class="card-title"><%= order.customer.name %></span>
-    <p><%= order.note %>
-    </p>
-  </div>
+  <a class="modal-trigger" href="#modal-order-<%= order.id %>">
+    <div class="card-content white-text">
+      <% if order.partially_delivered? %>
+        <div class="right-align"><span class="new badge" data-badge-caption="Partiel. Livrée"><%= icon('local_shipping', 'tiny') %></span></div>
+      <% end %>
+      <span class="card-title"><%= order.customer.name %></span>
+      <p><%= order.note %>
+      </p>
+    </div>
+  </a>
   <div class="card-content white">
     <span class="waves-effect waves-light btn-small <%= duedate_to_color(order.duedate) %>"><i class="material-icons left">access_time</i><%= order.duedate.strftime('%d %b') %></span>
-    <span class="card-title activator grey-text text-darken-4"># <%= order.number.to_s.rjust(4, '0') %><i class="material-icons right">more_vert</i></span>
+    <span class="card-title activator grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">more_vert</i></span>
     <div class="row" style="margin-bottom:0px;margin-top:7px">
       <div class="col s12">
         <% case order.step %>
         <% when 'pending' %>
-          <%= link_to icon('arrow_forward', 'right tiny vertical-mid-align') + 'En Produc.', set_to_production_order_path(order), class: 'btn-flat waves-effect waves-orange', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right vertical-mid-align') + icon('settings_applications'), set_to_production_order_path(order), class: 'btn waves-effect grey lighten-1', method: :put, remote: true %>
         <% when 'production' %>
-        <%= link_to icon('arrow_backward', 'left tiny vertical-mid-align') + 'En Attente', set_to_pending_order_path(order), class: 'btn-flat waves-effect waves-orange', method: :put, remote: true %>
+          <%= link_to icon('access_time', 'left'), set_to_pending_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right') + icon('home'), set_to_stocked_order_path(order), class: 'btn waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
+        <% when 'stocked' %>
+          <%= link_to icon('settings_applications', 'left'), set_to_production_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right') + icon('local_shipping'), set_to_delivered_order_path(order), class: 'btn waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
+        <% when 'delivered' %>
+          <%= link_to icon('home', 'left'), set_to_stocked_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
         <% end %>
       </div>
     </div>
   </div>
   <div class="card-reveal">
-    <span class="card-title grey-text text-darken-4">Card Title<i class="material-icons right">close</i></span>
-    <p>Here is some more information about this product that is only revealed once clicked on.</p>
+    <span class="card-title grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">close</i></span>
+    <br>
+    <% order.workorders.each do |workorder| %>
+      <%= workorder.product.name %> <span class="amber-text" style="float: right;"> <span class="black-text">|</span> <%= workorder.quantity.round(0) %></span><br>
+    <% end %>
   </div>
 </div>
+
+<div class="card modal card-<%= order.id %>" id="modal-order-<%= order.id %>">
+  <div class="card-content white-text" style="background-color:#<%= order.color %>">
+    <% if order.partially_delivered? %>
+      <div class="right-align"><span class="new badge" data-badge-caption="Partiel. Livrée"><%= icon('local_shipping', 'tiny') %></span></div>
+    <% end %>
+    <span class="card-title"><%= order.customer.name %></span>
+    <span class="card-title"># <%= order.beautiful_number %></span>
+    <p><%= order.note %></p>
+  </div>
+  <div class="card-tabs" >
+    <ul id="tabs-<%= order.id %>" class="tabs tabs-fixed-width">
+      <li class="tab"><a class="active" href="#tab-<%= order.id %>-1"><%= icon('local_offer', 'vertical-mid-align') %> Articles</a></li>
+      <li class="tab"><a href="#tab-<%= order.id %>-2"><%= icon('settings_applications', 'vertical-mid-align') %> Productions</a></li>
+      <li class="tab"><a href="#tab-<%= order.id %>-3" class="dropdown-inside"><%= icon('local_shipping', 'vertical-mid-align') %> Livraisons</a></li>
+    </ul>
+  </div>
+  <div class="card-content grey lighten-4">
+    <div id="tab-<%= order.id %>-1">
+      <div class="row">
+        <%= link_to icon('edit', 'left') + 'Modifier la commande', edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
+      </div>
+      <table class="responsive-table centered">
+        <%= render 'ordering/workorders/header' %>
+        <%= render order.workorders %>
+      </table>
+    </div>
+
+    <div id="tab-<%= order.id %>-2">
+
+    </div>
+
+    <div id="tab-<%= order.id %>-3">
+      <div class="row">
+        <% @current_company.warehouses.each do |warehouse| %>
+          <%= link_to icon('local_shipping', 'left') + "+ Livraison depuis #{warehouse.name}", new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'out', order_id: order.id),
+                                                          style:"background-color:##{ order.color }",
+                                                          class: 'btn',
+                                                           remote: true %>
+        <% end %>
+      </div>
+      <% if order.partially_delivered? %>
+        <table class="responsive-table">
+          <%= render 'backend/transactions/header' %>
+
+            <% order.transactions.where(transaction_type: 1).each do |transaction| %>
+              <%= render 'backend/transactions/transaction', transaction: transaction if transaction.product.is_final_product %>
+            <% end %>
+        </table>
+      <% else %>
+        <div class="row">
+          <br>Aucune Livraison n'a été deja faite pour cette commande.
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.modal').modal();
+    $('.tabs').tabs();
+  });
+</script>

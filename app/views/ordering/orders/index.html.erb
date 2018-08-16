@@ -10,53 +10,40 @@
   </div>
 
   <div class="row">
-    <div class=" col m3 center-align">
+    <div class=" col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">access_time</i> En Attente</h5>
       <div class="pending-cards">
         <%= render @orders.where(step: 'pending') %>
       </div>
     </div>
-    <div class="col m3 center-align">
-      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i> En Production</h5>
+    <div class="col m3 s12 center-align">
+      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i><%= @current_company.subdomain == 'sastra' ? ' En Cours' : ' En Production' %></h5>
       <div class="production-cards">
         <%= render @orders.where(step: 'production') %>
       </div>
     </div>
-    <div class="col m3 center-align">
+    <div class="col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">home</i> En Stock</h5>
-      <div style="background-color:#" class="card">
-        <div class="card-content white-text">
-          <span class="card-title">Card Title</span>
-          <p>I am a very simple card. I am good at containing small bits of information.
-          </p>
-        </div>
-        <div class="card-content white">
-          <span class="card-title activator grey-text text-darken-4">Card Title<i class="material-icons right">more_vert</i></span>
-          <p><a href="#">This is a link</a></p>
-        </div>
-        <div class="card-reveal">
-          <span class="card-title grey-text text-darken-4">Card Title<i class="material-icons right">close</i></span>
-          <p>Here is some more information about this product that is only revealed once clicked on.</p>
-        </div>
+      <div class="stocked-cards">
+        <%= render @orders.where(step: 'stocked') %>
       </div>
     </div>
-    <div class="col m3 center-align">
+    <div class="col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">local_shipping</i> Livrée</h5>
-      <div style="background-color:#" class="card">
-        <div class="card-content white-text">
-          <span class="card-title">Card Title</span>
-          <p>I am a very simple card. I am good at containing small bits of information.
-          </p>
-        </div>
-        <div class="card-content white">
-          <span class="card-title activator grey-text text-darken-4">Card Title<i class="material-icons right">more_vert</i></span>
-          <p><a href="#">This is a link</a></p>
-        </div>
-        <div class="card-reveal">
-          <span class="card-title grey-text text-darken-4">Card Title<i class="material-icons right">close</i></span>
-          <p>Here is some more information about this product that is only revealed once clicked on.</p>
-        </div>
+      <div class="delivered-cards">
+        <%= render @orders.where(step: 'delivered') %>
       </div>
     </div>
   </div>
 </div>
+
+<!-- ADD this for (remote) modal transaction forms -->
+<div id="modal-transaction" class="modal">
+</div>
+<!--  -->
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    // $('.madal2').modal();
+  });
+</script>

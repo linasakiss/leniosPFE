@@ -10,7 +10,7 @@
       <table class="highlight">
         <%= render 'backend/products/header' %>
         <tbody>
-          <%= render @warehouse.products %>
+          <%= render @warehouse.products.order(quantity: :desc) %>
         </tbody>
       </table>
     <% else %>

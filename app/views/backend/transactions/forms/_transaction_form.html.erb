@@ -20,13 +20,13 @@
     <% else %>
       <div class="input-field">
         <p> <%= f.label :article %></p>
-          <%= f.collection_select :product_id, @current_company.products, :id, :name ,autocomplete: "off" %>
+        <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off' %>
       </div>
     <% end %>
     <div class="input-field">
         <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
         <%= f.label :quantitées %>
-        <%= f.number_field :quantity %>
+        <%= f.number_field :quantity, required: true %>
     </div>
       <div class="input-field row">
           <% if transaction_type == 'transfert' %>
@@ -48,6 +48,9 @@
               <%= f.hidden_field :transaction_type, value: 'out' %> </b>
           <% else %>
               <%= f.hidden_field :transaction_type, value: transaction_type %> </b>
+              <%= f.label :numero_de_commande %>
+              <%= f.collection_select :order_id , @current_company.orders.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,selected: order_id if order_id %>
+              <%= f.collection_select :order_id , @current_company.orders.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,prompt: '' unless order_id %>
           <% end %>
 
         </p>
@@ -69,5 +72,21 @@
 <script type="text/javascript">
     $(document).ready(function(){
       $('select').formSelect();
+
+      // Autocomplete for Products
+
+      var obj = {};
+
+      $.get( "/products.json", function( products ) {
+
+
+          for (const product of products) {
+              obj[product.name] = null;
+          }
+
+          $('input[type=search]').autocomplete({
+              data: obj
+          });
+      });
     });
 </script>

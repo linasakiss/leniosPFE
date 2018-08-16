@@ -2,12 +2,16 @@ class Transaction < ApplicationRecord
   belongs_to :warehouse
   belongs_to :product
   belongs_to :user
+  belongs_to :order, optional: true
 
   enum transaction_type: %i[in out]
 
   after_create :update_product_count
   after_create :update_warehouse_product_relation
   after_commit :update_swiver, on: :create
+
+  validates :quantity, numericality: { other_than: 0.0 }
+  validates :quantity, presence: true
 
   def update_product_count
     if transaction_type == 'in'
@@ -28,6 +32,7 @@ class Transaction < ApplicationRecord
   # Bepack Specific function
   def update_swiver
     return unless Rails.env.production?
+    return if order.blank?
     return unless transaction_type == 'in'
     return unless product.is_final_product
     return unless warehouse.company.subdomain == 'bepack'

@@ -1,10 +1,6 @@
-
-    <div class="modal-content">
-        <div class="container center-align">
-            <h6>Ajouter un mouvement de Stock à </h6><b><%= @warehouse.name %></b><br><br>
-            <%= render 'backend/transactions/form', transaction: @transaction, transaction_type: @transaction_type, warehouse: @warehouse %>
-        </div>
+<div class="modal-content">
+    <div class="container center-align">
+        <h6>Ajouter un mouvement de Stock à </h6><b><%= @warehouse.name %></b><br><br>
+        <%= render 'backend/transactions/forms/transaction_form', transaction: @transaction, transaction_type: @transaction_type, warehouse: @warehouse, order_id: @order_id %>
     </div>
-    <div class="modal-footer">
-        <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
-    </div>
+</div>

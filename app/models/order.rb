@@ -1,7 +1,11 @@
 class Order < ApplicationRecord
   belongs_to :company
   belongs_to :customer
-  has_many :productions
+  has_many :productions, dependent: :nullify
+  has_many :transactions, dependent: :nullify
+  has_many :workorders, dependent: :destroy
+  
+  accepts_nested_attributes_for :workorders, allow_destroy: true
 
   validates :customer, presence: true
   validates :duedate, presence: true
@@ -10,21 +14,30 @@ class Order < ApplicationRecord
 
   enum step: %w[pending production stocked delivered]
 
+  def beautiful_number
+    number.to_s.rjust(4, '0')
+  end
+
   def assign_number_and_status
     number = if company.orders.last(2).first.number.nil?
                1
              else
                company.orders.last(2).first.number + 1
              end
-    update(number: number, color: set_color(number))
+    update(number: number, color: choose_color(number))
     pending!
   end
 
-  def set_color(number)
+  def choose_color(number)
     generator = ColorGenerator.new saturation: 0.73, lightness: 0.68
     (number % 10).times do
       generator.create_hex
     end
     generator.create_hex
+  end
+
+  def partially_delivered?
+    return true if transactions.where(transaction_type: 'out').map(&:product).map(&:is_final_product).include?(true)
+    false
   end
 end
