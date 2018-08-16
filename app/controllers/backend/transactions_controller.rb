@@ -21,10 +21,13 @@ module Backend
     def edit; end
 
     def create
-      product = @current_company.products.find_by(name: params[:product_name])
-      redirect_to @warehouse, alert: "L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme" if product.blank?
       @transaction = @warehouse.transactions.new(transaction_params)
-      @transaction.product = product
+      if params[:product_name].present?
+        product = @current_company.products.find_by(name: params[:product_name])
+        return redirect_to @warehouse, alert: "L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme" if product.blank?
+        @transaction.product = product
+      end
+
       @transaction.user = current_user
       if @transaction.save
         update_destination_warehouse if params[:destination_warehouse_id]

@@ -4,7 +4,7 @@ module Backend
 
     def index
       @cuu = 'hello'
-      @products = @current_company.products.filtred_params(params).order(id: :asc)
+      @products = @current_company.products.filtred_params(params).order(quantity: :desc)
     end
 
     def show
