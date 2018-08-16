@@ -1,6 +1,7 @@
 class Order < ApplicationRecord
   belongs_to :company
   belongs_to :customer
+  has_many :productions
 
   validates :customer, presence: true
   validates :duedate, presence: true

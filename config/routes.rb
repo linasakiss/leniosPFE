@@ -57,6 +57,7 @@ Rails.application.routes.draw do
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
       resources :machines
+      resources :productions
     end
     # Bepack specific routes (out of project scope)
     namespace :bepack do

@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Productions', productions_path %>
+    <%= bc_link 'Nouvelle Production' %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4>Ajouter une Production</h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'form', production: @production %>
+            </div>
+        </div>
+        <br>
+        <%= link_to 'Back', productions_path %>
+    </div>
+</div>

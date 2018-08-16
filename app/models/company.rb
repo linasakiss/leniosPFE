@@ -19,7 +19,8 @@ class Company < ApplicationRecord
   has_many :customers, dependent: :destroy
   has_many :orders, dependent: :destroy
   has_many :machines
-  
+  has_many :productions
+
   def employee?(user)
     return false if user.blank?
     !!employees.find_by(id: user.id)
