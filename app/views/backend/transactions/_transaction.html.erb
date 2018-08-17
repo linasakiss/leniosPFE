@@ -7,7 +7,7 @@
     <td><%= "#{transaction.user.try(:firstname) } #{transaction.user.try(:lastname) }" %></td>
     <td><%= 'N. Commande # ' +  transaction.order.number.to_s if transaction.order %><%= transaction.note %></td>
     <% if show_warehouse %>
-    <td> <%= transaction.warehouse.name %> </td>
+      <td> <%= transaction.warehouse.name %> </td>
     <% end %>
   </tr>
 <% end %>

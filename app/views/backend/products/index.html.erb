@@ -52,7 +52,7 @@
             <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless @current_company.products.any? }"  %>
         </div>
     </div>
-    <div class="panel-body responv">
+    <div class="panel-body ">
       <% if @products.any? %>
         <table class="highlight responsive-table">
           <%= render 'header' %>

@@ -82,10 +82,10 @@
             <dd>Nombre de Productions créés</dd>
         <div class="w3-light-grey w3-round">
           <% if @user.productions != 0 then  %>
-          <div class="w3-container w3-round w3-red" style="width:0% "><%=@user.productions.count%></div>
+              <div class="w3-container w3-round w3-red" style="width:0% "><%=@user.productions.count%></div>
         </div>
         <% else %>
-          <dd>Aucune Productions </dd>
+            <dd>Aucune Productions </dd>
         <% end %>
         </dl>
       </div>
@@ -95,10 +95,10 @@
             <dd>Nombre de Transactions créés</dd>
         <div class="w3-light-grey w3-round">
           <% if @user.transactions.count != 0 then  %>
-          <div class="w3-container w3-round w3-red" style="width:0% "><%=@user.transactions.count%></div>
+            <div class="w3-container w3-round w3-red" style="width:0% "><%=@user.transactions.count%></div>
         </div>
         <% else %>
-          <dd>Aucune Transaction</dd>
+            <dd>Aucune Transaction</dd>
         <% end %>
         </dl>
       </div>
