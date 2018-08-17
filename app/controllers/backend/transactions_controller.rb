@@ -5,7 +5,7 @@ module Backend
     before_action :set_transaction_data, only: %i[new_in_place]
 
     def index
-      @transactions = @warehouse.transactions.order('created_at DESC')
+      @transactions = @warehouse.transactions.order('created_at DESC').paginate(:page => params[:page], per_page: 10)
     end
 
     def show; end

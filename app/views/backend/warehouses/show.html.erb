@@ -58,9 +58,9 @@
     <div class="panel-body">
       <% if @warehouse.transactions.count.positive? %>
         <table class="highlight responsive-table">
-          <%= render 'backend/transactions/header' %>
+          <%= render 'backend/transactions/header', show_warehouse: false %>
           <tbody>
-              <%= render @warehouse.transactions.last(5).reverse %>
+              <%= render @warehouse.transactions.last(5).reverse, show_warehouse: false %>
           </tbody>
         </table>
         <br>

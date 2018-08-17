@@ -79,13 +79,13 @@
       <!-- Regler avec les vrais valeurs apres l'association + conditions d'affichage -->
       <div class="col s6 hide-on-small-only">
           <dl class="info-caption">
-            <dd>Nombre de Produits créés</dd>
+            <dd>Nombre de Productions créés</dd>
         <div class="w3-light-grey w3-round">
-          <% if @user.last_sign_in_at.nil? == false then  %>
-          <div class="w3-container w3-round w3-red" style="width:0% "><%=0%>Products</div>
+          <% if @user.productions != 0 then  %>
+              <div class="w3-container w3-round w3-red" style="width:0% "><%=@user.productions.count%></div>
         </div>
         <% else %>
-          <dd>Aucun Produits </dd>
+            <dd>Aucune Productions </dd>
         <% end %>
         </dl>
       </div>
@@ -94,11 +94,11 @@
           <dl class="info-caption">
             <dd>Nombre de Transactions créés</dd>
         <div class="w3-light-grey w3-round">
-          <% if @user.last_sign_in_at.nil? == false then  %>
-          <div class="w3-container w3-round w3-red" style="width:0% "><%=0%>Transactions</div>
+          <% if @user.transactions.count != 0 then  %>
+            <div class="w3-container w3-round w3-red" style="width:0% "><%=@user.transactions.count%></div>
         </div>
         <% else %>
-          <dd>Aucune Transaction</dd>
+            <dd>Aucune Transaction</dd>
         <% end %>
         </dl>
       </div>
@@ -117,8 +117,11 @@
     </div>
     <div class="panel-body">
         <table class="highlight responsive-table">
-          <%= render 'backend/transactions/header' %>
+          <%= render 'backend/transactions/header', show_warehouse: true %>
           <tbody>
+            <% if @user.transactions.count != 0 then %>
+                <%= render @user.transactions.all, show_warehouse: true %>
+              <% end %>
           </tbody>
         </table>
         <br>

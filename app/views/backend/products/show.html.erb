@@ -157,6 +157,31 @@
     </div>
 </div>
 
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Dernières Transactions</h4>
+    </div>
+    <div class="panel-body">
+      <% if @product.transactions.count.positive? %>
+        <table class="highlight responsive-table">
+          <%= render 'backend/transactions/header', show_warehouse: true %>
+          <tbody>
+              <%= render @product.transactions, show_warehouse: true %>
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+        </div>
+      <% else %>
+        <div class="row">
+          <div class="col s12 center-align">
+            Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
+          </div>
+        </div>
+      <% end %>
+    </div>
+</div>
+
 <%= link_to 'Back', products_path %>
 
 <script type="text/javascript">
