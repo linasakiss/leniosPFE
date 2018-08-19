@@ -66,6 +66,23 @@
     </div>
 
     <div id="tab-<%= order.id %>-2">
+      <div class="row">
+          <%= link_to icon('settings_applications', 'left') + "+ Ajouter une Production", new_production_path(order_id: order.id),
+                                                          style:"background-color:##{ order.color }",
+                                                          class: 'btn' %>
+      </div>
+      <% if order.productions.count !=0 %>
+        <table class="responsive-table">
+          <%= render 'manufacturing/productions/header' %>
+            <% order.productions.each do |production| %>
+              <%= render 'manufacturing/productions/production', production: production%>
+            <% end %>
+        </table>
+      <% else %>
+        <div class="row">
+          <br>Aucune Productions n'a été deja faite pour cette commande.
+        </div>
+      <% end %>
 
     </div>
 

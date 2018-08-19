@@ -11,12 +11,19 @@ module Manufacturing
 
     def new
       @production = @current_company.productions.new
+      @production.order_id = params[:order_id] if params[:order_id]
     end
 
     def edit  ;end
 
     def create
       @production = @current_company.productions.new(production_params)
+      if params[:product_name].present?
+        product = @current_company.products.find_by(name: params[:product_name])
+        @production.errors.add(:product,:blank, message: "Article introuvable")
+        return render :new , alert: "L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme" if product.blank?
+        @production.product = product
+      end
       if @production.save
         redirect_to productions_path, notice: 'Production créée avec succès'
       else
