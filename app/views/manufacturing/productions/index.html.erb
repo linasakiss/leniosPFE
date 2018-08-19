@@ -50,7 +50,7 @@
                   <td><%= production.duration %></td>
                   <td><%= production.product.try(:name)%></td>
                   <td><%= production.user.firstname%></td>
-                  <td><%= production.machine.name%></td>
+                  <td><%= production.machine.try(:name) %></td>
                 </tr>
               <% end %>
           </tbody>

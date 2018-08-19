@@ -50,8 +50,8 @@
             <div class="row">
                 <div class="col s6">
                     <dl class="info-caption">
-                        <dt class="red-indicator"><%= @product.buy_price %> TND</dt>
-                        <dd>Prix d'achat</dd>
+                        <dt class="red-indicator"><%= @product.total_cost %> (<%= @product.buy_price || 0 %>) TND</dt>
+                        <dd>Cout total du produit (Prix d'achat)</dd>
                     </dl>
                 </div>
                 <div class="col s6">

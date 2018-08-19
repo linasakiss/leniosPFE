@@ -8,7 +8,7 @@ class Product < ApplicationRecord
   has_many :transactions, dependent: :destroy
   has_many :final_products, through: :component_associations, source: :final_product
   has_many :warehouses_products, dependent: :destroy
-  has_many :warehouses, through: :warehouses_products
+  has_many :warehouses, -> { order 'quantity desc' }, through: :warehouses_products
   has_many :workorders, dependent: :nullify
 
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
@@ -46,7 +46,7 @@ class Product < ApplicationRecord
     unless buy_price.nil?
       return raw_cost + buy_price
     end
-    0
+    raw_cost
   end
 
   def sell_price
@@ -67,7 +67,7 @@ class Product < ApplicationRecord
       final_product_associations.each do |association|
         total += association.component.try(:buy_price) * association.proportion
       end
-      return total
+      return total.round(3)
     rescue NoMethodError
       "Veuillez definir les prix d'achat de toutes les composantes"
     end

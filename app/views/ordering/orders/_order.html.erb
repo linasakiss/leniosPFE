@@ -80,10 +80,10 @@
       </div>
       <% if order.partially_delivered? %>
         <table class="responsive-table">
-          <%= render 'backend/transactions/header' %>
+          <%= render 'backend/transactions/header', show_warehouse: true %>
 
             <% order.transactions.where(transaction_type: 1).each do |transaction| %>
-              <%= render 'backend/transactions/transaction', transaction: transaction if transaction.product.is_final_product %>
+              <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
             <% end %>
         </table>
       <% else %>

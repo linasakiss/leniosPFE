@@ -12,7 +12,6 @@
 
 <% unless controller_name == 'sessions' %>
   <ul id="slide-out" class="sidenav">
-
     <li>
       <div class="user-view">
         <div class="background">
@@ -25,22 +24,50 @@
       </div>
     </li>
 
-    <li><%= link_to root_path do %><i class="material-icons">dashboard</i>Tableau de Board<% end %></li>
-    <%= render 'layouts/navs/ordering_nav' if controller.class.parent.name == 'Ordering' %>
-    <%= render 'layouts/navs/stock_nav' if controller.class.parent.name == 'Backend' %>
-    <li><%= link_to users_path do %><i class="material-icons">supervisor_account</i>Employés / Utilisateurs</a><% end %></li>
-    <% unless @current_company.subdomain == 'sastra' %>
-      <li><%= link_to 'machines_path' do %><i class="material-icons">settings_applications</i> Machines</a><% end %></li>
-    <% end %>
-    <li><%= link_to company_path(@current_company) do %><i class="material-icons">business</i>Configuration de la société</a><% end %></li>
-    <% if false # just for deployment %>
-      <li><%= link_to productions_path do %><i class="material-icons">build</i>Production</a><% end %></li>
-    <% end %>
+    <li class="no-padding <%= 'active' if controller_name == 'pages' %>"><%= link_to root_path do %><i class="material-icons">dashboard</i>Tableau de Board<% end %></li>
+
+    <li class="no-padding">
+      <ul class="collapsible collapsible-accordion">
+        <li class="<%= 'active' if controller.class.parent.name == 'Backend' %>">
+          <a class="collapsible-header">Stock<i class="material-icons">arrow_drop_down</i></a>
+          <div class="collapsible-body">
+            <%= render 'layouts/navs/stock_nav' %>
+          </div>
+        </li>
+      </ul>
+    </li>
+
+    <li class="no-padding">
+      <ul class="collapsible collapsible-accordion">
+        <li class="<%= 'active' if controller.class.parent.name == 'Ordering' %>">
+          <a class="collapsible-header">Commandes<i class="material-icons">arrow_drop_down</i></a>
+          <div class="collapsible-body">
+            <%= render 'layouts/navs/ordering_nav' %>
+          </div>
+        </li>
+      </ul>
+    </li>
+
+    <li class="no-padding">
+      <ul class="collapsible collapsible-accordion">
+        <li class="<%= 'active' if controller.class.parent.name == 'Manufacturing' %>">
+          <a class="collapsible-header">Production<i class="material-icons">arrow_drop_down</i></a>
+          <div class="collapsible-body">
+            <%= render 'layouts/navs/manufacturing_nav' %>
+          </div>
+        </li>
+      </ul>
+    </li>
+
+
+    <li class="no-padding"><%= link_to users_path do %><i class="material-icons">supervisor_account</i>Employés / Utilisateurs</a><% end %></li>
+    <li class="<%= 'active' if controller_name == 'companies' %>"><%= link_to company_path(@current_company) do %><i class="material-icons">business</i>Configuration de la société</a><% end %></li>
   </ul>
 <% end %>
 
 <script type="text/javascript">
   $(document).ready(function(){
     $('.sidenav').sidenav();
+    $('.collapsible').collapsible();
   });
 </script>
