@@ -61,6 +61,12 @@
                     </dl>
                 </div>
             </div>
+            <div class="row center-align">
+              <dl class="info-caption">
+                  <dt class="orange-indicator"><%= @product.tag_name %></dt>
+                  <dd>Libellé</dd>
+              </dl>
+            </div>
             <div class="row">
                 <div class="col s12 center-align">
                     <%= link_to "Actualiser le prix d'achat et de vente", new_product_price_path(@product), class: 'btn btn-flat' %>

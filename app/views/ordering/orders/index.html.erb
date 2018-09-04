@@ -44,6 +44,8 @@
 
 <script type="text/javascript">
   $(document).ready(function(){
-    // $('.madal2').modal();
+    if ($(window).width() < 1050){
+      $('.container').removeClass('container');
+    }
   });
 </script>

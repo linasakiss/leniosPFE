@@ -1,7 +1,12 @@
 @charset "UTF-8";
 
-@import '../materialize-src/materialize';
+// Bootstrap
+
+@import 'frontend/bootstrap';
 
 // Custom
 
-@import 'frontend/style';
+@import 'frontend/main';
+@import 'frontend/iconsmind';
+@import 'frontend/socicons';
+@import 'frontend/owl.carousel';

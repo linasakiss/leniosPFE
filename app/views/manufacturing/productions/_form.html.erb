@@ -1,7 +1,8 @@
 <%= form_for(@production) do |f| %>
     <% if @production.errors.any? %>
-        <div id="error_explanation">
-            <h2><%= pluralize(@production.errors.count, "error") %>Cette production na pas éte enregistrée</h2>
+        <div id="error_explanation ce nter-align">
+            <h2><%= pluralize(@production.errors.count, "error") %></h2><br>Cette production na pas éte enregistrée
+
             <ul>
               <% @production.errors.full_messages.each do |message| %>
                   <li><%= message %></li>
@@ -17,16 +18,16 @@
     </div>
     <div class="input-field">
         <i class="material-icons prefix">timelapse</i>
-        <%= f.label :Durée_en_minutes %>
-        <%= f.number_field :duration%>
+        <%= f.label :Durée_en_heures %>
+        <%= f.number_field :duration %>
     </div>
     <div class="input-field">
       <p> <%= f.label :produit %></p>
       <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off' %>
     </div>
     <div class="input-field">
-      <p> <%= f.label :ordre %></p>
-        <%= f.collection_select :order_id, @current_company.customers, :id, :name  %>
+      <p> <%= f.label :numero_commande %></p>
+        <%= f.collection_select :order_id, @current_company.orders, :id, :number, selected: params[:order_id] if params[:order_id]  %>
     </div>
     <div class="input-field">
       <p> <%= f.label :machine %></p>

@@ -9,6 +9,7 @@ Bundler.require(*Rails.groups)
 module Bepack
   class Application < Rails::Application
     config.load_defaults 5.0
+    config.time_zone = 'Casablanca'
 
     config.generators do |g|
       g.helper false

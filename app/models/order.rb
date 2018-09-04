@@ -4,7 +4,7 @@ class Order < ApplicationRecord
   has_many :productions, dependent: :nullify
   has_many :transactions, dependent: :nullify
   has_many :workorders, dependent: :destroy
-  
+
   accepts_nested_attributes_for :workorders, allow_destroy: true
 
   validates :customer, presence: true

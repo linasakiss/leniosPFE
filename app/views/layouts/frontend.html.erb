@@ -4,65 +4,98 @@
     <title>Fusion Software - Organiser votre société à l'allemande</title>
     <%= csrf_meta_tags %>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700%7COpen+Sans:400,600" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <%= stylesheet_link_tag    'frontend', media: 'all' %>
     <%= javascript_include_tag 'frontend' %>
   </head>
 
   <body>
 
-    <nav class="white" role="navigation">
-      <div class="nav-wrapper container">
-        <%= link_to root_path, id: "logo-container", class:"brand-logo" do %>
-          <span class="light-green-text lighten-1-text"><b>BI</b></span> Vision
-        <% end %>
-        <ul class="right hide-on-med-and-down">
-          <li><a href="#">Se connecter</a></li>
-        </ul>
+    <main id="main" class="main main-4">
+        <div class="gradient"></div>
+        <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <h4><b>Bi</b>Vision</h4>
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto fill-flex justify-content-center">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Home
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <a class="dropdown-item" href="index.html">Hosting</a>
+                                <a class="dropdown-item" href="index2.html">SEO</a>
+                                <a class="dropdown-item" href="index3.html">VPN</a>
+                                <a class="dropdown-item" href="index4.html">Ecommerce</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#services">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tour">Tour</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#testimonials">Testimonials</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#pricing">Pricing</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav ml-auto justify-content-end align-items-start align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link nav-link__cta rounded" href="#main">Devenez Bivision Beta Partner</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
 
-        <ul id="nav-mobile" class="sidenav">
-          <li><a href="#">Se connecter</a></li>
-        </ul>
-        <a href="#" data-target="nav-mobile" class="sidenav-trigger"><i class="material-icons">menu</i></a>
-      </div>
-    </nav>
+         <%= yield %>
 
-    <%= yield %>
-
-
-    <footer class="page-footer light-green lighten-1">
-      <div class="container">
-        <div class="row">
-          <div class="col l6 s12">
-            <h5 class="white-text">Company Bio</h5>
-            <p class="grey-text text-lighten-4">We are a team building the future</p>
-
-
-          </div>
-          <div class="col l3 s12">
-            <h5 class="white-text">Settings</h5>
-            <ul>
-              <li><a class="white-text" href="#!">Link 1</a></li>
-              <li><a class="white-text" href="#!">Link 2</a></li>
-              <li><a class="white-text" href="#!">Link 3</a></li>
-              <li><a class="white-text" href="#!">Link 4</a></li>
-            </ul>
-          </div>
-          <div class="col l3 s12">
-            <h5 class="white-text">Connect</h5>
-            <ul>
-              <li><a class="white-text" href="#!">Link 1</a></li>
-              <li><a class="white-text" href="#!">Link 2</a></li>
-              <li><a class="white-text" href="#!">Link 3</a></li>
-              <li><a class="white-text" href="#!">Link 4</a></li>
-            </ul>
-          </div>
+    <footer id="footer" class="footer-4 section--gradient__3">
+        <div class="footer__top section section--padding">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 text-center">
+                        <h2 style="color: white;">BiVision</h2>
+                    </div>
+                    <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
+                        <h3 class="title">Tout ce dont vous avez besoin<br> pour révolutionner votre entreprise</h3>
+                        <p class="lead">Demonstrating core competencies to in turn innovate. Create stakeholder engagement so that we gain traction.</p>
+                        <a href="#" class="btn btn--green btn--lg mb-0 mt-4 d-inline-flex align-items-center">Devenez Bivision Beta Partner<i class="icon icon-Right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="footer-copyright">
-        <div class="container">
-        Made by <a class="brown-text text-lighten-3" href="http://belkhiria.de">Blockbrains</a>
+        <div class="footer__bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
+                        <h5 class="color--white">Truly Unlimited</h5>
+                        <p>Make as many sites as you want.</p>
+                    </div>
+                    <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
+                        <h5 class="color--white">Forever Yours</h5>
+                        <p>Pay once with no tricky charges.</p>
+                    </div>
+                    <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
+                        <h5 class="color--white">5 Star Support</h5>
+                        <p>20-day money back guarantee.</p>
+                    </div>
+                    <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
+                        <h5 class="color--white">Frequent Updates</h5>
+                        <p>We make it better. Constantly.</p>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
     </footer>
   </body>
 </html>
