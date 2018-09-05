@@ -1,0 +1,11 @@
+<% if production.quantity %>
+  <tr>
+    <td><%= link_to production.product.try(:name), production.product %></td>
+    <td><%= production.created_at.strftime('%A %d-%m-%Y %H:%M') %></td>
+    <td><%= production.quantity %></td>
+    <td><%= production.duration %></td>
+    <td><%= "#{production.user.try(:firstname) } #{production.user.try(:lastname) }" %></td>
+    <td><%= production.order.customer.try(:name) %></td>
+    <td><%= production.machine.name%></td>
+  </tr>
+<% end %>

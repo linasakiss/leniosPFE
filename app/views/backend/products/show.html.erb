@@ -188,6 +188,33 @@
     </div>
 </div>
 
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Dernières Productions</h4>
+    </div>
+    <div class="panel-body">
+    <%  if @product.productions.count.positive?  %>
+        <table class="highlight responsive-table">
+          <%= render 'manufacturing/productions/header' %>
+          <tbody>
+            <%=   render @product.productions  %>
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+          <%  link_to 'Liste de toutes les Productions', productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+        </div>
+    <%  else  %>
+        <div class="row">
+          <div class="col s12 center-align">
+            Aucune production n'est enregistrée sur cette machine.
+          </div>
+        </div>
+    <%  end %>
+    </div>
+</div>
+
 <%= link_to 'Back', products_path %>
 
 <script type="text/javascript">

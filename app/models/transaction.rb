@@ -8,6 +8,8 @@ class Transaction < ApplicationRecord
 
   after_create :update_product_count
   after_create :update_warehouse_product_relation
+  after_commit :update_product_count, on: :update
+  after_commit :update_warehouse_product_relation, on: :update
   after_commit :update_swiver, on: :create
 
   validates :quantity, numericality: { other_than: 0.0 }

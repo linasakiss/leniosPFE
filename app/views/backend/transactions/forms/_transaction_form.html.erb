@@ -20,13 +20,18 @@
     <% else %>
       <div class="input-field">
         <p> <%= f.label :article %></p>
-        <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off' %>
+        <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off', value: @transaction.product.try(:name) %>
       </div>
     <% end %>
     <div class="input-field">
         <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
         <%= f.label :quantitées %>
         <%= f.number_field :quantity, required: true %>
+    </div>
+    <div class="input-field">
+        <i class="material-icons prefix">timer</i>
+        <%= f.label :date %>
+        <%= f.text_field :date, class: 'datepicker' %>
     </div>
       <div class="input-field row">
           <% if transaction_type == 'transfert' %>
@@ -67,6 +72,11 @@
     </div>
 
     <br>
+    <% unless transaction_type == 'transfert' %>
+      <div class="actions">
+          <%= f.submit 'Confirmer', class: 'btn' %>
+      </div>
+    <% end %>
 <% end %>
 
 <script type="text/javascript">
@@ -89,4 +99,10 @@
           });
       });
     });
+</script>
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('select').formSelect();
+    $('.datepicker').datepicker()
+  });
 </script>

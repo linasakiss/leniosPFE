@@ -1,0 +1,24 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link @warehouse.name, warehouses_path %>
+    <%= bc_link 'tous les mouvements' %>
+    <%= bc_link @transaction.id %>
+<% end %>
+
+<div class="row">
+    <br>
+		<div class="col s12 m6 offset-m3">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 >Modification transaction</h4>
+				</div>
+				<div class="panel-body">
+					<%= render 'backend/transactions/forms/transaction_form', transaction: @transaction, transaction_type: @transaction_type, warehouse: @warehouse, order_id: @order_id%>
+				</div>
+
+			</div>
+			<br>
+			<%= link_to 'Show', @warehouse %> |
+			<%= link_to 'Back', warehouses_path %>
+		</div>
+</div>

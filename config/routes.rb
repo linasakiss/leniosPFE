@@ -24,7 +24,7 @@ Rails.application.routes.draw do
         member do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'
         end
-        resources :transactions, only: %i[index new create show] do
+        resources :transactions, only: %i[index new create show edit update] do
           collection do
             get 'new_in_place'
           end

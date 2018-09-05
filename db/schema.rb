@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_08_14_141826) do
+ActiveRecord::Schema.define(version: 2018_09_05_002550) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -100,6 +100,7 @@ ActiveRecord::Schema.define(version: 2018_08_14_141826) do
     t.bigint "machine_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "date"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
@@ -136,6 +137,7 @@ ActiveRecord::Schema.define(version: 2018_08_14_141826) do
     t.string "note"
     t.integer "user_id"
     t.bigint "order_id"
+    t.datetime "date"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
   end

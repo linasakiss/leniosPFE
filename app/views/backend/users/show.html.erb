@@ -61,6 +61,7 @@
             <dd>Nombre de connexions</dd>
         <div class="w3-light-grey w3-round">
           <div class="w3-container w3-round w3-blue" style="width:<%= @user.sign_in_count%>"><%= @user.sign_in_count%></div>
+
         </div>
         </dl>
       </div>
@@ -138,3 +139,5 @@
 
 
 <%= link_to 'Back', users_path %>
+
+<script src="chartkick.js"></script>

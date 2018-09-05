@@ -9,6 +9,7 @@ module Backend
 
     def show
       @association = Association.new
+      @production = @product.productions.new
     end
 
     def new

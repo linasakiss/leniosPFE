@@ -12,7 +12,7 @@ class Product < ApplicationRecord
   has_many :workorders, dependent: :nullify
 
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
-
+  has_many :productions
   belongs_to :company
 
   validates :company, presence: true

@@ -40,6 +40,7 @@
               <th>Durée</th>
               <th>Produit</th>
               <th>Utilisateur</th>
+              <th>Date</th>
               <th>Machine</th>
             </tr>
           </thead>
@@ -50,6 +51,7 @@
                   <td><%= production.duration %></td>
                   <td><%= production.product.try(:name)%></td>
                   <td><%= production.user.firstname%></td>
+                  <td><%= production.date %></td>
                   <td><%= production.machine.try(:name) %></td>
                 </tr>
               <% end %>
