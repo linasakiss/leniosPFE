@@ -1,5 +1,5 @@
 <div id="fields-for-workorders" class="numerous">
-  <%= order_form.fields_for :workorders, @workorders, :child_index => 'replace_this' do |workorder_field| %>
+  <%= order_form.fields_for :workorders, Workorder.new, :child_index => 'replace_this' do |workorder_field| %>
     <div class="input-field">
       <div class="row">
         <div class="col s7">
@@ -18,7 +18,7 @@
   <% end %>
 </div>
 <div id="workorders">
-  <%= order_form.fields_for :workorders, @workorders, :child_index => 'replace_this' do |workorder_field| %>
+  <%= order_form.fields_for :workorders,@workorders  do |workorder_field| %>
     <div class="input-field">
       <div class="row">
         <div class="col s7">
@@ -29,9 +29,11 @@
           <%= workorder_field.label :quantite %>
           <%= workorder_field.number_field :quantity %>
           <%= workorder_field.hidden_field :company_id, value: @current_company.id %>
+          <%= workorder_field.check_box :_destroy, checked: false, class: 'destroy_workorder' %>
+
         </div>
         <br><br>
-        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
+        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text num-remove' %>
       </div>
     </div>
   <% end %>
@@ -56,5 +58,15 @@
         }
       }
     });
+
+
+$( ".num-remove" ).on( "click", function(e) {
+  // console.log($(this).closest(".input-field").find('input:checkbox:first').val('1'));
+  $(this).parent().find('.destroy_workorder').prop('checked', true);
+  $(this).closest(".input-field").hide();
+  e.preventDefault();
+});
+
+
   });
 </script>

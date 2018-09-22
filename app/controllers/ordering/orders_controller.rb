@@ -54,7 +54,8 @@ module Ordering
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, workorders_attributes: {})
+      params.require(:order).permit(:customer_id, :duedate, :note, workorders_attributes: [:id, :product_id, 
+    :quantity, :company_id, :_destroy])
     end
 
     def set_order
