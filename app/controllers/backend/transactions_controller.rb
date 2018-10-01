@@ -25,10 +25,7 @@ module Backend
       transaction_type = @transaction.transaction_type
       Transactions::Updater.reset_quantities(@transaction)
       product = Transactions::Updater.product_finder(params[:product_name], @current_company, @warehouse, @transaction)
-      if @transaction.update(transaction_params_edit)
-        @transaction.product_id = product.id
-        @transaction.transaction_type = transaction_type
-        @transaction.save
+      if @transaction.update(transaction_params_edit.merge(product_id: product.id, transaction_type: transaction_type))
         redirect_to @warehouse
       else
         render 'edit', alert: 'une erreur a eu lieu'
