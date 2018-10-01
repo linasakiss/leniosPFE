@@ -6,5 +6,4 @@ class Production < ApplicationRecord
   belongs_to :machine, optional: true
 
   validates :quantity, presence: true
-
 end
