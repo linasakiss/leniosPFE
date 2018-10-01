@@ -42,7 +42,6 @@ gem 'will_paginate-materialize'
 
 group :development, :test do
   gem 'byebug', platform: :mri
-  gem 'coveralls', require: false
   gem 'faker'
   gem 'rspec-rails'
   gem 'rubocop'
