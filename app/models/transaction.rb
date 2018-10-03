@@ -14,6 +14,7 @@ class Transaction < ApplicationRecord
 
   validates :quantity, numericality: { other_than: 0.0 }
   validates :quantity, presence: true
+  validates :transaction_type, presence: true, inclusion: { in: %w(in out) }
 
   def update_product_count
     if transaction_type == 'in'
