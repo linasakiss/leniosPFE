@@ -28,6 +28,8 @@ Rails.application.routes.draw do
     scope module: :backend do
       resources :companies, only: %i[show edit update]
       resources :users
+      resources :delivery_notes
+      get 'generate_pdf', to: 'delivery_notes#generate_pdf'
       resources :warehouses do
         member do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'

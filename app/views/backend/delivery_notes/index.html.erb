@@ -1,0 +1,27 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Delivery Notes' %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Liste des Bons de Livraison<span class="badge">total  <%= @delivery_notes.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_delivery_note_path, class: "btn-floating #{ 'pulse' unless @current_company.delivery_notes.any? }"  %>
+        </div>
+    </div>
+    <div class="panel-body ">
+      <% if @delivery_notes.any? %>
+        <table class="highlight responsive-table">
+          <%= render 'header' %>
+          <tbody>
+            <%= render @delivery_notes %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="col s12 center-align">
+          Aucun bon de livraison trouvé. Ajouter d'abord les bons de livraison.
+        </div>
+      <% end %>
+    </div>
+</div>

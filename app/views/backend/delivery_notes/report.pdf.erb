@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,700" rel="stylesheet">
+	<%= wicked_pdf_stylesheet_link_tag 'pdf' %>
+</head>
+<body>
+	<div class="title">
+		<h1><b>Bon de Livraison</b></h1>
+		<div class="lead"><%= @delivery_note.beautiful_number %></div>
+	</div>
+	<br><br><br><br><br><br>
+	<div>
+		<div class="font-size-55 margin_bottom_company">
+			Societe:
+		</div>
+		<div class="font-size-55 margin_bottom_company">
+			<b>
+				<%= @current_company.name %>
+			</b>
+		</div>
+		<div class="font-size-55">
+			<%= @current_company.description %>
+		</div>
+	</div>
+
+	<div class="align_right note_margin_top">
+		<div class="font-size-55">
+			Numero de commande
+		</div>
+		<div class="font-size-55">
+			<b>
+				<%= @delivery_note.order.beautiful_number %>
+			</b>
+		</div>
+		<br><br>
+		<div class="font-size-55">
+			Numero Bon de Livraion
+		</div>
+		<div class="font-size-55">
+			<b> #<%= @delivery_note.beautiful_number %> </b>
+		</div>
+	</div>
+
+	<div class="warehouse_margin">
+		<div class="font-size-55 margin_bottom_company">
+			Entrepot / Magasin:
+		</div>
+		<div class="font-size-55 margin_bottom_company">
+			<b><%= @delivery_note.warehouse.name %></b><br />
+		</div>
+		<div class="font-size-55">
+			<%= @delivery_note.warehouse.description %><br />
+		</div>
+	</div>
+
+	<div class="align_right customer_margin">
+		<div class="font-size-55">
+			Client:
+		</div>
+		<div class="font-size-55">
+			<b><%= @delivery_note.order.try(:customer).try(:name) %></b>
+		</div>
+		<div class="font-size-55">
+			<%= @delivery_note.order.try(:customer).try(:email) %><br />
+		</div>
+	</div>
+
+	<div class="margin_date font-size-55"><b>Date:</b> <%= @delivery_note.duedate.strftime("%d %b, %Y") %></div>
+
+	<table>
+		<thead>
+			<tr>
+				<th class="font-size-55">Designation de l'article</th>
+				<th class="font-size-55">Quantitee</th>
+			</tr>
+		</thead>
+		<tbody>
+			<% @delivery_note.transactions.each do |tran|%>
+				<tr>
+					<td class="font-size-55"><%= tran.product.name %></td>
+					<td class="font-size-55"><%= tran.quantity %></td>
+				</tr>
+			<% end %>
+		</tbody>
+	</table>
+
+	<div class="note font-size-55">
+		<b>Note:</b>	<%= @delivery_note.note %>
+	</div>
+</body>
+</html>

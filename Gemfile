@@ -40,6 +40,9 @@ gem 'watir', '~> 6.1'
 gem 'will_paginate', '~> 3.1.0'
 gem 'will_paginate-materialize'
 
+gem 'wicked_pdf'
+gem 'wkhtmltopdf-binary'
+
 group :development, :test do
   gem 'byebug', platform: :mri
   gem 'faker'

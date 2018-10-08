@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'bon de livraison', delivery_notes_path %>
+    <%= bc_link 'Nouvelle Commande' %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4>Ajouter un bon de livraison</h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'form' %>
+            </div>
+        </div>
+        <br>
+        <%= link_to 'Back', delivery_notes_path %>
+    </div>
+</div>

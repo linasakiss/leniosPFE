@@ -83,17 +83,11 @@
           <br>Aucune Productions n'a été deja faite pour cette commande.
         </div>
       <% end %>
-
     </div>
 
     <div id="tab-<%= order.id %>-3">
       <div class="row">
-        <% @current_company.warehouses.each do |warehouse| %>
-          <%= link_to icon('local_shipping', 'left') + "+ Livraison depuis #{warehouse.name}", new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'out', order_id: order.id),
-                                                          style:"background-color:##{ order.color }",
-                                                          class: 'btn',
-                                                           remote: true %>
-        <% end %>
+        <%= link_to icon('local_shipping', 'left') + "+ ajouter Un bon de livraison", new_delivery_note_path(order_id: order.id), style:"background-color:##{ order.color }", class: 'btn' %>
       </div>
       <% if order.partially_delivered? %>
         <table class="responsive-table">

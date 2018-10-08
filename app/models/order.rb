@@ -4,7 +4,7 @@ class Order < ApplicationRecord
   has_many :productions, dependent: :nullify
   has_many :transactions, dependent: :nullify
   has_many :workorders, dependent: :destroy
-  
+
   accepts_nested_attributes_for :workorders, reject_if: :all_blank, allow_destroy: true
 
   validates :customer, presence: true
@@ -16,6 +16,10 @@ class Order < ApplicationRecord
 
   def beautiful_number
     number.to_s.rjust(4, '0')
+  end
+
+  def customized_number
+    customer.name + ' - ' + beautiful_number
   end
 
   def assign_number_and_status
