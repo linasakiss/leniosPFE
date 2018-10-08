@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  devise_for :adminusers, skip: [:registrations]
   devise_for :users, skip: [:registrations], controllers: {
     sessions: 'users/sessions'
   }
@@ -13,9 +14,16 @@ Rails.application.routes.draw do
     resources :draft_companies, only: [:create]
   end
 
+  namespace :admin do
+    get 'dashboard', to: 'pages#index'
+    resources :companies do
+      resources :users
+    end
+    post 'companies/new', to: 'companies#create'
+  end
+
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
-
     # Backend : Stock managament
     scope module: :backend do
       resources :companies, only: %i[show edit update]

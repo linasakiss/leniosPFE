@@ -10,7 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_09_27_191829) do
+ActiveRecord::Schema.define(version: 2018_09_27_193516) do
+
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -69,6 +70,17 @@ ActiveRecord::Schema.define(version: 2018_09_27_191829) do
     t.datetime "updated_at", null: false
     t.text "note"
     t.index ["company_id"], name: "index_customers_on_company_id"
+  end
+
+  create_table "delivery_notes", force: :cascade do |t|
+    t.integer "number"
+    t.integer "company_id"
+    t.integer "warehouse_id"
+    t.integer "order_id"
+    t.string "note"
+    t.datetime "duedate"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "draft_companies", force: :cascade do |t|
@@ -160,6 +172,7 @@ ActiveRecord::Schema.define(version: 2018_09_27_191829) do
     t.integer "user_id"
     t.bigint "order_id"
     t.datetime "date"
+    t.integer "delivery_note_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
   end

@@ -1,0 +1,67 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Companies', admin_companies_path %>
+    <%= bc_link 'configuration ' + @company.name %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Information de la société</h4>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_company_path(@company), class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @company.name %></dt>
+                    <dd>Name</dd>
+                </dl>
+            </div>
+            <div class="col s6 hide-on-small-only">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @company.description %></dt>
+                    <dd>description</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="row center-align">
+          <dl class="info-caption">
+              <dt><%= @company.subdomain %>.bivision.cloud</dt>
+              <dd>url</dd>
+          </dl>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Liste des Utilisateurs <span class="badge">total <%= @company.employees.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_admin_company_user_path(@company.id), class: "btn-floating #{ 'pulse' unless @company.employees.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Prénom</th>
+              <th>Nom</th>
+              <th>Créer le</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @company.employees.each do |user| %>
+                <tr>
+                  <td><%= link_to user.email, admin_company_user_path(@company.id, user.id) %></td>
+                  <td><%= user.firstname %></td>
+                  <td><%= user.lastname %></td>
+                  <td><%= user.created_at %></td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>

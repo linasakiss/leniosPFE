@@ -1,0 +1,22 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Users', admin_company_path(@company.id) %>
+    <%= bc_link @user.firstname, admin_company_user_path(@company.id,@user.id) %>
+    <%= bc_link 'Modifier' %>
+<% end %>
+
+<div class="row">
+    <br>
+		<div class="col s12 m6 offset-m3">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 >Modifier les informations de l'Utilisateur</h4>
+				</div>
+				<div class="panel-body">
+					<%= render 'form', user: @user %>
+				</div>
+			</div>
+			<br>
+			<%= link_to 'Back', admin_companies_path %>
+		</div>
+</div>

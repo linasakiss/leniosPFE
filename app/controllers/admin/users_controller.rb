@@ -1,0 +1,65 @@
+module Admin
+  class UsersController < AdminController
+    before_action :find_company
+    before_action :find_employee, only: [:show, :edit, :update, :destroy]
+
+    def new
+      @user = @company.employees.new
+    end
+
+    def create
+      @user = User.new(employees_params)
+      if @user.save
+        @company.employees << @user
+        redirect_to admin_companies_path, notice: 'Utilisateur enregistré'
+      else
+        render 'new', alert: 'une erreur a eu lieu'
+      end
+    end
+
+    def update
+      respond_to do |format|
+        if @user.update(employees_params)
+          format.html { redirect_to admin_company_path(@company), notice: 'Utilisateur mis a jour avec succès' }
+          format.json { render :show, status: :ok, location: @user }
+        else
+          format.html { render :edit }
+          format.json { render json: @user.errors, status: :unprocessable_entity }
+        end
+      end
+    end
+
+    def edit; end
+
+    def destroy
+      respond_to do |format|
+      if @user.destroy
+        format.html { redirect_to users_url, notice: 'Utilisateur enlevé avec succès' }
+        format.json { head :no_content }
+      else
+        format.json { render json: @user.errors, status: :unprocessable_entity }
+      end
+      end
+    end
+
+    def index
+      @users = @company.employees.order('created_at DESC')
+    end
+
+    def show; end
+
+    private
+
+    def employees_params
+      params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation)
+    end
+
+    def find_employee
+      @user = @company.employees.find(params[:id])
+    end
+
+    def find_company
+      @company = Company.find(params[:company_id])
+    end
+  end
+end
