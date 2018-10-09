@@ -8,7 +8,7 @@
     <div class="panel-heading">
         <h4>Information de la société</h4>
         <div class="action-box">
-          <%= link_to icon('edit'), edit_company_path(@company), class: "btn-floating" %>
+          <%= link_to icon('edit'), edit_admin_company_path(@company), class: "btn-floating" %>
         </div>
     </div>
     <div class="panel-body">
@@ -30,6 +30,10 @@
           <dl class="info-caption">
               <dt><%= @company.subdomain %>.bivision.cloud</dt>
               <dd>url</dd>
+          </dl>
+          <dl class="info-caption">
+              <dt><%= @company.company_type.try(:name) %></dt>
+              <dd>Company type</dd>
           </dl>
         </div>
     </div>

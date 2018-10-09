@@ -1,6 +1,7 @@
 module Admin
   class CompaniesController < AdminController
     before_action :find_company, only: [:show]
+    before_action :find_company_types
 
     def new
       @company = Company.new
@@ -28,11 +29,15 @@ module Admin
     private
 
     def company_params
-      params.require(:company).permit(:name, :description, :subdomain)
+      params.require(:company).permit(:company_type_id, :name, :description, :subdomain)
     end
 
     def find_company
       @company = Company.find(params[:id])
+    end
+
+    def find_company_types
+        @companie_types = CompanyType.all
     end
   end
 end

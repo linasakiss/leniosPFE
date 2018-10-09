@@ -28,10 +28,10 @@
 
 
     <li class="no-padding">
-      <ul class="collapsible collapsible-accordion">
           <li class="<%= 'active' if controller_name == 'companies' %>"><%= link_to admin_companies_path do %><i class="material-icons">home</i>Companies<% end %></li>
-        </li>
-      </ul>
+    </li>
+    <li class="no-padding">
+          <li class="<%= 'active' if controller_name == 'companiestype' %>"><%= link_to admin_company_types_path do %><i class="material-icons">extension</i>Company Types<% end %></li>
     </li>
 
   </ul>

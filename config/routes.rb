@@ -10,16 +10,18 @@ Rails.application.routes.draw do
     }
 
     root 'frontend/pages#index'
-    get 'inscription', to: 'frontend/signups#new'
-    resources :draft_companies, only: [:create]
+    scope module: :frontend do
+      resources :partner_requests, only: [:new]
+    end
   end
 
   namespace :admin do
     get 'dashboard', to: 'pages#index'
+    resources :company_types
     resources :companies do
       resources :users
     end
-    post 'companies/new', to: 'companies#create'
+    resources :partner_requests, only: [:index]
   end
 
   constraints(Constraints::SubdomainRequired) do

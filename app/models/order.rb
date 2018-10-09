@@ -44,4 +44,9 @@ class Order < ApplicationRecord
     return true if transactions.where(transaction_type: 'out').map(&:product).map(&:is_final_product).include?(true)
     false
   end
+
+  def partially_producted?
+    return true if productions.count != 0
+    false
+  end
 end

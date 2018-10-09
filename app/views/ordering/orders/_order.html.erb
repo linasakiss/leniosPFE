@@ -2,7 +2,10 @@
   <a class="modal-trigger" href="#modal-order-<%= order.id %>">
     <div class="card-content white-text">
       <% if order.partially_delivered? && order.step !=  'delivered' %>
-        <div class="right-align"><span class="new badge" data-badge-caption="Partiel. Livrée"><%= icon('local_shipping', 'tiny') %></span></div>
+        <div class="right-align"><span class="new badge deep-orange lighten-2" data-badge-caption="Partiel. Livrée"><%= icon('local_shipping', 'tiny') %></span></div>
+      <% end %>
+      <% if order.partially_producted? && order.step !=  'production' %>
+        <div class="right-align"><span class="new badge pink darken-3" data-badge-caption="Partiel. Produits"><%= icon('settings', 'tiny') %></span></div>
       <% end %>
       <span class="card-title"><%= order.customer.name %></span>
       <p><%= order.note %>
