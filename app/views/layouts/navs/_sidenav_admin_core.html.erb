@@ -1,0 +1,45 @@
+
+<nav>
+    <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+    <% if content_for? :breadcrumb %>
+        <div class="breadcrumb-wrapper hide-on-small-only">
+            <div class="center-align">
+                <%= yield :breadcrumb %>
+            </div>
+        </div>
+    <% end %>
+</nav>
+
+<% unless controller_name == 'sessions' %>
+  <ul id="slide-out" class="sidenav">
+    <li>
+      <div class="user-view">
+        <div class="background">
+          <%= image_tag 'account.jpg' %>
+        </div>
+        <a href="#user"><%= image_tag 'profile.png', width: '60' %></a>
+        <a href="#name"><span class="white-text name"> <%= "#{current_adminuser.try(:firstname)} #{current_adminuser.try(:lastname)}" %></span></a>
+        <a href="#email"><span class="white-text email"><%= current_adminuser.email %></span></a>
+        <%= link_to icon('exit_to_app', 'vertical-mid-align') + ' Se déconnecter',  destroy_adminuser_session_path, method: :delete, class: 'white-text left' %><br>
+      </div>
+    </li>
+
+    <li class="no-padding <%= 'active' if controller_name == 'adminuser' %>"><%= link_to admin_dashboard_path do %><i class="material-icons">dashboard</i>Tableau de Board<% end %></li>
+
+
+    <li class="no-padding">
+          <li class="<%= 'active' if controller_name == 'companies' %>"><%= link_to admin_companies_path do %><i class="material-icons">home</i>Companies<% end %></li>
+    </li>
+    <li class="no-padding">
+          <li class="<%= 'active' if controller_name == 'companiestype' %>"><%= link_to admin_company_types_path do %><i class="material-icons">extension</i>Company Types<% end %></li>
+    </li>
+
+  </ul>
+<% end %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.sidenav').sidenav();
+    $('.collapsible').collapsible();
+  });
+</script>

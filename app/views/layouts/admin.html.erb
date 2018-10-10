@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>BiVision - Gérer d'une façon moderne</title>
+
+    <!--Import Google Icon Font-->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <%= csrf_meta_tags %>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <%= stylesheet_link_tag    'backend', media: 'all' %>
+    <%= javascript_include_tag 'backend' %>
+  </head>
+
+  <body>
+
+    <nav>
+        <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+        <% if content_for? :breadcrumb %>
+            <div class="breadcrumb-wrapper hide-on-small-only">
+                <div class="center-align">
+                    <b>Brainview</b>
+                </div>
+            </div>
+        <% end %>
+    </nav>
+    <%= render partial: 'layouts/navs/sidenav_admin_core' %>
+    <div class="content">
+        <div class="container">
+            <% flash.each do |key, value| %>
+                <div class="card-panel flash">
+                  <div class="flash-icon <%= flash_class(key) %>">
+                      <i class="material-icons small"></i>
+                  </div>
+                  <div class="flash-message">
+                    <%= value %>
+                  </div>
+                </div>
+            <% end %>
+           <%= yield %>
+        </div>
+    </div>
+    <style>
+
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-beta/js/materialize.min.js"></script>
+
+  </body>
+</html>

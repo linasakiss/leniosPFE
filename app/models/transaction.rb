@@ -3,6 +3,7 @@ class Transaction < ApplicationRecord
   belongs_to :product
   belongs_to :user
   belongs_to :order, optional: true
+  belongs_to :delivery_note, optional: true
 
   enum transaction_type: %i[in out]
 

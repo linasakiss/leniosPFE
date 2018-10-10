@@ -91,8 +91,7 @@
       padding-top: 80px;
       padding-bottom: 40px;
     }
-
-    @media (max-width: 767px) {
+     @media (max-width: 767px) {
       padding-top: 60px;
       padding-bottom: 20px;
     }
@@ -103,11 +102,11 @@
   }
 
   &--gradient__2 {
-    background-image: radial-gradient(ellipse farthest-side at 100% 100%,#97c9d5 5%,#1b5494 60%, #35e65d 120%);
+    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #17a2b8 5%, #2cb376 60%, #35e65d 120%);
   }
 
   &--gradient__3 {
-    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #1cafc6 20%, #007fb2 50%, #012690 110%);
+    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #1cafc6 20%, #4ecf3e 50%, #3ecf8e 110%);
   }
 
   &--gradient__4 {

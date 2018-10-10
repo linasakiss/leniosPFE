@@ -1,0 +1,39 @@
+<%= form_for [:admin, @company] do |f| %>
+    <% if @company.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@company.errors.count, "error") %> prohibited this company from being saved:</h2>
+            <ul>
+              <% @company.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+              <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field ">
+        <i class="material-icons prefix">bookmark_border</i>
+        <%= f.label :nom %>
+        <%= f.text_field :name %>
+    </div>
+    <div class="input-field">
+        <i class="material-icons prefix">home</i>
+        <%= f.label :Description %>
+        <%= f.text_field :description, class: 'autocomplete', id: 'autocomplete-input' %>
+    </div>
+    <br>
+    <div class="input-field">
+        <i class="material-icons prefix">home</i>
+        <%= f.label :Subdomain %>
+        <%= f.text_field :subdomain, class: 'autocomplete', id: 'autocomplete-input' %>
+    </div>
+    <div class="input-field">
+      <p> <%= f.label :company_type %></p>
+        <%= f.collection_select :company_type_id, @companie_types, :id, :name  %>
+    </div>
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+
+    <br>
+
+<% end %>

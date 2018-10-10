@@ -1,0 +1,57 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Company Types', admin_company_types_path %>
+<% end %>
+
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Type de Companies <span class="badge">total <%= @companie_types.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_admin_company_type_path(@company), class: "btn-floating #{ 'pulse' unless CompanyType.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>ordering</th>
+              <th>Manufacturing</th>
+              <th>Expenses</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @companie_types.each do |company_types| %>
+                <tr>
+                  <td><%=link_to company_types.name, admin_company_type_path(company_types.id) %></td>
+                  <td>
+                    <% if company_types.ordering == true then %>
+                        <%= icon('check')  %> <% else %> <%= icon('close') %>
+                      <% end %>
+                 </td>
+                  <td>
+                    <% if company_types.manufacturing == true then %>
+                        <%=icon('check')  %> <% else %> <%= icon('close') %>
+                      <% end %>
+                  </td>
+                  <td>
+                    <% if company_types.expenses == true then %>
+                        <%=icon('check')  %> <% else %> <%= icon('close') %>
+                      <% end %>
+                  </td>
+                  <td>
+                    <% if company_types.stock == true then %>
+                      <%=icon('check')  %> <% else %> <%= icon('close') %>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>
+
+<br>

@@ -1,0 +1,78 @@
+module Backend
+  class DeliveryNotesController < BackendController
+    before_action :set_delivery_note, except: %w[index new create]
+    before_action :set_products, only: %w[new create edit update show]
+
+    def index
+      @delivery_notes = @current_company.delivery_notes.order(number: :desc)
+    end
+
+    def new
+      @delivery_note = @current_company.delivery_notes.new
+      @transactions = @delivery_note.transactions.new
+    end
+
+    def create
+      @delivery_note = @current_company.delivery_notes.new(delivery_note_params)
+      @products = @current_company.products.where(is_final_product: true)
+      @delivery_note.transactions.each { |transaction| transaction.order = @delivery_note.order }
+      respond_to do |format|
+        if @delivery_note.save
+          format.html { redirect_to @delivery_note, notice: 'Le bon de livraison a été créé avec succès' }
+          format.json { render :show, status: :created, location: @delivery_note }
+        else
+          format.html { render :new }
+          format.json { render json: @delivery_note.errors, status: :unprocessable_entity }
+        end
+      end
+    end
+
+    def show;  end
+
+    def generate_pdf
+      respond_to do |format|
+        format.pdf do
+          render template: 'backend/delivery_notes/report',
+                 pdf: "Bon_de_livraison_#{@delivery_note.beautiful_number}",
+                 margin: { top: 30, bottom: 20, left: 25, right: 25 }
+        end
+      end
+    end
+
+    def edit; end
+
+    def update
+      respond_to do |format|
+        if @delivery_note.update(delivery_note_params)
+          format.html { redirect_to @delivery_note, notice: 'Le bon de livraison a été mis à jour avec succès.' }
+          format.json { render :show, status: :ok, location: @product }
+        else
+          format.html { render :edit }
+          format.json { render json: @delivery_note.errors, status: :unprocessable_entity }
+        end
+      end
+    end
+
+    def destroy
+      @delivery_note.destroy
+      respond_to do |format|
+        format.html { redirect_to delivery_notes_path, notice: 'Le bon de livraison a été détruit avec succès' }
+        format.json { head :no_content }
+      end
+    end
+
+    private
+
+    def set_products
+      @products = @current_company.products.where(is_final_product: true)
+    end
+
+    def delivery_note_params
+      params.require(:delivery_note).permit(:order_id, :warehouse_id, :note, :duedate, transactions_attributes: {})
+    end
+
+    def set_delivery_note
+      @delivery_note = @current_company.delivery_notes.find(params[:id])
+    end
+  end
+end

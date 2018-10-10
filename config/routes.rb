@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  devise_for :adminusers, skip: [:registrations]
   devise_for :users, skip: [:registrations], controllers: {
     sessions: 'users/sessions'
   }
@@ -9,17 +10,28 @@ Rails.application.routes.draw do
     }
 
     root 'frontend/pages#index'
-    get 'inscription', to: 'frontend/signups#new'
-    resources :draft_companies, only: [:create]
+    scope module: :frontend do
+      resources :partner_requests, only: [:new]
+    end
+  end
+
+  namespace :admin do
+    get 'dashboard', to: 'pages#index'
+    resources :company_types
+    resources :companies do
+      resources :users
+    end
+    resources :partner_requests, only: [:index]
   end
 
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
-
     # Backend : Stock managament
     scope module: :backend do
       resources :companies, only: %i[show edit update]
       resources :users
+      resources :delivery_notes
+      get 'generate_pdf', to: 'delivery_notes#generate_pdf'
       resources :warehouses do
         member do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'

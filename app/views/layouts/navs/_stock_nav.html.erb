@@ -1,4 +1,5 @@
 <ul>
   <li class="<%= 'active' if controller_name == 'warehouses' %>"><%= link_to warehouses_path do %><i class="material-icons">home</i>Entrepots <%= content_tag :span, 'ajouter un depot', class: 'new badge' unless @current_company.warehouses.any? %><% end %></li>
   <li class="<%= 'active' if controller_name == 'products' %>"><%= link_to products_path do %><i class="material-icons">adjust</i>Articles<% end %></li>
+  <li class="<%= 'active' if controller_name == 'delivery_notes' %>"><%= link_to delivery_notes_path do %><i class="material-icons">local_shipping</i>Bons de Livraison<% end %></li>
 </ul>

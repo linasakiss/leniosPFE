@@ -1,0 +1,51 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Company Types', admin_company_types_path %>
+    <%= bc_link 'configuration ' + @company_type.name %>
+<% end %>
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Information du type la société</h4>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_admin_company_type_path(@company_type), class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @company_type.name %></dt>
+                    <dd>Name</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="row center-align">
+          <dl class="info-caption col s12 m6 l3">
+              <dt><% if @company_type.stock == true then %>
+                  <%= icon('check')  %> <% else %> <%= icon('close') %>
+                <% end %></dt>
+              <dd>Stock</dd>
+          </dl>
+          <dl class="info-caption col s12 m6 l3">
+              <dt><% if @company_type.ordering == true then %>
+                  <%= icon('check')  %> <% else %> <%= icon('close') %>
+                <% end %></dt>
+              <dd>Ordering</dd>
+          </dl>
+          <dl class="info-caption col s12 m6 l3">
+              <dt><% if @company_type.manufacturing == true then %>
+                  <%= icon('check')  %> <% else %> <%= icon('close') %>
+                <% end %></dt>
+              <dd>Manufacturing</dd>
+          </dl>
+          <dl class="info-caption col s12 m6 l3">
+              <dt><% if @company_type.expenses == true then %>
+                  <%= icon('check')  %> <% else %> <%= icon('close') %>
+                <% end %></dt>
+              <dd>Expenses</dd>
+          </dl>
+        </div>
+    </div>
+</div>

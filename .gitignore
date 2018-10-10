@@ -57,3 +57,15 @@ node_modules/
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+
+\.idea/\.generators
+
+\.idea/\.rakeTasks
+
+\.idea/
+
+app/assets/images/\.DS_Store
+
+\.DS_Store
+

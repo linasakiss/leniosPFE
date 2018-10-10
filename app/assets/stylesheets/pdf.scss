@@ -1,0 +1,73 @@
+body{
+  font-family: sans-serif;
+}
+
+.title{
+  text-align: center;
+  margin-bottom: 70px;
+
+  h1{
+    font-size: 75px;
+    margin-bottom: 2px;
+  }
+
+  .lead{
+    font-size: 55px;
+    margin-top: 2px;
+  }
+}
+table, td, th {
+    border: 2px solid black;
+    text-align: left;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    top: 1250px;
+    left: 0px;
+    position: absolute;
+}
+
+th, td {
+    padding: 15px;
+}
+
+.note{
+  position: absolute;
+  bottom: -2200px;
+}
+
+.align_right{
+	float: right;
+}
+
+.font-size-55{
+	font-size: 55px;
+}
+
+.font-size-60{
+	font-size: 60px;
+}
+
+.note_margin_top{
+	margin-top: -98px;
+}
+
+.warehouse_margin{
+	margin-top: 80px;
+}
+
+.customer_margin{
+	position: absolute;
+  left: 1770px;
+}
+
+.margin_date{
+	margin-top: 80px;
+	margin-bottom: 120px;
+}
+
+.margin_bottom_company{
+	margin-bottom: 6px;
+}

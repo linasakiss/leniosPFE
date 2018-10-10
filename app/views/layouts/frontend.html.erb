@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Fusion Software - Organiser votre société à l'allemande</title>
+    <title>Bivision Software - Gérer votre societé d'une façon moderne</title>
     <%= csrf_meta_tags %>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:700%7COpen+Sans:400,600" rel="stylesheet">
@@ -16,7 +16,7 @@
         <div class="gradient"></div>
         <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center">
             <div class="container">
-                <a class="navbar-brand" href="#">
+                <a class="navbar-brand" href="/">
                     <h4><b>Bi</b>Vision</h4>
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +50,7 @@
                     </ul>
                     <ul class="navbar-nav ml-auto justify-content-end align-items-start align-items-lg-center">
                         <li class="nav-item">
-                            <a class="nav-link nav-link__cta rounded" href="#main">Devenez Bivision Beta Partner</a>
+                            <%= link_to 'Devenez Bivision Beta Partner', new_partner_request_path, class: "nav-link nav-link__cta rounded" %>
                         </li>
                     </ul>
                 </div>
@@ -69,7 +69,7 @@
                     <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
                         <h3 class="title">Tout ce dont vous avez besoin<br> pour révolutionner votre entreprise</h3>
                         <p class="lead">Demonstrating core competencies to in turn innovate. Create stakeholder engagement so that we gain traction.</p>
-                        <a href="#" class="btn btn--green btn--lg mb-0 mt-4 d-inline-flex align-items-center">Devenez Bivision Beta Partner<i class="icon icon-Right ml-2"></i></a>
+                        <a href="#" class="btn btn-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center">Devenez Bivision Beta Partner<i class="icon icon-Right ml-2"></i></a>
                     </div>
                 </div>
             </div>

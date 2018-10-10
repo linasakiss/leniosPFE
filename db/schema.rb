@@ -10,10 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_09_05_002550) do
+ActiveRecord::Schema.define(version: 2018_10_08_145824) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "adminusers", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.integer "sign_in_count", default: 0, null: false
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.inet "current_sign_in_ip"
+    t.inet "last_sign_in_ip"
+    t.integer "failed_attempts", default: 0, null: false
+    t.string "unlock_token"
+    t.datetime "locked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_adminusers_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_adminusers_on_reset_password_token", unique: true
+    t.index ["unlock_token"], name: "index_adminusers_on_unlock_token", unique: true
+  end
 
   create_table "associations", id: :serial, force: :cascade do |t|
     t.integer "component_id"
@@ -27,6 +48,18 @@ ActiveRecord::Schema.define(version: 2018_09_05_002550) do
     t.string "name"
     t.string "description"
     t.string "subdomain"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "company_type_id"
+    t.index ["company_type_id"], name: "index_companies_on_company_type_id"
+  end
+
+  create_table "company_types", force: :cascade do |t|
+    t.string "name"
+    t.boolean "ordering", default: false
+    t.boolean "manufacturing", default: false
+    t.boolean "expenses", default: false
+    t.boolean "stock", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -46,7 +79,19 @@ ActiveRecord::Schema.define(version: 2018_09_05_002550) do
     t.bigint "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "note"
     t.index ["company_id"], name: "index_customers_on_company_id"
+  end
+
+  create_table "delivery_notes", force: :cascade do |t|
+    t.integer "number"
+    t.integer "company_id"
+    t.integer "warehouse_id"
+    t.integer "order_id"
+    t.string "note"
+    t.datetime "duedate"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "draft_companies", force: :cascade do |t|
@@ -138,6 +183,7 @@ ActiveRecord::Schema.define(version: 2018_09_05_002550) do
     t.integer "user_id"
     t.bigint "order_id"
     t.datetime "date"
+    t.integer "delivery_note_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
   end
@@ -164,6 +210,7 @@ ActiveRecord::Schema.define(version: 2018_09_05_002550) do
     t.string "lastname"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "admin", default: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -200,6 +247,7 @@ ActiveRecord::Schema.define(version: 2018_09_05_002550) do
     t.index ["product_id"], name: "index_workorders_on_product_id"
   end
 
+  add_foreign_key "companies", "company_types"
   add_foreign_key "customers", "companies"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"

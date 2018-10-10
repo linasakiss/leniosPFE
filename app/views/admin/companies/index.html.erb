@@ -1,0 +1,39 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Brain view', admin_companies_path %>
+<% end %>
+
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Liste des Companies <span class="badge">total <%= @companies.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_admin_company_path(@company), class: "btn-floating #{ 'pulse' unless Company.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Subdomain</th>
+              <th>Créer le</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @companies.each do |company| %>
+                <tr>
+                  <td><%= link_to company.name, admin_company_url(company) %></td>
+                  <td><%= company.description %></td>
+                  <td><%= company.subdomain %></td>
+                  <td><%= company.created_at %></td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>
+
+<br>
