@@ -4,7 +4,7 @@ module Backend
     before_action :set_products, only: %w[new create edit update show]
 
     def index
-      @delivery_notes = @current_company.delivery_notes
+      @delivery_notes = @current_company.delivery_notes.order(number: :desc)
     end
 
     def new

@@ -1,6 +1,6 @@
 module Admin
   class CompaniesController < AdminController
-    before_action :find_company, only: [:show]
+    before_action :find_company, only: [:show, :edit, :update]
     before_action :find_company_types
 
     def new
@@ -24,7 +24,13 @@ module Admin
 
     def edit; end
 
-    def update; end
+    def update
+      if @company.update(company_params)
+        redirect_to admin_companies_path, notice: 'Companie mis a jour avec succès'
+      else
+        render 'edit', alert: 'une erreur a eu lieu'
+      end
+    end
 
     private
 
