@@ -16,11 +16,8 @@ module Manufacturing
     def edit; end
 
     def create
-      @production = Productions::Finder.find_product(@production, @current_company, production_params, params[:product_name])
+      @production = Productions::Finder.find_product(@current_company, production_params, params[:product_name])
       if @production.save
-        if params[:date].nil?
-          @production.date = Time.now
-        end
         redirect_to productions_path, notice: 'Production créée avec succès'
       else
         render :new, alert: 'une erreur s\'est produite'

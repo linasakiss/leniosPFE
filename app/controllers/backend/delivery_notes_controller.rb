@@ -13,9 +13,10 @@ module Backend
     end
 
     def create
+      return render :new, alert: 'Une erreur s\'est produite' if check_warehouse.nil?
       @delivery_note = @current_company.delivery_notes.new(delivery_note_params)
-      @products = @current_company.products.where(is_final_product: true)
       @delivery_note.transactions.each { |transaction| transaction.order = @delivery_note.order }
+      @delivery_note.transactions.each { |transaction| transaction.warehouse = check_warehouse }
       respond_to do |format|
         if @delivery_note.save
           format.html { redirect_to @delivery_note, notice: 'Le bon de livraison a été créé avec succès' }
@@ -62,6 +63,10 @@ module Backend
     end
 
     private
+
+    def check_warehouse
+      @current_company.warehouses.find(delivery_note_params[:warehouse_id])
+    end
 
     def set_products
       @products = @current_company.products.where(is_final_product: true)

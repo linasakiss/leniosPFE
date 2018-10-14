@@ -1,7 +1,7 @@
 <%= link_to delivery_note_path(delivery_note) do %>
   <tr>
     <td><%= link_to delivery_note.beautiful_number, delivery_note %></td>
-    <td><%= delivery_note.order.customized_number %></td>
+    <td><%= delivery_note.order&.customized_number %></td>
     <td><%= delivery_note.warehouse.name %></td>
     <td><%= delivery_note.note %></td>
   </tr>

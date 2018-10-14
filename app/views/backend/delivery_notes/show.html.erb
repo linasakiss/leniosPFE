@@ -17,13 +17,13 @@
         <div class="row">
             <div class="col s4">
                 <dl class="info-caption">
-                    <dt><%= @delivery_note.order.customized_number %></dt>
+                    <dt><%= @delivery_note.order&.customized_number || '--' %></dt>
                     <dd>Commande N</dd>
                 </dl>
             </div>
             <div class="col s4">
                 <dl class="info-caption">
-                    <dt class="orange-indicator"><%= @delivery_note.warehouse.name %></dt>
+                    <dt class="orange-indicator"><%= link_to @delivery_note.warehouse.name, warehouse_path(@delivery_note.warehouse) %></dt>
                     <dd>Entrepot / Magasin</dd>
                 </dl>
             </div>
@@ -35,10 +35,18 @@
             </div>
         </div>
         <div class="row center-align">
-          <dl class="info-caption">
-            <dt style="font-size:20px"><%= @delivery_note.note == '' ? '--' : @delivery_note.note %></dt>
-            <dd>Notice</dd>
-          </dl>
+          <div class="col s6">
+            <dl class="info-caption">
+              <dt style="font-size:20px"><%= @delivery_note.duedate == '' ? '--' : @delivery_note.duedate %></dt>
+              <dd>Date</dd>
+            </dl>
+          </div>
+          <div class="col s6">
+            <dl class="info-caption">
+              <dt style="font-size:20px"><%= @delivery_note.note == '' ? '--' : @delivery_note.note %></dt>
+              <dd>Notice</dd>
+            </dl>
+          </div>
         </div>
     </div>
 </div>

@@ -1,11 +1,11 @@
 class DeliveryNote < ApplicationRecord
 	belongs_to :company
 	belongs_to :warehouse
-	belongs_to :order
+	belongs_to :order, optional: true
 	has_many :transactions
 
 	accepts_nested_attributes_for :transactions
-	before_save :assign_number
+	after_create :assign_number
 	after_create :check_date
 
 	def assign_number
@@ -23,8 +23,8 @@ class DeliveryNote < ApplicationRecord
 	private
 
 	def find_number
-		n = company.delivery_notes.order(number: :desc).first.try(:number)
+		n = company.delivery_notes.order(number: :desc).map(&:number).compact.first
 		return 1 if n.nil?
-		n.to_i + 1
+		n + 1
 	end
 end

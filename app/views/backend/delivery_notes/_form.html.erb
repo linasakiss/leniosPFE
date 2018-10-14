@@ -14,7 +14,7 @@
         <div class="row">
             <div class="col s7">
                 <%= f.label :warehouse %>
-                <%= f.collection_select(:warehouse_id, @current_company.warehouses, :id, :name, { prompt: 'Choisissez un Entrepot' }) %>
+                <%= f.collection_select(:warehouse_id, @current_company.warehouses, :id, :name, { prompt: 'Choisissez un Entrepot', selected: params[:warehouse_id] }) %>
             </div>
             <div class="col s4">
                 <%= f.label :order %>

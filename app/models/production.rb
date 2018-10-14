@@ -6,4 +6,14 @@ class Production < ApplicationRecord
   belongs_to :machine, optional: true
 
   validates :quantity, presence: true
+
+  after_save :check_date
+
+  def check_date
+    update(date: Time.zone.now) if date.nil?
+  end
+
+  def date
+    super&.strftime('%d %b, %Y')
+  end
 end
