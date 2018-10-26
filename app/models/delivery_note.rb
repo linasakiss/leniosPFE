@@ -8,6 +8,8 @@ class DeliveryNote < ApplicationRecord
 	after_create :assign_number
 	after_create :check_date
 
+	validates :number, uniqueness: { scope: :company }
+
 	def assign_number
 	  self.number = find_number
 	end

@@ -73,7 +73,7 @@ module Backend
     end
 
     def delivery_note_params
-      params.require(:delivery_note).permit(:order_id, :warehouse_id, :note, :duedate, transactions_attributes: {})
+      params.require(:delivery_note).permit(:order_id, :warehouse_id, :note, :number, :duedate, transactions_attributes: {})
     end
 
     def set_delivery_note
