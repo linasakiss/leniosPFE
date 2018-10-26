@@ -26,7 +26,7 @@
                 <%= f.collection_select(:warehouse_id, @current_company.warehouses, :id, :name, { prompt: 'Choisissez un Entrepot', selected: params[:warehouse_id] || @delivery_note.warehouse_id }) %>
             </div>
             <div class="col s4">
-                <%= f.label :order %>
+                <%= f.label :commande %>
                 <%= f.collection_select(:order_id, @current_company.orders, :id, :customized_number, { prompt: 'Choisissez une commande', selected: params[:order_id] || @delivery_note.order_id }) %>
             </div>
         </div>
