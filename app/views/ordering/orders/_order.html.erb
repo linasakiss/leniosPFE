@@ -28,6 +28,12 @@
           <%= link_to icon('arrow_forward', 'right') + icon('local_shipping'), set_to_delivered_order_path(order), class: 'btn waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
         <% when 'delivered' %>
           <%= link_to icon('home', 'left'), set_to_stocked_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
+          <%= link_to set_to_archived_order_path(order), method: :put, remote: true do %>
+            <span class="waves-effect waves-light btn-small blue-grey darken-4">
+              <i class="material-icons right">archive</i>
+              Archiever
+            </span>
+          <% end %>
         <% end %>
       </div>
     </div>

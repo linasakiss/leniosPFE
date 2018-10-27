@@ -1,41 +1,85 @@
 <% content_for :breadcrumb do %>
     <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Gestion des Commandes' %>
+    <%= bc_link 'Orders' %>
 <% end %>
 
-<div class="panel">
-  <br>
-  <div class="row center-align">
-    <%= link_to 'Ajouter une nouvelle commande', new_order_path, class: 'btn' %>
-  </div>
-
+<div class="search-bar-wrapper">
   <div class="row">
-    <div class=" col m3 s12 center-align">
-      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">access_time</i> En Attente</h5>
-      <div class="pending-cards">
-        <%= render @orders.where(step: 'pending') %>
-      </div>
+    <div class="col s11">
+      <nav class="search-bar" style="position: relative;z-index: 1;">
+        <div class="nav-wrapper">
+          <%= form_tag orders_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
+            <div class="input-field">
+              <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
+              <label class="label-icon" for="search"><i class="material-icons">search</i></label>
+              <i class="material-icons" id="hide-search">close</i>
+            </div>
+          <% end %>
+        </div>
+      </nav>
     </div>
-    <div class="col m3 s12 center-align">
-      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i><%= @current_company.subdomain == 'sastra' ? ' En Cours' : ' En Production' %></h5>
-      <div class="production-cards">
-        <%= render @orders.where(step: 'production') %>
-      </div>
+    <div class="col s1 filter-icon center-align">
+      <i class="material-icons small" id="hide-search">filter_list</i>
     </div>
-    <div class="col m3 s12 center-align">
-      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">home</i> En Stock</h5>
-      <div class="stocked-cards">
-        <%= render @orders.where(step: 'stocked') %>
-      </div>
-    </div>
-    <div class="col m3 s12 center-align">
-      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">local_shipping</i> Livrée</h5>
-      <div class="delivered-cards">
-        <%= render @orders.where(step: 'delivered') %>
-      </div>
-    </div>
+  </div>
+  <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
+        <!-- Order Type Filter -->
+    <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+      <% if params['step'].present? %>
+        <%= params[:step] %>
+      <% else %>
+        Étape
+      <% end %>
+    </a>
+
+    <ul id='dropdown1' class='dropdown-content'>
+      <li><a href="/orders?customer=<%= params['customer']%>">All</a></li>
+      <% %w[pending production stocked delivered archived].each do |step| %>
+        <li><a href="/orders?customer=<%= params['customer']%>&step=<%= step%>"><%= step %></a></li>
+      <% end %>
+    </ul>
+
+    <a class='dropdown-trigger btn' href='#' data-target='dropdown2'>
+      <% if params['customer'].present? %>
+        <%= @customer.name %>
+      <% else %>
+        client
+      <% end %>
+    </a>
+
+    <ul id='dropdown2' class='dropdown-content'>
+      <li><a href="/orders?step=<%= params['step']%>">All</a></li>
+      <% @customers.each do |customer| %>
+        <li><a href="/orders?step=<%= params['step']%>&customer=<%= customer.id%>"><%= customer.name %></a></li>
+      <% end %>
+    </ul>
   </div>
 </div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Liste des Commandes <span class="badge">total  <%= @orders.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_order_path, class: "btn-floating #{ 'pulse' unless @current_company.orders.any? }"  %>
+        </div>
+    </div>
+    <div class="panel-body ">
+      <% if @orders.any? %>
+        <table class="highlight responsive-table">
+          <%= render 'header' %>
+          <tbody>
+            <%= render partial: "order_table", collection: @orders, :as => :order  %>
+          </tbody>
+        </table>
+      <% else %>
+        <div class="col s12 center-align">
+          Aucune commande trouvée. Ajouter les commandes en premier.
+        </div>
+      <% end %>
+    </div>
+</div>
+
+<br>
 
 <!-- ADD this for (remote) modal transaction forms -->
 <div id="modal-transaction" class="modal">
@@ -43,7 +87,40 @@
 <!--  -->
 
 <script type="text/javascript">
-  $(document).ready(function(){
-      $('.container').css('width', '90%');
-  });
+    $(document).ready(function(){
+        $('.modal').modal();
+
+        $('.dropdown-trigger').dropdown();
+
+        $('.filter-icon').click(function(){
+            $('.filters').toggleClass('hide');
+        })
+
+        // Autocomplete for Products
+
+        var obj = {};
+
+        $.get( "/orders.json", function( products ) {
+
+            for (const order of orders) {
+                obj[order.note] = null;
+            }
+
+            $('input[type=search]').autocomplete({
+                data: obj,
+                onAutocomplete: function(){
+                    $('#seach-form').submit();
+                }
+            });
+        });
+
+        $('.label-icon').addClass('positioning-label');
+    });
+
+
+    $('#hide-search').click(function(){
+        window.location.href = '/orders';
+    })
+
 </script>
+

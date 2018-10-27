@@ -1,7 +1,13 @@
 module Ordering
   class OrdersController < OrderingController
-    before_action :set_order, except: %w[index new create]
+    before_action :set_order, except: %w[index new create board]
     def index
+      @customers = @current_company.customers
+      @customer = @current_company.customers.find params['customer'] if params['customer'].present?
+      @orders = @current_company.orders.filtred_params(params).order(duedate: :asc)
+    end
+
+    def board
       @orders = @current_company.orders.order(duedate: :asc)
     end
 
@@ -17,7 +23,7 @@ module Ordering
       @products = @current_company.products.where(is_final_product: true)
 
       if @order.save
-        redirect_to orders_path, notice: 'Commande a été ajouté avec succèss'
+        redirect_to board_orders_path, notice: 'Commande a été ajouté avec succèss'
       else
         render :new, alert: 'Un Problème est survenu!'
       end
@@ -49,6 +55,10 @@ module Ordering
 
     def set_to_delivered
       @order.delivered!
+    end
+
+    def set_to_archived
+      @order.archived!
     end
 
     private

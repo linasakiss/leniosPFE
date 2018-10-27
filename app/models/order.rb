@@ -12,7 +12,22 @@ class Order < ApplicationRecord
 
   after_create :assign_number_and_status
 
-  enum step: %w[pending production stocked delivered]
+  enum step: %w[pending production stocked delivered archived]
+
+  def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+    result = current_scope || self
+    if params[:step].present?
+      result = result.where(step: params[:step])
+    end
+    if params[:customer].present?
+      result = result.where(customer_id: params[:customer])
+    end
+    if params[:search].present?
+      result = result.where('note ilike :search', search: "%#{params[:search].strip}%")
+    end
+    result
+  end
 
   def beautiful_number
     number.to_s.rjust(4, '0')

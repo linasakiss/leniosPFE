@@ -36,6 +36,7 @@
         <table class="highlight responsive-table">
           <thead>
             <tr>
+              <th>Commande</th>
               <th>Quantity</th>
               <th>Durée</th>
               <th>Produit</th>
@@ -47,6 +48,7 @@
           <tbody>
             <% @productions.each do |production| %>
                 <tr>
+                 <td><%=  production&.order&.customized_number %></td>
                   <td><%=  production.quantity %></td>
                   <td><%= production.duration %></td>
                   <td><%= production.product.try(:name)%></td>

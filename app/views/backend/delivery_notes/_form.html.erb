@@ -27,7 +27,7 @@
             </div>
             <div class="col s4">
                 <%= f.label :commande %>
-                <%= f.collection_select(:order_id, @current_company.orders, :id, :customized_number, { prompt: 'Choisissez une commande', selected: params[:order_id] || @delivery_note.order_id }) %>
+                <%= f.collection_select(:order_id, @current_company.orders.where.not(step: 'archived'), :id, :customized_number, { prompt: 'Choisissez une commande', selected: params[:order_id] || @delivery_note.order_id }) %>
             </div>
         </div>
     </div>
@@ -46,13 +46,15 @@
         <%= f.text_field :duedate, class: 'datepicker' %>
     </div>
 
-    <div class="workorders-form">
-      <%= render 'nested_form', transaction_form: f %>
-    </div>
+    <% if @delivery_note.transactions.count.zero? %>
+        <div class="workorders-form">
+        <%= render 'nested_form', transaction_form: f %>
+        </div>
 
-    <div class="actions">
-        <%= f.submit 'créer un bon de livraison', class: 'btn' %>
-    </div>
+        <div class="actions">
+            <%= f.submit 'créer un bon de livraison', class: 'btn' %>
+        </div>
+    <% end %>
 
     <br>
 <% end %>

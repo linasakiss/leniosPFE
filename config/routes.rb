@@ -62,6 +62,10 @@ Rails.application.routes.draw do
           put 'set_to_pending'
           put 'set_to_stocked'
           put 'set_to_delivered'
+          put 'set_to_archived'
+        end
+        collection do
+          get 'board'
         end
       end
       resources :workorders

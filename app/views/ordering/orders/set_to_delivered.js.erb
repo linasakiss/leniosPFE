@@ -1,4 +1,6 @@
 $(document).ready(function(){
   $('.card-<%= @order.id%>').fadeOut();
   $('.delivered-cards').prepend(" <%= j render @order %>");
+  $('.step_name_<%= @order.id %>').text("Delivered");
+  $('.unarchive_<%= @order.id %>').hide();
 });

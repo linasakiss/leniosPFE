@@ -12,10 +12,16 @@
     <% else %>
       <td><%= product.warehouses_products.find_by(warehouse_id: @warehouse.id).quantity %></td>
       <td>
-        <%= link_to icon('add_box'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in', product_id: product.id),
-                                                       remote: true, class: 'waves-effect waves-light btn' %>
-        <%= link_to icon('indeterminate_check_box'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out',
-          product_id: product.id), remote: true, class: 'waves-effect waves-light btn red accent-2 ' %>
+        <%= link_to icon('add_box'), new_in_place_warehouse_transactions_path(
+          warehouse_id: @warehouse.id,
+          type: 'in',
+          product_id: product.id),
+        remote: true, class: 'waves-effect waves-light btn' %>
+        <%= link_to icon('indeterminate_check_box'), new_in_place_warehouse_transactions_path(
+          warehouse_id: @warehouse.id,
+          type: 'out',
+          product_id: product.id),
+        remote: true, class: 'waves-effect waves-light btn red accent-2 ' %>
       </td>
     <% end %>
   </tr>
@@ -26,14 +32,24 @@
 
 <ul id='in-product-<%= product.id %>' class='dropdown-content'>
   <% @current_company.warehouses.each do |warehouse| %>
-    <li><%= link_to warehouse.name, new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'in', product_id: product.id),
-                                                     remote: true %></li>
+    <li>
+      <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
+        warehouse_id: warehouse.id,
+        type: 'in',
+        product_id: product.id),
+      remote: true %>
+    </li>
   <% end %>
 </ul>
 
 <ul id='out-product-<%= product.id %>' class='dropdown-content'>
   <% @current_company.warehouses.each do |warehouse| %>
-    <li><%= link_to warehouse.name, new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'out', product_id: product.id),
-                                                     remote: true %></li>
+    <li>
+      <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
+        warehouse_id: warehouse.id,
+        type: 'out',
+        product_id: product.id),
+      remote: true %>
+    </li>
   <% end %>
 </ul>
