@@ -50,12 +50,11 @@
         <div class="workorders-form">
         <%= render 'nested_form', transaction_form: f %>
         </div>
-
-        <div class="actions">
-            <%= f.submit 'créer un bon de livraison', class: 'btn' %>
-        </div>
     <% end %>
 
+    <div class="actions">
+        <%= f.submit 'créer un bon de livraison', class: 'btn' %>
+    </div>
     <br>
 <% end %>
 
