@@ -34,13 +34,13 @@ class Transaction < ApplicationRecord
     warehouse_product.save
   end
 
-  # Bepack Specific function
-  def update_swiver
-    return unless Rails.env.production?
-    return if order.blank?
-    return unless transaction_type == 'in'
-    return unless product.is_final_product
-    return unless warehouse.company.subdomain == 'bepack'
-    Bepack::SwiverJobs::UpdateLotJob.perform_later(id)
-  end
+  # # Bepack Specific function
+  # def update_swiver
+  #   return unless Rails.env.production?
+  #   return if order.blank?
+  #   return unless transaction_type == 'in'
+  #   return unless product.is_final_product
+  #   return unless warehouse.company.subdomain == 'bepack'
+  #   Bepack::SwiverJobs::UpdateLotJob.perform_later(id)
+  # end
 end
