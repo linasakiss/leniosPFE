@@ -42,7 +42,7 @@
     <span class="card-title grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">close</i></span>
     <br>
     <% order.workorders.each do |workorder| %>
-      <%= workorder.product.name %> <span class="amber-text" style="float: right;"> <span class="black-text">|</span> <%= workorder.quantity.round(0) %></span><br>
+      <%= workorder&.product&.name %> <span class="amber-text" style="float: right;"> <span class="black-text">|</span> <%= workorder.quantity.round(0) %></span><br>
     <% end %>
   </div>
 </div>
