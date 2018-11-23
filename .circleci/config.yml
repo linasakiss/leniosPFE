@@ -67,3 +67,35 @@ jobs:
       - store_artifacts:
           path: /tmp/test-results
           destination: test-results
+  deploy:
+    docker:
+       - image: circleci/ruby:2.4.1-node-browsers
+    steps:
+      - checkout
+      # Install docker-compose
+      - run:
+          name: Install Docker Compose
+          command: |
+            curl -L https://github.com/docker/compose/releases/download/1.19.0/docker-compose-`uname -s`-`uname -m` > ~/docker-compose
+            chmod +x ~/docker-compose
+            sudo mv ~/docker-compose /usr/local/bin/docker-compose
+      # Install docker-compose
+      - run:
+          name: Install Docker Machine
+          command: |
+            curl -L https://github.com/docker/machine/releases/download/v0.14.0/docker-machine`uname -s`-`uname -m` > ~/docker-machine
+            chmod +x docker-machine
+            sudo mv ~/docker-machine /usr/local/bin/docker-compose
+      - add_ssh_keys:
+            fingerprints:
+              - "dd:2e:b2:fe:c8:c5:3f:99:e2:35:ce:c4:64:2b:00:bd"
+      # IMPORT VM
+      - run:
+          name: Import VM Config
+          cammand: | 
+            docker-machine create \
+              --driver generic \
+              --generic-ip-address=178.128.196.40 \
+              --generic-ssh-key ~/.ssh/id_rsa \
+            vm
+
