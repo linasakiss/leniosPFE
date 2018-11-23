@@ -91,6 +91,11 @@ jobs:
               - "dd:2e:b2:fe:c8:c5:3f:99:e2:35:ce:c4:64:2b:00:bd"
       # IMPORT VM
       - run:
+          name: Debug
+          command: |
+            cd ~/.ssh
+            ls
+      - run:
           name: Import VM Config
           command: | 
             docker-machine create \
