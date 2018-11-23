@@ -98,4 +98,11 @@ jobs:
               --generic-ip-address=178.128.196.40 \
               --generic-ssh-key ~/.ssh/id_rsa \
             vm
-
+workflows:
+  version: 2
+  build_test_and_deploy:
+    jobs:
+      - build
+      - deploy
+          requires:
+            - build
