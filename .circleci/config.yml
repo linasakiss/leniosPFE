@@ -92,7 +92,7 @@ jobs:
       # IMPORT VM
       - run:
           name: Import VM Config
-          cammand: | 
+          command: | 
             docker-machine create \
               --driver generic \
               --generic-ip-address=178.128.196.40 \
