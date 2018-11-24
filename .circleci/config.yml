@@ -4,7 +4,7 @@
 #
 version: 2
 jobs:
-  build:
+  test:
     docker:
       # specify the version you desire here
        - image: circleci/ruby:2.4.1-node-browsers
@@ -79,13 +79,13 @@ jobs:
       - run:
           name: Build images and run containers
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app rake db:migrate db:seed && docker-compose -f docker-compose-stage.yml up -d'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app rake db:migrate db:seed && docker-compose -f docker-compose-stage.yml up -d'
             
 workflows:
   version: 2
-  build_test_and_deploy:
+  test_and_deploy:
     jobs:
-      - build
+      - test
       - deploy:
           requires:
-            - build
+            - test
