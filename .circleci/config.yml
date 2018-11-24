@@ -111,13 +111,13 @@ jobs:
       - run:
           name: Build Software Images and Dependecies
           command: |
-            docker-compose build -f docker-compose-stage.yml
+            docker-compose -f docker-compose-stage.yml build
      
       - run:
           name: Set Up Database and Run Software Components
           command: | 
-            docker-compose run app rake db:create db:migrate db:seed RAILS_ENV=staging
-            docker-compose up -f docker-compose-stage.yml -d
+            docker-compose -f docker-compose-stage.yml run app rake db:create db:migrate db:seed RAILS_ENV=staging
+            docker-compose -f docker-compose-stage.yml up -d
 workflows:
   version: 2
   build_test_and_deploy:
