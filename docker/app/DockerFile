@@ -20,7 +20,7 @@ RUN bundle install --jobs 20 --retry 5 --without development test
 COPY . .
 
 
-RUN bundle exec rake assets:precompile
+RUN RAILS_ENV=$RAILS_ENV bundle exec rake assets:precompile
 
 VOLUME ["$RAILS_ROOT/public"]
 
