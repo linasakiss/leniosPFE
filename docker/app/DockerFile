@@ -1,6 +1,7 @@
 FROM ruby:2.5.1
 RUN apt-get update -qq && apt-get install -y build-essential libpq-dev nodejs
 
+ARG rails_env
 
 # Set an environment variable where the Rails app is installed to inside of Docker image
 ENV RAILS_ROOT /var/www/bepack
@@ -20,7 +21,7 @@ RUN bundle install --jobs 20 --retry 5 --without development test
 COPY . .
 
 
-RUN RAILS_ENV=$RAILS_ENV bundle exec rake assets:precompile
+RUN RAILS_ENV=$rails_env bundle exec rake assets:precompile
 
 VOLUME ["$RAILS_ROOT/public"]
 
