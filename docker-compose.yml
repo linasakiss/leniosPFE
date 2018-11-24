@@ -11,7 +11,7 @@ services:
       context: .
       dockerfile: ./docker/app/DockerFile
       args:
-        rails_env: production
+        railsenv: production
     depends_on:
       - db
   selenium:
