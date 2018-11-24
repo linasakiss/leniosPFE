@@ -9,7 +9,8 @@ RUN mkdir -p $RAILS_ROOT
 # Set working directory
 WORKDIR $RAILS_ROOT
 # Setting env up
-
+ENV RAILS_ENV=staging
+ENV RAKE_ENV=staging
 ENV RAILS_LOG_TO_STDOUT=true
 
 # Adding gems
