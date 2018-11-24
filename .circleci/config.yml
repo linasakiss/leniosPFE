@@ -76,7 +76,6 @@ jobs:
           name: SSH to blockbrains-staging and Pull Development Branch
           command: |
             ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && git fetch && git checkout feature/continious_delivery_pipeline && git pull'
-            cd projects/Bivision
       - run:
           name: Build images and run containers
           command: |
