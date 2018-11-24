@@ -108,6 +108,9 @@ jobs:
           command: |
             docker-compose build -f docker-compose-stage.yml
       - run:
+          name: DEBUG
+          command: pwd  
+      - run:
           name: Set Up Database and Run Software Components
           command: | 
             docker-compose run app rake db:create db:migrate db:seed RAILS_ENV=staging
