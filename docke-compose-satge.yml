@@ -1,0 +1,38 @@
+version: '3'
+volumes:
+  postgres_data: {}
+services:
+  app:
+    environment:
+      - RAILS_SERVE_STATIC_FILES=true
+      - RAILS_ENV=staging
+      - RAKE_ENV=staging
+    build:
+      context: .
+      dockerfile: ./docker/app/DockerFile
+    depends_on:
+      - db
+  selenium:
+    image: selenium/standalone-chrome
+    ports:
+    - "4444:4444"
+    links:
+    - app
+  db:
+    image: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  web:
+    environment:
+      - DOMAIN=bivision-satge.blockbrains.solutions
+      - L_PORT=85
+    build:
+      context: .
+      dockerfile: ./docker/web/DockerFile
+    depends_on:
+      - app
+      - selenium
+    ports:
+      - 85:85
+    links:
+      - selenium

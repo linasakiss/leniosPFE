@@ -13,9 +13,6 @@ jobs:
             PGUSER: bivision
             RAILS_ENV: test
 
-      # Specify service dependencies here if necessary
-      # CircleCI maintains a library of pre-built images
-      # documented at https://circleci.com/docs/2.0/circleci-images/
        - image: circleci/postgres:10.4
          environment:
             POSTGRES_USER: bivision
@@ -91,8 +88,10 @@ jobs:
               - "dd:2e:b2:fe:c8:c5:3f:99:e2:35:ce:c4:64:2b:00:bd"
       # IMPORT VM
       - run:
-          name: Setup Public key 
+          name: Setup  keys 
           command: |
+            cd config
+            echo $MASTER_KEY > master.key
             cd ~/.ssh
             echo $PUBLIC_KEY > id_rsa.pub
       - run:
@@ -103,6 +102,11 @@ jobs:
               --generic-ip-address=178.128.196.40 \
               --generic-ssh-key ~/.ssh/id_rsa \
             vm
+       - run:
+          name: Build Software Images and Dependecies
+          command: | 
+            docker-compose up -f docker-compose-stage.yml --build
+            docker-compose docker-compose run app rake db:create db:migrate db:seed RAILS_ENV=staging
 workflows:
   version: 2
   build_test_and_deploy:
