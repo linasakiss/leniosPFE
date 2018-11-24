@@ -25,7 +25,6 @@ services:
   web:
     environment:
       - DOMAIN=bivision-satge.blockbrains.solutions
-      - L_PORT=85
     build:
       context: .
       dockerfile: ./docker/web/DockerFile
@@ -33,6 +32,6 @@ services:
       - app
       - selenium
     ports:
-      - 85:85
+      - 80:80
     links:
       - selenium
