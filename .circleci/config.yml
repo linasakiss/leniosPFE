@@ -102,7 +102,7 @@ jobs:
               --generic-ip-address=178.128.196.40 \
               --generic-ssh-key ~/.ssh/id_rsa \
             vm
-       - run:
+      - run:
           name: Build Software Images and Dependecies
           command: | 
             docker-compose up -f docker-compose-stage.yml -d --build
