@@ -73,7 +73,7 @@ jobs:
       - run:
           name: Install Docker Compose
           command: |
-            curl -L https://github.com/docker/compose/releases/download/1.19.0/docker-compose-`uname -s`-`uname -m` > ~/docker-compose
+            curl -L https://github.com/docker/compose/releases/download/1.22.0/docker-compose-`uname -s`-`uname -m` > ~/docker-compose
             chmod +x ~/docker-compose
             sudo mv ~/docker-compose /usr/local/bin/docker-compose
       # Install docker-Machine
@@ -106,8 +106,10 @@ jobs:
       - run:
           name: DEBUG
           command: |
-            pwd
-            ls  
+            docker -v
+            docker-machine ls
+            docker-machine env vm
+            eval $(docker-machine env vm)
       - run:
           name: Build Software Images and Dependecies
           command: |
