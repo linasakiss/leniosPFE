@@ -102,10 +102,13 @@ jobs:
               --generic-ip-address=178.128.196.40 \
               --generic-ssh-key ~/.ssh/id_rsa \
             vm
+      - setup_remote_docker
       - run:
           name: Build Software Images and Dependecies
+          command: |
+            docker-compose build -f docker-compose-stage.yml
           command: | 
-            docker-compose up -f docker-compose-stage.yml -d --build
+            docker-compose up -f docker-compose-stage.yml -d
             docker-compose run app rake db:create db:migrate db:seed RAILS_ENV=staging
 workflows:
   version: 2
