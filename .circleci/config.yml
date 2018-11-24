@@ -105,7 +105,9 @@ jobs:
       - setup_remote_docker
       - run:
           name: DEBUG
-          command: pwd  
+          command: |
+            pwd
+            ls  
       - run:
           name: Build Software Images and Dependecies
           command: |
