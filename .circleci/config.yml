@@ -64,7 +64,7 @@ jobs:
       - store_artifacts:
           path: /tmp/test-results
           destination: test-results
-  deploy:
+  deploy_staging:
     docker:
        - image: circleci/ruby:2.4.1-node-browsers
     steps:
@@ -79,13 +79,13 @@ jobs:
       - run:
           name: Build images and run containers
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app rake db:migrate db:seed && docker-compose -f docker-compose-stage.yml up -d'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app RAILS_ENV=staging rake db:migrate db:seed && docker-compose -f docker-compose-stage.yml up -d'
             
 workflows:
   version: 2
-  test_and_deploy:
+  test_and_deploy_staging:
     jobs:
       - test
-      - deploy:
+      - deploy_staging:
           requires:
             - test
