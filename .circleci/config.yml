@@ -107,9 +107,11 @@ jobs:
           name: Build Software Images and Dependecies
           command: |
             docker-compose build -f docker-compose-stage.yml
+      - run:
+          name: Set Up Database and Run Software Components
           command: | 
-            docker-compose up -f docker-compose-stage.yml -d
             docker-compose run app rake db:create db:migrate db:seed RAILS_ENV=staging
+            docker-compose up -f docker-compose-stage.yml -d
 workflows:
   version: 2
   build_test_and_deploy:
