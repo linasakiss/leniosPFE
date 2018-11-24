@@ -104,12 +104,13 @@ jobs:
             vm
       - setup_remote_docker
       - run:
+          name: DEBUG
+          command: pwd  
+      - run:
           name: Build Software Images and Dependecies
           command: |
             docker-compose build -f docker-compose-stage.yml
-      - run:
-          name: DEBUG
-          command: pwd  
+     
       - run:
           name: Set Up Database and Run Software Components
           command: | 
