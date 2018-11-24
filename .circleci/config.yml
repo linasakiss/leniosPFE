@@ -77,16 +77,16 @@ jobs:
             chmod +x ~/docker-compose
             sudo mv ~/docker-compose /usr/local/bin/docker-compose
       # Install docker-Machine
-      # - run:
-      #     name: Install Docker Machine
-      #     command: |
-      #       base=https://github.com/docker/machine/releases/download/v0.16.0 &&
-      #       curl -L $base/docker-machine-$(uname -s)-$(uname -m) >/tmp/docker-machine &&
-      #       sudo install /tmp/docker-machine /usr/local/bin/docker-machine
+      - run:
+          name: Install Docker Machine
+          command: |
+            base=https://github.com/docker/machine/releases/download/v0.16.0 &&
+            curl -L $base/docker-machine-$(uname -s)-$(uname -m) >/tmp/docker-machine &&
+            sudo install /tmp/docker-machine /usr/local/bin/docker-machine
       - add_ssh_keys:
             fingerprints:
               - "dd:2e:b2:fe:c8:c5:3f:99:e2:35:ce:c4:64:2b:00:bd"
-      # IMPORT VM      
+      # IMPORT VM
       - run:
           name: Setup  keys 
           command: |
@@ -94,19 +94,21 @@ jobs:
             echo $MASTER_KEY > master.key
             cd ~/.ssh
             echo $PUBLIC_KEY > id_rsa.pub
-      # - run:
-      #     name: Import VM Config
-      #     command: | 
-      #       docker-machine create \
-      #         --driver generic \
-      #         --generic-ip-address=178.128.196.40 \
-      #         --generic-ssh-key ~/.ssh/id_rsa \
-      #       vm
+      - run:
+          name: Import VM Config
+          command: | 
+            docker-machine create \
+              --driver generic \
+              --generic-ip-address=178.128.196.40 \
+              --generic-ssh-key ~/.ssh/id_rsa \
+            vm
       - setup_remote_docker
       - run:
           name: DEBUG
           command: |
-            docker -v
+            docker-machine ls
+            docker-machine env vm
+            eval $(docker-machine env vm)
       - run:
           name: Build Software Images and Dependecies
           command: |
