@@ -7,11 +7,11 @@ services:
       - RAILS_SERVE_STATIC_FILES=true
       - RAILS_ENV=production
       - RAKE_ENV=production
-    args:
-      rails_env: production
     build:
       context: .
       dockerfile: ./docker/app/DockerFile
+      args:
+        rails_env: production
     depends_on:
       - db
   selenium:
