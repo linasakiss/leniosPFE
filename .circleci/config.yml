@@ -75,7 +75,7 @@ jobs:
       - run:
           name: SSH to blockbrains-staging
           command: |
-            ssh root@$BLOCKBRAINS_STAGING_IP
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP
             cd projects/Bivision
       - run:
           name: Pull Development Branch
