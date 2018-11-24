@@ -79,7 +79,7 @@ jobs:
       - run:
           name: Build images and run containers
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app RAILS_ENV=staging rake db:migrate db:seed && docker-compose -f docker-compose-stage.yml up -d'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app rake db:create db:migrate db:seed RAILS_ENV=staging && docker-compose -f docker-compose-stage.yml up -d'
             
 workflows:
   version: 2
