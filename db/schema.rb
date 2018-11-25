@@ -242,9 +242,14 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.integer "number"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "status", default: 0
+    t.bigint "user_id"
+    t.bigint "machine_id"
     t.index ["company_id"], name: "index_workorders_on_company_id"
+    t.index ["machine_id"], name: "index_workorders_on_machine_id"
     t.index ["order_id"], name: "index_workorders_on_order_id"
     t.index ["product_id"], name: "index_workorders_on_product_id"
+    t.index ["user_id"], name: "index_workorders_on_user_id"
   end
 
   add_foreign_key "companies", "company_types"
@@ -264,6 +269,8 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
   add_foreign_key "workorders", "companies"
+  add_foreign_key "workorders", "machines"
   add_foreign_key "workorders", "orders"
   add_foreign_key "workorders", "products"
+  add_foreign_key "workorders", "users"
 end

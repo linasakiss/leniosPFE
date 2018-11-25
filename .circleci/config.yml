@@ -4,7 +4,7 @@
 #
 version: 2
 jobs:
-  build:
+  test:
     docker:
       # specify the version you desire here
        - image: circleci/ruby:2.4.1-node-browsers
@@ -13,9 +13,6 @@ jobs:
             PGUSER: bivision
             RAILS_ENV: test
 
-      # Specify service dependencies here if necessary
-      # CircleCI maintains a library of pre-built images
-      # documented at https://circleci.com/docs/2.0/circleci-images/
        - image: circleci/postgres:10.4
          environment:
             POSTGRES_USER: bivision
@@ -67,3 +64,37 @@ jobs:
       - store_artifacts:
           path: /tmp/test-results
           destination: test-results
+  deploy_staging:
+    docker:
+       - image: circleci/ruby:2.4.1-node-browsers
+    steps:
+      # ADD SHH KEY
+      - add_ssh_keys:
+            fingerprints:
+              - "dd:2e:b2:fe:c8:c5:3f:99:e2:35:ce:c4:64:2b:00:bd"
+      - run:
+          name: SSH to blockbrains-staging and Pull Development Branch
+          command: |
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && git fetch && git checkout development && git pull'
+      - run:
+          name: Build images and run containers
+          command: |
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app bundle exec rake -t db:create db:migrate db:seed RAILS_ENV=production && docker-compose -f docker-compose-stage.yml up -d'
+            
+workflows:
+  version: 2
+  test_and_deploy_staging:
+    jobs:
+      - test:
+          filters:
+              branches:
+                only:
+                  - master
+                  - development
+      - deploy_staging:
+          filters:
+              branches:
+                only:
+                  - development
+          requires:
+            - test
