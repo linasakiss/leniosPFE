@@ -9,8 +9,8 @@ RUN mkdir -p $RAILS_ROOT
 # Set working directory
 WORKDIR $RAILS_ROOT
 # Setting env up
-ENV RAILS_ENV=staging
-ENV RAKE_ENV=staging
+ENV RAILS_ENV staging
+ENV RAKE_ENV staging
 ENV RAILS_LOG_TO_STDOUT=true
 
 # Adding gems
@@ -22,7 +22,7 @@ RUN bundle install --jobs 20 --retry 5 --without development test
 COPY . .
 
 
-RUN RAILS_ENV=production bundle exec rake -t assets:precompile
+RUN RAILS_ENV=staging bundle exec rake -t assets:precompile
 
 VOLUME ["$RAILS_ROOT/public"]
 
