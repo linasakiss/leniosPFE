@@ -22,7 +22,7 @@ RUN bundle install --jobs 20 --retry 5 --without development test
 COPY . .
 
 
-RUN RAILS_ENV=staging bundle exec rake -t assets:precompile
+RUN RAILS_ENV=production bundle exec rake -t assets:precompile
 
 VOLUME ["$RAILS_ROOT/public"]
 
