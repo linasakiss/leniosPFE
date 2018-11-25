@@ -6,11 +6,12 @@ ARG railsenv
 # Set an environment variable where the Rails app is installed to inside of Docker image
 ENV RAILS_ROOT /var/www/bepack
 RUN mkdir -p $RAILS_ROOT
+ENV RAILS_ENV staging
+ENV RAKE_ENV staging
 # Set working directory
 WORKDIR $RAILS_ROOT
 # Setting env up
-ENV RAILS_ENV staging
-ENV RAKE_ENV staging
+
 ENV RAILS_LOG_TO_STDOUT=true
 
 # Adding gems
