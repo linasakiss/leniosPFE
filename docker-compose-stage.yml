@@ -12,7 +12,7 @@ services:
       dockerfile: ./docker/app/DockerFile
       args:
         - RAILS_ENV=staging
-        - RAILS_ENV=staging
+        - RAKE_ENV=staging
     depends_on:
       - db
   selenium:
