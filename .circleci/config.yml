@@ -64,7 +64,7 @@ jobs:
       - store_artifacts:
           path: /tmp/test-results
           destination: test-results
-  deploy_staging: &deploy
+  deploy_staging:
     docker:
        - image: circleci/ruby:2.4.1-node-browsers
     steps:
