@@ -16,7 +16,9 @@ development:
 staging:
   <<: *default
   database: Bivision_staging
+  host: db
   username: postgres
+  host: localhost
 
   # The specified database role being used to connect to postgres.
   # To create additional roles in postgres see `$ createuser --help`.

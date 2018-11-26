@@ -3,11 +3,18 @@ class User < ApplicationRecord
   has_many :transactions, dependent: :nullify
   has_many :productions, dependent: :nullify
 
+  after_create :notifiy_about_new_user
+
   if Rails.env.production?
     devise :database_authenticatable, :registerable,
            :recoverable, :rememberable, :trackable, :validatable, :lockable
   else
     devise :database_authenticatable, :registerable,
            :recoverable, :rememberable, :trackable, :validatable
+  end
+
+
+  def notifiy_about_new_user
+    Firebase::Notifer.new.notify_company(self.company.subdomain, 'Vous avez un nouveaux utilisateur', 'Dites bonjour a')
   end
 end
