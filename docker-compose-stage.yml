@@ -24,7 +24,9 @@ services:
   db:
     image: postgres
     volumes:
-      - postgres_data:/var/lib/postgresql/bivision_staging_data
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
   web:
     environment:
       - DOMAIN=bivision-stage.blockbrains.solutions
