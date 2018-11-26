@@ -110,6 +110,11 @@ workflows:
                 - development    
       - hold:
           type: approval 
+          filters:
+            branches:
+              ignore:
+                - master
+                - development
       - deploy_staging:
           requires:
             - hold
