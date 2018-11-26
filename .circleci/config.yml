@@ -103,7 +103,7 @@ workflows:
   test_and_manual_deploy_staging:
     jobs:
       - test:
-        filters:
+          filters:
             branches:
               ignore:
                 - master
