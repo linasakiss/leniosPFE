@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
     if Rails.env.production?
       { host: 'bivision.cloud' }
     elsif Rails.env.staging?
-      { host: 'bivision-stage.blockbrains.solutions/' }
+      { host: 'bivision-stage.blockbrains.solutions' }
     else
       {}
     end
