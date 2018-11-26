@@ -98,15 +98,21 @@ workflows:
                   - development
           requires:
             - test
+
+
   test_and_manual_deploy_staging:
     jobs:
-      - hold: # <<< A job that will require manual approval in the CircleCI web application.
-          type: approval # <<< This key-value pair will set your workflow to a status of "On Hold"
       - test:
-          requires: hold
+        filters:
+            branches:
+              ignore:
+                - master
+                - development    
+      - hold:
+          type: approval 
       - deploy_staging:
           requires:
-            - test
+            - hold
           filters:
             branches:
               ignore:
