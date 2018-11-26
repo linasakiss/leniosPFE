@@ -75,7 +75,7 @@ jobs:
       - run:
           name: SSH to blockbrains-staging and Pull Development Branch
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && git fetch && git checkout development && git pull'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && git fetch && git reset --hard origin/development'
       - run:
           name: Build images and run containers
           command: |
