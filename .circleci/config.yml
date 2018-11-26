@@ -64,7 +64,7 @@ jobs:
       - store_artifacts:
           path: /tmp/test-results
           destination: test-results
-  deploy_staging:
+  deploy_staging: &deploy
     docker:
        - image: circleci/ruby:2.4.1-node-browsers
     steps:
@@ -98,3 +98,11 @@ workflows:
                   - development
           requires:
             - test
+      - deploy_staging:
+          type: approval
+          filters:
+              branches:
+                 ignore:
+                  - master
+                  - development
+            
