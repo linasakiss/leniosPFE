@@ -98,11 +98,16 @@ workflows:
                   - development
           requires:
             - test
+  test_and_manual_deploy_staging:
+    jobs:
       - deploy_staging:
           type: approval
+          requires:
+            - test
           filters:
-              branches:
-                 ignore:
-                  - master
-                  - development
+            branches:
+              ignore:
+                - master
+                - development
+        
             
