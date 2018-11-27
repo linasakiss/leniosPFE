@@ -1,6 +1,8 @@
 module Devise
   module Strategies
     class DatabaseAuthenticatableForCompanyEmployee < Authenticatable
+      extend ActiveSupport::Concern
+      include Authentication
       def authenticate!
         resource  = valid_password? && mapping.to.find_for_database_authentication(authentication_hash)
         hashed = false
@@ -16,7 +18,7 @@ module Devise
       end
 
       def custom_validate(resource)
-        company = Authentication.find_company
+        company = find_company
         return false if company.blank?
         company.employee?(resource)
       end
