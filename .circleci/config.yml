@@ -75,7 +75,7 @@ jobs:
       - run:
           name: SSH to blockbrains-staging and Pull Development Branch
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && git fetch && git reset --hard origin/development'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP "cd projects/Bivision && git fetch && git reset --hard origin/$CIRCLE_BRANCH"
       - run:
           name: Build images and run containers
           command: |
@@ -108,8 +108,10 @@ workflows:
               ignore:
                 - master
                 - development    
-      - hold:
+      - approve_deployment:
           type: approval 
+          requires:
+            - test
           filters:
             branches:
               ignore:
@@ -117,7 +119,7 @@ workflows:
                 - development
       - deploy_staging:
           requires:
-            - hold
+            - approve_deployment
           filters:
             branches:
               ignore:
