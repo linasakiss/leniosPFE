@@ -15,7 +15,7 @@ module Backend
     def edit; end
 
     def create
-      return redirect_to :back, alert: 'pas de produit sélectionné' if params[:product].blank?
+      return redirect_to product_path(association_params[ :final_product_id]), alert: 'pas de produit sélectionné' if params[:product].blank?
       component = @current_company.products.find_or_create_by(name: params[:product])
       component.update(is_component: true)
       @association = Association.new(association_params)

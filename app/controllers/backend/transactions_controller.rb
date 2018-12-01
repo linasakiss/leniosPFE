@@ -85,6 +85,8 @@ module Backend
         product: @transaction.product,
         quantity: @transaction.quantity,
         transaction_type: 'in',
+        date: @transaction.date,
+        order_id: @transaction.order_id,
         user: @current_user,
         note: "transfert interne depuis #{@warehouse.name}"
       )
