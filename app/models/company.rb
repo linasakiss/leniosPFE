@@ -8,7 +8,7 @@ class Company < ApplicationRecord
                                   message: "n'est pas autorisé. veuillez choisir un autre sous-domaine"
 
   validates :subdomain, presence: true, uniqueness: true
-
+  validates :name, presence: true
   before_validation do
     self.subdomain = subdomain.to_s.downcase
   end

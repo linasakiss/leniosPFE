@@ -6,6 +6,6 @@
     <td><%= production.duration %></td>
     <td><%= "#{production.user.try(:firstname) } #{production.user.try(:lastname) }" %></td>
     <td><%= production&.order&.customer.try(:name) %></td>
-    <td><%= production.machine.try(:name) %></td>
+    <td><%= production&.machine.try(:name) %></td>
   </tr>
 <% end %>

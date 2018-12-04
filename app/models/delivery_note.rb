@@ -1,5 +1,5 @@
 class DeliveryNote < ApplicationRecord
-	belongs_to :company
+  belongs_to :company
 	belongs_to :warehouse
 	belongs_to :order, optional: true
 	has_many :transactions

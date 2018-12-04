@@ -61,6 +61,7 @@ end
 
 group :test do
   gem 'factory_bot_rails'
+  gem 'rails-controller-testing'
   gem 'launchy'
   gem 'simplecov', require: false
   # gem 'database_cleaner', '~> 1.5', '>= 1.5.3'
