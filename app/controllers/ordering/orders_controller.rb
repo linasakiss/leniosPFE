@@ -8,7 +8,7 @@ module Ordering
     end
 
     def board
-      @orders = @current_company.orders.order(duedate: :asc)
+      @orders = @current_company.orders.includes(:workorders).order(duedate: :asc)
     end
 
     def new
@@ -41,6 +41,15 @@ module Ordering
       end
     end
 
+    def destroy
+      if @order.destroy
+        redirect_to board_orders_path, notice: 'La commande a été supprimer'
+      else
+        redirect_to board_orders_path, alert: "Erreur: #{@order.erros}"
+      end
+    end
+
+
     def set_to_production
       @order.production!
     end
@@ -64,7 +73,7 @@ module Ordering
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, workorders_attributes: [:id, :product_id, 
+      params.require(:order).permit(:customer_id, :duedate, :note, workorders_attributes: [:id, :product_id,
     :quantity, :company_id, :_destroy])
     end
 

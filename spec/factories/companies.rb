@@ -3,6 +3,6 @@ FactoryBot.define do
     f.name { Faker::Company.name }
     f.description { Faker::Company.catch_phrase }
     f.subdomain { Faker::Internet.domain_word }
-    f.company_type
+    f.company_type_id { FactoryBot.create(:company_type).id }
   end
 end

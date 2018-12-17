@@ -85,9 +85,9 @@ describe 'Products', type: 'request' do
         expect(product.reload.name).to eq 'foo'
       end
 
-      it 'returns a successful response' do
+      it 'renders the edit template' do
         patch product_path product, params: { product: attributes_for(:invalid_product) }
-        expect(response).to be_successful
+        expect(response).to render_template(:edit)
       end
     end
   end

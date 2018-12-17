@@ -23,7 +23,7 @@ module Devise
 
       def set_company
         return Company.find_by(subdomain: request.subdomain.gsub('.bivision-stage', '')) if Rails.env.staging?
-        Company.find_by(subdomain: request.subdomain)
+        Company.find_by(subdomain: request.subdomain) 
       end
     end
   end

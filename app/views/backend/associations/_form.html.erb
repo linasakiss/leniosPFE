@@ -14,14 +14,14 @@
     <%= f.hidden_field :final_product_id, value: @product.id %>
 
 
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
         <%= f.label :Article %>
         <%= text_field_tag :product ,nil, class: 'products-autocomplete', id: 'autocomplete-input' %>
     </div>
 
     <br>
 
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
         <%= f.label :Nombre_de_pieces_ou_proportion, id: 'proportion-label' %>
         <%= f.number_field :proportion, value: 1, id: 'proportion', step: 0.001 %>
         <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.5)">1:2</div>

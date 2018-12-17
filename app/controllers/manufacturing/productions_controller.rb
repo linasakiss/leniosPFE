@@ -3,7 +3,7 @@ module Manufacturing
     before_action :find_production, only: [:show, :edit, :update, :destroy]
 
     def index
-      @productions = @current_company.productions.all
+      @productions = @current_company.productions.order(date: :desc)
     end
 
     def show; end

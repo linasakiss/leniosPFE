@@ -5,7 +5,10 @@ git_source(:github) do |repo_name|
   "https://github.com/#{repo_name}.git"
 end
 
+gem 'best_in_place'
+
 gem 'bootsnap'
+
 
 gem 'rails', '~> 5.2'
 
@@ -61,6 +64,7 @@ end
 
 group :test do
   gem 'factory_bot_rails'
+  gem 'rails-controller-testing'
   gem 'launchy'
   gem 'simplecov', require: false
   # gem 'database_cleaner', '~> 1.5', '>= 1.5.3'

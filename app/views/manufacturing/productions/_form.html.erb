@@ -11,34 +11,34 @@
         </div>
     <% end %>
 
-    <div class="input-field ">
+    <div class="input-field " data-hj-whitelist>
         <i class="material-icons prefix">add_box</i>
         <%= f.label :quantitée %>
         <%= f.number_field :quantity %>
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">timelapse</i>
         <%= f.label :Durée_en_heures %>
         <%= f.number_field :duration %>
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">timer</i>
         <%= f.label :date %>
         <%= f.text_field :date, class: 'datepicker' %>
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :produit %></p>
       <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off' %>
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :numero_commande %></p>
         <%= f.collection_select :order_id, @current_company.orders, :id, :number, selected: params[:order_id] if params[:order_id]  %>
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :machine %></p>
         <%= f.collection_select :machine_id, @current_company.machines, :id, :name  %>
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :utilisateur %></p>
         <%= f.collection_select :user_id, @current_company.employees, :id, :firstname  %>
     </div>

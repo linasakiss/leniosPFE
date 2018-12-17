@@ -17,10 +17,15 @@
   border-radius: 2px;
   @extend .z-depth-1;
 
+  &.min-height{
+    min-height: 180px;
+    padding-top: 16px;
+  }
 
   .card-title {
     font-size: 24px;
     font-weight: 300;
+    margin-top: 7px;
     &.activator {
       cursor: pointer;
     }

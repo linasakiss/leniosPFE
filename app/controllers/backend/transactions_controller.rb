@@ -25,6 +25,9 @@ module Backend
       transaction_type = @transaction.transaction_type
       Transactions::Updater.reset_quantities(@transaction)
       product = Transactions::Updater.product_finder(params[:product_name], @current_company, @warehouse, @transaction)
+
+      return redirect_to @warehouse, alert: "Modification Annulée, L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme" if product.blank?
+
       if @transaction.update(transaction_params_edit.merge(product_id: product.id, transaction_type: transaction_type))
         return redirect_to @transaction.delivery_note if @transaction.delivery_note
         redirect_to @warehouse
@@ -37,7 +40,8 @@ module Backend
       @transaction = @warehouse.transactions.new(transaction_params)
       Transactions::Updater.product_finder(params[:product_name], @current_company, @warehouse, @transaction)
       @transaction.user = current_user
-      @transaction.date = Time.now if params[:date].nil?
+      @transaction.date = Time.zone.now if params[:date].nil?
+      return redirect_to @warehouse, alert: "L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme" if @transaction.product.blank?
       if @transaction.save
         update_destination_warehouse if params[:destination_warehouse_id]
         redirect_to @warehouse, notice: 'le Mouvement de stock a été crée avec succès'
@@ -83,6 +87,8 @@ module Backend
         product: @transaction.product,
         quantity: @transaction.quantity,
         transaction_type: 'in',
+        date: @transaction.date,
+        order_id: @transaction.order_id,
         user: @current_user,
         note: "transfert interne depuis #{@warehouse.name}"
       )

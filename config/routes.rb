@@ -68,13 +68,21 @@ Rails.application.routes.draw do
           get 'board'
         end
       end
-      resources :workorders
     end
 
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
       resources :machines
       resources :productions
+      resources :workorders, as: 'manufacturing_workorders' do
+        member do
+          patch 'duplicate'
+        end
+      end
+      get 'production_board', to: 'workorders#production_board'
+      put 'add_production', to: 'workorders#add_production'
+      put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'
+      get 'workorder_components', to: 'workorders#workorder_components', format: :js
     end
     # Bepack specific routes (out of project scope)
     namespace :bepack do
