@@ -17,6 +17,7 @@ module Backend
       @delivery_note = @current_company.delivery_notes.new(delivery_note_params)
       @delivery_note.transactions.each { |transaction| transaction.order = @delivery_note.order }
       @delivery_note.transactions.each { |transaction| transaction.warehouse = check_warehouse }
+      @delivery_note.transactions.each { |transaction| transaction.date = Time.zone.now }
       respond_to do |format|
         if @delivery_note.save
           format.html { redirect_to @delivery_note, notice: 'Le bon de livraison a été créé avec succès' }

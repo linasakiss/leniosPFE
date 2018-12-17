@@ -2,44 +2,53 @@
     <%= bc_link @current_company.name + ' Dashboard' %>
 <% end %>
 <div class="row">
-  <% if @current_company.company_type.ordering %>
+  <% if @current_company.company_type.stock %>
     <div class="col s12 m6">
-      <%= link_to board_orders_path do %>
+      <%= link_to warehouses_path do %>
         <div class="card menu-card valign-wrapper trello">
-            <h2 class="center-align">Commandes<br>
-                <span class="lead center-align">Gestion des commandes</span>
+            <h2 class="center-align">Stock<br>
+                <span class="lead center-align">Gestion de Stock</span>
             </h2>
+            <%= image_tag 'backend/warehouse.jpg', width: '80%' %>
         </div>
       <% end %>
     </div>
   <% end %>
   <% if @current_company.company_type.expenses %>
     <div class="col s12 m6">
-        <div class="card menu-card valign-wrapper light-blue lighten-2">
+        <div class="card menu-card valign-wrapper hoverable" style="background-color:#ffc400;">
             <h2 class="center-align">(Prochainement)<br>
                 <span class="lead center-align">Caisses et Depenses</span>
             </h2>
+            <%= image_tag 'backend/expenses.jpg', width: '75%' %>
         </div>
     </div>
   <% end %>
-  <% if @current_company.company_type.stock %>
+
+  <% if @current_company.company_type.ordering %>
     <div class="col s12 m6">
-      <%= link_to warehouses_path do %>
-        <div class="card menu-card valign-wrapper red lighten-2">
-            <h2 class="center-align">Stock<br>
-                <span class="lead center-align">Gestion de Stock</span>
+      <%= link_to board_orders_path do %>
+        <div class="card menu-card valign-wrapper hoverable" style="background-color:#00bce1;">
+            <h2 class="center-align">Commandes<br>
+                <span class="lead center-align">Gestion des commandes</span>
             </h2>
+            <%= image_tag 'backend/orders.jpg', width: '46%' %>
         </div>
       <% end %>
     </div>
   <% end %>
   <% if @current_company.company_type.manufacturing %>
     <div class="col s12 m6">
-        <div class="card menu-card valign-wrapper amber lighten-2">
-            <h2 class="center-align">(Prochainement)<br>
-                <span class="lead center-align">Gestion de Production</span>
-            </h2>
-        </div>
+        <%= link_to production_board_path do %>
+            <div class="card menu-card hoverable new-feature" style="background-color: #3c3c3c;">
+            <span class="btn light-green pulse" style="position: absolute; top: 20px;right: 20px;">new</span>
+                <h2 class="center-align">Production<br>
+                    <span class="lead center-align">Gestion de Production</span>
+                </h2>
+                <br>
+                <%= image_tag 'backend/production.jpg', width: '100%' %>
+            </div>     
+        <% end %>
     </div>
   <% end %>
 </div>

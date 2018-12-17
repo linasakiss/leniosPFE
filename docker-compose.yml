@@ -4,14 +4,15 @@ volumes:
 services:
   app:
     environment:
-      - RAILS_SERVE_STATIC_FILES=true
       - RAILS_ENV=production
       - RAKE_ENV=production
     build:
       context: .
       dockerfile: ./docker/app/DockerFile
       args:
-        railsenv: production
+        - RAILS_ENV=production
+        - RAKE_ENV=production
+        - WITHOUT_TEST=--without development test
     depends_on:
       - db
   selenium:
@@ -26,7 +27,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
   web:
     environment:
-      - DOMAIN=www.bivision.cloud
+      - DOMAIN=bivision.cloud
     build:
       context: .
       dockerfile: ./docker/web/DockerFile

@@ -1,0 +1,4 @@
+$('.modal').modal('destroy');
+$('#modal-workorder').html("<%= j render 'manufacturing/workorders/workorder_components' %>");
+$('.modal').modal();
+$('#modal-workorder').modal('open');

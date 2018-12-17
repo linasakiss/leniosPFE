@@ -3,7 +3,7 @@
     <%= bc_link 'Gestion des Commandes' %>
 <% end %>
 
-<div class="panel">
+<div class="">
   <br>
   <div class="row center-align">
     <%= link_to 'Ajouter une nouvelle commande', new_order_path, class: 'btn' %>
@@ -12,25 +12,25 @@
   <div class="row">
     <div class=" col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">access_time</i> En Attente</h5>
-      <div class="pending-cards">
+      <div class="pending-cards orders-cards drop-column">
         <%= render @orders.where(step: 'pending') %>
       </div>
     </div>
     <div class="col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i><%= @current_company.subdomain == 'sastra' ? ' En Cours' : ' En Production' %></h5>
-      <div class="production-cards">
+      <div class="production-cards orders-cards drop-column">
         <%= render @orders.where(step: 'production') %>
       </div>
     </div>
     <div class="col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">home</i> En Stock</h5>
-      <div class="stocked-cards">
+      <div class="stocked-cards orders-cards drop-column">
         <%= render @orders.where(step: 'stocked') %>
       </div>
     </div>
     <div class="col m3 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">local_shipping</i> Livrée</h5>
-      <div class="delivered-cards">
+      <div class="delivered-cards orders-cards drop-column">
         <%= render @orders.where(step: 'delivered') %>
       </div>
     </div>
@@ -44,7 +44,7 @@
 
 <script type="text/javascript">
   $(document).ready(function(){
-    if ($(window).width() < 1050){
+    if ($(window).width() < 1900){
       $('.container').removeClass('container');
     }
 

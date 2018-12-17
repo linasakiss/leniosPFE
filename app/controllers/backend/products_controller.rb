@@ -3,7 +3,6 @@ module Backend
     before_action :set_product, only: %i[show edit update destroy price_history]
 
     def index
-      @cuu = 'hello'
       @products = @current_company.products.filtred_params(params).order(quantity: :desc)
     end
 
@@ -38,7 +37,7 @@ module Backend
         warehouse.products << product
         redirect_to warehouse, notice: "l'article a été ajouté a l'entrepot #{warehouse.name}"
       else
-        render :back, alert: "une erreur s'est produite, essayer encore une fois"
+        return redirect_to(warehouse, alert: 'Erreur Produit vide Non Ajouté')
       end
     end
 

@@ -1,5 +1,5 @@
 require 'rails_helper'
-
+require 'active_support/time'
 RSpec.describe DeliveryNote, type: :model do
   before do
     @user = create(:user)
@@ -13,7 +13,7 @@ RSpec.describe DeliveryNote, type: :model do
   context 'validation tests for date' do
     let!(:delivery_note) { create(:delivery_note , number: 1, company_id:@current_company.id, warehouse_id: @warehouse.id, order_id: 1, note: 'test', duedate: nil) }
     it 'ensure that the date is update if nil' do
-      expect(delivery_note.duedate.hour).to eq(Time.now.hour)
+      expect(delivery_note.duedate.to_i).to eq(Time.now.day)
     end
   end
 
