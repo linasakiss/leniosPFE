@@ -4,7 +4,6 @@ volumes:
 services:
   app:
     environment:
-      - RAILS_SERVE_STATIC_FILES=true
       - RAILS_ENV=production
       - RAKE_ENV=production
     build:
