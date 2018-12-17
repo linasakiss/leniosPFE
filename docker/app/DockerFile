@@ -27,6 +27,7 @@ COPY . .
 
 
 RUN bundle exec rake assets:precompile
+VOLUME ["$RAILS_ROOT/public"]
 
 
 EXPOSE 3000
