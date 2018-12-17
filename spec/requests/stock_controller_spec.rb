@@ -7,4 +7,11 @@ describe 'Stock', type: 'request' do
     host! "#{@current_company.subdomain}.example.com"
     sign_in @user
   end
+
+  describe 'expect layout to be backend' do
+    it 'returns a layout backend' do
+      get warehouses_path
+      expect(response).to render_template(:index, layout: :backend)
+    end
+  end
 end

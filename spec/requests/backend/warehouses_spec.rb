@@ -75,7 +75,7 @@ describe 'Warehouses', type: 'request' do
     context 'with invalid attributes' do
       it 'do not create the record in the database' do
         post warehouses_path, params: { warehouse: attributes_for(:warehouse, name: nil) }
-        expect(response).to render_template(:new)
+        expect(response).to render_template(:new, layout: :backend)
       end
     end
   end
