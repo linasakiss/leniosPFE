@@ -46,6 +46,10 @@ gem 'will_paginate-materialize'
 gem 'wicked_pdf'
 gem 'wkhtmltopdf-binary'
 
+gem 'prawn'
+gem 'prawn-table', '~> 0.1.0'
+
+
 group :development, :test do
   gem 'byebug', platform: :mri
   gem 'faker'
