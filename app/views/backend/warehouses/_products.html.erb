@@ -7,7 +7,7 @@
   </div>
   <div class="panel-body">
     <% if @warehouse.warehouses_products.any? %>
-      <table class="highlight">
+      <table class="highlight responsive-table">
         <%= render 'backend/products/header' %>
         <tbody>
           <%= render @warehouse.products.order(quantity: :desc) %>
