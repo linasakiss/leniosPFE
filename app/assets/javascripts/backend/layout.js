@@ -1,8 +1,13 @@
 $(document).ready(function(){
+  $('.tooltipped').tooltip();
   $('.flash').fadeIn();
+
   setTimeout(function(){
     $('.flash').fadeOut();
+    $('.new-feature').removeClass('pulse');
   }, 5000);
+
+  jQuery(".best_in_place").best_in_place();
 
   $('.modal').modal();
   $('.tabs').tabs();

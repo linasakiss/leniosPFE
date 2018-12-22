@@ -6,7 +6,7 @@ module Ordering::DuedateHelper
     when 4, 5, 6
       'amber accent-2'
     else
-      ''
+      'light-green'
     end
   end
 end

@@ -4,14 +4,14 @@ volumes:
 services:
   app:
     environment:
-      - RAILS_SERVE_STATIC_FILES=true
       - RAILS_ENV=staging
       - RAKE_ENV=staging
     build:
       context: .
       dockerfile: ./docker/app/DockerFile
       args:
-      - railsenv=staging
+        - RAILS_ENV=staging
+        - RAKE_ENV=staging
     depends_on:
       - db
   selenium:
@@ -24,6 +24,8 @@ services:
     image: postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
   web:
     environment:
       - DOMAIN=bivision-stage.blockbrains.solutions

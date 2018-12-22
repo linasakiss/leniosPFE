@@ -1,5 +1,7 @@
 module Backend
   class DeliveryNotesController < BackendController
+    require "prawn"
+
     before_action :set_delivery_note, except: %w[index new create]
     before_action :set_products, only: %w[new create edit update show]
 
@@ -17,6 +19,7 @@ module Backend
       @delivery_note = @current_company.delivery_notes.new(delivery_note_params)
       @delivery_note.transactions.each { |transaction| transaction.order = @delivery_note.order }
       @delivery_note.transactions.each { |transaction| transaction.warehouse = check_warehouse }
+      @delivery_note.transactions.each { |transaction| transaction.date = Time.zone.now }
       respond_to do |format|
         if @delivery_note.save
           format.html { redirect_to @delivery_note, notice: 'Le bon de livraison a été créé avec succès' }
@@ -31,13 +34,10 @@ module Backend
     def show;  end
 
     def generate_pdf
-      respond_to do |format|
-        format.pdf do
-          render template: 'backend/delivery_notes/report',
-                 pdf: "Bon_de_livraison_#{@delivery_note.beautiful_number}",
-                 margin: { top: 30, bottom: 20, left: 25, right: 25 }
-        end
-      end
+      pdf = DeliveryNotePdf.new(@delivery_note, @current_company)
+      send_data pdf.render, filename: "Bon_de_livraison_#{@delivery_note.beautiful_number}.pdf", 
+                            type: "application/pdf",
+                            disposition: "inline"
     end
 
     def edit; end

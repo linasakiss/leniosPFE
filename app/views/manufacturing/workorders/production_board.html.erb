@@ -1,0 +1,56 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Tableau de Production' %>
+<% end %>
+
+  <div class="row">
+    <div class=" col m3 s12 center-align">
+      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">access_time</i> En Attente</h5>
+      <div class="pending-cards drop-column orders-cards">
+        <%= render @open_workorders %>
+        <% if @open_workorders.count.zero? %>
+          <p class="text-holder">
+            Aucune Production n'est en attente <br>
+            <b>Ajouter une commande</b>
+          </p>
+        <% end %>
+      </div>
+    </div>
+    <div class="machines col m7 s12 center-align">
+      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i> En Production</h5>
+      <% @current_company.machines.each do |machine| %>
+        <div class="col s12 m6">
+          <div class="drop-column machine">
+            <div class="machine-header">
+              <div class="machine-header-deco">
+
+              </div>
+              <h5 class="grey-text"><%= machine.name %></h5>
+            </div>
+            <div class="workorders">
+              <%= render machine.workorders %>
+            </div>
+          </div>
+        </div>
+
+      <% end %>
+    </div>
+    <div class="col m2 center-align">
+      <h5 class="grey-text"> <i class="material-icons vertical-mid-align">check_box</i> Terminé</h5>
+      <div class="drop-column">
+        <%= render @closed_workorders %>
+      </div>
+    </div>
+  </div>
+
+<!-- ADD this for (remote) modal transaction forms -->
+<div id="modal-workorder" class="modal">
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+      $('.container').css('width', '90%');
+      $('.container').css('max-width', '1900px');
+      $('.modal').modal();
+  });
+</script>

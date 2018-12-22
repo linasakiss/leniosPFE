@@ -10,27 +10,27 @@
         </div>
     <% end %>
 
-    <div class="input-field ">
+    <div class="input-field " data-hj-whitelist>
         <i class="material-icons prefix">home</i>
 
         <%= f.label :nom_societe %>
         <%= f.text_field :name %>
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">contacts</i>
 
         <%= f.label :nom_du_contact %>
         <%= f.text_field :contact_name, class: 'autocomplete', id: 'autocomplete-input' %>
 
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">contact_phone</i>
 
         <%= f.label :telephone %>
         <%= f.text_field :telephone, class: 'autocomplete', id: 'autocomplete-input' %>
 
     </div>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">contact_mail</i>
 
         <%= f.label :email %>
@@ -38,7 +38,7 @@
 
     </div>
     <br>
-    <div class="input-field">
+    <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">bookmark_border</i>
         <%= f.label :note %>
         <%= f.text_area :note, class: 'materialize-textarea', id: 'textarea1' %>

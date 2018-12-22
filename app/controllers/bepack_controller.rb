@@ -1,6 +1,6 @@
 class BepackController < ApplicationController
   layout 'backend'
-
+  include Authentication
   before_action :find_company
   before_action :authenticate_user!
   before_action :verify_company
@@ -14,10 +14,6 @@ class BepackController < ApplicationController
   end
 
   private
-
-  def find_company
-    @current_company = Company.find_by(subdomain: request.subdomain)
-  end
 
   def verify_company
     redirect_to root_path, alert: "Vous n'etes pas autorisé a visiter cette page" unless @current_company.subdomain == 'bepack'

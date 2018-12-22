@@ -29,12 +29,20 @@ class Order < ApplicationRecord
     result
   end
 
+  def clean_workorders
+    result = workorders.uniq { |workorder| workorder[:product_id] }
+    result.each_with_index do |workorder, i|
+      result[i][:quantity] = workorders.where(product: workorder.product).sum(:quantity)
+    end
+    result
+  end
+
   def beautiful_number
     number.to_s.rjust(4, '0')
   end
 
   def customized_number
-    customer.name + ' - ' + beautiful_number
+    customer.name.truncate(16) + ' - ' + beautiful_number
   end
 
   def assign_number_and_status

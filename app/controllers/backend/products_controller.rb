@@ -3,7 +3,6 @@ module Backend
     before_action :set_product, only: %i[show edit update destroy price_history]
 
     def index
-      @cuu = 'hello'
       @products = @current_company.products.filtred_params(params).order(quantity: :desc)
     end
 

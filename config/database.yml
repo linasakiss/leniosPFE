@@ -16,6 +16,7 @@ development:
 staging:
   <<: *default
   database: Bivision_staging
+  host: db
   username: postgres
 
   # The specified database role being used to connect to postgres.

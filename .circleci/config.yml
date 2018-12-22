@@ -75,11 +75,11 @@ jobs:
       - run:
           name: SSH to blockbrains-staging and Pull Development Branch
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && git fetch && git checkout development && git pull'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP "cd projects/Bivision && git fetch && git reset --hard origin/$CIRCLE_BRANCH"
       - run:
           name: Build images and run containers
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app bundle exec rake -t db:create db:migrate db:seed RAILS_ENV=production && docker-compose -f docker-compose-stage.yml up -d'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build --no-cache && docker-compose -f docker-compose-stage.yml run app bundle exec rake db:create db:migrate db:seed RAILS_ENV=staging && docker-compose -f docker-compose-stage.yml up -d'
             
 workflows:
   version: 2
@@ -98,3 +98,32 @@ workflows:
                   - development
           requires:
             - test
+
+
+  test_and_manual_deploy_staging:
+    jobs:
+      - test:
+          filters:
+            branches:
+              ignore:
+                - master
+                - development    
+      - approve_deployment:
+          type: approval 
+          requires:
+            - test
+          filters:
+            branches:
+              ignore:
+                - master
+                - development
+      - deploy_staging:
+          requires:
+            - approve_deployment
+          filters:
+            branches:
+              ignore:
+                - master
+                - development
+        
+            

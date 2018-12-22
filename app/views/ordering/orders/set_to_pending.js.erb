@@ -1,4 +1,5 @@
 $(document).ready(function(){
+  $('.pending-cards').find('.text-holder').hide();
   $('.card-<%= @order.id%>').fadeOut();
   $('.pending-cards').prepend(" <%= j render @order %>");
 });
