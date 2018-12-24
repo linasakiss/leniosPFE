@@ -13,5 +13,6 @@ $(document).ready(function(){
   $('.tabs').tabs();
 
   $('select').formSelect();
+  $(".select2").select2();
   $('.datepicker').datepicker();
 });

@@ -4,6 +4,15 @@
 select { display: none; }
 select.browser-default { display: block; }
 
+.select2-selection{
+  padding: 7px;
+  height: 45px !important;
+
+  .select2-selection__arrow{
+    height: 42px !important;
+  }
+}
+
 select {
   background-color: $select-background;
   width: 100%;

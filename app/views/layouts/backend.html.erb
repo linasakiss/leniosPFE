@@ -10,7 +10,31 @@
     <%= stylesheet_link_tag    'backend', media: 'all' %>
     <%= javascript_include_tag 'backend' %>
 
-   <% if Rails.env.production? %> 
+
+  </head>
+
+  <body>
+    <%= render partial: 'layouts/navs/sidenav_core' %>
+
+    <div class="content">
+        <div class="container">
+            <% flash.each do |key, value| %>
+                <div class="card-panel flash">
+                  <div class="flash-icon <%= flash_class(key) %>">
+                      <i class="material-icons small"></i>
+                  </div>
+                  <div class="flash-message">
+                    <%= value %>
+                  </div>
+                </div>
+            <% end %>
+           <%= yield %>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-beta/js/materialize.min.js"></script>
+
+    <% if Rails.env.production? %>
         <!-- Hotjar Tracking Code for www.bivision.cloud -->
         <script>
             (function(h,o,t,j,a,r){
@@ -30,29 +54,7 @@
         gtag('js', new Date());
         gtag('config', 'UA-123651066-4');
         </script>
-    <% end %> 
-    
-  </head>
-
-  <body>
-    <%= render partial: 'layouts/navs/sidenav_core' %>
-    <div class="content">
-        <div class="container">
-            <% flash.each do |key, value| %>
-                <div class="card-panel flash">
-                  <div class="flash-icon <%= flash_class(key) %>">
-                      <i class="material-icons small"></i>
-                  </div>
-                  <div class="flash-message">
-                    <%= value %>
-                  </div>
-                </div>
-            <% end %>
-           <%= yield %>
-        </div>
-    </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-beta/js/materialize.min.js"></script>
+    <% end %>
 
   </body>
 </html>

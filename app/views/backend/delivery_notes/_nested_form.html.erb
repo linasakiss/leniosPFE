@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col s7">
           <%= transaction_field.label :article %>
-          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, { class: 'head-select' } %>
+          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, { class: 'head-select browser-default' } %>
         </div>
         <div class="col s4">
           <%= transaction_field.label :quantite %>
@@ -12,7 +12,7 @@
         </div>
         <%= transaction_field.hidden_field :transaction_type, value: "out" %>
         <%= transaction_field.hidden_field :user_id, value: current_user.id %>
-        <%= transaction_field.hidden_field :warehouse_id, value: transaction_field.object.warehouse_id, class: "tran_warehouse"%>
+        <%= transaction_field.hidden_field :warehouse_id, value: transaction_field.object.warehouse_id, class: "tran_warehouse" %>
         <br><br>
         <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
       </div>
@@ -25,7 +25,7 @@
       <div class="row" >
         <div class="col s7" data-hj-whitelist>
           <%= transaction_field.label :article %>
-          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' } %>
+          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, class: 'select2 browser-default' %>
         </div>
         <div class="col s4" data-hj-whitelist>
           <%= transaction_field.label :quantite %>
@@ -50,8 +50,8 @@
     Numerous.init({
       'workorders' : {
         'add' : function(form){
-          $('.head-select').formSelect();
-          $(form).find('input').first().css('display', 'contents');
+          $('.head-select').select2();
+          // $(form).find('input').first().css('display', 'contents');
           var warehouse_id = $("#delivery_note_warehouse_id :selected").val();
           $(".tran_warehouse").val(warehouse_id);
         },

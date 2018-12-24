@@ -38,6 +38,8 @@ gem 'turbolinks', '~> 5'
 gem 'jbuilder', '~> 2.5'
 
 gem 'slack-notifier'
+gem "select2-rails"
+
 gem 'watir', '~> 6.1'
 
 gem 'will_paginate', '~> 3.1.0'

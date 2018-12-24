@@ -50,9 +50,6 @@ class DeliveryNotePdf < Prawn::Document
 						float { text "\n#{@delivery_note&.order&.beautiful_number}\n\n", :size => @caption_size, style: :bold }
 					end
 					stroke_bounds
-					indent(15) do
-						float { text "\n\n#{@delivery_note.warehouse.description}", :size => @caption_size }
-					end
 				end
 		end
 

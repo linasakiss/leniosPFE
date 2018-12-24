@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col s7">
           <%= workorder_field.label :article %>
-          <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, { class: 'head-select' } %>
+          <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, { class: 'head-select browser-default' } %>
         </div>
         <div class="col s4">
           <%= workorder_field.label :quantite %>
@@ -23,7 +23,7 @@
       <div class="row">
         <div class="col s7" data-hj-whitelist>
           <%= workorder_field.label :article %>
-          <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' } %>
+          <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, class: 'browser-default select2' %>
         </div>
         <div class="col s4" data-hj-whitelist>
           <%= workorder_field.label :quantite %>
@@ -48,25 +48,22 @@
     Numerous.init({
       'workorders' : {
         'add' : function(form){
-          $('.head-select').formSelect();
-          $(form).find('input').first().css('display', 'contents');
+          $('.head-select').select2();
+          // $(form).find('input').first().css('display', 'contents');
         },
         'remove' : function(form){
             $(form).find('input').remove();
             $('.numerous-remove-field').remove();
-          console.log('fdaljdfs');
         }
       }
     });
 
 
-$( ".num-remove" ).on( "click", function(e) {
-  // console.log($(this).closest(".input-field").find('input:checkbox:first').val('1'));
-  $(this).parent().find('.destroy_workorder').prop('checked', true);
-  $(this).closest(".input-field").hide();
-  e.preventDefault();
-});
-
-
+    $( ".num-remove" ).on( "click", function(e) {
+      // console.log($(this).closest(".input-field").find('input:checkbox:first').val('1'));
+      $(this).parent().find('.destroy_workorder').prop('checked', true);
+      $(this).closest(".input-field").hide();
+      e.preventDefault();
+    });
   });
 </script>
