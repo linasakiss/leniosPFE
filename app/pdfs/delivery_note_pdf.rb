@@ -8,7 +8,8 @@ class DeliveryNotePdf < Prawn::Document
 		@caption_size = 10
 		@text_size = 11
    # title
-    other_info
+		other_info
+		render_file "Bon_de_livraison_#{@delivery_note.beautiful_number}.pdf"
   end
 
 	def title
@@ -42,7 +43,7 @@ class DeliveryNotePdf < Prawn::Document
 					end
 				end
 				indent(15) do
-					float { text "\n#{@delivery_note.order.customer.email}", align: :left, :size => @caption_size }
+					float { text "\n#{@delivery_note&.order&.customer&.email}", align: :left, :size => @caption_size }
 				end
 					move_down 50
 					indent(15) do
@@ -72,7 +73,7 @@ class DeliveryNotePdf < Prawn::Document
 		  { text: 'Numero Bon de Livraion ', :size => @label_size, :align => :right, :leading => 10, :kerning => true  },
 		  { text: "\t##{@delivery_note.beautiful_number} \n", :size => @label_size, :align => :right, :styles => [:bold], :kerning => true },
 		  { text: 'Date:', size: 14, kerning: true },
-		  { text: "\t\s#{@delivery_note.duedate}",  :styles => [:bold], :size => @label_size, :kerning => true}
+		  { text: "\t\s#{@delivery_note&.duedate}",  :styles => [:bold], :size => @label_size, :kerning => true}
 		], :at => [266, 570]
 		move_down 150
 
