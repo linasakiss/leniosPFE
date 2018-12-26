@@ -8,7 +8,7 @@
         <div class="col s11">
             <nav class="search-bar" style="position: relative;z-index: 1;">
                 <div class="nav-wrapper">
-                    <%= form_tag products_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
+                    <%= form_tag customers_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
                         <div class="input-field" data-hj-whitelist>
 
                             <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
@@ -23,9 +23,12 @@
         <div class="col s1 filter-icon center-align">
             <i class="material-icons small" id="hide-search">filter_list</i>
         </div>
-    </div>
 </div>
 
+ <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
+
+</div>
+</div>
 <div class="panel">
     <div class="panel-heading">
         <h4>Liste des Clients <span class="badge">total <%= @customers.count %></span></h4>
@@ -35,27 +38,54 @@
         </div>
     </div>
     <div class="panel-body">
+      <% if @customers.any? %>
         <table class="highlight responsive-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Nom du Contact</th>
-              <th>Email</th>
-              <th>Téléphone</th>
-            </tr>
-          </thead>
+          <%= render 'header' %>
           <tbody>
-            <% @customers.each do |customer| %>
-                <tr>
-                  <td><%= link_to customer.name, customer %></td>
-                  <td><%= customer.contact_name %></td>
-                  <td><%= customer.email %></td>
-                  <td><%= customer.telephone %></td>
-                </tr>
-              <% end %>
+            <%= render @customers %>
           </tbody>
         </table>
+      <% else %>
+       <div class="col s12 center-align">
+          Pas de Clients trouvés. Ajouter tout d'abord des Clients.
+        </div>
+      <% end %>
     </div>
 </div>
 
 <br>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('.dropdown-trigger').dropdown();
+
+        $('.filter-icon').click(function(){
+            $('.filters').toggleClass('hide');
+        })
+        // Autocomplete for Clients
+
+        var obj = {};
+
+        $.get( "/customers.json", function( customers ) {
+
+            for (const customer of customers) {
+                obj[customer.name] = null;
+            }
+
+            $('input[type=search]').autocomplete({
+                data: obj,
+                onAutocomplete: function(){
+                    $('#seach-form').submit();
+                }
+            });
+        });
+
+        $('.label-icon').addClass('positioning-label');
+    });
+
+
+    $('#hide-search').click(function(){
+        window.location.href = '/customers';
+    })
+
+</script>

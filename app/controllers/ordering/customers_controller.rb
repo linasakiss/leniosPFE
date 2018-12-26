@@ -3,7 +3,7 @@ module Ordering
     before_action :set_customer, only: %i[show edit update destroy]
 
     def index
-      @customers = @current_company.customers
+      @customers = @current_company.customers.filtred_params(params)
     end
 
     def new
