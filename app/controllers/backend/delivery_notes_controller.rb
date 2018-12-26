@@ -6,7 +6,7 @@ module Backend
     before_action :set_products, only: %w[new create edit update show]
 
     def index
-      @delivery_notes = @current_company.delivery_notes.order(number: :desc)
+      @delivery_notes = @current_company.delivery_notes.order(number: :desc).paginate(:page => params[:page], per_page: 10)
     end
 
     def new
