@@ -28,7 +28,7 @@
     </div>
     <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :produit %></p>
-      <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off' %>
+      <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off', value: @production.product&.name %>
     </div>
     <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :numero_commande %></p>

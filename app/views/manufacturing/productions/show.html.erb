@@ -1,0 +1,60 @@
+<% content_for :breadcrumb do %>
+<%= bc_link 'Dashboard', root_path %>
+<%= bc_link 'Productions', productions_path %>
+<%= bc_link 'Show' %>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4>Production</h4>
+    <div class="action-box">
+      <%= link_to icon('edit'), edit_production_path(@production), class: "btn-floating" %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.quantity %></dt>
+          <dd>Quantitée</dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.duration %></dt>
+          <dd>Durée en heures</dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.date %></dt>
+          <dd>Date</dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.product&.name %></dt>
+          <dd>Produit</dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.order_id || "N/A" %></dt>
+          <dd>Numero commande</dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.machine&.name %></dt>
+          <dd>Machine</dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.user&.firstname %></dt>
+          <dd>Utilisateur</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>

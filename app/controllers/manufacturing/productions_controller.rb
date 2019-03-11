@@ -25,6 +25,8 @@ module Manufacturing
     end
 
     def update
+      product = @current_company.products.find_by(name: params["product_name"])
+      @production.product = product if product.present?
       if @production.update(production_params)
         redirect_to @production, notice: 'Production mis a jour'
       else

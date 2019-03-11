@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
     <%= bc_link 'Dashboard', root_path %>
     <%= bc_link 'Productions', productions_path %>
-    <%= bc_link @production.user_id.name, production_path(@production) %>
+    <%= bc_link @production.product&.name, production_path(@production) %>
     <%= bc_link 'Modifier' %>
 <% end %>
 
