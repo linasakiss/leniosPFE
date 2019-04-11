@@ -13,7 +13,7 @@ RSpec.describe DeliveryNote, type: :model do
   context 'validation tests for date' do
     let!(:delivery_note) { create(:delivery_note , number: 1, company_id:@current_company.id, warehouse_id: @warehouse.id, order_id: 1, note: 'test', duedate: nil) }
     it 'ensure that the date is update if nil' do
-      expect(delivery_note.duedate.to_i).to eq(Time.now.day)
+      expect(delivery_note.duedate.to_i).to eq(Time.zone.now.day)
     end
   end
 
@@ -29,7 +29,7 @@ RSpec.describe DeliveryNote, type: :model do
 		it 'ensure that beautiful number is correct' do
 			expect(delivery_note.beautiful_number).to eq('0001')
 		end
-		
+
 	end
 
 end
