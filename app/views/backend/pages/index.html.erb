@@ -40,14 +40,14 @@
   <% if @current_company.company_type.manufacturing %>
     <div class="col s12 m6">
         <%= link_to production_board_path do %>
-            <div class="card menu-card hoverable new-feature" style="background-color: #3c3c3c;">
+            <div class="card menu-card hoverable new-feature bivision-blue">
             <span class="btn light-green pulse" style="position: absolute; top: 20px;right: 20px;">new</span>
                 <h2 class="center-align">Production<br>
                     <span class="lead center-align">Gestion de Production</span>
                 </h2>
                 <br>
-                <%= image_tag 'backend/production.jpg', width: '100%' %>
-            </div>     
+                <%= image_tag 'frontend/production-animation.gif', width: '72%' %>
+            </div>
         <% end %>
     </div>
   <% end %>

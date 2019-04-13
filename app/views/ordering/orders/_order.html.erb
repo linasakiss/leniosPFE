@@ -49,7 +49,7 @@
 
 <div class="card modal card-<%= order.id %>" id="modal-order-<%= order.id %>">
   <div class="card-content white-text" style="background-color:#<%= order.color %>">
-    <%= link_to icon('delete'), order, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraison seront supprimer' }, class: "btn-floating red accent-2", style: 'float:left;' %>
+    <%= link_to icon('delete'), order, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer' }, class: "btn-floating red accent-1", style: 'float:left;' %>
     <% if order.partially_delivered? %>
       <div class="right-align"><span class="new badge" data-badge-caption="Partiel. Livrée"><%= icon('local_shipping', 'tiny') %></span></div>
     <% end %>

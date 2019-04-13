@@ -22,18 +22,53 @@
 </main>
 
 <section id="services" class="services services-3 section section--padding">
-  <div class="container">
-      <div class="row">
-          <div class="preamble col-lg-8 offset-lg-2">
-              <h3 class="title">Gérer Moderne, Gérer Agile</h3>
-              <p class="lead">Bivision vous aide à organiser et gérer votre sociéte d'une manière simple, moderne et digitale.</p>
-          </div>
-      </div>
+    <div class="bivision-blue">
+        <div class="container">
+            <div class="row">
+                <div class="preamble col-lg-8 offset-lg-2">
+                    <h3 class="title white-text">Gérer Moderne, Gérer Agile</h3>
+                    <p class="lead">Bivision vous aide à organiser et gérer votre sociéte d'une manière simple, moderne et digitale.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+   <div class="features carousel-materialize carousel-slider text-center">
+        <div class="carousel-fixed-item text-center">
+
+        </div>
+
+        <div class="carousel-item-m bivision-blue white-text" href="#two!">
+            <%= image_tag 'frontend/ordering-animation.gif', class: 'moqup-animaton' %>
+            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
+            <h3 class="carousel-title" style="color:white">Organisez, suivez et ne ratez plus vos<br><span class="big">COMMANDES</span></h2>
+        </div>
+         <div class="carousel-item-m bivision-blue white-text" href="#one!">
+            <%= image_tag 'frontend/stock-animation.gif', class: 'moqup-animaton' %>
+            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
+            <h3 class="carousel-title" style="color:white">Optimisez et Maitrisez vos états de<br><span class="big">STOCKS</span></h2>
+        </div>
+        <div class="carousel-item-m bivision-blue  white-text" href="#three!">
+            <%= image_tag 'frontend/production-animation.gif', class: 'moqup-animaton' %>
+            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
+            <h3 class="carousel-title" style="color:white">Modernisez et revolutionnez la gestion de<br><span class="big">PRODUCTION</span></h2>
+        </div>
+        <div class="carousel-item-m bivision-blue white-text" href="#four!">
+            <%= image_tag 'frontend/ordering-animation.gif', class: 'moqup-animaton' %>
+            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
+            <h3 class="carousel-title" style="color:white">Optimisez la gestion de vos <br><span class="big">STOCKS</span></h2>
+        </div>
+  </div>
+
+    <br><br><br>
+    <div class="container">
+
       <div class="row">
           <div class="service col-lg-4 mb-5 mb-lg-0">
               <%= image_tag 'frontend/stock.png', width: '75%' %>
               <br><br>
-              <h4 class="service__header">Gestion de Stock</h4>
+              <h4 class="service__header white-texte" style="color:white">Gestion de Stock</h4>
               <p class="service__text pr-4">
                   Avec BiVision, vous ne perdez plus l'oeuil sur votre marchandise. Definissez vos Articles, Matières Première ou produits finis. Ajouter vos entrepots ou magasins et prenez le controle sur vos Stocks.             </p>
               <ul class="service__list list-unstyled mb-0">
@@ -46,7 +81,7 @@
           <div class="service col-lg-4 mb-5 mb-lg-0">
               <%= image_tag 'frontend/orders.png', width: '83%' %>
               <br>
-              <h4 class="service__header">Gestion des Commandes</h4>
+              <h4 class="service__header white-texte" style="color:white">Gestion des Commandes</h4>
 
               <p class="service__text pr-4">
                 Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grace au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des delais et des livraisons.
@@ -61,7 +96,7 @@
           <div class="service col-lg-4">
               <%= image_tag 'frontend/production.png', width: '85%' %>
               <br><br>
-              <h4 class="service__header">Gestion de Production</h4>
+              <h4 class="service__header white-texte" style="color:white">Gestion de Production</h4>
               <p class="service__text pr-4">
                  Un système puissant, agile et moderne pour gerer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de controller intelligemment votre production.
               </p>
@@ -73,6 +108,7 @@
               </ul>
           </div>
       </div>
+    </div>
   </div>
 </section>
 
@@ -139,7 +175,8 @@
       <div class="container">
           <div class="row">
               <div class="preamble col-lg-8 offset-lg-2">
-                  <h3 class="title">Bivision est l'outil de gestion optimal pour</h3>
+                <br><br>
+                  <h3 class="title" style="color:white;">Bivision est l'outil de gestion optimal pour</h3>
                   <p class="lead">
                       Les petites et moyennes entreprises.
                     <br>Les Sociétés industrielles
@@ -277,3 +314,25 @@
       </div>
   </div>
 </section>
+
+<script>
+    $(document).ready(function(){
+
+    var carousel = $('.carousel-materialize.carousel-slider').carousel({
+        fullWidth: true,
+        indicators: true,
+        duration: 500,
+        noWrap: true
+    });
+
+    var i = 0;
+
+    setInterval(function(){
+        i = i + 1
+        var mod = i % 4
+
+        $('.carousel-materialize').carousel('set', mod);
+
+    }, 11000);
+    });
+</script>

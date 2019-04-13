@@ -1,0 +1,82 @@
+.features{
+  height: 100vh !important;
+}
+
+.half-screen{
+  width: 50% !important;
+  height: 100% !important;
+}
+
+.bivision-blue{
+  background-color: #0b0a60;
+}
+
+.bivision-gradient-white{
+  background-image: linear-gradient(white, #0b0a60);
+}
+
+.moqup{
+  -webkit-transform: scale(1);
+	transform: scale(1);
+	-webkit-transition: .3s ease-in-out;
+	transition: .8s ease-in-out;
+
+  width: 62% !important;
+  position: absolute;
+  right: -160px;
+  top: 12%;
+
+  @media (max-width: 550px) {
+    width: 100% !important;
+    position: relative;
+    right: 0px;
+  }
+}
+
+.moqup:hover{
+  right: -130px;
+  width: 65% !important;
+
+  @media (max-width: 550px) {
+    width: 100% !important;
+    right: 0px;
+  }
+}
+
+
+.carousel-title{
+  font-weight: 300;
+  position: absolute;
+  left: 70px;
+  bottom:  20%;
+  text-align: right;
+
+  @media (max-width: 550px) {
+    left: auto;
+    right: quto;
+    width: 80%;
+    margin: auto;
+    bottom: -7%;
+    position: relative;
+    line-height: normal;
+  }
+
+  .big{
+    font-size: 48px;
+    font-weight: 700;
+  }
+}
+
+
+.moqup-animaton{
+  position: absolute;
+  left: 40px;
+  width: 45% !important;
+  top:  10%;
+
+  @media (max-width: 550px) {
+    width: 100% !important;
+    position: relative;
+    left: 0px;
+  }
+}

@@ -6,8 +6,8 @@
     <% if @warehouse.blank? %>
       <td><%= product.quantity %></td>
       <td>
-        <a class='dropdown-trigger btn' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons'>add_box</i></a>
-        <a class='dropdown-trigger btn red accent-2' href='#' data-target='out-product-<%= product.id %>'><i class='material-icons'>indeterminate_check_box</i></a>
+        <a class='dropdown-trigger btn light-green lighten-2' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons'>add_box</i></a>
+        <a class='dropdown-trigger btn red accent-1' href='#' data-target='out-product-<%= product.id %>'><i class='material-icons'>indeterminate_check_box</i></a>
       </td>
     <% else %>
       <td><%= product.warehouses_products.find_by(warehouse_id: @warehouse.id).quantity %></td>
@@ -16,12 +16,12 @@
           warehouse_id: @warehouse.id,
           type: 'in',
           product_id: product.id),
-        remote: true, class: 'waves-effect waves-light btn' %>
+        remote: true, class: 'waves-effect waves-light btn light-green lighten-2' %>
         <%= link_to icon('indeterminate_check_box'), new_in_place_warehouse_transactions_path(
           warehouse_id: @warehouse.id,
           type: 'out',
           product_id: product.id),
-        remote: true, class: 'waves-effect waves-light btn red accent-2 ' %>
+        remote: true, class: 'waves-effect waves-light btn red accent-1 ' %>
       </td>
     <% end %>
   </tr>

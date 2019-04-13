@@ -1,11 +1,19 @@
 @charset "UTF-8";
 
+
+// Materialiaze components
+@import "../materialize-src/sass/components/color-variables";
+@import "../materialize-src/sass/components/color-classes";
+@import 'sass/components/variables';
+@import 'sass/components/carousel';
+
 // Bootstrap
 
 @import 'frontend/bootstrap';
 
 // Custom
 
+@import 'frontend/custom';
 @import 'frontend/main';
 @import 'frontend/iconsmind';
 @import 'frontend/socicons';
