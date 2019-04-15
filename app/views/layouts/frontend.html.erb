@@ -36,12 +36,12 @@
 
   <body class="bivision-blue">
 
-    <main id="main" class="main main-4">
-        <div class="gradient"></div>
-        <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center">
+    <main id="main" class="main main-4 ">
+        <div class="gradient  "></div>
+        <nav class=" navbar navbar-1 navbar-expand-lg navbar-light justify-content-center ">
             <div class="container">
                 <a class="navbar-brand" href="/">
-                    <h4><b>Bi</b>Vision</h4>
+                    <h4 class="white-texte"><b>Bi</b>Vision</h4>
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -49,27 +49,32 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav mx-auto fill-flex justify-content-center">
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Home
-                            </a>
+                         <!--   <a class="nav-link dropdown-toggle" href="/" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Accueil
+                            </a> -->
+                        <!--
                             <div class="dropdown-menu" aria-labelledby="navbarDropdown">
                                 <a class="dropdown-item" href="index.html">Hosting</a>
                                 <a class="dropdown-item" href="index2.html">SEO</a>
                                 <a class="dropdown-item" href="index3.html">VPN</a>
                                 <a class="dropdown-item" href="index4.html">Ecommerce</a>
-                            </div>
+                            </div> -->
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#services">Services</a>
+                               <%= link_to 'Tour', root_path(anchor: 'services'), class: "nav-link" %>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="#tour">Tour</a>
+                        <%= link_to 'Fonctionnalités', root_path(anchor: 'fonctionnalités'), class: "nav-link" %>
+                           
                         </li>
+                        
+                        
                         <li class="nav-item">
-                            <a class="nav-link" href="#testimonials">Testimonials</a>
+                           <%= link_to 'Prix', root_path(anchor: 'pricing'), class: "nav-link" %>
+                        
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#pricing">Pricing</a>
+                         <li class="nav-item">
+                           <%= link_to 'Qui somme nous ?', who_are_we_path , class: "nav-link" %>
                         </li>
                     </ul>
                     <ul class="navbar-nav ml-auto justify-content-end align-items-start align-items-lg-center">
@@ -83,7 +88,7 @@
 
          <%= yield %>
 
-    <footer id="footer" class="footer-4 section--gradient__3">
+    <footer id="footer" class="footer-4 section--gradient__2 bivision-gradient">
         <div class="footer__top section section--padding">
             <div class="container">
                 <div class="row">
@@ -91,9 +96,10 @@
                         <h2 style="color: white;">BiVision</h2>
                     </div>
                     <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
-                        <h3 class="title">Tout ce dont vous avez besoin<br> pour révolutionner votre entreprise</h3>
-                        <p class="lead">Demonstrating core competencies to in turn innovate. Create stakeholder engagement so that we gain traction.</p>
-                        <a href="#" class="btn btn-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center">Devenez Bivision Beta Partner<i class="icon icon-Right ml-2"></i></a>
+                        <h3 class="title">Une nouvelle vision<br> pour révolutionner votre entreprise</h3>
+                        <p class="lead">Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et production .</p>
+                         <%= link_to 'Devenez Bivision Beta Partner', new_partner_request_path, class: "btn btn-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center" %>
+                         <i class="icon icon-Right ml-2"></i>
                     </div>
                 </div>
             </div>
@@ -102,24 +108,37 @@
             <div class="container">
                 <div class="row">
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white">Truly Unlimited</h5>
-                        <p>Make as many sites as you want.</p>
+                        <h5 class="color--white">Information</h5>
+                        <%= link_to 'Notre Equipe', who_are_we_path %>
+                        <p><a href="#questions">Questions Fréquentes</a></p>
+                        <p> <%= link_to 'Comment nous rejoindre ?', new_partner_request_path %></p>
                     </div>
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white">Forever Yours</h5>
-                        <p>Pay once with no tricky charges.</p>
+                        <h5 class="color--white">La companie BlockBrains</h5>
+                        <%= link_to 'Qui somme nous ?', who_are_we_path , class: "nav-link" %>
                     </div>
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white">5 Star Support</h5>
-                        <p>20-day money back guarantee.</p>
+                        <h5 class="color--white">Nous Suivre</h5>
+                        <p>Facebook</p>
+                        <p>Instagram</p>
+                        <p>Twitter</p>
                     </div>
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white">Frequent Updates</h5>
-                        <p>We make it better. Constantly.</p>
+                        <h5 class="color--white">Contactez Nous</h5>
+                        <p>  Block Brains S.a.r.l
+                            Rue Abdelhakim Kortas
+                            4022, Akouda, Tunisia
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
     </footer>
+
+    <script type="text/javascript" >
+
+
+
+    </script>
   </body>
 </html>

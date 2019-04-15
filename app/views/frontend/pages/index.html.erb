@@ -4,7 +4,9 @@
               <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
                   <h1 class="main-content__title mb-3 mb-lg-4 h1">Business Intelligence Vision Software</h1>
                   <p class="main-content__lead lead mb-4">Logiciel de gestion moderne et simple pour les petites et moyennes Entreprises.</p>
-                  <a href="#" class="btn btn-warning bg-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center text-light">Devenir Beta Partner<i class="icon icon-Right ml-2"></i></a>
+                      <%= link_to 'Devenez Bivision Beta Partner', new_partner_request_path, class: "btn btn-warning bg-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center text-light" %>
+                  <i class="icon icon-Right ml-2"></i>
+                  
               </div>
           </div>
       </div>
@@ -17,16 +19,17 @@
       </div>
   </div>
   <div class="main-layer">
-      <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 50,100 100,0 100,100 0,100"></polygon></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" style="fill:#0b0a60;" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 50,100 100,0 100,100 0,100"></polygon></svg>
   </div>
 </main>
 
-<section id="services" class="services services-3 section section--padding">
+
+<section id="services" class="services services-3 section section--padding ">
     <div class="bivision-blue">
         <div class="container">
             <div class="row">
                 <div class="preamble col-lg-8 offset-lg-2">
-                    <h3 class="title white-text">Gérer Moderne, Gérer Agile</h3>
+                    <h3 class="title white-texte white-text">Gérer Moderne, Gérer Agile</h3>
                     <p class="lead">Bivision vous aide à organiser et gérer votre sociéte d'une manière simple, moderne et digitale.</p>
                 </div>
             </div>
@@ -34,7 +37,7 @@
     </div>
 
 
-   <div class="features carousel-materialize carousel-slider text-center">
+   <div class="features carousel-materialize carousel-slider text-center ">
         <div class="carousel-fixed-item text-center">
 
         </div>
@@ -42,49 +45,52 @@
         <div class="carousel-item-m bivision-blue white-text" href="#two!">
             <%= image_tag 'frontend/ordering-animation.gif', class: 'moqup-animaton' %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title" style="color:white">Organisez, suivez et ne ratez plus vos<br><span class="big">COMMANDES</span></h2>
+            <h3 class="carousel-title white-texte" style="color:white">Organisez, suivez et ne ratez plus vos<br><span class="big">COMMANDES</span></h2>
         </div>
          <div class="carousel-item-m bivision-blue white-text" href="#one!">
             <%= image_tag 'frontend/stock-animation.gif', class: 'moqup-animaton' %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title" style="color:white">Optimisez et Maitrisez vos états de<br><span class="big">STOCKS</span></h2>
+            <h3 class="carousel-title white-texte" style="color:white">Optimisez et Maitrisez vos états de<br><span class="big">STOCKS</span></h2>
         </div>
         <div class="carousel-item-m bivision-blue  white-text" href="#three!">
             <%= image_tag 'frontend/production-animation.gif', class: 'moqup-animaton' %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title" style="color:white">Modernisez et revolutionnez la gestion de<br><span class="big">PRODUCTION</span></h2>
+            <h3 class="carousel-title white-texte" style="color:white">Modernisez et revolutionnez la gestion de<br><span class="big">PRODUCTION</span></h2>
         </div>
         <div class="carousel-item-m bivision-blue white-text" href="#four!">
             <%= image_tag 'frontend/ordering-animation.gif', class: 'moqup-animaton' %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title" style="color:white">Optimisez la gestion de vos <br><span class="big">STOCKS</span></h2>
+            <h3 class="carousel-title white-texte" style="color:white">Optimisez la gestion de vos <br><span class="big">STOCKS</span></h2>
         </div>
   </div>
+
+    <br>
+
 
     <br><br><br>
     <div class="container">
 
-      <div class="row">
+      <div class="row" id="fonctionnalités">
           <div class="service col-lg-4 mb-5 mb-lg-0">
-              <%= image_tag 'frontend/stock.png', width: '75%' %>
+           <%= image_tag 'frontend/stock.png', width: '75%' %>
               <br><br>
               <h4 class="service__header white-texte" style="color:white">Gestion de Stock</h4>
               <p class="service__text pr-4">
-                  Avec BiVision, vous ne perdez plus l'oeuil sur votre marchandise. Definissez vos Articles, Matières Première ou produits finis. Ajouter vos entrepots ou magasins et prenez le controle sur vos Stocks.             </p>
+                  Avec BiVision, vous ne perdez plus l'oeuil sur votre marchandise. Definissez vos Articles, Matières Premières ou produits finis. Ajouter vos Entrepôts ou magasins et prenez le contrôle sur vos Stocks.             </p>
               <ul class="service__list list-unstyled mb-0">
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Multi- Entrepot / Magasin</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Produits finis / Matiere Premieres</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Prix d'achats et de ventes</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Analyses des Prix, Couts et mouvements</li>
+                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Multi- Entrepôts / Magasin</li>
+                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Produits finis / Matiéres Premières</li>
+                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Prix d'achat et de vente</li>
+                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Analyse des Prix, Coûts et mouvements</li>
               </ul>
           </div>
           <div class="service col-lg-4 mb-5 mb-lg-0">
-              <%= image_tag 'frontend/orders.png', width: '83%' %>
+             <%= image_tag 'frontend/orders.png', width: '83%' %>
               <br>
               <h4 class="service__header white-texte" style="color:white">Gestion des Commandes</h4>
 
               <p class="service__text pr-4">
-                Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grace au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des delais et des livraisons.
+                Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des délais et des livraisons.
               </p>
               <ul class="service__list list-unstyled mb-0">
                   <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Gestion des Commandes</li>
@@ -94,11 +100,11 @@
               </ul>
           </div>
           <div class="service col-lg-4">
-              <%= image_tag 'frontend/production.png', width: '85%' %>
+         <%= image_tag 'frontend/production.png', width: '85%' %>
               <br><br>
               <h4 class="service__header white-texte" style="color:white">Gestion de Production</h4>
               <p class="service__text pr-4">
-                 Un système puissant, agile et moderne pour gerer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de controller intelligemment votre production.
+                 Un système puissant, agile et moderne pour gerer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de contrôler intelligemment votre production.
               </p>
               <ul class="service__list list-unstyled mb-0">
                   <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Gestion des Bons de Travail</li>
@@ -111,14 +117,29 @@
     </div>
   </div>
 </section>
+</div>
 
-<section id="tour" class="tour-4 section section--gradient__2">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section id="tour" class="tour-4 section bivision-gradient">
   <div class="container">
       <div class="row">
           <div class="col-lg-6 left-side order-2 order-lg-1">
               <div class="preamble preamble--light text-left">
-                  <h3 class="title">Aperçu sur BiVision</h3>
-                  <p class="lead">Vous n'étiez jamais aussi bien équiper pour maitriser votre Entreprise.</p>
+                  <h3 class="title white-texte">Aperçu sur BiVision</h3>
+                  <p class="lead">Vous n'étiez jamais aussi bien équipé pour maitriser votre Entreprise.</p>
               </div>
               <nav>
                   <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
@@ -126,14 +147,14 @@
                           <i class="icon icon-Sidebar-Window icon--md"></i>
                           <div>
                               <h5 class="header">Simple mais puissant et méthodique</h5>
-                              <p class="pr-4">BiVision vous offre des modules differents pour vous permettre de gerer d'une façon moderne et digitale en restant simple et intuitive.</p>
+                              <p class="pr-4">BiVision vous offre des modules differents pour vous permettre de gerer d'une façon moderne et digitale en restant simple et intuitif</p>
                           </div>
                       </a>
                       <a class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
                           <i class="icon icon-Big-Data icon--md"></i>
                           <div>
                               <h5 class="header">Profitez de la puissance du cloud</h5>
-                              <p class="pr-4">Vous n'avez pas à vous souçiez d'un serveur interne ou d'un reseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.</p>
+                              <p class="pr-4">Vous n'avez pas à vous soucier d'un serveur interne où d'un reseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.</p>
                           </div>
                       </a>
                   </div>
@@ -146,37 +167,41 @@
   </div>
 </section>
 
-<section id="features" class="features-6 section section--padding section--gradient__4">
+<section id="features" class="features-6 section section--padding">
   <div class="container">
       <div class="row">
           <div class="preamble col-lg-8 offset-lg-2">
-              <h3 class="title">Accessible et Securisé partout ou vous êtes</h3>
+              <h3 class="title white-texte">Accessible et Securisé partout où vous êtes</h3>
               <p class="lead">Un Systėme puissant développé avec les dernières Technologies.</p>
+
           </div>
       </div>
       <div class="row">
           <div class="col-lg-6 text-center feature mb-5 mb-lg-0">
-              <%= image_tag 'frontend/cloud.png', width: '65%' %>
+          <%= image_tag 'frontend/cloud.gif', width: '85%' %>
+            <!--  <%= image_tag 'frontend/cloud.png', width: '65%' %> -->
               <br><br>
-              <h4 class="mb-3">Basé Cloud</h4>
+              <h4 class="mb-3 white-texte">Basé Cloud</h4>
               <p class="pr-4 pl-4">Profitez de toute la puissance, flexibilité et sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.</p>
           </div>
           <div class="col-lg-6 text-center">
-              <%= image_tag 'frontend/mobile.png', width: '58%' %><br><br>
-              <h4 class="mb-3">Accessible via Smartphone</h4>
-              <p class="pr-4 pl-4">Bivision est accessible et optimisé pour tous les Smartphones. Ne perdez plus l'oeuil sur votre société. Même si vous êtes en déplacement, vous pouvez suivre les resultats et états de votre société en temps reel depuis votre appareil mobile</p>
+          <%= image_tag 'frontend/phone1.gif', width: '85%' %>
+           <!--   <%= image_tag 'frontend/mobile.png', width: '58%' %>--><br><br>
+              <h4 class="mb-3 white-texte">Accessible via Smartphone</h4>
+              <p class="pr-4 pl-4">Bivision est accessible et optimisé pour tous les Smartphones. Ne perdez plus l'oeil sur votre société. Même si vous êtes en déplacement, vous pouvez suivre les resultats et l'état de votre société en temps reel depuis votre appareil mobile</p>
           </div>
       </div>
   </div>
 </section>
 
+<!--
 <section class="section">
   <section id="clients" class="clients-3 section">
       <div class="container">
           <div class="row">
               <div class="preamble col-lg-8 offset-lg-2">
                 <br><br>
-                  <h3 class="title" style="color:white;">Bivision est l'outil de gestion optimal pour</h3>
+                  <h3 class="title white-texte" style="color:white;">Bivision est l'outil de gestion optimal pour</h3>
                   <p class="lead">
                       Les petites et moyennes entreprises.
                     <br>Les Sociétés industrielles
@@ -187,20 +212,20 @@
           </div>
       </div>
   </section>
+-->
 
-
-<section id="pricing" class="pricing-4 section section--padding__top">
+<section id="pricing" class="pricing-4 section section--padding__top bivision-gradient">
   <div class="container">
       <div class="row">
           <div class="preamble preamble--light col-lg-8 offset-lg-2">
-              <h3 class="title">Bivision Pricing</h3>
+              <h3 class="title white-texte">Bivision Pricing</h3>
               <p class="lead">Un logiciel si puissant, pour des prix si fins</p>
           </div>
       </div>
       <div class="row no-gutters">
           <div class="pricing-card col-lg-3 d-flex align-items-start flex-column mb-4 mb-lg-0">
               <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title mb-4">Novice</h5>
+                  <h5 class="pricing-card__title white-texte mb-4">Novice</h5>
                   <div class="pricing-card__icon">
                       <i class="icon-Male"></i>
                   </div>
@@ -217,7 +242,7 @@
           </div>
           <div class="pricing-card col-lg-3 d-flex align-items-start flex-column mb-4 mb-lg-0">
               <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title mb-4">StartUp</h5>
+                  <h5 class="pricing-card__title white-texte mb-4">StartUp</h5>
                   <div class="pricing-card__icon">
                       <i class="icon-Business-ManWoman"></i>
                   </div>
@@ -236,7 +261,7 @@
           </div>
           <div class="pricing-card col-lg-3 d-flex align-items-start flex-column mb-4 mb-lg-0">
               <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title mb-4">Professionel</h5>
+                  <h5 class="pricing-card__title white-texte mb-4">Professionel</h5>
                   <div class="pricing-card__icon">
                       <i class="icon-Conference"></i>
                   </div>
@@ -257,7 +282,7 @@
           </div>
           <div class="pricing-card col-lg-3 d-flex align-items-start flex-column mb-4 mb-lg-0">
               <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title mb-4">Monopole</h5>
+                  <h5 class="pricing-card__title white-texte mb-4">Monopole</h5>
                   <div class="pricing-card__icon">
                       <i class="icon-University"></i>
                   </div>
@@ -280,35 +305,35 @@
   </div>
 </section>
 
-<section id="faq" class="faq-2 section section--padding__wmargin section--gradient__4">
+<section id="questions" class="faq-2 section section--padding__wmargin bivision-blue">
   <div class="container">
-      <div class="row">
+      <div class="row" >
           <div class="col-lg-6">
               <div class="question">
-                  <h5>Some FAQ should follow for this section</h5>
-                  <p>Just some text as Placeholder, change with QA, before going for sales</p>
+                  <h5 class="white-texte">Bivision c'est pour qui ?</h5>
+                  <p>Bivision convient à n'importe quelle entreprise qui a le besoin de suivre l'états de ses commandes , articles , entrepots , machines et production le tout dans une même plateforme. </p>
               </div>
               <div class="question">
-                  <h5>Programmatically gain traction?</h5>
-                  <p>Bob called an all-hands this afternoon to be inspired is to become creative, innovative and energized we want this philosophy to trickle down to all our stakeholders.</p>
+                  <h5 class="white-texte">Comment accéder a Bivision ?</h5>
+                  <p>Aprés envoie de votre demande, Notre équipe l'étudiera et en cas d'acceptation nous vous contacterons dans les plus brefs délais pour vous créer un compte et vous permettre de vous connecter a notre plateforme et profitez de tous ses avantages</p>
               </div>
               <div class="question">
-                  <h5>Bake it in can I just chime in on that?</h5>
-                  <p>We need to harvest synergy effects we need more paper who's responsible for the ask for this request?. Strategic fit ladder up / ladder back to the strategy nor reach out.</p>
+                  <h5 class="white-texte">Dois-je me déplacer pour payer le service?</h5>
+                  <p>Nous avons pensez a vous en mettant en place un mode de paiement par carte a travers notre plateforme.</p>
               </div>
           </div>
           <div class="col-lg-6">
               <div class="question">
-                  <h5>Out of the loop ramp up customer centric?</h5>
-                  <p>Out of the loop ramp up customer centric, so quick-win baseline screw the pooch, or player-coach.  Tbrand terrorists message the initiative.</p>
+                  <h5 class="white-texte">Je ne sais pas utiliser Bivision</h5>
+                  <p>Pas d'inquiétude l'utilisation est trés simple , vous trouvez toute une documentation facile a suivre pour débuter , En plus nous vous accompagnerons en cas de probléme.</p>
               </div>
               <div class="question">
-                  <h5>Programmatically gain traction?</h5>
-                  <p>Old boys club drill down, after I ran into Helen at a restaurant, I realized she was just office pretty curate. After I ran into Helen at a restaurant, I realized she was just office pretty.</p>
+                  <h5 class="white-texte">Mes données sont elles sécurisées ?</h5>
+                  <p>Oui biensur vos informations sont sécurisées et stockés dans nos serveurs réguliérement maintenus et seul vous aurez accés a vos données</p>
               </div>
               <div class="question">
-                  <h5>Can we try some other colours?</h5>
-                  <p>Race without a finish line run it up the flagpole open door policy mobile friendly. Old boys club drill down, after I ran into Helen at a restaurant realized.</p>
+                  <h5 class="white-texte">Pourquoi les prix sont variables ?</h5>
+                  <p>On ne vous facture que les modules que vous voulez utilisez , nous proposons ainsi des packs variables selon votre utilisation.</p>
               </div>
           </div>
       </div>

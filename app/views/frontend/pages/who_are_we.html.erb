@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Bivision Software - Gérer votre societé d'une façon moderne</title>
+    <%= csrf_meta_tags %>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700%7COpen+Sans:400,600" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <%= stylesheet_link_tag    'frontend', media: 'all' %>
+    <%= javascript_include_tag 'frontend' %>
+
+   <% if Rails.env.production? %>
+        <!-- Hotjar Tracking Code for www.bivision.cloud -->
+        <script>
+            (function(h,o,t,j,a,r){
+                h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+                h._hjSettings={hjid:1096756,hjsv:6};
+                a=o.getElementsByTagName('head')[0];
+                r=o.createElement('script');r.async=1;
+                r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+                a.appendChild(r);
+            })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+        </script>
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123651066-4"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-123651066-4');
+        </script>
+    <% end %>
+
+  </head>
+
+  <body>
+
+    <main id="main" class="main main-4">
+
+
+
+
+        <div class="gradient"></div>
+      
+        </div>
+
+        <div class="pricing-4 section section--padding__top bivision-gradient">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 text-center">
+                        <h2 style="color: white;">BiVision Powered By <%= image_tag 'frontend/logo_site_blanc.png', width: '33%' %></h2>
+                    </div>
+                    <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
+                        <h3 class="title">Le Fruit d'une equipe passionée<br> pour révolutionner votre entreprise</h3>
+                        <p class="lead">Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et production .</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    <section id="tour" class="tour-4 section bivision-blue">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 left-side order-2 order-lg-1">
+                    <div class="preamble preamble--light text-left">
+                        <h3 class="title">L'Equipe BiVision</h3>
+                        <p class="lead">Différents , mais tous Unis par la même passion.</p>
+                    </div>
+                    <nav>
+                        <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
+                            <a class="nav-item nav-link active d-flex align-items-center mb-4" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
+                                <i class="icon icon-Support icon--md"></i>
+                                <div>
+                                    <h5 class="header">La communication</h5>
+                                    <p class="pr-4">Toujours a l'écoute toutes l'equipe echange les idées et les avis entre eux mais aussi avec les clients pour avoir une solution la plus proche possible de la demande</p>
+                                </div>
+                            </a>
+                            <a class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
+                                <i class="icon icon-Heart icon--md"></i>
+                                <div>
+                                    <h5 class="header">L'Ambition</h5>
+                                    <p class="pr-4">Un de nos principaux critére de sélection, Pour garantir un produit de qualité mais aussi fait avec amour . </p>
+                                </div>
+                            </a>
+                              <a class="nav-item nav-link active d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="true">
+                                <i class="icon icon-Idea-4 icon--md"></i>
+                                <div>
+                                    <h5 class="header">Le Savoir</h5>
+                                    <p class="pr-4">Toute l'equipe est toujours en quete de connaisance et pour être a l'affut des dernieres technologies utilisées des workshop et showcase sont mis en places régulierement . </p>
+                                </div>
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+                <div class="col-lg-6 right-side order-1 order-lg-2">
+                        <%= image_tag 'frontend/prod.gif', width: '150%' %>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+  </body>
+</html>

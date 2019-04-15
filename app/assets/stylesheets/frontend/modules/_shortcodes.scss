@@ -25,7 +25,7 @@
 }
 
 .gradient-wrapper {
-  background-image: radial-gradient(ellipse farthest-side at 100% 100%, #1cafc6 20%, #007fb2 50%, #012690 110%);
+  background-image: radial-gradient(ellipse farthest-side at 100% 100%,#0B0B53 5%,#2B3393 60%,#1f2e5a 120%);
 }
 
 .section {
@@ -98,15 +98,15 @@
   }
 
   &--gradient__1 {
-    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #ffb29b 10%, #e56699 30%, #341e7e 109%);
+    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #2f11d4 10%, #230ba7 30%, #341e7e 109%);
   }
 
   &--gradient__2 {
-    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #17a2b8 5%, #2cb376 60%, #35e65d 120%);
+    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #007fb2 5%, #0b0a60 60%, #0b0a60 120%);
   }
 
   &--gradient__3 {
-    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #1cafc6 20%, #4ecf3e 50%, #3ecf8e 110%);
+    background-image: radial-gradient(ellipse nearest-side at 100% 100%, #281cd3 2%, #0b0a60 60%, #0b0a60 110%);
   }
 
   &--gradient__4 {
@@ -118,6 +118,14 @@
   }
 
   &--gradient__6 {
-    background-image: radial-gradient(ellipse farthest-side at 100% 100%,#97c9d5 5%,#1b5494 60%,#1f2e5a 120%);
+    background-image: radial-gradient(ellipse farthest-side at 100% 100%,#0B0B53 5%,#2B3393 60%,#1f2e5a 120%);
+  }
+
+  &--gradient__7 {
+    background-image: radial-gradient(ellipse farthest-side at 100% 100%,#1f2e5a 120%, #2B3393 80%,#0B0B53 5%);
+  }
+
+  &--gradient__8 {
+    background-image: radial-gradient(ellipse farthest-side at 100% 100%, rgb(25, 25, 99) 50%, rgb(198, 198, 219) 90%, #0B0B63 120%);
   }
 }

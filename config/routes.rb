@@ -12,6 +12,7 @@ Rails.application.routes.draw do
     root 'frontend/pages#index'
     scope module: :frontend do
       resources :partner_requests, only: [:new]
+      get 'who_are_we', to: 'pages#who_are_we'
     end
   end
 
