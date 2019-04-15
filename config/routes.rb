@@ -38,7 +38,7 @@ Rails.application.routes.draw do
         end
         resources :transactions, only: %i[index new create show edit update] do
           collection do
-            get 'new_in_place'
+            get 'new_in_place', format: :js
           end
         end
       end

@@ -11,6 +11,8 @@ module Ordering
       @orders = @current_company.orders.includes(:workorders).order(duedate: :asc)
     end
 
+    def show; end
+
     def new
       @order = @current_company.orders.new
       @workorders = @order.workorders.new
@@ -48,7 +50,6 @@ module Ordering
         redirect_to board_orders_path, alert: "Erreur: #{@order.erros}"
       end
     end
-
 
     def set_to_production
       @order.production!

@@ -38,7 +38,7 @@ gem 'turbolinks', '~> 5'
 gem 'jbuilder', '~> 2.5'
 
 gem 'slack-notifier'
-gem "select2-rails"
+gem 'select2-rails'
 
 gem 'watir', '~> 6.1'
 
@@ -50,7 +50,6 @@ gem 'wkhtmltopdf-binary'
 
 gem 'prawn'
 gem 'prawn-table', '~> 0.1.0'
-
 
 group :development, :test do
   gem 'byebug', platform: :mri
@@ -72,6 +71,7 @@ group :test do
   gem 'factory_bot_rails'
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
+  gem 'webdrivers'
   gem 'launchy'
   gem 'simplecov', require: false
   gem 'database_cleaner'

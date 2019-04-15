@@ -1,0 +1,14 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link 'Commandes', orders_path %>
+    <%= bc_link @order.beautiful_number %>
+<% end %>
+
+<div class="container">
+  <div class="panel">
+    <div class="card center-align">
+      <%= render 'order_extended', order: @order %>
+    </div>
+
+  </div>
+</div>

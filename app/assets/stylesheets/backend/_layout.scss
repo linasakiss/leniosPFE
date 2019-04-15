@@ -1,7 +1,16 @@
 @import '../../materialize-src/sass/materialize';
 
+body{
+  background-color: #0b0a6010;
+  font-weight: 300;
+}
+
 .bivision-blue{
   background-color: #0b0a60;
+}
+
+.bivision-blue-btn{
+  background-color: #0b034a87;
 }
 
 a{

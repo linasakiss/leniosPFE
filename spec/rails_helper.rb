@@ -9,6 +9,7 @@ require 'rspec/rails'
 require 'spec_helper'
 require 'support/factory_bot'
 require 'support/devise_spec_helpers'
+require 'support/spec_helpers'
 # Add additional requires below this line. Rails is not loaded until this point!
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
@@ -62,22 +63,34 @@ RSpec.configure do |config|
   # Filter lines from Rails gems in backtraces.
   config.filter_rails_from_backtrace!
 
+
+  config.before(:each, type: :system, js: true) do
+    # if ENV['SELENIUM_DRIVER_URL'].present?
+    #   driven_by :selenium, using: :chrome,
+    #                        options: {
+    #                            browser: :remote,
+    #                            url: ENV.fetch('SELENIUM_DRIVER_URL'),
+    #                            desired_capabilities: :chrome}
+    # else
+      # driven_by :selenium_chrome_headless
+    # end
+  end
+
   config.before(:each, type: :system) do
     driven_by :rack_test
   end
 
   config.before(:each, type: :system, js: true) do
-    if ENV['SELENIUM_DRIVER_URL'].present?
-      driven_by :selenium, using: :chrome,
-                           options: {
-                               browser: :remote,
-                               url: ENV.fetch('SELENIUM_DRIVER_URL'),
-                               desired_capabilities: :chrome}
-    else
+    # if ENV['SELENIUM_DRIVER_URL'].present?
+      # driven_by :selenium, using: :chrome,
+      #                       options: {
+      #                         browser: :remote,
+      #                         url: ENV.fetch('SELENIUM_DRIVER_URL'),
+      #                         desired_capabilities: :chrome}
+    # else
       driven_by :selenium_chrome_headless
-    end
+    # end
   end
-
   config.before(:suite) do
     DatabaseCleaner.strategy = :transaction
     DatabaseCleaner.clean_with(:truncation)

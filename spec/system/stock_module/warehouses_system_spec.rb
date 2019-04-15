@@ -1,14 +1,11 @@
 require 'rails_helper'
 
 RSpec.describe "Warehouses management", :type => :system do
-  include DeviseSpecHelpers
+  include SpecHelpers
 
   before do
-    @user = create(:user)
-    @current_company = @user.companies.first
+    setup_account_and_sign_in
     @warehouse = create(:warehouse, company: @current_company)
-    host! "http://#{@current_company.subdomain}.example.com"
-    sign_in @user
   end
 
   it 'enables me to create warehouses' do
