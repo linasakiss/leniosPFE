@@ -10,9 +10,13 @@
       <table class="highlight responsive-table">
         <%= render 'backend/products/header' %>
         <tbody>
+        <div class="row align center" > <%= will_paginate @products %>  </div> 
           <%= render @warehouse.products.order(quantity: :desc) %>
         </tbody>
       </table>
+      <br>
+      <br>
+      <div class="row align center" > <%= will_paginate @products %>  </div> 
     <% else %>
       <div class="col s12 center-align">
         Ajouter tout d'abord des articles ou des transactions au entrepot

@@ -8,6 +8,7 @@ class WarehousesController < BackendController
 
   def show
     @transaction = @warehouse.transactions.new
+    @products = @warehouse.products.paginate(:page => params[:page], per_page: 25)
   end
 
   def new
