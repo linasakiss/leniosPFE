@@ -3,7 +3,7 @@ module Manufacturing
     before_action :find_production, only: [:show, :edit, :update, :destroy]
 
     def index
-      @productions = @current_company.productions.order(date: :desc)
+      @productions = @current_company.productions.order(date: :desc).paginate(:page => params[:page], per_page: 50)
     end
 
     def show; end
