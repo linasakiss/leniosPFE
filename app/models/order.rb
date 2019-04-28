@@ -10,6 +10,7 @@ class Order < ApplicationRecord
   validates :customer, presence: true
   validates :duedate, presence: true
 
+
   after_create :assign_number_and_status
 
   enum step: %w[pending production stocked delivered archived]

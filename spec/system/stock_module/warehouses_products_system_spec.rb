@@ -5,7 +5,7 @@ RSpec.describe "Warehouse Products management", :type => :system do
 
   before do
     setup_account_and_sign_in
-    @warehouse = create(:warehouse, company: @current_company)
+    seed_warehouse
   end
 
   it 'enables me to create products within a warehouse' do

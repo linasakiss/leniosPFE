@@ -5,9 +5,8 @@ RSpec.describe "Warehouse Transactions management", :type => :system, js: true d
 
   before do
     setup_account_and_sign_in
-    @warehouse = create(:warehouse, company: @current_company)
-    @product = create(:product, company: @current_company)
-    @warehouse.products << @product
+    seed_warehouse
+    seed_warehouse_products
   end
 
   it 'enables me to create in/out transactions within a warehouse with correct warehouse product count' do

@@ -5,6 +5,25 @@ body{
   font-weight: 300;
 }
 
+a{
+  color: $secondary-color;
+}
+// general classes and components
+
+#error_explanation{
+  padding: 24px;
+  text-align: center;
+
+  ul{
+    color: rgb(253, 131, 131);
+  }
+
+  h2{
+    font-size: 24px;
+    color: grey;
+  }
+}
+
 .bivision-blue{
   background-color: #0a035c !important
 }
@@ -96,6 +115,22 @@ nav{
 
   }
 }
-.pagination li.active a {
-  color: #fff;
+
+.pagination{
+  margin-top: 30px;
+  margin-bottom: 26px;
+  color: grey;
+
+  em {
+    padding: 8px;
+    background: $secondary-color;
+    color: white;
+    font-style: normal;
+    margin: 4px;
+    border-radius: 8px;
+  }
+
+  a {
+    margin: 8px;
+  }
 }

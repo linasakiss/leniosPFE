@@ -9,13 +9,26 @@ class Transaction < ApplicationRecord
 
   after_create :update_product_count
   after_create :update_warehouse_product_relation
-  after_commit :update_product_count, on: :update
-  after_commit :update_warehouse_product_relation, on: :update
-  # after_commit :update_swiver, on: :create
+
+  after_commit :update_date,
+               :update_product_count,
+               :update_warehouse_product_relation,
+                on: :create
+
+  after_commit :update_product_count,
+               :update_warehouse_product_relation,
+                on: :update
+
 
   validates :quantity, numericality: { other_than: 0.0 }
   validates :quantity, presence: true
   validates :transaction_type, presence: true, inclusion: { in: %w(in out) }
+
+  def update_date
+    return if date.present?
+
+    update_column(:date, Time.zone.now)
+  end
 
   def update_product_count
     if transaction_type == 'in'
