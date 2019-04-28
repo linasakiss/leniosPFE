@@ -2,11 +2,9 @@
       <div class="container">
           <div class="row">
               <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-                  <h1 class="main-content__title mb-3 mb-lg-4 h1">Business Intelligence Vision Software</h1>
-                  <p class="main-content__lead lead mb-4">Logiciel de gestion moderne et simple pour les petites et moyennes Entreprises.</p>
-                      <%= link_to 'Devenez Bivision Beta Partner', new_partner_request_path, class: "btn btn-warning bg-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center text-light" %>
-                  <i class="icon icon-Right ml-2"></i>
-                  
+                <h1 class="main-content__title mb-3 mb-lg-4 h1">Business Intelligence Vision Software</h1>
+                <p class="main-content__lead lead mb-4">Logiciel de gestion moderne et simple pour les petites et moyennes Entreprises.</p>
+                <%= link_to 'Devenez Bivision Beta Partner', new_partner_request_path, class: "btn btn-warning bg-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center text-light" %>
               </div>
           </div>
       </div>
@@ -19,13 +17,13 @@
       </div>
   </div>
   <div class="main-layer">
-      <svg xmlns="http://www.w3.org/2000/svg" style="fill:#0b0a60;" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 50,100 100,0 100,100 0,100"></polygon></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" style="fill:#0a035c;" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 50,100 100,0 100,100 0,100"></polygon></svg>
   </div>
 </main>
 
 
-<section id="services" class="services services-3 section section--padding ">
-    <div class="bivision-blue">
+<section id="services" class="services services-3 section section--padding bivision-gradient-right">
+    <div>
         <div class="container">
             <div class="row">
                 <div class="preamble col-lg-8 offset-lg-2">
@@ -37,37 +35,35 @@
     </div>
 
 
-   <div class="features carousel-materialize carousel-slider text-center ">
+    <div class="features carousel-materialize carousel-slider text-center ">
         <div class="carousel-fixed-item text-center">
 
         </div>
 
-        <div class="carousel-item-m bivision-blue white-text" href="#two!">
-            <%= image_tag 'frontend/ordering-animation.gif', class: 'moqup-animaton' %>
+        <div class="carousel-item-m bivision-gradient-right white-text" href="#two!">
+            <%= image_tag 'frontend/testcomp.gif', class: 'moqup-animaton', autoplay: true, controls: true %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
             <h3 class="carousel-title white-texte" style="color:white">Organisez, suivez et ne ratez plus vos<br><span class="big">COMMANDES</span></h2>
         </div>
-         <div class="carousel-item-m bivision-blue white-text" href="#one!">
-            <%= image_tag 'frontend/stock-animation.gif', class: 'moqup-animaton' %>
+         <div class="carousel-item-m bivision-gradient-right white-text" href="#one!">
+            <%= image_tag 'frontend/testphone.gif', class: 'moqup-animaton' %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
             <h3 class="carousel-title white-texte" style="color:white">Optimisez et Maitrisez vos états de<br><span class="big">STOCKS</span></h2>
         </div>
-        <div class="carousel-item-m bivision-blue  white-text" href="#three!">
-            <%= image_tag 'frontend/production-animation.gif', class: 'moqup-animaton' %>
+        <div class="carousel-item-m bivision-gradient-right  white-text" href="#three!">
+            <%= image_tag 'frontend/testprod.gif', class: 'moqup-animaton' %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
             <h3 class="carousel-title white-texte" style="color:white">Modernisez et revolutionnez la gestion de<br><span class="big">PRODUCTION</span></h2>
         </div>
-        <div class="carousel-item-m bivision-blue white-text" href="#four!">
-            <%= image_tag 'frontend/ordering-animation.gif', class: 'moqup-animaton' %>
+        <div class="carousel-item-m bivision-gradient-right white-text" href="#four!">
+            <%= image_tag 'frontend/testcomp.gif', class: 'moqup-animaton' %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
             <h3 class="carousel-title white-texte" style="color:white">Optimisez la gestion de vos <br><span class="big">STOCKS</span></h2>
         </div>
-  </div>
+    </div>
 
-    <br>
-
-
-    <br><br><br>
+</section>
+<section class="bivision-gradient-right section--padding">
     <div class="container">
 
       <div class="row" id="fonctionnalités">
@@ -75,16 +71,16 @@
            <%= image_tag 'frontend/stock.png', width: '75%' %>
               <br><br>
               <h4 class="service__header white-texte" style="color:white">Gestion de Stock</h4>
-              <p class="service__text pr-4">
+              <p class="service__text pr-4 white-texte">
                   Avec BiVision, vous ne perdez plus l'oeuil sur votre marchandise. Definissez vos Articles, Matières Premières ou produits finis. Ajouter vos Entrepôts ou magasins et prenez le contrôle sur vos Stocks.             </p>
-              <ul class="service__list list-unstyled mb-0">
+              <ul class="service__list list-unstyled mb-0 white-texte">
                   <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Multi- Entrepôts / Magasin</li>
                   <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Produits finis / Matiéres Premières</li>
                   <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Prix d'achat et de vente</li>
                   <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Analyse des Prix, Coûts et mouvements</li>
               </ul>
           </div>
-          <div class="service col-lg-4 mb-5 mb-lg-0">
+          <div class="service col-lg-4 mb-5 mb-lg-0 white-texte">
              <%= image_tag 'frontend/orders.png', width: '83%' %>
               <br>
               <h4 class="service__header white-texte" style="color:white">Gestion des Commandes</h4>
@@ -99,8 +95,8 @@
                   <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Synchronisation avec les Stocks</li>
               </ul>
           </div>
-          <div class="service col-lg-4">
-         <%= image_tag 'frontend/production.png', width: '85%' %>
+          <div class="service col-lg-4 white-texte">
+              <%= image_tag 'frontend/production.png', width: '85%' %>
               <br><br>
               <h4 class="service__header white-texte" style="color:white">Gestion de Production</h4>
               <p class="service__text pr-4">
@@ -117,23 +113,8 @@
     </div>
   </div>
 </section>
-</div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<section id="tour" class="tour-4 section bivision-gradient">
+<section id="tour" class="tour-4 section bivision-gradient-right-diagonal">
   <div class="container">
       <div class="row">
           <div class="col-lg-6 left-side order-2 order-lg-1">
@@ -178,14 +159,14 @@
       </div>
       <div class="row">
           <div class="col-lg-6 text-center feature mb-5 mb-lg-0">
-          <%= image_tag 'frontend/cloud.gif', width: '85%' %>
+          <%= image_tag 'frontend/testcomp.gif', width: '85%' %>
             <!--  <%= image_tag 'frontend/cloud.png', width: '65%' %> -->
               <br><br>
               <h4 class="mb-3 white-texte">Basé Cloud</h4>
               <p class="pr-4 pl-4">Profitez de toute la puissance, flexibilité et sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.</p>
           </div>
           <div class="col-lg-6 text-center">
-          <%= image_tag 'frontend/phone1.gif', width: '85%' %>
+          <%= image_tag 'frontend/testphone.gif', width: '85%' %>
            <!--   <%= image_tag 'frontend/mobile.png', width: '58%' %>--><br><br>
               <h4 class="mb-3 white-texte">Accessible via Smartphone</h4>
               <p class="pr-4 pl-4">Bivision est accessible et optimisé pour tous les Smartphones. Ne perdez plus l'oeil sur votre société. Même si vous êtes en déplacement, vous pouvez suivre les resultats et l'état de votre société en temps reel depuis votre appareil mobile</p>

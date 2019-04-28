@@ -8,7 +8,7 @@
 }
 
 .bivision-blue{
-  background-color: #0b0a60 !important;
+  background-color: #0a035c !important
 }
 
 .white-texte{
@@ -16,16 +16,28 @@
 }
 
 .bivision-gradient{
-  background: radial-gradient(#007fb2 10%, #0b0a60 55%) !important;
+  background: radial-gradient(#007fb2 10%, #0a035c 55%) !important;
+}
+
+.bivision-gradient-right{
+  background: linear-gradient(to left, #007fb2 10%, #0a035c 55%) !important;
+}
+
+.bivision-gradient-right-diagonal{
+  background: linear-gradient(to bottom left, #007fb2 6%, #0a035c 28%) !important;
+}
+
+.bivision-gradient-bottom{
+  background: linear-gradient(#0a035c 10%, #007fb2 55%) !important;
 }
 
 
 .bivision-blue-btn{
-  background-color: #0b034a87;
+  background-color: #0a035c;
 }
 
 .bivision-gradient-white{
-  background-image: linear-gradient(white, #0b0a60);
+  background-image: linear-gradient(white, #0a035c);
 }
 
 .moqup{
@@ -83,13 +95,24 @@
 
 .moqup-animaton{
   position: absolute;
-  left: 40px;
-  width: 45% !important;
+  left: 50px;
+  width: 40% !important;
   top:  10%;
 
   @media (max-width: 550px) {
     width: 100% !important;
     position: relative;
     left: 0px;
+    margin-bottom: 22px;
   }
+}
+
+.carousel-title {
+
+  .big{
+    @media (max-width: 550px) {
+      font-size: 36px;
+    }
+  }
+
 }

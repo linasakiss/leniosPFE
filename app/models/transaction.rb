@@ -7,7 +7,6 @@ class Transaction < ApplicationRecord
 
   enum transaction_type: %i[in out]
 
-
   after_create :update_product_count
   after_create :update_warehouse_product_relation
   after_commit :update_product_count, on: :update

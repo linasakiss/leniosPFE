@@ -64,7 +64,7 @@ class Order < ApplicationRecord
   end
 
   def partially_delivered?
-    return true if transactions.where(transaction_type: 'out').map(&:product).map(&:is_final_product).include?(true)
+    return true if transactions.includes(:product).where(transaction_type: 'out', products: { is_final_product: true } ).any?
     false
   end
 

@@ -1,5 +1,6 @@
 <div style="background-color:#<%= order.color %>" class="card order-card card-<%= order.id %> z-depth-3">
-  <a class="modal-trigger" href="#modal-order-<%= order.id %>">
+
+  <%= link_to order_path(order), remote: true do %>
     <div class="card-content white-text">
       <% if order.partially_delivered? && order.step !=  'delivered' %>
         <div class="right-align"><span class="new badge deep-orange lighten-2" data-badge-caption="Partiel. Livrée"><%= icon('local_shipping', 'tiny') %></span></div>
@@ -11,7 +12,8 @@
       <p><%= order.note %>
       </p>
     </div>
-  </a>
+  <% end %>
+
   <div class="card-content white">
     <span class="waves-effect waves-light btn-small <%= duedate_to_color(order.duedate) %>"><i class="material-icons left">access_time</i><%= order.duedate.strftime('%d %b') %></span>
     <span class="card-title activator grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">more_vert</i></span>
@@ -47,6 +49,6 @@
   </div>
 </div>
 
-<div class="card modal card-<%= order.id %>" id="modal-order-<%= order.id %>">
-  <%= render 'order_extended', order: order %>
-</div>
+<% if false %>
+
+<% end %>
