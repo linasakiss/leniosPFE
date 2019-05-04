@@ -34,7 +34,7 @@
       </ul>
       <ul class="collapsible">
         <li>
-          <div class="collapsible-header"><i class="material-icons">content_copy</i>Dupliquer le Bon de travail</div>
+          <a class="collapsible-header"><i class="material-icons">content_copy</i>Dupliquer le Bon de travail</a>
           <div class="collapsible-body">
             <span>Afin de pouvoir attribuer cette commande à plusieur Employés/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.</span>
             <%= form_for @workorder, url: duplicate_manufacturing_workorder_path(@workorder) do |f| %>

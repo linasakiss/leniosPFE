@@ -21,11 +21,23 @@ module SpecHelpers
   end
 
   def seed_warehouse_products
-    @product = create(:product, company: @current_company)
+    @product = create(:final_product, company: @current_company)
     @warehouse.products << @product
   end
 
   def seed_customer
     @customer = create(:customer, company: @current_company)
+  end
+
+  def seed_order(customer)
+    @order = create(:order, company: @current_company, customer: customer)
+  end
+
+  def seed_machine
+    @machine = create(:machine, company: @current_company)
+  end
+
+  def seed_production
+    @production = create(:production, company: @current_company, user: @user, machine: @machine)
   end
 end

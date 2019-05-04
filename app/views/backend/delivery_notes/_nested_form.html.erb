@@ -25,7 +25,7 @@
       <div class="row" >
         <div class="col s7" data-hj-whitelist>
           <%= transaction_field.label :article %>
-          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, class: 'select2 browser-default' %>
+          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, class: 'select2 browser-default select-transaction-product' %>
         </div>
         <div class="col s4" data-hj-whitelist>
           <%= transaction_field.label :quantite %>

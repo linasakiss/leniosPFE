@@ -1,5 +1,7 @@
 source 'https://rubygems.org'
 
+ruby "2.5.1"
+
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?('/')
   "https://github.com/#{repo_name}.git"
@@ -8,7 +10,6 @@ end
 gem 'best_in_place'
 
 gem 'bootsnap'
-
 
 gem 'rails', '~> 5.2'
 
@@ -37,8 +38,9 @@ gem 'turbolinks', '~> 5'
 
 gem 'jbuilder', '~> 2.5'
 
-gem 'slack-notifier'
 gem 'select2-rails'
+
+gem 'slack-notifier'
 
 gem 'watir', '~> 6.1'
 
@@ -56,6 +58,7 @@ group :development, :test do
   gem 'faker'
   gem 'rspec-rails'
   gem 'rubocop'
+  gem 'rubocop-performance'
 end
 
 group :development do
@@ -69,6 +72,7 @@ group :development do
 end
 
 group :test do
+  gem 'capybara-select2'
   gem 'factory_bot_rails'
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'

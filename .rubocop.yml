@@ -87,3 +87,5 @@ Style/IfUnlessModifier:
 
 Style/FormatStringToken:
   Enabled: false
+
+require: rubocop-performance

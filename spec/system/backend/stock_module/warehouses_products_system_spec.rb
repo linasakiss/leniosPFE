@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Warehouse Products management", :type => :system do
+RSpec.describe 'Warehouse Products management', :type => :system do
   include SpecHelpers
 
   before do

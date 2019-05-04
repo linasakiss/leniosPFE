@@ -11,9 +11,9 @@
       </div>
       <span class="card-title activator grey-text text-darken-4"><%= workorder&.product&.name %>
         <% if workorder.machine.blank? %>
-          <span class="waves-effect waves-light btn-small light-green activator"> <%= 're' if workorder.complete? %>Lancer</span>
+          <a class="waves-effect waves-light btn-small light-green activator" name="launch-production"> <%= 're' if workorder.complete? %>Lancer</a>
         <% else %>
-          <span class="waves-effect red lighten-1 waves-light btn-small activator">Arreter</span>
+          <a class="waves-effect red lighten-1 waves-light btn-small activator" name="stop-production">Arreter</a>
 
         <% end %>
 

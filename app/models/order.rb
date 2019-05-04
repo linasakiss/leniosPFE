@@ -25,7 +25,7 @@ class Order < ApplicationRecord
       result = result.where(customer_id: params[:customer])
     end
     if params[:search].present?
-      result = result.where('note ilike :search', search: "%#{params[:search].strip}%")
+      result = result.joins(:customer).where('customers.name ILIKE :search OR orders.note ILIKE :search OR CAST (number AS VARCHAR) ILIKE :search', search: "%#{params[:search].strip}%")
     end
     result
   end

@@ -7,7 +7,7 @@ class Workorder < ApplicationRecord
 
   validates :quantity, presence: true
 
-  enum status: %w[pending open production stock archieved]
+
 
   def user_name
     user&.firstname

@@ -1,6 +1,6 @@
 <div style="background-color:#<%= order.color %>" class="card order-card card-<%= order.id %> z-depth-3">
 
-  <%= link_to order_path(order), remote: true do %>
+  <%= link_to order_path(order), class: "extend-order-#{ order.id }", remote: true do %>
     <div class="card-content white-text">
       <% if order.partially_delivered? && order.step !=  'delivered' %>
         <div class="right-align"><span class="new badge deep-orange lighten-2" data-badge-caption="Partiel. Livrée"><%= icon('local_shipping', 'tiny') %></span></div>

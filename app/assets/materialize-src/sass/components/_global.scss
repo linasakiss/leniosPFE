@@ -170,7 +170,6 @@ video.responsive-video {
     border-radius: 2px;
     text-align: center;
     vertical-align: top;
-    height: 30px;
 
     a {
       color: #444;
@@ -182,7 +181,7 @@ video.responsive-video {
 
     &.active a { color: #fff; }
 
-    &.active { background-color: $primary-color; }
+    &.active { background-color: $secondary-color; }
 
     &.disabled a {
       cursor: default;

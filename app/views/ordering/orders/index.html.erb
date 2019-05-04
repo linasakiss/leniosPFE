@@ -93,32 +93,10 @@
 
         $('.filter-icon').click(function(){
             $('.filters').toggleClass('hide');
-        })
-
-        // Autocomplete for Products
-
-        var obj = {};
-
-        $.get( "/orders.json", function( products ) {
-
-            for (const order of orders) {
-                obj[order.note] = null;
-            }
-
-            $('input[type=search]').autocomplete({
-                data: obj,
-                onAutocomplete: function(){
-                    $('#seach-form').submit();
-                }
-            });
         });
-
-        $('.label-icon').addClass('positioning-label');
     });
-
 
     $('#hide-search').click(function(){
         window.location.href = '/orders';
-    })
+    });
 </script>
-

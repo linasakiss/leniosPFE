@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Warehouse Transactions management", :type => :system, js: true do
+RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
   include SpecHelpers
 
   before do
@@ -15,9 +15,9 @@ RSpec.describe "Warehouse Transactions management", :type => :system, js: true d
     # first Inbound Transaction
 
     click_on 'Entrée en stock'
-    fill_in 'product_name', :with => @product.name
-    fill_in 'transaction[quantity]', :with => '121'
-    fill_in 'transaction[note]', :with => 'inbound transaction test'
+    fill_in 'product_name', with: @product.name
+    fill_in 'transaction[quantity]', with: '121'
+    fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
 
     expect(page).to have_text('inbound transaction test')
@@ -26,9 +26,9 @@ RSpec.describe "Warehouse Transactions management", :type => :system, js: true d
     # Second Inbound Transaction
 
     click_on 'Entrée en stock'
-    fill_in 'product_name', :with => @product.name
-    fill_in 'transaction[quantity]', :with => '9'
-    fill_in 'transaction[note]', :with => 'inbound transaction test 2'
+    fill_in 'product_name', with: @product.name
+    fill_in 'transaction[quantity]', with: '9'
+    fill_in 'transaction[note]', with: 'inbound transaction test 2'
     click_button 'Entrée en stock'
 
     expect(page).to have_text('inbound transaction test 2')
@@ -38,9 +38,9 @@ RSpec.describe "Warehouse Transactions management", :type => :system, js: true d
     # first Outbound Transaction
 
     click_on 'Sortie de stock'
-    fill_in 'product_name', :with => @product.name
-    fill_in 'transaction[quantity]', :with => '30'
-    fill_in 'transaction[note]', :with => 'outbound transaction test'
+    fill_in 'product_name', with: @product.name
+    fill_in 'transaction[quantity]', with: '30'
+    fill_in 'transaction[note]', with: 'outbound transaction test'
     click_button 'Sortie de stock'
 
     expect(page).to have_text('outbound transaction test')
@@ -50,9 +50,9 @@ RSpec.describe "Warehouse Transactions management", :type => :system, js: true d
     # Second Outbound Transaction
 
     click_on 'Sortie de stock'
-    fill_in 'product_name', :with => @product.name
-    fill_in 'transaction[quantity]', :with => '22'
-    fill_in 'transaction[note]', :with => 'outbound transaction test 2'
+    fill_in 'product_name', with: @product.name
+    fill_in 'transaction[quantity]', with: '22'
+    fill_in 'transaction[note]', with: 'outbound transaction test 2'
     click_button 'Sortie de stock'
 
     expect(page).to have_text('outbound transaction test 2')

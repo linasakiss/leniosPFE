@@ -1,5 +1,5 @@
 <%= link_to order do %>
-  <tr>
+  <tr onclick="window.location='<%= order_path order %>';">
     <td>#<%= order.beautiful_number %></td>
     <td><%= order&.customer&.name&.capitalize %></td>
     <td><%= order&.company&.name %></td>

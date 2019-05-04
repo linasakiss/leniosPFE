@@ -1,6 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_workorder, only: [:update, :set_workorder_to_waiting, :show, :duplicate]
+
     def production_board
       workorders = @current_company.workorders.includes(:order).where(orders: { step: ['production', 'pending'] }, machine_id: nil).order('orders.duedate')
       @open_workorders = workorders.reject(&:complete?)
