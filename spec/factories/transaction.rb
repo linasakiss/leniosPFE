@@ -7,8 +7,8 @@ FactoryBot.define do
   end
 
   factory :invalid_transaction, class: 'Transaction' do |f|
-    f.quantity nil
-    f.user nil
-    f.product nil
+    f.quantity { nil }
+    f.user { nil }
+    f.product { nil }
   end
 end

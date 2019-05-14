@@ -7,7 +7,7 @@ jobs:
   test:
     docker:
       # specify the version you desire here
-       - image: circleci/ruby:2.4.1-node-browsers
+       - image: circleci/ruby:2.5.1-node-browsers
          environment:
             PGHOST: 127.0.0.1
             PGUSER: bivision
@@ -18,6 +18,10 @@ jobs:
             POSTGRES_USER: bivision
             POSTGRES_DB: Bivision_test
             POSTGRES_PASSWORD: ""
+
+       - image: selenium/standalone-chrome
+
+
 
     working_directory: ~/repo
 
@@ -64,6 +68,8 @@ jobs:
       - store_artifacts:
           path: /tmp/test-results
           destination: test-results
+
+
   deploy_staging:
     docker:
        - image: circleci/ruby:2.4.1-node-browsers
@@ -80,50 +86,53 @@ jobs:
           name: Build images and run containers
           command: |
             ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build --no-cache && docker-compose -f docker-compose-stage.yml run app bundle exec rake db:create db:migrate db:seed RAILS_ENV=staging && docker-compose -f docker-compose-stage.yml up -d'
-            
+
 workflows:
   version: 2
+
+  test_flow:
+    jobs:
+      - test:
+          filters:
+            branches:
+              ignore:
+                - master
+                - development
+                - /^demo.*/
+
   test_and_deploy_staging:
     jobs:
       - test:
           filters:
-              branches:
-                only:
-                  - master
-                  - development
-      - deploy_staging:
-          filters:
-              branches:
-                only:
-                  - development
-          requires:
-            - test
-
-
-  test_and_manual_deploy_staging:
-    jobs:
-      - test:
-          filters:
             branches:
-              ignore:
-                - master
-                - development    
-      - approve_deployment:
-          type: approval 
-          requires:
-            - test
-          filters:
-            branches:
-              ignore:
-                - master
+              only:
                 - development
+
       - deploy_staging:
+          requires:
+            - test
+          filters:
+            branches:
+              only:
+                - development
+
+
+  manual_test_and_deploy_staging:
+    jobs:
+      - approve_deployment:
+          type: approval
+          filters:
+            branches:
+              only: /^demo.*/
+      - test:
           requires:
             - approve_deployment
           filters:
             branches:
-              ignore:
-                - master
-                - development
-        
-            
+              only: /^demo.*/
+      - deploy_staging:
+          requires:
+            - test
+          filters:
+            branches:
+              only: /^demo.*/

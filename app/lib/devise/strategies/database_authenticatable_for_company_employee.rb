@@ -6,7 +6,7 @@ module Devise
         hashed = false
 
         if validate(resource){ hashed = true; resource.valid_password?(password) } &&
-           custom_validate(resource)
+          #  custom_validate(resource)
           resource.after_database_authentication
           success!(resource)
         end
@@ -23,7 +23,7 @@ module Devise
 
       def set_company
         return Company.find_by(subdomain: request.subdomain.gsub('.bivision-stage', '')) if Rails.env.staging?
-        Company.find_by(subdomain: request.subdomain) 
+        Company.find_by(subdomain: request.subdomain)
       end
     end
   end

@@ -1,4 +1,4 @@
-.carousel {
+.carousel-materialize {
   &.carousel-slider {
     top: 0;
     left: 0;
@@ -15,7 +15,7 @@
       z-index: 1;
     }
 
-    .carousel-item {
+    .carousel-item-m{
       width: 100%;
       height: 100%;
       min-height: $carousel-height;
@@ -43,7 +43,7 @@
   transform-style: preserve-3d;
   transform-origin: 0% 50%;
 
-  .carousel-item {
+  .carousel-item-m {
     visibility: hidden;
     width: $carousel-item-width;
     height: $carousel-item-height;
@@ -83,8 +83,8 @@
   }
 
   // Materialbox compatibility
-  &.scrolling .carousel-item .materialboxed,
-  .carousel-item:not(.active) .materialboxed {
+  &.scrolling .carousel-item-m .materialboxed,
+  .carousel-item-m:not(.active) .materialboxed {
     pointer-events: none;
   }
 }

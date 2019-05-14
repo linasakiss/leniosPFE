@@ -19,14 +19,14 @@
 
         <div class="input-field" data-hj-whitelist >
             <%= f.label :amount %>
-            <%= f.number_field :amount, step: 0.001, value: price_type == 'sell' ? @product.sell_price : @product.buy_price %>
+            <%= f.number_field :amount, step: 0.001, value: price_type == 1 ? @product.sell_price : @product.buy_price %>
         </div>
 
         <br>
         <br>
 
         <div class="actions">
-            <%= f.submit 'Ajouter Prix', class: "btn #{'orange accent-1' unless price_type == 'sell' }" %>
+            <%= f.submit 'Ajouter Prix', class: "btn #{'orange accent-1' unless price_type == 1 }" %>
         </div>
 
         <br>

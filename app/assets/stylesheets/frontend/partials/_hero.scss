@@ -140,7 +140,7 @@
         top: 0;
         width: 100%;
         bottom: 160px;
-        background-image: radial-gradient(ellipse farthest-side at 100% 100%, #1cafc6 20%, #007fb2 50%, #012690 110%);
+        background-image: radial-gradient(ellipse farthest-side at 100% 100%, #037dae 20%, #5abbb5 50%, #0b136e 110%);
         content: "";
       }
     }
@@ -360,7 +360,7 @@
   &.main-4 {
     position: relative;
     overflow: hidden;
-    background-image: radial-gradient(ellipse farthest-side at 100% 100%, #dbf6c8 20%, #1cafc6 50%, #31b75b 110%);
+    background-image: radial-gradient(ellipse farthest-side at 55% 100%, #5cbeb6 25%, #1cafc6 50%, #0e1c6b 110%);
 
     .main-content {
       position: relative;
@@ -443,6 +443,7 @@
         width: 100%;
         height: 500px;
         fill: $white;
+
 
         @media (max-width: 1680px) {
           height: 440px;

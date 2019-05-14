@@ -59,7 +59,7 @@
     <div class="panel-heading">
         <h4>Liste des Commandes <span class="badge">total  <%= @orders.count %></span></h4>
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_order_path, class: "btn-floating #{ 'pulse' unless @current_company.orders.any? }"  %>
+            <%= link_to icon('add_circle_outline'), new_order_path, class: "btn-floating #{ 'pulse' unless Order.any? }"  %>
         </div>
     </div>
     <div class="panel-body ">
@@ -93,32 +93,10 @@
 
         $('.filter-icon').click(function(){
             $('.filters').toggleClass('hide');
-        })
-
-        // Autocomplete for Products
-
-        var obj = {};
-
-        $.get( "/orders.json", function( products ) {
-
-            for (const order of orders) {
-                obj[order.note] = null;
-            }
-
-            $('input[type=search]').autocomplete({
-                data: obj,
-                onAutocomplete: function(){
-                    $('#seach-form').submit();
-                }
-            });
         });
-
-        $('.label-icon').addClass('positioning-label');
     });
-
 
     $('#hide-search').click(function(){
         window.location.href = '/orders';
-    })
+    });
 </script>
-

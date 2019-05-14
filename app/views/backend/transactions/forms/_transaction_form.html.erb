@@ -54,8 +54,8 @@
           <% else %>
               <%= f.hidden_field :transaction_type, value: transaction_type %> </b>
               <%= f.label :numero_de_commande %>
-              <%= f.collection_select :order_id , @current_company.orders.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,selected: order_id if order_id %>
-              <%= f.collection_select :order_id , @current_company.orders.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,prompt: '' unless order_id %>
+              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,selected: order_id if order_id %>
+              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,prompt: '' unless order_id %>
           <% end %>
 
         </p>
@@ -65,7 +65,7 @@
       <% if transaction_type == 'in' %>
         <%= button_tag icon('add_box', 'left') + 'Entrée en stock', class: 'btn' %>
       <% elsif transaction_type == 'out' %>
-        <%= button_tag icon('indeterminate_check_box', 'left') + 'Sortie de stock', class: 'btn red accent-2' %>
+        <%= button_tag icon('indeterminate_check_box', 'left') + 'Sortie de stock', class: 'btn red accent-1' %>
       <% elsif transaction_type == 'transfert' %>
         <%= button_tag icon('swap_horiz', 'left') + 'transfert vers un autre stock', class: 'btn amber lighten-2' %>
       <% end %>

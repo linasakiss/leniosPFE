@@ -1,3 +1,5 @@
+require 'apartment/elevators/subdomain'
+
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
@@ -40,6 +42,8 @@ Rails.application.configure do
 
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr
+
+  config.middleware.use Apartment::Elevators::Subdomain
 
   # Raises error for missing translations
   # config.action_view.raise_on_missing_translations = true

@@ -6,6 +6,49 @@
     font-weight: 200;
 }
 
-.product-component:hover{
-    background-color: #e6e4e4;
+.product-card{
+    z-index: 5;
+    width: 350px;
+    margin: auto;
+    position: relative;
+
+    .card{
+        border-radius: $bivision-border-radius;
+    }
+
+
+    .hang{
+        position: absolute !important;
+        left: 156px;
+        bottom: -20px;
+    }
+}
+
+.product-component{
+    z-index: 5;
+    margin: auto;
+    display: inline-block;
+    margin: 10px 10px 10px 10px;
+
+    .card {
+        border-radius: $bivision-border-radius;
+
+        &:hover{
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+        }
+
+        .card-content{
+            padding: 8px;
+        }
+
+        .card-action{
+            padding: 6px 16px;
+            border-radius: $bivision-border-radius;
+        }
+    }
+
+
+
+
+
 }

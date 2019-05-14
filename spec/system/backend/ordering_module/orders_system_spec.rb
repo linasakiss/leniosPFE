@@ -1,0 +1,74 @@
+require 'rails_helper'
+
+RSpec.describe 'Orders Management', type: :system, js: true do
+  include SpecHelpers
+
+  before do
+    setup_account_and_sign_in
+    @customers = []
+    @products = []
+    @orders = []
+
+    host! "http://#{@current_company.subdomain}.lvh.me"
+
+    2.times { @products << seed_product }
+    2.times { @customers << seed_customer }
+    2.times { @orders << seed_order(@customers[0]) }
+  end
+
+  it 'enables me to list orders' do
+    visit '/orders'
+
+    @orders.each do |order|
+      expect(page).to have_text(order.customer.name)
+      expect(page).to have_text(order.beautiful_number)
+      expect(page).to have_text(order.note)
+    end
+  end
+
+  it 'enables me to edit orders' do
+    order = @orders.first
+    note = Faker::Company.catch_phrase
+
+    visit order_path(order)
+
+    expect(page).to have_text(@customers[0].name)
+    expect(page).to have_text(order.beautiful_number)
+    expect(page).to have_text(order.note)
+
+    click_on 'edit'
+
+    select @customers[1].name, from: 'order_customer_id'
+    fill_in 'order_duedate', with: (Time.zone.now + 2.days)
+    fill_in 'Note', with: note
+
+    click_on 'add'
+
+    find("select[name*='product_id']").select @products[0].name
+    find("input[name*='quantity']").fill_in(with: 3411)
+
+    click_on 'commit'
+
+    expect(page).to have_text('Commande a été modifier avec succèss')
+
+    visit order_path(order)
+
+    expect(page).to have_text(@customers[1].name)
+    expect(page).to have_text(order.beautiful_number)
+    expect(page).to have_text(note)
+
+    expect(page).to have_text(@products[0].name)
+    expect(page).to have_text(3411)
+  end
+
+  it 'enables me to delete orders' do
+    order = @orders[0]
+
+    visit order_path(order)
+
+    click_on 'delete'
+    accept_alert
+
+    expect(page).to_not have_text(order.beautiful_number)
+  end
+end

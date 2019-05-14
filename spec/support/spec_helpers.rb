@@ -1,0 +1,64 @@
+module SpecHelpers
+  include DeviseSpecHelpers
+
+  def setup_account
+    @current_company = create(:company)
+    seed_user
+  end
+
+  def setup_account_and_sign_in
+    setup_account
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      sign_in @user
+    end
+  end
+
+  def seed_user
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @user = create(:user)
+    end
+  end
+
+  def seed_warehouse
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @warehouse = create(:warehouse)
+    end
+  end
+
+  def seed_product
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @product = create(:final_product)
+    end
+  end
+
+  def seed_warehouse_products
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @product = create(:final_product)
+      @warehouse.products << @product
+    end
+  end
+
+  def seed_customer
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @customer = create(:customer)
+    end
+  end
+
+  def seed_order(customer)
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @order = create(:order, customer: customer)
+    end
+  end
+
+  def seed_machine
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @machine = create(:machine)
+    end
+  end
+
+  def seed_production
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @production = create(:production, user: @user, machine: @machine)
+    end
+  end
+end

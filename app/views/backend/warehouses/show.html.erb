@@ -11,7 +11,7 @@
         <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
       </div>
         <div class="action-box">
-          <%= link_to icon('delete'), @warehouse, method: :delete, data: { confirm: 'Etes vous Sure de supprimer definitivement cet Entrepot?' }, class: "btn-floating red accent-2" %>
+          <%= link_to icon('delete'), @warehouse, method: :delete, data: { confirm: 'Etes vous Sure de supprimer definitivement cet Entrepot?' }, class: "btn-floating red accent-1" %>
         </div>
     </div>
     <div class="panel-body">
@@ -24,7 +24,7 @@
             </div>
             <div class="col s6 hide-on-small-only">
                 <dl class="info-caption">
-                    <dt class="orange-indicator"><%= @warehouse.description %></dt>
+                    <dt class="grey-text"><%= @warehouse.description %></dt>
                     <dd>description</dd>
                 </dl>
             </div>
@@ -33,22 +33,22 @@
           <br>
           <div class="col m3 s12 center-align">
             <%= link_to icon('add_box', 'left') + 'Entrée en stock', new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'),
-                                                             remote: true, class: 'waves-effect waves-light btn' %>
+                                                             remote: true, class: 'waves-effect waves-light btn light-green lighten-2' %>
             <br><br>
           </div>
           <div class="col m6 s12 center-align">
             <%= link_to icon('swap_horiz', 'left') + 'Transferer vers un autre stock', new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'),
-                                                             remote: true, class: 'waves-effect waves-light btn amber lighten-2' %>
+                                                             remote: true, class: 'waves-effect waves-light btn bivision-blue-btn' %>
               <br><br>
           </div>
           <div class="col m3 s12 center-align">
             <%= link_to icon('indeterminate_check_box', 'left') + 'Sortie de stock', new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),
-                                                             remote: true, class: 'waves-effect waves-light btn red accent-2' %>
+                                                             remote: true, class: 'waves-effect waves-light btn red accent-1' %>
               <br><br>
           </div>
         </div>
         <div class="row center-align">
-          <%= link_to icon('local_shipping', 'left') + 'Ajouter un Bon de livraison', new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn pink accent-2' %>
+          <%= link_to icon('local_shipping', 'left') + 'Ajouter un Bon de livraison', new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn' %>
         </div>
     </div>
 </div>

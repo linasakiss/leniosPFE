@@ -29,19 +29,50 @@
 //  23. Collections
 //  24. Progress Bar
 
-
-
 // 1. Colors
 // ==========================================================================
 
-$primary-color: color("blue-grey", "darken-4") !default;
+$primary-color: #030021 !default;
 $primary-color-light: lighten($primary-color, 15%) !default;
 $primary-color-dark: darken($primary-color, 15%) !default;
 
-$secondary-color: color("light-green", "lighten-2") !default;
+$secondary-color: #109eb1e8 !default;
 $success-color: color("green", "base") !default;
 $error-color: color("red", "base") !default;
 $link-color: color("light-blue", "darken-1") !default;
+
+
+
+
+// Bivision Custom
+// ==========================================================================
+
+$production-color: repeating-linear-gradient(
+  45deg,
+  #f7c82e,
+  #fcc71a 10px,
+  #ff9800 10px,
+  #ff9800 20px
+);
+
+$stock-color: repeating-linear-gradient(
+  45deg,
+  #ed9898,
+  #f59090 10px,
+  #ff2f00 10px,
+  #e30303 20px
+);
+
+$ordering-color: repeating-linear-gradient(
+  45deg,
+  #bbf7b5,
+  #b2f7ac 10px,
+  #03e34a 10px,
+  #04b01e 20px
+);
+
+
+
 
 
 // 2. Badges
@@ -61,7 +92,7 @@ $button-font-size: 14px !default;
 $button-icon-font-size: 1.3rem !default;
 $button-height: 36px !default;
 $button-padding: 0 16px !default;
-$button-radius: 2px !default;
+$button-radius: 16px !default;
 
 // Disabled styles
 $button-disabled-background: #DFDFDF !default;
@@ -95,11 +126,16 @@ $button-floating-color: #fff !default;
 $button-floating-size: 40px !default;
 $button-floating-radius: 50% !default;
 
+// Bivison Customs
+
+$bivision-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+$bivision-border-radius: 12px;
+
 
 // 4. Cards
 // ==========================================================================
 
-$card-padding: 16px !default;
+$card-padding: 20px !default;
 $card-bg-color: #fff !default;
 $card-link-color: color("orange", "accent-2") !default;
 $card-link-color-light: lighten($card-link-color, 20%) !default;
@@ -247,7 +283,7 @@ $navbar-line-height: $navbar-height !default;
 $navbar-height-mobile: 56px !default;
 $navbar-line-height-mobile: $navbar-height-mobile !default;
 $navbar-font-size: 1rem !default;
-$navbar-font-color: #fff !default;
+$navbar-font-color: $primary-color !default;
 $navbar-brand-font-size: 2.1rem !default;
 
 // 14. Side Navigation

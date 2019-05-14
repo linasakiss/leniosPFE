@@ -9,12 +9,12 @@ module Backend
 
     def create
       @price = @product.prices.new(price_params)
-      product = @product.final_products.any? ? @product.final_products.first : @product
+
       respond_to do |format|
         if @price.save
-          @product.prices.create(price_type: 'sell', amount: @product.sell_price) if price_params[:price_type] == 'buy'
-          @product.prices.create(price_type: 'buy', amount: @product.buy_price) if price_params[:price_type] == 'sell'
-          format.html { redirect_to product, notice: 'Le prix a été mis a jour' }
+          @product.prices.create(price_type: 1, amount: @product.sell_price) if price_params[:price_type] == 'buy'
+          @product.prices.create(price_type: 0, amount: @product.buy_price) if price_params[:price_type] == 'sell'
+          format.html { redirect_to @product, notice: 'Le prix a été mis a jour' }
           format.json { render :show, status: :created, location: @product }
         else
           format.html { render :new }

@@ -15,9 +15,9 @@ module Transactions
       end
     end
 
-    def self.product_finder(product_name, current_company, warehouse, transaction)
+    def self.product_finder(product_name, transaction)
       if product_name.present?
-        product = current_company.products.find_by(name: product_name)
+        product = Product.find_by(name: product_name)
         transaction.product = product
       end
       product

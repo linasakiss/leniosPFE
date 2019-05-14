@@ -1,6 +1,7 @@
 version: '3'
 volumes:
   postgres_data: {}
+  assets: {}
 services:
   app:
     environment:
@@ -12,20 +13,15 @@ services:
       args:
         - RAILS_ENV=staging
         - RAKE_ENV=staging
-    depends_on:
-      - db
+    volumes:
+     - assets:/var/www/bepack/public/assets/
   selenium:
     image: selenium/standalone-chrome
     ports:
     - "4444:4444"
     links:
     - app
-  db:
-    image: postgres
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    ports:
-      - 5432:5432
+
   web:
     environment:
       - DOMAIN=bivision-stage.blockbrains.solutions
@@ -39,3 +35,5 @@ services:
       - 80:80
     links:
       - selenium
+    volumes:
+      - assets:/var/www/bepack/public/assets/

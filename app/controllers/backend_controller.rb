@@ -1,8 +1,9 @@
 class BackendController < ApplicationController
+  include Authentication
   layout 'backend'
   before_action :find_company
   before_action :authenticate_user!
-  include Authentication
+
 
   def default_url_options
     if Rails.env.production?

@@ -20,9 +20,5 @@ module ApplicationHelper
         end
     end
 
-    def icon(name, add_class = '')
-        content_tag :i, class: "material-icons #{add_class}" do
-            name
-        end
-    end
+
 end

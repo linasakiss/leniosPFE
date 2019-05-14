@@ -1,54 +1,69 @@
 <% content_for :breadcrumb do %>
     <%= bc_link @current_company.name + ' Dashboard' %>
 <% end %>
+<br class="hide-on-small-only">
 <div class="row">
   <% if @current_company.company_type.stock %>
-    <div class="col s12 m6">
+    <div class="col s12 m5 offset-m1">
       <%= link_to warehouses_path do %>
-        <div class="card menu-card valign-wrapper trello">
-            <h2 class="center-align">Stock<br>
-                <span class="lead center-align">Gestion de Stock</span>
-            </h2>
-            <%= image_tag 'backend/warehouse.jpg', width: '80%' %>
-        </div>
-      <% end %>
-    </div>
-  <% end %>
-  <% if @current_company.company_type.expenses %>
-    <div class="col s12 m6">
-        <div class="card menu-card valign-wrapper hoverable" style="background-color:#ffc400;">
-            <h2 class="center-align">(Prochainement)<br>
-                <span class="lead center-align">Caisses et Depenses</span>
-            </h2>
-            <%= image_tag 'backend/expenses.jpg', width: '75%' %>
-        </div>
-    </div>
-  <% end %>
-
-  <% if @current_company.company_type.ordering %>
-    <div class="col s12 m6">
-      <%= link_to board_orders_path do %>
-        <div class="card menu-card valign-wrapper hoverable" style="background-color:#00bce1;">
-            <h2 class="center-align">Commandes<br>
-                <span class="lead center-align">Gestion des commandes</span>
-            </h2>
-            <%= image_tag 'backend/orders.jpg', width: '46%' %>
+        <div class="card bivision-border-bottom hoverable">
+          <div class="card-image">
+            <%= image_tag 'frontend/testphone.gif' %>
+            <span class="card-title">STOCK</span>
+          </div>
+          <div class="card-content">
+            <div class="stock-header-deco"></div>
+            <p>Gestion de Stock</p>
+          </div>
         </div>
       <% end %>
     </div>
   <% end %>
   <% if @current_company.company_type.manufacturing %>
-    <div class="col s12 m6">
+    <div class="col s12 m5">
         <%= link_to production_board_path do %>
-            <div class="card menu-card hoverable new-feature" style="background-color: #3c3c3c;">
-            <span class="btn light-green pulse" style="position: absolute; top: 20px;right: 20px;">new</span>
-                <h2 class="center-align">Production<br>
-                    <span class="lead center-align">Gestion de Production</span>
-                </h2>
-                <br>
-                <%= image_tag 'backend/production.jpg', width: '100%' %>
-            </div>     
+          <div class="card bivision-border-bottom hoverable">
+            <div class="card-image">
+              <%= image_tag 'frontend/testprod.gif' %>
+              <span class="card-title">PRODUCTION</span>
+            </div>
+            <div class="card-content">
+              <div class="production-header-deco"></div>
+              <p>Gestion de Production</p>
+            </div>
+          </div>
         <% end %>
+    </div>
+  <% end %>
+
+  <% if @current_company.company_type.ordering %>
+    <div class="col s12 m5 offset-m1">
+      <%= link_to board_orders_path do %>
+        <div class="card bivision-border-bottom hoverable">
+          <div class="card-image">
+            <%= image_tag 'frontend/orders.gif' %>
+            <span class="card-title">COMMANDES</span>
+          </div>
+          <div class="card-content">
+           <div class="ordering-header-deco"></div>
+            <p>Gestion des commandes</p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @current_company.company_type.expenses %>
+    <div class="col s12 m5">
+      <div class="card bivision-border-bottom" style="filter: grayscale(100%);">
+        <div class="card-image">
+          <%= image_tag 'backend/expenses.jpg', width: '140%' %>
+          <span class="card-title">(Prochainement)</span>
+        </div>
+        <div class="card-content">
+          <p>Tableau de board</p>
+        </div>
+      </div>
     </div>
   <% end %>
 </div>

@@ -8,9 +8,9 @@
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">access_time</i> En Attente</h5>
       <div class="pending-cards drop-column orders-cards">
         <%= render @open_workorders %>
-        <% if @open_workorders.count.zero? %>
+        <% unless @open_workorders.any? %>
           <p class="text-holder">
-            Aucune Production n'est en attente <br>
+            Aucune Production n'est en attente<br>
             <b>Ajouter une commande</b>
           </p>
         <% end %>
@@ -18,8 +18,8 @@
     </div>
     <div class="machines col m7 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i> En Production</h5>
-      <% @current_company.machines.each do |machine| %>
-        <div class="col s12 m6">
+      <% @machines.each do |machine| %>
+        <div class="col s12 m6" id="machine-<%= machine.id %> ">
           <div class="drop-column machine">
             <div class="machine-header">
               <div class="machine-header-deco">
@@ -35,7 +35,7 @@
 
       <% end %>
     </div>
-    <div class="col m2 center-align">
+    <div class="col s12 m2 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">check_box</i> Terminé</h5>
       <div class="drop-column">
         <%= render @closed_workorders %>

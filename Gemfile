@@ -1,18 +1,22 @@
 source 'https://rubygems.org'
 
+ruby "2.5.1"
+
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?('/')
   "https://github.com/#{repo_name}.git"
 end
 
+gem 'apartment'
+
 gem 'best_in_place'
 
 gem 'bootsnap'
 
-
 gem 'rails', '~> 5.2'
 
 gem 'pg'
+gem 'progress_bar'
 
 gem 'puma', '~> 3.0'
 
@@ -37,8 +41,9 @@ gem 'turbolinks', '~> 5'
 
 gem 'jbuilder', '~> 2.5'
 
+gem 'select2-rails'
+
 gem 'slack-notifier'
-gem "select2-rails"
 
 gem 'watir', '~> 6.1'
 
@@ -51,16 +56,17 @@ gem 'wkhtmltopdf-binary'
 gem 'prawn'
 gem 'prawn-table', '~> 0.1.0'
 
-
 group :development, :test do
   gem 'byebug', platform: :mri
   gem 'faker'
   gem 'rspec-rails'
   gem 'rubocop'
+  gem 'rubocop-performance'
 end
 
 group :development do
   gem 'guard-rspec', require: false
+  gem 'heavens_door'
   gem 'listen', '~> 3.0.5'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
@@ -69,11 +75,14 @@ group :development do
 end
 
 group :test do
+  gem 'capybara-select2'
   gem 'factory_bot_rails'
   gem 'rails-controller-testing'
+  gem 'selenium-webdriver'
+  gem 'webdrivers'
   gem 'launchy'
   gem 'simplecov', require: false
-  # gem 'database_cleaner', '~> 1.5', '>= 1.5.3'
+  gem 'database_cleaner'
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

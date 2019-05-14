@@ -1,0 +1,3 @@
+$('#order-modal').html("<%= j render 'order_extended', order: @order %>");
+$('#order-modal').modal('open');
+$('#loading-bar').addClass('hide');

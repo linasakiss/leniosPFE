@@ -27,7 +27,7 @@
     <b><%= @product.name %></b><br>
     <small>Article</small>
     <br><br>
-    <%= render 'form', price: @price, price_type: 'sell' %>
+    <%= render 'form', price: @price, price_type: 1 %>
   </div>
 </div>
 
@@ -38,7 +38,7 @@
     <b><%= @product.name %></b><br>
     <small>Article</small>
     <br><br>
-    <%= render 'form', price: @price, price_type: 'buy' %>
+    <%= render 'form', price: @price, price_type: 0 %>
   </div>
 </div>
 

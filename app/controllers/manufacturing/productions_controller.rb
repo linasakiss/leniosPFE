@@ -3,13 +3,13 @@ module Manufacturing
     before_action :find_production, only: [:show, :edit, :update, :destroy]
 
     def index
-      @productions = @current_company.productions.order(date: :desc)
+      @productions = Production.order(date: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def show; end
 
     def new
-      @production = @current_company.productions.new
+      @production = Production.new
       @production.order_id = params[:order_id] if params[:order_id]
     end
 
@@ -25,6 +25,8 @@ module Manufacturing
     end
 
     def update
+      product = Product.find_by(name: params['product_name'])
+      @production.product = product if product.present?
       if @production.update(production_params)
         redirect_to @production, notice: 'Production mis a jour'
       else
@@ -43,7 +45,7 @@ module Manufacturing
     private
 
     def find_production
-      @production = @current_company.productions.find(params[:id])
+      @production = Production.find(params[:id])
     end
 
     def production_params

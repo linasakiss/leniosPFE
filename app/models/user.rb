@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  include WithUUID
+
   has_and_belongs_to_many :companies, class_name: 'Company', join_table: 'company_users'
   has_many :transactions, dependent: :nullify
   has_many :productions, dependent: :nullify

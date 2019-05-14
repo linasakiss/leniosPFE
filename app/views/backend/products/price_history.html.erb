@@ -7,7 +7,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Historique des prix de ventes</h4>
+        <h4>Historique des prix</h4>
     </div>
     <div class="panel-body">
         <div class="row">
@@ -21,7 +21,7 @@
                     </thead>
 
                     <tbody>
-                        <% @product.prices.where(price_type: 'sell').each do |price| %>
+                        <% @product.prices.where(price_type: 1) .each do |price| %>
                             <tr>
                                 <td><%= price.amount %> TND</td>
                                 <td><%= price.created_at %></td>
@@ -30,20 +30,6 @@
                     </tbody>
                 </table>
             </div>
-            <div class="col s12 m6">
-                <%= area_chart [{ name: "prix de vente", data: @product.prices.where(price_type: 'sell').pluck(:created_at, :amount).map { |e| [ e[0].strftime("%m/%d/%y %H:%M"), e[1] ] } },
-                                 { name: "prix d'achat", data: @product.prices.where(price_type: 'buy').pluck(:created_at, :amount).map { |e| [ e[0].strftime("%m/%d/%y %H:%M"), e[1] ] } }] %>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="panel">
-    <div class="panel-heading">
-        <h4>Historique des prix d'achats</h4>
-    </div>
-    <div class="panel-body">
-       <div class="row">
             <div class="col s12 m6">
                 <table class="responsive-table highlight">
                     <thead>
@@ -54,7 +40,7 @@
                     </thead>
 
                     <tbody>
-                        <% @product.prices.where(price_type: 'buy').each do |price| %>
+                        <% @product.prices.where(price_type: 0).each do |price| %>
                             <tr>
                                 <td><%= price.amount %> TND</td>
                                 <td><%= price.created_at %></td>
@@ -62,9 +48,19 @@
                         <% end %>
                     </tbody>
                 </table>
-            </div>
-            <div class="col s12 m6">
-                <%= line_chart(@product.prices.where(price_type: 'buy').pluck(:created_at, :amount).to_h) %>
+              </div>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Historique des prix d'achats</h4>
+    </div>
+    <div class="panel-body">
+       <div class="row">
+            <div class="col s12">  <%= area_chart [{ name: "prix de vente", data: @product.prices.where(price_type: 1).pluck(:created_at, :amount).map { |e| [ e[0].strftime("%m/%d/%y %H:%M"), e[1] ] } },
+                                 { name: "prix d'achat", data: @product.prices.where(price_type: 0).pluck(:created_at, :amount).map { |e| [ e[0].strftime("%m/%d/%y %H:%M"), e[1] ] } }] %>
             </div>
         </div>
     </div>

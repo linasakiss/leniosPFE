@@ -1,4 +1,6 @@
 class Product < ApplicationRecord
+  include WithUUID
+
   validates :name, uniqueness: { scope: :company,
                                  message: "Le produit existe deja. Si vous voulez l'ajouter a un entrepot. ajouter directement une entree de stock." }
 
@@ -13,13 +15,13 @@ class Product < ApplicationRecord
 
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
   has_many :productions, dependent: :destroy
-  belongs_to :company
+  belongs_to :company, optional: true
 
-  validates :company, presence: true
   validates :name, presence: true
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
+
     result = current_scope || self
 
     if params[:component].present?
@@ -38,7 +40,7 @@ class Product < ApplicationRecord
   end
 
   def buy_price
-    prices.find_by(price_type: 'buy').try(:amount)
+    prices.where(price_type: 0).where.not(amount: nil).first&.amount
   end
 
   def total_cost
@@ -50,11 +52,12 @@ class Product < ApplicationRecord
   end
 
   def sell_price
-    prices.find_by(price_type: 'sell').try(:amount)
+    prices.where(price_type: 1).where.not(amount: nil).first&.amount
   end
 
   def check_components_prices
     return false unless components.any?
+
     components.each do |component|
       return true unless component.prices.any?
     end
@@ -69,7 +72,7 @@ class Product < ApplicationRecord
       end
       return total.round(3)
     rescue NoMethodError
-      "Veuillez definir les prix d'achat de toutes les composantes"
+      "Veuillez definir les prix d'achat de toutes les composantes pour calucler les couts fixes"
     end
   end
 end

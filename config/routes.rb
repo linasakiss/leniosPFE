@@ -12,11 +12,13 @@ Rails.application.routes.draw do
     root 'frontend/pages#index'
     scope module: :frontend do
       resources :partner_requests, only: [:new]
+      get 'who_are_we', to: 'pages#who_are_we'
     end
   end
 
   namespace :admin do
     get 'dashboard', to: 'pages#index'
+    get '/', to: 'pages#index'
     resources :company_types
     resources :companies do
       resources :users
@@ -28,17 +30,20 @@ Rails.application.routes.draw do
     root 'backend/pages#index'
     # Backend : Stock managament
     scope module: :backend do
+
       resources :companies, only: %i[show edit update]
+
       resources :users
+
       resources :delivery_notes
-      get 'generate_pdf', to: 'delivery_notes#generate_pdf'
+
       resources :warehouses do
         member do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'
         end
         resources :transactions, only: %i[index new create show edit update] do
           collection do
-            get 'new_in_place'
+            get 'new_in_place', format: :js
           end
         end
       end
@@ -51,6 +56,8 @@ Rails.application.routes.draw do
       end
 
       resources :associations, except: %i[index show edit update]
+
+      get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end
 
     # Ordering : Orders Management
@@ -72,18 +79,23 @@ Rails.application.routes.draw do
 
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
+
       resources :machines
+
       resources :productions
+
       resources :workorders, as: 'manufacturing_workorders' do
         member do
           patch 'duplicate'
         end
       end
+
       get 'production_board', to: 'workorders#production_board'
       put 'add_production', to: 'workorders#add_production'
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'
       get 'workorder_components', to: 'workorders#workorder_components', format: :js
     end
+
     # Bepack specific routes (out of project scope)
     namespace :bepack do
       get 'dashboard', to: 'pages#dashboard'

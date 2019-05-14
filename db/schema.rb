@@ -10,10 +10,11 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2018_10_17_111416) do
+ActiveRecord::Schema.define(version: 2019_02_17_200446) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+  enable_extension "uuid-ossp"
 
   create_table "adminusers", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -51,7 +52,9 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "company_type_id"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_type_id"], name: "index_companies_on_company_type_id"
+    t.index ["uuid"], name: "index_companies_on_uuid", unique: true
   end
 
   create_table "company_types", force: :cascade do |t|
@@ -80,7 +83,9 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "note"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_customers_on_company_id"
+    t.index ["uuid"], name: "index_customers_on_uuid", unique: true
   end
 
   create_table "delivery_notes", force: :cascade do |t|
@@ -92,6 +97,8 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.datetime "duedate"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.index ["uuid"], name: "index_delivery_notes_on_uuid", unique: true
   end
 
   create_table "draft_companies", force: :cascade do |t|
@@ -107,7 +114,9 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.bigint "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_machines_on_company_id"
+    t.index ["uuid"], name: "index_machines_on_uuid", unique: true
   end
 
   create_table "orders", force: :cascade do |t|
@@ -121,8 +130,10 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.bigint "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
+    t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end
 
   create_table "prices", id: :serial, force: :cascade do |t|
@@ -146,11 +157,13 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "date"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
     t.index ["product_id"], name: "index_productions_on_product_id"
     t.index ["user_id"], name: "index_productions_on_user_id"
+    t.index ["uuid"], name: "index_productions_on_uuid", unique: true
   end
 
   create_table "products", id: :serial, force: :cascade do |t|
@@ -162,7 +175,9 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "company_id"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_products_on_company_id"
+    t.index ["uuid"], name: "index_products_on_uuid", unique: true
   end
 
   create_table "table_company_users", id: :serial, force: :cascade do |t|
@@ -184,8 +199,10 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.bigint "order_id"
     t.datetime "date"
     t.integer "delivery_note_id"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
+    t.index ["uuid"], name: "index_transactions_on_uuid", unique: true
   end
 
   create_table "users", id: :serial, force: :cascade do |t|
@@ -211,10 +228,12 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "admin", default: false
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
+    t.index ["uuid"], name: "index_users_on_uuid", unique: true
   end
 
   create_table "warehouses", id: :serial, force: :cascade do |t|
@@ -223,7 +242,9 @@ ActiveRecord::Schema.define(version: 2018_10_17_111416) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "company_id"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_warehouses_on_company_id"
+    t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end
 
   create_table "warehouses_products", force: :cascade do |t|

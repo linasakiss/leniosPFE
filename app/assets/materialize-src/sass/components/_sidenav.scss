@@ -193,9 +193,9 @@
 
 .sidenav .collapsible-body > ul:not(.collapsible) > li.active,
 .sidenav.sidenav-fixed .collapsible-body > ul:not(.collapsible) > li.active {
-  background-color: $secondary-color;
-  a {
-    color: $sidenav-bg-color;
+
+  a, i {
+    color: $secondary-color;
   }
 }
 .sidenav .collapsible-body {

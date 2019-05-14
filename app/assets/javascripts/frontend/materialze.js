@@ -1167,7 +1167,7 @@ M.AutoInit = function (context) {
 
   var registry = {
     Autocomplete: root.querySelectorAll('.autocomplete:not(.no-autoinit)'),
-    Carousel: root.querySelectorAll('.carousel:not(.no-autoinit)'),
+    Carousel: root.querySelectorAll('.carousel-materialize:not(.no-autoinit)'),
     Chips: root.querySelectorAll('.chips:not(.no-autoinit)'),
     Collapsible: root.querySelectorAll('.collapsible:not(.no-autoinit)'),
     Datepicker: root.querySelectorAll('.datepicker:not(.no-autoinit)'),
@@ -4209,7 +4209,7 @@ $jscomp.polyfill = function (e, r, p, m) {
         var $tabsContent = $();
         this.$tabLinks.each(function (link) {
           var $currContent = $(M.escapeHash(link.hash));
-          $currContent.addClass('carousel-item');
+          $currContent.addClass('carousel-item-m');
           $tabsContent = $tabsContent.add($currContent);
         });
 
@@ -10484,15 +10484,15 @@ $jscomp.polyfill = function (e, r, p, m) {
       _this61.options = $.extend({}, Carousel.defaults, options);
 
       // Setup
-      _this61.hasMultipleSlides = _this61.$el.find('.carousel-item').length > 1;
+      _this61.hasMultipleSlides = _this61.$el.find('.carousel-item-m').length > 1;
       _this61.showIndicators = _this61.options.indicators && _this61.hasMultipleSlides;
       _this61.noWrap = _this61.options.noWrap || !_this61.hasMultipleSlides;
       _this61.pressed = false;
       _this61.dragged = false;
       _this61.offset = _this61.target = 0;
       _this61.images = [];
-      _this61.itemWidth = _this61.$el.find('.carousel-item').first().innerWidth();
-      _this61.itemHeight = _this61.$el.find('.carousel-item').first().innerHeight();
+      _this61.itemWidth = _this61.$el.find('.carousel-item-m').first().innerWidth();
+      _this61.itemHeight = _this61.$el.find('.carousel-item-m').first().innerHeight();
       _this61.dim = _this61.itemWidth * 2 + _this61.options.padding || 1; // Make sure dim is non zero for divisions.
       _this61._autoScrollBound = _this61._autoScroll.bind(_this61);
       _this61._trackBound = _this61._track.bind(_this61);
@@ -10510,7 +10510,7 @@ $jscomp.polyfill = function (e, r, p, m) {
 
       // Iterate through slides
       _this61.$indicators = $('<ul class="indicators"></ul>');
-      _this61.$el.find('.carousel-item').each(function (el, i) {
+      _this61.$el.find('.carousel-item-m').each(function (el, i) {
         _this61.images.push(el);
         if (_this61.showIndicators) {
           var $indicator = $('<li class="indicator-item"></li>');
@@ -10751,7 +10751,7 @@ $jscomp.polyfill = function (e, r, p, m) {
           e.stopPropagation();
           return false;
         } else if (!this.options.fullWidth) {
-          var clickedIndex = $(e.target).closest('.carousel-item').index();
+          var clickedIndex = $(e.target).closest('.carousel-item-m').index();
           var diff = this._wrap(this.center) - clickedIndex;
 
           // Disable clicks if carousel was shifted by click
@@ -10788,8 +10788,8 @@ $jscomp.polyfill = function (e, r, p, m) {
       key: "_handleResize",
       value: function _handleResize(e) {
         if (this.options.fullWidth) {
-          this.itemWidth = this.$el.find('.carousel-item').first().innerWidth();
-          this.imageHeight = this.$el.find('.carousel-item.active').height();
+          this.itemWidth = this.$el.find('.carousel-item-m').first().innerWidth();
+          this.imageHeight = this.$el.find('.carousel-item-m.active').height();
           this.dim = this.itemWidth * 2 + this.options.padding;
           this.offset = this.center * 2 * this.itemWidth;
           this.target = this.offset;
@@ -10809,7 +10809,7 @@ $jscomp.polyfill = function (e, r, p, m) {
       value: function _setCarouselHeight(imageOnly) {
         var _this64 = this;
 
-        var firstSlide = this.$el.find('.carousel-item.active').length ? this.$el.find('.carousel-item.active').first() : this.$el.find('.carousel-item').first();
+        var firstSlide = this.$el.find('.carousel-item-m.active').length ? this.$el.find('.carousel-item-m.active').first() : this.$el.find('.carousel-item-m').first();
         var firstImage = firstSlide.find('img').first();
         if (firstImage.length) {
           if (firstImage[0].complete) {
@@ -10993,7 +10993,7 @@ $jscomp.polyfill = function (e, r, p, m) {
 
           // Add active class to center item.
           if (!$(el).hasClass('active')) {
-            this.$el.find('.carousel-item').removeClass('active');
+            this.$el.find('.carousel-item-m').removeClass('active');
             el.classList.add('active');
           }
           var transformString = alignment + " translateX(" + -delta / 2 + "px) translateX(" + dir * this.options.shift * tween * i + "px) translateZ(" + this.options.dist * tween + "px)";
@@ -11041,7 +11041,7 @@ $jscomp.polyfill = function (e, r, p, m) {
         }
 
         // onCycleTo callback
-        var $currItem = this.$el.find('.carousel-item').eq(this._wrap(this.center));
+        var $currItem = this.$el.find('.carousel-item-m').eq(this._wrap(this.center));
         if (lastCenter !== this.center && typeof this.options.onCycleTo === 'function') {
           this.options.onCycleTo.call(this, $currItem[0], this.dragged);
         }

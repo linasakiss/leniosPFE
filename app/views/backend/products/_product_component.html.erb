@@ -1,0 +1,29 @@
+
+<div class="product-component" style="width: 250px;" id="component-<%= association.id%>">
+  <div class="card">
+    <div class="card-image">
+      <%# <img src="https://www.tissusevenementiel.fr/images/rouleau.png"> %>
+      <span class="card-title"></span>
+      <a class="btn-floating halfway-fab waves-effect waves-light"><%= icon('add_a_photo') %></a>
+    </div>
+    <div class="card-content center-align">
+      <h3>
+        <p><%= association.component.name %></p>
+      </h3>
+      <small>
+        <% if association.component.prices.any? %>
+          <b>Prix achat:</b> <%= association.component.buy_price %> TND
+        <% else %>
+          <%= link_to new_product_price_path(association.component), class: 'btn-floating btn-small amber accent-3' do %>
+            <i class="material-icons">attach_money</i>
+          <% end %> Definissez le prix d'achat
+
+        <% end %>
+      </small>
+    </div>
+    <div class="card-action center-align">
+      x
+      <a class="flow-text"><%= association.proportion %></a>
+    </div>
+  </div>
+</div>
