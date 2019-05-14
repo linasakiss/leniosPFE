@@ -9,7 +9,7 @@ module Bepack
     def create_transaction
       @transactions = []
       params[:transactions].each do |transaction|
-        product = @current_company.products.find_by(name: transaction[1].permit(:product_name)[:product_name])
+        product = Product.find_by(name: transaction[1].permit(:product_name)[:product_name])
         begin
           # Warehouse decision here
           warehouse = product.warehouses.first

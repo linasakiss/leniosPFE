@@ -3,7 +3,7 @@ module Backend
     before_action :set_product, only: %i[show edit update destroy price_history]
 
     def index
-      @products = @current_company.products.filtred_params(params).order(quantity: :desc).paginate(:page => params[:page], per_page: 50)
+      @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def show
@@ -12,13 +12,13 @@ module Backend
     end
 
     def new
-      @product = @current_company.products.new
+      @product = Product.new
     end
 
     def edit; end
 
     def create
-      @product = @current_company.products.new(product_params)
+      @product = Product.new(product_params)
       respond_to do |format|
         if @product.save
           format.html { redirect_to @product, notice: 'Le produit a été créé avec succès' }
@@ -32,7 +32,7 @@ module Backend
 
     def create_warehouse_product
       warehouse = Warehouse.find(params[:id])
-      product = @current_company.products.new(product_params)
+      product = Product.new(product_params)
       if product.save
         warehouse.products << product
         redirect_to warehouse, notice: "l'article a été ajouté a l'entrepot #{warehouse.name}"
@@ -66,7 +66,7 @@ module Backend
     private
 
     def set_product
-      @product = @current_company.products.find(params[:id])
+      @product = Product.find(params[:id])
     end
 
     def product_params

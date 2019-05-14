@@ -12,7 +12,7 @@
         <%= link_to icon('edit'), edit_user_path(@user), class: "btn-floating" %>
       </div>
         <div class="action-box">
-          <%= link_to icon('delete'), @user, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce user?' }, class: "btn-floating red accent-2" %>
+          <%= link_to icon('delete'), @user, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cet utilisateur?' }, class: "btn-floating red accent-2" %>
         </div>
     </div>
     <div class="panel-body">
@@ -42,69 +42,17 @@
                 </dl>
             </div>
         </div>
-        <div class="row center-align">
-          <br>
-        </div>
     </div>
 </div>
 
 
 
 <div class="panel">
-    <div class="panel-heading">
-        <h4>Performance</h4>
-    </div>
-    <div class="panel-body">
-      <div class="row">
-      <div class="col s6 hide-on-small-only">
-          <dl class="info-caption">
-            <dd>Nombre de connexions</dd>
-        <div class="w3-light-grey w3-round">
-          <div class="w3-container w3-round w3-blue" style="width:<%= @user.sign_in_count%>"><%= @user.sign_in_count%></div>
+  <div class="panel-heading">
+      <h4>Performance</h4>
+  </div>
+  <div class="panel-body">
 
-        </div>
-        </dl>
-      </div>
-      <div class="col s6 hide-on-small-only">
-          <dl class="info-caption">
-            <dd>Absence</dd>
-        <div class="w3-light-grey w3-round">
-          <% if @user.last_sign_in_at.nil? == false then  %>
-          <div class="w3-container w3-round w3-red" style="width: <%=  Time.now.hour - @user.last_sign_in_at.hour %> "><%= Time.now.hour - @user.last_sign_in_at.hour %>Hours</div>
-        </div>
-        <% else %>
-          <dd>Jamais connecté </dd>
-        <% end %>
-        </dl>
-      </div>
-      <!-- Regler avec les vrais valeurs apres l'association + conditions d'affichage -->
-      <div class="col s6 hide-on-small-only">
-          <dl class="info-caption">
-            <dd>Nombre de Productions créés</dd>
-        <div class="w3-light-grey w3-round">
-          <% if @user.productions != 0 then  %>
-              <div class="w3-container w3-round w3-red" style="width:0% "><%=@user.productions.count%></div>
-        </div>
-        <% else %>
-            <dd>Aucune Productions </dd>
-        <% end %>
-        </dl>
-      </div>
-        <!-- Regler avec les vrais valeurs apres l'association + conditions d'affichage -->
-      <div class="col s6 hide-on-small-only">
-          <dl class="info-caption">
-            <dd>Nombre de Transactions créés</dd>
-        <div class="w3-light-grey w3-round">
-          <% if @user.transactions.count != 0 then  %>
-            <div class="w3-container w3-round w3-red" style="width:0% "><%=@user.transactions.count%></div>
-        </div>
-        <% else %>
-            <dd>Aucune Transaction</dd>
-        <% end %>
-        </dl>
-      </div>
-
-    </div>
   </div>
 </div>
 
@@ -120,8 +68,8 @@
         <table class="highlight responsive-table">
           <%= render 'backend/transactions/header', show_warehouse: true %>
           <tbody>
-            <% if @user.transactions.count != 0 then %>
-                <%= render @user.transactions.all, show_warehouse: true %>
+            <% if @user.transactions.any? %>
+                <%= render @user.transactions.last(10), show_warehouse: true %>
               <% end %>
           </tbody>
         </table>

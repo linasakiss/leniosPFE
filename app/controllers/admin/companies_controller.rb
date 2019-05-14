@@ -2,6 +2,7 @@ module Admin
   class CompaniesController < AdminController
     before_action :find_company, only: [:show, :edit, :update]
     before_action :find_company_types
+    around_action :choose_tenant, only: [:show]
 
     def new
       @company = Company.new
@@ -20,7 +21,9 @@ module Admin
       end
     end
 
-    def show; end
+    def show
+      @employees = User.all
+    end
 
     def edit; end
 
@@ -43,7 +46,7 @@ module Admin
     end
 
     def find_company_types
-        @companie_types = CompanyType.all
+      @companie_types = CompanyType.all
     end
   end
 end

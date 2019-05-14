@@ -2,7 +2,14 @@
 <div class="card-content white-text" style="background-color:#<%= order.color %>">
   <%= link_to icon('delete'), order, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer' }, class: "btn-floating red accent-1", style: 'float:left;' %>
   <% if order.partially_delivered? %>
-    <div class="right-align"><span class="new badge" data-badge-caption="Partiel. Livrée"><%= icon('local_shipping', 'tiny') %></span></div>
+    <div class="right-align">
+      <%= render 'partially_delivered' %>
+    </div>
+  <% end %>
+  <% if order.partially_produced? %>
+    <div class="left-align <%= 'padding-top: 22px' unless produced? %>">
+      <%= render 'partially_produced' %>
+    </div>
   <% end %>
   <span class="card-title"><%= order.customer.name %></span>
   <span class="card-title"># <%= order.beautiful_number %></span>
@@ -22,7 +29,7 @@
     </div>
     <table class="responsive-table centered">
       <%= render 'ordering/workorders/header' %>
-      <%= render order.clean_workorders %>
+      <%= render @clean_workorders %>
     </table>
   </div>
 
@@ -32,10 +39,10 @@
                                                         style:"background-color:##{ order.color }",
                                                         class: 'btn' %>
     </div>
-    <% if order.productions.count !=0 %>
+    <% if @productions.any? %>
       <table class="responsive-table">
         <%= render 'manufacturing/productions/header' %>
-          <% order.productions.each do |production| %>
+          <% @productions.each do |production| %>
             <%= render 'manufacturing/productions/production', production: production %>
           <% end %>
       </table>
@@ -54,7 +61,7 @@
       <table class="responsive-table">
         <%= render 'backend/transactions/header', show_warehouse: true %>
 
-          <% order.transactions.where(transaction_type: 1).each do |transaction| %>
+          <% @transactions.each do |transaction| %>
             <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
           <% end %>
       </table>
@@ -71,7 +78,7 @@
     <% if order.workorders.any? %>
       <table class="responsive-table centered">
         <%= render 'ordering/workorders/header' %>
-        <%= render order.clean_workorders %>
+        <%= render @clean_workorders %>
       </table>
     <% else %>
       <div class="row">

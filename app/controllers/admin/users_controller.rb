@@ -1,6 +1,7 @@
 module Admin
   class UsersController < AdminController
     before_action :find_company
+    around_action :choose_tenant, only: [:create, :update, :show]
     before_action :find_employee, only: [:show, :edit, :update, :destroy]
 
     def new
@@ -10,8 +11,7 @@ module Admin
     def create
       @user = User.new(employees_params)
       if @user.save
-        @company.employees << @user
-        redirect_to admin_companies_path, notice: 'Utilisateur enregistré'
+        redirect_to admin_company_path(@company), notice: 'Utilisateur enregistré'
       else
         render 'new', alert: 'une erreur a eu lieu'
       end
@@ -55,7 +55,7 @@ module Admin
     end
 
     def find_employee
-      @user = @company.employees.find(params[:id])
+      @user = User.find(params[:id])
     end
 
     def find_company

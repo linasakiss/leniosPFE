@@ -41,9 +41,9 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Utilisateurs <span class="badge">total <%= @company.employees.count %></span></h4>
+        <h4>Liste des Utilisateurs <span class="badge">total <%= @employees.count %></span></h4>
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_admin_company_user_path(@company.id), class: "btn-floating #{ 'pulse' unless @company.employees.any? }" %>
+            <%= link_to icon('add_circle_outline'), new_admin_company_user_path(@company.id), class: "btn-floating #{ 'pulse' unless @employees.any? }" %>
         </div>
     </div>
     <div class="panel-body">
@@ -57,7 +57,7 @@
             </tr>
           </thead>
           <tbody>
-            <% @company.employees.each do |user| %>
+            <% @employees.each do |user| %>
                 <tr>
                   <td><%= link_to user.email, admin_company_user_path(@company.id, user.id) %></td>
                   <td><%= user.firstname %></td>

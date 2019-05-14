@@ -17,3 +17,11 @@ dummy_company.employees.create(email: 'dummy@company.com', password: 'test1234')
 
 Adminuser.create(email: 'mehdi@blockbrains.solutions', password: 'test1234')
 Adminuser.create(email: 'amine@blockbrains.solutions', password: 'test1234')
+
+
+ Company.all.each do |company|
+      users = company.employees
+      users.each do |user|
+      user = user.dup
+    end
+end

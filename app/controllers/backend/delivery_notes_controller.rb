@@ -1,22 +1,23 @@
 module Backend
   class DeliveryNotesController < BackendController
-    require "prawn"
+    require 'prawn'
 
     before_action :set_delivery_note, except: %w[index new create]
     before_action :set_products, only: %w[new create edit update show]
 
     def index
-      @delivery_notes = @current_company.delivery_notes.order(number: :desc).paginate(:page => params[:page], per_page: 10)
+      @delivery_notes = DeliveryNote.order(number: :desc).paginate(:page => params[:page], per_page: 10)
     end
 
     def new
-      @delivery_note = @current_company.delivery_notes.new
+      @delivery_note = DeliveryNote.new
       @transactions = @delivery_note.transactions.new
     end
 
     def create
       return render :new, alert: 'Une erreur s\'est produite' if check_warehouse.nil?
-      @delivery_note = @current_company.delivery_notes.new(delivery_note_params)
+
+      @delivery_note = DeliveryNote.new(delivery_note_params)
       @delivery_note.transactions.each { |transaction| transaction.order = @delivery_note.order }
       @delivery_note.transactions.each { |transaction| transaction.warehouse = check_warehouse }
       @delivery_note.transactions.each { |transaction| transaction.date = Time.zone.now }
@@ -34,10 +35,15 @@ module Backend
     def show;  end
 
     def generate_pdf
+      file_name = "Bon_de_livraison_#{@delivery_note.beautiful_number}.pdf"
       pdf = DeliveryNotePdf.new(@delivery_note, @current_company)
-      send_data pdf.render, filename: "Bon_de_livraison_#{@delivery_note.beautiful_number}.pdf", 
-                            type: "application/pdf",
-                            disposition: "inline"
+
+      send_data pdf.render,
+                filename: file_name,
+                type: 'application/pdf',
+                disposition: 'inline'
+
+      File.delete(file_name) if File.exist?(file_name)
     end
 
     def edit; end
@@ -66,11 +72,11 @@ module Backend
     private
 
     def check_warehouse
-      @current_company.warehouses.find(delivery_note_params[:warehouse_id])
+      Warehouse.find(delivery_note_params[:warehouse_id])
     end
 
     def set_products
-      @products = @current_company.products.where(is_final_product: true)
+      @products = Product.where(is_final_product: true)
     end
 
     def delivery_note_params
@@ -78,7 +84,7 @@ module Backend
     end
 
     def set_delivery_note
-      @delivery_note = @current_company.delivery_notes.find(params[:id])
+      @delivery_note = DeliveryNote.find(params[:id])
     end
   end
 end

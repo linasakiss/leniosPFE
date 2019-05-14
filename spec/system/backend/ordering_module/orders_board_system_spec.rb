@@ -10,10 +10,11 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
 
     2.times { @products << seed_product }
     2.times { @customers << seed_customer }
+
+    host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create orders' do
-
     visit '/orders/new'
 
     # First Order
@@ -23,7 +24,7 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
     select @products[0].name, from: 'order[workorders_attributes][0][product_id]'
     fill_in 'order[workorders_attributes][0][quantity]', with: 34
 
-    click_on 'Create Order'
+    click_on 'commit'
 
     # Expectations by first order
     expect(page).to have_text('Commande a été ajouté avec succèss')
@@ -35,7 +36,7 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
       expect(page).to have_text((Time.zone.now + 2.days).strftime('%d %b').upcase)
     end
 
-    click_on(class: "extend-order-#{ Order.first.id }")
+    click_on(class: "extend-order-1")
 
     expect(page).to have_text(@products[0].name)
     expect(page).to_not have_text(@products[1].name)
@@ -61,7 +62,9 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
       expect(page).to have_text((Time.zone.now + 10.days).strftime('%d %b').upcase)
     end
 
-    click_on(class: "extend-order-#{ Order.last.id }")
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      click_on(class: "extend-order-#{Order.last.id}")
+    end
 
     expect(page).to have_text(@products[1].name)
     expect(page).to_not have_text(@products[0].name)
@@ -137,7 +140,7 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
     end
 
     within ".card-#{@orders[0].id}" do
-      click_on "home"
+      click_on 'home'
     end
 
     within '.delivered-cards' do
@@ -156,7 +159,7 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
     end
 
     within ".card-#{@orders[0].id}" do
-      click_on "settings_applications"
+      click_on 'settings_applications'
     end
 
     within '.delivered-cards' do
@@ -180,7 +183,7 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
     end
 
     within ".card-#{@orders[0].id}" do
-      click_on "access_time"
+      click_on 'access_time'
     end
 
     within '.delivered-cards' do

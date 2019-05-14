@@ -14,12 +14,12 @@
     <div class="input-field " data-hj-whitelist>
         <i class="material-icons prefix">add_box</i>
         <%= f.label :quantitée %>
-        <%= f.number_field :quantity %>
+        <%= f.number_field :quantity, step: 0.1 %>
     </div>
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">timelapse</i>
         <%= f.label :Durée_en_heures %>
-        <%= f.number_field :duration %>
+        <%= f.number_field :duration, step: 0.1 %>
     </div>
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">timer</i>
@@ -32,15 +32,15 @@
     </div>
     <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :numero_commande %></p>
-        <%= f.collection_select :order_id, @current_company.orders, :id, :number, selected: params[:order_id] if params[:order_id]  %>
+        <%= f.collection_select :order_id, Order.all, :id, :number, selected: params[:order_id] if params[:order_id]  %>
     </div>
     <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :machine %></p>
-        <%= f.collection_select :machine_id, @current_company.machines, :id, :name  %>
+        <%= f.collection_select :machine_id, Machine.all, :id, :name  %>
     </div>
     <div class="input-field" data-hj-whitelist>
       <p> <%= f.label :utilisateur %></p>
-        <%= f.collection_select :user_id, @current_company.employees, :id, :firstname  %>
+        <%= f.collection_select :user_id, User.all, :id, :firstname  %>
     </div>
     <br>
 

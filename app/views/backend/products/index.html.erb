@@ -49,7 +49,7 @@
     <div class="panel-heading">
         <h4>Liste des Articles <span class="badge">total  <%= @products.count %></span></h4>
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless @current_company.products.any? }"  %>
+            <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless Product.any? }"  %>
         </div>
     </div>
     <div class="panel-body ">

@@ -13,18 +13,14 @@ services:
         - RAILS_ENV=production
         - RAKE_ENV=production
         - WITHOUT_TEST=--without development test
-    depends_on:
-      - db
+
   selenium:
     image: selenium/standalone-chrome
     ports:
     - "4444:4444"
     links:
     - app
-  db:
-    image: postgres
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+
   web:
     environment:
       - DOMAIN=bivision.cloud

@@ -18,6 +18,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get 'dashboard', to: 'pages#index'
+    get '/', to: 'pages#index'
     resources :company_types
     resources :companies do
       resources :users

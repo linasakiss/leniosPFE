@@ -12,7 +12,7 @@
 
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">contacts</i>
-        <%= f.collection_select(:customer_id, @current_company.customers, :id, :name, { prompt: 'Choisissez un Client' }, class: 'select2 browser-default') %>
+        <%= f.collection_select(:customer_id, Customer.all, :id, :name, { prompt: 'Choisissez un Client' }, class: 'select2 browser-default') %>
     </div>
 
     <div class="input-field" data-hj-whitelist>

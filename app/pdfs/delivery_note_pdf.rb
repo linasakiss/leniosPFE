@@ -1,4 +1,5 @@
 class DeliveryNotePdf < Prawn::Document
+
   def initialize(document, current_company)
     super(:margin => [50, 50, 50, 70])
     @delivery_note = document
@@ -26,10 +27,10 @@ class DeliveryNotePdf < Prawn::Document
 	#	logo = "#{Rails.root}/app/pdfs/Pictures/logoBlockbrainsPetit.png"
 	#	image logo
 		canvas do
-			fill_circle [bounds.left, bounds.top], 30
-			fill_circle [bounds.right, bounds.top], 30
-			fill_circle [bounds.right, bounds.bottom], 30
-			fill_circle [0, 0], 30
+			# fill_circle [bounds.left, bounds.top], 30
+			# fill_circle [bounds.right, bounds.top], 30
+			# fill_circle [bounds.right, bounds.bottom], 30
+			# fill_circle [0, 0], 30
 		 end
 		move_down 50
 
@@ -69,7 +70,7 @@ class DeliveryNotePdf < Prawn::Document
 
 		formatted_text_box [
 			{ text: 'Sociéte', :size => @label_size, :align => :right, :leading => 10, :kerning => true  },
-		  { text: " #{@delivery_note.company.name} \n", :size => @label_size, :align => :right, :styles => [:bold], :kerning => true },
+		  { text: " #{@current_company.name} \n", :size => @label_size, :align => :right, :styles => [:bold], :kerning => true },
 		  { text: 'Numero Bon de Livraion ', :size => @label_size, :align => :right, :leading => 10, :kerning => true  },
 		  { text: "\t##{@delivery_note.beautiful_number} \n", :size => @label_size, :align => :right, :styles => [:bold], :kerning => true },
 		  { text: 'Date:', size: 14, kerning: true },

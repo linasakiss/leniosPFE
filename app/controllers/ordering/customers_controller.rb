@@ -3,15 +3,15 @@ module Ordering
     before_action :set_customer, only: %i[show edit update destroy]
 
     def index
-      @customers = @current_company.customers.filtred_params(params)
+      @customers = Customer.all.filtred_params(params)
     end
 
     def new
-      @customer = @current_company.customers.new
+      @customer = Customer.new
     end
 
     def create
-      @customer = @current_company.customers.new(customer_params)
+      @customer = Customer.new(customer_params)
       if @customer.save
         redirect_to @customer, notice: 'le Client a été ajouté avec succes'
       else
@@ -33,7 +33,7 @@ module Ordering
 
     def destroy
       if @customer.destroy
-		    redirect_to customers_path, notice: 'Le client a été supprimé avec succès'
+        redirect_to customers_path, notice: 'Le client a été supprimé avec succès'
       else
         redirect_to @customer, alert: 'Un Problème est survenue'
       end
@@ -46,7 +46,7 @@ module Ordering
     end
 
     def set_customer
-      @customer = @current_company.customers.find(params[:id])
+      @customer = Customer.find(params[:id])
     end
   end
 end

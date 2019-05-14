@@ -18,19 +18,25 @@
     <%= render partial: 'layouts/navs/sidenav_core' %>
 
     <div class="content">
-        <div class="container">
-            <% flash.each do |key, value| %>
-                <div class="card-panel flash">
-                  <div class="flash-icon <%= flash_class(key) %>">
-                      <i class="material-icons small"></i>
-                  </div>
-                  <div class="flash-message">
-                    <%= value %>
-                  </div>
+      <div class="container">
+
+          <div id="loading-bar" class="progress hide" style="width:80%; margin-left:auto;margin-right:auto;">
+            <div class="indeterminate"></div>
+          </div>
+          <% flash.each do |key, value| %>
+              <div class="card-panel flash">
+                <div class="flash-icon <%= flash_class(key) %>">
+                    <i class="material-icons small"></i>
                 </div>
-            <% end %>
-           <%= yield %>
-        </div>
+                <div class="flash-message">
+                  <%= value %>
+                </div>
+              </div>
+          <% end %>
+
+
+          <%= yield %>
+      </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0-beta/js/materialize.min.js"></script>

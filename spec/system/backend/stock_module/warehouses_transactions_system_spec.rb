@@ -7,6 +7,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     setup_account_and_sign_in
     seed_warehouse
     seed_warehouse_products
+    host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create in/out transactions within a warehouse with correct warehouse product count' do

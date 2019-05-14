@@ -13,6 +13,14 @@ $(document).ready(function(){
   $('.tabs').tabs();
 
   $('select').formSelect();
+
   $(".select2").select2();
+
   $('.datepicker').datepicker();
+
+  $('.loading-trigger').click(function(){
+    $('#loading-bar').removeClass('hide');
+  })
+
+  $('.tooltipped').tooltip();
 });

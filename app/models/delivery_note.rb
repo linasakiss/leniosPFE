@@ -1,21 +1,24 @@
 class DeliveryNote < ApplicationRecord
-  belongs_to :company
+	include WithUUID
+
+	belongs_to :company, optional: true
 	belongs_to :warehouse
 	belongs_to :order, optional: true
 	has_many :transactions
 
 	accepts_nested_attributes_for :transactions
-	before_validation :assign_number
-	after_create :check_date
 
-	validates :number, uniqueness: { scope: :company }
+	validates :number, uniqueness: true
+
+	after_commit :check_date, on: :create
+	after_commit :assign_number, on: :create
 
 	def assign_number
-		self.number = find_number if number.blank?
+		self.number = self.class.find_number if number.blank?
 	end
 
 	def beautiful_number
-	  number.to_s.rjust(4, '0')
+		number.to_s.rjust(4, '0')
 	end
 
 	def check_date
@@ -23,13 +26,11 @@ class DeliveryNote < ApplicationRecord
 	end
 
 	def duedate
-    super&.strftime('%d %b, %Y')
-  end
+		super&.strftime('%d %b, %Y')
+	end
 
-	private
-
-	def find_number
-		n = company.delivery_notes.order(number: :desc).map(&:number).compact.first
+	def self.find_number
+		n = DeliveryNote.order(number: :desc).map(&:number).compact.first
 		return 1 if n.blank?
 		n + 1
 	end

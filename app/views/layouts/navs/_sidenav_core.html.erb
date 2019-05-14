@@ -8,7 +8,7 @@
 </ul>
 
 <!-- Top Bar NAV-->
-<nav>
+<nav class="bivision-shadow">
     <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
     <% if content_for? :breadcrumb %>
         <div class="breadcrumb-wrapper hide-on-small-only">
@@ -17,8 +17,14 @@
             </div>
         </div>
     <% end %>
-    <ul class="side-menu-top-nav">
-      <li><a class="dropdown-trigger valign-wrapper" href="#!" data-target="dropdown-notifications"> <%= icon('public') %> <% if false %> <span class="new badge pulse">4</span> <% end %> <i class="material-icons">arrow_drop_down</i></a></li>
+    <ul class="side-menu-top-nav notifications">
+      <li>
+        <a class="dropdown-trigger valign-wrapper" href="#!" data-target="dropdown-notifications">
+        <div class="icons-wrapper">
+          <%= icon('public') %> <% if false %> <span class="new badge pulse">4</span> <% end %> <i class="material-icons">arrow_drop_down</i>
+        </div>
+        </a>
+      </li>
     </ul>
 </nav>
 
@@ -63,7 +69,7 @@
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
         <li class="<%= 'active' if controller.class.parent.name == 'Manufacturing' %>">
-          <a class="collapsible-header">Production <i class="material-icons">arrow_drop_down</i> <span class="new badge"></span></a>
+          <a class="collapsible-header">Production <i class="material-icons">arrow_drop_down</i></span></a>
           <div class="collapsible-body">
             <%= render 'layouts/navs/manufacturing_nav' %>
           </div>

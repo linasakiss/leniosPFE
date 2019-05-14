@@ -1,19 +1,17 @@
-<%= link_to order do %>
-  <tr onclick="window.location='<%= order_path order %>';">
-    <td>#<%= order.beautiful_number %></td>
-    <td><%= order&.customer&.name&.capitalize %></td>
-    <td><%= order&.company&.name %></td>
-    <td class="step_name_<%= order.id %>"><%= order.step.capitalize %></td>
-    <td><%= order&.duedate.strftime("%d %b, %Y") %></td>
-    <td><%= order&.note %></td>
-    <td>
-    	<% if order.step == "archived" %>
-		  	<%= link_to set_to_delivered_order_path(order), method: :put, remote: true, class: "unarchive_#{order.id}" do %>
-	        <span class="waves-effect waves-light btn-small">
-	          Unarchive
-	        </span>
-	      <% end %>
-	    <% end %>
-    </td>
-  </tr>
-<% end %>
+
+<tr onclick="window.location='<%= order_path order %>';">
+  <td>#<%= order.beautiful_number %></td>
+  <td><%= order&.customer&.name&.capitalize %></td>
+  <td class="step_name_<%= order.id %>"><%= order.step.capitalize %></td>
+  <td><%= order&.duedate.strftime("%d %b, %Y") %></td>
+  <td><%= order&.note %></td>
+  <td>
+    <% if order.step == "archived" %>
+      <%= link_to set_to_delivered_order_path(order), method: :put, remote: true, class: "unarchive_#{order.id}" do %>
+        <span class="waves-effect waves-light btn-small">
+          Unarchive
+        </span>
+      <% end %>
+    <% end %>
+  </td>
+</tr>

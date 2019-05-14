@@ -59,7 +59,7 @@
     <div class="panel-heading">
         <h4>Liste des Commandes <span class="badge">total  <%= @orders.count %></span></h4>
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_order_path, class: "btn-floating #{ 'pulse' unless @current_company.orders.any? }"  %>
+            <%= link_to icon('add_circle_outline'), new_order_path, class: "btn-floating #{ 'pulse' unless Order.any? }"  %>
         </div>
     </div>
     <div class="panel-body ">

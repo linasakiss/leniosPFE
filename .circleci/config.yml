@@ -98,6 +98,7 @@ workflows:
               ignore:
                 - master
                 - development
+                - /^demo.*/
 
   test_and_deploy_staging:
     jobs:

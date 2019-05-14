@@ -140,12 +140,14 @@
       left: 0;
       max-width: 100%;
       padding: $card-padding;
+      font-size: xx-large;
     }
   }
 
   .card-content {
     padding: $card-padding;
     border-radius: 0 0 2px 2px;
+    position: relative;
 
     p {
       margin: 0;

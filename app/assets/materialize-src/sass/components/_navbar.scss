@@ -15,10 +15,11 @@ nav {
 
   color: $navbar-font-color;
   @extend .z-depth-1;
-  background-color: $primary-color;
+  background-color: whitesmoke;
   width: 100%;
   height: $navbar-height-mobile;
   line-height: $navbar-line-height-mobile;
+
 
   a { color: $navbar-font-color; }
 

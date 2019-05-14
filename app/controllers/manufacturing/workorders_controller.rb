@@ -3,9 +3,10 @@ module Manufacturing
     before_action :set_workorder, only: [:update, :set_workorder_to_waiting, :show, :duplicate]
 
     def production_board
-      workorders = @current_company.workorders.includes(:order).where(orders: { step: ['production', 'pending'] }, machine_id: nil).order('orders.duedate')
+      workorders = Workorder.includes(:order).where(orders: { step: ['production', 'pending'] }, machine_id: nil).order('orders.duedate')
       @open_workorders = workorders.reject(&:complete?)
       @closed_workorders = workorders.where(machine: nil).reject(&:open?)
+      @machines = Machine.all
     end
 
     def update
@@ -14,9 +15,9 @@ module Manufacturing
     end
 
     def add_production
-      @current_company.productions.create(production_params)
+      Production.create(production_params)
 
-      @current_company.workorders.find(params[:workorder_id]).update(machine: nil)
+      Workorder.find(params[:workorder_id]).update(machine: nil)
       redirect_to production_board_path
     end
 
@@ -40,7 +41,7 @@ module Manufacturing
     private
 
     def set_workorder
-      @workorder = @current_company.workorders.find(params[:id])
+      @workorder = Workorder.find(params[:id])
     end
 
     def workorder_params

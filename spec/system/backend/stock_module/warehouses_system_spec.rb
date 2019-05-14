@@ -6,6 +6,7 @@ RSpec.describe "Warehouses management", :type => :system do
   before do
     setup_account_and_sign_in
     seed_warehouse
+    host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create warehouses' do

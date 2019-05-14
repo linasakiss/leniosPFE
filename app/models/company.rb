@@ -1,5 +1,7 @@
 class Company < ApplicationRecord
-  EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception].freeze
+  include WithUUID
+
+  EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation].freeze
 
   validates_exclusion_of :subdomain, in: EXCLUDED_SUBDOMAINS,
                                      message: "n'est pas autorisé. veuillez choisir un autre sous-domaine"
@@ -9,6 +11,7 @@ class Company < ApplicationRecord
 
   validates :subdomain, presence: true, uniqueness: true
   validates :name, presence: true
+
   before_validation do
     self.subdomain = subdomain.to_s.downcase
   end
@@ -24,8 +27,15 @@ class Company < ApplicationRecord
   has_many :delivery_notes, dependent: :destroy
   belongs_to :company_type
 
+  after_create :create_tenant
+
   def employee?(user)
     return false if user.blank?
+
     !!employees.find_by(id: user.id)
+  end
+
+  def create_tenant
+    Apartment::Tenant.create(subdomain)
   end
 end

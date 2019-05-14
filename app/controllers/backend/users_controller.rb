@@ -3,13 +3,12 @@ module Backend
     before_action :find_employees, only: [:show, :edit, :update, :destroy]
 
     def new
-      @user = @current_company.employees.new
+      @user = User.new
     end
 
     def create
-      @user = User.new(employees_params)
+      @user = User.new(user_params)
       if @user.save
-        @current_company.employees << @user
         redirect_to @user, notice: 'Utilisateur enregistré'
       else
         render 'new', alert: 'une erreur a eu lieu'
@@ -18,7 +17,7 @@ module Backend
 
     def update
       respond_to do |format|
-        if @user.update(employees_params)
+        if @user.update(user_params)
           format.html { redirect_to @user, notice: 'Utilisateur mis a jour avec succès' }
           format.json { render :show, status: :ok, location: @user }
         else
@@ -39,19 +38,19 @@ module Backend
     end
 
     def index
-      @users = @current_company.employees.order('created_at DESC')
+      @users = User.order('created_at DESC')
     end
 
     def show; end
 
     private
 
-    def employees_params
-      	params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation)
+    def user_params
+      params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation)
     end
 
     def find_employees
-      @user = @current_company.employees.find(params[:id])
+      @user = User.find(params[:id])
     end
   end
 end

@@ -23,6 +23,7 @@
         <div class="col s1 filter-icon center-align">
             <i class="material-icons small" id="hide-search">filter_list</i>
         </div>
+
 </div>
 
  <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
@@ -34,7 +35,7 @@
         <h4>Liste des Clients <span class="badge">total <%= @customers.count %></span></h4>
 
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_customer_path, class: "btn-floating #{ 'pulse' unless @current_company.customers.any? }" %>
+            <%= link_to icon('add_circle_outline'), new_customer_path, class: "btn-floating #{ 'pulse' unless Customer.any? }" %>
         </div>
     </div>
     <div class="panel-body">

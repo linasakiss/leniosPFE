@@ -1,5 +1,5 @@
 class Workorder < ApplicationRecord
-  belongs_to :company
+  belongs_to :company, optional: true
   belongs_to :order
   belongs_to :product
   belongs_to :user, optional: true

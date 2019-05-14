@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Orders Management", :type => :system, js: true do
+RSpec.describe 'Orders Management', type: :system, js: true do
   include SpecHelpers
 
   before do
@@ -8,6 +8,8 @@ RSpec.describe "Orders Management", :type => :system, js: true do
     @customers = []
     @products = []
     @orders = []
+
+    host! "http://#{@current_company.subdomain}.lvh.me"
 
     2.times { @products << seed_product }
     2.times { @customers << seed_customer }

@@ -1,20 +1,26 @@
 require 'rails_helper'
 
 describe 'Transactions', type: 'request' do
+  include SpecHelpers
+
+  around(:each) do |example|
+    setup_account_and_sign_in
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      example.run
+    end
+  end
+
   before do
-    @user = create(:user)
-    @current_company = @user.companies.first
-    @warehouse = @current_company.warehouses.create(name: "test", description: "test")
-    @product = @current_company.products.create(name: "test", quantity: "8")
+    host! "#{@current_company.subdomain}.lvh.me"
+    @warehouse = Warehouse.create(name: 'test', description: 'test')
+    @product = Product.create(name: 'test', quantity: '8')
     @warehouses_product = WarehousesProduct.create(warehouse_id: @warehouse.id, product_id: @product.id, quantity: 6)
-    host! "#{@current_company.subdomain}.example.com"
-    sign_in @user
   end
 
   describe "update transaction" do
     context 'with transaction type in and valid attributes' do
-      let!(:transaction) { create(:transaction, quantity: 2, transaction_type: "in", product: @product, warehouse: @warehouse, user: @user) }
-      
+      let!(:transaction) { create(:transaction, quantity: 2, transaction_type: 'in', product: @product, warehouse: @warehouse, user: @user) }
+
       it 'updates the record in the database' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction, quantity: 3) }
         expect(transaction.reload.quantity).to eq 3.0
@@ -37,7 +43,7 @@ describe 'Transactions', type: 'request' do
     end
 
     context 'with transaction type out and valid attributes' do
-      let!(:transaction) { create(:transaction, quantity: 2, transaction_type: "out", product: @product, warehouse: @warehouse, user: @user) }
+      let!(:transaction) { create(:transaction, quantity: 2, transaction_type: 'out', product: @product, warehouse: @warehouse, user: @user) }
 
       it 'update product quantity' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction, quantity: 3) }

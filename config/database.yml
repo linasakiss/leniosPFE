@@ -1,5 +1,6 @@
 default: &default
   adapter: postgresql
+  schema_search_path: "public,shared_extensions"
   encoding: utf8
   # For details on connection pooling, see rails configuration guide
   # http://guides.rubyonrails.org/configuring.html#database-pooling
@@ -9,15 +10,17 @@ default: &default
 development:
   <<: *default
   database: Bepack_development
-  username: postgres
-  # password: dummy
 
 
 staging:
   <<: *default
-  database: Bivision_staging
-  host: db
-  username: postgres
+  database: migration-test
+  host: <%= Rails.application.credentials.bivision_db_host %>
+  port: 25060
+  username: doadmin
+  password: <%= Rails.application.credentials.bivision_app_doadmin_password %>
+  sslmode: require
+
 
   # The specified database role being used to connect to postgres.
   # To create additional roles in postgres see `$ createuser --help`.
@@ -76,7 +79,9 @@ test:
 #
 production:
   <<: *default
-  database: Bepack_production
-  host: db
-  username: postgres
-  password: <%= Rails.application.credentials.bivision_db_password %>
+  database: Bivision-Alpha
+  host: <%= Rails.application.credentials.bivision_db_host %>
+  port: 25060
+  username: doadmin
+  password: <%= Rails.application.credentials.bivision_app_doadmin_password %>
+  sslmode: require

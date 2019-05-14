@@ -9,8 +9,10 @@ RSpec.describe "Production board Feature", :type => :system, js: true do
     seed_customer
     seed_machine
     seed_order(@customer)
-
-    @order.workorders.create(product: @product, quantity: 1298, company: @current_company)
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @order.workorders.create(product: @product, quantity: 1298)
+    end
+    host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to view pending workorders' do

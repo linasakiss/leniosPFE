@@ -3,19 +3,19 @@ module Manufacturing
     before_action :find_machine, only: [:show, :edit, :update, :destroy]
 
     def index
-      @machines = @current_company.machines.all
+      @machines = Machine.all
     end
 
     def show ;end
 
     def new
-      @machine = @current_company.machines.new
+      @machine = Machine.new
     end
 
     def edit ;end
 
     def create
-      @machine = @current_company.machines.new(machine_params)
+      @machine = Machine.new(machine_params)
       if @machine.save
         redirect_to @machine, notice: 'Machine créée avec succès'
       else
@@ -40,7 +40,7 @@ module Manufacturing
     private
 
     def find_machine
-      @machine = @current_company.machines.find(params[:id])
+      @machine = Machine.find(params[:id])
     end
 
     def machine_params

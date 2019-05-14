@@ -1,8 +1,12 @@
 @import '../../materialize-src/sass/materialize';
 
 body{
-  background-color: #0b0a6010;
+  background-color: #90909810;
   font-weight: 300;
+
+  h5{
+    line-height: 42px !important;
+  }
 }
 
 a{
@@ -32,24 +36,79 @@ a{
   background-color: #0b034a87;
 }
 
+.bivision-shadow-hover{
+  &:hover{
+    box-shadow: $bivision-shadow !important;
+  }
+}
+
+.bivision-shadow{
+  box-shadow: $bivision-shadow;
+}
+
+.production-header-deco{
+  background: $production-color;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+.production-background{
+  background: $production-color;
+}
+
+.stock-header-deco{
+  background: $stock-color;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+.ordering-header-deco{
+  background: $ordering-color;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
 a{
     color: $primary-color;
 }
 
 nav{
-    background-color: $primary-color !important;
     position: fixed;
     top: 0px;
     z-index: 10;
+    border-bottom-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+    border-bottom: 4px solid $secondary-color;
 
     i{
-        color: white;
+        color: $primary-color;
     }
 
-    .breadcrumb-wrappe{
+    .breadcrumb-wrapper{
         .breadcrumb{
-            color: white !important;
+            color: $primary-color !important;
         }
+    }
+
+    .notifications{
+      .icons-wrapper{
+        display: inherit;
+        position: absolute;
+        right: 24px;
+        top: 1px;
+      }
     }
 }
 
@@ -61,12 +120,19 @@ nav{
     display: block !important;
 }
 
+.sidenav{
+  // border-bottom-right-radius: 16px;
+  // border-top-right-radius: 16px;
+  // height: 100vh;
+}
+
 .card-panel{
   display: none;
   padding: 0px !important;
   height: 68px;
   background-color: rgba(0, 0, 0, 0.08) !important;
   position: relative;
+  border-radius: $bivision-border-radius;
 
   .flash-icon{
     height: 100%;
@@ -74,6 +140,7 @@ nav{
     display: inline-block;
     padding: 19px;
     background-color: white;
+    border-radius: $bivision-border-radius;
 
 
     &.red-alert{
@@ -133,4 +200,83 @@ nav{
   a {
     margin: 8px;
   }
+}
+
+// Alerts
+.alert {
+  min-width: 150px;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+  border-radius: $bivision-border-radius;
+  font-size: 14px !important;
+
+  // &:hover{
+  //   box-shadow: $bivision-shadow;
+  // }
+
+  &-success{
+    background-color: lighten(#5cb85c, 15%);
+    border-color: lighten(#5cb85c, 10%);
+    color: darken(#5cb85c, 15%);
+  }
+  &-warning{
+    background-color: lighten(#E2A41F, 28%);
+    border-color: lighten(#E2A41F, 10%);
+    color: darken(#E2A41F, 15%);
+  }
+  &-danger{
+    background-color: lighten(#d43f3a, 10%);
+    border-color: lighten(#d43f3a, 10%);
+    color: darken(#d43f3a, 15%);
+  }
+
+  &.small{
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  p{
+    padding: 0;
+    margin: 0;
+  }
+  i{
+    padding-right: 5px;
+    vertical-align: middle;
+    font-size: 24px;
+  }
+  .close-alert{
+    -webkit-appearance: none;
+    position: relative;
+    float: right;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    color: inherit;
+    background: 0 0;
+    font-size: 21px;
+    line-height: 1;
+    font-weight: bold;
+    text-shadow: 0 1px 0 rgba(255,255,255,.7);
+    filter: alpha(opacity=40);
+    opacity: .4;
+    &:hover{
+      filter: alpha(opacity=70);
+      opacity: .7;
+    }
+  }
+}
+
+.shadow-1{
+  box-shadow: 0 1px 3px rgba(#000, .12), 0 1px 2px rgba(#000, .24) ;
+}
+.shadow-2{
+  box-shadow: 0 3px 6px rgba(#000, .16), 0 3px 6px rgba(#000, .23) ;
+}
+
+.bivision-border-bottom{
+  border-bottom-right-radius: 16px;
+  border-bottom-left-radius: 16px;
+  border-bottom: 4px solid $secondary-color;
 }

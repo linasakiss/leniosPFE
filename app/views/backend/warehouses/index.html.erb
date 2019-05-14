@@ -31,7 +31,7 @@
         <h4>Liste des Entrepots <span class="badge">total <%= @warehouses.count %></span></h4>
 
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_warehouse_path, class: "btn-floating #{ 'pulse' unless @current_company.warehouses.any? }" %>
+            <%= link_to icon('add_circle_outline'), new_warehouse_path, class: "btn-floating #{ 'pulse' unless Warehouse.any? }" %>
         </div>
     </div>
     <div class="panel-body">

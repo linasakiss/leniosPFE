@@ -5,6 +5,7 @@ RSpec.describe 'Users management', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
+    host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create users' do
@@ -47,7 +48,7 @@ RSpec.describe 'Users management', type: :system, js: true do
   end
 
   it 'enables me to delete users' do
-    user = create(:user, companies: [@current_company])
+    user = seed_user
 
     visit user_path(user)
     click_on 'delete'

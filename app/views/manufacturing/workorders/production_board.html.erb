@@ -18,7 +18,7 @@
     </div>
     <div class="machines col m7 s12 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">settings_applications</i> En Production</h5>
-      <% @current_company.machines.each do |machine| %>
+      <% @machines.each do |machine| %>
         <div class="col s12 m6" id="machine-<%= machine.id %> ">
           <div class="drop-column machine">
             <div class="machine-header">
@@ -35,7 +35,7 @@
 
       <% end %>
     </div>
-    <div class="col m2 center-align">
+    <div class="col s12 m2 center-align">
       <h5 class="grey-text"> <i class="material-icons vertical-mid-align">check_box</i> Terminé</h5>
       <div class="drop-column">
         <%= render @closed_workorders %>
