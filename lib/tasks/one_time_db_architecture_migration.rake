@@ -387,7 +387,7 @@ namespace :db_architecture_migration do
     include RakeTasksHelpers::DBArchitectureMigrationHelper
 
     p '------------Migrating Warehouses products------------'
-    bar = ProgressBar.new WarehouseProduct.count
+    bar = ProgressBar.new WarehousesProduct.count
 
     Company.all.each do |company|
       warehouses = company.warehouses

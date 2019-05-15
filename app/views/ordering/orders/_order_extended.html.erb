@@ -7,7 +7,7 @@
     </div>
   <% end %>
   <% if order.partially_produced? %>
-    <div class="left-align <%= 'padding-top: 22px' unless produced? %>">
+    <div class="left-align" style="position: absolute;left: 66px;top: 15px;">
       <%= render 'partially_produced' %>
     </div>
   <% end %>
