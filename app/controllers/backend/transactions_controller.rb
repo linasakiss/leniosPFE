@@ -6,7 +6,7 @@ module Backend
     before_action :set_transaction_data, only: %i[new_in_place edit]
 
     def index
-      @transactions = @warehouse.transactions.order('created_at DESC').paginate(:page => params[:page], per_page: 10)
+      @transactions = @warehouse.transactions.includes(:product, :user, :warehouse, :delivery_note, order: [:customer]).order('created_at DESC').paginate(page: params[:page], per_page: 100)
     end
 
     def show; end

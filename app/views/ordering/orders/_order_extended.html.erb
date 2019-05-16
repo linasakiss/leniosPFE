@@ -29,7 +29,12 @@
     </div>
     <table class="responsive-table centered">
       <%= render 'ordering/workorders/header' %>
-      <%= render @clean_workorders %>
+      <% @clean_workorders.each do |clean_workorder| %>
+        <tr>
+          <td><%= link_to clean_workorder[0].name, product_path(clean_workorder[0]) %></td>
+          <td><%= clean_workorder[1] %></td>
+        </tr>
+      <% end %>
     </table>
   </div>
 
@@ -75,10 +80,17 @@
       <h5>Articles commandés</h5> <%= icon('arrow_downward') %>
     </div>
     <hr>
-    <% if order.workorders.any? %>
+    <% if @clean_workorders.any? %>
       <table class="responsive-table centered">
         <%= render 'ordering/workorders/header' %>
-        <%= render @clean_workorders %>
+        <tbody>
+          <% @clean_workorders.each do |clean_workorder| %>
+            <tr>
+              <td><%= link_to clean_workorder[0].name, product_path(clean_workorder[0]) %></td>
+              <td><%= clean_workorder[1] %></td>
+            </tr>
+          <% end %>
+        </tbody>
       </table>
     <% else %>
       <div class="row">

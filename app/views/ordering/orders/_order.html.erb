@@ -46,8 +46,8 @@
   <div class="card-reveal">
     <span class="card-title grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">close</i></span>
     <br>
-    <% order.workorders.includes(:product).each do |workorder| %>
-      <%= workorder&.product&.name %> <span class="amber-text" style="float: right;"> <span class="black-text">|</span> <%= workorder.quantity.round(0) %></span><br>
+    <% order.clean_workorders.each do |clean_workorder| %>
+      <%= clean_workorder[0].name %> <span class="amber-text" style="float: right;"> <span class="black-text">|</span> <%= clean_workorder[1].round(0) %></span><br>
     <% end %>
   </div>
 </div>

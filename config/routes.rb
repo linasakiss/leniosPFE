@@ -30,7 +30,6 @@ Rails.application.routes.draw do
     root 'backend/pages#index'
     # Backend : Stock managament
     scope module: :backend do
-
       resources :companies, only: %i[show edit update]
 
       resources :users

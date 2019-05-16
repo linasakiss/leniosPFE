@@ -6,7 +6,7 @@ module Backend
     before_action :set_products, only: %w[new create edit update show]
 
     def index
-      @delivery_notes = DeliveryNote.order(number: :desc).paginate(:page => params[:page], per_page: 10)
+      @delivery_notes = DeliveryNote.includes(:order, :warehouse).order(number: :desc).paginate(page: params[:page], per_page: 100)
     end
 
     def new
@@ -15,11 +15,11 @@ module Backend
     end
 
     def create
-      return render :new, alert: 'Une erreur s\'est produite' if check_warehouse.nil?
+      return render :new, alert: 'Une erreur s\'est produite' if warehouse.nil?
 
       @delivery_note = DeliveryNote.new(delivery_note_params)
       @delivery_note.transactions.each { |transaction| transaction.order = @delivery_note.order }
-      @delivery_note.transactions.each { |transaction| transaction.warehouse = check_warehouse }
+      @delivery_note.transactions.each { |transaction| transaction.warehouse = warehouse }
       @delivery_note.transactions.each { |transaction| transaction.date = Time.zone.now }
       respond_to do |format|
         if @delivery_note.save
@@ -71,8 +71,8 @@ module Backend
 
     private
 
-    def check_warehouse
-      Warehouse.find(delivery_note_params[:warehouse_id])
+    def warehouse
+      @warehouse ||= Warehouse.find(delivery_note_params[:warehouse_id])
     end
 
     def set_products

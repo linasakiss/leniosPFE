@@ -4,16 +4,16 @@ module Ordering
     def index
       @customers = Customer.all
       @customer = Customer.find(params['customer']) if params['customer'].present?
-      @orders = Order.filtred_params(params).order(duedate: :asc)
+      @orders = Order.includes(:customer).filtred_params(params).order(duedate: :asc)
     end
 
     def board
-      @orders = Order.includes(:workorders).order(duedate: :asc)
+      @orders = Order.includes({ workorders: :product }, :customer, :productions).order(duedate: :asc)
     end
 
     def show
       @productions = @order.productions.includes(:product, :user, :machine, order: :customer)
-      @clean_workorders ||= @order.clean_workorders
+      @clean_workorders = @order.clean_workorders
       @transactions = @order.transactions.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 1)
     end
 

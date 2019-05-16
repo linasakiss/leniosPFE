@@ -3,7 +3,8 @@ module Backend
     before_action :set_product, only: %i[show edit update destroy price_history]
 
     def index
-      @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 50)
+      @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
+      @warehouses = Warehouse.all
     end
 
     def show
