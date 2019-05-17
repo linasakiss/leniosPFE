@@ -106,3 +106,4 @@ end
 
 Apartment::Elevators::Host.ignored_first_subdomains = ['www', 'bivision-stage']
 Apartment::Elevators::Subdomain.excluded_subdomains = ['www', 'bivision-stage']
+Apartment::Elevators::FirstSubdomain.excluded_subdomains = ['www', 'bivision-stage']
