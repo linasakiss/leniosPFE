@@ -107,6 +107,7 @@ workflows:
             branches:
               only:
                 - development
+                - master
 
       - deploy_staging:
           requires:
