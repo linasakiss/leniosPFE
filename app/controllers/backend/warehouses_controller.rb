@@ -8,7 +8,8 @@ module Backend
 
     def show
       @transaction = @warehouse.transactions.new
-      @products = @warehouse.products.paginate(:page => params[:page], per_page: 25)
+      @warehouses_products = @warehouse.warehouses_products.includes(:product).paginate(per_page: 100, page: params[:page])
+      @transactions = @warehouse.transactions.last(5)
     end
 
     def new

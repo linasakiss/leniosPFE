@@ -1,0 +1,19 @@
+<tr>
+  <td><%= link_to warehouses_product.product.name, product_path(warehouses_product.product) %></td>
+  <td><%= 'Matiere Premiere' if warehouses_product.product.is_component %>
+  <%= ' / ' if warehouses_product.product.is_final_product && warehouses_product.product.is_component %>
+  <%= 'Produit Fini' if warehouses_product.product.is_final_product %></td>
+  <td><%= warehouses_product.quantity %></td>
+  <td>
+    <%= link_to icon('add_box'), new_in_place_warehouse_transactions_path(
+      warehouse_id: @warehouse.id,
+      type: 'in',
+      product_id: warehouses_product.product.id),
+    remote: true, class: 'waves-effect waves-light btn light-green lighten-2' %>
+    <%= link_to icon('indeterminate_check_box'), new_in_place_warehouse_transactions_path(
+      warehouse_id: @warehouse.id,
+      type: 'out',
+      product_id: warehouses_product.product.id),
+    remote: true, class: 'waves-effect waves-light btn red accent-1' %>
+  </td>
+</tr>

@@ -34,13 +34,7 @@ class Order < ApplicationRecord
   end
 
   def clean_workorders
-    result = workorders.includes(:product).uniq { |workorder| workorder[:product_id] }
-
-    result.each_with_index do |workorder, i|
-      result[i][:quantity] = workorders.includes(:product).where(product: workorder.product).sum(:quantity)
-    end
-
-    result
+    @clean_workorders = workorders.group(:product).sum(:quantity)
   end
 
   def beautiful_number
@@ -74,19 +68,19 @@ class Order < ApplicationRecord
   end
 
   def partially_delivered?
-    return true if transactions.includes(:product).where(transaction_type: 'out', products: { is_final_product: true } ).any?
+    return true if transactions.includes(:product).where(transaction_type: 'out', products: { is_final_product: true }).any?
 
     false
   end
 
   def partially_produced?
-    return true if productions.count != 0
+    return true if productions.any?
+
+
     false
   end
 
   def rake_command?
-    ENV['_'].include? 'rake'
-  rescue
-    false
+    ENV['_']&.include? 'rake'
   end
 end

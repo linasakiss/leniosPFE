@@ -42,7 +42,7 @@ class Transaction < ApplicationRecord
   end
 
   def rake_command?
-    ENV['_'].include? 'rake'
+    ENV['_']&.include? 'rake'
   end
 
   # # Bepack Specific function

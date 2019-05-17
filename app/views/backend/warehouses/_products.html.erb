@@ -1,22 +1,26 @@
 <div class="panel">
   <div class="panel-heading">
-    <h4>Liste des Produits <span class="badge">total <%= @warehouse.warehouses_products.count %></span></h4>
+    <h4>Liste des Articles<span class="badge">total <%= @warehouses_products.count %></span></h4>
     <div class="action-box">
       <%= link_to icon('add_circle_outline'),'#modal-new-product', class: "btn-floating modal-trigger #{ 'pulse' unless Product.any? }"  %>
     </div>
   </div>
   <div class="panel-body">
-    <% if @warehouse.warehouses_products.any? %>
+    <% if @warehouses_products.any? %>
+      <div class="row align center" >
+        <%= will_paginate @warehouses_products   %>
+      </div>
       <table class="highlight responsive-table">
         <%= render 'backend/products/header' %>
         <tbody>
-        <div class="row align center" > <%= will_paginate @products %>  </div> 
-          <%= render @warehouse.products.order(quantity: :desc) %>
+          <%= render @warehouses_products.order(quantity: :desc) %>
         </tbody>
       </table>
       <br>
       <br>
-      <div class="row align center" > <%= will_paginate @products %>  </div> 
+      <div class="row align center" >
+        <%= will_paginate @warehouses_products %>
+      </div>
     <% else %>
       <div class="col s12 center-align">
         Ajouter tout d'abord des articles ou des transactions au entrepot

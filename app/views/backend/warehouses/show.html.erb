@@ -60,11 +60,11 @@
         <h4>Dernières Transactions</h4>
     </div>
     <div class="panel-body">
-      <% if @warehouse.transactions.count.positive? %>
+      <% if @transactions.any? %>
         <table class="highlight responsive-table">
           <%= render 'backend/transactions/header', show_warehouse: false %>
           <tbody>
-              <%= render @warehouse.transactions.last(5).reverse, show_warehouse: false %>
+              <%= render @transactions, show_warehouse: false %>
           </tbody>
         </table>
         <br>

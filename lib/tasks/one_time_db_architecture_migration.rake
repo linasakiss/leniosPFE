@@ -387,7 +387,7 @@ namespace :db_architecture_migration do
     include RakeTasksHelpers::DBArchitectureMigrationHelper
 
     p '------------Migrating Warehouses products------------'
-    bar = ProgressBar.new WarehouseProduct.count
+    bar = ProgressBar.new WarehousesProduct.count
 
     Company.all.each do |company|
       warehouses = company.warehouses
@@ -461,6 +461,23 @@ namespace :db_architecture_migration do
     Company.all.each do |company|
       Apartment::Tenant.switch(company.subdomain) do
         Transaction.delete_all
+      end
+    end
+  end
+
+  desc 'Fix DB pKeys'
+  task fix_db_pkeys: :environment do
+    DB_TABLES = %w[associations customers delivery_notes machines orders prices productions products transactions users warehouses warehouses_products workorders].freeze
+
+    p '------------Fixing DB Primary key counter------------'
+    bar = ProgressBar.new (Company.count * DB_TABLES.count)
+
+    Company.all.each do |company|
+      Apartment::Tenant.switch(company.subdomain) do
+        DB_TABLES.each do |table_name|
+          ActiveRecord::Base.connection.execute "SELECT setval('#{table_name}_id_seq', (SELECT MAX(id) FROM #{table_name}));"
+          bar.increment!
+        end
       end
     end
   end

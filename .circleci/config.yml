@@ -107,7 +107,7 @@ workflows:
             branches:
               only:
                 - development
-
+                - master
       - deploy_staging:
           requires:
             - test
@@ -115,6 +115,8 @@ workflows:
             branches:
               only:
                 - development
+                - master
+
 
 
   manual_test_and_deploy_staging:

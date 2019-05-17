@@ -12,6 +12,7 @@ development:
   database: Bepack_development
 
 
+
 staging:
   <<: *default
   database: migration-test
