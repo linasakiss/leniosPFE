@@ -2,8 +2,6 @@ module Ordering
   class OrdersController < OrderingController
     before_action :set_order, except: %w[index new create board]
     def index
-      @customers = Customer.all
-      @customer = Customer.find(params['customer']) if params['customer'].present?
       @orders = Order.includes(:customer).filtred_params(params).order(duedate: :asc)
     end
 

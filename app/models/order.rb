@@ -76,6 +76,7 @@ class Order < ApplicationRecord
   def partially_produced?
     return true if productions.any?
 
+
     false
   end
 

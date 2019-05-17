@@ -75,6 +75,7 @@ module Backend
       @warehouse ||= Warehouse.find(delivery_note_params[:warehouse_id])
     end
 
+
     def set_products
       @products = Product.where(is_final_product: true)
     end
