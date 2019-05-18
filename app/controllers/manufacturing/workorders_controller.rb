@@ -3,10 +3,10 @@ module Manufacturing
     before_action :set_workorder, only: [:update, :set_workorder_to_waiting, :show, :duplicate]
 
     def production_board
-      workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: ['production', 'pending'] }, machine_id: nil).order('orders.duedate')
+      workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil).order('orders.duedate')
       @open_workorders = workorders.reject(&:complete?)
       @closed_workorders = workorders.where(machine: nil).reject(&:open?)
-      @machines = Machine.all
+      @machines = Machine.order(updated_at: :desc).all
       @users = User.all
     end
 
