@@ -1,0 +1,30 @@
+<div class="edit-me row" style="margin-bottom:0;">
+  <div class="col s10">
+    <%= yield %>
+  </div>
+
+  <div class="col s2">
+    <%= icon('clear', 'right grey-text exit-form') %>
+  </div>
+</div>
+
+
+<script>
+  $(document).ready(function(){
+    $('.edit-me').find('form').addClass('hide');
+    $('.exit-form').addClass('hide');
+
+    $('.activator').click(function(){
+      $(this).addClass('hide');
+      $(this).siblings('form').removeClass('hide');
+      $(this).parent().parent().find('.exit-form').removeClass('hide');
+    });
+
+    $('.exit-form').click(function(){
+      $(this).addClass('hide');
+      $(this).parent().parent().find('form').addClass('hide');
+      $(this).parent().parent().find('.activator').removeClass('hide');
+    })
+  })
+
+</script>

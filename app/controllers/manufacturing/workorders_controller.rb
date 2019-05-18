@@ -3,10 +3,16 @@ module Manufacturing
     before_action :set_workorder, only: [:update, :set_workorder_to_waiting, :show, :duplicate]
 
     def production_board
-      workorders = Workorder.includes(:order).where(orders: { step: ['production', 'pending'] }, machine_id: nil).order('orders.duedate')
+      workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: ['production', 'pending'] }, machine_id: nil).order('orders.duedate')
       @open_workorders = workorders.reject(&:complete?)
       @closed_workorders = workorders.where(machine: nil).reject(&:open?)
       @machines = Machine.all
+      @users = User.all
+    end
+
+    def create
+      Workorder.create(workorder_params)
+      redirect_to production_board_path
     end
 
     def update
@@ -36,7 +42,9 @@ module Manufacturing
       redirect_to production_board_path
     end
 
-    def show; end
+    def show
+      @new_workorder = Workorder.new
+    end
 
     private
 
@@ -45,11 +53,11 @@ module Manufacturing
     end
 
     def workorder_params
-      params.require(:workorder).permit(:machine_id, :user_id, :quantity)
+      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id)
     end
 
     def production_params
-      params.require(:production).permit(:machine_id, :user_id, :product_id, :order_id, :quantity, :duration)
+      params.require(:production).permit(:machine_id, :user_id, :product_id, :workorder_id, :quantity, :duration)
     end
   end
 end

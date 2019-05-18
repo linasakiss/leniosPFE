@@ -1,5 +1,5 @@
 <div class="workorder card z-depth-3 <%= 'min-height' unless workorder.complete? %>">
-  <%= link_to icon('help_outline', 'grey-text'), manufacturing_workorder_path(workorder), remote: true, style: 'position: absolute;right: 20px;' %>
+  <%= link_to icon('help_outline', 'grey-text'), manufacturing_workorder_path(workorder), remote: true, style: 'position: absolute;right: 20px;', class: 'loading-trigger' %>
   <div class="row" style="margin-bottom:0px;">
     <div class="col s12">
       <div class="quantity">
@@ -9,7 +9,10 @@
            <div class="determinate" style="width: <%= produced.percent_of(workorder.quantity) %>%"></div>
        </div>
       </div>
-      <span class="card-title activator grey-text text-darken-4"><%= workorder&.product&.name %>
+        <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
+          <span class="card-title grey-text text-darken-4"><%= workorder&.product&.name %>
+        <% end %>
+
         <% if workorder.machine.blank? %>
           <a class="waves-effect waves-light btn-small light-green activator" name="launch-production"> <%= 're' if workorder.complete? %>Lancer</a>
         <% else %>
@@ -40,13 +43,13 @@
 
           <div class="input-field">
             <i class="material-icons prefix">person</i>
-            <%= f.collection_select :user_id, User.all, :id, :firstname, prompt: 'choisissez un employé',selected:  workorder.user_id  %>
+            <%= f.collection_select :user_id, @users, :id, :firstname, prompt: 'choisissez un employé',selected:  workorder.user_id  %>
           </div>
           <div class="input-field">
             <i class="material-icons prefix">settings_applications</i>
-            <%= f.collection_select :machine_id, Machine.all, :id, :name, prompt: 'choisissez une machine', selected: workorder.machine_id  %>
+            <%= f.collection_select :machine_id,@machines, :id, :name, prompt: 'choisissez une machine', selected: workorder.machine_id  %>
           </div>
-          <%= f.submit "#{ 're' if workorder.complete? }Lancer", class: 'waves-effect waves-light btn-small light-green' %>
+          <%= f.submit "#{ 're' if workorder.complete? }Lancer", class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
       <% end %>
     <% else %>
       <%= form_for Production.new, url: add_production_path, html: {method: :put} do |f| %>
@@ -62,12 +65,13 @@
             <%= f.label 'durée en Heures'%>
           </div>
            <%= f.hidden_field :product_id, value: workorder&.product&.id  %>
+           <%= f.hidden_field :workorder_id, value: workorder&.id  %>
             <%= f.hidden_field :user_id, value: workorder&.user&.id  %>
             <%= f.hidden_field :machine_id, value: workorder&.machine&.id %>
             <%= f.hidden_field :order_id, value: workorder&.order&.id  %>
             <%= hidden_field_tag :workorder_id, workorder.id %>
-          <%= f.submit 'Ajouter production', class: 'waves-effect waves-light btn-small light-green', style: 'margin-left: 6px;' %>
-          <%= link_to 'En Attente', set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small' %>
+          <%= f.submit 'Ajouter production', class: 'waves-effect waves-light btn-small light-green loading-trigger', style: 'margin-left: 6px;' %>
+          <%= link_to 'En Attente', set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
       <% end %>
     <% end %>
 
