@@ -34,7 +34,7 @@ class Order < ApplicationRecord
   end
 
   def clean_workorders
-    @clean_workorders = workorders.group(:product).sum(:quantity)
+    @clean_workorders = workorders.external.group(:product).sum(:quantity)
   end
 
   def beautiful_number
@@ -75,7 +75,6 @@ class Order < ApplicationRecord
 
   def partially_produced?
     return true if productions.any?
-
 
     false
   end

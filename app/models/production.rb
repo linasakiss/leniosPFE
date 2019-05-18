@@ -6,6 +6,7 @@ class Production < ApplicationRecord
   belongs_to :company, optional: true
   belongs_to :order, optional: true
   belongs_to :machine, optional: true
+  belongs_to :workorder, optional: true
 
   validates :quantity, presence: true
 

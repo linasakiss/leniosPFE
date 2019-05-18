@@ -1,4 +1,5 @@
 $('.modal').modal('destroy');
-$('#modal-workorder').html("<%= j render 'manufacturing/workorders/workorder_components' %>");
+$('#modal-workorder').html("<%= j render 'manufacturing/workorders/workorder_extended' %>");
 $('.modal').modal();
 $('#modal-workorder').modal('open');
+$('#loading-bar').addClass('hide');

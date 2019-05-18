@@ -4,22 +4,31 @@ class Workorder < ApplicationRecord
   belongs_to :product
   belongs_to :user, optional: true
   belongs_to :machine, optional: true
+  has_many   :productions, dependent: :nullify
+  has_many   :order_productions, through: :order, source: :productions
 
   validates :quantity, presence: true
 
-
+  scope :internal, -> { where(internal: true) }
+  scope :external, -> { where(internal: false) }
 
   def user_name
     user&.firstname
   end
 
   def produced
-    @produced ||= order.productions.where(product: product).sum(:quantity).to_i
+    @produced ||=
+      if order_productions.where(product: product).any?
+        order_productions.where(product: product).sum(:quantity).to_i
+      else
+        productions.where(product: product).sum(:quantity).to_i
+      end
   end
 
   def remaining
     rest = quantity - produced
-    return 0 if rest < 0
+    return 0 if rest.negative?
+
     rest
   end
 

@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_02_17_200446) do
+ActiveRecord::Schema.define(version: 2019_05_18_154353) do
 
   # These are extensions that must be enabled in order to support this database
+  enable_extension "hstore"
   enable_extension "plpgsql"
   enable_extension "uuid-ossp"
 
@@ -158,12 +159,14 @@ ActiveRecord::Schema.define(version: 2019_02_17_200446) do
     t.datetime "updated_at", null: false
     t.datetime "date"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.bigint "workorder_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
     t.index ["product_id"], name: "index_productions_on_product_id"
     t.index ["user_id"], name: "index_productions_on_user_id"
     t.index ["uuid"], name: "index_productions_on_uuid", unique: true
+    t.index ["workorder_id"], name: "index_productions_on_workorder_id"
   end
 
   create_table "products", id: :serial, force: :cascade do |t|
@@ -266,7 +269,9 @@ ActiveRecord::Schema.define(version: 2019_02_17_200446) do
     t.integer "status", default: 0
     t.bigint "user_id"
     t.bigint "machine_id"
+    t.boolean "internal", default: false
     t.index ["company_id"], name: "index_workorders_on_company_id"
+    t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"
     t.index ["order_id"], name: "index_workorders_on_order_id"
     t.index ["product_id"], name: "index_workorders_on_product_id"
@@ -283,6 +288,7 @@ ActiveRecord::Schema.define(version: 2019_02_17_200446) do
   add_foreign_key "productions", "orders"
   add_foreign_key "productions", "products"
   add_foreign_key "productions", "users"
+  add_foreign_key "productions", "workorders"
   add_foreign_key "products", "companies"
   add_foreign_key "transactions", "orders"
   add_foreign_key "transactions", "products"
