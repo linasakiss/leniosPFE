@@ -74,6 +74,11 @@
     overflow-y: auto;
     border-radius: $bivision-border-radius;
 
+    @media(max-width: 500px){
+        max-height: 98%;
+        width: 95%;
+    }
+
     .modal-content{
 
         .modal-body{

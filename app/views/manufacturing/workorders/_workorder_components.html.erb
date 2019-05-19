@@ -1,11 +1,11 @@
- <table>
+ <table class="responsive-table highlight">
   <thead>
     <tr>
       <th>Composante</th>
       <th>Qté. requise totale</th>
       <th>Qté. en Stock</th>
       <th>Qté. encore requise</th>
-      <th>Créer un Bon de travail</th>
+      <th>Créer Bon de travail</th>
     </tr>
   </thead>
 
@@ -24,10 +24,11 @@
               <%= f.hidden_field :internal, value: true %>
               <%= f.hidden_field :product_id, value: association.component.id %>
               <%= f.hidden_field :order_id, value: @workorder.order.id %>
-              <div class="col s10">
+              <div class="input-field col m10">
                 <%= f.number_field :quantity, value: component_remaining_quantity %>
+                <%= f.label :quantity, 'Quantité', class: 'active' %>
               </div>
-              <div class="col s2">
+              <div class="col m2">
                 <%= f.submit 'OK', class: 'btn-floating' %>
               </div>
             <% end %>
