@@ -6,7 +6,7 @@ ARG RAKE_ENV
 ARG WITHOUT_TEST
 
 # Set an environment variable where the Rails app is installed to inside of Docker image
-ENV RAILS_ROOT /var/www/bepack
+ENV RAILS_ROOT /var/www/Bivision
 RUN mkdir -p $RAILS_ROOT
 
 # Set working directory
