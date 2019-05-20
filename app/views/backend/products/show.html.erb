@@ -147,10 +147,10 @@
 
                 <dl class="info-caption">
                     <% if @product.components_total_price.is_a? String %>
-                        <div class="alert alert-warning small" role="alert">
+                        <%= component :alert do %>
                             <%= component :tooltip, message: 'Actualiser les Prix d\'achat des composantes en appuyant sur : $' %>
                             <%= @product.components_total_price %>
-                        </div>
+                        <% end %>
                     <% else %>
                         <dt class="orange-indicator">
                             <%= @product.components_total_price %>

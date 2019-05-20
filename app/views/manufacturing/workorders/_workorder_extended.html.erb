@@ -11,7 +11,9 @@
           <a class="collapsible-header"> <%= icon('device_hub') %>  Matiére première requise</a>
           <div class="collapsible-body">
             <% if @workorder.product.final_product_associations.count.zero? %>
-            <div class="col s1"><%= link_to icon('error_outline'), product_path(@workorder.product), style: 'position: absolute;top: 102px' %></div><div class="col s10">La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit: <%= link_to "vers #{@workorder.product.name}", product_path(@workorder.product) , class: 'blue-text'%> </div>
+            <%= component :alert do %>
+              La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit: <%= link_to "vers #{@workorder.product.name}", product_path(@workorder.product) , class: 'blue-text'%>
+            <% end %>
             <% else %>
               <%= render 'workorder_components' %>
             <% end %>
