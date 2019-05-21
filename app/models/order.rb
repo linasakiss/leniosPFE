@@ -76,6 +76,8 @@ class Order < ApplicationRecord
   def partially_produced?
     return true if productions.any?
 
+    return true if Production.where(workorder: workorders.external).any?
+
     false
   end
 

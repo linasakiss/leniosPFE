@@ -12,6 +12,7 @@ module Ordering
 
     def show
       @productions = @order.productions.includes(:product, :user, :machine, order: :customer)
+      @productions = Production.where(workorder_id: @order.workorders.external.map(&:id)) unless @productions.any?
       @clean_workorders = @order.clean_workorders
       @transactions = @order.transactions.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 1)
     end
