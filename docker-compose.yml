@@ -1,6 +1,7 @@
 version: '3'
 volumes:
   postgres_data: {}
+  app_assets: {}
 services:
   app:
     environment:
@@ -13,6 +14,8 @@ services:
         - RAILS_ENV=production
         - RAKE_ENV=production
         - WITHOUT_TEST=--without development test
+    volumes:
+      - app_assets:/var/www/Bivision/public
 
   selenium:
     image: selenium/standalone-chrome
@@ -38,3 +41,4 @@ services:
     volumes:
       - /root/.well-known/pki-validation:/var/www/Bivision/.well-known/pki-validation
       - /etc/ssl:/var/www/Bivision/etc/ssl
+      - app_assets:/var/www/Bivision/public
