@@ -320,6 +320,36 @@
     }
 }
 
+//Workorders
+
+.workorders-cards{
+    border: solid 2px $primary-color;
+    border-radius: $bivision-border-radius;
+    max-height: 55vh !important;
+    overflow-y: scroll;
+    padding: 6px;
+}
+
+.workorders-header{
+    padding: 12px;
+    color: $primary-color;
+}
+
+.internal-workorders-header{
+    padding: 12px;
+    color: $secondary-color;
+}
+
+.internal-workorder-cards{
+    border: solid 2px $secondary-color;
+    border-radius: $bivision-border-radius;
+    max-height: 40vh !important;
+    overflow-y: scroll;
+    padding: 6px;
+
+}
+
+
 //Order card
 
 .orders-cards{

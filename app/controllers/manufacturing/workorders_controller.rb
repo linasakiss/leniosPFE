@@ -4,7 +4,8 @@ module Manufacturing
 
     def production_board
       workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil).order('orders.duedate')
-      @open_workorders = workorders.reject(&:complete?)
+      @open_workorders = workorders.external.reject(&:complete?)
+      @open_internal_workorders = workorders.internal.reject(&:complete?)
       @closed_workorders = workorders.where(machine: nil).reject(&:open?)
       @machines = Machine.order(updated_at: :desc).all
       @users = User.all
