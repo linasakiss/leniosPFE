@@ -11,7 +11,7 @@
           <%= render 'partially_produced' %>
         </div>
       <% end %>
-      <span class="card-title"><%= order.customer.name %></span>
+      <span class="card-title"><%= order&.customer&.name %></span>
       <p><%= order.note %>
       </p>
     </div>

@@ -2,19 +2,24 @@ class Order < ApplicationRecord
   include WithUUID
 
   belongs_to :company, optional: true
-  belongs_to :customer
+  belongs_to :customer, optional: true
   has_many :productions, dependent: :nullify
   has_many :transactions, dependent: :nullify
   has_many :workorders, dependent: :destroy
 
+  validates :note, presence: true, if: -> { customer.blank? }
+
   accepts_nested_attributes_for :workorders, reject_if: :all_blank, allow_destroy: true
 
-  validates :customer, presence: true
+  validates :customer, presence: true, if: -> { !internal }
   validates :duedate, presence: true
 
   after_create :assign_number_and_status
 
   enum step: %w[pending production stocked delivered archived]
+
+  scope :internal, -> { where(internal: true) }
+  scope :external, -> { where(internal: false) }
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -42,7 +47,8 @@ class Order < ApplicationRecord
   end
 
   def customized_number
-    customer.name.truncate(16) + ' - ' + beautiful_number
+    prefix = customer&.name || note
+    prefix.truncate(16) + ' - ' + beautiful_number
   end
 
   def assign_number_and_status

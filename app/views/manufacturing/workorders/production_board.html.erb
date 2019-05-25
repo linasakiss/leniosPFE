@@ -4,10 +4,13 @@
 <% end %>
 
   <div class="row">
-    <div class=" col m3 s12 center-align">
+    <div class=" col m3 s12 center-align full-height-scrollable-column">
       <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">access_time</i> En Attente</h5>
-      <div class="workorders-header">Bons Produits finis</div>
-      <div class="pending-cards drop-column workorders-cards">
+
+      <div class="panel pending-cards drop-column workorders-cards">
+        <div class="panel-heading workorders-header">
+          <h4>Bons Produits finis</h4>
+        </div>
         <%= render @open_workorders %>
         <% unless @open_workorders.any? %>
           <p class="text-holder">
@@ -17,10 +20,13 @@
         <% end %>
       </div>
 
-      <div class="internal-workorders-header">Bons Internes</div>
-
-      <div class="pending-cards drop-column internal-workorder-cards">
-
+      <div class="panel drop-column internal-workorders-cards">
+        <div class="panel-heading workorders-header">
+          <h4>Bons internes</h4>
+          <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_internal_orders_path, class: "btn-floating #{ 'pulse' unless User.any? }" %>
+          </div>
+        </div>
         <%= render @open_internal_workorders %>
         <% unless @open_internal_workorders.any? %>
           <p class="text-holder">
@@ -31,8 +37,7 @@
       </div>
     </div>
 
-
-    <div class="machines col m7 s12 center-align">
+    <div class="machines col m7 s12 center-align full-height-scrollable-column">
       <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> En Production</h5>
       <% @machines.each do |machine| %>
         <div class="col s12 m6" id="machine-<%= machine.id %> ">
@@ -53,7 +58,7 @@
     </div>
 
 
-    <div class="done col s12 m2 center-align">
+    <div class="done col s12 m2 center-align full-height-scrollable-column">
       <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> Terminé</h5>
       <div class="drop-column">
         <%= render @closed_workorders %>

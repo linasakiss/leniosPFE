@@ -11,6 +11,10 @@ module Manufacturing
       @users = User.all
     end
 
+    def new
+      @workorder = Workorder.new
+    end
+
     def create
       Workorder.create(workorder_params)
       redirect_to production_board_path

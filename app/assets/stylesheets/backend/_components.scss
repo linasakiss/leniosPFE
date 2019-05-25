@@ -131,6 +131,11 @@
     margin-right: auto;
     border-radius: $bivision-border-radius;
 
+    &.internal{
+        border-top: 6px solid $secondary-color;
+        border-bottom: 6px solid $secondary-color;
+    }
+
   .btn-small{
     float: right;
   }
@@ -322,17 +327,20 @@
 
 //Workorders
 
-.workorders-cards{
-    border: solid 2px $primary-color;
-    border-radius: $bivision-border-radius;
-    max-height: 55vh !important;
+.full-height-scrollable-column{
+    height: 90vh;
     overflow-y: scroll;
-    padding: 6px;
+}
+
+.workorders-cards{
+    max-height: 60vh !important;
+    overflow-y: scroll;
+    padding: 5px;
 }
 
 .workorders-header{
-    padding: 12px;
-    color: $primary-color;
+    position: sticky !important;
+    top: 0;
 }
 
 .internal-workorders-header{
@@ -341,9 +349,7 @@
 }
 
 .internal-workorder-cards{
-    border: solid 2px $secondary-color;
-    border-radius: $bivision-border-radius;
-    max-height: 40vh !important;
+    max-height: 60vh !important;
     overflow-y: scroll;
     padding: 6px;
 

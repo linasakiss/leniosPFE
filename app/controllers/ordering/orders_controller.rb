@@ -1,13 +1,13 @@
 module Ordering
   class OrdersController < OrderingController
-    before_action :set_order, except: %w[index new create board]
+    before_action :set_order, except: %w[index new create board new_internal]
     def index
       @customers = Customer.all
-      @orders = Order.includes(:customer).filtred_params(params).order(duedate: :asc)
+      @orders = Order.external.includes(:customer).filtred_params(params).order(duedate: :asc)
     end
 
     def board
-      @orders = Order.includes({ workorders: :product }, :customer, :productions).order(duedate: :asc)
+      @orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(duedate: :asc)
     end
 
     def show
@@ -23,13 +23,21 @@ module Ordering
       @products = Product.where(is_final_product: true)
     end
 
+    def new_internal
+      @order = Order.new(internal: true)
+      @workorders = @order.workorders.new(internal: true)
+      @products = Product.all
+    end
+
     def create
       @order = Order.new(order_params)
 
       if @order.save
-        redirect_to board_orders_path, notice: 'Commande a été ajouté avec succèss'
+        redirect_to board_orders_path, notice: 'Commande a été ajouté avec succèss' unless @order.internal
+        redirect_to production_board_path, notice: 'Commande interne a été ajouté avec succèss' if @order.internal
       else
-        @products = Product.where(is_final_product: true)
+        @products = Product.where(is_final_product: true) unless @order.internal
+        @products = Product.all if @order.internal
         render :new, alert: 'Un Problème est survenu!'
       end
     end
@@ -77,18 +85,12 @@ module Ordering
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, workorders_attributes: [:id, :product_id,
-    :quantity, :_destroy])
+      params.require(:order).permit(:customer_id, :duedate, :note, :internal, workorders_attributes: [:id, :product_id,
+    :quantity, :_destroy, :internal])
     end
 
     def set_order
       @order = Order.find(params[:id])
-      # @order = Order.includes(:transactions, :productions, :workorders).find(params[:id])
-      # @order = Order.includes(
-      #   { workorders: :product },
-      #   { productions: %i[product user order machine] },
-      #   { transactions: %i[product order user warehouse] }
-      # ).find(params[:id])
     end
   end
 end

@@ -9,7 +9,9 @@
         <div class="col s4">
           <%= workorder_field.label :quantite %>
           <%= workorder_field.number_field :quantity %>
-          <%= workorder_field.hidden_field :company_id, value: @current_company.id %>
+          <% if @order.internal %>
+            <%= workorder_field.hidden_field :internal, value: true %>
+          <% end %>
         </div>
         <br><br>
         <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
@@ -28,9 +30,10 @@
         <div class="col s4" data-hj-whitelist>
           <%= workorder_field.label :quantite %>
           <%= workorder_field.number_field :quantity %>
-          <%= workorder_field.hidden_field :company_id, value: @current_company.id %>
+          <% if @order.internal %>
+            <%= workorder_field.hidden_field :internal, value: true %>
+          <% end %>
           <%= workorder_field.check_box :_destroy, checked: false, class: 'destroy_workorder' %>
-
         </div>
         <br><br>
         <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text num-remove' %>

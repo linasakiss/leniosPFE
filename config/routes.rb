@@ -73,6 +73,7 @@ Rails.application.routes.draw do
         end
         collection do
           get 'board'
+          get 'new_internal'
         end
       end
     end

@@ -9,11 +9,16 @@
             </ul>
         </div>
     <% end %>
+    <% unless @order.internal %>
+      <div class="input-field" data-hj-whitelist>
+          <i class="material-icons prefix">contacts</i>
+          <%= f.collection_select(:customer_id, Customer.all, :id, :name, { prompt: 'Choisissez un Client' }, class: 'select2 browser-default') %>
+      </div>
+    <% end %>
 
-    <div class="input-field" data-hj-whitelist>
-        <i class="material-icons prefix">contacts</i>
-        <%= f.collection_select(:customer_id, Customer.all, :id, :name, { prompt: 'Choisissez un Client' }, class: 'select2 browser-default') %>
-    </div>
+    <% if @order.internal %>
+      <%= f.hidden_field :internal, value: true %>
+    <% end %>
 
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">timer</i>

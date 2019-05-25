@@ -1,4 +1,4 @@
-<div class="workorder card z-depth-3 <%= 'min-height' unless workorder.complete? %>">
+<div class="workorder card z-depth-3 <%= 'internal' if workorder.internal %> <%= 'min-height' unless workorder.complete? %>">
   <%= link_to icon('help_outline', 'grey-text'), manufacturing_workorder_path(workorder), remote: true, style: 'position: absolute;right: 20px;', class: 'loading-trigger' %>
   <div class="row" style="margin-bottom:0px;">
     <div class="col s12">
