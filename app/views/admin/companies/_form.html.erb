@@ -30,6 +30,11 @@
       <p> <%= f.label :company_type %></p>
         <%= f.collection_select :company_type_id, @companie_types, :id, :name  %>
     </div>
+    <div class="input-field" data-hj-whitelist, id= "select_option">
+      <p> <%= f.label :locale_lang %></p>
+      <%= f.select :locale_lang, BIVISION_AVAILABLE_LANGUAGES  %>
+
+    </div>
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>

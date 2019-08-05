@@ -17,7 +17,7 @@ RSpec.describe 'Users management', type: :system, js: true do
     fill_in 'user_lastname', with: 'tester'
     fill_in 'user_password', with: 'test1234'
     fill_in 'user_password_confirmation', with: 'test1234'
-    click_button 'Create User'
+    click_button 'commit'
 
     expect(page).to have_text('test@example.com')
     expect(page).to have_text('testi')
@@ -36,11 +36,11 @@ RSpec.describe 'Users management', type: :system, js: true do
     fill_in 'user_lastname', with: 'tester'
     fill_in 'user_password', with: 'test1234'
     fill_in 'user_password_confirmation', with: 'test1234'
-    click_button 'Update User'
+    click_button 'commit'
 
     fill_in 'Email', with: 'edited@example.com'
-    fill_in 'Password', with: 'test1234'
-    click_button 'Log in'
+    fill_in 'user_password', with: 'test1234'
+    click_button 'commit'
 
     expect(page).to have_text('edited@example.com')
     expect(page).to have_text('edited')

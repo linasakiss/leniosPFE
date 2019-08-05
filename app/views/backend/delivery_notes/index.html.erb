@@ -1,13 +1,13 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Delivery Notes' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.delivery_notes.index') %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Bons de Livraison<span class="badge">total  <%= @delivery_notes.count %></span></h4>
+        <h4><%= t('.panel_heading')%><span class="badge">total  <%= @delivery_notes.count %></span></h4>
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_delivery_note_path, class: "btn-floating #{ 'pulse' unless @current_company.delivery_notes.any? }"  %>
+            <%= link_to icon('add_circle_outline'), new_delivery_note_path, class: "btn-floating #{ 'pulse' unless DeliveryNote.any? }"  %>
         </div>
     </div>
     <div class="panel-body ">
@@ -16,15 +16,15 @@
           <%= render 'header' %>
           <tbody>
             <%= render @delivery_notes %>
-            <div class="row align center" > <%= will_paginate @delivery_notes %>  </div> 
+            <div class="row align center" > <%= will_paginate @delivery_notes %>  </div>
           </tbody>
         </table>
         <br>
         <br>
-        <div class="row align center" > <%= will_paginate @delivery_notes %>  </div> 
+        <div class="row align center" > <%= will_paginate @delivery_notes %>  </div>
       <% else %>
         <div class="col s12 center-align">
-          Aucun bon de livraison trouvé. Ajouter d'abord les bons de livraison.
+          <%= t('.first_message')%>
         </div>
       <% end %>
     </div>

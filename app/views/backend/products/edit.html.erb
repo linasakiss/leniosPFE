@@ -1,8 +1,8 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Articles', products_path %>
+    <%= bc_link  t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
     <%= bc_link @product.name, product_path(@product) %>
-    <%= bc_link 'Modifier' %>
+    <%= bc_link t('backend.breadcrumb.products.edit') %>
 <% end %>
 
 <div class="row">
@@ -10,14 +10,14 @@
 		<div class="col s12 m6 offset-m3">
 			<div class="panel">
 				<div class="panel-heading">
-					<h4 >Editing Product</h4>
+					<h4 ><%= t('.edit_product')%></h4>
 				</div>
 				<div class="panel-body">
 					<%= render 'form', backend_product: @product %>
 				</div>
 			</div>
 			<br>
-			<%= link_to 'Show', @product %> |
-			<%= link_to 'Back', products_path %>
+			<%= link_to t('.Back'), @product %> |
+			<%= link_to t('.products'), products_path %>
 		</div>
 </div>

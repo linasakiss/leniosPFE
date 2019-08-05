@@ -3,7 +3,7 @@ class BackendController < ApplicationController
   layout 'backend'
   before_action :find_company
   before_action :authenticate_user!
-
+  before_action :set_locale
 
   def default_url_options
     if Rails.env.production?

@@ -1,8 +1,8 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Commandes', orders_path %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.orders.board'), board_orders_path %>
     <%= bc_link '# ' + @order.beautiful_number, order_path(@order) %>
-    <%= bc_link 'Modifier'%>
+    <%= bc_link t('backend.breadcrumb.orders.edit') %>
 <% end %>
 
 <div class="row">
@@ -10,13 +10,13 @@
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
             <div class="panel-heading">
-                <h4>Modifier la Commande</h4>
+                <h4><%= t('.edit_order') %></h4>
             </div>
             <div class="panel-body">
                   <%= render 'form' %>
             </div>
         </div>
         <br>
-        <%= link_to 'Back', orders_path %>
+        <%= link_to t('.back'), order_path(@order) %>
     </div>
 </div>

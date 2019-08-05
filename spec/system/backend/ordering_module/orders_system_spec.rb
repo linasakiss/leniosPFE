@@ -40,7 +40,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
 
     select @customers[1].name, from: 'order_customer_id'
     fill_in 'order_duedate', with: (Time.zone.now + 2.days)
-    fill_in 'Note', with: note
+    fill_in 'order_note', with: note
 
     click_on 'add'
 
@@ -49,7 +49,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
 
     click_on 'commit'
 
-    expect(page).to have_text('Commande a été modifier avec succèss')
+    expect(page).to have_text('Commande a été modifiée avec succèss')
 
     visit order_path(order)
 

@@ -1,11 +1,11 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'configuration ' + @current_company.name %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.company.configuration') + ' ' + @current_company.name %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Information de la société</h4>
+        <h4><%= t('.company_info') %></h4>
         <div class="action-box">
           <%= link_to icon('edit'), edit_company_path(@current_company), class: "btn-floating" %>
         </div>
@@ -15,21 +15,29 @@
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @current_company.name %></dt>
-                    <dd>Name</dd>
+                    <dd><%= t('activerecord.attributes.company.name')%></dd>
                 </dl>
             </div>
             <div class="col s6 hide-on-small-only">
                 <dl class="info-caption">
                     <dt class="orange-indicator"><%= @current_company.description %></dt>
-                    <dd>description</dd>
+                    <dd><%= t('activerecord.attributes.company.description')%></dd>
                 </dl>
             </div>
         </div>
-        <div class="row center-align">
-          <dl class="info-caption">
-              <dt><%= @current_company.subdomain %>.bivision.cloud</dt>
-              <dd>url</dd>
-          </dl>
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @current_company.subdomain %>.bivision.cloud</dt>
+                    <dd>url</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @current_company.locale_lang.upcase %></dt>
+                    <dd><%= t('activerecord.attributes.company.locale_lang') %></dd>
+                </dl>
+            </div>
         </div>
     </div>
 </div>

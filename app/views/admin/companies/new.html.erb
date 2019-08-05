@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), admin_dashboard_path %>
     <%= bc_link 'Brainview', admin_companies_path %>
-    <%= bc_link 'Nouvelle company' %>
+    <%= bc_link  t('.add_company') %>
 <% end %>
 
 <div class="row">
@@ -9,7 +9,7 @@
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
             <div class="panel-heading">
-                <h4>Ajouter une Company</h4>
+                <h4><%= t('.add_company') %></h4>
             </div>
             <div class="panel-body">
                   <%= render 'form', company: @company %>

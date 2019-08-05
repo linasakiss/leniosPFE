@@ -42,12 +42,12 @@
       </div>
     </li>
 
-    <li class="no-padding <%= 'active' if controller_name == 'pages' %>"><%= link_to root_path do %><i class="material-icons">dashboard</i>Tableau de Board<% end %></li>
+    <li class="no-padding <%= 'active' if controller_name == 'pages' %>"><%= link_to root_path do %><i class="material-icons">dashboard</i><%= t('.board')%><% end %></li>
 
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
         <li class="<%= 'active' if controller.class.parent.name == 'Backend' %>">
-          <a class="collapsible-header">Stock<i class="material-icons">arrow_drop_down</i></a>
+          <a class="collapsible-header"><%= t('.stock')%><i class="material-icons">arrow_drop_down</i></a>
           <div class="collapsible-body">
             <%= render 'layouts/navs/stock_nav' %>
           </div>
@@ -58,7 +58,7 @@
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
         <li class="<%= 'active' if controller.class.parent.name == 'Ordering' %>">
-          <a class="collapsible-header">Commandes<i class="material-icons">arrow_drop_down</i></a>
+          <a class="collapsible-header"><%= t('.orders')%><i class="material-icons">arrow_drop_down</i></a>
           <div class="collapsible-body">
             <%= render 'layouts/navs/ordering_nav' %>
           </div>
@@ -69,7 +69,7 @@
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
         <li class="<%= 'active' if controller.class.parent.name == 'Manufacturing' %>">
-          <a class="collapsible-header">Production <i class="material-icons">arrow_drop_down</i></span></a>
+          <a class="collapsible-header"><%= t('.production')%> <i class="material-icons">arrow_drop_down</i></span></a>
           <div class="collapsible-body">
             <%= render 'layouts/navs/manufacturing_nav' %>
           </div>

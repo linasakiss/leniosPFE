@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Clients' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.customers.index') %>
 <% end %>
 
 <div class="search-bar-wrapper">
@@ -32,7 +32,7 @@
 </div>
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Clients <span class="badge">total <%= @customers.count %></span></h4>
+        <h4><%= t('.panel_heading') %> <span class="badge">total <%= @customers.count %></span></h4>
 
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_customer_path, class: "btn-floating #{ 'pulse' unless Customer.any? }" %>
@@ -48,7 +48,7 @@
         </table>
       <% else %>
        <div class="col s12 center-align">
-          Pas de Clients trouvés. Ajouter tout d'abord des Clients.
+          <%= t('.no_customers') %>
         </div>
       <% end %>
     </div>

@@ -1,6 +1,6 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
-    before_action :find_production, only: [:show, :edit, :update, :destroy]
+    before_action :find_production, only: %i[show edit update destroy]
 
     def index
       @productions = Production.order(date: :desc).paginate(page: params[:page], per_page: 50)
@@ -18,9 +18,9 @@ module Manufacturing
     def create
       @production = Productions::Finder.find_product(@current_company, production_params, params[:product_name])
       if @production.save
-        redirect_to productions_path, notice: 'Production créée avec succès'
+        redirect_to productions_path, notice: t('.notice')
       else
-        render :new, alert: 'une erreur s\'est produite'
+        render :new, alert: t('.alert')
       end
     end
 
@@ -28,17 +28,17 @@ module Manufacturing
       product = Product.find_by(name: params['product_name'])
       @production.product = product if product.present?
       if @production.update(production_params)
-        redirect_to @production, notice: 'Production mis a jour'
+        redirect_to @production, notice: t('.notice')
       else
-        render 'edit', alert: 'une erreur s\'est produite'
+        render 'edit', alert: t('.alert')
       end
     end
 
     def destroy
       if @production.destroy
-        redirect_to productions_path, notice: 'Production supprimée avec succès'
+        redirect_to productions_path, notice: t('.notice')
       else
-        redirect_to @production, alert: 'une erreur s\'est produite'
+        redirect_to @production, alert: t('.alert')
       end
     end
 

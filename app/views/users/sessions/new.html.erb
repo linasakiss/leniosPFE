@@ -3,7 +3,7 @@
      <div class="col s12 m6 offset-m3">
           <div class="panel">
                 <div class="panel-heading">
-                  <h4>Log In</h4>
+                  <h4><%= t('devise.shared.links.sign_in') %></h4>
                 </div>
               <div class="panel-body">
                 <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
@@ -27,7 +27,7 @@
                   <% end -%>
 
                   <div class="actions">
-                    <%= f.submit "Log in", class: 'btn' %>
+                    <%= f.submit t('devise.sessions.signed_in'), class: 'btn' %>
                   </div>
                 <% end %>
             </div>

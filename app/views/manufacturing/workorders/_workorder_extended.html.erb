@@ -3,16 +3,16 @@
     <div class="modal-header">
       <h4><%= @workorder.product.name %></h4>
       <h3 class="gree-text"><%= @workorder.quantity %></h3>
-      Quantité totale
+      <%= t('.total_quantity') %>
     </div>
     <div class="modal-body">
       <ul class="collapsible">
         <li class="active">
-          <a class="collapsible-header"> <%= icon('device_hub') %>  Matiére première requise</a>
+          <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
           <div class="collapsible-body">
             <% if @workorder.product.final_product_associations.count.zero? %>
             <%= component :alert do %>
-              La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit: <%= link_to "vers #{@workorder.product.name}", product_path(@workorder.product) , class: 'blue-text'%>
+              <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, product_path(@workorder.product) , class: 'blue-text'%>
             <% end %>
             <% else %>
               <%= render 'workorder_components' %>
@@ -20,12 +20,12 @@
           </div>
         </li>
         <li>
-          <a class="collapsible-header"><i class="material-icons">content_copy</i>Dupliquer le Bon de travail</a>
+          <a class="collapsible-header"><i class="material-icons">content_copy</i><%= t('.duplicate_workorder') %></a>
           <div class="collapsible-body">
-            <span>Afin de pouvoir attribuer cette commande à plusieur Employés/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.</span>
+            <span><%= t('.duplicate_description') %></span>
             <%= form_for @workorder, url: duplicate_manufacturing_workorder_path(@workorder) do |f| %>
               <%= f.number_field :quantity, value: (@workorder.quantity / 2).round(0) %>
-              <%= f.submit 'dupliquer', class: 'btn' %>
+              <%= f.submit t('.duplicate'), class: 'btn' %>
             <% end %>
           </div>
         </li>

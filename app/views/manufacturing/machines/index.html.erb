@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Machines' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.machines.index') %>
 <% end %>
 
 <div class="search-bar-wrapper">
@@ -28,7 +28,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Machines <span class="badge">total <%= @machines.count %></span></h4>
+        <h4><%= t('.panel_heading') %><span class="badge">total <%= @machines.count %></span></h4>
 
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_machine_path, class: "btn-floating #{ 'pulse' unless Machine.all.any? }" %>
@@ -38,8 +38,8 @@
         <table class="highlight responsive-table">
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Descriction</th>
+              <th><%= t('activerecord.attributes.machine.name') %></th>
+              <th><%= t('activerecord.attributes.machine.name') %></th>
             </tr>
           </thead>
           <tbody>

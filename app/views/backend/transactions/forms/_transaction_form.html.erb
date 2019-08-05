@@ -25,12 +25,12 @@
     <% end %>
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
-        <%= f.label :quantitées %>
+        <%= f.label :quantity,t('.quantity') %>
         <%= f.number_field :quantity, required: true %>
     </div>
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">timer</i>
-        <%= f.label :date %>
+        <%= f.label :date, t('.date') %>
         <%= f.text_field :date, class: 'datepicker' %>
     </div>
       <div class="input-field row" data-hj-whitelist>
@@ -40,7 +40,7 @@
               <%= f.text_field :note , value: 'Transfert interne vers '%>
             </div>
             <div class="col s6">
-              <%= select_tag :destination_warehouse_id, options_from_collection_for_select(@current_company.warehouses.where.not(id: @warehouse.id), "id", "name") %>
+              <%= select_tag :destination_warehouse_id, options_from_collection_for_select(Warehouse.where.not(id: @warehouse.id), "id", "name") %>
             </div>
           <% else %>
             <%= f.label :note %>
@@ -74,7 +74,7 @@
     <br>
     <% if action_name == 'edit' %>
       <div class="actions">
-          <%= f.submit 'Confirmer', class: 'btn' %>
+          <%= f.submit t('.submit_btn'), class: 'btn' %>
       </div>
     <% end %>
 <% end %>

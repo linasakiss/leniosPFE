@@ -1,28 +1,28 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Tableau de Production' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.workorders.board') %>
 <% end %>
 
   <div class="row">
     <div class=" col m3 s12 center-align full-height-scrollable-column">
-      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">access_time</i> En Attente</h5>
+      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">access_time</i> <%= t('.pending') %></h5>
 
       <div class="panel pending-cards drop-column workorders-cards">
         <div class="panel-heading workorders-header">
-          <h4>Bons Produits finis</h4>
+          <h4><%= t('.final_product_workorders') %></h4>
         </div>
         <%= render @open_workorders %>
         <% unless @open_workorders.any? %>
           <p class="text-holder">
-            Aucune Bon de travail n'est en attente<br>
-            <b>Ajouter une commande</b>
+            <%= t('.no_workorders') %><br>
+            <b><%= link_to t('.new_order'), new_order_path %></b>
           </p>
         <% end %>
       </div>
 
-      <div class="panel drop-column internal-workorders-cards">
+      <div class="panel drop-column-internal internal-workorders-cards">
         <div class="panel-heading workorders-header">
-          <h4>Bons internes</h4>
+          <h4><%= t('.internal_workorders') %></h4>
           <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_internal_orders_path, class: "btn-floating #{ 'pulse' unless User.any? }" %>
           </div>
@@ -30,15 +30,15 @@
         <%= render @open_internal_workorders %>
         <% unless @open_internal_workorders.any? %>
           <p class="text-holder">
-            Aucun Bon interne n'est en attente<br>
-            <b>Ajouter une commande</b>
+            <%= t('.no_internal_workorders') %><br>
+            <b><%= link_to t('.new_internal_workorder'), new_internal_orders_path %> </b>
           </p>
         <% end %>
       </div>
     </div>
 
     <div class="machines col m7 s12 center-align full-height-scrollable-column">
-      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> En Production</h5>
+      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %></h5>
       <% @machines.each do |machine| %>
         <div class="col s12 m6" id="machine-<%= machine.id %> ">
           <div class="drop-column machine">
@@ -59,7 +59,7 @@
 
 
     <div class="done col s12 m2 center-align full-height-scrollable-column">
-      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> Terminé</h5>
+      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> <%= t('.done') %></h5>
       <div class="drop-column">
         <%= render @closed_workorders %>
       </div>

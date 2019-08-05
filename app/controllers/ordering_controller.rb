@@ -4,6 +4,7 @@ class OrderingController < ApplicationController
   before_action :find_company
   before_action :authenticate_user!
   before_action :check_company_type
+  before_action :set_locale
 
   def default_url_options
     if Rails.env.production?

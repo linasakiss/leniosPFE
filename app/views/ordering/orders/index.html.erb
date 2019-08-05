@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Orders' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.orders.index') %>
 <% end %>
 <div class="search-bar-wrapper">
   <div class="row">
@@ -57,7 +57,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Commandes <span class="badge">total  <%= @orders.count %></span></h4>
+        <h4><%= t('.orders_list') %> <span class="badge">total  <%= @orders.count %></span></h4>
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_order_path, class: "btn-floating #{ 'pulse' unless Order.any? }"  %>
         </div>
@@ -72,7 +72,7 @@
         </table>
       <% else %>
         <div class="col s12 center-align">
-          Aucune commande trouvée. Ajouter les commandes en premier.
+          <%= t('.no_orders') %>
         </div>
       <% end %>
     </div>

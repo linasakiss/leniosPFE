@@ -1,7 +1,7 @@
 <%= form_for(@order) do |f| %>
-    <% if @order.errors.any? %>
+     <% if @order.errors.any? %>
         <div id="error_explanation">
-            <h2><%= pluralize(@order.errors.count, "error") %> prohibited this warehouse from being saved:</h2>
+            <h2><% number = @order.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %></h2>
             <ul>
               <% @order.errors.full_messages.each do |message| %>
                   <li><%= message %></li>
@@ -12,7 +12,7 @@
     <% unless @order.internal %>
       <div class="input-field" data-hj-whitelist>
           <i class="material-icons prefix">contacts</i>
-          <%= f.collection_select(:customer_id, Customer.all, :id, :name, { prompt: 'Choisissez un Client' }, class: 'select2 browser-default') %>
+          <%= f.collection_select(:customer_id, Customer.all, :id, :name, { prompt: t('.choose_customer') }, class: 'select2 browser-default') %>
       </div>
     <% end %>
 
@@ -23,7 +23,7 @@
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">timer</i>
 
-        <%= f.label :delais_de_livraison %>
+        <%= f.label :duedate %>
         <%= f.text_field :duedate, class: 'datepicker' %>
     </div>
 

@@ -14,21 +14,21 @@
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">bookmark_border</i>
 
-        <%= f.label :nom %>
+        <%= f.label :name, t('.name') %>
         <%= f.text_field :name %>
     </div>
 
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">add_box</i>
 
-        <%= f.label :quantitées %>
+        <%= f.label :quantity,t('.quantity') %>
         <%= f.number_field :quantity %>
     </div>
 
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">home</i>
 
-        <%= f.label :Libelle %>
+        <%= f.label :wording, t('.wording') %>
         <%= f.text_field :tag_name , class: 'autocomplete', id: 'autocomplete-input' %>
 
     </div>
@@ -36,13 +36,13 @@
         <div class="col s12 m5 offset-m2">
           <label>
             <%= f.check_box :is_component %>
-            <span> <b>  <%= f.label :matiere_premiere %> </b>   </span>
+            <span> <b>  <%= f.label :raw_material,  t('.is_component') %> </b>   </span>
            </label>
          </div>
          <div class="col s12 m5">
            <label>
              <%= f.check_box :is_final_product %>
-             <span> <b>  <%= f.label :produit_fini %> </b>   </span>
+             <span> <b>  <%= f.label :final_product, t('.is_final') %> </b>   </span>
             </label>
         </div>
     </div>

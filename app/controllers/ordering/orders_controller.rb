@@ -4,6 +4,7 @@ module Ordering
     def index
       @customers = Customer.all
       @orders = Order.external.includes(:customer).filtred_params(params).order(duedate: :asc)
+      @customer = Customer.find params['customer'] if params['customer']
     end
 
     def board
@@ -33,12 +34,12 @@ module Ordering
       @order = Order.new(order_params)
 
       if @order.save
-        redirect_to board_orders_path, notice: 'Commande a été ajouté avec succèss' unless @order.internal
+        redirect_to board_orders_path, notice: t('users.sessions.order_notice3') unless @order.internal
         redirect_to production_board_path, notice: 'Commande interne a été ajouté avec succèss' if @order.internal
       else
         @products = Product.where(is_final_product: true) unless @order.internal
         @products = Product.all if @order.internal
-        render :new, alert: 'Un Problème est survenu!'
+        render :new, alert: t('users.sessions.order_alert')
       end
     end
 
@@ -48,15 +49,15 @@ module Ordering
 
     def update
       if @order.update(order_params)
-        redirect_to orders_path, notice: 'Commande a été modifier avec succèss'
+        redirect_to orders_path, notice: t('users.sessions.order_notice4')
       else
-        render :new, alert: 'Un Problème est survenu!'
+        render :new, alert: t('users.sessions.order_alert')
       end
     end
 
     def destroy
       if @order.destroy
-        redirect_to board_orders_path, notice: 'La commande a été supprimer'
+        redirect_to board_orders_path, notice: t('users.sessions.order_notice5')
       else
         redirect_to board_orders_path, alert: "Erreur: #{@order.erros}"
       end
@@ -85,8 +86,7 @@ module Ordering
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, :internal, workorders_attributes: [:id, :product_id,
-    :quantity, :_destroy, :internal])
+      params.require(:order).permit(:customer_id, :duedate, :note, :internal, workorders_attributes: %i[id product_id quantity _destroy internal])
     end
 
     def set_order

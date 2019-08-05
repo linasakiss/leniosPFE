@@ -15,7 +15,8 @@ module Backend
     def edit; end
 
     def create
-      return redirect_to product_path(association_params[ :final_product_id]), alert: 'pas de produit sélectionné' if params[:product].blank?
+      return redirect_back(fallback_location: product_path(association_params[ :final_product_id])), alert: t('.alert_product') if params[:product].blank?
+
       component = Product.find_or_create_by(name: params[:product])
       component.update(is_component: true)
       @association = Association.new(association_params)
@@ -23,10 +24,10 @@ module Backend
 
       respond_to do |format|
         if @association.save
-          format.html { redirect_to @association.final_product, notice: 'association crée avec succès.' }
+          format.html { return redirect_back(fallback_location: product_path(@association.final_product)), notice: t('.notice_product') }
           format.json { render :show, status: :created, location: @association.final_product }
         else
-          format.html { redirect_to @association.final_product, alert: 'Oups. Il y a eu un probleme. Essayer encore.' }
+          format.html { redirect_to @association.final_product, alert: t('.notice_product_alert') }
           format.json { render json: @association.errors, status: :unprocessable_entity }
         end
       end
@@ -35,7 +36,7 @@ module Backend
     def update
       respond_to do |format|
         if @association.update(association_params)
-          format.html { redirect_to @association.final_product, notice: 'association a été mis a jour' }
+          format.html { redirect_to @association.final_product, notice: t('.association_updated') }
           format.json { render :show, status: :ok, location: @association.final_product }
         else
           format.html { render :edit }
@@ -48,7 +49,7 @@ module Backend
       product = @association.final_product
       @association.destroy
       respond_to do |format|
-        format.html { redirect_to product, notice: 'association a été detruite avec succès' }
+        format.html { redirect_to product, notice: t('.association_destroyed') }
         format.json { head :no_content }
       end
     end

@@ -21,7 +21,7 @@ RSpec.describe "Warehouses management", :type => :system do
     expect(page).to have_text('My test warehouse 1')
     expect(page).to have_text('My test warehouse description 1')
 
-    click_on 'Back'
+    click_on 'Retour'
 
     click_on 'add_circle_outline'
 

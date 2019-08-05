@@ -13,9 +13,9 @@ module Ordering
     def create
       @customer = Customer.new(customer_params)
       if @customer.save
-        redirect_to @customer, notice: 'le Client a été ajouté avec succes'
+        redirect_to @customer, notice: t('.notice')
       else
-        render :new, alert: 'Un Problème est survenu!'
+        render :new, alert: t('.alert')
       end
     end
 
@@ -25,17 +25,17 @@ module Ordering
 
     def update
       if @customer.update(customer_params)
-        redirect_to @customer, notice: 'Les informations du client ont été mis à jour avec succes'
+        redirect_to @customer, notice: t('.notice')
       else
-        render :edit, alert: 'Un Problème est survenue'
+        render :edit, alert: t('.alert')
       end
     end
 
     def destroy
       if @customer.destroy
-        redirect_to customers_path, notice: 'Le client a été supprimé avec succès'
+        redirect_to customers_path, notice: t('.notice')
       else
-        redirect_to @customer, alert: 'Un Problème est survenue'
+        redirect_to @customer, alert: t('.alert')
       end
     end
 

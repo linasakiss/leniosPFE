@@ -1,7 +1,7 @@
 <%= form_for(@production) do |f| %>
     <% if @production.errors.any? %>
         <div id="error_explanation ce nter-align">
-            <h2><%= pluralize(@production.errors.count, "error") %></h2><br>Cette production na pas éte enregistrée
+            <h2><% number = @production.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %>
 
             <ul>
               <% @production.errors.full_messages.each do |message| %>
@@ -18,7 +18,7 @@
     </div>
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix">timelapse</i>
-        <%= f.label :Durée_en_heures %>
+        <%= f.label :duration %>
         <%= f.number_field :duration, step: 0.1 %>
     </div>
     <div class="input-field" data-hj-whitelist>
@@ -27,11 +27,11 @@
         <%= f.text_field :date, class: 'datepicker' %>
     </div>
     <div class="input-field" data-hj-whitelist>
-      <p> <%= f.label :produit %></p>
+      <p> <%= f.label :product %></p>
       <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off', value: @production.product&.name %>
     </div>
     <div class="input-field" data-hj-whitelist>
-      <p> <%= f.label :numero_commande %></p>
+      <p> <%= f.label :order %></p>
         <%= f.collection_select :order_id, Order.all, :id, :number, selected: params[:order_id] if params[:order_id]  %>
     </div>
     <div class="input-field" data-hj-whitelist>
@@ -39,7 +39,7 @@
         <%= f.collection_select :machine_id, Machine.all, :id, :name  %>
     </div>
     <div class="input-field" data-hj-whitelist>
-      <p> <%= f.label :utilisateur %></p>
+      <p> <%= f.label :user %></p>
         <%= f.collection_select :user_id, User.all, :id, :firstname  %>
     </div>
     <br>

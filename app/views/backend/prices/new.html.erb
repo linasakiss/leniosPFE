@@ -3,29 +3,27 @@
     <div class="col s12 m6 offset-m3">
         <div class="panel ">
             <div class="panel-heading">
-                <h4>Ajouter un Prix de Vente est un Prix d'achat pour:</h4>
+                <h4><%= t('.add_prices') %></h4>
             </div>
             <div class="panel-body">
                 <div class="row center-align">
-                  <button type="button" name="button" class="btn modal-trigger" href="#sell-price-modal">Définissez un nouveaux prix de vente</button>
-                  <br>
-                  <br>
-                  <button type="button" name="button" class="btn modal-trigger orange accent-1" href="#buy-price-modal">Définissez un nouveaux prix d'achat</button>
+                  <button type="button" name="button" class="btn modal-trigger" href="#sell-price-modal"> <%= t('.define_sell_price')%><br><br>
+                  <button type="button" name="button" class="btn modal-trigger orange accent-1" href="#buy-price-modal"><%= t('.define_buy_price')%></button>
                 </div>
 
             </div>
         </div>
         <br>
-        <%= link_to 'Back', product_path(@product) %>
+        <%= link_to t('.back'), product_path(@product) %>
     </div>
 </div>
 
 <div class="modal" id="sell-price-modal">
   <div class="modal-content center-align">
-    <h5>Ajouter Un prix de Vente</h5>
+    <h5><%= t('.define_sell_price')%></h5>
     <br>
     <b><%= @product.name %></b><br>
-    <small>Article</small>
+    <small><%= t('activerecord.models.product')%></small>
     <br><br>
     <%= render 'form', price: @price, price_type: 1 %>
   </div>
@@ -33,10 +31,10 @@
 
 <div class="modal" id="buy-price-modal">
   <div class="modal-content center-align">
-    <h5>Ajouter Un prix d'achat</h5>
+    <h5><%= t('.define_buy_price')%></h5>
     <br>
     <b><%= @product.name %></b><br>
-    <small>Article</small>
+    <small><%= t('activerecord.models.product')%></small>
     <br><br>
     <%= render 'form', price: @price, price_type: 0 %>
   </div>

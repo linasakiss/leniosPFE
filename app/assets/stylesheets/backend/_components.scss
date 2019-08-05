@@ -250,7 +250,8 @@
 
     .search-bar{
         background-color: white !important;
-        border: solid 1px $secondary-color;
+        border-radius: $bivision-border-radius;
+        // border: solid 1px $secondary-color;
 
         i{
             color: $secondary-color !important;
@@ -265,6 +266,11 @@
 
         input{
             position: absolute;
+            border-radius: $bivision-border-radius;
+
+            &:focus{
+                box-shadow: $bivision-shadow;
+            }
         }
     }
 
@@ -355,6 +361,12 @@
 
 }
 
+.text-holder{
+    a{
+        color: $secondary-color;
+    }
+}
+
 
 //Order card
 
@@ -371,7 +383,7 @@
 }
 
 .drop-column{
-  min-height:190px;
+  min-height:280px;
   position: relative;
   padding-top: 4px;
 
@@ -383,6 +395,24 @@
     width: 100%;
   }
 }
+
+.drop-column-internal{
+    min-height:280px;
+    position: relative;
+    padding-top: 4px;
+
+    a{
+        color: $secondary-color;
+    }
+
+    .text-holder{
+      margin-top: 75px;
+      font-size: 14px;
+      color: grey;
+      position: absolute;
+      width: 100%;
+    }
+  }
 
 .machines{
     flex-wrap: wrap;
@@ -480,6 +510,9 @@
     font-size: 35px;
 }
 
+.upcase{
+    text-transform: uppercase;
+}
 
 .tran_table_allignment {
     margin-left: 22px;

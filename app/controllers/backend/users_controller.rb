@@ -1,6 +1,6 @@
 module Backend
   class UsersController < BackendController
-    before_action :find_employees, only: [:show, :edit, :update, :destroy]
+    before_action :find_employees, only: %i[show edit update destroy]
 
     def new
       @user = User.new
@@ -9,16 +9,16 @@ module Backend
     def create
       @user = User.new(user_params)
       if @user.save
-        redirect_to @user, notice: 'Utilisateur enregistré'
+        redirect_to @user, notice: t('.user_created')
       else
-        render 'new', alert: 'une erreur a eu lieu'
+        render 'new', alert: t('.alert')
       end
     end
 
     def update
       respond_to do |format|
         if @user.update(user_params)
-          format.html { redirect_to @user, notice: 'Utilisateur mis a jour avec succès' }
+          format.html { redirect_to @user, notice: t('.user_updated') }
           format.json { render :show, status: :ok, location: @user }
         else
           format.html { render :edit }
@@ -32,7 +32,7 @@ module Backend
     def destroy
       @user.destroy
       respond_to do |format|
-        format.html { redirect_to users_url, notice: 'Utilisateur enlevé avec succès' }
+        format.html { redirect_to users_url, notice: t('.user_destroyed') }
         format.json { head :no_content }
       end
     end

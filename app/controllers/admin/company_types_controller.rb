@@ -1,6 +1,6 @@
 module Admin
   class CompanyTypesController < AdminController
-    before_action :find_company_type, only: [:show, :edit, :update]
+    before_action :find_company_type, only: %i[show edit update]
 
     def new
       @company_type = CompanyType.new

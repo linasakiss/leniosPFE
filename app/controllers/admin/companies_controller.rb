@@ -1,6 +1,6 @@
 module Admin
   class CompaniesController < AdminController
-    before_action :find_company, only: [:show, :edit, :update]
+    before_action :find_company, only: %i[show edit update]
     before_action :find_company_types
     around_action :choose_tenant, only: [:show]
 
@@ -38,7 +38,7 @@ module Admin
     private
 
     def company_params
-      params.require(:company).permit(:company_type_id, :name, :description, :subdomain)
+      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang)
     end
 
     def find_company

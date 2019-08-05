@@ -1,7 +1,7 @@
 @import '../../materialize-src/sass/materialize';
 
 body{
-  background-color: #90909810;
+  background-color: #ecebef;
   font-weight: 300;
 
   h5{
@@ -88,9 +88,9 @@ nav{
     position: fixed;
     top: 0px;
     z-index: 10;
-    border-bottom-right-radius: 16px;
-    border-bottom-left-radius: 16px;
-    border-bottom: 4px solid $secondary-color;
+    // border-bottom-right-radius: 16px;
+    // border-bottom-left-radius: 16px;
+    // border-bottom: 4px solid $secondary-color;
 
     i{
         color: $primary-color;
@@ -110,6 +110,14 @@ nav{
         top: 1px;
       }
     }
+}
+
+.scroll-x{
+  overflow-x: scroll;
+}
+
+.scroll-y{
+  overflow-y: scroll;
 }
 
 .content{

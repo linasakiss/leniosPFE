@@ -14,22 +14,22 @@
        <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
    </div>
    <div class="field">
-       <%= f.label :Prénom %><br />
+       <%= f.label :firstname %><br />
        <%= f.text_field :firstname,autocomplete: "off" %>
    </div>
     <div class="field">
-       <%= f.label :Nom %><br />
+       <%= f.label :lastname %><br />
        <%= f.text_field :lastname ,autocomplete: "off"%>
    </div>
    <div class="field">
-       <%= f.label :Mot_de_passe %>
+       <%= f.label :password %>
        <% if @minimum_password_length %>
        <em>(<%= @minimum_password_length %> characters minimum)</em>
        <% end %><br />
        <%= f.password_field :password, autocomplete: "off" %>
    </div>
    <div class="field">
-     <%= f.label :confirmation_mot_de_passe %><br />
+      <%= f.label :password_confirmation %><br />
      <%= f.password_field :password_confirmation, autocomplete: "off" %>
    </div>
    <div class="actions">

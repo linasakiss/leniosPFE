@@ -6,7 +6,7 @@
 
 <div class="panel">
   <div class="panel-heading">
-    <h4>Production</h4>
+    <h4><%= t('.panel_heading') %> : <%= @production.id %></h4>
     <div class="action-box">
       <%= link_to icon('edit'), edit_production_path(@production), class: "btn-floating" %>
     </div>
@@ -16,43 +16,43 @@
       <div class="col m6 s12">
         <dl class="info-caption">
           <dt><%= @production.quantity %></dt>
-          <dd>Quantitée</dd>
+          <dd><%= t('activerecord.attributes.production.quantity') %></dd>
         </dl>
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
           <dt><%= @production.duration %></dt>
-          <dd>Durée en heures</dd>
+          <dd><%= t('activerecord.attributes.production.duration') %></dd>
         </dl>
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
           <dt><%= @production.date %></dt>
-          <dd>Date</dd>
+          <dd><%= t('activerecord.attributes.production.date') %></dd>
         </dl>
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
           <dt><%= @production.product&.name %></dt>
-          <dd>Produit</dd>
+          <dd><%= t('activerecord.attributes.production.product') %></dd>
         </dl>
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
           <dt><%= @production.order&.customized_number || "N/A" %></dt>
-          <dd>Commande</dd>
+          <dd><%= t('activerecord.attributes.production.order') %></dd>
         </dl>
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
           <dt><%= @production.machine&.name %></dt>
-          <dd>Machine</dd>
+          <dd><%= t('activerecord.attributes.production.machine') %></dd>
         </dl>
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
           <dt><%= @production.user&.firstname %></dt>
-          <dd>Utilisateur</dd>
+          <dd><%= t('activerecord.attributes.production.user') %></dd>
         </dl>
       </div>
     </div>

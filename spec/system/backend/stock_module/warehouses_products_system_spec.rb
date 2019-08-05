@@ -13,16 +13,16 @@ RSpec.describe 'Warehouse Products management', :type => :system do
     visit "/warehouses/#{@warehouse.id}"
     click_on 'add_circle_outline'
 
-    fill_in 'product[name]', :with => 'My test Product 1'
-    fill_in 'product[tag_name]', :with => 'divers'
+    fill_in 'product[name]', with: 'My test Product 1'
+    fill_in 'product[tag_name]', with: 'divers'
 
     check 'product[is_final_product]'
 
-    click_button 'Create Product'
+    click_button 'commit'
 
     expect(page).to have_text('My test Product 1')
     expect(page).to have_text('Produit Fini')
-    expect(page).to_not have_text('Matiere Premiere')
+    expect(page).to_not have_text('Matière Premiere')
 
     click_on 'add_circle_outline'
 
@@ -31,7 +31,7 @@ RSpec.describe 'Warehouse Products management', :type => :system do
 
     check 'product[is_component]'
 
-    click_button 'Create Product'
+    click_button 'commit'
 
     expect(page).to have_text('My test Product 2')
     expect(page).to have_text('Matiere Premiere')

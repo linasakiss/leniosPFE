@@ -45,7 +45,7 @@ describe 'Machines', type: 'request' do
   describe 'Post #create Machine' do
     context 'with valid attributes' do
       it 'creates the record in the database' do
-        expect { post machines_path, params: { machine: attributes_for(:machine) }}.to change(Machine, :count).by(1)
+        expect { post machines_path, params: { machine: attributes_for(:machine) } }.to change(Machine, :count).by(1)
       end
     end
 
@@ -62,14 +62,14 @@ describe 'Machines', type: 'request' do
 
     context 'with valid attributes' do
       it 'updates the record in the database' do
-        patch machine_path machine, { machine: attributes_for(:machine, name: 'NewSuperMachine')}
+        patch machine_path machine, { machine: attributes_for(:machine, name: 'NewSuperMachine') }
         expect(machine.reload.name == 'NewSuperMachine').to be true
       end
     end
 
     context 'with invalid attributes' do
       it 'do not update the record in the database' do
-        patch machine_path machine, { machine: attributes_for(:machine, name: nil)}
+        patch machine_path machine, { machine: attributes_for(:machine, name: nil) }
         expect(response).to render_template(:edit)
       end
     end

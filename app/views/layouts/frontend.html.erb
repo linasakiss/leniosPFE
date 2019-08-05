@@ -36,7 +36,7 @@
 
   <body class="bivision-blue">
 
-    <main id="main" class="main main-4 ">
+    <main id="main" class="main main-4 " style="background-image: url( <%= image_path 'frontend/hero.gif' %>">
         <div class="gradient  "></div>
         <nav class=" navbar navbar-1 navbar-expand-lg navbar-light justify-content-center ">
             <div class="container">
@@ -49,37 +49,26 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav mx-auto fill-flex justify-content-center">
                         <li class="nav-item dropdown">
-                         <!--   <a class="nav-link dropdown-toggle" href="/" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Accueil
-                            </a> -->
-                        <!--
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <a class="dropdown-item" href="index.html">Hosting</a>
-                                <a class="dropdown-item" href="index2.html">SEO</a>
-                                <a class="dropdown-item" href="index3.html">VPN</a>
-                                <a class="dropdown-item" href="index4.html">Ecommerce</a>
-                            </div> -->
                         </li>
                         <li class="nav-item">
-                               <%= link_to 'Tour', root_path(anchor: 'services'), class: "nav-link" %>
+                               <%= link_to t('.Visit'), root_path(anchor: 'services'), class: "nav-link" %>
                         </li>
                         <li class="nav-item">
-                        <%= link_to 'Fonctionnalités', root_path(anchor: 'fonctionnalités'), class: "nav-link" %>
+                        <%= link_to t('.Features'), root_path(anchor: 'fonctionnalités'), class: "nav-link" %>
 
                         </li>
 
 
                         <li class="nav-item">
-                           <%= link_to 'Prix', root_path(anchor: 'pricing'), class: "nav-link" %>
-
+                           <%= link_to t('.pricing'), root_path(anchor: 'pricing'), class: "nav-link" %>
                         </li>
                          <li class="nav-item">
-                           <%= link_to 'Qui somme nous ?', who_are_we_path , class: "nav-link" %>
+                           <%= link_to t('.who_are_we'), who_are_we_path , class: "nav-link" %>
                         </li>
                     </ul>
                     <ul class="navbar-nav ml-auto justify-content-end align-items-start align-items-lg-center">
                         <li class="nav-item">
-                            <%= link_to 'Devenez Bivision Beta Partner', new_partner_request_path, class: "nav-link nav-link__cta rounded" %>
+                            <%= link_to t('.bivision_beta'), new_partner_request_path, class: "nav-link nav-link__cta rounded" %>
                         </li>
                     </ul>
                 </div>
@@ -96,9 +85,10 @@
                         <h2 style="color: white;">BiVision</h2>
                     </div>
                     <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
-                        <h3 class="title">Une nouvelle vision<br> pour révolutionner votre entreprise</h3>
-                        <p class="lead">Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et production .</p>
-                        <%= link_to 'Devenez Bivision Beta Partner', new_partner_request_path, class: "btn btn-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center" %>
+                        <h3 class="title"><%= t('.new_vision') %><br>
+                            <%= t('.revolutionize_business') %></h3>
+                        <p class="lead"><%= t('.smart_platform') %></p>
+                        <%= link_to t('.bivision_beta'), new_partner_request_path, class: "btn bivision-orange-bg-gradient white-text btn--lg mb-0 mt-4 d-inline-flex align-items-center" %>
                     </div>
                 </div>
             </div>
@@ -107,23 +97,23 @@
             <div class="container">
                 <div class="row">
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white">Information</h5>
-                        <%= link_to 'Notre Equipe', who_are_we_path %>
-                        <p><a href="#questions">Questions Fréquentes</a></p>
-                        <p> <%= link_to 'Comment nous rejoindre ?', new_partner_request_path %></p>
+                        <h5 class="color--white"><%= t('.information') %></h5>
+                        <%= link_to t('.our_team'), who_are_we_path %>
+                        <p><a href="#questions"><%= t('.frequent_questions') %></a></p>
+                        <p> <%= link_to t('.how_to_join') , new_partner_request_path %></p>
                     </div>
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white">La companie BlockBrains</h5>
-                        <%= link_to 'Qui somme nous ?', who_are_we_path , class: "nav-link" %>
+                        <h5 class="color--white"><%= t('.block_brains') %></h5>
+                        <%= link_to t('.who_are_we'), who_are_we_path , class: "nav-link" %>
                     </div>
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white">Nous Suivre</h5>
+                        <h5 class="color--white"><%= t('.follow_us') %></h5>
                         <p>Facebook</p>
                         <p>Instagram</p>
                         <p>Twitter</p>
                     </div>
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white">Contactez Nous</h5>
+                        <h5 class="color--white"><%= t('.contact_us') %></h5>
                         <p>  Block Brains S.a.r.l
                             Rue Abdelhakim Kortas
                             4022, Akouda, Tunisia
@@ -135,8 +125,6 @@
     </footer>
 
     <script type="text/javascript" >
-
-
 
     </script>
   </body>

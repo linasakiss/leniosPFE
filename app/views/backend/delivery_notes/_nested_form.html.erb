@@ -4,10 +4,10 @@
       <div class="row">
         <div class="col s7">
           <%= transaction_field.label :article %>
-          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, { class: 'head-select browser-default' } %>
+          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'choose_product' }, { class: 'head-select browser-default' } %>
         </div>
         <div class="col s4">
-          <%= transaction_field.label :quantite %>
+          <%= transaction_field.label :quantite, t('backend.delivery_notes.new.choose_product') %>
           <%= transaction_field.number_field :quantity %>
         </div>
         <%= transaction_field.hidden_field :transaction_type, value: "out" %>
@@ -25,10 +25,10 @@
       <div class="row" >
         <div class="col s7" data-hj-whitelist>
           <%= transaction_field.label :article %>
-          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, class: 'select2 browser-default select-transaction-product' %>
+          <%= transaction_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default select-transaction-product' %>
         </div>
         <div class="col s4" data-hj-whitelist>
-          <%= transaction_field.label :quantite %>
+          <%= transaction_field.label :quantite,  t('.Quantity') %>
           <%= transaction_field.number_field :quantity %>
           <%= transaction_field.hidden_field :transaction_type, value: "out" %>
           <%= transaction_field.hidden_field :user_id, value: current_user.id%>
@@ -41,7 +41,7 @@
   <% end %>
 </div>
 
- <%= link_to icon('add', 'left') + 'Ajouter article', '#', class: 'btn-flat', :id => 'add-to-workorders' %>
+ <%= link_to icon('add', 'left') + t('.add_product'), '#', class: 'btn-flat', :id => 'add-to-workorders' %>
 
  <br><br>
 

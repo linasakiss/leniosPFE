@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Commandes', orders_path %>
-    <%= bc_link 'Nouvelle Commande' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.orders.board'), board_orders_path %>
+    <%= bc_link t('backend.breadcrumb.orders.new') %>
 <% end %>
 
 <div class="row">
@@ -9,13 +9,13 @@
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
             <div class="panel-heading">
-                <h4>Ajouter une Commande</h4>
+                <h4><%= t('.add_order') %></h4>
             </div>
             <div class="panel-body">
                   <%= render 'form', internal: false %>
             </div>
         </div>
         <br>
-        <%= link_to 'Back', orders_path %>
+        <%= link_to t('.back'), board_orders_path %>
     </div>
 </div>

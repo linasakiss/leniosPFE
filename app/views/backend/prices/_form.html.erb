@@ -18,7 +18,7 @@
         </div>
 
         <div class="input-field" data-hj-whitelist >
-            <%= f.label :amount %>
+            <%= f.label :amount, t('.price_text') %>
             <%= f.number_field :amount, step: 0.001, value: price_type == 1 ? @product.sell_price : @product.buy_price %>
         </div>
 
@@ -26,7 +26,7 @@
         <br>
 
         <div class="actions">
-            <%= f.submit 'Ajouter Prix', class: "btn #{'orange accent-1' unless price_type == 1 }" %>
+            <%= f.submit t('.price_submit'), class: "btn #{'orange accent-1' unless price_type == 1 }" %>
         </div>
 
         <br>

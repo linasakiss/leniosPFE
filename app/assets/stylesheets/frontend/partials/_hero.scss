@@ -1,4 +1,6 @@
 #main {
+  background-position: bottom;
+  background-size: cover;
 
   &.main-1 {
     position: relative;
@@ -24,6 +26,7 @@
 
     .main-content {
       padding: 210px 0 420px 0;
+
 
       @media (max-width: 1200px) {
         padding: 160px 0 380px 0;
@@ -360,13 +363,13 @@
   &.main-4 {
     position: relative;
     overflow: hidden;
-    background-image: radial-gradient(ellipse farthest-side at 55% 100%, #5cbeb6 25%, #1cafc6 50%, #0e1c6b 110%);
 
     .main-content {
       position: relative;
       padding: 210px 0 0;
       text-align: center;
       z-index: 99;
+      height: 100vh !important;
 
       @media (max-width: 1200px) {
         padding-top: 160px;

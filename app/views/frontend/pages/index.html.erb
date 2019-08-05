@@ -1,160 +1,160 @@
   <div class="main-content">
       <div class="container">
           <div class="row">
+
               <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-                <h1 class="main-content__title mb-3 mb-lg-4 h1">Business Intelligence Vision Software</h1>
-                <p class="main-content__lead lead mb-4">Logiciel de gestion moderne et simple pour les petites et moyennes Entreprises.</p>
-                <%= link_to 'Devenez Bivision Beta Partner', new_partner_request_path, class: "btn btn-warning bg-warning btn--lg mb-0 mt-4 d-inline-flex align-items-center text-light" %>
+                <br><br><br>
+                <h1 class="main-content__title mb-3 mb-lg-4 h1"><%= t('.business_intelligence') %></h1>
+                <p class="main-content__lead lead mb-4"><%= t('.moderne_enterprises')%></p>
+                <br><br><br><br><br><br>
+                <%= link_to t('.beta_partner'), new_partner_request_path, class: "btn bivision-orange-bg-gradient btn--lg mb-0 mt-4 d-inline-flex align-items-center text-light" %>
               </div>
           </div>
       </div>
-      <div class="container-fluid">
-          <div class="row">
-              <div class="col-lg-12">
-                  <%= image_tag "hero-illustration-5.png", class: "img-fluid hero-illustration" %>
-              </div>
-          </div>
-      </div>
+      <br><br>
+
   </div>
-  <div class="main-layer">
-      <svg xmlns="http://www.w3.org/2000/svg" style="fill:#0a035c;" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 50,100 100,0 100,100 0,100"></polygon></svg>
+  <% if true %>
+    <div class="main-layer">
+      <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon points="0,0 50,100 100,0 100,100 0,100" fill="url(#gradient)"></polygon>
+        <linearGradient x1="0" y1="20%" x2="115%" y2="90%" id="gradient">
+            <stop stop-color="#0a035c" offset="60%"/>
+            <stop stop-color="#007fb2" offset="91%"/>
+
+        </linearGradient>
+      </svg>
   </div>
+  <% end %>
 </main>
 
 
-<section id="services" class="services services-3 section section--padding bivision-gradient-right">
-    <div>
-        <div class="container">
-            <div class="row">
-                <div class="preamble col-lg-8 offset-lg-2">
-                    <h3 class="title white-texte white-text">Gérer Moderne, Gérer Agile</h3>
-                    <p class="lead">Bivision vous aide à organiser et gérer votre sociéte d'une manière simple, moderne et digitale.</p>
+
+<section class="bivision-white-bg-gradient section--padding">
+    <div class="container">
+        <div class="preamble col-lg-8 offset-lg-2">
+            <h3 class="title"><%= t('.modern_agile') %></h3>
+            <p class="lead"><%= t('.bivision_helping_message') %></p>
+        </div>
+        <div class="row" id="fonctionnalités">
+            <div class="service col-lg-4 mb-5 mb-lg-0">
+            <%= image_tag 'frontend/stock.png', width: '75%' %>
+                <br><br>
+                <h4 class="service__header"><%= t('.stock_management') %></h4>
+                <p class="service__text pr-4">
+                    <%= t('.details_of_stock') %></p>
+                <ul class="service__list list-unstyled mb-0">
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.multi_warehouse_store_one')%></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.raw_material')%></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.purchase_and_sales') %></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.price_analysis') %></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.product_specs')%></li>
+                </ul>
+            </div>
+            <div class="service col-lg-4 mb-5 mb-lg-0">
+                <%= image_tag 'frontend/orders.png', width: '83%' %>
+                <br>
+                <h4 class="service__header"><%= t('.order_management')%></h4>
+
+                <p class="service__text pr-4">
+                    <%= t('.details_of_order')%>
+                </p>
+                <ul class="service__list list-unstyled mb-0">
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.order_management')%></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>
+                        <%= t('.management_delivery')%></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.kanban_board')%></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>
+                        <%= t('.synchronization')%></li>
+                </ul>
+            </div>
+            <div class="service col-lg-4">
+                <%= image_tag 'frontend/production.png', width: '85%' %>
+                <br><br>
+                <h4 class="service__header"><%= t('.production_management')%></h4>
+                <p class="service__text pr-4">
+                    <%= t('.details_of_production')%>
+                </p>
+                <ul class="service__list list-unstyled mb-0">
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.management_orders')%></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.kanban_board')%></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.productions_reports')%></li>
+                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>
+                        <%= t('.performance_measurement')%></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="services services-3 section bivision-gradient-bottom">
+    <div class="features carousel-materialize carousel-slider text-center ">
+        <div class="carousel-item-m white-text bivision-gradient-bottom-orders" href="#two!">
+            <%= image_tag 'frontend/futuristic.gif', class: 'moqup-animaton', autoplay: true, controls: true %>
+            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
+            <h3 class="carousel-title white-texte" style="color:white"><%= t('.organise_text')%><br><span class="big">COMMANDES</span></h2>
+        </div>
+         <div class="carousel-item-m white-text bivision-gradient-bottom-orders" href="#one!">
+            <%= image_tag 'frontend/orderscrop.gif', class: 'moqup-animaton' %>
+            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
+            <h3 class="carousel-title white-texte" style="color:white"><%= t('.optimize')%><br><span class="big">STOCKS</span></h2>
+        </div>
+        <div class="carousel-item-m white-text" href="#three!">
+            <%= image_tag 'frontend/testprodcrop.gif', class: 'moqup-animaton' %>
+            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
+            <h3 class="carousel-title white-texte" style="color:white"><%= t('.modernize')%><br><span class="big">PRODUCTION</span></h2>
+        </div>
+        <div class="carousel-item-m white-text" href="#four!">
+            <%= image_tag 'frontend/testcomp.gif', class: 'moqup-animaton' %>
+            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
+            <h3 class="carousel-title white-texte" style="color:white"><%= t('.optimize_text')%> <br><span class="big">STOCKS</span></h2>
+        </div>
+    </div>
+</section>
+
+<section id="tour" class="tour-4 section bivision-white-bg-gradient">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 left-side order-2 order-lg-1">
+                <div class="preamble text-left">
+                    <h3 class="title"><%= t('.biVision_overview') %></h3>
+                    <p class="lead"><%= t('.equipped_to_master') %></p>
                 </div>
+                <nav class="grey-text">
+                    <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
+                        <div class="nav-item nav-link active d-flex align-items-center mb-4" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
+                            <i class="grey-text icon icon-Sidebar-Window icon--md"></i>
+                            <div>
+                                <h5 class="header grey-text"><%= t('.powerful_methodical')%></h5>
+                                <p class="pr-4 grey-text"><%= t('.bivision_offers')%></p>
+                            </div>
+                        </div>
+                        <div class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
+                            <i class="grey-text icon icon-Big-Data icon--md"></i>
+                            <div>
+                                <h5 class="header grey-text"><%= t('.power_of_cloud')%></h5>
+                                <p class="pr-4 grey-text"><%= t('.cloud_details')%></p>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+            <div class="col-lg-6 right-side order-1 order-lg-2">
+                <%= image_tag 'frontend/first-moqups.png', width: '150%'  %>
             </div>
         </div>
     </div>
-
-
-    <div class="features carousel-materialize carousel-slider text-center ">
-        <div class="carousel-fixed-item text-center">
-
-        </div>
-
-        <div class="carousel-item-m bivision-gradient-right white-text" href="#two!">
-            <%= image_tag 'frontend/testcomp.gif', class: 'moqup-animaton', autoplay: true, controls: true %>
-            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title white-texte" style="color:white">Organisez, suivez et ne ratez plus vos<br><span class="big">COMMANDES</span></h2>
-        </div>
-         <div class="carousel-item-m bivision-gradient-right white-text" href="#one!">
-            <%= image_tag 'frontend/testphone.gif', class: 'moqup-animaton' %>
-            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title white-texte" style="color:white">Optimisez et Maitrisez vos états de<br><span class="big">STOCKS</span></h2>
-        </div>
-        <div class="carousel-item-m bivision-gradient-right  white-text" href="#three!">
-            <%= image_tag 'frontend/testprod.gif', class: 'moqup-animaton' %>
-            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title white-texte" style="color:white">Modernisez et revolutionnez la gestion de<br><span class="big">PRODUCTION</span></h2>
-        </div>
-        <div class="carousel-item-m bivision-gradient-right white-text" href="#four!">
-            <%= image_tag 'frontend/testcomp.gif', class: 'moqup-animaton' %>
-            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title white-texte" style="color:white">Optimisez la gestion de vos <br><span class="big">STOCKS</span></h2>
-        </div>
-    </div>
-
-</section>
-<section class="bivision-gradient-right section--padding">
-    <div class="container">
-
-      <div class="row" id="fonctionnalités">
-          <div class="service col-lg-4 mb-5 mb-lg-0">
-           <%= image_tag 'frontend/stock.png', width: '75%' %>
-              <br><br>
-              <h4 class="service__header white-texte" style="color:white">Gestion de Stock</h4>
-              <p class="service__text pr-4 white-texte">
-                  Avec BiVision, vous ne perdez plus l'oeuil sur votre marchandise. Definissez vos Articles, Matières Premières ou produits finis. Ajouter vos Entrepôts ou magasins et prenez le contrôle sur vos Stocks.             </p>
-              <ul class="service__list list-unstyled mb-0 white-texte">
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Multi- Entrepôts / Magasin</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Produits finis / Matiéres Premières</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Prix d'achat et de vente</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Analyse des Prix, Coûts et mouvements</li>
-              </ul>
-          </div>
-          <div class="service col-lg-4 mb-5 mb-lg-0 white-texte">
-             <%= image_tag 'frontend/orders.png', width: '83%' %>
-              <br>
-              <h4 class="service__header white-texte" style="color:white">Gestion des Commandes</h4>
-
-              <p class="service__text pr-4">
-                Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des délais et des livraisons.
-              </p>
-              <ul class="service__list list-unstyled mb-0">
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Gestion des Commandes</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Gestion des Clients et Livraisons</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Tableau Kanban</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Synchronisation avec les Stocks</li>
-              </ul>
-          </div>
-          <div class="service col-lg-4 white-texte">
-              <%= image_tag 'frontend/production.png', width: '85%' %>
-              <br><br>
-              <h4 class="service__header white-texte" style="color:white">Gestion de Production</h4>
-              <p class="service__text pr-4">
-                 Un système puissant, agile et moderne pour gerer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de contrôler intelligemment votre production.
-              </p>
-              <ul class="service__list list-unstyled mb-0">
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Gestion des Bons de Travail</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Tableau Kanban</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Rapports de Productions</li>
-                  <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>Mesure des performances</li>
-              </ul>
-          </div>
-      </div>
-    </div>
-  </div>
 </section>
 
-<section id="tour" class="tour-4 section bivision-gradient-right-diagonal">
-  <div class="container">
-      <div class="row">
-          <div class="col-lg-6 left-side order-2 order-lg-1">
-              <div class="preamble preamble--light text-left">
-                  <h3 class="title white-texte">Aperçu sur BiVision</h3>
-                  <p class="lead">Vous n'étiez jamais aussi bien équipé pour maitriser votre Entreprise.</p>
-              </div>
-              <nav>
-                  <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
-                      <a class="nav-item nav-link active d-flex align-items-center mb-4" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
-                          <i class="icon icon-Sidebar-Window icon--md"></i>
-                          <div>
-                              <h5 class="header">Simple mais puissant et méthodique</h5>
-                              <p class="pr-4">BiVision vous offre des modules differents pour vous permettre de gerer d'une façon moderne et digitale en restant simple et intuitif</p>
-                          </div>
-                      </a>
-                      <a class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
-                          <i class="icon icon-Big-Data icon--md"></i>
-                          <div>
-                              <h5 class="header">Profitez de la puissance du cloud</h5>
-                              <p class="pr-4">Vous n'avez pas à vous soucier d'un serveur interne où d'un reseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.</p>
-                          </div>
-                      </a>
-                  </div>
-              </nav>
-          </div>
-          <div class="col-lg-6 right-side order-1 order-lg-2">
-              <%= image_tag 'frontend/first-moqups.png', width: '150%'  %>
-          </div>
-      </div>
-  </div>
-</section>
-
-<section id="features" class="features-6 section section--padding">
+<section id="features" class="features-6 section section--padding bivision-gradient-top">
   <div class="container">
       <div class="row">
           <div class="preamble col-lg-8 offset-lg-2">
-              <h3 class="title white-texte">Accessible et Securisé partout où vous êtes</h3>
-              <p class="lead">Un Systėme puissant développé avec les dernières Technologies.</p>
-
+              <i class="material-icons large text-warning" style="font-size:82px;">lock</i>
+              <br><br>
+              <h3 class="title white-texte"><%= t('.accessible_and_secured')%></h3>
+              <p class="lead"><%= t('.latest_technologies')%></p>
           </div>
       </div>
       <div class="row">
@@ -162,124 +162,82 @@
           <%= image_tag 'frontend/testcomp.gif', width: '85%' %>
             <!--  <%= image_tag 'frontend/cloud.png', width: '65%' %> -->
               <br><br>
-              <h4 class="mb-3 white-texte">Basé Cloud</h4>
-              <p class="pr-4 pl-4">Profitez de toute la puissance, flexibilité et sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.</p>
+              <h4 class="mb-3 white-texte"><%= t('.cloud_based')%></h4>
+              <p class="pr-4 pl-4"><%= t('.cloud_based_details') %></p>
           </div>
           <div class="col-lg-6 text-center">
-          <%= image_tag 'frontend/testphone.gif', width: '85%' %>
-           <!--   <%= image_tag 'frontend/mobile.png', width: '58%' %>--><br><br>
-              <h4 class="mb-3 white-texte">Accessible via Smartphone</h4>
-              <p class="pr-4 pl-4">Bivision est accessible et optimisé pour tous les Smartphones. Ne perdez plus l'oeil sur votre société. Même si vous êtes en déplacement, vous pouvez suivre les resultats et l'état de votre société en temps reel depuis votre appareil mobile</p>
+              <%= image_tag 'frontend/testphone.gif', width: '85%' %><br><br>
+              <h4 class="mb-3 white-texte"><%= t('.accessible_title') %></h4>
+              <p class="pr-4 pl-4"><%= t('.accessible_smartphone') %></p>
           </div>
       </div>
   </div>
 </section>
 
-<!--
-<section class="section">
-  <section id="clients" class="clients-3 section">
-      <div class="container">
-          <div class="row">
-              <div class="preamble col-lg-8 offset-lg-2">
-                <br><br>
-                  <h3 class="title white-texte" style="color:white;">Bivision est l'outil de gestion optimal pour</h3>
-                  <p class="lead">
-                      Les petites et moyennes entreprises.
-                    <br>Les Sociétés industrielles
-                    <br>Les Sociétés commerciales
-                    <br> Ateliers...
-                  </p>
-              </div>
-          </div>
-      </div>
-  </section>
--->
-
 <section id="pricing" class="pricing-4 section section--padding__top bivision-gradient">
   <div class="container">
       <div class="row">
           <div class="preamble preamble--light col-lg-8 offset-lg-2">
-              <h3 class="title white-texte">Bivision Pricing</h3>
-              <p class="lead">Un logiciel si puissant, pour des prix si fins</p>
+              <h3 class="title white-texte"><%= t('.bivision_pricing') %></h3>
+              <p class="lead"><%= t('.powerful') %></p>
           </div>
       </div>
       <div class="row no-gutters">
-          <div class="pricing-card col-lg-3 d-flex align-items-start flex-column mb-4 mb-lg-0">
+          <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
               <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title white-texte mb-4">Novice</h5>
+                  <h5 class="pricing-card__title mb-4"><%= t('.starter') %></h5>
                   <div class="pricing-card__icon">
                       <i class="icon-Male"></i>
                   </div>
                   <ul class="pricing-card__list list-unstyled mb-5 mt-4">
-                      <li>1 Société, 1 Utilisateur</li>
-                      <li>Gestion des Stocks</li>
-                      <li>Bons de Livraison</li>
+                      <li><%= t('.company_user') %></li>
+                      <li><%= t('.inventory_management') %></li>
+                      <li><%= t('.delivery_notes') %></li>
                   </ul>
               </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">$</span><span class="pricing-cost">14</span><span class="pricing-period">/mo</span></h3>
+              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">19</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+              <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
               <div class="text-center mt-4 w-100">
-                  <a href="#" class="btn btn--blue btn--lg">Get Started</a>
+                  <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
               </div>
           </div>
-          <div class="pricing-card col-lg-3 d-flex align-items-start flex-column mb-4 mb-lg-0">
+          <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
               <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title white-texte mb-4">StartUp</h5>
+                  <h5 class="pricing-card__title mb-4"><%= t('.startUp')%></h5>
                   <div class="pricing-card__icon">
                       <i class="icon-Business-ManWoman"></i>
                   </div>
                   <ul class="pricing-card__list list-unstyled mb-5 mt-4">
-                    <li>1 Société, 5 Utilisateurs</li>
-                    <li>Gestion des Stocks</li>
-                    <li>Bons de Livraison</li>
-                    <li>Gestion des Commandes (illimité)</li>
-                    <li>Gestion de Production (illimité)</li>
+                    <li><%= t('.company_and_user')%></li>
+                    <li><%= t('.inventory_management') %></li>
+                    <li><%= t('.delivery_notes') %></li>
+                    <li><%= t('.order_unlimited') %></li>
                   </ul>
               </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">$</span><span class="pricing-cost">29</span><span class="pricing-period">/mo</span></h3>
+              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">39</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+              <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
               <div class="text-center mt-4 w-100">
-                  <a href="#" class="btn btn--blue btn--lg">Get Started</a>
+                  <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
               </div>
           </div>
-          <div class="pricing-card col-lg-3 d-flex align-items-start flex-column mb-4 mb-lg-0">
+          <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
               <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title white-texte mb-4">Professionel</h5>
+                  <h5 class="pricing-card__title mb-4"><%= t('.professional') %></h5>
                   <div class="pricing-card__icon">
                       <i class="icon-Conference"></i>
                   </div>
                   <ul class="pricing-card__list list-unstyled mb-5 mt-4">
-                    <li>1 Société, Utilisateurs (illimité)</li>
-                    <li>Gestion des Stocks</li>
-                    <li>Bons de Livraison</li>
-                    <li>Gestion des Commandes (illimité)</li>
-                    <li>Gestion de Production (illimité)</li>
-                    <li>Recettes / dépenses</li>
-                    <li>Potail Client</li>
+                    <li><%= t('.company_user_unlimited') %></li>
+                    <li><%= t('.inventory_management') %></li>
+                    <li><%= t('.delivery_notes') %></li>
+                    <li><%= t('.order_unlimited') %></li>
+                    <li><%= t('.product_unlimited') %></li>
                   </ul>
               </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">$</span><span class="pricing-cost">59</span><span class="pricing-period">/mo</span></h3>
+              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">59</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+              <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
               <div class="text-center mt-4 w-100">
-                  <a href="#" class="btn btn--green btn--lg">Get Started</a>
-              </div>
-          </div>
-          <div class="pricing-card col-lg-3 d-flex align-items-start flex-column mb-4 mb-lg-0">
-              <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title white-texte mb-4">Monopole</h5>
-                  <div class="pricing-card__icon">
-                      <i class="icon-University"></i>
-                  </div>
-                  <ul class="pricing-card__list list-unstyled mb-5 mt-4">
-                    <li>Multi-société / filiales</li>
-                    <li>Gestion des Stocks</li>
-                    <li>Bons de Livraison</li>
-                    <li>Gestion des Commandes (illimité)</li>
-                    <li>Gestion de Production (illimité)</li>
-                    <li>Recettes / dépenses</li>
-                    <li>Potail Client</li>
-                  </ul>
-              </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">$</span><span class="pricing-cost">99</span><span class="pricing-period">/mo</span></h3>
-              <div class="text-center mt-4 w-100">
-                  <a href="#" class="btn btn--blue btn--lg">Get Started</a>
+                  <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
               </div>
           </div>
       </div>
@@ -291,30 +249,30 @@
       <div class="row" >
           <div class="col-lg-6">
               <div class="question">
-                  <h5 class="white-texte">Bivision c'est pour qui ?</h5>
-                  <p>Bivision convient à n'importe quelle entreprise qui a le besoin de suivre l'états de ses commandes , articles , entrepots , machines et production le tout dans une même plateforme. </p>
+                  <h5 class="white-texte"><%= t('.bivision_for_whom') %></h5>
+                  <p><%= t('.bivision_info') %></p>
               </div>
               <div class="question">
-                  <h5 class="white-texte">Comment accéder a Bivision ?</h5>
-                  <p>Aprés envoie de votre demande, Notre équipe l'étudiera et en cas d'acceptation nous vous contacterons dans les plus brefs délais pour vous créer un compte et vous permettre de vous connecter a notre plateforme et profitez de tous ses avantages</p>
+                  <h5 class="white-texte"><%= t('.bivision_access') %></h5>
+                  <p><%= t('.bivision_request_text') %></p>
               </div>
               <div class="question">
-                  <h5 class="white-texte">Dois-je me déplacer pour payer le service?</h5>
-                  <p>Nous avons pensez a vous en mettant en place un mode de paiement par carte a travers notre plateforme.</p>
+                  <h5 class="white-texte"><%= t('.travel_pay_text') %></h5>
+                  <p><%= t('.card_payment_text') %></p>
               </div>
           </div>
           <div class="col-lg-6">
               <div class="question">
-                  <h5 class="white-texte">Je ne sais pas utiliser Bivision</h5>
-                  <p>Pas d'inquiétude l'utilisation est trés simple , vous trouvez toute une documentation facile a suivre pour débuter , En plus nous vous accompagnerons en cas de probléme.</p>
+                  <h5 class="white-texte"><%= t('.bivision_use_text') %> </h5>
+                  <p><%= t('.documentation_text') %></p>
               </div>
               <div class="question">
-                  <h5 class="white-texte">Mes données sont elles sécurisées ?</h5>
-                  <p>Oui biensur vos informations sont sécurisées et stockés dans nos serveurs réguliérement maintenus et seul vous aurez accés a vos données</p>
+                  <h5 class="white-texte"><%= t('.data_secure') %></h5>
+                  <p><%= t('.data_secure_text') %></p>
               </div>
               <div class="question">
-                  <h5 class="white-texte">Pourquoi les prix sont variables ?</h5>
-                  <p>On ne vous facture que les modules que vous voulez utilisez , nous proposons ainsi des packs variables selon votre utilisation.</p>
+                  <h5 class="white-texte"><%= t('.price') %></h5>
+                  <p><%= t('.price_text') %></p>
               </div>
           </div>
       </div>
@@ -339,6 +297,6 @@
 
         $('.carousel-materialize').carousel('set', mod);
 
-    }, 11000);
+    }, 12000);
     });
 </script>

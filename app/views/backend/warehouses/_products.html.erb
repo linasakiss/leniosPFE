@@ -1,6 +1,6 @@
 <div class="panel">
   <div class="panel-heading">
-    <h4>Liste des Articles<span class="badge">total <%= @warehouses_products.count %></span></h4>
+    <h4><%= t('.products_list') %><span class="badge">total <%= @warehouses_products.count %></span></h4>
     <div class="action-box">
       <%= link_to icon('add_circle_outline'),'#modal-new-product', class: "btn-floating modal-trigger #{ 'pulse' unless Product.any? }"  %>
     </div>
@@ -23,7 +23,7 @@
       </div>
     <% else %>
       <div class="col s12 center-align">
-        Ajouter tout d'abord des articles ou des transactions au entrepot
+        <%= t('.change_warehouse') %>
       </div>
     <% end %>
   </div>
@@ -34,18 +34,18 @@
 <div id="modal-new-product" class="modal">
   <div class="modal-content">
       <div class="container center-align">
-          <h6>Ajouter un article à </h6><b><%= @warehouse.name %></b><br><br>
+          <h6><%= t('.add_article') %> </h6><b><%= @warehouse.name %></b><br><br>
           <%= form_for Product.new,url: create_product_warehouse_path(@warehouse.id) do |f| %>
             <div class="input-field " data-hj-whitelist>
                 <i class="material-icons prefix">bookmark_border</i>
-                <%= f.label :nom %>
+                <%= f.label :name, t('.name') %>
                 <%= f.text_field :name %>
             </div>
 
             <div class="input-field" data-hj-whitelist>
               <i class="material-icons prefix">home</i>
 
-              <%= f.label :Libelle %>
+              <%= f.label :wording, t('.wording') %>
               <%= f.text_field :tag_name , class: 'autocomplete', id: 'autocomplete-input' %>
             </div>
             <br>
@@ -53,13 +53,13 @@
                 <div class="col s12 m6">
                   <label>
                     <%= f.check_box :is_component %>
-                    <span> <b>  <%= f.label :matiere_premiere %> </b>   </span>
+                    <span> <b>   <%= f.label :raw_material,  t('.is_component') %> </b>   </span>
                    </label>
                  </div>
                  <div class="col s12 m6">
                    <label>
                      <%= f.check_box :is_final_product %>
-                     <span> <b>  <%= f.label :produit_fini %> </b>   </span>
+                     <span> <b>  <%= f.label :final_product, t('.is_final') %> </b>   </span>
                     </label>
                 </div>
             </div>
@@ -73,7 +73,7 @@
       </div>
   </div>
   <div class="modal-footer">
-      <a class="modal-close waves-effect waves-red btn-flat">Fermer</a>
+      <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
   </div>
 </div>
 

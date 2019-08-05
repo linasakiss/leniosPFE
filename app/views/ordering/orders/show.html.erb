@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Commandes', orders_path %>
-    <%= bc_link @order.beautiful_number %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.orders.board'), board_orders_path %>
+  <%= bc_link @order.beautiful_number %>
 <% end %>
 
 <div class="container">

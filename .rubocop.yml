@@ -8,6 +8,13 @@ AllCops:
 Rails:
   Enabled: true
 
+Rails/UnknownEnv:
+  Environments:
+    - production
+    - development
+    - test
+    - staging
+
 Rails/HasAndBelongsToMany:
   Enabled: false
 

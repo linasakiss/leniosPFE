@@ -25,13 +25,15 @@ gem 'sass-rails', '~> 5.0'
 gem 'uglifier', '>= 1.3.0'
 
 gem 'capybara'
-gem 'chartkick'
+gem 'chartkick', '>= 3.2.0'
 gem 'color-generator'
 
 gem 'exception_notification'
 
 gem 'coffee-rails', '~> 4.2'
 gem 'devise', '~> 4.4'
+
+gem 'rails-i18n'
 
 gem 'groupdate'
 
@@ -72,17 +74,20 @@ group :development do
   gem 'spring-watcher-listen', '~> 2.0.0'
   gem 'web-console', '>= 3.3.0'
   gem 'pry'
+  gem 'easy_translate'
+  # gem 'i18n-debug'
 end
 
 group :test do
   gem 'capybara-select2'
+  gem 'database_cleaner'
   gem 'factory_bot_rails'
+  gem 'i18n-tasks', '~> 0.9.29'
+  gem 'launchy'
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
-  gem 'webdrivers'
-  gem 'launchy'
   gem 'simplecov', require: false
-  gem 'database_cleaner'
+  gem 'webdrivers'
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

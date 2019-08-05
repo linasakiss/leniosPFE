@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Bon de livraison', delivery_notes_path %>
-    <%= bc_link 'Ajouter' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.delivery_notes.index'), delivery_notes_path %>
+    <%= bc_link t('backend.breadcrumb.delivery_notes.new') %>
 <% end %>
 
 <div class="row">
@@ -9,13 +9,13 @@
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
             <div class="panel-heading">
-                <h4>Ajouter un Bon de livraison</h4>
+                <h4><%= t('.add_delivery_note') %></h4>
             </div>
             <div class="panel-body">
                   <%= render 'form' %>
             </div>
         </div>
         <br>
-        <%= link_to 'Back', delivery_notes_path %>
+        <%= link_to t('.back_link'), delivery_notes_path %>
     </div>
 </div>

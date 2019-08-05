@@ -1,8 +1,8 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Entrepot', warehouses_path %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.warehouses.index'), warehouses_path %>
     <%= bc_link @warehouse.name, warehouse_path(@warehouse) %>
-    <%= bc_link 'Nouveau Mouvement', warehouse_path(@warehouse) %>
+    <%= bc_link t('backend.breadcrumb.warehouses.new'), warehouse_path(@warehouse) %>
 <% end %>
 
 <div class="row">
@@ -10,7 +10,7 @@
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
             <div class="panel-heading">
-                <h4>Ajouter un Mouvement de Stock à <%= @warehouse.name %> </h4>
+                <h4><%= t('.panel_heading') %><%= @warehouse.name %> </h4>
             </div>
             <div class="panel-body">
               <% if false %>
@@ -19,6 +19,6 @@
             </div>
         </div>
         <br>
-        <%= link_to 'Back', warehouses_path %>
+        <%= link_to t('.link'), warehouses_path %>
     </div>
 </div>

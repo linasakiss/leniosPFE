@@ -42,7 +42,7 @@ describe 'Company_type', type: 'request' do
       end
 
       it 'redirects to all companies type' do
-        post admin_company_types_path , params: { company_type: attributes_for(:company_type) }
+        post admin_company_types_path, params: { company_type: attributes_for(:company_type) }
         expect(response).to redirect_to admin_company_types_path
       end
     end
@@ -71,9 +71,8 @@ describe 'Company_type', type: 'request' do
     context 'with invalid attributes' do
       it 'does not update the record in the database' do
         @company_type = create(:company_type)
-        expect { patch admin_company_type_path @company_type.id, { company_type: attributes_for(:company_type, name: nil)} }.to_not change(CompanyType, :count)
+        expect { patch admin_company_type_path @company_type.id, { company_type: attributes_for(:company_type, name: nil) } }.to_not change(CompanyType, :count)
       end
     end
   end
-
 end

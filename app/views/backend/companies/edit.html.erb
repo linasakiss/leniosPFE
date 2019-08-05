@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.company.configuration') + ' ' + @current_company.name %>
+  <%= bc_link t('backend.breadcrumb.company.edit') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4><%= t('.edit_company')%></h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'form' %>
+            </div>
+        </div>
+        <br>
+        <%= link_to t('.back'), delivery_notes_path %>
+    </div>
+</div>

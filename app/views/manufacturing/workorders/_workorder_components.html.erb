@@ -1,11 +1,11 @@
  <table class="responsive-table highlight">
   <thead>
     <tr>
-      <th>Composante</th>
-      <th>Qté. requise totale</th>
-      <th>Qté. en Stock</th>
-      <th>Qté. encore requise</th>
-      <th>Créer Bon de travail</th>
+      <th><%= t('.thead.component') %></th>
+      <th><%= t('.thead.total_required_quantity') %></th>
+      <th><%= t('.thead.quantity_in_warehouses') %></th>
+      <th><%= t('.thead.required_quantity') %></th>
+      <th><%= t('.thead.create_internal_workorder') %></th>
     </tr>
   </thead>
 
@@ -18,7 +18,7 @@
         <td><%= component_remaining_quantity = association.proportion * @workorder.remaining %></td>
         <td>
           <%= component :edit_me do %>
-            <%= link_to 'Créer Bon', '#', class: 'btn waves-effect waves-light btn-small activator' %>
+            <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'btn waves-effect waves-light btn-small activator' %>
 
             <%= form_for @new_workorder, url: manufacturing_workorders_path, method: :post do |f| %>
               <%= f.hidden_field :internal, value: true %>
@@ -26,7 +26,7 @@
               <%= f.hidden_field :order_id, value: @workorder.order.id %>
               <div class="input-field col m10">
                 <%= f.number_field :quantity, value: component_remaining_quantity %>
-                <%= f.label :quantity, 'Quantité', class: 'active' %>
+                <%= f.label :quantity, class: 'active' %>
               </div>
               <div class="col m2">
                 <%= f.submit 'OK', class: 'btn-floating' %>
@@ -35,23 +35,6 @@
           <% end %>
         </td>
       </tr>
-        <% if false %>
-          <div>
-            <span class="quantity" width="20%">
-              <span class="mini tooltipped" data-position="left" data-tooltip="quantité encore requise">Quantitée requise: <b><%= association.proportion * @workorder.remaining %></b></span> |
-              <span class="tooltipped" data-position="right" data-tooltip="quantité requise totale"><%= association.proportion * @workorder.quantity %></span>
-            </span>
-            <span class="grey-text"> x </span>
-            <b><%= association.component.name %> </b>
-            | En stock : <%= association.component.quantity.to_i %>
-            <% if association.component.quantity.to_i <  association.proportion * @workorder.remaining  %>
-              <span class="new badge red lighten-2" data-badge-caption="matière première en stock insufissante"></span>
-            <% end %>
-            <% if false %>
-              <a href="#!" class="secondary-content"><i class="material-icons">send</i></a>
-            <% end %>
-          </div>
-        <% end %>
     <% end %>
   </tbody>
 </table>

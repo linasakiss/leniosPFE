@@ -1,8 +1,8 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Clients', customers_path %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.customers.index'), customers_path %>
     <%= bc_link @customer.name, customer_path(@customer) %>
-    <%= bc_link 'Modifier' %>
+    <%= bc_link t('backend.breadcrumb.edit') %>
 <% end %>
 
 <div class="row">
@@ -10,14 +10,12 @@
 		<div class="col s12 m6 offset-m3">
 			<div class="panel">
 				<div class="panel-heading">
-					<h4 >Modifier les Informations du Client</h4>
+					<h4 ><%= t('manufacturing.machine.text30') %></h4>
 				</div>
 				<div class="panel-body">
 					<%= render 'form' %>
 				</div>
 			</div>
-			<br>
-			<%= link_to 'Show', @customer %> |
-			<%= link_to 'Back', customers_path %>
+			<%= link_to t('.back'), @customer %>
 		</div>
 </div>

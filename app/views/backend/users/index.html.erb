@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Users' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.users.index') %>
 <% end %>
 
 <div class="search-bar-wrapper">
@@ -28,7 +28,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Utilisateurs <span class="badge">total <%= @users.count %></span></h4>
+        <h4><%= t('.users_list') %><span class="badge">total <%= @users.count %></span></h4>
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_user_path, class: "btn-floating #{ 'pulse' unless User.any? }" %>
         </div>
@@ -37,10 +37,10 @@
         <table class="highlight responsive-table">
           <thead>
             <tr>
-              <th>Email</th>
-              <th>Prénom</th>
-              <th>Nom</th>
-              <th>Créer le</th>
+              <th><%= t('activerecord.attributes.user.email') %></th>
+              <th><%= t('activerecord.attributes.user.firstname') %></th>
+              <th><%= t('activerecord.attributes.user.lastname') %></th>
+              <th><%= t('activerecord.attributes.user.created_at') %></th>
             </tr>
           </thead>
           <tbody>

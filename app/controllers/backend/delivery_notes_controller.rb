@@ -15,7 +15,7 @@ module Backend
     end
 
     def create
-      return render :new, alert: 'Une erreur s\'est produite' if warehouse.nil?
+      return render :new, alert: t('.alert') if warehouse.nil?
 
       @delivery_note = DeliveryNote.new(delivery_note_params)
       @delivery_note.transactions.each { |transaction| transaction.order = @delivery_note.order }
@@ -23,7 +23,7 @@ module Backend
       @delivery_note.transactions.each { |transaction| transaction.date = Time.zone.now }
       respond_to do |format|
         if @delivery_note.save
-          format.html { redirect_to @delivery_note, notice: 'Le bon de livraison a été créé avec succès' }
+          format.html { redirect_to @delivery_note, notice: t('.created') }
           format.json { render :show, status: :created, location: @delivery_note }
         else
           format.html { render :new }
@@ -35,7 +35,7 @@ module Backend
     def show;  end
 
     def generate_pdf
-      file_name = "Bon_de_livraison_#{@delivery_note.beautiful_number}.pdf"
+      file_name = "#{t('activerecord.models.delivery_note')}_#{@delivery_note.beautiful_number}.pdf"
       pdf = DeliveryNotePdf.new(@delivery_note, @current_company)
 
       send_data pdf.render,
@@ -52,7 +52,7 @@ module Backend
       respond_to do |format|
         if @delivery_note.update(delivery_note_params)
           @delivery_note.transactions.each { |trans| Transactions::Updater.reset_quantities(trans) if trans.changed? }
-          format.html { redirect_to @delivery_note, notice: 'Le bon de livraison a été mis à jour avec succès.' }
+          format.html { redirect_to @delivery_note, notice: t('.updated') }
           format.json { render :show, status: :ok, location: @product }
         else
           format.html { render :edit }
@@ -64,7 +64,7 @@ module Backend
     def destroy
       @delivery_note.destroy
       respond_to do |format|
-        format.html { redirect_to delivery_notes_path, notice: 'Le bon de livraison a été détruit avec succès' }
+        format.html { redirect_to delivery_notes_path, notice: t('.destroyed') }
         format.json { head :no_content }
       end
     end
@@ -74,7 +74,6 @@ module Backend
     def warehouse
       @warehouse ||= Warehouse.find(delivery_note_params[:warehouse_id])
     end
-
 
     def set_products
       @products = Product.where(is_final_product: true)

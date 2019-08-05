@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Machines', machines_path %>
-    <%= bc_link 'Nouvelle Machine' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.machines.index'), machines_path %>
+    <%= bc_link t('backend.breadcrumb.new') %>
 <% end %>
 
 <div class="row">
@@ -9,13 +9,13 @@
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
             <div class="panel-heading">
-                <h4>Ajouter une Machine</h4>
+                <h4><%= t('.panel_heading') %></h4>
             </div>
             <div class="panel-body">
                   <%= render 'form', machine: @machine %>
             </div>
         </div>
         <br>
-        <%= link_to 'Back', machines_path %>
+        <%= link_to t('.back'), machines_path %>
     </div>
 </div>

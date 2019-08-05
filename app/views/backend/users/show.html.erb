@@ -1,44 +1,42 @@
-
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Users', users_path %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.users.index'), users_path %>
     <%= bc_link @user.firstname %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Utilisateur</h4>
+        <h4><%= t('activerecord.models.user') %></h4>
         <div class="action-box">
         <%= link_to icon('edit'), edit_user_path(@user), class: "btn-floating" %>
       </div>
         <div class="action-box">
-          <%= link_to icon('delete'), @user, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cet utilisateur?' }, class: "btn-floating red accent-2" %>
-        </div>
+            <%= link_to icon('delete'), @user, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>         </div>
     </div>
     <div class="panel-body">
         <div class="row">
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @user.firstname %></dt>
-                    <dd>Prénom</dd>
+                    <dd><%= t('activerecord.attributes.user.firstname')%></dd>
                 </dl>
             </div>
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @user.lastname %></dt>
-                    <dd>Nom</dd>
+                    <dd><%= t('activerecord.attributes.user.lastname') %></dd>
                 </dl>
             </div>
             <div class="col s6 hide-on-small-only">
                 <dl class="info-caption">
                     <dt class="orange-indicator"><%= @user.email %></dt>
-                    <dd>Email</dd>
+                    <dd> <%= t('activerecord.attributes.user.email') %> </dd>
                 </dl>
             </div>
             <div class="col s6 hide-on-small-only">
                 <dl class="info-caption">
-                    <dt class="orange-indicator">25.2</dt>
-                    <dd>Vu la dernière fois le </dd>
+                    <dt class="orange-indicator"><%= @user.sign_in_count %></dt>
+                    <dd><%= t('activerecord.attributes.user.sign_in_count') %> </dd>
                 </dl>
             </div>
         </div>
@@ -49,7 +47,7 @@
 
 <div class="panel">
   <div class="panel-heading">
-      <h4>Performance</h4>
+     <h4><%= t('.performance') %></h4>
   </div>
   <div class="panel-body">
 
@@ -62,7 +60,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Transactions Créés</h4>
+        <h4><%= t('.last_transactions') %></h4>
     </div>
     <div class="panel-body">
         <table class="highlight responsive-table">
@@ -78,7 +76,7 @@
         </div>
         <div class="row">
           <div class="col s12 center-align">
-            Aucun mouvement n'est enregistree pour cet utilisateur.
+            <%= t('.more_transactions') %>
           </div>
         </div>
         <!-- Element Showed -->
@@ -86,4 +84,4 @@
 </div>
 
 
-<%= link_to 'Back', users_path %>
+<%= link_to t('.back'), users_path %>

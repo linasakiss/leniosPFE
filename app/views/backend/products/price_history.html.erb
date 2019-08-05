@@ -2,12 +2,12 @@
     <%= bc_link 'Dashboard', root_path %>
     <%= bc_link 'Articles', products_path %>
     <%= bc_link @product.name, product_path(@product) %>
-    <%= bc_link 'Historique des prix' %>
+    <%= bc_link t('.bc_link') %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Historique des prix</h4>
+        <h4><%= t('.bc_link') %></h4>
     </div>
     <div class="panel-body">
         <div class="row">
@@ -15,8 +15,8 @@
                 <table class="responsive-table highlight">
                     <thead>
                         <tr>
-                            <th>Prix de vente</th>
-                            <th>Date de creation</th>
+                            <th><%= t('.selling_price') %></th>
+                            <th><%= t('.create_date') %></th>
                         </tr>
                     </thead>
 
@@ -34,8 +34,8 @@
                 <table class="responsive-table highlight">
                     <thead>
                         <tr>
-                            <th>Prix d'achat</th>
-                            <th>Date de creation</th>
+                            <th><%= t('.buy_price') %></th>
+                            <th><%= t('.create_date') %></th>
                         </tr>
                     </thead>
 
@@ -55,7 +55,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Historique des prix d'achats</h4>
+        <h4><%= t('.price_history') %></h4>
     </div>
     <div class="panel-body">
        <div class="row">

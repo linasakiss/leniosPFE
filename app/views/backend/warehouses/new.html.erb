@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Entrepots', warehouses_path %>
-    <%= bc_link 'Nouveaux Warehouse' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.warehouses.index'), warehouses_path %>
+    <%= bc_link t('backend.breadcrumb.warehouses.new') %>
 <% end %>
 
 <div class="row">
@@ -9,13 +9,13 @@
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
             <div class="panel-heading">
-                <h4>Ajouter un Entrepot</h4>
+                <h4><%=t('.add_warehouse')%></h4>
             </div>
             <div class="panel-body">
                   <%= render 'form', warehouse: @warehouse %>
             </div>
         </div>
         <br>
-        <%= link_to 'Back', warehouses_path %>
+        <%= link_to t('.back'), warehouses_path %>
     </div>
 </div>

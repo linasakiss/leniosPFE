@@ -1,8 +1,8 @@
 <tr>
   <td><%= link_to product.name, product %></td>
-  <td><%= 'Matiere Premiere' if product.is_component %>
+  <td><%= t('.raw_material') if product.is_component %>
   <%= ' / ' if product.is_final_product && product.is_component %>
-  <%= 'Produit Fini' if product.is_final_product %></td>
+  <%= t('.final_product') if product.is_final_product %></td>
   <td><%= product.quantity %></td>
   <td>
     <a class='dropdown-trigger btn light-green lighten-2' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons'>add_box</i></a>

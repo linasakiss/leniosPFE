@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Articles' %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.index') %>
 <% end %>
 
 <div class="search-bar-wrapper">
@@ -28,26 +28,26 @@
         <!-- Product Type Filter -->
         <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
             <% if params['component'] =='true' %>
-                Matiere Premiere
+               <%= t('.raw_material') %>
             <% elsif params['final'] == 'true' %>
-                Produit fini
+               <%= t('.final_product') %>
             <% else %>
-                Type de l'article
+                <%= t('.type_of_article') %>
             <% end %>
         </a>
 
         <!-- Dropdown Structure for Product Type -->
         <ul id='dropdown1' class='dropdown-content'>
-            <li><a href="/products">Tous</a></li>
-            <li><a href="/products?component=true">Matiere Premiere</a></li>
-            <li><a href="/products?final=true">Produit fini</a></li>
+            <li><a href="/products"><%= t('.all') %></a></li>
+            <li><a href="/products?component=true"><%= t('.raw_material') %></a></li>
+            <li><a href="/products?final=true"><%= t('.final_product') %></a></li>
         </ul>
     </div>
 </div>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Articles <span class="badge">total  <%= @products.count %></span></h4>
+        <h4><%= t('.panel_heading') %><span class="badge">total  <%= @products.count %></span></h4>
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless Product.any? }"  %>
         </div>
@@ -63,10 +63,10 @@
         </table>
         <br>
         <br>
-         <div class="row align center" > <%= will_paginate @products %>  </div> 
+         <div class="row align center" > <%= will_paginate @products %>  </div>
       <% else %>
         <div class="col s12 center-align">
-          Pas d'articles trouvés. Ajouter tout d'abord des articles.
+          <%= t('.no_article_found') %>
         </div>
       <% end %>
     </div>

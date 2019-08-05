@@ -1,0 +1,664 @@
+---
+fr:
+  activerecord:
+    attributes:
+      company:
+        created_at: Crée le
+        description: Description
+        locale_lang: Langue
+        name: Nom
+        subdomain: Sous Domaine
+      company_types:
+        expenses: Dépense
+        manufacturing: Productions
+        name: Nom
+        ordering: Commandes
+        stock: Stock
+      customer:
+        contact_name: Nom du contact
+        email: E-mail
+        name: Nom de la société
+        note: Notice client
+        telephone: téléphone
+      delivery_note:
+        date: Date
+        note: Notice
+        number: Numéro
+        order: Commande
+        warehouse: Entrepot / Magasin
+      machine:
+        description: Description
+        name: Désignation
+      order:
+        customer: Client
+        duedate: Délais de livraison
+        note: Notice
+        number: Numéro
+        step: statut
+      production:
+        created_at: Date
+        date: Date
+        duration: Durée
+        machine: Station / Chaine
+        order: Commande
+        product: Article
+        quantity: Quantitée
+        user: Collaborateur
+      products:
+        Type: Type
+        name: Nom
+        quantity: Quantité
+      transactions:
+        created_at: crée le
+        quantity: Quantitée
+        type: Type
+      user:
+        created_at: Enregistré à
+        email: Email
+        firstname: Prénom
+        lastname: Nom
+        sign_in_count: Nombre de connexions
+    errors:
+      template:
+        header:
+          one: 1 erreur s'est produite
+          other: "%{count} erreurs, veuillez verifier les cases suivantes"
+    models:
+      company: Société
+      company_type: type de la société
+      customer: Client
+      delivery_note: Bon de Livraison
+      order: Commande
+      product: Article
+      products: Articles
+      user: Utilisateur
+      warehouse: Entrepot
+    pdfs:
+      delivery_note_pdf:
+        delivery_note_number: Numéro Bon de Livraison
+        order_number: Numéro De Commande
+        product_designation: Désignation de l'article
+        quantity: Quantitée
+        total_quantity: Quantitée Totale
+  admin:
+    companies:
+      index:
+        companies_list: Listes Des Sociétées
+      new:
+        add_company: Ajouter Une Sociétée
+    company_types:
+      new:
+        add_company_type: Ajouter Type de Societée
+  backend:
+    associations:
+      create:
+        alert_product: Pas de produit sélectionné
+        notice_product: Association crée avec succès.
+        notice_product_alert: Oups. Il y a eu un problème. Essayer encore.
+      destroy:
+        association_destroyed: L'association a été detruite avec succès
+      form:
+        label: Nombre de pieces ou proportion
+        submit_text: Ajouter Matiere Premiere
+      update:
+        association_updated: L'association a été mis a jour
+    breadcrumb:
+      company:
+        configuration: Configuration de
+        edit: Modifier
+      customers:
+        index: Clients
+      dashboard: Acceuil
+      delivery_notes:
+        edit: Modifier
+        index: Bons de livraison
+        new: créer un bon de Livraison
+      edit: Modifier
+      machines:
+        edit: Modifier
+        index: Stations
+      new: Ajouter
+      orders:
+        board: Tableaux De Commandes
+        edit: Modifier
+        index: Orders
+        new: Nouvelle Commande
+        new_internal: Ajouter Commande interne
+      productions:
+        index: Productions
+      products:
+        edit: Modifier
+        index: Articles
+        new: Nouveau
+      users:
+        index: Utilisateurs
+      warehouses:
+        edit: Modifier
+        index: Entrepôt
+        new: Nouveaux Entrepôt
+      workorders:
+        board: Tableau de Production
+    companies:
+      edit:
+        back: Retour
+        edit_company: Modifier la configuration de la sociétée
+      show:
+        company_info: Information de la société
+      update:
+        alert: Une erreur a eu lieu
+        notice: Société mise à jour avec succès
+    delivery_notes:
+      create:
+        alert: Une erreur s'est produite
+        created: Le bon de livraison a été créé avec succès
+      destroy:
+        destroyed: Le bon de livraison a été détruit avec succès.
+      edit:
+        back: Retour
+        edit_delivery_note: Modifier Bon de Livraison
+      form:
+        Notice: Note
+        Warehouse: Entrepot
+        delivery_date: Date de Livraison
+        delivery_note_submit: Créer Un Bon de Livraison
+        number: Numero
+      index:
+        first_message: " Aucun bon de livraison trouvé. Ajouter d'abord les bons de livraison."
+        panel_heading: Liste des Bons de Livraison
+      nested_form:
+        Quantity: Quantité
+        add_product: Ajouter Article
+        choose_product: Choisissez un Article
+      new:
+        add_delivery_note: Ajouter un bon de livraison
+        back_link: Retour
+        choose_product: Choissir Un Article
+      show:
+        confim_delete: Êtes-vous sûr de vouloir supprimer ce bon de livraison?
+        date: Date
+        download: 'Télécharger '
+        notice: Notice
+        warehouse_shop: " Entrepot / Magazin"
+      update:
+        updated: Le bon de livraison a été mis à jour avec succès.
+    pages:
+      index:
+        bi: Business Intelligence
+        bi_center: Centre d'intelligence économique (prochainement)
+        manufacturing: PRODUCTION
+        manufacturing_management: Gestion de Production
+        orders: COMMANDES
+        orders_management: Gestion des Commandes
+        stock: STOCK
+        stock_management: Gestion de stock
+    prices:
+      create:
+        created: Le prix a été mis a jour
+      destroy:
+        destroyed: Le prix a été Supprimer
+      form:
+        price_submit: Ajouter Prix
+        price_text: Montant
+      new:
+        add_prices: Ajouter un Prix de Vente est un Prix d'achat pour
+        back: Retour
+        define_buy_price: Définissez un nouveaux prix d'achat
+        define_sell_price: Définissez un nouveaux prix de vente
+    products:
+      create:
+        created: l'article a été créé avec succès
+      create_warehouse_product:
+        product_added: l'article a été ajouté a l'entrepot
+        product_alert: Erreur Produit Non Ajouté
+      destroy:
+        product_destroyed: l'article a été détruit avec succès
+      edit:
+        Back: Retour
+        edit_product: Modification du produit
+        products: Articles
+      form:
+        is_component: Matiere Premiere
+        is_final: Produit fini
+        name: Nom
+        quantity: quantités
+        wording: libellé
+      header:
+        action: Action
+      index:
+        all: Tous
+        final_product: Produit fini
+        no_article_found: Pas d'articles trouvés. Ajouter tout d'abord des articles.
+        panel_heading: Liste des Produits
+        raw_material: Matiere Premiere
+        type_of_article: Type de l'article
+      new:
+        link: retour
+        panel_heading: Ajouter un Article
+      price_history:
+        bc_link: Historique des prix
+        buy_price: Prix d'achat
+        create_date: Date de creation
+        price_history: Historique des prix d'achats
+        selling_price: Prix de vente
+      product:
+        final_product: Produit fini
+        raw_material: Matiere Premiere
+      product_component:
+        define_buy_price: Definisser le prix d'achat
+        define_premiere: Definisser la Matiere Premiere pour
+        close: Fermer
+      show:
+        add_sell_purchase_price: Ajouter un Prix d'achat et un prix de vente a cet article
+        close: fermé
+        confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
+        define_premiere: Definisser la Matiere Premiere pour
+        final_product: Cet article est utilise comme Produit Fini <br>
+        latest_transaction: Dernières Transactions
+        link: retour
+        name: Nom
+        no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
+        no_production: " Aucune production n'est enregistrée sur cette machine."
+        panel_heading: Dernières Productions
+        price_history: Historique des prix
+        production_list: Liste de toutes les Productions
+        raw_material: Cet article est utilise comme Matiere premiere <br>
+        refresh_sel_price: Actualiser le prix d'achat et de vente
+        selling_price: Prix de vente
+        total_cost: Coût total du produit (Prix d'achat)
+        wording: libellé
+      update:
+        product_updated: l'article a été mis a jour avec succès
+    transactions:
+      create:
+        alert: L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme
+        alert_unknown: Une Erreur a eu lieu
+        created: le Mouvement de stock a été crée avec succès
+      edit:
+        all_transactions: Tous Les Mouvements
+        back: retour
+        edit: Modifier
+        panel_heading: Modification de Transaction
+      forms:
+        modal_form:
+          add_stock: Ajouter un mouvement de Stock à
+        transaction_form:
+          date: Date
+          quantity: quantités
+          submit_btn: Confirmér
+      index:
+        all_transactions: Tous les mouvements
+        close: fermé
+        link: retour
+        panel_heading: Liste des mouvements
+      new:
+        link: retour
+        panel_heading: 'Ajouter un Mouvement de Stock à '
+      transaction:
+        order: 'Commande : '
+      update:
+        alert: Une Erreur a eu lieu
+        transaction_alert: Modification Annulée, L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme
+      update_destination_warehouse:
+        intern_transaction_from: transfert interne de
+        intern_transaction_to: transfert interne vers
+    users:
+      create:
+        alert: Une Erreur a eu lieu
+        user_created: Utilisateur enregistré
+      destroy:
+        user_destroyed: Utilisateur détruit avec succès
+      edit:
+        back: Retour
+        edit_user: Modifier l'utilisateur
+      index:
+        users_list: Liste des Utilisateurs
+      new:
+        add_user: Ajouter un utilisateur
+      show:
+        back: Retour
+        confirm_delete: Êtes-vous sûre de vouloir supprimer ? L'utilisateur ne sera plus traçable sur les Rapports?
+        last_transactions: Dernières transactions
+        more_transactions: Plus de Transactions
+        performance: Performance
+      update:
+        user_updated: Utilisateur mis a jour avec succès
+    warehouses:
+      create:
+        alert: Une Erreur a eu lieu Ressayer
+        warehouse_created: Entrepot créé avec succès
+      destroy:
+        warehouse_destroyed: Entrepot détruit avec succès
+      edit:
+        Edit_warehouse: Mis A jour Entrepôt
+        Warehouses: Entrepôts
+        back: retour
+      form:
+        description: la description
+        name: Nom
+        submit: Créer Entrepot
+      index:
+        Warehouse_list: Liste des Entrepôts
+        description: Description
+        name: Nom
+      new:
+        add_warehouse: Ajouter un Entrepôt
+        back: retour
+      products:
+        add_article: 'Ajouter un article à '
+        change_warehouse: Modification de l'entrepôt
+        close: fermé
+        is_component: Matiere Premiere
+        is_final: Produit fini
+        name: Nom
+        products_list: Liste des Articles
+        wording: libellé
+      show:
+        add_delivery_note: Ajouter Un Bon De Livraison
+        add_stock: Entrée en stock
+        back: Retour
+        confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
+        description: Description
+        last_transactions: Dernières Transactions
+        link4: Liste de toutes les Transactions
+        name: Nom
+        panel_heading: Entrepôt / Magasin
+        stock_exit: Sortie de stock
+        transfer_stock: Transferer vers un autre stock
+        warehouse_text: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
+      update:
+        alert: Une Erreur a eu lieu Ressayer
+    warehouses_products:
+      warehouses_product:
+        final_product: Produit Fini
+        raw_material: Matiere Premiere
+  devise:
+    passwords:
+      new:
+        send_reset_password_instructions: Envoyez-moi des instructions pour réinitialiser mon mot de passe
+    sessions:
+      signed_in: Se connecter.
+    shared:
+      links:
+        didnt_receive_confirmation_instructions?: Vous n'avez pas reçu l'email' de confirmation ?
+        didnt_receive_unlock_instructions?: Vous n'avez pas reçu l'email de déblocage ?
+        forgot_your_password: Mot de passe oublié ?
+        sign_in: Se connecter
+        sign_up: Inscription
+  frontend:
+    pages:
+      index:
+        accessible_and_secured: Accessible et Securisé partout où vous êtes
+        accessible_smartphone: Bivision a été conçu pour être fonctionel  sur tout type de Smartphone. Ne perdez plus l'oeil sur votre société. Même si vous êtes en déplacement, vous pouvez suivre les resultats et l'état de votre société en temps réel depuis votre appareil mobile
+        accessible_title: Accessible via Smartphone
+        beta_partner: Devenez Bivision Beta Partner
+        biVision_overview: Aperçu sur BiVision
+        bivision_access: Comment accéder à Bivision ?
+        bivision_for_whom: Bivision, c'est pour qui ?
+        bivision_helping_message: Bivision vous aidera à organiser et à gérer votre sociéte d'une manière simple, moderne et digitale.
+        bivision_info: Bivision convient aux entreprises industrielles et commerciales qui ont le besoin de suivre l'état des commandes, stocks, machines, rendements et les rapports de production. Le tout réunit sur une même plateforme.
+        bivision_offers: BiVision vous offre des modules differents pour vous permettre de gerer d'une façon moderne et digitale en restant simple et intuitif.
+        bivision_pricing: Tarifs ​​de Bivision
+        bivision_request_text: Aprés l'envoi de votre demande, Notre équipe l'étudiera et nous vous contacterons dans les plus brefs délais pour vous donner votre accés privé à notre platforme et profitez pleinement de ses avantages.
+        bivision_use_text: Je ne sais pas utiliser Bivision
+        business_intelligence: Business Intelligence Vision Cloud
+        card_payment_text: Non, nous avons pensez à vous en mettant en place un moyen de paiement 100% securisé par carte à travers notre plateforme.
+        cloud_based: Basé Cloud
+        cloud_based_details: Profitez de toute la puissance, la flexibilité et la sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.
+        cloud_details: Vous n'avez pas à vous souçiez d'un serveur interne ou d'un reseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.
+        company_and_user: 1 Société, 2 Utilisateurs (inclus)
+        company_user: 1 Société, 1 Utilisateur (inclu)
+        company_user_unlimited: 1 Société, 2 Utilisateurs (inclus)
+        data_secure: Mes données sont elles sécurisées ?
+        data_secure_text: Bien évidemment vos informations sont sécurisées et stockées dans nos serveurs qui sont réguliérement maintenus. Vous êtes l'unique personne qui aura l'accès aux données.
+        delivery_notes: Bons de Livraison
+        details_of_order: Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des délais et des livraisons.
+        details_of_production: Un système puissant, agile et moderne pour gerer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de contrôler intelligemment votre production.
+        details_of_stock: Avec BiVision, vous ne perdez plus l'oeuil sur votre marchandise. Definissez vos Articles, Matières Premières ou produits finis. Ajouter vos Entrepôts ou magasins et prenez le contrôle sur vos Stocks.
+        documentation_text: Pas d'inquiétude, l'utilisation est trés simple. Vous trouverez toute la documentation nécessaire, facile à suivre afin de vous accompagner dans vos début. En plus notre équipe se réjouira de vous aider en cas de probléme.
+        equipped_to_master: Vous n'avez jamais été aussi bien équipé pour maitriser votre Entreprise.
+        get_started: Commencer
+        inventory_management: Gestion des Stocks
+        kanban_board: Tableau Kanban
+        latest_technologies: Un Systėme puissant développé avec les dernières Technologies.
+        management_delivery: Gestion des Clients et Livraisons
+        management_orders: Gestion des Bons de Travail
+        modern_agile: Gérer Moderne, Gérer Agile
+        moderne_enterprises: Logiciel de gestion moderne et simple pour les petites et moyennes Entreprises.
+        modernize: Modernisez et revolutionnez la gestion de
+        multi_warehouse_store_one: Multi- Entrepôts / Magasin
+        optimize: Optimisez et Maitrisez les états de
+        optimize_text: Optimisez la gestion de vos
+        order_management: Gestion des Commandes
+        order_unlimited: Gestion des Commandes
+        organise_text: Organisez, suivez et ne ratez plus vos
+        per_month: "/mois"
+        performance_measurement: Mesure des performances
+        power_of_cloud: Profitez de la puissance du cloud
+        powerful: Un logiciel si puissant, pour des prix si fins
+        powerful_methodical: Simple mais puissant et méthodique
+        price: Pourquoi les prix sont variables ?
+        price_analysis: Analyse des Prix, Coûts et mouvements
+        price_text: On ne vous facture que les modules que vous voulez utilisez , nous proposons ainsi des packs variables selon votre utilisation.
+        product_specs: Nomenclature et specifications des articles
+        product_unlimited: Gestion de Production
+        production_management: Gestion de Production
+        productions_reports: Rapports de Productions
+        professional: Industrielle
+        purchase_and_sales: Prix ​​d'achat et de vente
+        raw_material: Produits finis / Matières Premières
+        startUp: Commerciale
+        starter: Solo
+        stock_management: Gestion de Stock
+        synchronization: Synchronisation avec les Stocks
+        travel_pay_text: Dois-je me déplacer pour payer le service?
+        user_per_month: Utilisateur / mois
+      who_are_we:
+        Ambition: Ambition
+        Ambition_story: Un de nos principaux critére de sélection, Pour garantir un produit de qualité mais aussi fait avec amour .
+        Communication: La Communication
+        Communication_story: Toujours a l'écoute toutes l'equipe echange les idées et les avis entre eux mais aussi avec les clients pour avoir une solution la plus proche possible de la demande
+        Knowledge: Le Savoir
+        Knowledge_story: 'Toute l''equipe est toujours en quête de connaisance et pour être à l''affût des dernières technologies utilisées des workshop et showcase sont mis en places régulierement . '
+        bivision_catch_phrase: Différents , mais tous Unis par la même passion.
+        bivision_team: L'Equipe BiVision
+        company_revolution: pour révolutionner votre entreprise
+        innovative_software: Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et en productivité .
+        team_passion: Le Fruit d'une équipe passionée
+    partner_requests:
+      new:
+        Email: Adresse électronique
+        Name: Nom complet
+        Phone_number: Numéro de téléphone
+        Policy: Politique de confidentialité.
+        Send: Envoyer
+        apply_for_bivision: Deposer une demande pour essayer Bivision
+        bivision_power: Demontrez votre puissance d'innovation et démarquez vous de vos concurrents.
+  layouts:
+    frontend:
+      Features: Fonctionnalités
+      Visit: Tour
+      bivision_beta: Devenez Bivision Beta Partner
+      block_brains: La compagnie BlockBrains
+      contact_us: Contactez Nous
+      follow_us: Nous Suivre
+      frequent_questions: Questions Fréquentes
+      how_to_join: Comment nous rejoindre ?
+      information: Information
+      new_vision: Une nouvelle vision
+      our_team: Notre Equipe
+      pricing: Tarifs
+      revolutionize_business: pour révolutionner votre entreprise
+      smart_platform: Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et en productivité .
+      who_are_we: Qui somme nous ?
+    navs:
+      manufacturing_nav:
+        machines: Machines
+        production_board: Tableau de Production
+        productions_list: Listes des productions
+      ordering_nav:
+        customers: Clients
+        ordering_board: Tableau de Commande
+        orders_list: Listes des commandes
+      sidenav_core:
+        board: Tableau de bord
+        orders: Commandes
+        production: Production
+        stock: Stock
+      stock_nav:
+        add_warehouse: Ajouter un Entrepot
+        delivery_notes: Bon de Livraison
+        products: Articles
+        warehouses: Entrepots
+  manufacturing:
+    machine:
+      panel_head: Ajouter un Client
+      text2: " Aucune production n'est enregistrée sur cette machine."
+      text30: Modifier les Informations du Client
+    machines:
+      create:
+        alert: Un problème est survenu, la Station / chaine n'a pas été crée
+        notice: Station / chaine a été crée avec succès
+      destroy:
+        alert: Une erreur s'est produite.
+        notice: Station / Chaine a été supprimer avec succés
+      edit:
+        back: Retour
+        panel_heading: Modifier la station
+      index:
+        panel_heading: Liste des Stations / Chaines
+      new:
+        back: Retour
+        panel_heading: Ajouter une Station
+      show:
+        confirm_delete: Etes vous Sure de supprimer cette station / chaine?
+        last_productions: Dernières Productions
+        panel_heading: Station / Chaine
+      update:
+        alert: Un problème est survenu, la Station / chaine n'a pas été modifiée
+        notice: Station / chaine a été modifiée avec succès
+    productions:
+      create:
+        alert: Un problème est survenu, la production n'a pas été créée
+        notice: Production a été crée avec succès
+      destroy:
+        alert: Une erreur s'est produite.
+        notice: Production a été supprimer avec succés
+      edit:
+        back: Vers details de la production
+        panel_heading: Modifier la production
+      index:
+        panel_heading: Liste des Productions
+      new:
+        back: Retour
+        panel_heading: Ajouter une Production
+      show:
+        panel_heading: Details de Production ID
+      update:
+        alert: Un problème est survenu, la production n'a pas été modifiée
+        notice: La Production a été modifiée avec succès
+    workorders:
+      production_board:
+        done: Terminé
+        final_product_workorders: Bons Produits finis
+        in_production: En Production
+        internal_workorders: Bons internes
+        new_internal_workorder: Ajouter une commande interne
+        new_order: Ajouter une commande
+        no_internal_workorders: Aucun Bon interne n'est en attente
+        no_workorders: Aucun Bon de travail n'est en attente
+        pending: En Attente
+      workorder:
+        add_production: Ajouter production
+        choose_collaborator: Choisir un employé
+        choose_machine: Choisir une machine
+        deadline: Delais
+        in_warehouses: En Stock
+        launch: Lancer
+        order: Commande
+        stop: Arrêter
+        to_waiting: En Attente
+        tooltip:
+          already_produced: Quantitée déjà produite
+          ordered_quantity: Quantitée commandée
+      workorder_components:
+        create_internal_workorder: Créer Bon interne
+        thead:
+          component: Composante
+          create_internal_workorder: Créer un Bon interne
+          quantity_in_warehouses: Qté. en Stock
+          required_quantity: Qté. encore requise
+          total_required_quantity: Qté. requise totale
+      workorder_extended:
+        duplicate: Dupliquer
+        duplicate_description: Afin de pouvoir attribuer cette commande à plusieur Employés/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.
+        duplicate_workorder: Dupliquer le Bon de travail
+        no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
+        required_components: Matiére première / composantes requise
+        total_quantity: Quantité totale
+  ordering:
+    customers:
+      create:
+        alert: Un problèmee est survenu, le client n'a pas été crée
+        notice: Client a été cré avec succès
+      destroy:
+        alert: Une erreur s'est produite.
+        notice: Le client a été supprimer avec succés
+      edit:
+        back: Retour
+      index:
+        no_customers: Aucun client dans la base de données. Ajouter tout d'abord un Client.
+        panel_heading: Liste des Clients
+      new:
+        back: Retour
+      show:
+        confirm_delete: Êtes vous sûre de supprimer ce Client?
+        panel_heading: Information Client
+      update:
+        alert: Un problèmee est survenu, le client n'a pas été modifié
+        notice: Client a été modifié avec succès
+    orders:
+      board:
+        add_order: Ajouter une nouvelle commande
+        delivered: Livrée
+        in_production: En Production
+        in_warehouses: En Stock
+        waiting: En Attente
+      edit:
+        back: Vers les details de la commande
+        edit_order: Modifier la commande
+      form:
+        choose_customer: Choisir un Client
+      index:
+        no_orders: Aucune commande trouvée. Ajouter les commandes en premier.
+        orders_list: Liste des Commandes
+      new:
+        add_order: Ajouter une nouvelle commande
+        back: Retour
+      new_internal:
+        add_internal_order: Ajouter une commande interne
+        back: Retour
+      order:
+        archive: Archiver
+      order_extended:
+        add_delivery_note: Ajouter Un bon de livraison"
+        add_production: Ajouter une Production
+        articles: Articles
+        delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
+        delivered_products: Articles Livrés
+        deliveries: Livraisons
+        edit_order: Modifier la commande
+        no_deliveries: Aucune Livraison n'a été deja faite pour cette commande.
+        no_item_order: Aucun Article commandé
+        no_productions: Aucune Productions n'a été deja faite pour cette commande.
+        ordered_products: Articles commandés
+        productions: Productions
+      partially_delivered:
+        message: Partiel. livrée
+      partially_produced:
+        message: Partiel. produite
+  users:
+    sessions:
+      order_alert: Un Problème est survenue
+      order_notice3: La Commande a été ajoutée avec succèss
+      order_notice4: La Commande a été modifiée avec succèss
+      order_notice5: La commande a été supprimée

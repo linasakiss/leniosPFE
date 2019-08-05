@@ -143,10 +143,26 @@ textarea.materialize-textarea {
   opacity: 0;
   transition: .2s opacity ease-out, .2s color ease-out;
 }
-
-
 // Styling for input field wrapper
-.input-field {
+  .input-field {
+   // with errors
+    .field_with_errors {
+      input:not([type]),
+      input[type=text]:not(.browser-default),
+      input[type=password]:not(.browser-default),
+      input[type=email]:not(.browser-default),
+      input[type=url]:not(.browser-default),
+      input[type=time]:not(.browser-default),
+      input[type=date]:not(.browser-default),
+      input[type=datetime]:not(.browser-default),
+      input[type=datetime-local]:not(.browser-default),
+      input[type=tel]:not(.browser-default),
+      input[type=number]:not(.browser-default),
+      input[type=search]:not(.browser-default),
+      textarea.materialize-textarea {
+        border-bottom: 1px solid $error-color;
+      }
+    }
   // Inline styles
   &.inline {
     display: inline-block;
@@ -176,7 +192,8 @@ textarea.materialize-textarea {
   margin-top: 1rem;
   margin-bottom: 1rem;
 
-  & > label {
+
+  .field_with_errors > label, & > label {
     color: $input-border-color;
     pointer-events: none;
     position: absolute;
@@ -195,6 +212,12 @@ textarea.materialize-textarea {
       transform-origin: 0 0;
     }
   }
+
+  .field_with_errors > label {
+    transform: translateY(-14px) scale(0.8);
+    transform-origin: 0 0;
+  }
+
 
   & > input[type=date]:not(.browser-default) + label,
   & > input[type=time]:not(.browser-default) + label {
@@ -238,6 +261,13 @@ textarea.materialize-textarea {
     width: 92%;
     width: calc(100% - 3rem);
   }
+
+  .field_with_errors, .field_with_errors > label {
+    margin-left: 3rem;
+    width: 92%;
+    width: calc(100% - 3rem);
+    color: $error-color;
+ }
 
   .prefix ~ label { margin-left: 3rem; }
 

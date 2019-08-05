@@ -1,23 +1,21 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Productions', productions_path %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.productions.index'), productions_path %>
     <%= bc_link @production.product&.name, production_path(@production) %>
-    <%= bc_link 'Modifier' %>
+    <%= bc_link t('backend.breadcrumb.edit') %>
 <% end %>
 
 <div class="row">
-    <br>
-		<div class="col s12 m6 offset-m3">
-			<div class="panel">
-				<div class="panel-heading">
-					<h4 >Mis a jour de la Production</h4>
-				</div>
-				<div class="panel-body">
-					<%= render 'form', Manufacturing_production: @production %>
-				</div>
-			</div>
-			<br>
-			<%= link_to 'Show', @production %> |
-			<%= link_to 'Back', productions_path %>
+<br>
+<div class="col s12 m6 offset-m3">
+	<div class="panel">
+		<div class="panel-heading">
+			<h4 ><%= t('.panel_heading') %></h4>
 		</div>
+		<div class="panel-body">
+			<%= render 'form', Manufacturing_production: @production %>
+		</div>
+	</div>
+	<%= link_to t('.back'), @production %>
+</div>
 </div>

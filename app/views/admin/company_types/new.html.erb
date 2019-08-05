@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
     <%= bc_link 'Dashboard', admin_dashboard_path %>
-    <%= bc_link 'Company Types', admin_company_types_path %>
-    <%= bc_link 'New Company Type' %>
+    <%= bc_link t('activerecord.models.company_type'), admin_company_types_path %>
+    <%= bc_link t('.add_company_type') %>
 <% end %>
 
 <div class="row">
@@ -9,7 +9,7 @@
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
             <div class="panel-heading">
-                <h4>Ajouter un Type de Company</h4>
+                <h4><%=t('.add_company_type') %></h4>
             </div>
             <div class="panel-body">
                   <%= render 'form', company: @company_type %>

@@ -26,32 +26,29 @@ module Backend
       Transactions::Updater.reset_quantities(@transaction)
       product = Transactions::Updater.product_finder(params[:product_name], @transaction)
 
-      return redirect_to @warehouse, alert: "Modification Annulée, L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme" if product.blank?
+      return redirect_to @warehouse, alert: t('.transaction_alert') if product.blank?
 
       if @transaction.update(transaction_params_edit.merge(product_id: product.id, transaction_type: transaction_type))
         return redirect_to @transaction.delivery_note if @transaction.delivery_note
+
         redirect_to @warehouse
       else
-        render 'edit', alert: 'une erreur a eu lieu'
+        render 'edit', alert: t('.alert')
       end
     end
 
     def create
       @transaction = @warehouse.transactions.new(transaction_params)
-
       Transactions::Updater.product_finder(params[:product_name], @transaction)
-
       @transaction.user = current_user
-
-
       @transaction.date = Time.zone.now if params[:date].nil?
-      return redirect_to @warehouse, alert: "L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme" if @transaction.product.blank?
+      return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
 
       if @transaction.save
         update_destination_warehouse if params[:destination_warehouse_id]
-        redirect_to @warehouse, notice: 'le Mouvement de stock a été crée avec succès'
+        redirect_to @warehouse, notice: t('.created')
       else
-        redirect_to @warehouse, alert: 'Une erreur a eu lieu'
+        redirect_to @warehouse, alert: t('.alert_unknown')
       end
     end
 
@@ -86,7 +83,7 @@ module Backend
 
     def update_destination_warehouse
       destination_warehouse = Warehouse.find(params[:destination_warehouse_id])
-      @transaction.update_column(:note, "transfert interne vers #{destination_warehouse.name}")
+      @transaction.update_column(:note, "#{t('.intern_transaction_to')}#{destination_warehouse.name}")
       destination_warehouse.products << @transaction.product unless destination_warehouse.products.include?(@transaction.product)
       destination_warehouse.transactions.create(
         product: @transaction.product,
@@ -95,7 +92,7 @@ module Backend
         date: @transaction.date,
         order_id: @transaction.order_id,
         user: @current_user,
-        note: "transfert interne depuis #{@warehouse.name}"
+        note: "#{t('.intern_transaction_from')} #{@warehouse.name}"
       )
     end
   end

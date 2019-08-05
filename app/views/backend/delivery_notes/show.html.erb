@@ -1,16 +1,16 @@
 <% content_for :breadcrumb do %>
     <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Bons de livraison', delivery_notes_path %>
+    <%= bc_link t('backend.breadcrumb.delivery_notes.index'), delivery_notes_path %>
     <%= bc_link @delivery_note.beautiful_number %>
 <% end %>
 <div class="panel">
     <div class="panel-heading">
-        <h4>Bon de Livraison N: <%= @delivery_note.beautiful_number %></h4>
+        <h4><%= t('activerecord.models.delivery_note') %> N: <%= @delivery_note.beautiful_number %></h4>
         <div class="action-box">
           <%= link_to icon('edit'), edit_delivery_note_path(@delivery_note), class: "btn-floating" %>
         </div>
         <div class="action-box">
-          <%= link_to icon('delete'), @delivery_note, method: :delete, data: { confirm: 'Êtes-vous sûr de vouloir supprimer ce bon de livraison?' }, class: "btn-floating red accent-1" %>
+          <%= link_to icon('delete'), @delivery_note, method: :delete, data: { confirm: t('.confim_delete') }, class: "btn-floating red accent-1" %>
         </div>
     </div>
     <div class="panel-body">
@@ -18,19 +18,19 @@
             <div class="col s4">
                 <dl class="info-caption">
                     <dt><%= @delivery_note.order&.customized_number || '--' %></dt>
-                    <dd>Commande N</dd>
+                    <dd><%= t('activerecord.models.order') %> N:</dd>
                 </dl>
             </div>
             <div class="col s4">
                 <dl class="info-caption">
                     <dt class="orange-indicator"><%= link_to @delivery_note.warehouse.name, warehouse_path(@delivery_note.warehouse) %></dt>
-                    <dd>Entrepot / Magasin</dd>
+                    <dd><%= t('.warehouse_shop') %></dd>
                 </dl>
             </div>
             <div class="col s4">
                 <dl class="info-caption">
                     <dt class=""><%= link_to icon('picture_as_pdf', 'pdf_image_size'), generate_pdf_path(id: @delivery_note.id, format: "pdf"), target: '_blank' %></dt>
-                    <dd>Download</dd>
+                    <dd><%= t('.download') %></dd>
                 </dl>
             </div>
         </div>
@@ -38,13 +38,13 @@
           <div class="col s6">
             <dl class="info-caption">
               <dt style="font-size:20px"><%= @delivery_note.duedate == '' ? '--' : @delivery_note.duedate %></dt>
-              <dd>Date</dd>
+              <dd><%= t('.date') %></dd>
             </dl>
           </div>
           <div class="col s6">
             <dl class="info-caption">
               <dt style="font-size:20px"><%= @delivery_note.note == '' ? '--' : @delivery_note.note %></dt>
-              <dd>Notice</dd>
+              <dd><%= t('.notice') %></dd>
             </dl>
           </div>
         </div>
@@ -52,7 +52,7 @@
 </div>
 <div class="panel">
   <div class="panel-heading">
-      <h4>Articles</h4>
+      <h4><%= t('activerecord.models.products') %></h4>
   </div>
   <table class="highlight responsive-table tran_table_allignment">
     <%= render 'backend/transactions/header' ,show_warehouse: true%>

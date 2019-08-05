@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link @warehouse.name, @warehouse %>
-    <%= bc_link 'tous les mouvements' %>
+    <%= bc_link  t('.all_transactions') %>
 <% end %>
 
 <div class="search-bar-wrapper">
@@ -15,7 +15,7 @@
                             <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
 
                             <label class="label-icon" for="search"><i class="material-icons">search</i></label>
-                            <i class="material-icons" id="hide-search">close</i>
+                            <i class="material-icons" id="hide-search"><%= t('.close') %></i>
                         </div>
                     <% end %>
                 </div>
@@ -29,7 +29,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des mouvements <span class="badge">total <%= @transactions.count %></span></h4>
+        <h4><%= t('.panel_heading') %> <span class="badge">total <%= @transactions.count %></span></h4>
     </div>
     <div class="panel-body">
         <table class="highlight responsive-table">
@@ -43,4 +43,4 @@
     </div>
 </div>
 
-<%= link_to 'Back', warehouse_path(@warehouse) %>
+<%= link_to  t('.link'), warehouse_path(@warehouse) %>

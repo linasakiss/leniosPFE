@@ -7,7 +7,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Liste des Companies <span class="badge">total <%= @companies.count %></span></h4>
+        <h4><%= t('.companies_list')%> <span class="badge">total <%= @companies.count %></span></h4>
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_admin_company_path(@company), class: "btn-floating #{ 'pulse' unless Company.any? }" %>
         </div>
@@ -16,10 +16,11 @@
         <table class="highlight responsive-table">
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Description</th>
-              <th>Subdomain</th>
-              <th>Créer le</th>
+              <th><%= t('activerecord.attributes.company.name') %></th>
+              <th><%= t('activerecord.attributes.company.description')%></th>
+              <th><%= t('activerecord.attributes.company.subdomain')%></th>
+              <th><%= t('activerecord.attributes.company.locale_lang')%></th>
+              <th><%= t('activerecord.attributes.company.created_at')%></th>
             </tr>
           </thead>
           <tbody>
@@ -28,6 +29,7 @@
                   <td><%= link_to company.name, admin_company_url(company) %></td>
                   <td><%= company.description %></td>
                   <td><%= company.subdomain %></td>
+                  <td><%= company.locale_lang %></td>
                   <td><%= company.created_at %></td>
                 </tr>
               <% end %>

@@ -3,8 +3,8 @@
   <div class="row" style="margin-bottom:0px;">
     <div class="col s12">
       <div class="quantity">
-        <span class="mini tooltipped" data-position="left" data-tooltip="quantité deja produite"><%= produced = workorder.produced %></span> |
-        <span class="tooltipped" data-position="right" data-tooltip="quantité commandée"><%= workorder.quantity.to_i %></span>
+        <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= produced = workorder.produced %></span> |
+        <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.quantity.to_i %></span>
         <div class="progress">
            <div class="determinate" style="width: <%= produced.percent_of(workorder.quantity) %>%"></div>
        </div>
@@ -14,9 +14,9 @@
         <% end %>
 
         <% if workorder.machine.blank? %>
-          <a class="waves-effect waves-light btn-small light-green activator" name="launch-production"> <%= 're' if workorder.complete? %>Lancer</a>
+          <a class="waves-effect waves-light btn-small light-green activator" name="launch-production"> <%= 're' if workorder.complete? %><%= t('.launch') %></a>
         <% else %>
-          <a class="waves-effect red lighten-1 waves-light btn-small activator" name="stop-production">Arreter</a>
+          <a class="waves-effect red lighten-1 waves-light btn-small activator" name="stop-production"><%= t('.stop') %></a>
 
         <% end %>
 
@@ -25,12 +25,12 @@
       <div class="infos">
         <% unless workorder.complete? %>
           <%= "#{workorder&.user&.firstname}  #{workorder&.user&.lastname}" %> <%= icon('person', 'tiny') %> |
-          <b> Delais: </b><span class="<%= duedate_to_color(workorder.order.duedate) %>"><%= workorder.order.duedate.strftime('%d %b') %> </span>
+          <b> <%= t('.deadline') %>: </b><span class="<%= duedate_to_color(workorder.order.duedate) %>"><%= workorder.order.duedate.strftime('%d %b') %> </span>
 
           <br>
-          <b> En Stock: </b><%= workorder&.product&.quantity.to_i %> |
+          <b> <%= t('.in_warehouses') %>: </b><%= workorder&.product&.quantity.to_i %> |
         <% end %>
-        <b> Commande: </b><span style="background-color:#<%= workorder.order.color %>"> <%= workorder.order.customized_number %> </span>
+        <b> <%= t('.order') %>: </b><span style="background-color:#<%= workorder.order.color %>"> <%= workorder.order.customized_number %> </span>
 
       </div>
     </div>
@@ -43,13 +43,13 @@
 
           <div class="input-field">
             <i class="material-icons prefix">person</i>
-            <%= f.collection_select :user_id, @users, :id, :firstname, prompt: 'choisissez un employé',selected:  workorder.user_id  %>
+            <%= f.collection_select :user_id, @users, :id, :firstname, prompt: t('.choose_collaborator'),selected:  workorder.user_id  %>
           </div>
           <div class="input-field">
             <i class="material-icons prefix">settings_applications</i>
-            <%= f.collection_select :machine_id,@machines, :id, :name, prompt: 'choisissez une machine', selected: workorder.machine_id  %>
+            <%= f.collection_select :machine_id,@machines, :id, :name, prompt: t('.choose_machine'), selected: workorder.machine_id  %>
           </div>
-          <%= f.submit "#{ 're' if workorder.complete? }Lancer", class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
+          <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
       <% end %>
     <% else %>
       <%= form_for Production.new, url: add_production_path, html: {method: :put} do |f| %>
@@ -57,12 +57,12 @@
           <div class="input-field" style="margin-bottom: 0px;">
             <i class="material-icons prefix">person</i>
             <%= f.number_field :quantity, step: 0.1 %>
-            <%= f.label 'quantitée produite' %>
+            <%= f.label :quantity %>
           </div>
           <div class="input-field" style="margin-bottom: 0px;">
             <i class="material-icons prefix">settings_applications</i>
             <%= f.number_field :duration, step: 0.1 %>
-            <%= f.label 'durée en Heures'%>
+            <%= f.label :duration %>
           </div>
            <%= f.hidden_field :product_id, value: workorder&.product&.id  %>
            <%= f.hidden_field :workorder_id, value: workorder&.id  %>
@@ -70,8 +70,8 @@
             <%= f.hidden_field :machine_id, value: workorder&.machine&.id %>
             <%= f.hidden_field :order_id, value: workorder&.order&.id  %>
             <%= hidden_field_tag :workorder_id, workorder.id %>
-          <%= f.submit 'Ajouter production', class: 'waves-effect waves-light btn-small light-green loading-trigger', style: 'margin-left: 6px;' %>
-          <%= link_to 'En Attente', set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
+          <%= f.submit t('.add_production'), class: 'waves-effect waves-light btn-small light-green loading-trigger', style: 'margin-left: 6px;' %>
+          <%= link_to t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
       <% end %>
     <% end %>
 

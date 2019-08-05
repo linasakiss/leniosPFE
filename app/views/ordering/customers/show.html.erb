@@ -1,14 +1,14 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link 'Dashboard', root_path %>
-    <%= bc_link 'Clients', customers_path %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.customers.index'), customers_path %>
     <%= bc_link @customer.name %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Information Client</h4>
+        <h4><%= t('.panel_heading') %></h4>
         <div class="action-box">
-          <%= link_to icon('delete'), @customer, method: :delete, data: { confirm: 'Etes vous Sure de supprimer ce Client definitivement?' }, class: "btn-floating red accent-1" %>
+          <%= link_to icon('delete'), @customer, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-1" %>
         </div>
         <div class="action-box">
           <%= link_to icon('edit'), edit_customer_path(@customer), class: "btn-floating" %>
@@ -19,25 +19,25 @@
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @customer.name %></dt>
-                    <dd>Nom</dd>
+                    <dd><%= t('activerecord.attributes.customer.name') %></dd>
                 </dl>
             </div>
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @customer.contact_name %></dt>
-                    <dd>Nom du Contact</dd>
+                    <dd><%= t('activerecord.attributes.customer.contact_name') %></dd>
                 </dl>
             </div>
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @customer.email %></dt>
-                    <dd>Email</dd>
+                    <dd><%= t('activerecord.attributes.customer.email') %></dd>
                 </dl>
             </div>
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @customer.telephone %></dt>
-                    <dd>Telephone</dd>
+                    <dd><%= t('activerecord.attributes.customer.telephone') %></dd>
                 </dl>
             </div>
         </div>
@@ -46,7 +46,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-      <h4> Note </h4>
+      <h4><%= t('activerecord.attributes.customer.note') %> </h4>
     </div>
     <div class="row">
           <dl class="info-caption">

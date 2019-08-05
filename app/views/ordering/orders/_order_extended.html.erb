@@ -1,6 +1,6 @@
 
 <div class="card-content white-text" style="background-color:#<%= order.color %>">
-  <%= link_to icon('delete'), order, method: :delete, data: { confirm: 'Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer' }, class: "btn-floating red accent-1", style: 'float:left;' %>
+  <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-1", style: 'float:left;' %>
   <% if order.partially_delivered? %>
     <div class="right-align">
       <%= render 'partially_delivered' %>
@@ -18,15 +18,15 @@
 </div>
 <div class="card-tabs" >
   <ul id="tabs-<%= order.id %>" class="tabs tabs-fixed-width">
-    <li class="tab"><a class="active" href="#tab-<%= order.id %>-1"><%= icon('local_offer', 'vertical-mid-align') %> Articles</a></li>
-    <li class="tab"><a href="#tab-<%= order.id %>-2"><%= icon('settings_applications', 'vertical-mid-align') %> Productions</a></li>
-    <li class="tab"><a href="#tab-<%= order.id %>-3" class="dropdown-inside"><%= icon('local_shipping', 'vertical-mid-align') %> Livraisons</a></li>
+    <li class="tab"><a class="active" href="#tab-<%= order.id %>-1"><%= icon('local_offer', 'vertical-mid-align') %> <%= t('.articles') %></a></li>
+    <li class="tab"><a href="#tab-<%= order.id %>-2"><%= icon('settings_applications', 'vertical-mid-align') %> <%= t('.productions') %> </a></li>
+    <li class="tab"><a href="#tab-<%= order.id %>-3" class="dropdown-inside"><%= icon('local_shipping', 'vertical-mid-align') %> <%= t('.deliveries') %></a></li>
   </ul>
 </div>
 <div class="card-content grey lighten-4">
   <div id="tab-<%= order.id %>-1">
     <div class="row">
-      <%= link_to icon('edit', 'left') + 'Modifier la commande', edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
+      <%= link_to icon('edit', 'left') + t('.edit_order'), edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
     </div>
     <table class="responsive-table centered">
       <%= render 'ordering/workorders/header' %>
@@ -41,9 +41,10 @@
 
   <div id="tab-<%= order.id %>-2">
     <div class="row">
-        <%= link_to icon('settings_applications', 'left') + "+ Ajouter une Production", new_production_path(order_id: order.id),
-                                                        style:"background-color:##{ order.color }",
-                                                        class: 'btn' %>
+        <%= link_to icon('settings_applications', 'left') + "+ " + t('.add_production'),
+                    new_production_path(order_id: order.id),
+                    style:"background-color:##{ order.color }",
+                    class: 'btn' %>
     </div>
     <% if @productions.any? %>
       <table class="responsive-table">
@@ -54,50 +55,59 @@
       </table>
     <% else %>
       <div class="row">
-        <br>Aucune Productions n'a été deja faite pour cette commande.
+        <br><%= t('.no_productions')%>
       </div>
     <% end %>
   </div>
 
   <div id="tab-<%= order.id %>-3">
     <div class="row">
-      <%= link_to icon('local_shipping', 'left') + "+ ajouter Un bon de livraison", new_delivery_note_path(order_id: order.id), style:"background-color:##{ order.color }", class: 'btn' %>
+      <%= link_to icon('local_shipping', 'left') + "+ " + t('.add_delivery_note'), new_delivery_note_path(order_id: order.id), style:"background-color:##{ order.color }", class: 'btn' %>
     </div>
-    <% if order.partially_delivered? %>
-      <table class="responsive-table">
-        <%= render 'backend/transactions/header', show_warehouse: true %>
 
-          <% @transactions.each do |transaction| %>
-            <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
+    <ul class="collapsible expandable">
+      <li class="active">
+        <div class="collapsible-header"><%= icon('local_shipping') %> <%= t('.delivered_products') %></div>
+        <div class="collapsible-body">
+         <% if order.partially_delivered? %>
+          <table class="responsive-table">
+            <%= render 'backend/transactions/header', show_warehouse: true %>
+
+              <% @transactions.each do |transaction| %>
+                <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
+              <% end %>
+          </table>
+        <% else %>
+          <div class="row">
+            <br><%= t('.no_deliveries')%>
+          </div>
+        <% end %>
+        </div>
+      </li>
+      <li>
+        <div class="collapsible-header"> <%= icon 'local_offer' %> <%= t('.ordered_products') %></div>
+        <div class="collapsible-body">
+          <% if @clean_workorders.any? %>
+            <table class="responsive-table centered">
+              <%= render 'ordering/workorders/header' %>
+              <tbody>
+                <% @clean_workorders.each do |clean_workorder| %>
+                  <tr>
+                    <td><%= link_to clean_workorder[0].name, product_path(clean_workorder[0]) %></td>
+                    <td><%= clean_workorder[1] %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          <% else %>
+            <div class="row">
+              <br><%= t('.no_item_order')%>
+            </div>
           <% end %>
-      </table>
-    <% else %>
-      <div class="row">
-        <br>Aucune Livraison n'a été deja faite pour cette commande.
-      </div>
-    <% end %>
-    <hr>
-    <div class="center-align">
-      <h5>Articles commandés</h5> <%= icon('arrow_downward') %>
-    </div>
-    <hr>
-    <% if @clean_workorders.any? %>
-      <table class="responsive-table centered">
-        <%= render 'ordering/workorders/header' %>
-        <tbody>
-          <% @clean_workorders.each do |clean_workorder| %>
-            <tr>
-              <td><%= link_to clean_workorder[0].name, product_path(clean_workorder[0]) %></td>
-              <td><%= clean_workorder[1] %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    <% else %>
-      <div class="row">
-        <br>Aucun Article commandé
-      </div>
-    <% end %>
+        </div>
+      </li>
+    </ul>
+
   </div>
 </div>
 
@@ -106,5 +116,8 @@
   $(document).ready(function(){
     $('.modal').modal();
     $('.tabs').tabs();
+    $('.collapsible').collapsible({
+      accordion: false
+    });
   });
 </script>

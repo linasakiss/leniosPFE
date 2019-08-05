@@ -34,7 +34,6 @@ describe 'Adminusers', type: 'request' do
     end
   end
 
-
   describe 'Get #Company users new by admin' do
     let(:company) { create(:company) }
     it 'returns a successful response ' do
@@ -103,8 +102,8 @@ describe 'Adminusers', type: 'request' do
 
   describe 'find adminuser' do
     it 'returns a true finding' do
-    @current_adminuser = Adminuser.first
-    expect(@adminuser == @current_adminuser).to be true
+      @current_adminuser = Adminuser.first
+      expect(@adminuser == @current_adminuser).to be true
     end
   end
 end

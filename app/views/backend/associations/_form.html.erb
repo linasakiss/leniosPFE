@@ -22,7 +22,7 @@
     <br>
 
     <div class="input-field" data-hj-whitelist>
-        <%= f.label :Nombre_de_pieces_ou_proportion, id: 'proportion-label' %>
+        <%= f.label :Number_of_pieces_or_proportion,t('.label'), id: 'proportion-label' %>
         <%= f.number_field :proportion, value: 1, id: 'proportion', step: 0.001 %>
         <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.5)">1:2</div>
         <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.333)">1:3</div>
@@ -38,7 +38,7 @@
     <br>
 
     <div class="actions">
-        <%= f.submit 'Ajouter Matiere Premiere', class: 'btn' %>
+        <%= f.submit t('.submit_text'), class: 'btn' %>
     </div>
 <% end %>
 

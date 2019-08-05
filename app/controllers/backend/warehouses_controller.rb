@@ -1,6 +1,6 @@
 module Backend
   class WarehousesController < BackendController
-    before_action :find_warehouse, only: %i(show edit update destroy)
+    before_action :find_warehouse, only: %i[show edit update destroy]
 
     def index
       @warehouses = Warehouse.all
@@ -21,9 +21,9 @@ module Backend
     def create
       @warehouse = Warehouse.new(warehouse_params)
       if @warehouse.save
-        redirect_to @warehouse, notice: 'Entrepot créé avec succès'
+        redirect_to @warehouse, notice: t('.warehouse_created')
       else
-        render 'new', alert: 'une erreur a eu lieu'
+        render 'new', alert: t('.alert')
       end
     end
 
@@ -31,13 +31,13 @@ module Backend
       if @warehouse.update(warehouse_params)
         redirect_to @warehouse
       else
-        render 'edit', alert: 'une erreur a eu lieu'
+        render 'edit', alert: t('.alert')
       end
     end
 
     def destroy
       @warehouse.destroy
-      redirect_to warehouses_path, notice: 'Entrepot supprimé avec succès'
+      redirect_to warehouses_path, notice: t('.warehouse_destroyed')
     end
 
     private

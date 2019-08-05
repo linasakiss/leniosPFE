@@ -1,0 +1,14 @@
+<div class="tree">
+	<ul>
+    <li>
+      <%= render 'product_card', product: @product %>
+      <ul>
+        <% @product.final_product_associations.each do |association| %>
+          <li>
+            <%= render 'product_component', association: association %>
+          </li>
+        <% end %>
+      </ul>
+    </li>
+  </ul>
+</div>

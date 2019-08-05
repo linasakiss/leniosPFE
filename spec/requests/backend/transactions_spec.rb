@@ -17,7 +17,7 @@ describe 'Transactions', type: 'request' do
     @warehouses_product = WarehousesProduct.create(warehouse_id: @warehouse.id, product_id: @product.id, quantity: 6)
   end
 
-  describe "update transaction" do
+  describe 'update transaction' do
     context 'with transaction type in and valid attributes' do
       let!(:transaction) { create(:transaction, quantity: 2, transaction_type: 'in', product: @product, warehouse: @warehouse, user: @user) }
 

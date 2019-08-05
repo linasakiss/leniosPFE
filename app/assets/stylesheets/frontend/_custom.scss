@@ -11,6 +11,10 @@
   background-color: #0a035c !important
 }
 
+.bivision-hero-text{
+  color: rgb(0, 255, 255);
+  mix-blend-mode: difference;
+}
 .white-texte{
   color: white;
 }
@@ -27,8 +31,30 @@
   background: linear-gradient(to bottom left, #007fb2 6%, #0a035c 28%) !important;
 }
 
+.bivision-gradient-top{
+  background: linear-gradient(to bottom, #007fb2 6%, #0a035c 28%) !important;
+}
+
 .bivision-gradient-bottom{
-  background: linear-gradient(#0a035c 10%, #007fb2 55%) !important;
+  background: linear-gradient(#0a035c 60%, #007fb2 90%) !important;
+}
+
+.bivision-gradient-bottom-orders{
+  background: linear-gradient(#0a0860 60%, #007fb2 90%) !important;
+}
+
+.bivision-white-bg-gradient{
+  background: linear-gradient(to top, rgb(236, 233, 230) 30%, rgb(255, 255, 255) 80%);
+}
+
+.bivision-orange-bg-gradient{
+  background: linear-gradient(to right, rgb(255, 128, 8), rgb(255, 200, 55)) !important;
+}
+
+.bivision-orange-bg-gradient-hover{
+  &:hover{
+    background: linear-gradient(to right, rgb(255, 128, 8), rgb(255, 200, 55)) !important;
+  }
 }
 
 
@@ -46,10 +72,11 @@
 	-webkit-transition: .3s ease-in-out;
 	transition: .8s ease-in-out;
 
-  width: 62% !important;
+  width: 52% !important;
   position: absolute;
-  right: -160px;
-  top: 12%;
+  right: -10px;
+  top: 10%;
+  z-index: 10;
 
   @media (max-width: 550px) {
     width: 100% !important;
@@ -60,7 +87,7 @@
 
 .moqup:hover{
   right: -130px;
-  width: 65% !important;
+  width: 60% !important;
 
   @media (max-width: 550px) {
     width: 100% !important;
@@ -95,7 +122,7 @@
 
 .moqup-animaton{
   position: absolute;
-  left: 50px;
+  left: 20px;
   width: 40% !important;
   top:  10%;
 
@@ -103,6 +130,7 @@
     width: 100% !important;
     position: relative;
     left: 0px;
+    margin-top: 8%;
     margin-bottom: 22px;
   }
 }
@@ -111,7 +139,7 @@
 
   .big{
     @media (max-width: 550px) {
-      font-size: 36px;
+      font-size: 34px;
     }
   }
 

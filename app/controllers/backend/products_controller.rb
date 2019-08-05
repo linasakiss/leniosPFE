@@ -22,7 +22,7 @@ module Backend
       @product = Product.new(product_params)
       respond_to do |format|
         if @product.save
-          format.html { redirect_to @product, notice: 'Le produit a été créé avec succès' }
+          format.html { redirect_to @product, notice: t('.created') }
           format.json { render :show, status: :created, location: @product }
         else
           format.html { render :new }
@@ -34,18 +34,16 @@ module Backend
     def create_warehouse_product
       warehouse = Warehouse.find(params[:id])
       product = Product.new(product_params)
-      if product.save
-        warehouse.products << product
-        redirect_to warehouse, notice: "l'article a été ajouté a l'entrepot #{warehouse.name}"
-      else
-        return redirect_to(warehouse, alert: 'Erreur Produit vide Non Ajouté')
-      end
+      return redirect_to(warehouse, alert: t('.product_alert')) unless product.save
+
+      warehouse.products << product
+      redirect_to warehouse, notice: " #{t('.product_added')}#{warehouse.name}"
     end
 
     def update
       respond_to do |format|
         if @product.update(product_params)
-          format.html { redirect_to @product, notice: 'Le produit a été mis a jour avec succès.' }
+          format.html { redirect_to @product, notice: t('.product_updated') }
           format.json { render :show, status: :ok, location: @product }
         else
           format.html { render :edit }
@@ -57,7 +55,7 @@ module Backend
     def destroy
       @product.destroy
       respond_to do |format|
-        format.html { redirect_to products_url, notice: 'Le produit a été détruit avec succès' }
+        format.html { redirect_to products_url, notice: t('.product_destroyed') }
         format.json { head :no_content }
       end
     end

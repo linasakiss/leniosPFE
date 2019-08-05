@@ -4,8 +4,6 @@ module Frontend
       @draft_company = DraftCompany.new
     end
 
-    def create_draft
-
-    end
+    def create_draft; end
   end
 end

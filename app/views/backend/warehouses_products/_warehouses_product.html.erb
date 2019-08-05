@@ -1,8 +1,8 @@
 <tr>
   <td><%= link_to warehouses_product.product.name, product_path(warehouses_product.product) %></td>
-  <td><%= 'Matiere Premiere' if warehouses_product.product.is_component %>
+  <td><%= t('.raw_material') if warehouses_product.product.is_component %>
   <%= ' / ' if warehouses_product.product.is_final_product && warehouses_product.product.is_component %>
-  <%= 'Produit Fini' if warehouses_product.product.is_final_product %></td>
+  <%= t('.final_product') if warehouses_product.product.is_final_product %></td>
   <td><%= warehouses_product.quantity %></td>
   <td>
     <%= link_to icon('add_box'), new_in_place_warehouse_transactions_path(

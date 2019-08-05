@@ -1,14 +1,14 @@
 <thead>
   <tr>
-    <th>Article</th>
-    <th>Date</th>
-    <th>Quantite</th>
-    <th>Type</th>
-    <th>Utilisateur</th>
-    <th>Commande</th>
-    <th >N. BL</th>
+    <th><%= t('activerecord.models.product') %></th>
+    <th><%= t('activerecord.attributes.transactions.created_at') %></th>
+    <th><%= t('activerecord.attributes.transactions.quantity') %></th>
+    <th><%= t('activerecord.attributes.transactions.type')%></th>
+    <th><%= t('activerecord.models.user') %></th>
+    <th><%= t('activerecord.models.order') %></th>
+    <th ><%= t('activerecord.models.delivery_note')%></th>
     <% if show_warehouse %>
-      <th>Depot </th>
+      <th> <%= t('activerecord.models.warehouse')%></th>
     <% end %>
   </tr>
 </thead>
