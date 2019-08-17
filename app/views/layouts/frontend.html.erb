@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Bivision Software - Gérer votre societé d'une façon moderne</title>
+    <title>Bivision Software - Gérer moderne, gérer Lean</title>
     <%= csrf_meta_tags %>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:700%7COpen+Sans:400,600" rel="stylesheet">
@@ -25,10 +25,10 @@
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123651066-4"></script>
         <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-123651066-4');
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'UA-123651066-4');
         </script>
     <% end %>
 
@@ -36,12 +36,12 @@
 
   <body class="bivision-blue">
 
-    <main id="main" class="main main-4 " style="background-image: url( <%= image_path 'frontend/hero.gif' %>">
+    <main id="main" class="main main-4 " style="background-image: url( <%= image_path 'frontend/hero-compressed.gif' %>">
         <div class="gradient  "></div>
         <nav class=" navbar navbar-1 navbar-expand-lg navbar-light justify-content-center ">
             <div class="container">
                 <a class="navbar-brand" href="/">
-                    <h4 class="white-texte"><b>Bi</b>Vision</h4>
+                    <h4 class="white-texte">BiVision</h4>
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -54,10 +54,8 @@
                                <%= link_to t('.Visit'), root_path(anchor: 'services'), class: "nav-link" %>
                         </li>
                         <li class="nav-item">
-                        <%= link_to t('.Features'), root_path(anchor: 'fonctionnalités'), class: "nav-link" %>
-
+                            <%= link_to t('.Features'), root_path(anchor: 'fonctionnalités'), class: "nav-link" %>
                         </li>
-
 
                         <li class="nav-item">
                            <%= link_to t('.pricing'), root_path(anchor: 'pricing'), class: "nav-link" %>
@@ -75,6 +73,16 @@
             </div>
         </nav>
 
+        <% flash.each do |key, value| %>
+            <div class="container flash">
+                <br><br><br><br>
+                <div class="alert alert-primary text-center" role="alert">
+                    <%= value %>
+                </div>
+            </div>
+        <% end %>
+
+
          <%= yield %>
 
     <footer id="footer" class="footer-4 section--gradient__2 bivision-gradient">
@@ -82,11 +90,14 @@
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12 text-center">
+                        <%= image_tag 'logo', width: '35%' %>
+                        <br><br>
                         <h2 style="color: white;">BiVision</h2>
                     </div>
                     <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
-                        <h3 class="title"><%= t('.new_vision') %><br>
-                            <%= t('.revolutionize_business') %></h3>
+                        <h3 style="color: white;"><%= t('.new_vision') %><br>
+                            <%= t('.revolutionize_business') %>
+                        </h3>
                         <p class="lead"><%= t('.smart_platform') %></p>
                         <%= link_to t('.bivision_beta'), new_partner_request_path, class: "btn bivision-orange-bg-gradient white-text btn--lg mb-0 mt-4 d-inline-flex align-items-center" %>
                     </div>
@@ -108,9 +119,8 @@
                     </div>
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
                         <h5 class="color--white"><%= t('.follow_us') %></h5>
-                        <p>Facebook</p>
+                        <p>Linkedin</p>
                         <p>Instagram</p>
-                        <p>Twitter</p>
                     </div>
                     <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
                         <h5 class="color--white"><%= t('.contact_us') %></h5>
@@ -123,9 +133,5 @@
             </div>
         </div>
     </footer>
-
-    <script type="text/javascript" >
-
-    </script>
   </body>
 </html>

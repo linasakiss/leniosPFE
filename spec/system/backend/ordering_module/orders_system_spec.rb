@@ -20,7 +20,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     visit '/orders'
 
     @orders.each do |order|
-      expect(page).to have_text(order.customer.name)
+      expect(page).to have_text(order.customer.name.capitalize)
       expect(page).to have_text(order.beautiful_number)
       expect(page).to have_text(order.note)
     end

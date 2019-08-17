@@ -138,6 +138,18 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end
 
+  create_table "partner_requests", force: :cascade do |t|
+    t.string "full_name"
+    t.string "company"
+    t.string "email"
+    t.string "telephone"
+    t.integer "status"
+    t.bigint "company_type_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_type_id"], name: "index_partner_requests_on_company_type_id"
+  end
+
   create_table "prices", id: :serial, force: :cascade do |t|
     t.integer "product_id"
     t.float "amount"

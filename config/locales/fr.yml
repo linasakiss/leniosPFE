@@ -244,9 +244,9 @@ fr:
         final_product: Produit fini
         raw_material: Matiere Premiere
       product_component:
+        close: Fermer
         define_buy_price: Definisser le prix d'achat
         define_premiere: Definisser la Matiere Premiere pour
-        close: Fermer
       show:
         add_sell_purchase_price: Ajouter un Prix d'achat et un prix de vente a cet article
         close: fermé
@@ -388,33 +388,33 @@ fr:
     pages:
       index:
         accessible_and_secured: Accessible et Securisé partout où vous êtes
-        accessible_smartphone: Bivision a été conçu pour être fonctionel  sur tout type de Smartphone. Ne perdez plus l'oeil sur votre société. Même si vous êtes en déplacement, vous pouvez suivre les resultats et l'état de votre société en temps réel depuis votre appareil mobile
+        accessible_smartphone: Bivision a été conçu pour être fonctionel sur tous les types de Smartphone. Ne perdez plus de vue votre société. Même si vous êtes en déplacement, vous allez pouvoir suivre l'état de votre société ainsi que les résultats en temps réel depuis votre appareil mobile
         accessible_title: Accessible via Smartphone
-        beta_partner: Devenez Bivision Beta Partner
+        beta_partner: Essayez Bivision Maintenant
         biVision_overview: Aperçu sur BiVision
         bivision_access: Comment accéder à Bivision ?
         bivision_for_whom: Bivision, c'est pour qui ?
         bivision_helping_message: Bivision vous aidera à organiser et à gérer votre sociéte d'une manière simple, moderne et digitale.
-        bivision_info: Bivision convient aux entreprises industrielles et commerciales qui ont le besoin de suivre l'état des commandes, stocks, machines, rendements et les rapports de production. Le tout réunit sur une même plateforme.
-        bivision_offers: BiVision vous offre des modules differents pour vous permettre de gerer d'une façon moderne et digitale en restant simple et intuitif.
+        bivision_info: Bivision convient aux entreprises industrielles et commerciales qui veulent suivre l'état de leurs commandes, stocks, machines, rendements et les rapports de production. L'ensemble réunit sur une même plateforme.
+        bivision_offers: BiVision vous offre des modules différents pour vous permettre de gérer d'une façon moderne et digitale tout en restant simple et intuitif.
         bivision_pricing: Tarifs ​​de Bivision
-        bivision_request_text: Aprés l'envoi de votre demande, Notre équipe l'étudiera et nous vous contacterons dans les plus brefs délais pour vous donner votre accés privé à notre platforme et profitez pleinement de ses avantages.
+        bivision_request_text: Aprés l'envoi de votre demande, Notre équipe l'étudiera et nous vous contacterons dans les plus brefs délais pour vous donner votre accés privé à notre platforme et pour que vous puissiez profiter pleinement des avantages de notre expérience.
         bivision_use_text: Je ne sais pas utiliser Bivision
         business_intelligence: Business Intelligence Vision Cloud
-        card_payment_text: Non, nous avons pensez à vous en mettant en place un moyen de paiement 100% securisé par carte à travers notre plateforme.
+        card_payment_text: Non, nous avons pensé à vous en mettant en place un moyen de paiement 100% securisé par carte à travers notre plateforme.
         cloud_based: Basé Cloud
         cloud_based_details: Profitez de toute la puissance, la flexibilité et la sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.
-        cloud_details: Vous n'avez pas à vous souçiez d'un serveur interne ou d'un reseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.
+        cloud_details: Vous n'avez pas à vous souçier d'un serveur interne ou d'un réseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.
         company_and_user: 1 Société, 2 Utilisateurs (inclus)
         company_user: 1 Société, 1 Utilisateur (inclu)
         company_user_unlimited: 1 Société, 2 Utilisateurs (inclus)
         data_secure: Mes données sont elles sécurisées ?
-        data_secure_text: Bien évidemment vos informations sont sécurisées et stockées dans nos serveurs qui sont réguliérement maintenus. Vous êtes l'unique personne qui aura l'accès aux données.
+        data_secure_text: Bien évidemment vos informations sont sécurisées et stockées dans nos serveurs qui sont réguliérement maintenus. Vous êtes l'unique personne capable d'avoir accès aux données.
         delivery_notes: Bons de Livraison
         details_of_order: Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des délais et des livraisons.
-        details_of_production: Un système puissant, agile et moderne pour gerer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de contrôler intelligemment votre production.
-        details_of_stock: Avec BiVision, vous ne perdez plus l'oeuil sur votre marchandise. Definissez vos Articles, Matières Premières ou produits finis. Ajouter vos Entrepôts ou magasins et prenez le contrôle sur vos Stocks.
-        documentation_text: Pas d'inquiétude, l'utilisation est trés simple. Vous trouverez toute la documentation nécessaire, facile à suivre afin de vous accompagner dans vos début. En plus notre équipe se réjouira de vous aider en cas de probléme.
+        details_of_production: Un système puissant, agile et moderne pour gérer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de contrôler intelligemment votre production.
+        details_of_stock: Avec BiVision, vous ne perdez plus l'oeil sur votre marchandise. Vouas allez pouvoir définir vos Articles, Matières Premières ou produits finis. Vous pouvez aussi ajouter vos Entrepôts ou magasins et avoir le contrôle sur vos Stocks.
+        documentation_text: Pas d'inquiétude, l'utilisation est trés simple. Vous allez trouver toute la documentation nécessaire, qui est facile à suivre afin de vous accompagner dans vos début. En plus notre équipe se réjouira de vous aider et sera à votre disposition en cas de probléme.
         equipped_to_master: Vous n'avez jamais été aussi bien équipé pour maitriser votre Entreprise.
         get_started: Commencer
         inventory_management: Gestion des Stocks
@@ -422,8 +422,8 @@ fr:
         latest_technologies: Un Systėme puissant développé avec les dernières Technologies.
         management_delivery: Gestion des Clients et Livraisons
         management_orders: Gestion des Bons de Travail
-        modern_agile: Gérer Moderne, Gérer Agile
-        moderne_enterprises: Logiciel de gestion moderne et simple pour les petites et moyennes Entreprises.
+        modern_agile: Gérer Moderne, Gérer Lean
+        moderne_enterprises: Un système de gestion moderne et simple pour les petites et moyennes Entreprises.
         modernize: Modernisez et revolutionnez la gestion de
         multi_warehouse_store_one: Multi- Entrepôts / Magasin
         optimize: Optimisez et Maitrisez les états de
@@ -434,12 +434,12 @@ fr:
         per_month: "/mois"
         performance_measurement: Mesure des performances
         power_of_cloud: Profitez de la puissance du cloud
-        powerful: Un logiciel si puissant, pour des prix si fins
+        powerful: Un logiciel si puissant, pour des prix très abordables
         powerful_methodical: Simple mais puissant et méthodique
         price: Pourquoi les prix sont variables ?
         price_analysis: Analyse des Prix, Coûts et mouvements
-        price_text: On ne vous facture que les modules que vous voulez utilisez , nous proposons ainsi des packs variables selon votre utilisation.
-        product_specs: Nomenclature et specifications des articles
+        price_text: Seul les modules que vous choisissez d'utiliser seront facturés, c'est la raison pour laquelle nous vous proposons des packs variables selon votre utilisation.
+        product_specs: Nomenclature et spécifications des articles
         product_unlimited: Gestion de Production
         production_management: Gestion de Production
         productions_reports: Rapports de Productions
@@ -454,30 +454,33 @@ fr:
         user_per_month: Utilisateur / mois
       who_are_we:
         Ambition: Ambition
-        Ambition_story: Un de nos principaux critére de sélection, Pour garantir un produit de qualité mais aussi fait avec amour .
+        Ambition_story: L'un de nos principaux critére de sélection, Pour garantir la création d'un produit de qualité .
         Communication: La Communication
-        Communication_story: Toujours a l'écoute toutes l'equipe echange les idées et les avis entre eux mais aussi avec les clients pour avoir une solution la plus proche possible de la demande
+        Communication_story: Toujours à l'écoute, l'échange des idées et des avis fait partie intégrante de la politique de notre équipe, nous nous engagons aussi à appliquer le meme principe avec nos client afin de garantir des solutions efficaces qui répondent le mieux possible à leurs demandes
         Knowledge: Le Savoir
-        Knowledge_story: 'Toute l''equipe est toujours en quête de connaisance et pour être à l''affût des dernières technologies utilisées des workshop et showcase sont mis en places régulierement . '
+        Knowledge_story: 'Toute l''équipe est toujours en quête de connaisance et pour être à l''affût des dernières technologies utilisées des workshop et showcase sont mis en places régulièrement . '
         bivision_catch_phrase: Différents , mais tous Unis par la même passion.
         bivision_team: L'Equipe BiVision
-        company_revolution: pour révolutionner votre entreprise
+        company_revolution: dans le but de révolutionner votre entreprise
         innovative_software: Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et en productivité .
         team_passion: Le Fruit d'une équipe passionée
     partner_requests:
+      create:
+        notice: Votre demande a été déposée, Nous vous contacterons bientôt
       new:
         Email: Adresse électronique
-        Name: Nom complet
+        Name: Nom et prénom
         Phone_number: Numéro de téléphone
         Policy: Politique de confidentialité.
         Send: Envoyer
-        apply_for_bivision: Deposer une demande pour essayer Bivision
-        bivision_power: Demontrez votre puissance d'innovation et démarquez vous de vos concurrents.
+        apply_for_bivision: Déposer une demande pour essayer Bivision
+        bivision_power: Démontrez votre puissance d'innovation et de gestion moderne.
+        company_name: Nom de la société
   layouts:
     frontend:
       Features: Fonctionnalités
       Visit: Tour
-      bivision_beta: Devenez Bivision Beta Partner
+      bivision_beta: Essayez Bivision Maintenant
       block_brains: La compagnie BlockBrains
       contact_us: Contactez Nous
       follow_us: Nous Suivre

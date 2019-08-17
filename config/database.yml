@@ -15,7 +15,7 @@ development:
 
 staging:
   <<: *default
-  database: migration-test
+  database: Bivision_tests
   host: <%= Rails.application.credentials.bivision_db_host %>
   port: 25060
   username: doadmin

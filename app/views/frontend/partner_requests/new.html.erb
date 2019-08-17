@@ -8,25 +8,34 @@
         </div>
         <div class="row justify-content-center">
             <div class="col-lg-5">
-                <form action="#" class="footer-form mb-0">
+                <%= form_for @partner_request do |f|%>
+                    <div class="form-group">
+                        <label class="footer-form__label" for="name"><%= t('.company_name') %> <span class="required">*</span></label>
+                        <%= f.text_field :company, class: 'form-control footer-form__input', required: true %>
+                    </div>
                     <div class="form-group">
                         <label class="footer-form__label" for="name"><%= t('.Name') %> <span class="required">*</span></label>
-                        <input type="text" class="form-control footer-form__input data-hj-whitelist" id="name" aria-describedby="name" required>
+                        <%= f.text_field :full_name, class: 'form-control footer-form__input', required: true %>
                     </div>
                     <div class="form-group">
                         <label class="footer-form__label" for="email"><%= t('.Email') %><span class="required">*</span></label>
-                        <input type="email" class="form-control footer-form__input data-hj-whitelist" id="email" aria-describedby="email" required>
+                        <%= f.text_field :email, class: 'form-control footer-form__input', required: true %>
                     </div>
+
                     <div class="form-group">
                         <label class="footer-form__label" for="number"><%= t('.Phone_number') %><span class="required">*</span></label>
-                        <input type="number" class="form-control footer-form__input data-hj-whitelist" id="number" aria-describedby="number" required>
+                        <%= f.text_field :telephone, class: 'form-control footer-form__input', required: true %>
                     </div>
+
+                    <%= f.hidden_field :status, value: :pending %>
+
                     <div class="form-group justify-content-center d-flex mt-4">
-                        <button class="btn btn--blue btn--lg w-100"><%= t('.Send') %></button>
+                        <%= f.submit t('.Send'), class: 'btn btn--blue btn--lg w-100' %>
                     </div>
                     <small class="d-block text-center">Signing up signifies you have read and agree to our
-                        Terms of Service and <a href="#"><%= t('.Policy') %></a></small>
-                </form>
+                        Terms of Service and <a href="#"><%= t('.Policy') %></a>
+                    </small>
+                <% end %>
             </div>
         </div>
     </div>

@@ -10,9 +10,10 @@ Rails.application.routes.draw do
     }
 
     root 'frontend/pages#index'
+
     scope module: :frontend do
-      resources :partner_requests, only: [:new]
       get 'who_are_we', to: 'pages#who_are_we'
+      resources :partner_requests, only: [:new, :create]
     end
   end
 
@@ -23,7 +24,7 @@ Rails.application.routes.draw do
     resources :companies do
       resources :users
     end
-    resources :partner_requests, only: [:index]
+    resources :partner_requests, only: [:index, :update]
   end
 
   constraints(Constraints::SubdomainRequired) do

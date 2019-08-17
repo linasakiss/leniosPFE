@@ -106,6 +106,9 @@
     .background {
       overflow: hidden;
       position: absolute;
+      background-position: bottom;
+      background-size: cover;
+      background: #0a0860;
       top: 0;
       right: 0;
       bottom: 0;

@@ -54,8 +54,8 @@
           <% else %>
               <%= f.hidden_field :transaction_type, value: transaction_type %> </b>
               <%= f.label :numero_de_commande %>
-              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,selected: order_id if order_id %>
-              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :number,prompt: '' unless order_id %>
+              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, selected: order_id if order_id %>
+              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, prompt: '' unless order_id %>
           <% end %>
 
         </p>

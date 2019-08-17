@@ -11,36 +11,36 @@
         </div>
     <% end %>
 
-    <div class="input-field " data-hj-whitelist>
+    <div class="input-field ">
         <i class="material-icons prefix">add_box</i>
         <%= f.label :quantitée %>
         <%= f.number_field :quantity, step: 0.1 %>
     </div>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
         <i class="material-icons prefix">timelapse</i>
         <%= f.label :duration %>
         <%= f.number_field :duration, step: 0.1 %>
     </div>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
         <i class="material-icons prefix">timer</i>
         <%= f.label :date %>
         <%= f.text_field :date, class: 'datepicker' %>
     </div>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
       <p> <%= f.label :product %></p>
       <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off', value: @production.product&.name %>
     </div>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
       <p> <%= f.label :order %></p>
-        <%= f.collection_select :order_id, Order.all, :id, :number, selected: params[:order_id] if params[:order_id]  %>
+        <%= f.collection_select :order_id, Order.all, :id, :customized_number, { selected: params[:order_id],  prompt: true }, class: 'select2 browser-default' %>
     </div>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
       <p> <%= f.label :machine %></p>
-        <%= f.collection_select :machine_id, Machine.all, :id, :name  %>
+        <%= f.collection_select :machine_id, Machine.all, :id, :name, {}, class: 'select2 browser-default'  %>
     </div>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
       <p> <%= f.label :user %></p>
-        <%= f.collection_select :user_id, User.all, :id, :firstname  %>
+        <%= f.collection_select :user_id, User.all, :id, :firstname, {}, class: 'select2 browser-default'  %>
     </div>
     <br>
 

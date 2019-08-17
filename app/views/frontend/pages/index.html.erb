@@ -3,18 +3,19 @@
           <div class="row">
 
               <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-                <br><br><br>
+                <%= image_tag 'logo' %>
+                <br><br>
                 <h1 class="main-content__title mb-3 mb-lg-4 h1"><%= t('.business_intelligence') %></h1>
-                <p class="main-content__lead lead mb-4"><%= t('.moderne_enterprises')%></p>
-                <br><br><br><br><br><br>
                 <%= link_to t('.beta_partner'), new_partner_request_path, class: "btn bivision-orange-bg-gradient btn--lg mb-0 mt-4 d-inline-flex align-items-center text-light" %>
+                <br><br>
+                <p class="main-content__lead lead mb-4"><%= t('.moderne_enterprises')%></p>
               </div>
           </div>
       </div>
       <br><br>
 
   </div>
-  <% if true %>
+  <% if false %>
     <div class="main-layer">
       <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none">
         <polygon points="0,0 50,100 100,0 100,100 0,100" fill="url(#gradient)"></polygon>
@@ -33,12 +34,13 @@
 <section class="bivision-white-bg-gradient section--padding">
     <div class="container">
         <div class="preamble col-lg-8 offset-lg-2">
+            <%= image_tag 'logo-extended.png', width: '50%' %>
             <h3 class="title"><%= t('.modern_agile') %></h3>
             <p class="lead"><%= t('.bivision_helping_message') %></p>
         </div>
-        <div class="row" id="fonctionnalités">
+        <div class="row" id="features-modules">
             <div class="service col-lg-4 mb-5 mb-lg-0">
-            <%= image_tag 'frontend/stock.png', width: '75%' %>
+                <%= image_tag 'frontend/stock.png', width: '75%' %>
                 <br><br>
                 <h4 class="service__header"><%= t('.stock_management') %></h4>
                 <p class="service__text pr-4">
@@ -91,12 +93,12 @@
 <section id="services" class="services services-3 section bivision-gradient-bottom">
     <div class="features carousel-materialize carousel-slider text-center ">
         <div class="carousel-item-m white-text bivision-gradient-bottom-orders" href="#two!">
-            <%= image_tag 'frontend/futuristic.gif', class: 'moqup-animaton', autoplay: true, controls: true %>
+            <%= image_tag 'frontend/orders-compressed.gif', width: '40%', class: 'moqup-animaton', autoplay: true, controls: true %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
             <h3 class="carousel-title white-texte" style="color:white"><%= t('.organise_text')%><br><span class="big">COMMANDES</span></h2>
         </div>
          <div class="carousel-item-m white-text bivision-gradient-bottom-orders" href="#one!">
-            <%= image_tag 'frontend/orderscrop.gif', class: 'moqup-animaton' %>
+            <%= image_tag 'frontend/stock-compressed.gif', width: '40%', class: 'moqup-animaton' %>
             <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
             <h3 class="carousel-title white-texte" style="color:white"><%= t('.optimize')%><br><span class="big">STOCKS</span></h2>
         </div>
@@ -195,7 +197,7 @@
                       <li><%= t('.delivery_notes') %></li>
                   </ul>
               </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">19</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">29</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
               <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
               <div class="text-center mt-4 w-100">
                   <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
@@ -214,7 +216,7 @@
                     <li><%= t('.order_unlimited') %></li>
                   </ul>
               </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">39</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">49</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
               <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
               <div class="text-center mt-4 w-100">
                   <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
@@ -234,7 +236,7 @@
                     <li><%= t('.product_unlimited') %></li>
                   </ul>
               </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">59</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">79</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
               <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
               <div class="text-center mt-4 w-100">
                   <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>

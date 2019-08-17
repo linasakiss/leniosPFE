@@ -8,6 +8,7 @@ class Workorder < ApplicationRecord
   has_many   :order_productions, through: :order, source: :productions
 
   validates :quantity, presence: true
+  validates :quantity, numericality: { greater_than: 0.0 }
 
   scope :internal, -> { where(internal: true) }
   scope :external, -> { where(internal: false) }

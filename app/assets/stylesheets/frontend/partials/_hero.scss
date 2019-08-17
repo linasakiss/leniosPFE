@@ -25,15 +25,15 @@
     }
 
     .main-content {
-      padding: 210px 0 420px 0;
+      padding: 120px 0 420px 0;
 
 
       @media (max-width: 1200px) {
-        padding: 160px 0 380px 0;
+        padding: 120px 0 380px 0;
       }
 
       @media (max-width: 991px) {
-        padding: 120px 0 240px 0;
+        padding: 100px 0 240px 0;
       }
 
       @media (max-width: 575px) {
@@ -366,13 +366,13 @@
 
     .main-content {
       position: relative;
-      padding: 210px 0 0;
+      padding: 120px 0 0;
       text-align: center;
       z-index: 99;
       height: 100vh !important;
 
       @media (max-width: 1200px) {
-        padding-top: 160px;
+        padding-top: 110px;
       }
 
       @media (max-width: 991px) {
@@ -381,6 +381,56 @@
 
       @media (max-width: 575px) {
         padding-top: 100px;
+      }
+
+      @media (max-width: 420px) and (min-height: 700px) {
+        padding-top: 170px;
+      }
+
+      @media (max-width: 361px) {
+        padding-top: 75px;
+      }
+
+      img{
+        width: 40%;
+
+        @media (min-width: 1600px) {
+          width: 28%;
+        }
+      }
+
+      .btn{
+        margin-top: 1rem;
+        margin-bottom: 4.5rem;
+
+        @media (min-width: 1600px) {
+          margin-bottom: 7rem !important;
+        }
+
+        @media (max-width: 1200px) {
+          margin-bottom: 3.5rem;
+        }
+
+        @media (max-width: 575px) {
+          margin-top: 4rem;
+          margin-bottom: 3.5rem;
+        }
+
+        @media (max-width: 380px) {
+          margin-top: 3.5rem !important;
+          margin-bottom: 3.5rem !important;
+        }
+
+        @media (max-width: 321px) {
+          margin-top: 1.5rem !important;
+          margin-bottom: 1.5rem !important;
+        }
+
+        @media (max-width: 420px) and (min-height: 700px) {
+          margin-top: 2.5rem !important;
+          margin-bottom: 6rem !important;
+        }
+
       }
 
       &__title {

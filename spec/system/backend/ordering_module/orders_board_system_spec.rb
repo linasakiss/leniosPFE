@@ -20,14 +20,13 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
     # First Order
     select @customers[0].name, from: 'order_customer_id'
     fill_in 'order_duedate', with: (Time.zone.now + 2.days)
-    fill_in 'order_note', with: Faker::Company.catch_phrase
     select @products[0].name, from: 'order[workorders_attributes][0][product_id]'
     fill_in 'order[workorders_attributes][0][quantity]', with: 34
 
     click_on 'commit'
 
     # Expectations by first order
-    expect(page).to have_text("Commande a été ajoutée avec succèss")
+    expect(page).to have_text('Commande a été ajoutée avec succèss')
 
     within '.pending-cards' do
       expect(page).to have_text(@customers[0].name)
@@ -47,14 +46,13 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
 
     select @customers[1].name, from: 'order_customer_id'
     fill_in 'order_duedate', with: (Time.zone.now + 10.days)
-    fill_in 'order_note', with: Faker::Company.catch_phrase
     select @products[1].name, from: 'order[workorders_attributes][0][product_id]'
     fill_in 'order[workorders_attributes][0][quantity]', with: 123
 
     click_on 'commit'
 
     # Expectations by second Order
-    expect(page).to have_text('succèss')
+    expect(page).to have_text('Commande a été ajoutée avec succèss')
 
     within '.pending-cards' do
       expect(page).to have_text(@customers[1].name)
@@ -64,11 +62,13 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       click_on(class: "extend-order-#{Order.last.id}")
+
+      expect(page).to have_text(@products[1].name)
+      expect(page).to_not have_text(@products[0].name)
+      expect(page).to have_text(123)
     end
 
-    expect(page).to have_text(@products[1].name)
-    expect(page).to_not have_text(@products[0].name)
-    expect(page).to have_text(123)
+
   end
 
   it 'enables me to edit orders from board' do

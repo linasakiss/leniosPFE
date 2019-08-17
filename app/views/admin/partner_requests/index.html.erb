@@ -1,0 +1,48 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Brain view', admin_partner_requests_path %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Liste des Demandes de partenariat <span class="badge">total <%= @partner_requests.count %></span></h4>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th>Full Name</th>
+              <th>Company</th>
+              <th>Email</th>
+              <th>Telephone</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @partner_requests.each do |pr| %>
+                <tr>
+                  <td><%= pr.full_name %></td>
+                  <td><%= pr.company %></td>
+                  <td><%= pr.email %></td>
+                  <td><%= pr.telephone %></td>
+                  <td>
+                    <%= form_for [:admin, pr] do |f| %>
+                      <%= f.collection_select :status, PartnerRequest.statuses, :first, :first %></td>
+                    <% end %>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>
+
+<br>
+
+<script>
+  $(document).ready(function(){
+    $('.edit_partner_request').change(function(){
+      // this.parent().submit();
+      $(this).submit();
+    })
+  })
+</script>

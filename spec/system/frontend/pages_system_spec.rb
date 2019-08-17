@@ -5,7 +5,7 @@ RSpec.describe 'Frontend Pages Feature', type: :system do
     visit '/'
 
     expect(page).to have_text('Business Intelligence Vision Cloud')
-    expect(page).to have_link('Devenez Bivision Beta Partner')
+    expect(page).to have_link('Essayez Bivision Maintenant')
     expect(page).to have_link('Comment nous rejoindre ?')
   end
 
