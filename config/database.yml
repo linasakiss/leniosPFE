@@ -15,11 +15,11 @@ development:
 
 staging:
   <<: *default
-  database: Bivision_tests
-  host: <%= Rails.application.credentials.bivision_db_host %>
-  port: 25060
-  username: doadmin
-  password: <%= Rails.application.credentials.bivision_app_doadmin_password %>
+  database: d7eiipncn9meum
+  host: ec2-46-137-113-157.eu-west-1.compute.amazonaws.com
+  port: 5432
+  username: gcughkmuruoati
+  password: df2d0587cd79f6634228f9b2c340d76634666480a8839071a442013fc121c863
   sslmode: require
 
 
