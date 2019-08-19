@@ -10,6 +10,7 @@ class Production < ApplicationRecord
 
   validates :quantity, presence: true
   validates :quantity, numericality: { greater_than: 0.0 }
+  validates :duration, presence: true
 
   after_save :check_date
 

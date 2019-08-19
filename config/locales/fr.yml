@@ -413,7 +413,7 @@ fr:
         delivery_notes: Bons de Livraison
         details_of_order: Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des délais et des livraisons.
         details_of_production: Un système puissant, agile et moderne pour gérer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de contrôler intelligemment votre production.
-        details_of_stock: Avec BiVision, vous ne perdez plus l'oeil sur votre marchandise. Vouas allez pouvoir définir vos Articles, Matières Premières ou produits finis. Vous pouvez aussi ajouter vos Entrepôts ou magasins et avoir le contrôle sur vos Stocks.
+        details_of_stock: Avec BiVision, vous ne perdez plus l'oeil sur votre marchandise. Vous allez pouvoir définir vos Articles, Matières Premières ou produits finis. Vous pouvez aussi ajouter vos Entrepôts ou magasins et avoir le contrôle sur vos Stocks.
         documentation_text: Pas d'inquiétude, l'utilisation est trés simple. Vous allez trouver toute la documentation nécessaire, qui est facile à suivre afin de vous accompagner dans vos début. En plus notre équipe se réjouira de vous aider et sera à votre disposition en cas de probléme.
         equipped_to_master: Vous n'avez jamais été aussi bien équipé pour maitriser votre Entreprise.
         get_started: Commencer
@@ -427,7 +427,6 @@ fr:
         modernize: Modernisez et revolutionnez la gestion de
         multi_warehouse_store_one: Multi- Entrepôts / Magasin
         optimize: Optimisez et Maitrisez les états de
-        optimize_text: Optimisez la gestion de vos
         order_management: Gestion des Commandes
         order_unlimited: Gestion des Commandes
         organise_text: Organisez, suivez et ne ratez plus vos
@@ -492,7 +491,7 @@ fr:
       pricing: Tarifs
       revolutionize_business: pour révolutionner votre entreprise
       smart_platform: Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et en productivité .
-      who_are_we: Qui somme nous ?
+      who_are_we: Qui sommes nous?
     navs:
       manufacturing_nav:
         machines: Machines

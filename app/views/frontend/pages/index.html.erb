@@ -31,7 +31,7 @@
 
 
 
-<section class="bivision-white-bg-gradient section--padding">
+<div id="features-functionnalities" class="bivision-white-bg-gradient section--padding section crollspy">
     <div class="container">
         <div class="preamble col-lg-8 offset-lg-2">
             <%= image_tag 'logo-extended.png', width: '50%' %>
@@ -90,32 +90,40 @@
     </div>
 </section>
 
-<section id="services" class="services services-3 section bivision-gradient-bottom">
+<section id="services" class="services services-3 section white">
     <div class="features carousel-materialize carousel-slider text-center ">
-        <div class="carousel-item-m white-text bivision-gradient-bottom-orders" href="#two!">
-            <%= image_tag 'frontend/orders-compressed.gif', width: '40%', class: 'moqup-animaton', autoplay: true, controls: true %>
-            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title white-texte" style="color:white"><%= t('.organise_text')%><br><span class="big">COMMANDES</span></h2>
-        </div>
-         <div class="carousel-item-m white-text bivision-gradient-bottom-orders" href="#one!">
-            <%= image_tag 'frontend/stock-compressed.gif', width: '40%', class: 'moqup-animaton' %>
-            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title white-texte" style="color:white"><%= t('.optimize')%><br><span class="big">STOCKS</span></h2>
+        <div class="carousel-item-m white-text" href="#two!">
+            <div class="half-wrapper-left bivision-gradient-bottom-orders">
+            </div>
+            <%= image_tag 'frontend/orders-compressed.gif', class: 'moqup-animaton-left', autoplay: true, controls: true %>
+            <%= image_tag 'frontend/screenshots/orders-screen.png', class: 'moqup-right' %>
+            <h3 class="carousel-title-left white-texte" style="color:white"><%= t('.organise_text')%><br><span class="big">COMMANDES</span></h2>
         </div>
         <div class="carousel-item-m white-text" href="#three!">
-            <%= image_tag 'frontend/testprodcrop.gif', class: 'moqup-animaton' %>
-            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title white-texte" style="color:white"><%= t('.modernize')%><br><span class="big">PRODUCTION</span></h2>
+            <div class="half-wrapper-right bivision-gradient-bottom">
+            </div>
+            <%= image_tag 'frontend/testprodcrop.gif', class: 'moqup-animaton-right' %>
+            <%= image_tag 'frontend/screenshots/production-screen.png', class: 'moqup-left' %>
+            <h3 class="carousel-title-right white-texte" style="color:white"><%= t('.modernize')%><br><span class="big">PRODUCTION</span></h2>
         </div>
-        <div class="carousel-item-m white-text" href="#four!">
-            <%= image_tag 'frontend/testcomp.gif', class: 'moqup-animaton' %>
-            <%= image_tag 'frontend/smartmockups_stock.png', class: 'moqup' %>
-            <h3 class="carousel-title white-texte" style="color:white"><%= t('.optimize_text')%> <br><span class="big">STOCKS</span></h2>
+         <div class="carousel-item-m white-text" href="#one!">
+            <div class="half-wrapper-left bivision-gradient-bottom-orders">
+            </div>
+            <%= image_tag 'frontend/stock-compressed.gif', class: 'moqup-animaton-left' %>
+            <%= image_tag 'frontend/screenshots/stock-screen.png', class: 'moqup-right' %>
+            <h3 class="carousel-title-left white-texte" style="color:white"><%= t('.optimize')%><br><span class="big">STOCKS</span></h2>
+        </div>
+        <div class="carousel-item-m white-text" href="#two!">
+            <div class="half-wrapper-right bivision-gradient-bottom-orders">
+            </div>
+            <%= image_tag 'frontend/orders-compressed.gif', class: 'moqup-animaton-right', autoplay: true, controls: true %>
+            <%= image_tag 'frontend/screenshots/order-screen.png', class: 'moqup-left' %>
+            <h3 class="carousel-title-right white-texte" style="color:white"><%= t('.organise_text')%><br><span class="big">COMMANDES</span></h2>
         </div>
     </div>
 </section>
 
-<section id="tour" class="tour-4 section bivision-white-bg-gradient">
+<section id="tour" class="tour-4 section bivision-white-bg-gradient-inversed">
     <div class="container">
         <div class="row">
             <div class="col-lg-6 left-side order-2 order-lg-1">
@@ -161,11 +169,10 @@
       </div>
       <div class="row">
           <div class="col-lg-6 text-center feature mb-5 mb-lg-0">
-          <%= image_tag 'frontend/testcomp.gif', width: '85%' %>
-            <!--  <%= image_tag 'frontend/cloud.png', width: '65%' %> -->
-              <br><br>
-              <h4 class="mb-3 white-texte"><%= t('.cloud_based')%></h4>
-              <p class="pr-4 pl-4"><%= t('.cloud_based_details') %></p>
+                <%= image_tag 'frontend/testcomp.gif', width: '85%' %>
+                <br><br>
+                <h4 class="mb-3 white-texte"><%= t('.cloud_based')%></h4>
+                <p class="pr-4 pl-4"><%= t('.cloud_based_details') %></p>
           </div>
           <div class="col-lg-6 text-center">
               <%= image_tag 'frontend/testphone.gif', width: '85%' %><br><br>
@@ -284,21 +291,22 @@
 <script>
     $(document).ready(function(){
 
-    var carousel = $('.carousel-materialize.carousel-slider').carousel({
-        fullWidth: true,
-        indicators: true,
-        duration: 500,
-        noWrap: true
-    });
+        var carousel = $('.carousel-materialize.carousel-slider').carousel({
+            fullWidth: true,
+            indicators: true,
+            duration: 500,
+            noWrap: true
+        });
 
-    var i = 0;
+        var i = 0;
 
-    setInterval(function(){
-        i = i + 1
-        var mod = i % 4
+        setInterval(function(){
+            i = i + 1
+            var mod = i % 4
 
-        $('.carousel-materialize').carousel('set', mod);
+            $('.carousel-materialize').carousel('set', mod);
 
-    }, 12000);
+        }, 12000);
+
     });
 </script>

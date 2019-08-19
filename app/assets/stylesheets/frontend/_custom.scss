@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 .features{
   height: 100vh !important;
 }
@@ -44,7 +48,11 @@
 }
 
 .bivision-white-bg-gradient{
-  background: linear-gradient(to top, rgb(236, 233, 230) 30%, rgb(255, 255, 255) 80%);
+  background: linear-gradient(to bottom, rgb(236, 233, 230) 25%, rgb(255, 255, 255) 80%);
+}
+
+.bivision-white-bg-gradient-inversed{
+  background: linear-gradient(to top, rgb(236, 233, 230) 25%, rgb(255, 255, 255) 80%);
 }
 
 .bivision-orange-bg-gradient{
@@ -66,16 +74,44 @@
   background-image: linear-gradient(white, #0a035c);
 }
 
-.moqup{
+.bivision-gradient-white-2{
+  background-image: linear-gradient(white, #0a035c);
+}
+
+.half-wrapper-left{
+  width: 58%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+
+  @media (max-width: 550px) {
+    width: 100%;
+  }
+}
+
+.half-wrapper-right{
+  width: 58%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+
+  @media (max-width: 550px) {
+    width: 100%;
+  }
+}
+
+.moqup-right{
   -webkit-transform: scale(1);
 	transform: scale(1);
 	-webkit-transition: .3s ease-in-out;
-	transition: .8s ease-in-out;
+  transition: .8s ease-in-out;
 
-  width: 52% !important;
+  width: 58% !important;
   position: absolute;
   right: -10px;
-  top: 10%;
+  top: 18%;
   z-index: 10;
 
   @media (max-width: 550px) {
@@ -83,29 +119,112 @@
     position: relative;
     right: 0px;
   }
+
+  &:hover{
+    right: -80px;
+    width: 64% !important;
+
+    @media (max-width: 550px) {
+      width: 100% !important;
+      right: 0px;
+    }
+  }
 }
 
-.moqup:hover{
-  right: -130px;
-  width: 60% !important;
+.moqup-left{
+  -webkit-transform: scale(1);
+	transform: scale(1);
+	-webkit-transition: .3s ease-in-out;
+  transition: .8s ease-in-out;
+
+  width: 58% !important;
+  position: absolute;
+  left: -10px;
+  top: 18%;
+  z-index: 10;
 
   @media (max-width: 550px) {
     width: 100% !important;
-    right: 0px;
+    position: relative;
+    left: 0px;
+  }
+
+  &:hover{
+    left: -80px;
+    width: 64% !important;
+
+    @media (max-width: 550px) {
+      width: 100% !important;
+      right: 0px;
+    }
   }
 }
 
 
-.carousel-title{
+
+.moqup-animaton-left{
+  position: absolute;
+  left: 9%;
+  width: 33% !important;
+  top:  10%;
+
+  @media (max-width: 550px) {
+    width: 100% !important;
+    position: relative;
+    left: 0px;
+    margin-top: 8%;
+    margin-bottom: 22px;
+  }
+}
+
+.moqup-animaton-right{
+  position: absolute;
+  right: 9%;
+  width: 33% !important;
+  top:  10%;
+
+  @media (max-width: 550px) {
+    width: 100% !important;
+    position: relative;
+    left: 0px;
+    margin-top: 8%;
+    margin-bottom: 22px;
+  }
+}
+
+.carousel-title-left{
   font-weight: 300;
   position: absolute;
   left: 70px;
-  bottom:  20%;
+  bottom:  60px;
   text-align: right;
 
   @media (max-width: 550px) {
     left: auto;
-    right: quto;
+    right: auto;
+    width: 80%;
+    margin: auto;
+    bottom: -7%;
+    position: relative;
+    line-height: normal;
+  }
+
+  .big{
+    font-size: 48px;
+    font-weight: 700;
+  }
+}
+
+.carousel-title-right{
+  font-weight: 300;
+  position: absolute;
+  right: 70px;
+  bottom:  60px;
+  text-align: left;
+
+  @media (max-width: 550px) {
+    left: auto;
+    right: auto;
     width: 80%;
     margin: auto;
     bottom: -7%;
@@ -120,20 +239,7 @@
 }
 
 
-.moqup-animaton{
-  position: absolute;
-  left: 40px;
-  width: 38% !important;
-  top:  10%;
 
-  @media (max-width: 550px) {
-    width: 100% !important;
-    position: relative;
-    left: 0px;
-    margin-top: 8%;
-    margin-bottom: 22px;
-  }
-}
 
 .carousel-title {
 
