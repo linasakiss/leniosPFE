@@ -427,7 +427,6 @@ fr:
         modernize: Modernisez et revolutionnez la gestion de
         multi_warehouse_store_one: Multi- Entrepôts / Magasin
         optimize: Optimisez et Maitrisez les états de
-        optimize_text: Optimisez la gestion de vos
         order_management: Gestion des Commandes
         order_unlimited: Gestion des Commandes
         organise_text: Organisez, suivez et ne ratez plus vos
@@ -492,7 +491,7 @@ fr:
       pricing: Tarifs
       revolutionize_business: pour révolutionner votre entreprise
       smart_platform: Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et en productivité .
-      who_are_we: Qui somme nous ?
+      who_are_we: Qui sommes nous?
     navs:
       manufacturing_nav:
         machines: Machines
