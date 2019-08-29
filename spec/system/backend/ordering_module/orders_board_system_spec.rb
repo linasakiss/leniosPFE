@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Orders board Feature", :type => :system, js: true do
+RSpec.describe 'Orders board Feature', type: :system, js: true do
   include SpecHelpers
 
   before do
@@ -35,7 +35,7 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
       expect(page).to have_text((Time.zone.now + 2.days).strftime('%d %b').upcase)
     end
 
-    click_on(class: "extend-order-1")
+    click_on(class: 'extend-order-1')
 
     expect(page).to have_text(@products[0].name)
     expect(page).to_not have_text(@products[1].name)
@@ -67,15 +67,13 @@ RSpec.describe "Orders board Feature", :type => :system, js: true do
       expect(page).to_not have_text(@products[0].name)
       expect(page).to have_text(123)
     end
-
-
   end
 
   it 'enables me to edit orders from board' do
     @order = seed_order(@customers[0])
 
     visit '/orders/board'
-    click_on(class: "extend-order-#{ @order.id }")
+    click_on(class: "extend-order-#{@order.id}")
     click_on 'edit'
 
     expect(page.current_path).to eq edit_order_path(@order)

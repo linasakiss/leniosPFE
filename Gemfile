@@ -86,6 +86,8 @@ group :test do
   gem 'launchy'
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
+  gem 'capybara-selenium'
+  gem 'chromedriver-helper'
   gem 'simplecov', require: false
   gem 'webdrivers'
 end

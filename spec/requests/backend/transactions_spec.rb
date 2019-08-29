@@ -28,6 +28,7 @@ describe 'Transactions', type: 'request' do
 
       it 'redirects to transaction show' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction) }
+        sleep(3)
         expect(response).to redirect_to @warehouse
       end
 

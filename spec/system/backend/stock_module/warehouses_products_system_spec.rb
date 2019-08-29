@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Warehouse Products management', :type => :system do
+RSpec.describe 'Warehouse Products management', type: :system do
   include SpecHelpers
 
   before do
@@ -26,8 +26,8 @@ RSpec.describe 'Warehouse Products management', :type => :system do
 
     click_on 'add_circle_outline'
 
-    fill_in 'product[name]', :with => 'My test Product 2'
-    fill_in 'product[tag_name]', :with => 'divers'
+    fill_in 'product[name]', with: 'My test Product 2'
+    fill_in 'product[tag_name]', with: 'divers'
 
     check 'product[is_component]'
 
