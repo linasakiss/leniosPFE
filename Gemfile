@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby "2.5.1"
+ruby '2.5.1'
 
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?('/')
@@ -15,7 +15,10 @@ gem 'bootsnap'
 
 gem 'rails', '~> 5.2'
 
+gem 'rolify'
+
 gem 'pg'
+
 gem 'progress_bar'
 
 gem 'puma', '~> 3.0'
@@ -25,12 +28,15 @@ gem 'sass-rails', '~> 5.0'
 gem 'uglifier', '>= 1.3.0'
 
 gem 'capybara'
+
 gem 'chartkick', '>= 3.2.0'
+
 gem 'color-generator'
 
 gem 'exception_notification'
 
 gem 'coffee-rails', '~> 4.2'
+
 gem 'devise', '~> 4.4'
 
 gem 'rails-i18n'

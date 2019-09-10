@@ -27,32 +27,44 @@
                     <dd><%= t('activerecord.attributes.user.lastname') %></dd>
                 </dl>
             </div>
-            <div class="col s6 hide-on-small-only">
+            <div class="col s6">
                 <dl class="info-caption">
                     <dt class="orange-indicator"><%= @user.email %></dt>
                     <dd> <%= t('activerecord.attributes.user.email') %> </dd>
                 </dl>
             </div>
-            <div class="col s6 hide-on-small-only">
+            <div class="col s6">
                 <dl class="info-caption">
-                    <dt class="orange-indicator"><%= @user.sign_in_count %></dt>
-                    <dd><%= t('activerecord.attributes.user.sign_in_count') %> </dd>
+                    <dt class="orange-indicator"><%= @user.last_sign_in_at %></dt>
+                    <dd><%= t('activerecord.attributes.user.last_sign_in_at') %> </dd>
                 </dl>
             </div>
+        </div>
+        <div class="row center-align">
+            <dl class="info-caption">
+            <% @user.roles.each do |role| %>
+                <div class="chip cyan lighten-1 white-text">
+                <%= role.name %>
+                </div>
+            <% end %>
+                <dd>Roles </dd>
+            </dl>
         </div>
     </div>
 </div>
 
 
+<% if false %>
+    <div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.performance') %></h4>
+    </div>
+    <div class="panel-body">
 
-<div class="panel">
-  <div class="panel-heading">
-     <h4><%= t('.performance') %></h4>
-  </div>
-  <div class="panel-body">
+    </div>
+    </div>
+<% end %>
 
-  </div>
-</div>
 
 <!--Regler l'historique des transaction pour chaque user manque l'association de chaque user avec transactions -->
 <!-- rappel pour ajouter les conditions d'affichage -->

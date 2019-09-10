@@ -27,7 +27,7 @@ class Company < ApplicationRecord
   has_many :delivery_notes, dependent: :destroy
   belongs_to :company_type
 
-  after_create :create_tenant
+  after_create :create_tenant, :create_roles
 
   def employee?(user)
     return false if user.blank?
@@ -37,5 +37,11 @@ class Company < ApplicationRecord
 
   def create_tenant
     Apartment::Tenant.create(subdomain)
+  end
+
+  def create_roles
+    ROLES.each do |role|
+      Role.create(name: role)
+    end
   end
 end

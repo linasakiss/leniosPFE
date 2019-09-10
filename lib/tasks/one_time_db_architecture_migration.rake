@@ -12,7 +12,6 @@ namespace :db_architecture_migration do
 
   desc 'Migrate company users'
   task migrate_users: :environment do
-
     p '------------Migrating Users------------'
     bar = ProgressBar.new User.count
 

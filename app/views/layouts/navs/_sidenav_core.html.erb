@@ -55,28 +55,31 @@
       </ul>
     </li>
 
-    <li class="no-padding">
-      <ul class="collapsible collapsible-accordion">
-        <li class="<%= 'active' if controller.class.parent.name == 'Ordering' %>">
-          <a class="collapsible-header"><%= t('.orders')%><i class="material-icons">arrow_drop_down</i></a>
-          <div class="collapsible-body">
-            <%= render 'layouts/navs/ordering_nav' %>
-          </div>
-        </li>
-      </ul>
-    </li>
+    <% if @current_company.company_type.ordering  && user_has_role_orders? %>
+      <li class="no-padding">
+        <ul class="collapsible collapsible-accordion">
+          <li class="<%= 'active' if controller.class.parent.name == 'Ordering' %>">
+            <a class="collapsible-header"><%= t('.orders')%><i class="material-icons">arrow_drop_down</i></a>
+            <div class="collapsible-body">
+              <%= render 'layouts/navs/ordering_nav' %>
+            </div>
+          </li>
+        </ul>
+      </li>
+    <% end %>
 
-    <li class="no-padding">
-      <ul class="collapsible collapsible-accordion">
-        <li class="<%= 'active' if controller.class.parent.name == 'Manufacturing' %>">
-          <a class="collapsible-header"><%= t('.production')%> <i class="material-icons">arrow_drop_down</i></span></a>
-          <div class="collapsible-body">
-            <%= render 'layouts/navs/manufacturing_nav' %>
-          </div>
-        </li>
-      </ul>
-    </li>
-
+    <% if @current_company.company_type.manufacturing && user_has_role_production? %>
+      <li class="no-padding">
+        <ul class="collapsible collapsible-accordion">
+          <li class="<%= 'active' if controller.class.parent.name == 'Manufacturing' %>">
+            <a class="collapsible-header"><%= t('.production')%> <i class="material-icons">arrow_drop_down</i></span></a>
+            <div class="collapsible-body">
+              <%= render 'layouts/navs/manufacturing_nav' %>
+            </div>
+          </li>
+        </ul>
+      </li>
+    <% end %>
 
     <li class="no-padding"><%= link_to users_path do %><i class="material-icons">supervisor_account</i>Employés / Utilisateurs</a><% end %></li>
     <li class="<%= 'active' if controller_name == 'companies' %>"><%= link_to company_path(@current_company) do %><i class="material-icons">business</i>Configuration de la société</a><% end %></li>
@@ -87,7 +90,7 @@
   $(document).ready(function(){
     $('.sidenav').sidenav();
     $('.collapsible').collapsible();
-    $(".dropdown-trigger").dropdown();
+
   });
 </script>
 

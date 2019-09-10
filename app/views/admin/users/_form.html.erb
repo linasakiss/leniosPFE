@@ -9,18 +9,22 @@
           </ul>
       </div>
   <% end %>
+
    <div class="field">
        <%= f.label :email %><br />
        <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
    </div>
+
    <div class="field">
        <%= f.label :Prénom %><br />
        <%= f.text_field :firstname,autocomplete: "off" %>
    </div>
+
     <div class="field">
        <%= f.label :Nom %><br />
        <%= f.text_field :lastname ,autocomplete: "off"%>
    </div>
+
    <div class="field">
        <%= f.label :Mot_de_passe %>
        <% if @minimum_password_length %>
@@ -28,10 +32,16 @@
        <% end %><br />
        <%= f.password_field :password, autocomplete: "off" %>
    </div>
+
    <div class="field">
      <%= f.label :confirmation_mot_de_passe %><br />
      <%= f.password_field :password_confirmation, autocomplete: "off" %>
    </div>
+
+   <div class="field">
+        <%= f.label :roles %><br>
+        <%= f.collection_select :role_ids, Role.all, :id, :name, {}, :multiple => 'true' %>
+    </div>
    <div class="actions">
      <%= f.submit class: 'btn' %>
    </div>
