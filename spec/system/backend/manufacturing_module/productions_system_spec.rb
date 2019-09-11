@@ -17,7 +17,7 @@ RSpec.describe 'Productions management', type: :system do
     fill_in 'production[quantity]', with: 4456
     fill_in 'production[duration]', with: 3
     fill_in 'production[date]',     with: Time.zone.now
-    fill_in 'product_name',         with: @product.name
+    select @product.name, from: 'production_product_id'
 
     click_on 'commit'
 
@@ -41,7 +41,7 @@ RSpec.describe 'Productions management', type: :system do
 
     fill_in 'production[quantity]', with: 32534
     fill_in 'production[duration]', with: 5
-    fill_in 'product_name',         with: @product.name
+    select @product.name, from: 'production_product_id'
 
     click_on 'commit'
 

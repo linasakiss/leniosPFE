@@ -28,7 +28,7 @@
     </div>
     <div class="input-field">
       <p> <%= f.label :product %></p>
-      <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off', value: @production.product&.name %>
+      <%= f.collection_select :product_id, Product.all, :id, :name, {}, class: 'select2 browser-default', required: true %>
     </div>
     <div class="input-field">
       <p> <%= f.label :order %></p>
