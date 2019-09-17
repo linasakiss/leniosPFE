@@ -322,6 +322,11 @@ fr:
         performance: Performance
       update:
         user_updated: Utilisateur mis a jour avec succès
+    versions:
+      changes_header_production:
+        change_requestor: Responsable
+        changes: Modification
+        date_of_change: Date Modification
     warehouses:
       create:
         alert: Une Erreur a eu lieu Ressayer

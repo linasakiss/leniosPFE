@@ -15,6 +15,8 @@ gem 'bootsnap'
 
 gem 'rails', '~> 5.2'
 
+gem 'paper_trail'
+
 gem 'rolify'
 
 gem 'pg'

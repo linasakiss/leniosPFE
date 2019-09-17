@@ -1,5 +1,6 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
+    before_action :set_paper_trail_whodunnit
     before_action :find_production, only: %i[show edit update destroy]
 
     def index
@@ -7,6 +8,10 @@ module Manufacturing
     end
 
     def show; end
+
+    def user_for_paper_trail
+      current_user.email
+    end
 
     def new
       @production = Production.new

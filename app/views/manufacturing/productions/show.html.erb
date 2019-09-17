@@ -58,3 +58,37 @@
     </div>
   </div>
 </div>
+
+
+<!-- Revoir code apres ajout des productions -->
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= "Changes" %></h4>
+    </div>
+    <div class="panel-body">
+    <%  if @production.versions.count.positive?  %>
+        <table class="highlight responsive-table">
+          <%= render 'backend/versions/changes_header_production' %>
+          <tbody>
+            <% @production.versions.each do |version|%>
+              <tr>
+                <td><%= version.whodunnit %></td>
+                <td><%=  JSON.parse(version.object_changes) %> </td>
+                <td><%=  JSON.parse(version.object_changes)['updated_at'][1] %> </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+          <%  link_to 'Liste de toutes les Changements', class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+        </div>
+    <%  else  %>
+        <div class="row">
+          <div class="col s12 center-align">
+           <%= "Pas de changements"%>
+          </div>
+        </div>
+    <%  end %>
+    </div>
+</div>
