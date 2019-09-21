@@ -1,6 +1,6 @@
 module Backend
   class ProductsController < BackendController
-    before_action :set_product, only: %i[show edit update destroy price_history]
+    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic]
 
     def index
       @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
@@ -41,9 +41,11 @@ module Backend
     end
 
     def update
+      path = product_params[:custom_fields].present? ? product_path(@product, anchor: 'characteristic-panel') : @product
+
       respond_to do |format|
         if @product.update(product_params)
-          format.html { redirect_to @product, notice: t('.product_updated') }
+          format.html { redirect_to path, notice: t('.product_updated') }
           format.json { render :show, status: :ok, location: @product }
         else
           format.html { render :edit }
@@ -60,6 +62,12 @@ module Backend
       end
     end
 
+    def destroy_characteristic
+      custom_fields = @product.custom_fields
+      @product.update(custom_fields: custom_fields.without(params[:characteristic]))
+      redirect_to product_path(@product, anchor: 'characteristic-panel'), notice: t('.product_updated')
+    end
+
     def price_history; end
 
     private
@@ -69,7 +77,7 @@ module Backend
     end
 
     def product_params
-      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product)
+      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product, :reference, :customer_reference, :code, custom_fields: {})
     end
   end
 end

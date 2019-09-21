@@ -24,22 +24,41 @@
             </div>
             <div class="col s6">
                 <dl class="info-caption">
-                    <dt class="orange-indicator"><%= @product.quantity %></dt>
-                    <dd>Quantite</dd>
+                    <dt><%= @product.reference.presence || 'N/A' %></dt>
+                    <dd><%=  t('.reference') %></dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= @product.customer_reference.presence || 'N/A' %></dt>
+                    <dd><%=  t('.customer_reference') %></dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= @product.code.presence || 'N/A' %></dt>
+                    <dd><%=  t('.code') %></dd>
                 </dl>
             </div>
         </div>
 
         <div class="row">
-          <% @product.warehouses_products.each do |warehouse_product| %>
             <div class="col s6">
                 <dl class="info-caption">
-                  <i class="material-icons medium">home</i><br>
-                  <dt><%= warehouse_product.quantity %></dt>
-                  <dd><%= warehouse_product.warehouse.name %></dd>
+                    <i class="material-icons small">filter_none</i><br>
+                    <dt class="orange-indicator"><%= @product.quantity %></dt>
+                    <dd><%= t('.total_quantity') %></dd>
                 </dl>
             </div>
-          <% end %>
+            <% @product.warehouses_products.each do |warehouse_product| %>
+                <div class="col s6">
+                    <dl class="info-caption">
+                    <i class="material-icons small">home</i><br>
+                    <dt><%= warehouse_product.quantity %></dt>
+                    <dd><%= warehouse_product.warehouse.name %></dd>
+                    </dl>
+                </div>
+            <% end %>
         </div>
 
         <div class="row center-align">
@@ -84,6 +103,8 @@
         <% end %>
     </div>
 </div>
+
+<%= render 'characteristics', product: @product %>
 
 <div class="panel scroll-x">
     <div class="panel-heading">

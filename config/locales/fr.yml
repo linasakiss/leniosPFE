@@ -205,6 +205,13 @@ fr:
         define_buy_price: Définissez un nouveaux prix d'achat
         define_sell_price: Définissez un nouveaux prix de vente
     products:
+      characteristics:
+        add_product_characteristic: Ajouter une Caractéristique de l'article
+        characteristic: Caractéristique
+        characteristic_placeholder: 'Example : Poids'
+        confirmation_message: Êtes-vous sûre de vouloir supprimer cette Caractéristique?
+        product_characteristics: Caractéristiques de l'article
+        value: valeur
       create:
         created: l'article a été créé avec succès
       create_warehouse_product:
@@ -212,16 +219,20 @@ fr:
         product_alert: Erreur Produit Non Ajouté
       destroy:
         product_destroyed: l'article a été détruit avec succès
+      destroy_characteristic:
+        product_updated: Caractéristique de l'article a été supprimer avec succés.
       edit:
         Back: Retour
         edit_product: Modification du produit
         products: Articles
       form:
+        article_references: Références de l'article ? (Optionelle)
+        code: Code-barres / QR-Code
+        customer_reference: Référence client
         is_component: Matiere Premiere
         is_final: Produit fini
         name: Nom
-        quantity: quantités
-        wording: libellé
+        reference: Référence de l'article
       header:
         action: Action
       index:
@@ -250,7 +261,9 @@ fr:
       show:
         add_sell_purchase_price: Ajouter un Prix d'achat et un prix de vente a cet article
         close: fermé
+        code: Bar-code / QR-code
         confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
+        customer_reference: Référence client
         define_premiere: Definisser la Matiere Premiere pour
         final_product: Cet article est utilise comme Produit Fini <br>
         latest_transaction: Dernières Transactions
@@ -262,9 +275,11 @@ fr:
         price_history: Historique des prix
         production_list: Liste de toutes les Productions
         raw_material: Cet article est utilise comme Matiere premiere <br>
+        reference: Référence
         refresh_sel_price: Actualiser le prix d'achat et de vente
         selling_price: Prix de vente
         total_cost: Coût total du produit (Prix d'achat)
+        total_quantity: Quantitée totale
         wording: libellé
       update:
         product_updated: l'article a été mis a jour avec succès

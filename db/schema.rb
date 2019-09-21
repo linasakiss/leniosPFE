@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-
-ActiveRecord::Schema.define(version: 2019_08_31_142149) do
+ActiveRecord::Schema.define(version: 2019_09_19_213156) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -195,7 +194,15 @@ ActiveRecord::Schema.define(version: 2019_08_31_142149) do
     t.datetime "updated_at", null: false
     t.integer "company_id"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.string "reference"
+    t.string "customer_reference"
+    t.string "code"
+    t.hstore "custom_fields"
+    t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
+    t.index ["custom_fields"], name: "index_products_on_custom_fields"
+    t.index ["customer_reference"], name: "index_products_on_customer_reference"
+    t.index ["reference"], name: "index_products_on_reference"
     t.index ["uuid"], name: "index_products_on_uuid", unique: true
   end
 

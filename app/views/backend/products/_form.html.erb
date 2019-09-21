@@ -11,28 +11,16 @@
         </div>
     <% end %>
 
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
         <i class="material-icons prefix">bookmark_border</i>
 
         <%= f.label :name, t('.name') %>
         <%= f.text_field :name %>
     </div>
 
-    <div class="input-field" data-hj-whitelist>
-        <i class="material-icons prefix">add_box</i>
+    <br>
 
-        <%= f.label :quantity,t('.quantity') %>
-        <%= f.number_field :quantity %>
-    </div>
-
-    <div class="input-field" data-hj-whitelist>
-        <i class="material-icons prefix">home</i>
-
-        <%= f.label :wording, t('.wording') %>
-        <%= f.text_field :tag_name , class: 'autocomplete', id: 'autocomplete-input' %>
-
-    </div>
-    <div class="row input-field" data-hj-whitelist>
+    <div class="row input-field">
         <div class="col s12 m5 offset-m2">
           <label>
             <%= f.check_box :is_component %>
@@ -46,13 +34,37 @@
             </label>
         </div>
     </div>
+    <br>
+    <ul class="collapsible">
+      <li>
+        <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.article_references') %></div>
+        <div class="collapsible-body">
+          <div class="input-field">
+            <i class="material-icons prefix">assignment</i>
 
+            <%= f.label :reference, t('.reference') %>
+            <%= f.text_field :reference %>
+          </div>
+          <div class="input-field">
+            <i class="material-icons prefix">assignment_ind</i>
+
+            <%= f.label :customer_reference, t('.customer_reference') %>
+            <%= f.text_field :customer_reference %>
+          </div>
+          <div class="input-field">
+            <i class="material-icons prefix">apps</i>
+
+            <%= f.label :code, t('.code') %>
+            <%= f.text_field :code %>
+          </div>
+        </div>
+      </li>
+    </ul>
     <br>
 
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>
-
     <br>
 <% end %>
 

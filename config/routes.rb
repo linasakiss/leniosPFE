@@ -53,6 +53,7 @@ Rails.application.routes.draw do
         resources :prices
         member do
           get 'price_history'
+          delete 'destroy_characteristic'
         end
       end
 
