@@ -1,24 +1,76 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Run App in Development
 
-Things you may want to cover:
+### Requirements
 
-* Ruby version
+Make sure that the follwing requirements are installed on your system and postgres is running on port
 
-* System dependencies
+* Ruby with RVM: -v 2.5.1
 
-* Configuration
+* Rails -v 5.2.3
 
-* Database creation
+* Postgres -v >= 10
 
-* Database initialization
+### Database creation
+
+```
+rake db:create
+```
+
+### Database migration and seedings
+
+```
+rake db:migrate
+rake db:seed
+```
+
+### Run the App
+
+```
+rails s
+```
 
 * How to run the test suite
 
-* Services (job queues, cache servers, search engines, etc.)
+```
+rspec
+```
 
-* Deployment instructions
+## Run App in Production (Not required for developers)
 
-* ...
+### Connect to Github Package Registry
+
+```
+ docker login docker.pkg.github.com -u USERNAME -p PASSWORD/TOKEN
+```
+
+### Build and Tag an Image
+
+* For Production
+
+```
+ docker build -t docker.pkg.github.com/amine4videri/bivision/bivision:VERSION \
+  -f docker/app/DockerFile \
+  --build-arg RAILS_ENV=production \
+  --build-arg RAKE_ENV=production \
+  --build-arg WITHOUT_TEST="--without development test" \
+  --no-cache .
+```
+
+* For Staging
+
+```
+  docker build \
+    -t docker.pkg.github.com/amine4videri/bivision/bivision:VERSION-staging \
+    -f docker/app/DockerFile \
+    --build-arg RAILS_ENV=staging \
+    --build-arg RAKE_ENV=staging \
+    --no-cache .
+```
+
+### Push the image to GitHub Package Registry
+
+```
+docker push docker.pkg.github.com/amine4videri/bivision/bivision:VERSION
+```
