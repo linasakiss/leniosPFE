@@ -35,7 +35,7 @@ module Ordering
 
       if @order.save
         redirect_to board_orders_path, notice: t('users.sessions.order_notice3') unless @order.internal
-        redirect_to production_board_path, notice: 'Commande interne a été ajouté avec succèss' if @order.internal
+        redirect_to production_board_path, notice: t('.internal_create_notice') if @order.internal
       else
         @products = Product.where(is_final_product: true) unless @order.internal
         @products = Product.all if @order.internal
@@ -45,12 +45,15 @@ module Ordering
 
     def edit
       @products = Product.where(is_final_product: true)
+      @workorders = @order.clean_workorders
+      @clean_workorders = @workorders.map { |wo| Workorder.new(order: @order, product: wo[0], quantity: wo[1], internal: @order.internal) }
     end
 
     def update
-      if @order.update(order_params)
+      if @order.update(calculated_order_attributes)
         redirect_to orders_path, notice: t('users.sessions.order_notice4')
       else
+        @products = Product.where(is_final_product: true)
         render :new, alert: t('users.sessions.order_alert')
       end
     end
@@ -84,6 +87,37 @@ module Ordering
     end
 
     private
+
+    # Very complex Logic ! please inform Amine for changes
+    def calculated_order_attributes
+      new_order_attributes = order_params
+      new_workorders_attributes = {}
+      order_params[:workorders_attributes].each do |k, v|
+        workorders = @order.workorders.where(product_id: v[:product_id])
+        if v['_destroy'] == '1'
+          workorders.delete_all
+          next
+        else
+          quantity = workorders.sum(:quantity)
+        end
+        if quantity.zero?
+          new_workorders_attributes[k] = v
+        else
+          result = v['quantity'].to_f - quantity
+          next if result.zero?
+
+          the_sum = workorders.last.quantity + result
+          if the_sum.positive?
+            workorders.last.update_column(:quantity, the_sum)
+          else
+            workorders.first.update_column(:quantity, workorders.fisrt.quantity + result)
+          end
+        end
+      end
+      new_order_attributes.delete(:workorders_attributes)
+      new_order_attributes[:workorders_attributes] = new_workorders_attributes
+      new_order_attributes
+    end
 
     def order_params
       params.require(:order).permit(:customer_id, :duedate, :note, :internal, workorders_attributes: %i[id product_id quantity _destroy internal])

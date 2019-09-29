@@ -21,15 +21,22 @@ module Manufacturing
     end
 
     def update
-      @workorder.update(workorder_params)
-      redirect_to production_board_path
+      if workorder_params[:machine_id].empty?
+        redirect_to production_board_path, alert: t('.select_machine_to_start_production')
+      else
+        @workorder.update(workorder_params)
+        redirect_to production_board_path
+      end
     end
 
     def add_production
-      Production.create(production_params)
-
-      Workorder.find(params[:workorder_id]).update(machine: nil)
-      redirect_to production_board_path
+      production = Production.new(production_params)
+      if production.save
+        Workorder.find(params[:workorder_id]).update(machine: nil)
+        redirect_to production_board_path
+      else
+        redirect_to production_board_path, alert: production.errors.full_messages.join(' | ')
+      end
     end
 
     def set_workorder_to_waiting

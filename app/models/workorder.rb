@@ -5,7 +5,6 @@ class Workorder < ApplicationRecord
   belongs_to :user, optional: true
   belongs_to :machine, optional: true
   has_many   :productions, dependent: :nullify
-  has_many   :order_productions, through: :order, source: :productions
 
   validates :quantity, presence: true
   validates :quantity, numericality: { greater_than: 0.0 }
@@ -18,12 +17,7 @@ class Workorder < ApplicationRecord
   end
 
   def produced
-    @produced ||=
-      if order_productions.where(product: product).any?
-        order_productions.where(product: product).sum(:quantity).to_i
-      else
-        productions.where(product: product).sum(:quantity).to_i
-      end
+    @produced ||= productions.where(product: product).sum(:quantity).to_i
   end
 
   def remaining

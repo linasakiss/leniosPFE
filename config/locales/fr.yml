@@ -589,6 +589,8 @@ fr:
         no_internal_workorders: Aucun Bon interne n'est en attente
         no_workorders: Aucun Bon de travail n'est en attente
         pending: En Attente
+      update:
+        select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
       workorder:
         add_production: Ajouter production
         choose_collaborator: Choisir un employé
@@ -645,6 +647,8 @@ fr:
         in_production: En Production
         in_warehouses: En Stock
         waiting: En Attente
+      create:
+        internal_create_notice: Commande interne a été ajouté avec succèss
       edit:
         back: Vers les details de la commande
         edit_order: Modifier la commande
