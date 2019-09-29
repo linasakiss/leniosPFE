@@ -24,6 +24,8 @@ services:
     build:
       context: .
       dockerfile: ./docker/web/DockerFile
+      args:
+        - NGINX_CONF_PATH=docker/web/nginx-staging.conf
     ports:
       - 80:80
     networks:

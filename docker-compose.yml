@@ -27,6 +27,8 @@ services:
     build:
       context: .
       dockerfile: ./docker/web/DockerFile
+      args:
+        - NGINX_CONF_PATH=docker/web/nginx.conf
     depends_on:
       - app
       - selenium
