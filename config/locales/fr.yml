@@ -270,7 +270,7 @@ fr:
         link: retour
         name: Nom
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
-        no_production: " Aucune production n'est enregistrée sur cette machine."
+        no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
         price_history: Historique des prix
         production_list: Liste de toutes les Productions
