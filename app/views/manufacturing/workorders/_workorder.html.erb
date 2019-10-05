@@ -60,7 +60,12 @@
             <%= f.label :quantity %>
           </div>
           <div class="input-field" style="margin-bottom: 0px;">
-            <i class="material-icons prefix">settings_applications</i>
+            <i class="material-icons prefix">delete_forever</i>
+            <%= f.number_field :defective_quantity, step: 0.1 %>
+            <%= f.label :defective_quantity %>
+          </div>
+          <div class="input-field" style="margin-bottom: 0px;">
+            <i class="material-icons prefix">access_time</i>
             <%= f.number_field :duration, step: 0.1 %>
             <%= f.label :duration %>
           </div>

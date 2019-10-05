@@ -55,6 +55,12 @@
           <dd><%= t('activerecord.attributes.production.user') %></dd>
         </dl>
       </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production&.defective_quantity %></dt>
+          <dd><%= t('activerecord.attributes.production.defective_quantity') %></dd>
+        </dl>
+      </div>
     </div>
   </div>
 </div>
@@ -70,12 +76,14 @@
         <table class="highlight responsive-table">
           <%= render 'backend/versions/changes_header_production' %>
           <tbody>
-            <% @production.versions.each do |version|%>
-              <tr>
-                <td><%= version.whodunnit %></td>
-                <td><%=  JSON.parse(version.object_changes) %> </td>
-                <td><%=  JSON.parse(version.object_changes)['updated_at'][1] %> </td>
-              </tr>
+            <% @production.versions.drop(1).each do |version|%>
+              <% if !version.object.nil?%>
+                <tr>
+                  <td><%= version.whodunnit %></td>
+                  <td><%= JSON.parse(version.object_changes) %> </td>
+                  <td><%= JSON.parse(version.object_changes)['updated_at'][1] %> </td>
+                </tr>
+              <% end %>
             <% end %>
           </tbody>
         </table>

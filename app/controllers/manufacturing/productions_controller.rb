@@ -54,7 +54,7 @@ module Manufacturing
     end
 
     def production_params
-      params.require(:production).permit(:quantity, :duration, :product_id, :user_id, :company_id, :order_id, :machine_id, :date)
+      params.require(:production).permit(:quantity, :duration, :product_id, :user_id, :company_id, :order_id, :machine_id, :date , :defective_quantity)
     end
   end
 end

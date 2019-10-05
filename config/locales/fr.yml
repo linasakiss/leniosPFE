@@ -38,6 +38,7 @@ fr:
       production:
         created_at: Date
         date: Date
+        defective_quantity: Qte.Défectueuse
         duration: Durée
         machine: Station / Chaine
         order: Commande

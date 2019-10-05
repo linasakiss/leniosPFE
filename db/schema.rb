@@ -175,6 +175,7 @@ ActiveRecord::Schema.define(version: 2019_09_19_213156) do
     t.datetime "date"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.bigint "workorder_id"
+    t.float "defective_quantity", default: 0.0
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["order_id"], name: "index_productions_on_order_id"

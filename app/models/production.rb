@@ -1,6 +1,5 @@
 class Production < ApplicationRecord
   include WithUUID
-  has_paper_trail
 
   belongs_to :product
   belongs_to :user
@@ -8,6 +7,8 @@ class Production < ApplicationRecord
   belongs_to :order, optional: true
   belongs_to :machine, optional: true
   belongs_to :workorder, optional: true
+
+  has_paper_trail on: [:update]
 
   validates :quantity, presence: true
   validates :quantity, numericality: { greater_than: 0.0 }
