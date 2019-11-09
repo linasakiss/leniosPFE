@@ -1,6 +1,7 @@
 version: '3'
 volumes:
   postgres_data: {}
+  assets-volume: {}
 networks:
   bivision_stage: {}
 services:
@@ -14,7 +15,8 @@ services:
       args:
         - RAILS_ENV=staging
         - RAKE_ENV=staging
-
+    volumes:
+      - asset-volume:/public
     networks:
       - bivision_stage
 
@@ -28,5 +30,7 @@ services:
         - NGINX_CONF_PATH=docker/web/nginx-staging.conf
     ports:
       - 80:80
+    volumes:
+      - asset-volume:/public
     networks:
       - bivision_stage
