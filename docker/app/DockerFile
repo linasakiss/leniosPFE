@@ -28,6 +28,7 @@ COPY . .
 
 RUN bundle exec rake RAILS_ENV=${RAILS_ENV} assets:precompile
 
-EXPOSE 3000
+VOLUME ["$RAILS_ROOT/public"]
 
+EXPOSE 3000
 CMD ["bundle", "exec", "puma", "-C", "config/puma.rb"]
