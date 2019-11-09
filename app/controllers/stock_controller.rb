@@ -1,3 +1,3 @@
-class StockController < ApplicationController
+class StockController < BackendController
   layout 'backend'
 end

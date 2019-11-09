@@ -1,0 +1,19 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.navigator'), overview_products_navigator_index_path %>
+    <%= bc_link t('backend.breadcrumb.products.choose_product') %>
+<% end %>
+<div class="row">
+  <div class="col m2">
+
+    <%= render 'partials/searchable_nav', collection: @products, resource: t('activerecord.model.article') %>
+
+  </div>
+  <div id="js-browsable-content" class="col m10 s12">
+    <div class="panel">
+      <div class="panel-body center-align">
+        <p> <%= t('.choose_a_product') %></p>
+      </div>
+    </div>
+  </div>
+</div>

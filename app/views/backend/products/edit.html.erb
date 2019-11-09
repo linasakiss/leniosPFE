@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
     <%= bc_link  t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
-    <%= bc_link @product.name, product_path(@product) %>
+    <%= bc_link t('backend.breadcrumb.products.navigator'), overview_products_navigator_index_path %>
+    <%= bc_link @product.name, products_navigator_path(@product) %>
     <%= bc_link t('backend.breadcrumb.products.edit') %>
 <% end %>
 
@@ -17,7 +17,6 @@
 				</div>
 			</div>
 			<br>
-			<%= link_to t('.Back'), @product %> |
-			<%= link_to t('.products'), products_path %>
+				<%= link_to t('.Back'), products_navigator_path(@product) %>
 		</div>
 </div>

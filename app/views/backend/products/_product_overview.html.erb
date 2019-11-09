@@ -1,0 +1,122 @@
+
+<div class="row">
+    <div class="col m6 s12">
+        <%= render 'backend/products/partials/details' %>
+    </div>
+    <div class="col m6 s12">
+        <%= render 'backend/products/partials/stock', product: @product %>
+        <%= render 'backend/products/partials/characteristics', product: @product %>
+    </div>
+</div>
+
+
+<div class="panel" id="product-structure">
+    <div class="panel-heading">
+        <h4>Nomenclature / Composition
+            <%= component :tooltip , message: 'La liste de tous les ingrédients ou composants élémentaires entrant dans la composition d\'un article' %>
+        </h4>
+    </div>
+    <div class="panel-body align-center">
+        <div class="row scroll-x">
+            <%= render 'backend/products/product_tree' %>
+        </div>
+        <div class="row center-align">
+            <button class="waves-effect waves-light btn modal-trigger btn-flat" href="#modal1">Ajouter une composante</button>
+        </div>
+        <% if @product.components.any? %>
+            <hr>
+            <div class="result center-align">
+
+                <dl class="info-caption">
+                    <% if @product.components_total_price.is_a? String %>
+                        <%= component :alert do %>
+                            <%= component :tooltip, message: 'Actualiser les Prix d\'achat des composantes en appuyant sur : $' %>
+                            <%= @product.components_total_price %>
+                        <% end %>
+                    <% else %>
+                        <dt class="orange-indicator">
+                            <%= @product.components_total_price %>
+                        </dt>
+                    <% end %>
+                    <dd>Cout fix du produit (Matiere premiere)</dd>
+                </dl>
+            </div>
+            <br>
+
+        <% end %>
+    </div>
+</div>
+
+
+<!-- Modal Structure -->
+<div id="modal1" class="modal">
+    <div class="modal-content">
+        <div class="container center-align">
+            <h6> <%= t('.define_premiere')%> </h6><b><%= @product.name %></b><br><br>
+            <%= render 'backend/associations/form', product: @product  %>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.latest_transaction') %></h4>
+    </div>
+    <div class="panel-body">
+      <% if @product.transactions.count.positive? %>
+        <table class="highlight responsive-table">
+          <%= render 'backend/transactions/header', show_warehouse: true %>
+          <tbody>
+              <%= render partial: 'backend/transactions/transaction', collection: @product.transactions, locals: { show_warehouse: true } %>
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+        </div>
+      <% else %>
+        <div class="row">
+          <div class="col s12 center-align">
+            <%= t('.no_movement_warehouse')%>
+          </div>
+        </div>
+      <% end %>
+    </div>
+</div>
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.panel_heading') %></h4>
+    </div>
+    <div class="panel-body">
+    <%  if @product.productions.count.positive?  %>
+        <table class="highlight responsive-table">
+          <%= render 'manufacturing/productions/header' %>
+          <tbody>
+            <%= render partial: 'backend/productions/production', collection: @product.productions  %>
+
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+          <%  link_to t('.production_list'), productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+        </div>
+    <%  else  %>
+        <div class="row">
+          <div class="col s12 center-align">
+            <%= t('.no_production') %>
+          </div>
+        </div>
+    <%  end %>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('.modal').modal();
+    });
+</script>

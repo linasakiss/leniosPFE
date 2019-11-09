@@ -1,9 +1,10 @@
 module Ordering
   class OrdersController < OrderingController
     before_action :set_order, except: %w[index new create board new_internal]
+
     def index
       @customers = Customer.all
-      @orders = Order.external.includes(:customer).filtred_params(params).order(duedate: :asc)
+      @orders = Order.external.includes(:customer).filtred_params(params).order(id: :desc)
       @customer = Customer.find params['customer'] if params['customer']
     end
 

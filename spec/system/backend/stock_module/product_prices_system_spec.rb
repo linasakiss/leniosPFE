@@ -13,7 +13,7 @@ RSpec.describe 'Product Prices management', type: :system do
 
   it 'enables me to add a  sell price to a new product' do
     visit "/products/#{@product.id}"
-    click_on "Ajouter un Prix d'achat et un prix de vente a cet article"
+    click_on "Ajouter un Prix d'achat ou un prix de vente a cet article"
 
     click_button 'Définissez un nouveaux prix de vente'
     within find('#sell-price-modal') do
@@ -25,7 +25,7 @@ RSpec.describe 'Product Prices management', type: :system do
 
   it 'enables me to add a buy price to a new product ' do
     visit "/products/#{@product.id}"
-    click_on "Ajouter un Prix d'achat et un prix de vente a cet article"
+    click_on "Ajouter un Prix d'achat ou un prix de vente a cet article"
     click_button "Définissez un nouveaux prix d'achat"
 
     within find('#buy-price-modal') do
@@ -37,7 +37,7 @@ RSpec.describe 'Product Prices management', type: :system do
 
   it 'enables me to edit a sell price to an old product' do
     visit "/products/#{@product.id}"
-    click_on "Ajouter un Prix d'achat et un prix de vente a cet article"
+    click_on "Ajouter un Prix d'achat ou un prix de vente a cet article"
 
     click_button 'Définissez un nouveaux prix de vente'
     within find('#sell-price-modal') do
@@ -57,7 +57,7 @@ RSpec.describe 'Product Prices management', type: :system do
 
   it 'enables me to edit a buy price to an old product' do
     visit "/products/#{@product.id}"
-    click_on "Ajouter un Prix d'achat et un prix de vente a cet article"
+    click_on "Ajouter un Prix d'achat ou un prix de vente a cet article"
     click_button "Définissez un nouveaux prix d'achat"
 
     within find('#buy-price-modal') do

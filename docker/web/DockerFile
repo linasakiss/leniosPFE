@@ -4,6 +4,8 @@ FROM nginx
 # Install dependencies
 RUN apt-get update -qq && apt-get -y install apache2-utils
 
+ARG NGINX_CONF_PATH
+
 # establish where Nginx should look for files
 ENV RAILS_ROOT /var/www/Bivision
 
@@ -16,7 +18,7 @@ RUN mkdir log
 COPY public public/
 
 # Copy Nginx config template
-COPY docker/web/nginx.conf /tmp/docker.nginx
+COPY ${NGINX_CONF_PATH} /tmp/docker.nginx
 
 # substitute variable references in the Nginx config template for real values from the environment
 # put the final config in its place

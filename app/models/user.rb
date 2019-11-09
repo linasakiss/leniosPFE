@@ -17,6 +17,10 @@ class User < ApplicationRecord
            :recoverable, :rememberable, :trackable, :validatable
   end
 
+  def full_name
+    "#{firstname} #{lastname}"
+  end
+
   def assign_default_role
     add_role(:administrator) if User.all.count == 1
   end

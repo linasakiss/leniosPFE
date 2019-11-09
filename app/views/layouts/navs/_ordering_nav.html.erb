@@ -1,6 +1,4 @@
 <ul>
-  <li class="<%= 'active' if controller_name == 'orders' && params[:action] == "board" %>"><%= link_to board_orders_path do %><i class="material-icons">contact_phone</i><%= t('.ordering_board')%><% end %></li>
-  <li class="<%= 'active' if controller_name == 'orders' && params[:action] == "index"%>"><%= link_to orders_path do %><i class="material-icons">assignment</i><%= t('.orders_list')%><% end %></li>
-  <li class="<%= 'active' if controller_name == 'customers' %>"><%= link_to customers_path do %><i class="material-icons">contact_phone</i><%= t('.customers')%><% end %></li>
-  
+  <li class="<%= 'active' if controller_name == 'orders' && action_name == "board" %>"><%= link_to board_orders_path do %><i class="material-icons">contact_phone</i><%= t('.ordering_board')%><% end %></li>
+  <li class="<%= 'active' if controller_name == 'orders' && action_name == "index"%>"><%= link_to orders_path do %><i class="material-icons">assignment</i><%= t('.orders_list')%><% end %></li>
 </ul>

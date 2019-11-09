@@ -23,7 +23,7 @@ module Manufacturing
     def create
       @production = Productions::Finder.find_product(@current_company, production_params, params[:product_name])
       if @production.save
-        redirect_to productions_path, notice: t('.notice')
+        redirect_to board_orders_path, notice: t('.notice')
       else
         render :new, alert: t('.alert')
       end
@@ -54,7 +54,7 @@ module Manufacturing
     end
 
     def production_params
-      params.require(:production).permit(:quantity, :duration, :product_id, :user_id, :company_id, :order_id, :machine_id, :date , :defective_quantity)
+      params.require(:production).permit(:quantity, :duration, :product_id, :user_id, :company_id, :order_id, :machine_id, :date, :defective_quantity, :workorder_id)
     end
   end
 end

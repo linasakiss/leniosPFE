@@ -62,6 +62,15 @@ Rails.application.routes.draw do
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end
 
+    # Stock : Module
+    scope module: :stock do
+      resources :products, as: 'products_navigator', path: 'articles', only: [:show] do
+        collection do
+          get 'overview'
+        end
+      end
+    end
+
     # Ordering : Orders Management
     scope module: :ordering do
       resources :customers

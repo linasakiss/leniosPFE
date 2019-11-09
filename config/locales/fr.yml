@@ -128,8 +128,10 @@ fr:
       productions:
         index: Productions
       products:
+        choose_product: Choisir un Article
         edit: Modifier
         index: Articles
+        navigator: Navigateur des Articles
         new: Nouveau
       users:
         index: Utilisateurs
@@ -206,13 +208,6 @@ fr:
         define_buy_price: Définissez un nouveaux prix d'achat
         define_sell_price: Définissez un nouveaux prix de vente
     products:
-      characteristics:
-        add_product_characteristic: Ajouter une Caractéristique de l'article
-        characteristic: Caractéristique
-        characteristic_placeholder: 'Example : Poids'
-        confirmation_message: Êtes-vous sûre de vouloir supprimer cette Caractéristique?
-        product_characteristics: Caractéristiques de l'article
-        value: valeur
       create:
         created: l'article a été créé avec succès
       create_warehouse_product:
@@ -225,7 +220,6 @@ fr:
       edit:
         Back: Retour
         edit_product: Modification du produit
-        products: Articles
       form:
         article_references: Références de l'article ? (Optionelle)
         code: Code-barres / QR-Code
@@ -235,7 +229,8 @@ fr:
         name: Nom
         reference: Référence de l'article
       header:
-        action: Action
+        action: Action de stock
+        delete: Supprimer
       index:
         all: Tous
         final_product: Produit fini
@@ -246,42 +241,54 @@ fr:
       new:
         link: retour
         panel_heading: Ajouter un Article
+      partials:
+        characteristics:
+          add_product_characteristic: Ajouter une Caractéristique de l'article
+          characteristic: Caractéristique
+          characteristic_placeholder: 'Example : Poids'
+          confirmation_message: Êtes-vous sûre de vouloir supprimer cette Caractéristique?
+          product_characteristics: Caractéristiques de l'article
+          value: valeur
+        details:
+          add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente a cet article
+          code: Bar-code / QR-code
+          customer_reference: Référence client
+          final_product: Produit Fini
+          name: Nom
+          price_history: Historique des prix
+          raw_material: Matière première
+          reference: Référence
+          refresh_sel_price: Actualiser le prix d'achat et de vente
+          selling_price: Prix de vente
+          total_cost: Coût total du produit (Prix d'achat)
+          wording: libellé
+        stock:
+          in_stock: Entrée en Stock
+          out_stock: Sortie de Stock
+          stock_management: Gestion de stock
+          total_quantity: Quantitée totale
       price_history:
         bc_link: Historique des prix
         buy_price: Prix d'achat
         create_date: Date de creation
-        price_history: Historique des prix d'achats
+        price_history: Historique des prix
         selling_price: Prix de vente
       product:
+        confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
         final_product: Produit fini
         raw_material: Matiere Premiere
       product_component:
         close: Fermer
         define_buy_price: Definisser le prix d'achat
         define_premiere: Definisser la Matiere Premiere pour
-      show:
-        add_sell_purchase_price: Ajouter un Prix d'achat et un prix de vente a cet article
+      product_overview:
         close: fermé
-        code: Bar-code / QR-code
-        confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
-        customer_reference: Référence client
         define_premiere: Definisser la Matiere Premiere pour
-        final_product: Cet article est utilise comme Produit Fini <br>
         latest_transaction: Dernières Transactions
-        link: retour
-        name: Nom
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
         no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
-        price_history: Historique des prix
         production_list: Liste de toutes les Productions
-        raw_material: Cet article est utilise comme Matiere premiere <br>
-        reference: Référence
-        refresh_sel_price: Actualiser le prix d'achat et de vente
-        selling_price: Prix de vente
-        total_cost: Coût total du produit (Prix d'achat)
-        total_quantity: Quantitée totale
-        wording: libellé
       update:
         product_updated: l'article a été mis a jour avec succès
     transactions:
@@ -515,23 +522,26 @@ fr:
       who_are_we: Qui sommes nous?
     navs:
       manufacturing_nav:
-        machines: Machines
         production_board: Tableau de Production
         productions_list: Listes des productions
       ordering_nav:
-        customers: Clients
         ordering_board: Tableau de Commande
         orders_list: Listes des commandes
-      sidenav_core:
-        board: Tableau de bord
-        orders: Commandes
-        production: Production
-        stock: Stock
-      stock_nav:
-        add_warehouse: Ajouter un Entrepot
-        delivery_notes: Bon de Livraison
+      settings_nav:
+        customers: Clients
+        machines: Machines
         products: Articles
         warehouses: Entrepots
+      sidenav_core:
+        board: Tableau de bord
+        configuration: Administarion et Configuration
+        orders: Commandes
+        production: Production
+        settings: Paramétrage
+        stock: Stock
+      stock_nav:
+        articles_overview: Navigateur des articles
+        delivery_notes: Bon de Livraison
   manufacturing:
     machine:
       panel_head: Ajouter un Client
@@ -600,6 +610,7 @@ fr:
         in_warehouses: En Stock
         launch: Lancer
         order: Commande
+        quantity: Quantitée
         stop: Arrêter
         to_waiting: En Attente
         tooltip:
@@ -683,6 +694,13 @@ fr:
         message: Partiel. livrée
       partially_produced:
         message: Partiel. produite
+  partials:
+    searchable_nav:
+      choose_a: Choisissez Un
+  stock:
+    products:
+      overview:
+        choose_a_product: Veuillez Choisir Un Article
   users:
     sessions:
       order_alert: Un Problème est survenue

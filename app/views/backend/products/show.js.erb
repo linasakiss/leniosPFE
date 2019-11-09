@@ -1,0 +1,4 @@
+$("#js-browsable-content").html("<%= j render 'product_overview' %>");
+$('#loading-bar').addClass('hide');
+$('span.breadcrumb').html("<%= @product.name %>");
+history.pushState(null, "seite 2", "<%= @product.id %>");

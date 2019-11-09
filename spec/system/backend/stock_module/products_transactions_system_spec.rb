@@ -25,6 +25,7 @@ RSpec.describe 'Products transactions management', type: :system, js: true do
     end
 
     expect(page).to have_text('120.0')
+    visit product_path(@product)
     expect(page).to have_text(Time.zone.today.strftime('%Y-%m-%d').to_s)
   end
   ## TODO: For mehdi

@@ -12,7 +12,7 @@
           <div class="collapsible-body">
             <% if @workorder.product.final_product_associations.count.zero? %>
             <%= component :alert do %>
-              <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, product_path(@workorder.product) , class: 'blue-text'%>
+              <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
             <% end %>
             <% else %>
               <%= render 'workorder_components' %>

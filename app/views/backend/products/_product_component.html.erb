@@ -11,7 +11,7 @@
     </div>
     <div class="card-content center-align">
       <h3>
-        <p><%= link_to association.component.name, product_path(association.component) %></p>
+        <p><%= link_to association.component.name, products_navigator_path(association.component) %></p>
       </h3>
       <small>
         <% if association.component.prices.any? %>
@@ -34,7 +34,7 @@
 <ul>
   <% association.component.final_product_associations.each do |sub_association| %>
     <li>
-      <%= render 'product_component', association: sub_association %>
+      <%= render 'backend/products/product_component', association: sub_association %>
     </li>
   <% end %>
 </ul>

@@ -20,7 +20,7 @@ RSpec.describe 'Products management', type: :system do
 
     expect(page).to have_text('Mon Article')
 
-    click_on 'retour'
+    visit '/products'
 
     click_on 'add_circle_outline'
 
@@ -41,11 +41,10 @@ RSpec.describe 'Products management', type: :system do
     click_button 'Modifier ce(tte) Article'
 
     expect(page).to have_text('Modified Article')
-    expect(page).to have_text('Cet article est utilise comme Matiere premiere')
   end
 
   it 'enables me to delete products' do
-    visit "/products/#{@product.id}"
+    visit products_path
     click_on 'delete'
 
     expect(page).to_not have_text(@product.name)

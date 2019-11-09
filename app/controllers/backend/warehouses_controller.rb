@@ -3,7 +3,7 @@ module Backend
     before_action :find_warehouse, only: %i[show edit update destroy]
 
     def index
-      @warehouses = Warehouse.all
+      @warehouses = Warehouse.all.filtred_params(params)
     end
 
     def show

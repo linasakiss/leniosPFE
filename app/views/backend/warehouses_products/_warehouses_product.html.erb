@@ -1,5 +1,5 @@
 <tr>
-  <td><%= link_to warehouses_product.product.name, product_path(warehouses_product.product) %></td>
+  <td><%= link_to warehouses_product.product.name, products_navigator_path(warehouses_product.product) %></td>
   <td><%= t('.raw_material') if warehouses_product.product.is_component %>
   <%= ' / ' if warehouses_product.product.is_final_product && warehouses_product.product.is_component %>
   <%= t('.final_product') if warehouses_product.product.is_final_product %></td>

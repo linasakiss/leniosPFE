@@ -74,6 +74,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
 
     visit '/orders/board'
     click_on(class: "extend-order-#{@order.id}")
+    sleep(1)
     click_on 'edit'
 
     expect(page.current_path).to eq edit_order_path(@order)

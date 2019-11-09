@@ -10,6 +10,7 @@ module Backend
     def show
       @association = Association.new
       @production = @product.productions.new
+      @warehouses = Warehouse.all
     end
 
     def new
@@ -22,8 +23,8 @@ module Backend
       @product = Product.new(product_params)
       respond_to do |format|
         if @product.save
-          format.html { redirect_to @product, notice: t('.created') }
-          format.json { render :show, status: :created, location: @product }
+          format.html { redirect_to products_path, notice: t('.created') }
+          format.json { render :show, status: :created, location: products_path }
         else
           format.html { render :new }
           format.json { render json: @product.errors, status: :unprocessable_entity }
@@ -41,7 +42,7 @@ module Backend
     end
 
     def update
-      path = product_params[:custom_fields].present? ? product_path(@product, anchor: 'characteristic-panel') : @product
+      path = product_params[:custom_fields].present? ? products_navigator_path(@product, anchor: 'characteristic-panel') : products_navigator_path(@product)
 
       respond_to do |format|
         if @product.update(product_params)
@@ -65,7 +66,7 @@ module Backend
     def destroy_characteristic
       custom_fields = @product.custom_fields
       @product.update(custom_fields: custom_fields.without(params[:characteristic]))
-      redirect_to product_path(@product, anchor: 'characteristic-panel'), notice: t('.product_updated')
+      redirect_to products_navigator_path(@product, anchor: 'characteristic-panel'), notice: t('.product_updated')
     end
 
     def price_history; end

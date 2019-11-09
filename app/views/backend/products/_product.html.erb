@@ -1,5 +1,6 @@
 <tr>
-  <td><%= link_to product.name, product %></td>
+  <td><%= product.name %></td>
+  <td><%= product.reference.presence || 'N/A' %></td>
   <td><%= t('.raw_material') if product.is_component %>
   <%= ' / ' if product.is_final_product && product.is_component %>
   <%= t('.final_product') if product.is_final_product %></td>
@@ -7,6 +8,9 @@
   <td>
     <a class='dropdown-trigger btn light-green lighten-2' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons'>add_box</i></a>
     <a class='dropdown-trigger btn red accent-1' href='#' data-target='out-product-<%= product.id %>'><i class='material-icons'>indeterminate_check_box</i></a>
+  </td>
+  <td>
+    <%= link_to icon('delete'), product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
   </td>
 </tr>
 

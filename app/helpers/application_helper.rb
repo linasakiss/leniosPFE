@@ -19,4 +19,8 @@ module ApplicationHelper
       end
     end
   end
+
+  def bool_to_icon(bool)
+    bool ? icon('check') : icon('close')
+  end
 end

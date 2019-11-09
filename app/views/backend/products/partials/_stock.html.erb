@@ -1,0 +1,65 @@
+<div class="panel">
+  <div class="panel-heading">
+      <h4><%= t('.stock_management') %></h4>
+  </div>
+  <div class="panel-body center-align">
+    <div class="row">
+        <div class="col s6">
+            <dl class="info-caption">
+                <i class="material-icons small">filter_none</i><br>
+                <dt class="orange-indicator"><%= @product.quantity %></dt>
+                <dd><%= t('.total_quantity') %></dd>
+            </dl>
+        </div>
+        <% @product.warehouses_products.each do |warehouse_product| %>
+            <div class="col s6">
+                <dl class="info-caption">
+                <i class="material-icons small">home</i><br>
+                <dt><%= warehouse_product.quantity %></dt>
+                <dd><%= warehouse_product.warehouse.name %></dd>
+                </dl>
+            </div>
+        <% end %>
+    </div>
+    <a class='dropdown-trigger btn light-green lighten-2' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons left'>add_box</i><%= t('.in_stock') %></a>
+    <a class='dropdown-trigger btn red accent-1' href='#' data-target='out-product-<%= product.id %>'><i class='material-icons left'>indeterminate_check_box</i><%= t('.out_stock') %></a>
+  </div>
+</div>
+
+<!-- Dropdown Structure -->
+
+<ul id='in-product-<%= product.id %>' class='dropdown-content'>
+  <% @warehouses.each do |warehouse| %>
+    <li>
+      <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
+        warehouse_id: warehouse.id,
+        type: 'in',
+        product_id: product.id),
+      remote: true %>
+    </li>
+  <% end %>
+</ul>
+
+<ul id='out-product-<%= product.id %>' class='dropdown-content'>
+  <% @warehouses.each do |warehouse| %>
+    <li>
+      <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
+        warehouse_id: warehouse.id,
+        type: 'out',
+        product_id: product.id),
+      remote: true %>
+    </li>
+  <% end %>
+</ul>
+
+<!-- ADD this for (remote) modal transaction forms -->
+<div id="modal-transaction" class="modal">
+</div>
+<!--  -->
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('.modal').modal();
+        $('.dropdown-trigger').dropdown();
+    });
+</script>

@@ -1,0 +1,85 @@
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= @product.name %></h4>
+        <div class="action-box">
+            <%= link_to icon('edit'), edit_product_path(@product), class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row scroll-x">
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= @product.name %></dt>
+                    <dd><%=  t('.name') %></dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= @product.reference.presence || 'N/A' %></dt>
+                    <dd><%=  t('.reference') %></dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= @product.customer_reference.presence || 'N/A' %></dt>
+                    <dd><%=  t('.customer_reference') %></dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= @product.code.presence || 'N/A' %></dt>
+                    <dd><%=  t('.code') %></dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= bool_to_icon(@product.is_component) %></dt>
+                    <dd><%=  t('.raw_material') %></dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= bool_to_icon(@product.is_final_product) %></dt>
+                    <dd><%=  t('.final_product') %></dd>
+                </dl>
+            </div>
+        </div>
+
+        <% if @product.prices.any? %>
+            <div class="row">
+                <div class="col s6">
+                    <dl class="info-caption">
+                        <dt class="red-indicator"><%= @product.total_cost %> (<%= @product.buy_price || 0 %>) TND</dt>
+                        <dd><%=  t('.total_cost') %></dd>
+                    </dl>
+                </div>
+                <div class="col s6">
+                    <dl class="info-caption">
+                        <dt class="green-indicator"><%= @product.sell_price %> TND</dt>
+                        <dd><%=  t('.selling_price') %></dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="row center-align">
+            <dl class="info-caption">
+                <dt class="orange-indicator"><%= @product.tag_name %></dt>
+                <dd><%=  t('.wording') %></dd>
+            </dl>
+            </div>
+            <div class="row">
+                <div class="col s12 center-align">
+                    <%= link_to t('.refresh_sel_price'), new_product_price_path(@product), class: 'btn btn' %><br>
+                    <%= link_to price_history_product_path(@product), class: "waves-effect waves-light btn btn-flat" do %>
+                        <i class="material-icons left">history</i><%= t('.price_history')%></a>
+                    <% end %>
+                </div>
+            </div>
+        <% else %>
+            <div class="row">
+                <div class="col s12 center-align">
+                <%= link_to t('.add_sell_purchase_price'), new_product_price_path(@product), class: 'btn' %>
+                </div>
+            </div>
+        <% end %>
+    </div>
+</div>
