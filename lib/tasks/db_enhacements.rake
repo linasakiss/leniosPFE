@@ -16,10 +16,6 @@ Rake::Task['db:create'].enhance do
   Rake::Task['db:extensions'].invoke
 end
 
-Rake::Task['db:migrate'].enhance do
-  Rake::Task['db:extensions'].invoke
-end
-
 Rake::Task['db:test:purge'].enhance do
   Rake::Task['db:extensions'].invoke
 end
