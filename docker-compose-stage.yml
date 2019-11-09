@@ -16,7 +16,7 @@ services:
         - RAILS_ENV=staging
         - RAKE_ENV=staging
     volumes:
-      - asset-volume:/public
+      - asset-volume:/var/www/Bivision/public
     networks:
       - bivision_stage
 
