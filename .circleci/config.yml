@@ -95,7 +95,7 @@ jobs:
       - run:
           name: Prune and clean Up Environment
           command: |
-            yes | docker system prune -a
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP "yes | docker system prune -a"
       - run:
           name: Build images and run containers
           command: |
