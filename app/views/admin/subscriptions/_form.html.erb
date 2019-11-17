@@ -1,0 +1,53 @@
+<%= form_for [:admin,@subscription] do |f| %>
+    <% if @subscription.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@subscription.errors.count, "error") %> prohibited this Subscription from being saved:</h2>
+            <ul>
+              <% @subscription.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+              <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field">
+      <p> <%= f.label :company %></p>
+        <%= f.collection_select :company_id, @companies, :id, :name  %>
+    </div>
+
+    <div class="input-field">
+      <p> <%= f.label :subscription_type %></p>
+        <%= f.collection_select :subscription_type_id, @subscription_types, :id, :name  %>
+    </div>
+
+    <div class="input-field">
+        <i class="material-icons prefix">timer</i>
+
+        <%= f.label :start_date %>
+        <%= f.text_field :start_date, class: 'datepicker' %>
+    </div>
+
+    <div class="input-field">
+        <i class="material-icons prefix">timer</i>
+
+        <%= f.label :end_date %>
+        <%= f.text_field :end_date, class: 'datepicker' %>
+    </div>
+
+    <div class="input-field ">
+        <i class="material-icons prefix">bookmark_border</i>
+        <%= f.label :total_price %>
+        <%= f.number_field :total_price %>
+    </div>
+
+   <div class="input-field">
+      <p> <%= f.label :status %></p>
+        <%= f.collection_select :state, Subscription.states.map{ |a| [a.first,a.first] },  :first, :second %>
+    </div>
+
+  <br>
+  <div class="actions">
+    <%= f.submit class: 'btn' %>
+  </div>
+  <br>
+<% end %>

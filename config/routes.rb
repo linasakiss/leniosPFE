@@ -21,6 +21,8 @@ Rails.application.routes.draw do
     get 'dashboard', to: 'pages#index'
     get '/', to: 'pages#index'
     resources :company_types
+    resources :subscription_types
+    resources :subscriptions
     resources :companies do
       resources :users
     end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_09_19_213156) do
+ActiveRecord::Schema.define(version: 2019_10_15_201042) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -217,6 +217,30 @@ ActiveRecord::Schema.define(version: 2019_09_19_213156) do
     t.index ["resource_type", "resource_id"], name: "index_roles_on_resource_type_and_resource_id"
   end
 
+  create_table "subscription_types", force: :cascade do |t|
+    t.string "name"
+    t.integer "user_included", default: 0
+    t.float "base_price", default: 0.0
+    t.boolean "ordering", default: false
+    t.boolean "manufacturing", default: false
+    t.boolean "stock", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "subscriptions", force: :cascade do |t|
+    t.datetime "start_date"
+    t.datetime "end_date"
+    t.integer "state", default: 0
+    t.float "total_price", default: 0.0
+    t.bigint "subscription_type_id"
+    t.bigint "company_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_subscriptions_on_company_id"
+    t.index ["subscription_type_id"], name: "index_subscriptions_on_subscription_type_id"
+  end
+
   create_table "table_company_users", id: :serial, force: :cascade do |t|
     t.integer "company_id"
     t.integer "user_id"
@@ -343,6 +367,8 @@ ActiveRecord::Schema.define(version: 2019_09_19_213156) do
   add_foreign_key "productions", "users"
   add_foreign_key "productions", "workorders"
   add_foreign_key "products", "companies"
+  add_foreign_key "subscriptions", "companies"
+  add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "transactions", "orders"
   add_foreign_key "transactions", "products"
   add_foreign_key "warehouses", "companies"

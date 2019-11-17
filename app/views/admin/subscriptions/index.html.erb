@@ -1,0 +1,45 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Company Subscriptions', admin_subscriptions_path %>
+<% end %>
+
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Abonnements <span class="badge">total <%= @subscription.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_admin_subscription_path(@company), class: "btn-floating #{ 'pulse' unless Subscription.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th><%=t('activerecord.attributes.models.company') %></th>
+               <th><%=t('activerecord.attributes.models.subscription_type') %></th>
+              <th><%=t('activerecord.attributes.subscription.start_date') %></th>
+              <th><%=t('activerecord.attributes.subscription.end_date') %></th>
+              <th><%=t('activerecord.attributes.subscription.total_price') %></th>
+              <th><%=t('activerecord.attributes.subscription.state') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @subscription.each do |subscription| %>
+                <tr>
+                  <td><%=link_to subscription.company.try(:name), admin_subscription_path(subscription.id) %></td>
+                  <td><%= subscription.subscription_type.try(:name) %></td>
+                  <td><%= subscription.start_date %></td>
+                  <td><%= subscription.end_date %></td>
+                  <td><%= subscription.total_price %></td>
+                  <td>
+                    <%= subscription.state%>
+                 </td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>
+
+<br>

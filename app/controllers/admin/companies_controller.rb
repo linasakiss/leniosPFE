@@ -22,6 +22,7 @@ module Admin
     end
 
     def show
+      @subscriptions = Subscription.where(company_id: params[:id])
       @employees = User.all
     end
 

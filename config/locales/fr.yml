@@ -49,6 +49,18 @@ fr:
         Type: Type
         name: Nom
         quantity: Quantité
+      subscription:
+        end_date: Date D'expiration
+        start_date: Date d'activation
+        state: État
+        total_price: Prix Total
+      subscription_types:
+        base_price: Prix de base
+        manufacturing: Productions
+        name: Nom
+        ordering: Commandes
+        stock: Stock
+        user_included: Utilisateur inclus
       transactions:
         created_at: crée le
         quantity: Quantitée
@@ -72,6 +84,8 @@ fr:
       order: Commande
       product: Article
       products: Articles
+      subscription: Abonnement
+      subscription_type: Type d"abonnement
       user: Utilisateur
       warehouse: Entrepot
     pdfs:
@@ -90,6 +104,12 @@ fr:
     company_types:
       new:
         add_company_type: Ajouter Type de Societée
+    subscription_types:
+      new:
+        add_subscription_type: Ajouter type d'abonnement
+    subscriptions:
+      new:
+        add_subscription: Ajouter Abonnement
   backend:
     associations:
       create:
@@ -147,6 +167,7 @@ fr:
         edit_company: Modifier la configuration de la sociétée
       show:
         company_info: Information de la société
+        no_subscription: Aucun Abonnement n'est actif.
       update:
         alert: Une erreur a eu lieu
         notice: Société mise à jour avec succès

@@ -1,0 +1,22 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Company Types', admin_subscription_types_path %>
+    <%= bc_link 'configuration ' + @subscription_type.name %>
+<% end %>
+
+
+<div class="row">
+    <br>
+		<div class="col s12 m6 offset-m3">
+			<div class="panel">
+				<div class="panel-heading">
+					<h4 >Parametrage Subscription Type</h4>
+				</div>
+				<div class="panel-body">
+				  <%= render 'form', subscription_type: @subscription_type %>
+				</div>
+			</div>
+			<br>
+		  <%= link_to 'Back', admin_subscription_types_path %>
+		</div>
+</div>

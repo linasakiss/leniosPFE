@@ -1,0 +1,62 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Company Subscriptions', admin_subscriptions_path %>
+    <%= bc_link 'Abonnement ' + @subscription.company.name %>
+<% end %>
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Information sur l'abonnement</h4>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_admin_subscription_path(@subscription), class: "btn-floating" %>
+        </div>
+        <div class="action-box">
+          <%= link_to icon('delete'), admin_subscription_path , method: :delete, data: { confirm: "Are you sure ? The subscription will be destroyed !" }, class: "btn-floating red accent-1" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription.company.name %></dt>
+                    <dd>Nom de la societée</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription.subscription_type.try(:name)%></dt>
+                    <dd>Type d'abonnement</dd>
+                </dl>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription.start_date %></dt>
+                    <dd>Date Début Abonnement</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription.end_date %></dt>
+                    <dd>Date Fin Abonnement</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription.total_price %></dt>
+                    <dd>Prix total</dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription.state %></dt>
+                    <dd>Etat Abonnement</dd>
+                </dl>
+            </div>
+        </div>
+
+    </div>
+</div>

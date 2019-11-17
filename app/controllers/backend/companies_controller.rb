@@ -1,6 +1,8 @@
 module Backend
   class CompaniesController < BackendController
-    def show; end
+    def show
+      @subscriptions = Subscription.where(company_id: params[:id])
+    end
 
     def edit; end
 

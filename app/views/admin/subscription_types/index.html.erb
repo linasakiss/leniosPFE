@@ -1,0 +1,55 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Company Types', admin_subscription_types_path %>
+<% end %>
+
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Type d"abonnements <span class="badge">total <%= @subscription_types.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_admin_subscription_type_path(@company), class: "btn-floating #{ 'pulse' unless SubscriptionType.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th><%=t('activerecord.attributes.subscription_types.name') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.user_included') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.base_price') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.ordering') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.manufacturing') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.stock') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @subscription_types.each do |subscription_types| %>
+                <tr>
+                  <td><%=link_to subscription_types.name, admin_subscription_type_path(subscription_types.id) %></td>
+                  <td><%= subscription_types.user_included %></td>
+                  <td><%= subscription_types.base_price %></td>
+                  <td>
+                    <% if subscription_types.ordering == true then %>
+                        <%= icon('check')  %> <% else %> <%= icon('close') %>
+                      <% end %>
+                 </td>
+                  <td>
+                    <% if subscription_types.manufacturing == true then %>
+                        <%=icon('check')  %> <% else %> <%= icon('close') %>
+                      <% end %>
+                  </td>
+                  <td>
+                    <% if subscription_types.stock == true then %>
+                      <%=icon('check')  %> <% else %> <%= icon('close') %>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>
+
+<br>
