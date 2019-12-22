@@ -31,6 +31,6 @@ services:
     ports:
       - 80:80
     volumes:
-      - asset-volume:/public
+      - asset-volume:/var/www/Bivision/public
     networks:
       - bivision_stage
