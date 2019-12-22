@@ -10,7 +10,7 @@
         <div class="progress" style="margin:0.5rem 0 0.2rem 0">
            <div class="determinate" style="width: <%= produced.percent_of(workorder.quantity) %>%"></div>
         </div>
-        <span> <small><%= t('.quantity') %> : </small> <strong><%= workorder.quantity.to_i - produced %></strong></span>
+        <span> <small><%= t('.quantity_to_produce') %> : </small> <strong><%= workorder.quantity.to_i - produced %></strong></span>
       </div>
         <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
           <span class="card-title grey-text text-darken-4"><%= workorder&.product&.name %>

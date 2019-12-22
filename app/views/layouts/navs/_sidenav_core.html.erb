@@ -46,7 +46,7 @@
 
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
-        <li class="<%= 'active' if controller.class.parent.name == 'Stock' || controller_name == 'delivery_notes' %>">
+        <li class="<%= 'active' if controller.class.parent.name == 'Stock' || controller_name == 'delivery_notes' || ("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
           <a class="collapsible-header"><%= t('.stock')%><i class="material-icons">arrow_drop_down</i></a>
           <div class="collapsible-body">
             <%= render 'layouts/navs/stock_nav' %>
@@ -83,7 +83,7 @@
 
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
-        <li class="<%= 'active' if %w(products warehouses customers machines).include?(controller_name) && controller.class.parent.name != 'Stock' %>">
+        <li class="<%= 'active' if %w(products warehouses customers machines).include?(controller_name) && controller.class.parent.name != 'Stock' && !("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
           <a class="collapsible-header"><%= t('.settings')%> <i class="material-icons">arrow_drop_down</i></span></a>
           <div class="collapsible-body">
             <%= render 'layouts/navs/settings_nav' %>

@@ -7,14 +7,17 @@ module Backend
       @price = @product.prices.new
     end
 
+    def new_buy
+      @price = @product.prices.new
+    end
+
     def create
       @price = @product.prices.new(price_params)
-
       respond_to do |format|
         if @price.save
-          @product.prices.create(price_type: 1, amount: @product.sell_price) if price_params[:price_type] == 'buy'
-          @product.prices.create(price_type: 0, amount: @product.buy_price) if price_params[:price_type] == 'sell'
-          format.html { redirect_to @product, notice: t('.created') }
+          @product.prices.create(price_type: 1, amount: @product.sell_price) if price_params[:price_type] == '0'
+          @product.prices.create(price_type: 0, amount: @product.buy_price) if price_params[:price_type] == '1'
+          format.html { redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product), notice: t('.created')) }
           format.json { render :show, status: :created, location: @product }
         else
           format.html { render :new }

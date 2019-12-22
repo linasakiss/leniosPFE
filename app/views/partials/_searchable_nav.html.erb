@@ -1,12 +1,12 @@
 
-<%= link_to icon('search'), '#', class: "btn-floating toggle-searchable-nav hide-on-med-and-up", style: "position: fixed; z-index: 100" %>
+<%= link_to icon('search'), 'javascript:void(0);', class: "btn-floating toggle-searchable-nav hide-on-med-and-up", style: "position: fixed; z-index: 100;bottom:20px" %>
 
 <div class="panel searchable-nav">
   <div class="panel-heading">
     <h4><%= t('.choose_a') %> <%= resource %></h4>
 
     <div class="action-box hide-on-med-and-up">
-      <%= link_to icon('arrow_back'), '#', class: "btn-floating toggle-searchable-nav" %>
+      <%= link_to icon('arrow_back'), 'javascript:void(0);', class: "btn-floating toggle-searchable-nav" %>
     </div>
   </div>
   <div class="panel-body">
@@ -34,12 +34,12 @@
       $(this).addClass('active');
 
       if ($(window).width() < 600){
-        $(".searchable-nav").slideToggle();
+        $(".searchable-nav").toggle('slow');
       }
     })
 
     $(".toggle-searchable-nav").click(function(){
-      $(".searchable-nav").slideToggle();
+      $(".searchable-nav").toggle('slow');
     });
 
     $(window).bind('popstate', function(){

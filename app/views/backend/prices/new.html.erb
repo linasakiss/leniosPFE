@@ -1,3 +1,9 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.index'), overview_products_navigator_index_path %>
+    <%= bc_link @product.name, products_navigator_path(@product) %>
+    <%= bc_link t('backend.breadcrumb.products.add_price') %>
+<% end %>
 <div class="row">
     <br>
     <div class="col s12 m6 offset-m3">
@@ -22,9 +28,6 @@
   <div class="modal-content center-align">
     <h5><%= t('.define_sell_price')%></h5>
     <br>
-    <b><%= @product.name %></b><br>
-    <small><%= t('activerecord.models.product')%></small>
-    <br><br>
     <%= render 'form', price: @price, price_type: 1 %>
   </div>
 </div>
@@ -33,9 +36,6 @@
   <div class="modal-content center-align">
     <h5><%= t('.define_buy_price')%></h5>
     <br>
-    <b><%= @product.name %></b><br>
-    <small><%= t('activerecord.models.product')%></small>
-    <br><br>
     <%= render 'form', price: @price, price_type: 0 %>
   </div>
 </div>

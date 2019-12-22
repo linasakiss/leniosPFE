@@ -1,18 +1,15 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link t('backend.breadcrumb.warehouses.index'), warehouses_path %>
+    <%= bc_link t('backend.breadcrumb.warehouses.stock_management'), stock_warehouses_overview_path %>
     <%= bc_link @warehouse.name %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4><%= t('.panel_heading') %></h4>
-        <div class="action-box">
-        <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
-      </div>
-        <div class="action-box">
-          <%= link_to icon('delete'), @warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-1" %>
-        </div>
+      <h4><%= t('.panel_heading') %></h4>
+      <div class="action-box">
+      <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
+    </div>
     </div>
     <div class="panel-body">
         <div class="row">
@@ -78,7 +75,7 @@
     </div>
 </div>
 
-<%= link_to t('.back'), warehouses_path %>
+<%= link_to t('.back'), stock_warehouses_overview_path %>
 
 <!-- ADD this for (remote) modal transaction forms -->
 <div id="modal-transaction" class="modal">

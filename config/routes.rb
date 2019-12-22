@@ -54,6 +54,7 @@ Rails.application.routes.draw do
       resources :products do
         resources :prices
         member do
+          get 'prices/buy/new', to: 'prices#new_buy'
           get 'price_history'
           delete 'destroy_characteristic'
         end
@@ -71,6 +72,10 @@ Rails.application.routes.draw do
           get 'overview'
         end
       end
+    end
+
+    namespace :stock do
+      get 'warehouses/overview', to: 'warehouses#overview'
     end
 
     # Ordering : Orders Management
@@ -93,7 +98,6 @@ Rails.application.routes.draw do
 
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
-
       resources :machines
 
       resources :productions
@@ -104,7 +108,7 @@ Rails.application.routes.draw do
         end
       end
 
-      get 'production_board', to: 'workorders#production_board'
+      get 'production/board', to: 'workorders#production_board'
       put 'add_production', to: 'workorders#add_production'
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'
       get 'workorder_components', to: 'workorders#workorder_components', format: :js

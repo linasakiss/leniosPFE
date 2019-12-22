@@ -117,11 +117,11 @@ nav{
 }
 
 .scroll-x{
-  overflow-x: scroll;
+  overflow-x: auto;
 }
 
 .scroll-y{
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 .content{
@@ -136,6 +136,39 @@ nav{
   // border-bottom-right-radius: 16px;
   // border-top-right-radius: 16px;
   // height: 100vh;
+}
+
+.tabs-panel{
+  position: fixed;
+  overflow: hidden;
+  height: 89vh;
+  right: 6px;
+  width: inherit;
+  box-shadow: $bivision-shadow;
+  border-radius: $bivision-border-radius;
+  z-index: -9;
+
+  @media(max-width: 800px){
+    left: 1%;
+    width: 98%;
+  }
+  .tabs-panel-header {
+    z-index: 10;
+    position: fixed;
+    width: inherit;
+    margin-bottom: 30px;
+
+    .tabs{
+      border-radius: $bivision-border-radius;
+    }
+  }
+
+  .tabs-panel-body {
+    margin-top: 56px;
+    height: 100%;
+    overflow: scroll;
+    padding: 8px;
+  }
 }
 
 .card-panel{

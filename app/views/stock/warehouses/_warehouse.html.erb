@@ -1,0 +1,24 @@
+<div class="col s12 m6">
+  <div class="card warehouse-card bivision-border z-depth-3" id="<%= dom_id(warehouse) %>">
+    <div class="card-image">
+      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'in'), remote: true, class: 'btn-floating btn-large light-green lighten-2 halfway-fab tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_inbound_transaction') do %>
+        <i class="material-icons">add_box</i>
+      <% end %>
+      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'out'), remote: true, class: 'btn-floating btn-large red accent-1 halfway-fab tooltipped', style: "right:100px", "data-position": "bottom", "data-tooltip": t('.tooltip.add_outbound_transaction') do %>
+        <i class="material-icons">indeterminate_check_box</i>
+      <% end %>
+      <%= link_to new_delivery_note_path(warehouse_id: warehouse.id), class: 'btn-floating btn-large halfway-fab tooltipped', style: "right:176px", "data-position": "bottom", "data-tooltip": t('.tooltip.add_delivery_note') do %>
+        <i class="material-icons">local_shipping</i>
+      <% end %>
+    </div>
+    <div class="card-content">
+      <span class="card-title grey-text text-darken-4"><%= link_to warehouse.name, warehouse %></span>
+      <p>
+        <%= warehouse.description %>
+      </p>
+      <br>
+      <%= link_to icon('home', 'left') + t('.goto_warehouse'), warehouse_path(warehouse), class: 'waves-effect waves-orange btn-flat' %>
+    </div>
+  </div>
+  <br><br>
+</div>

@@ -21,7 +21,7 @@ module Backend
     def create
       @warehouse = Warehouse.new(warehouse_params)
       if @warehouse.save
-        redirect_to @warehouse, notice: t('.warehouse_created')
+        redirect_to warehouses_path, notice: t('.warehouse_created')
       else
         render 'new', alert: t('.alert')
       end

@@ -64,6 +64,7 @@
 }
 
 .modal{
+    z-index: 5;
     left: 0;
     right: 0;
     background-color: #fafafa;
@@ -101,7 +102,7 @@
 
 @media #{$medium-and-down} {
     .modal{
-        top: 5% !important;
+        top: 10% !important;
 
         .modal-content{
             padding: 20px 8px 6px 8px;
@@ -193,6 +194,18 @@
 
 }
 
+// warehouse Card
+
+.warehouse-card{
+    a {
+        color: $link-color;
+    }
+
+    .btn-flat{
+        color: black;
+    }
+}
+
 
 // Panel
 
@@ -201,6 +214,26 @@
     margin-bottom: 20px;
     border-radius: $bivision-border-radius;
     background-color: white;
+
+    a{
+        color: $link-color !important;
+    }
+
+    .btn, .btn > i{
+        color: white !important;
+    }
+
+    .tab {
+        a {
+            color: black !important;
+        }
+    }
+
+    .collection{
+        a.active{
+            color: white !important;
+        }
+    }
 
     .panel-heading{
         position: relative;
@@ -334,8 +367,8 @@
 // Searchable Navigation
 .searchable-nav{
     position: fixed;
-    z-index: 10;
-    width: 16%;
+    z-index: -8;
+    width: 15%;
 
     @media (max-width: 600px){
         width: 85%;
@@ -531,4 +564,8 @@
 
 .dotted-border-bottom{
     border-bottom: 2px dashed  #e7e7e7;
+}
+
+.bivision-border{
+    border-radius: $bivision-border-radius;
 }

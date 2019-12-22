@@ -5,7 +5,7 @@ module Ordering
     def index
       @customers = Customer.all
       @orders = Order.external.includes(:customer).filtred_params(params).order(id: :desc)
-      @customer = Customer.find params['customer'] if params['customer']
+      @customer = Customer.find(params['customer']) if params['customer'].present?
     end
 
     def board

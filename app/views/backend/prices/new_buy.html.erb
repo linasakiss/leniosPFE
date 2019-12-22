@@ -1,0 +1,20 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.index'), overview_products_navigator_index_path %>
+    <%= bc_link @product.name, products_navigator_path(@product) %>
+    <%= bc_link t('backend.breadcrumb.products.new_buy_price') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+       <div class="panel ">
+          <div class="panel-heading">
+            <h4><%= t('.add_buy_price') %></h4>
+          </div>
+          <div class="panel-body">
+              <%= render 'form', price: @price, price_type: 0 %>
+          </div>
+        </div>
+    </div>
+</div>

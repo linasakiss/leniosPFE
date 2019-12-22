@@ -1,0 +1,42 @@
+ <div class="panel" id="product-structure">
+    <div class="panel-heading">
+        <h4><%= t('.title') %>
+            <%= component :tooltip , message: t('.tooltip.title') %>
+        </h4>
+    </div>
+    <div class="panel-body align-center">
+        <div class="row scroll-x">
+            <%= render 'backend/products/product_tree' %>
+        </div>
+        <div class="row center-align">
+            <%= link_to t('.add_component'), new_association_path(product_id: @product.id), remote: true, class: "waves-effect waves-light btn modal-trigger btn-flat" %>
+        </div>
+        <% if @product.components.any? %>
+            <hr>
+            <div class="result center-align">
+
+                <dl class="info-caption">
+                    <% if @product.components_total_price.is_a? String %>
+                        <%= component :alert do %>
+                            <%= component :tooltip, message: t('.tooltip.define_component_prices') %>
+                            <%= @product.components_total_price %>
+                        <% end %>
+                    <% else %>
+                        <dt class="orange-indicator">
+                            <%= @product.components_total_price %>
+                        </dt>
+                    <% end %>
+                    <dd><%= t('.product_fix_cost') %></dd>
+                </dl>
+            </div>
+            <br>
+
+        <% end %>
+    </div>
+</div>
+
+<script>
+  $(document).ready(function(){
+    $('.modal').modal();
+  })
+</script>

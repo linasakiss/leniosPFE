@@ -1,0 +1,14 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.warehouses.stock_management') %>
+<% end %>
+
+<div class="row">
+    <br><br>
+    <%= render @warehouses %>
+</div>
+
+<!-- ADD this for (remote) modal transaction forms -->
+<div id="modal-transaction" class="modal">
+</div>
+<!--  -->
