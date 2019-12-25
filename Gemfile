@@ -9,6 +9,8 @@ end
 
 gem 'apartment'
 
+gem 'awesome_print'
+
 gem 'best_in_place'
 
 gem 'bootsnap'
