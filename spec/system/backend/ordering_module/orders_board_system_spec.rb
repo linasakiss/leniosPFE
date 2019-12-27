@@ -84,6 +84,8 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     @orders = []
     2.times { @orders << seed_order(@customers[0]) }
 
+    page.driver.browser.manage.window.resize_to(600, 1120)
+
     visit '/orders/board'
 
     within '.pending-cards' do
@@ -204,5 +206,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_css(".card-#{@orders[1].id}")
     end
+
+    page.driver.browser.manage.window.resize_to(1300, 820)
   end
 end

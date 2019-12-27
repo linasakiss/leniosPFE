@@ -4,6 +4,7 @@ class Transaction < ApplicationRecord
   belongs_to :user
   belongs_to :order, optional: true
   belongs_to :delivery_note, optional: true
+  belongs_to :inventory, optional: true
 
   enum transaction_type: %i[in out]
 
@@ -14,7 +15,7 @@ class Transaction < ApplicationRecord
 
   validates :quantity, numericality: { other_than: 0.0 }
   validates :quantity, presence: true
-  validates :transaction_type, presence: true, inclusion: { in: %w(in out) }
+  validates :transaction_type, presence: true, inclusion: { in: %w[in out] }
 
   def update_counts
     #return if rake_command?

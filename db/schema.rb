@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_10_15_201042) do
+ActiveRecord::Schema.define(version: 2019_12_26_130400) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -110,6 +110,36 @@ ActiveRecord::Schema.define(version: 2019_10_15_201042) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "inventories", force: :cascade do |t|
+    t.datetime "date"
+    t.string "number"
+    t.string "note"
+    t.integer "status", default: 0
+    t.boolean "sync_stock", default: true
+    t.float "balance_accuracy"
+    t.bigint "user_id"
+    t.bigint "warehouse_id"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status"], name: "index_inventories_on_status"
+    t.index ["sync_stock"], name: "index_inventories_on_sync_stock"
+    t.index ["user_id"], name: "index_inventories_on_user_id"
+    t.index ["uuid"], name: "index_inventories_on_uuid"
+    t.index ["warehouse_id"], name: "index_inventories_on_warehouse_id"
+  end
+
+  create_table "inventory_items", force: :cascade do |t|
+    t.bigint "product_id"
+    t.float "quantity"
+    t.float "balance_accuracy"
+    t.bigint "inventory_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["inventory_id"], name: "index_inventory_items_on_inventory_id"
+    t.index ["product_id"], name: "index_inventory_items_on_product_id"
+  end
+
   create_table "machines", force: :cascade do |t|
     t.string "name"
     t.string "description"
@@ -134,6 +164,7 @@ ActiveRecord::Schema.define(version: 2019_10_15_201042) do
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.boolean "internal", default: false
+    t.integer "sort"
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
@@ -261,6 +292,8 @@ ActiveRecord::Schema.define(version: 2019_10_15_201042) do
     t.datetime "date"
     t.integer "delivery_note_id"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.bigint "inventory_id"
+    t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
     t.index ["uuid"], name: "index_transactions_on_uuid", unique: true
@@ -357,6 +390,10 @@ ActiveRecord::Schema.define(version: 2019_10_15_201042) do
 
   add_foreign_key "companies", "company_types"
   add_foreign_key "customers", "companies"
+  add_foreign_key "inventories", "users"
+  add_foreign_key "inventories", "warehouses"
+  add_foreign_key "inventory_items", "inventories"
+  add_foreign_key "inventory_items", "products"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
   add_foreign_key "prices", "products"
@@ -369,6 +406,7 @@ ActiveRecord::Schema.define(version: 2019_10_15_201042) do
   add_foreign_key "products", "companies"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
+  add_foreign_key "transactions", "inventories"
   add_foreign_key "transactions", "orders"
   add_foreign_key "transactions", "products"
   add_foreign_key "warehouses", "companies"

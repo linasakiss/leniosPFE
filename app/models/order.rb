@@ -1,5 +1,7 @@
 class Order < ApplicationRecord
   include WithUUID
+  include RailsSortable::Model
+  set_sortable :sort
 
   belongs_to :company, optional: true
   belongs_to :customer, optional: true

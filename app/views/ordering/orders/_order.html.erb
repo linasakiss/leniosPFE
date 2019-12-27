@@ -1,4 +1,4 @@
-<div class="card order-card card-<%= order.id %> z-depth-3" style="border-top: solid 7px #<%= order.color %>">
+<div id="<%= order.sortable_id %>" class="card order-card card-<%= order.id %> <%= dom_id(order) %> z-depth-3" style="border-top: solid 7px #<%= order.color %>">
 
   <%= link_to order_path(order), class: "loading-trigger extend-order-#{ order.id }", remote: true do %>
     <div class="card-content grey-text">
@@ -20,19 +20,19 @@
   <div class="card-content" style="border-bottom: 7px solid #<%= order.color %>" >
     <span class="waves-effect waves-light btn-small <%= duedate_to_color(order.duedate) %>"><i class="material-icons left">access_time</i><%= order.duedate.strftime('%d %b') %></span>
     <span class="card-title activator grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">more_vert</i></span>
-    <div class="row" style="margin-bottom:0px;margin-top:7px">
+    <div class="row hide-on-med-and-up" style="margin-bottom:0px;margin-top:7px">
       <div class="col s12">
         <% case order.step %>
         <% when 'pending' %>
-          <%= link_to icon('arrow_forward', 'right vertical-mid-align') + icon('settings_applications'), set_to_production_order_path(order), class: 'btn waves-effect grey lighten-1', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right vertical-mid-align') + icon('settings_applications'), set_to_production_order_path(order), class: 'btn btn-small waves-effect grey lighten-1', method: :put, remote: true %>
         <% when 'production' %>
-          <%= link_to icon('access_time', 'left'), set_to_pending_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
-          <%= link_to icon('arrow_forward', 'right') + icon('home'), set_to_stocked_order_path(order), class: 'btn waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
+          <%= link_to icon('access_time', 'left'), set_to_pending_order_path(order), class: 'btn btn-small waves-effect grey lighten-1 col s3', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right') + icon('home'), set_to_stocked_order_path(order), class: 'btn btn-small waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
         <% when 'stocked' %>
-          <%= link_to icon('settings_applications', 'left'), set_to_production_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
-          <%= link_to icon('arrow_forward', 'right') + icon('local_shipping'), set_to_delivered_order_path(order), class: 'btn waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
+          <%= link_to icon('settings_applications', 'left'), set_to_production_order_path(order), class: 'btn btn-small waves-effect grey lighten-1 col s3', method: :put, remote: true %>
+          <%= link_to icon('arrow_forward', 'right') + icon('local_shipping'), set_to_delivered_order_path(order), class: 'btn btn-small waves-effect grey lighten-1 col s5 offset-s4', method: :put, remote: true %>
         <% when 'delivered' %>
-          <%= link_to icon('home', 'left'), set_to_stocked_order_path(order), class: 'btn waves-effect grey lighten-1 col s3', method: :put, remote: true %>
+          <%= link_to icon('home', 'left'), set_to_stocked_order_path(order), class: 'btn btn-small waves-effect grey lighten-1 col s3', method: :put, remote: true %>
           <%= link_to set_to_archived_order_path(order), method: :put, remote: true do %>
             <span class="waves-effect waves-light btn-small blue-grey darken-4">
               <i class="material-icons right">archive</i>
@@ -46,6 +46,7 @@
   <div class="card-reveal">
     <span class="card-title grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">close</i></span>
     <br>
+
     <% order.clean_workorders.each do |clean_workorder| %>
       <%= clean_workorder[0].name %> <span class="amber-text" style="float: right;"> <span class="black-text">|</span> <%= clean_workorder[1].round(0) %></span><br>
     <% end %>

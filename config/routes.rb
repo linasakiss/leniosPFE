@@ -72,6 +72,15 @@ Rails.application.routes.draw do
           get 'overview'
         end
       end
+
+      resources :warehouses, only: [:show] do
+        resources :inventories, except: %i[index edit update] do
+          resources :inventory_items, only: %i[new create destroy]
+          member do
+            put 'confirm'
+          end
+        end
+      end
     end
 
     namespace :stock do

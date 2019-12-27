@@ -1,0 +1,53 @@
+<%= form_for [@warehouse, @inventory] do |f| %>
+     <% if @inventory.errors.any? %>
+        <div id="error_explanation">
+            <h2><% number = @inventory.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}", count: @inventory.errors.count) %></h2>
+            <ul>
+              <% @inventory.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+              <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field">
+      <i class="material-icons prefix">confirmation_number</i>
+
+      <%= f.label :number, t('.number') %>
+      <%= f.text_field :number, value: @inventory.number || Inventory.find_number %>
+    </div>
+    <br>
+
+    <div class="input-field" data-hj-whitelist>
+      <i class="material-icons prefix">date_range</i>
+
+      <%= f.label :date %>
+      <%= f.text_field :date, class: 'datepicker', value: @inventory.date || Time.now %>
+    </div>
+    <br>
+    <%= f.hidden_field :user_id, value: @current_user.id %>
+
+    <br>
+
+    <div class="inventory_items-form">
+      <%= render 'inventory_items_form', inventory_form: f %>
+    </div>
+
+    <br><br>
+
+    <div class="actions">
+      <%= f.submit class: 'btn' %>
+    </div>
+
+    <br>
+<% end %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.datepicker').datepicker()
+
+    $('#inventory_sync_stock').change(function(){
+      $('.sync-stock-info').toggle();
+    })
+  });
+</script>

@@ -1,0 +1,22 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.warehouses.stock_management'), stock_warehouses_overview_path %>
+    <%= bc_link @warehouse.name, @warehouse %>
+    <%= bc_link t('backend.breadcrumb.warehouses.new_inventory') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m8 offset-m2">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4><%= t('.add_inventory', warehouse: @warehouse.name) %></h4>
+            </div>
+            <div class="panel-body">
+              <%= render 'form' %>
+            </div>
+        </div>
+        <br>
+        <%= link_to t('.back'), @warehouse %>
+    </div>
+</div>

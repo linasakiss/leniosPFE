@@ -26,6 +26,13 @@ fr:
         number: Numéro
         order: Commande
         warehouse: Entrepot / Magasin
+      inventory:
+        balance_accuracy: Précision
+        confirmed: confirmé?
+        date: Date
+        number: 'Inventaire N:'
+        sync_stock: Synchroniser Stock.
+        warehouse: Entrepôt
       machine:
         description: Description
         name: Désignation
@@ -81,6 +88,7 @@ fr:
       company_type: type de la société
       customer: Client
       delivery_note: Bon de Livraison
+      inventory: Inventaire
       order: Commande
       product: Article
       products: Articles
@@ -137,6 +145,8 @@ fr:
         index: Bons de livraison
         new: créer un bon de Livraison
       edit: Modifier
+      inventory_items:
+        new: Ajouter article
       machines:
         edit: Modifier
         index: Stations
@@ -162,6 +172,7 @@ fr:
         edit: Modifier
         index: Entrepôts
         new: Nouveaux Entrepôt
+        new_inventory: Ajouter inventaire
         stock_management: Gestion de stock
       workorders:
         board: Tableau de Production
@@ -228,7 +239,7 @@ fr:
         price_submit: Ajouter Prix
         price_text: Montant
       new:
-        add_prices: Ajouter un Prix de Vente est un Prix d'achat pour
+        add_prices: Ajouter un Prix de Vente et un Prix d'achat à
         back: Retour
         define_buy_price: Définissez un nouveaux prix d'achat
         define_sell_price: Définissez un nouveaux prix de vente
@@ -415,15 +426,16 @@ fr:
         back: retour
       products:
         add_article: 'Ajouter un article à '
-        change_warehouse: Modification de l'entrepôt
         close: fermer
         is_component: Matiere Premiere
         is_final: Produit fini
         name: Nom
+        no_products: Cet Entrepot n'a pas encore d'articles
         products_list: Liste des Articles
         wording: libellé
       show:
         add_delivery_note: Ajouter Un Bon De Livraison
+        add_inventory: Ajouter un inventaire
         add_stock: Entrée en stock
         back: Retour
         description: Description
@@ -744,10 +756,55 @@ fr:
     searchable_nav:
       choose_a: Choisissez Un
   stock:
+    inventories:
+      confirm:
+        alert: Un Problème est survenue!
+        already_confirmed_alert: Vous ne pouvez pas confirmer un inventaire dejà comfirmé!
+        notice: l'inventair a été confirmé avec succès
+      create:
+        notice: L'inventaire a été ajouté avec succés!
+      destroy:
+        already_confirmed_alert: Vous ne pouvez pas supprimer un inventaire dejà comfirmé!
+        notice: L'inventaire a été supprimer avec succès
+      header:
+        delete: Supprimer
+      inventory:
+        confirmation_message: Êtes vous sûre de voiloir supprimer cet inventaire?
+      inventory_items_form:
+        add_inventory_item: Ajouter un Article
+      new:
+        add_inventory: Ajouter un inventaire à %{warehouse}
+        back: Retour
+      panel:
+        no_inventories: Cet entrepôt n'a pas encore d'inventaires
+        title: Liste des Inventaires
+      show:
+        confirm_and_sync: Confirmer et synchroniser le stock
+        confirm_only: Confirmer Seulement
+        confirmation_message: Les Quantitées des articles de cet entrepot sera synchroniser avec les quantitées de cet inventaire. Les Articles non présents sur cette liste seront remis à zero Confirmer ?
+        draft: "(Brouillon)"
+        inventory_items_list: Liste des articles
+        no_inventory_items: Ajouter des Articles a cet inventaire
+        sync_stock_description: Les Quantitées des articles de cet entrepot sera synchroniser avec les quantitées de cet inventaire. Les Articles non présents sur cette liste seront remis à zero.
+    inventory_items:
+      alerts:
+        impossible_operation: L'opération n'est pas possible! L'inventaire est deja confirmé
+      create:
+        notice: L'article a été ajouté à l'inventaire
+      destroy:
+        notice: L'article a été supprimé de cet inventaire
+      inventory_item:
+        confirmation_message: Etes vous sûre de voiloir supprimer l'article de cet inventaire?
+      new:
+        add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
+        back: Retour
     products:
       overview:
         choose_a_product: Veuillez Choisir Un Article
     warehouses:
+      overview:
+        add_warehouse: ajouter un entrepôt
+        no_warehouses: La liste est vide, commencer par
       warehouse:
         goto_warehouse: Vers l'entrepot
         tooltip:

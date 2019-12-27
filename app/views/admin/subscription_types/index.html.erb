@@ -1,13 +1,13 @@
 <% content_for :breadcrumb do %>
     <%= bc_link 'Dashboard', admin_dashboard_path %>
-    <%= bc_link 'Company Types', admin_subscription_types_path %>
+    <%= bc_link 'Types d\'abonnement' %>
 <% end %>
 
 
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Type d"abonnements <span class="badge">total <%= @subscription_types.count %></span></h4>
+        <h4>Type d'abonnements<span class="badge">total <%= @subscription_types.count %></span></h4>
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_admin_subscription_type_path(@company), class: "btn-floating #{ 'pulse' unless SubscriptionType.any? }" %>
         </div>
@@ -25,25 +25,19 @@
             </tr>
           </thead>
           <tbody>
-            <% @subscription_types.each do |subscription_types| %>
+            <% @subscription_types.each do |subscription_type| %>
                 <tr>
-                  <td><%=link_to subscription_types.name, admin_subscription_type_path(subscription_types.id) %></td>
-                  <td><%= subscription_types.user_included %></td>
-                  <td><%= subscription_types.base_price %></td>
+                  <td><%=link_to subscription_type.name, admin_subscription_type_path(subscription_type.id) %></td>
+                  <td><%= subscription_type.user_included %></td>
+                  <td><%= subscription_type.base_price %></td>
                   <td>
-                    <% if subscription_types.ordering == true then %>
-                        <%= icon('check')  %> <% else %> <%= icon('close') %>
-                      <% end %>
-                 </td>
-                  <td>
-                    <% if subscription_types.manufacturing == true then %>
-                        <%=icon('check')  %> <% else %> <%= icon('close') %>
-                      <% end %>
+                    <%= bool_to_icon(subscription_type.ordering) %>
                   </td>
                   <td>
-                    <% if subscription_types.stock == true then %>
-                      <%=icon('check')  %> <% else %> <%= icon('close') %>
-                    <% end %>
+                    <%= bool_to_icon(subscription_type.manufacturing) %>
+                  </td>
+                  <td>
+                    <%= bool_to_icon(subscription_type.stock) %>
                   </td>
                 </tr>
               <% end %>

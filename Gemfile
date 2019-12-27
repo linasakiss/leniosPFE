@@ -49,6 +49,10 @@ gem 'groupdate'
 
 gem 'jquery-rails'
 
+gem 'jquery-ui-rails'
+
+gem 'rails_sortable'
+
 gem 'turbolinks', '~> 5'
 
 gem 'jbuilder', '~> 2.5'
@@ -97,9 +101,8 @@ group :test do
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
   gem 'capybara-selenium'
-  gem 'chromedriver-helper'
   gem 'simplecov', require: false
-  gem 'webdrivers'
+  gem 'webdrivers', '~> 3.0'
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

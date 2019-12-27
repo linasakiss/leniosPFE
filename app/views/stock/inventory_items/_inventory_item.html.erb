@@ -1,0 +1,10 @@
+<tr>
+  <td><%= inventory_item.product.name %></td>
+  <td><%= inventory_item.quantity %></td>
+  <td><%= inventory_item.balance_accuracy %> %</td>
+  <% if @inventory.draft? %>
+    <td>
+      <%= link_to icon('delete'), warehouse_inventory_inventory_item_path(@warehouse, @inventory, inventory_item), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
+    </td>
+  <% end %>
+</tr>

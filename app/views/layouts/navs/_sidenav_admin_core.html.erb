@@ -38,6 +38,11 @@
           <li class="<%= 'active' if controller_name == 'partner_requests' %>"><%= link_to admin_partner_requests_path do %><i class="material-icons">people</i>Partner Requests<% end %></li>
     </li>
 
+    <li class="no-padding">
+          <li class="<%= 'active' if controller_name == 'subscription_types' %>"><%= link_to admin_subscription_types_path do %><i class="material-icons">collections_bookmark</i>Types d'abonnements<% end %></li>
+    </li>
+
+
   </ul>
 <% end %>
 

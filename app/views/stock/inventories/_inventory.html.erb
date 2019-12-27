@@ -1,0 +1,13 @@
+<tr>
+  <td><%= link_to inventory.number, warehouse_inventory_path(@warehouse, inventory) %></td>
+  <td><%= inventory.date.strftime('%F - %T') %></td>
+  <td><%= inventory.balance_accuracy.presence || 'N/A' %> %</td>
+  <td><%= bool_to_icon inventory.confirmed? %></td>
+  <td>
+    <% if inventory.draft? %>
+      <%= link_to icon('delete'), warehouse_inventory_path(@warehouse, inventory), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
+    <% else %>
+      -
+    <% end %>
+  </td>
+</tr>

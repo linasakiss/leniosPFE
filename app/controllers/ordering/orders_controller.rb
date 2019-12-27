@@ -9,7 +9,7 @@ module Ordering
     end
 
     def board
-      @orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(duedate: :asc)
+      @orders = Order.external.includes({ workorders: :product }, :customer, :productions)
     end
 
     def show
@@ -69,25 +69,34 @@ module Ordering
 
     def set_to_production
       @order.production!
+      handle_drag_and_drop
     end
 
     def set_to_pending
       @order.pending!
+      handle_drag_and_drop
     end
 
     def set_to_stocked
       @order.stocked!
+      handle_drag_and_drop
     end
 
     def set_to_delivered
       @order.delivered!
+      handle_drag_and_drop
     end
 
     def set_to_archived
       @order.archived!
+      handle_drag_and_drop
     end
 
     private
+
+    def handle_drag_and_drop
+      return head :ok if params['drag_and_drop']
+    end
 
     # Very complex Logic ! please inform Amine for changes
     def calculated_order_attributes

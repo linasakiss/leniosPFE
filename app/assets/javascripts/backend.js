@@ -13,6 +13,8 @@
 //= require jquery
 //= require best_in_place
 //= require jquery_ujs
+//= require jquery-ui/widgets/sortable
+//= require rails_sortable
 //= require best_in_place.jquery-ui
 //= require Chart.bundle
 //= require chartkick

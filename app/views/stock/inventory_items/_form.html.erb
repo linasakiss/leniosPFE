@@ -1,0 +1,31 @@
+<%= form_for [@warehouse, @inventory, @inventory_item] do |f| %>
+  <% if @inventory_item.errors.any? %>
+    <div id="error_explanation">
+      <h2><% number = @inventory_item.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}", count: @inventory_item.errors.count) %></h2>
+      <ul>
+        <% @inventory_item.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="input-field">
+    <div class="row" >
+      <div class="col m7 s12">
+        <%= f.label :article %>
+        <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default' %>
+        <br><br>
+      </div>
+
+      <div class="col m4 s12">
+        <%= f.label :quantity, t('.quantity') %>
+        <%= f.number_field :quantity %>
+      </div>
+    </div>
+
+    <div class="actions">
+      <%= f.submit class: 'btn' %>
+    </div>
+  </div>
+<% end %>

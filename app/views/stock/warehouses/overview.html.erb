@@ -5,7 +5,17 @@
 
 <div class="row">
     <br><br>
-    <%= render @warehouses %>
+    <% if @warehouses.any? %>
+        <%= render @warehouses %>
+    <% else %>
+        <div class="panel">
+            <div class="panel-body center-align">
+                <%= t('.no_warehouses') %> <%= link_to t('.add_warehouse'), warehouses_path %>
+            </div>
+        </div>
+
+    <% end %>
+
 </div>
 
 <!-- ADD this for (remote) modal transaction forms -->

@@ -9,7 +9,7 @@ module Backend
     def show
       @transaction = @warehouse.transactions.new
       @warehouses_products = @warehouse.warehouses_products.includes(:product).paginate(per_page: 100, page: params[:page])
-      @transactions = @warehouse.transactions.last(5)
+      @transactions = @warehouse.transactions.last(5).reverse
     end
 
     def new

@@ -36,16 +36,15 @@ fr:
       send_instructions: Vous allez recevoir sous quelques minutes un Email comportant des instructions pour confirmer votre compte.
       send_paranoid_instructions: Si votre Email existe sur notre base de données, vous recevrez sous quelques minutes un message avec des instructions pour confirmer votre compte.
     failure:
-      user:
-        already_authenticated: Vous êtes déjà connecté(e).
-        inactive: Votre compte n’est pas encore activé.
-        invalid: "%{authentication_keys} ou mot de passe incorrect."
-        last_attempt: Il vous reste une chance avant que votre compte soit bloqué.
-        locked: Votre compte est verrouillé.
-        not_found_in_database: "%{authentication_keys} ou mot de passe incorrect."
-        timeout: Votre session est expirée, veuillez vous reconnecter pour continuer.
-        unauthenticated: Vous devez vous connecter ou vous enregistrer pour continuer.
-        unconfirmed: Vous devez confirmer votre compte par Email.
+      already_authenticated: Vous êtes déjà connecté(e).
+      inactive: Votre compte n’est pas encore activé.
+      invalid: "%{authentication_keys} ou mot de passe incorrect."
+      last_attempt: Il vous reste une chance avant que votre compte soit bloqué.
+      locked: Votre compte est verrouillé.
+      not_found_in_database: "%{authentication_keys} ou mot de passe incorrect."
+      timeout: Votre session est expirée, veuillez vous reconnecter pour continuer.
+      unauthenticated: Vous devez vous connecter ou vous enregistrer pour continuer.
+      unconfirmed: Vous devez confirmer votre compte par Email.
     mailer:
       confirmation_instructions:
         action: Confirmer mon Email

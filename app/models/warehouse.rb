@@ -4,8 +4,11 @@ class Warehouse < ApplicationRecord
   has_many :transactions, dependent: :destroy
   has_many :delivery_notes, dependent: :destroy
   has_many :warehouses_products, dependent: :destroy
-  validates :name, presence: true
+  has_many :inventories, dependent: :destroy
   has_many :products, through: :warehouses_products
+
+  validates :name, presence: true
+
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
