@@ -1,6 +1,7 @@
 version: '3'
 volumes:
   postgres_data: {}
+  public-volume: {}
 services:
   app:
     environment:
@@ -13,6 +14,8 @@ services:
         - RAILS_ENV=production
         - RAKE_ENV=production
         - WITHOUT_TEST=--without development test
+    volumes:
+      - public-volume:/var/www/Bivision/public
 
   web:
     environment:
@@ -30,3 +33,4 @@ services:
     volumes:
       - /root/.well-known/pki-validation:/var/www/Bivision/.well-known/pki-validation
       - /etc/ssl:/var/www/Bivision/etc/ssl
+      - public-volume:/var/www/Bivision/public
