@@ -15,7 +15,7 @@ services:
         - RAKE_ENV=production
         - WITHOUT_TEST=--without development test
     volumes:
-      - public-volume:/var/www/Bivision/public
+      - asset-volume:/var/www/Bivision/public
 
   web:
     environment:
