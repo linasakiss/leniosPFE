@@ -97,9 +97,9 @@ jobs:
           command: |
             ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP "yes | docker system prune -a"
       - run:
-        name: compile staging assets
-        command: |
-          ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && bundle exec rake assets:precompile RAILS_ENV=staging'
+          name: compile staging assets
+          command: |
+          ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && RAILS_ENV=staging bundle exec rake assets:precompile'
 
       - run:
           name: Build images and run containers
