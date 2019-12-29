@@ -27,9 +27,12 @@ services:
         - NGINX_CONF_PATH=docker/web/nginx.conf
     depends_on:
       - app
+      - selenium
     ports:
       - 80:80
       - 443:443
+    links:
+      - selenium
     volumes:
       - /root/.well-known/pki-validation:/var/www/Bivision/.well-known/pki-validation
       - /etc/ssl:/var/www/Bivision/etc/ssl
