@@ -70,3 +70,16 @@ class Inventory < ApplicationRecord
     update_column(:balance_accuracy, avg)
   end
 end
+
+
+
+
+  Warehouse.all.each do |warehouse|
+    new_inv = Inventory.create(number: Inventory.find_number, date: Time.now, user: User.first, warehouse: warehouse)
+    items = []
+    warehouse.inventories.where(status: 'confirmed').find_each do |inv|
+      items << inv.inventory_items.map { |item | item.attributes.except('id', 'inventory_id') }
+    end
+    items.flatten.each { |item| InventoryItem.create(item.merge(inventory_id: new_inv.id)) }
+    pp new_inv
+  end
