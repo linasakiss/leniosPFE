@@ -1,7 +1,6 @@
 version: '3'
 volumes:
   postgres_data: {}
-  public-volume: {}
 networks:
   bivision_stage: {}
 services:
@@ -33,4 +32,4 @@ services:
     networks:
       - bivision_stage
     volumes:
-        - .:/var/www/Bivision
+      - .:/var/www/Bivision
