@@ -1,10 +1,12 @@
 class User < ApplicationRecord
-  rolify
   include WithUUID
+  rolify
 
   has_and_belongs_to_many :companies, class_name: 'Company', join_table: 'company_users'
   has_many :transactions, dependent: :nullify
   has_many :productions, dependent: :nullify
+  has_one_attached :avatar
+
   validates :email, presence: true
 
   after_create :assign_default_role

@@ -11,9 +11,15 @@
         <%= link_to icon('edit'), edit_user_path(@user), class: "btn-floating" %>
       </div>
         <div class="action-box">
-            <%= link_to icon('delete'), @user, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>         </div>
+            <%= link_to icon('delete'), @user, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>
+        </div>
+
     </div>
     <div class="panel-body">
+        <div class="center-align">
+            <%= render 'backend/users/avatar', user: @user %>
+        </div>
+
         <div class="row">
             <div class="col m6 s12">
                 <dl class="info-caption">
@@ -35,7 +41,7 @@
             </div>
             <div class="col s6">
                 <dl class="info-caption">
-                    <dt class="orange-indicator"><%= @user.last_sign_in_at %></dt>
+                    <dt class="orange-indicator"><%= @user.last_sign_in_at.presence || '0' %></dt>
                     <dd><%= t('activerecord.attributes.user.last_sign_in_at') %> </dd>
                 </dl>
             </div>
@@ -79,7 +85,7 @@
           <%= render 'backend/transactions/header', show_warehouse: true %>
           <tbody>
             <% if @user.transactions.any? %>
-                <%= render @user.transactions.last(10), show_warehouse: true %>
+                <%= render @user.transactions.includes(:product, :warehouse).last(10), show_warehouse: true %>
               <% end %>
           </tbody>
         </table>

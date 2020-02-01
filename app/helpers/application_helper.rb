@@ -23,4 +23,12 @@ module ApplicationHelper
   def bool_to_icon(bool)
     bool ? icon('check') : icon('close')
   end
+
+  def user_avatar(user)
+    if user.avatar.attached?
+      url_for user.avatar
+    else
+      image_url('profile.png')
+    end
+  end
 end

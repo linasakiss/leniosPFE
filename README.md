@@ -25,6 +25,11 @@ rake db:migrate
 rake db:seed
 ```
 
+### Seed Dummy examples data
+```
+rails db_examples:seed_dummy
+```
+
 ### Run the App
 
 ```
@@ -73,9 +78,4 @@ rspec
 
 ```
 docker push docker.pkg.github.com/amine4videri/bivision/bivision:VERSION
-```
-
-### Seed Dummy examples data
-```
-rails db_examples:seed_dummy
 ```

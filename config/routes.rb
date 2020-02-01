@@ -31,14 +31,16 @@ Rails.application.routes.draw do
 
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
-    # Backend : Stock managament
+
     scope module: :backend do
-
       resources :companies, only: %i[show edit update]
-
-      resources :users
-
       resources :delivery_notes
+
+      resources :users do
+        member do
+          patch 'update_avatar', constraints: {format: :js}
+        end
+      end
 
       resources :warehouses do
         member do

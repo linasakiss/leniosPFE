@@ -1,6 +1,6 @@
 module Backend
   class UsersController < BackendController
-    before_action :find_employees, only: %i[show edit update destroy]
+    before_action :find_user, only: %i[show edit update update_avatar destroy]
     before_action :check_admin_permissions!, except: %i[index show]
 
     def new
@@ -18,7 +18,6 @@ module Backend
 
     def update
       delete_password_from_params
-
       respond_to do |format|
         if @user.update(user_params)
           format.html { redirect_to @user, notice: t('.user_updated') }
@@ -28,6 +27,14 @@ module Backend
           format.json { render json: @user.errors, status: :unprocessable_entity }
         end
       end
+    end
+
+    def update_avatar
+      @user.avatar.purge
+      image = params[:user][:avatar]
+      optimize_avatar(image, 200)
+      @user.update(avatar_params)
+      redirect_to_back(fallback_location: user_path(current_user), notice: t('.notice'))
     end
 
     def edit; end
@@ -59,8 +66,18 @@ module Backend
       params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation, role_ids: [])
     end
 
-    def find_employees
+    def avatar_params
+      params.require(:user).permit(:avatar)
+    end
+
+    def find_user
       @user = User.find(params[:id])
+    end
+
+    def optimize_avatar(image, width)
+      mini_image = MiniMagick::Image.new(image.tempfile.path)
+      ratio = mini_image.width.to_f / width.to_f
+      mini_image.resize "#{width}x#{mini_image.height / ratio}!"
     end
   end
 end

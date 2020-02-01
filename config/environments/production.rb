@@ -16,7 +16,8 @@ Rails.application.configure do
   slack: {
     webhook_url:  'https://hooks.slack.com/services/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',
     channel:     '#app-stack-logs-ci',
-    additional_parameters: { mrkdwn: true }
+    additional_parameters: { mrkdwn: true },
+    username: 'BIVISION-PRODUCTION'
   }
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local       = false
