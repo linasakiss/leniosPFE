@@ -97,13 +97,9 @@ jobs:
           command: |
             ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP "yes | docker system prune -a"
       - run:
-          name: Precompile assets
-          command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP "cd projects/Bivision && bundle install --without development test && RAILS_ENV=staging rake assets:precompile"
-      - run:
           name: Build images and run containers
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build --no-cache && docker-compose -f docker-compose-stage.yml run app bundle exec rake db:extensions db:migrate db:seed RAILS_ENV=staging && docker-compose -f docker-compose-stage.yml up -d'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build && docker-compose -f docker-compose-stage.yml run app bundle exec rake db:extensions db:migrate db:seed RAILS_ENV=staging && docker-compose -f docker-compose-stage.yml up -d'
 
 workflows:
   version: 2

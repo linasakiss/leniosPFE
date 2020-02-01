@@ -18,7 +18,7 @@ services:
     networks:
       - bivision_stage
     volumes:
-      - public-volume:/var/www/Bivision/public
+      - .:/var/www/Bivision
 
   web:
     environment:
@@ -33,4 +33,4 @@ services:
     networks:
       - bivision_stage
     volumes:
-        - public-volume:/var/www/Bivision/public
+        - .:/var/www/Bivision
