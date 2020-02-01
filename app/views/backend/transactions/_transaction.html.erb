@@ -1,6 +1,6 @@
 <% if transaction.quantity %>
   <tr>
-    <td><%= link_to transaction.product.try(:name), transaction.product %></td>
+    <td><%= link_to transaction.product.try(:name), products_navigator_path(transaction.product) %></td>
     <td><%= transaction.date %></td>
     <td><%= transaction.quantity %></td>
     <td><%= transaction_type_icon(transaction.transaction_type) %></td>

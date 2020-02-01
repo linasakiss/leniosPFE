@@ -10,9 +10,14 @@ $(document).ready(function(){
   jQuery(".best_in_place").best_in_place();
 
   $('.modal').modal();
+
   $('.tabs').tabs();
 
+  $(".dropdown-trigger").dropdown();
+
   $('select').formSelect();
+
+
 
   $(".select2").select2();
 
@@ -20,7 +25,7 @@ $(document).ready(function(){
 
   $('.loading-trigger').click(function(){
     $('#loading-bar').removeClass('hide');
-  })
+  });
 
   $('.tooltipped').tooltip();
 });

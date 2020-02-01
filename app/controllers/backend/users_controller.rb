@@ -1,6 +1,7 @@
 module Backend
   class UsersController < BackendController
     before_action :find_employees, only: %i[show edit update destroy]
+    before_action :check_admin_permissions!, except: %i[index show]
 
     def new
       @user = User.new
@@ -16,6 +17,8 @@ module Backend
     end
 
     def update
+      delete_password_from_params
+
       respond_to do |format|
         if @user.update(user_params)
           format.html { redirect_to @user, notice: t('.user_updated') }
@@ -45,8 +48,15 @@ module Backend
 
     private
 
+    def delete_password_from_params
+      return unless params[:user][:password].blank? && params[:user][:password_confirmation].blank?
+
+      params[:user].delete(:password)
+      params[:user].delete(:password_confirmation)
+    end
+
     def user_params
-      params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation)
+      params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation, role_ids: [])
     end
 
     def find_employees

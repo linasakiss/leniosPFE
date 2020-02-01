@@ -10,7 +10,6 @@
                 <div class="nav-wrapper">
                     <%= form_tag products_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
                         <div class="input-field" data-hj-whitelist>
-
                             <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
 
                             <label class="label-icon" for="search"><i class="material-icons">search</i></label>
@@ -49,15 +48,20 @@
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %><span class="badge">total  <%= @products.count %></span></h4>
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless Product.any? }"  %>
+            <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless Product.any? }" %>
         </div>
     </div>
-    <div class="panel-body ">
+    <div class="panel-body">
+        <div class="row center-align">
+            <%= link_to 'Vers le navigateur des articles', overview_products_navigator_index_path, class: 'btn' %>
+        </div>
       <% if @products.any? %>
         <table class="highlight responsive-table">
           <%= render 'header' %>
           <tbody>
-           <div class="row align center" > <%= will_paginate @products %>  </div>
+            <div class="row align center">
+                <%= will_paginate @products %>
+            </div>
             <%= render @products %>
           </tbody>
         </table>

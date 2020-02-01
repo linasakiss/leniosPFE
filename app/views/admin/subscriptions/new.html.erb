@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Company Subscriptions', admin_subscriptions_path %>
+    <%= bc_link t('.add_subscription') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4><%=t('.add_subscription') %></h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'form', subscription_type: @subscription %>
+            </div>
+        </div>
+        <br>
+        <%= link_to 'Back', new_admin_subscription_path %>
+    </div>
+</div>

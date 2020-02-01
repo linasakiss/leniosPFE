@@ -11,6 +11,7 @@ html {
   height: 100% !important;
 }
 
+
 .bivision-blue{
   background-color: #0a035c !important
 }
@@ -182,6 +183,28 @@ html {
   right: 9%;
   width: 33% !important;
   top:  10%;
+}
+
+.moqup-animaton-left{
+  position: absolute;
+  left: 9%;
+  width: 33% !important;
+  top:  10%;
+
+  @media (max-width: 550px) {
+    width: 100% !important;
+    position: relative;
+    left: 0px;
+    margin-top: 8%;
+    margin-bottom: 22px;
+  }
+}
+
+.moqup-animaton-right{
+  position: absolute;
+  right: 9%;
+  width: 33% !important;
+  top:  10%;
 
   @media (max-width: 550px) {
     width: 100% !important;
@@ -238,15 +261,10 @@ html {
   }
 }
 
-
-
-
 .carousel-title {
-
-  .big{
+  .big {
     @media (max-width: 550px) {
       font-size: 34px;
     }
   }
-
 }

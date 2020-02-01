@@ -26,6 +26,13 @@ fr:
         number: Numéro
         order: Commande
         warehouse: Entrepot / Magasin
+      inventory:
+        balance_accuracy: Précision
+        confirmed: confirmé?
+        date: Date
+        number: 'Inventaire N:'
+        sync_stock: Synchroniser Stock.
+        warehouse: Entrepôt
       machine:
         description: Description
         name: Désignation
@@ -38,6 +45,7 @@ fr:
       production:
         created_at: Date
         date: Date
+        defective_quantity: Qte.Défectueuse
         duration: Durée
         machine: Station / Chaine
         order: Commande
@@ -48,6 +56,18 @@ fr:
         Type: Type
         name: Nom
         quantity: Quantité
+      subscription:
+        end_date: Date D'expiration
+        start_date: Date d'activation
+        state: État
+        total_price: Prix Total
+      subscription_types:
+        base_price: Prix de base
+        manufacturing: Productions
+        name: Nom
+        ordering: Commandes
+        stock: Stock
+        user_included: Utilisateur inclus
       transactions:
         created_at: crée le
         quantity: Quantitée
@@ -68,9 +88,12 @@ fr:
       company_type: type de la société
       customer: Client
       delivery_note: Bon de Livraison
+      inventory: Inventaire
       order: Commande
       product: Article
       products: Articles
+      subscription: Abonnement
+      subscription_type: Type d"abonnement
       user: Utilisateur
       warehouse: Entrepot
     pdfs:
@@ -89,15 +112,23 @@ fr:
     company_types:
       new:
         add_company_type: Ajouter Type de Societée
+    subscription_types:
+      new:
+        add_subscription_type: Ajouter type d'abonnement
+    subscriptions:
+      new:
+        add_subscription: Ajouter Abonnement
   backend:
     associations:
       create:
-        alert_product: Pas de produit sélectionné
+        alert_association_unlogical: Attention! Cette association n'est pas logique
+        alert_product: Pas de composante sélectionné
         notice_product: Association crée avec succès.
         notice_product_alert: Oups. Il y a eu un problème. Essayer encore.
       destroy:
         association_destroyed: L'association a été detruite avec succès
       form:
+        define_premiere: Definisser la Matiere Premiere pour
         label: Nombre de pieces ou proportion
         submit_text: Ajouter Matiere Premiere
       update:
@@ -114,6 +145,8 @@ fr:
         index: Bons de livraison
         new: créer un bon de Livraison
       edit: Modifier
+      inventory_items:
+        new: Ajouter article
       machines:
         edit: Modifier
         index: Stations
@@ -127,15 +160,20 @@ fr:
       productions:
         index: Productions
       products:
+        add_price: Ajouter un Prix
+        choose_product: Choisir un Article
         edit: Modifier
         index: Articles
+        navigator: Navigateur des Articles
         new: Nouveau
       users:
         index: Utilisateurs
       warehouses:
         edit: Modifier
-        index: Entrepôt
+        index: Entrepôts
         new: Nouveaux Entrepôt
+        new_inventory: Ajouter inventaire
+        stock_management: Gestion de stock
       workorders:
         board: Tableau de Production
     companies:
@@ -144,6 +182,7 @@ fr:
         edit_company: Modifier la configuration de la sociétée
       show:
         company_info: Information de la société
+        no_subscription: Aucun Abonnement n'est actif.
       update:
         alert: Une erreur a eu lieu
         notice: Société mise à jour avec succès
@@ -200,10 +239,12 @@ fr:
         price_submit: Ajouter Prix
         price_text: Montant
       new:
-        add_prices: Ajouter un Prix de Vente est un Prix d'achat pour
+        add_prices: Ajouter un Prix de Vente et un Prix d'achat à
         back: Retour
         define_buy_price: Définissez un nouveaux prix d'achat
         define_sell_price: Définissez un nouveaux prix de vente
+      new_buy:
+        add_buy_price: Ajouter un Prix d'achat
     products:
       create:
         created: l'article a été créé avec succès
@@ -212,18 +253,22 @@ fr:
         product_alert: Erreur Produit Non Ajouté
       destroy:
         product_destroyed: l'article a été détruit avec succès
+      destroy_characteristic:
+        product_updated: Caractéristique de l'article a été supprimer avec succés.
       edit:
         Back: Retour
         edit_product: Modification du produit
-        products: Articles
       form:
+        article_references: Références de l'article ? (Optionelle)
+        code: Code-barres / QR-Code
+        customer_reference: Référence client
         is_component: Matiere Premiere
         is_final: Produit fini
         name: Nom
-        quantity: quantités
-        wording: libellé
+        reference: Référence de l'article
       header:
-        action: Action
+        action: Action de stock
+        delete: Supprimer
       index:
         all: Tous
         final_product: Produit fini
@@ -234,38 +279,67 @@ fr:
       new:
         link: retour
         panel_heading: Ajouter un Article
+      partials:
+        characteristics:
+          add_product_characteristic: Ajouter une Caractéristique de l'article
+          characteristic: Caractéristique
+          characteristic_placeholder: 'Example : Poids'
+          confirmation_message: Êtes-vous sûre de vouloir supprimer cette Caractéristique?
+          product_characteristics: Caractéristiques de l'article
+          value: valeur
+        details:
+          add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente a cet article
+          code: Bar-code / QR-code
+          customer_reference: Référence client
+          final_product: Produit Fini
+          name: Nom
+          price_history: Historique des prix
+          raw_material: Matière première
+          reference: Référence
+          refresh_sel_price: Actualiser le prix d'achat et de vente
+          selling_price: Prix de vente
+          total_cost: Coût total du produit (Prix d'achat)
+          wording: libellé
+        stock:
+          in_stock: Entrée en Stock
+          out_stock: Sortie de Stock
+          stock_management: Gestion de stock
+          total_quantity: Quantitée totale
+        structure:
+          add_component: Ajouter une composante
+          product_fix_cost: Cout fix du produit (Matiere premiere)
+          title: Structure / Composition
+          tooltip:
+            title: La liste de tous les ingrédients ou composants élémentaires entrant dans la composition d'un article
       price_history:
         bc_link: Historique des prix
         buy_price: Prix d'achat
         create_date: Date de creation
-        price_history: Historique des prix d'achats
+        price_history: Historique des prix
         selling_price: Prix de vente
       product:
+        confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
         final_product: Produit fini
         raw_material: Matiere Premiere
       product_component:
-        close: Fermer
+        confirm_delete: Êtes vous sure?
         define_buy_price: Definisser le prix d'achat
-        define_premiere: Definisser la Matiere Premiere pour
-      show:
-        add_sell_purchase_price: Ajouter un Prix d'achat et un prix de vente a cet article
-        close: fermé
-        confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
-        define_premiere: Definisser la Matiere Premiere pour
-        final_product: Cet article est utilise comme Produit Fini <br>
+        tooltip:
+          add_component: Ajouter une composante à %{product}
+          add_product_price: Ajouter le prix d'achat de %{product}
+          delete_association: Supprimer cette association (composante)
+      product_overview:
+        close: fermer
         latest_transaction: Dernières Transactions
-        link: retour
-        name: Nom
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
-        no_production: " Aucune production n'est enregistrée sur cette machine."
+        no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
-        price_history: Historique des prix
         production_list: Liste de toutes les Productions
-        raw_material: Cet article est utilise comme Matiere premiere <br>
-        refresh_sel_price: Actualiser le prix d'achat et de vente
-        selling_price: Prix de vente
-        total_cost: Coût total du produit (Prix d'achat)
-        wording: libellé
+        tabs:
+          information: Informations
+          productions: Productions
+          stock: Mouvements Stock
+          structure: Structure
       update:
         product_updated: l'article a été mis a jour avec succès
     transactions:
@@ -287,7 +361,7 @@ fr:
           submit_btn: Confirmér
       index:
         all_transactions: Tous les mouvements
-        close: fermé
+        close: fermer
         link: retour
         panel_heading: Liste des mouvements
       new:
@@ -322,6 +396,11 @@ fr:
         performance: Performance
       update:
         user_updated: Utilisateur mis a jour avec succès
+    versions:
+      changes_header_production:
+        change_requestor: Responsable
+        changes: Modification
+        date_of_change: Date Modification
     warehouses:
       create:
         alert: Une Erreur a eu lieu Ressayer
@@ -338,6 +417,8 @@ fr:
         submit: Créer Entrepot
       index:
         Warehouse_list: Liste des Entrepôts
+        action: Action
+        confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
         description: Description
         name: Nom
       new:
@@ -345,18 +426,18 @@ fr:
         back: retour
       products:
         add_article: 'Ajouter un article à '
-        change_warehouse: Modification de l'entrepôt
-        close: fermé
+        close: fermer
         is_component: Matiere Premiere
         is_final: Produit fini
         name: Nom
+        no_products: Cet Entrepot n'a pas encore d'articles
         products_list: Liste des Articles
         wording: libellé
       show:
         add_delivery_note: Ajouter Un Bon De Livraison
+        add_inventory: Ajouter un inventaire
         add_stock: Entrée en stock
         back: Retour
-        confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
         description: Description
         last_transactions: Dernières Transactions
         link4: Liste de toutes les Transactions
@@ -371,6 +452,10 @@ fr:
       warehouses_product:
         final_product: Produit Fini
         raw_material: Matiere Premiere
+  components:
+    alert:
+      tooltip:
+        define_component_prices: 'Definissez les Prix d''achat des composantes en appuyant sur : $'
   devise:
     passwords:
       new:
@@ -494,23 +579,27 @@ fr:
       who_are_we: Qui sommes nous?
     navs:
       manufacturing_nav:
-        machines: Machines
         production_board: Tableau de Production
         productions_list: Listes des productions
       ordering_nav:
-        customers: Clients
         ordering_board: Tableau de Commande
         orders_list: Listes des commandes
-      sidenav_core:
-        board: Tableau de bord
-        orders: Commandes
-        production: Production
-        stock: Stock
-      stock_nav:
-        add_warehouse: Ajouter un Entrepot
-        delivery_notes: Bon de Livraison
+      settings_nav:
+        customers: Clients
+        machines: Machines
         products: Articles
         warehouses: Entrepots
+      sidenav_core:
+        board: Tableau de bord
+        configuration: Administarion et Configuration
+        orders: Commandes
+        production: Production
+        settings: Paramétrage
+        stock: Stock
+      stock_nav:
+        articles_overview: Navigateur des articles
+        delivery_notes: Bon de Livraison
+        stock_management: Gestion de stock
   manufacturing:
     machine:
       panel_head: Ajouter un Client
@@ -569,6 +658,8 @@ fr:
         no_internal_workorders: Aucun Bon interne n'est en attente
         no_workorders: Aucun Bon de travail n'est en attente
         pending: En Attente
+      update:
+        select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
       workorder:
         add_production: Ajouter production
         choose_collaborator: Choisir un employé
@@ -577,6 +668,7 @@ fr:
         in_warehouses: En Stock
         launch: Lancer
         order: Commande
+        quantity_to_produce: Qte. à produire
         stop: Arrêter
         to_waiting: En Attente
         tooltip:
@@ -625,6 +717,8 @@ fr:
         in_production: En Production
         in_warehouses: En Stock
         waiting: En Attente
+      create:
+        internal_create_notice: Commande interne a été ajouté avec succèss
       edit:
         back: Vers les details de la commande
         edit_order: Modifier la commande
@@ -658,6 +752,65 @@ fr:
         message: Partiel. livrée
       partially_produced:
         message: Partiel. produite
+  partials:
+    searchable_nav:
+      choose_a: Choisissez Un
+  stock:
+    inventories:
+      confirm:
+        alert: Un Problème est survenue!
+        already_confirmed_alert: Vous ne pouvez pas confirmer un inventaire dejà comfirmé!
+        notice: l'inventair a été confirmé avec succès
+      create:
+        notice: L'inventaire a été ajouté avec succés!
+      destroy:
+        already_confirmed_alert: Vous ne pouvez pas supprimer un inventaire dejà comfirmé!
+        notice: L'inventaire a été supprimer avec succès
+      header:
+        delete: Supprimer
+      inventory:
+        confirmation_message: Êtes vous sûre de voiloir supprimer cet inventaire?
+      inventory_items_form:
+        add_inventory_item: Ajouter un Article
+      new:
+        add_inventory: Ajouter un inventaire à %{warehouse}
+        back: Retour
+      panel:
+        no_inventories: Cet entrepôt n'a pas encore d'inventaires
+        title: Liste des Inventaires
+      show:
+        confirm_and_sync: Confirmer et synchroniser le stock
+        confirm_only: Confirmer Seulement
+        confirmation_message: Les Quantitées des articles de cet entrepot sera synchroniser avec les quantitées de cet inventaire. Les Articles non présents sur cette liste seront remis à zero Confirmer ?
+        draft: "(Brouillon)"
+        inventory_items_list: Liste des articles
+        no_inventory_items: Ajouter des Articles a cet inventaire
+        sync_stock_description: Les Quantitées des articles de cet entrepot sera synchroniser avec les quantitées de cet inventaire. Les Articles non présents sur cette liste seront remis à zero.
+    inventory_items:
+      alerts:
+        impossible_operation: L'opération n'est pas possible! L'inventaire est deja confirmé
+      create:
+        notice: L'article a été ajouté à l'inventaire
+      destroy:
+        notice: L'article a été supprimé de cet inventaire
+      inventory_item:
+        confirmation_message: Etes vous sûre de voiloir supprimer l'article de cet inventaire?
+      new:
+        add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
+        back: Retour
+    products:
+      overview:
+        choose_a_product: Veuillez Choisir Un Article
+    warehouses:
+      overview:
+        add_warehouse: ajouter un entrepôt
+        no_warehouses: La liste est vide, commencer par
+      warehouse:
+        goto_warehouse: Vers l'entrepot
+        tooltip:
+          add_delivery_note: Ajouter un bon de livraison
+          add_inbound_transaction: Ajouter une entrée en stock
+          add_outbound_transaction: Ajouter une sortie de stock
   users:
     sessions:
       order_alert: Un Problème est survenue

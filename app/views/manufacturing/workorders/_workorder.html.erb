@@ -3,11 +3,14 @@
   <div class="row" style="margin-bottom:0px;">
     <div class="col s12">
       <div class="quantity">
-        <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= produced = workorder.produced %></span> |
-        <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.quantity.to_i %></span>
-        <div class="progress">
+        <small>
+          <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= produced = workorder.produced %></span> |
+          <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.quantity.to_i %></span>
+        </small>
+        <div class="progress" style="margin:0.5rem 0 0.2rem 0">
            <div class="determinate" style="width: <%= produced.percent_of(workorder.quantity) %>%"></div>
-       </div>
+        </div>
+        <span> <small><%= t('.quantity_to_produce') %> : </small> <strong><%= workorder.quantity.to_i - produced %></strong></span>
       </div>
         <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
           <span class="card-title grey-text text-darken-4"><%= workorder&.product&.name %>
@@ -35,7 +38,7 @@
       </div>
     </div>
   </div>
-  <div class="card-reveal left-align" style="overflow-y:visible"  >
+  <div class="card-reveal left-align" style="overflow-y:scroll"  >
     <span class="card-title grey-text text-darken-4"><i class="material-icons left">close</i></span>
     <br>
     <% if workorder.machine.blank? %>
@@ -43,7 +46,7 @@
 
           <div class="input-field">
             <i class="material-icons prefix">person</i>
-            <%= f.collection_select :user_id, @users, :id, :firstname, prompt: t('.choose_collaborator'),selected:  workorder.user_id  %>
+            <%= f.collection_select :user_id, @users, :id, :full_name, prompt: t('.choose_collaborator'),selected:  workorder.user_id  %>
           </div>
           <div class="input-field">
             <i class="material-icons prefix">settings_applications</i>
@@ -60,12 +63,17 @@
             <%= f.label :quantity %>
           </div>
           <div class="input-field" style="margin-bottom: 0px;">
-            <i class="material-icons prefix">settings_applications</i>
+            <i class="material-icons prefix">delete_forever</i>
+            <%= f.number_field :defective_quantity, step: 0.1 %>
+            <%= f.label :defective_quantity %>
+          </div>
+          <div class="input-field" style="margin-bottom: 0px;">
+            <i class="material-icons prefix">access_time</i>
             <%= f.number_field :duration, step: 0.1 %>
             <%= f.label :duration %>
           </div>
-           <%= f.hidden_field :product_id, value: workorder&.product&.id  %>
-           <%= f.hidden_field :workorder_id, value: workorder&.id  %>
+            <%= f.hidden_field :product_id, value: workorder&.product&.id  %>
+            <%= f.hidden_field :workorder_id, value: workorder&.id  %>
             <%= f.hidden_field :user_id, value: workorder&.user&.id  %>
             <%= f.hidden_field :machine_id, value: workorder&.machine&.id %>
             <%= f.hidden_field :order_id, value: workorder&.order&.id  %>

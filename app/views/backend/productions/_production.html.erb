@@ -1,6 +1,6 @@
 <% if production.quantity %>
   <tr>
-    <td><%= link_to production.product.try(:name), production.product %></td>
+    <td><%= link_to production.product.try(:name), products_navigator_path(production.product) %></td>
     <td><%= production.created_at.strftime('%A %d-%m-%Y %H:%M') %></td>
     <td><%= production.quantity %></td>
     <td><%= production.duration %></td>

@@ -1,5 +1,6 @@
 <tr>
-  <td><%= link_to warehouses_product.product.name, product_path(warehouses_product.product) %></td>
+  <td><%= link_to warehouses_product.product.name, products_navigator_path(warehouses_product.product) %></td>
+  <td><%= warehouses_product.product.reference.presence || 'N/A' %></td>
   <td><%= t('.raw_material') if warehouses_product.product.is_component %>
   <%= ' / ' if warehouses_product.product.is_final_product && warehouses_product.product.is_component %>
   <%= t('.final_product') if warehouses_product.product.is_final_product %></td>
@@ -15,5 +16,8 @@
       type: 'out',
       product_id: warehouses_product.product.id),
     remote: true, class: 'waves-effect waves-light btn red accent-1' %>
+  </td>
+  <td>
+    <%= link_to icon('delete'), warehouses_product.product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
   </td>
 </tr>

@@ -5,13 +5,16 @@
       <%# <img src="https://www.tissusevenementiel.fr/images/rouleau.png"> %>
       <span class="card-title"></span>
       <a class="btn-floating halfway-fab waves-effect waves-light"><%= icon('add_a_photo') %></a>
-      <%= link_to new_product_price_path(association.component), class: 'btn-floating btn-small halfway-fab amber accent-3 tooltipped', style: 'left: 32px;top:-20px', "data-position": "top", "data-tooltip": "Ajouter le prix d'achat de #{association.component.name}"  do %>
+      <%= link_to association_path(association), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab red text-accent-3 tooltipped', style: 'left: 107px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.delete_association') do %>
+        <i class="material-icons">delete</i>
+      <% end %>
+      <%= link_to prices_buy_new_product_path(product_id: association.component), remote: true, class: 'btn-floating btn-small halfway-fab amber accent-3 tooltipped', style: 'left: 32px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.add_product_price', product: association.component.name) do %>
         <i class="material-icons">attach_money</i>
       <% end %>
     </div>
     <div class="card-content center-align">
       <h3>
-        <p><%= link_to association.component.name, product_path(association.component) %></p>
+        <p><%= link_to association.component.name, products_navigator_path(association.component) %></p>
       </h3>
       <small>
         <% if association.component.prices.any? %>
@@ -23,32 +26,17 @@
     </div>
     <div class="card-action center-align">
       x
-      <a class="flow-text"><%= association.proportion %></a>
+      <span class="flow-text"><%= association.proportion %></span>
     </div>
-    <%= link_to "#modal-#{ association.id }", class: 'btn-floating light-green add-component modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": "Ajouter une composante à #{association.component.name}" do %>
+    <%= link_to new_association_path(product_id: association.component.id), remote: true, class: 'btn-floating light-green add-component modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_component', product: association.component.name) do %>
       <i class="material-icons">add_circle</i>
     <% end %>
   </div>
 </div>
-
 <ul>
   <% association.component.final_product_associations.each do |sub_association| %>
     <li>
-      <%= render 'product_component', association: sub_association %>
+      <%= render 'backend/products/product_component', association: sub_association %>
     </li>
   <% end %>
 </ul>
-
-<!-- Modal Structure -->
-<div id="modal-<%= association.id %>" class="modal">
-    <div class="modal-content">
-        <div class="container center-align">
-            <h6> <%= t('.define_premiere')%> </h6><b><%= association.component.name %></b><br><br>
-            <%= render 'backend/associations/form', product: association.component  %>
-        </div>
-
-    </div>
-    <div class="modal-footer">
-        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
-    </div>
-</div>

@@ -1,5 +1,7 @@
 class BackendController < ApplicationController
   include Authentication
+  include PermissionsHandler
+
   layout 'backend'
   before_action :find_company
   before_action :authenticate_user!

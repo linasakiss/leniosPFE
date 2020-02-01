@@ -10,16 +10,16 @@
         </div>
     <% end %>
 
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
         <div class="row">
             <div class="col s3">
                 <%= f.label :numero, t('.number') %>
-                <%= f.number_field :number, value: DeliveryNote.find_number %>
+                <%= f.number_field :number, value: @delivery_note.number || DeliveryNote.find_number %>
             </div>
         </div>
     </div>
 
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
         <div class="row">
             <div class="col s7">
                 <%= f.label :warehouse, t('.Warehouse') %>
@@ -32,14 +32,14 @@
         </div>
     </div>
 
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
         <i class="material-icons prefix">note</i>
 
         <%= f.label :note, t('.Notice') %>
         <%= f.text_field :note %>
     </div>
 
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field">
         <i class="material-icons prefix">timer</i>
 
         <%= f.label :delivery_date, t('.delivery_date')  %>

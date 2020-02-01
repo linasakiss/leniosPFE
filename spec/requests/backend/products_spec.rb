@@ -54,7 +54,7 @@ describe 'Products', type: 'request' do
       it 'redirects to products#show' do
         Apartment::Tenant.switch(@current_company.subdomain) do
           post products_path, params: { product: attributes_for(:product) }
-          expect(response).to redirect_to product_url(Product.last)
+          expect(response).to redirect_to products_url
         end
       end
     end
@@ -82,7 +82,7 @@ describe 'Products', type: 'request' do
 
       it 'redirects to products#show' do
         patch product_path @product, params: { product: attributes_for(:product) }
-        expect(response).to redirect_to @product
+        expect(response).to redirect_to products_navigator_path(@product)
       end
     end
 

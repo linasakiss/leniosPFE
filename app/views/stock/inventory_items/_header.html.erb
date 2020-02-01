@@ -1,0 +1,10 @@
+<thead>
+  <tr>
+    <th><%= t('activerecord.attributes.products.name')%></th>
+    <th><%= t('activerecord.attributes.products.quantity')%></th>
+    <th><%= t('activerecord.attributes.inventory.balance_accuracy') %></th>
+    <% if @inventory.draft? %>
+      <th><%= t('.delete') %></th>
+    <% end %>
+  </tr>
+</thead>

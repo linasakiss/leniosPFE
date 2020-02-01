@@ -1,0 +1,53 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.navigator'), overview_products_navigator_index_path %>
+    <%= bc_link @product.name %>
+<% end %>
+
+<div class="row">
+  <div class="col m2">
+
+    <%= render 'partials/searchable_nav', collection: @products, resource: t('activerecord.model.article') %>
+
+  </div>
+  <div id="js-browsable-content" class="col m10 s12">
+    <%= render 'backend/products/product_overview' %>
+  </div>
+</div>
+
+<!-- Modal Structure for prices-->
+<div id="modal-price" class="modal">
+  <div class="modal-content">
+    <div class="panel ">
+      <div class="panel-heading">
+        <h4><%= t('.add_buy_price') %></h4>
+      </div>
+      <div id="modal-price-body" class="container center-align panel-body">
+
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+      <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+  </div>
+</div>
+
+<!-- Modal Structure for association-->
+<div id="modal-association" class="modal">
+    <div class="modal-content">
+        <div id="modal-association-body" class="container center-align panel-body">
+
+        </div>
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $("#product-element-<%= @product.id %>").addClass('active');
+  });
+</script>

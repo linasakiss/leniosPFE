@@ -21,6 +21,8 @@ Rails.application.routes.draw do
     get 'dashboard', to: 'pages#index'
     get '/', to: 'pages#index'
     resources :company_types
+    resources :subscription_types
+    resources :subscriptions
     resources :companies do
       resources :users
     end
@@ -52,13 +54,37 @@ Rails.application.routes.draw do
       resources :products do
         resources :prices
         member do
+          get 'prices/buy/new', to: 'prices#new_buy'
           get 'price_history'
+          delete 'destroy_characteristic'
         end
       end
 
       resources :associations, except: %i[index show edit update]
 
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
+    end
+
+    # Stock : Module
+    scope module: :stock do
+      resources :products, as: 'products_navigator', path: 'articles', only: [:show] do
+        collection do
+          get 'overview'
+        end
+      end
+
+      resources :warehouses, only: [:show] do
+        resources :inventories, except: %i[index edit update] do
+          resources :inventory_items, only: %i[new create destroy]
+          member do
+            put 'confirm'
+          end
+        end
+      end
+    end
+
+    namespace :stock do
+      get 'warehouses/overview', to: 'warehouses#overview'
     end
 
     # Ordering : Orders Management
@@ -81,7 +107,6 @@ Rails.application.routes.draw do
 
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
-
       resources :machines
 
       resources :productions
@@ -92,7 +117,7 @@ Rails.application.routes.draw do
         end
       end
 
-      get 'production_board', to: 'workorders#production_board'
+      get 'production/board', to: 'workorders#production_board'
       put 'add_production', to: 'workorders#add_production'
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'
       get 'workorder_components', to: 'workorders#workorder_components', format: :js

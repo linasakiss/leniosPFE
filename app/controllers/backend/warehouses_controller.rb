@@ -3,13 +3,13 @@ module Backend
     before_action :find_warehouse, only: %i[show edit update destroy]
 
     def index
-      @warehouses = Warehouse.all
+      @warehouses = Warehouse.all.filtred_params(params)
     end
 
     def show
       @transaction = @warehouse.transactions.new
       @warehouses_products = @warehouse.warehouses_products.includes(:product).paginate(per_page: 100, page: params[:page])
-      @transactions = @warehouse.transactions.last(5)
+      @transactions = @warehouse.transactions.last(5).reverse
     end
 
     def new
@@ -21,7 +21,7 @@ module Backend
     def create
       @warehouse = Warehouse.new(warehouse_params)
       if @warehouse.save
-        redirect_to @warehouse, notice: t('.warehouse_created')
+        redirect_to warehouses_path, notice: t('.warehouse_created')
       else
         render 'new', alert: t('.alert')
       end

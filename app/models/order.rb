@@ -1,11 +1,14 @@
 class Order < ApplicationRecord
   include WithUUID
+  include RailsSortable::Model
+  set_sortable :sort
 
   belongs_to :company, optional: true
   belongs_to :customer, optional: true
   has_many :productions, dependent: :nullify
   has_many :transactions, dependent: :nullify
   has_many :workorders, dependent: :destroy
+  has_many :workorder_productions, through: :workorders, source: :productions
 
   validates :note, presence: true, if: -> { customer.blank? }
 
@@ -40,6 +43,10 @@ class Order < ApplicationRecord
 
   def clean_workorders
     @clean_workorders = workorders.external.group(:product).sum(:quantity)
+  end
+
+  def produced_quantity_for_product(product)
+    workorder_productions.where(product: product).sum(:quantity)
   end
 
   def beautiful_number

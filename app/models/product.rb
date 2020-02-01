@@ -48,7 +48,14 @@ class Product < ApplicationRecord
     unless buy_price.nil?
       return raw_cost + buy_price
     end
+
     raw_cost
+  end
+
+  def all_final_products_ids_recursion
+    final_products.flat_map do |final_product|
+      final_product.all_final_products_ids_recursion << final_product.id
+    end.uniq
   end
 
   def sell_price

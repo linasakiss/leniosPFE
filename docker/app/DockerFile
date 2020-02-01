@@ -26,8 +26,7 @@ RUN bundle install ${WITHOUT_TEST}
 COPY . .
 
 
-RUN bundle exec rake RAILS_ENV=${RAILS_ENV} assets:precompile
-
+RUN RAILS_ENV=${RAILS_ENV} bundle exec rake assets:precompile
 VOLUME ["$RAILS_ROOT/public"]
 
 EXPOSE 3000

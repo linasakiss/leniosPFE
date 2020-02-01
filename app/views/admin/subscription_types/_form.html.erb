@@ -1,0 +1,63 @@
+<%= form_for [:admin,@subscription_type] do |f| %>
+    <% if @subscription_type.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@subscription_type.errors.count, "error") %> prohibited this  type of subscription typ from being saved:</h2>
+            <ul>
+              <% @subscription_type.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+              <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field ">
+        <i class="material-icons prefix">bookmark_border</i>
+        <%= f.label :nom %>
+        <%= f.text_field :name %>
+    </div>
+
+    <div class="input-field ">
+        <i class="material-icons prefix">bookmark_border</i>
+        <%= f.label :user_included %>
+        <%= f.number_field :user_included %>
+    </div>
+
+    <div class="input-field ">
+        <i class="material-icons prefix">bookmark_border</i>
+        <%= f.label :base_price %>
+        <%= f.number_field :base_price %>
+    </div>
+
+    <div class="input-field">
+      <div class="row center-align">
+        <div class="col s12 m6 l3">
+          <label>
+            <%= f.check_box :stock %>
+            <span> <b>  <%= f.label :Stock %> </b>   </span>
+          </label>
+        </div>
+
+        <div class="col s12 m6 l3">
+          <label>
+            <%= f.check_box :ordering %>
+            <span> <b>  <%= f.label :ordering %> </b>   </span>
+          </label>
+        </div>
+
+        <div class="col s12 m6 l3">
+          <label>
+            <%= f.check_box :manufacturing %>
+            <span> <b>  <%= f.label :Manufacturing %> </b>   </span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <br>
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+
+    <br>
+
+<% end %>

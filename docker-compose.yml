@@ -1,6 +1,7 @@
 version: '3'
 volumes:
   postgres_data: {}
+  public-volume: {}
 services:
   app:
     environment:
@@ -13,13 +14,8 @@ services:
         - RAILS_ENV=production
         - RAKE_ENV=production
         - WITHOUT_TEST=--without development test
-
-  selenium:
-    image: selenium/standalone-chrome
-    ports:
-    - "4444:4444"
-    links:
-    - app
+    volumes:
+      - public-volume:/var/www/Bivision/public
 
   web:
     environment:
@@ -31,12 +27,10 @@ services:
         - NGINX_CONF_PATH=docker/web/nginx.conf
     depends_on:
       - app
-      - selenium
     ports:
       - 80:80
       - 443:443
-    links:
-      - selenium
     volumes:
       - /root/.well-known/pki-validation:/var/www/Bivision/.well-known/pki-validation
       - /etc/ssl:/var/www/Bivision/etc/ssl
+      - public-volume:/var/www/Bivision/public

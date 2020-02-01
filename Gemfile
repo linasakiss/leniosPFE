@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby "2.5.1"
+ruby '2.5.1'
 
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?('/')
@@ -9,13 +9,20 @@ end
 
 gem 'apartment'
 
+gem 'awesome_print'
+
 gem 'best_in_place'
 
 gem 'bootsnap'
 
 gem 'rails', '~> 5.2'
 
+gem 'paper_trail'
+
+gem 'rolify'
+
 gem 'pg'
+
 gem 'progress_bar'
 
 gem 'puma', '~> 3.0'
@@ -25,12 +32,15 @@ gem 'sass-rails', '~> 5.0'
 gem 'uglifier', '>= 1.3.0'
 
 gem 'capybara'
+
 gem 'chartkick', '>= 3.2.0'
+
 gem 'color-generator'
 
 gem 'exception_notification'
 
 gem 'coffee-rails', '~> 4.2'
+
 gem 'devise', '~> 4.4'
 
 gem 'rails-i18n'
@@ -38,6 +48,10 @@ gem 'rails-i18n'
 gem 'groupdate'
 
 gem 'jquery-rails'
+
+gem 'jquery-ui-rails'
+
+gem 'rails_sortable'
 
 gem 'turbolinks', '~> 5'
 
@@ -86,8 +100,9 @@ group :test do
   gem 'launchy'
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
+  gem 'capybara-selenium'
   gem 'simplecov', require: false
-  gem 'webdrivers'
+  gem 'webdrivers', '~> 3.0'
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

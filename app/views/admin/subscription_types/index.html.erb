@@ -1,0 +1,49 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Types d\'abonnement' %>
+<% end %>
+
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Type d'abonnements<span class="badge">total <%= @subscription_types.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_admin_subscription_type_path(@company), class: "btn-floating #{ 'pulse' unless SubscriptionType.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th><%=t('activerecord.attributes.subscription_types.name') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.user_included') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.base_price') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.ordering') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.manufacturing') %></th>
+              <th><%=t('activerecord.attributes.subscription_types.stock') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @subscription_types.each do |subscription_type| %>
+                <tr>
+                  <td><%=link_to subscription_type.name, admin_subscription_type_path(subscription_type.id) %></td>
+                  <td><%= subscription_type.user_included %></td>
+                  <td><%= subscription_type.base_price %></td>
+                  <td>
+                    <%= bool_to_icon(subscription_type.ordering) %>
+                  </td>
+                  <td>
+                    <%= bool_to_icon(subscription_type.manufacturing) %>
+                  </td>
+                  <td>
+                    <%= bool_to_icon(subscription_type.stock) %>
+                  </td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>
+
+<br>

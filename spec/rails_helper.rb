@@ -62,6 +62,7 @@ RSpec.configure do |config|
   # Filter lines from Rails gems in backtraces.
   config.filter_rails_from_backtrace!
 
+  config.include ActionView::RecordIdentifier
 
   config.before(:each, type: :system) do
     driven_by :rack_test

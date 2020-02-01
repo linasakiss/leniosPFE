@@ -30,10 +30,12 @@
     </div>
     <table class="responsive-table centered">
       <%= render 'ordering/workorders/header' %>
-      <% @clean_workorders.each do |clean_workorder| %>
+      <% @clean_workorders.each_with_index do |clean_workorder, index| %>
         <tr>
-          <td><%= link_to clean_workorder[0].name, product_path(clean_workorder[0]) %></td>
+          <td><%= link_to clean_workorder[0].name, products_navigator_path(clean_workorder[0]) %></td>
           <td><%= clean_workorder[1] %></td>
+          <td><%= produced = order.produced_quantity_for_product(clean_workorder[0]) %></td>
+          <td><%= clean_workorder[1] - produced %></td>
         </tr>
       <% end %>
     </table>
@@ -93,7 +95,7 @@
               <tbody>
                 <% @clean_workorders.each do |clean_workorder| %>
                   <tr>
-                    <td><%= link_to clean_workorder[0].name, product_path(clean_workorder[0]) %></td>
+                    <td><%= link_to clean_workorder[0].name, products_navigator_path(clean_workorder[0]) %></td>
                     <td><%= clean_workorder[1] %></td>
                   </tr>
                 <% end %>

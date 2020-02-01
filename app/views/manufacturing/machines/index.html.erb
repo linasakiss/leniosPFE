@@ -31,7 +31,7 @@
         <h4><%= t('.panel_heading') %><span class="badge">total <%= @machines.count %></span></h4>
 
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_machine_path, class: "btn-floating #{ 'pulse' unless Machine.all.any? }" %>
+            <%= link_to icon('add_circle_outline'), new_machine_path, class: "btn-floating #{ 'pulse' unless Machine.any? }" %>
         </div>
     </div>
     <div class="panel-body">

@@ -40,6 +40,16 @@ jobs:
           command: |
             bundle install --jobs=4 --retry=3 --path vendor/bundle
 
+      - run: #STABLE
+          name: Install Chromedriver latest version
+          command: |
+            sudo apt-get update
+            sudo apt-get install lsb-release libappindicator3-1
+            curl -L -o google-chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+            sudo dpkg -i google-chrome.deb
+            sudo sed -i 's|HERE/chrome"|HERE/chrome" --no-sandbox|g' /opt/google/chrome/google-chrome
+            rm google-chrome.deb
+
       - save_cache:
           paths:
             - ./vendor/bundle
@@ -83,9 +93,13 @@ jobs:
           command: |
             ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP "cd projects/Bivision && git fetch && git reset --hard origin/$CIRCLE_BRANCH"
       - run:
+          name: Prune and clean Up Environment
+          command: |
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP "yes | docker system prune -a"
+      - run:
           name: Build images and run containers
           command: |
-            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build --no-cache && docker-compose -f docker-compose-stage.yml run app bundle exec rake db:migrate db:seed RAILS_ENV=staging && docker-compose -f docker-compose-stage.yml up -d'
+            ssh -oStrictHostKeyChecking=no root@$BLOCKBRAINS_STAGING_IP 'cd projects/Bivision && docker-compose -f docker-compose-stage.yml build --no-cache && docker-compose -f docker-compose-stage.yml run app bundle exec rake db:extensions db:migrate db:seed RAILS_ENV=staging && docker-compose -f docker-compose-stage.yml up -d'
 
 workflows:
   version: 2

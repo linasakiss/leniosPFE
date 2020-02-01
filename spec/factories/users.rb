@@ -3,7 +3,8 @@ FactoryBot.define do
     f.firstname  { Faker::Name.first_name }
     f.lastname   { Faker::Name.last_name }
     f.email      { Faker::Internet.email }
-    f.password   { Faker::Internet.password }
+    f.password   { @pass = Faker::Internet.password }
+    f.password_confirmation { @pass }
   end
 
   factory :user_invalid, class: 'User' do |f|

@@ -12,7 +12,7 @@
   <tbody>
     <% @workorder.product.final_product_associations.each do |association| %>
       <tr>
-        <td><b><%= link_to association.component.name, product_path(association.component) %> </b></td>
+        <td><b><%= link_to association.component.name, products_navigator_path(association.component) %> </b></td>
         <td><%= (association.proportion * @workorder.quantity).round(0) %></td>
         <td><%= association.component.quantity.to_i %></td>
         <td><%= component_remaining_quantity = association.proportion * @workorder.remaining %></td>

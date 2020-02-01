@@ -8,6 +8,8 @@ class Production < ApplicationRecord
   belongs_to :machine, optional: true
   belongs_to :workorder, optional: true
 
+  has_paper_trail on: [:update]
+
   validates :quantity, presence: true
   validates :quantity, numericality: { greater_than: 0.0 }
   validates :duration, presence: true

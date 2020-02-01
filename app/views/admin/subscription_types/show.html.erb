@@ -1,0 +1,54 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link 'Dashboard', admin_dashboard_path %>
+    <%= bc_link 'Types d\'abonnement', admin_subscription_types_path %>
+    <%= bc_link @subscription_type.name %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Information du type D'abonnement</h4>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_admin_subscription_type_path(@subscription_type), class: "btn-floating" %>
+        </div>
+        <div class="action-box">
+          <%= link_to icon('delete'), admin_subscription_type_path , method: :delete, data: { confirm: "Are you sure ? The type of subscription will be destroyed !" }, class: "btn-floating red accent-1" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m4 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription_type.name %></dt>
+                    <dd>Name</dd>
+                </dl>
+            </div>
+            <div class="col m4 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription_type.user_included %></dt>
+                    <dd>Utilisateur inclus</dd>
+                </dl>
+            </div>
+            <div class="col m4 s12">
+                <dl class="info-caption">
+                    <dt><%= @subscription_type.base_price %></dt>
+                    <dd>Prix de Base</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="row center-align">
+          <dl class="info-caption col s12 m4">
+              <dt><%= bool_to_icon(@subscription_type.stock) %></dt>
+              <dd>Stock</dd>
+          </dl>
+          <dl class="info-caption col s12 m4">
+              <dt><%= bool_to_icon(@subscription_type.ordering) %></dt>
+              <dd>Ordering</dd>
+          </dl>
+          <dl class="info-caption col s12 m4">
+              <dt><%= bool_to_icon(@subscription_type.manufacturing) %></dt>
+              <dd>Manufacturing</dd>
+          </dl>
+        </div>
+    </div>
+</div>

@@ -20,26 +20,28 @@
   <% end %>
 </div>
 <div id="workorders">
-  <%= order_form.fields_for :workorders,@workorders  do |workorder_field| %>
-    <div class="input-field" data-hj-whitelist>
-      <div class="row">
-        <div class="col s7" data-hj-whitelist>
-          <%= workorder_field.label :article %>
-          <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, class: 'browser-default select2' %>
+
+    <%= order_form.fields_for :workorders, @clean_workorders do |workorder_field| %>
+      <div class="input-field" data-hj-whitelist>
+        <div class="row">
+          <div class="col s7" data-hj-whitelist>
+            <%= workorder_field.label :article %>
+            <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, class: 'browser-default select2' %>
+          </div>
+          <div class="col s4" data-hj-whitelist>
+            <%= workorder_field.label :quantite %>
+            <%= workorder_field.number_field :quantity %>
+            <% if @order.internal %>
+              <%= workorder_field.hidden_field :internal, value: true %>
+            <% end %>
+            <%= workorder_field.check_box :_destroy, checked: false, class: 'destroy_workorder' %>
+          </div>
+          <br><br>
+          <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text num-remove' %>
         </div>
-        <div class="col s4" data-hj-whitelist>
-          <%= workorder_field.label :quantite %>
-          <%= workorder_field.number_field :quantity %>
-          <% if @order.internal %>
-            <%= workorder_field.hidden_field :internal, value: true %>
-          <% end %>
-          <%= workorder_field.check_box :_destroy, checked: false, class: 'destroy_workorder' %>
-        </div>
-        <br><br>
-        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text num-remove' %>
       </div>
-    </div>
-  <% end %>
+    <% end %>
+
 </div>
 
  <%= link_to icon('add', 'left') + 'Ajouter article', '#', class: 'btn-flat', :id => 'add-to-workorders' %>

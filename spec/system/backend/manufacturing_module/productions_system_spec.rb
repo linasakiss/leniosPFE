@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Productions management", :type => :system do
+RSpec.describe 'Productions management', type: :system do
   include SpecHelpers
 
   before do
@@ -14,12 +14,14 @@ RSpec.describe "Productions management", :type => :system do
     visit productions_path
     click_on 'add_circle_outline'
 
-    fill_in 'production[quantity]', :with => 4456
-    fill_in 'production[duration]', :with => 3
-    fill_in 'production[date]',     :with => Time.zone.now
-    fill_in 'product_name',         :with => @product.name
+    fill_in 'production[quantity]', with: 4456
+    fill_in 'production[duration]', with: 3
+    fill_in 'production[date]',     with: Time.zone.now
+    select @product.name, from: 'production_product_id'
 
     click_on 'commit'
+
+    visit productions_path
 
     expect(page).to have_text(@product.name)
     expect(page).to have_text(4456)
@@ -39,9 +41,9 @@ RSpec.describe "Productions management", :type => :system do
 
     click_on 'edit'
 
-    fill_in 'production[quantity]', :with => 32534
-    fill_in 'production[duration]', :with => 5
-    fill_in 'product_name',         :with => @product.name
+    fill_in 'production[quantity]', with: 32534
+    fill_in 'production[duration]', with: 5
+    select @product.name, from: 'production_product_id'
 
     click_on 'commit'
 

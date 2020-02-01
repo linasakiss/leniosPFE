@@ -46,7 +46,7 @@ module Backend
 
       if @transaction.save
         update_destination_warehouse if params[:destination_warehouse_id]
-        redirect_to @warehouse, notice: t('.created')
+        redirect_back(fallback_location: @warehouse, notice: t('.created'))
       else
         redirect_to @warehouse, alert: t('.alert_unknown')
       end

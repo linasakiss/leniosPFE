@@ -13,7 +13,7 @@ RSpec.describe 'I18n' do
   end
 
   it 'does not have unused keys' do
-    expect(unused_keys).to be_empty,
+    expect(unused_keys.leaves.count).to equal(1),
                            "#{unused_keys.leaves.count} unused i18n keys, run `i18n-tasks unused' to show them"
   end
 

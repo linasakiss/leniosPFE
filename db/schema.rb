@@ -10,10 +10,12 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2019_05_24_144118) do
+ActiveRecord::Schema.define(version: 2019_12_26_130400) do
 
   # These are extensions that must be enabled in order to support this database
+  enable_extension "hstore"
   enable_extension "plpgsql"
+  enable_extension "uuid-ossp"
 
   create_table "adminusers", force: :cascade do |t|
     t.string "email", default: "", null: false
@@ -51,7 +53,7 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "company_type_id"
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.string "locale_lang", default: "fr"
     t.index ["company_type_id"], name: "index_companies_on_company_type_id"
     t.index ["uuid"], name: "index_companies_on_uuid", unique: true
@@ -83,7 +85,7 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "note"
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_customers_on_company_id"
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
   end
@@ -97,7 +99,7 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.datetime "duedate"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["uuid"], name: "index_delivery_notes_on_uuid", unique: true
   end
 
@@ -108,13 +110,43 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "inventories", force: :cascade do |t|
+    t.datetime "date"
+    t.string "number"
+    t.string "note"
+    t.integer "status", default: 0
+    t.boolean "sync_stock", default: true
+    t.float "balance_accuracy"
+    t.bigint "user_id"
+    t.bigint "warehouse_id"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status"], name: "index_inventories_on_status"
+    t.index ["sync_stock"], name: "index_inventories_on_sync_stock"
+    t.index ["user_id"], name: "index_inventories_on_user_id"
+    t.index ["uuid"], name: "index_inventories_on_uuid"
+    t.index ["warehouse_id"], name: "index_inventories_on_warehouse_id"
+  end
+
+  create_table "inventory_items", force: :cascade do |t|
+    t.bigint "product_id"
+    t.float "quantity"
+    t.float "balance_accuracy"
+    t.bigint "inventory_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["inventory_id"], name: "index_inventory_items_on_inventory_id"
+    t.index ["product_id"], name: "index_inventory_items_on_product_id"
+  end
+
   create_table "machines", force: :cascade do |t|
     t.string "name"
     t.string "description"
     t.bigint "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
   end
@@ -130,8 +162,9 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.bigint "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.boolean "internal", default: false
+    t.integer "sort"
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
@@ -171,8 +204,9 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "date"
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.bigint "workorder_id"
+    t.float "defective_quantity", default: 0.0
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
@@ -191,9 +225,51 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "company_id"
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.string "reference"
+    t.string "customer_reference"
+    t.string "code"
+    t.hstore "custom_fields"
+    t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
+    t.index ["custom_fields"], name: "index_products_on_custom_fields"
+    t.index ["customer_reference"], name: "index_products_on_customer_reference"
+    t.index ["reference"], name: "index_products_on_reference"
     t.index ["uuid"], name: "index_products_on_uuid", unique: true
+  end
+
+  create_table "roles", force: :cascade do |t|
+    t.string "name"
+    t.string "resource_type"
+    t.bigint "resource_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name", "resource_type", "resource_id"], name: "index_roles_on_name_and_resource_type_and_resource_id"
+    t.index ["resource_type", "resource_id"], name: "index_roles_on_resource_type_and_resource_id"
+  end
+
+  create_table "subscription_types", force: :cascade do |t|
+    t.string "name"
+    t.integer "user_included", default: 0
+    t.float "base_price", default: 0.0
+    t.boolean "ordering", default: false
+    t.boolean "manufacturing", default: false
+    t.boolean "stock", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "subscriptions", force: :cascade do |t|
+    t.datetime "start_date"
+    t.datetime "end_date"
+    t.integer "state", default: 0
+    t.float "total_price", default: 0.0
+    t.bigint "subscription_type_id"
+    t.bigint "company_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_subscriptions_on_company_id"
+    t.index ["subscription_type_id"], name: "index_subscriptions_on_subscription_type_id"
   end
 
   create_table "table_company_users", id: :serial, force: :cascade do |t|
@@ -215,7 +291,9 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.bigint "order_id"
     t.datetime "date"
     t.integer "delivery_note_id"
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.bigint "inventory_id"
+    t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
     t.index ["uuid"], name: "index_transactions_on_uuid", unique: true
@@ -244,12 +322,31 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "admin", default: false
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true
     t.index ["uuid"], name: "index_users_on_uuid", unique: true
+  end
+
+  create_table "users_roles", id: false, force: :cascade do |t|
+    t.bigint "user_id"
+    t.bigint "role_id"
+    t.index ["role_id"], name: "index_users_roles_on_role_id"
+    t.index ["user_id", "role_id"], name: "index_users_roles_on_user_id_and_role_id"
+    t.index ["user_id"], name: "index_users_roles_on_user_id"
+  end
+
+  create_table "versions", force: :cascade do |t|
+    t.string "item_type", null: false
+    t.bigint "item_id", null: false
+    t.string "event", null: false
+    t.string "whodunnit"
+    t.text "object"
+    t.datetime "created_at"
+    t.text "object_changes"
+    t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
   end
 
   create_table "warehouses", id: :serial, force: :cascade do |t|
@@ -258,7 +355,7 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "company_id"
-    t.string "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_warehouses_on_company_id"
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end
@@ -293,6 +390,10 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
 
   add_foreign_key "companies", "company_types"
   add_foreign_key "customers", "companies"
+  add_foreign_key "inventories", "users"
+  add_foreign_key "inventories", "warehouses"
+  add_foreign_key "inventory_items", "inventories"
+  add_foreign_key "inventory_items", "products"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
   add_foreign_key "prices", "products"
@@ -303,6 +404,9 @@ ActiveRecord::Schema.define(version: 2019_05_24_144118) do
   add_foreign_key "productions", "users"
   add_foreign_key "productions", "workorders"
   add_foreign_key "products", "companies"
+  add_foreign_key "subscriptions", "companies"
+  add_foreign_key "subscriptions", "subscription_types"
+  add_foreign_key "transactions", "inventories"
   add_foreign_key "transactions", "orders"
   add_foreign_key "transactions", "products"
   add_foreign_key "warehouses", "companies"

@@ -19,4 +19,8 @@ class Association < ApplicationRecord
     component.update(is_component: false) if self.class.where(component_id: component_id).count == 1
     component.update(is_final_product: false) if self.class.where(final_product_id: final_product_id).count == 1
   end
+
+  def unlogic_association?
+    final_product.all_final_products_ids_recursion.include?(component.id)
+  end
 end

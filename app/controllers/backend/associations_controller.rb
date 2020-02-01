@@ -10,21 +10,23 @@ module Backend
 
     def new
       @association = Association.new
+      @product = Product.find(params[:product_id]) if params[:product_id]
     end
 
     def edit; end
 
     def create
-      return redirect_back(fallback_location: product_path(association_params[ :final_product_id])), alert: t('.alert_product') if params[:product].blank?
+      return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_product') if params[:product].blank?
 
       component = Product.find_or_create_by(name: params[:product])
-      component.update(is_component: true)
       @association = Association.new(association_params)
       @association.component = component
+      return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
 
       respond_to do |format|
         if @association.save
-          format.html { return redirect_back(fallback_location: product_path(@association.final_product)), notice: t('.notice_product') }
+          component.update(is_component: true)
+          format.html { return redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@association.final_product), notice: t('.notice_product')) }
           format.json { render :show, status: :created, location: @association.final_product }
         else
           format.html { redirect_to @association.final_product, alert: t('.notice_product_alert') }
@@ -36,7 +38,7 @@ module Backend
     def update
       respond_to do |format|
         if @association.update(association_params)
-          format.html { redirect_to @association.final_product, notice: t('.association_updated') }
+          format.html { redirect_to products_navigator_path(@association.final_product), notice: t('.association_updated') }
           format.json { render :show, status: :ok, location: @association.final_product }
         else
           format.html { render :edit }
@@ -49,7 +51,7 @@ module Backend
       product = @association.final_product
       @association.destroy
       respond_to do |format|
-        format.html { redirect_to product, notice: t('.association_destroyed') }
+        format.html { redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(product), notice: t('.association_destroyed')) }
         format.json { head :no_content }
       end
     end

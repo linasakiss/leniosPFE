@@ -16,6 +16,11 @@
         <%= f.label :quantitée %>
         <%= f.number_field :quantity, step: 0.1 %>
     </div>
+    <div class="input-field ">
+        <i class="material-icons prefix">add_box</i>
+        <%= f.label :defective_quantity %>
+        <%= f.number_field :defective_quantity, step: 0.1 %>
+    </div>
     <div class="input-field">
         <i class="material-icons prefix">timelapse</i>
         <%= f.label :duration %>
@@ -28,7 +33,7 @@
     </div>
     <div class="input-field">
       <p> <%= f.label :product %></p>
-      <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off', value: @production.product&.name %>
+      <%= f.collection_select :product_id, Product.all, :id, :name, {}, class: 'select2 browser-default', required: true %>
     </div>
     <div class="input-field">
       <p> <%= f.label :order %></p>

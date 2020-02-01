@@ -1,6 +1,6 @@
 module Backend
   class ProductsController < BackendController
-    before_action :set_product, only: %i[show edit update destroy price_history]
+    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic]
 
     def index
       @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
@@ -10,6 +10,7 @@ module Backend
     def show
       @association = Association.new
       @production = @product.productions.new
+      @warehouses = Warehouse.all
     end
 
     def new
@@ -22,8 +23,8 @@ module Backend
       @product = Product.new(product_params)
       respond_to do |format|
         if @product.save
-          format.html { redirect_to @product, notice: t('.created') }
-          format.json { render :show, status: :created, location: @product }
+          format.html { redirect_to products_path, notice: t('.created') }
+          format.json { render :show, status: :created, location: products_path }
         else
           format.html { render :new }
           format.json { render json: @product.errors, status: :unprocessable_entity }
@@ -41,9 +42,11 @@ module Backend
     end
 
     def update
+      path = product_params[:custom_fields].present? ? products_navigator_path(@product, anchor: 'characteristic-panel') : products_navigator_path(@product)
+
       respond_to do |format|
         if @product.update(product_params)
-          format.html { redirect_to @product, notice: t('.product_updated') }
+          format.html { redirect_to path, notice: t('.product_updated') }
           format.json { render :show, status: :ok, location: @product }
         else
           format.html { render :edit }
@@ -60,6 +63,12 @@ module Backend
       end
     end
 
+    def destroy_characteristic
+      custom_fields = @product.custom_fields
+      @product.update(custom_fields: custom_fields.without(params[:characteristic]))
+      redirect_to products_navigator_path(@product, anchor: 'characteristic-panel'), notice: t('.product_updated')
+    end
+
     def price_history; end
 
     private
@@ -69,7 +78,7 @@ module Backend
     end
 
     def product_params
-      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product)
+      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product, :reference, :customer_reference, :code, custom_fields: {})
     end
   end
 end

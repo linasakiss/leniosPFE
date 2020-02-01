@@ -3,40 +3,43 @@
     <%= bc_link t('backend.breadcrumb.orders.board') %>
 <% end %>
 
+<% content_for :subnav do %>
+
+<% end %>
+
 <div class="panel">
-  <div class="panel-body">
-    <div class="row center-align">
+  <div class="center-align">
+    <br>
     <%= link_to t('.add_order'), new_order_path, class: 'btn' %>
   </div>
-
-  <div class="row">
-    <div class=" col m3 s12 center-align">
-      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">access_time</i> <%= t('.waiting')%></h5>
-      <div class="pending-cards orders-cards drop-column">
-        <%= render @orders.where(step: 'pending') %>
+  <div class="panel-body scroll-y">
+    <div class="row">
+      <div class=" col m3 s12 center-align">
+        <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">access_time</i> <%= t('.waiting')%></h5>
+        <div class="pending-cards orders-cards drop-column sortable sortable-pending">
+          <%= render @orders.order(sort: :asc, duedate: :asc).where(step: 'pending') %>
+        </div>
       </div>
-    </div>
-    <div class="col m3 s12 center-align">
-      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %></h5>
-      <div class="production-cards orders-cards drop-column">
-        <%= render @orders.where(step: 'production') %>
+      <div class="col m3 s12 center-align">
+        <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %></h5>
+        <div class="production-cards orders-cards drop-column sortable sortable-production">
+          <%= render @orders.order(sort: :asc).where(step: 'production') %>
+        </div>
       </div>
-    </div>
-    <div class="col m3 s12 center-align">
-      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">home</i> <%= t('.in_warehouses')%></h5>
-      <div class="stocked-cards orders-cards drop-column">
-        <%= render @orders.where(step: 'stocked') %>
+      <div class="col m3 s12 center-align">
+        <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">home</i> <%= t('.in_warehouses')%></h5>
+        <div class="stocked-cards orders-cards drop-column sortable sortable-stocked">
+          <%= render @orders.order(sort: :asc).where(step: 'stocked') %>
+        </div>
       </div>
-    </div>
-    <div class="col m3 s12 center-align">
-      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">local_shipping</i> <%= t('.delivered')%></h5>
-      <div class="delivered-cards orders-cards drop-column">
-        <%= render @orders.where(step: 'delivered') %>
+      <div class="col m3 s12 center-align">
+        <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">local_shipping</i> <%= t('.delivered')%></h5>
+        <div class="delivered-cards orders-cards drop-column sortable sortable-delivered">
+          <%= render @orders.order(sort: :asc).where(step: 'delivered') %>
+        </div>
       </div>
     </div>
   </div>
-  </div>
-
 </div>
 
 <div class="card modal center-align" id="order-modal">
@@ -55,5 +58,29 @@
     }
 
     $('.dropdown-trigger').dropdown();
+
+
+    // Drag and Drop: Sortable
+
+    $(function() {
+      $('.sortable').railsSortable({
+          connectWith: '.sortable',
+          receive: function  ($item, container, _super) {
+            var card_id = find_card_id(container.item[0], 'order');
+            var target_status = find_sortable_status($item.target);
+            var url = '/orders/' + card_id + '/set_to_' + target_status + '?drag_and_drop=true'
+            $.ajax({
+              url: url,
+              type: "put",
+              data: "",
+              success: function(data) {},
+              error: function(data) {
+                alert('Error! please refresh the page and try again');
+              }
+            });
+          },
+        }
+      );
+    });
   });
 </script>

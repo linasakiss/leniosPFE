@@ -26,8 +26,9 @@ describe 'Transactions', type: 'request' do
         expect(transaction.reload.quantity).to eq 3.0
       end
 
-      it 'redirects to transaction show' do
+      it 'redirects to warehouse show' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction) }
+        sleep(3)
         expect(response).to redirect_to @warehouse
       end
 

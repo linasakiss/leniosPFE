@@ -1,0 +1,4 @@
+$('#modal-price-body').html("<%= j render 'form', price: @price, price_type: 0 %>");
+$('.modal').modal();
+$('#modal-price').modal('open');
+$("#price_amount").focus();

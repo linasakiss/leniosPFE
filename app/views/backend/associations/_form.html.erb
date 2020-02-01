@@ -1,5 +1,7 @@
+<h6> <%= t('.define_premiere')%> </h6><b><%= product.name %></b><br><br>
+
 <%= form_for @association, html: { autocomplete: "off" } do |f| %>
-    <% if @product.errors.any? %>
+    <% if @association.errors.any? %>
         <div id="error_explanation">
             <h2><%= pluralize(@association.errors.count, "error") %> prohibited this association from being saved:</h2>
 
@@ -24,15 +26,15 @@
     <div class="input-field" data-hj-whitelist>
         <%= f.label :Number_of_pieces_or_proportion,t('.label'), id: 'proportion-label' %>
         <%= f.number_field :proportion, value: 1, id: 'proportion', step: 0.001 %>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.5)">1:2</div>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.333)">1:3</div>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.25)">1:4</div>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.2)">1:5</div>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.167)">1:6</div>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.143)">1:7</div>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.125)">1:8</div>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.111)">1:9</div>
-        <div class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.1)">1:10</div>
+        <div id="proprtion-1-2" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.5)">1/2</div>
+        <div id="proprtion-1-3" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.333)">1/3</div>
+        <div id="proprtion-1-4" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.25)">1/4</div>
+        <div id="proprtion-1-5" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.2)">1/5</div>
+        <div id="proprtion-1-6" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.167)">1/6</div>
+        <div id="proprtion-1-7" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.143)">1/7</div>
+        <div id="proprtion-1-8" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.125)">1/8</div>
+        <div id="proprtion-1-9" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.111)">1/9</div>
+        <div id="proprtion-1-10" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.1)">1/10</div>
     </div>
 
     <br>

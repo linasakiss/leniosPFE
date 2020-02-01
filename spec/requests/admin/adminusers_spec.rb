@@ -52,9 +52,11 @@ describe 'Adminusers', type: 'request' do
         end
       end
 
-      it 'redirect_to admin_companies_path' do
+      it 'redirect_to admin_company_user_path' do
         post admin_company_users_path(company.id), params: { user: attributes_for(:user) }
-        expect(response).to redirect_to admin_company_path(company)
+        Apartment::Tenant.switch(company.subdomain) do
+          expect(response).to redirect_to admin_company_user_path(company.id, User.last.id)
+        end
       end
     end
 
@@ -93,9 +95,11 @@ describe 'Adminusers', type: 'request' do
         end
       end
 
-      it 'redirects to company show' do
+      it 'redirects to company user show' do
         patch admin_company_user_path(company.id, @user.id), params: { user: attributes_for(:user, email: 'emailtest@gmail.com') }
-        expect(response).to redirect_to admin_company_path(company)
+        Apartment::Tenant.switch(company.subdomain) do
+          expect(response).to redirect_to admin_company_user_path(company.id, User.last.id)
+        end
       end
     end
   end

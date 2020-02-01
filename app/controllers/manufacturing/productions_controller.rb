@@ -1,5 +1,6 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
+    before_action :set_paper_trail_whodunnit
     before_action :find_production, only: %i[show edit update destroy]
 
     def index
@@ -7,6 +8,10 @@ module Manufacturing
     end
 
     def show; end
+
+    def user_for_paper_trail
+      current_user.email
+    end
 
     def new
       @production = Production.new
@@ -18,7 +23,7 @@ module Manufacturing
     def create
       @production = Productions::Finder.find_product(@current_company, production_params, params[:product_name])
       if @production.save
-        redirect_to productions_path, notice: t('.notice')
+        redirect_to board_orders_path, notice: t('.notice')
       else
         render :new, alert: t('.alert')
       end
@@ -49,7 +54,7 @@ module Manufacturing
     end
 
     def production_params
-      params.require(:production).permit(:quantity, :duration, :product_id, :user_id, :company_id, :order_id, :machine_id, :date)
+      params.require(:production).permit(:quantity, :duration, :product_id, :user_id, :company_id, :order_id, :machine_id, :date, :defective_quantity, :workorder_id)
     end
   end
 end

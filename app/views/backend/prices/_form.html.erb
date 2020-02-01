@@ -1,5 +1,8 @@
 <div class="row">
   <div class="col s12 m6 offset-m3">
+    <b><%= @product.name %></b><br>
+    <small><%= t('activerecord.models.product')%></small>
+    <br><br>
     <%= form_for [@product, @price] do |f| %>
         <% if @price.errors.any? %>
             <div id="error_explanation">

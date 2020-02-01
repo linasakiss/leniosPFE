@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Warehouses management", :type => :system do
+RSpec.describe 'Warehouses management', type: :system, js: true do
   include SpecHelpers
 
   before do
@@ -10,23 +10,21 @@ RSpec.describe "Warehouses management", :type => :system do
   end
 
   it 'enables me to create warehouses' do
-    visit '/warehouses'
+    visit warehouses_path
     click_on 'add_circle_outline'
 
-    fill_in 'warehouse[name]', :with => 'My test warehouse 1'
-    fill_in 'warehouse[description]', :with => 'My test warehouse description 1'
+    fill_in 'warehouse[name]', with: 'My test warehouse 1'
+    fill_in 'warehouse[description]', with: 'My test warehouse description 1'
 
     click_button 'Créer Entrepot'
 
     expect(page).to have_text('My test warehouse 1')
     expect(page).to have_text('My test warehouse description 1')
 
-    click_on 'Retour'
-
     click_on 'add_circle_outline'
 
-    fill_in 'warehouse[name]', :with => 'My test warehouse 2'
-    fill_in 'warehouse[description]', :with => 'My test warehouse description 2'
+    fill_in 'warehouse[name]', with: 'My test warehouse 2'
+    fill_in 'warehouse[description]', with: 'My test warehouse description 2'
 
     click_button 'Créer Entrepot'
 
@@ -38,8 +36,8 @@ RSpec.describe "Warehouses management", :type => :system do
     visit "/warehouses/#{@warehouse.id}"
     click_on 'edit'
 
-    fill_in 'warehouse[name]', :with => 'modified name'
-    fill_in 'warehouse[description]', :with => 'modified description'
+    fill_in 'warehouse[name]', with: 'modified name'
+    fill_in 'warehouse[description]', with: 'modified description'
 
     click_button 'Créer Entrepot'
 
@@ -48,10 +46,12 @@ RSpec.describe "Warehouses management", :type => :system do
   end
 
   it 'enables me to delete warehouses' do
-    visit "/warehouses/#{@warehouse.id}"
+    visit warehouses_path
     click_on 'delete'
+    page.driver.browser.switch_to.alert.accept
 
     expect(page).to_not have_text(@warehouse.name)
     expect(page).to_not have_text(@warehouse.description)
+    expect(page).to have_text('Entrepot détruit avec succès')
   end
 end

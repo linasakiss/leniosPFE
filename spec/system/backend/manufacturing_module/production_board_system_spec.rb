@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe "Production board Feature", :type => :system, js: true do
+RSpec.describe 'Production board Feature', type: :system, js: true do
   include SpecHelpers
 
   before do

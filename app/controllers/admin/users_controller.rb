@@ -1,7 +1,7 @@
 module Admin
   class UsersController < AdminController
     before_action :find_company
-    around_action :choose_tenant, only: %i[create update show]
+    around_action :choose_tenant, only: %i[create update show edit]
     before_action :find_employee, only: %i[show edit update destroy]
 
     def new
@@ -11,16 +11,17 @@ module Admin
     def create
       @user = User.new(employees_params)
       if @user.save
-        redirect_to admin_company_path(@company), notice: 'Utilisateur enregistré'
+        redirect_to admin_company_user_path(@company, @user), notice: 'Utilisateur enregistré'
       else
         render 'new', alert: 'une erreur a eu lieu'
       end
     end
 
     def update
+      delete_password_from_params
       respond_to do |format|
         if @user.update(employees_params)
-          format.html { redirect_to admin_company_path(@company), notice: 'Utilisateur mis a jour avec succès' }
+          format.html { redirect_to admin_company_user_path(@company, @user), notice: 'Utilisateur mis a jour avec succès' }
           format.json { render :show, status: :ok, location: @user }
         else
           format.html { render :edit }
@@ -34,7 +35,7 @@ module Admin
     def destroy
       respond_to do |format|
         if @user.destroy
-          format.html { redirect_to admin_company_path(@company), notice: 'Utilisateur enlevé avec succès' }
+          format.html { redirect_to admin_company_user_path(@company, @user), notice: 'Utilisateur enlevé avec succès' }
           format.json { head :no_content }
         else
           format.json { render json: @user.errors, status: :unprocessable_entity }
@@ -50,8 +51,15 @@ module Admin
 
     private
 
+    def delete_password_from_params
+      return unless params[:user][:password].blank? && params[:user][:password_confirmation].blank?
+
+      params[:user].delete(:password)
+      params[:user].delete(:password_confirmation)
+    end
+
     def employees_params
-      params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation)
+      params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation, role_ids: [])
     end
 
     def find_employee

@@ -11,6 +11,7 @@ class Company < ApplicationRecord
 
   validates :subdomain, presence: true, uniqueness: true
   validates :name, presence: true
+  validates :subscription, presence: false
 
   before_validation do
     self.subdomain = subdomain.to_s.downcase
@@ -26,8 +27,9 @@ class Company < ApplicationRecord
   has_many :productions, dependent: :destroy
   has_many :delivery_notes, dependent: :destroy
   belongs_to :company_type
+  has_many :subscriptions
 
-  after_create :create_tenant
+  after_create :create_tenant, :create_roles
 
   def employee?(user)
     return false if user.blank?
@@ -37,5 +39,11 @@ class Company < ApplicationRecord
 
   def create_tenant
     Apartment::Tenant.create(subdomain)
+  end
+
+  def create_roles
+    ROLES.each do |role|
+      Role.create(name: role)
+    end
   end
 end

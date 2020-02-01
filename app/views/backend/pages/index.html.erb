@@ -4,8 +4,8 @@
 <br class="hide-on-small-only">
 <div class="row">
   <% if @current_company.company_type.stock %>
-    <div class="col s12 m5 offset-m1">
-      <%= link_to warehouses_path do %>
+    <div class="col s12 m6">
+      <%= link_to stock_warehouses_overview_path do %>
         <div class="card bivision-border-bottom hoverable">
           <div class="card-image">
             <%= image_tag 'frontend/stock-compressed.gif' %>
@@ -19,8 +19,8 @@
       <% end %>
     </div>
   <% end %>
-  <% if @current_company.company_type.manufacturing %>
-    <div class="col s12 m5">
+  <% if @current_company.company_type.manufacturing && user_has_role_production? %>
+    <div class="col s12 m6">
         <%= link_to production_board_path do %>
           <div class="card bivision-border-bottom hoverable">
             <div class="card-image">
@@ -36,8 +36,8 @@
     </div>
   <% end %>
 
-  <% if @current_company.company_type.ordering %>
-    <div class="col s12 m5 offset-m1">
+  <% if @current_company.company_type.ordering  && user_has_role_orders? %>
+    <div class="col s12 m6">
       <%= link_to board_orders_path do %>
         <div class="card bivision-border-bottom hoverable">
           <div class="card-image">
@@ -54,7 +54,7 @@
   <% end %>
 
   <% if @current_company.company_type.expenses %>
-    <div class="col s12 m5">
+    <div class="col s12 m6">
       <div class="card bivision-border-bottom" style="filter: grayscale(100%);">
         <div class="card-image">
           <%= image_tag 'backend/expenses.jpg', width: '140%' %>

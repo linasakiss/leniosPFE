@@ -1,18 +1,15 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link t('backend.breadcrumb.warehouses.index'), warehouses_path %>
+    <%= bc_link t('backend.breadcrumb.warehouses.stock_management'), stock_warehouses_overview_path %>
     <%= bc_link @warehouse.name %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
-        <h4><%= t('.panel_heading') %></h4>
-        <div class="action-box">
+      <h4><%= t('.panel_heading') %></h4>
+      <div class="action-box">
         <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
       </div>
-        <div class="action-box">
-          <%= link_to icon('delete'), @warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-1" %>
-        </div>
     </div>
     <div class="panel-body">
         <div class="row">
@@ -36,7 +33,7 @@
             <br><br>
           </div>
           <div class="col m6 s12 center-align">
-            <%= link_to icon('swap_horiz', 'left') + t('.transfer_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'),remote: true, class: 'waves-effect waves-light btn amber lighten-3' %>
+            <%= link_to icon('swap_horiz', 'left') + t('.transfer_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'),remote: true, class: 'waves-effect waves-light btn yellow darken-2' %>
               <br><br>
           </div>
           <div class="col m3 s12 center-align">
@@ -45,7 +42,15 @@
           </div>
         </div>
         <div class="row center-align">
-          <%= link_to icon('local_shipping', 'left') + t('.add_delivery_note'), new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn' %>
+          <div class="col m6 s12 center-align">
+            <%= link_to icon('local_shipping', 'left') + t('.add_delivery_note'), new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn' %>
+            <br><br>
+          </div>
+          <div class="col m6 s12 center-align">
+            <%= link_to icon('library_books', 'left') + t('.add_inventory'), new_warehouse_inventory_path(@warehouse), class: 'waves-effect waves-light btn purple lighten-1' %>
+            <br><br>
+          </div>
+
         </div>
     </div>
 </div>
@@ -78,7 +83,9 @@
     </div>
 </div>
 
-<%= link_to t('.back'), warehouses_path %>
+<%= render 'stock/inventories/panel' %>
+
+<%= link_to t('.back'), stock_warehouses_overview_path %>
 
 <!-- ADD this for (remote) modal transaction forms -->
 <div id="modal-transaction" class="modal">

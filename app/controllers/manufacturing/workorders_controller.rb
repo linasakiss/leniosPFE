@@ -1,7 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_workorder, only: %i[update set_workorder_to_waiting show duplicate]
-
     def production_board
       workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil).order('orders.duedate')
       @open_workorders = workorders.external.reject(&:complete?)
@@ -21,15 +20,22 @@ module Manufacturing
     end
 
     def update
-      @workorder.update(workorder_params)
-      redirect_to production_board_path
+      if workorder_params[:machine_id].empty?
+        redirect_to production_board_path, alert: t('.select_machine_to_start_production')
+      else
+        @workorder.update(workorder_params)
+        redirect_to production_board_path
+      end
     end
 
     def add_production
-      Production.create(production_params)
-
-      Workorder.find(params[:workorder_id]).update(machine: nil)
-      redirect_to production_board_path
+      production = Production.new(production_params)
+      if production.save
+        Workorder.find(params[:workorder_id]).update(machine: nil)
+        redirect_to production_board_path
+      else
+        redirect_to production_board_path, alert: production.errors.full_messages.join(' | ')
+      end
     end
 
     def set_workorder_to_waiting
@@ -58,11 +64,11 @@ module Manufacturing
     end
 
     def workorder_params
-      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id)
+      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id, :defective_quantity)
     end
 
     def production_params
-      params.require(:production).permit(:machine_id, :user_id, :product_id, :workorder_id, :quantity, :duration)
+      params.require(:production).permit(:machine_id, :user_id, :product_id, :workorder_id, :quantity, :duration, :defective_quantity)
     end
   end
 end

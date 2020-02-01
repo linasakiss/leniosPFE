@@ -4,6 +4,7 @@ module Authentication
   included do
     helper_method :find_company
     helper_method :wrap_database_management_module
+    helper_method :set_locale
   end
 
   def find_company

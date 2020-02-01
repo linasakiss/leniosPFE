@@ -31,6 +31,14 @@ module SpecHelpers
     end
   end
 
+  def seed_products
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @product = create(:final_product)
+      @product_2 = create(:final_product)
+      @product_3 = create(:final_product)
+    end
+  end
+
   def seed_warehouse_products
     Apartment::Tenant.switch(@current_company.subdomain) do
       @product = create(:final_product)

@@ -13,6 +13,5 @@ RSpec.describe 'Delivery Notes management', type: :system do
 
   #   @order.workorders.create(product: @product, quantity: 88, company: @current_company)
   # end
-
   # TODO
 end

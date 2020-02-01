@@ -1,6 +1,7 @@
 version: '3'
 volumes:
   postgres_data: {}
+  public-volume: {}
 networks:
   bivision_stage: {}
 services:
@@ -14,9 +15,10 @@ services:
       args:
         - RAILS_ENV=staging
         - RAKE_ENV=staging
-
     networks:
       - bivision_stage
+    volumes:
+      - public-volume:/var/www/Bivision/public
 
   web:
     environment:
@@ -30,3 +32,5 @@ services:
       - 80:80
     networks:
       - bivision_stage
+    volumes:
+        - public-volume:/var/www/Bivision/public
