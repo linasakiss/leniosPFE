@@ -12,6 +12,22 @@ Make sure that the follwing requirements are installed on your system and postgr
 
 * Postgres -v >= 10
 
+### Genrate a master key for rail credentials
+
+Copy the content of `credentials.example.yml` and paste it into the crendentials.yml.enc file. To do so run the following command
+
+```
+EDITOR=vim rails credentials:edit
+```
+
+paste your content, then save and quit
+
+```
+:wq
+```
+
+Notice: If you find issues at this level tru to delete any crendentials.yml.enc or master.key file from the project
+
 ### Database creation
 
 ```
