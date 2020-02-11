@@ -14,4 +14,10 @@ class BackendController < ApplicationController
       {}
     end
   end
+  
+  def optimize_logo(image, width)
+    mini_image = MiniMagick::Image.new(image.tempfile.path)
+    ratio = mini_image.width.to_f / width.to_f
+    mini_image.resize "#{width}x#{mini_image.height / ratio}!"
+  end
 end

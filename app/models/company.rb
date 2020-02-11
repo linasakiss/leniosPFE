@@ -28,6 +28,7 @@ class Company < ApplicationRecord
   has_many :delivery_notes, dependent: :destroy
   belongs_to :company_type
   has_many :subscriptions
+  has_one_attached :logo
 
   after_create :create_tenant, :create_roles
 

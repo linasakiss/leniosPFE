@@ -33,7 +33,11 @@ Rails.application.routes.draw do
     root 'backend/pages#index'
 
     scope module: :backend do
-      resources :companies, only: %i[show edit update]
+      resources :companies, only: %i[show edit update] do
+        member do
+          patch 'update_logo', constraints: {format: :js}
+        end       
+      end
       resources :delivery_notes
 
       resources :users do

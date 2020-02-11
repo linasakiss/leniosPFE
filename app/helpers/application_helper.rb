@@ -31,4 +31,12 @@ module ApplicationHelper
       image_url('profile.png')
     end
   end
+
+  def company_logo(company)
+    if company.logo.attached?
+      url_for company.logo
+    else
+      image_url('default-logo.png')
+    end
+  end
 end

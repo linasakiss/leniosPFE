@@ -180,12 +180,16 @@ fr:
       edit:
         back: Retour
         edit_company: Modifier la configuration de la sociétée
+      logo:
+        upload_company_logo: Importer Logo d'entreprise
       show:
         company_info: Information de la société
         no_subscription: Aucun Abonnement n'est actif.
       update:
         alert: Une erreur a eu lieu
         notice: Société mise à jour avec succès
+      update_logo:
+        notice: Le logo de l'entreprise a été mis a jour avec succès
     delivery_notes:
       create:
         alert: Une erreur s'est produite

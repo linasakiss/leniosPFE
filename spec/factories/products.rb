@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :product do |f|
-    f.name { Faker::Name.first_name }
+    f.name { Faker::Name.unique.first_name }
     f.quantity { Faker::Number.digit }
   end
 
