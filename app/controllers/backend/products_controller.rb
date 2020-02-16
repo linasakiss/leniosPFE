@@ -1,6 +1,6 @@
 module Backend
   class ProductsController < BackendController
-    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic]
+    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture]
 
     def index
       @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
@@ -71,6 +71,14 @@ module Backend
 
     def price_history; end
 
+    def update_picture
+      @product.picture.purge
+      image = params[:product][:picture]
+      Utils::Images::Processing.resize(image, 1200, 1200)
+      @product.update(picture_params)
+      redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product.id), notice: t('.notice'))
+    end
+
     private
 
     def set_product
@@ -79,6 +87,10 @@ module Backend
 
     def product_params
       params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product, :reference, :customer_reference, :code, custom_fields: {})
+    end
+
+    def picture_params
+      params.require(:product).permit(:picture)
     end
   end
 end

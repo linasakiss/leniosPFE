@@ -344,8 +344,12 @@ fr:
           productions: Productions
           stock: Mouvements Stock
           structure: Structure
+      product_picture:
+        add_product_picture: Ajouter une image á l'article
       update:
         product_updated: l'article a été mis a jour avec succès
+      update_picture:
+        notice: L'image de l'article a été actualisée avec succés
     transactions:
       create:
         alert: L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme

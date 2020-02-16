@@ -58,6 +58,9 @@ Rails.application.routes.draw do
       end
 
       resources :products do
+        member do
+          patch 'update_picture', constraints: {format: :js}
+        end
         resources :prices
         member do
           get 'prices/buy/new', to: 'prices#new_buy'

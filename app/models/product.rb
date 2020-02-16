@@ -16,6 +16,7 @@ class Product < ApplicationRecord
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
   has_many :productions, dependent: :destroy
   belongs_to :company, optional: true
+  has_one_attached :picture
 
   validates :name, presence: true
 

@@ -1,0 +1,21 @@
+<% if product.picture.attached? %>
+  <div class="product-card-image" style="background-image:url('<%= url_for product.picture %>%');">
+  </div>
+<% end %>
+
+<%= form_with url: update_picture_product_path(product), method: :patch, scope: :product, id: "edit-picture-form", local: false do |f| %>
+  <div class="file-field input-field">
+    <div class="btn-floating tooltipped halfway-fab <%= 'fix-add-picture-button-position' if product.picture.attached? %>" data-position= "right" data-tooltip= "<%= t('.add_product_picture') %>">
+      <%= icon('add_a_photo', 'tiny white-text') %>
+      <%= f.file_field :picture, accept:'image/*', class: 'picture-field', id: 'input_picture_field' %>
+    </div>
+  </div>
+<% end %>
+
+<script>
+  $(document).ready(function() {
+    $(".picture-field").change(function(){
+      $(this).closest('form').submit();
+    })
+  });
+</script>

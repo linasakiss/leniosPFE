@@ -17,7 +17,7 @@ module Backend
     def update_logo
       @current_company.logo.purge
       image = params[:company][:logo]
-      optimize_logo(image, 500)
+      Utils::Images::Processing.resize(image, 500)
       @current_company.update(logo_params)
       redirect_to_back(fallback_location: company_path(@current_company), notice: t('.notice'))
     end

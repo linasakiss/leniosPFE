@@ -32,7 +32,7 @@ module Backend
     def update_avatar
       @user.avatar.purge
       image = params[:user][:avatar]
-      optimize_avatar(image, 200)
+      Utils::Images::Processing.resize(image, 200)
       @user.update(avatar_params)
       redirect_to_back(fallback_location: user_path(current_user), notice: t('.notice'))
     end
@@ -72,12 +72,6 @@ module Backend
 
     def find_user
       @user = User.find(params[:id])
-    end
-
-    def optimize_avatar(image, width)
-      mini_image = MiniMagick::Image.new(image.tempfile.path)
-      ratio = mini_image.width.to_f / width.to_f
-      mini_image.resize "#{width}x#{mini_image.height / ratio}!"
     end
   end
 end
