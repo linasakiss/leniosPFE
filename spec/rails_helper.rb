@@ -73,11 +73,15 @@ RSpec.configure do |config|
   end
 
   config.before(:suite) do
+    Faker::Name.unique.clear
+    Faker::UniqueGenerator.clear
     DatabaseCleaner.strategy = :transaction
     DatabaseCleaner.clean_with(:truncation)
   end
 
   config.around(:each) do |example|
+    Faker::Name.unique.clear
+    Faker::UniqueGenerator.clear
     DatabaseCleaner.cleaning do
       example.run
     end
