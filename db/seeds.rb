@@ -18,5 +18,5 @@ Adminuser.create(email: 'mehdi@blockbrains.solutions', password: 'test1234')
 Adminuser.create(email: 'amine@blockbrains.solutions', password: 'test1234')
 
 ROLES.each do |role|
-  Role.create(name: role)
+  Role.find_or_create_by(name: role)
 end

@@ -7,12 +7,21 @@ local:
   root: <%= Rails.root.join("storage") %>
 
 # Use rails credentials:edit to set the AWS secrets (as aws:access_key_id|secret_access_key)
-# amazon:
-#   service: S3
-#   access_key_id: <%= Rails.application.credentials.dig(:aws, :access_key_id) %>
-#   secret_access_key: <%= Rails.application.credentials.dig(:aws, :secret_access_key) %>
-#   region: us-east-1
-#   bucket: your_own_bucket
+digitalocean_stage:
+  service: S3
+  endpoint: <%= Rails.application.credentials.digitalocean_stage[:endpoint] %>
+  access_key_id: <%= Rails.application.credentials.dig(:digitalocean_stage, :access_key_id) %>
+  secret_access_key: <%= Rails.application.credentials.dig(:digitalocean_stage, :secret_access_key) %>
+  region: fra1
+  bucket: bivision-stage
+
+digitalocean_production:
+  service: S3
+  endpoint: <%= Rails.application.credentials.digitalocean_production[:endpoint] %>
+  access_key_id: <%= Rails.application.credentials.dig(:digitalocean_production, :access_key_id) %>
+  secret_access_key: <%= Rails.application.credentials.dig(:digitalocean_production, :secret_access_key) %>
+  region: fra1
+  bucket: leanios-storage
 
 # Remember not to checkin your GCS keyfile to a repository
 # google:

@@ -14,7 +14,19 @@ module Backend
       end
     end
 
+    def update_logo
+      @current_company.logo.purge
+      image = params[:company][:logo]
+      Utils::Images::Processing.resize(image, 500)
+      @current_company.update(logo_params)
+      redirect_to_back(fallback_location: company_path(@current_company), notice: t('.notice'))
+    end
+
     private
+
+    def logo_params
+      params.require(:company).permit(:logo)
+    end
 
     def company_params
       params.require(:company).permit(:name, :description, :locale_lang)

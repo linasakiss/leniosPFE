@@ -8,7 +8,7 @@
 
 .product-card{
     z-index: 5;
-    width: 350px;
+    min-width: 260px;
     margin: auto;
     position: relative;
 
@@ -19,7 +19,7 @@
 
     .hang{
         position: absolute !important;
-        left: 156px;
+        left: 111px;
         bottom: -20px;
     }
 }
@@ -52,8 +52,24 @@
     }
 
     .add-component{
-        bottom: -28px;
-        left: 103px;
         position: absolute;
+        bottom: -28px;
+        left: 82px;
     }
+}
+
+.product-card-image{
+    height: 220px;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+
+.component-image{
+    height: 200px !important;
+}
+
+.fix-add-picture-button-position{
+    bottom: -5px !important;
 }

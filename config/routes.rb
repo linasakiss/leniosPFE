@@ -31,14 +31,20 @@ Rails.application.routes.draw do
 
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
-    # Backend : Stock managament
+
     scope module: :backend do
-
-      resources :companies, only: %i[show edit update]
-
-      resources :users
-
+      resources :companies, only: %i[show edit update] do
+        member do
+          patch 'update_logo', constraints: {format: :js}
+        end       
+      end
       resources :delivery_notes
+
+      resources :users do
+        member do
+          patch 'update_avatar', constraints: {format: :js}
+        end
+      end
 
       resources :warehouses do
         member do
@@ -52,6 +58,9 @@ Rails.application.routes.draw do
       end
 
       resources :products do
+        member do
+          patch 'update_picture', constraints: {format: :js}
+        end
         resources :prices
         member do
           get 'prices/buy/new', to: 'prices#new_buy'

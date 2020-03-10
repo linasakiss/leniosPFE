@@ -19,7 +19,9 @@ RSpec.describe 'Productions management', type: :system do
     fill_in 'production[date]',     with: Time.zone.now
     select @product.name, from: 'production_product_id'
 
-    click_on 'commit'
+    click_on id: 'submit-production'
+
+    visit productions_path
 
     visit productions_path
 
@@ -45,7 +47,7 @@ RSpec.describe 'Productions management', type: :system do
     fill_in 'production[duration]', with: 5
     select @product.name, from: 'production_product_id'
 
-    click_on 'commit'
+    click_on id: 'submit-production'
 
     expect(page).to have_text(@product.name)
     expect(page).to have_text(5)

@@ -18,7 +18,7 @@ RSpec.describe 'Warehouse Products management', type: :system do
 
     check 'product[is_final_product]'
 
-    click_button 'commit'
+    click_button id: 'submit-warehouse-product'
 
     expect(page).to have_text('My test Product 1')
     expect(page).to have_text('Produit Fini')
@@ -31,7 +31,7 @@ RSpec.describe 'Warehouse Products management', type: :system do
 
     check 'product[is_component]'
 
-    click_button 'commit'
+    click_button id: 'submit-warehouse-product'
 
     expect(page).to have_text('My test Product 2')
     expect(page).to have_text('Matiere Premiere')

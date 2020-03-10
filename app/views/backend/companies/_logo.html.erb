@@ -1,0 +1,26 @@
+<div class="avatar center-align">
+  <div class="logo-image center-align" style="background-image: url('<%= company_logo(@current_company) %>')">
+  </div>
+
+
+  <%= form_with scope: :company, url: update_logo_company_path(@current_company), method: :patch, id: "edit-logo-form", local: false do |f| %>
+    <div class="file-field input-field center-align">
+      <%= t('.upload_company_logo') %>
+      <div class="btn-floating">
+        <%= icon('file_upload', 'tiny white-text') %>
+        <%= f.file_field :logo, accept:'image/*', class: 'logo-field', id: 'input_logo_field' %>
+        <%= f.submit '', id: 'update-logo' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+
+
+<script>
+  $(document).ready(function() {
+    $(".logo-field").change(function(){
+      $(this).closest('form').submit();
+    })
+  });
+</script>

@@ -13,11 +13,12 @@ Rails.application.configure do
   config.eager_load = true
 
   config.middleware.use ExceptionNotification::Rack,
-  slack: {
-    webhook_url:  'https://hooks.slack.com/services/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',
-    channel:     '#app-stack-logs-ci',
-    additional_parameters: { mrkdwn: true }
-  }
+    slack: {
+      webhook_url:           'https://hooks.slack.com/services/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',
+      channel:               '#app-stack-logs-ci',
+      additional_parameters: { mrkdwn: true },
+      username:              'Bivision-Stage'
+    }
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true
@@ -47,7 +48,7 @@ Rails.application.configure do
   # config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect' # for NGINX
 
   # Store uploaded files on the local file system (see config/storage.yml for options)
-  config.active_storage.service = :local
+  config.active_storage.service = :digitalocean_stage
 
   # Mount Action Cable outside main process or domain
   # config.action_cable.mount_path = nil

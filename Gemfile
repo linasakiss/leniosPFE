@@ -11,9 +11,15 @@ gem 'apartment'
 
 gem 'awesome_print'
 
+gem 'aws-sdk-s3', require: false
+
 gem 'best_in_place'
 
 gem 'bootsnap'
+
+gem 'image_processing'
+
+gem 'mini_magick'
 
 gem 'rails', '~> 5.2'
 
