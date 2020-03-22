@@ -2,6 +2,9 @@ version: '3'
 volumes:
   postgres_data: {}
   public-volume: {}
+networks:
+  leanios_production: {}
+
 services:
   app:
     environment:
@@ -14,6 +17,9 @@ services:
         - RAILS_ENV=production
         - RAKE_ENV=production
         - WITHOUT_TEST=--without development test
+    command: web
+    networks:
+      - leanios_production
     volumes:
       - public-volume:/var/www/Bivision/public
 
@@ -30,6 +36,8 @@ services:
     ports:
       - 80:80
       - 443:443
+    networks:
+      - leanios_production
     volumes:
       - /root/.well-known/pki-validation:/var/www/Bivision/.well-known/pki-validation
       - /etc/ssl:/var/www/Bivision/etc/ssl

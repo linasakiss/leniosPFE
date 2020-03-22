@@ -36,4 +36,4 @@ services:
     networks:
       - bivision_stage
     volumes:
-       - public_data:/var/www/Bivision/public
+      - public_data:/var/www/Bivision/public
