@@ -266,6 +266,8 @@ GEM
     rb-fsevent (0.10.3)
     rb-inotify (0.10.0)
       ffi (~> 1.0)
+    recaptcha (5.4.1)
+      json
     regexp_parser (1.5.1)
     request_store (1.4.1)
       rack (>= 1.4)
@@ -427,6 +429,7 @@ DEPENDENCIES
   rails-controller-testing
   rails-i18n
   rails_sortable
+  recaptcha
   rolify
   rspec-rails
   rubocop

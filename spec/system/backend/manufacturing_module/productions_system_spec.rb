@@ -23,8 +23,6 @@ RSpec.describe 'Productions management', type: :system do
 
     visit productions_path
 
-    visit productions_path
-
     expect(page).to have_text(@product.name)
     expect(page).to have_text(4456)
     expect(page).to have_text(3)

@@ -59,6 +59,8 @@ gem 'jquery-ui-rails'
 
 gem 'rails_sortable'
 
+gem 'recaptcha'
+
 gem 'turbolinks', '~> 5'
 
 gem 'jbuilder', '~> 2.5'

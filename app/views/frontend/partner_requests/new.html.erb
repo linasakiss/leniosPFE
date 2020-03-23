@@ -29,6 +29,8 @@
 
                     <%= f.hidden_field :status, value: :pending %>
 
+                    <%= recaptcha_tags %>
+
                     <div class="form-group justify-content-center d-flex mt-4">
                         <%= f.submit t('.Send'), class: 'btn btn--blue btn--lg w-100' %>
                     </div>
