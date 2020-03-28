@@ -1,6 +1,7 @@
 class Product < ApplicationRecord
   include WithUUID
 
+  validates :name, presence: true
   validates :name, uniqueness: { scope: :company,
                                  message: "Le produit existe deja. Si vous voulez l'ajouter a un entrepot. ajouter directement une entree de stock." }
 
@@ -15,10 +16,18 @@ class Product < ApplicationRecord
 
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
   has_many :productions, dependent: :destroy
+
+  belongs_to :foreign_portal, class_name: 'Portal', optional: true
+
+  # Deprecated
   belongs_to :company, optional: true
+
+  # Other Associations
   has_one_attached :picture
 
-  validates :name, presence: true
+  # Portal Associations
+  has_many :portal_products, foreign_key: :product_uuid, primary_key: :uuid, dependent: :destroy, inverse_of: :product
+  has_many :portals, primary_key: :uuid, through: :portal_products, foreign_key: :product_uuid, inverse_of: :portal_products, dependent: :destroy, class_name: 'Portal'
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

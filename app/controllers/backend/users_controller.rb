@@ -48,7 +48,7 @@ module Backend
     end
 
     def index
-      @users = User.order('created_at DESC')
+      @users = User.active.order('created_at DESC')
     end
 
     def show; end

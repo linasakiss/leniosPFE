@@ -1,0 +1,42 @@
+<div class="product-card" id="<%= dom_id(portal_product.product) %>">
+  <div class="card">
+    <% Apartment::Tenant.switch(@portal.supplier.subdomain) do %>
+      <div class="card-image" style="background-image:url('<%= portal_article_image(@portal, portal_product.product.picture) %>')">
+      </div>
+    <% end %>
+    <div class="card-content center-align">
+      <span class="card-title"><%= portal_product.product.name %></span>
+      <a class="waves-effect waves-light btn-small activator"><%= t('.order') %></a>
+    </div>
+    <div class="card-reveal valign-wrapper center-align" style="padding:6px 6px 6px 16px;">
+      <span class="card-title grey-text text-darken-4"><i class="material-icons right">close</i></span>
+
+      <div class="product-description valign-wrapper">
+        Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum
+      </div>
+
+      <small><%= portal_product.product.name %></small>
+
+      <%= form_with scope: :portal_order_item, url: portal_add_to_cart_path(@portal.supplier.subdomain), local: false do |f| %>
+        <div class="input-field col s8">
+          <%= f.number_field :quantity, min: portal_product.min_quantity, max: portal_product.max_quantity, required: true %>
+          <%= f.label :quantity, class: 'active' %>
+        </div>
+
+        <%= f.hidden_field :product_uuid, value: portal_product.product.uuid %>
+        <%= f.hidden_field :portal_product_id, value: portal_product.id %>
+
+        <div class="col s4" style="padding-top:12px;">
+          <%= f.submit 'OK', class: "btn-floating #{'disabled' if action_name == 'preview'}" %>
+        </div>
+      <% end %>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  $(document).ready(function(){
+    $('.materialboxed').materialbox();
+  })
+</script>

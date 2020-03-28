@@ -3,6 +3,7 @@ class User < ApplicationRecord
   include WithUUID
   rolify
 
+  # has_many :user_portals, primary_key: :uuid, foreign_key: :uder_uuid, inverse_of: :portal_users, dependent: :destroy, class_name: 'Portal'
   has_and_belongs_to_many :companies, class_name: 'Company', join_table: 'company_users'
   has_many :transactions, dependent: :nullify
   has_many :productions, dependent: :nullify
@@ -10,7 +11,10 @@ class User < ApplicationRecord
 
   validates :email, presence: true
 
-  after_create :assign_default_role
+  scope :active, -> { where(pending: false) }
+  scope :pending, -> { where(pending: true) }
+
+  after_commit :assign_default_role, on: :create
 
   if Rails.env.production?
     devise :database_authenticatable, :registerable,

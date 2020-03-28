@@ -30,8 +30,6 @@ class DeliveryNote < ApplicationRecord
 	end
 
 	def self.find_number
-		n = DeliveryNote.order(number: :desc).map(&:number).compact.first
-		return 1 if n.blank?
-		n + 1
+		DeliveryNote.maximum(:number).to_i + 1
 	end
 end

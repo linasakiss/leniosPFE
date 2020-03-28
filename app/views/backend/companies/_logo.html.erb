@@ -1,7 +1,5 @@
 <div class="avatar center-align">
-  <div class="logo-image center-align" style="background-image: url('<%= company_logo(@current_company) %>')">
-  </div>
-
+  <%= image_tag company_logo(@current_company), width: '180px' %>
 
   <%= form_with scope: :company, url: update_logo_company_path(@current_company), method: :patch, id: "edit-logo-form", local: false do |f| %>
     <div class="file-field input-field center-align">

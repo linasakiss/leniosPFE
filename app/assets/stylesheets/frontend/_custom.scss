@@ -3,7 +3,7 @@ html {
 }
 
 .features{
-  height: 100vh !important;
+  min-height: 100vh !important;
 }
 
 .half-screen{
@@ -48,6 +48,12 @@ html {
   background: linear-gradient(#0a0860 60%, #007fb2 90%) !important;
 }
 
+.bivision-gradient-bottom-portals{
+  background: linear-gradient(#2b347b 60%, #007fb2 90%) !important;
+}
+
+
+
 .bivision-white-bg-gradient{
   background: linear-gradient(to bottom, rgb(236, 233, 230) 25%, rgb(255, 255, 255) 80%);
 }
@@ -66,7 +72,6 @@ html {
   }
 }
 
-
 .bivision-blue-btn{
   background-color: #0a035c;
 }
@@ -77,6 +82,11 @@ html {
 
 .bivision-gradient-white-2{
   background-image: linear-gradient(white, #0a035c);
+}
+
+.who-we-are-gradient{
+  background: rgb(10,3,92);
+  background: linear-gradient(0deg, rgba(10,3,92,1) 0%, #0b0961 65%, rgba(10,3,92,1) 100%);
 }
 
 .half-wrapper-left{
@@ -119,6 +129,7 @@ html {
     width: 100% !important;
     position: relative;
     right: 0px;
+    top: 8%;
   }
 
   &:hover{
@@ -148,6 +159,7 @@ html {
     width: 100% !important;
     position: relative;
     left: 0px;
+    top: 8%;
   }
 
   &:hover{
@@ -195,7 +207,7 @@ html {
     width: 100% !important;
     position: relative;
     left: 0px;
-    margin-top: 8%;
+    margin-top: 3%;
     margin-bottom: 22px;
   }
 }
@@ -210,26 +222,28 @@ html {
     width: 100% !important;
     position: relative;
     left: 0px;
-    margin-top: 8%;
+    margin-top: 3%;
     margin-bottom: 22px;
+    text-align: left;
   }
 }
 
 .carousel-title-left{
   font-weight: 300;
   position: absolute;
-  left: 70px;
+  left: 40px;
   bottom:  60px;
   text-align: right;
 
   @media (max-width: 550px) {
-    left: auto;
+    left: 12px;
     right: auto;
     width: 80%;
     margin: auto;
-    bottom: -7%;
-    position: relative;
+    bottom: 20px;
+    position: absolute;
     line-height: normal;
+    text-align: left;
   }
 
   .big{
@@ -245,13 +259,18 @@ html {
   bottom:  60px;
   text-align: left;
 
+  @media (max-width: 1350px) {
+    right: 10px;
+    font-size: 23px;
+  }
+
   @media (max-width: 550px) {
-    left: auto;
+    left: 12px;
     right: auto;
     width: 80%;
     margin: auto;
-    bottom: -7%;
-    position: relative;
+    bottom: 20px;
+    position: absolute;
     line-height: normal;
   }
 
@@ -266,5 +285,57 @@ html {
     @media (max-width: 550px) {
       font-size: 34px;
     }
+  }
+}
+
+.main-content__title{
+  color: #fff;
+  text-transform: uppercase;
+  background: linear-gradient(to right, #6698d0 10%, #fff 50%, #6491ccbd 60%);
+  background-size: auto auto;
+  background-clip: border-box;
+  background-size: 200% auto;
+  color: #fff;
+  background-clip: text;
+  text-fill-color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textclip 3s linear infinite;
+  display: inline-block;
+}
+
+@keyframes textclip {
+  to {
+    background-position: 200% center;
+  }
+}
+
+
+#features-modules{
+  .service{
+    @media (max-width: 600px){
+      text-align: center !important;
+    }
+  }
+}
+
+.carousel-item-m{
+  h3{
+    @media (max-width: 600px){
+      font-size: 18px !important;
+      text-align: center;
+      left: 10%;
+    }
+  }
+
+  .big{
+    font-size: 36px !important;
+  }
+}
+
+.question{
+  @media (max-width: 600px){
+    text-align: center !important;
+    margin-bottom: 36px;
   }
 }

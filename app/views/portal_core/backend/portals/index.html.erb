@@ -1,0 +1,28 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.portals.index') %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.panel_heading') %> <span class="badge">total <%= @portals.count %></span></h4>
+
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_portal_path, class: "btn-floating #{ 'pulse' unless @portals.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+      <% if @portals.any? %>
+        <table class="highlight responsive-table">
+          <%= render 'header' %>
+          <tbody>
+            <%= render @portals %>
+          </tbody>
+        </table>
+      <% else %>
+       <div class="col s12 center-align">
+          <%= t('.no_portals') %>
+        </div>
+      <% end %>
+    </div>
+</div>

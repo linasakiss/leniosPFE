@@ -7,6 +7,10 @@ git_source(:github) do |repo_name|
   "https://github.com/#{repo_name}.git"
 end
 
+gem 'async_view', path: 'async_view'
+
+gem 'action_service'
+
 gem 'apartment'
 
 gem 'awesome_print'
@@ -72,12 +76,15 @@ gem 'slack-notifier'
 gem 'watir', '~> 6.1'
 
 gem 'will_paginate', '~> 3.1.0'
+
 gem 'will_paginate-materialize'
 
 gem 'wicked_pdf'
+
 gem 'wkhtmltopdf-binary'
 
 gem 'prawn'
+
 gem 'prawn-table', '~> 0.1.0'
 
 group :development, :test do
@@ -89,15 +96,17 @@ group :development, :test do
 end
 
 group :development do
+  gem 'better_errors'
+  gem 'binding_of_caller'
   gem 'guard-rspec', require: false
   gem 'heavens_door'
   gem 'listen', '~> 3.0.5'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
-  gem 'web-console', '>= 3.3.0'
+  gem 'web-console'
   gem 'pry'
   gem 'easy_translate'
-  # gem 'i18n-debug'
+  gem 'i18n-debug'
 end
 
 group :test do

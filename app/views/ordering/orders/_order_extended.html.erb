@@ -91,7 +91,13 @@
         <div class="collapsible-body">
           <% if @clean_workorders.any? %>
             <table class="responsive-table centered">
-              <%= render 'ordering/workorders/header' %>
+              <thead>
+                <tr>
+                  <th><%= t('activerecord.attributes.workorder.product') %></th>
+                  <th><%= t('activerecord.attributes.workorder.quantity') %></th>
+                </tr>
+              </thead>
+              </thead>
               <tbody>
                 <% @clean_workorders.each do |clean_workorder| %>
                   <tr>

@@ -51,6 +51,12 @@ module SpecHelpers
       @customer = create(:customer)
     end
   end
+  
+  def seed_supplier
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @supplier = create(:supplier)
+    end
+  end
 
   def seed_order(customer)
     Apartment::Tenant.switch(@current_company.subdomain) do

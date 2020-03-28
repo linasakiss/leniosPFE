@@ -42,6 +42,27 @@ fr:
         note: Notice
         number: Numéro
         step: statut
+      portal:
+        customer: Client
+        id: ID
+        interactive: Interactive
+        link: Lien vers le portail
+        minimum_delivery_days: Délais de livraison mininium (en jours)
+        preview: Aperçu
+        show_global_status: Afficher le statut
+        show_production_status: Afficher les productions
+        show_stock: Afficher l'état des stock
+        supplier_customer_id: Client
+      portal_order:
+        duedate: Delais de Livraison
+        note: Notice
+      portal_order_item:
+        product_uuid: Article
+      portal_product:
+        max_quantity: Qte. de commande max.
+        min_quantity: Qte. de commande min.
+        product: Article
+        product_uuid: Article
       production:
         created_at: Date
         date: Date
@@ -56,6 +77,7 @@ fr:
         Type: Type
         name: Nom
         quantity: Quantité
+        reference: Référence
       subscription:
         end_date: Date D'expiration
         start_date: Date d'activation
@@ -68,6 +90,12 @@ fr:
         ordering: Commandes
         stock: Stock
         user_included: Utilisateur inclus
+      supplier:
+        contact_name: Nom du contact
+        email: E-mail
+        name: Nom de la société
+        portal_url: Lien du portail / shop
+        telephone: téléphone
       transactions:
         created_at: crée le
         quantity: Quantitée
@@ -76,9 +104,32 @@ fr:
         created_at: Enregistré à
         email: Email
         firstname: Prénom
+        last_sign_in_at: Dernière date de connection
         lastname: Nom
         sign_in_count: Nombre de connexions
+      workorder:
+        produced_quantity: Quantitée produite
+        product: Article
+        quantity: Qte. commandée
+        quantity_to_produce: Quantitée à produire
     errors:
+      models:
+        company:
+          attributes:
+            subdomain:
+              not_authorized: n'est pas autorisé. veuillez choisir un autre sous-domaine
+        portal:
+          attributes:
+            supplier_customer_id:
+              has_already_portal: a déja un portail
+        portal_order_item:
+          attributes:
+            product_uuid:
+              has_already_product: est déja sur la liste
+        portal_product:
+          attributes:
+            product_uuid:
+              has_already_product: existe déja dans ce portail
       template:
         header:
           one: 1 erreur s'est produite
@@ -90,10 +141,13 @@ fr:
       delivery_note: Bon de Livraison
       inventory: Inventaire
       order: Commande
+      portal: Portail
+      portal_product: Article
       product: Article
       products: Articles
       subscription: Abonnement
       subscription_type: Type d"abonnement
+      supplier: Fournisseur
       user: Utilisateur
       warehouse: Entrepot
     pdfs:
@@ -157,6 +211,10 @@ fr:
         index: Orders
         new: Nouvelle Commande
         new_internal: Ajouter Commande interne
+      portals:
+        edit: Configurer
+        index: Portails
+        new: Créer
       productions:
         index: Productions
       products:
@@ -166,6 +224,11 @@ fr:
         index: Articles
         navigator: Navigateur des Articles
         new: Nouveau
+        new_buy_price: Ajouter prix d'achat
+      purchase_orders:
+        board: Commandes d'achats
+      suppliers:
+        index: Fournisseurs
       users:
         index: Utilisateurs
       warehouses:
@@ -232,8 +295,12 @@ fr:
         manufacturing_management: Gestion de Production
         orders: COMMANDES
         orders_management: Gestion des Commandes
+        portals: PORTAILS
+        portals_management: Créer et configurer des Shops B2B
         stock: STOCK
         stock_management: Gestion de stock
+        supply: ACHATS
+        supply_management: Gestion des achats et des fournisseurs
     prices:
       create:
         created: Le prix a été mis a jour
@@ -258,7 +325,7 @@ fr:
       destroy:
         product_destroyed: l'article a été détruit avec succès
       destroy_characteristic:
-        product_updated: Caractéristique de l'article a été supprimer avec succés.
+        product_updated: Caractéristique de l'article a été supprimer avec succès.
       edit:
         Back: Retour
         edit_product: Modification du produit
@@ -314,6 +381,7 @@ fr:
           product_fix_cost: Cout fix du produit (Matiere premiere)
           title: Structure / Composition
           tooltip:
+            define_component_prices: Definir le prix d'achat de cette composante
             title: La liste de tous les ingrédients ou composants élémentaires entrant dans la composition d'un article
       price_history:
         bc_link: Historique des prix
@@ -333,6 +401,7 @@ fr:
           add_product_price: Ajouter le prix d'achat de %{product}
           delete_association: Supprimer cette association (composante)
       product_overview:
+        add_buy_price: Ajouter un prix d'achat
         close: fermer
         latest_transaction: Dernières Transactions
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
@@ -405,7 +474,7 @@ fr:
       update:
         user_updated: Utilisateur mis a jour avec succès
       update_avatar:
-        notice: Votre image de profil a actualisée avec succès
+        notice: Votre image de profil a été actualisée avec succès
     versions:
       changes_header_production:
         change_requestor: Responsable
@@ -431,6 +500,7 @@ fr:
         confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
         description: Description
         name: Nom
+        to_warehouses_management: Vers la gestion de stock
       new:
         add_warehouse: Ajouter un Entrepôt
         back: retour
@@ -460,6 +530,7 @@ fr:
         alert: Une Erreur a eu lieu Ressayer
     warehouses_products:
       warehouses_product:
+        confirmation_message: Êtes vous sure?
         final_product: Produit Fini
         raw_material: Matiere Premiere
   components:
@@ -482,69 +553,110 @@ fr:
   frontend:
     pages:
       index:
-        accessible_and_secured: Accessible et Securisé partout où vous êtes
-        accessible_smartphone: Bivision a été conçu pour être fonctionel sur tous les types de Smartphone. Ne perdez plus de vue votre société. Même si vous êtes en déplacement, vous allez pouvoir suivre l'état de votre société ainsi que les résultats en temps réel depuis votre appareil mobile
-        accessible_title: Accessible via Smartphone
-        beta_partner: Essayez Bivision Maintenant
-        biVision_overview: Aperçu sur BiVision
-        bivision_access: Comment accéder à Bivision ?
-        bivision_for_whom: Bivision, c'est pour qui ?
-        bivision_helping_message: Bivision vous aidera à organiser et à gérer votre sociéte d'une manière simple, moderne et digitale.
-        bivision_info: Bivision convient aux entreprises industrielles et commerciales qui veulent suivre l'état de leurs commandes, stocks, machines, rendements et les rapports de production. L'ensemble réunit sur une même plateforme.
-        bivision_offers: BiVision vous offre des modules différents pour vous permettre de gérer d'une façon moderne et digitale tout en restant simple et intuitif.
-        bivision_pricing: Tarifs ​​de Bivision
-        bivision_request_text: Aprés l'envoi de votre demande, Notre équipe l'étudiera et nous vous contacterons dans les plus brefs délais pour vous donner votre accés privé à notre platforme et pour que vous puissiez profiter pleinement des avantages de notre expérience.
-        bivision_use_text: Je ne sais pas utiliser Bivision
-        business_intelligence: Business Intelligence Vision Cloud
-        card_payment_text: Non, nous avons pensé à vous en mettant en place un moyen de paiement 100% securisé par carte à travers notre plateforme.
-        cloud_based: Basé Cloud
-        cloud_based_details: Profitez de toute la puissance, la flexibilité et la sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.
-        cloud_details: Vous n'avez pas à vous souçier d'un serveur interne ou d'un réseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.
+        beta_partner: Demander Leanios Maintenant
+        bivision_helping_message: Leanios vous aidera à organiser et à gérer votre sociéte d'une manière simple, moderne et digitale.
+        bivision_pricing: Tarifs ​​de Leanios
         company_and_user: 1 Société, 2 Utilisateurs (inclus)
         company_user: 1 Société, 1 Utilisateur (inclu)
         company_user_unlimited: 1 Société, 2 Utilisateurs (inclus)
-        data_secure: Mes données sont elles sécurisées ?
-        data_secure_text: Bien évidemment vos informations sont sécurisées et stockées dans nos serveurs qui sont réguliérement maintenus. Vous êtes l'unique personne capable d'avoir accès aux données.
         delivery_notes: Bons de Livraison
-        details_of_order: Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des délais et des livraisons.
-        details_of_production: Un système puissant, agile et moderne pour gérer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Bivision vous permet de contrôler intelligemment votre production.
-        details_of_stock: Avec BiVision, vous ne perdez plus l'oeil sur votre marchandise. Vous allez pouvoir définir vos Articles, Matières Premières ou produits finis. Vous pouvez aussi ajouter vos Entrepôts ou magasins et avoir le contrôle sur vos Stocks.
-        documentation_text: Pas d'inquiétude, l'utilisation est trés simple. Vous allez trouver toute la documentation nécessaire, qui est facile à suivre afin de vous accompagner dans vos début. En plus notre équipe se réjouira de vous aider et sera à votre disposition en cas de probléme.
-        equipped_to_master: Vous n'avez jamais été aussi bien équipé pour maitriser votre Entreprise.
+        features:
+          advantages:
+            accessible_and_secured: Accessible et Securisé partout où vous êtes
+            cloud_based: Basé Cloud
+            cloud_based_details: Profitez de toute la puissance, la flexibilité et la sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.
+            latest_technologies: Un Systėme puissant développé avec les dernières Technologies.
+            smartphone_accessible: Accessible via Smartphone
+            smartphone_accessible_details: Leanios a été conçu pour être fonctionel sur tous les types de Smartphone. Ne perdez plus de vue votre société. Même si vous êtes en déplacement, vous allez pouvoir suivre l'état de votre société ainsi que les résultats en temps réel depuis votre appareil mobile
+          order_management:
+            description: Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des délais et des livraisons.
+            point_1: Gestion des Commandes
+            point_2: Gestion des Clients et Livraisons
+            point_3: Tableau Kanban
+            point_4: Synchronisation avec les Stocks
+            title: Gestion des Commandes
+          portals_management:
+            description: Leanios vous offres une expérience unique. Configurer et exposer vos articles à travers des portails clients individuels. Des B2B online-shops qui permetterons à vos clients de déposer et suivre leurs commandes d'une manière digitale.
+            point_1: Portails Clients / B2B Shops
+            point_2: Configurer les articles par client
+            point_3: Accés des utilisateurs configurable
+            point_4: Qté à commandée réglable (min & max)
+            title: Portails Clients individuels
+          production_management:
+            description: Un système puissant, agile et moderne pour gérer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Leanios vous permet de contrôler intelligemment votre production.
+            point_1: Gestion des Bons de Travail
+            point_2: Tableau Kanban
+            point_3: Rapports de Production
+            point_4: Mesure des performances
+            title: Gestion de Production
+          stock_management:
+            description: Avec Leanios, vous ne perdez plus l'oeil sur votre marchandise. Vous allez pouvoir définir vos Articles, Matières Premières ou produits finis. Vous pouvez aussi ajouter vos Entrepôts ou magasins et avoir le contrôle sur vos Stocks.
+            point_1: Multi- Entrepôts / Magasin
+            point_2: Produits finis / Matières Premières
+            point_3: Prix ​​d'achat et de vente
+            point_4: Analyse des Prix, Coûts et mouvements
+            point_5: Nomenclature et spécifications des articles
+            title: Gestion de Stock
+          supply_management:
+            description: Gérer vos Fournisseurs et achats en suivant vos commandes et délais de livraisons. Organisez votre processus d'approvisionnement grace au tableau kanban et synchroniser le tout avec votre production.
+            point_1: Gestion des Commandes d'achats
+            point_2: Gestion des Fournisseurs
+            point_3: Tableau Kanban
+            point_4: Synchronisation avec les Stocks
+            title: Gestion des Fourinsseurs / Achats
         get_started: Commencer
+        headliner: DIGITAL & LEAN CLOUD BASED MANAGEMENT PLATFORM
         inventory_management: Gestion des Stocks
-        kanban_board: Tableau Kanban
-        latest_technologies: Un Systėme puissant développé avec les dernières Technologies.
-        management_delivery: Gestion des Clients et Livraisons
-        management_orders: Gestion des Bons de Travail
         modern_agile: Gérer Moderne, Gérer Lean
-        moderne_enterprises: Un système de gestion moderne et simple pour les petites et moyennes Entreprises.
-        modernize: Modernisez et revolutionnez la gestion de
-        multi_warehouse_store_one: Multi- Entrepôts / Magasin
-        optimize: Optimisez et Maitrisez les états de
-        order_management: Gestion des Commandes
+        moderne_enterprises: Un système de gestion moderne, simple et puissant pour les petites et moyennes entreprise.
         order_unlimited: Gestion des Commandes
-        organise_text: Organisez, suivez et ne ratez plus vos
         per_month: "/mois"
-        performance_measurement: Mesure des performances
-        power_of_cloud: Profitez de la puissance du cloud
         powerful: Un logiciel si puissant, pour des prix très abordables
-        powerful_methodical: Simple mais puissant et méthodique
-        price: Pourquoi les prix sont variables ?
-        price_analysis: Analyse des Prix, Coûts et mouvements
-        price_text: Seul les modules que vous choisissez d'utiliser seront facturés, c'est la raison pour laquelle nous vous proposons des packs variables selon votre utilisation.
-        product_specs: Nomenclature et spécifications des articles
         product_unlimited: Gestion de Production
-        production_management: Gestion de Production
-        productions_reports: Rapports de Productions
         professional: Industrielle
-        purchase_and_sales: Prix ​​d'achat et de vente
-        raw_material: Produits finis / Matières Premières
+        questions:
+          question1:
+            answer: Leanios convient aux entreprises industrielles et commerciales qui veulent suivre l'état de leurs commandes, stocks, machines, rendements et les rapports de production. L'ensemble réunit sur une même plateforme.
+            title: Leanios, c'est pour qui ?
+          question2:
+            answer: Aprés l'envoi de votre demande, Notre équipe l'étudiera et nous vous contacterons dans les plus brefs délais pour vous donner votre accés privé à notre platforme et pour que vous puissiez profiter pleinement des avantages de notre expérience.
+            title: Comment accéder à Leanios ?
+          question3:
+            answer: Non, nous avons pensé à vous en mettant en place un moyen de paiement 100% securisé par carte à travers notre plateforme.
+            title: Dois-je me déplacer pour payer le service?
+          question4:
+            answer: Pas d'inquiétude, l'utilisation est trés simple. Vous allez trouver toute la documentation nécessaire, qui est facile à suivre afin de vous accompagner dans vos début. En plus notre équipe se réjouira de vous aider et sera à votre disposition en cas de probléme.
+            title: Je ne sais pas utiliser Leanios
+          question5:
+            answer: Bien évidemment vos informations sont sécurisées et stockées dans nos serveurs qui sont réguliérement maintenus. Vous êtes l'unique personne capable d'avoir accès aux données.
+            title: Mes données sont elles sécurisées ?
+          question6:
+            answer: Seul les modules que vous choisissez d'utiliser seront facturés, c'est la raison pour laquelle nous vous proposons des packs variables selon votre utilisation.
+            title: Pourquoi les prix sont variables ?
+        services:
+          slide1:
+            big_title: COMMANDES
+            text: Organisez, suivez et ne ratez plus vos
+          slide2:
+            big_title: PORTAILS CLIENTS
+            text: Recevez des commandes à travers vos
+          slide3:
+            big_title: STOCKS
+            text: Optimisez et Maitrisez les états de
+          slide4:
+            big_title: PRODUCTION
+            text: Modernisez et digitaliser la gestion de
         startUp: Commerciale
         starter: Solo
-        stock_management: Gestion de Stock
-        synchronization: Synchronisation avec les Stocks
-        travel_pay_text: Dois-je me déplacer pour payer le service?
+        tour:
+          equipped_to_master: Vous n'avez jamais été aussi bien équipé pour maitriser votre Entreprise.
+          leanios_overview: Aperçu sur Leanios
+          tab1:
+            description: Leanios vous offre des modules différents pour vous permettre de gérer d'une façon moderne et digitale tout en restant simple et intuitif.
+            title: Simple mais puissant et méthodique
+          tab2:
+            description: Vous n'avez pas à vous souçier d'un serveur interne ou d'un réseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.
+            title: Profitez de la puissance du cloud
         user_per_month: Utilisateur / mois
       who_are_we:
         Ambition: Ambition
@@ -553,11 +665,11 @@ fr:
         Communication_story: Toujours à l'écoute, l'échange des idées et des avis fait partie intégrante de la politique de notre équipe, nous nous engagons aussi à appliquer le meme principe avec nos client afin de garantir des solutions efficaces qui répondent le mieux possible à leurs demandes
         Knowledge: Le Savoir
         Knowledge_story: 'Toute l''équipe est toujours en quête de connaisance et pour être à l''affût des dernières technologies utilisées des workshop et showcase sont mis en places régulièrement . '
-        bivision_catch_phrase: Différents , mais tous Unis par la même passion.
-        bivision_team: L'Equipe BiVision
-        company_revolution: dans le but de révolutionner votre entreprise
-        innovative_software: Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et en productivité .
-        team_passion: Le Fruit d'une équipe passionée
+        bivision_catch_phrase: Différents , mais tous unis par la même passion.
+        bivision_team: L'Equipe Leanios
+        company_revolution: can be easy and accessible to every company
+        innovative_software: Our mission is to democratize digital transformation among businesses and to reduce the productivity gap between SMEs and large companies.
+        team_passion: We believe that digital tranformation
     partner_requests:
       create:
         notice: Votre demande a été déposée, Nous vous contacterons bientôt
@@ -567,25 +679,33 @@ fr:
         Phone_number: Numéro de téléphone
         Policy: Politique de confidentialité.
         Send: Envoyer
-        apply_for_bivision: Déposer une demande pour essayer Bivision
+        apply_for_bivision: Déposer une demande pour utiliser
         bivision_power: Démontrez votre puissance d'innovation et de gestion moderne.
         company_name: Nom de la société
   layouts:
     frontend:
       Features: Fonctionnalités
       Visit: Tour
-      bivision_beta: Essayez Bivision Maintenant
-      block_brains: La compagnie BlockBrains
-      contact_us: Contactez Nous
-      follow_us: Nous Suivre
-      frequent_questions: Questions Fréquentes
-      how_to_join: Comment nous rejoindre ?
-      information: Information
-      new_vision: Une nouvelle vision
-      our_team: Notre Equipe
+      bivision_beta: Demander Leanios Maintenant
+      footer:
+        bottom:
+          contact_us:
+            title: Contactez Nous
+          follow_us:
+            title: Nous Suivre
+          information:
+            frequent_questions: Questions Fréquentes
+            how_to_join: Comment nous rejoindre ?
+            our_team: Notre Equipe
+            title: Information
+          leanios_company:
+            title: Leanios Company
+            who_are_we: Qui sommes nous?
+        leanios_beta: Demander Leanios Maintenant
+        title:
+          new_vision: Une nouvelle vision
+          revolutionize_business: pour révolutionner votre entreprise
       pricing: Tarifs
-      revolutionize_business: pour révolutionner votre entreprise
-      smart_platform: Une plateforme Intelligente, intuitive et innovante qui vous fera gagner en efficacité et en productivité .
       who_are_we: Qui sommes nous?
     navs:
       manufacturing_nav:
@@ -595,6 +715,7 @@ fr:
         ordering_board: Tableau de Commande
         orders_list: Listes des commandes
       settings_nav:
+        add_warehouse: Ajouter Entrepot
         customers: Clients
         machines: Machines
         products: Articles
@@ -603,13 +724,18 @@ fr:
         board: Tableau de bord
         configuration: Administarion et Configuration
         orders: Commandes
+        portals: Portails Client
         production: Production
         settings: Paramétrage
         stock: Stock
+        supply: Fournisseurs
       stock_nav:
         articles_overview: Navigateur des articles
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock
+      supply_nav:
+        purchase_orders: Commandes d'achats
+        suppliers: Fournisseus
   manufacturing:
     machine:
       panel_head: Ajouter un Client
@@ -621,7 +747,7 @@ fr:
         notice: Station / chaine a été crée avec succès
       destroy:
         alert: Une erreur s'est produite.
-        notice: Station / Chaine a été supprimer avec succés
+        notice: Station / Chaine a été supprimer avec succès
       edit:
         back: Retour
         panel_heading: Modifier la station
@@ -643,7 +769,7 @@ fr:
         notice: Production a été crée avec succès
       destroy:
         alert: Une erreur s'est produite.
-        notice: Production a été supprimer avec succés
+        notice: Production a été supprimer avec succès
       edit:
         back: Vers details de la production
         panel_heading: Modifier la production
@@ -706,7 +832,7 @@ fr:
         notice: Client a été cré avec succès
       destroy:
         alert: Une erreur s'est produite.
-        notice: Le client a été supprimer avec succés
+        notice: Le client a été supprimer avec succès
       edit:
         back: Retour
       index:
@@ -726,7 +852,6 @@ fr:
         delivered: Livrée
         in_production: En Production
         in_warehouses: En Stock
-        waiting: En Attente
       create:
         internal_create_notice: Commande interne a été ajouté avec succèss
       edit:
@@ -758,6 +883,11 @@ fr:
         no_productions: Aucune Productions n'a été deja faite pour cette commande.
         ordered_products: Articles commandés
         productions: Productions
+      orders_with_portal:
+        portal: Portail
+        waiting: En Attente
+      orders_without_portal:
+        waiting: En Attente
       partially_delivered:
         message: Partiel. livrée
       partially_produced:
@@ -765,6 +895,83 @@ fr:
   partials:
     searchable_nav:
       choose_a: Choisissez Un
+  portal_core:
+    backend:
+      foreign_orders:
+        receive:
+          notice: Le statut a été actualisé avec succés
+      orders:
+        confirm:
+          notice: La commande a été confirmée avec succès!
+      portal_orders:
+        portal_order:
+          confirm: Confirmer
+          items: Articles
+          reject: Rejeter
+      portals:
+        create:
+          notice: Le Portail a été crée avec succès
+        edit:
+          back: Retour
+          edit_portal: Configurer le Portail
+        form:
+          choose_customer: Choisir un client
+          choose_customer_question: Pour quel client, ce portail est-il destiné?
+          tooltip:
+            interactive: Les utilisateurs de ce portails peuvent discuter et ajouter des commentaires aux commandes
+            show_global_status: Le client peux voir le status de la commande (partiel. produite, partiel. livrée, ...)
+            show_production_status: Afficher le progrés exacte des productions des commandes
+            show_stock: Le client peut voir les quantités disponible dans mes entrepots.
+        index:
+          no_portals: La liste est vide. Ajouter un Portail client
+          panel_heading: Liste des Portails client
+        new:
+          add_portal: Ajouter un Portail Client
+          back: Retour
+        partials:
+          products:
+            add_portal_product: Ajouter un article au portail
+            add_products_to_portal: Ajouter des articles, afin que votre client puisse les voir et commander sur le portail
+            close: Fermer
+            confirmation_message: Etes vous sure de vouloir retirer l'article du portail?
+            portal_products_list: Liste des articles du portail
+          users:
+            add_and_invite_users: Ajouter et inviter des utilisateurs (de votre client) à ce portail
+            add_portal_user: Ajouter un utilisateur au portail
+            close: Fermer
+            confirmation_message: Etes vous sure de vouloir retirer cet utilsateur du portail?
+            portal_users_list: Utilisateurs du portail
+        update:
+          alert: Vous ne pouvez pas changer le client du portail.
+          notice: La configuration du portail a été mise à jour.
+      products:
+        create:
+          notice: L'article a été ajouté au portail avec succès
+        destroy:
+          notice: L'article a été retiré du portail
+        form:
+          add_to_portal: Ajouter l'article au portail
+          choose_product: Choisissez l'article
+      users:
+        create:
+          notice: L'utilisateur a été ajouté au portail avec succès
+        destroy:
+          notice: L'utilisateur a été retiré du portail
+        form:
+          add_to_portal: Ajouter comme utilisateur à ce portail
+          portal_users_can_access_and_execute_orders_on_the_portal: Ces utilisateurs peuvent accéder et passer des commandes à travers de ce portail
+    frontend:
+      cart:
+        submit_order:
+          duedate_alert: Délais de livraison doit être dans les délais authorisés
+          notice: La commande a été envoyée avec succès
+      portals:
+        cart:
+          no_portal_orer_items: La liste est vide. Ajouter des Articles à la commande.
+          order_overview: Articles à commander
+          submit: Envoyer
+        portal_product:
+          order: commander
   stock:
     inventories:
       confirm:
@@ -772,6 +979,7 @@ fr:
         already_confirmed_alert: Vous ne pouvez pas confirmer un inventaire dejà comfirmé!
         notice: l'inventair a été confirmé avec succès
       create:
+        alert: Une erreur s'est produite.
         notice: L'inventaire a été ajouté avec succés!
       destroy:
         already_confirmed_alert: Vous ne pouvez pas supprimer un inventaire dejà comfirmé!
@@ -782,6 +990,7 @@ fr:
         confirmation_message: Êtes vous sûre de voiloir supprimer cet inventaire?
       inventory_items_form:
         add_inventory_item: Ajouter un Article
+        choose_product: Choisir l'article
       new:
         add_inventory: Ajouter un inventaire à %{warehouse}
         back: Retour
@@ -800,9 +1009,14 @@ fr:
       alerts:
         impossible_operation: L'opération n'est pas possible! L'inventaire est deja confirmé
       create:
+        alert: Une erreur s'est produite
         notice: L'article a été ajouté à l'inventaire
       destroy:
         notice: L'article a été supprimé de cet inventaire
+      form:
+        choose_product: Choisir l'article
+      header:
+        delete: Supprimer
       inventory_item:
         confirmation_message: Etes vous sûre de voiloir supprimer l'article de cet inventaire?
       new:
@@ -811,6 +1025,11 @@ fr:
     products:
       overview:
         choose_a_product: Veuillez Choisir Un Article
+        new_product_link: Ajouter un Article
+        no_products: Vous n'avez pas d'articles.
+      show:
+        add_buy_price: Ajouter prix d'achat
+        close: Fermer
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt
@@ -821,6 +1040,42 @@ fr:
           add_delivery_note: Ajouter un bon de livraison
           add_inbound_transaction: Ajouter une entrée en stock
           add_outbound_transaction: Ajouter une sortie de stock
+  supply:
+    purchase_orders:
+      board:
+        purchase_orders: Liste des commandes d'achats
+      confirmed_purchase_orders:
+        confirmed: Confirmée
+      draft_purchase_orders:
+        draft: Brouillon
+      portal_purchase_order:
+        receive: Recevoir
+      portal_purchase_order_items_badge:
+        items: Articles
+      received_purchase_orders:
+        received: Reçue
+      submitted_purchase_orders:
+        submitted: Envoyée
+    suppliers:
+      create:
+        alert: Un problèmee est survenu, le fournisseur n'a pas été créé
+        notice: Fournisseur a été créé avec succès
+      destroy:
+        alert: Une erreur s'est produite.
+        notice: Le Fournisseur a été supprimer avec succès
+      edit:
+        back: Retour
+      index:
+        no_suppliers: La liste est vide. Commencer par ajouter un fournisseur
+        panel_heading: Liste des Fournisseurs
+      new:
+        back: Retour
+      show:
+        confirm_delete: Êtes vous sûre de supprimer ce Fournisseur?
+        panel_heading: Information Fournisseur
+      update:
+        alert: Un problèmee est survenu, le fournisseur n'a pas été modifié
+        notice: Fournisseur a été modifié avec succès
   users:
     sessions:
       order_alert: Un Problème est survenue

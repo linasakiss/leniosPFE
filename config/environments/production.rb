@@ -102,4 +102,7 @@ Rails.application.configure do
   config.active_record.dump_schema_after_migration = false
 
   config.middleware.use Apartment::Elevators::Subdomain
+
+   # Custom config
+   config.x.host.name = 'bivision.cloud'
 end

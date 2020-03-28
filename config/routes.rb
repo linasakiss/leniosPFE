@@ -4,18 +4,27 @@ Rails.application.routes.draw do
     sessions: 'users/sessions'
   }
 
+
+  draw_async_views_routes
+
+  ######
+  # WITHOUT SUBDOMAIN
+  ######
   constraints(Constraints::SubdomainNotRequired) do
-    devise_for :users, only: [:registrations], controllers: {
-      registrations: 'users/registrations'
-    }
+    ## Frontend (Website)
+    get '/', to: redirect("/#{ I18n.default_locale }")
 
-    root 'frontend/pages#index'
+    scope "/:locale" do
+      root 'frontend/pages#index', as: :frontend_root
 
-    scope module: :frontend do
-      get 'who_are_we', to: 'pages#who_are_we'
-      resources :partner_requests, only: [:new, :create]
+      scope module: :frontend do
+        get 'who_are_we', to: 'pages#who_are_we'
+        resources :partner_requests, only: %i[new create]
+      end
     end
   end
+
+  ## Admin Panel
 
   namespace :admin do
     get 'dashboard', to: 'pages#index'
@@ -26,17 +35,75 @@ Rails.application.routes.draw do
     resources :companies do
       resources :users
     end
-    resources :partner_requests, only: [:index, :update]
+    resources :partner_requests, only: %i[index update]
   end
 
+  ######
+  # WITH SUBDOMAIN
+  ######
   constraints(Constraints::SubdomainRequired) do
     root 'backend/pages#index'
 
+    I18n.available_locales.each do |lcl|
+      get "/#{lcl}", to: redirect("/")
+    end
+
+    ## PORTAL
+
+    # Portal (Frontend - Customer interface)
+
+    namespace :portal, module: :portal_core do
+      scope module: :frontend do
+        get ':supplier_subdomain', to: 'portals#show', as: :frontend
+        scope ':supplier_subdomain' do
+          post 'add_to_cart', to: 'cart#add_to_cart'
+          delete 'remove_from_cart/:portal_order_item_id', to: 'cart#remove_from_cart', as: :remove_order_item
+          post 'submit_order/:id', to: 'cart#submit_order', as: :submit_order
+        end
+      end
+    end
+
+    # Portal : (Backend - Portals and portal orders managament - Supplier interface)
+    scope module: :portal_core do
+      scope module: :backend do
+        resources :portals, param: :uuid do
+          resources :products, only: %i[new create destroy]
+          resources :users, only: %i[new create destroy]
+          resources :orders, only: [], param: :uuid do
+            member do
+              put 'confirm'
+            end
+          end
+          member do
+            get 'preview'
+          end
+        end
+      end
+    end
+
+    # Portal : (Backend - Portal orders managament - Custoner interface)
+
+    scope module: :portal_core do
+      scope module: :backend do
+        resources :portals, param: :uuid do
+          resources :foreign_orders, only: [], param: :uuid do
+            member do
+              put 'receive'
+            end
+          end
+          member do
+            get 'preview'
+          end
+        end
+      end
+    end
+
+    # Backend : Stock managament
     scope module: :backend do
       resources :companies, only: %i[show edit update] do
         member do
           patch 'update_logo', constraints: {format: :js}
-        end       
+        end
       end
       resources :delivery_notes
 
@@ -110,6 +177,17 @@ Rails.application.routes.draw do
         collection do
           get 'board'
           get 'new_internal'
+        end
+      end
+    end
+
+    # Supply Module
+    scope module: :supply do
+      resources :suppliers
+      resources :purchase_orders, only: [] do
+        collection do
+          get 'board'
+          get 'received_orders'
         end
       end
     end

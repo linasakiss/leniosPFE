@@ -1,7 +1,7 @@
 module Admin
   class UsersController < AdminController
     before_action :find_company
-    around_action :choose_tenant, only: %i[create update show edit]
+    around_action :choose_tenant, only: %i[create update show edit destroy]
     before_action :find_employee, only: %i[show edit update destroy]
 
     def new
@@ -35,7 +35,7 @@ module Admin
     def destroy
       respond_to do |format|
         if @user.destroy
-          format.html { redirect_to admin_company_user_path(@company, @user), notice: 'Utilisateur enlevé avec succès' }
+          format.html { redirect_to admin_company_user_path(@company, @user), notice: 'Utilisateur a été enlevé avec succès' }
           format.json { head :no_content }
         else
           format.json { render json: @user.errors, status: :unprocessable_entity }

@@ -1,0 +1,52 @@
+<%= form_for(@supplier) do |f| %>
+     <% if @supplier.errors.any? %>
+        <div id="error_explanation">
+            <h2><% number = @supplier.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %></h2>
+            <ul>
+              <% @supplier.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+              <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field " data-hj-whitelist>
+        <i class="material-icons prefix">home</i>
+
+        <%= f.label :name %>
+        <%= f.text_field :name %>
+    </div>
+    <div class="input-field" data-hj-whitelist>
+        <i class="material-icons prefix">contacts</i>
+
+        <%= f.label :contact_name %>
+        <%= f.text_field :contact_name  %>
+
+    </div>
+    <div class="input-field" data-hj-whitelist>
+        <i class="material-icons prefix">contact_phone</i>
+
+        <%= f.label :telephone %>
+        <%= f.text_field :telephone %>
+    </div>
+    <div class="input-field" data-hj-whitelist>
+        <i class="material-icons prefix">contact_mail</i>
+
+        <%= f.label :email %>
+        <%= f.text_field :email %>
+
+    </div>
+    <div class="input-field" data-hj-whitelist>
+        <i class="material-icons prefix">view_carousel</i>
+
+        <%= f.label :portal_url %>
+        <%= f.text_field :portal_url    %>
+    </div>
+    <br>
+
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+
+    <br>
+<% end %>

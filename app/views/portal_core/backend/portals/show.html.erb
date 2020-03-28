@@ -1,0 +1,75 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.portals.index'), portals_path %>
+  <%= bc_link @portal.name %>
+<% end %>
+
+
+<div class="panel scroll-x">
+  <div class="panel-heading">
+    <h4><%= @portal.name %></h4>
+    <div class="action-box">
+        <%= link_to icon('visibility'), preview_portal_path(@portal.uuid), class: 'btn-floating' %>
+        <%= link_to icon('edit'), edit_portal_path(uuid: @portal.uuid), class: "btn-floating" %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col s12 m6">
+        <dl class="info-caption">
+          <dt><%= @portal.supplier_customer.name %></dt>
+          <dd><%= t('activerecord.attributes.portal.customer') %></dd>
+        </dl>
+      </div>
+      <div class="col s12 m6">
+        <dl class="info-caption">
+          <dt><%= @portal.minimum_delivery_days %></dt>
+          <dd><%= t('activerecord.attributes.portal.minimum_delivery_days') %></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="row center-align">
+      <div class="col m3 s12">
+        <dl class="info-caption">
+          <dt><%= bool_to_icon(@portal.interactive) %></dt>
+          <dd><%= t('activerecord.attributes.portal.interactive') %></dd>
+        </dl>
+      </div>
+      <div class="col m3 s12">
+        <dl class="info-caption">
+          <dt><%= bool_to_icon @portal.show_global_status %></dt>
+          <dd><%= t('activerecord.attributes.portal.show_global_status') %></dd>
+        </dl>
+      </div>
+      <div class="col m3 s12">
+        <dl class="info-caption">
+          <dt><%= bool_to_icon @portal.show_production_status %></dt>
+          <dd><%= t('activerecord.attributes.portal.show_production_status') %></dd>
+        </dl>
+      </div>
+      <div class="col m3 s12">
+        <dl class="info-caption">
+          <dt><%= bool_to_icon(@portal.show_stock) %></dt>
+          <dd><%= t('activerecord.attributes.portal.show_stock') %></dd>
+        </dl>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col s12">
+        <dl class="info-caption">
+          <dt><%= portal_link(@portal) %></dt>
+          <dd><%= t('activerecord.attributes.portal.link') %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col s12 m6">
+    <%= render 'portal_core/backend/portals/partials/products' %>
+  </div>
+  <div class="col s12 m6">
+    <%= render 'portal_core/backend/portals/partials/users' %>
+  </div>
+</div>

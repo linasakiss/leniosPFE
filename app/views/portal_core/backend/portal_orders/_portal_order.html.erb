@@ -1,0 +1,24 @@
+<div class="card portal-order">
+  <div class="card-content">
+    <small><b>ID: </b><%= portal_order.number %></small>
+    <span class="card-title activator grey-text text-darken-4"><%= portal_order.portal.supplier_customer.name %><i class="material-icons right">more_vert</i><span class="activator new badge light-blue white-text" data-badge-caption="<%= t('.items') %>" ><%= portal_order.portal_order_items.count %></span></span>
+    <% if portal_order.duedate %>
+      <%= t('activerecord.attributes.portal_order.duedate') %>:
+      <span class="badge white-text <%= duedate_to_color(portal_order.duedate) %>"><i class="material-icons left">access_time</i><%= portal_order.duedate.strftime('%d %b') %></span>
+    <% end %>
+  </div>
+  <div class="card-action">
+    <%= link_to t('.reject'), '', class: 'waves-effect waves-light btn red accent-2 left' %>
+    <%= link_to t('.confirm'), confirm_portal_order_path(portal_order.portal.uuid, portal_order.uuid), method: :put, class: 'waves-effect waves-light btn light-green pulse right' %>
+  </div>
+  <div class="card-reveal">
+    <span class="card-title grey-text text-darken-4"><%= portal_order.portal.supplier_customer.name %><i class="material-icons right">close</i></span>
+    <p>
+      <% portal_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
+        <%= poi.product.name.capitalize %> <span class="black-text">|</span><span class="blue-text" style="float: right;">  <%= poi.quantity %></span><br>
+      <% end %>
+    </p>
+    <hr>
+      <%= portal_order.note %>
+  </div>
+</div>

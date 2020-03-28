@@ -1,109 +1,62 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Bivision Software - Gérer votre societé d'une façon moderne</title>
-    <%= csrf_meta_tags %>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:700%7COpen+Sans:400,600" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <%= stylesheet_link_tag    'frontend', media: 'all' %>
-    <%= javascript_include_tag 'frontend' %>
 
-   <% if Rails.env.production? %>
-        <!-- Hotjar Tracking Code for www.bivision.cloud -->
-        <script>
-            (function(h,o,t,j,a,r){
-                h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-                h._hjSettings={hjid:1096756,hjsv:6};
-                a=o.getElementsByTagName('head')[0];
-                r=o.createElement('script');r.async=1;
-                r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-                a.appendChild(r);
-            })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
-        </script>
-        <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123651066-4"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-123651066-4');
-        </script>
-    <% end %>
+<main id="main" class="main main-4">
 
-  </head>
+    <div class="gradient"></div>
 
-  <body>
+    </div>
 
-    <main id="main" class="main main-4">
-
-
-
-
-        <div class="gradient"></div>
-
-        </div>
-
-        <div class="pricing-4 section section--padding__top bivision-gradient">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12 text-center">
-                        <h2 style="color: white;">BiVision Powered By <%= image_tag 'frontend/logo_site_blanc.png', width: '25%' %></h2>
-                    </div>
-                    <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
-                        <h3 class="title"><%= t('.team_passion')%><br><%= t('.company_revolution')%></h3>
-                        <p class="lead"><%= t('.innovative_software')%></p>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-    <section id="tour" class="tour-4 section bivision-blue">
+    <div class="pricing-4 section section--padding__top bivision-gradient">
         <div class="container">
             <div class="row">
-                <div class="col-lg-6 left-side order-2 order-lg-1">
-                    <div class="preamble preamble--light text-left">
-                        <h3 class="title"><%= t('.bivision_team')%></h3>
-                        <p class="lead"><%= t('.bivision_catch_phrase')%></p>
-                    </div>
-                    <nav>
-                        <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
-                            <a class="nav-item nav-link active d-flex align-items-center mb-4" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
-                                <i class="icon icon-Support icon--md"></i>
-                                <div>
-                                    <h5 class="header"><%= t('.Communication')%></h5>
-                                    <p class="pr-4"><%= t('.Communication_story')%></p>
-                                </div>
-                            </a>
-                            <a class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
-                                <i class="icon icon-Heart icon--md"></i>
-                                <div>
-                                    <h5 class="header"><%= t('.Ambition')%></h5>
-                                    <p class="pr-4"><%= t('.Ambition_story')%> </p>
-                                </div>
-                            </a>
-                              <a class="nav-item nav-link active d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="true">
-                                <i class="icon icon-Idea-4 icon--md"></i>
-                                <div>
-                                    <h5 class="header"><%= t('.Knowledge')%></h5>
-                                    <p class="pr-4"><%= t('.Knowledge_story')%> </p>
-                                </div>
-                            </a>
-                        </div>
-                    </nav>
-                </div>
-                <div class="col-lg-6 right-side order-1 order-lg-2">
-                    <br><br><br><br><br>
-                    <%= image_tag 'frontend/testprodcrop.gif', width: '130%' %>
+                <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
+                    <h3 class="title"><%= t('.team_passion')%><br><%= t('.company_revolution')%></h3>
+                    <p class="lead"><%= t('.innovative_software')%></p>
+
                 </div>
             </div>
         </div>
-    </section>
+    </div>
 
 
+<section id="tour" class="tour-4 section who-we-are-gradient">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 left-side order-2 order-lg-1">
+                <div class="preamble preamble--light text-left">
+                    <h3 class="title"><%= t('.bivision_team')%></h3>
+                    <p class="lead"><%= t('.bivision_catch_phrase')%></p>
+                </div>
+                <nav>
+                    <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
+                        <a class="nav-item nav-link active d-flex align-items-center mb-4" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
+                            <i class="icon icon-Support icon--md"></i>
+                            <div>
+                                <h5 class="header"><%= t('.Communication')%></h5>
+                                <p class="pr-4"><%= t('.Communication_story')%></p>
+                            </div>
+                        </a>
+                        <a class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
+                            <i class="icon icon-Heart icon--md"></i>
+                            <div>
+                                <h5 class="header"><%= t('.Ambition')%></h5>
+                                <p class="pr-4"><%= t('.Ambition_story')%> </p>
+                            </div>
+                        </a>
+                            <a class="nav-item nav-link active d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="true">
+                            <i class="icon icon-Idea-4 icon--md"></i>
+                            <div>
+                                <h5 class="header"><%= t('.Knowledge')%></h5>
+                                <p class="pr-4"><%= t('.Knowledge_story')%> </p>
+                            </div>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+            <div class="col-lg-6 right-side order-1 order-lg-2">
+                <br><br><br><br>
+                <%= image_tag 'frontend/hero-crop.gif', width: '130%' %>
+            </div>
+        </div>
+    </div>
+</section>
 
-
-  </body>
-</html>

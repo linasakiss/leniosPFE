@@ -125,7 +125,11 @@ nav{
 }
 
 .content{
-    margin-top: 78px;
+  margin-top: 78px;
+
+  &.subnav-padding{
+    margin-top: 130px !important;
+  }
 }
 
 .sidenav-trigger{
@@ -178,6 +182,11 @@ nav{
   background-color: rgba(0, 0, 0, 0.08) !important;
   position: relative;
   border-radius: $bivision-border-radius;
+  margin-bottom: 0.5rem !important;
+
+  &.flash{
+    margin-top: 5px;
+  }
 
   .flash-icon{
     height: 100%;
@@ -244,6 +253,12 @@ nav{
 
   a {
     margin: 8px;
+  }
+
+  li.active{
+    a {
+      color: white;
+    }
   }
 }
 

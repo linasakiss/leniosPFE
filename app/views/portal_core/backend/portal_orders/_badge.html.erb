@@ -1,0 +1,4 @@
+<% count =  @current_company.portal_orders.submitted.count %>
+<% if count.positive? %>
+  <span class="new badge red accent-2"><%= count %></span>
+<% end %>

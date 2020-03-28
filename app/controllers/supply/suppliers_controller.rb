@@ -1,0 +1,52 @@
+module Supply
+  class SuppliersController < SupplyController
+    before_action :set_customer, only: %i[show edit update destroy]
+
+    def index
+      @suppliers = Supplier.all.filtred_params(params)
+    end
+
+    def new
+      @supplier = Supplier.new
+    end
+
+    def create
+      @supplier = Supplier.new(supplier_params)
+      if @supplier.save
+        redirect_to @supplier, notice: t('.notice')
+      else
+        render :new, alert: t('.alert')
+      end
+    end
+
+    def show; end
+
+    def edit; end
+
+    def update
+      if @supplier.update(supplier_params)
+        redirect_to @supplier, notice: t('.notice')
+      else
+        render :edit, alert: t('.alert')
+      end
+    end
+
+    def destroy
+      if @supplier.destroy
+        redirect_to suppliers_path, notice: t('.notice')
+      else
+        redirect_to @supplier, alert: t('.alert')
+      end
+    end
+
+    private
+
+    def supplier_params
+      params.require(:supplier).permit(:name, :contact_name, :telephone, :email, :portal_url)
+    end
+
+    def set_customer
+      @supplier = Supplier.find(params[:id])
+    end
+  end
+end

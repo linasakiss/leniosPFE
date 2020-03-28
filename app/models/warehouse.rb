@@ -9,7 +9,6 @@ class Warehouse < ApplicationRecord
 
   validates :name, presence: true
 
-
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 

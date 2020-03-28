@@ -71,10 +71,16 @@ describe 'Adminusers', type: 'request' do
   end
 
   describe 'DElETE user from campanies by admin #destroy' do
-    let(:company) { create(:company) }
-    let(:user) { create(:user) }
+    let!(:company) { create(:company) }
+
+    before do
+      Apartment::Tenant.switch(company.subdomain) do
+        @user = create(:user)
+      end
+    end
+
     it 'deletes the user from the company' do
-      delete admin_company_user_path(company.id, user.id)
+      delete admin_company_user_path(company.id, @user.id)
       expect(User.count).to eq(0)
     end
   end

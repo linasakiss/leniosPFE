@@ -1,0 +1,20 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.suppliers.index'), suppliers_path %>
+    <%= bc_link t('backend.breadcrumb.new') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4><%= t('activerecord.models.supplier') %></h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'form' %>
+            </div>
+        </div>
+        <%= link_to t('.back'), suppliers_path %>
+    </div>
+</div>

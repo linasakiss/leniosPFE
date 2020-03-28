@@ -1,6 +1,21 @@
 module Ordering
   class OrdersController < OrderingController
-    before_action :set_order, except: %w[index new create board new_internal]
+    extend AsyncView::Action
+    HHS = "afsassdfaas".freeze
+
+    before_action :set_order, except: %w[index new create board new_internal pending_orders production_orders delivered_orders]
+
+    async_action :pending_orders do
+      @pending_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc, duedate: :asc).where(step: 'pending')
+    end
+
+    async_action :production_orders do
+      @production_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'production')
+    end
+
+    async_action :delivered_orders do
+      @delivered_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'delivered')
+    end
 
     def index
       @customers = Customer.all
@@ -9,7 +24,7 @@ module Ordering
     end
 
     def board
-      @orders = Order.external.includes({ workorders: :product }, :customer, :productions)
+      @stock_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'stocked')
     end
 
     def show
@@ -94,6 +109,10 @@ module Ordering
 
     private
 
+    def order_params
+      params.require(:order).permit(:customer_id, :duedate, :note, :internal, workorders_attributes: %i[id product_id quantity _destroy internal])
+    end
+
     def handle_drag_and_drop
       return head :ok if params['drag_and_drop']
     end
@@ -102,35 +121,33 @@ module Ordering
     def calculated_order_attributes
       new_order_attributes = order_params
       new_workorders_attributes = {}
-      order_params[:workorders_attributes].each do |k, v|
-        workorders = @order.workorders.where(product_id: v[:product_id])
-        if v['_destroy'] == '1'
-          workorders.delete_all
-          next
-        else
-          quantity = workorders.sum(:quantity)
-        end
-        if quantity.zero?
-          new_workorders_attributes[k] = v
-        else
-          result = v['quantity'].to_f - quantity
-          next if result.zero?
-
-          the_sum = workorders.last.quantity + result
-          if the_sum.positive?
-            workorders.last.update_column(:quantity, the_sum)
+      Workorder.transaction do
+        order_params[:workorders_attributes].each do |k, v|
+          workorders = @order.workorders.where(product_id: v[:product_id])
+          if v['_destroy'] == '1'
+            workorders.delete_all
+            next
           else
-            workorders.first.update_column(:quantity, workorders.fisrt.quantity + result)
+            quantity = workorders.sum(:quantity)
+          end
+          if quantity.zero?
+            new_workorders_attributes[k] = v
+          else
+            result = v['quantity'].to_f - quantity
+            next if result.zero?
+
+            the_sum = workorders.last.quantity + result
+            if the_sum.positive?
+              workorders.last.update_column(:quantity, the_sum)
+            else
+              workorders.first.update_column(:quantity, workorders.fisrt.quantity + result)
+            end
           end
         end
       end
       new_order_attributes.delete(:workorders_attributes)
       new_order_attributes[:workorders_attributes] = new_workorders_attributes
       new_order_attributes
-    end
-
-    def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, :internal, workorders_attributes: %i[id product_id quantity _destroy internal])
     end
 
     def set_order

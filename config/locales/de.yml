@@ -1,0 +1,1084 @@
+---
+de:
+  activerecord:
+    attributes:
+      company:
+        created_at: Erstellt am
+        description: Beschreibung
+        locale_lang: Sprache
+        name: Name
+        subdomain: Sub-Domain
+      company_types:
+        expenses: Ausgaben
+        manufacturing: Produktion
+        name: Name
+        ordering: Bestellungen
+        stock: Lagerbestand
+      customer:
+        contact_name: Kontaktname
+        email: E-Mail
+        name: Firmenname
+        note: Notiz
+        telephone: Telefonnummer
+      delivery_note:
+        date: Datum
+        note: Notiz
+        number: Anzahl
+        order: Bestellung
+        warehouse: Lager / Geschäft
+      inventory:
+        balance_accuracy: Genauigkeit
+        confirmed: Bestätigen?
+        date: Datum
+        number: 'Inventar Nummer:'
+        sync_stock: Bestand synchronisieren
+        warehouse: Lager
+      machine:
+        description: Beschreibung
+        name: Bezeichnung
+      order:
+        customer: Kunde
+        duedate: Lieferdatum
+        note: Bekanntmachung
+        number: Anzahl
+        step: Status
+      portal:
+        customer: Kunde
+        id: Identifikation
+        interactive: interaktiv
+        link: Link zum Portal
+        minimum_delivery_days: Mindestlieferzeiten (in Tagen)
+        preview: Portal Ansicht
+        show_global_status: Status anzeigen
+        show_production_status: Produktionen zeigen
+        show_stock: Lagerstatus anzeigen
+        supplier_customer_id: Kunde
+      portal_order:
+        duedate: Lieferzeiten
+        note: Bekanntmachung
+      portal_order_item:
+        product_uuid: Artikel
+      portal_product:
+        max_quantity: Anz. max.
+        min_quantity: Anz. min.
+        product: Artikel
+        product_uuid: Artikel
+      production:
+        created_at: Datum
+        date: Datum
+        defective_quantity: Anzahl Defekte
+        duration: Dauer
+        machine: Station / Kette
+        order: Bestellung
+        product: Artikel
+        quantity: Menge
+        user: Benutzer
+      products:
+        Type: Typ
+        name: Name
+        quantity: Menge
+        reference: Referenz
+      subscription:
+        end_date: Ablaufdatum
+        start_date: Aktivierungsdatum
+        state: Zustand
+        total_price: Gesamtpreis
+      subscription_types:
+        base_price: Grundpreis
+        manufacturing: Produktionen
+        name: Name
+        ordering: Bestellungen
+        stock: Lager
+        user_included: Benutzer eingeschlossen
+      supplier:
+        contact_name: Name des Kontakts
+        email: E-Mail
+        name: Firmenname
+        portal_url: Portal / Shop-Link
+        telephone: Telefon
+      transactions:
+        created_at: Erstellt am
+        quantity: Menge
+        type: Typ
+      user:
+        created_at: Regestrierung am
+        email: E-Mail
+        firstname: Vorname
+        last_sign_in_at: Letzter Sign-In
+        lastname: Nachname
+        sign_in_count: Anzahl der Verbindungen
+      workorder:
+        produced_quantity: Menge produziert
+        product: Artikel
+        quantity: Anz. gesteuert
+        quantity_to_produce: Menge zu produzieren
+    errors:
+      models:
+        company:
+          attributes:
+            subdomain:
+              not_authorized: ist nicht erlaubt. Bitte wählen Sie eine andere Subdomain
+        portal:
+          attributes:
+            supplier_customer_id:
+              has_already_portal: hat bereits ein Portal
+        portal_order_item:
+          attributes:
+            product_uuid:
+              has_already_product: ist bereits auf der Liste
+        portal_product:
+          attributes:
+            product_uuid:
+              has_already_product: existiert bereits in diesem Portal
+      template:
+        header:
+          one: 1 Fehler ist aufgetreten
+          other: "%{count} Fehler, bitte kreuzen Sie die folgenden Kästchen an"
+    models:
+      company: Unternehmen
+      company_type: Art des Unternehmens
+      customer: Kunde
+      delivery_note: Lieferschein
+      inventory: Inventar
+      order: Bestellung
+      portal: Portal
+      portal_product: Artikel
+      product: Artikel
+      products: Waren
+      subscription: Abonnement
+      subscription_type: Abonnementtyp
+      supplier: Versorger
+      user: Benutzer
+      warehouse: Lager
+    pdfs:
+      delivery_note_pdf:
+        delivery_note_number: Lieferscheinnummer
+        order_number: Bestellnummer
+        product_designation: Artikelbezeichnung
+        quantity: Menge
+        total_quantity: Gesamtmenge
+  admin:
+    companies:
+      index:
+        companies_list: Liste der Firmen
+      new:
+        add_company: Firma hinzufügen
+    company_types:
+      new:
+        add_company_type: Firmentyp hinzufügen
+    subscription_types:
+      new:
+        add_subscription_type: Abonnementtyp hinzufügen
+    subscriptions:
+      new:
+        add_subscription: Abonnement hinzufügen
+  backend:
+    associations:
+      create:
+        alert_association_unlogical: Achtung! Diese Zuordnung funktioniert nicht
+        alert_product: Keine Komponente ausgewählt
+        notice_product: Assoziation erfolgreich erstellt.
+        notice_product_alert: Oops. Es gab ein Problem. Versuchen Sie es noch einmal.
+      destroy:
+        association_destroyed: Assoziation erfolgreich gelöscht
+      form:
+        define_premiere: Definieren Sie den Rohstoff für
+        label: Stückzahl oder Anteil
+        submit_text: Rohstoff hinzufügen
+      update:
+        association_updated: Assoziation wurde aktualisiert
+    breadcrumb:
+      company:
+        configuration: Konfiguration von
+        edit: Ändern
+      customers:
+        index: Kundschaft
+      dashboard: Startseite
+      delivery_notes:
+        edit: Ändern
+        index: Lieferscheine
+        new: Erstellen Sie einen Lieferschein
+      edit: Ändern
+      inventory_items:
+        new: Artikel hinzufügen
+      machines:
+        edit: Ändern
+        index: Stationen
+      new: Hinzufügen
+      orders:
+        board: Kontrollfelder
+        edit: Ändern
+        index: Bestellungen
+        new: Neue Bestellung
+        new_internal: Innenauftrag hinzufügen
+      portals:
+        edit: Projektierungs
+        index: Portale
+        new: schaffen
+      productions:
+        index: Produktionen
+      products:
+        add_price: Preis hinzufügen
+        choose_product: Wählen Sie einen Artikel
+        edit: Ändern
+        index: Artikel
+        navigator: Artikel-Navigator
+        new: Neu
+        new_buy_price: Kaufpreis hinzufügen
+      purchase_orders:
+        board: Portal Bestellungen
+      suppliers:
+        index: Lieferanten
+      users:
+        index: Benutzer
+      warehouses:
+        edit: Veränderung
+        index: Lager
+        new: Neues Lager
+        new_inventory: Inventar hinzufügen
+        stock_management: Lagerverwaltung
+      workorders:
+        board: Produktionstabelle
+    companies:
+      edit:
+        back: Zurück
+        edit_company: Ändern Sie die Konfiguration des Unternehmens
+      logo:
+        upload_company_logo: Firmenlogo importieren
+      show:
+        company_info: Unternehmensinformationen
+        no_subscription: Es ist kein Abonnement aktiv.
+      update:
+        alert: Ein Fehler ist aufgetreten
+        notice: Firma erfolgreich aktualisiert
+      update_logo:
+        notice: Das Firmenlogo wurde erfolgreich aktualisiert
+    delivery_notes:
+      create:
+        alert: Ein Fehler ist aufgetreten
+        created: Der Lieferschein wurde erfolgreich erstellt
+      destroy:
+        destroyed: Der Lieferschein wurde erfolgreich gelöscht.
+      edit:
+        back: Zurück
+        edit_delivery_note: Lieferschein ändern
+      form:
+        Notice: Notiz
+        Warehouse: Lager
+        delivery_date: Liefertermin
+        delivery_note_submit: Erstellen Sie einen Lieferschein
+        number: Menge
+      index:
+        first_message: Kein Lieferschein gefunden. Fügen Sie bitte zuerst die Lieferscheine hinzu.
+        panel_heading: Liste der Lieferscheine
+      nested_form:
+        Quantity: Menge
+        add_product: Artikel hinzufügen
+        choose_product: Wählen Sie einen Artikel
+      new:
+        add_delivery_note: Lieferschein hinzufügen
+        back_link: Zurück
+        choose_product: Wählen Sie einen Artikel
+      show:
+        confim_delete: Möchten Sie diesen Lieferschein wirklich löschen?
+        date: Datum
+        download: Download
+        notice: Notiz
+        warehouse_shop: " Lager / Geschäft"
+      update:
+        updated: Der Lieferschein wurde erfolgreich aktualisiert.
+    pages:
+      index:
+        bi: Business Intelligence
+        bi_center: Business Intelligence Center (bald)
+        manufacturing: PRODUKTION
+        manufacturing_management: Produktionsleitung
+        orders: BESTELLUNGEN
+        orders_management: Auftragsverwaltung
+        portals: PORTALE
+        portals_management: B2B Shops erstellen und konfigurieren
+        stock: LAGERBESTAND
+        stock_management: Lagerverwaltung
+        supply: EINKAUF
+        supply_management: Einkauf und Lieferantenverwaltung
+    prices:
+      create:
+        created: Der Preis wurde aktualisiert
+      destroy:
+        destroyed: Der Preis wurde entfernt
+      form:
+        price_submit: Preis hinzufügen
+        price_text: Betrag
+      new:
+        add_prices: Preis hinzufügen
+        back: Zurück
+        define_buy_price: Neuen Kaufpreis festlegen
+        define_sell_price: Neuen Verkaufspreis festlegen
+      new_buy:
+        add_buy_price: Kaufpreis hinzufügen
+    products:
+      create:
+        created: Der Artikel wurde erfolgreich erstellt
+      create_warehouse_product:
+        product_added: Der Artikel wurde dem Lager hinzugefügt
+        product_alert: Produktfehler nicht hinzugefügt
+      destroy:
+        product_destroyed: Der Artikel wurde erfolgreich entfernt
+      destroy_characteristic:
+        product_updated: Artikeleigenschaft wurde erfolgreich entfernt
+      edit:
+        Back: Zurück
+        edit_product: Produkt bearbeiten
+      form:
+        article_references: Artikelreferenzen? (Optional)
+        code: Barcode / QR-Code
+        customer_reference: Kundenreferenz
+        is_component: Rohstoff
+        is_final: Fertiges Produkt
+        name: Name
+        reference: Artikelreferenz
+      header:
+        action: Lageraktion
+        delete: Entfernen
+      index:
+        all: Alle
+        final_product: Fertiges Produkt
+        no_article_found: Keine Artikel gefunden. Zuerst Artikel hinzufügen.
+        panel_heading: Liste der Produkte
+        raw_material: Rohstoff
+        type_of_article: Artikeltyp
+      new:
+        link: Zurück
+        panel_heading: Artikel hinzufügen
+      partials:
+        characteristics:
+          add_product_characteristic: Artikeleigenschaft hinzufügen
+          characteristic: Merkmal
+          characteristic_placeholder: 'Beispiel: Gewicht'
+          confirmation_message: Möchten Sie diese Funktion wirklich löschen?
+          product_characteristics: Artikeleigenschaften
+          value: Wert
+        details:
+          add_sell_purchase_price: Fügen Sie diesem Artikel einen Kaufpreis oder einen Verkaufspreis hinzu
+          code: Barcode / QR-Code
+          customer_reference: Kundenreferenz
+          final_product: Fertiges Produkt
+          name: Name
+          price_history: Preisentwicklung
+          raw_material: Rohstoff
+          reference: Referenz
+          refresh_sel_price: Aktualisieren Sie den Kauf- und Verkaufspreis
+          selling_price: Verkaufspreis
+          total_cost: Gesamtkosten des Produkts (Kaufpreis)
+          wording: Wortlaut
+        stock:
+          in_stock: Auf Lager
+          out_stock: Nicht vorrättig
+          stock_management: Lagerverwaltung
+          total_quantity: Gesamtmenge
+        structure:
+          add_component: Fügen Sie eine Komponente hinzu
+          product_fix_cost: Fixkosten des Produktes (Rohmaterial)
+          title: Struktur / Zusammensetzung
+          tooltip:
+            define_component_prices: Definieren Sie den Kaufpreis dieser Komponente
+            title: Die Liste aller grundlegenden Inhaltsstoffe oder Komponenten, die in der Zusammensetzung eines Artikels verwendet werden
+      price_history:
+        bc_link: Preisentwicklung
+        buy_price: Kaufpreis
+        create_date: Erstellungsdatum
+        price_history: Preisentwicklung
+        selling_price: Verkaufspreis
+      product:
+        confirmation_message: Möchten Sie diesen Artikel wirklich löschen? Alle Produktionsberichte, Lagertransaktionen und Lieferungen werden gelöscht!
+        final_product: Fertiges Produkt
+        raw_material: Rohstoff
+      product_component:
+        confirm_delete: Sind Sie sich sicher?
+        define_buy_price: Definieren Sie den Kaufpreis
+        tooltip:
+          add_component: Fügen Sie eine Komponente zu %{product} hinzu
+          add_product_price: Fügen Sie den Kaufpreis zu %{product} hinzu
+          delete_association: Diese Zuordnung löschen (Komponente)
+      product_overview:
+        add_buy_price: Kaufpreis hinzufügen
+        close: Schließen
+        latest_transaction: Letzte Transaktionen
+        no_movement_warehouse: In diesem Lager wird keine Bewegung aufgezeichnet. Beginnen Sie mit dem Hinzufügen eines Eintrags im Lager.
+        no_production: Zu diesem Artikel ist keine Produktion erfasst
+        panel_heading: Neueste Produktionen
+        production_list: Liste aller Produktionen
+        tabs:
+          information: Informationen
+          productions: Produktionen
+          stock: Lagerbewegungen
+          structure: Struktur
+      product_picture:
+        add_product_picture: Fügen Sie dem Artikel ein Bild hinzu
+      update:
+        product_updated: Artikel wurde erfolgreich aktualisiert
+      update_picture:
+        notice: Das Artikelbild wurde erfolgreich aktualisiert
+    transactions:
+      create:
+        alert: Das ausgewählte Element wurde nicht gefunden. Bitte fügen Sie es zuerst dem System hinzu
+        alert_unknown: Ein Fehler ist aufgetreten
+        created: Die Lagerbewegung wurde erfolgreich angelegt
+      edit:
+        all_transactions: Alle Bewegungen
+        back: Zurück
+        edit: Bearbeiten
+        panel_heading: Transaktionsänderung
+      forms:
+        modal_form:
+          add_stock: Fügen Sie eine Lagerbewegung zu hinzu
+        transaction_form:
+          date: Datum
+          quantity: Menge
+          submit_btn: Bestätigen
+      index:
+        all_transactions: Alle Bewegungen
+        close: Schließen
+        link: Zurück
+        panel_heading: Liste der Bewegungen
+      new:
+        link: Zurück
+        panel_heading: Fügen Sie eine Lagerbewegung zu hinzu
+      transaction:
+        order: 'Auftrag:'
+      update:
+        alert: Ein Fehler ist aufgetreten
+        transaction_alert: Änderung abgebrochen, der ausgewählte Artikel wurde nicht gefunden. Bitte fügen Sie den Artikel zuerst dem System hinzu
+      update_destination_warehouse:
+        intern_transaction_from: Interne Übertragung von
+        intern_transaction_to: Interne Überweisung an
+    users:
+      create:
+        alert: Ein Fehler ist aufgetreten
+        user_created: Registrierter Benutzer
+      destroy:
+        user_destroyed: Benutzer erfolgreich entfernt
+      edit:
+        back: Zurück
+        edit_user: Benutzer bearbeiten
+      index:
+        users_list: Liste aller Benutzer
+      new:
+        add_user: Benutzer hinzufügen
+      show:
+        back: Zurück
+        confirm_delete: Möchten Sie den Benutzer wirklich entfernen? Ist der Benutzer in Berichten nicht mehr nachverfolgbar?
+        last_transactions: Letzte Transaktionen
+        more_transactions: Weitere Transaktionen
+        performance: Arbeitsleistung
+      update:
+        user_updated: Benutzer erfolgreich aktualisiert
+      update_avatar:
+        notice: Ihr Profilbild wurde erfolgreich aktualisiert
+    versions:
+      changes_header_production:
+        change_requestor: verantwortlich
+        changes: Veränderung
+        date_of_change: Datumsänderung
+    warehouses:
+      create:
+        alert: Ein Fehler ist aufgetreten. Versuchen Sie es erneut
+        warehouse_created: Lager erfolgreich erstellt
+      destroy:
+        warehouse_destroyed: Lager erfolgreich zerstört
+      edit:
+        Edit_warehouse: Aktualisiertes Lager
+        Warehouses: Lagerhallen
+        back: Zurück
+      form:
+        description: die Beschreibung
+        name: Name
+        submit: Lager anlegen
+      index:
+        Warehouse_list: Liste der Lager
+        action: Aktion
+        confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
+        description: Beschreibung
+        name: Name
+        to_warehouses_management: Zum Lagerverwaltung
+      new:
+        add_warehouse: Lager hinzufügen
+        back: Zurück
+      products:
+        add_article: Artikel hinzufügen zu
+        close: schließen
+        is_component: Rohstoff
+        is_final: Fertiges Produkt
+        name: Name
+        no_products: Dieses Lager hat noch keine Artikel
+        products_list: Liste der Artikel
+        wording: Wortlaut
+      show:
+        add_delivery_note: Fügen Sie einen Lieferschein hinzu
+        add_inventory: Inventar hinzufügen
+        add_stock: Einstieg ins Lager
+        back: Zurück
+        description: Beschreibung
+        last_transactions: Letzte Transaktionen
+        link4: Liste aller Transaktionen
+        name: Name
+        panel_heading: Lager / Geschäft
+        stock_exit: Ausverkauft
+        transfer_stock: Umlagerung in einen anderen Bestand
+        warehouse_text: In diesem Lager wird keine Bewegung aufgezeichnet. Beginnen Sie mit dem Hinzufügen eines Eintrags in Stock.
+      update:
+        alert: Ein Fehler ist aufgetreten. Versuchen Sie es erneut
+    warehouses_products:
+      warehouses_product:
+        confirmation_message: Bist du dir sicher?
+        final_product: Fertiges Produkt
+        raw_material: Rohstoff
+  components:
+    alert:
+      tooltip:
+        define_component_prices: 'Definieren Sie die Einkaufspreise der Komponenten durch Drücken von: $'
+  devise:
+    passwords:
+      new:
+        send_reset_password_instructions: Senden Sie mir Anweisungen zum Zurücksetzen meines Passworts
+    sessions:
+      signed_in: Einloggen
+    shared:
+      links:
+        didnt_receive_confirmation_instructions?: Haben Sie die Bestätigungsmail nicht erhalten?
+        didnt_receive_unlock_instructions?: Haben Sie die entsperrende E-Mail nicht erhalten?
+        forgot_your_password: Passwort vergessen?
+        sign_in: Einloggen
+        sign_up: Anmeldung
+  frontend:
+    pages:
+      index:
+        beta_partner: Probieren Sie Leanios jetzt aus
+        bivision_helping_message: Leanios hilft Ihnen dabei, Ihr Unternehmen auf einfache, moderne und digitale Weise zu organisieren und zu verwalten.
+        bivision_pricing: Leanios Preise
+        company_and_user: 1 Firma, 2 Benutzer (inklusive)
+        company_user: 1 Firma, 1 Benutzer (eingeschlossen)
+        company_user_unlimited: 1 Firma, 2 Benutzer (inklusive)
+        delivery_notes: Lieferscheine
+        features:
+          advantages:
+            accessible_and_secured: Zugänglich und sicher, wo immer Sie sind
+            cloud_based: Cloud-basiert
+            cloud_based_details: Nutzen Sie die Leistung, Flexibilität und Sicherheit der Cloud. Bieten Sie Ihrem Unternehmen ein Management- und Informationssystem, das mit den neuesten Cloud-Computing-Technologien ausgestattet und über das Internet von überall auf der Welt zugänglich ist.
+            latest_technologies: Ein leistungsstarkes System, das mit den neuesten Technologien entwickelt wurde.
+            smartphone_accessible: Erreichbar über Smartphone
+            smartphone_accessible_details: Leanios wurde so konzipiert, dass es auf allen Arten von Smartphones funktioniert. Verlieren Sie niemals Ihr Unternehmen aus den Augen. Selbst wenn Sie unterwegs sind, können Sie den Status Ihres Unternehmens und die Ergebnisse in Echtzeit von Ihrem Mobilgerät aus verfolgen
+          order_management:
+            description: Ein modernes und agiles Tool zur Beherrschung der Verwaltung von Kundenaufträgen. Dank des Kanban-Boards behalten Sie die Entwicklung von Bestellungen, Fristen und Lieferungen weltweit im Auge.
+            point_1: Auftragsverwaltung
+            point_2: Kunden- und Liefermanagement
+            point_3: Kanban Board
+            point_4: Synchronisation mit Aktien
+            title: Auftragsverwaltung
+          portals_management:
+            description: Leanios bietet Ihnen ein einzigartiges Erlebnis. Konfigurieren und zeigen Sie Ihre Artikel über einzelne Kundenportale an. B2B-Online-Shops, mit denen Ihre Kunden ihre Bestellungen digital einzahlen und verfolgen können.
+            point_1: Kundenportale / B2B-Shops
+            point_2: Artikel nach Kunden konfigurieren
+            point_3: Konfigurierbarer Benutzerzugriff
+            point_4: Bestellmenge einstellbar (min & max)
+            title: Individuelle Kundenportale
+          production_management:
+            description: Ein leistungsstarkes, agiles und modernes System zur Verwaltung Ihrer Fabrik oder Werkstatt. Durch die Verknüpfung von Bestellungen und Lagerbeständen mit der Produktion Ihrer Maschinen können Sie mit Leanios Ihre Produktion intelligent steuern.
+            point_1: Arbeitsauftragsverwaltung
+            point_2: Kanban Board
+            point_3: Produktionsberichte
+            point_4: Leistungsmessung
+            title: Produktionsmanagement
+          stock_management:
+            description: Mit Leanios verlieren Sie Ihre Waren nicht mehr aus den Augen. Sie können Ihre Artikel, Rohstoffe oder fertigen Produkte definieren. Sie können auch Ihre Lager oder Geschäfte hinzufügen und die Kontrolle über Ihre Lagerbestände haben.
+            point_1: Multi-Lager
+            point_2: Fertige Produkte / Rohstoffe
+            point_3: Kauf- und Verkaufspreis
+            point_4: Analyse von Preisen, Kosten und Bewegungen
+            point_5: Nomenklatur und Spezifikationen der Artikel
+            title: Lagerverwaltung
+          supply_management:
+            description: Verwalten Sie Ihre Lieferanten und Einkäufe, indem Sie Ihre Bestellungen und Lieferzeiten befolgen. Organisieren Sie Ihren Lieferprozess mithilfe der Kanban-Tafel und synchronisieren Sie alles mit Ihrer Produktion.
+            point_1: Bestellverwaltung
+            point_2: Lieferantenmanagement
+            point_3: Kanban Board
+            point_4: Synchronisation mit Aktien
+            title: Einkauf und Lieferantenmanagement
+        get_started: Start
+        headliner: DIGITAL & LEAN CLOUD BASED MANAGEMENT PLATFORM
+        inventory_management: Lagerverwaltung
+        modern_agile: Modern verwalten, Lean verwalten
+        moderne_enterprises: Ein modernes und einfaches Managementsystem für kleine und mittlere Unternehmen.
+        order_unlimited: Auftragsverwaltung
+        per_month: "/ Monat"
+        powerful: Solch leistungsstarke Software zu sehr günstigen Preisen
+        product_unlimited: Produktionsleitung
+        professional: industriell
+        questions:
+          question1:
+            answer: Leanios eignet sich für Industrie- und Handelsunternehmen, die den Status ihrer Bestellungen, Lagerbestände, Maschinen, Erträge und Produktionsberichte verfolgen möchten. Das Ganze bringt auf derselben Plattform zusammen.
+            title: Für wen ist Leanios?
+          question2:
+            answer: Nachdem Sie Ihre Anfrage gesendet haben, wird unser Team sie untersuchen und wir werden uns so schnell wie möglich mit Ihnen in Verbindung setzen, um Ihnen Ihren privaten Zugang zu unserer Plattform zu ermöglichen, damit Sie die Vorteile unserer Erfahrung voll nutzen können.
+            title: Wie greife ich auf Leanios zu?
+          question3:
+            answer: Nein, wir haben an Sie gedacht, indem wir über unsere Plattform ein 100% sicheres Zahlungsmittel per Karte eingerichtet haben.
+            title: Muss ich reisen, um den Service zu bezahlen?
+          question4:
+            answer: Keine Sorge, die Bedienung ist sehr einfach. Sie finden alle erforderlichen Unterlagen, die leicht zu befolgen sind, um Ihnen den Einstieg zu erleichtern. Darüber hinaus hilft Ihnen unser Team gerne weiter und steht Ihnen bei Problemen zur Verfügung.
+            title: Ich weiß nicht, wie man Leanios benutzt
+          question5:
+            answer: Offensichtlich sind Ihre Daten sicher und werden auf unseren Servern gespeichert, die regelmäßig gewartet werden. Sie sind die einzige Person, die Zugriff auf die Daten hat.
+            title: Sind meine Daten sicher?
+          question6:
+            answer: Es werden nur die Module berechnet, die Sie verwenden möchten. Aus diesem Grund bieten wir je nach Verwendung variable Pakete an.
+            title: Warum sind die Preise variabel?
+        services:
+          slide1:
+            big_title: BESTELLUNGEN
+            text: Organisieren Sie und verpassen Sie keine
+          slide2:
+            big_title: KUNDENPORTALE
+            text: Erhalten Sie Bestellungen über Ihre
+          slide3:
+            big_title: BESTÄNDE
+            text: Optimieren und beherrschen Sie die Zustände von
+          slide4:
+            big_title: PRODUKTION
+            text: Digitalisierung des Managements der
+        startUp: kommerziell
+        starter: Solo
+        tour:
+          equipped_to_master: Sie waren noch nie so gut gerüstet, um Ihr Geschäft zu meistern.
+          leanios_overview: Übersicht über Leanios
+          tab1:
+            description: Leanios bietet Ihnen verschiedene Module, mit denen Sie auf moderne und digitale Weise verwalten und dabei einfach und intuitiv bleiben können.
+            title: Einfach, aber leistungsstark und methodisch
+          tab2:
+            description: Sie müssen sich keine Sorgen um einen internen Server oder ein Intranet machen. BiVisoin bietet Ihnen den Luxus und die Flexibilität der Cloud.
+            title: Nutzen Sie die Kraft der Wolke
+        user_per_month: Benutzer / Monat
+      who_are_we:
+        Ambition: Ehrgeiz
+        Ambition_story: Eines unserer Hauptauswahlkriterien, um die Schaffung eines Qualitätsprodukts zu gewährleisten.
+        Communication: Kommunikation
+        Communication_story: Stets aufmerksam, Gedanken- und Meinungsaustausch ist ein wesentlicher Bestandteil unserer Teampolitik. Wir verpflichten uns, dasselbe Prinzip auch bei unseren Kunden anzuwenden, um effektive Lösungen zu gewährleisten, die ihren Anforderungen am besten entsprechen
+        Knowledge: Wissen
+        Knowledge_story: Das gesamte Team ist immer auf der Suche nach Wissen und auf der Suche nach den neuesten Technologien. Workshops und Präsentationen finden regelmäßig statt.
+        bivision_catch_phrase: Anders, aber alle von derselben Leidenschaft vereint.
+        bivision_team: Das Leanios-Team
+        company_revolution: um Ihr Geschäft zu revolutionieren
+        innovative_software: Eine intelligente, intuitive und innovative Plattform, die Sie effizienter und produktiver macht.
+        team_passion: Die Frucht eines leidenschaftlichen Teams
+    partner_requests:
+      create:
+        notice: Ihre Anfrage wurde übermittelt. Wir werden Sie in Kürze kontaktieren
+      new:
+        Email: E-Mail-Adresse
+        Name: Vor- und Nachname
+        Phone_number: Telefonnummer
+        Policy: Vertraulichkeitspolitik.
+        Send: send
+        apply_for_bivision: Senden Sie eine Anfrage, um die Platfrom zu nutzen
+        bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
+        company_name: Firmenname
+  layouts:
+    frontend:
+      Features: Merkmale
+      Visit: Tour
+      bivision_beta: Probieren Sie Leanios jetzt aus
+      footer:
+        bottom:
+          contact_us:
+            title: Kontaktieren Sie uns
+          follow_us:
+            title: Folgen Sie uns
+          information:
+            frequent_questions: Häufig gestellte Fragen
+            how_to_join: Wie kann ich mich uns anschließen?
+            our_team: Unser Team
+            title: Informationen
+          leanios_company:
+            title: Leanios Company
+            who_are_we: Wer sind wir
+        leanios_beta: Fordern Sie jetzt Leanios an
+        title:
+          new_vision: Eine neue Vision
+          revolutionize_business: um Ihr Geschäft zu revolutionieren
+      pricing: Preise
+      who_are_we: Wer sind wir
+    navs:
+      manufacturing_nav:
+        production_board: Produktionstabelle
+        productions_list: Produktionslisten
+      ordering_nav:
+        ordering_board: Systemsteuerung
+        orders_list: Bestelllisten
+      settings_nav:
+        add_warehouse: Lager hinzufügen
+        customers: Kundschaft
+        machines: Maschinen
+        products: Artikel
+        warehouses: Lagerhallen
+      sidenav_core:
+        board: Dashboard
+        configuration: Administration und Konfiguration
+        orders: Bestellungen
+        portals: Kundenportale
+        production: Produktion
+        settings: Einstellungen
+        stock: Lager
+        supply: Einkauf
+      stock_nav:
+        articles_overview: Artikel-Browser
+        delivery_notes: Lieferschein
+        stock_management: Lagerverwaltung
+      supply_nav:
+        purchase_orders: Portal Bestellungen
+        suppliers: Lieferanten
+  manufacturing:
+    machine:
+      panel_head: Client hinzufügen
+      text2: " Auf dieser Maschine wird keine Produktion aufgezeichnet."
+      text30: Kundeninformationen bearbeiten
+    machines:
+      create:
+        alert: Ein Problem ist aufgetreten, die Station / Kette wurde nicht erstellt
+        notice: Station / Kette wurde erfolgreich angelegt
+      destroy:
+        alert: Ein Fehler ist aufgetreten.
+        notice: Sender / Kanal wurde erfolgreich gelöscht
+      edit:
+        back: Zurück
+        panel_heading: Sender bearbeiten
+      index:
+        panel_heading: Liste der Sender / Kanäle
+      new:
+        back: Zurück
+        panel_heading: Station hinzufügen
+      show:
+        confirm_delete: Möchten Sie diese Station / Kette wirklich löschen?
+        last_productions: Neueste Produktionen
+        panel_heading: Station / Kette
+      update:
+        alert: Ein Problem ist aufgetreten, der Sender / Kanal wurde nicht geändert
+        notice: Sender / Kanal wurde erfolgreich geändert
+    productions:
+      create:
+        alert: Ein Problem ist aufgetreten, die Produktion wurde nicht erstellt
+        notice: Produktion wurde erfolgreich erstellt
+      destroy:
+        alert: Ein Fehler ist aufgetreten.
+        notice: Produktion wurde erfolgreich gelöscht
+      edit:
+        back: Zu den Details der Produktion
+        panel_heading: Ändern Sie die Produktion
+      index:
+        panel_heading: Liste der Produktionen
+      new:
+        back: Zurück
+        panel_heading: Fügen Sie eine Produktion hinzu
+      show:
+        panel_heading: Angaben zur Produktions-ID
+      update:
+        alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
+        notice: Die Produktion wurde erfolgreich geändert
+    workorders:
+      production_board:
+        done: fertig
+        final_product_workorders: Arbeitaufträge
+        in_production: In der Produktion
+        internal_workorders: Interne Arbeitaufträge
+        new_internal_workorder: Fügen Sie einen interne Bestellung hinzu
+        new_order: Fügen Sie eine Bestellung hinzu
+        no_internal_workorders: Es steht kein interner Gutschein aus
+        no_workorders: Es steht kein Arbeitsauftrag aus
+        pending: Ausstehend
+      update:
+        select_machine_to_start_production: Bitte wählen Sie eine Maschine aus, um die Produktion zu starten!
+      workorder:
+        add_production: Produktion hinzufügen
+        choose_collaborator: Wählen Sie einen Mitarbeiter
+        choose_machine: Wählen Sie eine Maschine
+        deadline: Verzögerungen
+        in_warehouses: Auf Lager
+        launch: Start
+        order: bestellen
+        quantity_to_produce: Anz. zu produzieren
+        stop: Anschlag
+        to_waiting: Ausstehend
+        tooltip:
+          already_produced: Menge bereits produziert
+          ordered_quantity: Bestellmenge
+      workorder_components:
+        create_internal_workorder: Internen Beleg erstellen
+        thead:
+          component: Komponente
+          create_internal_workorder: Erstellen Sie einen internen Gutschein
+          quantity_in_warehouses: Anz. auf lager
+          required_quantity: Anz. noch erforderlich
+          total_required_quantity: Anz. insgesamt erforderlich
+      workorder_extended:
+        duplicate: Duplikat
+        duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu generieren.
+        duplicate_workorder: Arbeitsauftrag duplizieren
+        no_components: Die für dieses Produkt notwendigen Rohstoffe oder Komponenten sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
+        required_components: Rohmaterial / Komponenten erforderlich
+        total_quantity: Gesamtmenge
+  ordering:
+    customers:
+      create:
+        alert: Ein Problem ist aufgetreten, der Kunde konnte nicht erstellt werden
+        notice: Kunde wurde erfolgreich angelegt
+      destroy:
+        alert: Ein Fehler ist aufgetreten.
+        notice: Der Kunde wurde erfolgreich entfernt
+      edit:
+        back: Zurück
+      index:
+        no_customers: Keine Kunden in der Datenbank. Bitte fügen Sie zuerst einen Kunden hinzu.
+        panel_heading: Liste der Kunden
+      new:
+        back: Zurück
+      show:
+        confirm_delete: Möchten Sie diesen Kunden wirklich löschen?
+        panel_heading: Kundeninformation
+      update:
+        alert: Ein Problem ist aufgetreten, der Kunde konnte nicht geändert werden
+        notice: Der Kunde wurde erfolgreich geändert
+    orders:
+      board:
+        add_order: Neue Bestellung hinzufügen
+        delivered: Geliefert
+        in_production: In der Produktion
+        in_warehouses: Auf Lager
+      create:
+        internal_create_notice: Interne Bestellung wurde erfolgreich hinzugefügt
+      edit:
+        back: Zurück
+        edit_order: Ändern Sie die Reihenfolge
+      form:
+        choose_customer: Wählen Sie einen Kunden
+      index:
+        no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.
+        orders_list: Liste der Bestellungen
+      new:
+        add_order: Neue Bestellung hinzufügen
+        back: Zurück
+      new_internal:
+        add_internal_order: Fügen Sie einen interne Bestellung hinzu
+        back: Zurück
+      order:
+        archive: archivieren
+      order_extended:
+        add_delivery_note: Lieferschein hinzufügen
+        add_production: Fügen Sie einen Produktionsbericht hinzu
+        articles: Waren
+        delete_confirmation: Möchten Sie diese Bestellung wirklich löschen? Alle Produktions- und Lieferberichte werden gelöscht
+        delivered_products: Gelieferte Artikel
+        deliveries: Lieferungen
+        edit_order: Ändern Sie die Reihenfolge
+        no_deliveries: Für diese Bestellung gab es noch keine Lieferung.
+        no_item_order: Kein Artikel bestellt
+        no_productions: Zu dieser Bestellung gibt es bisher keinen Produktionsbericht.
+        ordered_products: Artikel bestellt
+        productions: Produktionsberichte
+      orders_with_portal:
+        portal: Portal
+        waiting: Ausstehend
+      orders_without_portal:
+        waiting: Ausstehend
+      partially_delivered:
+        message: Teilweise geliefert.
+      partially_produced:
+        message: Teilweise hergestellt.
+  partials:
+    searchable_nav:
+      choose_a: Wähle aus
+  portal_core:
+    backend:
+      foreign_orders:
+        receive:
+          notice: Status erfolgreich aktualisiert!
+      orders:
+        confirm:
+          notice: Die Bestellung wurde erfolgreich bestätigt!
+      portal_orders:
+        portal_order:
+          confirm: confirm
+          items: Waren
+          reject: ablehnen
+      portals:
+        create:
+          notice: Das Portal wurde erfolgreich erstellt
+        edit:
+          back: Zurück
+          edit_portal: Konfigurieren Sie das Portal
+        form:
+          choose_customer: Wählen Sie einen Kunden
+          choose_customer_question: Für welchen Kunden ist dieses Portal bestimmt?
+          tooltip:
+            interactive: Benutzer dieser Portale können chatten und Bestellungen Kommentare hinzufügen
+            show_global_status: Der Kunde kann den Status der Bestellung sehen (teilweise. Produziert, teilweise. Geliefert, ...)
+            show_production_status: Zeigen Sie den genauen Fortschritt der Produktionen der Bestellungen an
+            show_stock: Der Kunde kann die in meinen Lagern verfügbaren Mengen einsehen.
+        index:
+          no_portals: Die Liste ist leer. Neues Portal hinzufügen
+          panel_heading: Liste der Kundenportale
+        new:
+          add_portal: Neues Portal hinzufügen
+          back: Zurück
+        partials:
+          products:
+            add_portal_product: Fügen Sie dem Portal einen Artikel hinzu
+            add_products_to_portal: Fügen Sie Artikel hinzu, damit Ihr Kunde sie im Portal sehen und bestellen kann
+            close: schließen
+            confirmation_message: Möchten Sie den Artikel wirklich aus dem Portal entfernen?
+            portal_products_list: Liste der Portalartikel
+          users:
+            add_and_invite_users: Fügen Sie Benutzer (von Ihrem Kunden) zu diesem Portal hinzu und laden Sie sie ein
+            add_portal_user: Fügen Sie dem Portal einen Benutzer hinzu
+            close: schließen
+            confirmation_message: Möchten Sie diesen Benutzer wirklich aus dem Portal entfernen?
+            portal_users_list: Portalbenutzer
+        update:
+          alert: Sie können den Portal-Client nicht ändern.
+          notice: Die Portalkonfiguration wurde aktualisiert.
+      products:
+        create:
+          notice: Artikel wurde erfolgreich zum Portal hinzugefügt
+        destroy:
+          notice: Der Artikel wurde aus dem Portal entfernt
+        form:
+          add_to_portal: Fügen Sie den Artikel dem Portal hinzu
+          choose_product: Wählen Sie den Artikel
+      users:
+        create:
+          notice: Benutzer erfolgreich zum Portal hinzugefügt
+        destroy:
+          notice: Benutzer wurde aus dem Portal entfernt
+        form:
+          add_to_portal: Als Benutzer zu diesem Portal hinzufügen
+          portal_users_can_access_and_execute_orders_on_the_portal: Diese Benutzer können über dieses Portal auf Bestellungen zugreifen und diese aufgeben
+    frontend:
+      cart:
+        submit_order:
+          duedate_alert: Die Lieferzeiten müssen innerhalb der autorisierten Zeit liegen
+          notice: Die Bestellung wurde erfolgreich gesendet
+      portals:
+        cart:
+          no_portal_orer_items: Die Liste ist leer. Artikel zur Bestellung hinzufügen.
+          order_overview: Artikel zu bestellen
+          submit: send
+        portal_product:
+          order: bestellen
+  stock:
+    inventories:
+      confirm:
+        alert: Ein Problem ist aufgetreten!
+        already_confirmed_alert: Sie können bereits bestätigtes Inventar nicht nochmal bestätigen!
+        notice: Das Inventar wurde erfolgreich bestätigt
+      create:
+        alert: Ein Fehler ist aufgetreten.
+        notice: Das Inventar wurde erfolgreich hinzugefügt!
+      destroy:
+        already_confirmed_alert: Sie können ein bereits bestätigtes Inventar nicht entfernen!
+        notice: Inventar wurde erfolgreich gelöscht
+      header:
+        delete: Entfernen
+      inventory:
+        confirmation_message: Möchten Sie dieses Inventar wirklich entfernen?
+      inventory_items_form:
+        add_inventory_item: Fügen Sie einen Artikel hinzu
+        choose_product: Wählen Sie einen Artikel aus
+      new:
+        add_inventory: Fügen Sie Inventar zu %{warehouse} hinzu
+        back: Zurück
+      panel:
+        no_inventories: Dieses Lager hat noch keine Lagerbestände
+        title: Liste der Lagerbestände
+      show:
+        confirm_and_sync: Bestand bestätigen und synchronisieren
+        confirm_only: Nur bestätigen
+        confirmation_message: Die Mengen der Artikel in diesem Lager werden mit den Mengen dieses Inventars synchronisiert. Nicht in dieser Liste enthaltene Elemente werden zurückgesetzt. Bestätigen?
+        draft: "(Entwurf)"
+        inventory_items_list: Liste der Artikel
+        no_inventory_items: Fügen Sie Artikel zu diesem Inventar hinzu
+        sync_stock_description: Die Mengen der Artikel in diesem Lager werden mit den Mengen dieses Inventars synchronisiert. Nicht in dieser Liste enthaltene Elemente werden zurückgesetzt.
+    inventory_items:
+      alerts:
+        impossible_operation: Dieser Vorgang ist nicht möglich! Das Inventar ist bereits bestätigt
+      create:
+        alert: Ein Fehler ist aufgetreten
+        notice: Der Artikel wurde dem Inventar hinzugefügt
+      destroy:
+        notice: Der Artikel wurde aus diesem Inventar entfernt
+      form:
+        choose_product: Wählen Sie den Artikel
+      header:
+        delete: Entfernen
+      inventory_item:
+        confirmation_message: Möchten Sie den Artikel wirklich aus diesem Inventar entfernen?
+      new:
+        add_inventory_item: 'Fügen Sie dem Inventar einen Artikel hinzu: %{inventory_number}'
+        back: Zurück
+    products:
+      overview:
+        choose_a_product: Bitte wählen Sie einen Artikel aus
+        new_product_link: Bitte fügen Sie einen Artikel hinzu
+        no_products: Es sind keine Artikel vorhanden.
+      show:
+        add_buy_price: Kaufpreis hinzufügen
+        close: schließen
+    warehouses:
+      overview:
+        add_warehouse: Lager hinzufügen
+        no_warehouses: Die Liste ist leer. Beginnen Sie damit ein Lager hinzuzufügen.
+      warehouse:
+        goto_warehouse: Zum Lager
+        tooltip:
+          add_delivery_note: Fügen Sie einen Lieferschein hinzu
+          add_inbound_transaction: Fügen Sie einen Lagereingang hinzu
+          add_outbound_transaction: Fügen Sie einen Lagerausgang hinzu
+  supply:
+    purchase_orders:
+      board:
+        purchase_orders: Portal Bestellungsliste
+      confirmed_purchase_orders:
+        confirmed: Bestätigt
+      draft_purchase_orders:
+        draft: Entwurf
+      portal_purchase_order:
+        receive: erhalten
+      portal_purchase_order_items_badge:
+        items: Artikel
+      received_purchase_orders:
+        received: erhalten
+      submitted_purchase_orders:
+        submitted: Eingereicht
+    suppliers:
+      create:
+        alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht erstellt
+        notice: Lieferant wurde erfolgreich erstellt
+      destroy:
+        alert: Ein Fehler ist aufgetreten.
+        notice: Lieferant wurde erfolgreich gelöscht
+      edit:
+        back: Zurück
+      index:
+        no_suppliers: Die Liste ist leer. Fügen Sie zunächst einen Lieferanten hinzu
+        panel_heading: Liste der Lieferanten
+      new:
+        back: Zurück
+      show:
+        confirm_delete: Sind Sie sicher, diesen Lieferanten zu löschen?
+        panel_heading: Lieferanteninformationen
+      update:
+        alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht geändert
+        notice: Lieferant wurde erfolgreich gewechselt
+  users:
+    sessions:
+      order_alert: Ein Problem ist aufgetreten
+      order_notice3: Die Bestellung wurde erfolgreich hinzugefügt
+      order_notice4: Die Bestellung wurde erfolgreich geändert
+      order_notice5: Die Bestellung wurde erfolgreich entfernt

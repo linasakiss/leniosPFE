@@ -1,0 +1,48 @@
+.portal-products-list{
+  .product-card{
+    z-index: 0 !important;
+    width: auto;
+
+    .card-image{
+      height: 320px;
+      width: 100%;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+    }
+
+    .card-reveal{
+      .product-description{
+        padding-left: 35px;
+        height: 310px;
+        overflow-y: scroll;
+      }
+    }
+  }
+}
+
+.portal-cart{
+  position: fixed;
+  width:25%;
+
+  .collection{
+    .collection-item{
+      .quantity{
+        width: 58px;
+        display: inline-table;
+        color: $secondary-color;
+        border-right: 1px solid grey;
+        margin-right: 6px;
+      }
+    }
+  }
+}
+
+.portal-order{
+  padding: 12px;
+  border-radius: $bivision-border-radius;
+
+  .card-action{
+    min-height: 62px;
+  }
+}

@@ -23,13 +23,11 @@
         <div class="col s1 filter-icon center-align">
             <i class="material-icons small" id="hide-search">filter_list</i>
         </div>
-
+    </div>
+    <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
+    </div>
 </div>
 
- <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
-
-</div>
-</div>
 <div class="panel">
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %> <span class="badge">total <%= @customers.count %></span></h4>

@@ -1,91 +1,119 @@
-  <div class="main-content">
-      <div class="container">
-          <div class="row">
-
-              <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-                <%= image_tag 'logo' %>
+<div class="main-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <%= image_tag 'logo-2', width: "18px" %>
                 <br><br>
-                <h1 class="main-content__title mb-3 mb-lg-4 h1"><%= t('.business_intelligence') %></h1>
-                <%= link_to t('.beta_partner'), new_partner_request_path, class: "btn bivision-orange-bg-gradient btn--lg mb-0 mt-4 d-inline-flex align-items-center text-light" %>
+                <h1 class="main-content__title mb-3 mb-lg-4 h1"><%= t('.headliner') %></h1>
+                <%= link_to t('.beta_partner'), new_partner_request_path, class: "btn bivision-orange-bg-gradient btn--lg mt-4 d-inline-flex align-items-center text-light" %>
                 <br><br>
                 <p class="main-content__lead lead mb-4"><%= t('.moderne_enterprises')%></p>
-              </div>
-          </div>
-      </div>
-      <br><br>
+            </div>
+        </div>
+    </div>
+    <br><br>
+</div>
 
-  </div>
-  <% if false %>
-    <div class="main-layer">
-      <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <polygon points="0,0 50,100 100,0 100,100 0,100" fill="url(#gradient)"></polygon>
-        <linearGradient x1="0" y1="20%" x2="115%" y2="90%" id="gradient">
-            <stop stop-color="#0a035c" offset="60%"/>
-            <stop stop-color="#007fb2" offset="91%"/>
+    <% if false %>
+        <div class="main-layer">
+            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <polygon points="0,0 50,100 100,0 100,100 0,100" fill="url(#gradient)"></polygon>
+            <linearGradient x1="0" y1="20%" x2="115%" y2="90%" id="gradient">
+                <stop stop-color="#0a035c" offset="60%"/>
+                <stop stop-color="#007fb2" offset="91%"/>
+            </linearGradient>
+          </svg>
+        </div>
+    <% end %>
 
-        </linearGradient>
-      </svg>
-  </div>
-  <% end %>
 </main>
 
-
-
-<div id="features-functionnalities" class="bivision-white-bg-gradient section--padding section crollspy">
-    <div class="container">
-        <div class="preamble col-lg-8 offset-lg-2">
-            <%= image_tag 'logo-extended.png', width: '50%' %>
-            <h3 class="title"><%= t('.modern_agile') %></h3>
-            <p class="lead"><%= t('.bivision_helping_message') %></p>
-        </div>
-        <div class="row" id="features-modules">
-            <div class="service col-lg-4 mb-5 mb-lg-0">
-                <%= image_tag 'frontend/stock.png', width: '75%' %>
+<section>
+    <div id="features-functionnalities" class="bivision-white-bg-gradient section--padding section crollspy">
+        <div class="container">
+            <div class="preamble col-lg-8 offset-lg-2">
+                <%= image_tag 'logo.png', width: '20%' %>
                 <br><br>
-                <h4 class="service__header"><%= t('.stock_management') %></h4>
-                <p class="service__text pr-4">
-                    <%= t('.details_of_stock') %></p>
-                <ul class="service__list list-unstyled mb-0">
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.multi_warehouse_store_one')%></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.raw_material')%></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.purchase_and_sales') %></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.price_analysis') %></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.product_specs')%></li>
-                </ul>
+                <h2><%= image_tag 'logo.png', width: '28px' %> LEANIOS</h2>
+                <h3 class="title"><%= t('.modern_agile') %></h3>
+                <p class="lead"><%= t('.bivision_helping_message') %></p>
             </div>
-            <div class="service col-lg-4 mb-5 mb-lg-0">
-                <%= image_tag 'frontend/orders.png', width: '83%' %>
-                <br>
-                <h4 class="service__header"><%= t('.order_management')%></h4>
+            <div class="row" id="features-modules">
+                <div class="service col-lg-4 mb-5 mb-lg-0">
+                    <%= image_tag 'frontend/portals.png', width: '62%' %>
+                    <br><br>
+                    <h4 class="service__header text-center"><%= t('.features.portals_management.title') %></h4>
 
-                <p class="service__text pr-4">
-                    <%= t('.details_of_order')%>
-                </p>
-                <ul class="service__list list-unstyled mb-0">
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.order_management')%></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>
-                        <%= t('.management_delivery')%></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.kanban_board')%></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>
-                        <%= t('.synchronization')%></li>
-                </ul>
+                    <p class="service__text p-3">
+                        <%= t('.features.portals_management.description') %>
+                    </p>
+                    <ul class="service__list list-unstyled mb-0">
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_1')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_2')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_3')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_4')%></li>
+                    </ul>
+                </div>
+                <div class="service col-lg-4 mb-5 mb-lg-0">
+                    <%= image_tag 'frontend/orders.png', width: '94%' %>
+                    <br>
+                    <h4 class="service__header text-center"><%= t('.features.order_management.title')%></h4>
+
+                    <p class="service__text p-3">
+                        <%= t('.features.order_management.description')%>
+                    </p>
+                    <ul class="service__list list-unstyled mb-0">
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_1')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_2')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_3')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_4')%></li>
+                    </ul>
+                </div>
+                <div class="service col-lg-4">
+                    <%= image_tag 'frontend/production.png', width: '98%' %>
+                    <br><br>
+                    <h4 class="service__header text-center"><%= t('.features.production_management.title')%></h4>
+                    <p class="service__text p-3">
+                        <%= t('.features.production_management.description')%>
+                    </p>
+                    <ul class="service__list list-unstyled mb-0">
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_1')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_2')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_3')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_4')%></li>
+                    </ul>
+                </div>
             </div>
-            <div class="service col-lg-4">
-                <%= image_tag 'frontend/production.png', width: '85%' %>
-                <br><br>
-                <h4 class="service__header"><%= t('.production_management')%></h4>
-                <p class="service__text pr-4">
-                    <%= t('.details_of_production')%>
-                </p>
-                <ul class="service__list list-unstyled mb-0">
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.management_orders')%></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.kanban_board')%></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.productions_reports')%></li>
-                    <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i>
-                        <%= t('.performance_measurement')%></li>
-                </ul>
+            <br><br>
+            <div class="row" id="features-modules">
+                <div class="service col-lg-4 mb-5 mb-lg-0 offset-lg-2">
+                    <%= image_tag 'frontend/stock.png', width: '95%' %>
+                    <br><br>
+                    <h4 class="service__header text-center"><%= t('.features.stock_management.title') %></h4>
+                    <p class="service__text p-3">
+                        <%= t('.features.stock_management.description') %></p>
+                    <ul class="service__list list-unstyled mb-0">
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_1')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_2')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_3') %></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_4') %></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_5')%></li>
+                    </ul>
+                </div>
+                <div class="service col-lg-4 mb-5 mb-lg-0">
+                    <%= image_tag 'frontend/suppliers.png', width: '72%' %>
+                    <br><br>
+                    <h4 class="service__header text-center"><%= t('.features.supply_management.title') %></h4>
+                    <p class="service__text p-3">
+                        <%= t('.features.supply_management.description') %></p>
+                    <ul class="service__list list-unstyled mb-0">
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_1')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_2')%></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_3') %></li>
+                        <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_4') %></li>
+                    </ul>
+                </div>
             </div>
-        </div>
         </div>
     </div>
 </section>
@@ -97,28 +125,28 @@
             </div>
             <%= image_tag 'frontend/orders-compressed.gif', class: 'moqup-animaton-left', autoplay: true, controls: true %>
             <%= image_tag 'frontend/screenshots/orders-screen.png', class: 'moqup-right' %>
-            <h3 class="carousel-title-left white-texte" style="color:white"><%= t('.organise_text')%><br><span class="big">COMMANDES</span></h2>
+            <h3 class="carousel-title-left white-texte" style="color:white"><small><%= t('.services.slide1.text')%></small><br><span class="big"><%= t('.services.slide1.big_title')%></span></h2>
         </div>
-        <div class="carousel-item-m white-text" href="#three!">
-            <div class="half-wrapper-right bivision-gradient-bottom">
+        <div class="carousel-item-m white-text" href="#two!">
+            <div class="half-wrapper-right bivision-gradient-bottom-portals">
             </div>
-            <%= image_tag 'frontend/testprodcrop.gif', class: 'moqup-animaton-right' %>
-            <%= image_tag 'frontend/screenshots/production-screen.png', class: 'moqup-left' %>
-            <h3 class="carousel-title-right white-texte" style="color:white"><%= t('.modernize')%><br><span class="big">PRODUCTION</span></h2>
+            <%= image_tag 'frontend/portals-animation.gif', class: 'moqup-animaton-right', autoplay: true, controls: true %>
+            <%= image_tag 'frontend/screenshots/portal-screen.png', class: 'moqup-left' %>
+            <h3 class="carousel-title-right white-texte" style="color:white"><small><%= t('.services.slide2.text')%></small><br><span class="big"><%= t('.services.slide2.big_title')%></span></h2>
         </div>
          <div class="carousel-item-m white-text" href="#one!">
             <div class="half-wrapper-left bivision-gradient-bottom-orders">
             </div>
             <%= image_tag 'frontend/stock-compressed.gif', class: 'moqup-animaton-left' %>
             <%= image_tag 'frontend/screenshots/stock-screen.png', class: 'moqup-right' %>
-            <h3 class="carousel-title-left white-texte" style="color:white"><%= t('.optimize')%><br><span class="big">STOCKS</span></h2>
+            <h3 class="carousel-title-left white-texte" style="color:white"><small><%= t('.services.slide3.text')%></small><br><span class="big"><%= t('.services.slide3.big_title')%></span></h2>
         </div>
-        <div class="carousel-item-m white-text" href="#two!">
-            <div class="half-wrapper-right bivision-gradient-bottom-orders">
+        <div class="carousel-item-m white-text" href="#three!">
+            <div class="half-wrapper-right bivision-gradient-bottom">
             </div>
-            <%= image_tag 'frontend/orders-compressed.gif', class: 'moqup-animaton-right', autoplay: true, controls: true %>
-            <%= image_tag 'frontend/screenshots/order-screen.png', class: 'moqup-left' %>
-            <h3 class="carousel-title-right white-texte" style="color:white"><%= t('.organise_text')%><br><span class="big">COMMANDES</span></h2>
+            <%= image_tag 'frontend/testprodcrop.gif', class: 'moqup-animaton-right' %>
+            <%= image_tag 'frontend/screenshots/production-screen.png', class: 'moqup-left' %>
+            <h3 class="carousel-title-right white-texte" style="color:white"><small><%= t('.services.slide4.text')%></small><br><span class="big"><%= t('.services.slide4.big_title')%></span></h2>
         </div>
     </div>
 </section>
@@ -128,23 +156,23 @@
         <div class="row">
             <div class="col-lg-6 left-side order-2 order-lg-1">
                 <div class="preamble text-left">
-                    <h3 class="title"><%= t('.biVision_overview') %></h3>
-                    <p class="lead"><%= t('.equipped_to_master') %></p>
+                    <h3 class="title"><%= t('.tour.leanios_overview') %></h3>
+                    <p class="lead"><%= t('.tour.equipped_to_master') %></p>
                 </div>
                 <nav class="grey-text">
                     <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
                         <div class="nav-item nav-link active d-flex align-items-center mb-4" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
                             <i class="grey-text icon icon-Sidebar-Window icon--md"></i>
                             <div>
-                                <h5 class="header grey-text"><%= t('.powerful_methodical')%></h5>
-                                <p class="pr-4 grey-text"><%= t('.bivision_offers')%></p>
+                                <h5 class="header grey-text"><%= t('.tour.tab1.title')%></h5>
+                                <p class="p-3 grey-text"><%= t('.tour.tab1.description')%></p>
                             </div>
                         </div>
                         <div class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
                             <i class="grey-text icon icon-Big-Data icon--md"></i>
                             <div>
-                                <h5 class="header grey-text"><%= t('.power_of_cloud')%></h5>
-                                <p class="pr-4 grey-text"><%= t('.cloud_details')%></p>
+                                <h5 class="header grey-text"><%= t('.tour.tab2.title')%></h5>
+                                <p class="p-3 grey-text"><%= t('.tour.tab2.description')%></p>
                             </div>
                         </div>
                     </div>
@@ -163,125 +191,127 @@
           <div class="preamble col-lg-8 offset-lg-2">
               <i class="material-icons large text-warning" style="font-size:82px;">lock</i>
               <br><br>
-              <h3 class="title white-texte"><%= t('.accessible_and_secured')%></h3>
-              <p class="lead"><%= t('.latest_technologies')%></p>
+              <h3 class="title white-texte"><%= t('.features.advantages.accessible_and_secured')%></h3>
+              <p class="lead"><%= t('.features.advantages.latest_technologies')%></p>
           </div>
       </div>
       <div class="row">
           <div class="col-lg-6 text-center feature mb-5 mb-lg-0">
                 <%= image_tag 'frontend/testcomp.gif', width: '85%' %>
                 <br><br>
-                <h4 class="mb-3 white-texte"><%= t('.cloud_based')%></h4>
-                <p class="pr-4 pl-4"><%= t('.cloud_based_details') %></p>
+                <h4 class="mb-3 white-texte"><%= t('.features.advantages.cloud_based')%></h4>
+                <p class="p-3 pl-4"><%= t('.features.advantages.cloud_based_details') %></p>
           </div>
           <div class="col-lg-6 text-center">
               <%= image_tag 'frontend/testphone.gif', width: '85%' %><br><br>
-              <h4 class="mb-3 white-texte"><%= t('.accessible_title') %></h4>
-              <p class="pr-4 pl-4"><%= t('.accessible_smartphone') %></p>
+              <h4 class="mb-3 white-texte"><%= t('.features.advantages.smartphone_accessible') %></h4>
+              <p class="p-3 pl-4"><%= t('.features.advantages.smartphone_accessible_details') %></p>
           </div>
       </div>
   </div>
 </section>
 
-<section id="pricing" class="pricing-4 section section--padding__top bivision-gradient">
-  <div class="container">
-      <div class="row">
-          <div class="preamble preamble--light col-lg-8 offset-lg-2">
-              <h3 class="title white-texte"><%= t('.bivision_pricing') %></h3>
-              <p class="lead"><%= t('.powerful') %></p>
-          </div>
-      </div>
-      <div class="row no-gutters">
-          <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
-              <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title mb-4"><%= t('.starter') %></h5>
-                  <div class="pricing-card__icon">
-                      <i class="icon-Male"></i>
-                  </div>
-                  <ul class="pricing-card__list list-unstyled mb-5 mt-4">
-                      <li><%= t('.company_user') %></li>
+<% if false %>
+  <section id="pricing" class="pricing-4 section section--padding__top bivision-gradient">
+    <div class="container">
+        <div class="row">
+            <div class="preamble preamble--light col-lg-8 offset-lg-2">
+                <h3 class="title white-texte"><%= t('.bivision_pricing') %></h3>
+                <p class="lead"><%= t('.powerful') %></p>
+            </div>
+        </div>
+        <div class="row no-gutters">
+            <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
+                <div class="mb-auto p-2 w-100">
+                    <h5 class="pricing-card__title mb-4"><%= t('.starter') %></h5>
+                    <div class="pricing-card__icon">
+                        <i class="icon-Male"></i>
+                    </div>
+                    <ul class="pricing-card__list list-unstyled mb-5 mt-4">
+                        <li><%= t('.company_user') %></li>
+                        <li><%= t('.inventory_management') %></li>
+                        <li><%= t('.delivery_notes') %></li>
+                    </ul>
+                </div>
+                <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">29</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+                <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
+                <div class="text-center mt-4 w-100">
+                    <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
+                </div>
+            </div>
+            <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
+                <div class="mb-auto p-2 w-100">
+                    <h5 class="pricing-card__title mb-4"><%= t('.startUp')%></h5>
+                    <div class="pricing-card__icon">
+                        <i class="icon-Business-ManWoman"></i>
+                    </div>
+                    <ul class="pricing-card__list list-unstyled mb-5 mt-4">
+                      <li><%= t('.company_and_user')%></li>
                       <li><%= t('.inventory_management') %></li>
                       <li><%= t('.delivery_notes') %></li>
-                  </ul>
-              </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">29</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
-              <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
-              <div class="text-center mt-4 w-100">
-                  <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
-              </div>
-          </div>
-          <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
-              <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title mb-4"><%= t('.startUp')%></h5>
-                  <div class="pricing-card__icon">
-                      <i class="icon-Business-ManWoman"></i>
-                  </div>
-                  <ul class="pricing-card__list list-unstyled mb-5 mt-4">
-                    <li><%= t('.company_and_user')%></li>
-                    <li><%= t('.inventory_management') %></li>
-                    <li><%= t('.delivery_notes') %></li>
-                    <li><%= t('.order_unlimited') %></li>
-                  </ul>
-              </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">49</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
-              <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
-              <div class="text-center mt-4 w-100">
-                  <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
-              </div>
-          </div>
-          <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
-              <div class="mb-auto p-2 w-100">
-                  <h5 class="pricing-card__title mb-4"><%= t('.professional') %></h5>
-                  <div class="pricing-card__icon">
-                      <i class="icon-Conference"></i>
-                  </div>
-                  <ul class="pricing-card__list list-unstyled mb-5 mt-4">
-                    <li><%= t('.company_user_unlimited') %></li>
-                    <li><%= t('.inventory_management') %></li>
-                    <li><%= t('.delivery_notes') %></li>
-                    <li><%= t('.order_unlimited') %></li>
-                    <li><%= t('.product_unlimited') %></li>
-                  </ul>
-              </div>
-              <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">79</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
-              <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
-              <div class="text-center mt-4 w-100">
-                  <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
-              </div>
-          </div>
-      </div>
-  </div>
-</section>
+                      <li><%= t('.order_unlimited') %></li>
+                    </ul>
+                </div>
+                <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">49</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+                <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
+                <div class="text-center mt-4 w-100">
+                    <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
+                </div>
+            </div>
+            <div class="pricing-card col-lg-4 d-flex align-items-start flex-column mb-4 mb-lg-0">
+                <div class="mb-auto p-2 w-100">
+                    <h5 class="pricing-card__title mb-4"><%= t('.professional') %></h5>
+                    <div class="pricing-card__icon">
+                        <i class="icon-Conference"></i>
+                    </div>
+                    <ul class="pricing-card__list list-unstyled mb-5 mt-4">
+                      <li><%= t('.company_user_unlimited') %></li>
+                      <li><%= t('.inventory_management') %></li>
+                      <li><%= t('.delivery_notes') %></li>
+                      <li><%= t('.order_unlimited') %></li>
+                      <li><%= t('.product_unlimited') %></li>
+                    </ul>
+                </div>
+                <h3 class="pricing-card__value w-100"><span class="pricing-currency">TND</span><span class="pricing-cost">79</span><span class="pricing-period"><%= t('.per_month') %></span></h3>
+                <p class="w-100"><span class="pricing-currency">+ </span><span class="pricing-cost">10 TND / </span><span class="pricing-period"><%= t('.user_per_month') %></span></p>
+                <div class="text-center mt-4 w-100">
+                    <a href="/partner_requests/new" class="btn bivision-orange-bg-gradient-hover btn--blue btn--lg"><%= t('.get_started') %></a>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+<% end %>
 
 <section id="questions" class="faq-2 section section--padding__wmargin bivision-blue">
   <div class="container">
       <div class="row" >
           <div class="col-lg-6">
               <div class="question">
-                  <h5 class="white-texte"><%= t('.bivision_for_whom') %></h5>
-                  <p><%= t('.bivision_info') %></p>
+                  <h5 class="white-texte"><%= t('.questions.question1.title') %></h5>
+                  <p><%= t('.questions.question1.answer') %></p>
               </div>
               <div class="question">
-                  <h5 class="white-texte"><%= t('.bivision_access') %></h5>
-                  <p><%= t('.bivision_request_text') %></p>
+                  <h5 class="white-texte"><%= t('.questions.question2.title') %></h5>
+                  <p><%= t('.questions.question2.answer') %></p>
               </div>
               <div class="question">
-                  <h5 class="white-texte"><%= t('.travel_pay_text') %></h5>
-                  <p><%= t('.card_payment_text') %></p>
+                  <h5 class="white-texte"><%= t('.questions.question3.title') %></h5>
+                  <p><%= t('.questions.question3.answer') %></p>
               </div>
           </div>
           <div class="col-lg-6">
               <div class="question">
-                  <h5 class="white-texte"><%= t('.bivision_use_text') %> </h5>
-                  <p><%= t('.documentation_text') %></p>
+                  <h5 class="white-texte"><%= t('.questions.question4.title') %> </h5>
+                  <p><%= t('.questions.question4.answer') %></p>
               </div>
               <div class="question">
-                  <h5 class="white-texte"><%= t('.data_secure') %></h5>
-                  <p><%= t('.data_secure_text') %></p>
+                  <h5 class="white-texte"><%= t('.questions.question5.title') %></h5>
+                  <p><%= t('.questions.question5.answer') %></p>
               </div>
               <div class="question">
-                  <h5 class="white-texte"><%= t('.price') %></h5>
-                  <p><%= t('.price_text') %></p>
+                  <h5 class="white-texte"><%= t('.questions.question6.title') %></h5>
+                  <p><%= t('.questions.question6.answer') %></p>
               </div>
           </div>
       </div>

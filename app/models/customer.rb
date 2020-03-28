@@ -3,6 +3,7 @@ class Customer < ApplicationRecord
 
   belongs_to :company, optional: true
   has_many :orders, dependent: :nullify
+  has_one :portal, foreign_key: :supplier_customer_id, inverse_of: :supplier_customer, dependent: :destroy
   validates :name, presence: true
 
   def self.filtred_params(params)

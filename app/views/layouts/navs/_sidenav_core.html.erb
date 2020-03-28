@@ -18,16 +18,23 @@
         </div>
     <% end %>
     <ul class="side-menu-top-nav notifications">
-      <li>
-        <a class="dropdown-trigger valign-wrapper" href="#!" data-target="dropdown-notifications">
-        <div class="icons-wrapper">
-          <%= icon('public') %> <% if false %> <span class="new badge pulse">4</span> <% end %> <i class="material-icons">arrow_drop_down</i>
-        </div>
-        </a>
-      </li>
+        <li>
+            <a class="dropdown-trigger valign-wrapper" href="#!" data-target="dropdown-notifications">
+                <div class="icons-wrapper">
+                    <%= icon('public') %> <% if false %> <span class="new badge pulse">4</span> <% end %> <i class="material-icons">arrow_drop_down</i>
+                </div>
+            </a>
+        </li>
     </ul>
 </nav>
 
+<% if content_for? :subnav %>
+    <div class="subnav valign-wrapper bivision-shadow">
+        <%= yield :subnav %>
+    </div> 
+<% end %>
+
+<!-- SideNAV-->
 <% unless controller_name == 'sessions' %>
   <ul id="slide-out" class="sidenav">
     <li>
@@ -47,22 +54,25 @@
 
     <li class="no-padding <%= 'active' if controller_name == 'pages' %>"><%= link_to root_path do %><i class="material-icons">dashboard</i><%= t('.board')%><% end %></li>
 
-    <li class="no-padding">
-      <ul class="collapsible collapsible-accordion">
-        <li class="<%= 'active' if controller.class.parent.name == 'Stock' || controller_name == 'delivery_notes' || ("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
-          <a class="collapsible-header"><%= t('.stock')%><i class="material-icons">arrow_drop_down</i></a>
-          <div class="collapsible-body">
-            <%= render 'layouts/navs/stock_nav' %>
-          </div>
-        </li>
-      </ul>
-    </li>
+    <% unless @current_company.company_type.customer? %>
+      <li class="no-padding">
+        <ul class="collapsible collapsible-accordion">
+          <li class="<%= 'active' if controller.class.parent.name == 'Stock' || controller_name == 'delivery_notes' || ("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
+            <a class="collapsible-header"><%= t('.stock')%><i class="material-icons">arrow_drop_down</i></a>
+            <div class="collapsible-body">
+              <%= render 'layouts/navs/stock_nav' %>
+            </div>
+          </li>
+        </ul>
+      </li>
+    <% end %>
+
 
     <% if @current_company.company_type.ordering  && user_has_role_orders? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
           <li class="<%= 'active' if controller.class.parent.name == 'Ordering' %>">
-            <a class="collapsible-header"><%= t('.orders')%><i class="material-icons">arrow_drop_down</i></a>
+            <a class="collapsible-header"><%= t('.orders')%> <%= render 'portal_core/backend/portal_orders/badge' %><i class="material-icons">arrow_drop_down</i></a>
             <div class="collapsible-body">
               <%= render 'layouts/navs/ordering_nav' %>
             </div>
@@ -86,14 +96,27 @@
 
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
-        <li class="<%= 'active' if %w(products warehouses customers machines).include?(controller_name) && controller.class.parent.name != 'Stock' && !("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
-          <a class="collapsible-header"><%= t('.settings')%> <i class="material-icons">arrow_drop_down</i></span></a>
+        <li class="<%= 'active' if controller.class.parent.name == 'Supply' %>">
+          <a class="collapsible-header"><%= t('.supply')%> <i class="material-icons">arrow_drop_down</i></span></a>
           <div class="collapsible-body">
-            <%= render 'layouts/navs/settings_nav' %>
+            <%= render 'layouts/navs/supply_nav' %>
           </div>
         </li>
       </ul>
     </li>
+
+    <% unless @current_company.company_type.customer? %>
+      <li class="no-padding">
+        <ul class="collapsible collapsible-accordion">
+          <li class="<%= 'active' if %w(products warehouses customers machines).include?(controller_name) && controller.class.parent.name != 'Stock' && !("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
+            <a class="collapsible-header"><%= t('.settings')%> <i class="material-icons">arrow_drop_down</i></span></a>
+            <div class="collapsible-body">
+              <%= render 'layouts/navs/settings_nav' %>
+            </div>
+          </li>
+        </ul>
+      </li>
+    <% end %>
 
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
@@ -105,16 +128,11 @@
         </li>
       </ul>
     </li>
+
+     <li class="no-padding <%= 'active' if controller_name == 'portals' %>"><%= link_to portals_path do %><i class="material-icons">view_carousel</i><%= t('.portals')%><% end %></li>
   </ul>
 <% end %>
 
-<div class="modal" id="change-avatar-modal">
-  <div class="modal-content center-align">
-    <h5>Avatar</h5>
-    <br>
-
-  </div>
-</div>
 
 <script type="text/javascript">
   $(document).ready(function(){

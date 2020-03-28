@@ -1,0 +1,33 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.purchase_orders.board') %>
+<% end %>
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.purchase_orders') %></h4>
+    <br>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col m3 center-align">
+        <%= render 'draft_purchase_orders' %>
+      </div>
+      <div class="col m3 center-align">
+        <%= render 'submitted_purchase_orders' %>
+      </div>
+      <div class="col m3 center-align">
+        <%= render 'confirmed_purchase_orders' %>
+      </div>
+      <div class="col m3 center-align">
+        <%= render 'received_purchase_orders' %>
+      </div>
+    </div>
+
+  </ul>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').removeClass('container');
+  });
+</script>

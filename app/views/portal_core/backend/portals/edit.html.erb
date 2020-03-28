@@ -1,0 +1,22 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.portals.index'), portals_path %>
+    <%= bc_link @portal.name, portal_path(uuid: @portal.uuid) %>
+    <%= bc_link t('backend.breadcrumb.portals.edit')%>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m8 offset-m2">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4><%= t('.edit_portal') %></h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'form' %>
+            </div>
+        </div>
+        <br>
+        <%= link_to t('.back'), portal_path(uuid: @portal.uuid) %>
+    </div>
+</div>

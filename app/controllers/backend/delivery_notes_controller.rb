@@ -37,7 +37,7 @@ module Backend
     def generate_pdf
       file_name = "#{t('activerecord.models.delivery_note')}_#{@delivery_note.beautiful_number}.pdf"
       pdf = DeliveryNotePdf.new(@delivery_note, @current_company)
-      File.delete(file_name) if File.exist?(file_name)
+      File.delete(Rails.root.join(file_name)) if File.exist?(Rails.root.join(file_name))
       send_data pdf.render,
                 filename: file_name,
                 type: 'application/pdf',
