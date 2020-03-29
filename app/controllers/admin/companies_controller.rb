@@ -39,7 +39,7 @@ module Admin
     private
 
     def company_params
-      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang)
+      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address)
     end
 
     def find_company

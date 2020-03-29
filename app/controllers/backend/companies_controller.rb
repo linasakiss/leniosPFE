@@ -29,7 +29,7 @@ module Backend
     end
 
     def company_params
-      params.require(:company).permit(:name, :description, :locale_lang)
+      params.require(:company).permit(:name, :description, :locale_lang, :email, :phone_number, :address)
     end
   end
 end

@@ -41,6 +41,24 @@
                     <dd><%= t('activerecord.attributes.company.locale_lang') %></dd>
                 </dl>
             </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @current_company.address %></dt>
+                    <dd><%= t('activerecord.attributes.company.address') %></dd>
+                </dl>
+            </div>
+             <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @current_company.phone_number %></dt>
+                    <dd><%= t('activerecord.attributes.company.phone_number') %></dd>
+                </dl>
+            </div>
+            <div class="center-align">
+                <dl class="info-caption">
+                    <dt><%= @current_company.email %></dt>
+                    <dd><%= t('activerecord.attributes.company.email') %></dd>
+                </dl>
+            </div>
         </div>
     </div>
 </div>

@@ -6,7 +6,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Information de la société</h4>
+        <h4><%= t('.company_info') %></h4>
         <div class="action-box">
           <%= link_to icon('edit'), edit_admin_company_path(@company), class: "btn-floating" %>
         </div>
@@ -16,27 +16,54 @@
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @company.name %></dt>
-                    <dd>Name</dd>
+                    <dd><%= t('activerecord.attributes.company.name')%></dd>
                 </dl>
             </div>
             <div class="col s6 hide-on-small-only">
                 <dl class="info-caption">
                     <dt class="orange-indicator"><%= @company.description %></dt>
-                    <dd>description</dd>
+                    <dd><%= t('activerecord.attributes.company.description')%></dd>
                 </dl>
             </div>
         </div>
-        <div class="row center-align">
-          <dl class="info-caption">
-              <dt><%= @company.subdomain %>.bivision.cloud</dt>
-              <dd>url</dd>
-          </dl>
+        <div class="row">
+          <div class="col m6 s12">
+            <dl class="info-caption">
+                <dt><%= @company.subdomain %>.bivision.cloud</dt>
+                <dd>url</dd>
+            </dl>
+          </div>
+           <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @company.locale_lang.upcase %></dt>
+                    <dd><%= t('activerecord.attributes.company.locale_lang') %></dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @company.address %></dt>
+                    <dd><%= t('activerecord.attributes.company.address') %></dd>
+                </dl>
+            </div>
+             <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @company.phone_number %></dt>
+                    <dd><%= t('activerecord.attributes.company.phone_number') %></dd>
+                </dl>
+            </div>
+            <div class="center-align">
+                <dl class="info-caption">
+                    <dt><%= @company.email %></dt>
+                    <dd><%= t('activerecord.attributes.company.email') %></dd>
+                </dl>
+            </div>
 
           <dl class="info-caption">
               <dt><%= @company.company_type.try(:name) %></dt>
               <dd>Company type</dd>
           </dl>
         </div>
+
     </div>
 </div>
 

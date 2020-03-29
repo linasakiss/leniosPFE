@@ -3,10 +3,13 @@ fr:
   activerecord:
     attributes:
       company:
+        address: Address
         created_at: Crée le
         description: Description
+        email: Contact Email
         locale_lang: Langue
         name: Nom
+        phone_number: Numero de Telephone
         subdomain: Sous Domaine
       company_types:
         expenses: Dépense
@@ -159,10 +162,16 @@ fr:
         total_quantity: Quantitée Totale
   admin:
     companies:
+      edit:
+        company_config: Configuration de l'entreprise
+      form:
+        company_details: Details de l'entreprise
       index:
         companies_list: Listes Des Sociétées
       new:
         add_company: Ajouter Une Sociétée
+      show:
+        company_info: Information de la société
     company_types:
       new:
         add_company_type: Ajouter Type de Societée
@@ -243,6 +252,8 @@ fr:
       edit:
         back: Retour
         edit_company: Modifier la configuration de la sociétée
+      form:
+        company_details: Details de l'entreprise
       logo:
         upload_company_logo: Importer Logo d'entreprise
       show:

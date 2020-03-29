@@ -35,6 +35,35 @@
       <%= f.select :locale_lang, BIVISION_AVAILABLE_LANGUAGES  %>
 
     </div>
+
+    <br>
+    <ul class="collapsible">
+      <li>
+        <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.company_details') %></div>
+        <div class="collapsible-body">
+          <div class="input-field">
+            <i class="material-icons prefix">assignment</i>
+
+            <%= f.label :address, t('activerecord.attributes.company.address') %>
+            <%= f.text_field :address %>
+          </div>
+          <div class="input-field">
+            <i class="material-icons prefix">assignment_ind</i>
+
+            <%= f.label :email, t('activerecord.attributes.company.email') %>
+            <%= f.text_field :email %>
+          </div>
+          <div class="input-field">
+            <i class="material-icons prefix">apps</i>
+
+            <%= f.label :phone_number, t('activerecord.attributes.company.phone_number') %>
+            <%= f.text_field :phone_number %>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <br>
+    
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>

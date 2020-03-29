@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_02_15_122727) do
+ActiveRecord::Schema.define(version: 2020_03_29_111313) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -76,6 +76,9 @@ ActiveRecord::Schema.define(version: 2020_02_15_122727) do
     t.bigint "company_type_id"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.string "locale_lang", default: "fr"
+    t.string "email"
+    t.integer "phone_number"
+    t.string "address"
     t.index ["company_type_id"], name: "index_companies_on_company_type_id"
     t.index ["uuid"], name: "index_companies_on_uuid", unique: true
   end
