@@ -6,6 +6,10 @@ case $1 in
     bundle exec rake assets:precompile
     exec puma -C config/puma.rb
   ;;
+  
+  *)
+    exec "$@"
+  ;;
 esac
 
 exit 0
