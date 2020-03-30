@@ -241,6 +241,8 @@ GEM
     public_suffix (4.0.3)
     puma (3.12.4)
     rack (2.2.2)
+    rack-attack (6.2.2)
+      rack (>= 1.0, < 3)
     rack-test (1.1.0)
       rack (>= 1.0, < 3)
     rails (5.2.4.2)
@@ -444,6 +446,7 @@ DEPENDENCIES
   progress_bar
   pry
   puma (~> 3.0)
+  rack-attack
   rails (~> 5.2)
   rails-controller-testing
   rails-i18n

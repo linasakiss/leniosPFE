@@ -61,6 +61,8 @@ gem 'jquery-rails'
 
 gem 'jquery-ui-rails'
 
+gem 'rack-attack'
+
 gem 'rails_sortable'
 
 gem 'recaptcha'
