@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_03_29_111313) do
+ActiveRecord::Schema.define(version: 2020_03_31_142711) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -291,6 +291,12 @@ ActiveRecord::Schema.define(version: 2020_03_29_111313) do
     t.index ["product_id"], name: "index_prices_on_product_id"
   end
 
+  create_table "product_categories", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "productions", force: :cascade do |t|
     t.float "quantity"
     t.float "duration"
@@ -329,10 +335,12 @@ ActiveRecord::Schema.define(version: 2020_03_29_111313) do
     t.string "code"
     t.hstore "custom_fields"
     t.bigint "foreign_portal_id"
+    t.bigint "product_category_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
     t.index ["customer_reference"], name: "index_products_on_customer_reference"
+    t.index ["product_category_id"], name: "index_products_on_product_category_id"
     t.index ["reference"], name: "index_products_on_reference"
     t.index ["uuid"], name: "index_products_on_uuid", unique: true
   end
@@ -521,6 +529,7 @@ ActiveRecord::Schema.define(version: 2020_03_29_111313) do
   add_foreign_key "productions", "users"
   add_foreign_key "productions", "workorders"
   add_foreign_key "products", "companies"
+  add_foreign_key "products", "product_categories"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "transactions", "inventories"

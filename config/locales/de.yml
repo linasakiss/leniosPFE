@@ -3,10 +3,13 @@ de:
   activerecord:
     attributes:
       company:
+        address: Address
         created_at: Erstellt am
         description: Beschreibung
+        email: Kontakt E-mail
         locale_lang: Sprache
         name: Name
+        phone_number: Telefonnummer
         subdomain: Sub-Domain
       company_types:
         expenses: Ausgaben
@@ -63,6 +66,16 @@ de:
         min_quantity: Anz. min.
         product: Artikel
         product_uuid: Artikel
+      product:
+        Type: Typ
+        name: Name
+        product_category: Artikel Kategorie
+        quantity: Menge
+        reference: Referenz
+      product_categories:
+        name: Bezeichnung
+      product_category:
+        name: Bezeichnung
       production:
         created_at: Datum
         date: Datum
@@ -130,6 +143,10 @@ de:
           attributes:
             product_uuid:
               has_already_product: existiert bereits in diesem Portal
+        product_category:
+          attributes:
+            name:
+              taken: Existiert bereits
       template:
         header:
           one: 1 Fehler ist aufgetreten
@@ -144,6 +161,7 @@ de:
       portal: Portal
       portal_product: Artikel
       product: Artikel
+      product_category: Artikel Kategorie
       products: Waren
       subscription: Abonnement
       subscription_type: Abonnementtyp
@@ -159,10 +177,16 @@ de:
         total_quantity: Gesamtmenge
   admin:
     companies:
+      edit:
+        company_config: Firma Konfiguration
+      form:
+        company_details: Unternehmensdetails
       index:
         companies_list: Liste der Firmen
       new:
         add_company: Firma hinzufügen
+      show:
+        company_info: Unternehmensinformationen
     company_types:
       new:
         add_company_type: Firmentyp hinzufügen
@@ -190,24 +214,24 @@ de:
     breadcrumb:
       company:
         configuration: Konfiguration von
-        edit: Ändern
+        edit: Bearbeiten
       customers:
         index: Kundschaft
       dashboard: Startseite
       delivery_notes:
-        edit: Ändern
+        edit: Bearbeiten
         index: Lieferscheine
         new: Erstellen Sie einen Lieferschein
-      edit: Ändern
+      edit: Bearbeiten
       inventory_items:
         new: Artikel hinzufügen
       machines:
-        edit: Ändern
+        edit: Bearbeiten
         index: Stationen
       new: Hinzufügen
       orders:
         board: Kontrollfelder
-        edit: Ändern
+        edit: Bearbeiten
         index: Bestellungen
         new: Neue Bestellung
         new_internal: Innenauftrag hinzufügen
@@ -215,12 +239,16 @@ de:
         edit: Projektierungs
         index: Portale
         new: schaffen
+      product_categories:
+        edit: Bearbeiten
+        index: Artikelkategories
+        new: Neue
       productions:
         index: Produktionen
       products:
         add_price: Preis hinzufügen
         choose_product: Wählen Sie einen Artikel
-        edit: Ändern
+        edit: Bearbeiten
         index: Artikel
         navigator: Artikel-Navigator
         new: Neu
@@ -243,6 +271,8 @@ de:
       edit:
         back: Zurück
         edit_company: Ändern Sie die Konfiguration des Unternehmens
+      form:
+        company_details: Unternehmensdetails
       logo:
         upload_company_logo: Firmenlogo importieren
       show:
@@ -316,6 +346,28 @@ de:
         define_sell_price: Neuen Verkaufspreis festlegen
       new_buy:
         add_buy_price: Kaufpreis hinzufügen
+    product_categories:
+      create:
+        notice: Die Artikel Kategorie wurde erfolgreich erstellt
+      destroy:
+        destroyed: Die Artikel Kategorie wurde erfolgreich zerstört
+      edit:
+        link: Zurück
+        panel_heading: Ändern Sie eine Artikelkategorie
+      header:
+        delete: Löschen
+        edit: Bearbeiten
+      index:
+        no_product_category_found: Kein Artikelkategorie gefunden
+        panel_heading: Liste der Artikelkategorien
+        product_navigator: Artikel-Navigator
+      new:
+        link: Zurück
+        panel_heading: Neue Kategorie hinzufügen
+      product_category:
+        confirmation_message: Sind Sie sicher, diese Kategorie zu löschen?
+      update:
+        updated: Kategorie wurde erfolgreich aktualisiert
     products:
       create:
         created: Der Artikel wurde erfolgreich erstellt
@@ -335,7 +387,6 @@ de:
         customer_reference: Kundenreferenz
         is_component: Rohstoff
         is_final: Fertiges Produkt
-        name: Name
         reference: Artikelreferenz
       header:
         action: Lageraktion
@@ -718,6 +769,7 @@ de:
         add_warehouse: Lager hinzufügen
         customers: Kundschaft
         machines: Maschinen
+        product_categories: Produkt Kategorien
         products: Artikel
         warehouses: Lagerhallen
       sidenav_core:

@@ -43,6 +43,12 @@
                     <dd><%=  t('.final_product') %></dd>
                 </dl>
             </div>
+            <div class="col s12 center-align">
+                <dl class="info-caption">
+                    <dt><%= @product.product_category.try(:name).presence || 'N/A' %></dt>
+                    <dd><%=  t('activerecord.models.product_category') %></dd>
+                </dl>
+            </div>
         </div>
 
         <% if @product.prices.any? %>

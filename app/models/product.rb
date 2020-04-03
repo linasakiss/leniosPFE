@@ -21,6 +21,7 @@ class Product < ApplicationRecord
 
   # Deprecated
   belongs_to :company, optional: true
+  belongs_to :product_category, optional: true
 
   # Other Associations
   has_one_attached :picture

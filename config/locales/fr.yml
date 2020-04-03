@@ -66,6 +66,16 @@ fr:
         min_quantity: Qte. de commande min.
         product: Article
         product_uuid: Article
+      product:
+        Type: Type
+        name: Nom
+        product_category: Catégorie d'article
+        quantity: Quantité
+        reference: Référence
+      product_categories:
+        name: Name
+      product_category:
+        name: Nom
       production:
         created_at: Date
         date: Date
@@ -133,6 +143,10 @@ fr:
           attributes:
             product_uuid:
               has_already_product: existe déja dans ce portail
+        product_category:
+          attributes:
+            name:
+              taken: Existe déja
       template:
         header:
           one: 1 erreur s'est produite
@@ -147,6 +161,7 @@ fr:
       portal: Portail
       portal_product: Article
       product: Article
+      product_category: Catégorie d'article
       products: Articles
       subscription: Abonnement
       subscription_type: Type d"abonnement
@@ -224,6 +239,10 @@ fr:
         edit: Configurer
         index: Portails
         new: Créer
+      product_categories:
+        edit: Modifier
+        index: Catégories D'articles
+        new: Nouveau
       productions:
         index: Productions
       products:
@@ -327,6 +346,28 @@ fr:
         define_sell_price: Définissez un nouveaux prix de vente
       new_buy:
         add_buy_price: Ajouter un Prix d'achat
+    product_categories:
+      create:
+        notice: La Catégorie d'article a été créé avec succès
+      destroy:
+        destroyed: La Catégorie d'article a été detruite avec succès
+      edit:
+        link: Retour
+        panel_heading: Modifier une Catégorie d'article
+      header:
+        delete: Supprimer
+        edit: Modifier
+      index:
+        no_product_category_found: Aucune Catégorie d'article Trouvée
+        panel_heading: Liste des Catégories d'articles
+        product_navigator: Vers le navigateur des articles
+      new:
+        link: Retour
+        panel_heading: Ajouter une Catégorie d'article
+      product_category:
+        confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
+      update:
+        updated: La Catégorie d'article a été mis a jour
     products:
       create:
         created: l'article a été créé avec succès
@@ -346,7 +387,6 @@ fr:
         customer_reference: Référence client
         is_component: Matiere Premiere
         is_final: Produit fini
-        name: Nom
         reference: Référence de l'article
       header:
         action: Action de stock
@@ -729,6 +769,7 @@ fr:
         add_warehouse: Ajouter Entrepot
         customers: Clients
         machines: Machines
+        product_categories: Catégories D'articles
         products: Articles
         warehouses: Entrepots
       sidenav_core:

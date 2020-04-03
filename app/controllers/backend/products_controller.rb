@@ -20,10 +20,12 @@ module Backend
     def edit; end
 
     def create
+      product_category = ProductCategory.find_or_create_by(name: params[:product_category])
       @product = Product.new(product_params)
+      @product.product_category = product_category
       respond_to do |format|
         if @product.save
-          format.html { redirect_to products_path, notice: t('.created') }
+          format.html { redirect_to products_navigator_path(@product), notice: t('.created') }
           format.json { render :show, status: :created, location: products_path }
         else
           format.html { render :new }
@@ -43,7 +45,8 @@ module Backend
 
     def update
       path = product_params[:custom_fields].present? ? products_navigator_path(@product, anchor: 'characteristic-panel') : products_navigator_path(@product)
-
+      product_category = ProductCategory.find_or_create_by(name: params[:product_category])
+      @product.product_category = product_category
       respond_to do |format|
         if @product.update(product_params)
           format.html { redirect_to path, notice: t('.product_updated') }
@@ -86,7 +89,7 @@ module Backend
     end
 
     def product_params
-      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product, :reference, :customer_reference, :code, custom_fields: {})
+      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product, :reference, :customer_reference, :product_category, :code, custom_fields: {})
     end
 
     def picture_params

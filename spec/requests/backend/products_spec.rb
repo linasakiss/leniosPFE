@@ -51,10 +51,10 @@ describe 'Products', type: 'request' do
         end
       end
 
-      it 'redirects to products#show' do
+      it 'redirects to product overview #show' do
         Apartment::Tenant.switch(@current_company.subdomain) do
           post products_path, params: { product: attributes_for(:product) }
-          expect(response).to redirect_to products_url
+          expect(response).to redirect_to products_navigator_path(Product.last.id)
         end
       end
     end
