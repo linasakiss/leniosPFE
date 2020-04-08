@@ -57,6 +57,10 @@ module SpecHelpers
       @customer = create(:customer)
     end
   end
+
+  def seed_company_type_public
+   @company_type = create(:company_type_public)
+  end
   
   def seed_supplier
     Apartment::Tenant.switch(@current_company.subdomain) do

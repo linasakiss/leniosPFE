@@ -6,4 +6,12 @@ FactoryBot.define do
     f.manufacturing { true }
     f.expenses { true }
   end
+
+  factory :company_type_public, class: 'CompanyType' do |f|
+    f.name { "customer" }
+    f.ordering { false }
+    f.stock { false }
+    f.manufacturing { false }
+    f.expenses { false }
+  end
 end

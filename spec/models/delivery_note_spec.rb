@@ -30,4 +30,17 @@ RSpec.describe DeliveryNote, type: :model do
       expect(delivery_note.beautiful_number).to eq('0001')
     end
   end
+
+  context 'validation tests for pdf' do
+    let!(:delivery_note) { create(:delivery_note, number: nil, company_id: @current_company.id, warehouse_id: @warehouse.id, order_id: 1, note: 'test', duedate: nil) }
+    it 'ensure that the pdf is rendered correctly' do
+      pdf = DeliveryNotePdf.new(delivery_note, @current_company)
+      rendered_pdf = pdf.render
+      @text_analysis = PDF::Inspector::Text.analyze(rendered_pdf)
+      expect(@text_analysis.strings).to include("\t #{@warehouse.name}")
+      expect(@text_analysis.strings).to include("Notice: test")
+      expect(@text_analysis.strings).to include("\t#0001 ")
+      expect(@text_analysis.strings).to include("\t #{delivery_note.duedate}")
+    end
+  end
 end

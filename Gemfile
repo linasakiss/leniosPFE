@@ -85,6 +85,8 @@ gem 'wicked_pdf'
 
 gem 'wkhtmltopdf-binary'
 
+gem 'pdf-reader'
+
 gem 'prawn'
 
 gem 'prawn-table', '~> 0.1.0'
@@ -120,6 +122,7 @@ group :test do
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
   gem 'capybara-selenium'
+  gem 'pdf-inspector', require: "pdf/inspector"
   gem 'simplecov', require: false
   gem 'webdrivers', '~> 3.0'
 end

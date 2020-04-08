@@ -10,24 +10,24 @@
         </div>
     <% end %>
 
-    <div class="input-field">
+    <div>
         <div class="row">
-            <div class="col s3">
+            <div class=" input-field col s3">
                 <%= f.label :numero, t('.number') %>
                 <%= f.number_field :number, value: @delivery_note.number || DeliveryNote.find_number %>
             </div>
         </div>
     </div>
 
-    <div class="input-field">
+    <div>
         <div class="row">
-            <div class="col s7">
+            <div class="input-field col s7">
                 <%= f.label :warehouse, t('.Warehouse') %>
-                <%= f.collection_select(:warehouse_id, Warehouse.all, :id, :name, { prompt: 'Choisissez un Entrepot', selected: params[:warehouse_id] || @delivery_note.warehouse_id }) %>
+                <%= f.collection_select(:warehouse_id, Warehouse.all, :id, :name, { prompt: 'Choisissez un Entrepot', selected: params[:warehouse_id] || @delivery_note.warehouse_id },class: 'select2 browser-default') %>
             </div>
-            <div class="col s4">
+            <div class="input-field col s4">
                 <%= f.label :commande %>
-                <%= f.collection_select(:order_id, Order.where.not(step: 'archived'), :id, :customized_number, { prompt: 'Choisissez une commande', selected: params[:order_id] || @delivery_note.order_id }) %>
+                <%= f.collection_select(:order_id, Order.where.not(step: 'archived'), :id, :customized_number, { prompt: 'Choisissez une commande', selected: params[:order_id] || @delivery_note.order_id }, class: 'select2 browser-default') %>
             </div>
         </div>
     </div>
