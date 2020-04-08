@@ -47,6 +47,7 @@
 <div class="panel">
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %><span class="badge">total  <%= @products.count %></span></h4>
+ 
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless Product.any? }" %>
         </div>

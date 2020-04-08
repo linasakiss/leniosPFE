@@ -548,10 +548,9 @@ de:
       index:
         Warehouse_list: Liste der Lager
         action: Aktion
-        confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
+        add_warehouse: Lager hinzufügen
         description: Beschreibung
         name: Name
-        to_warehouses_management: Zum Lagerverwaltung
       new:
         add_warehouse: Lager hinzufügen
         back: Zurück
@@ -569,6 +568,7 @@ de:
         add_inventory: Inventar hinzufügen
         add_stock: Einstieg ins Lager
         back: Zurück
+        confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
         description: Beschreibung
         last_transactions: Letzte Transaktionen
         link4: Liste aller Transaktionen
@@ -763,15 +763,10 @@ de:
         production_board: Produktionstabelle
         productions_list: Produktionslisten
       ordering_nav:
-        ordering_board: Systemsteuerung
-        orders_list: Bestelllisten
+        ordering_board: Bestellungsübersicht
       settings_nav:
-        add_warehouse: Lager hinzufügen
-        customers: Kundschaft
-        machines: Maschinen
-        product_categories: Produkt Kategorien
+        product_categories: Artikel Kategorien
         products: Artikel
-        warehouses: Lagerhallen
       sidenav_core:
         board: Dashboard
         configuration: Administration und Konfiguration
@@ -782,6 +777,7 @@ de:
         stock: Lager
         supply: Einkauf
       stock_nav:
+        add_warehouse: Lager hinzufügen
         articles_overview: Artikel-Browser
         delivery_notes: Lieferschein
         stock_management: Lagerverwaltung
@@ -796,15 +792,16 @@ de:
     machines:
       create:
         alert: Ein Problem ist aufgetreten, die Station / Kette wurde nicht erstellt
-        notice: Station / Kette wurde erfolgreich angelegt
+        notice: Station / Anlage wurde erfolgreich angelegt
       destroy:
         alert: Ein Fehler ist aufgetreten.
-        notice: Sender / Kanal wurde erfolgreich gelöscht
+        notice: Anlage / Station wurde erfolgreich gelöscht
       edit:
         back: Zurück
-        panel_heading: Sender bearbeiten
+        panel_heading: Station bearbeiten
       index:
-        panel_heading: Liste der Sender / Kanäle
+        add_machine: Anlage hinzufügen
+        panel_heading: Liste der Station / Anlage
       new:
         back: Zurück
         panel_heading: Station hinzufügen
@@ -888,6 +885,7 @@ de:
       edit:
         back: Zurück
       index:
+        add_customer: Kunde hinzufügen
         no_customers: Keine Kunden in der Datenbank. Bitte fügen Sie zuerst einen Kunden hinzu.
         panel_heading: Liste der Kunden
       new:
@@ -912,6 +910,7 @@ de:
       form:
         choose_customer: Wählen Sie einen Kunden
       index:
+        add_order: Neue Bestellung hinzufügen
         no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.
         orders_list: Liste der Bestellungen
       new:
@@ -947,6 +946,8 @@ de:
   partials:
     searchable_nav:
       choose_a: Wähle aus
+    subnav_search:
+      search: Suchen
   portal_core:
     backend:
       foreign_orders:

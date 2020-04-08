@@ -41,6 +41,7 @@ class PortalOrder < ApplicationRecord
       portal_order_items_with_instances.each do |poi|
         Product.find_or_initialize_by(uuid: poi.product.uuid).tap do |product|
           product.name = poi.product.name
+          product.picture = poi.product.picture if poi.product.picture.attached?
           product.uuid = poi.product.uuid
           product.is_component = true
           product.save if product.id.blank?

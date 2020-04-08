@@ -3,19 +3,29 @@
     <%= bc_link t('backend.breadcrumb.warehouses.stock_management') %>
 <% end %>
 
-<div class="row">
-    <br><br>
-    <% if @warehouses.any? %>
-        <%= render @warehouses %>
-    <% else %>
-        <div class="panel">
-            <div class="panel-body center-align">
-                <%= t('.no_warehouses') %> <%= link_to t('.add_warehouse'), warehouses_path %>
+<% content_for :subnav do %> 
+    <%= render 'partials/subnav_search', path: stock_warehouses_overview_path %>
+    
+    <div class="center-align">
+        <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
+    </div>
+<% end %>
+
+<div class="panel">
+    <%= render 'partials/pages_toggle', paths: [stock_warehouses_overview_path, warehouses_path], icons: ['featured_video', 'format_list_bulleted'] %>
+    <div class="panel-body row">
+        <br>
+        <% if @warehouses.any? %>
+            <%= render @warehouses %>
+        <% else %>
+            <div class="panel">
+                <div class="panel-body center-align">
+                    <%= t('.no_warehouses') %> <%= link_to t('.add_warehouse'), warehouses_path %>
+                </div>
             </div>
-        </div>
 
-    <% end %>
-
+        <% end %>
+    </div>
 </div>
 
 <!-- ADD this for (remote) modal transaction forms -->

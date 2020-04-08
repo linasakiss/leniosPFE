@@ -111,7 +111,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     fill_in 'product', with: 'component-a-1'
-    find('#proprtion-1-2').click
+    find(id: 'proprtion-1-2').click
 
     click_on 'commit'
 

@@ -57,7 +57,7 @@
     <% unless @current_company.company_type.customer? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
-          <li class="<%= 'active' if controller.class.parent.name == 'Stock' || controller_name == 'delivery_notes' || ("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
+          <li class="<%= 'active' if controller.class.parent.name == 'Stock' || controller_name == 'delivery_notes' || controller_name == 'warehouses' %>">
             <a class="collapsible-header"><%= t('.stock')%><i class="material-icons">arrow_drop_down</i></a>
             <div class="collapsible-body">
               <%= render 'layouts/navs/stock_nav' %>
@@ -66,7 +66,6 @@
         </ul>
       </li>
     <% end %>
-
 
     <% if @current_company.company_type.ordering  && user_has_role_orders? %>
       <li class="no-padding">
@@ -84,7 +83,7 @@
     <% if @current_company.company_type.manufacturing && user_has_role_production? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
-          <li class="<%= 'active' if  controller.class.parent.name == 'Manufacturing' && %w(productions workorders).include?(controller_name) %>">
+          <li class="<%= 'active' if  controller.class.parent.name == 'Manufacturing' && %w(productions workorders machines).include?(controller_name) %>">
             <a class="collapsible-header"><%= t('.production')%> <i class="material-icons">arrow_drop_down</i></span></a>
             <div class="collapsible-body">
               <%= render 'layouts/navs/manufacturing_nav' %>
@@ -108,7 +107,7 @@
     <% unless @current_company.company_type.customer? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
-          <li class="<%= 'active' if %w(products warehouses customers machines).include?(controller_name) && controller.class.parent.name != 'Stock' && !("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
+          <li class="<%= 'active' if %w(products).include?(controller_name) && controller.class.parent.name != 'Stock' && !("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
             <a class="collapsible-header"><%= t('.settings')%> <i class="material-icons">arrow_drop_down</i></span></a>
             <div class="collapsible-body">
               <%= render 'layouts/navs/settings_nav' %>

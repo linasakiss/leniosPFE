@@ -454,7 +454,7 @@ fr:
       product_overview:
         add_buy_price: Ajouter un prix d'achat
         close: fermer
-        latest_transaction: Dernières Transactions
+        latest_transaction: Dernièrs mouvements de stock
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
         no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
@@ -519,7 +519,7 @@ fr:
       show:
         back: Retour
         confirm_delete: Êtes-vous sûre de vouloir supprimer ? L'utilisateur ne sera plus traçable sur les Rapports?
-        last_transactions: Dernières transactions
+        last_transactions: Dernièrs Mouvements de stock
         more_transactions: Plus de Transactions
         performance: Performance
       update:
@@ -548,10 +548,9 @@ fr:
       index:
         Warehouse_list: Liste des Entrepôts
         action: Action
-        confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
+        add_warehouse: ajouter un entrepôt
         description: Description
         name: Nom
-        to_warehouses_management: Vers la gestion de stock
       new:
         add_warehouse: Ajouter un Entrepôt
         back: retour
@@ -569,8 +568,10 @@ fr:
         add_inventory: Ajouter un inventaire
         add_stock: Entrée en stock
         back: Retour
+        confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
+        delete_warehouse: Supprimer cet Entrepot
         description: Description
-        last_transactions: Dernières Transactions
+        last_transactions: Dernièrs Mouvements de stock
         link4: Liste de toutes les Transactions
         name: Nom
         panel_heading: Entrepôt / Magasin
@@ -760,18 +761,15 @@ fr:
       who_are_we: Qui sommes nous?
     navs:
       manufacturing_nav:
+        machines: Machines
         production_board: Tableau de Production
         productions_list: Listes des productions
       ordering_nav:
-        ordering_board: Tableau de Commande
-        orders_list: Listes des commandes
-      settings_nav:
-        add_warehouse: Ajouter Entrepot
         customers: Clients
-        machines: Machines
-        product_categories: Catégories D'articles
+        ordering_board: Tableau des Commandes
+      settings_nav:
+        product_categories: Catégories Des Articles
         products: Articles
-        warehouses: Entrepots
       sidenav_core:
         board: Tableau de bord
         configuration: Administarion et Configuration
@@ -782,6 +780,7 @@ fr:
         stock: Stock
         supply: Fournisseurs
       stock_nav:
+        add_warehouse: Ajouter Entrepot
         articles_overview: Navigateur des articles
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock
@@ -804,6 +803,7 @@ fr:
         back: Retour
         panel_heading: Modifier la station
       index:
+        add_machine: Ajouter une machine
         panel_heading: Liste des Stations / Chaines
       new:
         back: Retour
@@ -888,6 +888,7 @@ fr:
       edit:
         back: Retour
       index:
+        add_customer: Ajouter un client
         no_customers: Aucun client dans la base de données. Ajouter tout d'abord un Client.
         panel_heading: Liste des Clients
       new:
@@ -912,6 +913,7 @@ fr:
       form:
         choose_customer: Choisir un Client
       index:
+        add_order: Ajouter une nouvelle commande
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.
         orders_list: Liste des Commandes
       new:
@@ -947,6 +949,8 @@ fr:
   partials:
     searchable_nav:
       choose_a: Choisissez Un
+    subnav_search:
+      search: Rechercher
   portal_core:
     backend:
       foreign_orders:

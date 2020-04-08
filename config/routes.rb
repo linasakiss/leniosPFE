@@ -14,7 +14,7 @@ Rails.application.routes.draw do
     ## Frontend (Website)
     get '/', to: redirect("/#{ I18n.default_locale }")
 
-    scope "/:locale" do
+    scope "/:locale", constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ }do
       root 'frontend/pages#index', as: :frontend_root
 
       scope module: :frontend do
@@ -113,7 +113,7 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :warehouses do
+      resources :warehouses, expect: [:index] do
         member do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'
         end

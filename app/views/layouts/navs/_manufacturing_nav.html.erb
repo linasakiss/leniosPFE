@@ -1,4 +1,5 @@
 <ul>
   <li class="<%= 'active' if action_name == 'production_board' %>"><%= link_to production_board_path do %><i class="material-icons">developer_board</i><%= t('.production_board')%> </span><% end %> </li>
   <li class="<%= 'active' if controller_name == 'productions' && action_name == 'index' %>"><%= link_to productions_path do %><i class="material-icons">library_books</i><%= t('.productions_list')%><% end %></li>
+  <li class="<%= 'active' if controller_name == 'machines' %>"><%= link_to machines_path do %><i class="material-icons">settings_applications</i><%= t('.machines')%><% end %></li>
 </ul>

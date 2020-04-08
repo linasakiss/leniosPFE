@@ -2,65 +2,55 @@
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.orders.index') %>
 <% end %>
-<div class="search-bar-wrapper">
-  <div class="row">
-    <div class="col s11">
-      <nav class="search-bar" style="position: relative;z-index: 1;">
-        <div class="nav-wrapper">
-          <%= form_tag orders_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
-            <div class="input-field">
-              <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
-              <label class="label-icon" for="search"><i class="material-icons">search</i></label>
-              <i class="material-icons" id="hide-search">close</i>
-            </div>
-          <% end %>
-        </div>
-      </nav>
-    </div>
-    <div class="col s1 filter-icon center-align">
-      <i class="material-icons small" id="hide-search">filter_list</i>
-    </div>
+
+<% content_for :subnav do %>
+  <%= render 'partials/subnav_search', path: orders_path %>
+  <%= render 'partials/subnav_link', path: '#', text: 'Filters', icon_key: 'filter_list', class_name: 'filter-icon' %>
+  <div class="center-align">
+    <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add_circle_outline' %>
   </div>
-  <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
-        <!-- Order Type Filter -->
-    <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
-      <% if params['step'].present? %>
-        <%= params[:step] %>
-      <% else %>
-        Étape
-      <% end %>
-    </a>
+<% end %>
 
-    <ul id='dropdown1' class='dropdown-content'>
-      <li><a href="/orders?customer=<%= params['customer']%>">All</a></li>
-      <% %w[pending production stocked delivered archived].each do |step| %>
-        <li><a href="/orders?customer=<%= params['customer']%>&step=<%= step%>"><%= step %></a></li>
-      <% end %>
-    </ul>
+<div class="row filters <%= 'hide' if params.keys.count < 3 %>">
+      <!-- Order Type Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+    <% if params['step'].present? %>
+      <%= params[:step] %>
+    <% else %>
+      Étape
+    <% end %>
+  </a>
 
-    <a class='dropdown-trigger btn' href='#' data-target='dropdown2'>
-      <% if params['customer'].present? %>
-        <%= @customer.name %>
-      <% else %>
-        client
-      <% end %>
-    </a>
+  <ul id='dropdown1' class='dropdown-content'>
+    <li><a href="/orders?customer=<%= params['customer']%>">All</a></li>
+    <% %w[pending production stocked delivered archived].each do |step| %>
+      <li><a href="/orders?customer=<%= params['customer']%>&step=<%= step%>"><%= step %></a></li>
+    <% end %>
+  </ul>
 
-    <ul id='dropdown2' class='dropdown-content'>
-      <li><a href="/orders?step=<%= params['step']%>">All</a></li>
-      <% @customers.each do |customer| %>
-        <li><a href="/orders?step=<%= params['step']%>&customer=<%= customer.id%>"><%= customer.name %></a></li>
-      <% end %>
-    </ul>
-  </div>
+  <a class='dropdown-trigger btn' href='#' data-target='dropdown2'>
+    <% if params['customer'].present? %>
+      <%= @customer.name %>
+    <% else %>
+      client
+    <% end %>
+  </a>
+
+  <ul id='dropdown2' class='dropdown-content'>
+    <li><a href="/orders?step=<%= params['step']%>">All</a></li>
+    <% @customers.each do |customer| %>
+      <li><a href="/orders?step=<%= params['step']%>&customer=<%= customer.id%>"><%= customer.name %></a></li>
+    <% end %>
+  </ul>
+
+   <a class="btn-floating waves-effect waves-light red accent-2" href="/orders"><i class="material-icons">close</i></a>
 </div>
 
+
 <div class="panel">
-    <div class="panel-heading">
+    <%= render 'partials/pages_toggle', paths: [board_orders_path, orders_path], icons: ['featured_video', 'format_list_bulleted'] %>
+    <div class="panel-heading">  
         <h4><%= t('.orders_list') %> <span class="badge">total  <%= @orders.count %></span></h4>
-        <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_order_path, class: "btn-floating #{ 'pulse' unless Order.any? }"  %>
-        </div>
     </div>
     <div class="panel-body ">
       <% if @orders.any? %>
