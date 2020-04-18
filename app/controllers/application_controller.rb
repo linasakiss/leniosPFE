@@ -12,14 +12,6 @@ class ApplicationController < ActionController::Base
   protected
 
   def default_url_options
-    if Rails.env.production?
-      { host: 'bivision.cloud' }
-    elsif Rails.env.staging?
-      { host: 'bivision-stage.blockbrains.solutions' }
-    elsif Rails.env.development?
-      { host: 'bivision.localhost' }
-    else
-      {}
-    end
+    { host: Rails.configuration.x.host.name }
   end
 end

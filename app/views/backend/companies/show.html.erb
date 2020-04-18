@@ -31,7 +31,7 @@
         <div class="row">
             <div class="col m6 s12">
                 <dl class="info-caption">
-                    <dt><%= @current_company.subdomain %>.bivision.cloud</dt>
+                    <dt><%= "#{@current_company.subdomain}.#{Rails.configuration.x.host.name}" %></dt>
                     <dd>url</dd>
                 </dl>
             </div>
@@ -43,19 +43,19 @@
             </div>
             <div class="col m6 s12">
                 <dl class="info-caption">
-                    <dt><%= @current_company.address %></dt>
+                    <dt><%= @current_company.address.presence || 'N/A' %></dt>
                     <dd><%= t('activerecord.attributes.company.address') %></dd>
                 </dl>
             </div>
              <div class="col m6 s12">
                 <dl class="info-caption">
-                    <dt><%= @current_company.phone_number %></dt>
+                    <dt><%= @current_company.phone_number.presence || 'N/A' %></dt>
                     <dd><%= t('activerecord.attributes.company.phone_number') %></dd>
                 </dl>
             </div>
             <div class="center-align">
                 <dl class="info-caption">
-                    <dt><%= @current_company.email %></dt>
+                    <dt><%= @current_company.email.presence || 'N/A' %></dt>
                     <dd><%= t('activerecord.attributes.company.email') %></dd>
                 </dl>
             </div>

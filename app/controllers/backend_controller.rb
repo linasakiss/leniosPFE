@@ -10,7 +10,7 @@ class BackendController < ApplicationController
 
   def default_url_options
     if Rails.env.production?
-      { host: "https://#{@current_company.subdomain}.bivision.cloud" }
+      { host: "https://#{@current_company.subdomain}.#{Rails.configuration.x.host.name}" }
     else
       {}
     end

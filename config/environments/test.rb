@@ -48,8 +48,5 @@ Rails.application.configure do
   # Raises error for missing translations
   # config.action_view.raise_on_missing_translations = true
 
-  # Custom config
-  config.x.host.name = ENV.fetch('HOST_NAME', 'lvh.me:3000')
-
   I18n.available_locales = BIVISION_AVAILABLE_LANGUAGES.push(:en)
 end

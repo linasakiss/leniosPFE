@@ -72,3 +72,4 @@ app/assets/images/\.DS_Store
 \.DS_Store
 docker-compose-dev.yml
 ToDo.md
+.env.development.local

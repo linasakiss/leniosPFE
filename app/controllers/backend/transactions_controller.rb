@@ -91,7 +91,7 @@ module Backend
         transaction_type: 'in',
         date: @transaction.date,
         order_id: @transaction.order_id,
-        user: @current_user,
+        user: current_user,
         note: "#{t('.intern_transaction_from')} #{@warehouse.name}"
       )
     end

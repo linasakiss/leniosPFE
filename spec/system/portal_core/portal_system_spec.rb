@@ -39,8 +39,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     end
     
     ##Connecting portal user
-    portal_link = find('.portal_link').value
-    find('.portal_link').click
+    click_link id: 'copy-clipboard'
     fill_in 'user[email]', with: 'portaluser@gmail.com'
     fill_in 'user[password]', with: PortalUser.first.password
     click_button 'commit'

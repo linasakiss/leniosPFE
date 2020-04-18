@@ -9,6 +9,7 @@ module Backend
 
     def create
       @user = User.new(user_params)
+      @user.company = @current_company unless Rails.env.test?
       if @user.save
         redirect_to @user, notice: t('.user_created')
       else

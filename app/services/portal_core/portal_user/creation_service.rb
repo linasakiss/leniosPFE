@@ -15,6 +15,7 @@ module PortalCore
               @invite_password = Generator::Password.random
               @user.password = @invite_password
               @user.pending = true
+              @user.company = @portal.customer unless Rails.env.test?
               unless @user.save
                 add_error @user.errors.full_messages.join(', ')
                 return self

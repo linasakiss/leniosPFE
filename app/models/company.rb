@@ -1,7 +1,7 @@
 class Company < ApplicationRecord
   include WithUUID
 
-  EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation].freeze
+  EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
 
   validates_exclusion_of :subdomain, in: EXCLUDED_SUBDOMAINS,
                                      message: :not_authorized
@@ -43,16 +43,17 @@ class Company < ApplicationRecord
   has_many :portal_purchase_orders, through: :foreign_portals, source: :portal_orders
 
   # Callbacks
-  after_commit :create_tenant, on: :create
-  after_commit :create_roles, on: :create
+  after_create :create_tenant, :create_roles
 
   def create_tenant
     Apartment::Tenant.create(subdomain)
   end
 
   def create_roles
-    ROLES.each do |role|
-      Role.find_or_create_by(name: role)
+    Apartment::Tenant.switch(subdomain) do
+      ROLES.each do |role|
+        Role.find_or_create_by(name: role)
+      end
     end
   end
 end

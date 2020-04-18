@@ -63,7 +63,4 @@ Rails.application.configure do
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
 
   config.middleware.use Apartment::Elevators::Subdomain
-
-  # Custom config
-  config.x.host.name = ENV.fetch('HOST_NAME', 'bivision.localhost')
 end

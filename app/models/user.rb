@@ -3,7 +3,9 @@ class User < ApplicationRecord
   include WithUUID
   rolify
 
-  # has_many :user_portals, primary_key: :uuid, foreign_key: :uder_uuid, inverse_of: :portal_users, dependent: :destroy, class_name: 'Portal'
+  belongs_to :company, optional: true
+
+  # has_many :user_portals, primary_key: :uuid, foreign_key: :user_uuid, inverse_of: :portal_users, dependent: :destroy, class_name: 'Portal'
   has_and_belongs_to_many :companies, class_name: 'Company', join_table: 'company_users'
   has_many :transactions, dependent: :nullify
   has_many :productions, dependent: :nullify
@@ -31,4 +33,5 @@ class User < ApplicationRecord
   def assign_default_role
     add_role(:administrator) if User.all.count == 1
   end
+ 
 end

@@ -10,6 +10,7 @@ module Admin
 
     def create
       @user = User.new(employees_params)
+      @user.company = @company unless Rails.env.test?
       if @user.save
         redirect_to admin_company_user_path(@company, @user), notice: 'Utilisateur enregistré'
       else

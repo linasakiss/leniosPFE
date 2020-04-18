@@ -58,8 +58,9 @@
       <div class="col s12">
         <dl class="info-caption">
           <dt class="portal_link" > 
-            <i class="material-icons" onclick="copyClipboard()"> content_copy</i>
-            <%= link_to portal_link(@portal), portal_link(@portal), id:'copy_clipboard' %>
+            <%= link_to portal_link(@portal), portal_link(@portal), id:'copy-clipboard' %>
+
+            <a class="btn-floating" onclick="copyClipboard(this, '<%= t('.link_copied') %>')"><i class="material-icons">content_copy</i></a>
           </dt>
           <dd><%= t('activerecord.attributes.portal.link') %></dd>
         </dl>
@@ -76,37 +77,3 @@
     <%= render 'portal_core/backend/portals/partials/users' %>
   </div>
 </div>
-
-<script type="text/javascript">
-function copyClipboard() {
-var copyText = document.getElementById("copy_clipboard");
-
-text =  extractContent(copyText);
-const el = document.createElement('textarea');
-  el.value = text;
-  el.setAttribute('readonly', '');
-  el.style.position = 'absolute';
-  el.style.left = '-9999px';
-
-  document.body.appendChild(el);
-  const selected =    
-    document.getSelection().rangeCount > 0
-      ? document.getSelection().getRangeAt(0)  
-      : false;                                
-  el.select();                                
-  document.execCommand('copy');              
-  document.body.removeChild(el);              
-  if (selected) {                               
-    document.getSelection().removeAllRanges(); 
-    document.getSelection().addRange(selected);
-  }
-
-  alert("Copied the text: " + text);
-}
-
-function extractContent(s) {
-  var span = document.createElement('span');
-  span.innerHTML = s;
-  return span.textContent || span.innerText;
-};
-</script>

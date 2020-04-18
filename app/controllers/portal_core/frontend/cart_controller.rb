@@ -16,7 +16,7 @@ module PortalCore
         return redirect_to portal_frontend_path, alert: t('.duedate_alert') \
           if duedate_validation
 
-        @portal_order.submit!(portal_order_params.merge(user_uuid: @current_user.uuid))
+        @portal_order.submit!(portal_order_params.merge(user_uuid: current_user.uuid))
         redirect_to board_purchase_orders_path, notice: t('.notice')
       end
 

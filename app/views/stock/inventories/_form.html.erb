@@ -25,7 +25,7 @@
       <%= f.text_field :date, class: 'datepicker', value: @inventory.date || Time.now %>
     </div>
     <br>
-    <%= f.hidden_field :user_id, value: @current_user.id %>
+    <%= f.hidden_field :user_id, value: current_user.id %>
 
     <br>
 

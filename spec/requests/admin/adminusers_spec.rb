@@ -44,8 +44,9 @@ describe 'Adminusers', type: 'request' do
 
   describe 'Post company users by admin #create' do
     let(:company) { create(:company) }
+
     context 'with valid attributes' do
-      it 'creates the record in the databes' do
+      it 'creates the record in the database' do
         post admin_company_users_path(company.id), params: { user: attributes_for(:user) }
         Apartment::Tenant.switch(company.subdomain) do
           expect(User.count).to eq(1)
@@ -70,7 +71,7 @@ describe 'Adminusers', type: 'request' do
     end
   end
 
-  describe 'DElETE user from campanies by admin #destroy' do
+  describe 'DELETE user from campanies by admin #destroy' do
     let!(:company) { create(:company) }
 
     before do

@@ -114,12 +114,31 @@ fr:
         quantity: Quantitée
         type: Type
       user:
+        confirmation_sent_at: Date d'envoi de la confirmation
+        confirmation_token: Clé de confirmation du mot de passe
+        confirmed_at: Confirmé à
         created_at: Enregistré à
+        current_password: Mot de passe actuel
+        current_sign_in_at: Date de la connexion actuelle
+        current_sign_in_ip: IP de la connexion actuelle
         email: Email
+        encrypted_password: Mot de passe crypté
+        failed_attempts: Tentatives échouées
         firstname: Prénom
-        last_sign_in_at: Dernière date de connection
+        last_sign_in_at: Date de la dernière connexion
+        last_sign_in_ip: IP de la dernière connexion
         lastname: Nom
-        sign_in_count: Nombre de connexions
+        locked_at: Verrouillé à
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+        remember_created_at: Mémorisé à
+        remember_me: Se souvenir de moi ?
+        reset_password_sent_at: Clé de réinitialisation créée à
+        reset_password_token: Clé de réinitialisation du mot de passe
+        sign_in_count: Nombre des connexions
+        unconfirmed_email: Email non confirmé
+        unlock_token: Clé de déverrouillage
+        updated_at: Date de mise à jour
       workorder:
         produced_quantity: Quantitée produite
         product: Article
@@ -549,6 +568,7 @@ fr:
         Warehouse_list: Liste des Entrepôts
         action: Action
         add_warehouse: ajouter un entrepôt
+        confirm: confirmer
         description: Description
         name: Nom
       new:
@@ -589,19 +609,6 @@ fr:
     alert:
       tooltip:
         define_component_prices: 'Definissez les Prix d''achat des composantes en appuyant sur : $'
-  devise:
-    passwords:
-      new:
-        send_reset_password_instructions: Envoyez-moi des instructions pour réinitialiser mon mot de passe
-    sessions:
-      signed_in: Se connecter.
-    shared:
-      links:
-        didnt_receive_confirmation_instructions?: Vous n'avez pas reçu l'email' de confirmation ?
-        didnt_receive_unlock_instructions?: Vous n'avez pas reçu l'email de déblocage ?
-        forgot_your_password: Mot de passe oublié ?
-        sign_in: Se connecter
-        sign_up: Inscription
   frontend:
     pages:
       index:
@@ -760,6 +767,9 @@ fr:
       pricing: Tarifs
       who_are_we: Qui sommes nous?
     navs:
+      configuration_nav:
+        company: Configuration de la société
+        users: Employés / Utilisateurs
       manufacturing_nav:
         machines: Machines
         production_board: Tableau de Production
@@ -997,6 +1007,8 @@ fr:
             close: Fermer
             confirmation_message: Etes vous sure de vouloir retirer cet utilsateur du portail?
             portal_users_list: Utilisateurs du portail
+        show:
+          link_copied: Le lien du Portail a été copié!
         update:
           alert: Vous ne pouvez pas changer le client du portail.
           notice: La configuration du portail a été mise à jour.
@@ -1133,6 +1145,13 @@ fr:
         alert: Un problèmee est survenu, le fournisseur n'a pas été modifié
         notice: Fournisseur a été modifié avec succès
   users:
+    mailer:
+      reset_password_instructions:
+        change_my_password: Changer mon mot de passe maintenant
+        hello: Salut
+        line_1: Quelqu'un a demandé de changer votre mot de passe. Pour ceci, vous pouvez utiliser ce lien
+        line_2: Si vous n'avez pas demander ceci, veuillez ignorer cet E-mail.
+        line_3: Votre mot de passe ne changera pas tant que vous n'aurez pas accédé au lien ci-dessus et n'en aurez pas créé un nouveau.
     sessions:
       order_alert: Un Problème est survenue
       order_notice3: La Commande a été ajoutée avec succèss

@@ -29,7 +29,7 @@
         <div class="row">
           <div class="col m6 s12">
             <dl class="info-caption">
-                <dt><%= @company.subdomain %>.bivision.cloud</dt>
+                <dt><%= "#{@company.subdomain}.#{Rails.configuration.x.host.name}" %></dt>
                 <dd>url</dd>
             </dl>
           </div>

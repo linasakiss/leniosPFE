@@ -7,7 +7,7 @@
           <%= f.text_field :subdomain, placeholder: 'subdomaine' %>
         </div>
         <div class="col s6">
-            .bivision.cloud
+            <%= ".#{Rails.configuration.x.host.name}" %>
         </div>
       </div>
       <% end %>

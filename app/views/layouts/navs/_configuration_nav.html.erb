@@ -1,4 +1,4 @@
 <ul>
-  <li class="<%= 'active' if controller_name == 'users' %>"><%= link_to users_path do %><i class="material-icons">supervisor_account</i>Employés / Utilisateurs</a><% end %></li>
-  <li class="<%= 'active' if controller_name == 'companies' %>"><%= link_to company_path(@current_company) do %><i class="material-icons">business</i>Configuration de la société</a><% end %></li>
+  <li class="<%= 'active' if controller_name == 'users' %>"><%= link_to users_path do %><i class="material-icons">supervisor_account</i><%= t('.users') %></a><% end %></li>
+  <li class="<%= 'active' if controller_name == 'companies' %>"><%= link_to company_path(@current_company) do %><i class="material-icons">business</i><%= t('.company') %></a><% end %></li>
 </ul>

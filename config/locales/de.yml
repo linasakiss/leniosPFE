@@ -114,12 +114,31 @@ de:
         quantity: Menge
         type: Typ
       user:
-        created_at: Regestrierung am
+        confirmation_sent_at: Bestätigung gesendet am
+        confirmation_token: Bestätigungs-Token
+        confirmed_at: Bestätigt am
+        created_at: Erstellt am
+        current_password: Bisheriges Passwort
+        current_sign_in_at: Aktuelle Anmeldung vom
+        current_sign_in_ip: IP der aktuellen Anmeldung
         email: E-Mail
+        encrypted_password: Verschlüsseltes Passwort
+        failed_attempts: Fehlversuche
         firstname: Vorname
-        last_sign_in_at: Letzter Sign-In
+        last_sign_in_at: Letzte Anmeldung am
+        last_sign_in_ip: IP der letzten Anmeldung
         lastname: Nachname
-        sign_in_count: Anzahl der Verbindungen
+        locked_at: Gesperrt am
+        password: Passwort
+        password_confirmation: Passwortbestätigung
+        remember_created_at: Angemeldet bleiben vom
+        remember_me: Angemeldet bleiben
+        reset_password_sent_at: Passwort-Zurücksetzen-E-Mail gesendet am
+        reset_password_token: Passwort-Zurücksetzen-Token
+        sign_in_count: Anzahl Anmeldungen
+        unconfirmed_email: Unbestätigte E-Mail-Adresse
+        unlock_token: Entsperrungs-Token
+        updated_at: Aktualisiert am
       workorder:
         produced_quantity: Menge produziert
         product: Artikel
@@ -166,7 +185,7 @@ de:
       subscription: Abonnement
       subscription_type: Abonnementtyp
       supplier: Versorger
-      user: Benutzer
+      user: Benutzer / Mitarbeiter
       warehouse: Lager
     pdfs:
       delivery_note_pdf:
@@ -549,6 +568,7 @@ de:
         Warehouse_list: Liste der Lager
         action: Aktion
         add_warehouse: Lager hinzufügen
+        confirm: bestätigen
         description: Beschreibung
         name: Name
       new:
@@ -569,6 +589,7 @@ de:
         add_stock: Einstieg ins Lager
         back: Zurück
         confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
+        delete_warehouse: Lager löschen
         description: Beschreibung
         last_transactions: Letzte Transaktionen
         link4: Liste aller Transaktionen
@@ -588,19 +609,6 @@ de:
     alert:
       tooltip:
         define_component_prices: 'Definieren Sie die Einkaufspreise der Komponenten durch Drücken von: $'
-  devise:
-    passwords:
-      new:
-        send_reset_password_instructions: Senden Sie mir Anweisungen zum Zurücksetzen meines Passworts
-    sessions:
-      signed_in: Einloggen
-    shared:
-      links:
-        didnt_receive_confirmation_instructions?: Haben Sie die Bestätigungsmail nicht erhalten?
-        didnt_receive_unlock_instructions?: Haben Sie die entsperrende E-Mail nicht erhalten?
-        forgot_your_password: Passwort vergessen?
-        sign_in: Einloggen
-        sign_up: Anmeldung
   frontend:
     pages:
       index:
@@ -759,10 +767,15 @@ de:
       pricing: Preise
       who_are_we: Wer sind wir
     navs:
+      configuration_nav:
+        company: Firmen Einstellungen
+        users: Mitarbeiter / Benutzer
       manufacturing_nav:
+        machines: Maschinen
         production_board: Produktionstabelle
         productions_list: Produktionslisten
       ordering_nav:
+        customers: Kunden
         ordering_board: Bestellungsübersicht
       settings_nav:
         product_categories: Artikel Kategorien
@@ -994,6 +1007,8 @@ de:
             close: schließen
             confirmation_message: Möchten Sie diesen Benutzer wirklich aus dem Portal entfernen?
             portal_users_list: Portalbenutzer
+        show:
+          link_copied: Portal Link wurde kopiert!
         update:
           alert: Sie können den Portal-Client nicht ändern.
           notice: Die Portalkonfiguration wurde aktualisiert.
@@ -1130,6 +1145,13 @@ de:
         alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht geändert
         notice: Lieferant wurde erfolgreich gewechselt
   users:
+    mailer:
+      reset_password_instructions:
+        change_my_password: Mein Passwort jetzt ändern
+        hello: Hallo
+        line_1: Jemand hat bei Ihre Leanios account eine Passwortänderung angefragt. Hierfür können Sie diesen Link verwenden
+        line_2: Wenn Sie dies nicht angefordert haben, ignorieren Sie bitte diese E-Mail.
+        line_3: Ihr Passwort ändert sich erst, wenn Sie auf den Link zugreifen und einen neuen erstellen.
     sessions:
       order_alert: Ein Problem ist aufgetreten
       order_notice3: Die Bestellung wurde erfolgreich hinzugefügt

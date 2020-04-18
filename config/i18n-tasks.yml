@@ -15,8 +15,9 @@ data:
 
   # Locale files or `File.find` patterns where translations are read from:
   read:
-    ## Default:
-    # - config/locales/%{locale}.yml
+    # Default:
+    - config/locales/%{locale}.yml
+    - config/locales/devise.%{locale}.yml
     ## More files:
     # - config/locales/**/*.%{locale}.yml
 
@@ -100,6 +101,8 @@ ignore_unused:
   - 'activerecord.errors.*'
   - 'activerecord.models.*'
   - 'components.alert.tooltip.*'
+  - 'devise.*'
+  - 'errors.messages.*'
 # - '{devise,kaminari,will_paginate}.*'
 # - 'simple_form.{yes,no}'
 # - 'simple_form.{placeholders,hints,labels}.*'

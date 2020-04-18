@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
   devise_for :adminusers, skip: [:registrations]
   devise_for :users, skip: [:registrations], controllers: {
-    sessions: 'users/sessions'
+    sessions: 'users/sessions',
+    passwords: 'users/passwords'
   }
-
 
   draw_async_views_routes
 
