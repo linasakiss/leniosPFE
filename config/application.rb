@@ -40,7 +40,7 @@ class Application < Rails::Application
     port: ENV['SMTP_SERVER_PORT'],
     domain: ENV['SMTP_SERVER_DOMAIN'],
     authentication: ENV['SMTP_SERVER_AUTHENTICATION'],
-    enable_starttls_auto: ENV.fetch('SMTP_SERVER_ENABLE_STARTTLS_AUTO', 'false') == true,
+    enable_starttls_auto: ENV.fetch('SMTP_SERVER_ENABLE_STARTTLS_AUTO', 'false') == 'true',
     user_name: ENV['SMTP_SERVER_USER_NAME'],
     password: ENV['SMTP_SERVER_PASSWORD']
   }
