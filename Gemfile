@@ -97,6 +97,7 @@ group :development, :test do
   gem 'rspec-rails'
   gem 'rubocop'
   gem 'rubocop-performance'
+  gem 'dotenv-rails'
 end
 
 group :development do

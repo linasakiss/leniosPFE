@@ -128,6 +128,10 @@ GEM
       warden (~> 1.2.3)
     diff-lcs (1.3)
     docile (1.3.2)
+    dotenv (2.7.5)
+    dotenv-rails (2.7.5)
+      dotenv (= 2.7.5)
+      railties (>= 3.2, < 6.1)
     easy_translate (0.5.1)
       thread
       thread_safe
@@ -435,6 +439,7 @@ DEPENDENCIES
   color-generator
   database_cleaner
   devise (~> 4.4)
+  dotenv-rails
   easy_translate
   exception_notification
   factory_bot_rails

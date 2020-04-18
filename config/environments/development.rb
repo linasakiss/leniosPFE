@@ -65,5 +65,5 @@ Rails.application.configure do
   config.middleware.use Apartment::Elevators::Subdomain
 
   # Custom config
-  config.x.host.name = 'bivision.localhost' || 'lvh.me:3000'
+  config.x.host.name = ENV.fetch('HOST_NAME', 'bivision.localhost')
 end

@@ -31,7 +31,7 @@ Rails.application.configure do
   config.action_controller.allow_forgery_protection = false
 
   # Store uploaded files on the local file system in a temporary directory
-  config.active_storage.service = :test
+  config.active_storage.service = :local
 
   config.action_mailer.perform_caching = false
 
@@ -49,7 +49,7 @@ Rails.application.configure do
   # config.action_view.raise_on_missing_translations = true
 
   # Custom config
-  config.x.host.name = 'lvh.me:3000'
+  config.x.host.name = ENV.fetch('HOST_NAME', 'lvh.me:3000')
 
   I18n.available_locales = BIVISION_AVAILABLE_LANGUAGES.push(:en)
 end

@@ -1,4 +1,4 @@
 Recaptcha.configure do |config|
-  config.site_key  = Rails.application.credentials.dig(:google_recaptcha, :site_key)
-  config.secret_key = Rails.application.credentials.dig(:google_recaptcha, :secret_key)
+  config.site_key = ENV.fetch('GOOGLE_RECAPTCHA_SITE_KEY', nil)
+  config.secret_key = ENV.fetch('GOOGLE_RECAPTCHA_SECRET_KEY', nil)
 end

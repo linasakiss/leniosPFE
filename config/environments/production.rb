@@ -14,10 +14,10 @@ Rails.application.configure do
 
   config.middleware.use ExceptionNotification::Rack,
   slack: {
-    webhook_url:  'https://hooks.slack.com/services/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',
-    channel:     '#app-stack-logs-ci',
+    webhook_url: ENV['SLACK_WEBHOOK_URL'],
+    channel: ENV['SLACK_CHANNEL'],
     additional_parameters: { mrkdwn: true },
-    username: 'BIVISION-PRODUCTION'
+    username: ENV['SLACK_USERNAME']
   }
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local       = false
@@ -48,7 +48,7 @@ Rails.application.configure do
   # config.action_dispatch.x_sendfile_header = 'X-Accel-Redirect' # for NGINX
 
   # Store uploaded files on the local file system (see config/storage.yml for options)
-  config.active_storage.service = :digitalocean_production
+  config.active_storage.service = :digitalocean
 
   # Mount Action Cable outside main process or domain
   # config.action_cable.mount_path = nil
@@ -60,7 +60,7 @@ Rails.application.configure do
 
   # Use the lowest log level to ensure availability of diagnostic information
   # when problems arise.
-  config.log_level = :debug
+  config.log_level = ENV.fetch('LOG_LEVEL','debug').to_sym
 
   # Prepend all log lines with the following tags.
   config.log_tags = [ :request_id ]
@@ -104,5 +104,5 @@ Rails.application.configure do
   config.middleware.use Apartment::Elevators::Subdomain
 
    # Custom config
-   config.x.host.name = 'bivision.cloud'
+   config.x.host.name = ENV['HOST_NAME']
 end
