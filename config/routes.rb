@@ -155,6 +155,7 @@ Rails.application.routes.draw do
           resources :inventory_items, only: %i[new create destroy]
           member do
             put 'confirm'
+            get 'generate_inventory_pdf', to: 'inventories#generate_pdf'
           end
         end
       end

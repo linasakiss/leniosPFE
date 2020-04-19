@@ -30,10 +30,16 @@ fr:
         order: Commande
         warehouse: Entrepot / Magasin
       inventory:
+        agree: Valider
+        bad_quantity: Seuil Quantitée a Marquer en rouge
         balance_accuracy: Précision
         confirmed: confirmé?
         date: Date
+        disagree: Retour
         number: 'Inventaire N:'
+        pdf_downlod: Téléchargement PDF
+        product_buy_price: Prix ​​d'achat de l'article
+        product_sell_price: Prix de vente de l'article
         sync_stock: Synchroniser Stock.
         warehouse: Entrepôt
       machine:
@@ -194,6 +200,18 @@ fr:
         product_designation: Désignation de l'article
         quantity: Quantitée
         total_quantity: Quantitée Totale
+      inventory_pdf:
+        buy_price: prix d'achat
+        date: Date
+        inventory: Inventaire
+        product_name: Désignation Article
+        quantity: Quantitée
+        sell_price: prix de vente
+        total_buy_price: prix d'achat Total
+        total_cost_price: Cout Total
+        total_quantity: Quantitée Totale
+        total_sell_price: prix de vente Total
+        warehouse_name: Nom Entrepôt
   admin:
     companies:
       edit:
@@ -1066,13 +1084,20 @@ fr:
         no_inventories: Cet entrepôt n'a pas encore d'inventaires
         title: Liste des Inventaires
       show:
+        advanced_functions: Fonctions Avancées
         confirm_and_sync: Confirmer et synchroniser le stock
         confirm_only: Confirmer Seulement
         confirmation_message: Les Quantitées des articles de cet entrepot sera synchroniser avec les quantitées de cet inventaire. Les Articles non présents sur cette liste seront remis à zero Confirmer ?
+        download: Download
         draft: "(Brouillon)"
+        from: Tapez a partir de quel Quantitée
         inventory_items_list: Liste des articles
+        mark_quantity: Intervalle de quantitée a marquer en Vert (Les quantitées hors de l'intervalle seront marquer en rouge)
         no_inventory_items: Ajouter des Articles a cet inventaire
+        range_end: Fin Intervalle
+        range_start: Debut Intervalle
         sync_stock_description: Les Quantitées des articles de cet entrepot sera synchroniser avec les quantitées de cet inventaire. Les Articles non présents sur cette liste seront remis à zero.
+        to: Tapez jusqu'a quel Quantitée
     inventory_items:
       alerts:
         impossible_operation: L'opération n'est pas possible! L'inventaire est deja confirmé

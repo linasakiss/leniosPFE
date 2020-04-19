@@ -29,6 +29,18 @@ en:
       user:
         one: User
         other: Users
+      inventory:
+        balance_accuracy: Balance Accuracy
+        confirmed: confirmed?
+        date: Date
+        number: 'Number'
+        product_buy_price: Product Buy Price
+        product_sell_price: Product Sell Price
+        sync_stock: Sync Stock.
+        warehouse: Warehouse
+        agree: AGREE
+        disagree: DISAGREE
+        pdf_download: PDF Download  
   devise:
     confirmations:
       confirmed: Your email address has been successfully confirmed.

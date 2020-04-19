@@ -30,10 +30,16 @@ de:
         order: Bestellung
         warehouse: Lager / Geschäft
       inventory:
+        agree: Weiter
+        bad_quantity: Seuil Quantitée a Marquer en rouge
         balance_accuracy: Genauigkeit
         confirmed: Bestätigen?
         date: Datum
+        disagree: Abbrechen
         number: 'Inventar Nummer:'
+        pdf_downlod: PDF herunterladen
+        product_buy_price: Prix ​​d'achat du produit
+        product_sell_price: Produit vendre Prix
         sync_stock: Bestand synchronisieren
         warehouse: Lager
       machine:
@@ -194,6 +200,18 @@ de:
         product_designation: Artikelbezeichnung
         quantity: Menge
         total_quantity: Gesamtmenge
+      inventory_pdf:
+        buy_price: Kaufpreis
+        date: Date
+        inventory: Inventar
+        product_name: Artikelname
+        quantity: Menge
+        sell_price: Verkaufspreis
+        total_buy_price: Gesamtkaufpreis
+        total_cost_price: Gesamtkosten
+        total_quantity: Gesamtmenge
+        total_sell_price: Gesamtverkaufspreis
+        warehouse_name: Lagername
   admin:
     companies:
       edit:
@@ -568,7 +586,7 @@ de:
         Warehouse_list: Liste der Lager
         action: Aktion
         add_warehouse: Lager hinzufügen
-        confirm: bestätigen
+        confirm: Bestätigen
         description: Beschreibung
         name: Name
       new:
@@ -771,11 +789,11 @@ de:
         company: Firmen Einstellungen
         users: Mitarbeiter / Benutzer
       manufacturing_nav:
-        machines: Maschinen
+        machines: Anlagen / Stationen
         production_board: Produktionstabelle
         productions_list: Produktionslisten
       ordering_nav:
-        customers: Kunden
+        customers: Kundenliste
         ordering_board: Bestellungsübersicht
       settings_nav:
         product_categories: Artikel Kategorien
@@ -1066,13 +1084,20 @@ de:
         no_inventories: Dieses Lager hat noch keine Lagerbestände
         title: Liste der Lagerbestände
       show:
+        advanced_functions: Mehr Funktionen
         confirm_and_sync: Bestand bestätigen und synchronisieren
         confirm_only: Nur bestätigen
         confirmation_message: Die Mengen der Artikel in diesem Lager werden mit den Mengen dieses Inventars synchronisiert. Nicht in dieser Liste enthaltene Elemente werden zurückgesetzt. Bestätigen?
+        download: Herunterladen
         draft: "(Entwurf)"
+        from: Geben Sie die minimale Menge ein
         inventory_items_list: Liste der Artikel
+        mark_quantity: Geben Sie den Intervall der Grün markiert werden soll.
         no_inventory_items: Fügen Sie Artikel zu diesem Inventar hinzu
+        range_end: Min. Menge
+        range_start: Max. Menge
         sync_stock_description: Die Mengen der Artikel in diesem Lager werden mit den Mengen dieses Inventars synchronisiert. Nicht in dieser Liste enthaltene Elemente werden zurückgesetzt.
+        to: Geben Sie die maximale Menge ein
     inventory_items:
       alerts:
         impossible_operation: Dieser Vorgang ist nicht möglich! Das Inventar ist bereits bestätigt
