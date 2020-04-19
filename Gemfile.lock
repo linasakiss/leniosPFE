@@ -120,6 +120,11 @@ GEM
     crass (1.0.6)
     database_cleaner (1.8.3)
     debug_inspector (0.0.3)
+    delayed_job (4.1.8)
+      activesupport (>= 3.0, < 6.1)
+    delayed_job_active_record (4.1.4)
+      activerecord (>= 3.0, < 6.1)
+      delayed_job (>= 3.0, < 5)
     devise (4.7.1)
       bcrypt (~> 3.0)
       orm_adapter (~> 0.1)
@@ -297,6 +302,7 @@ GEM
     rb-fsevent (0.10.3)
     rb-inotify (0.10.1)
       ffi (~> 1.0)
+    rb-readline (0.5.5)
     recaptcha (5.4.1)
       json
     regexp_parser (1.7.0)
@@ -438,6 +444,7 @@ DEPENDENCIES
   coffee-rails (~> 4.2)
   color-generator
   database_cleaner
+  delayed_job_active_record
   devise (~> 4.4)
   dotenv-rails
   easy_translate
@@ -470,7 +477,9 @@ DEPENDENCIES
   rails-controller-testing
   rails-i18n
   rails_sortable
+  rb-readline
   recaptcha
+  request_store
   rolify
   rspec-rails
   rubocop
