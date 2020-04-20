@@ -92,6 +92,7 @@ gem 'prawn'
 gem 'prawn-table', '~> 0.1.0'
 
 gem 'delayed_job_active_record'
+gem 'daemons'
 
 group :development, :test do
   gem 'byebug', platform: :mri
