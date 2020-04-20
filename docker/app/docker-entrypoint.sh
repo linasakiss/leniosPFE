@@ -8,7 +8,7 @@ case $1 in
   ;;
 
   delayed_jobs)
-    exec bin/delayed_jobs_worker
+    exec bin/delayed_job_worker
   ;;
 
   *)
