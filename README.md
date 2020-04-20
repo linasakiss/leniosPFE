@@ -48,8 +48,16 @@ rails db_examples:seed_dummy
 
 ### Run the App
 
+* Start Rails
+
 ```
-rails s
+make rails
+```
+
+* Start DealyedJobs
+
+```
+make delayed_jobs
 ```
 
 * How to run the test suite

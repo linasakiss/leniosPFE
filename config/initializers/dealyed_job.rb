@@ -1,0 +1,25 @@
+
+Delayed::Worker.sleep_delay = ENV.fetch('DELAYED_JOB_SLEEP_DELAY', 2).to_i
+Delayed::Worker.default_priority = 10
+Delayed::Worker.destroy_failed_jobs = false
+Delayed::Worker.default_queue_name = ENV.fetch('DELAYED_JOB_DEFAULT_QUEUE', 'default')
+
+Delayed::Backend::ActiveRecord.configure do |config|
+  config.reserve_sql_strategy = :default_sql
+end
+
+class MultiTenantPlugin < ::Delayed::Plugin
+  callbacks do |lifecycle|
+    lifecycle.before(:enqueue) do |job|
+      job.tenant = Apartment::Tenant.current
+    end
+
+    lifecycle.around(:perform) do |worker, job, &block|
+      Apartment::Tenant.switch(job.tenant) do
+        block.call(worker, job)
+      end
+    end
+  end
+end
+
+Delayed::Worker.plugins << MultiTenantPlugin
