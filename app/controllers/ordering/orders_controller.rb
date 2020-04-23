@@ -19,7 +19,7 @@ module Ordering
 
     def index
       @customers = Customer.all
-      @orders = Order.external.includes(:customer).filtred_params(params).order(id: :desc)
+      @orders = Order.external.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
       @customer = Customer.find(params['customer']) if params['customer'].present?
     end
 

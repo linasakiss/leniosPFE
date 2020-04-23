@@ -3,7 +3,7 @@ module Ordering
     before_action :set_customer, only: %i[show edit update destroy]
 
     def index
-      @customers = Customer.all.filtred_params(params)
+      @customers = Customer.all.filtred_params(params).paginate(page: params[:page], per_page: 100)
     end
 
     def new
