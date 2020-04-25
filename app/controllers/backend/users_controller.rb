@@ -49,7 +49,7 @@ module Backend
     end
 
     def index
-      @users = User.active.order('created_at DESC')
+      @users = User.active.filtred_params(params).order('created_at DESC')
     end
 
     def show; end

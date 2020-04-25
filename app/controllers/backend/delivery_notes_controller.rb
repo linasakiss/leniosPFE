@@ -6,7 +6,7 @@ module Backend
     before_action :set_products, only: %w[new create edit update show]
 
     def index
-      @delivery_notes = DeliveryNote.includes(:order, :warehouse).order(number: :desc).paginate(page: params[:page], per_page: 100)
+      @delivery_notes = DeliveryNote.filtred_params(params).includes(:order, :warehouse).order(number: :desc).paginate(page: params[:page], per_page: 100)
     end
 
     def new

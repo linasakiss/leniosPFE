@@ -336,6 +336,7 @@ de:
         delivery_note_submit: Erstellen Sie einen Lieferschein
         number: Menge
       index:
+        add_delivery_note: Lieferschein hinzufügen
         first_message: Kein Lieferschein gefunden. Fügen Sie bitte zuerst die Lieferscheine hinzu.
         panel_heading: Liste der Lieferscheine
       nested_form:
@@ -550,6 +551,7 @@ de:
         back: Zurück
         edit_user: Benutzer bearbeiten
       index:
+        add_user: Benutzer hinzufügen
         users_list: Liste aller Benutzer
       new:
         add_user: Benutzer hinzufügen

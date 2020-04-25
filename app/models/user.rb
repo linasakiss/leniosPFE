@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   rolify
   include WithUUID
-  rolify
+  #rolify
 
   belongs_to :company, optional: true
 
@@ -34,6 +34,17 @@ class User < ApplicationRecord
     add_role(:administrator) if User.all.count == 1
   end
 
+  def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+
+    result = current_scope || self
+
+    if params[:search].present?
+			result = result.where('firstname ilike :search OR lastname ilike :search OR email ilike :search', search: "%#{params[:search].strip}%")
+    end
+
+    result
+  end
   # This method overwrites devise's own `send_devise_notification`
   # to capture all email notifications and enqueue it for background
   # processing instead of sending it inline as devise does by

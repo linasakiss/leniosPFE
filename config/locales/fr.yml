@@ -336,6 +336,7 @@ fr:
         delivery_note_submit: Créer Un Bon de Livraison
         number: Numero
       index:
+        add_delivery_note: Ajouter Un Bon de Livraison
         first_message: " Aucun bon de livraison trouvé. Ajouter d'abord les bons de livraison."
         panel_heading: Liste des Bons de Livraison
       nested_form:
@@ -550,6 +551,7 @@ fr:
         back: Retour
         edit_user: Modifier l'utilisateur
       index:
+        add_user: Ajouter un utilisateur
         users_list: Liste des Utilisateurs
       new:
         add_user: Ajouter un utilisateur
