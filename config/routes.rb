@@ -193,6 +193,7 @@ Rails.application.routes.draw do
         collection do
           get 'board'
           get 'received_orders'
+          get 'set_foreign_portals'
         end
       end
     end

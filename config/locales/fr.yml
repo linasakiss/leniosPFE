@@ -1155,6 +1155,7 @@ fr:
   supply:
     purchase_orders:
       board:
+        add_purchase_order: Ajouter un bon de commande
         purchase_orders: Liste des commandes d'achats
       confirmed_purchase_orders:
         confirmed: Confirmée
@@ -1166,6 +1167,11 @@ fr:
         items: Articles
       received_purchase_orders:
         received: Reçue
+      set_foreign_portals:
+        link: lien portail
+        massage: Désolé, vous n'avez pas encore reçu d'invitation à utiliser un portail fournisseurs
+        name: Nom du fournisseur
+        panel_heading: Fournisseur total
       submitted_purchase_orders:
         submitted: Envoyée
     suppliers:

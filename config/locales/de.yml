@@ -1155,6 +1155,7 @@ de:
   supply:
     purchase_orders:
       board:
+        add_purchase_order: Bestellformular hinzufügen
         purchase_orders: Portal Bestellungsliste
       confirmed_purchase_orders:
         confirmed: Bestätigt
@@ -1166,6 +1167,11 @@ de:
         items: Artikel
       received_purchase_orders:
         received: erhalten
+      set_foreign_portals:
+        link: Portal-Link
+        massage: Leider haben Sie noch keine Einladung zur Nutzung eines Lieferantenportals erhalten
+        name: Name des Lieferanten
+        panel_heading: Gesamtlieferant
       submitted_purchase_orders:
         submitted: Eingereicht
     suppliers:
