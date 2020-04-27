@@ -22,6 +22,16 @@ module PortalCore
         redirect_to portal_path(uuid: @portal.uuid), notice: t('.notice')
       end
 
+      def portal_invitation
+        @portal_user = PortalUser.find(params[:user_id])
+        if @portal_user
+          @portal_user.send_invitation_mail
+          redirect_to portal_path(uuid: @portal.uuid), notice: t('.notice')
+        else
+          redirect_to portal_path(uuid: @portal.uuid), alert: t('.alert')
+        end
+      end
+
       private
 
       def portal_user_params
@@ -30,3 +40,4 @@ module PortalCore
     end
   end
 end
+

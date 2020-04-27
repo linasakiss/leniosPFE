@@ -68,7 +68,10 @@ Rails.application.routes.draw do
       scope module: :backend do
         resources :portals, param: :uuid do
           resources :products, only: %i[new create destroy]
-          resources :users, only: %i[new create destroy]
+          resources :users, only: %i[new create destroy] do
+          #  get :portal_invitation
+            put :portal_invitation
+          end 
           resources :orders, only: [], param: :uuid do
             member do
               put 'confirm'

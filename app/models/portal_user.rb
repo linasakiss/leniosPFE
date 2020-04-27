@@ -7,4 +7,11 @@ class PortalUser < ApplicationRecord
       return User.find_by(uuid: user_uuid)
     end
   end
+
+  def send_invitation_mail
+    InvitationMailer.portal_invitation(self.id).deliver_now
+  end
+
 end
+
+

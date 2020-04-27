@@ -761,6 +761,18 @@ fr:
         apply_for_bivision: Déposer une demande pour utiliser
         bivision_power: Démontrez votre puissance d'innovation et de gestion moderne.
         company_name: Nom de la société
+  invitation_mailer:
+    portal_invitation:
+      customer: Cliente
+      dear: Chère
+      follow_orders: Suivre l'état des commandes
+      notice: vous invite sur un portail client dédié. Vous pouvez effectuer les actions suivantes à l'aide de la plateforme
+      order_history: Aperçu de l'historique des commandes
+      password: Mot de passe
+      portel_link: Lien du portail
+      request: Veuillez rejoindre et soutenir notre transformation numérique en soumettant vos commandes numériquement à notre entreprise.
+      submit_purches: Soumettre des bons de commande
+      user_name: Nom d'utilisateur
   layouts:
     frontend:
       Features: Fonctionnalités
@@ -1027,6 +1039,7 @@ fr:
             add_portal_user: Ajouter un utilisateur au portail
             close: Fermer
             confirmation_message: Etes vous sure de vouloir retirer cet utilsateur du portail?
+            invite: Inviter
             portal_users_list: Utilisateurs du portail
         show:
           link_copied: Le lien du Portail a été copié!
@@ -1049,6 +1062,9 @@ fr:
         form:
           add_to_portal: Ajouter comme utilisateur à ce portail
           portal_users_can_access_and_execute_orders_on_the_portal: Ces utilisateurs peuvent accéder et passer des commandes à travers de ce portail
+        portal_invitation:
+          alert: Votre e-mail d'invitation a échoué. Veuillez réessayer
+          notice: Votre e-mail d'invitation a été envoyé avec succès
     frontend:
       cart:
         submit_order:

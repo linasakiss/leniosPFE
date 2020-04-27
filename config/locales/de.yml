@@ -597,7 +597,7 @@ de:
       products:
         add_article: Artikel hinzufügen zu
         close: schließen
-        is_component: Rohstoff
+        is_component: ist Komponente
         is_final: Fertiges Produkt
         name: Name
         no_products: Dieses Lager hat noch keine Artikel
@@ -761,6 +761,18 @@ de:
         apply_for_bivision: Senden Sie eine Anfrage, um die Platfrom zu nutzen
         bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
         company_name: Firmenname
+  invitation_mailer:
+    portal_invitation:
+      customer: Kunde
+      dear: Lieber
+      follow_orders: Verfolgen Sie den Auftragsstatus
+      notice: lädt Sie zu einem speziellen Kundenportal ein. Sie können die folgenden Aktionen über die Plattform ausführen
+      order_history: Übersicht über die Bestellhistorie
+      password: Passwort
+      portel_link: Portal-Link
+      request: Schließen Sie sich unserer digitalen Transformation an und unterstützen Sie sie, indem Sie Ihre Bestellungen digital an unser Unternehmen senden.
+      submit_purches: Bestellungen abschicken
+      user_name: Benutzername
   layouts:
     frontend:
       Features: Merkmale
@@ -1027,6 +1039,7 @@ de:
             add_portal_user: Fügen Sie dem Portal einen Benutzer hinzu
             close: schließen
             confirmation_message: Möchten Sie diesen Benutzer wirklich aus dem Portal entfernen?
+            invite: Einladen
             portal_users_list: Portalbenutzer
         show:
           link_copied: Portal Link wurde kopiert!
@@ -1049,6 +1062,9 @@ de:
         form:
           add_to_portal: Als Benutzer zu diesem Portal hinzufügen
           portal_users_can_access_and_execute_orders_on_the_portal: Diese Benutzer können über dieses Portal auf Bestellungen zugreifen und diese aufgeben
+        portal_invitation:
+          alert: Ihre Einladungsmail ist fehlgeschlagen. Bitte versuche es erneut.
+          notice: Ihre Einladungsmail wurde erfolgreich gesendet
     frontend:
       cart:
         submit_order:

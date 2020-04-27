@@ -10,9 +10,9 @@
       <table class="responsive-table highlight">
         <thead>
           <tr>
-              <th><%= t('activerecord.attributes.user.email') %></th>
-              <th></th>
-              <th></th>
+            <th><%= t('activerecord.attributes.user.email') %></th>
+            <th></th>
+            <th></th>
           </tr>
         </thead>
 
@@ -22,7 +22,7 @@
               <td><%= pu.user.email %></td>
               <td>
                 <% if pu.user.pending %>
-                  <button class="btn">Inviter</button>
+                  <%= link_to t('.invite'), portal_user_portal_invitation_path(portal_uuid: @portal.uuid, user_id: pu.id ), method: :put, class: 'btn' %>
                 <% end %>
               </td>
               <td><%= link_to icon('delete'), portal_user_path(pu, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %></td>
@@ -54,3 +54,4 @@
       <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
   </div>
 </div>
+
