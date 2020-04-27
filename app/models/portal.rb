@@ -52,4 +52,15 @@ class Portal < ApplicationRecord
       end
     end
   end
+
+  def self.filtred_params(params)
+    result = current_scope || self
+    if params
+      customer_uuid = Customer.where('name LIKE ?', "%#{params}%").pluck(:uuid)
+      result.where(supplier_customer_id: customer_uuid) 
+    else
+      result
+    end
+  end
+
 end

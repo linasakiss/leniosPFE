@@ -1009,6 +1009,7 @@ fr:
             show_production_status: Afficher le progrés exacte des productions des commandes
             show_stock: Le client peut voir les quantités disponible dans mes entrepots.
         index:
+          add_portails: Ajouter des Portails
           no_portals: La liste est vide. Ajouter un Portail client
           panel_heading: Liste des Portails client
         new:

@@ -4,7 +4,7 @@ module PortalCore
       before_action :set_portal, only: %i[show edit update preview]
 
       def index
-        @portals = ::Portal.where(supplier: @current_company)
+        @portals = @current_company.portals.filtred_params(params[:search])
       end
 
       def new

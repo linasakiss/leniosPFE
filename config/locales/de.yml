@@ -1009,6 +1009,7 @@ de:
             show_production_status: Zeigen Sie den genauen Fortschritt der Produktionen der Bestellungen an
             show_stock: Der Kunde kann die in meinen Lagern verfügbaren Mengen einsehen.
         index:
+          add_portails: Portails hinzufügen
           no_portals: Die Liste ist leer. Neues Portal hinzufügen
           panel_heading: Liste der Kundenportale
         new:
