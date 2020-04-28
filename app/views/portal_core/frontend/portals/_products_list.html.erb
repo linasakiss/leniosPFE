@@ -1,6 +1,8 @@
  <div class="panel scroll-x">
   <div class="panel-heading">
-    <%= image_tag @portal.supplier.logo, width: '180px' if @portal.supplier.logo.attached? %>
+    <% Apartment::Tenant.switch(@portal.supplier.subdomain) do %>
+      <%= image_tag portal_external_image(@portal, @portal.supplier.logo), width: '180px' if @portal.supplier.logo.attached? %>
+    <% end %>
   </div>
   <div class="panel-body portal-products-list">
     <div class="row">

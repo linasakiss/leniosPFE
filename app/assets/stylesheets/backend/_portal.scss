@@ -25,6 +25,11 @@
   position: fixed;
   width:25%;
 
+  @media(max-width: 600px){
+    position: relative;
+    width: 100%;
+  }
+
   .collection{
     .collection-item{
       .quantity{

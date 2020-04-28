@@ -1,6 +1,6 @@
 <div class="card portal-order">
   <div class="card-content">
-    <small><b>ID: </b><%= portal_order.number %></small>
+    <small><b>ID: </b><%= portal_order.number.presence || 'N/A' %></small>
     <span class="card-title activator grey-text text-darken-4"><%= portal_order.portal.supplier_customer.name %><i class="material-icons right">more_vert</i><span class="activator new badge light-blue white-text" data-badge-caption="<%= t('.items') %>" ><%= portal_order.portal_order_items.count %></span></span>
     <% if portal_order.duedate %>
       <%= t('activerecord.attributes.portal_order.duedate') %>: <br class="hide-on-med-and-up">

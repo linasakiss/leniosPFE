@@ -44,6 +44,12 @@ RSpec.describe 'Portal System', type: :system, js: true do
     fill_in 'user[password]', with: PortalUser.first.password
     click_button 'commit'
     expect(page).to  have_text(@product.name)
+
+    ## Changing password
+    find('#change-password').click
+    fill_in 'user[password]', with: 'test1234'
+    fill_in 'user[password_confirmation]', with: 'test1234'
+    find('#submit-change-password').click
     
     ##Ordering a product
     within"#product_#{@product.id}" do
@@ -53,7 +59,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     end
     
     ## Confirming the product
-    within "#cart-placeholder" do
+    within ".cart-placeholder" do
       expect(page).to have_text(@product.name)
       expect(page).to have_text('100')
       click_button 'commit'

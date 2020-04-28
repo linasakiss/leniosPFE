@@ -120,7 +120,7 @@
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
         <li class="<%= 'active' if controller_name == 'users' || controller_name == 'companies' %>">
-          <a class="collapsible-header"><%= t('.configuration')%> <i class="material-icons">arrow_drop_down</i></span></a>
+          <a class="collapsible-header"><%= t('.configuration')%> <%= render 'backend/users/pending_users_badge' %> <i class="material-icons">arrow_drop_down</i></span></a>
           <div class="collapsible-body">
             <%= render 'layouts/navs/configuration_nav' %>
           </div>

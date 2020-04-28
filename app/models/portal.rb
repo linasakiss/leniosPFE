@@ -2,7 +2,6 @@ class Portal < ApplicationRecord
   belongs_to :supplier, class_name: 'Company'
   belongs_to :customer, class_name: 'Company'
   belongs_to :supplier_customer, class_name: 'Customer', foreign_key: :supplier_customer_id, inverse_of: :portal, primary_key: :uuid
-
   has_many :portal_products, dependent: :destroy
   has_many :portal_users, dependent: :destroy
   has_many :portal_orders, dependent: :nullify
@@ -56,7 +55,7 @@ class Portal < ApplicationRecord
   def self.filtred_params(params)
     result = current_scope || self
     if params
-      customer_uuid = Customer.where('name LIKE ?', "%#{params}%").pluck(:uuid)
+      customer_uuid = Customer.where('name iLIKE ?', "%#{params}%").pluck(:uuid)
       result.where(supplier_customer_id: customer_uuid) 
     else
       result

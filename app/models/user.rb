@@ -1,7 +1,6 @@
 class User < ApplicationRecord
   rolify
   include WithUUID
-  #rolify
 
   belongs_to :company, optional: true
 
@@ -11,12 +10,16 @@ class User < ApplicationRecord
   has_many :productions, dependent: :nullify
   has_one_attached :avatar
 
+  # Portal Associations
+  has_many :portal_users, foreign_key: :user_uuid, primary_key: :uuid, dependent: :destroy
+
   validates :email, presence: true
 
-  scope :active, -> { where(pending: false) }
+  scope :active, -> { where(pending: false, password_changed: true) }
   scope :pending, -> { where(pending: true) }
 
   after_commit :assign_default_role, on: :create
+  before_create :assign_company
 
   if Rails.env.production?
     devise :database_authenticatable, :registerable,
@@ -26,12 +29,20 @@ class User < ApplicationRecord
            :recoverable, :rememberable, :trackable, :validatable
   end
 
+  def assign_company
+    self.company = Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
   def full_name
     "#{firstname} #{lastname}"
   end
 
   def assign_default_role
-    add_role(:administrator) if User.all.count == 1
+    if User.all.count == 1 || User.active.count.zero?
+      add_role(:administrator)
+    else
+      add_role(:supply)
+    end
   end
 
   def self.filtred_params(params)
@@ -45,6 +56,24 @@ class User < ApplicationRecord
 
     result
   end
+
+  # !SECURITY! This method is the main security Flow for a new user in a company
+  # This user was invited by a supplier company via a Portal
+  # the first user that changes his password will become `active` and will be automatically administrator
+  # in this case, all other invited users will be set to pending, until they are accepted by an administrator
+  def change_password_flow(password_params)
+    ActiveRecord::Base.transaction do
+      update(password_params)
+      update(password_changed: true)
+      if User.active.count == 1
+        User.where.not(id: id).each do |user| 
+          user.remove_role(:administrator)
+          user.update(pending: true)
+        end
+      end
+    end
+  end
+
   # This method overwrites devise's own `send_devise_notification`
   # to capture all email notifications and enqueue it for background
   # processing instead of sending it inline as devise does by

@@ -2,11 +2,12 @@
   <%= bc_link @portal.supplier.name + " Portal" %>
 <% end %>
 
-<div class="row">
-  <div class="col s12 m8">
-    <%= render 'portal_core/frontend/portals/products_list' %>
-  </div>
-  <div class="col s12 m4" id="cart-placeholder">
-    <%= render 'portal_core/frontend/portals/cart' %>
-  </div>
+<div class="row hide-on-small-only">
+  <%= render 'portal_core/frontend/portals/desktop_view' %>
 </div>
+
+<div class="row hide-on-med-and-up">
+  <%= render 'portal_core/frontend/portals/mobile_view' %>
+</div>
+
+

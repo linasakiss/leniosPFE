@@ -49,7 +49,7 @@ html {
 }
 
 .bivision-gradient-bottom-portals{
-  background: linear-gradient(#2b347b 60%, #007fb2 90%) !important;
+  background: linear-gradient(#0b0963 60%, #007fb2 90%) !important;
 }
 
 
@@ -291,16 +291,11 @@ html {
 .main-content__title{
   color: #fff;
   text-transform: uppercase;
-  background: linear-gradient(to right, #6698d0 10%, #fff 50%, #6491ccbd 60%);
   background-size: auto auto;
   background-clip: border-box;
   background-size: 200% auto;
   color: #fff;
   background-clip: text;
-  text-fill-color: transparent;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: textclip 3s linear infinite;
   display: inline-block;
 }
 

@@ -7,6 +7,7 @@ class BackendController < ApplicationController
   before_action :find_company
   before_action :authenticate_user!
   before_action :set_locale
+  before_action :redirect_pending_users
 
   def default_url_options
     if Rails.env.production?
@@ -14,5 +15,9 @@ class BackendController < ApplicationController
     else
       {}
     end
+  end
+
+  def redirect_pending_users
+    return render 'backend/pages/pending_user' if current_user.pending 
   end
 end

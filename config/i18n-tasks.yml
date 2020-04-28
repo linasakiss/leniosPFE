@@ -103,6 +103,7 @@ ignore_unused:
   - 'components.alert.tooltip.*'
   - 'devise.*'
   - 'errors.messages.*'
+  - 'roles.*'
 # - '{devise,kaminari,will_paginate}.*'
 # - 'simple_form.{yes,no}'
 # - 'simple_form.{placeholders,hints,labels}.*'

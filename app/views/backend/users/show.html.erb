@@ -50,10 +50,10 @@
             <dl class="info-caption">
             <% @user.roles.each do |role| %>
                 <div class="chip cyan lighten-1 white-text">
-                <%= role.name %>
+                <%= role.translated_name %>
                 </div>
             <% end %>
-                <dd>Roles </dd>
+                <dd><%= t('.user_roles') %> </dd>
             </dl>
         </div>
     </div>

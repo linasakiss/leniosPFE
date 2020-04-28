@@ -1,37 +1,34 @@
-<div class="panel-heading">
-  <h4><%= t('.panel_heading') %> <span class="badge">total <%= @portals.count %></span></h4>     
-  <div class="action-box">
-    <%= button_tag icon('close_circle_outline'), class: "bt btn-floating #{ 'pulse'}" %>
+<div class="modal-content">
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.panel_heading') %> <span class="badge">total <%= @portals.count %></span></h4>     
+    </div>
+
+    <div>
+      <table class="responsive-table centered">
+        <% if @portals.present? %>
+          <thead>
+            <tr>
+              <th><%= t('.name') %></th>
+              <th><%= t('.link') %></th>
+            </tr>
+          </thead> 
+          <% @portals.each_with_index do |portal| %>
+            <tr>
+              <td><%= portal.supplier.name %></td>
+              <td><%= link_to portal_link(portal), portal_link(portal) %></td>
+            </tr>
+          <% end %>
+        <% else %>
+          <tr>
+            <td><p> <%= t('.massage') %> </p></td>
+          </tr>
+        <% end %>
+      </table>
+    </div>
   </div>
 </div>
 
-<div>
-  <table class="responsive-table centered">
-    <% if @portals.present? %>
-      <thead>
-        <tr>
-          <th><%= t('.name') %></th>
-          <th><%= t('.link') %></th>
-        </tr>
-      </thead> 
-      <% @portals.each_with_index do |portal| %>
-        <tr>
-          <td><%= portal.supplier.name %></td>
-          <td><%= link_to portal_link(portal), portal_link(portal) %></td>
-        </tr>
-      <% end %>
-    <% else %>
-      <tr>
-        <td><p> <%= t('.massage') %> </p></td>
-      </tr>
-    <% end %>
-  </table>
+<div class="modal-footer">
+  <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
 </div>
-
-<script type="text/javascript">
-  $(document).ready(function(){
-    $(".bt").click(function(){
-      $(".modal").hide();
-    });
-});
-</script>

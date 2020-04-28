@@ -4,7 +4,7 @@ module PortalCore
       portal_frontend_url(supplier_subdomain: portal.supplier.subdomain, subdomain: portal.customer.subdomain)
     end
 
-    def portal_article_image(portal, img)
+    def portal_external_image(portal, img)
       return rails_blob_url(img).gsub(portal.customer.subdomain, portal.supplier.subdomain) if img.attached?
       image_path('portal_core/not-found.png')
     end

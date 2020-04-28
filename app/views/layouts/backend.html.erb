@@ -40,6 +40,12 @@
       </div>
     </div>
 
+    <% unless controller_name == 'sessions' || controller_name == 'passwords'  %>
+      <% unless current_user.password_changed %>
+        <%= render 'shared/change_password' %>
+      <% end %>
+    <% end %>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 
     <% if Rails.env.production? %>

@@ -1,7 +1,7 @@
 module PortalCore
   module Frontend
     class CartController < PortalFrontendController
-      before_action :find_supplier_company, :find_portal, :check_foreign_portal_ownership, :find_order, :check_order_status
+      before_action :find_supplier_company, :find_portal, :permit_user_access, :check_foreign_portal_ownership, :find_order, :check_order_status
 
       def add_to_cart
         @portal_order.portal_order_items.new(portal_order_item_params)
@@ -19,6 +19,9 @@ module PortalCore
         @portal_order.submit!(portal_order_params.merge(user_uuid: current_user.uuid))
         redirect_to board_purchase_orders_path, notice: t('.notice')
       end
+
+      # def show
+      # end
 
       private
 

@@ -57,7 +57,7 @@ namespace :db_examples do
       ap '------------Creating  Warehouse------------'
 
       warehouse = Warehouse.find_or_create_by(name: 'warehouse_1', description: 'my main warehouse')
-      warehouse_2 =Warehouse.find_or_create_by(name: 'warehouse_2', description: 'another warehouse')
+      warehouse_2 = Warehouse.find_or_create_by(name: 'warehouse_2', description: 'another warehouse')
       bar.increment! 1
       ap warehouse
       ap warehouse_2

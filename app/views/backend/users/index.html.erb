@@ -20,27 +20,24 @@
         </div>
     </div>
     <div class="panel-body">
-        <table class="highlight responsive-table">
-          <thead>
-            <tr>
-              <th><%= t('activerecord.attributes.user.email') %></th>
-              <th><%= t('activerecord.attributes.user.firstname') %></th>
-              <th><%= t('activerecord.attributes.user.lastname') %></th>
-              <th><%= t('activerecord.attributes.user.created_at') %></th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @users.each do |user| %>
-                <tr>
-                  <td><%= link_to user.email, user %></td>
-                  <td><%= user.firstname %></td>
-                  <td><%= user.lastname %></td>
-                  <td><%= user.created_at %></td>
-
-                </tr>
-              <% end %>
-          </tbody>
-        </table>
+      <div class="row">
+        <div class="col s12">
+            <ul class="tabs bivision-shadow">
+                <li class="tab col s6"><a href="#active-users" class="active"><%= t('.active') %></a></li>
+                <li class="tab col s6"><a href="#pending-users"><%= render 'pending_users_badge' %> <%= t('.pending') %></a></li>
+            </ul>
+        </div>
+        <div id="active-users" class="col s12 p-1">
+            <br>
+            <%= render 'users', users: @users %>
+        </div>
+        <div id="pending-users" class="col s12 p-1">
+            <br>
+            <%= render 'pending_users', users: @pending_users %>
+        </div>
+    </div>
+        
+       
     </div>
 </div>
 

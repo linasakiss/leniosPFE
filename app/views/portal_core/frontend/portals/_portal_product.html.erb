@@ -1,7 +1,7 @@
 <div class="product-card" id="<%= dom_id(portal_product.product) %>">
   <div class="card">
     <% Apartment::Tenant.switch(@portal.supplier.subdomain) do %>
-      <div class="card-image" style="background-image:url('<%= portal_article_image(@portal, portal_product.product.picture) %>')">
+      <div class="card-image" style="background-image:url('<%= portal_external_image(@portal, portal_product.product.picture) %>')">
       </div>
     <% end %>
     <div class="card-content center-align">

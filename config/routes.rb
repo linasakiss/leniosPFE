@@ -42,7 +42,10 @@ Rails.application.routes.draw do
   # WITH SUBDOMAIN
   ######
   constraints(Constraints::SubdomainRequired) do
+    # Pages
     root 'backend/pages#index'
+
+    get 'pending_user', to: 'backend/pages#pending_user'
 
     I18n.available_locales.each do |lcl|
       get "/#{lcl}", to: redirect("/")
@@ -56,6 +59,7 @@ Rails.application.routes.draw do
       scope module: :frontend do
         get ':supplier_subdomain', to: 'portals#show', as: :frontend
         scope ':supplier_subdomain' do
+          # get 'cart/:uuid', to: 'cart#show', as: :order_cart
           post 'add_to_cart', to: 'cart#add_to_cart'
           delete 'remove_from_cart/:portal_order_item_id', to: 'cart#remove_from_cart', as: :remove_order_item
           post 'submit_order/:id', to: 'cart#submit_order', as: :submit_order
@@ -113,6 +117,7 @@ Rails.application.routes.draw do
       resources :users do
         member do
           patch 'update_avatar', constraints: {format: :js}
+          patch 'update_password'
         end
       end
 

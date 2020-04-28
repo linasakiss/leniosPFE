@@ -72,6 +72,8 @@ de:
         min_quantity: Anz. min.
         product: Artikel
         product_uuid: Artikel
+      portal_user:
+        user_uuid: Nutzer
       product:
         Type: Typ
         name: Name
@@ -168,6 +170,10 @@ de:
           attributes:
             product_uuid:
               has_already_product: existiert bereits in diesem Portal
+        portal_user:
+          attributes:
+            user_uuid:
+              has_already_user: existiert bereit in der liste
         product_category:
           attributes:
             name:
@@ -369,6 +375,9 @@ de:
         stock_management: Lagerverwaltung
         supply: EINKAUF
         supply_management: Einkauf und Lieferantenverwaltung
+      pending_user:
+        message: Ihre Nutzer muss von einem Administrator bestätigt werden.
+        notify_admins: Administartoren benachrichtigen
     prices:
       create:
         created: Der Preis wurde aktualisiert
@@ -551,20 +560,30 @@ de:
         back: Zurück
         edit_user: Benutzer bearbeiten
       index:
+        active: Aktive Benutzern
         add_user: Benutzer hinzufügen
+        pending: Nutzer Einladungen
         users_list: Liste aller Benutzer
       new:
         add_user: Benutzer hinzufügen
+      pending_users:
+        accept: Annhemen
+        action: Annhemen / Entfernen
+        invited_by: Eingeladen von
+        reject: Entfernen
       show:
         back: Zurück
         confirm_delete: Möchten Sie den Benutzer wirklich entfernen? Ist der Benutzer in Berichten nicht mehr nachverfolgbar?
         last_transactions: Letzte Transaktionen
         more_transactions: Weitere Transaktionen
         performance: Arbeitsleistung
+        user_roles: Nutzer Rollen
       update:
         user_updated: Benutzer erfolgreich aktualisiert
       update_avatar:
         notice: Ihr Profilbild wurde erfolgreich aktualisiert
+      update_password:
+        notice: Der Passwort wurde erfolgreich geändert
     versions:
       changes_header_production:
         change_requestor: verantwortlich
@@ -1077,6 +1096,25 @@ de:
           submit: send
         portal_product:
           order: bestellen
+  roles:
+    administrator: Administrator
+    finances: Finanzen
+    orders: Bestellungen
+    orders_admin: Admin Bestellungen
+    production: Produktion
+    production_admin: Admin Produktion
+    stock: Lager
+    stock_admin: Admin Lager
+    supply: Einkauf
+  shared:
+    change_password:
+      change_later: später ändern
+      change_now: jetzt ändern
+      change_password_now: Passwort jetzt ändern
+      change_your_password: Passwort ändern.
+      new_password: Neues Passwort
+      password_auto_generated_please_change: Ihre aktuelles Passwort wurde automatisch generiert. Bitte ändern Sie es jetzt.
+      password_missmatch: Achtung! Passwörter stimmen nicht überein.
   stock:
     inventories:
       confirm:
@@ -1163,15 +1201,17 @@ de:
         draft: Entwurf
       portal_purchase_order:
         receive: erhalten
+        to_portal: Zum Portal
       portal_purchase_order_items_badge:
         items: Artikel
       received_purchase_orders:
         received: erhalten
       set_foreign_portals:
+        close: Schließen
         link: Portal-Link
         massage: Leider haben Sie noch keine Einladung zur Nutzung eines Lieferantenportals erhalten
         name: Name des Lieferanten
-        panel_heading: Gesamtlieferant
+        panel_heading: lieferanten Portale
       submitted_purchase_orders:
         submitted: Eingereicht
     suppliers:

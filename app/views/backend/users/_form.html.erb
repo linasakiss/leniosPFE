@@ -35,7 +35,7 @@
     </div>
     <div class="field">
         <%= f.label :roles %><br>
-        <%= f.collection_select :role_ids, Role.all, :id, :name, {}, :multiple => 'true' %>
+        <%= f.collection_select :role_ids, Role.all, :id, :translated_name, {}, :multiple => 'true' %>
     </div>
     <br>
     <div class="actions">

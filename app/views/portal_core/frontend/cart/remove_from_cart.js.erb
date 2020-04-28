@@ -1,1 +1,5 @@
-$('#cart-placeholder').html("<%= j render 'portal_core/frontend/portals/cart' %>");
+$('.cart-placeholder').each(function( index ) {
+  $( this ).html("<%= j render 'portal_core/frontend/portals/cart' %>");
+});
+$('#portal-order-items-badge-placeholder').html("<%= j render 'portal_core/frontend/cart/portal_order_items_badge' %>");
+

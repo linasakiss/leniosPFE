@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_04_19_114417) do
+ActiveRecord::Schema.define(version: 2020_04_24_170625) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -273,6 +273,7 @@ ActiveRecord::Schema.define(version: 2020_04_19_114417) do
     t.string "password"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "status"
     t.index ["portal_id"], name: "index_portal_users_on_portal_id"
     t.index ["user_uuid"], name: "index_portal_users_on_user_uuid"
   end
@@ -459,8 +460,9 @@ ActiveRecord::Schema.define(version: 2020_04_19_114417) do
     t.boolean "admin", default: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.boolean "pending", default: false
+    t.boolean "password_changed", default: true
+    t.hstore "terms_accepted"
     t.bigint "company_id"
-    t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -553,7 +555,6 @@ ActiveRecord::Schema.define(version: 2020_04_19_114417) do
   add_foreign_key "transactions", "inventories"
   add_foreign_key "transactions", "orders"
   add_foreign_key "transactions", "products"
-  add_foreign_key "users", "companies"
   add_foreign_key "warehouses", "companies"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
