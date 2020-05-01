@@ -46,7 +46,7 @@ jobs:
       run: |
         RAILS_ENV=test bundle exec rspec
     - name: Build Docker Image
-      if: ${{ needs.rspec.result == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop') }}
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop') }}
       run: |
         export IMG_VERSION=${GITHUB_REF#refs/heads/}
         make build
