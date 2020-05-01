@@ -9,9 +9,8 @@ class PortalUser < ApplicationRecord
   end
 
   def send_invitation_mail
-    InvitationMailer.portal_invitation(self.id).deliver_now
+    InvitationMailer.portal_invitation(self.id).deliver_later
   end
-
 end
 
 

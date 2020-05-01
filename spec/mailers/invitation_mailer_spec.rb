@@ -20,17 +20,14 @@ RSpec.describe InvitationMailer, type: :mailer do
   end
 
   describe 'instructions' do
-
     it 'renders the mail' do
       @mail = InvitationMailer.portal_invitation(@portal_user.id).deliver_now
-      expect(@mail.subject).to eq("Invite to you !")
+      expect(@mail.subject).to eq( "#{@portal.supplier.name} invites you!")
       expect(@mail.to).to eq([@user.email])
       expect(@mail.body.encoded).to match(@portal.link)
       expect(@mail.body.encoded).to match(@portal_user.user.email)
       expect(@mail.body.encoded).to match(@portal_user.password)
     end
-
-  end 
-  
+  end
 end
 

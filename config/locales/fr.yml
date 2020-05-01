@@ -293,7 +293,7 @@ fr:
         choose_product: Choisir un Article
         edit: Modifier
         index: Articles
-        navigator: Navigateur des Articles
+        navigator: Articles
         new: Nouveau
         new_buy_price: Ajouter prix d'achat
       purchase_orders:
@@ -407,7 +407,7 @@ fr:
       index:
         no_product_category_found: Aucune Catégorie d'article Trouvée
         panel_heading: Liste des Catégories d'articles
-        product_navigator: Vers le navigateur des articles
+        product_navigator: Navigateur des articles
       new:
         link: Retour
         panel_heading: Ajouter une Catégorie d'article
@@ -439,6 +439,7 @@ fr:
         action: Action de stock
         delete: Supprimer
       index:
+        add_product: Ajouter un Article
         all: Tous
         final_product: Produit fini
         no_article_found: Pas d'articles trouvés. Ajouter tout d'abord des articles.
@@ -454,14 +455,13 @@ fr:
           characteristic: Caractéristique
           characteristic_placeholder: 'Example : Poids'
           confirmation_message: Êtes-vous sûre de vouloir supprimer cette Caractéristique?
-          product_characteristics: Caractéristiques de l'article
+          product_characteristics: Caractéristiques de l'article (Portail)
           value: valeur
         details:
           add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente a cet article
           code: Bar-code / QR-code
           customer_reference: Référence client
           final_product: Produit Fini
-          name: Nom
           price_history: Historique des prix
           raw_material: Matière première
           reference: Référence
@@ -530,6 +530,7 @@ fr:
       forms:
         modal_form:
           add_stock: Ajouter un mouvement de Stock à
+          close: Fermer
         transaction_form:
           date: Date
           quantity: quantités
@@ -782,12 +783,14 @@ fr:
         company_name: Nom de la société
   invitation_mailer:
     portal_invitation:
-      customer: Cliente
-      dear: Chère
+      customer: Client
+      dear: Cher
       follow_orders: Suivre l'état des commandes
-      notice: vous invite sur un portail client dédié. Vous pouvez effectuer les actions suivantes à l'aide de la plateforme
-      order_history: Aperçu de l'historique des commandes
+      have_already_account: "(Mot de Passe non disponible). Cliquer sur mot de passe oublié si vous avez oublié le votre."
+      notice: 'vous invite á utilser le portail client, individuellement configuré pour vous. Vous pouvez effectuer les actions suivantes à l''aide de la plateforme :'
+      order_history: Aperçu sur l'historique des commandes
       password: Mot de passe
+      portal_information: Informations du portail client
       portel_link: Lien du portail
       request: Veuillez rejoindre et soutenir notre transformation numérique en soumettant vos commandes numériquement à notre entreprise.
       submit_purches: Soumettre des bons de commande
@@ -830,7 +833,6 @@ fr:
         ordering_board: Tableau des Commandes
       settings_nav:
         product_categories: Catégories Des Articles
-        products: Articles
       sidenav_core:
         board: Tableau de bord
         configuration: Administarion et Configuration
@@ -842,7 +844,7 @@ fr:
         supply: Achats
       stock_nav:
         add_warehouse: Ajouter Entrepot
-        articles_overview: Navigateur des articles
+        articles_overview: Articles
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock
       supply_nav:
@@ -1082,8 +1084,8 @@ fr:
           add_to_portal: Ajouter comme utilisateur à ce portail
           portal_users_can_access_and_execute_orders_on_the_portal: Ces utilisateurs peuvent accéder et passer des commandes à travers de ce portail
         portal_invitation:
-          alert: Votre e-mail d'invitation a échoué. Veuillez réessayer
-          notice: Votre e-mail d'invitation a été envoyé avec succès
+          alert: L'envoie de l'e-mail d'invitation a échoué. Veuillez réessayer
+          notice: Un e-mail d'invitation a été envoyé avec succès!
     frontend:
       cart:
         submit_order:
@@ -1095,6 +1097,7 @@ fr:
           order_overview: Articles à commander
           submit: Envoyer
         portal_product:
+          no_details: Pas de Details
           order: commander
   roles:
     administrator: Administarteur
@@ -1174,11 +1177,13 @@ fr:
         back: Retour
     products:
       overview:
+        add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article
         new_product_link: Ajouter un Article
         no_products: Vous n'avez pas d'articles.
       show:
         add_buy_price: Ajouter prix d'achat
+        add_product: Ajouter un Article
         close: Fermer
     warehouses:
       overview:

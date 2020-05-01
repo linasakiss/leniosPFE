@@ -5,9 +5,12 @@
     </div>
     <div class="card-content center-align">
       <span class="card-title"><%= product.name %></span>
+      <small><%= t('activerecord.attributes.product.name') %></small>
     </div>
   </div>
-  <%= link_to new_association_path(product_id: product.id), remote: true, class: 'btn-floating light-green hang modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": "Ajouter une composante" do %>
-    <i class="material-icons">device_hub</i>
+  <% unless local_assigns[:without_component] %>
+    <%= link_to new_association_path(product_id: product.id), remote: true, class: 'btn-floating light-green hang modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": "Ajouter une composante" do %>
+      <i class="material-icons">device_hub</i>
+    <% end %>
   <% end %>
 </div>

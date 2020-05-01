@@ -6,11 +6,11 @@
 
 <div class="row">
   <% if @current_company.company_type.stock %>
-    <div class="col s12 m4">
+    <div class="col s12 m6 xl4">
       <%= link_to stock_warehouses_overview_path do %>
         <div class="card bivision-border-bottom hoverable">
-          <div class="card-image">
-            <%= image_tag 'frontend/stock-compressed.gif' %>
+          <div class="card-image" style="background-color:#100f6e;">
+            <%= video_tag 'animations/stock_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
             <span class="card-title"><%= t('.stock') %></span>
           </div>
           <div class="card-content">
@@ -23,11 +23,11 @@
   <% end %>
 
   <% if @current_company.company_type.ordering  && user_has_role_orders? %>
-    <div class="col s12 m4">
+    <div class="col s12 m6 xl4">
       <%= link_to board_orders_path do %>
         <div class="card bivision-border-bottom hoverable">
-          <div class="card-image">
-            <%= image_tag 'frontend/orders-compressed.gif' %>
+          <div class="card-image" style="background-color:#100f6e;">
+            <%= video_tag 'animations/orders_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
             <span class="card-title"><%= t('.orders') %></span>
           </div>
           <div class="card-content">
@@ -40,11 +40,11 @@
   <% end %>
 
   <% if @current_company.company_type.manufacturing && user_has_role_production? %>
-    <div class="col s12 m4">
+    <div class="col s12 m6 xl4">
         <%= link_to production_board_path do %>
           <div class="card bivision-border-bottom hoverable">
-            <div class="card-image">
-              <%= image_tag 'frontend/testprodcrop.gif' %>
+            <div class="card-image" style="background-color:#100f6e;">
+              <%= video_tag 'animations/production_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
               <span class="card-title"><%= t('.manufacturing') %></span>
             </div>
             <div class="card-content">
@@ -56,11 +56,11 @@
     </div>
   <% end %>
 
-  <div class="col s12 m4">
+  <div class="col s12 m6 xl4">
     <%= link_to board_purchase_orders_path do %>
       <div class="card bivision-border-bottom hoverable">
-        <div class="card-image">
-          <%= image_tag 'frontend/suppliers-animation.gif' %>
+        <div class="card-image" style="background-color:#100f6e;">
+          <%= video_tag 'animations/supply_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
           <span class="card-title"><%= t('.supply') %></span>
         </div>
         <div class="card-content">
@@ -71,11 +71,11 @@
     <% end %>
   </div>
 
-  <div class="col s12 m4">
+  <div class="col s12 m6 xl4">
     <%= link_to portals_path do %>
       <div class="card bivision-border-bottom hoverable">
-        <div class="card-image">
-          <%= image_tag 'backend/portals.gif' %>
+        <div class="card-image" style="background-color:#100f6e;">
+          <%= video_tag 'animations/portals_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
           <span class="card-title"><%= t('.portals') %></span>
         </div>
         <div class="card-content">
@@ -89,9 +89,9 @@
   
 
   <% if true %>
-    <div class="col s12 m4">
+    <div class="col s12 m6 xl4">
       <div class="card bivision-border-bottom" style="filter: grayscale(100%);">
-        <div class="card-image">
+        <div class="card-image" style="background-color:#100f6e;">
           <%= image_tag 'backend/expenses.jpg', width: '140%' %>
           <span class="card-title"><%= t('.bi') %></span>
         </div>

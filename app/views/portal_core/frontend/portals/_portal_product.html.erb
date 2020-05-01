@@ -12,7 +12,20 @@
       <span class="card-title grey-text text-darken-4"><i class="material-icons right">close</i></span>
 
       <div class="product-description valign-wrapper">
-        Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum
+        <% unless portal_product.product.custom_fields.present? %>
+          <div class="center-align w-100">
+            <%= t('.no_details') %>
+          </div>
+        <% end %>
+        <div class="center-align w-100 h-100"> 
+          <% portal_product.product.custom_fields&.each do |field_key, field_value| %>          
+            <dl class="info-caption mt-0 mb-0">
+                <dt><span class="key-field"><%= field_value %></span></dt>
+                <dd><%= field_key %></dd>
+            </dl>
+            <br>
+          <% end %>
+        </div>
       </div>
 
       <small><%= portal_product.product.name %></small>

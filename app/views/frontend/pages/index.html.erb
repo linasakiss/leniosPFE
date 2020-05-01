@@ -123,30 +123,31 @@
 <section id="services" class="services services-3 section white">
     <div class="features carousel-materialize carousel-slider text-center ">
         <div class="carousel-item-m white-text" href="#two!">
-            <div class="half-wrapper-left bivision-gradient-bottom-orders">
+            <div class="half-wrapper-left bivision-gradient-bottom">
             </div>
-            <%= image_tag 'frontend/orders-compressed.gif', class: 'moqup-animaton-left', autoplay: true, controls: true %>
+            <%= video_tag 'animations/orders_medium.mp4', autoplay: true, muted: true, loop: true, class: 'moqup-animaton-left' %>
+
             <%= image_tag 'frontend/screenshots/orders-screen.png', class: 'moqup-right' %>
             <h3 class="carousel-title-left white-texte" style="color:white"><small><%= t('.services.slide1.text')%></small><br><span class="big"><%= t('.services.slide1.big_title')%></span></h2>
         </div>
         <div class="carousel-item-m white-text" href="#two!">
-            <div class="half-wrapper-right bivision-gradient-bottom-portals">
+            <div class="half-wrapper-right bivision-gradient-bottom">
             </div>
-            <%= image_tag 'frontend/portals-animation.gif', class: 'moqup-animaton-right', autoplay: true, controls: true %>
+            <%= video_tag 'animations/portals_medium.mp4', class: 'moqup-animaton-right', autoplay: true, muted: true, loop: true %>
             <%= image_tag 'frontend/screenshots/portal-screen.png', class: 'moqup-left' %>
             <h3 class="carousel-title-right white-texte" style="color:white"><small><%= t('.services.slide2.text')%></small><br><span class="big"><%= t('.services.slide2.big_title')%></span></h2>
         </div>
          <div class="carousel-item-m white-text" href="#one!">
-            <div class="half-wrapper-left bivision-gradient-bottom-orders">
+            <div class="half-wrapper-left bivision-gradient-bottom">
             </div>
-            <%= image_tag 'frontend/stock-compressed.gif', class: 'moqup-animaton-left' %>
+            <%= video_tag 'animations/stock_medium.mp4', class: 'moqup-animaton-left', autoplay: true, muted: true, loop: true %>
             <%= image_tag 'frontend/screenshots/stock-screen.png', class: 'moqup-right' %>
             <h3 class="carousel-title-left white-texte" style="color:white"><small><%= t('.services.slide3.text')%></small><br><span class="big"><%= t('.services.slide3.big_title')%></span></h2>
         </div>
         <div class="carousel-item-m white-text" href="#three!">
             <div class="half-wrapper-right bivision-gradient-bottom">
             </div>
-            <%= image_tag 'frontend/testprodcrop.gif', class: 'moqup-animaton-right' %>
+            <%= video_tag 'animations/production_medium.mp4', class: 'moqup-animaton-right', autoplay: true, muted: true, loop: true %>
             <%= image_tag 'frontend/screenshots/production-screen.png', class: 'moqup-left' %>
             <h3 class="carousel-title-right white-texte" style="color:white"><small><%= t('.services.slide4.text')%></small><br><span class="big"><%= t('.services.slide4.big_title')%></span></h2>
         </div>
@@ -285,7 +286,7 @@
   </section>
 <% end %>
 
-<section id="questions" class="faq-2 section section--padding__wmargin bivision-blue">
+<section id="questions" class="faq-2 section section--padding__wmargin bivision-faq-bg">
   <div class="container">
       <div class="row" >
           <div class="col-lg-6">

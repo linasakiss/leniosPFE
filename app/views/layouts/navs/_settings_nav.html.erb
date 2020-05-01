@@ -1,4 +1,3 @@
 <ul>
-  <li class="<%= 'active' if (controller_name == 'products' && action_name != 'overview' ) %>"><%= link_to products_path do %> <%= icon 'local_offer' %> <%= t('.products')%><% end %></li>
   <li class="<%= 'active' if (controller_name == 'product_categories' ) %>"><%= link_to product_categories_path do %> <%= icon 'category' %> <%= t('.product_categories')%><% end %></li>
 </ul>

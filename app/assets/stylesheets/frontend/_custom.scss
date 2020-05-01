@@ -11,21 +11,25 @@ html {
   height: 100% !important;
 }
 
-
 .bivision-blue{
   background-color: #0a035c !important
+}
+
+.bivision-faq-bg{
+  background: linear-gradient(to bottom, #09035b 8%, #100f6e 30%) !important;
 }
 
 .bivision-hero-text{
   color: rgb(0, 255, 255);
   mix-blend-mode: difference;
 }
+
 .white-texte{
   color: white;
 }
 
 .bivision-gradient{
-  background: radial-gradient(#007fb2 10%, #0a035c 55%) !important;
+  background: radial-gradient(#007fb2 10%, #100f6e 55%) !important;
 }
 
 .bivision-gradient-right{
@@ -41,18 +45,8 @@ html {
 }
 
 .bivision-gradient-bottom{
-  background: linear-gradient(#0a035c 60%, #007fb2 90%) !important;
+  background: linear-gradient(#100f6e 60%, #007fb2 90%) !important;
 }
-
-.bivision-gradient-bottom-orders{
-  background: linear-gradient(#0a0860 60%, #007fb2 90%) !important;
-}
-
-.bivision-gradient-bottom-portals{
-  background: linear-gradient(#0b0963 60%, #007fb2 90%) !important;
-}
-
-
 
 .bivision-white-bg-gradient{
   background: linear-gradient(to bottom, rgb(236, 233, 230) 25%, rgb(255, 255, 255) 80%);
@@ -85,8 +79,7 @@ html {
 }
 
 .who-we-are-gradient{
-  background: rgb(10,3,92);
-  background: linear-gradient(0deg, rgba(10,3,92,1) 0%, #0b0961 65%, rgba(10,3,92,1) 100%);
+  background-color: #100f6e;
 }
 
 .half-wrapper-left{

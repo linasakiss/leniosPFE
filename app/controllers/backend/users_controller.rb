@@ -62,6 +62,7 @@ module Backend
     end
 
     private
+    
 
     def check_user_permissions
       check_admin_permissions! if current_user.uuid != @user&.uuid

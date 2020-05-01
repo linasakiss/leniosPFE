@@ -127,8 +127,12 @@ nav{
 .content{
   margin-top: 78px;
 
-  &.subnav-padding{
-    margin-top: 142px !important;
+  &.subnav-margin{
+    margin-top: 144px !important;
+
+    @media(max-width: 367px){
+      margin-top: 174px !important;
+    }
   }
 }
 

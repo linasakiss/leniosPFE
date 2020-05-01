@@ -4,3 +4,6 @@
         <%= render 'backend/transactions/forms/transaction_form', transaction: @transaction, transaction_type: @transaction_type, warehouse: @warehouse, order_id: @order_id %>
     </div>
 </div>
+<div class="modal-footer">
+    <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+</div>

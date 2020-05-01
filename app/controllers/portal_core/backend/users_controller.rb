@@ -23,7 +23,7 @@ module PortalCore
       end
 
       def portal_invitation
-        @portal_user = PortalUser.find(params[:user_id])
+        @portal_user = ::PortalUser.find(params[:user_id])
         if @portal_user
           @portal_user.send_invitation_mail
           redirect_to portal_path(uuid: @portal.uuid), notice: t('.notice')

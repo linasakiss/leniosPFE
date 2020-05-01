@@ -4,11 +4,7 @@
 <% end %>
 
 <% content_for :subnav do %>
-  <div class="center-align">
-    <%#= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add' %>
-    <%= link_to t('.add_order'), new_order_path, class: 'btn' %>
-  </div>
-  <br>
+    <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add' %>
 <% end %>
 
 <div class="panel">

@@ -20,7 +20,7 @@
   <body>
     <%= render partial: 'layouts/navs/sidenav_core' %>
 
-    <div class="content <%= 'subnav-padding' if content_for? :subnav %>">
+    <div class="content <%= 'subnav-margin' if content_for? :subnav %>">
       <div class="container">
         <div id="loading-bar" class="progress hide" style="width:80%; margin-left:auto;margin-right:auto;">
           <div class="indeterminate"></div>

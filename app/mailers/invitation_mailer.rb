@@ -4,8 +4,7 @@ class InvitationMailer < ApplicationMailer
     @portal_user = PortalUser.find(id)
     @portal = @portal_user.portal
     @user = @portal_user.user
-    mail to: @user.email, subject: "Invite to you !"
+    mail to: @user.email, subject: "#{@portal.supplier.name} invites you!"
   end
-
 end
 

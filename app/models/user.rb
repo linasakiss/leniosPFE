@@ -63,8 +63,7 @@ class User < ApplicationRecord
   # in this case, all other invited users will be set to pending, until they are accepted by an administrator
   def change_password_flow(password_params)
     ActiveRecord::Base.transaction do
-      update(password_params)
-      update(password_changed: true)
+      update!(password_params.merge(password_changed: true))
       if User.active.count == 1
         User.where.not(id: id).each do |user| 
           user.remove_role(:administrator)

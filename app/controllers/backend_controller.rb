@@ -7,7 +7,7 @@ class BackendController < ApplicationController
   before_action :find_company
   before_action :authenticate_user!
   before_action :set_locale
-  before_action :redirect_pending_users
+  before_action :redirect_pending_users, except: [:update_password]
 
   def default_url_options
     if Rails.env.production?
