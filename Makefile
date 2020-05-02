@@ -1,6 +1,6 @@
 NAMESPACE ?= leanios
 # Image name
-NAME := bivision
+NAME := leanios-core
 # Docker registry
 REGISTRY ?= index.docker.io
 # Docker image reference
