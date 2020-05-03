@@ -15,3 +15,4 @@
 //= require Chart.bundle
 //= require chartkick
 //= require_tree ./frontend
+//= require cookies_eu

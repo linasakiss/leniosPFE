@@ -47,6 +47,8 @@ gem 'chartkick', '>= 3.2.0'
 
 gem 'color-generator'
 
+gem 'cookies_eu'
+
 gem 'exception_notification'
 
 gem 'coffee-rails', '~> 4.2'
