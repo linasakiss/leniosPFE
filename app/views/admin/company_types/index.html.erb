@@ -21,6 +21,8 @@
               <th><%=t('activerecord.attributes.company_types.manufacturing') %></th>
               <th><%=t('activerecord.attributes.company_types.expenses') %></th>
               <th><%=t('activerecord.attributes.company_types.stock') %></th>
+              <th><%=t('activerecord.attributes.company_types.supply') %></th>
+              <th><%=t('activerecord.attributes.company_types.portals') %></th>
             </tr>
           </thead>
           <tbody>
@@ -44,7 +46,17 @@
                   </td>
                   <td>
                     <% if company_types.stock == true then %>
-                      <%=icon('check')  %> <% else %> <%= icon('close') %>
+                      <%= icon('check')  %> <% else %> <%= icon('close') %>
+                    <% end %>
+                  </td>
+                  <td>
+                    <% if company_types.supply == true then %>
+                      <%= icon('check')  %> <% else %> <%= icon('close') %>
+                    <% end %>
+                  </td>
+                  <td>
+                    <% if company_types.portals == true then %>
+                      <%= icon('check')  %> <% else %> <%= icon('close') %>
                     <% end %>
                   </td>
                 </tr>

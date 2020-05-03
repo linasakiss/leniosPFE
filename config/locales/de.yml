@@ -16,7 +16,9 @@ de:
         manufacturing: Produktion
         name: Name
         ordering: Bestellungen
+        portals: Portale
         stock: Lagerbestand
+        supply: Einkauf
       customer:
         contact_name: Kontaktname
         email: E-Mail
@@ -73,6 +75,9 @@ de:
         product: Artikel
         product_uuid: Artikel
       portal_user:
+        status:
+          accepted: Einladung angenommen
+          invited: Eingeladen
         user_uuid: Nutzer
       product:
         Type: Typ
@@ -362,6 +367,9 @@ de:
       update:
         updated: Der Lieferschein wurde erfolgreich aktualisiert.
     pages:
+      foreign_portals:
+        supplier_portals: Portals Liste (Liferanten)
+        to_portal: Zum Portal
       index:
         bi: Business Intelligence
         bi_center: Business Intelligence Center (bald)
@@ -797,7 +805,6 @@ de:
       password: Passwort
       portal_information: Kunden Portal Information
       portel_link: Portal-Link
-      request: Schließen Sie sich unserer digitalen Transformation an und unterstützen Sie sie, indem Sie Ihre Bestellungen digital an unser Unternehmen senden.
       submit_purches: Bestellungen abschicken
       user_name: Benutzername
   layouts:
@@ -1021,9 +1028,6 @@ de:
       search: Suchen
   portal_core:
     backend:
-      foreign_orders:
-        receive:
-          notice: Status erfolgreich aktualisiert!
       orders:
         confirm:
           notice: Die Bestellung wurde erfolgreich bestätigt!
@@ -1214,6 +1218,8 @@ de:
         to_portal: Zum Portal
       portal_purchase_order_items_badge:
         items: Artikel
+      receive:
+        notice: Status erfolgreich aktualisiert!
       received_purchase_orders:
         received: erhalten
       set_foreign_portals:

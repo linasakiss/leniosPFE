@@ -29,6 +29,10 @@ class User < ApplicationRecord
            :recoverable, :rememberable, :trackable, :validatable
   end
 
+  def active?
+    !pending && password_changed
+  end
+
   def assign_company
     self.company = Company.find_by(subdomain: Apartment::Tenant.current)
   end
@@ -65,6 +69,7 @@ class User < ApplicationRecord
     ActiveRecord::Base.transaction do
       update!(password_params.merge(password_changed: true))
       if User.active.count == 1
+        add_role(:administrator)
         User.where.not(id: id).each do |user| 
           user.remove_role(:administrator)
           user.update(pending: true)

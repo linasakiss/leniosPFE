@@ -54,7 +54,7 @@
 
     <li class="no-padding <%= 'active' if controller_name == 'pages' %>"><%= link_to root_path do %><i class="material-icons">dashboard</i><%= t('.board')%><% end %></li>
 
-    <% unless @current_company.company_type.customer? %>
+    <% if @current_company.company_type.stock && user_has_role_stock? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
           <li class="<%= 'active' if controller.class.parent.name == 'Stock' || controller_name == 'delivery_notes' || controller_name == 'warehouses' %>">
@@ -93,18 +93,20 @@
       </li>
     <% end %>
 
-    <li class="no-padding">
-      <ul class="collapsible collapsible-accordion">
-        <li class="<%= 'active' if controller.class.parent.name == 'Supply' %>">
-          <a class="collapsible-header"><%= t('.supply')%> <i class="material-icons">arrow_drop_down</i></span></a>
-          <div class="collapsible-body">
-            <%= render 'layouts/navs/supply_nav' %>
-          </div>
-        </li>
-      </ul>
-    </li>
+    <% if @current_company.company_type.supply && user_has_role_supply? %>
+      <li class="no-padding">
+        <ul class="collapsible collapsible-accordion">
+          <li class="<%= 'active' if controller.class.parent.name == 'Supply' %>">
+            <a class="collapsible-header"><%= t('.supply')%> <i class="material-icons">arrow_drop_down</i></span></a>
+            <div class="collapsible-body">
+              <%= render 'layouts/navs/supply_nav' %>
+            </div>
+          </li>
+        </ul>
+      </li>
+    <% end %>
 
-    <% unless @current_company.company_type.customer? %>
+    <% if @current_company.company_type.stock %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
           <li class="<%= 'active' if %w(products).include?(controller_name) && controller.class.parent.name != 'Stock' && !("#{controller_name}/#{action_name}" == 'warehouses/show') %>">
@@ -128,7 +130,9 @@
       </ul>
     </li>
 
-     <li class="no-padding <%= 'active' if controller_name == 'portals' %>"><%= link_to portals_path do %><i class="material-icons">view_carousel</i><%= t('.portals')%><% end %></li>
+    <% if @current_company.company_type.portals && user_has_role_portals? %>
+      <li class="no-padding <%= 'active' if controller_name == 'portals' %>"><%= link_to portals_path do %><i class="material-icons">view_carousel</i><%= t('.portals')%><% end %></li>
+    <% end %>
   </ul>
 <% end %>
 

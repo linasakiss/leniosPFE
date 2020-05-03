@@ -72,34 +72,34 @@
 <% end %>
 
 
-<!--Regler l'historique des transaction pour chaque user manque l'association de chaque user avec transactions -->
-<!-- rappel pour ajouter les conditions d'affichage -->
 
 
-<div class="panel">
-    <div class="panel-heading">
-        <h4><%= t('.last_transactions') %></h4>
-    </div>
-    <div class="panel-body">
-        <table class="highlight responsive-table">
-          <%= render 'backend/transactions/header', show_warehouse: true %>
-          <tbody>
-            <% if @user.transactions.any? %>
-                <%= render @user.transactions.includes(:product, :warehouse).last(10), show_warehouse: true %>
-              <% end %>
-          </tbody>
-        </table>
-        <br>
-        <div class="row center-align">
+<% if false %>
+    <div class="panel">
+        <div class="panel-heading">
+            <h4><%= t('.last_transactions') %></h4>
         </div>
-        <div class="row">
-          <div class="col s12 center-align">
-            <%= t('.more_transactions') %>
-          </div>
+        <div class="panel-body">
+            <table class="highlight responsive-table">
+            <%= render 'backend/transactions/header', show_warehouse: true %>
+            <tbody>
+                <% if @user.transactions.any? %>
+                    <%= render @user.transactions.includes(:product, :warehouse).last(10), show_warehouse: true %>
+                <% end %>
+            </tbody>
+            </table>
+            <br>
+            <div class="row center-align">
+            </div>
+            <div class="row">
+            <div class="col s12 center-align">
+                <%= t('.more_transactions') %>
+            </div>
+            </div>
+            <!-- Element Showed -->
         </div>
-        <!-- Element Showed -->
     </div>
-</div>
+<% end %>
 
 
 <%= link_to t('.back'), users_path %>

@@ -28,7 +28,7 @@
               <i class="material-icons prefix">timer</i>
 
               <%= f.label :duedate, class: 'active' %>
-              <%= f.text_field :duedate, value: (Date.today + @portal.minimum_delivery_days.days).strftime('%d %b, %Y'),  class: 'datepicker' %>
+              <%= f.text_field :duedate, value: (Date.today + @portal.minimum_delivery_days.days).strftime('%d %b, %Y'),  class: 'datepicker', required: true %>
           </div>
           <div class="input-field col s10 offset-s1">
               <i class="material-icons prefix">note</i>

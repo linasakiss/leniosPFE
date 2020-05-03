@@ -10,42 +10,52 @@
         </div>
     <% end %>
 
-    <div class="input-field " data-hj-whitelist>
+    <div class="input-field">
         <i class="material-icons prefix">bookmark_border</i>
         <%= f.label :nom %>
         <%= f.text_field :name %>
     </div>
-<div class="row input-field" data-hj-whitelist>
 
-  <div class="col s12 m6 l3">
-    <label>
-      <%= f.check_box :stock %>
-      <span> <b>  <%= f.label :Stock %> </b>   </span>
-     </label>
-   </div>
+    <div class="row input-field pl-2 pr-2">
+      <div class="col s12 m6 l4 mt-2">
+        <label>
+          <%= f.check_box :stock %>
+          <span> <b>  <%= f.label :Stock %> </b>   </span>
+        </label>
+      </div>
 
-  <div class="col s12 m6 l3">
+      <div class="col s12 m6 l4 mt-2">
         <label>
           <%= f.check_box :ordering %>
           <span> <b>  <%= f.label :ordering %> </b>   </span>
-         </label>
-    </div>
+          </label>
+      </div>
 
-  <div class="col s12 m6 l3">
+      <div class="col s12 m6 l4 mt-2">
         <label>
           <%= f.check_box :expenses %>
           <span> <b>  <%= f.label :Expenses %> </b>   </span>
-         </label>
-  </div>
-</div>
-<div class="row input-field" data-hj-whitelist>
-  <div class="col s12 m6 l3">
+        </label>
+      </div>
+      <div class="col s12 m6 l4 mt-2">
         <label>
           <%= f.check_box :manufacturing %>
           <span> <b>  <%= f.label :Manufacturing %> </b>   </span>
-         </label>
+        </label>
+      </div>
+      <div class="col s12 m6 l4 mt-2">
+        <label>
+          <%= f.check_box :supply %>
+          <span> <b>  <%= f.label :supply %> </b>   </span>
+        </label>
+      </div>
+      <div class="col s12 m6 l4 mt-2">
+        <label>
+          <%= f.check_box :portals %>
+          <span> <b>  <%= f.label :portals %> </b>   </span>
+        </label>
+      </div>
     </div>
-</div>
     <br>
     <div class="actions">
         <%= f.submit class: 'btn' %>

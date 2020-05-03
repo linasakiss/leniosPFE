@@ -5,4 +5,26 @@ class CompanyType < ApplicationRecord
   def customer?
     name == 'customer'
   end
+
+  def available_roles
+    Role.all.map do |role|
+      role if (role.name == 'administrator' || send(roles_module_mapping[role.name.to_sym]))
+    rescue TypeError
+      next
+    end.compact
+  end
+
+  def roles_module_mapping
+    {
+      production_admin: 'manufacturing',
+      orders_admin: 'ordering',
+      stock_admin: 'stock', 
+      production: 'manufacturing',
+      orders: 'ordering',
+      stock: 'stock',
+      finances: false,
+      supply: 'supply',
+      portals: 'portals'
+    }
+  end
 end

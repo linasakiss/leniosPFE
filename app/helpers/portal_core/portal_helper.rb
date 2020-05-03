@@ -12,14 +12,23 @@ module PortalCore
     def portal_order_status_icon(status)
       case status
       when 'draft'
-        link_to icon('insert_drive_file'), '#', class: 'btn-floating tooltipped yellow darken-2', "data-position": "bottom", "data-tooltip": status
+        content_tag :span, icon('insert_drive_file'), class: 'tooltipped yellow darken-2', "data-position": "bottom", "data-tooltip": status
     	when 'submitted'
-    		link_to icon('send'), '#', class: 'btn-floating tooltipped light-blue', "data-position": "bottom", "data-tooltip": status
+    		content_tag :span, icon('send'), class: 'tooltipped light-blue-text', "data-position": "bottom", "data-tooltip": status
 		  when 'confirmed'
-        link_to icon('done_all'), '#', class: 'btn-floating tooltipped light-green', "data-position": "bottom", "data-tooltip": status
+        content_tag :span, icon('done_all'), class: 'tooltipped light-green-text', "data-position": "bottom", "data-tooltip": status
       when 'received'
-        link_to icon('local_shipping'), '#', class: 'btn-floating tooltipped green', "data-position": "bottom", "data-tooltip": status
+        content_tag :span, icon('local_shipping'), class: 'tooltipped green-text', "data-position": "bottom", "data-tooltip": status
     	end
+    end
+
+    def portal_user_status(status)
+      case status
+      when 'invited'
+        content_tag :span, '', class: 'new badge grey', style: 'display: inherit;', 'data-badge-caption': t("activerecord.attributes.portal_user.status.#{status}")
+      when 'accepted'
+        content_tag :span, '', class: 'new badge green', style: 'display: inherit;', 'data-badge-caption': t("activerecord.attributes.portal_user.status.#{status}")
+      end
     end
   end
 end

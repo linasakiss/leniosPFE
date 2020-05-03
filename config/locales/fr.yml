@@ -16,7 +16,9 @@ fr:
         manufacturing: Productions
         name: Nom
         ordering: Commandes
+        portals: Portails
         stock: Stock
+        supply: Achats
       customer:
         contact_name: Nom du contact
         email: E-mail
@@ -73,6 +75,9 @@ fr:
         product: Article
         product_uuid: Article
       portal_user:
+        status:
+          accepted: Invitation accepté
+          invited: Invité
         user_uuid: Utilisateur
       product:
         Type: Type
@@ -362,6 +367,9 @@ fr:
       update:
         updated: Le bon de livraison a été mis à jour avec succès.
     pages:
+      foreign_portals:
+        supplier_portals: Liste des Portails (Fournisseurs)
+        to_portal: Vers le Portail
       index:
         bi: Business Intelligence
         bi_center: Centre d'intelligence économique (prochainement)
@@ -792,12 +800,11 @@ fr:
       dear: Cher
       follow_orders: Suivre l'état des commandes
       have_already_account: "(Mot de Passe non disponible). Cliquer sur mot de passe oublié si vous avez oublié le votre."
-      notice: 'vous invite á utilser le portail client, individuellement configuré pour vous. Vous pouvez effectuer les actions suivantes à l''aide de la plateforme :'
+      notice: 'vous invite à utilser le portail client, individuellement configuré pour vous. Vous pouvez effectuer les actions suivantes à l''aide de la plateforme :'
       order_history: Aperçu sur l'historique des commandes
       password: Mot de passe
       portal_information: Informations du portail client
       portel_link: Lien du portail
-      request: Veuillez rejoindre et soutenir notre transformation numérique en soumettant vos commandes numériquement à notre entreprise.
       submit_purches: Soumettre des bons de commande
       user_name: Nom d'utilisateur
   layouts:
@@ -1021,9 +1028,6 @@ fr:
       search: Rechercher
   portal_core:
     backend:
-      foreign_orders:
-        receive:
-          notice: Le statut a été actualisé avec succés
       orders:
         confirm:
           notice: La commande a été confirmée avec succès!
@@ -1214,6 +1218,8 @@ fr:
         to_portal: Vers le Portail
       portal_purchase_order_items_badge:
         items: Articles
+      receive:
+        notice: Le statut a été actualisé avec succés
       received_purchase_orders:
         received: Reçue
       set_foreign_portals:

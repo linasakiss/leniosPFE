@@ -13,6 +13,7 @@
             <th><%= t('activerecord.attributes.user.email') %></th>
             <th></th>
             <th></th>
+            <th></th>
           </tr>
         </thead>
 
@@ -20,12 +21,13 @@
           <% @portal_users.each do |pu| %>
             <tr>
               <td><%= pu.user.email %></td>
+              <td><%= portal_user_status(pu.status) %></td>
               <td>
-                <% if pu.user.pending %>
-                  <%= link_to t('.invite'), portal_user_portal_invitation_path(portal_uuid: @portal.uuid, user_id: pu.id ), method: :put, class: 'btn' %>
-                <% end %>
+                <%= link_to t('.invite'), portal_user_portal_invitation_path(portal_uuid: @portal.uuid, user_id: pu.id ), method: :put, class: 'btn' %>
               </td>
-              <td><%= link_to icon('delete'), portal_user_path(pu, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %></td>
+              <td>
+                <%= link_to icon('delete'), portal_user_path(pu, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
+              </td>
             </tr>
           <% end %>
         </tbody>

@@ -93,11 +93,6 @@ Rails.application.routes.draw do
     scope module: :portal_core do
       scope module: :backend do
         resources :portals, param: :uuid do
-          resources :foreign_orders, only: [], param: :uuid do
-            member do
-              put 'receive'
-            end
-          end
           member do
             get 'preview'
           end
@@ -196,11 +191,13 @@ Rails.application.routes.draw do
     # Supply Module
     scope module: :supply do
       resources :suppliers
-      resources :purchase_orders, only: [] do
+      resources :purchase_orders, only: [], param: :uuid do
         collection do
           get 'board'
-          get 'received_orders'
           get 'set_foreign_portals'
+        end
+        member do
+          put 'receive'
         end
       end
     end

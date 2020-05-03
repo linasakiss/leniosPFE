@@ -14,12 +14,13 @@
     <% end %>
   </div>
   <div class="card-action">
-    <%= link_to t('.receive'), receive_portal_foreign_order_path(portal_puchase_order.portal.uuid, portal_puchase_order.uuid), method: :put, class: 'waves-effect waves-light btn light-green right' if portal_puchase_order.confirmed? %>
+    <%= link_to t('.receive'), receive_purchase_order_path(portal_puchase_order.uuid), method: :put, class: 'waves-effect waves-light btn light-green right' if portal_puchase_order.confirmed? %>
     <%= link_to t('.to_portal'), portal_puchase_order.portal.link, class: 'waves-effect waves-light btn right' if portal_puchase_order.draft? || portal_puchase_order.cart? %>
   </div>
   <div class="card-reveal center-align">
-    <span class="card-title grey-text text-darken-4"><%= portal_puchase_order.portal.supplier.name %><i class="material-icons right">close</i></span>
-    <p>
+    <span class="card-title grey-text text-darken-4"><i class="material-icons right">close</i></span>
+    <p> 
+      <br>
       <% portal_puchase_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
         <%= poi.product.name.capitalize %> <span class="black-text">|</span><span class="blue-text" style="float: right;">  <%= poi.quantity %></span><br>
       <% end %>

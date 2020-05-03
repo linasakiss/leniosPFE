@@ -5,6 +5,8 @@ FactoryBot.define do
     f.stock { true }
     f.manufacturing { true }
     f.expenses { true }
+    f.portals { true }
+    f.supply { true }
   end
 
   factory :company_type_public, class: 'CompanyType' do |f|
@@ -13,5 +15,7 @@ FactoryBot.define do
     f.stock { false }
     f.manufacturing { false }
     f.expenses { false }
+    f.portals { false }
+    f.supply { true }
   end
 end
