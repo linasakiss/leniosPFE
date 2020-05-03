@@ -61,5 +61,6 @@ jobs:
         hosts: '${{ secrets.STAGE_HOST }}'
         privateKey: ${{ secrets.STAGE_PRIVATE_KEY }}
         command: |
-         cd /root/projects/Bivision
+         cd /root/projects/Bivision;
+         git fetch && git reset --hard origin/develop;
          make stage_deploy
