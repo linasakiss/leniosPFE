@@ -54,13 +54,12 @@ jobs:
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
 
-    - name: stage_deployment
-      if: ${{ job.status == 'success' == 'success' && github.ref == 'refs/heads/develop' }}
+    - name: Stage Deployment
+      if: ${{ job.status == 'success' && github.ref == 'refs/heads/develop' }}
       uses: JimCronqvist/action-ssh@master
       with:
         hosts: '${{ secrets.STAGE_HOST }}'
         privateKey: ${{ secrets.STAGE_PRIVATE_KEY }}
         command: |
-         export IMG_VERSION=${GITHUB_REF#refs/heads/}
-         cd projects/Bivision
+         cd /root/projects/Bivision
          make stage_deploy
