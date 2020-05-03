@@ -1,14 +1,16 @@
 <div class="product-card" id="<%= dom_id(product) %>">
   <div class="card">
     <div class="card-image">
-      <%# <img src="https://cdn.eazyauction.de/6b/6b972ff595b12ac1a8df100716ff00681fcbb42c82d3d4d58eaec080675c1f917b636abeab68efc87b3a33b5f1903188/img/563x750_6b139e82722cf3e463d2e691d15f80ddf09298c6.jpeg"> %>
       <%= render 'backend/products/product_picture', product: @product %>
     </div>
     <div class="card-content center-align">
       <span class="card-title"><%= product.name %></span>
+      <small><%= t('activerecord.attributes.product.name') %></small>
     </div>
   </div>
-  <%= link_to new_association_path(product_id: product.id), remote: true, class: 'btn-floating light-green hang modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": "Ajouter une composante" do %>
-    <i class="material-icons">device_hub</i>
+  <% unless local_assigns[:without_component] %>
+    <%= link_to new_association_path(product_id: product.id), remote: true, class: 'btn-floating light-green hang modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": "Ajouter une composante" do %>
+      <i class="material-icons">device_hub</i>
+    <% end %>
   <% end %>
 </div>

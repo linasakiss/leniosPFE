@@ -1,0 +1,4 @@
+<h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">done_all</i> <%= t('.confirmed') %></h5>
+<% @confirmed_purchase_orders.each do |ppo| %>
+  <%= render 'portal_purchase_order', portal_puchase_order: ppo %>
+<% end %>

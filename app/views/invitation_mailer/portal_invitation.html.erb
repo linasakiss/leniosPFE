@@ -1,0 +1,36 @@
+<p>
+  <%= t('.dear') %> <%= t('.customer') %>,
+  <br><br>
+  <b><%= @portal.supplier.name %></b> <%= t('.notice') %>  <br>
+  <ul>
+    <li>
+      <%= t('.submit_purches') %>
+    </li>
+    <li>
+      <%= t('.follow_orders') %> 
+    </li>
+    <li>
+      <%= t('.order_history') %>
+    </li>
+  </ul>
+  <br>
+  <%= t('.portal_information') %>:
+  <br><br>
+  <ul>
+    <li>
+      <%= t('.portel_link') %>: 
+      <br><br>
+      <a href="<%= @portal.link %>" style="font-size:16px;"><%= @portal.link  %></a>
+      <br><br>
+    </li>
+    <li>
+      <%= t('.user_name') %>: <%= @user.email %>
+    </li>
+    <li>
+      <%= t('.password') %>: <%= @portal_user.password.presence || t('.have_already_account') %> 
+    </li>
+  </ul>
+</p>
+
+  
+

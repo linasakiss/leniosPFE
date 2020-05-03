@@ -1,10 +1,3 @@
 <ul>
-  <li class="<%= 'active' if controller_name == 'warehouses' && action_name == 'index' %>"><%= link_to warehouses_path do %><i class="material-icons">home</i><%= t('.warehouses')%> <%= content_tag :span, t('.add_warehouse'), class: 'new badge' unless Warehouse.all.any? %><% end %></li>
-  <li class="<%= 'active' if (controller_name == 'products' && action_name != 'overview' ) %>"><%= link_to products_path do %> <%= icon 'local_offer' %> <%= t('.products')%><% end %></li>
-  <% if @current_company.company_type.ordering  && user_has_role_orders? %>
-    <li class="<%= 'active' if controller_name == 'customers' %>"><%= link_to customers_path do %><i class="material-icons">contact_phone</i><%= t('.customers')%><% end %></li>
-  <% end %>
-  <% if @current_company.company_type.manufacturing && user_has_role_production? %>
-    <li class="<%= 'active' if controller_name == 'machines' %>"><%= link_to machines_path do %><i class="material-icons">settings_applications</i><%= t('.machines')%><% end %></li>
-  <% end %>
+  <li class="<%= 'active' if (controller_name == 'product_categories' ) %>"><%= link_to product_categories_path do %> <%= icon 'category' %> <%= t('.product_categories')%><% end %></li>
 </ul>

@@ -17,7 +17,7 @@ module Authentication
     # Remove inappropriate/unnecessary ones
     I18n.locale = params[:locale] || # Request parameter
                   session[:locale] || # Current session
-                  (@current_company&.locale_lang&.to_sym if user_signed_in?) || # Model saved configuration
+                  @current_company&.locale_lang&.to_sym || # Model saved configuration
                   extract_locale_from_accept_language_header || # Language header - browser config
                   I18n.default_locale # Set in your config files, english by super-default
   end

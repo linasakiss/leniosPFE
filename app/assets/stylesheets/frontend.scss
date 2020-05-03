@@ -4,9 +4,10 @@
 // Materialiaze components
 @import "../materialize-src/sass/components/color-variables";
 @import "../materialize-src/sass/components/color-classes";
-@import 'sass/components/variables';
-@import 'sass/components/carousel';
-
+@import '../materialize-src/sass/components/variables';
+@import '../materialize-src/sass/components/global';
+@import '../materialize-src/sass/components/carousel';
+@import "../materialize-src/sass/components/dropdown";
 // Bootstrap
 
 @import 'frontend/bootstrap';
@@ -18,3 +19,4 @@
 @import 'frontend/iconsmind';
 @import 'frontend/socicons';
 @import 'frontend/owl.carousel';
+@import "cookies_eu";

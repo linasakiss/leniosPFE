@@ -1,0 +1,9 @@
+<tr>
+  <td><%= product_category.name %></td>
+  <td>
+    <%= link_to icon('edit'), edit_product_category_path(product_category), class: "btn-floating blue accent-1" %>
+  </td>
+  <td>
+    <%= link_to icon('delete'), product_category, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
+  </td>
+</tr>

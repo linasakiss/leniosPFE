@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>BiVision - Gérer d'une façon moderne</title>
+    <title>Leanios - Gérer moderne, Gérer lean</title>
 
     <!--Import Google Icon Font-->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Raleway:400,700" rel="stylesheet">
     <%= csrf_meta_tags %>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <%= stylesheet_link_tag    'backend', media: 'all' %>
 
+    <%= stylesheet_link_tag 'backend', media: 'all' %>
     <%= javascript_include_tag 'backend' %>
 
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
@@ -20,7 +20,7 @@
   <body>
     <%= render partial: 'layouts/navs/sidenav_core' %>
 
-    <div class="content">
+    <div class="content <%= 'subnav-margin' if content_for? :subnav %>">
       <div class="container">
         <div id="loading-bar" class="progress hide" style="width:80%; margin-left:auto;margin-right:auto;">
           <div class="indeterminate"></div>
@@ -40,6 +40,11 @@
       </div>
     </div>
 
+    <% unless controller_name == 'sessions' || controller_name == 'passwords'  %>
+      <% unless current_user.password_changed %>
+        <%= render 'shared/change_password' %>
+      <% end %>
+    <% end %>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 
     <% if Rails.env.production? %>

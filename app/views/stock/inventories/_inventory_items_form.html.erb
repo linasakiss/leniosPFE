@@ -7,7 +7,7 @@
           <%= inventory_item_field.collection_select :product_id, @products, :id, :name, { prompt: 'choose_product' }, { class: 'head-select browser-default' } %>
         </div>
         <div class="col s4">
-          <%= inventory_item_field.label :quantity, t('.quantity') %>
+          <%= inventory_item_field.label :quantity %>
           <%= inventory_item_field.number_field :quantity %>
         </div>
         <%= inventory_item_field.check_box :_destroy, checked: false, class: 'destroy_inventory_item' %>
@@ -28,7 +28,7 @@
           <%= inventory_item_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'select2 browser-default' %>
         </div>
         <div class="col s4">
-          <%= inventory_item_field.label :quantity, t('.quantity') %>
+          <%= inventory_item_field.label :quantity %>
           <%= inventory_item_field.number_field :quantity %>
         </div>
         <%= inventory_item_field.hidden_field :user_id, value: current_user.id %>

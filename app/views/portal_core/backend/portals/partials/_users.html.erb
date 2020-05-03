@@ -1,0 +1,59 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.portal_users_list') %></h4>
+    <div class="action-box">
+      <%= link_to icon('add_circle_outline'), new_portal_user_path(portal_uuid: @portal.uuid), remote: true, class: "btn-floating #{ 'pulse' unless @portal_users.any? }" %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <% if @portal_users.any? %>
+      <table class="responsive-table highlight">
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.user.email') %></th>
+            <th></th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @portal_users.each do |pu| %>
+            <tr>
+              <td><%= pu.user.email %></td>
+              <td><%= portal_user_status(pu.status) %></td>
+              <td>
+                <%= link_to t('.invite'), portal_user_portal_invitation_path(portal_uuid: @portal.uuid, user_id: pu.id ), method: :put, class: 'btn' %>
+              </td>
+              <td>
+                <%= link_to icon('delete'), portal_user_path(pu, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="row center-align">
+        <%= t('.add_and_invite_users') %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Modal Structures -->
+
+<div id="modal-users" class="modal">
+  <div class="modal-content">
+    <div class="panel ">
+      <div class="panel-heading">
+        <h4><%= t('.add_portal_user') %></h4>
+      </div>
+      <div id="modal-users-body" class="panel-body center-align">
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+      <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+  </div>
+</div>
+

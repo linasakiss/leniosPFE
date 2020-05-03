@@ -1,39 +1,39 @@
 <div class="row">
-    <br>
-     <div class="col s12 m6 offset-m3">
-          <div class="panel">
-                <div class="panel-heading">
-                  <h4><%= t('devise.shared.links.sign_in') %></h4>
+  <br>
+    <div class="col s12 m6 offset-m3">
+        <div class="panel">
+              <div class="panel-heading">
+                <h4><%= t('devise.shared.links.sign_in') %></h4>
+              </div>
+            <div class="panel-body">
+              <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+                <div class="field">
+                  <%= f.label :email %><br />
+                  <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
                 </div>
-              <div class="panel-body">
-                <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+
+                <div class="field">
+                  <%= f.label :password %><br />
+                  <%= f.password_field :password, autocomplete: "off" %>
+                </div>
+
+                <% if devise_mapping.rememberable? -%>
                   <div class="field">
-                    <%= f.label :email %><br />
-                    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+                    <p>
+                    <%= f.check_box :remember_me %>
+                  <span> <%= f.label :remember_me %> </span>
+                  </p>
                   </div>
+                <% end -%>
 
-                  <div class="field">
-                    <%= f.label :password %><br />
-                    <%= f.password_field :password, autocomplete: "off" %>
-                  </div>
-
-                  <% if devise_mapping.rememberable? -%>
-                    <div class="field">
-                      <p>
-                      <%= f.check_box :remember_me %>
-                    <span> <%= f.label :remember_me %> </span>
-                    </p>
-                    </div>
-                  <% end -%>
-
-                  <div class="actions">
-                    <%= f.submit t('devise.sessions.signed_in'), class: 'btn' %>
-                  </div>
-                <% end %>
-            </div>
-            <div class="panel-heading">
-           <%= render "users/shared/links" %>
-         </div>
-      </div>
+                <div class="actions">
+                  <%= f.submit t('devise.sessions.signed_in'), class: 'btn' %>
+                </div>
+              <% end %>
+          </div>
+          <div class="panel-heading">
+          <%= render "users/shared/links" %>
+        </div>
+    </div>
   </div>
 </div>

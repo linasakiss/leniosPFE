@@ -1,0 +1,55 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.suppliers.index'), suppliers_path %>
+    <%= bc_link @supplier.name %>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.panel_heading') %></h4>
+        <div class="action-box">
+          <%= link_to icon('delete'), @supplier, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-1" %>
+        </div>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_supplier_path(@supplier), class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @supplier.name %></dt>
+                    <dd><%= t('activerecord.attributes.supplier.name') %></dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @supplier.contact_name %></dt>
+                    <dd><%= t('activerecord.attributes.supplier.contact_name') %></dd>
+                </dl>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @supplier.email %></dt>
+                    <dd><%= t('activerecord.attributes.supplier.email') %></dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @supplier.telephone %></dt>
+                    <dd><%= t('activerecord.attributes.supplier.telephone') %></dd>
+                </dl>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col m12 s12">
+                <dl class="info-caption">
+                    <dt><%= link_to @supplier.portal_url, @supplier.portal_url %></dt>
+                    <dd><%= t('activerecord.attributes.supplier.portal_url') %></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

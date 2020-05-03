@@ -1,7 +1,7 @@
 module Backend
   class UsersController < BackendController
-    before_action :find_user, only: %i[show edit update update_avatar destroy]
-    before_action :check_admin_permissions!, except: %i[index show]
+    before_action :find_user, only: %i[show edit update update_avatar destroy update_password accept decline]
+    before_action :check_user_permissions, except: %i[index show]
 
     def new
       @user = User.new
@@ -47,13 +47,46 @@ module Backend
       end
     end
 
-    def index
-      @users = User.order('created_at DESC')
+    def index 
+      @users = User.active.filtred_params(params).order('created_at DESC')
+      @pending_users = User.pending.filtred_params(params).order('created_at DESC')
     end
 
     def show; end
 
+    def update_password
+      @user.change_password_flow(update_password_params)
+      
+      bypass_sign_in @user, scope: :user
+      redirect_to_back(notice: t('.notice'))
+    end
+
+    def accept
+      @user.update(pending: false)
+      respond_to do |format|
+        format.html { redirect_to users_url, notice: t('.user_accept') }
+        format.json { head :no_content }
+      end
+    end
+
+    def decline
+      @user.destroy
+      respond_to do |format|
+        format.html { redirect_to users_url, notice: t('.user_decline') }
+        format.json { head :no_content }
+      end
+    end
+
     private
+    
+
+    def check_user_permissions
+      check_admin_permissions! if current_user.uuid != @user&.uuid
+    end
+
+    def update_password_params
+      params.require(:user).permit(:password, :password_confirmation)
+    end
 
     def delete_password_from_params
       return unless params[:user][:password].blank? && params[:user][:password_confirmation].blank?

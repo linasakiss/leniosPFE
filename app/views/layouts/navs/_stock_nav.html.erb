@@ -1,5 +1,5 @@
 <ul>
-    <li class="<%= 'active' if controller_path == 'stock/warehouses' ||  action_name == "show" && controller_name == 'warehouses' %>"><%= link_to stock_warehouses_overview_path do %><i class="material-icons">home</i><%= t('.stock_management')%><% end %></li>
-  <li class="<%= 'active' if controller_name == 'products' && action_name == 'overview'  %>"><%= link_to overview_products_navigator_index_path do %><i class="material-icons">burst_mode</i><%= t('.articles_overview')%><% end %></li>
+  <li class="<%= 'active' if controller_name == 'warehouses' %>"><%= link_to stock_warehouses_overview_path do %><i class="material-icons">home</i><%= t('.stock_management')%><%= content_tag :span, t('.add_warehouse'), class: 'new badge' unless Warehouse.all.any? %><% end %></li>
+  <li class="<%= 'active' if controller_name == 'products' && action_name == 'overview'  %>"><%= link_to overview_products_navigator_index_path do %><i class="material-icons">local_offer</i><%= t('.articles_overview')%><% end %></li>
   <li class="<%= 'active' if controller_name == 'delivery_notes' %>"><%= link_to delivery_notes_path do %><i class="material-icons">local_shipping</i><%= t('.delivery_notes')%><% end %></li>
 </ul>

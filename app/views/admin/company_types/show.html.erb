@@ -46,6 +46,18 @@
                 <% end %></dt>
               <dd>Expenses</dd>
           </dl>
+          <dl class="info-caption col s12 m6 l3">
+              <dt><% if @company_type.supply == true then %>
+                  <%= icon('check')  %> <% else %> <%= icon('close') %>
+                <% end %></dt>
+              <dd>Supply</dd>
+          </dl>
+          <dl class="info-caption col s12 m6 l3">
+              <dt><% if @company_type.portals == true then %>
+                  <%= icon('check')  %> <% else %> <%= icon('close') %>
+                <% end %></dt>
+              <dd>Portals</dd>
+          </dl>
         </div>
     </div>
 </div>

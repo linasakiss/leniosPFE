@@ -1,0 +1,54 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.portal_products_list') %></h4>
+    <div class="action-box">
+        <%= link_to icon('add_circle_outline'), new_portal_product_path(portal_uuid: @portal.uuid), remote: true, class: "btn-floating #{ 'pulse' unless @portal_products.any? }" %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <% if @portal_products.any? %>
+      <table class="responsive-table highlight">
+        <thead>
+          <tr>
+              <th><%= t('activerecord.attributes.portal_product.product') %></th>
+              <th><%= t('activerecord.attributes.portal_product.min_quantity') %></th>
+              <th><%= t('activerecord.attributes.portal_product.max_quantity') %></th>
+              <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @portal_products.each do |pp| %>
+            <tr>
+              <td><%= link_to pp.product.name, products_navigator_path(pp.product.id) %></td>
+              <td><%= pp.min_quantity %></td>
+              <td><%= pp.max_quantity %></td>
+              <td><%= link_to icon('delete'), portal_product_path(pp, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="row center-align">
+        <%= t('.add_products_to_portal') %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Modal Structures -->
+
+<div id="modal-products" class="modal">
+  <div class="modal-content">
+    <div class="panel ">
+      <div class="panel-heading">
+        <h4><%= t('.add_portal_product') %></h4>
+      </div>
+      <div id="modal-products-body" class="panel-body center-align">
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+      <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+  </div>
+</div>

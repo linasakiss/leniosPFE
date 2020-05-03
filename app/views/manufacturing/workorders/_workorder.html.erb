@@ -50,7 +50,7 @@
           </div>
           <div class="input-field">
             <i class="material-icons prefix">settings_applications</i>
-            <%= f.collection_select :machine_id,@machines, :id, :name, prompt: t('.choose_machine'), selected: workorder.machine_id  %>
+            <%= f.collection_select :machine_id, @machines, :id, :name, prompt: t('.choose_machine'), selected: workorder.machine_id  %>
           </div>
           <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
       <% end %>

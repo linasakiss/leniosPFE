@@ -1,13 +1,13 @@
 class Company < ApplicationRecord
   include WithUUID
 
-  EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation].freeze
+  EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
 
   validates_exclusion_of :subdomain, in: EXCLUDED_SUBDOMAINS,
-                                     message: "n'est pas autorisé. veuillez choisir un autre sous-domaine"
+                                     message: :not_authorized
 
   validates_format_of :subdomain, with: /\A[\w\-]+\Z/i, allow_blank: true,
-                                  message: "n'est pas autorisé. veuillez choisir un autre sous-domaine"
+                                  message: :not_authorized
 
   validates :subdomain, presence: true, uniqueness: true
   validates :name, presence: true
@@ -17,6 +17,7 @@ class Company < ApplicationRecord
     self.subdomain = subdomain.to_s.downcase
   end
 
+  # DEPRECATED ###
   has_and_belongs_to_many :employees, class_name: 'User', join_table: 'company_users'
   has_many :products, dependent: :destroy
   has_many :warehouses, dependent: :destroy
@@ -26,25 +27,33 @@ class Company < ApplicationRecord
   has_many :workorders, dependent: :destroy
   has_many :productions, dependent: :destroy
   has_many :delivery_notes, dependent: :destroy
+  #####
+
+  # Subscriptions nad module management
   belongs_to :company_type
   has_many :subscriptions, dependent: :destroy
+
+  # Other
   has_one_attached :logo
 
+  # Portal relationships
+  has_many :foreign_portals, foreign_key: :customer_id, class_name: 'Portal', inverse_of: :customer, dependent: :nullify
+  has_many :portals, foreign_key: :supplier_id, inverse_of: :supplier, dependent: :destroy
+  has_many :portal_orders, through: :portals
+  has_many :portal_purchase_orders, through: :foreign_portals, source: :portal_orders
+
+  # Callbacks
   after_create :create_tenant, :create_roles
-
-  def employee?(user)
-    return false if user.blank?
-
-    !!employees.find_by(id: user.id)
-  end
 
   def create_tenant
     Apartment::Tenant.create(subdomain)
   end
 
   def create_roles
-    ROLES.each do |role|
-      Role.create(name: role)
+    Apartment::Tenant.switch(subdomain) do
+      ROLES.each do |role|
+        Role.find_or_create_by(name: role)
+      end
     end
   end
 end

@@ -1,6 +1,6 @@
 
 
 <% message = yield.presence || local_assigns.fetch(:message) %>
+<% position = local_assigns.fetch(:position, 'bottom')  %>
 
-
-<i class="tooltipped material-icons" data-position="bottom" style="vertical-align: text-top;" data-tooltip="<%= message %>">info_outline</i>
+<i class="tooltipped material-icons grey-text" data-position="<%= position %>" style="vertical-align: text-top;" data-tooltip="<%= message %>">info_outline</i>

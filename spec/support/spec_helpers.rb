@@ -19,6 +19,12 @@ module SpecHelpers
     end
   end
 
+  def seed_pending_user
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @user = create(:pending_user)
+    end
+  end
+
   def seed_warehouse
     Apartment::Tenant.switch(@current_company.subdomain) do
       @warehouse = create(:warehouse)
@@ -28,6 +34,12 @@ module SpecHelpers
   def seed_product
     Apartment::Tenant.switch(@current_company.subdomain) do
       @product = create(:final_product)
+    end
+  end
+
+  def seed_product_category
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @product_category = create(:product_category)
     end
   end
 
@@ -49,6 +61,16 @@ module SpecHelpers
   def seed_customer
     Apartment::Tenant.switch(@current_company.subdomain) do
       @customer = create(:customer)
+    end
+  end
+
+  def seed_company_type_public
+   @company_type = create(:company_type_public)
+  end
+  
+  def seed_supplier
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @supplier = create(:supplier)
     end
   end
 

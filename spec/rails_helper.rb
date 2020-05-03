@@ -36,17 +36,22 @@ rescue ActiveRecord::PendingMigrationError => e
   exit 1
 end
 
-Capybara.register_driver :selenium_chrome_headless do |app|
+Capybara.register_driver :custom_selenium_chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
 
   [
-    'headless',
+    'headless',           # Comment this line out, to display the browser
     'window-size=1280x880',
     'disable-gpu' # https://developers.google.com/web/updates/2017/04/headless-chrome
   ].each { |arg| options.add_argument(arg) }
 
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
+
+
+
+Capybara.default_max_wait_time = 20
+Capybara.server = :puma
 
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
@@ -69,7 +74,7 @@ RSpec.configure do |config|
   end
 
   config.before(:each, type: :system, js: true) do
-    driven_by :selenium_chrome_headless
+    driven_by :custom_selenium_chrome_headless
   end
 
   config.before(:suite) do

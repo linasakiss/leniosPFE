@@ -9,6 +9,7 @@ class Order < ApplicationRecord
   has_many :transactions, dependent: :nullify
   has_many :workorders, dependent: :destroy
   has_many :workorder_productions, through: :workorders, source: :productions
+  has_one :portal_order, foreign_key: :supplier_order_uuid, primary_key: :uuid, inverse_of: :order, dependent: :nullify
 
   validates :note, presence: true, if: -> { customer.blank? }
 
@@ -17,7 +18,7 @@ class Order < ApplicationRecord
   validates :customer, presence: true, if: -> { !internal }
   validates :duedate, presence: true
 
-  after_create :assign_number_and_status
+  after_commit :assign_number_and_status, on: :create
 
   enum step: %w[pending production stocked delivered archived]
 
@@ -29,15 +30,10 @@ class Order < ApplicationRecord
 
     result = current_scope || self
 
-    if params[:step].present?
-      result = result.where(step: params[:step])
-    end
-    if params[:customer].present?
-      result = result.where(customer_id: params[:customer])
-    end
-    if params[:search].present?
-      result = result.joins(:customer).where('customers.name ILIKE :search OR orders.note ILIKE :search OR CAST (number AS VARCHAR) ILIKE :search', search: "%#{params[:search].strip}%")
-    end
+    result = result.where(step: params[:step]) if params[:step].present?
+    result = result.where(customer_id: params[:customer]) if params[:customer].present?
+    result = result.joins(:customer).where('customers.name ILIKE :search OR orders.note ILIKE :search OR CAST (number AS VARCHAR) ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
+
     result
   end
 
@@ -61,11 +57,7 @@ class Order < ApplicationRecord
   def assign_number_and_status
     return if rake_command?
 
-    number = if Order.last(2).first.number.nil?
-               1
-             else
-               Order.last(2).first.number + 1
-             end
+    number = Order.maximum(:number).to_i + 1
     update(number: number, color: choose_color(number))
     pending!
   end

@@ -9,7 +9,7 @@ module Admin
     def update
       respond_to do |format|
         if @partner_request.update(partner_request_params)
-          format.html { redirect_to(admin_partner_requests_path, notice: 'La demande a été mise à jours avec succés') }
+          format.html { redirect_to(admin_partner_requests_path, notice: 'La demande a été mise à jours avec succès') }
         else
           format.html { render action: 'edit' }
         end

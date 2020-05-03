@@ -1,0 +1,45 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.purchase_orders.board') %>
+<% end %>
+
+<% content_for :subnav do %>
+  <div class="center-align">
+    <%= link_to t('.add_purchase_order'), set_foreign_portals_purchase_orders_path, class: 'btn', remote: true %>
+  </div>
+  <br>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.purchase_orders') %></h4>
+    <br>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col m3 center-align draft_purchase_orders">
+        <%= render 'draft_purchase_orders' %>
+      </div>
+      <div class="col m3 center-align submitted_purchase_orders">
+        <%= render 'submitted_purchase_orders' %>
+      </div>
+      <div class="col m3 center-align confirmed_purchase_orders">
+        <%= render 'confirmed_purchase_orders' %>
+      </div>
+      <div class="col m3 center-align received_purchase_orders">
+        <%= render 'received_purchase_orders' %>
+      </div>
+    </div>
+
+  </ul>
+</div>
+
+<div id="foreign_portal" class="modal">
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').removeClass('container');
+    $('.modal').modal();
+  });
+</script>

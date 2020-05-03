@@ -1,0 +1,14 @@
+<%= form_with model: @user, url: portal_users_path(portal_uuid: @portal.uuid), class: 'container center-align' do |f| %>
+  <div class="row">
+    <div class="input-field col s6 offset-s3">
+        <%= f.label :email, class: 'active' %>
+        <%= f.text_field :email, placeholder: 'email@example.com' %>
+    </div>
+  </div>
+  <div class="row center-align">
+    <small><%= t('.portal_users_can_access_and_execute_orders_on_the_portal') %> !</small>
+  </div>
+  <div class="row">
+    <%= f.submit t('.add_to_portal'),  class: 'btn' %>
+  </div>
+<% end %>

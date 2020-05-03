@@ -33,10 +33,12 @@
         <%= f.label :password_confirmation %><br />
         <%= f.password_field :password_confirmation, autocomplete: "off" %>
     </div>
-    <div class="field">
-        <%= f.label :roles %><br>
-        <%= f.collection_select :role_ids, Role.all, :id, :name, {}, :multiple => 'true' %>
-    </div>
+    <% if current_user.has_role?(:administrator) %>
+        <div class="field">
+            <%= f.label :roles %><br>
+            <%= f.collection_select :role_ids, @current_company.company_type.available_roles, :id, :translated_name, {}, :multiple => 'true' %>
+        </div>
+    <% end %>
     <br>
     <div class="actions">
       <%= f.submit class: 'btn' %>

@@ -6,6 +6,14 @@ case $1 in
     bundle exec rake assets:precompile
     exec puma -C config/puma.rb
   ;;
+
+  delayed_jobs)
+    exec bin/delayed_job_worker
+  ;;
+
+  *)
+    exec "$@"
+  ;;
 esac
 
 exit 0

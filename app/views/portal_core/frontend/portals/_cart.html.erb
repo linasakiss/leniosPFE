@@ -1,0 +1,62 @@
+<div class="portal-cart panel">
+  <div class="panel-heading valign-wrapper">
+    <h4><%= t('.order_overview') %></h4>
+  </div>
+  <div class="panel-body">
+    <% if @portal_order.errors.any? %>
+        <div id="error_explanation">
+          <ul>
+            <% @portal_order.portal_order_items.each do |poi| %>
+              <% poi.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+              <% end %>
+            <% end %>
+          </ul>
+        </div>
+    <% end %>
+    <% if @portal_order.portal_order_items.any? %>
+      <div class="row">
+        <ul class="collection col s12">
+          <% @portal_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
+            <li class="collection-item"> <small class="quantity"><%= poi.quantity %></small> <%= poi.product.name.capitalize %><div class="secondary-content"> <%= link_to icon('clear', 'tiny red-text'), portal_remove_order_item_path(@portal.supplier.subdomain, poi.id), method: :delete, remote: true %></div> </li>
+          <% end %>
+        </ul>
+      </div>
+      <%= form_with scope: :portal_order, url: portal_submit_order_path(@portal.supplier.subdomain, @portal_order) do |f| %>
+        <div class="row">
+          <div class="input-field col s10 offset-s1">
+              <i class="material-icons prefix">timer</i>
+
+              <%= f.label :duedate, class: 'active' %>
+              <%= f.text_field :duedate, value: (Date.today + @portal.minimum_delivery_days.days).strftime('%d %b, %Y'),  class: 'datepicker', required: true %>
+          </div>
+          <div class="input-field col s10 offset-s1">
+              <i class="material-icons prefix">note</i>
+
+              <%= f.label :note, class: 'active' %>
+              <%= f.text_area :note, class: 'materialize-textarea' %>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col s12">
+            <%= f.submit t('.submit'), class: 'waves-effect waves-light btn right' %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="row center-align">
+        <small><%= t('.no_portal_orer_items') %></small>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.datepicker').datepicker({
+      disableWeekends: true,
+      minDate: new Date("<%= (Date.today + @portal.minimum_delivery_days.days) %>")
+    })
+  });
+</script>

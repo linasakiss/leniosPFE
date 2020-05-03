@@ -22,9 +22,7 @@
                                 <%= link_to icon('delete', 'small red-text'), destroy_characteristic_product_path(product, characteristic: k), method: :delete, data: { confirm: t('.confirmation_message') } %>
                             </div>
                         </div>
-
                         <br>
-
                     <% end %>
                 <% end %>
             <% end %>
@@ -37,8 +35,8 @@
                         <%= f.fields_for :custom_fields do |p| %>
                             <div class="characteristic-field">
                                 <div class="input-field col s6">
-                                    <input placeholder=" <%= t('.characteristic_placeholder') %>" id="property" type="text">
-                                    <%= f.label :code, t('.characteristic') %>
+                                    <input placeholder="<%= t('.characteristic_placeholder') %>" id="property" type="text">
+                                    <%= f.label :code, t('.characteristic'), class: 'active' %>
                                 </div>
                                 <div class="input-field col s6" class="value-field">
                                     <%= p.text_field :keyboard, class: 'value' %>

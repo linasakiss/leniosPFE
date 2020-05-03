@@ -7,6 +7,10 @@ git_source(:github) do |repo_name|
   "https://github.com/#{repo_name}.git"
 end
 
+gem 'async_view', path: 'async_view'
+
+gem 'action_service'
+
 gem 'apartment'
 
 gem 'awesome_print'
@@ -43,6 +47,8 @@ gem 'chartkick', '>= 3.2.0'
 
 gem 'color-generator'
 
+gem 'cookies_eu'
+
 gem 'exception_notification'
 
 gem 'coffee-rails', '~> 4.2'
@@ -57,7 +63,11 @@ gem 'jquery-rails'
 
 gem 'jquery-ui-rails'
 
+gem 'rack-attack'
+
 gem 'rails_sortable'
+
+gem 'recaptcha'
 
 gem 'turbolinks', '~> 5'
 
@@ -70,13 +80,21 @@ gem 'slack-notifier'
 gem 'watir', '~> 6.1'
 
 gem 'will_paginate', '~> 3.1.0'
+
 gem 'will_paginate-materialize'
 
 gem 'wicked_pdf'
+
 gem 'wkhtmltopdf-binary'
 
+gem 'pdf-reader'
+
 gem 'prawn'
+
 gem 'prawn-table', '~> 0.1.0'
+
+gem 'delayed_job_active_record'
+gem 'daemons'
 
 group :development, :test do
   gem 'byebug', platform: :mri
@@ -84,18 +102,22 @@ group :development, :test do
   gem 'rspec-rails'
   gem 'rubocop'
   gem 'rubocop-performance'
+  gem 'dotenv-rails'
 end
 
 group :development do
+  gem 'better_errors'
+  gem 'binding_of_caller'
   gem 'guard-rspec', require: false
   gem 'heavens_door'
   gem 'listen', '~> 3.0.5'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
-  gem 'web-console', '>= 3.3.0'
+  gem 'web-console'
   gem 'pry'
   gem 'easy_translate'
-  # gem 'i18n-debug'
+  gem 'i18n-debug'
+  gem 'rb-readline'
 end
 
 group :test do
@@ -107,6 +129,7 @@ group :test do
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
   gem 'capybara-selenium'
+  gem 'pdf-inspector', require: "pdf/inspector"
   gem 'simplecov', require: false
   gem 'webdrivers', '~> 3.0'
 end

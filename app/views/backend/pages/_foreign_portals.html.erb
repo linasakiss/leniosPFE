@@ -1,0 +1,29 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.supplier_portals') %></h4>
+  </div>
+  <div class="panel-body">
+    <% @current_company.foreign_portals.each do |portal| %>
+      <div class="row">
+        <div class="col s12">
+          <div class="card horizontal bivision-border">
+            <div class="card-image p-1 valign-wrapper" width="190px">
+              <% Apartment::Tenant.switch(portal.supplier.subdomain) do %>
+                <%= image_tag portal_external_image(portal, portal.supplier.logo), width: '180px' if portal.supplier.logo.attached? %>
+              <% end %>
+            </div>
+            <div class="card-stacked">
+              <div class="card-content">
+                <h3><%= portal.supplier.name %></h3>
+                <p><%= portal.supplier.description %></p>
+              </div>
+              <div class="card-action">
+                <%= link_to t('.to_portal'), portal.link, class: 'btn' %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

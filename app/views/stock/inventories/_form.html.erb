@@ -13,7 +13,7 @@
     <div class="input-field">
       <i class="material-icons prefix">confirmation_number</i>
 
-      <%= f.label :number, t('.number') %>
+      <%= f.label :number %>
       <%= f.text_field :number, value: @inventory.number || Inventory.find_number %>
     </div>
     <br>
@@ -25,7 +25,7 @@
       <%= f.text_field :date, class: 'datepicker', value: @inventory.date || Time.now %>
     </div>
     <br>
-    <%= f.hidden_field :user_id, value: @current_user.id %>
+    <%= f.hidden_field :user_id, value: current_user.id %>
 
     <br>
 

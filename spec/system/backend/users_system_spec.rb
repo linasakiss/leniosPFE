@@ -8,6 +8,55 @@ RSpec.describe 'Users management', type: :system, js: true do
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
+  it 'enables me to list active users' do
+    @users = []
+    
+    2.times { @users << seed_user }
+    visit '/users'
+
+    click_link 'Utilisateurs Actifs'
+
+    @users.each do |user|
+      expect(page).to have_text(user.email)
+      expect(page).to have_text(user.firstname)
+      expect(page).to have_text(user.lastname)
+    end
+  end
+
+  it 'enables me to list pending users' do
+    @pending_users = []
+
+    2.times { @pending_users << seed_pending_user }
+    visit '/users'
+
+    click_link 'Invitations en Attente'
+
+    @pending_users.each do |user|
+      expect(page).to have_text(user.email)
+    end
+  end
+
+  it 'enables me to accept pending users' do
+    user = seed_pending_user
+
+    visit '/users'
+    click_link 'Invitations en Attente'
+    click_on 'Accepter'
+
+    expect(page).to have_text(user.email)
+  end
+
+  it 'enables me to decline pending users' do
+    user = seed_pending_user
+
+    visit '/users'
+    click_link 'Invitations en Attente'
+    click_on 'Déclin'
+    accept_alert
+    
+    expect(page).to_not have_text(user.email)
+  end
+
   it 'enables me to create users' do
     visit '/users'
     click_link 'add_circle_outline'
@@ -58,10 +107,10 @@ RSpec.describe 'Users management', type: :system, js: true do
   end
 
   xit 'enables me to add an avatar', :pending => true do
-      visit '/users'
-      click_link @user.email
-      find(:xpath, '//*[@name="user[avatar]"]' , :visible => false , match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
-      expect(@user.avatar).to be_present
-      expect(page).to have_text('Votre image de profil a actualisée avec succès')
+    visit '/users'
+    click_link @user.email
+    find(:xpath, '//*[@name="user[avatar]"]' , :visible => false , match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
+    expect(@user.avatar).to be_present
+    expect(page).to have_text('Votre image de profil a été actualisée avec succès')
   end
 end

@@ -3,28 +3,14 @@
     <%= bc_link t('backend.breadcrumb.users.index') %>
 <% end %>
 
-<div class="search-bar-wrapper">
-    <div class="row">
-        <div class="col s11">
-            <nav class="search-bar" style="position: relative;z-index: 1;">
-                <div class="nav-wrapper">
-                    <%= form_tag users_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
-                        <div class="input-field" data-hj-whitelist>
 
-                            <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
+<% content_for :subnav do %> 
+    <%= render 'partials/subnav_search', path: users_path %>
 
-                            <label class="label-icon" for="search"><i class="material-icons">search</i></label>
-                            <i class="material-icons" id="hide-search">close</i>
-                        </div>
-                    <% end %>
-                </div>
-            </nav>
-        </div>
-        <div class="col s1 filter-icon center-align">
-            <i class="material-icons small" id="hide-search">filter_list</i>
-        </div>
+    <div class="center-align">
+        <%= render 'partials/subnav_link', path: new_user_path, text: t('.add_user'), icon_key: 'add_circle_outline' %>
     </div>
-</div>
+<% end %>
 
 <div class="panel">
     <div class="panel-heading">
@@ -34,27 +20,24 @@
         </div>
     </div>
     <div class="panel-body">
-        <table class="highlight responsive-table">
-          <thead>
-            <tr>
-              <th><%= t('activerecord.attributes.user.email') %></th>
-              <th><%= t('activerecord.attributes.user.firstname') %></th>
-              <th><%= t('activerecord.attributes.user.lastname') %></th>
-              <th><%= t('activerecord.attributes.user.created_at') %></th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @users.each do |user| %>
-                <tr>
-                  <td><%= link_to user.email, user %></td>
-                  <td><%= user.firstname %></td>
-                  <td><%= user.lastname %></td>
-                  <td><%= user.created_at %></td>
-
-                </tr>
-              <% end %>
-          </tbody>
-        </table>
+      <div class="row">
+        <div class="col s12">
+            <ul class="tabs bivision-shadow">
+                <li class="tab col s6"><a href="#active-users" class="active"><%= t('.active') %></a></li>
+                <li class="tab col s6"><a href="#pending-users"><%= render 'pending_users_badge' %> <%= t('.pending') %></a></li>
+            </ul>
+        </div>
+        <div id="active-users" class="col s12 p-1">
+            <br>
+            <%= render 'users', users: @users %>
+        </div>
+        <div id="pending-users" class="col s12 p-1">
+            <br>
+            <%= render 'pending_users', users: @pending_users %>
+        </div>
+    </div>
+        
+       
     </div>
 </div>
 

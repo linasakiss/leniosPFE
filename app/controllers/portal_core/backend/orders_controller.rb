@@ -1,0 +1,18 @@
+module PortalCore
+  module Backend
+    class OrdersController < PortalBackendController
+      before_action :set_portal, :set_portal_order
+
+      def confirm
+        @portal_order.confirm!
+        redirect_to board_orders_path, notice: t('.notice')
+      end
+
+      private
+
+      def set_portal_order
+        @portal_order = @portal.portal_orders.find_by(uuid: params[:uuid])
+      end
+    end
+  end
+end

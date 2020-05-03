@@ -1,0 +1,87 @@
+<div class="center-align">
+  <% url = action_name == 'edit' ? portal_path(uuid: @portal.uuid) : portals_path %>
+
+  <%= form_for(@portal, url: url) do |f| %>
+    <% if @portal.errors.any? %>
+      <div id="error_explanation">
+          <h2><% number = @portal.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %></h2>
+          <ul>
+            <% @portal.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+            <% end %>
+          </ul>
+      </div>
+    <% end %>
+
+    <% if ['new', 'create'].include? action_name %>
+       <small> <%= t('.choose_customer_question') %></small>
+        <div class="row">
+          <div class="input-field col m6 offset-m3">
+              <i class="material-icons prefix">contacts</i>
+              <%= f.collection_select(:supplier_customer_id, Customer.all, :uuid, :name, { prompt: t('.choose_customer') }, class: 'select2 browser-default') %>
+          </div>
+        </div>
+    <% else %>
+      <%= f.hidden_field :supplier_customer_id, value: @portal.supplier_customer_id %>
+    <% end %>
+
+
+    <div class="row">
+      <div class="input-field col m6 offset-m3">
+        <i class="material-icons prefix">timer</i>
+
+        <%= f.label :minimum_delivery_days %>
+        <%= f.number_field :minimum_delivery_days %>
+      </div>
+    </div>
+
+    <div class="row input-field">
+      <div class="col s12 m6">
+        <label>
+          <%= f.check_box :interactive %>
+          <span><b><%= f.label :interactive %> </b></span>
+        </label>
+        <%= component :tooltip , message: t('.tooltip.interactive'), position: 'top' %>
+        <br><br>
+      </div>
+      <div class="col s12 m6">
+        <label>
+          <%= f.check_box :show_global_status %>
+          <span> <b>  <%= f.label :show_global_status %> </b>   </span>
+        </label>
+        <%= component :tooltip , message: t('.tooltip.show_global_status'), position: 'top' %>
+        <br><br>
+      </div>
+    </div>
+    <div class="row input-field">
+      <div class="col s12 m6">
+        <label>
+          <%= f.check_box :show_production_status %>
+          <span><b><%= f.label :show_production_status %> </b></span>
+        </label>
+        <%= component :tooltip , message: t('.tooltip.show_production_status') %>
+        <br><br>
+      </div>
+      <div class="col s12 m6">
+        <label>
+          <%= f.check_box :show_stock %>
+          <span> <b>  <%= f.label :show_stock %> </b>   </span>
+        </label>
+        <%= component :tooltip , message: t('.tooltip.show_stock') %>
+        <br><br>
+      </div>
+    </div>
+    <br>
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+    <br>
+  <% end %>
+</div>
+
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('select').formSelect();
+  });
+</script>

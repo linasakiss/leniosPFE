@@ -45,16 +45,87 @@
 
     <% if @inventory.confirmed? %>
       <div class="row center-align">
-        <div class="col m6 s12">
+        <div class="col m4 s12">
           <dl class="info-caption">
             <dt><%= bool_to_icon(@inventory.sync_stock) %></dt>
             <dd><%= t('activerecord.attributes.inventory.sync_stock') %></dd>
           </dl>
         </div>
-        <div class="col m6 s12">
+        <div class="col m4 s12">
           <dl class="info-caption">
             <dt class="orange-indicator"><%= @inventory.balance_accuracy.presence || 'N/A' %> %</dt>
             <dd><%= t('activerecord.attributes.inventory.balance_accuracy') %></dd>
+          </dl>
+        </div>
+        <div class="col m4 s12">
+          <dl class="info-caption">
+          <dt class=""><%#= link_to icon('picture_as_pdf', 'pdf_image_size'), generate_inventory_pdf_warehouse_inventory_path(id: @inventory.id, format: "pdf"), target: '_blank' %>
+
+          <!-- Button trigger modal -->  
+        <div class="action-box">
+          <%= link_to icon('picture_as_pdf'),'#modal-new-product', class: "btn-floating modal-trigger"  %>
+        </div>
+        <div id="modal-new-product" class="modal">
+          <div class="modal-content">
+            <div class="container center-align">
+              <h6><%= t('activerecord.attributes.inventory.pdf_downlod') %> </h6><br><br>
+              <%= form_tag generate_inventory_pdf_warehouse_inventory_path(id: @inventory.id), method: :get do  %>
+      
+
+                <br>
+                <div class="row input-field" data-hj-whitelist>
+                    <div class="col s12 m6">
+                      <label>
+                        <input type="checkbox" value="0" name="buy_price" />
+                        <span> <b>  <%= label_tag t('activerecord.attributes.inventory.product_buy_price') %> </b>   </span> 
+                      </label>
+                    </div>
+                    <div class="col s12 m6">
+                      <label>
+                        <input type="checkbox" value="1" name="sell_price" />
+                        <span> <b>  <%= label_tag t('activerecord.attributes.inventory.product_sell_price') %> </b>   </span>
+                        </label>
+                    </div>
+                </div>
+                <br>
+                  <br>
+                  <ul class="collapsible">
+                    <li>
+                      <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.advanced_functions') %></div>
+                      <div class="collapsible-body">
+                        <div class="input-field " data-hj-whitelist>
+                          <div class="input-field col s6">
+                            <input placeholder="<%=  t('.from') %> " id="min_quantity" name="min_quantity" type="number" class="validate">
+                            <label for="bad_values_range_1"><%=  t('.range_start') %> </label>
+                          </div>
+                          <div class="input-field col s6">
+                            <input placeholder="<%=  t('.to') %> " id="max_quantity" name="max_quantity" type="number" class="validate">
+                            <label for="bad_values_range_2"><%=  t('.range_end') %></label>
+                          </div>
+                          
+                            <span class="s_2"><%= label_tag t('.mark_quantity')  %></span>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                <br>
+
+                <div class="actions">
+                      <%= submit_tag("#{t('activerecord.attributes.inventory.agree')}", :class=>"waves-effect waves-green btn-flat reload", :name=>"submit",:formtarget => "_blank") %>
+                </div>
+                <br>
+              <% end %>
+            </div>
+          </div>
+          <div class="modal-footer">
+              <a class="modal-close waves-effect waves-red btn-flat">
+                  <button type="button" class="waves-effect waves-green btn-flat close reload" data-dismiss="modal"><%= t('activerecord.attributes.inventory.disagree') %>
+                          </button>
+              </a>
+          </div>
+        </div>
+          </dt>
+              <dd><%= t('.download') %></dd>
           </dl>
         </div>
       </div>
@@ -88,3 +159,9 @@
     <% end %>
   </div>
 </div>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('.modal').modal();
+    });
+</script>

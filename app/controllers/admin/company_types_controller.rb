@@ -34,7 +34,7 @@ module Admin
     private
 
     def company_type_params
-      params.require(:company_type).permit(:name, :stock, :ordering, :expenses, :manufacturing)
+      params.require(:company_type).permit(:name, :stock, :ordering, :expenses, :manufacturing, :supply, :portals)
     end
 
     def find_company_type

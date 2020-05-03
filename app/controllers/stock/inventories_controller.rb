@@ -1,15 +1,14 @@
 module Stock
   class InventoriesController < StockController
     before_action :set_warehouse
-    before_action :set_inventory, only: %i[show confirm destroy]
+    before_action :set_inventory, only: %i[show confirm destroy generate_pdf]
 
     def new
       @inventory = @warehouse.inventories.new
       @products = Product.all
     end
 
-    def show
-    end
+    def show; end
 
     def create
       @inventory = @warehouse.inventories.new(inventory_params)
@@ -41,6 +40,20 @@ module Stock
       else
         redirect_to warehouse_path(@warehouse), notice: @inventory.errors.full_messages.join(' | ')
       end
+    end
+
+    def generate_pdf
+      buy_price = params[:buy_price]
+      sell_price = params[:sell_price]
+      bad_values= params[:bad_values]
+      min_quantity= params[:min_quantity]
+      max_quantity = params[:max_quantity]
+      file_name = "#{t('activerecord.models.inventory')}_#{@inventory.number}.pdf"
+      pdf = InventoryPdf.new(@inventory, @current_company, buy_price, sell_price, min_quantity, max_quantity)
+      send_data pdf.render,
+                filename: file_name,
+                type: 'application/pdf',
+                disposition: 'inline'
     end
 
     private

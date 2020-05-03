@@ -9,18 +9,15 @@
       <%= link_to icon('arrow_back'), 'javascript:void(0);', class: "btn-floating toggle-searchable-nav" %>
     </div>
   </div>
-  <div class="panel-body">
-
-    <input type="text" id="myInput" onkeyup="searchList()" placeholder="search...">
-    <div style="overflow:auto;height:70vh;">
-      <div class="collection" id="searchable-collection">
-        <% collection.each do |object| %>
-          <%= link_to object , remote: true, class: 'loading-trigger collection-item clickable', id: "product-element-#{object.id}" do %>
-            <%= object.name %><br>
-            <small class="grey-texte"><%= object.try(:reference) %></small>
-          <% end %>
+  
+  <div style="overflow:auto;height:70vh;">
+    <div class="collection" id="searchable-collection">
+      <% collection.each do |object| %>
+        <%= link_to object , remote: true, class: 'loading-trigger collection-item clickable', id: "product-element-#{object.id}" do %>
+          <strong><%= object.name %></strong><br>
+          <small class="grey-texte"><%= object.try(:reference) %></small>
         <% end %>
-      </div>
+      <% end %>
     </div>
   </div>
 </div>
@@ -47,10 +44,10 @@
     })
   });
 
-  function searchList() {
+  function searchList(id) {
     // Declare variables
     var input, filter, ul, li, a, i, txtValue;
-    input = document.getElementById('myInput');
+    input = document.getElementById(id);
     filter = input.value.toUpperCase();
     collection = document.getElementById("searchable-collection");
     a = collection.getElementsByTagName('a');

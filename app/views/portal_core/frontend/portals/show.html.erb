@@ -1,0 +1,13 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link @portal.supplier.name + " Portal" %>
+<% end %>
+
+<div class="row hide-on-med-and-down">
+  <%= render 'portal_core/frontend/portals/desktop_view' %>
+</div>
+
+<div class="row hide-on-large-only">
+  <%= render 'portal_core/frontend/portals/mobile_view' %>
+</div>
+
+

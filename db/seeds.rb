@@ -6,6 +6,7 @@
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
 default = CompanyType.find_or_create_by(name: 'autre', ordering: true, manufacturing: true, stock: true, expenses: true)
+CompanyType.find_or_create_by(name: 'customer', ordering: false, manufacturing: false, stock: false, expenses: false)
 
 dummy_company = Company.find_or_create_by(subdomain: 'dummy', name: 'Dummy Company', description: 'un example de societe')
 dummy_company.update(company_type: default) if dummy_company.company_type.nil?
@@ -16,7 +17,3 @@ end
 
 Adminuser.create(email: 'mehdi@blockbrains.solutions', password: 'test1234')
 Adminuser.create(email: 'amine@blockbrains.solutions', password: 'test1234')
-
-ROLES.each do |role|
-  Role.find_or_create_by(name: role)
-end

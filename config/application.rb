@@ -6,7 +6,7 @@ require 'rails/all'
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-BIVISION_AVAILABLE_LANGUAGES = [:en, :fr]
+BIVISION_AVAILABLE_LANGUAGES = [:de, :fr]
 
 class Application < Rails::Application
   config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}')]
@@ -31,4 +31,19 @@ class Application < Rails::Application
 
     g.fixture_replacement :factory_BOT, dir: 'spec/factories'
   end
+
+  config.active_job.queue_adapter = :delayed_job
+
+  config.x.host.name = ENV.fetch('HOST_NAME', 'lvh.me:3000')
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.default_url_options = { :host => config.x.host.name }
+  config.action_mailer.smtp_settings = {
+    address: ENV['SMTP_SERVER_ADDRESS'],
+    port: ENV['SMTP_SERVER_PORT'],
+    domain: ENV['SMTP_SERVER_DOMAIN'],
+    authentication: ENV['SMTP_SERVER_AUTHENTICATION'],
+    enable_starttls_auto: ENV.fetch('SMTP_SERVER_ENABLE_STARTTLS_AUTO', 'false') == 'true',
+    user_name: ENV['SMTP_SERVER_USER_NAME'],
+    password: ENV['SMTP_SERVER_PASSWORD']
+  }
 end

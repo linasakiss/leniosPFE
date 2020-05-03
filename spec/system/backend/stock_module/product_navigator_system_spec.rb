@@ -27,14 +27,14 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
   it 'enables me to search a product' do
     visit "/articles/overview"
-    fill_in "myInput",	with: @product.name
+    fill_in id: "icon_prefix",	with: @product.name
     expect(page).to have_text(@product.name, :count => 1)
     expect(page).to_not have_text(@product_2.name)
     expect(page).to_not have_text(@product_3.name)
     click_on @product.name
     expect(page).to have_text(@product.name)
     expect(page).to have_text(@product.quantity)
-    fill_in "myInput",	with: @product_2.name
+    fill_in id: "icon_prefix",	with: @product_2.name
     expect(page).to have_text(@product_2.name, :count => 1)
     click_on @product_2.name
     expect(page).to have_text(@product_2.name)
@@ -111,7 +111,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     fill_in 'product', with: 'component-a-1'
-    find('#proprtion-1-2').click
+    find(id: 'proprtion-1-2').click
 
     click_on 'commit'
 

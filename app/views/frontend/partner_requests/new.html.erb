@@ -2,7 +2,9 @@
     <div class="container">
         <div class="row">
             <div class="preamble preamble--light col-lg-8 offset-lg-2 mb-5">
+                <%= video_tag 'animations/stock_small.mp4', width: '50%', muted: true, autoplay: true, loop: true %>
                 <h3 class="title"><%= t('.apply_for_bivision') %></h3>
+                <h3 class="white-texte"><%= image_tag 'logo.png', width: '22px' %> LEANIOS</h3>
                 <p class="lead"><%= t('.bivision_power') %></p>
             </div>
         </div>
@@ -29,11 +31,28 @@
 
                     <%= f.hidden_field :status, value: :pending %>
 
+                    <p>
+                    <label>
+                        <input type="checkbox" class="filled-in"  required="true"/>
+                        <span>
+                          <a href="https://share.nuclino.com/p/Leanios-Terms-of-Service-9n77obEJdXkFuy5T3x_ihU" target="_blank">
+                              <%= t('.Terms_of_service') %>
+                          </a>
+                            &
+                          <a href="https://share.nuclino.com/p/Privacy-Policy-Leanios-roD1s8W1VTswT0GiDDZhLP" target="_blank">
+                              <%= t('.Policy') %>
+                          </a>
+                        </span>
+                    </label>
+                    </p>
+                    <%= recaptcha_tags %>
+
+
                     <div class="form-group justify-content-center d-flex mt-4">
                         <%= f.submit t('.Send'), class: 'btn btn--blue btn--lg w-100' %>
                     </div>
                     <small class="d-block text-center">Signing up signifies you have read and agree to our
-                        Terms of Service and <a href="#"><%= t('.Policy') %></a>
+                        <a href="https://share.nuclino.com/p/Leanios-Terms-of-Service-9n77obEJdXkFuy5T3x_ihU" target="_blank"><%= t('.Terms_of_service') %></a> and <a target="_blank" href="https://share.nuclino.com/p/Privacy-Policy-Leanios-roD1s8W1VTswT0GiDDZhLP"><%= t('.Policy') %></a>
                     </small>
                 <% end %>
             </div>

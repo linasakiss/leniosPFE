@@ -30,8 +30,19 @@ class DeliveryNote < ApplicationRecord
 	end
 
 	def self.find_number
-		n = DeliveryNote.order(number: :desc).map(&:number).compact.first
-		return 1 if n.blank?
-		n + 1
+		DeliveryNote.maximum(:number).to_i + 1
 	end
+
+	def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+
+    result = current_scope || self
+
+    if params[:search].present?
+			result = result.joins(:order).joins(:warehouse)
+			.where('CAST (delivery_notes.number AS VARCHAR) ILIKE :search OR CAST (orders.number AS VARCHAR) ILIKE :search OR warehouses.name ILIKE :search ', search: "%#{params[:search].strip}%")
+    end
+
+    result
+  end
 end

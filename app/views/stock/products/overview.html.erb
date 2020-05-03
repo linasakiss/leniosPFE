@@ -3,10 +3,16 @@
     <%= bc_link t('backend.breadcrumb.products.navigator'), overview_products_navigator_index_path %>
     <%= bc_link t('backend.breadcrumb.products.choose_product') %>
 <% end %>
-<div class="row">
-  <div class="col m2">
 
-    <%= render 'partials/searchable_nav', collection: @products, resource: t('activerecord.model.article') %>
+<% content_for :subnav do %>
+  <%= render 'partials/subnav_search', onkeyup: "searchList('icon_prefix')" %>
+  <%= render 'partials/pages_toggle', paths: [overview_products_navigator_index_path, products_path], icons: ['featured_video', 'format_list_bulleted'] %>
+  <%= render 'partials/subnav_link', path: new_product_path, text: t('.add_product'), icon_key: 'add' %>
+<% end %>
+
+<div class="row h-0">
+  <div class="col m2">
+    <%= render 'partials/searchable_nav', collection: @products, resource: t('activerecord.models.product') %>
 
   </div>
   <div id="js-browsable-content" class="col m10 s12">
@@ -15,9 +21,8 @@
         <% if @products.any? %>
           <p> <%= t('.choose_a_product') %></p>
         <% else %>
-          <p> <%= t('.no_products') %> <%= link_to t('new_product_link'), products_path %></p>
+          <p> <%= t('.no_products') %> <%= link_to t('.new_product_link'), products_path %></p>
         <% end %>
-
       </div>
     </div>
   </div>

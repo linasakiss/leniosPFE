@@ -1,0 +1,21 @@
+<table class="highlight responsive-table">
+  <thead>
+    <tr>
+      <th><%= t('activerecord.attributes.user.email') %></th>
+      <th><%= t('activerecord.attributes.user.firstname') %></th>
+      <th><%= t('activerecord.attributes.user.lastname') %></th>
+      <th><%= t('activerecord.attributes.user.created_at') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% users.each do |user| %>
+        <tr>
+          <td><%= link_to user.email, user %></td>
+          <td><%= user.firstname %></td>
+          <td><%= user.lastname %></td>
+          <td><%= user.created_at %></td>
+
+        </tr>
+      <% end %>
+  </tbody>
+</table>

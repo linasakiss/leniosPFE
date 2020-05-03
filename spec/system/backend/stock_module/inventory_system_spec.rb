@@ -130,5 +130,4 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     expect(page).to_not have_text(@product_2.name)
     expect(page).to_not have_text('895')
   end
-
 end

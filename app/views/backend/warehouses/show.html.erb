@@ -4,6 +4,13 @@
     <%= bc_link @warehouse.name %>
 <% end %>
 
+<% content_for :subnav do %>
+  <div class="center-align">
+    <%= link_to icon('delete_forever', 'left') + t('.delete_warehouse'),  @warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn red accent-1" %>
+  </div>
+  <br>
+<% end %>
+
 <div class="panel">
     <div class="panel-heading">
       <h4><%= t('.panel_heading') %></h4>
@@ -19,7 +26,7 @@
                     <dd><%= t('.name') %></dd>
                 </dl>
             </div>
-            <div class="col s6 hide-on-small-only">
+            <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt class="grey-text"><%= @warehouse.description %></dt>
                     <dd><%= t('.description') %></dd>

@@ -1,0 +1,8 @@
+  <tr>
+    <td><%= link_to supplier.name, supplier %></td>
+    <td><%= supplier.contact_name %></td>
+    <td><%= supplier.email %></td>
+    <td><%= supplier.telephone %></td>
+    <td><%= link_to supplier.portal_url, supplier.portal_url  if supplier.portal_url.present?  %>
+        <%= bool_to_icon(supplier.portal_url.present?)  unless supplier.portal_url.present? %></td>
+  </tr>

@@ -5,12 +5,16 @@
             <%= link_to icon('edit'), edit_product_path(@product), class: "btn-floating" %>
         </div>
     </div>
-    <div class="panel-body">
+    <div class="panel-body pt-0">
         <div class="row scroll-x">
+            <div class="col s12 m12 xl6 offset-xl3">
+                <br>
+                <%= render 'backend/products/product_card', product: @product, without_component: true %>
+            </div>
             <div class="col s6">
                 <dl class="info-caption">
-                    <dt><%= @product.name %></dt>
-                    <dd><%=  t('.name') %></dd>
+                    <dt><%= @product.product_category.try(:name).presence || 'N/A' %></dt>
+                    <dd><%=  t('activerecord.models.product_category') %></dd>
                 </dl>
             </div>
             <div class="col s6">

@@ -6,4 +6,16 @@ class Machine < ApplicationRecord
   has_many :productions, dependent: :nullify
 
   validates :name, presence: true
+
+  def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+
+    result = current_scope || self
+
+    if params[:search].present?
+      result = result.where('name ILIKE :search OR description ILIKE :search', search: "%#{params[:search].strip}%")
+    end
+
+    result
+  end
 end

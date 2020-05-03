@@ -9,4 +9,4 @@ Rolify.configure do |config|
   # config.remove_role_if_empty = false
 end
 
-ROLES = %w[administrator production_admin orders_admin stock_admin production orders stock finances].freeze
+ROLES = %w[administrator production_admin orders_admin stock_admin production orders stock finances supply portals].freeze

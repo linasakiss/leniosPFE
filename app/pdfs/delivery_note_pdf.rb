@@ -9,7 +9,6 @@ class DeliveryNotePdf < Prawn::Document
     @text_size = 11
     # title
     other_info
-    render_file "Bon_de_livraison_#{@delivery_note.beautiful_number}.pdf"
   end
 
   def title

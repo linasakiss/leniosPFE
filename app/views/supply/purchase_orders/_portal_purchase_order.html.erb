@@ -1,0 +1,36 @@
+<div class="card portal-order center-align">
+  <div class="card-content">
+    <small><b><%= icon('view_carousel', 'vertical-mid-align black-text') %> ID: </b><%= portal_puchase_order.number.presence || 'N/A' %></small>
+    <span class="left"><%= portal_order_status_icon portal_puchase_order.status %></span>
+    <span class="card-title activator grey-text text-darken-4">
+      <i class="material-icons right">more_vert</i>
+      <%= portal_puchase_order.portal.supplier.name %>
+      <br>
+      <%= render 'portal_purchase_order_items_badge', portal_puchase_order: portal_puchase_order %><br>
+    </span>
+    <% if portal_puchase_order.duedate %>
+      <%= t('activerecord.attributes.order.duedate') %>:
+      <span class="badge white-text <%= duedate_to_color(portal_puchase_order.duedate) %>"><%= portal_puchase_order.duedate.strftime('%d %b') %></span>
+    <% end %>
+  </div>
+  <div class="card-action">
+    <%= link_to t('.receive'), receive_purchase_order_path(portal_puchase_order.uuid), method: :put, class: 'waves-effect waves-light btn light-green right' if portal_puchase_order.confirmed? %>
+    <%= link_to t('.to_portal'), portal_puchase_order.portal.link, class: 'waves-effect waves-light btn right' if portal_puchase_order.draft? || portal_puchase_order.cart? %>
+  </div>
+  <div class="card-reveal center-align">
+    <span class="card-title grey-text text-darken-4"><i class="material-icons right">close</i></span>
+    <p> 
+      <br>
+      <% portal_puchase_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
+        <%= poi.product.name.capitalize %> <span class="black-text">|</span><span class="blue-text" style="float: right;">  <%= poi.quantity %></span><br>
+      <% end %>
+    </p>
+    <hr>
+    <%= portal_puchase_order.note %>
+
+    <% if false %>
+      <span class="card-title grey-text text-darken-4"><i class="material-icons right">close</i></span>
+      <%= component 'circle_loading' %>
+    <% end %>
+  </div>
+</div>

@@ -6,13 +6,12 @@ class Association < ApplicationRecord
   validates :proportion, presence: true
   validates :proportion, numericality: { greater_than: 0 }
 
-  after_create :update_type
+  after_commit :update_type, on: :create
 
   before_destroy :check_and_update_type
 
   def update_type
     component.update(is_component: true)
-    final_product.update(is_final_product: true)
   end
 
   def check_and_update_type
@@ -21,6 +20,6 @@ class Association < ApplicationRecord
   end
 
   def unlogic_association?
-    final_product.all_final_products_ids_recursion.include?(component.id)
+    final_product.all_final_products_ids_recursion.include?(component.id) || component.id == final_product.id
   end
 end

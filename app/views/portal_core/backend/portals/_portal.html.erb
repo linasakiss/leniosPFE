@@ -1,0 +1,6 @@
+<tr>
+  <td><%= link_to portal.name, portal_path(uuid: portal.uuid) %></td>
+  <td><%= portal.supplier_customer.name %></td>
+  <td><%= portal_link(portal) %></td>
+  <td><%= link_to icon('visibility'), preview_portal_path(portal.uuid), class: 'btn-floating' %></td>
+</tr>

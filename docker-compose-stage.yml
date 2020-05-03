@@ -1,39 +1,127 @@
-version: '3'
+version: '3.7'
 
 volumes:
   postgres_data: {}
-  public_data: {}
 networks:
   bivision_stage: {}
 
 services:
   app:
-    environment:
-      - RAILS_ENV=staging
-      - RAKE_ENV=staging
+    environment: &app_env_vars
+      DATABASE_HOST: ${DATABASE_HOST}
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      DATABASE_PORT: ${DATABASE_PORT}
+      DATABASE_SSL_MODE: ${DATABASE_SSL_MODE}
+      DATABASE_USER: ${DATABASE_USER}
+      DELAYED_JOB_DEFAULT_QUEUE: ${DELAYED_JOB_DEFAULT_QUEUE}
+      DELAYED_JOB_MAX_PRIORITY: ${DELAYED_JOB_MAX_PRIORITY}
+      DELAYED_JOB_MIN_PRIORITY: ${DELAYED_JOB_MIN_PRIORITY}
+      DELAYED_JOB_QUIET: ${DELAYED_JOB_QUIET}
+      DELAYED_JOB_READ_AHEAD: ${DELAYED_JOB_READ_AHEAD}
+      DELAYED_JOB_SLEEP_DELAY: ${DELAYED_JOB_SLEEP_DELAY}
+      DELAYED_JOB_WORKER_QUEUES: ${DELAYED_JOB_WORKER_QUEUES}
+      DEVISE_MAILER_SENDER: ${DEVISE_MAILER_SENDER}
+      GOOGLE_RECAPTCHA_SECRET_KEY: ${GOOGLE_RECAPTCHA_SECRET_KEY}
+      GOOGLE_RECAPTCHA_SITE_KEY: ${GOOGLE_RECAPTCHA_SITE_KEY}
+      HOST_NAME: ${HOST_NAME}
+      LOG_LEVEL: ${LOG_LEVEL}
+      RAILS_ENV: ${RAILS_ENV}
+      RAKE_ENV: ${RAKE_ENV}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      SLACK_CHANNEL: ${SLACK_CHANNEL}
+      SLACK_USERNAME: ${SLACK_USERNAME}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL}
+      SMTP_SERVER_ADDRESS: ${SMTP_SERVER_ADDRESS}
+      SMTP_SERVER_AUTHENTICATION: ${SMTP_SERVER_AUTHENTICATION}
+      SMTP_SERVER_DOMAIN: ${SMTP_SERVER_DOMAIN}
+      SMTP_SERVER_ENABLE_STARTTLS_AUTO: ${SMTP_SERVER_ENABLE_STARTTLS_AUTO}
+      SMTP_SERVER_PASSWORD: ${SMTP_SERVER_PASSWORD}
+      SMTP_SERVER_PORT: ${SMTP_SERVER_PORT}
+      SMTP_SERVER_USER_NAME: ${SMTP_SERVER_USER_NAME}
+      STORAGE_ACCESS_KEY_ID: ${STORAGE_ACCESS_KEY_ID}
+      STORAGE_BUCKET: ${STORAGE_BUCKET}
+      STORAGE_ENDPOINT: ${STORAGE_ENDPOINT}
+      STORAGE_REGION: ${STORAGE_REGION}
+      STORAGE_SECRET_ACCESS_KEY: ${STORAGE_SECRET_ACCESS_KEY}
+      STORAGE_SERVICE: ${STORAGE_SERVICE}
     build:
       context: .
       dockerfile: ./docker/app/DockerFile
       args:
-        - RAILS_ENV=staging
-        - RAKE_ENV=staging
+        RAILS_ENV: ${RAILS_ENV}
+        RAKE_ENV: ${RAKE_ENV}
     command: web
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=bivision_stage
+      - traefik.http.services.app-backend.loadbalancer.server.port=3000
+      - traefik.http.routers.app-backend.tls=true
+      - traefik.http.routers.app-backend.tls.certresolver=do
+      - traefik.http.routers.app-backend.tls.domains[0].main=${HOST_NAME}
+      - traefik.http.routers.app-backend.tls.domains[0].sans=*.${HOST_NAME}
+      - traefik.http.routers.app-backend.rule=HostRegexp(`{subdomain:[a-z]+}.${HOST_NAME}`) || Host(`${HOST_NAME}`)
+      - traefik.http.routers.app-backend.service=app-backend
     networks:
       - bivision_stage
-    volumes:
-      - public_data:/var/www/Bivision/public
 
-  web:
+  app_djs:
     environment:
-      - DOMAIN=bivision-stage.blockbrains.solutions
+      <<: *app_env_vars
     build:
       context: .
-      dockerfile: ./docker/web/DockerFile
+      dockerfile: ./docker/app/DockerFile
       args:
-        - NGINX_CONF_PATH=docker/web/nginx-staging.conf
-    ports:
-      - 80:80
+        RAILS_ENV: ${RAILS_ENV}
+        RAKE_ENV: ${RAKE_ENV}
+    command: delayed_jobs
     networks:
       - bivision_stage
+
+  proxy:
+    image: traefik:v2.2
+    command:
+      - '--providers.docker=true'
+      - '--entryPoints.web.address=:80'
+      - '--entryPoints.websecure.address=:443'
+      - '--providers.providersThrottleDuration=2s'
+      - '--providers.docker.watch=true'
+      - '--providers.docker.swarmMode=false'
+      - '--providers.docker.exposedbydefault=false'
+      - '--providers.docker.defaultRule=Host("${HOST_NAME}")'
+      - '--accessLog.bufferingSize=0'
+      - '--api=true'
+      - '--api.dashboard=true'
+      - '--api.insecure=true'
+      - '--ping.entryPoint=web'
+      - '--certificatesresolvers.do.acme.dnschallenge=true'
+      - '--certificatesresolvers.do.acme.dnschallenge.provider=namecheap'
+      - '--certificatesResolvers.myresolver.acme.dnsChallenge.delayBeforeCheck=0'
+      - '--certificatesresolvers.do.acme.email=it@${HOST_NAME}'
+      - '--certificatesresolvers.do.acme.storage=/var/lib/traefik/acme.json'
+    environment:
+      NAMECHEAP_API_USER: '${TRAEFIK_NAMECHEAP_API_USER}'
+      NAMECHEAP_API_KEY: '${TRAEFIK_NAMECHEAP_API_KEY}'
     volumes:
-      - public_data:/var/www/Bivision/public
+      - '/var/run/docker.sock:/var/run/docker.sock:ro'
+      - '/root/projects/ssl:/var/lib/traefik'
+    ports:
+      - '443:443'
+      - '80:80'
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=bivision_stage
+      - traefik.http.middlewares.https_redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.https_redirect.redirectscheme.permanent=true
+      - traefik.http.middlewares.db-basic-auth.basicauth.users=${TRAEFIK_HTTP_AUTH}
+      - traefik.http.routers.http_catchall.rule=HostRegexp(`{any:.+}`)
+      - traefik.http.routers.http_catchall.entrypoints=web
+      - traefik.http.routers.http_catchall.middlewares=https_redirect
+      - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
+      - traefik.http.routers.traefik-dashboard.tls=true
+      - traefik.http.routers.traefik-dashboard.rule=Host(`dashboard.${HOST_NAME}`)
+      - traefik.http.routers.traefik-dashboard.service=traefik-dashboard
+      - traefik.http.routers.traefik-dashboard.entrypoints=websecure
+      - traefik.http.routers.traefik-dashboard.middlewares=db-basic-auth
+    networks:
+      - bivision_stage

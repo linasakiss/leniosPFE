@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_01_14_085551) do
+ActiveRecord::Schema.define(version: 2020_04_24_170625) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -76,6 +76,9 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
     t.bigint "company_type_id"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.string "locale_lang", default: "fr"
+    t.string "email"
+    t.integer "phone_number"
+    t.string "address"
     t.index ["company_type_id"], name: "index_companies_on_company_type_id"
     t.index ["uuid"], name: "index_companies_on_uuid", unique: true
   end
@@ -88,6 +91,8 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
     t.boolean "stock", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "supply", default: true
+    t.boolean "portals", default: false
   end
 
   create_table "company_users", id: :serial, force: :cascade do |t|
@@ -109,6 +114,22 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_customers_on_company_id"
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
+  end
+
+  create_table "delayed_jobs", force: :cascade do |t|
+    t.integer "priority", default: 0, null: false
+    t.integer "attempts", default: 0, null: false
+    t.text "handler", null: false
+    t.text "last_error"
+    t.datetime "run_at"
+    t.datetime "locked_at"
+    t.datetime "failed_at"
+    t.string "locked_by"
+    t.string "queue"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.string "tenant"
+    t.index ["priority", "run_at"], name: "delayed_jobs_priority"
   end
 
   create_table "delivery_notes", force: :cascade do |t|
@@ -204,6 +225,79 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
     t.index ["company_type_id"], name: "index_partner_requests_on_company_type_id"
   end
 
+  create_table "portal_order_items", force: :cascade do |t|
+    t.bigint "portal_order_id"
+    t.bigint "portal_product_id"
+    t.uuid "product_uuid"
+    t.integer "quantity"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["portal_order_id"], name: "index_portal_order_items_on_portal_order_id"
+    t.index ["portal_product_id"], name: "index_portal_order_items_on_portal_product_id"
+    t.index ["product_uuid"], name: "index_portal_order_items_on_product_uuid"
+  end
+
+  create_table "portal_orders", force: :cascade do |t|
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.datetime "duedate"
+    t.integer "status", default: 0
+    t.uuid "customer_supply_order_uuid"
+    t.uuid "supplier_order_uuid"
+    t.string "note"
+    t.string "number"
+    t.uuid "customer_user_uuid"
+    t.bigint "portal_id"
+    t.uuid "user_uuid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["portal_id"], name: "index_portal_orders_on_portal_id"
+    t.index ["status"], name: "index_portal_orders_on_status"
+    t.index ["user_uuid"], name: "index_portal_orders_on_user_uuid"
+    t.index ["uuid"], name: "index_portal_orders_on_uuid"
+  end
+
+  create_table "portal_products", force: :cascade do |t|
+    t.bigint "portal_id"
+    t.uuid "product_uuid"
+    t.integer "min_quantity"
+    t.integer "max_quantity"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["portal_id"], name: "index_portal_products_on_portal_id"
+    t.index ["product_uuid"], name: "index_portal_products_on_product_uuid"
+  end
+
+  create_table "portal_users", force: :cascade do |t|
+    t.bigint "portal_id"
+    t.uuid "user_uuid"
+    t.string "password"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "status"
+    t.index ["portal_id"], name: "index_portal_users_on_portal_id"
+    t.index ["user_uuid"], name: "index_portal_users_on_user_uuid"
+  end
+
+  create_table "portals", force: :cascade do |t|
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.integer "supplier_id"
+    t.integer "customer_id"
+    t.uuid "supplier_customer_id"
+    t.boolean "public", default: false
+    t.boolean "interactive", default: true
+    t.boolean "show_global_status", default: true
+    t.boolean "show_stock", default: false
+    t.boolean "show_production_status", default: false
+    t.integer "minimum_delivery_days", default: 15
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_portals_on_customer_id"
+    t.index ["public"], name: "index_portals_on_public"
+    t.index ["supplier_customer_id"], name: "index_portals_on_supplier_customer_id"
+    t.index ["supplier_id"], name: "index_portals_on_supplier_id"
+    t.index ["uuid"], name: "index_portals_on_uuid"
+  end
+
   create_table "prices", id: :serial, force: :cascade do |t|
     t.integer "product_id"
     t.float "amount"
@@ -212,6 +306,12 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["product_id"], name: "index_prices_on_product_id"
+  end
+
+  create_table "product_categories", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "productions", force: :cascade do |t|
@@ -251,10 +351,13 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
     t.string "customer_reference"
     t.string "code"
     t.hstore "custom_fields"
+    t.bigint "foreign_portal_id"
+    t.bigint "product_category_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
     t.index ["customer_reference"], name: "index_products_on_customer_reference"
+    t.index ["product_category_id"], name: "index_products_on_product_category_id"
     t.index ["reference"], name: "index_products_on_reference"
     t.index ["uuid"], name: "index_products_on_uuid", unique: true
   end
@@ -291,6 +394,18 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_subscriptions_on_company_id"
     t.index ["subscription_type_id"], name: "index_subscriptions_on_subscription_type_id"
+  end
+
+  create_table "suppliers", force: :cascade do |t|
+    t.string "name"
+    t.string "contact_name"
+    t.string "email"
+    t.string "telephone"
+    t.string "portal_url"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["uuid"], name: "index_suppliers_on_uuid"
   end
 
   create_table "table_company_users", id: :serial, force: :cascade do |t|
@@ -344,6 +459,10 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
     t.datetime "updated_at", null: false
     t.boolean "admin", default: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.boolean "pending", default: false
+    t.boolean "password_changed", default: true
+    t.hstore "terms_accepted"
+    t.bigint "company_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -417,6 +536,11 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
   add_foreign_key "inventory_items", "products"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
+  add_foreign_key "portal_order_items", "portal_orders"
+  add_foreign_key "portal_order_items", "portal_products"
+  add_foreign_key "portal_orders", "portals"
+  add_foreign_key "portal_products", "portals"
+  add_foreign_key "portal_users", "portals"
   add_foreign_key "prices", "products"
   add_foreign_key "productions", "companies"
   add_foreign_key "productions", "machines"
@@ -425,6 +549,7 @@ ActiveRecord::Schema.define(version: 2020_01_14_085551) do
   add_foreign_key "productions", "users"
   add_foreign_key "productions", "workorders"
   add_foreign_key "products", "companies"
+  add_foreign_key "products", "product_categories"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "transactions", "inventories"

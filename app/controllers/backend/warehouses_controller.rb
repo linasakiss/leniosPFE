@@ -2,31 +2,37 @@ module Backend
   class WarehousesController < BackendController
     before_action :find_warehouse, only: %i[show edit update destroy]
 
+    # DEPRECATED !!
     def index
       @warehouses = Warehouse.all.filtred_params(params)
     end
 
+    # TODO: Move to stock module
     def show
       @transaction = @warehouse.transactions.new
       @warehouses_products = @warehouse.warehouses_products.includes(:product).paginate(per_page: 100, page: params[:page])
       @transactions = @warehouse.transactions.last(5).reverse
     end
 
+     # TODO: Move to stock module
     def new
       @warehouse = Warehouse.new
     end
 
+     # TODO: Move to stock module
     def edit; end
 
+     # TODO: Move to stock module
     def create
       @warehouse = Warehouse.new(warehouse_params)
       if @warehouse.save
-        redirect_to warehouses_path, notice: t('.warehouse_created')
+        redirect_to warehouse_path(@warehouse), notice: t('.warehouse_created')
       else
         render 'new', alert: t('.alert')
       end
     end
 
+     # TODO: Move to stock module
     def update
       if @warehouse.update(warehouse_params)
         redirect_to @warehouse
@@ -35,6 +41,7 @@ module Backend
       end
     end
 
+     # TODO: Move to stock module
     def destroy
       @warehouse.destroy
       redirect_to warehouses_path, notice: t('.warehouse_destroyed')

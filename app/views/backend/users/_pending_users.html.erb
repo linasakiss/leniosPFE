@@ -1,0 +1,23 @@
+<table class="highlight responsive-table">
+  <thead>
+    <tr>
+      <th><%= t('activerecord.attributes.user.email') %></th>
+      <th><%= t('.invited_by') %></th>
+      <th><%= t('.action') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% users.each do |user| %>
+      <tr>
+        <td><%= user.email %></td>
+        <td><%= user.portal_users.map { |pu| pu.portal.supplier.name }.join(', ') %></td>
+        <td>
+          <%= link_to t('.accept'), accept_user_path(user.id), class: 'btn pulse', method: :put %> 
+          <%= link_to t('.reject'), decline_user_path(user.id), class: 'btn red accent-2', method: :put, data: { confirm: t('.confirm_reject') } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+

@@ -1,0 +1,4 @@
+$(document).ready(function(){
+	$("#foreign_portal").html("<%= escape_javascript(render 'set_foreign_portals') %>")
+  $('#foreign_portal').modal('open');
+});

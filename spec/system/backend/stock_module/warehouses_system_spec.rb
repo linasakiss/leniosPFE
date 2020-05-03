@@ -10,8 +10,9 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
   end
 
   it 'enables me to create warehouses' do
-    visit warehouses_path
-    click_on 'add_circle_outline'
+    visit stock_warehouses_overview_url
+
+    click_on 'ajouter un entrepôt'
 
     fill_in 'warehouse[name]', with: 'My test warehouse 1'
     fill_in 'warehouse[description]', with: 'My test warehouse description 1'
@@ -21,7 +22,9 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
     expect(page).to have_text('My test warehouse 1')
     expect(page).to have_text('My test warehouse description 1')
 
-    click_on 'add_circle_outline'
+    visit stock_warehouses_overview_url
+
+    click_on 'ajouter un entrepôt'
 
     fill_in 'warehouse[name]', with: 'My test warehouse 2'
     fill_in 'warehouse[description]', with: 'My test warehouse description 2'
@@ -46,8 +49,9 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
   end
 
   it 'enables me to delete warehouses' do
-    visit warehouses_path
-    click_on 'delete'
+    visit "/warehouses/#{@warehouse.id}"
+    
+    click_on 'Supprimer cet Entrepot'
     page.driver.browser.switch_to.alert.accept
 
     expect(page).to_not have_text(@warehouse.name)

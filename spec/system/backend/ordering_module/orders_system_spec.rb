@@ -49,7 +49,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
 
     click_on 'commit'
 
-    expect(page).to have_text('Commande a été modifiée avec succèss')
+    expect(page).to have_text('Commande a été modifiée avec succès')
 
     visit order_path(order)
 
