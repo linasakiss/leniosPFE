@@ -2,7 +2,6 @@ version: '3.7'
 
 volumes:
   postgres_data: {}
-  public_data: {}
 networks:
   bivision_stage: {}
 
@@ -65,8 +64,6 @@ services:
       - traefik.http.routers.app-backend.service=app-backend
     networks:
       - bivision_stage
-    volumes:
-      - public_data:/var/www/Bivision/public
 
   app_djs:
     environment:
