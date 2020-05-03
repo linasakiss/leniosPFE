@@ -19,6 +19,12 @@ module SpecHelpers
     end
   end
 
+  def seed_pending_user
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @user = create(:pending_user)
+    end
+  end
+
   def seed_warehouse
     Apartment::Tenant.switch(@current_company.subdomain) do
       @warehouse = create(:warehouse)

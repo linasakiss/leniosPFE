@@ -8,11 +8,16 @@
   </thead>
   <tbody>
     <% users.each do |user| %>
-        <tr>
-          <td><%= user.email %></td>
-          <td><%= user.portal_users.map { |pu| pu.portal.supplier.name }.join(', ') %></td>
-          <td><%= link_to t('.accept'), '', class: 'btn pulse' %> <%= link_to t('.reject'), '', class: 'btn red accent-2 pulse' %></td>
-        </tr>
-      <% end %>
+      <tr>
+        <td><%= user.email %></td>
+        <td><%= user.portal_users.map { |pu| pu.portal.supplier.name }.join(', ') %></td>
+        <td>
+          <%= link_to t('.accept'), accept_user_path(user.id), class: 'btn pulse', method: :put %> 
+          <%= link_to t('.reject'), decline_user_path(user.id), class: 'btn red accent-2 pulse', method: :put, data: { confirm: t('.confirm_reject') } %>
+        </td>
+      </tr>
+    <% end %>
   </tbody>
 </table>
+
+

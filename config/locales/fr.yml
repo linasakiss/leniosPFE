@@ -552,9 +552,13 @@ fr:
         intern_transaction_from: transfert interne de
         intern_transaction_to: transfert interne vers
     users:
+      accept:
+        user_accept: demande de l'utilisateur accepter
       create:
         alert: Une Erreur a eu lieu
         user_created: Utilisateur enregistré
+      decline:
+        user_decline: demande de l'utilisateur annuler
       destroy:
         user_destroyed: Utilisateur détruit avec succès
       edit:
@@ -570,8 +574,9 @@ fr:
       pending_users:
         accept: Accepter
         action: Action
+        confirm_reject: Voulez-vous vraiment refuser cet utilisateur ?
         invited_by: Invité par
-        reject: Rejeter
+        reject: Déclin
       show:
         back: Retour
         confirm_delete: Êtes-vous sûre de vouloir supprimer ? L'utilisateur ne sera plus traçable sur les Rapports?

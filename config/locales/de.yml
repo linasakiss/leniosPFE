@@ -552,9 +552,13 @@ de:
         intern_transaction_from: Interne Übertragung von
         intern_transaction_to: Interne Überweisung an
     users:
+      accept:
+        user_accept: Benutzeranforderung akzeptieren
       create:
         alert: Ein Fehler ist aufgetreten
         user_created: Registrierter Benutzer
+      decline:
+        user_decline: Benutzeranforderung abbrechen
       destroy:
         user_destroyed: Benutzer erfolgreich entfernt
       edit:
@@ -570,8 +574,9 @@ de:
       pending_users:
         accept: Annhemen
         action: Annhemen / Entfernen
+        confirm_reject: Möchten Sie diesen Benutzer wirklich ablehnen ?
         invited_by: Eingeladen von
-        reject: Entfernen
+        reject: Ablehnen
       show:
         back: Zurück
         confirm_delete: Möchten Sie den Benutzer wirklich entfernen? Ist der Benutzer in Berichten nicht mehr nachverfolgbar?

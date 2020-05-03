@@ -118,6 +118,8 @@ Rails.application.routes.draw do
         member do
           patch 'update_avatar', constraints: {format: :js}
           patch 'update_password'
+          put 'accept'
+          put 'decline'
         end
       end
 

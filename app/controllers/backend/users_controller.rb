@@ -1,6 +1,6 @@
 module Backend
   class UsersController < BackendController
-    before_action :find_user, only: %i[show edit update update_avatar destroy update_password]
+    before_action :find_user, only: %i[show edit update update_avatar destroy update_password accept decline]
     before_action :check_user_permissions, except: %i[index show]
 
     def new
@@ -47,7 +47,7 @@ module Backend
       end
     end
 
-    def index
+    def index 
       @users = User.active.filtred_params(params).order('created_at DESC')
       @pending_users = User.pending.filtred_params(params).order('created_at DESC')
     end
@@ -59,6 +59,22 @@ module Backend
       
       bypass_sign_in @user, scope: :user
       redirect_to_back(notice: t('.notice'))
+    end
+
+    def accept
+      @user.update(pending: false)
+      respond_to do |format|
+        format.html { redirect_to users_url, notice: t('.user_accept') }
+        format.json { head :no_content }
+      end
+    end
+
+    def decline
+      @user.destroy
+      respond_to do |format|
+        format.html { redirect_to users_url, notice: t('.user_decline') }
+        format.json { head :no_content }
+      end
     end
 
     private
