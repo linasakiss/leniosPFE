@@ -5,7 +5,6 @@ on:
     branches:
       - master
       - develop
-      - development
 
   pull_request:
     branches:
@@ -52,7 +51,7 @@ jobs:
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop') }}
       run: |
         export IMG_VERSION=${GITHUB_REF#refs/heads/}
-        echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOKCER_USER_NAME }}  --password-stdin
+        echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
 
     - name: stage_deployment
@@ -60,8 +59,8 @@ jobs:
       uses: JimCronqvist/action-ssh@master
       with:
         hosts: '${{ secrets.STAGE_HOST }}'
-        privateKey: ${{ secrets.PRIVATE_KEY }}
-      command: |
-       export IMG_VERSION=${GITHUB_REF#refs/heads/}
-       cd projects/Bivision
-       make stage_deploy
+        privateKey: ${{ secrets.STAGE_PRIVATE_KEY }}
+        command: |
+         export IMG_VERSION=${GITHUB_REF#refs/heads/}
+         cd projects/Bivision
+         make stage_deploy
