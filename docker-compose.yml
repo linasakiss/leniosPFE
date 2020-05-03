@@ -1,7 +1,5 @@
-version: '3'
-volumes:
-  postgres_data: {}
-  public-volume: {}
+version: '3.7'
+
 networks:
   leanios_production: {}
 
@@ -54,10 +52,18 @@ services:
         RAKE_ENV: ${RAKE_ENV}
         WITHOUT_TEST: ${WITHOUT_TEST}
     command: web
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=leanios_production
+      - traefik.http.services.app-backend.loadbalancer.server.port=3000
+      - traefik.http.routers.app-backend.tls=true
+      - traefik.http.routers.app-backend.tls.certresolver=do
+      - traefik.http.routers.app-backend.tls.domains[0].main=${HOST_NAME}
+      - traefik.http.routers.app-backend.tls.domains[0].sans=*.${HOST_NAME}
+      - traefik.http.routers.app-backend.rule=HostRegexp(`{subdomain:[a-z]+}.${HOST_NAME}`) || Host(`${HOST_NAME}`)
+      - traefik.http.routers.app-backend.service=app-backend
     networks:
       - leanios_production
-    volumes:
-      - public-volume:/var/www/Bivision/public
 
   app_djs:
     environment:
@@ -73,22 +79,50 @@ services:
     networks:
       - leanios_production
 
-  web:
+  proxy:
+    image: traefik:v2.2
+    command:
+      - '--providers.docker=true'
+      - '--entryPoints.web.address=:80'
+      - '--entryPoints.websecure.address=:443'
+      - '--providers.providersThrottleDuration=2s'
+      - '--providers.docker.watch=true'
+      - '--providers.docker.swarmMode=false'
+      - '--providers.docker.exposedbydefault=false'
+      - '--providers.docker.defaultRule=Host("${HOST_NAME}")'
+      - '--accessLog.bufferingSize=0'
+      - '--api=true'
+      - '--api.dashboard=true'
+      - '--api.insecure=true'
+      - '--ping.entryPoint=web'
+      - '--certificatesresolvers.do.acme.dnschallenge=true'
+      - '--certificatesresolvers.do.acme.dnschallenge.provider=namecheap'
+      - '--certificatesResolvers.myresolver.acme.dnsChallenge.delayBeforeCheck=0'
+      - '--certificatesresolvers.do.acme.email=it@${HOST_NAME}'
+      - '--certificatesresolvers.do.acme.storage=/var/lib/traefik/acme.json'
     environment:
-      - DOMAIN=bivision.cloud
-    build:
-      context: .
-      dockerfile: ./docker/web/DockerFile
-      args:
-        - NGINX_CONF_PATH=docker/web/nginx.conf
-    depends_on:
-      - app
+      NAMECHEAP_API_USER: '${TRAEFIK_NAMECHEAP_API_USER}'
+      NAMECHEAP_API_KEY: '${TRAEFIK_NAMECHEAP_API_KEY}'
+    volumes:
+      - '/var/run/docker.sock:/var/run/docker.sock:ro'
+      - '/root/ssl:/var/lib/traefik'
     ports:
-      - 80:80
-      - 443:443
+      - '443:443'
+      - '80:80'
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=leanios_production
+      - traefik.http.middlewares.https_redirect.redirectscheme.scheme=https
+      - traefik.http.middlewares.https_redirect.redirectscheme.permanent=true
+      - traefik.http.middlewares.db-basic-auth.basicauth.users=${TRAEFIK_HTTP_AUTH}
+      - traefik.http.routers.http_catchall.rule=HostRegexp(`{any:.+}`)
+      - traefik.http.routers.http_catchall.entrypoints=web
+      - traefik.http.routers.http_catchall.middlewares=https_redirect
+      - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
+      - traefik.http.routers.traefik-dashboard.tls=true
+      - traefik.http.routers.traefik-dashboard.rule=Host(`dashboard.${HOST_NAME}`)
+      - traefik.http.routers.traefik-dashboard.service=traefik-dashboard
+      - traefik.http.routers.traefik-dashboard.entrypoints=websecure
+      - traefik.http.routers.traefik-dashboard.middlewares=db-basic-auth
     networks:
       - leanios_production
-    volumes:
-      - /root/.well-known/pki-validation:/var/www/Bivision/.well-known/pki-validation
-      - /etc/ssl:/var/www/Bivision/etc/ssl
-      - public-volume:/var/www/Bivision/public
