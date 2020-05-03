@@ -17,43 +17,42 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # - uses: actions/checkout@v1
-    #   with:
-    #     fetch-depth: 1
-    # - uses: actions/setup-ruby@v1
-    #   with:
-    #     ruby-version: '2.5.8'
-    # - name: Install Dependencies
-    #   run: |
-    #     gem install bundler -v 1.17.3
-    #     bundle install --jobs=4 --retry=3 --path vendor/bundle
-    # - uses: nanasess/setup-chromedriver@master
-    # - uses: harmon758/postgresql-action@v1
-    #   with:
-    #     postgresql version: '11'
-    #     postgresql db: 'Leanios_test'
-    #     postgresql user: 'postgres'
-    #     postgresql password: 'postgres'
-    # - name: Setup Datatbase
-    #   run: |
-    #     export RAILS_ENV=test
-    #     bundle exec rake db:create
-    #     bundle exec rake db:schema:load
-    #     bundle exec rake db:migrate
-    # - name: Run tests
-    #   run: |
-    #     RAILS_ENV=test bundle exec rspec
-    # - name: Build Docker Image
-    #   run: |
-    #     export IMG_VERSION=${GITHUB_REF#refs/heads/}
-    #     make build
-    # - name: Push Docker Image
-    #   if: ${{ job.status == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop') }}
-    #   run: |
-    #     export IMG_VERSION=${GITHUB_REF#refs/heads/}
-    #     echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
-    #     make push
-
+    - uses: actions/checkout@v1
+      with:
+        fetch-depth: 1
+    - uses: actions/setup-ruby@v1
+      with:
+        ruby-version: '2.5.8'
+    - name: Install Dependencies
+      run: |
+        gem install bundler -v 1.17.3
+        bundle install --jobs=4 --retry=3 --path vendor/bundle
+    - uses: nanasess/setup-chromedriver@master
+    - uses: harmon758/postgresql-action@v1
+      with:
+        postgresql version: '11'
+        postgresql db: 'Leanios_test'
+        postgresql user: 'postgres'
+        postgresql password: 'postgres'
+    - name: Setup Datatbase
+      run: |
+        export RAILS_ENV=test
+        bundle exec rake db:create
+        bundle exec rake db:schema:load
+        bundle exec rake db:migrate
+    - name: Run tests
+      run: |
+        RAILS_ENV=test bundle exec rspec
+    - name: Build Docker Image
+      run: |
+        export IMG_VERSION=${GITHUB_REF#refs/heads/}
+        make build
+    - name: Push Docker Image
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop') }}
+      run: |
+        export IMG_VERSION=${GITHUB_REF#refs/heads/}
+        echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
+        make push
     - name: Stage Deployment
       if: ${{ job.status == 'success' && github.ref == 'refs/heads/develop' }}
       uses: JimCronqvist/action-ssh@master
