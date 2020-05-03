@@ -7,6 +7,7 @@ networks:
 
 services:
   app:
+    image: leanios/leanios-core:develop
     environment: &app_env_vars
       DATABASE_HOST: ${DATABASE_HOST}
       DATABASE_NAME: ${DATABASE_NAME}
@@ -45,12 +46,6 @@ services:
       STORAGE_REGION: ${STORAGE_REGION}
       STORAGE_SECRET_ACCESS_KEY: ${STORAGE_SECRET_ACCESS_KEY}
       STORAGE_SERVICE: ${STORAGE_SERVICE}
-    build:
-      context: .
-      dockerfile: ./docker/app/DockerFile
-      args:
-        RAILS_ENV: ${RAILS_ENV}
-        RAKE_ENV: ${RAKE_ENV}
     command: web
     labels:
       - traefik.enable=true
@@ -66,14 +61,9 @@ services:
       - bivision_stage
 
   app_djs:
+    image: leanios/leanios-core:develop
     environment:
       <<: *app_env_vars
-    build:
-      context: .
-      dockerfile: ./docker/app/DockerFile
-      args:
-        RAILS_ENV: ${RAILS_ENV}
-        RAKE_ENV: ${RAKE_ENV}
     command: delayed_jobs
     networks:
       - bivision_stage
