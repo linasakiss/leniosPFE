@@ -130,8 +130,10 @@ nav{
   &.subnav-margin{
     margin-top: 144px !important;
 
-    @media(max-width: 367px){
-      margin-top: 174px !important;
+    &.extra-margin{
+      @media(max-width: 367px){
+        margin-top: 174px !important;
+      }
     }
   }
 }
@@ -261,7 +263,7 @@ nav{
 
   li.active{
     a {
-      color: white;
+      color: white !important;
     }
   }
 }

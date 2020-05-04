@@ -10,7 +10,7 @@
       <table class="responsive-table highlight">
         <thead>
           <tr>
-              <th><%= t('activerecord.attributes.portal_product.product') %></th>
+              <th width="40%"><%= t('activerecord.attributes.portal_product.product') %></th>
               <th><%= t('activerecord.attributes.portal_product.min_quantity') %></th>
               <th><%= t('activerecord.attributes.portal_product.max_quantity') %></th>
               <th></th>
@@ -20,7 +20,10 @@
         <tbody>
           <% @portal_products.each do |pp| %>
             <tr>
-              <td><%= link_to pp.product.name, products_navigator_path(pp.product.id) %></td>
+              <td>
+                <%= link_to pp.product.name, products_navigator_path(pp.product.id) %> <br>
+                <small class="grey-text"><%= pp.note %></small>
+              </td>
               <td><%= pp.min_quantity %></td>
               <td><%= pp.max_quantity %></td>
               <td><%= link_to icon('delete'), portal_product_path(pp, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %></td>

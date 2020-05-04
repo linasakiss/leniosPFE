@@ -13,11 +13,20 @@
       <%= f.label :min_quantity, class: 'active' %>
       <%= f.number_field :min_quantity, value: 100 %>
     </div>
-     <div class="input-field col m6">
+    <div class="input-field col m6">
       <i class="material-icons prefix">add_box</i>
 
       <%= f.label :max_quantity, class: 'active' %>
       <%= f.number_field :max_quantity, value: 1_000_000 %>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="input-field col m6 offset-m3">
+      <i class="material-icons prefix">note</i>
+
+      <%= f.label :note, class: 'active' %>
+      <%= f.text_field :note, placeholder: t('.note_placeholder') %>
     </div>
   </div>
 
@@ -30,5 +39,6 @@
   $(document).ready(function(){
     $(".select2").width('70%');
     $(".select2").select2();
+    document.getElementById("modal-products").removeAttribute("tabindex");
   });
 </script>

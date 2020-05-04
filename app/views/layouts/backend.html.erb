@@ -12,15 +12,13 @@
     <%= stylesheet_link_tag 'backend', media: 'all' %>
     <%= javascript_include_tag 'backend' %>
 
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-
+    <%= favicon_link_tag asset_path('favicon-32x32.png') %>
   </head>
 
   <body>
     <%= render partial: 'layouts/navs/sidenav_core' %>
 
-    <div class="content <%= 'subnav-margin' if content_for? :subnav %>">
+    <div class="content <%= 'subnav-margin' if content_for? :subnav %> <%= 'extra-margin' if controller_name == 'products' %>">
       <div class="container">
         <div id="loading-bar" class="progress hide" style="width:80%; margin-left:auto;margin-right:auto;">
           <div class="indeterminate"></div>

@@ -16,12 +16,14 @@ class Portal < ApplicationRecord
     pps_uuids = pps.pluck(:product_uuid)
     Apartment::Tenant.switch(supplier.subdomain) do
       Product.where(uuid: pps_uuids).each_with_index do |product, i|
+        pp = pps.select { |pp| pp.product_uuid == product.uuid}.first
         result << OpenStruct.new.tap do |portal_product|
-          portal_product.id = pps[i].id
+          portal_product.id = pp.id
           portal_product.product = product
           portal_product.picture = product.picture
-          portal_product.min_quantity = pps[i].min_quantity
-          portal_product.max_quantity = pps[i].max_quantity
+          portal_product.min_quantity = pp.min_quantity
+          portal_product.max_quantity = pp.max_quantity
+          portal_product.note = pp.note
         end
       end
     end

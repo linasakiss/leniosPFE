@@ -5,7 +5,7 @@ module PortalCore
 
       def new
         @product = @portal.portal_products.new
-        @products = Product.where(is_final_product: true)
+        @products = Product.where(is_final_product: true).where.not(uuid: @portal.portal_products.pluck(:product_uuid))
       end
 
       def create
@@ -25,7 +25,7 @@ module PortalCore
       private
 
       def portal_product_params
-        params.require(:portal_product).permit(:product_uuid, :max_quantity, :min_quantity)
+        params.require(:portal_product).permit(:product_uuid, :max_quantity, :min_quantity, :note)
       end
     end
   end

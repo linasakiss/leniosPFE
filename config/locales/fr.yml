@@ -1085,6 +1085,7 @@ fr:
         form:
           add_to_portal: Ajouter l'article au portail
           choose_product: Choisissez l'article
+          note_placeholder: 'Prix: 40 €'
       users:
         create:
           notice: L'utilisateur a été ajouté au portail avec succès
