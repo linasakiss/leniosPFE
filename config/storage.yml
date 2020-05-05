@@ -3,7 +3,7 @@ local:
   root: <%= Rails.root.join(ENV.fetch('STORAGE_ROOT_PATH','storage')) %>
 
 digitalocean:
-  service: <%= ENV.fetch('STORAGE_service', 'S3') %>
+  service: <%= ENV.fetch('STORAGE_SERVICE', 'S3') %>
   endpoint: <%= ENV.fetch('STORAGE_ENDPOINT', nil) %>
   access_key_id: <%= ENV.fetch('STORAGE_ACCESS_KEY_ID', nil) %>
   secret_access_key: <%= ENV.fetch('STORAGE_SECRET_ACCESS_KEY', nil) %>

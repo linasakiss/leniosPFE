@@ -1086,6 +1086,7 @@ de:
         form:
           add_to_portal: Fügen Sie den Artikel dem Portal hinzu
           choose_product: Wählen Sie den Artikel
+          note_placeholder: 'Preis: 40 €'
       users:
         create:
           notice: Benutzer erfolgreich zum Portal hinzugefügt

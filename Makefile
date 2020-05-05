@@ -14,7 +14,6 @@ stage_deploy:
 	docker-compose -f docker-compose-stage.yml run app bundle exec rake db:extensions db:migrate db:seed RAILS_ENV=production && \
 	docker-compose -f docker-compose-stage.yml up -d
 
-
 build:
 	@echo "Building docker image";
 	@docker build  -t ${IMG}:${IMG_VERSION} .
