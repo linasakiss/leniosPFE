@@ -114,10 +114,13 @@ services:
       - traefik.docker.network=leanios_production
       - traefik.http.middlewares.https_redirect.redirectscheme.scheme=https
       - traefik.http.middlewares.https_redirect.redirectscheme.permanent=true
+      - traefik.http.middlewares.bevision.redirectregex.regex=^https://(.*)?bivision.cloud/(.*)$$
+      - traefik.http.middlewares.bevision.redirectregex.replacement=https://$${1}${HOST_NAME}/$${2}
+      - traefik.http.middlewares.bevision.redirectregex.permanent=true
       - traefik.http.middlewares.db-basic-auth.basicauth.users=${TRAEFIK_HTTP_AUTH}
       - traefik.http.routers.http_catchall.rule=HostRegexp(`{any:.+}`)
       - traefik.http.routers.http_catchall.entrypoints=web
-      - traefik.http.routers.http_catchall.middlewares=https_redirect
+      - traefik.http.routers.http_catchall.middlewares=https_redirect,bevision
       - traefik.http.services.traefik-dashboard.loadbalancer.server.port=8080
       - traefik.http.routers.traefik-dashboard.tls=true
       - traefik.http.routers.traefik-dashboard.rule=Host(`dashboard.${HOST_NAME}`)
