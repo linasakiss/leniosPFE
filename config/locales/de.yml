@@ -588,6 +588,7 @@ de:
       show:
         back: Zurück
         confirm_delete: Möchten Sie den Benutzer wirklich entfernen? Ist der Benutzer in Berichten nicht mehr nachverfolgbar?
+        delete_user: Benutzer löschen
         last_transactions: Letzte Transaktionen
         more_transactions: Weitere Transaktionen
         performance: Arbeitsleistung
@@ -1241,12 +1242,14 @@ de:
       edit:
         back: Zurück
       index:
+        add_supplier: Lieferanten hinzufügen
         no_suppliers: Die Liste ist leer. Fügen Sie zunächst einen Lieferanten hinzu
         panel_heading: Liste der Lieferanten
       new:
         back: Zurück
       show:
         confirm_delete: Sind Sie sicher, diesen Lieferanten zu löschen?
+        delete_supplier: Lieferanten löschen
         panel_heading: Lieferanteninformationen
       update:
         alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht geändert
