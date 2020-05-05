@@ -3,6 +3,14 @@
     <%= bc_link t('backend.breadcrumb.suppliers.index') %>
 <% end %>
 
+<% content_for :subnav do %>
+    <%= render 'partials/subnav_search', path: suppliers_path %>
+
+    <div class="center-align">
+        <%= render 'partials/subnav_link', path: new_supplier_path, text: t('.add_supplier'), icon_key: 'add_circle_outline' %>
+    </div>
+<% end %>
+
 <div class="search-bar-wrapper">
     <div class="row">
         <div class="col s11">

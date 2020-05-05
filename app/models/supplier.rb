@@ -10,7 +10,7 @@ class Supplier < ApplicationRecord
     result = current_scope || self
 
     if params[:search].present?
-      result = result.where('name ilike :search', search: "%#{params[:search].strip}%")
+      result = result.where('name ilike :search OR contact_name ILIKE :search', search: "%#{params[:search].strip}%")
     end
 
     result

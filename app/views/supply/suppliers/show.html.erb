@@ -4,6 +4,13 @@
     <%= bc_link @supplier.name %>
 <% end %>
 
+<% content_for :subnav do %>
+  <div class="center-align">
+    <%= link_to icon('delete_forever', 'left') + t('.delete_supplier'),  @supplier, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-1" %>
+  </div>
+  <br>
+<% end %>
+
 <div class="panel">
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %></h4>

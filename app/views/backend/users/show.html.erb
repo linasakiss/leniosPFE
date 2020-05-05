@@ -4,16 +4,26 @@
     <%= bc_link @user.firstname %>
 <% end %>
 
+<% content_for :subnav do %>
+  <% if  user_has_role_admin? %>
+    <div class="center-align">
+        <%= link_to icon('delete_forever', 'left') + t('.delete_user'),  @user, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-1" %>
+    </div>
+  <% end %>
+  <br>
+<% end %>
+
 <div class="panel">
     <div class="panel-heading">
         <h4><%= t('activerecord.models.user') %></h4>
         <div class="action-box">
         <%= link_to icon('edit'), edit_user_path(@user), class: "btn-floating" %>
       </div>
-        <div class="action-box">
-            <%= link_to icon('delete'), @user, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>
-        </div>
-
+			<% if  user_has_role_admin? %>
+			<div class="action-box">
+				<%= link_to icon('delete'), @user, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>
+			</div>
+			<% end %>
     </div>
     <div class="panel-body">
         <div class="center-align">

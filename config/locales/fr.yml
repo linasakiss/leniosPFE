@@ -588,6 +588,7 @@ fr:
       show:
         back: Retour
         confirm_delete: Êtes-vous sûre de vouloir supprimer ? L'utilisateur ne sera plus traçable sur les Rapports?
+        delete_user: Supprimer Utilisateur
         last_transactions: Dernièrs Mouvements de stock
         more_transactions: Plus de Transactions
         performance: Performance
@@ -1242,12 +1243,14 @@ fr:
       edit:
         back: Retour
       index:
+        add_supplier: Ajouter Fournisseur
         no_suppliers: La liste est vide. Commencer par ajouter un fournisseur
         panel_heading: Liste des Fournisseurs
       new:
         back: Retour
       show:
         confirm_delete: Êtes vous sûre de supprimer ce Fournisseur?
+        delete_supplier: Supprimer Fournisseur
         panel_heading: Information Fournisseur
       update:
         alert: Un problèmee est survenu, le fournisseur n'a pas été modifié

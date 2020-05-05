@@ -58,7 +58,7 @@ class Portal < ApplicationRecord
     result = current_scope || self
     if params
       customer_uuid = Customer.where('name iLIKE ?', "%#{params}%").pluck(:uuid)
-      result.where(supplier_customer_id: customer_uuid) 
+      result.where(supplier_customer_id: customer_uuid)
     else
       result
     end

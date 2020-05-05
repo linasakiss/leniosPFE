@@ -9,7 +9,6 @@
         <%= portal_product.product.name %>
       </span>
       <small><%= portal_product.note %></small><% if portal_product.note %><br><% end %>
-
       <a class="waves-effect waves-light btn-small activator"><%= t('.order') %></a>
     </div>
     <div class="card-reveal valign-wrapper center-align" style="padding:6px 6px 6px 16px;">
@@ -21,8 +20,8 @@
             <%= t('.no_details') %>
           </div>
         <% end %>
-        <div class="center-align w-100 h-100"> 
-          <% portal_product.product.custom_fields&.each do |field_key, field_value| %>          
+        <div class="center-align w-100 h-100">
+          <% portal_product.product.custom_fields&.each do |field_key, field_value| %>
             <dl class="info-caption mt-0 mb-0">
                 <dt><span class="key-field"><%= field_value %></span></dt>
                 <dd><%= field_key %></dd>
