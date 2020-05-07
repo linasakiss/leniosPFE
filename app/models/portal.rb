@@ -41,7 +41,7 @@ class Portal < ApplicationRecord
   end
 
   def link
-    Rails.application.routes.url_helpers.portal_frontend_url(host: Rails.configuration.x.host.name, supplier_subdomain: supplier.subdomain, subdomain: customer.subdomain)
+    Rails.application.routes.url_helpers.portal_frontend_url(protocol: :https, host: Rails.configuration.x.host.name, supplier_subdomain: supplier.subdomain, subdomain: customer.subdomain).gsub('http://', 'https://')
   end
 
   def create_supplier_for_customer
