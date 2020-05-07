@@ -55,7 +55,7 @@ services:
       - traefik.http.routers.app-backend.tls.certresolver=do
       - traefik.http.routers.app-backend.tls.domains[0].main=${HOST_NAME}
       - traefik.http.routers.app-backend.tls.domains[0].sans=*.${HOST_NAME}
-      - traefik.http.routers.app-backend.rule=HostRegexp(`{subdomain:[a-z]+}.${HOST_NAME}`) || Host(`${HOST_NAME}`)
+      - traefik.http.routers.app-backend.rule=HostRegexp(`{subdomain:[a-z0-9]+}.${HOST_NAME}`) || Host(`${HOST_NAME}`)
       - traefik.http.routers.app-backend.service=app-backend
     networks:
       - bivision_stage
