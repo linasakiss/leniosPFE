@@ -21,7 +21,7 @@ class User < ApplicationRecord
   after_commit :assign_default_role, on: :create
   before_create :assign_company
 
-  if Rails.env.production?
+  if ENV.fetch('DEVISE_LOCKABLE_ENABLED', 'false') == 'true'
     devise :database_authenticatable, :registerable,
            :recoverable, :rememberable, :trackable, :validatable, :lockable
   else
@@ -70,7 +70,7 @@ class User < ApplicationRecord
       update!(password_params.merge(password_changed: true))
       if User.active.count == 1
         add_role(:administrator)
-        User.where.not(id: id).each do |user| 
+        User.where.not(id: id).each do |user|
           user.remove_role(:administrator)
           user.update(pending: true)
         end

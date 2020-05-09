@@ -12,7 +12,7 @@
     <%= stylesheet_link_tag    'backend', media: 'all' %>
     <%= javascript_include_tag 'backend' %>
 
-    <% if Rails.env.production? %>
+    <% if ENV.fetch('TRACKING_ENABLED', 'false') == 'true' %>
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=UA-123651066-4"></script>
         <script>
