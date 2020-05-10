@@ -71,4 +71,7 @@ jobs:
         deploy_path: /root/deployment-stacks
         stack_file_name: docker-compose-stage.yml
         keep_files: 3
-        args: up -d
+        args: -p leanios up -d
+        docker_prune: true
+        pre_deployment_command_args: 'run app bundle exec rake db:extensions db:migrate db:seed'
+        pull_images_first: true
