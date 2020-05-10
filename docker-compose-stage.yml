@@ -59,6 +59,7 @@ services:
       - traefik.http.routers.app-backend.tls.domains[0].sans=*.${HOST_NAME}
       - traefik.http.routers.app-backend.rule=HostRegexp(`{subdomain:[a-z0-9]+}.${HOST_NAME}`) || Host(`${HOST_NAME}`)
       - traefik.http.routers.app-backend.service=app-backend
+      - traefik.http.routers.app-backend.middlewares=be-basic-auth
     networks:
       - bivision_stage
 

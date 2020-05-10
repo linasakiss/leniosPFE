@@ -8,11 +8,9 @@ IMG := ${REGISTRY}/${NAMESPACE}/${NAME}
 # tag of nginx
 IMG_VERSION ?= latest
 
-stage_deploy:
-	@echo "Start Deployment";
-	yes | docker system prune -a;
-	docker-compose -f docker-compose-stage.yml run app bundle exec rake db:extensions db:migrate db:seed && \
-	docker-compose -f docker-compose-stage.yml up -d
+render_prod_stack:
+	@echo "Render Stack file";
+	sed -e "s/@LEANIOS_DOCKER_IMAGE_TAG/${IMG_VERSION}/" -i docker-compose.yml
 
 build:
 	@echo "Building docker image";
@@ -31,4 +29,4 @@ delayed_jobs:
 rails:
 	bundle exec rails s
 
-.PHONY: rails delayed_jobs build push clean stage_deploy
+.PHONY: rails delayed_jobs render_prod_stack build push clean
