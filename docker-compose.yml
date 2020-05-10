@@ -100,7 +100,7 @@ services:
       - '--ping.entryPoint=web'
       - '--certificatesresolvers.do.acme.dnschallenge=true'
       - '--certificatesresolvers.do.acme.dnschallenge.provider=namecheap'
-      - '--certificatesResolvers.myresolver.acme.dnsChallenge.delayBeforeCheck=0'
+      - '--certificatesResolvers.do.acme.dnsChallenge.delayBeforeCheck=0'
       - '--certificatesresolvers.do.acme.email=it@${HOST_NAME}'
       - '--certificatesresolvers.do.acme.storage=/var/lib/traefik/acme.json'
     environment:
