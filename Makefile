@@ -8,6 +8,10 @@ IMG := ${REGISTRY}/${NAMESPACE}/${NAME}
 # tag of nginx
 IMG_VERSION ?= latest
 
+render_prod_stack:
+	@echo "Render Stack file";
+	sed -e "s/@LEANIOS_DOCKER_IMAGE_TAG/${IMG_VERSION}/" -i docker-compose.yml
+
 build:
 	@echo "Building docker image";
 	@docker build  -t ${IMG}:${IMG_VERSION} .
@@ -25,4 +29,4 @@ delayed_jobs:
 rails:
 	bundle exec rails s
 
-.PHONY: rails delayed_jobs build push clean
+.PHONY: rails delayed_jobs render_prod_stack build push clean
