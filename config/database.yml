@@ -19,7 +19,6 @@ test:
   database: Leanios_test<%= ENV['TEST_ENV_NUMBER'] %>
   user: postgres
   password: postgres
-staging:
-  <<: *default
+
 production:
   <<: *default

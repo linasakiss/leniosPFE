@@ -11,7 +11,7 @@ IMG_VERSION ?= latest
 stage_deploy:
 	@echo "Start Deployment";
 	yes | docker system prune -a;
-	docker-compose -f docker-compose-stage.yml run app bundle exec rake db:extensions db:migrate db:seed RAILS_ENV=production && \
+	docker-compose -f docker-compose-stage.yml run app bundle exec rake db:extensions db:migrate db:seed && \
 	docker-compose -f docker-compose-stage.yml up -d
 
 build:
