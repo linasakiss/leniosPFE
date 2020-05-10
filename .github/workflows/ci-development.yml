@@ -71,4 +71,4 @@ jobs:
         deploy_path: /root/deployment-stacks
         stack_file_name: docker-compose-stage.yml
         keep_files: 3
-        args: up -d
+        args: -p leanios up -d
