@@ -44,7 +44,7 @@ jobs:
     - name: Run tests
       run: |
         RAILS_ENV=test bundle exec rake parallel:spec
-    - name: Upload rspec screenshots    
+    - name: Upload rspec screenshots
       uses: actions/upload-artifact@master
       with:
         name: rspec-screenshots
@@ -61,11 +61,14 @@ jobs:
         make push
     - name: Stage Deployment
       if: ${{ job.status == 'success' && github.ref == 'refs/heads/develop' }}
-      uses: JimCronqvist/action-ssh@master
+      uses: wshihadeh/docker-deployment-action@v1
       with:
-        hosts: '${{ secrets.STAGE_HOST }}'
-        privateKey: ${{ secrets.STAGE_PRIVATE_KEY }}
-        command: |
-         cd /root/projects/Bivision;
-         git fetch && git reset --hard origin/develop;
-         make stage_deploy
+        remote_docker_host: ${{ secrets.STAGE_HOST }}
+        ssh_private_key: ${{ secrets.STAGE_PRIVATE_KEY }}
+        ssh_public_key: ${{ secrets.STAGE_PUBLIC_KEY }}
+        deployment_mode: docker-compose
+        copy_stack_file: true
+        deploy_path: /root/deployment-stacks
+        stack_file_name: docker-compose-stage.yml
+        keep_files: 3
+        args: up -d
