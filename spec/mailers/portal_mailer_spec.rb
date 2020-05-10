@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe InvitationMailer, type: :mailer do
+RSpec.describe PortalMailer, type: :mailer do
   include SpecHelpers
 
   around(:each) do |example|
@@ -21,7 +21,7 @@ RSpec.describe InvitationMailer, type: :mailer do
 
   describe 'instructions' do
     it 'renders the mail' do
-      @mail = InvitationMailer.portal_invitation(@portal_user.id).deliver_now
+      @mail = PortalMailer.portal_invitation(@portal_user.id).deliver_now
       expect(@mail.subject).to eq( "#{@portal.supplier.name} invites you!")
       expect(@mail.to).to eq([@user.email])
       expect(@mail.body.encoded).to match(@portal.link)

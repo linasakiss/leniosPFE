@@ -1,4 +1,4 @@
-class InvitationMailer < ApplicationMailer
+class PortalMailer < ApplicationMailer
 
 	def portal_invitation(id)
     @portal_user = PortalUser.find(id)

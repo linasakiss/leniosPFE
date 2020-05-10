@@ -579,6 +579,8 @@ fr:
         users_list: Liste des Utilisateurs
       new:
         add_user: Ajouter un utilisateur
+      notify_admins:
+        notice: Un Email a été envoyé aux adminstrateurs de ce compte
       pending_users:
         accept: Accepter
         action: Action
@@ -796,19 +798,6 @@ fr:
         apply_for_bivision: Déposer une demande pour utiliser
         bivision_power: Démontrez votre puissance d'innovation et de gestion moderne.
         company_name: Nom de la société
-  invitation_mailer:
-    portal_invitation:
-      customer: Client
-      dear: Cher
-      follow_orders: Suivre l'état des commandes
-      have_already_account: "(Mot de Passe non disponible). Cliquer sur mot de passe oublié si vous avez oublié le votre."
-      notice: 'vous invite à utilser le portail client, individuellement configuré pour vous. Vous pouvez effectuer les actions suivantes à l''aide de la plateforme :'
-      order_history: Aperçu sur l'historique des commandes
-      password: Mot de passe
-      portal_information: Informations du portail client
-      portel_link: Lien du portail
-      submit_purches: Soumettre des bons de commande
-      user_name: Nom d'utilisateur
   layouts:
     frontend:
       Features: Fonctionnalités
@@ -954,6 +943,19 @@ fr:
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         required_components: Matiére première / composantes requise
         total_quantity: Quantité totale
+  notify_user_mailer:
+    pending_user:
+      administrator: Administrateur
+      cordially: Cordialement
+      dear: Cher
+      has_been_invited: a été invité par votre / vos fournisseur(s)
+      leanios: Leanios
+      new_user_pending: Nouvel utilisateur en attente
+      prg_one: Afin de permettre à cet utilisateur d'accéder au compte, et passer des commandes auprès des fournisseurs, Vous pouvez accepter l’invitation, à partir de cette page
+      prg_two_one: Cet Email a été envoyé, car l'utilisateur
+      prg_two_two: nous a demandé de vous notifier.
+      the_user: L’utilisateur
+      to_join: pour rejoindre votre compte Leanios.
   ordering:
     customers:
       create:
@@ -1111,6 +1113,20 @@ fr:
         portal_product:
           no_details: Pas de Details
           order: commander
+  portal_mailer:
+    portal_invitation:
+      cordially: Cordialement
+      customer: Client
+      dear: Cher
+      follow_orders: Suivre l'état des commandes
+      have_already_account: "(Mot de Passe non disponible). Cliquer sur mot de passe oublié si vous avez oublié le votre."
+      notice: 'vous invite à utilser le portail client, individuellement configuré pour vous. Vous pouvez effectuer les actions suivantes à l''aide de la plateforme :'
+      order_history: Aperçu sur l'historique des commandes
+      password: Mot de passe
+      portal_information: Informations du portail client
+      portel_link: Lien du portail
+      submit_purches: Soumettre des bons de commande
+      user_name: Nom d'utilisateur
   roles:
     administrator: Administarteur
     finances: Finance

@@ -85,4 +85,13 @@ class User < ApplicationRecord
   def send_devise_notification(notification, *args)
     Delayed::Job.enqueue(DeviseNotificationJob.new(devise_mailer, notification, self, *args))
   end
+
+  def notify_admins_about_pending_user
+    return unless pending
+
+    administrators = User.with_role(:administrator)
+    administrators.each do |administrator|
+      Delayed::Job.enqueue(Notify::PendingUserJob.new(self.id, administrator.id))
+    end
+  end
 end

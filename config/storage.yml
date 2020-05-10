@@ -9,3 +9,4 @@ digitalocean:
   secret_access_key: <%= ENV.fetch('STORAGE_SECRET_ACCESS_KEY', nil) %>
   region: <%= ENV.fetch('STORAGE_REGION', 'fra1') %>
   bucket: <%= ENV.fetch('STORAGE_BUCKET', nil) %>
+

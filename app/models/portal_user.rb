@@ -11,7 +11,7 @@ class PortalUser < ApplicationRecord
   end
 
   def send_invitation_mail
-    InvitationMailer.portal_invitation(self.id).deliver_later
+    PortalMailer.portal_invitation(self.id).deliver_later
     update(status: 'invited')
   end
 end

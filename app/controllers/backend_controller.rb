@@ -7,7 +7,7 @@ class BackendController < ApplicationController
   before_action :find_company
   before_action :authenticate_user!
   before_action :set_locale
-  before_action :redirect_pending_users, except: [:update_password]
+  before_action :redirect_pending_users, except: [:update_password, :notify_admins]
 
   def default_url_options
     { host: "https://#{@current_company.subdomain}.#{Rails.configuration.x.host.name}" }

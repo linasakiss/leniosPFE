@@ -28,7 +28,10 @@
         <div class="card bivision-border-bottom hoverable">
           <div class="card-image" style="background-color:#100f6e;">
             <%= video_tag 'animations/orders_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
-            <span class="card-title"><%= t('.orders') %> <%= render 'portal_core/backend/portal_orders/badge' %></span>
+            <span class="card-title">
+              <%= render 'portal_core/backend/portal_orders/badge' %><br>
+              <%= t('.orders') %>
+            </span>
           </div>
           <div class="card-content">
            <div class="ordering-header-deco"></div>
