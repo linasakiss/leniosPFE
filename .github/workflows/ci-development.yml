@@ -40,9 +40,15 @@ jobs:
         bundle exec rake db:create
         bundle exec rake db:schema:load
         bundle exec rake db:migrate
+        bundle exec rake parallel:create
     - name: Run tests
       run: |
-        RAILS_ENV=test bundle exec rspec
+        RAILS_ENV=test bundle exec rake parallel:spec
+    - name: Upload rspec screenshots    
+      uses: actions/upload-artifact@master
+      with:
+        name: rspec-screenshots
+        path: tmp/screenshots
     - name: Build Docker Image
       run: |
         export IMG_VERSION=`echo "$GITHUB_REF" | sed -e 's|refs/||g' -e 's|/|_|g' -e 's|heads_||g' -e 's|_merge||g'`

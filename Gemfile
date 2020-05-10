@@ -102,6 +102,8 @@ group :development, :test do
   gem 'rspec-rails'
   gem 'rubocop'
   gem 'rubocop-performance'
+  gem 'parallel_tests'
+  gem 'rubocop-rails', require: false
   gem 'dotenv-rails'
 end
 
@@ -129,6 +131,7 @@ group :test do
   gem 'rails-controller-testing'
   gem 'selenium-webdriver'
   gem 'capybara-selenium'
+  gem 'rspec-retry'
   gem 'pdf-inspector', require: "pdf/inspector"
   gem 'simplecov', require: false
   gem 'webdrivers', '~> 3.0'

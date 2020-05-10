@@ -52,10 +52,31 @@ end
 
 Capybara.default_max_wait_time = 20
 Capybara.server = :puma
+Capybara.configure do |config|
+  config.server_port = 9887 + ENV['TEST_ENV_NUMBER'].to_i
+end
 
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_path = "#{::Rails.root}/spec/fixtures"
+
+  # show retry status in spec process
+  config.verbose_retry = true
+  # show exception that triggers a retry if verbose_retry is set to true
+  config.display_try_failure_messages = true
+
+  # run retry only on features
+  config.around :each, :js do |ex|
+    ex.run_with_retry retry: 3
+  end
+
+  # callback to be run between retries  
+  config.retry_callback = proc do |ex|
+    # run some additional clean up task - can be filtered by example metadata
+    if ex.metadata[:js]
+      Capybara.reset!     
+    end
+  end
 
   # If you're not using ActiveRecord, or you'd prefer not to run each of your
   # examples within a transaction, remove the following line or assign false
@@ -70,10 +91,16 @@ RSpec.configure do |config|
   config.include ActionView::RecordIdentifier
 
   config.before(:each, type: :system) do
+    DatabaseCleaner.start
     driven_by :rack_test
   end
 
+  config.append_after(:each) do
+    DatabaseCleaner.clean
+  end
+
   config.before(:each, type: :system, js: true) do
+    DatabaseCleaner.strategy = :truncation
     driven_by :custom_selenium_chrome_headless
   end
 

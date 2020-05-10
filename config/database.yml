@@ -16,6 +16,9 @@ development:
   <<: *default
 test:
   <<: *default
+  database: Leanios_test<%= ENV['TEST_ENV_NUMBER'] %>
+  user: postgres
+  password: postgres
 staging:
   <<: *default
 production:

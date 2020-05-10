@@ -21,7 +21,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     expect(page).to have_text(15)
 
     ##Adding products
-    within ".partial_products" do
+    within '.partial_products' do
       click_link 'add_circle_outline'
       select @product.name, from: 'portal_product[product_uuid]'
       click_on "Ajouter l'article au portail"
@@ -31,11 +31,11 @@ RSpec.describe 'Portal System', type: :system, js: true do
     end
 
     ## Adding users
-    within ".partial_users" do
+    within '.partial_users' do
       click_link 'add_circle_outline'
       fill_in 'portal_user[email]', with: 'portaluser@gmail.com'
-      click_on "Ajouter comme utilisateur à ce portail"
-      expect(page).to have_text("portaluser@gmail.com") 
+      click_on 'Ajouter comme utilisateur à ce portail'
+      expect(page).to have_text('portaluser@gmail.com') 
     end
     
     ##Connecting portal user
@@ -43,7 +43,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     fill_in 'user[email]', with: 'portaluser@gmail.com'
     fill_in 'user[password]', with: PortalUser.first.password
     click_button 'commit'
-    expect(page).to  have_text(@product.name)
+    expect(page).to have_text(@product.name)
 
     ## Changing password
     find('#change-password').click
@@ -55,11 +55,11 @@ RSpec.describe 'Portal System', type: :system, js: true do
     within"#product_#{@product.id}" do
       find('.activator').click
       fill_in 'portal_order_item[quantity]', with: 100
-      click_on "OK"
+      click_on 'OK'
     end
     
     ## Confirming the product
-    within ".cart-placeholder" do
+    within '.cart-placeholder' do
       expect(page).to have_text(@product.name)
       expect(page).to have_text('100')
       click_button 'commit'
@@ -69,14 +69,14 @@ RSpec.describe 'Portal System', type: :system, js: true do
     ##Confirming the order
     host! "http://#{@current_company.subdomain}.lvh.me"
     visit board_orders_path
-    click_link "Portail"
+    click_link 'Portail'
     expect(page).to have_text(@customer.name)
-    click_on "Confirmer"
+    click_on 'Confirmer'
 
     host! "http://#{Company.last.subdomain}.lvh.me"
     visit board_purchase_orders_path
 
-    within ".confirmed_purchase_orders" do
+    within '.confirmed_purchase_orders' do
       expect(page).to have_text(@current_company.name)
     end
   end
