@@ -8,12 +8,6 @@ IMG := ${REGISTRY}/${NAMESPACE}/${NAME}
 # tag of nginx
 IMG_VERSION ?= latest
 
-stage_deploy:
-	@echo "Start Deployment";
-	yes | docker system prune -a;
-	docker-compose -f docker-compose-stage.yml run app bundle exec rake db:extensions db:migrate db:seed && \
-	docker-compose -f docker-compose-stage.yml up -d
-
 build:
 	@echo "Building docker image";
 	@docker build  -t ${IMG}:${IMG_VERSION} .
@@ -31,4 +25,4 @@ delayed_jobs:
 rails:
 	bundle exec rails s
 
-.PHONY: rails delayed_jobs build push clean stage_deploy
+.PHONY: rails delayed_jobs build push clean
