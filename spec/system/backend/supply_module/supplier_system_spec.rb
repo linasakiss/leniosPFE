@@ -48,7 +48,6 @@ RSpec.describe 'Supplier management', type: :system, js: true do
   end
 
   it 'enables me to delete a supplier' do
-
     visit supplier_path(@supplier)
     click_on 'delete'
     accept_alert

@@ -25,7 +25,7 @@
                 <%= f.label :warehouse, t('.Warehouse') %>
                 <%= f.collection_select(:warehouse_id, Warehouse.all, :id, :name, { prompt: 'Choisissez un Entrepot', selected: params[:warehouse_id] || @delivery_note.warehouse_id },class: 'select2 browser-default') %>
             </div>
-            <div class="input-field col s4">
+            <div class="input-field col s4" id="order_select">
                 <%= f.label :commande %>
                 <%= f.collection_select(:order_id, Order.where.not(step: 'archived'), :id, :customized_number, { prompt: 'Choisissez une commande', selected: params[:order_id] || @delivery_note.order_id }, class: 'select2 browser-default') %>
             </div>

@@ -17,7 +17,10 @@ RSpec.describe 'Delivery Notes management', type: :system, js: true do
     visit delivery_notes_path
     click_link 'add_circle_outline'
     select @warehouse.name, from: 'delivery_note[warehouse_id]'
-    select @customer.name, from: 'delivery_note[order_id]'
+    find("#select2-delivery_note_order_id-container").click
+    within find("#order_select") do
+      select @order.customized_number, from: 'delivery_note[order_id]', visible: false
+    end
     fill_in 'delivery_note[note]', with: 'NOTICE LEANIOS'
     fill_in 'delivery_note[duedate]', with: (Time.zone.now + 2.days)
     within "#workorders" do

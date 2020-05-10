@@ -115,6 +115,7 @@ Rails.application.routes.draw do
           patch 'update_password'
           put 'accept'
           put 'decline'
+          put 'notify_admins'
         end
       end
 

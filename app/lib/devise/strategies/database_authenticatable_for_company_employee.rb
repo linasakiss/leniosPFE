@@ -22,8 +22,8 @@ module Devise
       end
 
       def set_company
-        return Company.find_by(subdomain: request.subdomain.gsub('.bivision-stage', '')) if Rails.env.staging?
-        Company.find_by(subdomain: request.subdomain)
+        subdomain = request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN',''), '')
+        Company.find_by(subdomain: subdomain)
       end
     end
   end

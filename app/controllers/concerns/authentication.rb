@@ -8,9 +8,8 @@ module Authentication
   end
 
   def find_company
-    return @current_company = Company.find_by(subdomain: request.subdomain.gsub('.bivision-stage', '')) if Rails.env.staging?
-
-    @current_company = Company.find_by(subdomain: request.subdomain)
+    subdomain = request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN',''), '')
+    @current_company = Company.find_by(subdomain: subdomain)
   end
 
   def set_locale

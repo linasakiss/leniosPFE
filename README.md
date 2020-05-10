@@ -42,6 +42,7 @@ rake db:seed
 ```
 
 ### Seed Dummy examples data
+
 ```
 rails db_examples:seed_dummy
 ```
@@ -63,9 +64,16 @@ make delayed_jobs
 * How to run the test suite
 
 ```
-rspec
+RAILS_ENV=test rspec
 ```
-
+or Use parallel test ( faster ) Create the other databases first with :
+```
+rake parallel:create
+```
+Then
+```
+RAILS_ENV=test rake parallel:spec
+```
 ## Run App in Production (Not required for developers)
 
 ### Connect to Github Package Registry

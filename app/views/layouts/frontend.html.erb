@@ -14,7 +14,7 @@
     <%= stylesheet_link_tag    'frontend', media: 'all' %>
     <%= javascript_include_tag 'frontend' %>
 
-   <% if Rails.env.production? %>
+   <% if ENV.fetch('TRACKING_ENABLED', 'false') == 'true' %>
         <!-- Hotjar Tracking Code for www.bivision.cloud -->
         <script>
             (function(h,o,t,j,a,r){
@@ -61,8 +61,8 @@
                         <li class="nav-item">
                            <%= link_to t('.Visit'), frontend_root_path(anchor: 'services'), class: "nav-link" %>
                         </li>
-                        
-                        
+
+
                         <% if false %>
                             <li class="nav-item">
                                <%= link_to t('.pricing'), frontend_root_path(anchor: 'pricing'), class: "nav-link" %>

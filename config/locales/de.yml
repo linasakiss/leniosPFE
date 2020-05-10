@@ -579,6 +579,8 @@ de:
         users_list: Liste aller Benutzer
       new:
         add_user: Benutzer hinzufügen
+      notify_admins:
+        notice: Eine E-Mail wurde an die Administratoren dieses Kontos gesendet
       pending_users:
         accept: Annhemen
         action: Annhemen / Entfernen
@@ -796,19 +798,6 @@ de:
         apply_for_bivision: Senden Sie eine Anfrage, um die Platfrom zu nutzen
         bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
         company_name: Firmenname
-  invitation_mailer:
-    portal_invitation:
-      customer: Kunde
-      dear: Lieber
-      follow_orders: Auftragsstatus Verfolgen
-      have_already_account: "(Sie haben bereits ein Leanios account). Clicken Sie Passwort vergessen, Falls das Passwort Ihnen nicht mehr bekannt ist."
-      notice: lädt Sie zu einem individuell konfigurierten Kundenportal ein. Sie können die folgenden Aktionen über die Plattform ausführen
-      order_history: Übersicht über die Bestellhistorie
-      password: Passwort
-      portal_information: Kunden Portal Information
-      portel_link: Portal-Link
-      submit_purches: Bestellungen abschicken
-      user_name: Benutzername
   layouts:
     frontend:
       Features: Merkmale
@@ -954,6 +943,19 @@ de:
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Komponenten sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         required_components: Rohmaterial / Komponenten erforderlich
         total_quantity: Gesamtmenge
+  notify_user_mailer:
+    pending_user:
+      administrator: Administrator
+      cordially: Grüße
+      dear: Lieber
+      has_been_invited: wurde von Ihren Lieferanten eingeladen
+      leanios: Leanios
+      new_user_pending: Ein neuer Benutzer wurde eingeladen
+      prg_one: Damit dieser Benutzer auf das Konto zugreifen und Bestellungen bei Lieferanten aufgeben kann, können Sie die Einladung auf dieser Seite annehmen
+      prg_two_one: Diese E-Mail wurde an Ihnen gesendet, weil
+      prg_two_two: hat uns gebeten, Sie zu benachrichtigen.
+      the_user: Der Benutzer
+      to_join: um Ihrem Leanios-Konto beizutreten.
   ordering:
     customers:
       create:
@@ -1111,6 +1113,20 @@ de:
         portal_product:
           no_details: Keine Details
           order: bestellen
+  portal_mailer:
+    portal_invitation:
+      cordially: Grüße
+      customer: Kunde
+      dear: Lieber
+      follow_orders: Auftragsstatus Verfolgen
+      have_already_account: "(Sie haben bereits ein Leanios account). Clicken Sie Passwort vergessen, Falls das Passwort Ihnen nicht mehr bekannt ist."
+      notice: lädt Sie zu einem individuell konfigurierten Kundenportal ein. Sie können die folgenden Aktionen über die Plattform ausführen
+      order_history: Übersicht über die Bestellhistorie
+      password: Passwort
+      portal_information: Kunden Portal Information
+      portel_link: Portal-Link
+      submit_purches: Bestellungen abschicken
+      user_name: Benutzername
   roles:
     administrator: Administrator
     finances: Finanzen

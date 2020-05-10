@@ -1,6 +1,6 @@
 module Backend
   class UsersController < BackendController
-    before_action :find_user, only: %i[show edit update update_avatar destroy update_password accept decline]
+    before_action :find_user, only: %i[show edit update update_avatar destroy update_password accept decline notify_admins]
     before_action :check_user_permissions, except: %i[index show]
 
     def new
@@ -75,6 +75,11 @@ module Backend
         format.html { redirect_to users_url, notice: t('.user_decline') }
         format.json { head :no_content }
       end
+    end
+
+    def notify_admins
+      @user.notify_admins_about_pending_user
+      redirect_to pending_user_path, notice: t('.notice')
     end
 
     private
