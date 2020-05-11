@@ -52,7 +52,7 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=leanios_production
-      - traefik.http.services.app-backend.loadbalancer.server.port=3000
+      - traefik.http.services.app-backend.loadbalancer.server.port=8080
       - traefik.http.routers.app-backend.tls=true
       - traefik.http.routers.app-backend.tls.certresolver=do
       - traefik.http.routers.app-backend.tls.domains[0].main=${HOST_NAME}
