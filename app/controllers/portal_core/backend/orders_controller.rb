@@ -5,6 +5,7 @@ module PortalCore
 
       def confirm
         @portal_order.confirm!
+        @portal_order.send_confirmation_email
         redirect_to board_orders_path, notice: t('.notice')
       end
 

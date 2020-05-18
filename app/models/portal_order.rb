@@ -57,4 +57,10 @@ class PortalOrder < ApplicationRecord
     self.number = portal.uuid.split('-').first + "-#{next_number.to_s.rjust(4, '0')}"
     save
   end
+
+  def send_confirmation_email
+    portal.portal_users.where(status: 'accepted').each do |user|
+      Delayed::Job.enqueue(Notify::ConfirmedPortalOrder.new(user.id,self.id))
+    end
+  end
 end

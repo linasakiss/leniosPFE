@@ -669,7 +669,7 @@ fr:
     pages:
       index:
         beta_partner: Demander Leanios Maintenant
-        bivision_helping_message: Leanios vous aidera à organiser et à gérer votre sociéte d'une manière simple, moderne et digitale.
+        bivision_helping_message: Leanios vous offre une solution numérique avant-gardiste pour organiser et gérer intelligemment et simplement votre société.
         bivision_pricing: Tarifs ​​de Leanios
         company_and_user: 1 Société, 2 Utilisateurs (inclus)
         company_user: 1 Société, 1 Utilisateur (inclu)
@@ -684,46 +684,46 @@ fr:
             smartphone_accessible: Accessible via Smartphone
             smartphone_accessible_details: Leanios a été conçu pour être fonctionel sur tous les types de Smartphone. Ne perdez plus de vue votre société. Même si vous êtes en déplacement, vous allez pouvoir suivre l'état de votre société ainsi que les résultats en temps réel depuis votre appareil mobile
           order_management:
-            description: Un outil moderne et agile pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, Vous gardez une vue globale sur l'évolution des commandes, des délais et des livraisons.
-            point_1: Gestion des Commandes
-            point_2: Gestion des Clients et Livraisons
+            description: Un outil intelligent et flexible pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, vous gardez une vue intégrale de l&#39;évolution des commandes et des délais de livraison.
+            point_1: Gestion des Commandes clients
+            point_2: Gestion des délais de livraison
             point_3: Tableau Kanban
-            point_4: Synchronisation avec les Stocks
+            point_4: Synchronisation des Stocks
             title: Gestion des Commandes
           portals_management:
-            description: Leanios vous offres une expérience unique. Configurer et exposer vos articles à travers des portails clients individuels. Des B2B online-shops qui permetterons à vos clients de déposer et suivre leurs commandes d'une manière digitale.
+            description: Des portails clients individuels permettent de présenter, de configurer et de gérer vos produits. Des B2B online-shops offrent à vos clients la possibilité de passer leurs commandes et de suivre leur progression en temps réel.
             point_1: Portails Clients / B2B Shops
             point_2: Configurer les articles par client
-            point_3: Accés des utilisateurs configurable
-            point_4: Qté à commandée réglable (min & max)
+            point_3: Accés des utilisateurs configurables
+            point_4: Quantité à commande réglable (minimum & maximum)
             title: Portails Clients individuels
           production_management:
-            description: Un système puissant, agile et moderne pour gérer votre usine ou atelier. En reliant les commandes et le stock à la production de vos machines, Leanios vous permet de contrôler intelligemment votre production.
-            point_1: Gestion des Bons de Travail
+            description: Un système de gestion performant et rigoureux des composantes de votre production. Pour gérer intelligemment vos commandes, stocks et production, Leanios met à votre disposition un outil d’optimalisation de performance de tous les constituants de votre société.
+            point_1: Gestion des bons de travail
             point_2: Tableau Kanban
-            point_3: Rapports de Production
+            point_3: Rapports de production
             point_4: Mesure des performances
             title: Gestion de Production
           stock_management:
-            description: Avec Leanios, vous ne perdez plus l'oeil sur votre marchandise. Vous allez pouvoir définir vos Articles, Matières Premières ou produits finis. Vous pouvez aussi ajouter vos Entrepôts ou magasins et avoir le contrôle sur vos Stocks.
-            point_1: Multi- Entrepôts / Magasin
+            description: Maîtriser vos stocks en temps réel. Avec Leanios, vous pouvez définir vos articles, matières premières ou produits finis. Vous pouvez aussi administrer plusieurs entrepôts ou magasins et contrôler tous vos stocks.
+            point_1: Multi-entrepôts / Magasin
             point_2: Produits finis / Matières Premières
             point_3: Prix ​​d'achat et de vente
-            point_4: Analyse des Prix, Coûts et mouvements
+            point_4: Analyse des Prix, coûts et mouvements
             point_5: Nomenclature et spécifications des articles
             title: Gestion de Stock
           supply_management:
-            description: Gérer vos Fournisseurs et achats en suivant vos commandes et délais de livraisons. Organisez votre processus d'approvisionnement grace au tableau kanban et synchroniser le tout avec votre production.
-            point_1: Gestion des Commandes d'achats
-            point_2: Gestion des Fournisseurs
+            description: Gérer vos fournisseurs et achats en suivant vos commandes et les délais de livraisons en temps réel. Organisez votre processus d&#39;approvisionnement grâce au tableau kanban et synchroniser le tout avec vos stocks et production.
+            point_1: Gestion des fournisseurs
+            point_2: Gestion des achats
             point_3: Tableau Kanban
-            point_4: Synchronisation avec les Stocks
+            point_4: Synchronisation des stocks
             title: Gestion des Fourinsseurs / Achats
         get_started: Commencer
         headliner: DIGITAL & LEAN CLOUD BASED MANAGEMENT PLATFORM
         inventory_management: Gestion des Stocks
         modern_agile: Gérer Moderne, Gérer Lean
-        moderne_enterprises: Un système de gestion moderne, simple et puissant pour les petites et moyennes entreprise.
+        moderne_enterprises: Un système évolutif de gestion, simple et performant pour les petites et moyennes entreprises.
         order_unlimited: Gestion des Commandes
         per_month: "/mois"
         powerful: Un logiciel si puissant, pour des prix très abordables
@@ -1114,6 +1114,17 @@ fr:
           no_details: Pas de Details
           order: commander
   portal_mailer:
+    confirmed_order:
+      confirmed: Commande Confirmer
+      cordially: Cordialement
+      customer: Client
+      dear: Cher
+      due_date: Delais de livraison
+      have_been_confirmed: a été confirmée par
+      portel_link: Vers le Tableaux des commandes (Achats)
+      product_list: Liste des articles
+      quantity: quantitée
+      your_order: Votre commande
     portal_invitation:
       cordially: Cordialement
       customer: Client

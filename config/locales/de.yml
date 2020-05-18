@@ -1114,6 +1114,17 @@ de:
           no_details: Keine Details
           order: bestellen
   portal_mailer:
+    confirmed_order:
+      confirmed: Bestellbestätigung
+      cordially: Grüße
+      customer: Kunde
+      dear: Lieber
+      due_date: Lieferungsverspätung
+      have_been_confirmed: wurde bestätigt von
+      portel_link: Zur Einkaufstabelle
+      product_list: Liste der Artikel
+      quantity: Menge
+      your_order: Die Bestellung
     portal_invitation:
       cordially: Grüße
       customer: Kunde
