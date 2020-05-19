@@ -1102,8 +1102,11 @@ de:
           notice: Ihre Einladungsmail wurde erfolgreich gesendet
     frontend:
       cart:
+        add_to_cart:
+          alert: Fehler! Bestellungsliste enthält schon diesen Artikel
+          notice: Artikel wurde zum Bestellung hinzugefügt
         submit_order:
-          duedate_alert: Die Lieferzeiten müssen innerhalb der autorisierten Zeit liegen
+          duedate_alert: Die Lieferzeiten müssen innerhalb der autorisierten Zeitrahmen liegen
           notice: Die Bestellung wurde erfolgreich gesendet
       portals:
         cart:
