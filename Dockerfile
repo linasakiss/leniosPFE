@@ -15,7 +15,8 @@ RUN addgroup -g 1000 rails && \
     adduser -S -G rails -u 1000 -h /application rails && \
     chown -R rails /usr/local/bundle && \
     apk update && \
-    apk add linux-headers build-base tzdata curl nodejs postgresql-dev git grep
+    apk add linux-headers build-base tzdata curl nodejs postgresql-dev git grep && \
+    apk add --no-cache imagemagick
 
 USER rails
 
