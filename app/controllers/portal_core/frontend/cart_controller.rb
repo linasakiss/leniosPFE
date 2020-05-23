@@ -4,8 +4,14 @@ module PortalCore
       before_action :find_supplier_company, :find_portal, :permit_user_access, :check_foreign_portal_ownership, :find_order, :check_order_status
 
       def add_to_cart
+        @portal_product = @portal.portal_products.find(portal_order_item_params[:portal_product_id])
         @portal_order.portal_order_items.new(portal_order_item_params)
-        @portal_order.save
+        if @portal_order.save
+          flash[:alert] = nil
+          flash[:notice] = t('.notice')
+        else
+          flash[:alert] = t('.alert')
+        end
       end
 
       def remove_from_cart
