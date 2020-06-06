@@ -67,7 +67,7 @@ Rails.application.configure do
   config.log_tags = [
     :request_id,
     lambda do |req|
-      "tenant: #{Apartment::Tenant.current}"
+      "tenant: #{req.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN',''), '')}"
     end
   ]
 
