@@ -63,7 +63,12 @@ Rails.application.configure do
   config.log_level = ENV.fetch('LOG_LEVEL','debug').to_sym
 
   # Prepend all log lines with the following tags.
-  config.log_tags = [ :request_id ]
+  config.log_tags = [
+    :request_id,
+    lambda do |req|
+      "tenant: #{Apartment::Tenant.current}"
+    end
+  ]
 
   # Use a different cache store in production.
   # config.cache_store = :mem_cache_store
