@@ -69,7 +69,7 @@
           </div>
           <div class="input-field" style="margin-bottom: 0px;">
             <i class="material-icons prefix">access_time</i>
-            <%= f.number_field :duration, step: 0.1 %>
+            <%= f.text_field :duration, class: "js-duration" %>
             <%= f.label :duration %>
           </div>
             <%= f.hidden_field :product_id, value: workorder&.product&.id  %>
