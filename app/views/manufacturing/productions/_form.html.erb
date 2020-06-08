@@ -24,7 +24,7 @@
     <div class="input-field">
         <i class="material-icons prefix">timelapse</i>
         <%= f.label :duration %>
-        <%= f.number_field :duration, step: 0.1 %>
+        <%= f.text_field :duration, class: "js-duration" %>
     </div>
     <div class="input-field">
         <i class="material-icons prefix">timer</i>
@@ -59,27 +59,20 @@
 <script type="text/javascript">
     $(document).ready(function(){
       $('select').formSelect();
-
       // Autocomplete for Products
-
       var obj = {};
-
       $.get( "/products.json", function( products ) {
+        for (const product of products) {
+          obj[product.name] = null;
+        }
 
-
-          for (const product of products) {
-              obj[product.name] = null;
-          }
-
-          $('input[type=search]').autocomplete({
-              data: obj
-          });
+        $('input[type=search]').autocomplete({
+          data: obj
+        });
       });
+
+      $('select').formSelect();
+      $('.datepicker').datepicker()
     });
 </script>
-<script type="text/javascript">
-  $(document).ready(function(){
-    $('select').formSelect();
-    $('.datepicker').datepicker()
-  });
-</script>
+

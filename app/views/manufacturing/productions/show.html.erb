@@ -21,7 +21,7 @@
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= @production.duration %></dt>
+          <dt><%= float_to_string(@production.id) %></dt>
           <dd><%= t('activerecord.attributes.production.duration') %></dd>
         </dl>
       </div>

@@ -13,21 +13,18 @@ RSpec.describe 'Productions management', type: :system do
   it 'enables me to create productions' do
     visit productions_path
     click_on 'add_circle_outline'
-
-    fill_in 'production[quantity]', with: 4456
-    fill_in 'production[duration]', with: 3
-    fill_in 'production[date]',     with: Time.zone.now
+    fill_in 'production[quantity]', with: 10.00
+    fill_in 'production[duration]', with: 1.5
+    fill_in 'production[date]', with: Time.zone.now
     select @product.name, from: 'production_product_id'
 
     click_on id: 'submit-production'
 
     visit productions_path
 
-    visit productions_path
-
     expect(page).to have_text(@product.name)
-    expect(page).to have_text(4456)
-    expect(page).to have_text(3)
+    expect(page).to have_text(10.00)
+    expect(page).to have_text("1h 30m")
     expect(page).to have_text(@machine.name)
   end
 
@@ -38,19 +35,18 @@ RSpec.describe 'Productions management', type: :system do
 
     expect(page).to have_text(@production.product.name)
     expect(page).to have_text(@production.quantity)
-    expect(page).to have_text(@production.duration)
     expect(page).to have_text(@production.machine.name)
 
     click_on 'edit'
 
-    fill_in 'production[quantity]', with: 32534
-    fill_in 'production[duration]', with: 5
+    fill_in 'production[quantity]', with: 10.00
+    fill_in 'production[duration]', with: 2.5
     select @product.name, from: 'production_product_id'
 
     click_on id: 'submit-production'
 
     expect(page).to have_text(@product.name)
-    expect(page).to have_text(5)
-    expect(page).to have_text(32534)
+    expect(page).to have_text(10.00)
+    expect(page).to have_text("2h 30m")
   end
 end
