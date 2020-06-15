@@ -156,6 +156,7 @@ de:
         produced_quantity: Menge produziert
         product: Artikel
         quantity: Anz. gesteuert
+        quantity_in_stock: Menge auf Lager
         quantity_to_produce: Menge zu produzieren
     errors:
       models:

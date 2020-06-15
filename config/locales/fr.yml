@@ -156,6 +156,7 @@ fr:
         produced_quantity: Quantitée produite
         product: Article
         quantity: Qte. commandée
+        quantity_in_stock: Qte. en stock
         quantity_to_produce: Quantitée à produire
     errors:
       models:
