@@ -541,6 +541,12 @@
 
 .machines{
     flex-wrap: wrap;
+    background-color: #f7d2597a;
+    
+    h5{
+        color: #4a4949;
+        font-weight: 700;
+    }
 
     .machine{
         margin-bottom: 20px !important;
@@ -549,10 +555,7 @@
         clip: rect(0px,0px,0px,0px);
         box-sizing: border-box;
         min-height: 304px;
-
-        &:hover{
-            box-shadow: 0 4px 8px 0 rgba(255, 213, 79, 0.85), 0 6px 8px 0 rgba(255, 213, 79, 0.85);
-        }
+        box-shadow: 0 4px 8px 0 rgba(255, 213, 79, 0.85), 0 6px 8px 0 rgba(255, 213, 79, 0.85);
 
         .machine-header{
             z-index: 100;

@@ -2,8 +2,11 @@
 
 module Users
   class SessionsController < Devise::SessionsController
+    include Authentication
+
     layout 'backend'
-    # before_action :configure_sign_in_params, only: [:create]
+    
+    before_action :find_company, only: [:new]
 
     # GET /resource/sign_in
     # def new
