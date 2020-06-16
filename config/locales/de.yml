@@ -156,6 +156,7 @@ de:
         produced_quantity: Menge produziert
         product: Artikel
         quantity: Anz. gesteuert
+        quantity_in_stock: Menge auf Lager
         quantity_to_produce: Menge zu produzieren
     errors:
       models:
@@ -525,6 +526,9 @@ de:
         product_updated: Artikel wurde erfolgreich aktualisiert
       update_picture:
         notice: Das Artikelbild wurde erfolgreich aktualisiert
+    service_worker:
+      offline:
+        no_internet_connection: Bitte Prüfen sie Ihre Internet Verbindung
     transactions:
       create:
         alert: Das ausgewählte Element wurde nicht gefunden. Bitte fügen Sie es zuerst dem System hinzu
