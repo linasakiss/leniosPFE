@@ -526,6 +526,9 @@ fr:
         product_updated: l'article a été mis a jour avec succès
       update_picture:
         notice: L'image de l'article a été actualisée avec succés
+    service_worker:
+      offline:
+        no_internet_connection: Pas de connection internet ! Veuillez vérifier la connectivité de votre appareil
     transactions:
       create:
         alert: L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme
