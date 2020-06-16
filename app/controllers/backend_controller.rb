@@ -4,6 +4,7 @@ class BackendController < ApplicationController
 
   layout 'backend'
 
+  before_action :set_tenant_in_slack_notification
   before_action :find_company
   before_action :authenticate_user!
   before_action :set_locale
@@ -15,5 +16,11 @@ class BackendController < ApplicationController
 
   def redirect_pending_users
     return render 'backend/pages/pending_user' if current_user.pending
+  end
+
+  private
+
+  def set_tenant_in_slack_notification
+    request.env['exception_notifier.exception_data'] = { 'Tenant' => request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN',''), '') }
   end
 end

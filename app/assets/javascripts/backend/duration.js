@@ -4,7 +4,10 @@ $(document).ready(function(){
     var f = /[!@#$%^&*()_+\-=\[\]{};'"\\|<>\/?]/;
     var ch = /[abcdefgijklnopqrstuvwxyzABCDEFGIJKLNOPQRSTUVWXYZ]/;
     if(f.test(d) == true || ch.test(d) == true){
-      $(".duration").css("border-bottom-color", "#F44336");
+      $(".js-duration").removeClass("valid");
+      $(".js-duration").addClass("invalid");
+      M.toast({html: "Invalid Duration!"});
+      $(".js-duration").closest("form").find('input[type=submit]').addClass('disabled');
       return false;
     }else{
       var f1 = /[,.]/;
@@ -43,7 +46,7 @@ $(document).ready(function(){
           if((/[0-9]/).test(a2[a2.length-1])== true && (/[0-9]/).test(a2[a2.length-2])== true){
             minutes = a2[a2.length-2]+a2[a2.length-1];
           }else{
-            minutes = a2[a2.length-1];
+            minutes = 0;
           }
         }
       }
@@ -57,8 +60,10 @@ $(document).ready(function(){
       var hours = parseInt(hoursMinutes[0], 10);
       var minutes = hoursMinutes[1] ? parseInt(hoursMinutes[1], 10) : 0;
       var d_float = (hours + minutes / 60).toFixed(2);
+      $(".js-duration").removeClass("invalid");
+      $(".js-duration").addClass("valid");
       $(".js-duration").val(duration);
-      $(".js-duration").css("border-bottom-color", "#9e9e9e");
+      $(".js-duration").closest("form").find('input[type=submit]').removeClass('disabled');
       $(".js-duration").closest("form").on('submit', function(){
         $(".js-duration").val(d_float);
       })

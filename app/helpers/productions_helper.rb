@@ -3,7 +3,6 @@ module ProductionsHelper
 		return 'N/A' if duration.blank?
 		
 		sec = (duration.to_f * 3600).to_i
-
 		min, sec = sec.divmod(60)
 		hour, min = min.divmod(60)
 		"#{hour}h #{min}m"
