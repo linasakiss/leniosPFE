@@ -38,7 +38,7 @@
     </div>
 
     <div class="machines col m7 s12 center-align full-height-scrollable-column">
-      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %></h5>
+      <h5 class="dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %></h5>
       <% @machines.each do |machine| %>
         <div class="col s12 m6" id="machine-<%= machine.id %> ">
           <div class="drop-column machine">
@@ -46,10 +46,18 @@
               <div class="machine-header-deco">
 
               </div>
-              <h5 class="grey-text"><%= machine.name %></h5>
+              <h5><%= machine.name %></h5>
             </div>
             <div class="workorders">
               <%= render machine.workorders %>
+              <% if machine.workorders.blank? %>
+                <br><br>
+                <div class="center-align">
+                  <%= icon('block', 'large grey-text') %>
+                  <br>
+                  <%= t('.no_workorders') %>
+                </div>
+              <% end %>
             </div>
           </div>
         </div>
