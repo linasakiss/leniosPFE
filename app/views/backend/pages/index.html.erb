@@ -101,7 +101,7 @@
 
   
 
-  <% if true %>
+  <% unless @current_company.company_type.customer %>
     <div class="col s12 m6 xl4">
       <div class="card bivision-border-bottom" style="filter: grayscale(100%);">
         <div class="card-image" style="background-color:#100f6e;">
