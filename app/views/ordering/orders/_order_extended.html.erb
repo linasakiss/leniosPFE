@@ -1,4 +1,3 @@
-
 <div class="card-content white-text" style="background-color:#<%= order.color %>">
   <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-1", style: 'float:left;' %>
   <% if order.partially_delivered? %>
@@ -72,7 +71,7 @@
       <li class="active">
         <div class="collapsible-header"><%= icon('local_shipping') %> <%= t('.delivered_products') %></div>
         <div class="collapsible-body">
-         <% if order.partially_delivered? %>
+        <% if order.partially_delivered? %>
           <table class="responsive-table">
             <%= render 'backend/transactions/header', show_warehouse: true %>
 
@@ -120,10 +119,8 @@
   </div>
 </div>
 
-
 <script type="text/javascript">
   $(document).ready(function(){
-    $('.modal').modal();
     $('.tabs').tabs();
     $('.collapsible').collapsible({
       accordion: false

@@ -914,7 +914,7 @@ fr:
         new_internal_workorder: Ajouter une commande interne
         new_order: Ajouter une commande
         no_internal_workorders: Aucun Bon interne n'est en attente
-        no_workorders: Aucun Bon de travail n'est en attente
+        no_workorders: Aucun Bon de Fabrication n'est en attente
         pending: En Attente
       update:
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
@@ -941,6 +941,7 @@ fr:
           required_quantity: Qté. encore requise
           total_required_quantity: Qté. requise totale
       workorder_extended:
+        close: Fermer
         duplicate: Dupliquer
         duplicate_description: Afin de pouvoir attribuer cette commande à plusieur Employés/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.
         duplicate_workorder: Dupliquer le Bon de travail

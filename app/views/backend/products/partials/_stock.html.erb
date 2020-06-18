@@ -35,7 +35,8 @@
         warehouse_id: warehouse.id,
         type: 'in',
         product_id: product.id),
-      remote: true %>
+      remote: true,
+      class: 'modal-trigger', "data-target": "modal-transaction" %>
     </li>
   <% end %>
 </ul>
@@ -47,7 +48,8 @@
         warehouse_id: warehouse.id,
         type: 'out',
         product_id: product.id),
-      remote: true %>
+      remote: true,
+      class: 'modal-trigger', "data-target": "modal-transaction" %>
     </li>
   <% end %>
 </ul>

@@ -941,7 +941,8 @@ de:
           required_quantity: Anz. noch erforderlich
           total_required_quantity: Anz. insgesamt erforderlich
       workorder_extended:
-        duplicate: Duplikat
+        close: Schließen
+        duplicate: Duplizieren
         duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu generieren.
         duplicate_workorder: Arbeitsauftrag duplizieren
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Komponenten sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu

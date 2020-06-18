@@ -53,21 +53,26 @@
 
 
 
-<div class="card modal center-align" id="order-modal">
-
+<div class="card modal remote-modal center-align" id="order-modal">
+  <%= render 'shared/modal_loading' %>
 </div>
 
-<!-- ADD this for (remote) modal transaction forms -->
-<div id="modal-transaction" class="modal">
-</div>
-<!--  -->
 
 <script type="text/javascript">
   $(document).ready(function(){
     $('.container').removeClass('container');
 
     $('.dropdown-trigger').dropdown();
+
+    $('.remote-modal').modal({
+      onCloseEnd: function(){
+        $('.modal').html("<%= j render 'shared/modal_loading' %>");
+        console.log('start')
+      }
+    });
   });
+
+
   
   function initialize_drag_and_drop(){
     $(function() {
