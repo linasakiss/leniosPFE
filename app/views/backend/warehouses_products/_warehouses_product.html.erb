@@ -10,12 +10,15 @@
       warehouse_id: @warehouse.id,
       type: 'in',
       product_id: warehouses_product.product.id),
-    remote: true, class: 'waves-effect waves-light btn light-green lighten-2' %>
+    remote: true, 
+    "data-target": "modal-transaction",
+    class: 'waves-effect waves-light btn light-green lighten-2 modal-trigger' %>
     <%= link_to icon('indeterminate_check_box'), new_in_place_warehouse_transactions_path(
       warehouse_id: @warehouse.id,
       type: 'out',
       product_id: warehouses_product.product.id),
-    remote: true, class: 'waves-effect waves-light btn red accent-1' %>
+      "data-target": "modal-transaction",
+    remote: true, class: 'waves-effect waves-light btn red accent-1 modal-trigger' %>
   </td>
   <td>
     <%= link_to icon('delete'), warehouses_product.product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
