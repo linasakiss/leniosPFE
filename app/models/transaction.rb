@@ -1,4 +1,5 @@
 class Transaction < ApplicationRecord
+  default_scope { order(date: :desc) }
   belongs_to :warehouse
   belongs_to :product
   belongs_to :user
