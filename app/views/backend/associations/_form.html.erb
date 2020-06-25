@@ -25,7 +25,7 @@
 
     <div class="input-field" data-hj-whitelist>
         <%= f.label :Number_of_pieces_or_proportion,t('.label'), id: 'proportion-label' %>
-        <%= f.number_field :proportion, value: 1, id: 'proportion', step: 0.001 %>
+        <%= f.number_field :proportion, value: 1, id: 'proportion', step: 0.0000001, min: 0 %>
         <div id="proprtion-1-2" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.5)">1/2</div>
         <div id="proprtion-1-3" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.333)">1/3</div>
         <div id="proprtion-1-4" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.25)">1/4</div>

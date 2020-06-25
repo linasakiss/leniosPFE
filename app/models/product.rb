@@ -1,6 +1,8 @@
 class Product < ApplicationRecord
   include WithUUID
 
+  default_scope { order(is_final_product: :desc, product_category_id: :asc) }
+
   validates :name, presence: true
   validates :name, uniqueness: { scope: :company,
                                  message: "Le produit existe deja. Si vous voulez l'ajouter a un entrepot. ajouter directement une entree de stock." }
