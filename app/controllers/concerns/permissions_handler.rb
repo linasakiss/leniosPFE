@@ -54,7 +54,7 @@ module PermissionsHandler
   end
 
   def user_has_role_stock?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:stock)
+    current_user.has_role?(ROLES[0]) || current_user.has_role?(:stock) || current_user.has_role?(:stock_admin)
   end
 
   def user_has_role_production?

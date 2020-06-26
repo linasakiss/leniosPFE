@@ -1,7 +1,7 @@
 class Product < ApplicationRecord
   include WithUUID
 
-  default_scope { order(is_final_product: :desc, product_category_id: :asc) }
+  default_scope { order("is_final_product DESC NULLS LAST, product_category_id ASC") }
 
   validates :name, presence: true
   validates :name, uniqueness: { scope: :company,
