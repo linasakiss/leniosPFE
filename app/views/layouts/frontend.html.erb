@@ -83,11 +83,14 @@
                     <a class='dropdown-trigger btn ml-4' href='#' data-target='dropdown1'><i class="material-icons right">expand_more</i><%= locale %></a>
 
                     <!-- Dropdown Structure -->
-                    <ul id='dropdown1' class='dropdown-content'>
-                        <% I18n.available_locales.each do |lcl| %>
-                            <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale )   %></a></li>
-                        <% end %>
-                    </ul>
+                    <% if params[:locale] == 'fr' %>
+                         <ul id='dropdown1' class='dropdown-content'>
+                            <% I18n.available_locales.each do |lcl| %>
+                                <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale ) %></a></li>
+                            <% end %>
+                        </ul>
+                    <% end %>
+                    
                 </div>
             </div>
         </nav>
@@ -103,51 +106,53 @@
 
      <%= yield %>
 
-    <footer id="footer" class="footer-4 section--gradient__2 bivision-gradient">
-        <div class="footer__top section section--padding">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12 text-center">
-                        <br><br>
-                        <h2 style="color: white;"><%= image_tag 'logo.png', width: '30px' %> LEANIOS</h2>
-                    </div>
-                    <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
-                        <h3 style="color: white;"><%= t('.footer.title.new_vision') %><br>
-                            <%= t('.footer.title.revolutionize_business') %>
-                        </h3>
-                        <%= link_to t('.footer.leanios_beta'), new_partner_request_path, class: "btn bivision-orange-bg-gradient white-text btn--lg mb-0 mt-4 d-inline-flex align-items-center" %>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer__bottom">
-            <div class="container">
-                <div class="row">
-                    <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white"><%= t('.footer.bottom.information.title') %></h5>
-                        <%= link_to t('.footer.bottom.information.our_team'), who_are_we_path %>
-                        <p><a href="#questions"><%= t('.footer.bottom.information.frequent_questions') %></a></p>
-                        <p> <%= link_to t('.footer.bottom.information.how_to_join') , new_partner_request_path %></p>
-                    </div>
-                    <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white"><%= t('.footer.bottom.leanios_company.title') %></h5>
-                        <%= link_to t('.footer.bottom.leanios_company.who_are_we'), who_are_we_path , class: "nav-link" %>
-                    </div>
-                    <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white"><%= t('.footer.bottom.follow_us.title') %></h5>
-                        <p>LinkedIn</p>
-                        <p>Facebook</p>
-                    </div>
-                    <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
-                        <h5 class="color--white"><%= t('.footer.bottom.contact_us.title') %></h5>
-                        <p> Leanios GmbH i.G <br>
-                            Munich, Germany
-                        </p>
+    <% if params[:locale] == 'fr' %>
+        <footer id="footer" class="footer-4 section--gradient__2 bivision-gradient">
+            <div class="footer__top section section--padding">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12 text-center">
+                            <br><br>
+                            <h2 style="color: white;"><%= image_tag 'logo.png', width: '30px' %> LEANIOS</h2>
+                        </div>
+                        <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
+                            <h3 style="color: white;"><%= t('.footer.title.new_vision') %><br>
+                                <%= t('.footer.title.revolutionize_business') %>
+                            </h3>
+                            <%= link_to t('.footer.leanios_beta'), new_partner_request_path, class: "btn bivision-orange-bg-gradient white-text btn--lg mb-0 mt-4 d-inline-flex align-items-center" %>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </footer>
+            <div class="footer__bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
+                            <h5 class="color--white"><%= t('.footer.bottom.information.title') %></h5>
+                            <%= link_to t('.footer.bottom.information.our_team'), who_are_we_path %>
+                            <p><a href="#questions"><%= t('.footer.bottom.information.frequent_questions') %></a></p>
+                            <p> <%= link_to t('.footer.bottom.information.how_to_join') , new_partner_request_path %></p>
+                        </div>
+                        <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
+                            <h5 class="color--white"><%= t('.footer.bottom.leanios_company.title') %></h5>
+                            <%= link_to t('.footer.bottom.leanios_company.who_are_we'), who_are_we_path , class: "nav-link" %>
+                        </div>
+                        <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
+                            <h5 class="color--white"><%= t('.footer.bottom.follow_us.title') %></h5>
+                            <p>LinkedIn</p>
+                            <p>Facebook</p>
+                        </div>
+                        <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
+                            <h5 class="color--white"><%= t('.footer.bottom.contact_us.title') %></h5>
+                            <p> Leanios GmbH i.G <br>
+                                Munich, Germany
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    <% end %>
     <%=render 'cookies_eu/consent_banner' , link: 'https://share.nuclino.com/p/Cookie-Policy-for-Leanios-GMBH-V-20-1QXKsWjLxKKaDA_nR9_1e5', target: '_blank'%>
 
     <script type="text/javascript">

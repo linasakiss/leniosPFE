@@ -14,7 +14,12 @@ Rails.application.routes.draw do
     ## Frontend (Website)
     get '/', to: redirect("/#{ I18n.default_locale }")
 
-    scope "/:locale", constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ }do
+    # remove this 2 lines when DE version is ready
+    match '/:locale', to: 'frontend/pages#under_construction', constraints: { locale: /de/ }, via: :all
+    match '/:locale/*path', to: 'frontend/pages#under_construction', constraints: { locale: /de/ }, via: :all
+    ####
+    
+    scope "/:locale", constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
       root 'frontend/pages#index', as: :frontend_root
 
       scope module: :frontend do

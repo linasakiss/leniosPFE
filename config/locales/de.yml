@@ -804,7 +804,7 @@ de:
         company_name: Firmenname
   layouts:
     frontend:
-      Features: Merkmale
+      Features: Module
       Visit: Tour
       bivision_beta: Probieren Sie Leanios jetzt aus
       footer:

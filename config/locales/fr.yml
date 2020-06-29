@@ -688,7 +688,7 @@ fr:
             smartphone_accessible: Accessible via Smartphone
             smartphone_accessible_details: Leanios a été conçu pour être fonctionel sur tous les types de Smartphone. Ne perdez plus de vue votre société. Même si vous êtes en déplacement, vous allez pouvoir suivre l'état de votre société ainsi que les résultats en temps réel depuis votre appareil mobile
           order_management:
-            description: Un outil intelligent et flexible pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, vous gardez une vue intégrale de l&#39;évolution des commandes et des délais de livraison.
+            description: Un outil intelligent et flexible pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, vous gardez une vue intégrale de l'évolution des commandes et des délais de livraison.
             point_1: Gestion des Commandes clients
             point_2: Gestion des délais de livraison
             point_3: Tableau Kanban
@@ -717,17 +717,17 @@ fr:
             point_5: Nomenclature et spécifications des articles
             title: Gestion de Stock
           supply_management:
-            description: Gérer vos fournisseurs et achats en suivant vos commandes et les délais de livraisons en temps réel. Organisez votre processus d&#39;approvisionnement grâce au tableau kanban et synchroniser le tout avec vos stocks et production.
+            description: Gérer vos fournisseurs et achats en suivant vos commandes et les délais de livraisons en temps réel. Organisez votre processus d'approvisionnement grâce au tableau kanban et synchroniser le tout avec vos stocks et production.
             point_1: Gestion des fournisseurs
             point_2: Gestion des achats
             point_3: Tableau Kanban
             point_4: Synchronisation des stocks
-            title: Gestion des Fourinsseurs / Achats
+            title: Gestion des Fournisseurs / Achats
         get_started: Commencer
-        headliner: DIGITAL & LEAN CLOUD BASED MANAGEMENT PLATFORM
+        headliner: DIGITAL TRANSFORMATION PLATFORM FOR MANUFACTURERS
         inventory_management: Gestion des Stocks
         modern_agile: Gérer Moderne, Gérer Lean
-        moderne_enterprises: Un système évolutif de gestion, simple et performant pour les petites et moyennes entreprises.
+        moderne_enterprises: Un système évolutif de gestion, simple et performant pour les entreprises industrielles.
         order_unlimited: Gestion des Commandes
         per_month: "/mois"
         powerful: Un logiciel si puissant, pour des prix très abordables
@@ -778,17 +778,17 @@ fr:
             title: Profitez de la puissance du cloud
         user_per_month: Utilisateur / mois
       who_are_we:
-        Ambition: Ambition
-        Ambition_story: L'un de nos principaux critére de sélection, Pour garantir la création d'un produit de qualité .
+        Ambition: Notre Ambition
+        Ambition_story: L'un de nos principaux critères de sélection reste la création d'un outil de gestion performant et intuitives.
         Communication: La Communication
-        Communication_story: Toujours à l'écoute, l'échange des idées et des avis fait partie intégrante de la politique de notre équipe, nous nous engagons aussi à appliquer le meme principe avec nos client afin de garantir des solutions efficaces qui répondent le mieux possible à leurs demandes
+        Communication_story: Toujours à l'écoute, l'échange des idées et des avis fait partie intégrante de la politique de notre équipe, nous nous engageons aussi à appliquer le même principe avec nos clients afin de garantir des solutions efficaces qui répondent au mieux à leurs demandes.
         Knowledge: Le Savoir
-        Knowledge_story: 'Toute l''équipe est toujours en quête de connaisance et pour être à l''affût des dernières technologies utilisées des workshop et showcase sont mis en places régulièrement . '
+        Knowledge_story: Toute l'équipe est toujours en quête de nouvelles connaissances et reste à l'affût des dernières technologies. Chaque savoir nouvellement acquis est régulièrement actualisé dans les workshop et showcase.
         bivision_catch_phrase: Différents , mais tous unis par la même passion.
         bivision_team: L'Equipe Leanios
-        company_revolution: can be easy and accessible to every company
+        company_revolution: and accessible to every manufacturing company
         innovative_software: Our mission is to democratize digital transformation among businesses and to reduce the productivity gap between SMEs and large companies.
-        team_passion: We believe that digital tranformation
+        team_passion: We believe that digital tranformation can be easy
     partner_requests:
       create:
         notice: Votre demande a été déposée, Nous vous contacterons bientôt
