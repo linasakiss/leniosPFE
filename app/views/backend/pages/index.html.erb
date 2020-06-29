@@ -59,7 +59,7 @@
     </div>
   <% end %>
 
-  <% if current_user.has_role?(:administartor) %>
+  <% if current_user.has_role?(:administrator) %>
     <% if @current_company.company_type.supply %>
       <div class="col s12 m6 xl4">
         <%= link_to board_purchase_orders_path do %>
