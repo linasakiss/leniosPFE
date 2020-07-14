@@ -93,13 +93,14 @@ fr:
         capacity: Capacité (pcs/h)
         created_at: Date
         date: Date
-        defective_quantity: Qte.Défectueuse
+        defective_quantity: Qté. Défectueuse
         duration: Durée
-        machine: Station / Chaine
+        machine: Machine / Ligne
         order: Commande
         product: Article
         quantity: Quantitée
-        user: Collaborateur
+        user: Opérateur
+        wastes: Déchets
       products:
         Type: Type
         name: Nom
@@ -153,6 +154,10 @@ fr:
         unconfirmed_email: Email non confirmé
         unlock_token: Clé de déverrouillage
         updated_at: Date de mise à jour
+      waste:
+        product: Article
+        quantity: Qté / Poids
+        unit: Unité
       workorder:
         produced_quantity: Quantitée produite
         product: Article
@@ -686,6 +691,8 @@ fr:
     alert:
       tooltip:
         define_component_prices: 'Definissez les Prix d''achat des composantes en appuyant sur : $'
+    duration_fields:
+      duration: Durée
   frontend:
     pages:
       index:
@@ -912,13 +919,18 @@ fr:
       edit:
         back: Vers details de la production
         panel_heading: Modifier la production
+      form:
+        this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       index:
         panel_heading: Liste des Productions
       new:
         back: Retour
         panel_heading: Ajouter une Production
       show:
-        panel_heading: Details de Production ID
+        changes: Modifications depuis la création du rapport
+        no_wastes: Pas de déchets enregistrés pour cette production
+        panel_heading: Rapport de Production N˚
+        wastes: Déchets
       update:
         alert: Un problème est survenu, la production n'a pas été modifiée
         notice: La Production a été modifiée avec succès
@@ -933,6 +945,11 @@ fr:
         no_internal_workorders: Aucun Bon interne n'est en attente
         no_workorders: Aucun Bon de Fabrication n'est en attente
         pending: En Attente
+      production_form:
+        add_new_production_report: Ajouter un rapport de Production
+        add_production: Ajouter Production
+        close: Fermer
+        this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       update:
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
       workorder:
@@ -945,6 +962,7 @@ fr:
         order: Commande
         quantity_to_produce: Qte. à produire
         stop: Arrêter
+        stop_this_production: Arrêter cette Production
         to_waiting: En Attente
         tooltip:
           already_produced: Quantitée déjà produite

@@ -14,7 +14,8 @@ RSpec.describe 'Productions management', type: :system do
     visit productions_path
     click_on 'add_circle_outline'
     fill_in 'production[quantity]', with: 10.00
-    fill_in 'production[duration]', with: 1.5
+    fill_in 'duration_hours', with: 1
+    fill_in 'duration_minutes', with: 30
     fill_in 'production[date]', with: Time.zone.now
     select @product.name, from: 'production_product_id'
 
@@ -24,9 +25,10 @@ RSpec.describe 'Productions management', type: :system do
 
     expect(page).to have_text(@product.name)
     expect(page).to have_text(10.00)
-    expect(page).to have_text("1h 30m")
+    expect(page).to have_text("1 h 30 m")
     expect(page).to have_text(@machine.name)
   end
+  
 
   it 'enables me to edit productions' do
     seed_production
@@ -40,13 +42,14 @@ RSpec.describe 'Productions management', type: :system do
     click_on 'edit'
 
     fill_in 'production[quantity]', with: 10.00
-    fill_in 'production[duration]', with: 2.5
+    fill_in 'duration_hours', with: 2
+    fill_in 'duration_minutes', with: 30
     select @product.name, from: 'production_product_id'
 
     click_on id: 'submit-production'
 
     expect(page).to have_text(@product.name)
     expect(page).to have_text(10.00)
-    expect(page).to have_text("2h 30m")
+    expect(page).to have_text("2 h 30 m")
   end
 end

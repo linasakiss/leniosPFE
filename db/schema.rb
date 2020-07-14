@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_05_04_190515) do
+ActiveRecord::Schema.define(version: 2020_06_18_194200) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -509,6 +509,17 @@ ActiveRecord::Schema.define(version: 2020_05_04_190515) do
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end
 
+  create_table "wastes", force: :cascade do |t|
+    t.bigint "product_id"
+    t.bigint "production_id"
+    t.float "quantity"
+    t.string "unit"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_wastes_on_product_id"
+    t.index ["production_id"], name: "index_wastes_on_production_id"
+  end
+
   create_table "workorders", force: :cascade do |t|
     t.bigint "company_id"
     t.bigint "order_id"
@@ -559,6 +570,8 @@ ActiveRecord::Schema.define(version: 2020_05_04_190515) do
   add_foreign_key "warehouses", "companies"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
+  add_foreign_key "wastes", "productions"
+  add_foreign_key "wastes", "products"
   add_foreign_key "workorders", "companies"
   add_foreign_key "workorders", "machines"
   add_foreign_key "workorders", "orders"

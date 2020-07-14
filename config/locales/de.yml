@@ -100,6 +100,7 @@ de:
         product: Artikel
         quantity: Menge
         user: Benutzer
+        wastes: Abfall
       products:
         Type: Typ
         name: Name
@@ -153,6 +154,10 @@ de:
         unconfirmed_email: Unbestätigte E-Mail-Adresse
         unlock_token: Entsperrungs-Token
         updated_at: Aktualisiert am
+      waste:
+        product: Artikel
+        quantity: Menge / Gewicht
+        unit: Einheit
       workorder:
         produced_quantity: Menge produziert
         product: Artikel
@@ -686,6 +691,8 @@ de:
     alert:
       tooltip:
         define_component_prices: 'Definieren Sie die Einkaufspreise der Komponenten durch Drücken von: $'
+    duration_fields:
+      duration: Dauer
   frontend:
     pages:
       index:
@@ -912,13 +919,18 @@ de:
       edit:
         back: Zu den Details der Produktion
         panel_heading: Ändern Sie die Produktion
+      form:
+        this_product_has_no_components_defined: la matière première ou composante de ce produit ne sont pas definit.
       index:
         panel_heading: Liste der Produktionen
       new:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu
       show:
+        changes: Änderungen seit der Erstellung der Bericht
+        no_wastes: Kein Abfall
         panel_heading: Angaben zur Produktions-ID
+        wastes: Abfall
       update:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
         notice: Die Produktion wurde erfolgreich geändert
@@ -933,6 +945,11 @@ de:
         no_internal_workorders: Es steht kein interner Gutschein aus
         no_workorders: Es steht kein Arbeitsauftrag aus
         pending: Ausstehend
+      production_form:
+        add_new_production_report: Neuer Produktionsbericht
+        add_production: Produktionsbericht hinzufügen
+        close: Schließen
+        this_product_has_no_components_defined: Rohrmaterial oder die Komponenten sind nicht definiert für diesen Produkt.
       update:
         select_machine_to_start_production: Bitte wählen Sie eine Maschine aus, um die Produktion zu starten!
       workorder:
@@ -944,7 +961,8 @@ de:
         launch: Start
         order: bestellen
         quantity_to_produce: Anz. zu produzieren
-        stop: Anschlag
+        stop: Anhalten
+        stop_this_production: Produktion anhalten
         to_waiting: Ausstehend
         tooltip:
           already_produced: Menge bereits produziert

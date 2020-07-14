@@ -28,4 +28,6 @@ $(document).ready(function(){
   });
 
   $('.tooltipped').tooltip();
+
+  $(".js-duration").intialize_js_duration();
 });

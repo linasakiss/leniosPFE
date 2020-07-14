@@ -11,20 +11,12 @@
         </div>
     <% end %>
 
+    <%= component :duration_fields, object: @production %>
+
     <div class="input-field ">
         <i class="material-icons prefix">add_box</i>
         <%= f.label :quantitée %>
         <%= f.number_field :quantity, step: 0.1 %>
-    </div>
-    <div class="input-field ">
-        <i class="material-icons prefix">add_box</i>
-        <%= f.label :defective_quantity %>
-        <%= f.number_field :defective_quantity, step: 0.1 %>
-    </div>
-    <div class="input-field">
-        <i class="material-icons prefix">timelapse</i>
-        <%= f.label :duration %>
-        <%= f.text_field :duration, class: "js-duration" %>
     </div>
     <div class="input-field">
         <i class="material-icons prefix">timer</i>
@@ -45,9 +37,46 @@
     </div>
     <div class="input-field">
       <p> <%= f.label :user %></p>
-        <%= f.collection_select :user_id, User.all, :id, :firstname, {}, class: 'select2 browser-default'  %>
+        <%= f.collection_select :user_id, User.all, :id, :full_name, {}, class: 'select2 browser-default'  %>
     </div>
     <br>
+
+    <ul class="collapsible">
+      <li class="<%= 'active' if @production.wastes .any? %>">
+        <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
+        <div class="collapsible-body row pl-1 pr-0 center-align">
+          <% if @production.wastes.any?%>
+            <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
+              <div class="col s6 left-align">
+                <%= waste_fields.label :product %>
+                <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
+                <%= waste_fields.hidden_field :product_id %>
+              </div>
+              <div class="col s4 left-align">
+                <%= waste_fields.label :quantity %>
+                <%= waste_fields.number_field :quantity, step: 0.001 %>
+              </div>
+              <div class="col s2 left-align">
+                <br><br>
+                <%= Waste::DEFAULT_UNITS.first %>
+              </div>
+            <% end %>
+          <% else %>
+            <%= t('.this_product_has_no_components_defined') %>
+          <% end %>
+        </div>
+      </li>
+      <li>
+        <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity') %></div>
+        <div class="collapsible-body">
+          <div class="input-field" style="margin-bottom: 0px;">
+            <i class="material-icons prefix">delete_forever</i>
+            <%= f.number_field :defective_quantity, step: 0.1 %>
+            <%= f.label :defective_quantity, class: 'active' %>
+          </div>
+        </div>
+      </li>
+    </ul>
 
     <div class="actions">
         <%= f.submit class: 'btn', id: 'submit-production' %>

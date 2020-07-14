@@ -21,7 +21,7 @@
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= float_to_duration(@production.duration) %></dt>
+          <dt><%= @production.human_readable_duration %></dt>
           <dd><%= t('activerecord.attributes.production.duration') %></dd>
         </dl>
       </div>
@@ -65,38 +65,71 @@
   </div>
 </div>
 
-
-<!-- Revoir code apres ajout des productions -->
 <div class="panel">
-    <div class="panel-heading">
-        <h4><%= "Changes" %></h4>
-    </div>
-    <div class="panel-body">
-    <%  if @production.versions.count.positive?  %>
-        <table class="highlight responsive-table">
-          <%= render 'backend/versions/changes_header_production' %>
-          <tbody>
-            <% @production.versions.drop(1).each do |version|%>
-              <% if !version.object.nil?%>
-                <tr>
-                  <td><%= version.whodunnit %></td>
-                  <td><%= JSON.parse(version.object_changes) %> </td>
-                  <td><%= JSON.parse(version.object_changes)['updated_at'][1] %> </td>
-                </tr>
-              <% end %>
+  <div class="panel-heading">
+    <h4><%= t('.wastes') %> </h4>
+  </div>
+  <div class="panel-body center-align">
+    <% if @production.wastes.any? %>
+      <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.waste.product') %></th>
+            <th><%= t('activerecord.attributes.waste.quantity') %></th>
+            <th><%= t('activerecord.attributes.waste.unit') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <% @production.wastes.each do |waste| %>
+              <tr>
+                <td><%= waste.product.try(:name) %></td>
+                <td><%= waste.quantity %></td>
+                <td><%= waste.unit %></td>
+              </tr>
             <% end %>
-          </tbody>
-        </table>
-        <br>
-        <div class="row center-align">
-          <%  link_to 'Liste de toutes les Changements', class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
-        </div>
-    <%  else  %>
-        <div class="row">
-          <div class="col s12 center-align">
-           <%= "Pas de changements"%>
-          </div>
-        </div>
-    <%  end %>
-    </div>
+        </tbody>
+      </table>
+    <% else %>
+      <%= t('.no_wastes') %>
+    <% end %>
+  </div>
 </div>
+
+
+<% if false %>
+  <!-- Revoir code apres ajout des productions -->
+  <div class="panel">
+      <div class="panel-heading">
+          <h4><%= t('.changes') %></h4>
+      </div>
+      <div class="panel-body">
+      <%  if @production.versions.count.positive?  %>
+          <table class="highlight responsive-table">
+            <%= render 'backend/versions/changes_header_production' %>
+            <tbody>
+              <% @production.versions.drop(1).each do |version|%>
+                <% if !version.object.nil?%>
+                  <tr>
+                    <td><%= version.whodunnit %></td>
+                    <td><%= JSON.parse(version.object_changes) %> </td>
+                    <td><%= JSON.parse(version.object_changes)['updated_at'][1] %> </td>
+                  </tr>
+                <% end %>
+              <% end %>
+            </tbody>
+          </table>
+          <br>
+          <div class="row center-align">
+            <%  link_to 'Liste de toutes les Changements', class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+          </div>
+      <%  else  %>
+          <div class="row">
+            <div class="col s12 center-align">
+            <%= "Pas de changements"%>
+            </div>
+          </div>
+      <%  end %>
+      </div>
+  </div>
+<% end %>

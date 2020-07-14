@@ -1,6 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
-    before_action :set_workorder, only: %i[update set_workorder_to_waiting show duplicate]
+    before_action :set_workorder, only: %i[update set_workorder_to_waiting show duplicate new_production_modal]
     
     def production_board
       workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil).order('orders.duedate')
@@ -8,7 +8,7 @@ module Manufacturing
       @open_internal_workorders = workorders.internal.reject(&:complete?)
       @closed_workorders = workorders.where(machine: nil).reject(&:open?)
       @machines = Machine.order(updated_at: :desc).all
-      @users = User.all
+      @users = User.with_any_role(:production, :production_admin, :administrator)
     end
 
     def new
@@ -32,11 +32,17 @@ module Manufacturing
     def add_production
       production = Production.new(production_params)
       if production.save
-        Workorder.find(params[:workorder_id]).update(machine: nil)
+        Workorder.find(production_params[:workorder_id]).update(machine: nil)
         redirect_to production_board_path
       else
         redirect_to production_board_path, alert: production.errors.full_messages.join(' | ')
       end
+    end
+
+    def new_production_modal
+      @production = Production.new
+      
+      @workorder.product.components.each { |product| @production.wastes << Waste.new(product: product, quantity: 0) }
     end
 
     def set_workorder_to_waiting
@@ -69,7 +75,17 @@ module Manufacturing
     end
 
     def production_params
-      params.require(:production).permit(:machine_id, :user_id, :product_id, :workorder_id, :quantity, :duration, :defective_quantity)
+      params.require(:production).permit(:machine_id,
+        :user_id,
+        :order_id,
+        :product_id,
+        :workorder_id,
+        :quantity,
+        :defective_quantity,
+        wastes_attributes: [:product_id, :quantity]
+      ).merge(
+        duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f)
+      )
     end
   end
 end

@@ -229,6 +229,10 @@ Rails.application.routes.draw do
         member do
           patch 'duplicate'
         end
+
+        member do
+          get 'new_production_modal', format: :js
+        end
       end
 
       get 'production/board', to: 'workorders#production_board'

@@ -10,7 +10,7 @@
                 <div class="nav-wrapper">
                     <%= form_tag productions_path, method: :get , autocomplete: 'off', id: 'seach-form' do %>
                         <div class="input-field" data-hj-whitelist>
-                            <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
+                            <%= text_field_tag :search, nil, id: 'search', type: 'search', value: params[:search] %>
                             <label class="label-icon" for="search"><i class="material-icons">search</i></label>
                             <i class="material-icons" id="hide-search">close</i>
                         </div>
@@ -41,7 +41,7 @@
                   <td><%= link_to production.product.try(:name), production %></td>
                   <td><%= production.date %></td>
                   <td><%= production.quantity %></td>
-                  <td><%= float_to_duration(production.duration) %></td>
+                  <td><%= production.human_readable_duration %></td>
                   <td><%= link_to production.user.firstname, production.user %></td>
                   <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
                   <td><%= production&.machine.try(:name) %></td>
