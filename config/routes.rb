@@ -181,6 +181,12 @@ Rails.application.routes.draw do
       get 'warehouses/overview', to: 'warehouses#overview'
     end
 
+    namespace :bi do
+      namespace :manufacturing do
+        resources :products, only: [:index]
+      end
+    end
+
     # Ordering : Orders Management
     scope module: :ordering do
       resources :customers
