@@ -10,6 +10,7 @@ module PermissionsHandler
     helper_method :user_has_role_admin?
     helper_method :user_has_role_stock?
     helper_method :user_has_role_production?
+    helper_method :user_has_role_production_admin?
     helper_method :user_has_role_orders?
     helper_method :user_has_role_supply?
     helper_method :user_has_role_portals?
@@ -59,6 +60,10 @@ module PermissionsHandler
 
   def user_has_role_production?
     current_user.has_role?(ROLES[0]) || current_user.has_role?(:production) || current_user.has_role?(:production_admin)
+  end
+
+  def user_has_role_production_admin?
+    current_user.has_role?(ROLES[0]) || current_user.has_role?(:production_admin)
   end
 
   def user_has_role_orders?

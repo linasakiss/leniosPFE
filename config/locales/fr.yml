@@ -935,6 +935,9 @@ fr:
         alert: Un problème est survenu, la production n'a pas été modifiée
         notice: La Production a été modifiée avec succès
     workorders:
+      destroy:
+        alert: Une erreur s'est produite
+        notice: L'Ordre de fabrication a été supprimer avec succès
       production_board:
         done: Terminé
         final_product_workorders: Bons Produits finis
@@ -977,6 +980,7 @@ fr:
           total_required_quantity: Qté. requise totale
       workorder_extended:
         close: Fermer
+        confirm: Ete vous sur de supprimer L'ordre de fabrication ?
         duplicate: Dupliquer
         duplicate_description: Afin de pouvoir attribuer cette commande à plusieur Employés/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.
         duplicate_workorder: Dupliquer le Bon de travail

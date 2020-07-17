@@ -935,6 +935,9 @@ de:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
         notice: Die Produktion wurde erfolgreich geändert
     workorders:
+      destroy:
+        alert: Ein Fehler ist aufgetreten
+        notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
       production_board:
         done: fertig
         final_product_workorders: Arbeitaufträge
@@ -977,6 +980,7 @@ de:
           total_required_quantity: Anz. insgesamt erforderlich
       workorder_extended:
         close: Schließen
+        confirm: Sind Sie sicher, Le Bon de Travaille zu löschen?
         duplicate: Duplizieren
         duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu generieren.
         duplicate_workorder: Arbeitsauftrag duplizieren

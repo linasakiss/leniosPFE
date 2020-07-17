@@ -1,6 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
-    before_action :set_workorder, only: %i[update set_workorder_to_waiting show duplicate new_production_modal]
+    before_action :set_workorder, only: %i[update set_workorder_to_waiting show duplicate new_production_modal destroy]
     
     def production_board
       workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil).order('orders.duedate')
@@ -26,6 +26,15 @@ module Manufacturing
       else
         @workorder.update(workorder_params)
         redirect_to production_board_path
+      end
+    end
+
+    def destroy
+      unless (@workorder.internal && user_has_role_production_admin?) 
+        redirect_to production_board_path, alert: t('.alert')
+      else
+        @workorder.destroy
+        redirect_to production_board_path, notice: t('.notice')
       end
     end
 
