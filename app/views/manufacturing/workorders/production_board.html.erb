@@ -49,7 +49,7 @@
               <h5><%= machine.name %></h5>
             </div>
             <div class="workorders">
-              <%= render machine.workorders %>
+              <%= render machine.workorders.order(updated_at: :asc) %>
               <% if machine.workorders.blank? %>
                 <br><br>
                 <div class="center-align">

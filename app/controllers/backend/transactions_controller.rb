@@ -41,7 +41,7 @@ module Backend
       @transaction = @warehouse.transactions.new(transaction_params)
       Transactions::Updater.product_finder(params[:product_name], @transaction)
       @transaction.user = current_user
-      @transaction.date = Time.zone.now if params[:date].nil?
+      @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
 
       if @transaction.save

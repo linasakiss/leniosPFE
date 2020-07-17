@@ -940,13 +940,13 @@ fr:
         notice: L'Ordre de fabrication a été supprimer avec succès
       production_board:
         done: Terminé
-        final_product_workorders: Bons Produits finis
+        final_product_workorders: OFs Externes
         in_production: En Production
-        internal_workorders: Bons internes
+        internal_workorders: OFs Internes
         new_internal_workorder: Ajouter une commande interne
         new_order: Ajouter une commande
-        no_internal_workorders: Aucun Bon interne n'est en attente
-        no_workorders: Aucun Bon de Fabrication n'est en attente
+        no_internal_workorders: Aucun OF interne n'est en attente
+        no_workorders: Aucun Ordre de Fabrication n'est en attente
         pending: En Attente
       production_form:
         add_new_production_report: Ajouter un rapport de Production

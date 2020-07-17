@@ -11,7 +11,7 @@ module Backend
     def show
       @transaction = @warehouse.transactions.new
       @warehouses_products = @warehouse.warehouses_products.includes(:product).paginate(per_page: 100, page: params[:page])
-      @transactions = @warehouse.transactions.last(5).reverse
+      @transactions = @warehouse.transactions.limit(5)
     end
 
      # TODO: Move to stock module

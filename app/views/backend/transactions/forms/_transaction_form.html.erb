@@ -5,9 +5,9 @@
             <h2><%= pluralize(transaction.errors.count, "error") %> prohibited this product from being saved:</h2>
 
             <ul>
-                <% transaction.errors.full_messages.each do |message| %>
-                    <li><%= message %></li>
-                <% end %>
+              <% transaction.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
             </ul>
         </div>
     <% end %>
@@ -25,7 +25,7 @@
     <% end %>
     <div class="input-field" data-hj-whitelist>
         <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
-        <%= f.label :quantity,t('.quantity') %>
+        <%= f.label :quantity, t('.quantity') %>
         <%= f.number_field :quantity, required: true %>
     </div>
     <div class="input-field" data-hj-whitelist>
