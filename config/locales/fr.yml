@@ -422,6 +422,7 @@ fr:
         delete: Supprimer
         edit: Modifier
       index:
+        add_product_category: Ajouter une Catégorie d'Article
         no_product_category_found: Aucune Catégorie d'article Trouvée
         panel_heading: Liste des Catégories d'articles
         product_navigator: Navigateur des articles

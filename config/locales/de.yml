@@ -422,6 +422,7 @@ de:
         delete: Löschen
         edit: Bearbeiten
       index:
+        add_product_category: Neue Kategorie hinzufügen
         no_product_category_found: Kein Artikelkategorie gefunden
         panel_heading: Liste der Artikelkategorien
         product_navigator: Artikel-Navigator

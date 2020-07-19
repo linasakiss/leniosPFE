@@ -11,7 +11,7 @@ RSpec.describe 'Product Categories management', type: :system do
 
   it 'enables me to create product categories' do
     visit '/product_categories'
-    click_on 'add_circle_outline'
+    click_on "Ajouter une Catégorie d'Article"
 
     fill_in 'product_category[name]', with: 'Categorie1'
 
