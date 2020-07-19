@@ -53,6 +53,12 @@
             </div>
           </div>
         </li>
+        <li>
+          <div class="collapsible-header"><i class="material-icons">access_time</i><%= t('activerecord.attributes.production.labor_time')  %></div>
+          <div class="collapsible-body">
+            <%= component :labor_time_fields, object: @production %>
+          </div>
+        </li>
       </ul>
 
       <%= f.submit t('.add_production'), class: 'btn-small light-green loading-trigger' %>

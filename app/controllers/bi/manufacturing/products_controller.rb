@@ -2,7 +2,7 @@ module Bi
   module Manufacturing
     class ProductsController < BiController
       def index
-        @productions = Production.joins(:product).where("productions.created_at >= ? AND productions.created_at <= ?", date_since, date_till)
+        @productions = Production.joins(:product).where("productions.date >= ? AND productions.date <= ?", date_since, date_till)
         @product_quantities = @productions.group('products.name').sum(:quantity)
         @product_durations = @productions.group('products.name').sum(:duration)
       end

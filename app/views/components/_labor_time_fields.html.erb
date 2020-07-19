@@ -1,0 +1,29 @@
+<% labor_time =  local_assigns[:object]&.labor_time %>
+<% labor_time_hh = labor_time&.floor %>
+<% labor_time_mm = ("0.#{labor_time.to_s.split(/[.,]/).last}"&.to_f * 60).round %>
+
+<br>
+
+<div class="row">
+  <div class="col s5">
+    <br>
+    <i class="material-icons vertical-mid-align">access_time</i>
+    <%= t('.duration') %> : 
+  </div>
+  <div class="col s3">
+    <div class="input-field" style="margin-bottom: 0px;">
+      <%= number_field_tag :labor_time_hours, labor_time_hh, required: false, min: 0 %>
+      <%= label_tag :hh %>
+    </div>
+  </div>
+  <div class="col s1">
+  <br>
+  :
+  </div>
+  <div class="col s3">
+    <div class="input-field" style="margin-bottom: 0px;">
+      <%= number_field_tag :labor_time_minutes, labor_time.present? ? labor_time_mm : nil, max: 59, min: 0 %>
+      <%= label_tag :mm %>
+    </div>
+  </div>
+</div>

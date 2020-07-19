@@ -25,6 +25,9 @@
 
       </span>
       <br>
+      <div class="small-note mt-1">
+        <%= workorder.order.note%>
+      </div>
       <div class="infos">
         <% unless workorder.complete? %>
           <%= "#{workorder&.user&.firstname}  #{workorder&.user&.lastname}" %> <%= icon('person', 'tiny') %> |

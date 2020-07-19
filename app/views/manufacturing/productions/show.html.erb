@@ -27,6 +27,12 @@
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
+          <dt><%= @production.human_readable_labor_time %></dt>
+          <dd><%= t('activerecord.attributes.production.labor_time') %></dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
           <dt><%= @production.date %></dt>
           <dd><%= t('activerecord.attributes.production.date') %></dd>
         </dl>
@@ -133,3 +139,4 @@
       </div>
   </div>
 <% end %>
+<%= link_to 'Back', :back %>

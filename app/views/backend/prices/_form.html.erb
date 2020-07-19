@@ -16,11 +16,11 @@
             </div>
         <% end %>
 
-        <div class="input-field" data-hj-whitelist >
+        <div class="input-field" >
             <%= f.hidden_field :price_type, step: 0.001, value: price_type %>
         </div>
 
-        <div class="input-field" data-hj-whitelist >
+        <div class="input-field" >
             <%= f.label :amount, t('.price_text') %>
             <%= f.number_field :amount, step: 0.001, value: price_type == 1 ? @product.sell_price : @product.buy_price %>
         </div>

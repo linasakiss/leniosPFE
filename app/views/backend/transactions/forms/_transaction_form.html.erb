@@ -12,28 +12,28 @@
         </div>
     <% end %>
     <% if @product.present? %>
-      <div class="input-field" data-hj-whitelist>
+      <div class="input-field" >
         Article: <h5><b><%=  @product.name %></b></h5>
         <%= f.hidden_field :product_id, value: @product.id %>
       </div>
       <br>
     <% else %>
-      <div class="input-field" data-hj-whitelist>
+      <div class="input-field" >
         <p> <%= f.label :article %></p>
         <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off', value: @transaction.product.try(:name) %>
       </div>
     <% end %>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field" >
         <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
         <%= f.label :quantity, t('.quantity') %>
         <%= f.number_field :quantity, required: true %>
     </div>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field" >
         <i class="material-icons prefix">timer</i>
         <%= f.label :date, t('.date') %>
         <%= f.text_field :date, class: 'datepicker' %>
     </div>
-      <div class="input-field row" data-hj-whitelist>
+      <div class="input-field row" >
           <% if transaction_type == 'transfert' %>
 
             <div class="col s6">
@@ -47,7 +47,7 @@
             <%= f.text_field :note %>
           <% end %>
       </div>
-    <div class="input-field" data-hj-whitelist>
+    <div class="input-field" >
         <p>
           <% if transaction_type == 'transfert' %>
               <%= f.hidden_field :transaction_type, value: 'out' %> </b>

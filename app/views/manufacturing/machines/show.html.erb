@@ -4,6 +4,25 @@
     <%= bc_link @machine.name %>
 <% end %>
 
+<% content_for :subnav do %>
+  <div>
+    <%= form_tag machine_path, method: :get , autocomplete: 'off', id: 'filters-form', class: 'row mb-0' do %>
+      <div class="subnav-search input-field col s6">
+        <i class="material-icons prefix">date_range</i>
+        <%= text_field_tag :since, params[:since] || Time.zone.today, id: 'icon_prefix', class: "white-text datepicker" %>
+        <label for="icon_prefix white-text"><%= t('.since') %></label>
+        <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+      </div>
+      <div class="subnav-search input-field col s6">
+        <i class="material-icons prefix">date_range</i>
+        <%= text_field_tag :till, params[:till] || Time.zone.today, id: 'icon_prefix', class: "white-text datepicker" %>
+        <label for="icon_prefix white-text"><%= t('.till') %></label>
+        <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
 <div class="panel">
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %></h4>
@@ -43,9 +62,10 @@
         <table class="highlight responsive-table">
           <%= render 'manufacturing/productions/header' %>
           <tbody>
-            <%=   render @machine.productions.last(5).reverse  %>
+            <%=  render @productions.reverse  %>
           </tbody>
         </table>
+        <div class="row align center" > <%= will_paginate @productions %>  </div>
         <br>
         <div class="row center-align">
           <%  link_to 'Liste de toutes les Productions', productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
@@ -59,3 +79,11 @@
     <%  end %>
     </div>
 </div>
+
+<script>
+   $(document).ready(function(){
+     $("#filters-form input").change(function(){
+       $("#filters-form").submit();
+     });
+   });
+</script>

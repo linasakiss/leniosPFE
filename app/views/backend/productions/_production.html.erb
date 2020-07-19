@@ -7,5 +7,9 @@
     <td><%= "#{production.user.try(:firstname) } #{production.user.try(:lastname) }" %></td>
     <td><%= production&.order&.customer.try(:name) %></td>
     <td><%= production&.machine.try(:name) %></td>
+    <td><div class="action-box" style="margin-left: 10px;">
+      <%= link_to icon('visibility'), production_path(production), class: "btn-floating" %>
+    </div>
+   </td>
   </tr>
 <% end %>

@@ -6,7 +6,9 @@ module Manufacturing
       @machines = Machine.all.filtred_params(params)
     end
 
-    def show; end
+    def show
+      @productions = @machine.productions.where("productions.date >= ? AND productions.date <= ?", date_since, date_till).paginate(page: params[:page], per_page: 50)
+    end
 
     def new
       @machine = Machine.new
@@ -47,6 +49,14 @@ module Manufacturing
 
     def machine_params
       params.require(:machine).permit(:name, :description)
+    end
+
+    def date_till
+      params[:till].present? ? DateTime.parse(params[:till]).end_of_day : Date.today.end_of_day
+    end
+
+    def date_since
+      params[:since].present? ? DateTime.parse(params[:since]).beginning_of_day : Date.today.beginning_of_day
     end
   end
 end

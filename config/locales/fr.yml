@@ -93,12 +93,13 @@ fr:
         capacity: Capacité (pcs/h)
         created_at: Date
         date: Date
-        defective_quantity: Qté. Défectueuse
+        defective_quantity: Qté. Non Conforme
         duration: Durée
+        labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
         order: Commande
         product: Article
-        quantity: Quantitée
+        quantity: Quantitée Conforme
         user: Opérateur
         wastes: Déchets
       products:
@@ -693,6 +694,8 @@ fr:
         define_component_prices: 'Definissez les Prix d''achat des composantes en appuyant sur : $'
     duration_fields:
       duration: Durée
+    labor_time_fields:
+      duration: Durée
   frontend:
     pages:
       index:
@@ -906,6 +909,8 @@ fr:
         confirm_delete: Etes vous Sure de supprimer cette station / chaine?
         last_productions: Dernières Productions
         panel_heading: Station / Chaine
+        since: Depuis
+        till: Jusqu'à
       update:
         alert: Un problème est survenu, la Station / chaine n'a pas été modifiée
         notice: Station / chaine a été modifiée avec succès
@@ -940,9 +945,9 @@ fr:
         notice: L'Ordre de fabrication a été supprimer avec succès
       production_board:
         done: Terminé
-        final_product_workorders: OFs Externes
+        final_product_workorders: OF Externes
         in_production: En Production
-        internal_workorders: OFs Internes
+        internal_workorders: OF Internes
         new_internal_workorder: Ajouter une commande interne
         new_order: Ajouter une commande
         no_internal_workorders: Aucun OF interne n'est en attente

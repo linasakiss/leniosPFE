@@ -42,6 +42,12 @@ class Production < ApplicationRecord
     "#{hours} h #{minutes} m"
   end
 
+  def human_readable_labor_time
+    hours = labor_time.floor
+    minutes = ("0.#{labor_time.to_s.split(/[.,]/).last}"&.to_f * 60).round
+    "#{hours} h #{minutes} m"
+  end
+
   def check_date
     update(date: Time.zone.now) if date.nil?
   end
