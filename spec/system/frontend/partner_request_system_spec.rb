@@ -13,7 +13,7 @@ RSpec.describe 'Partner Request Feature', type: :system, js: true do
     fill_in 'partner_request[email]', with: 'rspec@gmail.com'
     fill_in 'partner_request[telephone]', with: '12345678'
     check 'agreement-check'
-    click_button 'commit'
+    click_button 'Envoyer'
     expect(page).to have_text('Votre demande a été déposée, Nous vous contacterons bientôt')
   end
 end
