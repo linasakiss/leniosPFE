@@ -2,19 +2,9 @@ module Bi
   module Manufacturing
     class ProductsController < BiController
       def index
-        @productions = Production.joins(:product).where("productions.date >= ? AND productions.date <= ?", date_since, date_till)
+        @productions = Production.joins(:product).filtred_params(params)
         @product_quantities = @productions.group('products.name').sum(:quantity)
         @product_durations = @productions.group('products.name').sum(:duration)
-      end
-
-      private
-
-      def date_till
-        params[:till].present? ? DateTime.parse(params[:till]).end_of_day : Date.today.end_of_day
-      end
-
-      def date_since
-        params[:since].present? ? DateTime.parse(params[:since]).beginning_of_day : Date.today.beginning_of_day
       end
     end
   end

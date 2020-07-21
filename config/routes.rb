@@ -184,6 +184,7 @@ Rails.application.routes.draw do
     namespace :bi do
       namespace :manufacturing do
         resources :products, only: [:index]
+        resources :machines, only: [:index]
       end
     end
 

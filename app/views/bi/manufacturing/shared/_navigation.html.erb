@@ -1,0 +1,29 @@
+<% content_for :subnav do %>
+  <div>
+    <%= form_tag local_assigns[:search_path], method: :get , autocomplete: 'off', id: 'filters-form', class: 'row mb-0' do %>
+      <div class="subnav-search input-field col s6 pl-0">
+        <i class="material-icons prefix">date_range</i>
+        <%= text_field_tag :since, params[:since].strftime('%v'), id: 'icon_prefix', class: "white-text datepicker" %>
+        <label for="icon_prefix white-text"><%= t('.since') %></label>
+        <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+      </div>
+      <div class="subnav-search input-field col s6 pl-1">
+        <i class="material-icons prefix">date_range</i>
+        <%= text_field_tag :till, params[:till].strftime('%v') || Time.zone.today, id: 'icon_prefix', class: "white-text datepicker" %>
+        <label for="icon_prefix white-text"><%= t('.till') %></label>
+        <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+      </div>
+    <% end %>
+  </div>
+  <%= render 'partials/subnav_link', path: '#', text: 'Filters', icon_key: 'filter_list', class_name: 'filter-icon btn-small' %>
+<% end %>
+
+<div class="row mb-0">
+  <ul class="bi-nav z-depth-4 bivision-border">
+    <li class="<%= 'active' if controller_name == 'products' %>"> <%= link_to t('.products'), bi_manufacturing_products_path(since: params[:since], till: params[:till]) %></li>
+    <li><a href="badges.html"><%= t('.product_categories') %></a></li>
+    <li class="<%= 'active' if controller_name == 'machines' %>"><%= link_to t('.machines'), bi_manufacturing_machines_path(since: params[:since], till: params[:till]) %></li>
+    <li><a href="badges.html"><%= t('.operators') %></a></li>
+    <li><a href="badges.html"><%= t('.waste') %></a></li>
+  </ul>
+</div>

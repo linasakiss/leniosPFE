@@ -19,6 +19,12 @@
       <br>
 
       <ul class="collapsible expandable">
+        <li>
+          <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time')  %></div>
+          <div class="collapsible-body">
+            <%= component :labor_time_fields, object: @production %>
+          </div>
+        </li>
         <li class="<%= 'active' if @production.wastes .any? %>">
           <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
           <div class="collapsible-body row pl-0 pr-0">
@@ -51,12 +57,6 @@
               <%= f.number_field :defective_quantity, step: 0.1 %>
               <%= f.label :defective_quantity, class: 'active' %>
             </div>
-          </div>
-        </li>
-        <li>
-          <div class="collapsible-header"><i class="material-icons">access_time</i><%= t('activerecord.attributes.production.labor_time')  %></div>
-          <div class="collapsible-body">
-            <%= component :labor_time_fields, object: @production %>
           </div>
         </li>
       </ul>

@@ -13,7 +13,7 @@
   <div class="col s3">
     <div class="input-field" style="margin-bottom: 0px;">
       <%= number_field_tag :labor_time_hours, labor_time_hh, required: false, min: 0 %>
-      <%= label_tag :hh %>
+      <%= label_tag :hh, nil, class: 'active' %>
     </div>
   </div>
   <div class="col s1">
@@ -23,7 +23,7 @@
   <div class="col s3">
     <div class="input-field" style="margin-bottom: 0px;">
       <%= number_field_tag :labor_time_minutes, labor_time.present? ? labor_time_mm : nil, max: 59, min: 0 %>
-      <%= label_tag :mm %>
+      <%= label_tag :mm, nil, class: 'active'  %>
     </div>
   </div>
 </div>

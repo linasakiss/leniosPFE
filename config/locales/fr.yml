@@ -94,12 +94,12 @@ fr:
         created_at: Date
         date: Date
         defective_quantity: Qté. Non Conforme
-        duration: Durée
+        duration: Durée Machine
         labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
         order: Commande
         product: Article
-        quantity: Quantitée Conforme
+        quantity: Qté Conforme
         user: Opérateur
         wastes: Déchets
       products:
@@ -676,19 +676,24 @@ fr:
         raw_material: Matiere Premiere
   bi:
     manufacturing:
+      machines:
+        index:
+          all_operators: Tous les Opérateurs
       products:
         index:
           article_durations: Durée des articles produits (en H)
           article_quantities: Qté des articles produits (en Pcs)
           no_data: Pas de donnée disponible pour la durée selectionnée
           produced_products: Articles Produits
+      shared:
+        navigation:
+          machines: Machines / Lignes
+          operators: Opérateurs
+          product_categories: Catégorie/Famille d'articles
+          products: Articles
           since: Du
           till: Jusqu'au
-      tabs:
-        machines: Machines / Station
-        operators: Opérateurs
-        product_categories: Catégorie/Famille d'articles
-        products: Articles
+          waste: Déchets
   components:
     alert:
       tooltip:

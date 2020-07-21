@@ -30,4 +30,12 @@ $(document).ready(function(){
   $('.tooltipped').tooltip();
 
   $(".js-duration").intialize_js_duration();
+
+  $("#filters-form input").change(function(){
+    $("#filters-form").submit();
+  });
+
+  $('.filter-icon').click(function(){
+    $('.filters').toggleClass('hide');
+  });
 });

@@ -676,19 +676,24 @@ de:
         raw_material: Rohstoff
   bi:
     manufacturing:
+      machines:
+        index:
+          all_operators: Alle Maschinenbediener
       products:
         index:
           article_durations: Dauer der hergestellten Artikeln (in Std)
           article_quantities: Anzahl der hergestellten Artikeln (in Stück)
           no_data: Keine Daten sind verfügbar für den ausgewählten Zeitraum
           produced_products: Hergestellt Artikeln
+      shared:
+        navigation:
+          machines: Maschinen / Anlagen
+          operators: Maschinenbediener
+          product_categories: Produkt Kategorien
+          products: Produkte
           since: Von
           till: Bis
-      tabs:
-        machines: Maschinen / Stationen
-        operators: Operatoren
-        product_categories: Artikel Kategorien
-        products: Artikeln
+          waste: Abfälle
   components:
     alert:
       tooltip:
