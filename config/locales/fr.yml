@@ -2,6 +2,10 @@
 fr:
   activerecord:
     attributes:
+      association:
+        proportion: Proportion
+        unit: Unité
+        wastable: Presence De Déchets
       company:
         address: Address
         created_at: Crée le
@@ -262,6 +266,7 @@ fr:
       destroy:
         association_destroyed: L'association a été detruite avec succès
       form:
+        choose_unit: Choisir Une Unité
         define_premiere: Definisser la Matiere Premiere pour
         label: Nombre de pieces ou proportion
         submit_text: Ajouter Matiere Premiere

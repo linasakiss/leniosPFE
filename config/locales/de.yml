@@ -2,6 +2,10 @@
 de:
   activerecord:
     attributes:
+      association:
+        proportion: Mengenverhältnis
+        unit: Einheit
+        wastable: verschwenderisch
       company:
         address: Address
         created_at: Erstellt am
@@ -262,6 +266,7 @@ de:
       destroy:
         association_destroyed: Assoziation erfolgreich gelöscht
       form:
+        choose_unit: Choisir Une Unité
         define_premiere: Definieren Sie den Rohstoff für
         label: Stückzahl oder Anteil
         submit_text: Rohstoff hinzufügen

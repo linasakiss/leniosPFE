@@ -24,7 +24,11 @@
     </div>
     <div class="card-action center-align">
       x
-      <span class="flow-text"><%= association.proportion %></span>
+      <span class="flow-text"><%= association.proportion %> 
+        <div class="small-note" style="display: -webkit-inline-box;">
+          <%= association.unit %>
+        </div>
+      </span>
     </div>
     <%= link_to new_association_path(product_id: association.component.id), remote: true, class: 'btn-floating light-green add-component modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_component', product: association.component.name) do %>
       <i class="material-icons">add_circle</i>

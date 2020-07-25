@@ -63,7 +63,7 @@ module Backend
     end
 
     def association_params
-      params.require(:association).permit(:component_id, :final_product_id, :proportion)
+      params.require(:association).permit(:component_id, :final_product_id, :proportion, :unit, :wastable)
     end
   end
 end

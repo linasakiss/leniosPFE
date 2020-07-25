@@ -22,8 +22,12 @@
     </div>
 
     <br>
-
-    <div class="input-field" >
+    <label>
+        <%= f.check_box :wastable, class: 'filled-in', checked: 'checked' %>
+        <span><b><%= f.label :wastable%> </b></span>
+    </label>
+    <div class="row">
+      <div class="input-field col s7" >
         <%= f.label :Number_of_pieces_or_proportion,t('.label'), id: 'proportion-label' %>
         <%= f.number_field :proportion, value: 1, id: 'proportion', step: 0.0000001, min: 0 %>
         <div id="proprtion-1-2" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.5)">1/2</div>
@@ -35,10 +39,16 @@
         <div id="proprtion-1-8" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.125)">1/8</div>
         <div id="proprtion-1-9" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.111)">1/9</div>
         <div id="proprtion-1-10" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.1)">1/10</div>
-    </div>
+      </div>
 
     <br>
 
+      <div class="input-field col s5" >
+          <i class="material-icons prefix">square_foot</i>
+          <%= f.collection_select(:unit, ::DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit') }, class: 'select2 browser-default', required: true )%>
+      </div>
+
+    </div>
     <div class="actions">
         <%= f.submit t('.submit_text'), class: 'btn' %>
     </div>

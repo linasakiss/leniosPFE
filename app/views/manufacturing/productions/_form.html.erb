@@ -1,6 +1,6 @@
 <%= form_for(@production) do |f| %>
     <% if @production.errors.any? %>
-        <div id="error_explanation ce nter-align">
+        <div id="error_explanation center-align">
             <h2><% number = @production.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %>
 
             <ul>
@@ -64,7 +64,7 @@
               </div>
               <div class="col s2 left-align">
                 <br><br>
-                <%= Waste::DEFAULT_UNITS.first %>
+                <%= DEFAULT_UNITS.first %>
               </div>
             <% end %>
           <% else %>

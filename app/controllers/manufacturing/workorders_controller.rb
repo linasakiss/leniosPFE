@@ -51,7 +51,7 @@ module Manufacturing
     def new_production_modal
       @production = Production.new
       
-      @workorder.product.components.each { |product| @production.wastes << Waste.new(product: product, quantity: 0) }
+      @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
     end
 
     def set_workorder_to_waiting

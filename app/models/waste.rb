@@ -1,5 +1,4 @@
 class Waste < ApplicationRecord
-  DEFAULT_UNITS = %w[kg pcs].freeze
 
   belongs_to :product
   belongs_to :production
