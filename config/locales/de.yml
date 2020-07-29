@@ -938,6 +938,7 @@ de:
       form:
         this_product_has_no_components_defined: la matière première ou composante de ce produit ne sont pas definit.
       index:
+        add_production: Fügen Sie eine Produktion hinzu
         panel_heading: Liste der Produktionen
       new:
         back: Zurück
