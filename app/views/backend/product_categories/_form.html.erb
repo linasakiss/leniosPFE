@@ -17,6 +17,21 @@
         <%= f.text_field :name %>
     </div>
     <br>
+    <div class="row input-field">
+        <div class="col s12 m5 offset-m2">
+            <label>
+                <%= f.check_box :final_product %>
+                <span><b><%= f.label :final_product %></b></span>
+            </label>
+         </div>
+         <div class="col s12 m5">
+            <label>
+                <%= f.check_box :raw_material %>
+                <span><b><%= f.label :raw_material %> </b> </span>
+           </label>
+        </div>
+    </div>
+    <br>
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>

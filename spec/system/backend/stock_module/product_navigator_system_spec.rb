@@ -102,12 +102,12 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     visit "/articles/overview"
     click_on @product.name
 
-    click_on 'Structure'
+    click_on 'Nomenclature'
 
     find('#product-structure-trigger').click
 
     within "##{dom_id(@product)}" do
-      click_on 'device_hub'
+      click_on 'add_circle'
     end
 
     fill_in 'product', with: 'component-a-1'
@@ -135,7 +135,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     expect(page).to have_text('0.25')
 
     within "##{dom_id(@product)}" do
-      click_on 'device_hub'
+      click_on 'add_circle'
     end
 
     fill_in 'product', with: 'component-a-2'

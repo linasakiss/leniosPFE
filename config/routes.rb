@@ -185,6 +185,7 @@ Rails.application.routes.draw do
       namespace :manufacturing do
         resources :products, only: [:index]
         resources :machines, only: [:index]
+        resources :wastes, only: [:index]
       end
     end
 

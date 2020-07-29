@@ -89,10 +89,10 @@ de:
         product_category: Artikel Kategorie
         quantity: Menge
         reference: Referenz
-      product_categories:
-        name: Bezeichnung
       product_category:
+        final_product: Fertig Produkte
         name: Bezeichnung
+        raw_material: Rohrmaterial
       production:
         capacity: Kapazität (Stk / Std)
         created_at: Datum
@@ -266,7 +266,6 @@ de:
       destroy:
         association_destroyed: Assoziation erfolgreich gelöscht
       form:
-        choose_unit: Choisir Une Unité
         define_premiere: Definieren Sie den Rohstoff für
         label: Stückzahl oder Anteil
         submit_text: Rohstoff hinzufügen
@@ -688,17 +687,26 @@ de:
         index:
           article_durations: Dauer der hergestellten Artikeln (in Std)
           article_quantities: Anzahl der hergestellten Artikeln (in Stück)
-          no_data: Keine Daten sind verfügbar für den ausgewählten Zeitraum
+          no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern
           produced_products: Hergestellt Artikeln
       shared:
         navigation:
           machines: Maschinen / Anlagen
-          operators: Maschinenbediener
           product_categories: Produkt Kategorien
           products: Produkte
           since: Von
           till: Bis
           waste: Abfälle
+      wastes:
+        index:
+          all_machines: Alle Maschinen / Anlagen
+          all_operators: Alle Maschinenbediener
+          consumed_quantity: Verbrauchte Menge
+          waste_rate: Abfallrate
+          wasted_quantity: Abfall Menge
+    shared:
+      blank:
+        no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern
   components:
     alert:
       tooltip:
