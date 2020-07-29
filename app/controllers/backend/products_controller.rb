@@ -20,8 +20,9 @@ module Backend
     def edit; end
 
     def create
-      product_category = ProductCategory.find_or_create_by(name: params[:product_category])
       @product = Product.new(product_params)
+      product_category = ProductCategory.find_or_create_by(name: params[:product_category])
+      product_category.update(final_product: @product.is_final_product, raw_material: @product.is_component)
       @product.product_category = product_category
       respond_to do |format|
         if @product.save

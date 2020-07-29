@@ -1,0 +1,108 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi') %>
+  <%= bc_link t('bi.manufacturing.shared.navigation.waste') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_wastes_path %>
+
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
+
+    <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
+    <!-- Users Filter -->
+    <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+      <% if params['user_id'].present? %>
+        <%= User.find(params[:user_id]).full_name %>
+      <% else %>
+        <%= t('.all_operators') %>
+      <% end %>
+    </a>
+
+    <ul id='users-dropdown' class='dropdown-content'>
+      <li><%= link_to t('.all_operators'), bi_manufacturing_wastes_path(permitted_filter_params.except(:user_id)) %></li>
+      <% User.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+        <li><%= link_to user.full_name, bi_manufacturing_wastes_path(permitted_filter_params.merge(user_id: user.id)) %></li>
+      <% end %>
+    </ul>
+    <!-- End Users Filter -->
+
+     <!-- Machines Filter -->
+    <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
+      <% if params['machine_id'].present? %>
+        <%= Machine.find(params[:machine_id]).name %>
+      <% else %>
+        <%= t('.all_machines') %>
+      <% end %>
+    </a>
+
+    <ul id='machines-dropdown' class='dropdown-content'>
+      <li><%= link_to t('.all_machines'), bi_manufacturing_wastes_path(permitted_filter_params.except(:machine_id)) %></li>
+      <% Machine.all.each do |machine| %>
+        <li><%= link_to machine.name, bi_manufacturing_wastes_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
+      <% end %>
+    </ul>
+    <!-- End Machines Filter -->
+
+    <%= link_to icon('close'), bi_manufacturing_wastes_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+
+<div class="row mt-1">
+  <% @categories_components_quantity.each do |product_category, component_quantities| %>
+    <div class="col s12 m4">
+      <div class="panel" >
+        <div class="panel-heading">
+          <h4><%= product_category %></h4>
+        </div>
+        <div class="panel-body pt-0 scroll-y" style="height:350px">
+          <% if component_quantities.any? %>
+            <table class="highlight responsive-table">
+              <thead>
+                <tr>
+                  <th><%= t('activerecord.attributes.production.product') %></th>
+                  <th><%= t('.consumed_quantity') %></th>
+                  <th><%= t('.wasted_quantity') %></th>
+                  <th><%= t('.waste_rate') %></th>
+                </tr>
+              </thead>
+
+              <tbody>
+                
+                <tr>
+                  <td><strong>Total</strong></td>
+                  <td><strong><%= total_consumed = component_quantities.values.sum.round %></strong></td>
+                  <td><strong><%= total_wasted = @categories_components_waste[product_category].values.sum.round %></strong></td>
+                  <td><strong><%= "#{total_wasted&.percent_of(total_consumed)&.round(1)} %" || '0 %' %></strong></td>
+                </tr>
+
+                <% component_quantities.each do |component, quantity| %>
+                  <tr>
+                    <td><%=  component %></td>
+                    <td><%= quantity&.round %></td>
+                    <td><%= @categories_components_waste[product_category][component]&.round || 0 %></td>
+                    <td><%= "#{ @categories_components_waste[product_category][component]&.percent_of(quantity)&.round(1) } %" || '0 %' %></td>  
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          <% else %>
+            <%= render 'bi/shared/blank' %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if false %>
+  
+  <div class="row mb-0">
+    <ul class="z-depth-4 bivision-border p-1 amber lighten-2">
+      <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= sum_all_hash_values(@machines_products_quantity) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= sum_all_hash_values(@machines_products_duration) %> </strong> |  <%= t('activerecord.attributes.production.labor_time') %> : <strong><%= sum_all_hash_values(@machines_products_labor_time) %></strong>
+    </ul>
+  </div>
+<% end %>
+
+
+
+

@@ -9,7 +9,7 @@
             <%= render 'backend/products/product_tree' %>
         </div>
         <div class="row center-align">
-            <%= link_to t('.add_component'), new_association_path(product_id: @product.id), remote: true, class: "waves-effect waves-light btn modal-trigger btn-flat" %>
+            <%= link_to t('.add_component'), new_association_path(product_id: @product.id), remote: true, class: "modal-trigger btn-flat" %>
         </div>
         <% if @product.components.any? %>
             <hr>

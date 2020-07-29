@@ -42,33 +42,37 @@
           <h4><%= machine %></h4>
         </div>
         <div class="panel-body pt-0 scroll-y" style="height:350px">
-          <table class="highlight responsive-table">
-            <thead>
-              <tr>
-                <th><%= t('activerecord.attributes.production.product') %></th>
-                <th><%= t('activerecord.attributes.production.quantity') %></th>
-                <th><%= t('activerecord.attributes.production.duration') %></th>
-                <th><%= t('activerecord.attributes.production.labor_time') %></th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td><strong>Total</strong></td>
-                <td><strong><%= product_quantities.values.sum %></strong></td>
-                <td><strong><%= @machines_products_duration[machine].values.sum %></strong></td>
-                <td><strong><%= @machines_products_labor_time[machine].values.sum.round(1) %></strong></td>
-              </tr>
-              <% product_quantities.each do |product, quantity| %>
+          <% if product_quantities.any? %>
+            <table class="highlight responsive-table">
+              <thead>
                 <tr>
-                  <td><%=  product %></td>
-                  <td><%= quantity %></td>
-                  <td><%= @machines_products_duration[machine][product] %></td>
-                  <td><%= @machines_products_labor_time[machine][product].round(1) %></td>  
+                  <th><%= t('activerecord.attributes.production.product') %></th>
+                  <th><%= t('activerecord.attributes.production.quantity') %></th>
+                  <th><%= t('activerecord.attributes.production.duration') %></th>
+                  <th><%= t('activerecord.attributes.production.labor_time') %></th>
                 </tr>
-              <% end %>
-            </tbody>
-          </table>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td><strong>Total</strong></td>
+                  <td><strong><%= product_quantities.values.sum %></strong></td>
+                  <td><strong><%= @machines_products_duration[machine].values.sum %></strong></td>
+                  <td><strong><%= @machines_products_labor_time[machine].values.sum.round(1) %></strong></td>
+                </tr>
+                <% product_quantities.each do |product, quantity| %>
+                  <tr>
+                    <td><%=  product %></td>
+                    <td><%= quantity %></td>
+                    <td><%= @machines_products_duration[machine][product] %></td>
+                    <td><%= @machines_products_labor_time[machine][product].round(1) %></td>  
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          <% else %>
+            <%= render 'bi/shared/blank' %>
+          <% end %>
         </div>
       </div>
     </div>

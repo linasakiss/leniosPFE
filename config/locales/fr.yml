@@ -89,10 +89,10 @@ fr:
         product_category: Catégorie d'article
         quantity: Quantité
         reference: Référence
-      product_categories:
-        name: Name
       product_category:
-        name: Nom
+        final_product: Produits finis
+        name: Name
+        raw_material: Matière première
       production:
         capacity: Capacité (pcs/h)
         created_at: Date
@@ -266,7 +266,6 @@ fr:
       destroy:
         association_destroyed: L'association a été detruite avec succès
       form:
-        choose_unit: Choisir Une Unité
         define_premiere: Definisser la Matiere Premiere pour
         label: Nombre de pieces ou proportion
         submit_text: Ajouter Matiere Premiere
@@ -533,7 +532,7 @@ fr:
           information: Informations
           productions: Productions
           stock: Mouvements Stock
-          structure: Structure
+          structure: Nomenclature
       product_picture:
         add_product_picture: Ajouter une image á l'article
       update:
@@ -693,12 +692,21 @@ fr:
       shared:
         navigation:
           machines: Machines / Lignes
-          operators: Opérateurs
           product_categories: Catégorie/Famille d'articles
           products: Articles
           since: Du
           till: Jusqu'au
-          waste: Déchets
+          waste: Matière Première / Déchets
+      wastes:
+        index:
+          all_machines: Toutes Les machines
+          all_operators: Tous les opérateur
+          consumed_quantity: Qté consommée
+          waste_rate: Taux de déchet
+          wasted_quantity: Qté Déchet
+    shared:
+      blank:
+        no_data: Pas de données pour la période ou les filtres selectionnés
   components:
     alert:
       tooltip:
