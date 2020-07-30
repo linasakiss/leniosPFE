@@ -4,7 +4,7 @@ class DeliveryNote < ApplicationRecord
 	belongs_to :company, optional: true
 	belongs_to :warehouse
 	belongs_to :order, optional: true
-	has_many :transactions
+	has_many :transactions, as: :transactionable
 
 	accepts_nested_attributes_for :transactions
 
