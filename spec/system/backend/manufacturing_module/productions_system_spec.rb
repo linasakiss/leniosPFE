@@ -12,7 +12,7 @@ RSpec.describe 'Productions management', type: :system do
 
   it 'enables me to create productions' do
     visit productions_path
-    click_on 'add_circle_outline'
+    click_on 'Ajouter une Production'
     fill_in 'production[quantity]', with: 10.00
     fill_in 'duration_hours', with: 1
     fill_in 'duration_minutes', with: 30
