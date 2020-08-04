@@ -85,8 +85,6 @@ gem 'will_paginate-materialize'
 
 gem 'wicked_pdf'
 
-gem 'wkhtmltopdf-binary'
-
 gem 'pdf-reader'
 
 gem 'prawn'

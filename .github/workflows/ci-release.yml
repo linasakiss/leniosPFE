@@ -8,7 +8,7 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
-    if: github.actor == 'wshihadeh' || github.actor == 'belkhiriaa'
+    if: github.actor == 'wshihadeh' || github.actor == 'belkhiriaa' || github.actor == 'worldroot'
 
     steps:
     - uses: actions/checkout@v1
