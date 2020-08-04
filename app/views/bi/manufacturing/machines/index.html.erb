@@ -53,19 +53,19 @@
                 </tr>
               </thead>
 
-              <tbody>
+            <tbody>
+              <tr>
+                <td><strong>Total</strong></td>
+                <td><strong><%= product_quantities.values.sum %></strong></td>
+                <td><strong><%= @machines_products_duration[machine].values.sum.round(2) %></strong></td>
+                <td><strong><%= @machines_products_labor_time[machine].values.sum.round(1) %></strong></td>
+              </tr>
+              <% product_quantities.each do |product, quantity| %>
                 <tr>
-                  <td><strong>Total</strong></td>
-                  <td><strong><%= product_quantities.values.sum %></strong></td>
-                  <td><strong><%= @machines_products_duration[machine].values.sum %></strong></td>
-                  <td><strong><%= @machines_products_labor_time[machine].values.sum.round(1) %></strong></td>
-                </tr>
-                <% product_quantities.each do |product, quantity| %>
-                  <tr>
-                    <td><%=  product %></td>
-                    <td><%= quantity %></td>
-                    <td><%= @machines_products_duration[machine][product] %></td>
-                    <td><%= @machines_products_labor_time[machine][product].round(1) %></td>  
+                  <td><%=  product %></td>
+                  <td><%= quantity %></td>
+                  <td><%= @machines_products_duration[machine][product].round(2) %></td>
+                  <td><%= @machines_products_labor_time[machine][product].round(1) %></td>  
                   </tr>
                 <% end %>
               </tbody>
@@ -79,5 +79,19 @@
   <% end %>
 </div>
 
-
-
+<div class="col s12 m6">
+  <div class="panel mt-1">
+    <div class="row">
+      <div class="col s12">
+        <ul class="tabs">
+          <li class="tab col s3"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
+        </ul>
+      </div>
+      <div id="donut-chart" class="col s12">
+        <div class="panel-body">
+          <%= pie_chart @machines_productions_quantity_percentage, suffix: "%",round: 3, donut: true, download:{filename: t('.production_machine_percentage')}, messages: {empty: "no data"}, title: t('.production_machine_percentage') %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

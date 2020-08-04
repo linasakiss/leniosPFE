@@ -683,10 +683,12 @@ fr:
       machines:
         index:
           all_operators: Tous les Opérateurs
+          production_machine_percentage: Qté des articles Conforme produits Par Machines (en %)
       products:
         index:
           article_durations: Durée des articles produits (en H)
           article_quantities: Qté des articles produits (en Pcs)
+          article_quantities_percentage: Qté des articles produits (en %)
           no_data: Pas de donnée disponible pour la durée selectionnée
           produced_products: Articles Produits
       shared:
