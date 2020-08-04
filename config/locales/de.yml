@@ -683,10 +683,12 @@ de:
       machines:
         index:
           all_operators: Alle Maschinenbediener
+          production_machine_percentage: Stückzahl Konforme Produkte nach Maschinen (in%)
       products:
         index:
           article_durations: Dauer der hergestellten Artikeln (in Std)
           article_quantities: Anzahl der hergestellten Artikeln (in Stück)
+          article_quantities_percentage: Menge der produzierten Artikel (in%)
           no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern
           produced_products: Hergestellt Artikeln
       shared:

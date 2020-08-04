@@ -435,9 +435,12 @@ ActiveRecord::Schema.define(version: 2020_07_21_165632) do
     t.integer "delivery_note_id"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.bigint "inventory_id"
+    t.string "transactionable_type"
+    t.bigint "transactionable_id"
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
+    t.index ["transactionable_type", "transactionable_id"], name: "index_transactionable_type_and_transactionable_id"
     t.index ["uuid"], name: "index_transactions_on_uuid", unique: true
   end
 
