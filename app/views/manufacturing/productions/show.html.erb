@@ -1,15 +1,16 @@
 <% content_for :breadcrumb do %>
-<%= bc_link 'Dashboard', root_path %>
-<%= bc_link 'Productions', productions_path %>
-<%= bc_link 'Show' %>
+  <%= bc_link 'Dashboard', root_path %>
+  <%= bc_link 'Productions', productions_path %>
+  <%= bc_link 'Show' %>
 <% end %>
-
+<% content_for :subnav do %>
+  <div class="center-align">
+    <%= render 'partials/subnav_link', path: edit_production_path(@production), text: t('.edit_production'), icon_key: 'edit' %>
+  </div>
+<% end %>
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.panel_heading') %> : <%= @production.id %></h4>
-    <div class="action-box">
-      <%= link_to icon('edit'), edit_production_path(@production), class: "btn-floating" %>
-    </div>
   </div>
   <div class="panel-body">
     <div class="row">
@@ -70,7 +71,6 @@
     </div>
   </div>
 </div>
-
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.wastes') %> </h4>
@@ -86,14 +86,13 @@
           </tr>
         </thead>
         <tbody>
-          
-            <% @production.wastes.each do |waste| %>
-              <tr>
-                <td><%= waste.product.try(:name) %></td>
-                <td><%= waste.quantity %></td>
-                <td><%= waste.unit %></td>
-              </tr>
-            <% end %>
+          <% @production.wastes.each do |waste| %>
+            <tr>
+              <td><%= waste.product.try(:name) %></td>
+              <td><%= waste.quantity %></td>
+              <td><%= waste.unit %></td>
+            </tr>
+          <% end %>
         </tbody>
       </table>
     <% else %>
@@ -101,42 +100,40 @@
     <% end %>
   </div>
 </div>
-
-
 <% if false %>
   <!-- Revoir code apres ajout des productions -->
   <div class="panel">
-      <div class="panel-heading">
-          <h4><%= t('.changes') %></h4>
-      </div>
-      <div class="panel-body">
+    <div class="panel-heading">
+      <h4><%= t('.changes') %></h4>
+    </div>
+    <div class="panel-body">
       <%  if @production.versions.count.positive?  %>
-          <table class="highlight responsive-table">
-            <%= render 'backend/versions/changes_header_production' %>
-            <tbody>
-              <% @production.versions.drop(1).each do |version|%>
-                <% if !version.object.nil?%>
-                  <tr>
-                    <td><%= version.whodunnit %></td>
-                    <td><%= JSON.parse(version.object_changes) %> </td>
-                    <td><%= JSON.parse(version.object_changes)['updated_at'][1] %> </td>
-                  </tr>
-                <% end %>
+        <table class="highlight responsive-table">
+          <%= render 'backend/versions/changes_header_production' %>
+          <tbody>
+            <% @production.versions.drop(1).each do |version|%>
+              <% if !version.object.nil?%>
+                <tr>
+                  <td><%= version.whodunnit %></td>
+                  <td><%= JSON.parse(version.object_changes) %> </td>
+                  <td><%= JSON.parse(version.object_changes)['updated_at'][1] %> </td>
+                </tr>
               <% end %>
-            </tbody>
-          </table>
-          <br>
-          <div class="row center-align">
-            <%  link_to 'Liste de toutes les Changements', class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
-          </div>
+            <% end %>
+          </tbody>
+        </table>
+        <br>
+        <div class="row center-align">
+          <%  link_to 'Liste de toutes les Changements', class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+        </div>
       <%  else  %>
-          <div class="row">
-            <div class="col s12 center-align">
+        <div class="row">
+          <div class="col s12 center-align">
             <%= "Pas de changements"%>
-            </div>
           </div>
+        </div>
       <%  end %>
-      </div>
+    </div>
   </div>
 <% end %>
 <%= link_to 'Back', :back %>

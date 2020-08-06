@@ -955,6 +955,7 @@ fr:
         panel_heading: Ajouter une Production
       show:
         changes: Modifications depuis la création du rapport
+        edit_production: Modifier La Production
         no_wastes: Pas de déchets enregistrés pour cette production
         panel_heading: Rapport de Production N˚
         wastes: Déchets
