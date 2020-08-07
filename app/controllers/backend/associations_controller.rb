@@ -13,7 +13,9 @@ module Backend
       @product = Product.find(params[:product_id]) if params[:product_id]
     end
 
-    def edit; end
+    def edit
+      @product = @association.component
+    end
 
     def create
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_product') if params[:product].blank?
@@ -36,9 +38,10 @@ module Backend
     end
 
     def update
+      return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
       respond_to do |format|
         if @association.update(association_params)
-          format.html { redirect_to products_navigator_path(@association.final_product), notice: t('.association_updated') }
+          format.html { redirect_to products_navigator_path(@association.final_product, anchor: 'product-structure'), notice: t('.association_updated') }
           format.json { render :show, status: :ok, location: @association.final_product }
         else
           format.html { render :edit }

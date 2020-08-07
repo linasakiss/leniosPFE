@@ -1,0 +1,3 @@
+$("#modal-association-body").html("<%= j render 'backend/associations/edit_form', product: @product %>");
+$('#modal-association').modal('open');
+$('input[name="association[proportion]"]').focus();

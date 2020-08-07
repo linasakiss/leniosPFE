@@ -29,24 +29,26 @@
           <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
           <div class="collapsible-body row pl-0 pr-0">
             <% if @production.wastes.any? %>
+            <div class="row">
               <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
-                <div class="col s6 left-align">
+                <div class="col s4 m4 left-align">
                   <%= waste_fields.label :product %>
                   <%= waste_fields.collection_select :product_id, @workorder.product.components, :id, :name, disabled: true %>
                   <%= waste_fields.hidden_field :product_id %>
                 </div>
-                <div class="col s4 left-align">
+                <div class="col s4 m4  left-align">
                   <%= waste_fields.label :quantity %>
                   <%= waste_fields.number_field :quantity, step: 0.001 %>
                 </div>
-                <div class="col s2 left-align">
-                  <br><br>
-                  <%= DEFAULT_UNITS.first %>
+                <div class="col s4 m4 left-align">
+                  <%= waste_fields.label :unit %>
+                  <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit'), :selected => DEFAULT_UNITS.first } )%>
                 </div>
               <% end %>
             <% else %>
               <%= t('.this_product_has_no_components_defined') %>
             <% end %>
+            </div>
           </div>
         </li>
         <li>

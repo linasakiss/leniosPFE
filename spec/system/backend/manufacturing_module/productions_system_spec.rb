@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Productions management', type: :system do
+RSpec.describe 'Productions management', type: :system, js: true do
   include SpecHelpers
 
   before do

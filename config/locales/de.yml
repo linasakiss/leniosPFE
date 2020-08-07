@@ -265,11 +265,16 @@ de:
         notice_product_alert: Oops. Es gab ein Problem. Versuchen Sie es noch einmal.
       destroy:
         association_destroyed: Assoziation erfolgreich gelöscht
+      edit_form:
+        change_association: Ändern Sie die Assoziation
+        label: Stückzahl oder Anteil
+        update_association: Aktualisieren Sie die Assoziation
       form:
         define_premiere: Definieren Sie den Rohstoff für
         label: Stückzahl oder Anteil
         submit_text: Rohstoff hinzufügen
       update:
+        alert_association_unlogical: Alert association unlogical
         association_updated: Assoziation wurde aktualisiert
     breadcrumb:
       bi: BI
@@ -520,6 +525,7 @@ de:
           add_component: Fügen Sie eine Komponente zu %{product} hinzu
           add_product_price: Fügen Sie den Kaufpreis zu %{product} hinzu
           delete_association: Diese Zuordnung löschen (Komponente)
+          edit_association: Aktualisieren Sie die Assoziation
       product_overview:
         add_buy_price: Kaufpreis hinzufügen
         close: Schließen
@@ -979,6 +985,7 @@ de:
       production_form:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen
+        choose_unit: Einheit wählen
         close: Schließen
         this_product_has_no_components_defined: Rohrmaterial oder die Komponenten sind nicht definiert für diesen Produkt.
       update:

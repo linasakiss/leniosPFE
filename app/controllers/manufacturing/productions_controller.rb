@@ -23,7 +23,7 @@ module Manufacturing
     def create
       @production = Productions::Finder.find_product(@current_company, production_params, params[:product_name])
       if @production.save
-        redirect_to board_orders_path, notice: t('.notice')
+        redirect_to productions_path, notice: t('.notice')
       else
         render :new, alert: t('.alert')
       end
@@ -64,7 +64,7 @@ module Manufacturing
         :date,
         :defective_quantity,
         :workorder_id,
-        wastes_attributes: [:id, :product_id, :quantity]
+        wastes_attributes: [:id, :product_id, :quantity, :unit]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)

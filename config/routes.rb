@@ -153,7 +153,7 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :associations, except: %i[index show edit update]
+      resources :associations, except: %i[index show ]
 
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end

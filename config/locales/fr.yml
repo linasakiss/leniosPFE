@@ -265,11 +265,16 @@ fr:
         notice_product_alert: Oups. Il y a eu un problème. Essayer encore.
       destroy:
         association_destroyed: L'association a été detruite avec succès
+      edit_form:
+        change_association: Modifier l'association pour
+        label: Nombre de pieces ou proportion
+        update_association: Mettre a jour l'association
       form:
         define_premiere: Definisser la Matiere Premiere pour
         label: Nombre de pieces ou proportion
         submit_text: Ajouter Matiere Premiere
       update:
+        alert_association_unlogical: Alert association non logique
         association_updated: L'association a été mis a jour
     breadcrumb:
       bi: BI
@@ -520,6 +525,7 @@ fr:
           add_component: Ajouter une composante à %{product}
           add_product_price: Ajouter le prix d'achat de %{product}
           delete_association: Supprimer cette association (composante)
+          edit_association: Modifier cette association
       product_overview:
         add_buy_price: Ajouter un prix d'achat
         close: fermer
@@ -979,6 +985,7 @@ fr:
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
+        choose_unit: Choisir unité
         close: Fermer
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       update:
