@@ -21,7 +21,7 @@
 <div class="row mb-0">
   <ul class="bi-nav z-depth-4 bivision-border">
     <li class="<%= 'active' if controller_name == 'products' %>"> <%= link_to t('.products'), bi_manufacturing_products_path(since: params[:since], till: params[:till]) %></li>
-    <li><a href="badges.html"><%= t('.product_categories') %></a></li>
+    <li class="<%= 'active' if controller_name == 'product_categories' %>"><%= link_to t('.product_categories'), bi_manufacturing_product_categories_path(since: params[:since], till: params[:till]) %></li>
     <li class="<%= 'active' if controller_name == 'wastes' %>"><%= link_to t('.waste'), bi_manufacturing_wastes_path(since: params[:since], till: params[:till]) %></li>
     <li class="<%= 'active' if controller_name == 'machines' %>"><%= link_to t('.machines'), bi_manufacturing_machines_path(since: params[:since], till: params[:till]) %></li>
   </ul>

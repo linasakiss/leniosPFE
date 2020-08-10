@@ -1,0 +1,119 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi') %>
+  <%= bc_link t('backend.breadcrumb.product_categories.index') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_product_categories_path %>
+
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
+  <!-- Users Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+    <% if params['user_id'].present? %>
+      <%= User.find(params[:user_id]).full_name %>
+    <% else %>
+      <%= t('.all_operators') %>
+    <% end %>
+  </a>
+
+  <ul id='users-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_operators'), bi_manufacturing_product_categories_path(permitted_filter_params.except(:user_id)) %></li>
+    <% User.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+      <li><%= link_to user.full_name, bi_manufacturing_product_categories_path(permitted_filter_params.merge(user_id: user.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Users Filter -->
+
+    <!-- Machines Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
+    <% if params['machine_id'].present? %>
+      <%= Machine.find(params[:machine_id]).name %>
+    <% else %>
+      <%= t('.all_machines') %>
+    <% end %>
+  </a>
+
+  <ul id='machines-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_machines'), bi_manufacturing_product_categories_path(permitted_filter_params.except(:machine_id)) %></li>
+    <% Machine.all.each do |machine| %>
+      <li><%= link_to machine.name, bi_manufacturing_product_categories_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Machines Filter -->
+
+  <%= link_to icon('close'), bi_manufacturing_product_categories_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+<% if @categories_products_quantity.any? %>
+  <div class="row mt-1">
+    <%  @categories_products_quantity.each do |category, product_quantities| %>
+      <div class="col s12 m4">
+        <div class="panel" >
+          <div class="panel-heading">
+            <h4><%= category %></h4>
+          </div>
+          <div class="panel-body pt-0 scroll-y" style="height:350px">
+            <% if product_quantities.any? %>
+              <table class="highlight responsive-table">
+                <thead>
+                  <tr>
+                    <th><%= t('activerecord.attributes.production.product') %></th>
+                    <th><%= t('activerecord.attributes.production.quantity') %></th>
+                    <th><%= t('activerecord.attributes.production.duration') %></th>
+                    <th><%= t('activerecord.attributes.production.labor_time') %></th>
+                  </tr>
+                </thead>
+
+              <tbody>
+                <tr>
+                  <td><strong>Total</strong></td>
+                  <td><strong><%= product_quantities.values.sum.round %></strong></td>
+                  <td><strong><%= @categories_products_duration[category].values.sum.round(2) %></strong></td>
+                  <td><strong><%= @categories_products_labor_time[category].values.sum.round(2) %></strong></td>
+                </tr>
+                <% product_quantities.each do |product, quantity| %>
+                  <tr>
+                    <td><%=  product %></td>
+                    <td><%= quantity.round %></td>
+                    <td><%= @categories_products_duration[category][product].round(2) %></td>
+                    <td><%= @categories_products_labor_time[category][product].round(2) %></td>  
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            <% else %>
+              <%= render 'bi/shared/blank' %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="row">
+    <div class="col s12">
+      <div class="panel">
+        <ul class="tabs">
+          <li class="tab col s3"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
+        </ul>
+        <div id="donut-chart">
+          <div class="panel-body">
+            <%= pie_chart nested_hash_to_percentage(@categories_products_quantity), suffix: "%",round: 2, donut: true, download: { filename: t('.products_categories_percentage') }, messages: {empty: "no data"}, title: t('.products_categories_percentage') %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+<% else %>
+  <div class="row">
+    <div class="panel">
+      <div class="panel-body">
+        <%= t('.no_final_product_categories') %><br>
+        <%= link_to t('.categories_link'), product_categories_path %>
+      </div>
+    </div>
+  </div>
+<% end %>

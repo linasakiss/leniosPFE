@@ -689,7 +689,14 @@ de:
       machines:
         index:
           all_operators: Alle Maschinenbediener
-          production_machine_percentage: Stückzahl Konforme Produkte nach Maschinen (in%)
+          production_machine_percentage: Stückzahl Konforme Produkte nach Maschinen (in %)
+      product_categories:
+        index:
+          all_machines: Alle Maschinen / Anlagen
+          all_operators: Alle Maschinenbediener
+          categories_link: Zum Kategorien
+          no_final_product_categories: Sie haben noch keine Kategorien (Fertig Produkte) hinzugefügt.
+          products_categories_percentage: Stückzahl Konforme Produkte nach Kategorien (in %)
       products:
         index:
           article_durations: Dauer der hergestellten Artikeln (in Std)
@@ -704,7 +711,7 @@ de:
           products: Produkte
           since: Von
           till: Bis
-          waste: Abfälle
+          waste: Rohmaterial / Abfälle
       wastes:
         index:
           all_machines: Alle Maschinen / Anlagen

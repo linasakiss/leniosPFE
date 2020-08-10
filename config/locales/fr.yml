@@ -689,7 +689,14 @@ fr:
       machines:
         index:
           all_operators: Tous les Opérateurs
-          production_machine_percentage: Qté des articles Conforme produits Par Machines (en %)
+          production_machine_percentage: Qté des articles conforme produits par machine / ligne (en %)
+      product_categories:
+        index:
+          all_machines: Toutes Les machines
+          all_operators: Tous les opérateur
+          categories_link: Vers la gestion des catégories
+          no_final_product_categories: Vous n'avez pas encore ajouter des categories (produits finis).
+          products_categories_percentage: Qté des articles conforme produits par catégorie (en %)
       products:
         index:
           article_durations: Durée des articles produits (en H)
