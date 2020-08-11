@@ -186,6 +186,7 @@ Rails.application.routes.draw do
         resources :products, only: [:index]
         resources :machines, only: [:index]
         resources :wastes, only: [:index]
+        resources :product_categories, only: [:index]
       end
     end
 
