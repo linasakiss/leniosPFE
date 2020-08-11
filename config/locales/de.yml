@@ -42,7 +42,7 @@ de:
         confirmed: Bestätigen?
         date: Datum
         disagree: Abbrechen
-        number: "Inventar Nummer:"
+        number: 'Inventar Nummer:'
         pdf_downlod: PDF herunterladen
         product_buy_price: Prix ​​d'achat du produit
         product_sell_price: Produit vendre Prix
@@ -482,7 +482,7 @@ de:
         characteristics:
           add_product_characteristic: Artikeleigenschaft hinzufügen
           characteristic: Merkmal
-          characteristic_placeholder: "Beispiel: Gewicht"
+          characteristic_placeholder: 'Beispiel: Gewicht'
           confirmation_message: Möchten Sie diese Funktion wirklich löschen?
           product_characteristics: Artikeleigenschaften
           value: Wert
@@ -577,7 +577,7 @@ de:
         link: Zurück
         panel_heading: Fügen Sie eine Lagerbewegung zu hinzu
       transaction:
-        order: "Auftrag:"
+        order: 'Auftrag:'
       update:
         alert: Ein Fehler ist aufgetreten
         transaction_alert: Änderung abgebrochen, der ausgewählte Artikel wurde nicht gefunden. Bitte fügen Sie den Artikel zuerst dem System hinzu
@@ -720,7 +720,7 @@ de:
   components:
     alert:
       tooltip:
-        define_component_prices: "Definieren Sie die Einkaufspreise der Komponenten durch Drücken von: $"
+        define_component_prices: 'Definieren Sie die Einkaufspreise der Komponenten durch Drücken von: $'
     duration_fields:
       duration: Dauer
     labor_time_fields:
@@ -1109,8 +1109,6 @@ de:
   partials:
     searchable_nav:
       choose_a: Wähle aus
-    subnav_link_delete:
-      confim_delete: Confim delete
     subnav_search:
       search: Suchen
   portal_core:
@@ -1171,7 +1169,7 @@ de:
         form:
           add_to_portal: Fügen Sie den Artikel dem Portal hinzu
           choose_product: Wählen Sie den Artikel
-          note_placeholder: "Preis: 40 €"
+          note_placeholder: 'Preis: 40 €'
       users:
         create:
           notice: Benutzer erfolgreich zum Portal hinzugefügt
@@ -1298,7 +1296,7 @@ de:
       inventory_item:
         confirmation_message: Möchten Sie den Artikel wirklich aus diesem Inventar entfernen?
       new:
-        add_inventory_item: "Fügen Sie dem Inventar einen Artikel hinzu: %{inventory_number}"
+        add_inventory_item: 'Fügen Sie dem Inventar einen Artikel hinzu: %{inventory_number}'
         back: Zurück
     products:
       overview:

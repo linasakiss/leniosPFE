@@ -42,7 +42,7 @@ fr:
         confirmed: confirmé?
         date: Date
         disagree: Retour
-        number: "Inventaire N:"
+        number: 'Inventaire N:'
         pdf_downlod: Téléchargement PDF
         product_buy_price: Prix ​​d'achat de l'article
         product_sell_price: Prix de vente de l'article
@@ -380,7 +380,7 @@ fr:
         confim_delete: Êtes-vous sûr de vouloir supprimer ce bon de livraison?
         date: Date
         delete_delivery_note: Supprimer Bon de Livraison
-        download: "Télécharger "
+        download: 'Télécharger '
         edit_delivery_note: Modifier Bon de Livraison
         notice: Notice
         warehouse_shop: " Entrepot / Magazin"
@@ -482,7 +482,7 @@ fr:
         characteristics:
           add_product_characteristic: Ajouter une Caractéristique de l'article
           characteristic: Caractéristique
-          characteristic_placeholder: "Example : Poids"
+          characteristic_placeholder: 'Example : Poids'
           confirmation_message: Êtes-vous sûre de vouloir supprimer cette Caractéristique?
           product_characteristics: Caractéristiques de l'article (Portail)
           value: valeur
@@ -575,9 +575,9 @@ fr:
         panel_heading: Liste des mouvements
       new:
         link: retour
-        panel_heading: "Ajouter un Mouvement de Stock à "
+        panel_heading: 'Ajouter un Mouvement de Stock à '
       transaction:
-        order: "Commande : "
+        order: 'Commande : '
       update:
         alert: Une Erreur a eu lieu
         transaction_alert: Modification Annulée, L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme
@@ -656,7 +656,7 @@ fr:
         add_warehouse: Ajouter un Entrepôt
         back: retour
       products:
-        add_article: "Ajouter un article à "
+        add_article: 'Ajouter un article à '
         close: fermer
         is_component: Matiere Premiere
         is_final: Produit fini
@@ -720,7 +720,7 @@ fr:
   components:
     alert:
       tooltip:
-        define_component_prices: "Definissez les Prix d'achat des composantes en appuyant sur : $"
+        define_component_prices: 'Definissez les Prix d''achat des composantes en appuyant sur : $'
     duration_fields:
       duration: Durée
     labor_time_fields:
@@ -1109,8 +1109,6 @@ fr:
   partials:
     searchable_nav:
       choose_a: Choisissez Un
-    subnav_link_delete:
-      confim_delete: Ete vous sure de vouloir supprimer cette %{delivery_note}
     subnav_search:
       search: Rechercher
   portal_core:
@@ -1171,7 +1169,7 @@ fr:
         form:
           add_to_portal: Ajouter l'article au portail
           choose_product: Choisissez l'article
-          note_placeholder: "Prix: 40 €"
+          note_placeholder: 'Prix: 40 €'
       users:
         create:
           notice: L'utilisateur a été ajouté au portail avec succès
@@ -1217,7 +1215,7 @@ fr:
       dear: Cher
       follow_orders: Suivre l'état des commandes
       have_already_account: "(Mot de Passe non disponible). Cliquer sur mot de passe oublié si vous avez oublié le votre."
-      notice: "vous invite à utilser le portail client, individuellement configuré pour vous. Vous pouvez effectuer les actions suivantes à l'aide de la plateforme :"
+      notice: 'vous invite à utilser le portail client, individuellement configuré pour vous. Vous pouvez effectuer les actions suivantes à l''aide de la plateforme :'
       order_history: Aperçu sur l'historique des commandes
       password: Mot de passe
       portal_information: Informations du portail client
@@ -1298,7 +1296,7 @@ fr:
       inventory_item:
         confirmation_message: Etes vous sûre de voiloir supprimer l'article de cet inventaire?
       new:
-        add_inventory_item: "Ajouter un Article à l'inventaire : %{inventory_number}"
+        add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
         back: Retour
     products:
       overview:
