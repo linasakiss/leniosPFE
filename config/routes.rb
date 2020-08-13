@@ -112,11 +112,14 @@ Rails.application.routes.draw do
       get '/manifest.json', to: "service_worker#manifest"
       get '/offline.html', to: "service_worker#offline"
 
+      resources :automation_settings, only: [:index, :update]
+
       resources :companies, only: %i[show edit update] do
         member do
           patch 'update_logo', constraints: {format: :js}
         end
       end
+
       resources :delivery_notes
 
       resources :users do

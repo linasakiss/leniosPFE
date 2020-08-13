@@ -132,6 +132,7 @@ fr:
       transactions:
         created_at: crée le
         quantity: Quantitée
+        transactionable: Relié à
         type: Type
       user:
         confirmation_sent_at: Date d'envoi de la confirmation
@@ -210,6 +211,7 @@ fr:
       portal_product: Article
       product: Article
       product_category: Catégorie d'article
+      production: Production
       products: Articles
       subscription: Abonnement
       subscription_type: Type d'abonnement
@@ -276,6 +278,14 @@ fr:
       update:
         alert_association_unlogical: Alert association non logique
         association_updated: L'association a été mis a jour
+    automation_settings:
+      manufacturing:
+        title: Production
+      settings:
+        production_auto_sync_final_products_default_warehouse_id: Choisir L'entrepot par default ou les articles produits seront ajouter
+        production_auto_sync_final_products_stock: Ajouter automatiquement les articles finis au stock lors de l'ajout d'un rapport de production
+      update:
+        notice: Les paramètres ont été sauvegardés avec succés!
     breadcrumb:
       bi: BI
       company:
@@ -902,6 +912,7 @@ fr:
         customers: Clients
         ordering_board: Tableau des Commandes
       settings_nav:
+        automation_settings: Automatisation
         product_categories: Catégories Des Articles
       sidenav_core:
         board: Tableau de bord

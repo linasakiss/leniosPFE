@@ -1,0 +1,5 @@
+<%= form_with model: @current_company, url: automation_setting_path(@current_company), html: {id: 'company_settings_form'}, local: false do |f| %>
+  <% if user_has_role_production_admin? %>
+    <%= render 'manufacturing', f: f %>
+  <% end %>
+<% end %>

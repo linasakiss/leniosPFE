@@ -8,6 +8,7 @@ class Production < ApplicationRecord
   belongs_to :machine, optional: true
   belongs_to :workorder, optional: true
 
+  has_one :warehouse_transaction, class_name: 'Transaction', as: :transactionable
   has_many :wastes, dependent: :destroy
   accepts_nested_attributes_for :wastes, reject_if: lambda { |attributes| attributes['quantity'].to_f.zero? }
 
@@ -20,6 +21,9 @@ class Production < ApplicationRecord
   validates_associated :wastes
 
   after_save :check_date
+
+  after_create :apply_company_settings
+  after_update :run_important_update_callbacks
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -62,6 +66,27 @@ class Production < ApplicationRecord
 
   def date
     super&.strftime('%d %b, %Y')
+  end
+
+  def apply_company_settings
+    create_final_product_transactions if user.company.production_auto_sync_final_products_stock
+  end
+
+  def run_important_update_callbacks
+    reset_transaction if user.company.production_auto_sync_final_products_stock
+  end
+
+  private
+
+  def create_final_product_transactions
+    Transaction.create(transaction_type: :in, product: product, quantity: quantity, warehouse_id: user.company.production_auto_sync_final_products_default_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now)
+  end
+
+  def reset_transaction
+    return unless warehouse_transaction
+
+    Transactions::Updater.reset_quantities(warehouse_transaction)
+    warehouse_transaction.update(quantity: quantity)
   end
 end
 

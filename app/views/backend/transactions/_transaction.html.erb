@@ -6,7 +6,7 @@
     <td><%= transaction_type_icon(transaction.transaction_type) %></td>
     <td><%= "#{transaction.user.try(:firstname) } #{transaction.user.try(:lastname) }" %></td>
     <td><%= link_to t('.order') +  transaction.order.customized_number, order_path(transaction.order) if transaction.order %> <%= transaction.note %></td>
-    <td><%= transaction.delivery_note.try(:beautiful_number) || '--' %>
+    <td><%= transaction.delivery_note.try(:beautiful_number) ||  ( link_to("#{t("activerecord.models.#{transaction.transactionable_type.underscore }")} #  #{transaction.transactionable_id}", polymorphic_url(transaction.transactionable_type.tableize.singularize, :id => transaction.transactionable_id)) if transaction.transactionable_type) %>
     <% if show_warehouse %>
       <td> <%= transaction.warehouse.name %> </td>
     <% end %>

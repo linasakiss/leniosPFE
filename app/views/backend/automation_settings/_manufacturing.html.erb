@@ -1,0 +1,26 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.title') %></h4>  
+  </div>
+  <div class="panel-body">
+    <%= component :interactive_jumbotron_panel, active: @current_company.production_auto_sync_final_products_stock do %>
+      <div class="row">
+        <div class="col s9">
+          <%= t('backend.automation_settings.settings.production_auto_sync_final_products_stock') %>  
+        </div>
+        <div class="col s3">
+          <%= component :switch, form: f, object: @current_company, field_key: :production_auto_sync_final_products_stock %>
+        </div>
+      </div>
+    
+      <div class="row <%= 'hide' unless @current_company.production_auto_sync_final_products_stock %> mb-0">
+        <div class="col s7 mt-1">
+          <%= t('backend.automation_settings.settings.production_auto_sync_final_products_default_warehouse_id') %>
+        </div>
+        <div class="col s5">
+          <%= f.collection_select :production_auto_sync_final_products_default_warehouse_id, Warehouse.all, :id, :name %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
