@@ -132,6 +132,7 @@ de:
       transactions:
         created_at: Erstellt am
         quantity: Menge
+        transactionable: veknüpft mit
         type: Typ
       user:
         confirmation_sent_at: Bestätigung gesendet am
@@ -210,6 +211,7 @@ de:
       portal_product: Artikel
       product: Artikel
       product_category: Artikel Kategorie
+      production: Produktion
       products: Waren
       subscription: Abonnement
       subscription_type: Abonnementtyp
@@ -276,6 +278,14 @@ de:
       update:
         alert_association_unlogical: Alert association unlogical
         association_updated: Assoziation wurde aktualisiert
+    automation_settings:
+      manufacturing:
+        title: Produktion
+      settings:
+        production_auto_sync_final_products_default_warehouse_id: Wählen Sie die Lager wo die produzierten Artikeln hinzugefügt werden sollen.
+        production_auto_sync_final_products_stock: Artikeln automatisch in Lager hinzufügen bei Produktionsbericht Erstellung
+      update:
+        notice: Parametern wurden erfolgreich gespeichert!
     breadcrumb:
       bi: BI
       company:
@@ -900,6 +910,7 @@ de:
         customers: Kundenliste
         ordering_board: Bestellungsübersicht
       settings_nav:
+        automation_settings: Automatisierung
         product_categories: Artikel Kategorien
       sidenav_core:
         board: Dashboard

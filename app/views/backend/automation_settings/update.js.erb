@@ -1,0 +1,12 @@
+$('#settings-page').html("<%= j render 'form_panels' %>");
+$('select').formSelect();
+$('#company_settings_form').each(function() {
+  $(this).change(function(){
+    $('#company_settings_form').submit();
+  });
+})
+
+M.toast({
+  html: "<%= t('.notice') %>",
+  displayLength: 2000
+});

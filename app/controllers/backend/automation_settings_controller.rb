@@ -1,0 +1,19 @@
+module Backend
+  class AutomationSettingsController < BackendController
+    def index
+    end
+
+    def update
+      @current_company.update(company_params)
+    end
+
+    private
+
+    def company_params
+      params.require(:company).permit(
+        :production_auto_sync_final_products_stock,
+        :production_auto_sync_final_products_default_warehouse_id
+      )
+    end
+  end
+end

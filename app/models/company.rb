@@ -1,5 +1,8 @@
 class Company < ApplicationRecord
   include WithUUID
+  include Storext.model
+  store :settings, coder: JSON
+
 
   EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
 
@@ -44,6 +47,11 @@ class Company < ApplicationRecord
 
   # Callbacks
   after_create :create_tenant, :create_roles
+
+  store_attributes :settings do
+    production_auto_sync_final_products_stock Boolean, default: true
+    production_auto_sync_final_products_default_warehouse_id Integer
+  end
 
   def create_tenant
     Apartment::Tenant.create(subdomain)

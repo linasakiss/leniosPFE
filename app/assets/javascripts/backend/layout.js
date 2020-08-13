@@ -38,4 +38,10 @@ $(document).ready(function(){
   $('.filter-icon').click(function(){
     $('.filters').toggleClass('hide');
   });
+
+  $('#company_settings_form').each(function() {
+    $(this).change(function(){
+      $('#company_settings_form').submit();
+    });
+  })
 });
