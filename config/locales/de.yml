@@ -389,7 +389,9 @@ de:
       show:
         confim_delete: Möchten Sie diesen Lieferschein wirklich löschen?
         date: Datum
+        delete_delivery_note: Lieferschein löschen
         download: Download
+        edit_delivery_note: Lieferschein ändern
         notice: Notiz
         warehouse_shop: " Lager / Geschäft"
       update:

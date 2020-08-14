@@ -3,9 +3,7 @@
   <%= bc_link t('backend.breadcrumb.bi') %>
   <%= bc_link t('backend.breadcrumb.machines.index') %>
 <% end %>
-
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_machines_path %>
-
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? %>">
   <!-- Users Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
@@ -15,7 +13,6 @@
       <%= t('.all_operators') %>
     <% end %>
   </a>
-
   <ul id='users-dropdown' class='dropdown-content'>
     <li><%= link_to t('.all_operators'), bi_manufacturing_machines_path(since: params[:since], till: params[:till]) %></li>
     <% User.with_any_role(:production, :production_admin, :administrator).each do |user| %>
@@ -23,17 +20,13 @@
     <% end %>
   </ul>
   <!-- End Users Filter -->
-
   <%= link_to icon('close'), bi_manufacturing_machines_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
-
 <div class="row mb-0">
   <ul class="z-depth-4 bivision-border p-1 amber lighten-2">
-    <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= sum_all_hash_values(@machines_products_quantity) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= sum_all_hash_values(@machines_products_duration) %> </strong> |  <%= t('activerecord.attributes.production.labor_time') %> : <strong><%= sum_all_hash_values(@machines_products_labor_time) %></strong>
+    <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= sum_all_hash_values(@machines_products_quantity).round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= sum_all_hash_values(@machines_products_duration).round(2) %> </strong> |  <%= t('activerecord.attributes.production.labor_time') %> : <strong><%= sum_all_hash_values(@machines_products_labor_time).round(2) %></strong>
   </ul>
 </div>
-
-
 <div class="row mt-1">
   <%  @machines_products_quantity.each do |machine, product_quantities| %>
     <div class="col s12 m4">
@@ -52,20 +45,19 @@
                   <th><%= t('activerecord.attributes.production.labor_time') %></th>
                 </tr>
               </thead>
-
-            <tbody>
-              <tr>
-                <td><strong>Total</strong></td>
-                <td><strong><%= product_quantities.values.sum %></strong></td>
-                <td><strong><%= @machines_products_duration[machine].values.sum.round(2) %></strong></td>
-                <td><strong><%= @machines_products_labor_time[machine].values.sum.round(1) %></strong></td>
-              </tr>
-              <% product_quantities.each do |product, quantity| %>
+              <tbody>
                 <tr>
-                  <td><%=  product %></td>
-                  <td><%= quantity %></td>
-                  <td><%= @machines_products_duration[machine][product].round(2) %></td>
-                  <td><%= @machines_products_labor_time[machine][product].round(1) %></td>  
+                  <td><strong>Total</strong></td>
+                  <td><strong><%= product_quantities.values.sum.round(0) %></strong></td>
+                  <td><strong><%= @machines_products_duration[machine].values.sum.round(2) %></strong></td>
+                  <td><strong><%= @machines_products_labor_time[machine].values.sum.round(2) %></strong></td>
+                </tr>
+                <% product_quantities.each do |product, quantity| %>
+                  <tr>
+                    <td><%=  product %></td>
+                    <td><%= quantity.round(0) %></td>
+                    <td><%= @machines_products_duration[machine][product].round(2) %></td>
+                    <td><%= @machines_products_labor_time[machine][product].round(2) %></td>
                   </tr>
                 <% end %>
               </tbody>
@@ -78,7 +70,6 @@
     </div>
   <% end %>
 </div>
-
 <div class="col s12 m6">
   <div class="panel mt-1">
     <div class="row">

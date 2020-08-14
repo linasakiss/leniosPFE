@@ -3,15 +3,12 @@
   <%= bc_link t('backend.breadcrumb.bi') %>
   <%= bc_link t('backend.breadcrumb.products.index') %>
 <% end %>
-
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path %>
-
 <div class="row mb-0">
   <ul class="z-depth-4 bivision-border p-1 amber lighten-2">
-    <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= @product_quantities.values.sum %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= @product_durations.values.sum %> </strong>
+    <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= @product_quantities.values.sum.round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= @product_durations.values.sum.round(2) %> </strong>
   </ul>
 </div>
-
 <div class="row">
   <div class="col s12 m6">
     <div class="panel mt-1">
@@ -29,14 +26,13 @@
                 <th><%= t('activerecord.attributes.production.capacity') %></th>
               </tr>
             </thead>
-
             <tbody>
               <% @product_quantities.each_with_index do |product_quantity, index| %>
                 <tr>
                   <td><%=  product_name = product_quantity[0] %></td>
-                  <td><%= quantity = product_quantity[1] %></td>
-                  <td><%= duration = @product_durations[product_name] %></td>
-                  <td><%= (quantity / duration).round %></td>  
+                  <td><%= quantity = product_quantity[1].round(0) %></td>
+                  <td><%= duration = @product_durations[product_name].round(2) %></td>
+                  <td><%= (quantity / duration).round %></td>
                 </tr>
               <% end %>
             </tbody>
@@ -44,7 +40,6 @@
         <% else %>
           <%= t('.no_data') %>
         <% end %>
-        
       </div>
     </div>
   </div>
@@ -91,9 +86,7 @@
             </div>
           </div>
         <% end %>
-
       </div>
-      
     </div>
   </div>
 </div>
