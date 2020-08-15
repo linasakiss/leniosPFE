@@ -61,7 +61,7 @@ class Production < ApplicationRecord
   end
 
   def check_date
-    update(date: Time.zone.now) if date.nil?
+    update_column(:date, Time.zone.now) if date.nil?
   end
 
   def date
