@@ -1,0 +1,10 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4>Benford Analysis</h4>
+  </div>
+  <div class="panel-body">
+    <%= column_chart PatternChecker::BenfordsLaw.new(Production.pluck(:quantity)).benfords_hash_percentage , title: 'Production quantities' %>
+    <%= column_chart PatternChecker::BenfordsLaw.new(Transaction.pluck(:quantity)).benfords_hash_percentage, title: 'Transactions quantities' %>
+    <%= column_chart PatternChecker::BenfordsLaw.new(Workorder.pluck(:quantity)).benfords_hash_percentage, title: 'Workorders qunatities' %>
+  </div>
+</div>
