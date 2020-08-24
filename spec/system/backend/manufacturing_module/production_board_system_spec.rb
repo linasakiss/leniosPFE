@@ -10,7 +10,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     seed_machine
     seed_order(@customer)
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @order.workorders.create(product: @product, quantity: 1298)
+      @order.workorders.create(product: @product, quantity: 1298 , user_id: @user.id)
+      @order.workorders.create(product: @product, quantity: 2020 , user_id: @user.id, machine_id: @machine.id)
     end
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -24,22 +25,54 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
   end
 
-  # it 'enables me to launch a production' do
-  #   visit production_board_path
+  it 'enables me to launch a production + waste' do
+    # adding product + component 
+    visit products_navigator_path(@product)
 
-  #   find('a.activator').click
+    find('#product-structure-trigger').click
 
-  #   select @user.firstname, from: 'workorder_user_id', visible: false
-  #   select @machine.name, from: 'workorder_machine_id', visible: false
+    within "##{dom_id(@product)}" do
+      click_on 'add_circle'
+    end
 
-  #   # click_button 'Lancer'
+    fill_in 'product', with: 'component-a-1'
+    find('#proprtion-1-2').click
+    find('label[for="association_wastable"]').click
 
-  #   # select @user.id, from: "workorder[user_id]"
+    click_on 'commit'
 
-  #   click_on 'commit'
+    expect(page).to have_text('component-a-1')
+    expect(page).to have_text('0.5')
 
-  #   expect(page).to have_text(@user.firstname)
-  # end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @component_1_id = Association.last.id
+    end
+
+    visit production_board_path
+    #to improve the manual launch of the machine in the future
+    within find(".machines") do
+      find('a.activator').click
+      find('a.btn-small.light-green.modal-trigger').click       
+    end
+
+    fill_in 'duration_hours', with: 1
+    fill_in 'duration_minutes', with: 30
+    fill_in 'production[quantity]', with: 10.00
+    fill_in 'production[wastes_attributes][0][quantity]', with: 5.3
+
+    click_on 'Ajouter Production'
+    
+    expect(page).to have_text(@product.name)
+    expect(page).to have_text(2010)
+    expect(page).to have_text(@machine.name)
+
+    visit productions_path
+    click_on @product.name
+    expect(page).to have_text(@product.name)
+    expect(page).to have_text(5.3)
+    expect(page).to have_text('component-a-1')
+    expect(page).to have_text('kg')
+   end
 
   # it 'enables me to duplicate workorders' do
   #   visit production_board_path
