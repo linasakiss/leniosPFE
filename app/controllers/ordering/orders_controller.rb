@@ -140,7 +140,7 @@ module Ordering
             if the_sum.positive?
               workorders.last.update_column(:quantity, the_sum)
             else
-              workorders.first.update_column(:quantity, workorders.fisrt.quantity + result)
+              workorders.first.update_column(:quantity, workorders.first.quantity + result)
             end
           end
         end
