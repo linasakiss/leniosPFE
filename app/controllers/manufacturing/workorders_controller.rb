@@ -3,10 +3,14 @@ module Manufacturing
     before_action :set_workorder, only: %i[update set_workorder_to_waiting show duplicate new_production_modal destroy]
     
     def production_board
-      workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil).order('orders.duedate')
-      @open_workorders = workorders.external.reject(&:complete?)
-      @open_internal_workorders = workorders.internal.reject(&:complete?)
-      @closed_workorders = workorders.where(machine: nil).reject(&:open?)
+      workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil)
+      @open_workorders = workorders.order('orders.duedate').external.reject(&:complete?)
+      @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
+      @closed_workorders = workorders.order(updated_at: :desc)
+      .where(machine: nil )
+      .where("workorders.updated_at  >= ?", 2.week.ago)
+      .order(updated_at: :asc)
+      .reject(&:open?)
       @machines = Machine.order(updated_at: :desc).all
       @users = User.with_any_role(:production, :production_admin, :administrator)
     end
