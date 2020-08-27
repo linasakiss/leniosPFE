@@ -728,7 +728,9 @@ de:
         index:
           all_machines: Alle Maschinen / Anlagen
           all_operators: Alle Maschinenbediener
+          categories_link: Zum Kategorien
           consumed_quantity: Verbrauchte Menge
+          no_final_product_categories: Sie haben noch keine Kategorien (Fertig Produkte) hinzugefügt.
           waste_rate: Abfallrate
           wasted_quantity: Abfall Menge
     shared:
