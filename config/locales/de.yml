@@ -730,7 +730,7 @@ de:
           all_operators: Alle Maschinenbediener
           categories_link: Zum Kategorien
           consumed_quantity: Verbrauchte Menge
-          no_final_product_categories: Sie haben noch keine Kategorien (Fertig Produkte) hinzugefügt.
+          no_raw_material_categories: Sie haben noch keine Kategorien, die als Rohmaterial markiert sind.
           waste_rate: Abfallrate
           wasted_quantity: Abfall Menge
     shared:

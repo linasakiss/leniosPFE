@@ -730,7 +730,7 @@ fr:
           all_operators: Tous les opérateur
           categories_link: Vers la gestion des catégories
           consumed_quantity: Qté consommée
-          no_final_product_categories: Vous n'avez pas encore ajouter des categories (produits finis).
+          no_raw_material_categories: Vous n'avez pas encore des catégories marqués comme matière première
           waste_rate: Taux de déchet
           wasted_quantity: Qté Déchet
     shared:
