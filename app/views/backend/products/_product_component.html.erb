@@ -9,7 +9,7 @@
       <%= link_to prices_buy_new_product_path(product_id: association.component), remote: true, class: 'btn-floating btn-small halfway-fab amber accent-3 tooltipped', style: 'left: 1px;top:35px', "data-position": "top", "data-tooltip": t('.tooltip.add_product_price', product: association.component.name) do %>
         <i class="material-icons">attach_money</i>
       <% end %>
-      <%= link_to edit_association_path(association), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab teal accent-4 text-accent-3 tooltipped', style: 'left: 85px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.edit_association') do %>
+      <%= link_to edit_association_path(association), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab center teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_association') do %>
         <i class="material-icons">edit</i>
       <% end %>
     </div>

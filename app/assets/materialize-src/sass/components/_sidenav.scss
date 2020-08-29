@@ -18,6 +18,10 @@
 
   @extend .z-depth-1;
 
+  @media (prefers-color-scheme: dark) {
+    background-color: $primary-dark-bg;
+  }
+
   // Right Align
   &.right-aligned {
     right: 0;
@@ -47,6 +51,10 @@
     line-height: $sidenav-line-height;
     padding: 0 ($sidenav-padding * 2);
 
+    @media (prefers-color-scheme: dark) {
+      color: #dadada;
+    }
+
     &:hover { background-color: rgba(0,0,0,.05);}
 
     &.btn, &.btn-large, &.btn-flat, &.btn-floating {
@@ -59,7 +67,7 @@
     &.btn-flat { color: $button-flat-color; }
 
     &.btn:hover,
-    &.btn-large:hover { background-color: lighten($button-raised-background, 5%); }
+    &.btn-large:hover { background-color: lighten($button-raised-background-hover, 5%); }
     &.btn-floating:hover { background-color: $button-raised-background; }
 
     & > i,
@@ -71,6 +79,10 @@
       margin: 0 ($sidenav-padding * 2) 0 0;
       width: $sidenav-item-height / 2;
       color: rgba(0,0,0,.54);
+
+      @media (prefers-color-scheme: dark) {
+        color: #dadada;
+      }
     }
   }
 

@@ -1028,10 +1028,10 @@ fr:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
       workorder_components:
-        create_internal_workorder: Créer Bon interne
+        create_internal_workorder: Créer OF interne
         thead:
           component: Composante
-          create_internal_workorder: Créer un Bon interne
+          create_internal_workorder: Créer un OF interne
           quantity_in_warehouses: Qté. en Stock
           required_quantity: Qté. encore requise
           total_required_quantity: Qté. requise totale

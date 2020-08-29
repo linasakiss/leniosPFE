@@ -15,6 +15,10 @@
   border-radius: 2px;
   will-change: top, opacity;
 
+  @media (prefers-color-scheme: dark) {
+    background-color: $secondary-dark-bg !important;
+  }
+
   @media #{$medium-and-down} {
    width: 94%;
   }
@@ -38,11 +42,20 @@
     width: 100%;
     text-align: left;
 
+    @media (prefers-color-scheme: dark) {
+      background-color: $secondary-dark-bg !important;
+    }
+
     .btn, .btn-flat {
       margin: 6px 0;
-    }
+
+      @media (prefers-color-scheme: dark) {
+        color: white !important;
+      }
+    }    
   }
 }
+
 .modal-overlay {
   position: fixed;
   z-index: 999;

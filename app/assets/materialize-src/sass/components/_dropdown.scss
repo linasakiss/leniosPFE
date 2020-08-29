@@ -17,15 +17,26 @@
   z-index: 9999; // TODO: Check if this doesn't break other things
   transform-origin: 0 0;
 
+  @media (prefers-color-scheme: dark) {
+    background-color: $element-dark-bg;
+  }
 
   li {
     &:hover, &.active {
       background-color: $dropdown-hover-bg-color;
+
+      @media (prefers-color-scheme: dark) {
+        background-color: $secondary-dark-bg;
+      }
     }
 
     &:focus {
       outline: none;
       background-color: darken($dropdown-hover-bg-color, 8%);
+
+      @media (prefers-color-scheme: dark) {
+        background-color: $secondary-dark-bg;
+      }
     }
 
     &.divider {
@@ -39,6 +50,10 @@
       display: block;
       line-height: 22px;
       padding: (($dropdown-item-height - 22) / 2) 16px;
+
+      @media (prefers-color-scheme: dark) {
+        color: whitesmoke;
+      }
     }
 
     & > span > label {

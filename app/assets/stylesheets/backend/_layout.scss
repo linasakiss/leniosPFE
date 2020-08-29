@@ -1,8 +1,15 @@
 @import '../../materialize-src/sass/materialize';
 
+:focus {outline:none;}
+
 body{
   background-color: #ecebef;
   font-weight: 300;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: $primary-dark-bg;
+    color: #dadada;
+  }
 
   h5{
     line-height: 42px !important;
@@ -33,7 +40,7 @@ a{
 }
 
 #dropdown-notifications{
-  top: 64px !important;
+  top: 56px !important;
 }
 
 .bivision-blue{
@@ -104,17 +111,11 @@ nav{
         color: $primary-color;
     }
 
-    .breadcrumb-wrapper{
-        .breadcrumb{
-            color: $primary-color !important;
-        }
-    }
-
     .notifications{
       .icons-wrapper{
         display: inherit;
         position: absolute;
-        right: 24px;
+        right: 2px;
         top: 1px;
       }
     }
@@ -129,15 +130,16 @@ nav{
 }
 
 .content{
-  margin-top: 78px;
+  margin-top: 68px;
 
   &.subnav-margin{
-    margin-top: 144px !important;
-    
+    margin-top: 120px !important;
+    padding-top: 10px !important;
+
     &.extra-margin{
 
       @media(max-width: 367px){
-        margin-top: 174px !important;
+        margin-top: 155px !important;
       }
     }
   }
@@ -145,12 +147,6 @@ nav{
 
 .sidenav-trigger{
     display: block !important;
-}
-
-.sidenav{
-  // border-bottom-right-radius: 16px;
-  // border-top-right-radius: 16px;
-  // height: 100vh;
 }
 
 .tabs-panel{
@@ -162,6 +158,11 @@ nav{
   box-shadow: $bivision-shadow;
   border-radius: $bivision-border-radius;
   z-index: -9;
+  background-color: whitesmoke;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: #343438;
+  }
 
   @media(max-width: 800px){
     left: 1%;
@@ -245,6 +246,9 @@ nav{
     left: 74px;
     top: 21px;
 
+    @media (prefers-color-scheme: dark) {
+      color: whitesmoke;
+    }
   }
 }
 
@@ -350,6 +354,10 @@ nav{
   border-bottom-right-radius: 16px;
   border-bottom-left-radius: 16px;
   border-bottom: 4px solid $secondary-color;
+
+  @media (prefers-color-scheme: dark) {
+    border-bottom: 4px solid #353965;
+  }
 }
 
 .rounded-circle{
@@ -394,11 +402,27 @@ nav{
   }
 }
 
-
-
-
 .avatar-panel{
   position: absolute;
   top: -26px;
   left: 47%;
 }
+
+.video-bg-color {
+  background-color: #100f6e;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: #13123c;
+  }
+}
+
+// Backend Pages Index | Dark Mode videos
+@media (prefers-color-scheme: dark) {
+  .card {
+    video {
+      filter: saturate(0.5);
+    }
+    
+  }
+}
+

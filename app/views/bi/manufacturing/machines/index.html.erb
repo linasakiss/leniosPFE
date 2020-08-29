@@ -23,7 +23,7 @@
   <%= link_to icon('close'), bi_manufacturing_machines_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
 <div class="row mb-0">
-  <ul class="z-depth-4 bivision-border p-1 amber lighten-2">
+  <ul class="z-depth-4 bivision-border p-1 amber lighten-2 black-text">
     <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= sum_all_hash_values(@machines_products_quantity).round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= sum_all_hash_values(@machines_products_duration).round(2) %> </strong> |  <%= t('activerecord.attributes.production.labor_time') %> : <strong><%= sum_all_hash_values(@machines_products_labor_time).round(2) %></strong>
   </ul>
 </div>

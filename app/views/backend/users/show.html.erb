@@ -7,7 +7,7 @@
 <% content_for :subnav do %>
   <% if  user_has_role_admin? %>
     <div class="center-align">
-        <%= link_to icon('delete_forever', 'left') + t('.delete_user'),  @user, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-1" %>
+        <%= link_to icon('delete_forever', 'left') + t('.delete_user'),  @user, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2" %>
     </div>
   <% end %>
   <br>

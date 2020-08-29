@@ -25,8 +25,8 @@
   <% end %>
 
   <div class="card-content" style="border-bottom: 7px solid #<%= order.color %>" >
-    <span class="waves-effect waves-light btn-small <%= duedate_to_color(order.duedate) %>"><i class="material-icons left">access_time</i><%= order.duedate.strftime('%d %b') %></span>
-    <span class="card-title activator grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">more_vert</i></span>
+    <span class="waves-effect waves-light btn-small <%= duedate_to_color(order.duedate) %>"><i class="material-icons left">access_time</i><%= l(order&.duedate, format: "%d %b") %></span>
+    <span class="card-title activator"># <%= order.beautiful_number %><i class="material-icons right">more_vert</i></span>
     <div class="row" style="margin-bottom:0px;margin-top:7px">
       <div class="col s12">
         <% case order.step %>
@@ -51,7 +51,7 @@
     </div>
   </div>
   <div class="card-reveal">
-    <span class="card-title grey-text text-darken-4"># <%= order.beautiful_number %><i class="material-icons right">close</i></span>
+    <span class="card-title"># <%= order.beautiful_number %><i class="material-icons right">close</i></span>
     <br>
 
     <% order.clean_workorders.each do |clean_workorder| %>

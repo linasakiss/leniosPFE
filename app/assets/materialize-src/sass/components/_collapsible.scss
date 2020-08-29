@@ -5,6 +5,12 @@
   border-radius: $bivision-border-radius;
   margin: $element-top-margin 0 $element-bottom-margin 0;
   @extend .z-depth-1;
+
+  @media (prefers-color-scheme: dark) {
+    border-top: 1px solid $dark-border-color;
+    border-right: 1px solid $dark-border-color;
+    border-left: 1px solid $dark-border-color;
+  }
 }
 
 .collapsible-header {
@@ -16,6 +22,11 @@
   padding: 1rem;
   background-color: $collapsible-header-color;
   border-bottom: 1px solid $collapsible-border-color;
+
+  @media (prefers-color-scheme: dark) {
+  background-color: $element-dark-bg;
+    border-bottom: 1px solid $dark-border-color;
+  }
 
   i {
     width: 2rem;
@@ -31,6 +42,10 @@
   border-bottom: 1px solid $collapsible-border-color;
   box-sizing: border-box;
   padding: 2rem;
+
+  @media (prefers-color-scheme: dark) {
+    border-bottom: 1px solid $dark-border-color;
+  }
 }
 
 // Sidenav collapsible styling
@@ -61,10 +76,19 @@
     border: 0;
     background-color: $collapsible-header-color;
 
+    @media (prefers-color-scheme: dark) {
+      background-color: $secondary-dark-bg;
+    }
+
     li a {
       padding: 0 (7.5px + $sidenav-padding)
                0 (15px + $sidenav-padding);
       border-left: 10px solid $primary-color;
+
+      @media (prefers-color-scheme: dark) {
+        border-left: 10px solid $secondary-color;
+      }
+  
     }
   }
 

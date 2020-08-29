@@ -38,6 +38,10 @@ textarea.materialize-textarea {
   box-sizing: content-box;
   transition: box-shadow .3s, border .3s;
 
+  @media (prefers-color-scheme: dark) {
+    color: grey;
+  }
+
   // Disabled input style
   &:disabled,
   &[readonly="readonly"] {
@@ -369,7 +373,7 @@ textarea {
 /* Autocomplete */
 .autocomplete-content {
   li {
-    .highlight { color: #444; }
+    .highlight { color: $secondary-color; }
 
     img {
       height: $dropdown-item-height - 10;

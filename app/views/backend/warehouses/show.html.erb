@@ -6,7 +6,7 @@
 
 <% content_for :subnav do %>
   <div class="center-align">
-    <%= link_to icon('delete_forever', 'left') + t('.delete_warehouse'),  @warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn red accent-1" %>
+    <%= link_to icon('delete_forever', 'left') + t('.delete_warehouse'),  @warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn red accent-2" %>
   </div>
   <br>
 <% end %>
@@ -36,15 +36,15 @@
         <div class="row center-align">
           <br>
           <div class="col m3 s12 center-align">
-            <%= link_to icon('add_box', 'left') + t('.add_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'),remote: true, class: 'waves-effect waves-light btn light-green lighten-2 modal-trigger', "data-target": "modal-transaction" %>
+            <%= link_to icon('add_box', 'left') + t('.add_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'),remote: true, class: 'waves-effect waves-light btn light-green modal-trigger', "data-target": "modal-transaction" %>
             <br><br>
           </div>
           <div class="col m6 s12 center-align">
-            <%= link_to icon('swap_horiz', 'left') + t('.transfer_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'),remote: true, class: 'waves-effect waves-light btn yellow darken-2 modal-trigger', "data-target": "modal-transaction" %>
+            <%= link_to icon('swap_horiz', 'left') + t('.transfer_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'),remote: true, class: 'waves-effect waves-light btn orange accent-2 modal-trigger', "data-target": "modal-transaction" %>
               <br><br>
           </div>
           <div class="col m3 s12 center-align">
-            <%= link_to icon('indeterminate_check_box', 'left') + t('.stock_exit'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),remote: true, class: 'waves-effect waves-light btn red accent-1 modal-trigger', "data-target": "modal-transaction" %>
+            <%= link_to icon('indeterminate_check_box', 'left') + t('.stock_exit'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),remote: true, class: 'waves-effect waves-light btn red accent-2 modal-trigger', "data-target": "modal-transaction" %>
               <br><br>
           </div>
         </div>
