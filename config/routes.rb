@@ -239,6 +239,11 @@ Rails.application.routes.draw do
         member do
           get 'new_production_modal', format: :js
         end
+
+        collection do
+          put :update_attribute_on_the_spot
+          get :get_attribute_on_the_spot
+        end
       end
 
       get 'production/board', to: 'workorders#production_board'

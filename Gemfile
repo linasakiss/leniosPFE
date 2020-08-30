@@ -73,6 +73,8 @@ gem 'turbolinks', '~> 5'
 
 gem 'jbuilder', '~> 2.5'
 
+gem 'on_the_spot'
+
 gem 'select2-rails'
 
 gem 'slack-notifier'

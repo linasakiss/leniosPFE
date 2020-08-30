@@ -416,6 +416,32 @@ nav{
   }
 }
 
+// On the Spot edit Customization
+.on_the_spot_editing{
+  &:after {
+    @extend i;
+    @extend .material-icons;
+    @extend .vertical-mid-align;
+    font-family: 'Material Icons';
+    margin-left: 2px;
+    content: 'edit';
+  }
+}
+.on_the_spot_over{
+  background: transparent !important;
+  border-bottom: 1px solid $secondary-color;
+  color: $secondary-color;
+}
+
+.form-inline{
+  display: flex;
+  justify-content: center;
+
+  input{
+    width: 50% !important;
+  }
+}
+
 // Backend Pages Index | Dark Mode videos
 @media (prefers-color-scheme: dark) {
   .card {
