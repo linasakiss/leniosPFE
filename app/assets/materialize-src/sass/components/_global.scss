@@ -218,7 +218,7 @@ video.responsive-video {
 
 // Breadcrumbs
 .breadcrumb {
-  font-size: 18px;
+  font-size: 16px;
   color: rgba(255,255,255, .7);
 
   i,
@@ -520,12 +520,21 @@ td, th{
   overflow: hidden;
   position: relative;
 
+  @media (prefers-color-scheme: dark) {
+    border: 1px solid #444;
+  }
+
   .collection-item {
     background-color: $collection-bg-color;
     line-height: $collection-line-height;
     padding: 10px 20px;
     margin: 0;
     border-bottom: 1px solid $collection-border-color;
+
+    @media (prefers-color-scheme: dark) {
+      background-color: $primary-dark-bg;
+      border-bottom: 1px solid #444;
+    }
 
     // Avatar Collection
     &.avatar {

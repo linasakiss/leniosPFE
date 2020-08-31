@@ -26,7 +26,7 @@
               </td>
               <td><%= pp.min_quantity %></td>
               <td><%= pp.max_quantity %></td>
-              <td><%= link_to icon('delete'), portal_product_path(pp, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %></td>
+              <td><%= link_to icon('delete'), portal_product_path(pp, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %></td>
             </tr>
           <% end %>
         </tbody>

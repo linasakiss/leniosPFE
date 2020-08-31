@@ -35,7 +35,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       expect(page).to have_text(@customers[0].name)
       expect(page).to_not have_text(@customers[1].name)
       expect(page).to have_text('0001')
-      expect(page).to have_text((Time.zone.now + 2.days).strftime('%d %b').upcase)
+      expect(page).to have_text(I18n.l(Time.zone.now + 2.days, format: '%d %b').upcase)
     end
 
     click_on(class: 'extend-order-1')

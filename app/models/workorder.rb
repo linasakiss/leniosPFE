@@ -42,4 +42,8 @@ class Workorder < ApplicationRecord
   def machine_name
     machine&.name
   end
+
+  def quantity_rounded
+    quantity.round(0)
+  end
 end

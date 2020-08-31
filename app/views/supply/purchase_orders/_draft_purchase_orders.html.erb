@@ -1,4 +1,8 @@
 <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">insert_drive_file</i> <%= t('.draft') %></h5>
-<% @draft_purchase_orders.each do |ppo| %>
-  <%= render 'portal_purchase_order', portal_puchase_order: ppo %>
+<% if @draft_purchase_orders.any?  %>
+  <% @draft_purchase_orders.each do |ppo| %>
+    <%= render 'portal_purchase_order', portal_purchase_order: ppo %>
+  <% end %>
+<% else %>
+  <%= render 'blank' %>
 <% end %>

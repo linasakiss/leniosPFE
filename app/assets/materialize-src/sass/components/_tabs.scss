@@ -35,6 +35,10 @@
   margin: 0 auto;
   white-space: nowrap;
 
+  @media (prefers-color-scheme: dark) {
+    background-color: $secondary-dark-bg;
+  }
+
   .tab {
     display: inline-block;
     text-align: center;
@@ -49,12 +53,20 @@
       &:focus.active {
         background-color: transparentize($tabs-underline-color, .8);
         outline: none;
+
+        @media (prefers-color-scheme: dark) {
+          background-color: #242425;
+        }
       }
 
       &:hover,
       &.active {
         background-color: transparent;
         color: $secondary-color;
+
+        @media (prefers-color-scheme: dark) {
+          background-color: #242425;
+        }
       }
 
       color: rgba($tabs-text-color, .7);
@@ -66,6 +78,10 @@
       text-overflow: ellipsis;
       overflow: hidden;
       transition: color .28s ease, background-color .28s ease;
+
+      @media (prefers-color-scheme: dark) {
+        color: whitesmoke;
+      }
     }
 
     &.disabled a,

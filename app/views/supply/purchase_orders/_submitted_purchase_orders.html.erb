@@ -1,4 +1,9 @@
 <h5 class="grey-text dotted-border-bottom"><i class="material-icons vertical-mid-align">send</i> <%= t('.submitted') %></h5>
-<% @submitted_purchase_orders.each do |ppo| %>
-  <%= render 'portal_purchase_order', portal_puchase_order: ppo %>
+<% if @submitted_purchase_orders.any? %>
+  <% @submitted_purchase_orders.each do |ppo| %>
+    <%= render 'portal_purchase_order', portal_purchase_order: ppo %>
+  <% end %>
+<% else %>
+  <%= render 'blank' %>
 <% end %>
+

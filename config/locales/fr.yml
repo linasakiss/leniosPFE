@@ -1028,10 +1028,10 @@ fr:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
       workorder_components:
-        create_internal_workorder: Créer Bon interne
+        create_internal_workorder: Créer OF interne
         thead:
           component: Composante
-          create_internal_workorder: Créer un Bon interne
+          create_internal_workorder: Créer un OF interne
           quantity_in_warehouses: Qté. en Stock
           required_quantity: Qté. encore requise
           total_required_quantity: Qté. requise totale
@@ -1057,6 +1057,13 @@ fr:
       prg_two_two: nous a demandé de vous notifier.
       the_user: L’utilisateur
       to_join: pour rejoindre votre compte Leanios.
+  on_the_spot:
+    access_not_allowed: Vous n'avez pas les permissions (role) necaissaire pour modifier cette information
+    cancel: <span class="btn-floating btn-small red accent-2 ml-1">X</span>
+    form_css: form form-inline
+    input_css: form-control
+    ok: <span class="btn-floating btn-small ml-1">Ok</span>
+    tooltip: Clickez pour modifier ...
   ordering:
     customers:
       create:
@@ -1340,6 +1347,8 @@ fr:
           add_outbound_transaction: Ajouter une sortie de stock
   supply:
     purchase_orders:
+      blank:
+        no_purchase_orders: La liste des commandes est vide pour cette étape
       board:
         add_purchase_order: Ajouter un bon de commande
         purchase_orders: Liste des commandes d'achats
@@ -1386,6 +1395,8 @@ fr:
       update:
         alert: Un problèmee est survenu, le fournisseur n'a pas été modifié
         notice: Fournisseur a été modifié avec succès
+  toasts:
+    workorder_quantity_edited: La quantité de l'OF a été mise à jour avec succés. <br> Veuillez rafraîchir la page pour actualiser le statut de l'OF
   users:
     mailer:
       reset_password_instructions:

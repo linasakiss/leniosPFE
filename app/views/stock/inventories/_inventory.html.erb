@@ -5,7 +5,7 @@
   <td><%= bool_to_icon inventory.confirmed? %></td>
   <td>
     <% if inventory.draft? %>
-      <%= link_to icon('delete'), warehouse_inventory_path(@warehouse, inventory), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-1" %>
+      <%= link_to icon('delete'), warehouse_inventory_path(@warehouse, inventory), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
     <% else %>
       -
     <% end %>

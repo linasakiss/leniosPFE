@@ -16,12 +16,12 @@
       </li>
       <% end %>
       <br>
-      <%= t('.due_date')%>: <%= @portal_order.duedate %>
+      <%= t('.due_date')%>: <%= l(Date.parse(@portal_order&.duedate), format: :short) if @portal_order&.duedate%>
   </ul>
   <br>
     <%= t('.portel_link') %>: 
   <br><br>
-   <%= board_purchase_orders_url( subdomain: @user.company.subdomain) %>
+   <%= board_purchase_orders_url(subdomain: @user.company.subdomain) %>
    <br><br>
 
      

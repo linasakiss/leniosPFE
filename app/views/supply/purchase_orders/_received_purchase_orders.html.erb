@@ -1,4 +1,9 @@
 <h5 class="grey-text dotted-border-bottom"><i class="material-icons vertical-mid-align">local_shipping</i> <%= t('.received') %></h5>
-<% @received_purchase_orders.each do |ppo| %>
-  <%= render 'portal_purchase_order', portal_puchase_order: ppo %>
+<% if @received_purchase_orders.any? %>
+  <% @received_purchase_orders.each do |ppo| %>
+    <%= render 'portal_purchase_order', portal_purchase_order: ppo %>
+  <% end %>
+<% else %>
+  <%= render 'blank' %>
 <% end %>
+

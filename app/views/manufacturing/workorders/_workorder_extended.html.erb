@@ -2,12 +2,12 @@
   <div class="container center-align">
     <div class="modal-header">
       <h4><%= @workorder.product.name %></h4>
-      <h3 class="gree-text"><%= @workorder.quantity %></h3>
+      <h3 class="center-align"><%= @workorder.quantity %></h3>
       <%= t('.total_quantity') %>
     </div>
     <div class="modal-body">
       <% if @workorder.internal && user_has_role_production_admin? %>
-        <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-1" %>
+        <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %>
       <%end%>
       <ul class="collapsible">
         <li class="active">

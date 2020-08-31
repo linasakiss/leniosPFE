@@ -36,7 +36,7 @@ $primary-color: #030021 !default;
 $primary-color-light: lighten($primary-color, 15%) !default;
 $primary-color-dark: darken($primary-color, 15%) !default;
 
-$secondary-color:   #04a3dc !default;
+$secondary-color: #1976d2 !default;
 $success-color: color("green", "base") !default;
 $error-color: color("red", "base") !default;
 $link-color: #04a3dc !default;
@@ -48,6 +48,11 @@ $error-color: #fd8383 !default;
 
 // Bivision Custom
 // ==========================================================================
+
+$primary-dark-bg: #060817;
+$secondary-dark-bg: #0e1726;
+$element-dark-bg: #1f2c42;
+$dark-border-color: #4e5154;
 
 $production-color: repeating-linear-gradient(
   45deg,
@@ -101,8 +106,8 @@ $button-disabled-background: #DFDFDF !default;
 $button-disabled-color: #9F9F9F !default;
 
 // Raised buttons
-$button-raised-background: $secondary-color !default;
-$button-raised-background-hover: lighten($button-raised-background, 5%) !default;
+$button-raised-background: linear-gradient(90deg,#6200ea,#1976d2) !default;
+$button-raised-background-hover: $secondary-color !default;
 $button-raised-color: #fff !default;
 
 // Large buttons
@@ -118,7 +123,7 @@ $button-small-height: $button-height * .9 !default;
 $button-floating-small-size: $button-height * .9 !default;
 
 // Flat buttons
-$button-flat-color: #343434 !default;
+$button-flat-color: #6b6b6b !default;
 $button-flat-disabled-color: lighten(#999, 10%) !default;
 
 // Floating buttons
@@ -280,13 +285,14 @@ $element-bottom-margin: ($gutter-width*2)/3 !default;
 // 13. Navigation Bar
 // ==========================================================================
 
-$navbar-height: 64px !default;
+$navbar-height: 56px !default;
 $navbar-line-height: $navbar-height !default;
 $navbar-height-mobile: 56px !default;
 $navbar-line-height-mobile: $navbar-height-mobile !default;
 $navbar-font-size: 1rem !default;
-$navbar-font-color: $primary-color !default;
+$navbar-font-color: white !default;
 $navbar-brand-font-size: 2.1rem !default;
+$navbar-bg-color: #060817 !default;
 
 // 14. Side Navigation
 // ==========================================================================
@@ -316,7 +322,7 @@ $spinner-default-color: $secondary-color !default;
 // 17. Tabs
 // ==========================================================================
 
-$tabs-underline-color: $primary-color-light !default;
+$tabs-underline-color: $secondary-color!default;
 $tabs-text-color: $primary-color !default;
 $tabs-bg-color: #fff !default;
 
