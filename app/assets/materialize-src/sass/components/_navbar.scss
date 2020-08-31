@@ -15,10 +15,14 @@ nav {
 
   color: $navbar-font-color;
   @extend .z-depth-1;
-  background-color: whitesmoke;
+  background-color: $navbar-bg-color;
   width: 100%;
   height: $navbar-height-mobile;
   line-height: $navbar-line-height-mobile;
+
+  @media (prefers-color-scheme: dark) {
+    border-bottom: 2px solid $dark-border-color;
+  }
 
 
   a { color: $navbar-font-color; }
@@ -30,6 +34,7 @@ nav {
     font-size: 24px;
     height: $navbar-height-mobile;
     line-height: $navbar-line-height-mobile;
+    color: $navbar-font-color !important;
   }
 
   .nav-wrapper {
@@ -60,10 +65,16 @@ nav {
   // Logo
   .brand-logo {
     position: absolute;
-    color: $navbar-font-color;
+    color: white;
     display: inline-block;
-    font-size: $navbar-brand-font-size;
+    font-size: 1.5rem;
+    font-weight: 600;
     padding: 0;
+    margin-left: 0px;
+
+    img {
+      margin-right: 10px;
+    }
 
     &.center {
       left: 50%;

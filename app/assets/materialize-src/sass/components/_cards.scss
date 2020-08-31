@@ -17,6 +17,10 @@
   border-radius: 2px;
   @extend .z-depth-1;
 
+  @media (prefers-color-scheme: dark) {
+    background-color: $element-dark-bg;
+  }
+
   &.min-height{
     min-height: 180px;
     padding-top: 16px;
@@ -193,6 +197,10 @@
     height: 100%;
     z-index: 3;
     display: none;
+
+    @media (prefers-color-scheme: dark) {
+      background-color: $secondary-dark-bg;
+    }
 
     .card-title {
       cursor: pointer;

@@ -1,6 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_workorder, only: %i[update set_workorder_to_waiting show duplicate new_production_modal destroy]
+    can_edit_on_the_spot is_allowed: :check_edit_workorder_quantity_access
     
     def production_board
       workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil)
@@ -12,7 +13,7 @@ module Manufacturing
       .order(updated_at: :asc)
       .reject(&:open?)
       @machines = Machine.order(updated_at: :desc).all
-      @users = User.with_any_role(:production, :production_admin, :administrator)
+      @users = User.with_any_role(:production, :production_admin)
     end
 
     def new
@@ -100,6 +101,10 @@ module Manufacturing
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
       )
+    end
+
+    def check_edit_workorder_quantity_access(object, field)
+      user_has_role_production_admin? && object.internal
     end
   end
 end

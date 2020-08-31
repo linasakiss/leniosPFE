@@ -1,11 +1,11 @@
 <div class="workorder card z-depth-3 <%= 'internal' if workorder.internal %> <%= 'min-height' unless workorder.complete? %>">
   <%= link_to icon('help_outline', 'grey-text'), manufacturing_workorder_path(workorder), remote: true, style: 'position: absolute;right: 20px;', class: 'loading-trigger' %>
-  <div class="row" style="margin-bottom:0px;">
+  <div class="row mb-0">
     <div class="col s12">
       <div class="quantity">
         <small>
           <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= produced = workorder.produced %></span> |
-          <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.quantity.to_i %></span>
+          <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.internal ? (on_the_spot_edit workorder, :quantity, display_method: :quantity_rounded, callback: :toast_workorder_quantity_edited) : workorder.quantity_rounded %></span>
         </small>
         <div class="progress" style="margin:0.5rem 0 0.2rem 0">
            <div class="determinate" style="width: <%= produced.percent_of(workorder.quantity) %>%"></div>
@@ -13,7 +13,7 @@
         <span> <small><%= t('.quantity_to_produce') %> : </small> <strong><%= workorder.quantity.to_i - produced %></strong></span>
       </div>
         <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
-          <span class="card-title grey-text text-darken-4"><%= workorder&.product&.name %>
+          <span class="card-title"><%= workorder&.product&.name %>
         <% end %>
 
         <% if workorder.machine.blank? %>
@@ -31,7 +31,7 @@
       <div class="infos">
         <% unless workorder.complete? %>
           <%= "#{workorder&.user&.firstname}  #{workorder&.user&.lastname}" %> <%= icon('person', 'tiny') %> |
-          <b> <%= t('.deadline') %>: </b><span class="<%= duedate_to_color(workorder.order.duedate) %>"><%= workorder.order.duedate.strftime('%d %b') %> </span>
+          <b> <%= t('.deadline') %>: </b><span class="<%= duedate_to_color(workorder.order.duedate) %>"><%= l(workorder.order.duedate, format: '%d %b') %> </span>
 
           <br>
           <b> <%= t('.in_warehouses') %>: </b><%= workorder&.product&.quantity.to_i %> |
@@ -42,7 +42,7 @@
     </div>
   </div>
   <div class="card-reveal left-align" style="overflow-y: inherit;"  >
-    <span class="card-title grey-text text-darken-4"><i class="material-icons left">close</i></span>
+    <span class="card-title"><i class="material-icons left">close</i></span>
     <br>
     <% if workorder.machine.blank? %>
       <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put}) do |f| %>

@@ -20,14 +20,14 @@ RSpec.describe 'Products transactions management', type: :system, js: true do
     end
     within find('#modal-transaction') do
       fill_in 'transaction[quantity]', with: '120'
-      fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
+      fill_in 'transaction[date]', with: I18n.l(Time.zone.today, format: :long)
       click_button 'Entrée en stock'
     end
 
     expect(page).to have_text('120.0')
     visit  products_navigator_path(@product)
     click_on 'Mouvements Stock'
-    expect(page).to have_text(Time.zone.today.strftime('%Y-%m-%d').to_s)
+    expect(page).to have_text(I18n.l(Time.zone.today, format: :short))
   end
   ## TODO: For mehdi
 end

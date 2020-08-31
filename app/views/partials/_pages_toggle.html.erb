@@ -1,6 +1,6 @@
-<div class="center-align" style="padding:8px">
+<div class="center-align">
   <% paths.each_with_index do |path, index|%>
-    <%= link_to icon(icons[index]), path, class: "btn-floating waves-effect waves-light #{ request.env['PATH_INFO'] == path.to_s ? 'disabled' : 'light-green' }" %>
+    <%= link_to icon(icons[index]), path, class: "btn-floating waves-effect waves-light #{ request.env['PATH_INFO'] == path.to_s ? 'disabled' : 'orange accent-2' }" %>
   <% end %>
 </div>
 

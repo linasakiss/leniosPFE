@@ -44,4 +44,11 @@ $(document).ready(function(){
       $('#company_settings_form').submit();
     });
   })
+
+  var elmnt = document.getElementById("active");
+  
+  if (elmnt) {
+    elmnt.scrollIntoView({block: 'end'});
+  }
+ 
 });

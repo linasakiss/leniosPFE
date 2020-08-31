@@ -18,7 +18,7 @@
         <td><%= component_remaining_quantity = association.proportion * @workorder.remaining %></td>
         <td>
           <%= component :edit_me do %>
-            <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'btn waves-effect waves-light btn-small activator' %>
+            <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'btn waves-effect waves-light btn-small edit-me-activator' %>
 
             <%= form_for @new_workorder, url: manufacturing_workorders_path, method: :post do |f| %>
               <%= f.hidden_field :internal, value: true %>

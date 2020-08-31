@@ -999,7 +999,7 @@ de:
         final_product_workorders: Arbeitaufträge
         in_production: In der Produktion
         internal_workorders: Interne Arbeitaufträge
-        new_internal_workorder: Fügen Sie einen interne Bestellung hinzu
+        new_internal_workorder: Fügen Sie eine interne Bestellung/ Arbeitsaufträge hinzu
         new_order: Fügen Sie eine Bestellung hinzu
         no_internal_workorders: Es steht kein interner Gutschein aus
         no_workorders: Es steht kein Arbeitsauftrag aus
@@ -1028,10 +1028,10 @@ de:
           already_produced: Menge bereits produziert
           ordered_quantity: Bestellmenge
       workorder_components:
-        create_internal_workorder: Internen Beleg erstellen
+        create_internal_workorder: Internen Arbeitsauftrag erstellen
         thead:
           component: Komponente
-          create_internal_workorder: Erstellen Sie einen internen Gutschein
+          create_internal_workorder: Erstellen Sie einen internen Arbeitsauftrag
           quantity_in_warehouses: Anz. auf lager
           required_quantity: Anz. noch erforderlich
           total_required_quantity: Anz. insgesamt erforderlich
@@ -1039,7 +1039,7 @@ de:
         close: Schließen
         confirm: Sind Sie sicher, Le Bon de Travaille zu löschen?
         duplicate: Duplizieren
-        duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu generieren.
+        duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu erstellen.
         duplicate_workorder: Arbeitsauftrag duplizieren
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Komponenten sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         required_components: Rohmaterial / Komponenten erforderlich
@@ -1057,6 +1057,13 @@ de:
       prg_two_two: hat uns gebeten, Sie zu benachrichtigen.
       the_user: Der Benutzer
       to_join: um Ihrem Leanios-Konto beizutreten.
+  on_the_spot:
+    access_not_allowed: Sie haben keine Rechte (Nutzer Rolle) Diesen Eintrag zu ändern.
+    cancel: <span class="btn-floating btn-small red accent-2 ml-1">X</span>
+    form_css: form form-inline
+    input_css: form-control
+    ok: <span class="btn-floating btn-small ml-1">Ok</span>
+    tooltip: zum Bearbeiten anklicken ...
   ordering:
     customers:
       create:
@@ -1340,6 +1347,8 @@ de:
           add_outbound_transaction: Fügen Sie einen Lagerausgang hinzu
   supply:
     purchase_orders:
+      blank:
+        no_purchase_orders: Sie haben noch keine Bestellungen in diesem Status
       board:
         add_purchase_order: Bestellformular hinzufügen
         purchase_orders: Portal Bestellungsliste
@@ -1386,6 +1395,8 @@ de:
       update:
         alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht geändert
         notice: Lieferant wurde erfolgreich gewechselt
+  toasts:
+    workorder_quantity_edited: Die Menge wurde erfolgreich geändert. <br> Laden Sie die Seite Neue um den Status des Arbeitsauftrags zu aktualisieren.
   users:
     mailer:
       reset_password_instructions:

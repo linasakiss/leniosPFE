@@ -1,4 +1,4 @@
-<div class="edit-me row" style="margin-bottom:0;">
+<div class="edit-me row mb-0">
   <div class="col s10">
     <%= yield %>
   </div>
@@ -14,7 +14,7 @@
     $('.edit-me').find('form').addClass('hide');
     $('.exit-form').addClass('hide');
 
-    $('.activator').click(function(){
+    $('.edit-me-activator').click(function(){
       $(this).addClass('hide');
       $(this).siblings('form').removeClass('hide');
       $(this).parent().parent().find('.exit-form').removeClass('hide');
@@ -23,7 +23,7 @@
     $('.exit-form').click(function(){
       $(this).addClass('hide');
       $(this).parent().parent().find('form').addClass('hide');
-      $(this).parent().parent().find('.activator').removeClass('hide');
+      $(this).parent().parent().find('.edit-me-activator').removeClass('hide');
     })
   })
 

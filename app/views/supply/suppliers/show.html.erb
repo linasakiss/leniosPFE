@@ -6,7 +6,7 @@
 
 <% content_for :subnav do %>
   <div class="center-align">
-    <%= link_to icon('delete_forever', 'left') + t('.delete_supplier'),  @supplier, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-1" %>
+    <%= link_to icon('delete_forever', 'left') + t('.delete_supplier'),  @supplier, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2" %>
   </div>
   <br>
 <% end %>
@@ -15,7 +15,7 @@
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %></h4>
         <div class="action-box">
-          <%= link_to icon('delete'), @supplier, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-1" %>
+          <%= link_to icon('delete'), @supplier, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>
         </div>
         <div class="action-box">
           <%= link_to icon('edit'), edit_supplier_path(@supplier), class: "btn-floating" %>

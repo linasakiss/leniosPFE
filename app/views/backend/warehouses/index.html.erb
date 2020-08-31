@@ -12,6 +12,7 @@
 <% end %>
 
 <div class="panel">
+    <br>
     <%= render 'partials/pages_toggle', paths: [stock_warehouses_overview_path, warehouses_path], icons: ['featured_video', 'format_list_bulleted'] %>
     <div class="panel-heading">
         <h4><%= t('.Warehouse_list') %> <span class="badge">total <%= @warehouses.count %></span></h4>
@@ -30,7 +31,7 @@
                 <tr>
                   <td><%= link_to warehouse.name, warehouse_path(warehouse) %></td>
                   <td><%= warehouse.description %></td>
-                  <td><%= link_to icon('delete'), warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-1" %></td>
+                  <td><%= link_to icon('delete'), warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %></td>
                 </tr>
               <% end %>
           </tbody>

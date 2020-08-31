@@ -39,13 +39,13 @@
     <div class="row center-align">
       <div class="col s12 m6">
         <dl class="info-caption">
-          <dt style="font-size:20px"><%= @delivery_note.duedate == '' ? '--' : @delivery_note.duedate %></dt>
+          <dt style="font-size:20px"><%= @delivery_note.duedate == '' ? '--' : l(Date.parse(@delivery_note&.duedate), format: :long) %></dt>
           <dd><%= t('.date') %></dd>
         </dl>
       </div>
       <div class="col s12 m6">
         <dl class="info-caption">
-          <dt style="font-size:20px"><%= @delivery_note.note == '' ? '--' : @delivery_note.note %></dt>
+          <dt style="font-size:20px"><%= @delivery_note.note || '--' %></dt>
           <dd><%= t('.notice') %></dd>
         </dl>
       </div>
@@ -59,7 +59,7 @@
   <table class="highlight responsive-table tran_table_allignment">
     <%= render 'backend/transactions/header' ,show_warehouse: true%>
     <tbody>
-      <%= render partial: "backend/transactions/transaction", collection: @delivery_note.transactions, locals: {show_warehouse: true }%>
+      <%= render partial: "backend/transactions/transaction", collection: @delivery_note.transactions, locals: { show_warehouse: true } %>
     </tbody>
   </table>
 </div>

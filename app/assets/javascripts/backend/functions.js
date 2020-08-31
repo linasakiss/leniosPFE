@@ -42,3 +42,7 @@ function copyClipboard(elem, toast) {
     $(elem).removeClass('pulse')
   }, 500);
 }
+
+function send_toast(content){
+  M.toast({html: content});
+}

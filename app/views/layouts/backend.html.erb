@@ -5,15 +5,17 @@
 
     <!--Import Google Icon Font-->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Raleway:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;700&display=swap" rel="stylesheet">
     <%= csrf_meta_tags %>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
     <%= stylesheet_link_tag 'backend', media: 'all' %>
     <%= javascript_include_tag 'backend' %>
 
-    <%= favicon_link_tag asset_path('favicon-32x32.png') %>
+    <%= javascript_include_tag :on_the_spot %>
+    <%= stylesheet_link_tag :on_the_spot %>
 
+    <%= favicon_link_tag asset_path('favicon-32x32.png') %>
     <link rel="manifest" href="/manifest.json">
   </head>
 
@@ -27,6 +29,8 @@
           });
       }
     </script>
+
+    <%= render 'layouts/i18n_scripts' %>
     
     <%= render partial: 'layouts/navs/sidenav_core' %>
     
@@ -108,7 +112,7 @@
               }
           });
          
-          </script>
+        </script>
         <!-- End of Customerly Live Chat Snippet Code -->
         <% end %>
         

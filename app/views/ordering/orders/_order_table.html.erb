@@ -3,7 +3,7 @@
   <td>#<%= order.beautiful_number %></td>
   <td><%= order&.customer&.name&.capitalize %></td>
   <td class="step_name_<%= order.id %>"><%= order.step.capitalize %></td>
-  <td><%= order&.duedate.strftime("%d %b, %Y") %></td>
+  <td><%= l(order&.duedate, format: "%d %b, %Y") %></td>
   <td><%= order&.note %></td>
   <td>
     <% if order.step == "archived" %>

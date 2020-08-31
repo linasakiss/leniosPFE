@@ -5,7 +5,7 @@
 <% end %>
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path %>
 <div class="row mb-0">
-  <ul class="z-depth-4 bivision-border p-1 amber lighten-2">
+  <ul class="z-depth-4 bivision-border p-1 amber lighten-2 black-text">
     <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= @product_quantities.values.sum.round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= @product_durations.values.sum.round(2) %> </strong>
   </ul>
 </div>
