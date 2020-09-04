@@ -13,12 +13,12 @@ RSpec.describe 'Machine management', type: :system, js: true do
     visit '/machines'
     click_link 'add_circle_outline'
 
-    fill_in 'machine[name]', with: 'machine_voiture'
-    fill_in 'machine[description]', with: 'machine_voiture_description'
+    fill_in 'machine[name]', with: 'machine_car'
+    fill_in 'machine[description]', with: 'machine_car_description'
     click_button 'commit'
 
-    expect(page).to have_text('machine_voiture')
-    expect(page).to have_text('machine_voiture_description')
+    expect(page).to have_text('machine_car')
+    expect(page).to have_text('machine_car_description')
   end
 
   it 'enables me to edit a machine' do
@@ -28,13 +28,13 @@ RSpec.describe 'Machine management', type: :system, js: true do
 
     click_link 'edit'
 
-    fill_in 'machine[name]', with: 'machine_avion'
-    fill_in 'machine[description]', with: 'machine_avion_description'
+    fill_in 'machine[name]', with: 'machine_plane'
+    fill_in 'machine[description]', with: 'machine_plane_description'
 
     click_button 'commit'
 
-    expect(page).to have_text('machine_avion')
-    expect(page).to have_text('machine_avion_description')
+    expect(page).to have_text('machine_plane')
+    expect(page).to have_text('machine_plane_description')
   end
 
   it 'enables me to delete a machine' do
