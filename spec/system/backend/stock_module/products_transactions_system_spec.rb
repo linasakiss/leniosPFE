@@ -27,7 +27,7 @@ RSpec.describe 'Products transactions management', type: :system, js: true do
     expect(page).to have_text('120.0')
     visit  products_navigator_path(@product)
     click_on 'Mouvements Stock'
-    expect(page).to have_text(I18n.l(Time.zone.today, format: :short))
+    expect(page).to have_text(I18n.l(DateTime.current.to_date, format: '%d %b'))
   end
   ## TODO: For mehdi
 end
