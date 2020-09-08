@@ -72,7 +72,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     expect(page).to have_text(5.3)
     expect(page).to have_text('component-a-1')
     expect(page).to have_text('kg')
-   end
+  end
 
   # it 'enables me to duplicate workorders' do
   #   visit production_board_path
@@ -84,4 +84,29 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
   #   click_link 'Dupliquer le Bon de travail', visible: false
 
   # end
+   
+  it 'enables me to add an internal  workorder' do
+    visit production_board_path
+
+    click_link 'add_circle_outline'
+
+    fill_in 'order[duedate]', with: 'Sep 30, 2020'
+    fill_in 'order[note]', with: 'note'
+    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name);
+    fill_in 'order[workorders_attributes][0][quantity]', with: '5'
+    
+    click_button 'commit'
+
+    visit production_board_path
+
+     expect(page).to have_text('Commande interne a été ajouté avec succèss')  
+
+    within '.internal-workorders-cards' do
+      expect(page).to have_text(@product.name)
+      expect(page).to have_text('note')
+      expect(page).to have_text('5')
+      expect(page).to have_text('30 sept')
+    end
+
+  end
 end
