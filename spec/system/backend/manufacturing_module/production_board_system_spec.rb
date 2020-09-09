@@ -85,7 +85,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   # end
    
-  it 'enables me to add an internal  workorder' do
+  it 'enables me to add an internal workorder' do
     visit production_board_path
 
     click_link 'add_circle_outline'
@@ -97,8 +97,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     
     click_button 'commit'
 
-    visit production_board_path
-
      expect(page).to have_text('Commande interne a été ajouté avec succèss')  
 
     within '.internal-workorders-cards' do
@@ -107,6 +105,22 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       expect(page).to have_text('5')
       expect(page).to have_text('30 sept')
     end
-
   end
+
+  it 'enables me to edit  quantity of internal  workorder' do
+    visit production_board_path
+
+    # within '.internal-workorders-cards' do
+      find(".on_the_spot_editing").click
+      find('input.form-control').fill_in(with:'10')
+      find('span.btn-floating.btn-small.ml-1').click
+    # end
+
+    visit production_board_path
+
+    within '.internal-workorders-cards' do
+      expect(page).to have_text('10')  
+    end
+  end
+
 end
