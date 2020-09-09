@@ -110,11 +110,19 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
   it 'enables me to edit  quantity of internal  workorder' do
     visit production_board_path
 
-    # within '.internal-workorders-cards' do
-      find(".on_the_spot_editing").click
+    click_link 'add_circle_outline'
+    fill_in 'order[duedate]', with: 'Sep 30, 2020'
+    fill_in 'order[note]', with: 'note'
+    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name);
+    fill_in 'order[workorders_attributes][0][quantity]', with: '5'
+    
+    click_button 'commit'
+
+     within '.internal-workorders-cards' do
+      find(".on_the_spot_editing", visible: false).click
       find('input.form-control').fill_in(with:'10')
       find('span.btn-floating.btn-small.ml-1').click
-    # end
+     end
 
     visit production_board_path
 
