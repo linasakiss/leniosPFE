@@ -1,0 +1,17 @@
+<div class="panel">
+    <br>
+    <%= render 'partials/pages_toggle', paths: [stock_warehouses_overview_path, warehouses_path], icons: ['featured_video', 'format_list_bulleted'] %>
+    <br>
+    <div class="panel-body row is-flex">
+        <br>
+        <% if @warehouses.any? %>
+            <%= render @warehouses %>
+        <% else %>
+            <div class="panel">
+                <div class="panel-body center-align">
+                    <%= t('.no_warehouses') %> <%= link_to t('.add_warehouse'), warehouses_path %>
+                </div>
+            </div>
+        <% end %>
+    </div>
+</div>

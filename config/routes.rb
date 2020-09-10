@@ -105,6 +105,37 @@ Rails.application.routes.draw do
       end
     end
 
+    # Module Inventory (Stock)
+
+    scope module: :stock do
+      resources :products, as: 'products_navigator', path: 'articles', only: [:show] do
+        collection do
+          get 'overview'
+        end
+      end
+
+      resources :warehouse, only: [] do
+        resources :inventories, except: %i[index edit update] do
+          resources :inventory_items, only: %i[new create destroy]
+          member do
+            put 'confirm'
+            get 'generate_inventory_pdf', to: 'inventories#generate_pdf'
+          end
+        end
+      end
+    end
+
+    namespace :stock do
+      get 'warehouses/overview', to: 'warehouses#overview'
+
+      resources :warehouses, only: [] do
+        collection do
+          put :update_attribute_on_the_spot
+          get :get_attribute_on_the_spot
+        end
+      end
+    end
+
     # Backend : Stock managament
     scope module: :backend do
       # Service Worker Routes
@@ -132,7 +163,7 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :warehouses, expect: [:index] do
+      resources :warehouses do
         member do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'
         end
@@ -162,27 +193,6 @@ Rails.application.routes.draw do
     end
 
     # Stock : Module
-    scope module: :stock do
-      resources :products, as: 'products_navigator', path: 'articles', only: [:show] do
-        collection do
-          get 'overview'
-        end
-      end
-
-      resources :warehouses, only: [:show] do
-        resources :inventories, except: %i[index edit update] do
-          resources :inventory_items, only: %i[new create destroy]
-          member do
-            put 'confirm'
-            get 'generate_inventory_pdf', to: 'inventories#generate_pdf'
-          end
-        end
-      end
-    end
-
-    namespace :stock do
-      get 'warehouses/overview', to: 'warehouses#overview'
-    end
 
     namespace :bi do
       namespace :manufacturing do

@@ -16,8 +16,17 @@
       <p>
         <%= warehouse.description %>
       </p>
-      <br>
+      <hr>
+      <%= on_the_spot_edit warehouse, :note, tooltip: t('.on_the_spot_edit_warehouse_note_tooltip') %>
+      <hr>
       <%= link_to icon('home', 'left') + t('.goto_warehouse'), warehouse_path(warehouse), class: 'waves-effect waves-orange btn-flat' %>
+      <i class="material-icons right activator">more_vert</i>
+    </div>
+    <div class="card-reveal">
+      <span class="card-title grey-text text-darken-4"><%= warehouse.name %><i class="material-icons right">close</i></span>
+      <% warehouse.warehouses_products.includes(:product).where("quantity > ?", 0).each do |warehouses_product| %>
+        <%= warehouses_product.product.name %> <span class="blue-text" style="float: right;"> <span class="black-text"></span> <%= warehouses_product.quantity.round %></span><br>
+      <% end %>
     </div>
   </div>
   <br><br>

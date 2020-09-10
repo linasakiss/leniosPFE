@@ -23,13 +23,19 @@
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @warehouse.name %></dt>
-                    <dd><%= t('.name') %></dd>
+                    <dd><%= t('activerecord.attributes.warehouse.name') %></dd>
                 </dl>
             </div>
             <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt class="grey-text"><%= @warehouse.description %></dt>
-                    <dd><%= t('.description') %></dd>
+                    <dd><%= t('activerecord.attributes.warehouse.description') %></dd>
+                </dl>
+            </div>
+            <div class="col s12 center-align">
+                <dl class="info-caption">
+                    <dt class="grey-text"><%= @warehouse.note %></dt>
+                    <dd><%= t('activerecord.attributes.warehouse.note') %></dd>
                 </dl>
             </div>
         </div>

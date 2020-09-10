@@ -10,7 +10,7 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
   end
 
   it 'enables me to create warehouses' do
-    visit stock_warehouses_overview_url
+    visit stock_warehouses_overview_path
 
     click_on 'ajouter un entrepôt'
 
@@ -22,7 +22,7 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
     expect(page).to have_text('My test warehouse 1')
     expect(page).to have_text('My test warehouse description 1')
 
-    visit stock_warehouses_overview_url
+    visit stock_warehouses_overview_path
 
     click_on 'ajouter un entrepôt'
 

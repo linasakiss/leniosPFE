@@ -53,7 +53,7 @@
         </div>
         <div class="col m4 s12">
           <dl class="info-caption">
-            <dt class="orange-indicator"><%= @inventory.balance_accuracy.presence || 'N/A' %> %</dt>
+            <dt class="orange-indicator"><%= @inventory&.balance_accuracy&.round(2) || 'N/A' %> %</dt>
             <dd><%= t('activerecord.attributes.inventory.balance_accuracy') %></dd>
           </dl>
         </div>
@@ -69,9 +69,7 @@
           <div class="modal-content">
             <div class="container center-align">
               <h6><%= t('activerecord.attributes.inventory.pdf_downlod') %> </h6><br><br>
-              <%= form_tag generate_inventory_pdf_warehouse_inventory_path(id: @inventory.id), method: :get do  %>
-      
-
+              <%= form_tag generate_inventory_pdf_warehouse_inventory_path(id: @inventory.id), method: :get do %>
                 <br>
                 <div class="row input-field" >
                     <div class="col s12 m6">

@@ -160,6 +160,10 @@ fr:
         unconfirmed_email: Email non confirmé
         unlock_token: Clé de déverrouillage
         updated_at: Date de mise à jour
+      warehouse:
+        description: Description
+        name: Nom
+        note: Notice
       waste:
         product: Article
         quantity: Qté / Poids
@@ -650,10 +654,8 @@ fr:
       edit:
         Edit_warehouse: Mis A jour Entrepôt
         Warehouses: Entrepôts
-        back: retour
+        back: Retour
       form:
-        description: la description
-        name: Nom
         submit: Créer Entrepot
       index:
         Warehouse_list: Liste des Entrepôts
@@ -663,8 +665,8 @@ fr:
         description: Description
         name: Nom
       new:
-        add_warehouse: Ajouter un Entrepôt
-        back: retour
+        add_warehouse: ajouter un entrepôt
+        back: Retour
       products:
         add_article: 'Ajouter un article à '
         close: fermer
@@ -681,10 +683,8 @@ fr:
         back: Retour
         confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
         delete_warehouse: Supprimer cet Entrepot
-        description: Description
         last_transactions: Dernièrs Mouvements de stock
         link4: Liste de toutes les Transactions
-        name: Nom
         panel_heading: Entrepôt / Magasin
         stock_exit: Sortie de stock
         transfer_stock: Transferer vers un autre stock
@@ -995,6 +995,7 @@ fr:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
       production_board:
+        close: Fermer
         done: Terminé
         final_product_workorders: OF Externes
         in_production: En Production
@@ -1004,6 +1005,7 @@ fr:
         no_internal_workorders: Aucun OF interne n'est en attente
         no_workorders: Aucun Ordre de Fabrication n'est en attente
         pending: En Attente
+        stock_preview: Aperçu sur les stocks
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
@@ -1338,13 +1340,16 @@ fr:
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt
-        no_warehouses: La liste est vide, commencer par
       warehouse:
         goto_warehouse: Vers l'entrepot
+        on_the_spot_edit_warehouse_note_tooltip: Clickez pour ajouter une note ...
         tooltip:
           add_delivery_note: Ajouter un bon de livraison
           add_inbound_transaction: Ajouter une entrée en stock
           add_outbound_transaction: Ajouter une sortie de stock
+      warehouses_panel:
+        add_warehouse: ajouter un entrepôt
+        no_warehouses: La liste est vide, commencer par
   supply:
     purchase_orders:
       blank:
