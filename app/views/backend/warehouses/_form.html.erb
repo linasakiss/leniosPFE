@@ -13,16 +13,24 @@
     <div class="input-field " >
         <i class="material-icons prefix">bookmark_border</i>
 
-        <%= f.label :name, t('.name') %>
+        <%= f.label :name %>
         <%= f.text_field :name %>
     </div>
+
     <div class="input-field" >
-        <i class="material-icons prefix">home</i>
+        <i class="material-icons prefix">comment</i>
 
-        <%= f.label :Description, t('.description') %>
+        <%= f.label :description %>
         <%= f.text_field :description, class: 'autocomplete', id: 'autocomplete-input' %>
-
     </div>
+
+    <div class="input-field" >
+        <i class="material-icons prefix">note</i>
+
+        <%= f.label :note %>
+        <%= f.text_field :note, class: 'autocomplete', id: 'autocomplete-input' %>
+    </div>
+
     <br>
 
     <div class="actions">

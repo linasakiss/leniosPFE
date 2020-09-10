@@ -160,6 +160,10 @@ de:
         unconfirmed_email: Unbestätigte E-Mail-Adresse
         unlock_token: Entsperrungs-Token
         updated_at: Aktualisiert am
+      warehouse:
+        description: Beschreibung
+        name: Bezeichnung
+        note: Notiz
       waste:
         product: Artikel
         quantity: Menge / Gewicht
@@ -649,11 +653,9 @@ de:
         warehouse_destroyed: Lager erfolgreich zerstört
       edit:
         Edit_warehouse: Aktualisiertes Lager
-        Warehouses: Lagerhallen
+        Warehouses: Lagerliste
         back: Zurück
       form:
-        description: die Beschreibung
-        name: Name
         submit: Lager anlegen
       index:
         Warehouse_list: Liste der Lager
@@ -681,10 +683,8 @@ de:
         back: Zurück
         confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
         delete_warehouse: Lager löschen
-        description: Beschreibung
         last_transactions: Letzte Transaktionen
         link4: Liste aller Transaktionen
-        name: Name
         panel_heading: Lager / Geschäft
         stock_exit: Ausverkauft
         transfer_stock: Umlagerung in einen anderen Bestand
@@ -995,6 +995,7 @@ de:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
       production_board:
+        close: Schließen
         done: fertig
         final_product_workorders: Arbeitaufträge
         in_production: In der Produktion
@@ -1004,6 +1005,7 @@ de:
         no_internal_workorders: Es steht kein interner Gutschein aus
         no_workorders: Es steht kein Arbeitsauftrag aus
         pending: Ausstehend
+        stock_preview: Bestandsvorschau
       production_form:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen
@@ -1338,13 +1340,16 @@ de:
     warehouses:
       overview:
         add_warehouse: Lager hinzufügen
-        no_warehouses: Die Liste ist leer. Beginnen Sie damit ein Lager hinzuzufügen.
       warehouse:
         goto_warehouse: Zum Lager
+        on_the_spot_edit_warehouse_note_tooltip: Hier Klicken um ein Notiz hinzufügen ...
         tooltip:
           add_delivery_note: Fügen Sie einen Lieferschein hinzu
           add_inbound_transaction: Fügen Sie einen Lagereingang hinzu
           add_outbound_transaction: Fügen Sie einen Lagerausgang hinzu
+      warehouses_panel:
+        add_warehouse: Lager hinzufügen
+        no_warehouses: Die Liste ist leer. Beginnen Sie damit ein Lager hinzuzufügen.
   supply:
     purchase_orders:
       blank:

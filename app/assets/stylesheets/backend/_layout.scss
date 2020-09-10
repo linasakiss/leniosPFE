@@ -431,6 +431,10 @@ nav{
   background: transparent !important;
   border-bottom: 1px solid $secondary-color;
   color: $secondary-color;
+
+  &:after {
+    content: '';
+  }
 }
 
 .form-inline{
