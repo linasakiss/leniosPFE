@@ -7,7 +7,13 @@
   <div class="center-align">
     <%= render 'partials/subnav_link', path: edit_production_path(@production), text: t('.edit_production'), icon_key: 'edit' %>
   </div>
+  <div>
+    <% if user_has_role_production_admin? %>
+      <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2" %>
+    <% end %>
+  </div>
 <% end %>
+
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.panel_heading') %> : <%= @production.id %></h4>

@@ -14,7 +14,7 @@ describe 'Machines', type: 'request' do
     host! "#{@current_company.subdomain}.lvh.me"
     @customer = create(:customer)
     @order = create(:order, customer_id: @customer.id)
-    @production = create(:production, user_id: @user.id, order_id: @order.id)
+    @production = create(:production, user_id: @user.id, order_id: @order.id, duration: 4.0)
   end
 
   describe 'Get #index machines' do

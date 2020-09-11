@@ -8,21 +8,21 @@ class Production < ApplicationRecord
   belongs_to :machine, optional: true
   belongs_to :workorder, optional: true
 
-  has_one :warehouse_transaction, class_name: 'Transaction', as: :transactionable
+  has_one :warehouse_transaction, class_name: 'Transaction', as: :transactionable, dependent: :nullify
   has_many :wastes, dependent: :destroy
-  accepts_nested_attributes_for :wastes, reject_if: lambda { |attributes| attributes['quantity'].to_f.zero? }
+  accepts_nested_attributes_for :wastes
 
   has_paper_trail on: [:update]
 
   validates :quantity, presence: true
-  validates :quantity, numericality: { greater_than: 0.0 }
-  validates :duration, presence: true
+  validates :duration, numericality: { greater_than: 0 }
 
   validates_associated :wastes
 
   after_save :check_date
 
   after_create :apply_company_settings
+  before_destroy :remove_related_transaction
   after_update :run_important_update_callbacks
 
   def self.filtred_params(params)
@@ -72,6 +72,10 @@ class Production < ApplicationRecord
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
   end
 
+  def remove_related_transaction
+    delete_final_product_transactions if warehouse_transaction
+  end
+
   def run_important_update_callbacks
     reset_transaction if user.company.production_auto_sync_final_products_stock
   end
@@ -80,6 +84,11 @@ class Production < ApplicationRecord
 
   def create_final_product_transactions
     Transaction.create(transaction_type: :in, product: product, quantity: quantity, warehouse_id: user.company.production_auto_sync_final_products_default_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now)
+  end
+
+  def delete_final_product_transactions
+    warehouse_transaction.update(note: "DELETED PRODUCTION N: #{id}")
+    Transaction.create(transaction_type: :out, product: product, quantity: warehouse_transaction.quantity, warehouse_id: warehouse_transaction.warehouse_id, transactionable_type: 'Production', user_id: user.id, date: Time.zone.now, note: "DELETED PRODUCTION N: #{id}")
   end
 
   def reset_transaction

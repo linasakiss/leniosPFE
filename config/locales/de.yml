@@ -983,6 +983,8 @@ de:
         panel_heading: Fügen Sie eine Produktion hinzu
       show:
         changes: Änderungen seit der Erstellung der Bericht
+        confirm_delete: Confirm delete
+        delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
         no_wastes: Kein Abfall
         panel_heading: Angaben zur Produktions-ID

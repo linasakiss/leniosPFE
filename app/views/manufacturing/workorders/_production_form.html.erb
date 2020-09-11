@@ -8,7 +8,7 @@
       <%= component :duration_fields, object: @production %>
       <div class="input-field" style="margin-bottom: 0px;">
         <i class="material-icons prefix">add_box</i>
-        <%= f.number_field :quantity, step: 0.1, required: true %>
+        <%= f.number_field :quantity, step: 0, required: true %>
         <%= f.label :quantity %>
       </div>
       <%= f.hidden_field :product_id, value: @workorder&.product&.id  %>
@@ -38,7 +38,7 @@
                   </div>
                   <div class="col s4 m4  left-align">
                     <%= waste_fields.label :quantity %>
-                    <%= waste_fields.number_field :quantity, step: 0.001 %>
+                    <%= waste_fields.number_field :quantity, step: 0.0001 %>
                   </div>
                   <div class="col s4 m4 left-align">
                     <%= waste_fields.label :unit %>
