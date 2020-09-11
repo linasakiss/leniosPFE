@@ -32,7 +32,7 @@
                   <td><%=  product_name = product_quantity[0] %></td>
                   <td><%= quantity = product_quantity[1].round(0) %></td>
                   <td><%= duration = @product_durations[product_name].round(2) %></td>
-                  <td><%= (quantity / duration).round %></td>
+                  <td><%= (quantity / duration).round if !duration.zero?%></td>
                 </tr>
               <% end %>
             </tbody>
