@@ -106,7 +106,7 @@ RSpec.describe 'Users management', type: :system, js: true do
     expect(page).to_not have_text(user.email)
   end
 
-  xit 'enables me to add an avatar', :pending => true do
+  it 'enables me to add an avatar' do
     visit '/users'
     click_link @user.email
     find(:xpath, '//*[@name="user[avatar]"]' , :visible => false , match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)

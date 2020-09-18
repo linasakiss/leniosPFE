@@ -11,9 +11,11 @@
     </div>
   </div>
 <% end %>
-
 <script>
   $(document).ready(function(){
     $('.collapsible').collapsible();
+    $(".picture-field").change(function(){
+      $(this).closest('form').submit();
+    })
   });
 </script>
