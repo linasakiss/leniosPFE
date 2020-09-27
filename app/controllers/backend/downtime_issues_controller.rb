@@ -62,7 +62,7 @@ module Backend
     end
 
     def downtime_issue_params
-      params.require(:downtime_issue).permit(:title, :text)
+      params.require(:downtime_issue).permit(:name, :text)
     end
   end
 end
