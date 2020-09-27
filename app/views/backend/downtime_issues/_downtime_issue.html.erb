@@ -1,0 +1,9 @@
+<tr>
+  <td><%= downtime_issue.name %></td>
+  <td>
+    <%= link_to icon('edit'), edit_downtime_issue_path(downtime_issue), class: "btn-floating blue accent-1" %>
+  </td>
+  <td>
+    <%= link_to icon('delete'), downtime_issue, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+  </td>
+</tr>

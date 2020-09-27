@@ -1,0 +1,46 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.downtime_issues.index') %>
+<% end %>
+
+<% content_for :subnav do %>
+    <%= render 'partials/subnav_search', path: downtime_issues_path %>
+
+    <div class="center-align">
+        <%= render 'partials/subnav_link', path: new_downtime_issue_path, text: t('.add_downtime_issue'), icon_key: 'add_circle_outline' %>
+    </div>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.panel_heading') %><span class="badge">total  <%= @downtime_issues.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_downtime_issue_path, class: "btn-floating #{ 'pulse' unless DowntimeIssue.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row center-align">
+            <%= link_to t('.product_navigator'), overview_products_navigator_index_path, class: 'btn' %>
+        </div>
+      <% if @downtime_issues.any? %>
+        <table class="highlight centered responsive-table">
+          <%= render 'header' %>
+          <tbody>
+            <div class="row align center">
+                <%= will_paginate @downtime_issues %>
+            </div>
+            <%= render @downtime_issues %>
+          </tbody>
+        </table>
+        <br>
+        <br>
+         <div class="row align center" > <%= will_paginate @downtime_issues %>  </div>
+      <% else %>
+        <div class="col s12 center-align">
+          <%= t('.no_downtime_issue_found') %>
+        </div>
+      <% end %>
+    </div>
+</div>
+
+<br>
