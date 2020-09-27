@@ -1,5 +1,5 @@
 module Backend
-  class DowntimeIssuesController < ApplicationController
+  class DowntimeIssuesController < BackendController
     before_action :set_downtime_issue, only: %i[show edit update destroy]
 
     def index
