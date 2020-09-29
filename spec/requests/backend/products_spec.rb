@@ -50,14 +50,6 @@ describe 'Products', type: 'request' do
           expect { post products_path, params: { product: attributes_for(:product) } }.to change(Product, :count).by(1)
         end
       end
-
-      it 'redirects to product overview #show' do
-        Apartment::Tenant.switch(@current_company.subdomain) do
-          post products_path, params: { product: attributes_for(:product) }
-          
-          expect(response).to redirect_to products_navigator_path(Product.order(id: :desc).first.id)
-        end
-      end
     end
 
     context 'with invalid attributes' do

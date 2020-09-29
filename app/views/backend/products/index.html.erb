@@ -34,7 +34,7 @@
 
 <div class="panel">
     <div class="row center-align">
-        <%= render 'partials/subnav_link', path: '', text: 'Filters', icon_key: 'filter_list', class_name: 'filter-icon' %>
+        <%= link_to icon('filter_list', 'left') + t('.filters'), '#', class: 'btn waves-effect waves-light filter-icon' %>
     </div>
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %><span class="badge">total  <%= @products.count %></span></h4>
@@ -77,10 +77,6 @@
         $('.modal').modal();
 
         $('.dropdown-trigger').dropdown();
-
-        $('.filter-icon').click(function(){
-            $('.filters').toggleClass('hide');
-        })
 
         // Autocomplete for Products
 

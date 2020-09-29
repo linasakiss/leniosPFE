@@ -484,6 +484,7 @@ de:
       index:
         add_product: Artikel hinzufügen
         all: Alle
+        filters: Filter
         final_product: Fertiges Produkt
         no_article_found: Keine Artikel gefunden. Zuerst Artikel hinzufügen.
         panel_heading: Liste der Produkte
