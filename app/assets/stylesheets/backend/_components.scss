@@ -741,4 +741,8 @@
     padding: 1em;
     background-color: #efefef;
     border-radius: $bivision-border-radius;
+
+    @media (prefers-color-scheme: dark) {
+        background-color: $element-dark-bg;
+    }
 }
