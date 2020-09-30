@@ -20,7 +20,7 @@ module Backend
     def create
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_product') if params[:product].blank?
 
-      component = Product.find_or_create_by(name: params[:product])
+      component = Product.find_or_create_by(name: params[:product].strip)
       @association = Association.new(association_params)
       @association.component = component
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
@@ -39,6 +39,7 @@ module Backend
 
     def update
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
+      
       respond_to do |format|
         if @association.update(association_params)
           format.html { redirect_to products_navigator_path(@association.final_product, anchor: 'product-structure'), notice: t('.association_updated') }
