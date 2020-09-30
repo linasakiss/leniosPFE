@@ -946,6 +946,7 @@ fr:
         ordering_board: Tableau des Commandes
       settings_nav:
         automation_settings: Automatisation
+        downtime_issues: Downtime issues
         product_categories: Catégories Des Articles
       sidenav_core:
         board: Tableau de bord

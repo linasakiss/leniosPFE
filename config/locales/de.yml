@@ -211,6 +211,7 @@ de:
       company_type: Art des Unternehmens
       customer: Kunde
       delivery_note: Lieferschein
+      downtime_issue: Catégorie de type d'arrêt
       inventory: Inventar
       order: Bestellung
       portal: Portal
@@ -424,7 +425,6 @@ de:
         category_navigator: Navigateur des Catégories
         no_downtime_issue_found: No downtime issue found
         panel_heading: Panel heading
-        product_navigator: Product navigator
       new:
         link: Link
         panel_heading: Panel heading
@@ -946,6 +946,7 @@ de:
         ordering_board: Bestellungsübersicht
       settings_nav:
         automation_settings: Automatisierung
+        downtime_issues: Downtime issues
         product_categories: Artikel Kategorien
       sidenav_core:
         board: Dashboard
