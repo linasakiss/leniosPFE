@@ -425,7 +425,6 @@ fr:
         category_navigator: Navigateur des Catégories
         no_downtime_issue_found: Aucune Catégorie de type d'arrêt Trouvée
         panel_heading: Liste des Catégories de type d'arrêt
-        product_navigator: Product navigator
       new:
         link: Retour
         panel_heading: Ajouter une Catégorie de type d'arrêt
