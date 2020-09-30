@@ -46,13 +46,11 @@ module Backend
     end
 
     def destroy
-      def destroy
         @downtime_issue.destroy
         respond_to do |format|
           format.html { redirect_to downtime_issues_url, notice: t(".destroyed") }
           format.json { head :no_content }
         end
-      end
     end
 
     private

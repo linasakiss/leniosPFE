@@ -111,7 +111,7 @@
     <% if @current_company.company_type.stock %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
-          <li class="<%= 'active' if ( controller_name == 'product_categories' || controller_name == 'automation_settings') %>">
+          <li class="<%= 'active' if ( controller_name == 'product_categories' || controller_name == 'automation_settings' || controller_name == 'dowtime_issues') %>">
             <a class="collapsible-header"><%= t('.settings')%> <i class="material-icons">arrow_drop_down</i></span></a>
             <div class="collapsible-body">
               <%= render 'layouts/navs/settings_nav' %>

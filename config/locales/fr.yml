@@ -35,6 +35,8 @@ fr:
         number: Numéro
         order: Commande
         warehouse: Entrepot / Magasin
+      downtime_issue:
+        name: Name
       inventory:
         agree: Valider
         bad_quantity: Seuil Quantitée a Marquer en rouge
@@ -209,6 +211,7 @@ fr:
       company_type: type de la société
       customer: Client
       delivery_note: Bon de Livraison
+      downtime_issue: Catégorie de type d'arrêt
       inventory: Inventaire
       order: Commande
       portal: Portail
@@ -302,6 +305,10 @@ fr:
         edit: Modifier
         index: Bons de livraison
         new: créer un bon de Livraison
+      downtime_issues:
+        edit: Modifier
+        index: Catégories de type d’arret
+        new: Nouveau
       edit: Modifier
       inventory_items:
         new: Ajouter article
@@ -400,6 +407,30 @@ fr:
         warehouse_shop: " Entrepot / Magazin"
       update:
         updated: Le bon de livraison a été mis à jour avec succès.
+    downtime_issues:
+      create:
+        notice: La catégorie de type d’arrêt a été créé avec succès
+      destroy:
+        destroyed: La Catégorie de type d’arrêt a été detruite avec succès
+      downtime_issue:
+        confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
+      edit:
+        link: Retour
+        panel_heading: Modifier de type d’arrêt
+      header:
+        delete: Supprimer
+        edit: Modifier
+      index:
+        add_downtime_issue: Ajouter une Catégorie de type d'arrêt
+        category_navigator: Navigateur des Catégories
+        no_downtime_issue_found: Aucune Catégorie de type d'arrêt Trouvée
+        panel_heading: Liste des Catégories de type d'arrêt
+        product_navigator: Product navigator
+      new:
+        link: Retour
+        panel_heading: Ajouter une Catégorie de type d'arrêt
+      update:
+        updated: La Catégorie type d'arrêt a été mis a jour
     pages:
       foreign_portals:
         supplier_portals: Liste des Portails (Fournisseurs)

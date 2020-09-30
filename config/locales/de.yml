@@ -35,6 +35,8 @@ de:
         number: Anzahl
         order: Bestellung
         warehouse: Lager / Geschäft
+      downtime_issue:
+        name: Name
       inventory:
         agree: Weiter
         bad_quantity: Seuil Quantitée a Marquer en rouge
@@ -302,6 +304,10 @@ de:
         edit: Bearbeiten
         index: Lieferscheine
         new: Erstellen Sie einen Lieferschein
+      downtime_issues:
+        edit: Edit
+        index: Catégories de type d’arret
+        new: New
       edit: Bearbeiten
       inventory_items:
         new: Artikel hinzufügen
@@ -400,6 +406,30 @@ de:
         warehouse_shop: " Lager / Geschäft"
       update:
         updated: Der Lieferschein wurde erfolgreich aktualisiert.
+    downtime_issues:
+      create:
+        notice: Notice
+      destroy:
+        destroyed: Destroyed
+      downtime_issue:
+        confirmation_message: Confirmation message
+      edit:
+        link: Link
+        panel_heading: Panel heading
+      header:
+        delete: Delete
+        edit: Edit
+      index:
+        add_downtime_issue: Add downtime issue
+        category_navigator: Navigateur des Catégories
+        no_downtime_issue_found: No downtime issue found
+        panel_heading: Panel heading
+        product_navigator: Product navigator
+      new:
+        link: Link
+        panel_heading: Panel heading
+      update:
+        updated: Updated
     pages:
       foreign_portals:
         supplier_portals: Portals Liste (Liferanten)

@@ -1,4 +1,5 @@
 <ul>
   <li class="<%= 'active' if (controller_name == 'product_categories' ) %>"><%= link_to product_categories_path do %> <%= icon 'category' %> <%= t('.product_categories')%><% end %></li>
+  <li class="<%= 'active' if (controller_name == 'downtime_issues' ) %>"><%= link_to downtime_issues_path do %> <%= icon 'category' %> <%= t('.downtime_issues')%><% end %></li>
   <li class="<%= 'active' if (controller_name == 'automation_settings' ) %>"><%= link_to automation_settings_path do %> <%= icon 'all_inclusive' %> <%= t('.automation_settings')%><% end %></li>
 </ul>
