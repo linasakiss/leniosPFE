@@ -409,9 +409,9 @@ fr:
         updated: Le bon de livraison a été mis à jour avec succès.
     downtime_issues:
       create:
-        notice:  Le Type d’arrêt a été créé avec succès
+        notice: Le Type d’arrêt a été créé avec succès
       destroy:
-        destroyed:  Le Type d’arrêt a été detruit avec succès
+        destroyed: Le Type d’arrêt a été detruit avec succès
       downtime_issue:
         confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
       edit:
