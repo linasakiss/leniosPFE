@@ -19,9 +19,6 @@
         </div>
     </div>
     <div class="panel-body">
-        <div class="row center-align">
-            <%= link_to t('.category_navigator'), overview_products_navigator_index_path, class: 'btn' %>
-        </div>
       <% if @downtime_issues.any? %>
         <table class="highlight centered responsive-table">
           <%= render 'header' %>

@@ -36,7 +36,7 @@ fr:
         order: Commande
         warehouse: Entrepot / Magasin
       downtime_issue:
-        name: Name
+        name: Nom
       inventory:
         agree: Valider
         bad_quantity: Seuil Quantitée a Marquer en rouge
@@ -211,7 +211,7 @@ fr:
       company_type: type de la société
       customer: Client
       delivery_note: Bon de Livraison
-      downtime_issue: Catégorie de type d'arrêt
+      downtime_issue: Type d’arrêt
       inventory: Inventaire
       order: Commande
       portal: Portail
@@ -409,9 +409,9 @@ fr:
         updated: Le bon de livraison a été mis à jour avec succès.
     downtime_issues:
       create:
-        notice: La catégorie de type d’arrêt a été créé avec succès
+        notice:  Le Type d’arrêt a été créé avec succès
       destroy:
-        destroyed: La Catégorie de type d’arrêt a été detruite avec succès
+        destroyed:  Le Type d’arrêt a été detruit avec succès
       downtime_issue:
         confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
       edit:
@@ -421,15 +421,14 @@ fr:
         delete: Supprimer
         edit: Modifier
       index:
-        add_downtime_issue: Ajouter une Catégorie de type d'arrêt
-        category_navigator: Navigateur des Catégories
-        no_downtime_issue_found: Aucune Catégorie de type d'arrêt Trouvée
-        panel_heading: Liste des Catégories de type d'arrêt
+        add_downtime_issue: Ajouter un Type d’arrêt
+        no_downtime_issue_found: Aucun Type d’arrêt Trouvé
+        panel_heading: Liste des Types d'arrêt
       new:
         link: Retour
-        panel_heading: Ajouter une Catégorie de type d'arrêt
+        panel_heading: Ajouter un Type d’arrêt
       update:
-        updated: La Catégorie type d'arrêt a été mis a jour
+        updated: Le Type d'arrêt a été mis a jour
     pages:
       foreign_portals:
         supplier_portals: Liste des Portails (Fournisseurs)
@@ -946,7 +945,7 @@ fr:
         ordering_board: Tableau des Commandes
       settings_nav:
         automation_settings: Automatisation
-        downtime_issues: Downtime issues
+        downtime_issues: Types d'arrêt
         product_categories: Catégories Des Articles
       sidenav_core:
         board: Tableau de bord

@@ -211,7 +211,7 @@ de:
       company_type: Art des Unternehmens
       customer: Kunde
       delivery_note: Lieferschein
-      downtime_issue: Catégorie de type d'arrêt
+      downtime_issue: Ausfallzeit Ursachen
       inventory: Inventar
       order: Bestellung
       portal: Portal
@@ -306,9 +306,9 @@ de:
         index: Lieferscheine
         new: Erstellen Sie einen Lieferschein
       downtime_issues:
-        edit: Edit
-        index: Catégories de type d’arret
-        new: New
+        edit: Bearbeiten
+        index: Ausfallzeit Ursachen
+        new: Neu
       edit: Bearbeiten
       inventory_items:
         new: Artikel hinzufügen
@@ -409,27 +409,26 @@ de:
         updated: Der Lieferschein wurde erfolgreich aktualisiert.
     downtime_issues:
       create:
-        notice: Notice
+        notice: Ursache wurde erfolgreich erstellt
       destroy:
-        destroyed: Destroyed
+        destroyed: Ursache wurde entfernt
       downtime_issue:
-        confirmation_message: Confirmation message
+        confirmation_message: Wollen Sie diese Ursache definitiv löschen?
       edit:
-        link: Link
-        panel_heading: Panel heading
+        link: Zurück
+        panel_heading: Ursache bearbeiten
       header:
-        delete: Delete
-        edit: Edit
+        delete: Löschen
+        edit: Bearbeiten
       index:
-        add_downtime_issue: Add downtime issue
-        category_navigator: Navigateur des Catégories
-        no_downtime_issue_found: No downtime issue found
-        panel_heading: Panel heading
+        add_downtime_issue: Ausfallzeit Ursache hinzufügen
+        no_downtime_issue_found: Keine Ausfallzeit Ursachen hinterlegt.
+        panel_heading: Ursache bearbeiten
       new:
-        link: Link
-        panel_heading: Panel heading
+        link: Zurück
+        panel_heading: Ursache bearbeiten
       update:
-        updated: Updated
+        updated: Ausfallzeit Ursache wurde bearbeitet
     pages:
       foreign_portals:
         supplier_portals: Portals Liste (Liferanten)
@@ -946,7 +945,7 @@ de:
         ordering_board: Bestellungsübersicht
       settings_nav:
         automation_settings: Automatisierung
-        downtime_issues: Downtime issues
+        downtime_issues: Ausfallzeit Ursachen
         product_categories: Artikel Kategorien
       sidenav_core:
         board: Dashboard

@@ -3,7 +3,7 @@ module Backend
     before_action :set_downtime_issue, only: %i[show edit update destroy]
 
     def index
-      @downtime_issues = DowntimeIssue.filtred_params(params).order(created_at: :asc).paginate(page: params[:page], per_page: 500)
+      @downtime_issues = DowntimeIssue.filtred_params(params).order(created_at: :asc).paginate(page: params[:page], per_page: 50)
     end
 
     def edit
