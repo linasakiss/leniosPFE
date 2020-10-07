@@ -182,6 +182,10 @@ de:
           attributes:
             subdomain:
               not_authorized: ist nicht erlaubt. Bitte wählen Sie eine andere Subdomain
+        downtime_issue:
+          attributes:
+            name:
+              exists_already: existiert bereits
         portal:
           attributes:
             supplier_customer_id:

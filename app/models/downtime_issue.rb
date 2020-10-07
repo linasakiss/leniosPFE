@@ -1,6 +1,6 @@
 class DowntimeIssue < ApplicationRecord
   validates :name, presence: true
-  validates :name, uniqueness: { message: "La Catégorie existe deja" }
+  validates :name, uniqueness: { message: :exists_already }
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
