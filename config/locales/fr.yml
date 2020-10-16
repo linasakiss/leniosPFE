@@ -311,7 +311,7 @@ fr:
         new: créer un bon de Livraison
       downtime_issues:
         edit: Modifier
-        index: Catégories de type d’arret
+        index: Designation du type d'arrêt
         new: Nouveau
       edit: Modifier
       inventory_items:
