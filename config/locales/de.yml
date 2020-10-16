@@ -35,6 +35,8 @@ de:
         number: Anzahl
         order: Bestellung
         warehouse: Lager / Geschäft
+      downtime_issue:
+        name: Name
       inventory:
         agree: Weiter
         bad_quantity: Seuil Quantitée a Marquer en rouge
@@ -180,6 +182,10 @@ de:
           attributes:
             subdomain:
               not_authorized: ist nicht erlaubt. Bitte wählen Sie eine andere Subdomain
+        downtime_issue:
+          attributes:
+            name:
+              exists_already: existiert bereits
         portal:
           attributes:
             supplier_customer_id:
@@ -209,6 +215,7 @@ de:
       company_type: Art des Unternehmens
       customer: Kunde
       delivery_note: Lieferschein
+      downtime_issue: Ausfallzeit Ursachen
       inventory: Inventar
       order: Bestellung
       portal: Portal
@@ -302,6 +309,10 @@ de:
         edit: Bearbeiten
         index: Lieferscheine
         new: Erstellen Sie einen Lieferschein
+      downtime_issues:
+        edit: Bearbeiten
+        index: Ausfallzeit Ursachen
+        new: Neu
       edit: Bearbeiten
       inventory_items:
         new: Artikel hinzufügen
@@ -400,6 +411,28 @@ de:
         warehouse_shop: " Lager / Geschäft"
       update:
         updated: Der Lieferschein wurde erfolgreich aktualisiert.
+    downtime_issues:
+      create:
+        notice: Ursache wurde erfolgreich erstellt
+      destroy:
+        destroyed: Ursache wurde entfernt
+      downtime_issue:
+        confirmation_message: Wollen Sie diese Ursache definitiv löschen?
+      edit:
+        link: Zurück
+        panel_heading: Ursache bearbeiten
+      header:
+        delete: Löschen
+        edit: Bearbeiten
+      index:
+        add_downtime_issue: Ausfallzeit Ursache hinzufügen
+        no_downtime_issue_found: Keine Ausfallzeit Ursachen hinterlegt.
+        panel_heading: Ursache bearbeiten
+      new:
+        link: Zurück
+        panel_heading: Ursache bearbeiten
+      update:
+        updated: Ausfallzeit Ursache wurde bearbeitet
     pages:
       foreign_portals:
         supplier_portals: Portals Liste (Liferanten)
@@ -916,6 +949,7 @@ de:
         ordering_board: Bestellungsübersicht
       settings_nav:
         automation_settings: Automatisierung
+        downtime_issues: Ausfallzeit Ursachen
         product_categories: Artikel Kategorien
       sidenav_core:
         board: Dashboard

@@ -1,0 +1,26 @@
+<%= form_for(@downtime_issue) do |f| %>
+    <% if @downtime_issue.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@downtime_issue.errors.count, "error") %> prohibited this downtime_issue from being saved:</h2>
+
+            <ul>
+                <% @downtime_issue.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field" >
+        <i class="material-icons prefix">category</i>
+        <%= f.label :name %>
+        <%= f.text_field :name %>
+    </div>
+    <br>
+    
+    <br>
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+    <br>
+<% end %>

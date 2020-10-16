@@ -175,6 +175,7 @@ Rails.application.routes.draw do
       end
 
       resources :product_categories
+      resources :downtime_issues
       resources :products do
         member do
           patch 'update_picture', constraints: {format: :js}
