@@ -1,0 +1,43 @@
+require 'rails_helper'
+
+RSpec.describe 'DowntimeIssue management', type: :system, js: true do
+  include SpecHelpers
+
+  before do
+    setup_account_and_sign_in
+    seed_downtime_issue
+    host! "http://#{@current_company.subdomain}.lvh.me"
+  end
+
+  it 'enables me to create a downtime_issue' do
+    visit '/downtime_issues'
+    click_link 'add_circle_outline'
+
+    fill_in 'downtime_issue[name]', with: 'categorie_x'
+    click_button 'commit'
+
+    expect(page).to have_text('categorie_x')
+  end
+
+  it 'enables me to edit a downtime_issue' do
+    visit '/downtime_issues'
+
+    click_link 'edit'
+
+    fill_in 'downtime_issue[name]', with: 'categorie_y'
+
+    click_button 'commit'
+
+    expect(page).to have_text('categorie_y')
+  end
+
+  it 'enables me to delete a downtime_issue' do
+    visit '/downtime_issues'
+
+    click_link 'delete'
+
+    accept_alert
+
+    expect(page).to_not have_text(@downtime_issue.name)
+  end
+end
