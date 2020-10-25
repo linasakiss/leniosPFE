@@ -70,16 +70,16 @@
                 
                 <tr>
                   <td><strong>Total</strong></td>
-                  <td><strong><%= total_consumed = component_quantities.values.sum.round(2) %></strong></td>
-                  <td><strong><%= total_wasted = @categories_components_waste[product_category].values.sum.round(2) %></strong></td>
+                  <td><strong><%= formatted_number total_consumed = component_quantities.values.sum.round(2) %></strong></td>
+                  <td><strong><%= formatted_number total_wasted = @categories_components_waste[product_category].values.sum.round(2) %></strong></td>
                   <td><strong><%= "#{total_wasted&.percent_of(total_consumed)&.round(2)} %" || '0 %' %></strong></td>
                 </tr>
 
                 <% component_quantities.each do |component, quantity| %>
                   <tr>
                     <td><%=  component %></td>
-                    <td><%= quantity&.round(2) %></td>
-                    <td><%= @categories_components_waste[product_category][component]&.round(2) || 0 %></td>
+                    <td><%= formatted_number quantity&.round(2) %></td>
+                    <td><%= formatted_number @categories_components_waste[product_category][component]&.round(2) || 0 %></td>
                     <td><%= "#{ @categories_components_waste[product_category][component]&.percent_of(quantity)&.round(2) } %" || '0 %' %></td>  
                   </tr>
                 <% end %>
@@ -104,14 +104,6 @@
   </div>
 <% end %>
 
-<% if false %>
-  
-  <div class="row mb-0">
-    <ul class="z-depth-4 bivision-border p-1 amber lighten-2">
-      <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= sum_all_hash_values(@machines_products_quantity) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= sum_all_hash_values(@machines_products_duration) %> </strong> |  <%= t('activerecord.attributes.production.labor_time') %> : <strong><%= sum_all_hash_values(@machines_products_labor_time) %></strong>
-    </ul>
-  </div>
-<% end %>
 
 
 

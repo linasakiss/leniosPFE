@@ -46,7 +46,7 @@ class Company < ApplicationRecord
   has_many :portal_purchase_orders, through: :foreign_portals, source: :portal_orders
 
   # Callbacks
-  after_create :create_tenant, :create_roles
+  after_create :create_tenant, :seed_default_data
 
   store_attributes :settings do
     production_auto_sync_final_products_stock Boolean, default: true
@@ -61,6 +61,19 @@ class Company < ApplicationRecord
     Apartment::Tenant.switch(subdomain) do
       ROLES.each do |role|
         Role.find_or_create_by(name: role)
+      end
+    end
+  end
+
+  def seed_default_data
+    create_roles
+    seed_downtime_issues
+  end
+
+  def seed_downtime_issues
+    Apartment::Tenant.switch(subdomain) do
+      DOWNTIME_ISSUES_DEFAULTS.each do |downtime_issue|
+        DowntimeIssue.find_or_create_by(slug: downtime_issue)
       end
     end
   end

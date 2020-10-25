@@ -46,3 +46,23 @@ function copyClipboard(elem, toast) {
 function send_toast(content){
   M.toast({html: content});
 }
+
+function ux_search(input, collection_id, element_class) {
+  filter = input.value.toUpperCase();
+  collection = document.getElementById(collection_id);
+  elem = collection.getElementsByClassName(element_class);
+
+  for (i = 0; i < elem.length; i++) {
+
+    txtValue = elem[i].textContent || elem[i].innerText;
+    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+      elem[i].style.display = "";
+    } else {
+      elem[i].style.display = "none";
+    }
+  }
+}
+
+function toggle(element_class) {
+  $("." + element_class).toggleClass("hide");
+}

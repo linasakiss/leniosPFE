@@ -30,7 +30,7 @@
       </div>
       <div class="infos">
         <% unless workorder.complete? %>
-          <%= "#{workorder&.user&.firstname}  #{workorder&.user&.lastname}" %> <%= icon('person', 'tiny') %> |
+          <%= "#{workorder&.user&.full_name}" %> <%= icon('person', 'tiny') %> |
           <b> <%= t('.deadline') %>: </b><span class="<%= duedate_to_color(workorder.order.duedate) %>"><%= l(workorder.order.duedate, format: '%d %b') %> </span>
 
           <br>

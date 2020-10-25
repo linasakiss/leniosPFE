@@ -3,7 +3,9 @@
   <%= bc_link t('backend.breadcrumb.bi') %>
   <%= bc_link t('backend.breadcrumb.machines.index') %>
 <% end %>
+
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_machines_path %>
+
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? %>">
   <!-- Users Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
@@ -48,16 +50,16 @@
               <tbody>
                 <tr>
                   <td><strong>Total</strong></td>
-                  <td><strong><%= product_quantities.values.sum.round(0) %></strong></td>
-                  <td><strong><%= @machines_products_duration[machine].values.sum.round(2) %></strong></td>
-                  <td><strong><%= @machines_products_labor_time[machine].values.sum.round(2) %></strong></td>
+                  <td><strong><%= formatted_number product_quantities.values.sum.round(0) %></strong></td>
+                  <td><strong><%= formatted_number @machines_products_duration[machine].values.sum.round(2) %></strong></td>
+                  <td><strong><%= formatted_number @machines_products_labor_time[machine].values.sum.round(2) %></strong></td>
                 </tr>
                 <% product_quantities.each do |product, quantity| %>
                   <tr>
                     <td><%=  product %></td>
-                    <td><%= quantity.round(0) %></td>
-                    <td><%= @machines_products_duration[machine][product].round(2) %></td>
-                    <td><%= @machines_products_labor_time[machine][product].round(2) %></td>
+                    <td><%= formatted_number quantity.round(0) %></td>
+                    <td><%= formatted_number @machines_products_duration[machine][product].round(2) %></td>
+                    <td><%= formatted_number @machines_products_labor_time[machine][product].round(2) %></td>
                   </tr>
                 <% end %>
               </tbody>

@@ -14,7 +14,7 @@
     <div class="input-field" >
         <i class="material-icons prefix">category</i>
         <%= f.label :name %>
-        <%= f.text_field :name %>
+        <%= f.text_field :name, value: @downtime_issue.safe_name %>
     </div>
     <br>
     

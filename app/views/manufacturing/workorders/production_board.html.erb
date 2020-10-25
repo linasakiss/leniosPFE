@@ -4,12 +4,17 @@
 <% end %>
 
 <div class="row">
-  <div class=" col m3 s12 center-align full-height-scrollable-column">
-    <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">access_time</i> <%= t('.pending') %></h5>
-
+  <div class="panel col m3 s12 center-align full-height-scrollable-column" id="pending-workorders">
+    <div class="input-field col s12">
+      <i class="material-icons prefix">search</i>
+      <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'pending-workorders', 'workorder')", autocomplete: "off" } %>
+      <%= label_tag :search, t('.search') %>
+    </div>
+    
     <div class="panel pending-cards drop-column workorders-cards">
       <div class="panel-heading workorders-header">
         <h4><%= t('.final_product_workorders') %></h4>
+        <small><%= t('.pending') %></small>
       </div>
       <%= render @open_workorders %>
       <% unless @open_workorders.any? %>
@@ -23,6 +28,7 @@
     <div class="panel drop-column-internal internal-workorders-cards">
       <div class="panel-heading workorders-header">
         <h4><%= t('.internal_workorders') %></h4>
+        <small class="ml-3"><%= t('.pending') %></small>
         <div class="action-box">
           <%= link_to icon('add_circle_outline'), new_internal_orders_path, class: "btn-floating #{ 'pulse' unless User.any? }" %>
         </div>
@@ -64,7 +70,7 @@
     <% end %>
   </div>
 
-  <div class="done col s12 m2 center-align full-height-scrollable-column">
+  <div class="panel done col s12 m2 center-align full-height-scrollable-column">
     <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> <%= t('.done') %></h5>
     <div class="drop-column">
       <%= render @closed_workorders %>

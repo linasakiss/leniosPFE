@@ -31,7 +31,7 @@ class Production < ApplicationRecord
 
     result = current_scope || self
 
-    result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
+    result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
     result = result.where("productions.date >= ?", params[:since]) if params[:since]
 

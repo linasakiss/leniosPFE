@@ -68,16 +68,16 @@
               <tbody>
                 <tr>
                   <td><strong>Total</strong></td>
-                  <td><strong><%= product_quantities.values.sum.round %></strong></td>
-                  <td><strong><%= @categories_products_duration[category].values.sum.round(2) %></strong></td>
-                  <td><strong><%= @categories_products_labor_time[category].values.sum.round(2) %></strong></td>
+                  <td><strong><%= formatted_number product_quantities.values.sum.round %></strong></td>
+                  <td><strong><%= formatted_number @categories_products_duration[category].values.sum.round(2) %></strong></td>
+                  <td><strong><%= formatted_number @categories_products_labor_time[category].values.sum.round(2) %></strong></td>
                 </tr>
                 <% product_quantities.each do |product, quantity| %>
                   <tr>
                     <td><%=  product %></td>
-                    <td><%= quantity.round %></td>
-                    <td><%= @categories_products_duration[category][product].round(2) %></td>
-                    <td><%= @categories_products_labor_time[category][product].round(2) %></td>  
+                    <td><%= formatted_number quantity.round %></td>
+                    <td><%= formatted_number @categories_products_duration[category][product].round(2) %></td>
+                    <td><%= formatted_number @categories_products_labor_time[category][product].round(2) %></td>  
                     </tr>
                   <% end %>
                 </tbody>

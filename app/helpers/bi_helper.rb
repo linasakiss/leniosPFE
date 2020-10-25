@@ -1,4 +1,9 @@
 module BiHelper
+
+  def formatted_number(number)
+    number_with_delimiter(number, :delimiter => ' ')
+  end
+
   def sum_all_hash_values(hash)
     hash.values.map { |second_hash| second_hash.values.sum }.sum
   end

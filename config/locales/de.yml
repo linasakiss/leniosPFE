@@ -779,6 +779,13 @@ de:
       duration: Dauer
     labor_time_fields:
       duration: Dauer
+  defaults:
+    downtime_issues:
+      changeovers: Einstellungen und Serienwechsel
+      cleaning: Reinigung
+      final_products_inventory: Lagerstopp (Fertigprodukte)
+      personal_breaks: Personalmangel
+      raw_material: Rohmaterial Mangel
   frontend:
     pages:
       index:
@@ -1045,6 +1052,7 @@ de:
         no_internal_workorders: Es steht kein interner Gutschein aus
         no_workorders: Es steht kein Arbeitsauftrag aus
         pending: Ausstehend
+        search: Suchen
         stock_preview: Bestandsvorschau
       production_form:
         add_new_production_report: Neuer Produktionsbericht

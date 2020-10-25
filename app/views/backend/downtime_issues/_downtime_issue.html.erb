@@ -1,5 +1,5 @@
-<tr>
-  <td><%= downtime_issue.name %></td>
+<tr id="<%= dom_id downtime_issue %>">
+  <td><%= downtime_issue.safe_name %></td>
   <td>
     <%= link_to icon('edit'), edit_downtime_issue_path(downtime_issue), class: "btn-floating blue accent-1" %>
   </td>

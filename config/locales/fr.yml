@@ -312,7 +312,7 @@ fr:
         new: créer un bon de Livraison
       downtime_issues:
         edit: Modifier
-        index: Designation du type d'arrêt
+        index: Liste des types d'arrêt
         new: Nouveau
       edit: Modifier
       inventory_items:
@@ -779,6 +779,13 @@ fr:
       duration: Durée
     labor_time_fields:
       duration: Durée
+  defaults:
+    downtime_issues:
+      changeovers: Réglages et changement de série
+      cleaning: Nettoyage
+      final_products_inventory: Arrêt sur Stock (Produits finis)
+      personal_breaks: Manque d'effectif
+      raw_material: Arrêt Matière première
   frontend:
     pages:
       index:
@@ -1045,6 +1052,7 @@ fr:
         no_internal_workorders: Aucun OF interne n'est en attente
         no_workorders: Aucun Ordre de Fabrication n'est en attente
         pending: En Attente
+        search: Rechercher
         stock_preview: Aperçu sur les stocks
       production_form:
         add_new_production_report: Ajouter un rapport de Production

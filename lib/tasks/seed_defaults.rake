@@ -10,4 +10,12 @@ namespace :seed_defaults do
       end
     end
   end
+
+  desc 'seed default downtime issues in tenants'
+  task downtime_issues: :environment do
+    Company.all.each do |company|
+      puts "Creating missing default downtime issues in tenant: #{company.subdomain}"
+      company.seed_downtime_issues
+    end
+  end
 end

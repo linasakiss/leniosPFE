@@ -6,7 +6,7 @@
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path %>
 <div class="row mb-0">
   <ul class="z-depth-4 bivision-border p-1 amber lighten-2 black-text">
-    <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= @product_quantities.values.sum.round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= @product_durations.values.sum.round(2) %> </strong>
+    <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= formatted_number @product_quantities.values.sum.round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= formatted_number @product_durations.values.sum.round(2) %> </strong>
   </ul>
 </div>
 <div class="row">
@@ -14,10 +14,19 @@
     <div class="panel mt-1">
       <div class="panel-heading">
         <h4><%= t('.produced_products') %> <span class="badge">total <%= @product_quantities.count %></span></h4>
+        <div class="action-box">
+          <a class="btn-floating waves-effect waves-light" onclick="toggle('search-products')"><i class="material-icons">search</i></a>
+        </div>
+        <div class="input-field m-1 pr-2 search-products hide">
+          <i class="material-icons prefix">search</i>
+          <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'products-list', 'product-search-element')", autocomplete: "off" } %>
+          <%= label_tag :search %>
+        </div>
       </div>
+
       <div class="panel-body center-align">
         <% if @product_quantities.any? %>
-          <table class="highlight responsive-table">
+          <table class="highlight responsive-table" id="products-list">
             <thead>
               <tr>
                 <th><%= t('activerecord.attributes.production.product') %></th>
@@ -27,12 +36,12 @@
               </tr>
             </thead>
             <tbody>
-              <% @product_quantities.each_with_index do |product_quantity, index| %>
-                <tr>
+              <% @product_quantities.sort.each_with_index do |product_quantity, index| %>
+                <tr class="product-search-element">
                   <td><%=  product_name = product_quantity[0] %></td>
-                  <td><%= quantity = product_quantity[1].round(0) %></td>
-                  <td><%= duration = @product_durations[product_name].round(2) %></td>
-                  <td><%= (quantity / duration).round if !duration.zero? %></td>
+                  <td><%= formatted_number quantity = product_quantity[1].round(0) %></td>
+                  <td><%= formatted_number duration = @product_durations[product_name].round(2) %></td>
+                  <td><%= formatted_number((quantity / duration).round) if !duration.zero? %></td>
                 </tr>
               <% end %>
             </tbody>
