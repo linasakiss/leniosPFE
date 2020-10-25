@@ -1,5 +1,6 @@
 <% if production.quantity %>
   <tr>
+    <td><%= production.batch_number %></td>
     <td><%= link_to production.product.try(:name), products_navigator_path(production.product) %></td>
     <td><%= l(Date.parse(production.date), format: :long) %></td>
     <td><%= production.quantity %></td>

@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.productions.index'), productions_path %>
-    <%= bc_link @production.product&.name, production_path(@production) %>
+    <%= bc_link @production.batch_number, production_path(@production) %>
     <%= bc_link t('backend.breadcrumb.edit') %>
 <% end %>
 

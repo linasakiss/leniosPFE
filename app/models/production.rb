@@ -16,12 +16,13 @@ class Production < ApplicationRecord
 
   validates :quantity, presence: true
   validates :duration, numericality: { greater_than: 0 }
+  validates :number, uniqueness: true
 
   validates_associated :wastes
 
   after_save :check_date
 
-  after_create :apply_company_settings
+  after_create :assign_number, :apply_company_automation_settings
   before_destroy :remove_related_transaction
   after_update :run_important_update_callbacks
 
@@ -41,6 +42,18 @@ class Production < ApplicationRecord
     result = result.where(machine_id: params[:machine_id]) if params[:machine_id]
 
     result
+  end
+
+  def assign_number
+		update_column(:number, number_from_id) if number.blank?
+  end
+
+  def batch_number
+    number || number_from_id
+  end
+  
+  def number_from_id
+    (id || self.class.last&.id&.next || 1).to_s.rjust(7, '0')
   end
 
   def self.parse_duration_to_float(hh, mm)
@@ -68,7 +81,7 @@ class Production < ApplicationRecord
     super&.strftime('%d %b, %Y')
   end
 
-  def apply_company_settings
+  def apply_company_automation_settings
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
   end
 
@@ -77,7 +90,7 @@ class Production < ApplicationRecord
   end
 
   def run_important_update_callbacks
-    reset_transaction if user.company.production_auto_sync_final_products_stock
+    reset_transaction if user.company.production_auto_sync_final_products_stock && quantity_changed?
   end
 
   private

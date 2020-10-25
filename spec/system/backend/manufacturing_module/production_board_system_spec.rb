@@ -62,12 +62,18 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     click_on 'Ajouter Production'
     
-    expect(page).to have_text(@product.name)
-    expect(page).to have_text(2010)
-    expect(page).to have_text(@machine.name)
+    expect(page).to  have_text("Rapport de Production a été ajouté avec succés")
+
+    # Go to productions index
 
     visit productions_path
-    click_on @product.name
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      click_on Production.last.batch_number
+    end
+
+    expect(page).to have_text("1 h 30 m")
+    expect(page).to have_text("10.0")
     expect(page).to have_text(@product.name)
     expect(page).to have_text(5.3)
     expect(page).to have_text('component-a-1')

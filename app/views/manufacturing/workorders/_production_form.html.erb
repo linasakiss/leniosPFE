@@ -5,12 +5,28 @@
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @workorder&.user&.full_name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @workorder&.product&.name %> </b></small><br>
     <%= form_for @production, url: add_production_path, html: { method: :put } do |f| %>
+      <div class="row mb-0">
+        <div class="input-field col s6 xl3 offset-xl3">
+          <i class="material-icons prefix grey-text">date_range</i>
+          <%= f.text_field :date, value: l(Time.zone.now, format: :short), class: 'datepicker'  %>
+          <%= f.label :date, class: 'active' %>
+        </div>
+        <div class="input-field col s6 xl3">
+          <i class="material-icons prefix grey-text">confirmation_number</i>
+          <%= f.text_field :number,  value: @production.number_from_id %>
+          <%= f.label :number, class: 'active' %>
+        </div>
+      </div>
+      
+
       <%= component :duration_fields, object: @production %>
+
       <div class="input-field" style="margin-bottom: 0px;">
         <i class="material-icons prefix">add_box</i>
         <%= f.number_field :quantity, step: 0, required: true %>
         <%= f.label :quantity %>
       </div>
+
       <%= f.hidden_field :product_id, value: @workorder&.product&.id  %>
       <%= f.hidden_field :workorder_id, value: @workorder&.id %>
       <%= f.hidden_field :user_id, value: @workorder&.user&.id %>
@@ -75,5 +91,6 @@
   $(document).ready(function(){
     $('.collapsible.expandable').collapsible({accordion: false});
     $('select').formSelect();
+    $('.datepicker').datepicker()
   });
 </script>

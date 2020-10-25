@@ -103,6 +103,7 @@ fr:
         duration: Durée Machine
         labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
+        number: N° Lot
         order: Commande
         product: Article
         quantity: Qté Conforme
@@ -1028,6 +1029,8 @@ fr:
         alert: Un problème est survenu, la production n'a pas été modifiée
         notice: La Production a été modifiée avec succès
     workorders:
+      add_production:
+        success: Rapport de Production a été ajouté avec succés
       destroy:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
@@ -1067,10 +1070,10 @@ fr:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
       workorder_components:
-        create_internal_workorder: Créer OF interne
+        create_internal_workorder: Créer O.F interne
         thead:
           component: Composante
-          create_internal_workorder: Créer un OF interne
+          create_internal_workorder: Créer un O.F interne
           quantity_in_warehouses: Qté. en Stock
           required_quantity: Qté. encore requise
           total_required_quantity: Qté. requise totale

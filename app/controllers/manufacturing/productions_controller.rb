@@ -4,7 +4,7 @@ module Manufacturing
     before_action :find_production, only: %i[show edit update destroy]
 
     def index
-      @productions = Production.order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 50)
+      @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 50)
     end
 
     def show; end
@@ -64,6 +64,7 @@ module Manufacturing
         :date,
         :defective_quantity,
         :workorder_id,
+        :number,
         wastes_attributes: [:id, :product_id, :quantity, :unit]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),

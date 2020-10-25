@@ -11,17 +11,23 @@
         </div>
     <% end %>
 
+    <div class="input-field">
+        <i class="material-icons prefix">confirmation_number</i>
+        <%= f.text_field :number,  value: @production.number || @production.number_from_id %>
+        <%= f.label :number, class: 'active' %>
+    </div>
+    
     <%= component :duration_fields, object: @production %>
 
     <div class="input-field ">
         <i class="material-icons prefix">add_box</i>
-        <%= f.label :quantitée %>
+        <%= f.label :quantity %>
         <%= f.number_field :quantity, step: 0 %>
     </div>
     <div class="input-field">
         <i class="material-icons prefix">timer</i>
         <%= f.label :date %>
-        <%= f.text_field :date, class: 'datepicker' %>
+        <%= f.text_field :date, class: 'datepicker', value: l(Time.zone.now, format: :short) %>
     </div>
     <div class="input-field">
       <p> <%= f.label :product %></p>

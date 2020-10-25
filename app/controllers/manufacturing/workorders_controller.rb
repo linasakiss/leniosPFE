@@ -47,7 +47,7 @@ module Manufacturing
       production = Production.new(production_params)
       if production.save
         Workorder.find(production_params[:workorder_id]).update(machine: nil)
-        redirect_to production_board_path
+        redirect_to production_board_path, notice: t('.success')
       else
         redirect_to production_board_path, alert: production.errors.full_messages.join(' | ')
       end
@@ -96,6 +96,8 @@ module Manufacturing
         :workorder_id,
         :quantity,
         :defective_quantity,
+        :number,
+        :date,
         wastes_attributes: [:product_id, :quantity, :unit]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),

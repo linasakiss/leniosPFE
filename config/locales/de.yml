@@ -103,6 +103,7 @@ de:
         duration: Dauer
         labor_time: Arbeitszeit
         machine: Station / Kette
+        number: 'Serien N:'
         order: Bestellung
         product: Artikel
         quantity: Menge
@@ -1028,6 +1029,8 @@ de:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
         notice: Die Produktion wurde erfolgreich geändert
     workorders:
+      add_production:
+        success: Produktionsbericht wurde erfolgreich hinzugefügt.
       destroy:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht

@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
   <%= bc_link 'Dashboard', root_path %>
   <%= bc_link 'Productions', productions_path %>
-  <%= bc_link 'Show' %>
+  <%= bc_link @production.batch_number %>
 <% end %>
 <% content_for :subnav do %>
   <div class="center-align">
@@ -16,7 +16,7 @@
 
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.panel_heading') %> : <%= @production.id %></h4>
+    <h4><%= t('.panel_heading') %> : <%= @production.batch_number %></h4>
   </div>
   <div class="panel-body">
     <div class="row">
