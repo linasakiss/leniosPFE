@@ -29,7 +29,7 @@
                   <td><%= l(Date.parse(production.date), format: :long) %></td>
                   <td><%= production.quantity %></td>
                   <td><%= production.human_readable_duration %></td>
-                  <td><%= link_to production.user.firstname, production.user %></td>
+                  <td><%= link_to production.user.full_name, production.user %></td>
                   <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
                   <td><%= production&.machine.try(:name) %></td>
                   <td style="display: -webkit-inline-box;">
