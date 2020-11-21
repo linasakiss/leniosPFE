@@ -35,16 +35,24 @@
                     <dd><%=  t('.code') %></dd>
                 </dl>
             </div>
-            <div class="col s6">
+        </div>
+        <div class="row scroll-x">
+            <div class="col s4">
                 <dl class="info-caption">
                     <dt><%= bool_to_icon(@product.is_component) %></dt>
-                    <dd><%=  t('.raw_material') %></dd>
+                    <dd><%=  t('activerecord.attributes.product.is_component') %></dd>
                 </dl>
             </div>
-            <div class="col s6">
+            <div class="col s4">
+                <dl class="info-caption">
+                    <dt><%= bool_to_icon(@product.is_semi_finished) %></dt>
+                    <dd><%=  t('activerecord.attributes.product.is_semi_finished') %></dd>
+                </dl>
+            </div>
+            <div class="col s4">
                 <dl class="info-caption">
                     <dt><%= bool_to_icon(@product.is_final_product) %></dt>
-                    <dd><%=  t('.final_product') %></dd>
+                    <dd><%=  t('activerecord.attributes.product.is_final_product') %></dd>
                 </dl>
             </div>
         </div>

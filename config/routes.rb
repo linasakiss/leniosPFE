@@ -197,7 +197,12 @@ Rails.application.routes.draw do
 
     namespace :bi do
       namespace :manufacturing do
-        resources :products, only: [:index]
+        resources :products, only: [:index] do
+          collection do
+            get 'semi_finished'
+            get 'productions'
+          end
+        end
         resources :machines, only: [:index]
         resources :wastes, only: [:index]
         resources :product_categories, only: [:index]

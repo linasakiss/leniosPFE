@@ -14,7 +14,7 @@ module Backend
     end
 
     def new
-      @product = Product.new
+      @product = Product.new(is_final_product: true)
     end
 
     def edit; end
@@ -97,7 +97,7 @@ module Backend
     end
 
     def product_params
-      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_final_product, :reference, :customer_reference, :product_category, :code, custom_fields: {})
+      params.require(:product).permit(:name, :quantity, :is_component, :tag_name, :is_semi_finished, :is_final_product, :reference, :customer_reference, :product_category, :code, custom_fields: {})
     end
 
     def picture_params

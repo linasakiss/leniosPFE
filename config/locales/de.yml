@@ -87,6 +87,9 @@ de:
         user_uuid: Nutzer
       product:
         Type: Typ
+        is_component: Rohrmaterial / Komponente
+        is_final_product: Fertigerzeugnis
+        is_semi_finished: Halbfabrikat
         name: Name
         product_category: Artikel Kategorie
         quantity: Menge
@@ -345,6 +348,7 @@ de:
         navigator: Artikel-Navigator
         new: Neu
         new_buy_price: Kaufpreis hinzufügen
+        semi_finished: Halbfabrikate
       purchase_orders:
         board: Portal Bestellungen
       suppliers:
@@ -509,8 +513,6 @@ de:
         article_references: Artikelreferenzen? (Optional)
         code: Barcode / QR-Code
         customer_reference: Kundenreferenz
-        is_component: Rohstoff
-        is_final: Fertiges Produkt
         reference: Artikelreferenz
       header:
         action: Lageraktion
@@ -539,9 +541,7 @@ de:
           add_sell_purchase_price: Fügen Sie diesem Artikel einen Kaufpreis oder einen Verkaufspreis hinzu
           code: Barcode / QR-Code
           customer_reference: Kundenreferenz
-          final_product: Fertiges Produkt
           price_history: Preisentwicklung
-          raw_material: Rohstoff
           reference: Referenz
           refresh_sel_price: Aktualisieren Sie den Kauf- und Verkaufspreis
           selling_price: Verkaufspreis
@@ -745,17 +745,21 @@ de:
           no_final_product_categories: Sie haben noch keine Kategorien (Fertig Produkte) hinzugefügt.
           products_categories_percentage: Stückzahl Konforme Produkte nach Kategorien (in %)
       products:
-        index:
+        main_report:
           article_durations: Dauer der hergestellten Artikeln (in Std)
           article_quantities: Anzahl der hergestellten Artikeln (in Stück)
           article_quantities_percentage: Menge der produzierten Artikel (in%)
+          close: Schließen
           no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern
           produced_products: Hergestellt Artikeln
+        productions:
+          close: Schließen
       shared:
         navigation:
           machines: Maschinen / Anlagen
           product_categories: Produkt Kategorien
           products: Produkte
+          semi_finished: Halbfabrikate
           since: Von
           till: Bis
           waste: Rohmaterial / Abfälle

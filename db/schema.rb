@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_25_101908) do
+ActiveRecord::Schema.define(version: 2020_11_08_170907) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -368,6 +368,7 @@ ActiveRecord::Schema.define(version: 2020_10_25_101908) do
     t.hstore "custom_fields"
     t.bigint "foreign_portal_id"
     t.bigint "product_category_id"
+    t.boolean "is_semi_finished"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"

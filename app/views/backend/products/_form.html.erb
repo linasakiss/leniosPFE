@@ -24,23 +24,26 @@
         <%= text_field_tag :product_category ,@product.product_category&.name, class: 'product_category-autocomplete', id: 'autocomplete-input' %>
     </div>
 
-    <br>
-
-    <div class="row input-field">
-        <div class="col s12 m5 offset-m2">
+    <div class="row input-field pl-3">
+        <div class="col s12 m4 mb-1">
           <label>
             <%= f.check_box :is_component %>
-            <span> <b>  <%= f.label :raw_material,  t('.is_component') %> </b>   </span>
+            <span> <b><%= f.label :is_component %></b>   </span>
            </label>
-         </div>
-         <div class="col s12 m5">
+        </div>
+        <div class="col s12 m4 mb-1">
+           <label>
+             <%= f.check_box :is_semi_finished %>
+             <span> <b>  <%= f.label :is_semi_finished %> </b>   </span>
+          </label>
+        </div>
+        <div class="col s12 m4 mb-1">
            <label>
              <%= f.check_box :is_final_product %>
-             <span> <b>  <%= f.label :final_product, t('.is_final') %> </b>   </span>
-            </label>
+             <span> <b>  <%= f.label :is_final_product %> </b>   </span>
+          </label>
         </div>
     </div>
-    <br>
     <ul class="collapsible">
       <li>
         <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.article_references') %></div>

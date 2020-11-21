@@ -87,6 +87,9 @@ fr:
         user_uuid: Utilisateur
       product:
         Type: Type
+        is_component: Matiere première / composante
+        is_final_product: Produit fini
+        is_semi_finished: Produit semi fini
         name: Nom
         product_category: Catégorie d'article
         quantity: Quantité
@@ -345,6 +348,7 @@ fr:
         navigator: Articles
         new: Nouveau
         new_buy_price: Ajouter prix d'achat
+        semi_finished: Produits semi finis
       purchase_orders:
         board: Commandes d'achats
       suppliers:
@@ -509,8 +513,6 @@ fr:
         article_references: Références de l'article ? (Optionelle)
         code: Code-barres / QR-Code
         customer_reference: Référence client
-        is_component: Matiere Premiere
-        is_final: Produit fini
         reference: Référence de l'article
       header:
         action: Action de stock
@@ -539,9 +541,7 @@ fr:
           add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente a cet article
           code: Bar-code / QR-code
           customer_reference: Référence client
-          final_product: Produit Fini
           price_history: Historique des prix
-          raw_material: Matière première
           reference: Référence
           refresh_sel_price: Actualiser le prix d'achat et de vente
           selling_price: Prix de vente
@@ -745,17 +745,21 @@ fr:
           no_final_product_categories: Vous n'avez pas encore ajouter des categories (produits finis).
           products_categories_percentage: Qté des articles conforme produits par catégorie (en %)
       products:
-        index:
+        main_report:
           article_durations: Durée des articles produits (en H)
           article_quantities: Qté des articles produits (en Pcs)
           article_quantities_percentage: Qté des articles produits (en %)
+          close: Fermer
           no_data: Pas de donnée disponible pour la durée selectionnée
           produced_products: Articles Produits
+        productions:
+          close: Fermer
       shared:
         navigation:
           machines: Machines / Lignes
           product_categories: Catégorie/Famille d'articles
-          products: Articles
+          products: Articles finis
+          semi_finished: Semi finis
           since: Du
           till: Jusqu'au
           waste: Matière Première / Déchets

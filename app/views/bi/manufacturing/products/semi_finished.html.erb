@@ -1,0 +1,9 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi') %>
+  <%= bc_link t('backend.breadcrumb.products.semi_finished') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: semi_finished_bi_manufacturing_products_path %>
+
+<%= render 'main_report', production_filter: {semi_finished: true} %>

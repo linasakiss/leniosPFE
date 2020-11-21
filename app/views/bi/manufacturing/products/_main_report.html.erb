@@ -1,0 +1,109 @@
+<div class="row mb-0">
+  <ul class="z-depth-4 bivision-border p-1 amber lighten-2 black-text">
+    <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= formatted_number @product_quantities.values.sum.round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= formatted_number @product_durations.values.sum.round(2) %> </strong>
+  </ul>
+</div>
+<div class="row">
+  <div class="col s12 m6">
+    <div class="panel mt-1">
+      <div class="panel-heading">
+        <h4><%= t('.produced_products') %> <span class="badge">total <%= @product_quantities.count %></span></h4>
+        <div class="action-box">
+          <a class="btn-floating waves-effect waves-light" onclick="toggle('search-products')"><i class="material-icons">search</i></a>
+        </div>
+        <div class="input-field m-1 pr-2 search-products hide">
+          <i class="material-icons prefix">search</i>
+          <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'products-list', 'product-search-element')", autocomplete: "off" } %>
+          <%= label_tag :search %>
+        </div>
+      </div>
+
+      <div class="panel-body center-align">
+        <% if @product_quantities.any? %>
+          <table class="highlight responsive-table" id="products-list">
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.production.product') %></th>
+                <th><%= t('activerecord.attributes.production.quantity') %></th>
+                <th><%= t('activerecord.attributes.production.duration') %></th>
+                <th><%= t('activerecord.attributes.production.capacity') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @product_quantities.sort.each_with_index do |product_quantity, index| %>
+                <tr class="product-search-element">
+                  <td>
+                    <%  product_name = product_quantity[0] %>
+                    <%= link_to product_name, productions_bi_manufacturing_products_path({product_name: product_name, since: params[:since], till: params[:till]}.merge(production_filter)), remote: true, class: 'modal-trigger', "data-target": "modal-productions" %>
+                  </td>
+                  <td><%= formatted_number quantity = product_quantity[1].round(0) %></td>
+                  <td><%= formatted_number duration = @product_durations[product_name].round(2) %></td>
+                  <td><%= formatted_number((quantity / duration).round) if !duration.zero? %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        <% else %>
+          <%= t('.no_data').html_safe %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <div class="col s12 m6">
+    <div class="panel mt-1">
+      <div class="row">
+        <div class="col s12">
+          <ul class="tabs">
+            <li class="tab col s3"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
+            <li class="tab col s3"><a class="active" href="#bars-chart"><%= icon('insert_chart', 'vertical-mid-align grey-text') %></a></li>
+            <li class="tab col s3"><a class="active" href="#duration-donut-chart"><%= icon('timer', 'vertical-mid-align grey-text') %> <%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
+            <li class="tab col s3"><a class="active" href="#duration-bars-chart"><%= icon('timer', 'vertical-mid-align grey-text') %> <%= icon('insert_chart', 'vertical-mid-align grey-text') %></a></li>
+            <% if false %>
+              <li class="tab col s2"><a class="active" href="#multiline-chart"><%= icon('show_chart', 'vertical-mid-align grey-text') %></a></li>
+            <% end %>
+          </ul>
+        </div>
+        <div id="donut-chart" class="col s12">
+          <div class="panel-body">
+            <%= pie_chart @product_quantities_percentage, donut: true,suffix: "%",round: 3, messages: {empty: t('.no_data')}, title: t('.article_quantities_percentage') %>
+          </div>
+        </div>
+        <div id="bars-chart" class="col s12">
+          <div class="panel-body">
+            <%= column_chart @product_quantities, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_quantities') %>
+          </div>
+        </div>
+        <div id="duration-donut-chart" class="col s12">
+          <div class="panel-body">
+            <%= pie_chart @product_durations, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_durations') %>
+          </div>
+        </div>
+        <div id="duration-bars-chart" class="col s12">
+          <div class="panel-body">
+            <%= column_chart @product_durations, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_durations') %>
+          </div>
+        </div>
+        <% if false %>
+          <div id="multiline-chart" class="col s12">
+            <div class="panel-body">
+              <%= line_chart @product_quantities.map { |product_quantity|
+                  {name: product_quantity[0], data: @productions.where("products.name = ?", product_quantity[0]).group_by_day(:created_at).sum(:quantity)}
+              } %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ADD this for (remote) modal warehouses overview -->
+<div id="modal-productions" class="modal">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
+</div>
