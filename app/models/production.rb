@@ -82,7 +82,7 @@ class Production < ApplicationRecord
   end
 
   def date
-    super&.strftime('%d %b, %Y')
+    I18n.l(super, format: :short)
   end
 
   def apply_company_automation_settings

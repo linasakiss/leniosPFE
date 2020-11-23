@@ -17,6 +17,8 @@
 
     <%= favicon_link_tag asset_path('favicon-32x32.png') %>
     <link rel="manifest" href="/manifest.json">
+
+    <%= yield :head %>
   </head>
 
   <body>
@@ -33,15 +35,6 @@
     <%= render 'layouts/i18n_scripts' %>
     
     <%= render partial: 'layouts/navs/sidenav_core' %>
-    
-    <script type="text/javascript">
-      if (navigator.serviceWorker) {
-        navigator.serviceWorker.register('/serviceworker.js', { scope: './' })
-          .then(function(reg) {
-            console.log('[Page] Service worker registered!');
-          });
-      }
-    </script>
 
     <div class="content <%= 'subnav-margin' if content_for? :subnav %> <%= 'extra-margin' if ['stock/products', 'backend/products'].include?(controller_path) %>">
       <div class="container">

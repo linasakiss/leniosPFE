@@ -3,8 +3,12 @@
     <%= bc_link t('backend.breadcrumb.workorders.board') %>
 <% end %>
 
+<% content_for :head do %>
+  <meta http-equiv="refresh" content="50">
+<% end %>
+
 <div class="row">
-  <div class="panel col m3 s12 center-align full-height-scrollable-column" id="pending-workorders">
+  <div class="panel col m4 l3 s12 center-align full-height-scrollable-column" id="pending-workorders">
     <div class="input-field col s12">
       <i class="material-icons prefix">search</i>
       <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'pending-workorders', 'workorder')", autocomplete: "off" } %>
@@ -43,10 +47,12 @@
     </div>
   </div>
 
-  <div class="machines col m7 s12 center-align full-height-scrollable-column">
-    <h5 class="dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %></h5>
+  <div class="machines col m5 l7 s12 center-align full-height-scrollable-column">
+    <h5 class="dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
+    <small>( <%= l(Time.zone.now, format: :short) %> )</small>
+    </h5>
     <% @machines.each do |machine| %>
-      <div class="col s12 m6" id="machine-<%= machine.id %> ">
+      <div class="col s12 m12 l6" id="machine-<%= machine.id %> ">
         <div class="drop-column machine">
           <div class="machine-header">
             <div class="machine-header-deco">
@@ -70,7 +76,7 @@
     <% end %>
   </div>
 
-  <div class="panel done col s12 m2 center-align full-height-scrollable-column">
+  <div class="panel done col s12 m3 l2 center-align full-height-scrollable-column">
     <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> <%= t('.done') %></h5>
     <div class="drop-column">
       <%= render @closed_workorders %>

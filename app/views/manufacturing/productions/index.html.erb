@@ -26,7 +26,7 @@
                 <tr>
                   <td><%= link_to production.batch_number, production_path(production) %></td>
                   <td><%= link_to production.product.try(:name), products_navigator_path(production.product) %></td>
-                  <td><%= l(Date.parse(production.date), format: :long) %></td>
+                  <td><%= production.date %></td>
                   <td><%= production.quantity %></td>
                   <td><%= production.human_readable_duration %></td>
                   <td><%= link_to production.user.full_name, production.user %></td>

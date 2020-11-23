@@ -8,7 +8,7 @@
       <div class="row mb-0">
         <div class="input-field col s6 xl3 offset-xl3">
           <i class="material-icons prefix grey-text">date_range</i>
-          <%= f.text_field :date, value: l(Time.zone.now, format: :short), class: 'datepicker'  %>
+          <%= f.text_field :date, value: l(Time.zone.now, format: :short), class: 'datepicker', id: 'datetime' %>
           <%= f.label :date, class: 'active' %>
         </div>
         <div class="input-field col s6 xl3">
@@ -92,5 +92,6 @@
     $('.collapsible.expandable').collapsible({accordion: false});
     $('select').formSelect();
     $('.datepicker').datepicker()
+    MaterialDateTimePicker.create($('#datetime'))
   });
 </script>

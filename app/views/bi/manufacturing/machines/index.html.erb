@@ -7,6 +7,7 @@
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_machines_path %>
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :user_id) %>
   <!-- Users Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
     <% if params['user_id'].present? %>
@@ -16,21 +17,25 @@
     <% end %>
   </a>
   <ul id='users-dropdown' class='dropdown-content'>
-    <li><%= link_to t('.all_operators'), bi_manufacturing_machines_path(since: params[:since], till: params[:till]) %></li>
+    <li><%= link_to t('.all_operators'), bi_manufacturing_machines_path(permitted_filter_params.except(:user_id)) %></li>
     <% User.with_any_role(:production, :production_admin, :administrator).each do |user| %>
-      <li><%= link_to user.full_name, bi_manufacturing_machines_path(since: params[:since], till: params[:till], user_id: user.id) %></li>
+      <li><%= link_to user.full_name, bi_manufacturing_machines_path(permitted_filter_params.merge(user_id: user.id)), target: '_self' %></li>
     <% end %>
   </ul>
+
   <!-- End Users Filter -->
+
   <%= link_to icon('close'), bi_manufacturing_machines_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+  
 </div>
+
 <div class="row mb-0">
   <ul class="z-depth-4 bivision-border p-1 amber lighten-2 black-text">
     <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= sum_all_hash_values(@machines_products_quantity).round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= sum_all_hash_values(@machines_products_duration).round(2) %> </strong> |  <%= t('activerecord.attributes.production.labor_time') %> : <strong><%= sum_all_hash_values(@machines_products_labor_time).round(2) %></strong>
   </ul>
 </div>
 <div class="row mt-1">
-  <%  @machines_products_quantity.each do |machine, product_quantities| %>
+  <% @machines_products_quantity.each do |machine, product_quantities| %>
     <div class="col s12 m4">
       <div class="panel" >
         <div class="panel-heading">

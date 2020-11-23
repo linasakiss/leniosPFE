@@ -63,7 +63,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     within '.pending-cards' do
       expect(page).to have_text(@customers[1].name)
       expect(page).to have_text('0002')
-      expect(page).to have_text((Time.zone.now + 10.days).strftime('%d %b').upcase)
+      expect(page).to have_text(I18n.l(Time.zone.now + 10.days, format: '%d %b').upcase)
     end
 
 
