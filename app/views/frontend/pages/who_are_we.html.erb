@@ -8,7 +8,7 @@
     <div class="pricing-4 section section--padding__top bivision-gradient">
         <div class="container">
             <div class="row">
-                <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
+                <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1 mt-4 pt-5">
                     <h3 class="title"><%= t('.team_passion')%><br><%= t('.company_revolution')%></h3>
                     <p class="lead"><%= t('.innovative_software')%></p>
 
@@ -20,15 +20,15 @@
 
 <section id="tour" class="tour-4 section who-we-are-gradient">
     <div class="container">
-        <div class="row">
-            <div class="col-lg-6 left-side order-2 order-lg-1">
+        <div class="row pt-4">
+            <div class="col-lg-6 left-side order-2 order-lg-1 neumorph-blue mt-4">
                 <div class="preamble preamble--light text-left">
                     <h3 class="title"><%= t('.bivision_team')%></h3>
                     <p class="lead"><%= t('.bivision_catch_phrase')%></p>
                 </div>
                 <nav>
                     <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
-                        <a class="nav-item nav-link active d-flex align-items-center mb-4" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
+                        <a class="nav-item nav-link active d-flex align-items-center neumorph-blue-invert mb-4" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
                             <i class="icon icon-Support icon--md"></i>
                             <div>
                                 <h5 class="header"><%= t('.Communication')%></h5>
@@ -42,7 +42,7 @@
                                 <p class="pr-4"><%= t('.Ambition_story')%> </p>
                             </div>
                         </a>
-                            <a class="nav-item nav-link active d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="true">
+                        <a class="nav-item nav-link active d-flex align-items-center neumorph-blue-invert mt-4" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="true">
                             <i class="icon icon-Idea-4 icon--md"></i>
                             <div>
                                 <h5 class="header"><%= t('.Knowledge')%></h5>
@@ -52,8 +52,8 @@
                     </div>
                 </nav>
             </div>
-            <div class="col-lg-6 right-side order-1 order-lg-2 video-bg" style="height:100%;padding-top:30%;">
-                <%= video_tag 'animations/Team.mp4', autoplay: true, muted: true, loop: true, width: '100%', onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
+            <div class="col-lg-5 offset-lg-1 right-side order-1 order-lg-2 video-bg" style="height:100%;padding-top:30%;">
+                <%= video_tag 'animations/Team.mp4', class: "neumorph-blue p-0", autoplay: true, muted: true, loop: true, width: '100%', onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
             </div>
         </div>
     </div>

@@ -796,6 +796,7 @@ de:
         beta_partner: Probieren Sie Leanios jetzt aus
         bivision_helping_message: Leanios hilft Ihnen dabei, Ihr Unternehmen auf einfache, moderne und digitale Weise zu organisieren und zu verwalten.
         bivision_pricing: Leanios Preise
+        cloud_platform: Cloud-basierte Produktionsplattform für erhöhte Effizienz und bessere Transparenz
         company_and_user: 1 Firma, 2 Benutzer (inklusive)
         company_user: 1 Firma, 1 Benutzer (eingeschlossen)
         company_user_unlimited: 1 Firma, 2 Benutzer (inklusive)
@@ -828,6 +829,7 @@ de:
             point_2: Kanban Board
             point_3: Produktionsberichte
             point_4: Leistungsmessung
+            point_5: Abfall-Optimierung
             title: Produktionsmanagement
           stock_management:
             description: Mit Leanios verlieren Sie Ihre Waren nicht mehr aus den Augen. Sie können Ihre Artikel, Rohstoffe oder fertigen Produkte definieren. Sie können auch Ihre Lager oder Geschäfte hinzufügen und die Kontrolle über Ihre Lagerbestände haben.
@@ -846,11 +848,17 @@ de:
             title: Einkauf und Lieferantenmanagement
         get_started: Start
         headliner: DIGITAL & LEAN CLOUD BASED MANAGEMENT PLATFORM
+        industries:
+          food_and_beverages: Lebensmittel und Getränke
+          household_care: Haushalt Produkte
+          paper_and_packaging: Papier und Verpackung
+          personal_care: Pharma & Kosmetik
         inventory_management: Lagerverwaltung
         modern_agile: Modern verwalten, Lean verwalten
         moderne_enterprises: Ein modernes und einfaches Managementsystem für kleine und mittlere Unternehmen.
         order_unlimited: Auftragsverwaltung
         per_month: "/ Monat"
+        performance_through_digital_transformation: Bessere Leistung durch Digitale Transformation
         powerful: Solch leistungsstarke Software zu sehr günstigen Preisen
         product_unlimited: Produktionsleitung
         professional: industriell

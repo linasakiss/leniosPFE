@@ -4,7 +4,7 @@ RSpec.describe 'Frontend Pages Feature', type: :system do
   it 'enable me to view Homepage' do
     visit '/'
 
-    expect(page).to have_text('DIGITAL TRANSFORMATION')
+    expect(page).to have_text('DIGITAL MANUFACTURING')
     expect(page).to have_link('Demander Leanios Maintenant')
   end
 

@@ -17,6 +17,8 @@
             <%= t('.raw_material') %>
         <% elsif params['final'] == 'true' %>
             <%= t('.final_product') %>
+        <% elsif params['semi_finished'] == 'true' %>
+            <%= t('activerecord.attributes.product.is_semi_finished') %>
         <% else %>
             <%= t('.type_of_article') %>
         <% end %>
@@ -26,6 +28,7 @@
     <ul id='dropdown1' class='dropdown-content'>
         <li><a href="/products"><%= t('.all') %></a></li>
         <li><a href="/products?component=true"><%= t('.raw_material') %></a></li>
+        <li><a href="/products?semi_finished=true"><%= t('activerecord.attributes.product.is_semi_finished') %></a></li>
         <li><a href="/products?final=true"><%= t('.final_product') %></a></li>
     </ul>
 

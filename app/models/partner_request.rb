@@ -4,7 +4,7 @@ class PartnerRequest < ApplicationRecord
 
   def send_slack_notification
     if ENV.fetch('SLACK_ENABLED', 'false') == 'true'
-      notifier = Slack::Notifier.new ENV.fetch('SLACK_LEANIOS_WEBHOOK_URL','') do
+      notifier = Slack::Notifier.new ENV.fetch('SLACK_WEBHOOK_URL','') do
         defaults channel: "#partner-requests",
                 username: "Leanios-concierge"
       end    

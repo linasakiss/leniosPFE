@@ -12,6 +12,10 @@ function setVideoBgColor(vid) {
         vidBg = $(vid).closest('.video-bg');  
       }
 
+      if (vidBg.length == 0){
+        vidBg = $(vid).parent('.video-bg');  
+      }
+
       if (vidBg) {
           // draw first pixel of video to a canvas
           // then get pixel color from that canvas
@@ -36,3 +40,18 @@ function setVideoBgColor(vid) {
 function setVideoBgColorDelayed(vid) {
   setTimeout(setVideoBgColor, 100, vid);
 }
+
+
+function scrollVideo() {
+  var video = $('#scroll-video').get(0),
+    videoLength = video.duration,
+    scrollPosition = $(document).scrollTop();
+  
+  video.currentTime = (scrollPosition / $('.main-content').height()) * videoLength;
+}
+
+$(window).scroll(function(e) {
+  if ($('#scroll-video').height() != null) {
+    scrollVideo();
+  }
+});

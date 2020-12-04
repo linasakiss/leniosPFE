@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Leanios - Gérer moderne, gérer Lean</title>
-    <meta name="description" content="Une Platforme de gestion pour les petites et moyennes entreprises. Configurer des B2B Shops pour vos clients, et gerez votre entreprise d'une façon lean et digitale, en utilisant les différents modules de leanios: gestion des commandes, gestion de production et Gestion de stock et des achats">
+    <title>Leanios - Digital Manufacturing made simple</title>
+    <meta name="description" content="Une Platforme cloud pour le pilotage de la production. Gérer en temps réel les informations nécessaires au pilotage et l'optimisation des activités industrielles allant de la création de l’ordre de fabrication au produit fini. Configurer des B2B Portails pour vos clients, fournisseurs ou Départements internes, afin de collaborer ensemble autour des commandes d'une manière digitale">
     <%= csrf_meta_tags %>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:700%7COpen+Sans:400,600" rel="stylesheet">
@@ -11,6 +11,7 @@
     <%= favicon_link_tag asset_path('favicon-32x32.png') %>
 
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta property="og:image" content="<%= image_url('frontend/hero-crop.gif') %>" />
     <%= stylesheet_link_tag    'frontend', media: 'all' %>
     <%= javascript_include_tag 'frontend' %>
 
@@ -39,15 +40,13 @@
   </head>
 
   <body class="bivision-blue">
-    <main id="main" class="main main-4 " style="background-image: url( <%= image_path 'frontend/hero-compressed.gif' %>">
-        <div class="gradient  "></div>
-        <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center ">
-            <div class="container">
+    <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center">
+            <div class="container neumorph-blue p-2">
                 <%= link_to frontend_root_path, class: 'navbar-brand' do %>
-                    <h4 class="white-texte"><%= image_tag 'logo.png', width: '18px' %> LEANIOS</h4>
+                    <h4 class="white-texte m-0 ml-4"><%= image_tag 'logo.png', width: '18px' %> LEANIOS</h4>
                 <% end %>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+                <button class="navbar-toggler leanios-white-text" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon leanios-white-text"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav mx-auto fill-flex justify-content-center">
@@ -55,27 +54,27 @@
                         </li>
 
                         <li class="nav-item">
-                            <%= link_to t('.Features'), frontend_root_path(anchor: 'features-functionnalities'), class: "nav-link" %>
+                            <%= link_to t('.Features'), frontend_root_path(anchor: 'features-functionnalities'), class: "nav-link neumorph-blue-invert neumorph-btn" %>
                         </li>
 
                         <li class="nav-item">
-                           <%= link_to t('.Visit'), frontend_root_path(anchor: 'services'), class: "nav-link" %>
+                           <%= link_to t('.Visit'), frontend_root_path(anchor: 'services'), class: "nav-link neumorph-blue-invert neumorph-btn" %>
                         </li>
 
 
                         <% if false %>
                             <li class="nav-item">
-                               <%= link_to t('.pricing'), frontend_root_path(anchor: 'pricing'), class: "nav-link" %>
+                               <%= link_to t('.pricing'), frontend_root_path(anchor: 'pricing'), class: "nav-link neumorph-blue-invert neumorph-btn" %>
                             </li>
                         <% end %>
 
                          <li class="nav-item">
-                           <%= link_to t('.who_are_we'), who_are_we_path , class: "nav-link" %>
+                           <%= link_to t('.who_are_we'), who_are_we_path , class: "nav-link neumorph-blue-invert neumorph-btn" %>
                         </li>
                     </ul>
                     <ul class="navbar-nav ml-auto justify-content-end align-items-start align-items-lg-center">
                         <li class="nav-item">
-                            <%= link_to t('.bivision_beta'), new_partner_request_path, class: "nav-link nav-link__cta rounded" %>
+                            <%= link_to t('.bivision_beta'), new_partner_request_path, class: "nav-link neumorph-btn leanios-orange-bg  d-inline-flex align-items-center text-light" %>
                         </li>
                     </ul>
 
@@ -83,17 +82,19 @@
                     <a class='dropdown-trigger btn ml-4' href='#' data-target='dropdown1'><i class="material-icons right">expand_more</i><%= locale %></a>
 
                     <!-- Dropdown Structure -->
-                    <% if params[:locale] == 'fr' %>
+                   
                          <ul id='dropdown1' class='dropdown-content'>
                             <% I18n.available_locales.each do |lcl| %>
                                 <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale ) %></a></li>
                             <% end %>
                         </ul>
-                    <% end %>
+
                     
                 </div>
             </div>
         </nav>
+    <main id="main" class="main main-4 bivision-blue video-bg">
+        
 
         <% flash.each do |key, value| %>
             <div class="container flash">
@@ -107,7 +108,7 @@
      <%= yield %>
 
     <% if params[:locale] == 'fr' %>
-        <footer id="footer" class="footer-4 section--gradient__2 bivision-gradient">
+        <footer id="footer" class="footer-4 section--gradient__2 bivision-gradient position-relative">
             <div class="footer__top section section--padding">
                 <div class="container">
                     <div class="row">
@@ -119,7 +120,7 @@
                             <h3 style="color: white;"><%= t('.footer.title.new_vision') %><br>
                                 <%= t('.footer.title.revolutionize_business') %>
                             </h3>
-                            <%= link_to t('.footer.leanios_beta'), new_partner_request_path, class: "btn bivision-orange-bg-gradient white-text btn--lg mb-0 mt-4 d-inline-flex align-items-center" %>
+                            <%= link_to t('.footer.leanios_beta'), new_partner_request_path, class: "neumorph-btn bivision-orange-bg-gradient white-text btn--lg mb-0 mt-4 d-inline-flex align-items-center" %>
                         </div>
                     </div>
                 </div>
@@ -129,7 +130,7 @@
                     <div class="row">
                         <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
                             <h5 class="color--white"><%= t('.footer.bottom.information.title') %></h5>
-                            <%= link_to t('.footer.bottom.information.our_team'), who_are_we_path %>
+                            <p><%= link_to t('.footer.bottom.information.our_team'), who_are_we_path %></p>
                             <p><a href="#questions"><%= t('.footer.bottom.information.frequent_questions') %></a></p>
                             <p> <%= link_to t('.footer.bottom.information.how_to_join') , new_partner_request_path %></p>
                         </div>
@@ -153,7 +154,7 @@
             </div>
         </footer>
     <% end %>
-    <%=render 'cookies_eu/consent_banner' , link: 'https://share.nuclino.com/p/Cookie-Policy-for-Leanios-GMBH-V-20-1QXKsWjLxKKaDA_nR9_1e5', target: '_blank'%>
+    <%= render 'cookies_eu/consent_banner' , link: 'https://share.nuclino.com/p/Cookie-Policy-for-Leanios-GMBH-V-20-1QXKsWjLxKKaDA_nR9_1e5', target: '_blank'%>
 
     <script type="text/javascript">
         $(document).ready(function(){

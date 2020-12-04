@@ -794,8 +794,9 @@ fr:
     pages:
       index:
         beta_partner: Demander Leanios Maintenant
-        bivision_helping_message: Leanios vous offre une solution numérique avant-gardiste pour organiser et gérer intelligemment et simplement votre société.
+        bivision_helping_message: Leanios vous offre une solution numérique avant-gardiste pour organiser votre production et assurer la continuité de votre chaine de valeurs.
         bivision_pricing: Tarifs ​​de Leanios
+        cloud_platform: Plateforme de production basée cloud pour plus d'efficacité et une meilleure transparence.
         company_and_user: 1 Société, 2 Utilisateurs (inclus)
         company_user: 1 Société, 1 Utilisateur (inclu)
         company_user_unlimited: 1 Société, 2 Utilisateurs (inclus)
@@ -807,7 +808,7 @@ fr:
             cloud_based_details: Profitez de toute la puissance, la flexibilité et la sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.
             latest_technologies: Un Systėme puissant développé avec les dernières Technologies.
             smartphone_accessible: Accessible via Smartphone
-            smartphone_accessible_details: Leanios a été conçu pour être fonctionel sur tous les types de Smartphone. Ne perdez plus de vue votre société. Même si vous êtes en déplacement, vous allez pouvoir suivre l'état de votre société ainsi que les résultats en temps réel depuis votre appareil mobile
+            smartphone_accessible_details: Leanios a été conçu pour être fonctionel sur tous les types de tablette et Smartphone. Ne perdez plus de vue vos opérations. Même si vous êtes en déplacement, vous allez pouvoir suivre les états ainsi que les résultats en temps réel depuis votre appareil mobile
           order_management:
             description: Un outil intelligent et flexible pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, vous gardez une vue intégrale de l'évolution des commandes et des délais de livraison.
             point_1: Gestion des Commandes clients
@@ -823,11 +824,12 @@ fr:
             point_4: Quantité à commande réglable (minimum & maximum)
             title: Portails Clients individuels
           production_management:
-            description: Un système de gestion performant et rigoureux des composantes de votre production. Pour gérer intelligemment vos commandes, stocks et production, Leanios met à votre disposition un outil d’optimalisation de performance de tous les constituants de votre société.
-            point_1: Gestion des bons de travail
+            description: Leanios vous aide à gérer les informations nécessaires à l’optimisation des activités allant de la création de l’ordre de fabrication au produit fini. Par l’utilisation d’informations à jour et précises, il vous aide à guider les activités de l’atelier et réagir à celles-ci au fur et à mesure de leur déroulement.
+            point_1: Gestion des ordres de fabrication
             point_2: Tableau Kanban
             point_3: Rapports de production
             point_4: Mesure des performances
+            point_5: Optimisations des rebuts et déchets
             title: Gestion de Production
           stock_management:
             description: Maîtriser vos stocks en temps réel. Avec Leanios, vous pouvez définir vos articles, matières premières ou produits finis. Vous pouvez aussi administrer plusieurs entrepôts ou magasins et contrôler tous vos stocks.
@@ -845,12 +847,18 @@ fr:
             point_4: Synchronisation des stocks
             title: Gestion des Fournisseurs / Achats
         get_started: Commencer
-        headliner: DIGITAL TRANSFORMATION PLATFORM FOR MANUFACTURERS
+        headliner: DIGITAL MANUFACTURING MADE SIMPLE
+        industries:
+          food_and_beverages: Agro -alimentaire
+          household_care: Produits ménagers
+          paper_and_packaging: Papier & Emballages
+          personal_care: Pharma & Cosmétique
         inventory_management: Gestion des Stocks
-        modern_agile: Gérer Moderne, Gérer Lean
-        moderne_enterprises: Un système évolutif de gestion, simple et performant pour les entreprises industrielles.
+        modern_agile: Gérer Agile, Gérer Lean
+        moderne_enterprises: Agile M.E.S for scaling FMCG Manufacturers
         order_unlimited: Gestion des Commandes
         per_month: "/mois"
+        performance_through_digital_transformation: Améliorer la performance grâce à la transformation numérique
         powerful: Un logiciel si puissant, pour des prix très abordables
         product_unlimited: Gestion de Production
         professional: Industrielle
@@ -865,7 +873,7 @@ fr:
             answer: Non, nous avons pensé à vous en mettant en place un moyen de paiement 100% securisé par carte à travers notre plateforme.
             title: Dois-je me déplacer pour payer le service?
           question4:
-            answer: Pas d'inquiétude, l'utilisation est trés simple. Vous allez trouver toute la documentation nécessaire, qui est facile à suivre afin de vous accompagner dans vos début. En plus notre équipe se réjouira de vous aider et sera à votre disposition en cas de probléme.
+            answer: Pas de soucis! l'utilisation est trés simple. Vous allez trouver toute la documentation nécessaire, qui est facile à suivre afin de vous accompagner dans vos début. En plus notre équipe se réjouira de vous aider et sera à votre disposition en cas de probléme.
             title: Je ne sais pas utiliser Leanios
           question5:
             answer: Bien évidemment vos informations sont sécurisées et stockées dans nos serveurs qui sont réguliérement maintenus. Vous êtes l'unique personne capable d'avoir accès aux données.
@@ -889,13 +897,13 @@ fr:
         startUp: Commerciale
         starter: Solo
         tour:
-          equipped_to_master: Vous n'avez jamais été aussi bien équipé pour maitriser votre Entreprise.
+          equipped_to_master: Vous n'avez jamais été aussi bien équipé pour maitriser votre unité.
           leanios_overview: Aperçu sur Leanios
           tab1:
             description: Leanios vous offre des modules différents pour vous permettre de gérer d'une façon moderne et digitale tout en restant simple et intuitif.
             title: Simple mais puissant et méthodique
           tab2:
-            description: Vous n'avez pas à vous souçier d'un serveur interne ou d'un réseau intranet. BiVisoin vous offre le luxe et la flexibilité du Cloud.
+            description: Vous n'avez pas à vous souçier d'un serveur interne ou d'un réseau intranet. Leanios vous offre le luxe et la flexibilité du Cloud.
             title: Profitez de la puissance du cloud
         user_per_month: Utilisateur / mois
       who_are_we:
@@ -926,7 +934,7 @@ fr:
   layouts:
     frontend:
       Features: Fonctionnalités
-      Visit: Tour
+      Visit: Aperçu
       bivision_beta: Demander Leanios Maintenant
       footer:
         bottom:

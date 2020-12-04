@@ -37,17 +37,13 @@ class Product < ApplicationRecord
 
     result = current_scope || self
 
-    if params[:component].present?
-      result = result.where(is_component: true)
-    end
+    result = result.where(is_component: true) if params[:component].present?
+    
+    result = result.where(is_final_product: true) if params[:final].present?
 
-    if params[:final].present?
-      result = result.where(is_final_product: true)
-    end
+    result = result.where(is_semi_finished: true) if params[:semi_finished].present?
 
-    if params[:search].present?
-      result = result.where('name ilike :search', search: "%#{params[:search].strip}%")
-    end
+    result = result.where('name ilike :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
     result
   end

@@ -13,15 +13,10 @@ Rails.application.routes.draw do
   constraints(Constraints::SubdomainNotRequired) do
     ## Frontend (Website)
     get '/', to: redirect("/#{ I18n.default_locale }")
-
-    # remove this 2 lines when DE version is ready
-    match '/:locale', to: 'frontend/pages#under_construction', constraints: { locale: /de/ }, via: :all
-    match '/:locale/*path', to: 'frontend/pages#under_construction', constraints: { locale: /de/ }, via: :all
-    ####
     
     scope "/:locale", constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
       root 'frontend/pages#index', as: :frontend_root
-
+      get 'under_construction', to: 'frontend/pages#under_construction'
       scope module: :frontend do
         get 'who_are_we', to: 'pages#who_are_we'
         resources :partner_requests, only: %i[new create]

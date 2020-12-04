@@ -11,7 +11,7 @@ RSpec.describe 'Products transactions management', type: :system, js: true do
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'enables me to add a transaction to a warehouse (product-->warehouse)' do
+  it 'enables me to add a transaction to a warehouse product - warehouse' do
     visit '/products'
 
     click_on 'add_box'
@@ -20,7 +20,7 @@ RSpec.describe 'Products transactions management', type: :system, js: true do
     end
     within find('#modal-transaction') do
       fill_in 'transaction[quantity]', with: '120'
-      fill_in 'transaction[date]', with: I18n.l(Time.zone.today, format: :long)
+      fill_in 'transaction[date]', with: Time.zone.today
       click_button 'Entrée en stock'
     end
 
