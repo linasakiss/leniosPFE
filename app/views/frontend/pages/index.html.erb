@@ -1,77 +1,50 @@
 
-<div class="main-content">
-    <div class="container-fluid h-100">
-        <div class="row pt-5 mt-5">  
-            <div class="col-s-12 col-lg-6 offset-lg-0 position-fixed hero-animation">
-                <%= video_tag 'animations/computers_medium.mp4', id: 'scroll-video', width: '100%', muted: true, onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
-            </div>
-            <div class="col-s-12 col-lg-6 h-100 offset-lg-6 text-left pr-4">
+    <div class="main-content squared-blue-bg">
+        <div class="container-fluid h-100">
+            <div class="row pt-5 mt-5">  
+                <div class="col-s-12 col-lg-8 offset-lg-1 h-100 text-left pr-4">
+                    
+                    <div class="screen-bloc">
+                        <div class="neumorph-blue mb-5">
+                            <h1 class="main-content__title mb-3 h1 leanios-white-text"><%= t('.headliner') %></h1>
+                            <br><br>
+                            <%= link_to t('.beta_partner'), new_partner_request_path, class: "neumorph-btn leanios-orange-bg btn--lg mt-3 d-inline-flex align-items-center text-light" %>
+                        </div>
+                        
+            
+                        <div class="neumorph-blue main-content__lead lead p-4 w-100">
+                            <div class="neumorph-blue-invert p-4 text-center">
+                                <span class="ml-2"><%= t('.moderne_enterprises')%></span>
+                            </div>
+                        </div> 
+                    </div>
+                </div>
+                <div class="col-lg-2 pl-4 hide-on-small">
+                    <div class="neumorph-blue h-100 geometric p-4">
+                    <div class="neumorph-blue-circle m-2">
+                        </div>
+                        <div class="neumorph-blue-circle m-2">
+                        </div>
+                        <div class="neumorph-blue-circle m-2">
+                        </div>
+                        <div class="neumorph-blue-circle m-2">
+                        </div>
+                    </div>
+                </div>
+                <% if false %>
+                    <div class="col-s-12 col-lg-5 offset-lg-0 position-fixed hero-animation">
+                        <%= video_tag 'animations/computers_medium.mp4', id: 'scroll-video', width: '100%', muted: true, onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
+                    </div>
+                <% end %>
                 
-                <div class="screen-bloc">
-                    <div class="neumorph-blue mb-5">
-                        <h1 class="main-content__title mb-3 h1 leanios-white-text"><%= t('.headliner') %></h1>
-                        <br><br>
-                        <%= link_to t('.beta_partner'), new_partner_request_path, class: "neumorph-btn leanios-orange-bg btn--lg mt-3 d-inline-flex align-items-center text-light" %>
-                    </div>
-                    
-                    
-                    <p class="main-content__lead lead pl-3"><%= t('.moderne_enterprises')%></p>
-                  
-                    
-                    <br>
-                    
-                    <div class="neumorph-blue text-center">
-                        <div class="neumorph-blue-circle m-3">
-                            <%= t('.industries.food_and_beverages') %>
-                        </div>
-
-                        <div class="neumorph-blue-circle m-3">
-                            <%= t('.industries.paper_and_packaging') %>
-                        </div>
-
-                        <div class="neumorph-blue-circle m-3">
-                            <%= t('.industries.household_care') %>
-                        </div>
-
-                        <div class="neumorph-blue-circle m-3">
-                            <%= t('.industries.personal_care') %>
-                        </div>
-                    </div>
-                    
-
-                    <br> <br>
-                </div>
-                <div class="screen-bloc">
-                    <div class="neumorph-blue-invert mt-4">
-                        <h2 class="h2 leanios-white-text"> <%= t('.cloud_platform') %> </h2>
-                        <p class="main-content__lead lead"> <%= t('.performance_through_digital_transformation') %></p>
-                        <br>
-                        <%= link_to t('.beta_partner'), new_partner_request_path, class: "neumorph-btn leanios-orange-bg btn--lg mt-3 d-inline-flex align-items-center text-light" %>
-                    </div>
-                    
-                </div>
             </div>
         </div>
+        <br><br>
     </div>
-    <br><br>
-</div>
-
-<% if false %>
-    <div class="main-layer">
-        <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <polygon points="0,0 50,100 100,0 100,100 0,100" fill="url(#gradient)"></polygon>
-        <linearGradient x1="0" y1="20%" x2="115%" y2="90%" id="gradient">
-            <stop stop-color="#0a035c" offset="60%"/>
-            <stop stop-color="#007fb2" offset="91%"/>
-        </linearGradient>
-        </svg>
-    </div>
-<% end %>
-
 </main>
 
-<section class="position-relative inclined-section">
-    <div id="features-functionnalities" class="bivision-white-bg-gradient section--padding section crollspy">
+<section class="position-relative">
+    <div id="features-functionnalities" class="bivision-white-bg-gradient section--padding section scrollspy">
         <div class="container">
             <div class="preamble neumorph-white-invert col-lg-8 offset-lg-2 mt-4 text-center">
                 <br><br><br><br>
@@ -83,7 +56,7 @@
                 <p class="lead"><%= t('.bivision_helping_message') %></p>
             </div>
             <div class="row" id="features-modules">
-                <div class="service col-lg-4">
+                <div class="service col-lg-4 my-2">
                     <div class="neumorph-white neumorph-white-hover text-center m-1">
                         <%= image_tag 'frontend/production.png', width: '98%' %>
                         <br><br>
@@ -100,7 +73,7 @@
                         </ul>
                     </div>
                 </div>
-                <div class="service col-lg-4 my-5 mb-lg-0">
+                <div class="service col-lg-4 mb-lg-0 my-2">
                     <div class="neumorph-white neumorph-white-hover text-center m-1">
                         <%= image_tag 'frontend/portals.png', width: '62%' %>
                         <br><br>
@@ -117,7 +90,7 @@
                         </ul>
                     </div>     
                 </div>
-                <div class="service col-lg-4 mb-1 mb-lg-0">
+                <div class="service col-lg-4 my-2">
                     <div class="neumorph-white neumorph-white-hover text-center m-1">
                         <%= image_tag 'frontend/orders.png', width: '94%' %>
                         <br>
@@ -131,14 +104,15 @@
                             <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_2')%></li>
                             <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_3')%></li>
                             <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_4')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_5')%></li>
                         </ul>
+                        <br>
                     </div>
                 </div>
             </div>
-            <br><br>
-            <div class="row" id="features-modules">
+            <div class="row my-4 hide" id="hidden-features-modules">
                 <div class="service col-lg-4 mb-5 mb-lg-0 offset-lg-2">
-                    <div class="neumorph-white neumorph-white text-center m-1">
+                    <div class="neumorph-white neumorph-white-hover text-center m-1">
                         <%= image_tag 'frontend/stock.png', width: '95%' %>
                         <br><br>
                         <h4 class="service__header text-center"><%= t('.features.stock_management.title') %></h4>
@@ -153,8 +127,8 @@
                         </ul>
                     </div>
                 </div>
-                <div class="service col-lg-4 mb-5 mb-lg-0">
-                    <div class="neumorph-white neumorph-white text-center m-1">
+                <div class="service col-lg-4">
+                    <div class="neumorph-white neumorph-white-hover text-center m-1">
                         <br>
                         <%= image_tag 'frontend/suppliers.png', width: '72%' %>
                         <br><br>
@@ -172,14 +146,65 @@
                     </div>
                 </div>
             </div>
-            <div class="row text-center mt-4 pt-4">
+            <br><br>
+            <div class="row text-center">
+                <a href="#hidden-features-modules" class="m-auto show-hidden-features-modules"> <%= t('.more_modules') %></a>
+            </div>
+            <br>
+            <div class="row text-center my-4">
                 <%= link_to t('.beta_partner'), new_partner_request_path, class: "neumorph-btn white-btn leanios-orange-bg btn--lg m-auto d-inline-flex align-items-center text-light" %>
             </div>
         </div>
     </div>
 </section>
 
-<section id="services" class="services services-3 section white position-relative">
+<%= render 'frontend/pages/partials/preview' %>
+
+<div class="container-fluid">
+    <div class="row text-center my-4 pb-4">
+        <%= link_to t('.beta_partner'), new_partner_request_path, class: "neumorph-btn white-btn leanios-orange-bg btn--lg m-auto d-inline-flex align-items-center text-light" %>
+    </div>
+</div>
+
+<%= render 'frontend/pages/partials/bi' %>
+
+<section class="services services-3 section bivision-blue position-relative screen-bloc py-4">
+  <div class="container">
+      <div class="row pt-4 mb-4 text-center">
+          <h2 class="leanios-white-text m-auto pt-4">Les industries que nous servons</h2>
+      </div>
+      <br>
+      <div class="row py-4">
+          <div class="neumorph-blue text-center m-auto">
+            <div class="neumorph-blue-circle m-3">
+                <%= t('.industries.food_and_beverages') %>
+            </div>
+
+            <div class="neumorph-blue-circle m-3">
+                <%= t('.industries.paper_and_packaging') %>
+            </div>
+
+            <div class="neumorph-blue-circle m-3">
+                <%= t('.industries.household_care') %>
+            </div>
+
+            <div class="neumorph-blue-circle m-3">
+                <%= t('.industries.personal_care') %>
+            </div>
+        </div>
+      </div>
+     <br>
+      <div class="row">
+        <p class="m-auto my-4 text-center">
+            Vous ne trouvez pas votre domaine ? <br><br> Pas de problème! 
+             <%= link_to 'Contactez-nous', new_partner_request_path %> afin de discuter vos besoins
+        </p>
+      </div>
+  </div>
+</section>
+
+<% if false %>
+  <section class="services services-3 section white position-relative">
     <div class="features carousel-materialize carousel-slider text-center ">
         <div class="carousel-item-m white-text" href="#two!">
             <div class="half-wrapper-left bivision-gradient-bottom video-bg">
@@ -209,40 +234,6 @@
             <%= video_tag 'animations/production_medium.mp4', class: 'moqup-animaton-right', muted: true, loop: true, onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
             <%= image_tag 'frontend/screenshots/production-screen.png', class: 'moqup-left neumorph-blue p-2' %>
             <h3 class="carousel-title-right white-texte" style="color:white"><small><%= t('.services.slide4.text')%></small><br><span class="big"><%= t('.services.slide4.big_title')%></span></h2>
-        </div>
-    </div>
-</section>
-
-<section id="tour" class="tour-4 section bivision-white-bg-gradient-inversed position-relative pt-4">
-    <div class="container">
-        <div class="row mt-4 pt-4 pb-4 mb-4">
-            <div class="col-lg-6 left-side order-2 order-lg-1 neumorph-white">
-                <div class="preamble text-left">
-                    <h3 class="title"><%= t('.tour.leanios_overview') %></h3>
-                    <p class="lead"><%= t('.tour.equipped_to_master') %></p>
-                </div>
-                <nav class="grey-text">
-                    <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
-                        <div class="nav-link active d-flex align-items-center mb-4 neumorph-white-invert" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
-                            <i class="grey-text icon icon-Sidebar-Window icon--md"></i>
-                            <div>
-                                <h5 class="header grey-text"><%= t('.tour.tab1.title')%></h5>
-                                <p class="p-3 grey-text"><%= t('.tour.tab1.description')%></p>
-                            </div>
-                        </div>
-                        <div class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
-                            <i class="grey-text icon icon-Big-Data icon--md"></i>
-                            <div>
-                                <h5 class="header grey-text"><%= t('.tour.tab2.title')%></h5>
-                                <p class="p-3 grey-text"><%= t('.tour.tab2.description')%></p>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-            <div class="col-lg-4 offset-lg-2 right-side order-1 order-lg-2 p-4">
-                <%= image_tag 'frontend/mobile-screen.png', width: '80%', class: 'neumorph-white p-3 ml-4 my-2' %>
-            </div>
         </div>
     </div>
 </section>
@@ -384,7 +375,7 @@
       </div>
   </div>
 </section>
-
+<% end %>
 <script>
     $(document).ready(function(){
 

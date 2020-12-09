@@ -794,9 +794,8 @@ fr:
     pages:
       index:
         beta_partner: Demander Leanios Maintenant
-        bivision_helping_message: Leanios vous offre une solution numérique avant-gardiste pour organiser votre production et assurer la continuité de votre chaine de valeurs.
+        bivision_helping_message: Leanios vous offre une solution cloud avant-gardiste pour organiser votre production et assurer la continuité de votre chaine de valeurs.
         bivision_pricing: Tarifs ​​de Leanios
-        cloud_platform: Plateforme de production basée cloud pour plus d'efficacité et une meilleure transparence.
         company_and_user: 1 Société, 2 Utilisateurs (inclus)
         company_user: 1 Société, 1 Utilisateur (inclu)
         company_user_unlimited: 1 Société, 2 Utilisateurs (inclus)
@@ -810,21 +809,22 @@ fr:
             smartphone_accessible: Accessible via Smartphone
             smartphone_accessible_details: Leanios a été conçu pour être fonctionel sur tous les types de tablette et Smartphone. Ne perdez plus de vue vos opérations. Même si vous êtes en déplacement, vous allez pouvoir suivre les états ainsi que les résultats en temps réel depuis votre appareil mobile
           order_management:
-            description: Un outil intelligent et flexible pour bien maitriser la gestion des commandes clients. Grâce au tableau Kanban, vous gardez une vue intégrale de l'évolution des commandes et des délais de livraison.
+            description: Maitriser la gestion des commandes clients et garder une vue intégrale de l'évolution des commandes et des délais de livraison.
             point_1: Gestion des Commandes clients
             point_2: Gestion des délais de livraison
             point_3: Tableau Kanban
-            point_4: Synchronisation des Stocks
+            point_4: Synchronisation des OFs
+            point_5: Synchronisation des Stocks
             title: Gestion des Commandes
           portals_management:
-            description: Des portails clients individuels permettent de présenter, de configurer et de gérer vos produits. Des B2B online-shops offrent à vos clients la possibilité de passer leurs commandes et de suivre leur progression en temps réel.
+            description: Offer à vos clients ou à vos collaborateurs la possibilité de passer leurs commandes digitalement et de suivre leurs progressions en temps réel.
             point_1: Portails Clients / B2B Shops
             point_2: Configurer les articles par client
             point_3: Accés des utilisateurs configurables
             point_4: Quantité à commande réglable (minimum & maximum)
             title: Portails Clients individuels
           production_management:
-            description: Leanios vous aide à gérer les informations nécessaires à l’optimisation des activités allant de la création de l’ordre de fabrication au produit fini. Par l’utilisation d’informations à jour et précises, il vous aide à guider les activités de l’atelier et réagir à celles-ci au fur et à mesure de leur déroulement.
+            description: Gérer les informations nécessaires au suivi et à l’optimisation des activités allant de la création de l’ordre de fabrication au produit fini.
             point_1: Gestion des ordres de fabrication
             point_2: Tableau Kanban
             point_3: Rapports de production
@@ -854,11 +854,11 @@ fr:
           paper_and_packaging: Papier & Emballages
           personal_care: Pharma & Cosmétique
         inventory_management: Gestion des Stocks
-        modern_agile: Gérer Agile, Gérer Lean
+        modern_agile: Plus d'efficacité et une meilleure transparence.
         moderne_enterprises: Agile M.E.S for scaling FMCG Manufacturers
+        more_modules: "+ Afficher plus de modules"
         order_unlimited: Gestion des Commandes
         per_month: "/mois"
-        performance_through_digital_transformation: Améliorer la performance grâce à la transformation numérique
         powerful: Un logiciel si puissant, pour des prix très abordables
         product_unlimited: Gestion de Production
         professional: Industrielle
@@ -896,16 +896,20 @@ fr:
             text: Modernisez et digitaliser la gestion de
         startUp: Commerciale
         starter: Solo
-        tour:
-          equipped_to_master: Vous n'avez jamais été aussi bien équipé pour maitriser votre unité.
-          leanios_overview: Aperçu sur Leanios
-          tab1:
-            description: Leanios vous offre des modules différents pour vous permettre de gérer d'une façon moderne et digitale tout en restant simple et intuitif.
-            title: Simple mais puissant et méthodique
-          tab2:
-            description: Vous n'avez pas à vous souçier d'un serveur interne ou d'un réseau intranet. Leanios vous offre le luxe et la flexibilité du Cloud.
-            title: Profitez de la puissance du cloud
         user_per_month: Utilisateur / mois
+      partials:
+        bi:
+          beta_partner: Demander Leanios Maintenant
+          performance_through_digital_transformation: Améliorer la performance grâce à la transformation numérique
+        preview:
+          tour:
+            leanios_overview: Aperçu sur Leanios
+            tab1:
+              description: Une Plateforme de production pour plus d'efficacité et une meilleure transparence.
+              title: Simple mais puissant
+            tab2:
+              description: Vous n'avez pas à vous souçier d'un serveur interne ou d'un réseau intranet. Leanios vous offre le luxe et la flexibilité du Cloud.
+              title: Le comfort du cloud
       who_are_we:
         Ambition: Notre Ambition
         Ambition_story: L'un de nos principaux critères de sélection reste la création d'un outil de gestion performant et intuitives.

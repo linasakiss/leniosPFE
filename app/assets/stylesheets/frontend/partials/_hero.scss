@@ -304,7 +304,7 @@
 
     .main-content {
       position: relative;
-      padding: 160px 0 0;
+      padding: 90px 0 0;
       height: 1200px;
       text-align: center;
       z-index: 1;
@@ -366,10 +366,10 @@
 
     .main-content {
       position: relative;
-      padding: 160px 0 0;
+      padding: 80px 0 0;
       text-align: center;
       z-index: 1;
-      min-height: 100vh !important;
+      max-height: 100vh !important;
 
       @media (min-width: 1980px) {
         padding: 380px 0 0;

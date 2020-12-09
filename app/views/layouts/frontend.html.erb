@@ -40,13 +40,13 @@
   </head>
 
   <body class="bivision-blue">
-    <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center">
-            <div class="container neumorph-blue p-2">
+    <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center pt-0">
+            <div class="navigation container bivision-blue p-2">
                 <%= link_to frontend_root_path, class: 'navbar-brand' do %>
                     <h4 class="white-texte m-0 ml-4"><%= image_tag 'logo.png', width: '18px' %> LEANIOS</h4>
                 <% end %>
                 <button class="navbar-toggler leanios-white-text" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon leanios-white-text"></span>
+                    <i class="white-text icon icon-Arrow-Down"></i>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav mx-auto fill-flex justify-content-center">
@@ -58,7 +58,7 @@
                         </li>
 
                         <li class="nav-item">
-                           <%= link_to t('.Visit'), frontend_root_path(anchor: 'services'), class: "nav-link neumorph-blue-invert neumorph-btn" %>
+                           <%= link_to t('.Visit'), frontend_root_path(anchor: 'preview'), class: "nav-link neumorph-blue-invert neumorph-btn" %>
                         </li>
 
 
@@ -83,13 +83,11 @@
 
                     <!-- Dropdown Structure -->
                    
-                         <ul id='dropdown1' class='dropdown-content'>
-                            <% I18n.available_locales.each do |lcl| %>
-                                <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale ) %></a></li>
-                            <% end %>
-                        </ul>
-
-                    
+                    <ul id='dropdown1' class='dropdown-content'>
+                        <% I18n.available_locales.each do |lcl| %>
+                            <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale ) %></a></li>
+                        <% end %>
+                    </ul>
                 </div>
             </div>
         </nav>

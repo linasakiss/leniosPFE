@@ -796,7 +796,6 @@ de:
         beta_partner: Probieren Sie Leanios jetzt aus
         bivision_helping_message: Leanios hilft Ihnen dabei, Ihr Unternehmen auf einfache, moderne und digitale Weise zu organisieren und zu verwalten.
         bivision_pricing: Leanios Preise
-        cloud_platform: Cloud-basierte Produktionsplattform für erhöhte Effizienz und bessere Transparenz
         company_and_user: 1 Firma, 2 Benutzer (inklusive)
         company_user: 1 Firma, 1 Benutzer (eingeschlossen)
         company_user_unlimited: 1 Firma, 2 Benutzer (inklusive)
@@ -814,7 +813,8 @@ de:
             point_1: Auftragsverwaltung
             point_2: Kunden- und Liefermanagement
             point_3: Kanban Board
-            point_4: Synchronisation mit Aktien
+            point_4: Synchronisation der Arbeitaufträge
+            point_5: Synchronisation der Bestände
             title: Auftragsverwaltung
           portals_management:
             description: Leanios bietet Ihnen ein einzigartiges Erlebnis. Konfigurieren und zeigen Sie Ihre Artikel über einzelne Kundenportale an. B2B-Online-Shops, mit denen Ihre Kunden ihre Bestellungen digital einzahlen und verfolgen können.
@@ -855,10 +855,10 @@ de:
           personal_care: Pharma & Kosmetik
         inventory_management: Lagerverwaltung
         modern_agile: Modern verwalten, Lean verwalten
-        moderne_enterprises: Ein modernes und einfaches Managementsystem für kleine und mittlere Unternehmen.
+        moderne_enterprises: Agile M.E.S for scaling FMCG Manufacturers
+        more_modules: "+ Mehr Module"
         order_unlimited: Auftragsverwaltung
         per_month: "/ Monat"
-        performance_through_digital_transformation: Bessere Leistung durch Digitale Transformation
         powerful: Solch leistungsstarke Software zu sehr günstigen Preisen
         product_unlimited: Produktionsleitung
         professional: industriell
@@ -896,16 +896,20 @@ de:
             text: Digitalisierung des Managements der
         startUp: kommerziell
         starter: Solo
-        tour:
-          equipped_to_master: Sie waren noch nie so gut gerüstet, um Ihr Geschäft zu meistern.
-          leanios_overview: Übersicht über Leanios
-          tab1:
-            description: Leanios bietet Ihnen verschiedene Module, mit denen Sie auf moderne und digitale Weise verwalten und dabei einfach und intuitiv bleiben können.
-            title: Einfach, aber leistungsstark und methodisch
-          tab2:
-            description: Sie müssen sich keine Sorgen um einen internen Server oder ein Intranet machen. BiVisoin bietet Ihnen den Luxus und die Flexibilität der Cloud.
-            title: Nutzen Sie die Kraft der Wolke
         user_per_month: Benutzer / Monat
+      partials:
+        bi:
+          beta_partner: Probieren Sie Leanios jetzt aus
+          performance_through_digital_transformation: Mehr Leistung durch Digitale Transformation
+        preview:
+          tour:
+            leanios_overview: Übersicht über Leanios
+            tab1:
+              description: Cloud-basierte Produktionsplattform für erhöhte Effizienz und bessere Transparenz
+              title: Einfach, aber leistungsstark
+            tab2:
+              description: Sie müssen sich keine Sorgen um einen internen Server oder ein Intranet machen. BiVisoin bietet Ihnen den Luxus und die Flexibilität der Cloud.
+              title: Cloud basiert
       who_are_we:
         Ambition: Ehrgeiz
         Ambition_story: Eines unserer Hauptauswahlkriterien, um die Schaffung eines Qualitätsprodukts zu gewährleisten.

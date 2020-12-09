@@ -1,0 +1,116 @@
+<section id="preview" class="tour-4 section section--padding white position-relative pt-4">
+    <div class="container">
+        <div class="row pb-4">
+            <div class="col-lg-5 left-side neumorph-white pt-4">
+                <div class="preamble text-center">
+                    <h3 class="title mt-4"><%= t('.tour.leanios_overview') %></h3>
+                </div>
+                <nav class="grey-text">
+                    <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
+                        <div class="nav-link active d-flex align-items-center mb-4 neumorph-white-invert" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
+                            <i class="grey-text icon icon-Sidebar-Window icon--md"></i>
+                            <div>
+                                <h5 class="header grey-text"><%= t('.tour.tab1.title')%></h5>
+                                <p class="p-3 grey-text"><%= t('.tour.tab1.description')%></p>
+                            </div>
+                        </div>
+                        <div class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
+                            <i class="grey-text icon icon-Big-Data icon--md"></i>
+                            <div>
+                                <h5 class="header grey-text"><%= t('.tour.tab2.title')%></h5>
+                                <p class="p-3 grey-text"><%= t('.tour.tab2.description')%></p>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+            <div class="col-lg-6 offset-lg-1 right-side pt-4">
+                <br><br><br>
+                <%= image_tag 'frontend/first-moqups2.png', width: "100%" %>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="preview section white position-relative">
+    <div class="container-fluid">
+        <div class="row screen-bloc pb-4">
+            <div class="col-lg-5 offset-lg-1 text-left">
+                <br><br>
+               <h2 class="m-4">Définissez la nomenclature<br>de vos Produits</h2>
+               <ul class="ml-4 text-leftt-4 my-4">
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Processus Solo- ou Multi-Étapes</li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Produits finis et semi finis</li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Ingrédients, Composantes et Matière première</li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Spécifications et Caractéristiques</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 text-center mb-4">
+                <%= image_tag 'frontend/screenshots/structure-screen.png', class: 'w-100 mt-4' %>
+            </div>
+        </div>
+        <div class="row screen-bloc">
+            <div class="col-lg-6 col-sm-push-12 order-2 order-lg-1">
+                <%= image_tag 'frontend/screenshots/production-screen.png', class: 'w-100 mt-4' %>
+            </div>
+            <div class="col-lg-6 col-sm-pull-12 order-1 order-lg-2">
+                <div class="mr-4 mt-4">
+                    <br>
+                    <h2 class="m-4">Suivez la Production <br>en temps réel</h2>
+                    <ul class="ml-4">
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Dispatching des ordres de Fabrication</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Production sur commande ou sur stock</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Suivi des rapports de production</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Tracabilité et gestion des lots</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row screen-bloc pb-4">
+            <div class="col-lg-5 offset-lg-1 text-left">
+                <br><br>
+               <h2 class="m-4">Organisez <br>vos Commandes</h2>
+               <ul class="ml-4 text-leftt-4 my-4">
+                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> Gestion des clients</li>
+                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> Gestion des commandes client</li>
+                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> Tableau Kanban</li>
+                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> Délais de Livraison</li>
+                </ul>
+            </div>
+            <div class="col-lg-6 text-center mb-4">
+                <%= image_tag 'frontend/screenshots/orders-screen.png', class: 'w-100 mt-4' %>
+            </div>
+        </div>
+        <div class="row screen-bloc">
+            <div class="col-lg-6 col-sm-push-12 order-2 order-lg-1">
+                <%= image_tag 'frontend/screenshots/stock-2-screen.png', class: 'w-100 mt-4' %>
+            </div>
+            <div class="col-lg-6 col-sm-pull-12 order-1 order-lg-2">
+                <div class="mr-4 mt-4">
+                    <br>
+                    <h2 class="m-4">Maîtrisez vos stocks<br>en Direct</h2>
+                    <ul class="ml-4">
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Multi-entrepôts</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Entrée / Sortie</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Bons de Livraison</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Automatisme et Sync. avec la production</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row screen-bloc">
+            <div class="col-lg-5 offset-lg-2 text-left">
+                <br><br>
+               <h2 class="m-4">Votre Usine <br>partout ou vous êtes</h2>
+               <ul class="ml-4 text-leftt-4 my-4">
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Toutes les fonctions</li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Tous les modules</li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Compatibles avec tablets et smatphones</li>
+                </ul>
+            </div>
+            <div class="col-lg-5 text-center mb-4">
+                <%= image_tag 'frontend/first-moqups.png', width: '100%', class: 'p-0' %>
+            </div>
+        </div>
+    </div>
+<div>
