@@ -1,1 +1,1 @@
-DEFAULT_UNITS = %w[kg pcs].freeze
+DEFAULT_UNITS = %w[kg pcs L].freeze
