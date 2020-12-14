@@ -2,8 +2,10 @@
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.productions.index') %>
 <% end %>
-
+<% content_for :subnav do %>
         <%= render 'partials/navigation', search_path: productions_path %>
+                <%= render 'partials/subnav_link', path: new_production_path, text: t('.add_production'), icon_key: 'add_circle_outline' %>
+<% end %>
 
 <div class="panel">
     <div class="panel-heading">

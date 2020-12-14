@@ -1,4 +1,3 @@
-<% content_for :subnav do %>
   <div>
     <%= form_tag local_assigns[:search_path], method: :get , autocomplete: 'off', id: 'filters-form', class: 'row mb-0' do %>
       <div class="subnav-search input-field col s6 pl-0">
@@ -15,7 +14,5 @@
       </div>
     <% end %>
   </div>
-        <%= render 'partials/subnav_link', path: new_production_path, text: t('.add_production'), icon_key: 'add_circle_outline' %>
-<% end %>
 
 
