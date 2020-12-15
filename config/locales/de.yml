@@ -1110,6 +1110,9 @@ de:
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Komponenten sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         required_components: Rohmaterial / Komponenten erforderlich
         total_quantity: Gesamtmenge
+  model:
+    warehouses_product:
+      product_deleted_from_warehouse: Artikel vom Lager entfernt
   notify_user_mailer:
     pending_user:
       administrator: Administrator
@@ -1414,6 +1417,9 @@ de:
       warehouses_panel:
         add_warehouse: Lager hinzufügen
         no_warehouses: Die Liste ist leer. Beginnen Sie damit ein Lager hinzuzufügen.
+    warehouses_products:
+      destroy:
+        notice: Artikel wurde erfolgreich vom Lager entfernt
   supply:
     purchase_orders:
       blank:

@@ -41,11 +41,4 @@ RSpec.describe "Warehouse Products management", type: :system do
     expect(page).to have_text("My test Product 2")
     expect(page).to have_text("Matiere Premiere")
   end
-
-  it 'enables me to delete a product within a warehouse' do
-    visit "/warehouses/#{@warehouse.id}"
-    click_on 'delete'
-    expect(page).to_not have_text(@product.name)   
-    expect(page).to have_text("l'article a été détruit avec succès")
-  end
 end
