@@ -5,7 +5,7 @@ class Warehouse < ApplicationRecord
   has_many :delivery_notes, dependent: :destroy
   has_many :warehouses_products, dependent: :destroy
   has_many :inventories, dependent: :destroy
-  has_many :products, through: :warehouses_products
+  has_many :products, through: :warehouses_products, dependent: :nullify
 
   validates :name, presence: true
 

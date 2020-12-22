@@ -7,3 +7,10 @@
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path %>
 
 <%= render 'main_report', production_filter: {final_product: true} %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').css('width', '95%');
+    $('.container').css('max-width', '2000px');
+  });
+</script>

@@ -1,0 +1,22 @@
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.downtimes') %></h4>
+    </div>
+    <div class="panel-body">
+    <%  if @downtimes.count.positive?  %>
+        <table class="highlight responsive-table">
+          <%= render 'manufacturing/downtimes/header' %>
+          <tbody>
+            <%= render @downtimes  %>
+          </tbody>
+        </table>
+        <div class="row align center" > <%= will_paginate @downtimes %></div>
+    <%  else  %>
+        <div class="row">
+          <div class="col s12 center-align">
+           <%= t('.no_downtimes')%>
+          </div>
+        </div>
+    <%  end %>
+    </div>
+</div>

@@ -52,9 +52,15 @@
         <div class="drop-column machine">
           <div class="machine-header">
             <div class="machine-header-deco">
-
             </div>
             <h5><%= machine.name %></h5>
+            <%= link_to icon('trending_down'), new_machine_downtime_path(machine), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>
+            <div class="downtime-dots">
+              <% machine.downtimes.recent.each do |downtime| %>
+                <span class="dot tooltipped" data-position="top"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue.safe_name} | #{downtime.user.full_name}" %>"></span>
+              <% end %>
+            </div>
+            
           </div>
           <div class="workorders">
             <%= render machine.workorders.order(updated_at: :asc) %>
@@ -81,11 +87,11 @@
 </div>
 
 <div class="fixed-action-btn">
-  <%= link_to icon('home', 'large'), stock_warehouses_overview_path, remote: true, class: 'btn-floating btn-large red tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
+  <%= link_to icon('home', 'large'), stock_warehouses_overview_path, remote: true, class: 'btn-floating btn-large blue tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
 </div>
 
 <!-- ADD this for (remote) modal Workorder extended -->
-<div id="modal-workorder" class="modal">
+<div id="modal-workorder" class="modal" >
 </div>
 
 <!-- ADD this for (remote) modal production forms -->
@@ -104,10 +110,22 @@
   </div>
 </div>
 
+
+
+<!-- ADD this for (remote) modal warehouses overview -->
+<div id="modal-downtimes" class="modal" style="min-height: 70%;">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
+</div>
+
 <script type="text/javascript">
   $(document).ready(function(){
-      $('.container').css('width', '90%');
-      $('.container').css('max-width', '1900px');
+      $('.container').css('width', '95%');
+      $('.container').css('max-width', '2000px');
       $('.modal').modal();
   });
 </script>

@@ -82,6 +82,8 @@ class Production < ApplicationRecord
   end
 
   def date
+    return unless super
+    
     I18n.l(super, format: :short)
   end
 

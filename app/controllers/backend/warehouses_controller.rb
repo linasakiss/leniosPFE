@@ -10,7 +10,7 @@ module Backend
     # TODO: Move to stock module
     def show
       @transaction = @warehouse.transactions.new
-      @warehouses_products = @warehouse.warehouses_products.includes(:product).paginate(per_page: 100, page: params[:page])
+      @warehouses_products = @warehouse.warehouses_products.includes(:product).order("products.name").paginate(per_page: 100, page: params[:page])
       @transactions = @warehouse.transactions.limit(5)
     end
 

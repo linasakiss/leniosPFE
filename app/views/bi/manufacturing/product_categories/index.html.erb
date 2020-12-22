@@ -47,8 +47,8 @@
 
 <% if @categories_products_quantity.any? %>
   <div class="row mt-1">
-    <%  @categories_products_quantity.each do |category, product_quantities| %>
-      <div class="col s12 m4">
+    <%  @categories_products_quantity.sort.each do |category, product_quantities| %>
+      <div class="col s12 m4 xl3">
         <div class="panel" >
           <div class="panel-heading">
             <h4><%= category %></h4>
@@ -105,8 +105,6 @@
       </div>
     </div>
   </div>
-
-  
 <% else %>
   <div class="row mt-1">
     <div class="panel">
@@ -117,3 +115,10 @@
     </div>
   </div>
 <% end %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').css('width', '95%');
+    $('.container').css('max-width', '2000px');
+  });
+</script>

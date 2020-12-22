@@ -35,6 +35,13 @@ fr:
         number: Numéro
         order: Commande
         warehouse: Entrepot / Magasin
+      downtime:
+        downtime_issue: Type d'arrêt
+        duration: Durée
+        end_datetime: Date/Heure de fin
+        machine: Ligne / Machine
+        planned: Planifié?
+        user: Opérateur
       downtime_issue:
         name: Nom
       inventory:
@@ -219,6 +226,7 @@ fr:
       company_type: type de la société
       customer: Client
       delivery_note: Bon de Livraison
+      downtime: Temps d’arrêt
       downtime_issue: Type d’arrêt
       inventory: Inventaire
       order: Commande
@@ -322,6 +330,7 @@ fr:
         new: Ajouter article
       machines:
         edit: Modifier
+        edit_downtime: Modifier l'arrêt
         index: Stations
       new: Ajouter
       orders:
@@ -736,7 +745,9 @@ fr:
       machines:
         index:
           all_operators: Tous les Opérateurs
+          downtimes: Arrêts
           production_machine_percentage: Qté des articles conforme produits par machine / ligne (en %)
+          productions: Productions
       product_categories:
         index:
           all_machines: Toutes Les machines
@@ -993,6 +1004,27 @@ fr:
         purchase_orders: Commandes d'achats
         suppliers: Fournisseus
   manufacturing:
+    downtimes:
+      create:
+        notice: Temps d'arrêt a été ajouté avec succès
+      destroy:
+        notice: le Temps d'arrêt a été supprimé avec succès
+      downtime:
+        confirm_delete: Êtes vous sûre de vouloir supprimer ce temps d'arrêt ?
+      edit:
+        back: Retour
+        panel_heading: Modifier temps d'arrêt
+      form:
+        add_new_downtime: Ajouter un temps d'arrêt
+        choose_collaborator: Choisir l'opérateur
+        choose_downtime_issue: Choisir le type d'arrêt
+        close: Fermer
+        planned_downtime: Arrêt planifié ?
+      header:
+        destroy: Supprimer
+        edit: Modifier
+      update:
+        notice: le Temps d'arrêt a été modifié avec succès
     machine:
       panel_head: Ajouter un Client
       text2: " Aucune production n'est enregistrée sur cette machine."
@@ -1004,6 +1036,9 @@ fr:
       destroy:
         alert: Une erreur s'est produite.
         notice: Station / Chaine a été supprimer avec succès
+      downtimes:
+        downtimes: Liste des temps d'arrêts
+        no_downtimes: Pas de temps d'arrêts pour la periode selectionnée
       edit:
         back: Retour
         panel_heading: Modifier la station
@@ -1070,6 +1105,8 @@ fr:
         pending: En Attente
         search: Rechercher
         stock_preview: Aperçu sur les stocks
+        tooltip:
+          add_downtime: Ajouter un arrêt
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
