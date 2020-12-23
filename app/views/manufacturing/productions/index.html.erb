@@ -10,13 +10,15 @@
 <div class="panel">
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %> <span class="badge">total <%= @productions.count %></span></h4>
-
+       
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_production_path, class: "btn-floating #{ 'pulse' unless Production.any? }" %>
         </div>
     </div>
     <div class="panel-body">
+         <%= render 'partials/subnav_search', path: productions_path %>
         <table class="highlight responsive-table">
+
           <%= render 'header' %>
           <tbody>
             <% @productions.each do |production| %>
