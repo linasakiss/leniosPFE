@@ -6,6 +6,45 @@
 
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path %>
 
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
+  <!-- Users Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+    <% if params['user_id'].present? %>
+      <%= User.find(params[:user_id]).full_name %>
+    <% else %>
+      <%= t('.all_operators') %>
+    <% end %>
+  </a>
+
+  <ul id='users-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_operators'), bi_manufacturing_products_path(permitted_filter_params.except(:user_id)) %></li>
+    <% User.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+      <li><%= link_to user.full_name, bi_manufacturing_products_path(permitted_filter_params.merge(user_id: user.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Users Filter -->
+
+    <!-- Machines Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
+    <% if params['machine_id'].present? %>
+      <%= Machine.find(params[:machine_id]).name %>
+    <% else %>
+      <%= t('.all_machines') %>
+    <% end %>
+  </a>
+
+  <ul id='machines-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_machines'), bi_manufacturing_products_path(permitted_filter_params.except(:machine_id)) %></li>
+    <% Machine.all.each do |machine| %>
+      <li><%= link_to machine.name, bi_manufacturing_products_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Machines Filter -->
+
+  <%= link_to icon('close'), bi_manufacturing_products_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
 <%= render 'main_report', production_filter: {final_product: true} %>
 
 <script type="text/javascript">
