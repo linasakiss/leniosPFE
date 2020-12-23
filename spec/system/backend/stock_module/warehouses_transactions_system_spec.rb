@@ -60,4 +60,28 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     expect(page).to have_text('30') # Transaction quantity
     expect(page).to have_text('78') # Product quantity
   end
+
+  it 'enables me to delete safely a product_warehouse' do
+    visit "/warehouses/#{@warehouse.id}"
+
+    click_on 'Entrée en stock'
+    fill_in 'product_name', with: @product.name
+    fill_in 'transaction[quantity]', with: '121'
+    fill_in 'transaction[note]', with: 'inbound transaction test'
+    click_button 'Entrée en stock'
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      within "#warehouses_product_#{WarehousesProduct.last.id}" do
+        click_on 'delete'
+        page.driver.browser.switch_to.alert.accept
+      end
+
+      # product_warehouse was deleted from
+      expect("#warehouses-products").to_not have_text(@product.name)
+
+      # OUT transaction was created
+
+      expect(page).to have_text('Article supprimé de cet entrepot')
+    end
+  end
 end

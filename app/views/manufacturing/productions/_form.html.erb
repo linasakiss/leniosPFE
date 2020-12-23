@@ -27,7 +27,7 @@
     <div class="input-field">
         <i class="material-icons prefix">timer</i>
         <%= f.label :date %>
-        <%= f.text_field :date, class: 'datepicker', value: l(Time.zone.now, format: :short) %>
+        <%= f.text_field :date, class: 'datepicker', value: @production&.date || l(Time.zone.now, format: :short), id: 'datetime' %>
     </div>
     <div class="input-field">
       <p> <%= f.label :product %></p>
@@ -113,7 +113,8 @@
       });
 
       $('select').formSelect();
-      $('.datepicker').datepicker()
+      $('.datepicker').datepicker();
+      MaterialDateTimePicker.create($('#datetime'));
     });
 </script>
 

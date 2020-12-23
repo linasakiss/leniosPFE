@@ -21,4 +21,10 @@ module BiHelper
       v = (v.values.sum / (sum_all_hash_values(hash).nonzero? || 1)) * 100
     end
   end
+
+  def float_to_human_readable_duration(duration_float)
+    hours = duration_float.floor
+    minutes = ("0.#{duration_float.to_s.split(/[.,]/).last}"&.to_f * 60).round
+    "#{hours} h #{minutes} m"
+  end
 end

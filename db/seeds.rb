@@ -12,7 +12,7 @@ dummy_company = Company.find_or_create_by(subdomain: 'dummy', name: 'Dummy Compa
 dummy_company.update(company_type: default) if dummy_company.company_type.nil?
 
 Apartment::Tenant.switch(dummy_company.subdomain) do
-  User.create(email: 'dummy@company.com', password: 'test1234')
+  User.create(email: 'dummy@company.com', password: 'test1234', fistname: 'Dummy', lastname: 'Man', company_id: dummy_company.id)
 end
 
 Adminuser.create(email: 'mehdi@blockbrains.solutions', password: 'test1234')

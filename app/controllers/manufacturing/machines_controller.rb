@@ -8,6 +8,7 @@ module Manufacturing
 
     def show
       @productions = @machine.productions.where("productions.date >= ? AND productions.date <= ?", date_since, date_till).paginate(page: params[:page], per_page: 50)
+      @downtimes = @machine.downtimes.where("end_datetime >= ? AND end_datetime <= ?", date_since, date_till).order(end_datetime: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def new

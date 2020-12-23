@@ -1,4 +1,4 @@
-<tr>
+<tr id="<%= dom_id(warehouses_product)%>">
   <td><%= link_to warehouses_product.product.name, products_navigator_path(warehouses_product.product) %></td>
   <td><%= warehouses_product.product.reference.presence || 'N/A' %></td>
   <td><%= t('.raw_material') if warehouses_product.product.is_component %>
@@ -21,6 +21,6 @@
     remote: true, class: 'waves-effect waves-light btn red accent-2 modal-trigger' %>
   </td>
   <td>
-    <%= link_to icon('delete'), warehouses_product.product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+    <%= link_to icon('delete'), warehouses_product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
   </td>
 </tr>

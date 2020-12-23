@@ -1,9 +1,13 @@
 <tr>
-  <td><%= product.name %></td>
+  <td><%= link_to product.name, products_navigator_path(product) %></td>
   <td><%= product.reference.presence || 'N/A' %></td>
-  <td><%= t('.raw_material') if product.is_component %>
-  <%= ' / ' if product.is_final_product && product.is_component %>
-  <%= t('.final_product') if product.is_final_product %></td>
+  <td>
+    <%= t('.raw_material') if product.is_component %>
+    <%= ' | ' if (product.is_final_product && product.is_component) || (product.is_component && product.is_semi_finished) %>
+    <%= t('.final_product') if product.is_final_product %> 
+    <%= ' | ' if product.is_final_product && product.is_semi_finished %>
+    <%= t('activerecord.attributes.product.is_semi_finished') if product.is_semi_finished %> 
+  </td>
   <td><%= product.quantity %></td>
   <td>
     <a class='dropdown-trigger btn light-green' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons'>add_box</i></a>

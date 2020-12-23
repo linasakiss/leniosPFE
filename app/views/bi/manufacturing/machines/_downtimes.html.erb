@@ -1,0 +1,26 @@
+<div class="panel-body pt-0 scroll-y" style="height:350px">
+  <% if @machine_downtimes[machine].any? %>
+    <table class="highlight responsive-table">
+      <thead>
+        <tr>
+          <th><%= t('activerecord.attributes.downtime.downtime_issue') %></th>
+          <th><%= t('activerecord.attributes.downtime.duration') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><strong><%= float_to_human_readable_duration @machine_downtimes[machine].values.sum.round(2) %></strong></td>
+        </tr>
+        <% @machine_downtimes[machine].each do |downtime_id, downtime_duration| %>
+          <tr>
+            <td><%=  @downtime_issues_mapping[downtime_id] %></td>
+            <td><%= float_to_human_readable_duration downtime_duration.round(2) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <%= render 'bi/shared/blank' %>
+  <% end %>
+</div>

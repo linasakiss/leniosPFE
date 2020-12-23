@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_11_08_170907) do
+ActiveRecord::Schema.define(version: 2020_12_18_071752) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -153,6 +153,32 @@ ActiveRecord::Schema.define(version: 2020_11_08_170907) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "slug"
+  end
+
+  create_table "downtimes", force: :cascade do |t|
+    t.bigint "downtime_issue_id"
+    t.float "duration"
+    t.datetime "end_datetime"
+    t.string "note"
+    t.boolean "planned", default: false
+    t.bigint "machine_id"
+    t.bigint "user_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
+    t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
+    t.index ["machine_id"], name: "index_downtimes_on_machine_id"
+    t.index ["planned"], name: "index_downtimes_on_planned"
+    t.index ["user_id"], name: "index_downtimes_on_user_id"
+  end
+
+  create_table "downtimes_workorders", force: :cascade do |t|
+    t.bigint "downtime_id"
+    t.bigint "workorder_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["downtime_id"], name: "index_downtimes_workorders_on_downtime_id"
+    t.index ["workorder_id"], name: "index_downtimes_workorders_on_workorder_id"
   end
 
   create_table "draft_companies", force: :cascade do |t|
@@ -561,6 +587,11 @@ ActiveRecord::Schema.define(version: 2020_11_08_170907) do
 
   add_foreign_key "companies", "company_types"
   add_foreign_key "customers", "companies"
+  add_foreign_key "downtimes", "downtime_issues"
+  add_foreign_key "downtimes", "machines"
+  add_foreign_key "downtimes", "users"
+  add_foreign_key "downtimes_workorders", "downtimes"
+  add_foreign_key "downtimes_workorders", "workorders"
   add_foreign_key "inventories", "users"
   add_foreign_key "inventories", "warehouses"
   add_foreign_key "inventory_items", "inventories"

@@ -1,0 +1,59 @@
+module Manufacturing
+  class DowntimesController < ManufacturingController
+    before_action :find_machine, only: %i[new create]
+    before_action :find_downtime, only: %i[edit update destroy]
+
+    def new
+      @downtime = @machine.downtimes.new
+      @downtime_issues = DowntimeIssue.all
+      @users = User.with_any_role(:production, :production_admin)
+    end
+
+    def create
+      @downtime = @machine.downtimes.new(downtime_params)
+      if @downtime.save
+        redirect_to production_board_path, notice: t('.notice')
+      else
+        redirect_to production_board_path, alert: @downtime.errors.full_messages.join(', ')
+      end
+    end
+
+    def edit
+      @machine = @downtime.machine
+      @downtime_issues = DowntimeIssue.all
+      @users = User.with_any_role(:production, :production_admin)
+    end
+
+    def update
+      if @downtime.update(downtime_params)
+        redirect_to @downtime.machine, notice: t('.notice')
+      else
+        redirect_to @downtime.machine, alert: @downtime.errors.full_messages.join(', ')
+      end
+    end
+
+    def destroy
+      if @downtime.destroy
+        redirect_to @downtime.machine, notice: t('.notice')
+      else
+        redirect_to @downtime.machine, alert: @downtime.errors.full_messages.join(', ')
+      end
+    end
+
+    private
+
+    def find_downtime
+      @downtime = Downtime.find(params[:id])
+    end
+
+    def find_machine
+      @machine = Machine.find(params[:machine_id])
+    end
+
+    def downtime_params
+      params.require(:downtime).permit(:downtime_issue_id, :planned, :end_datetime, :user_id, :note).merge(
+        duration: Downtime.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f)
+      )
+    end
+  end
+end

@@ -11,7 +11,7 @@ module Manufacturing
         .where(machine: nil )
         .where("workorders.updated_at  >= ?", 2.week.ago)
         .order(updated_at: :desc)
-        .reject(&:open?)
+        .reject(&:open?).first(20)
       @machines = Machine.order(updated_at: :desc).all
       @users = User.with_any_role(:production, :production_admin)
     end

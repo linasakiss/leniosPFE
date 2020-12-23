@@ -60,6 +60,7 @@ services:
       - traefik.http.routers.app-backend.tls.domains[0].sans=*.${HOST_NAME}
       - traefik.http.routers.app-backend.rule=HostRegexp(`{subdomain:[-a-z0-9]+}.${HOST_NAME}`) || Host(`${HOST_NAME}`)
       - traefik.http.routers.app-backend.service=app-backend
+      - traefik.http.routers.app-backend.middlewares=block
     networks:
       - leanios_production
 
@@ -109,6 +110,9 @@ services:
       - traefik.http.middlewares.bevision.redirectregex.regex=^https://(.*)?bivision.cloud/(.*)$$
       - traefik.http.middlewares.bevision.redirectregex.replacement=https://$${1}${HOST_NAME}/$${2}
       - traefik.http.middlewares.bevision.redirectregex.permanent=true
+      - traefik.http.middlewares.block.redirectregex.regex=^https://(.*)?${HOST_NAME}/(.*)(xml|xml.gz)$$
+      - traefik.http.middlewares.block.redirectregex.replacement=https://www.google.com
+      - traefik.http.middlewares.block.redirectregex.permanent=true
       - traefik.http.middlewares.db-basic-auth.basicauth.users=${TRAEFIK_HTTP_AUTH}
       - traefik.http.routers.http_catchall.rule=HostRegexp(`{any:.+}`)
       - traefik.http.routers.http_catchall.entrypoints=web

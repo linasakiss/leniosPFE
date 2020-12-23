@@ -12,30 +12,33 @@
         </div>
         <span> <small><%= t('.quantity_to_produce') %> : </small> <strong><%= workorder.quantity.to_i - produced %></strong></span>
       </div>
-        <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
-          <span class="card-title"><%= workorder&.product&.name %>
-        <% end %>
+      <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
+        <span class="card-title"><%= workorder&.product&.name %></span>
+      <% end %>
 
-        <% if workorder.machine.blank? %>
-          <a class="waves-effect waves-light btn-small light-green activator" name="launch-production"> <%= 're' if workorder.complete? %><%= t('.launch') %></a>
-        <% else %>
-          <a class="waves-effect red lighten-1 waves-light btn-small activator" name="stop-production"><%= t('.stop') %></a>
+      <% if workorder.machine.blank? %>
+        <a class="waves-effect waves-light btn-small light-green activator" name="launch-production"> <%= 're' if workorder.complete? %><%= t('.launch') %></a>
+      <% else %>
+        <a class="waves-effect red lighten-1 waves-light btn-small activator" name="stop-production"><%= t('.stop') %></a>
+      <% end %>
 
-        <% end %>
-
-      </span>
       <br>
+
       <div class="small-note mt-1">
         <%= workorder.order.note%>
       </div>
+
       <div class="infos">
         <% unless workorder.complete? %>
           <%= "#{workorder&.user&.full_name}" %> <%= icon('person', 'tiny') %> |
           <b> <%= t('.deadline') %>: </b><span class="<%= duedate_to_color(workorder.order.duedate) %>"><%= l(workorder.order.duedate, format: '%d %b') %> </span>
 
           <br>
-          <b> <%= t('.in_warehouses') %>: </b><%= workorder&.product&.quantity.to_i %> |
+
+          <%= t('.in_warehouses') %>: <b><big><%= workorder&.product&.quantity.to_i %></b></big> |
+
         <% end %>
+
         <b> <%= t('.order') %>: </b><span style="background-color:#<%= workorder.order.color %>"> <%= workorder.order.customized_number %> </span>
 
       </div>

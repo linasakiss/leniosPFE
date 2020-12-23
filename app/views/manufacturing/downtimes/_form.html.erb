@@ -1,0 +1,59 @@
+<div class="modal-content">
+  <div class="container center-align">
+    <h6> <%= t('.add_new_downtime') %></h6>
+    <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @machine&.name %> </b></small><br>
+
+    <div class="row mt-3">
+      <%= form_for [@machine, @downtime] do |f| %>
+        <div class="col s12 l8 offset-l2">
+          <div class="row">
+            <div class="input-field col s12">
+              <i class="material-icons prefix grey-text">date_range</i>
+              <%= f.text_field :end_datetime, value: l(@downtime.end_datetime || Time.zone.now, format: :short), class: 'datepicker', id: 'datetime' %>
+              <%= f.label :end_datetime, class: 'active' %>
+            </div>
+          </div>
+          
+          <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: @machine.workorders.first&.user_id },class: 'select2 browser-default', required: true %>
+          <br> <br>
+          <%= f.collection_select :downtime_issue_id, @downtime_issues, :id, :safe_name,  { prompt: t('.choose_downtime_issue') } ,class: 'select2 browser-default', required: true  %>
+          
+          <br><br>
+          
+          <div class="input-field" >
+            <i class="material-icons prefix">note</i>
+
+            <%= f.label :note %>
+            <%= f.text_field :note %>
+          </div>
+
+          <%= component :duration_fields, object: @downtime %>
+
+          <br>
+
+          <div class="row">
+            <label>
+              <%= f.check_box :planned %>
+              <span> <b>  <%= f.label :planned, t('.planned_downtime') %> </b>   </span>
+            </label>
+          </div>
+
+          <%= f.submit class: 'btn-small light-green loading-trigger mt-2' %>
+        </div>  
+      <% end %>
+    </div>
+  </div>
+</div>
+<div class="modal-footer">
+  <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
+</div>
+
+<script>
+  $(document).ready(function(){
+    $(".select2").select2({
+        dropdownParent: $('#modal-downtimes')
+    });
+    $('.datepicker').datepicker()
+    MaterialDateTimePicker.create($('#datetime'))
+  });
+</script>

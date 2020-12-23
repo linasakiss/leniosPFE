@@ -9,13 +9,13 @@
     <%= form_tag machine_path, method: :get , autocomplete: 'off', id: 'filters-form', class: 'row mb-0' do %>
       <div class="subnav-search input-field col s6">
         <i class="material-icons prefix">date_range</i>
-        <%= text_field_tag :since, params[:since] || Time.zone.today, id: 'icon_prefix', class: "white-text datepicker" %>
+        <%= text_field_tag :since, params[:since] || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
         <label for="icon_prefix white-text"><%= t('.since') %></label>
         <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
       </div>
       <div class="subnav-search input-field col s6">
         <i class="material-icons prefix">date_range</i>
-        <%= text_field_tag :till, params[:till] || Time.zone.today, id: 'icon_prefix', class: "white-text datepicker" %>
+        <%= text_field_tag :till, params[:till] || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
         <label for="icon_prefix white-text"><%= t('.till') %></label>
         <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
       </div>
@@ -30,7 +30,7 @@
         <%= link_to icon('edit'), edit_machine_path(@machine), class: "btn-floating" %>
       </div>
         <div class="action-box">
-          <%= link_to icon('delete'), @machine, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating" %>
+          <%= link_to icon('delete'), @machine, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red" %>
         </div>
     </div>
     <div class="panel-body">
@@ -48,7 +48,6 @@
                 </dl>
             </div>
         </div>
-
     </div>
 </div>
 
@@ -58,7 +57,7 @@
         <h4><%= t('.last_productions') %></h4>
     </div>
     <div class="panel-body">
-    <%  if @machine.productions.count.positive?  %>
+    <%  if @productions.count.positive?  %>
         <table class="highlight responsive-table">
           <%= render 'manufacturing/productions/header' %>
           <tbody>
@@ -79,6 +78,8 @@
     <%  end %>
     </div>
 </div>
+
+<%= render 'downtimes' %>
 
 <script>
    $(document).ready(function(){

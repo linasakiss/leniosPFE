@@ -82,6 +82,8 @@ class Production < ApplicationRecord
   end
 
   def date
+    return unless super
+    
     I18n.l(super, format: :short)
   end
 
@@ -104,8 +106,8 @@ class Production < ApplicationRecord
   end
 
   def delete_final_product_transactions
-    warehouse_transaction.update(note: "DELETED PRODUCTION N: #{id}")
-    Transaction.create(transaction_type: :out, product: product, quantity: warehouse_transaction.quantity, warehouse_id: warehouse_transaction.warehouse_id, transactionable_type: 'Production', user_id: user.id, date: Time.zone.now, note: "DELETED PRODUCTION N: #{id}")
+    warehouse_transaction.update_column(:note, "DELETED PRODUCTION N: #{id}")
+    Transaction.create(transaction_type: 'out', product: product, quantity: warehouse_transaction.quantity, warehouse_id: warehouse_transaction.warehouse_id, transactionable_type: 'Production', user_id: user.id, date: Time.zone.now, note: "DELETED PRODUCTION N: #{id}")
   end
 
   def reset_transaction

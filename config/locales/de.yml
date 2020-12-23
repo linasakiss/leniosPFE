@@ -35,6 +35,14 @@ de:
         number: Anzahl
         order: Bestellung
         warehouse: Lager / Geschäft
+      downtime:
+        downtime_issue: Ausfallzeit Typ
+        duration: Dauer
+        end_datetime: Endzeitpunkt
+        machine: Produktionslinie / Maschine
+        note: Notiz
+        planned: Geplannt?
+        user: Machienenbediener
       downtime_issue:
         name: Name
       inventory:
@@ -219,6 +227,7 @@ de:
       company_type: Art des Unternehmens
       customer: Kunde
       delivery_note: Lieferschein
+      downtime: Ausfallzeit
       downtime_issue: Ausfallzeit Ursachen
       inventory: Inventar
       order: Bestellung
@@ -322,6 +331,7 @@ de:
         new: Artikel hinzufügen
       machines:
         edit: Bearbeiten
+        edit_downtime: Ausfallzeit bearbeiten
         index: Stationen
       new: Hinzufügen
       orders:
@@ -736,7 +746,9 @@ de:
       machines:
         index:
           all_operators: Alle Maschinenbediener
+          downtimes: Ausfallzeiten
           production_machine_percentage: Stückzahl Konforme Produkte nach Maschinen (in %)
+          productions: Produktion
       product_categories:
         index:
           all_machines: Alle Maschinen / Anlagen
@@ -993,6 +1005,27 @@ de:
         purchase_orders: Portal Bestellungen
         suppliers: Lieferanten
   manufacturing:
+    downtimes:
+      create:
+        notice: Ausfallzeit wurde erfolgreich hinzugefügt
+      destroy:
+        notice: Ausfallzeit wurde erfolgreich gelöscht
+      downtime:
+        confirm_delete: Sind Sie sicher, diese Ausfallzeit löschen zu wollen ?
+      edit:
+        back: Zurück
+        panel_heading: Ausfallzeit bearbeiten
+      form:
+        add_new_downtime: Eine Ausfallzeit hinzufügen
+        choose_collaborator: Maschinenbediener auswählen
+        choose_downtime_issue: Ausfallzeit Typ auswählen
+        close: Schließen
+        planned_downtime: geplannte Ausfallzeit?
+      header:
+        destroy: Löschen
+        edit: Bearbeiten
+      update:
+        notice: Ausfallzeit wurde erfolgreich bearbeitet
     machine:
       panel_head: Client hinzufügen
       text2: " Auf dieser Maschine wird keine Produktion aufgezeichnet."
@@ -1004,6 +1037,9 @@ de:
       destroy:
         alert: Ein Fehler ist aufgetreten.
         notice: Anlage / Station wurde erfolgreich gelöscht
+      downtimes:
+        downtimes: Ausfallzeiten Liste
+        no_downtimes: Keine Ausfallzeiten für den ausgewälten Zeitrahmen
       edit:
         back: Zurück
         panel_heading: Station bearbeiten
@@ -1070,6 +1106,8 @@ de:
         pending: Ausstehend
         search: Suchen
         stock_preview: Bestandsvorschau
+        tooltip:
+          add_downtime: Ausfallzeit hinzufügen
       production_form:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen
@@ -1110,6 +1148,9 @@ de:
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Komponenten sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         required_components: Rohmaterial / Komponenten erforderlich
         total_quantity: Gesamtmenge
+  model:
+    warehouses_product:
+      product_deleted_from_warehouse: Artikel vom Lager entfernt
   notify_user_mailer:
     pending_user:
       administrator: Administrator
@@ -1417,6 +1458,9 @@ de:
       warehouses_panel:
         add_warehouse: Lager hinzufügen
         no_warehouses: Die Liste ist leer. Beginnen Sie damit ein Lager hinzuzufügen.
+    warehouses_products:
+      destroy:
+        notice: Artikel wurde erfolgreich vom Lager entfernt
   supply:
     purchase_orders:
       blank:

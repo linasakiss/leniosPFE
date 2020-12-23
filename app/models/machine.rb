@@ -4,6 +4,7 @@ class Machine < ApplicationRecord
   belongs_to :company, optional: true
   has_many :workorders, dependent: :nullify
   has_many :productions, dependent: :nullify
+  has_many :downtimes, dependent: :destroy
 
   validates :name, presence: true
 

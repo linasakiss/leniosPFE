@@ -118,6 +118,8 @@ Rails.application.routes.draw do
           end
         end
       end
+
+      resources :warehouses_products, only: [:destroy]
     end
 
     namespace :stock do
@@ -238,7 +240,11 @@ Rails.application.routes.draw do
 
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
-      resources :machines
+      resources :machines do
+        resources :downtimes, except: [:index, :show]
+      end
+
+      resources :downtimes
 
       resources :productions
 
