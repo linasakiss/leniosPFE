@@ -752,11 +752,14 @@ fr:
       product_categories:
         index:
           all_machines: Toutes Les machines
-          all_operators: Tous les opérateur
+          all_operators: Tous les opérateurs
           categories_link: Vers la gestion des catégories
           no_final_product_categories: Vous n'avez pas encore ajouter des categories (produits finis).
           products_categories_percentage: Qté des articles conforme produits par catégorie (en %)
       products:
+        index:
+          all_machines: Toutes les Machines
+          all_operators: Tous les Opérateurs
         main_report:
           article_durations: Durée des articles produits (en H)
           article_quantities: Qté des articles produits (en Pcs)
@@ -766,6 +769,9 @@ fr:
           produced_products: Articles Produits
         productions:
           close: Fermer
+        semi_finished:
+          all_machines: Toutes les Machines
+          all_operators: Tous les Opérateurs
       shared:
         navigation:
           machines: Machines / Lignes
@@ -778,7 +784,7 @@ fr:
       wastes:
         index:
           all_machines: Toutes Les machines
-          all_operators: Tous les opérateur
+          all_operators: Tous les opérateurs
           categories_link: Vers la gestion des catégories
           consumed_quantity: Qté consommée
           no_raw_material_categories: Vous n'avez pas encore des catégories marqués comme matière première
