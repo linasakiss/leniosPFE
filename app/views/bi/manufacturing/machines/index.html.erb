@@ -42,7 +42,7 @@
         <div class="panel-heading center-align">
           <h4><%= machine %></h4>
         </div>
-        <div class="row" style="height:350px">
+        <div class="row">
           <div class="col s12">
             <ul class="tabs">
               <li class="tab col s6"><a class="active" href="<%= "#productions-#{Digest::MD5.hexdigest(machine)}" %>"><%= t('.productions') %></a></li>
@@ -50,7 +50,7 @@
             </ul>
           </div>
           <div id="<%= "productions-#{Digest::MD5.hexdigest(machine)}" %>" class="col s12">
-            <div class="panel-body pt-0 scroll-y">
+            <div class="panel-body pt-0 scroll-y" style="height:350px">
               <% if product_quantities.any? %>
                 <table class="highlight responsive-table">
                   <thead>

@@ -40,6 +40,7 @@ fr:
         duration: Durée
         end_datetime: Date/Heure de fin
         machine: Ligne / Machine
+        note: Notice
         planned: Planifié?
         user: Opérateur
       downtime_issue:

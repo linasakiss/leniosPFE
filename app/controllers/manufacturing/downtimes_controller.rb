@@ -51,7 +51,7 @@ module Manufacturing
     end
 
     def downtime_params
-      params.require(:downtime).permit(:downtime_issue_id, :planned, :end_datetime, :user_id).merge(
+      params.require(:downtime).permit(:downtime_issue_id, :planned, :end_datetime, :user_id, :note).merge(
         duration: Downtime.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f)
       )
     end

@@ -19,6 +19,13 @@
           <%= f.collection_select :downtime_issue_id, @downtime_issues, :id, :safe_name,  { prompt: t('.choose_downtime_issue') } ,class: 'select2 browser-default', required: true  %>
           
           <br><br>
+          
+          <div class="input-field" >
+            <i class="material-icons prefix">note</i>
+
+            <%= f.label :note %>
+            <%= f.text_field :note %>
+          </div>
 
           <%= component :duration_fields, object: @downtime %>
 

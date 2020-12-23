@@ -3,6 +3,7 @@
   <td><%= downtime.machine.name %></td>
   <td><%= downtime.user.full_name %></td>
   <td><%= downtime.downtime_issue.safe_name %></td>
+  <td><%= downtime&.note %></td>
   <td><%= downtime.human_readable_duration %></td>
   <td><%= bool_to_icon downtime.planned %></td>
   <td><%= link_to icon('edit'), edit_downtime_path(downtime), class: "btn-floating" %></td>
