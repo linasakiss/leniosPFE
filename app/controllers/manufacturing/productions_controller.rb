@@ -1,7 +1,9 @@
+
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
     before_action :find_production, only: %i[show edit update destroy]
+    before_action :set_since_till_params
 
     def index
       @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 50)
@@ -70,6 +72,11 @@ module Manufacturing
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
       )
+    end
+
+    def set_since_till_params
+      params[:till] = params[:till].present? ? DateTime.parse(params[:till]).end_of_day : Date.today.end_of_day
+      params[:since] = params[:since].present? ? DateTime.parse(params[:since]).beginning_of_day : Date.today.beginning_of_day
     end
   end
 end

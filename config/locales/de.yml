@@ -1241,6 +1241,9 @@ de:
       partially_produced:
         message: Teilweise hergestellt.
   partials:
+    navigation:
+      since: Von
+      till: Bis
     searchable_nav:
       choose_a: Wähle aus
     subnav_search:

@@ -2,24 +2,23 @@
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.productions.index') %>
 <% end %>
-
 <% content_for :subnav do %>
-    <%= render 'partials/subnav_search', path: productions_path %>
-    <div class="center-align">
-        <%= render 'partials/subnav_link', path: new_production_path, text: t('.add_production'), icon_key: 'add_circle_outline' %>
-    </div>
+        <%= render 'partials/navigation', search_path: productions_path %>
+                <%= render 'partials/subnav_link', path: new_production_path, text: t('.add_production'), icon_key: 'add_circle_outline' %>
 <% end %>
 
 <div class="panel">
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %> <span class="badge">total <%= @productions.count %></span></h4>
-
+       
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_production_path, class: "btn-floating #{ 'pulse' unless Production.any? }" %>
         </div>
     </div>
     <div class="panel-body">
+         <%= render 'partials/subnav_search', path: productions_path %>
         <table class="highlight responsive-table">
+
           <%= render 'header' %>
           <tbody>
             <% @productions.each do |production| %>
