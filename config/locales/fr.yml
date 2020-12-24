@@ -1247,6 +1247,9 @@ fr:
       partially_produced:
         message: Partiel. produite
   partials:
+    navigation:
+      since: Du
+      till: Jusqu'à
     searchable_nav:
       choose_a: Choisissez Un
     subnav_search:
