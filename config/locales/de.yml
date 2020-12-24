@@ -757,6 +757,9 @@ de:
           no_final_product_categories: Sie haben noch keine Kategorien (Fertig Produkte) hinzugefügt.
           products_categories_percentage: Stückzahl Konforme Produkte nach Kategorien (in %)
       products:
+        index:
+          all_machines: Alle Maschinen / Anlagen
+          all_operators: Alle Maschinenbediener
         main_report:
           article_durations: Dauer der hergestellten Artikeln (in Std)
           article_quantities: Anzahl der hergestellten Artikeln (in Stück)
@@ -766,6 +769,9 @@ de:
           produced_products: Hergestellt Artikeln
         productions:
           close: Schließen
+        semi_finished:
+          all_machines: Alle Maschinen / Anlagen
+          all_operators: Alle Maschinenbediener
       shared:
         navigation:
           machines: Maschinen / Anlagen
