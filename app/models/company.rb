@@ -46,7 +46,8 @@ class Company < ApplicationRecord
   has_many :portal_purchase_orders, through: :foreign_portals, source: :portal_orders
 
   # Callbacks
-  after_create :create_tenant, :seed_default_data
+  after_create :create_tenant, :seed_default_data, :create_dns_record
+  after_destroy :destroy_dns_record
 
   store_attributes :settings do
     production_auto_sync_final_products_stock Boolean, default: true
@@ -55,6 +56,14 @@ class Company < ApplicationRecord
 
   def create_tenant
     Apartment::Tenant.create(subdomain)
+  end
+
+  def create_dns_record
+    Delayed::Job.enqueue(DNSRecordJob.new(subdomain)) if manage_cloudflare?
+  end
+
+  def destroy_dns_record
+    Delayed::Job.enqueue(DNSDeleteRecordJob.new(subdomain)) if manage_cloudflare?
   end
 
   def create_roles
@@ -76,5 +85,11 @@ class Company < ApplicationRecord
         DowntimeIssue.find_or_create_by(slug: downtime_issue)
       end
     end
+  end
+
+  private
+
+  def manage_cloudflare?
+    %w(1 true yes).include? ENV.fetch('CLOUDFLARE_MANAGE_DNS', 'false').to_s.downcase
   end
 end
