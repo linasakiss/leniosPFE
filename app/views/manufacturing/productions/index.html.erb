@@ -3,49 +3,50 @@
     <%= bc_link t('backend.breadcrumb.productions.index') %>
 <% end %>
 <% content_for :subnav do %>
-        <%= render 'partials/navigation', search_path: productions_path %>
-                <%= render 'partials/subnav_link', path: new_production_path, text: t('.add_production'), icon_key: 'add_circle_outline' %>
+  <%= render 'partials/date_range_filters', search_path: productions_path %>
+  <%= render 'partials/subnav_link', path: new_production_path, text: t('.add_production'), icon_key: 'add_circle_outline' %>
 <% end %>
 
 <div class="panel">
-    <div class="panel-heading">
+  <div class="panel-heading pb-0">
+    <div class="row">
+      <div class="col s12 m6">
         <h4><%= t('.panel_heading') %> <span class="badge">total <%= @productions.count %></span></h4>
-       
-        <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_production_path, class: "btn-floating #{ 'pulse' unless Production.any? }" %>
-        </div>
-    </div>
-    <div class="panel-body">
-         <%= render 'partials/subnav_search', path: productions_path %>
-        <table class="highlight responsive-table">
-
-          <%= render 'header' %>
-          <tbody>
-            <% @productions.each do |production| %>
-                <tr>
-                  <td><%= link_to production.batch_number, production_path(production) %></td>
-                  <td><%= link_to production.product.try(:name), products_navigator_path(production.product) %></td>
-                  <td><%= production.date %></td>
-                  <td><%= production.quantity %></td>
-                  <td><%= production.human_readable_duration %></td>
-                  <td><%= link_to production.user.full_name, production.user %></td>
-                  <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
-                  <td><%= production&.machine.try(:name) %></td>
-                  <td style="display: -webkit-inline-box;">
-                    <div class="action-box">
-                      <%= link_to icon('edit'), edit_production_path(production), class: "btn-floating" %>
-                    </div>
-                     <div class="action-box" style="margin-left: 10px;">
-                      <%= link_to icon('visibility'), production_path(production), class: "btn-floating" %>
-                    </div>
-                  </td>
-                </tr>
-              <% end %>
-               <div class="row align center" > <%= will_paginate @productions %>  </div>
-          </tbody>
-        </table>
-        <br>
-        <br>
-        <div class="row align center"><%= will_paginate @productions %> </div>
-    </div>
+      </div>
+      <div class="col s12 m6">
+        <%= render 'partials/panel_search', path: productions_path %>
+      </div>
+    </div> 
+  </div>
+  <div class="panel-body pt-0">
+    <table class="highlight responsive-table">
+      <%= render 'header' %>
+      <tbody>
+        <% @productions.each do |production| %>
+            <tr>
+              <td><%= link_to production.batch_number, production_path(production) %></td>
+              <td><%= link_to production.product.try(:name), products_navigator_path(production.product) %></td>
+              <td><%= production.date %></td>
+              <td><%= production.quantity %></td>
+              <td><%= production.human_readable_duration %></td>
+              <td><%= link_to production.user.full_name, production.user %></td>
+              <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
+              <td><%= production&.machine.try(:name) %></td>
+              <td style="display: -webkit-inline-box;">
+                <div class="action-box">
+                  <%= link_to icon('edit'), edit_production_path(production), class: "btn-floating" %>
+                </div>
+                  <div class="action-box" style="margin-left: 10px;">
+                  <%= link_to icon('visibility'), production_path(production), class: "btn-floating" %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+            <div class="row align center" > <%= will_paginate @productions %>  </div>
+      </tbody>
+    </table>
+    <br>
+    <br>
+    <div class="row align center"><%= will_paginate @productions %> </div>
+  </div>
 </div>

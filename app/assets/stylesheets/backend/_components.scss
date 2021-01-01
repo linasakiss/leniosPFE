@@ -55,6 +55,21 @@
     }
 }
 
+.panel-search{
+    .suffix{
+        position: absolute;
+        top: 12px;
+        right: -6px;
+    }
+
+    @media #{$medium-and-up} {
+        margin: -14px;
+        padding-right: 22px;
+    }
+}
+
+
+
 
 // BI navigation
 .bi-nav{

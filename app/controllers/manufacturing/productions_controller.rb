@@ -75,8 +75,8 @@ module Manufacturing
     end
 
     def set_since_till_params
-      params[:till] = params[:till].present? ? DateTime.parse(params[:till]).end_of_day : Date.today.end_of_day
-      params[:since] = params[:since].present? ? DateTime.parse(params[:since]).beginning_of_day : Date.today.beginning_of_day
+      params[:till] = params[:till].present? ? DateTime.parse(params[:till]).end_of_day : nil
+      params[:since] = params[:since].present? ? DateTime.parse(params[:since]).beginning_of_day : nil
     end
   end
 end
