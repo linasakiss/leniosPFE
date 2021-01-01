@@ -1247,9 +1247,11 @@ fr:
       partially_produced:
         message: Partiel. produite
   partials:
-    navigation:
+    date_range_filters:
       since: Du
       till: Jusqu'à
+    panel_search:
+      search: Rechercher
     searchable_nav:
       choose_a: Choisissez Un
     subnav_search:
