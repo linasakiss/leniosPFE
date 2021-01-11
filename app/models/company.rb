@@ -48,10 +48,15 @@ class Company < ApplicationRecord
   # Callbacks
   after_create :create_tenant, :seed_default_data, :create_dns_record
   after_destroy :destroy_dns_record
+  after_save  :update_dns_records, if: :subdomain_changed?
 
   store_attributes :settings do
     production_auto_sync_final_products_stock Boolean, default: true
     production_auto_sync_final_products_default_warehouse_id Integer
+  end
+
+  def link
+    Rails.application.routes.url_helpers.root_url(host: Rails.configuration.x.host.name, subdomain: subdomain, protocol: :https).gsub('blockbrains.solutions', Rails.configuration.x.host.name)
   end
 
   def create_tenant
@@ -64,6 +69,14 @@ class Company < ApplicationRecord
 
   def destroy_dns_record
     Delayed::Job.enqueue(DNSDeleteRecordJob.new(subdomain)) if manage_cloudflare?
+  end
+
+  def update_dns_records
+    if manage_cloudflare?
+      Delayed::Job.enqueue(DNSRecordJob.new(subdomain))
+      Delayed::Job.enqueue(DNSDeleteRecordJob.new(subdomain_was))
+      Delayed::Job.enqueue(RenameSchemaJob.new(subdomain_was, subdomain))
+    end
   end
 
   def create_roles

@@ -1354,6 +1354,12 @@ de:
       product_list: Liste der Artikel
       quantity: Menge
       your_order: Die Bestellung
+    domain_changed:
+      cordially: Mit freundlichen Grüßen
+      dear: Lieber
+      message: Die Subdomain Ihres Kontos wurde geändert von
+      new_link_is: Der neue Link für Ihr Konto lautet
+      to: auf
     portal_invitation:
       cordially: Grüße
       customer: Kunde

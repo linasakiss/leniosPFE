@@ -1,0 +1,19 @@
+<p>
+  <%= t('.dear') %> <%= @user.full_name %>,
+
+  <br><br>
+ 
+  <%= t('.message') %> "<%= @domain_was %>" <%= t('.to') %> "<%= @domain  %>".<br>
+
+  <%= t('.new_link_is') %> :<br><br>
+  
+  <%= link_to @company.link, @company.link %>
+  <br>
+  <br>
+
+  <p> <%= t('.cordially')%>, </p>
+
+  <p>Leanios</p>
+  <%= link_to 'https://www.leanios.com', 'www.leanios.com' %>
+  </p>
+</p>

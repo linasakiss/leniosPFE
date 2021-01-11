@@ -1,6 +1,6 @@
 class PortalMailer < ApplicationMailer
 
-	def portal_invitation(id)
+  def portal_invitation(id)
     @portal_user = PortalUser.find(id)
     @portal = @portal_user.portal
     @user = @portal_user.user
@@ -12,6 +12,16 @@ class PortalMailer < ApplicationMailer
     @portal = @portal_user.portal
     @user = @portal_user.user
     @portal_order = PortalOrder.find(portal_order_id)
-		mail to: @user.email, subject: "#{t('.confirmed')}"
-	end
+	  mail to: @user.email, subject: "#{t('.confirmed')}"
+  end
+
+  def domain_changed(domain_was, domain)
+    @domain_was = domain_was
+    @domain = domain
+    @company = Company.find_by(subdomain: domain)
+    @users = Apartment::Tenant.switch(domain) { User&.all }
+    @users.each do |user|
+      mail to: user.email, subject: "The domain #{@domain_was} was changes" if user&.email
+    end
+  end
 end

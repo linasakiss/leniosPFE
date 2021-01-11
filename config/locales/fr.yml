@@ -1354,6 +1354,12 @@ fr:
       product_list: Liste des articles
       quantity: quantitée
       your_order: Votre commande
+    domain_changed:
+      cordially: Cordialement
+      dear: Bonjour Mr/Mme
+      message: Le sous-domaine de votre compte a été changé de
+      new_link_is: Le nouveau lien pour votre compte est
+      to: à
     portal_invitation:
       cordially: Cordialement
       customer: Client
