@@ -14,6 +14,7 @@ class Transaction < ApplicationRecord
   after_commit :update_counts, on: :create
   after_commit :update_product_count, on: :update
   after_commit :update_warehouse_product_relation, on: :update
+  before_destroy :reset_counts
   # after_commit :update_swiver, on: :create
 
   validates :quantity, numericality: { other_than: 0.0 }
@@ -42,6 +43,29 @@ class Transaction < ApplicationRecord
     warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
     warehouse_product.quantity += quantity if transaction_type == 'in'
     warehouse_product.quantity -= quantity if transaction_type == 'out'
+    warehouse_product.save
+  end
+
+  def reset_counts
+    transaction do
+      reset_product_count
+      reset_warehouse_product_relation
+    end
+  end
+
+  def reset_product_count
+    if transaction_type == 'in'
+      product.quantity -= quantity
+    elsif transaction_type == 'out'
+      product.quantity += quantity
+    end
+    product.save
+  end
+
+  def reset_warehouse_product_relation
+    warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
+    warehouse_product.quantity -= quantity if transaction_type == 'in'
+    warehouse_product.quantity += quantity if transaction_type == 'out'
     warehouse_product.save
   end
 

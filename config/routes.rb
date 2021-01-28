@@ -106,6 +106,8 @@ Rails.application.routes.draw do
       resources :products, as: 'products_navigator', path: 'articles', only: [:show] do
         collection do
           get 'overview'
+          put :update_attribute_on_the_spot
+          get :get_attribute_on_the_spot
         end
       end
 
@@ -164,7 +166,7 @@ Rails.application.routes.draw do
         member do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'
         end
-        resources :transactions, only: %i[index new create show edit update] do
+        resources :transactions do
           collection do
             get 'new_in_place', format: :js
           end
@@ -174,14 +176,16 @@ Rails.application.routes.draw do
       resources :product_categories
       resources :downtime_issues
       resources :products do
-        member do
-          patch 'update_picture', constraints: {format: :js}
+        collection do
+          put :update_attribute_on_the_spot
+          get :get_attribute_on_the_spot
         end
         resources :prices
         member do
           get 'prices/buy/new', to: 'prices#new_buy'
           get 'price_history'
           delete 'destroy_characteristic'
+          patch 'update_picture', constraints: {format: :js}
         end
       end
 

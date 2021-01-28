@@ -27,7 +27,7 @@
           <div class="collapsible-body">
             <span><%= t('.duplicate_description') %></span>
             <%= form_for @workorder, url: duplicate_manufacturing_workorder_path(@workorder) do |f| %>
-              <%= f.number_field :quantity, value: (@workorder.quantity / 2).round(0) %>
+              <%= f.number_field :quantity, value: (@workorder.quantity / 2).round(0), step: 'any' %>
               <%= f.submit t('.duplicate'), class: 'btn' %>
             <% end %>
           </div>

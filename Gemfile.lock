@@ -7,6 +7,8 @@ GEM
   remote: https://rubygems.org/
   specs:
     Ascii85 (1.0.3)
+    acl9 (3.1.0)
+      rails (~> 5.0)
     action_service (1.1.0)
     actioncable (5.2.4.2)
       actionpack (= 5.2.4.2)
@@ -479,6 +481,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  acl9 (~> 3.0)
   action_service
   apartment
   async_view!

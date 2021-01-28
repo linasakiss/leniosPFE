@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_12_18_071752) do
+ActiveRecord::Schema.define(version: 2021_01_02_211508) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -395,10 +395,12 @@ ActiveRecord::Schema.define(version: 2020_12_18_071752) do
     t.bigint "foreign_portal_id"
     t.bigint "product_category_id"
     t.boolean "is_semi_finished"
+    t.bigint "default_warehouse_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
     t.index ["customer_reference"], name: "index_products_on_customer_reference"
+    t.index ["default_warehouse_id"], name: "index_products_on_default_warehouse_id"
     t.index ["product_category_id"], name: "index_products_on_product_category_id"
     t.index ["reference"], name: "index_products_on_reference"
     t.index ["uuid"], name: "index_products_on_uuid", unique: true
@@ -550,6 +552,8 @@ ActiveRecord::Schema.define(version: 2020_12_18_071752) do
     t.bigint "warehouse_id"
     t.bigint "product_id"
     t.float "quantity", default: 0.0
+    t.float "min_quantity"
+    t.float "max_quantity"
     t.index ["product_id"], name: "index_warehouses_products_on_product_id"
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end
@@ -612,6 +616,7 @@ ActiveRecord::Schema.define(version: 2020_12_18_071752) do
   add_foreign_key "productions", "workorders"
   add_foreign_key "products", "companies"
   add_foreign_key "products", "product_categories"
+  add_foreign_key "products", "warehouses", column: "default_warehouse_id"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "transactions", "inventories"

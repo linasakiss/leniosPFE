@@ -1,5 +1,7 @@
 module Stock
   class ProductsController < StockController
+    can_edit_on_the_spot is_allowed: :check_edit_default_warehouse_access
+
     def overview
       @products = Product.all
     end
@@ -10,6 +12,12 @@ module Stock
       @association = Association.new
       @warehouses = Warehouse.all
       @production = @product.productions.new
+    end
+
+    private
+
+    def check_edit_default_warehouse_access(object, field)
+      user_has_role_admin?
     end
   end
 end

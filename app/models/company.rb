@@ -51,8 +51,10 @@ class Company < ApplicationRecord
   after_save  :update_dns_records, if: :subdomain_changed?
 
   store_attributes :settings do
-    production_auto_sync_final_products_stock Boolean, default: true
+    production_auto_sync_final_products_stock Boolean, default: false
     production_auto_sync_final_products_default_warehouse_id Integer
+    production_auto_sync_raw_material_stock Boolean, default: false
+    production_auto_sync_raw_material_default_warehouse_id Integer
   end
 
   def link

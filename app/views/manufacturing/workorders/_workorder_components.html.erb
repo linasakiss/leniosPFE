@@ -10,28 +10,32 @@
   </thead>
 
   <tbody>
-    <% @workorder.product.final_product_associations.each do |association| %>
+    <% @workorder.product.final_product_associations.includes(:component).order('products.is_semi_finished').each do |association| %>
       <tr>
         <td><b><%= link_to association.component.name, products_navigator_path(association.component) %> </b></td>
         <td><%= (association.proportion * @workorder.quantity).round(0) %></td>
         <td><%= association.component.quantity.to_i %></td>
         <td><%= component_remaining_quantity = association.proportion * @workorder.remaining %></td>
         <td>
-          <%= component :edit_me do %>
-            <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'btn waves-effect waves-light btn-small edit-me-activator' %>
+          <% if association.component.is_semi_finished %>
+            <%= component :edit_me do %>
+              <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'btn waves-effect waves-light btn-small edit-me-activator' %>
 
-            <%= form_for @new_workorder, url: manufacturing_workorders_path, method: :post do |f| %>
-              <%= f.hidden_field :internal, value: true %>
-              <%= f.hidden_field :product_id, value: association.component.id %>
-              <%= f.hidden_field :order_id, value: @workorder.order.id %>
-              <div class="input-field col m10">
-                <%= f.number_field :quantity, value: component_remaining_quantity %>
-                <%= f.label :quantity, class: 'active' %>
-              </div>
-              <div class="col m2">
-                <%= f.submit 'OK', class: 'btn-floating' %>
-              </div>
+              <%= form_for @new_workorder, url: manufacturing_workorders_path, method: :post do |f| %>
+                <%= f.hidden_field :internal, value: true %>
+                <%= f.hidden_field :product_id, value: association.component.id %>
+                <%= f.hidden_field :order_id, value: @workorder.order.id %>
+                <div class="input-field col m10">
+                  <%= f.number_field :quantity, value: component_remaining_quantity %>
+                  <%= f.label :quantity, class: 'active' %>
+                </div>
+                <div class="col m2">
+                  <%= f.submit 'OK', class: 'btn-floating' %>
+                </div>
+              <% end %>
             <% end %>
+          <% else %>
+            <%= t('activerecord.attributes.product.is_component') %>
           <% end %>
         </td>
       </tr>

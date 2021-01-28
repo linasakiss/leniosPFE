@@ -1,7 +1,9 @@
 module Backend
   class ProductsController < BackendController
+    can_edit_on_the_spot is_allowed: :check_edit_default_warehouse_access
+    
     before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture]
-
+    
     def index
       @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
       @warehouses = Warehouse.all
@@ -102,6 +104,10 @@ module Backend
 
     def picture_params
       params.require(:product).permit(:picture)
+    end
+
+    def check_edit_default_warehouse_access(object, field)
+      user_has_role_admin?
     end
   end
 end

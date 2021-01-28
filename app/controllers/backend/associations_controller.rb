@@ -2,6 +2,11 @@ module Backend
   class AssociationsController < BackendController
     before_action :set_association, only: %i[show edit update destroy]
 
+    access_control do
+      allow logged_in, only: %i[index show]
+      allow :administrator, only: %i[new edit create update destroy]
+    end
+
     def index
       @associations = Association.all
     end
@@ -20,7 +25,7 @@ module Backend
     def create
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_product') if params[:product].blank?
 
-      component = Product.find_or_create_by(name: params[:product].strip)
+      component = Product.find_or_create_by!(name: params[:product].strip)
       @association = Association.new(association_params)
       @association.component = component
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?

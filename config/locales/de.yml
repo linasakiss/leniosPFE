@@ -94,7 +94,7 @@ de:
           invited: Eingeladen
         user_uuid: Nutzer
       product:
-        Type: Typ
+        default_warehouse: Standardlager (Automatisierung)
         is_component: Rohrmaterial / Komponente
         is_final_product: Fertigerzeugnis
         is_semi_finished: Halbfabrikat
@@ -102,6 +102,7 @@ de:
         product_category: Artikel Kategorie
         quantity: Menge
         reference: Referenz
+        type: Typ
       product_category:
         final_product: Fertig Produkte
         name: Bezeichnung
@@ -307,7 +308,9 @@ de:
         title: Produktion
       settings:
         production_auto_sync_final_products_default_warehouse_id: Wählen Sie die Lager wo die produzierten Artikeln hinzugefügt werden sollen.
-        production_auto_sync_final_products_stock: Artikeln automatisch in Lager hinzufügen bei Produktionsbericht Erstellung
+        production_auto_sync_final_products_stock: "<b>Fertigprodukte</b> automatisch in Lager hinzufügen bei Produktionsbericht Erstellung"
+        production_auto_sync_raw_material_default_warehouse_id: Wählen Sie die Lager wo die Rohstoffe/Komponenten abgezogen werden sollen.
+        production_auto_sync_raw_material_stock: "<b>Rohstoffe/Komponenten</b> automatisch aus der Lager abziehen bei Produktionsbericht Erstellung"
       update:
         notice: Parametern wurden erfolgreich gespeichert!
     breadcrumb:
@@ -614,6 +617,11 @@ de:
         alert: Das ausgewählte Element wurde nicht gefunden. Bitte fügen Sie es zuerst dem System hinzu
         alert_unknown: Ein Fehler ist aufgetreten
         created: Die Lagerbewegung wurde erfolgreich angelegt
+        intern_transaction_from: Interne Warentransfer von
+        intern_transaction_to: Interne Warentransfer an
+      destroy:
+        not_admin: Diese Aktion ist nicht zulässig. Administrator Rolle ist benötigt!
+        notice: Die Transaktion wurde erfolgreich gelöscht.
       edit:
         all_transactions: Alle Bewegungen
         back: Zurück
@@ -636,13 +644,14 @@ de:
         link: Zurück
         panel_heading: Fügen Sie eine Lagerbewegung zu hinzu
       transaction:
+        confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
         order: 'Auftrag:'
       update:
         alert: Ein Fehler ist aufgetreten
         transaction_alert: Änderung abgebrochen, der ausgewählte Artikel wurde nicht gefunden. Bitte fügen Sie den Artikel zuerst dem System hinzu
       update_destination_warehouse:
-        intern_transaction_from: Interne Übertragung von
-        intern_transaction_to: Interne Überweisung an
+        intern_transaction_from: Interne Warentransfer von
+        intern_transaction_to: Interne Warentransfer an
     users:
       accept:
         user_accept: Benutzeranforderung akzeptieren
@@ -1025,7 +1034,6 @@ de:
         add_new_downtime: Eine Ausfallzeit hinzufügen
         choose_collaborator: Maschinenbediener auswählen
         choose_downtime_issue: Ausfallzeit Typ auswählen
-        close: Schließen
         planned_downtime: geplannte Ausfallzeit?
       header:
         destroy: Löschen

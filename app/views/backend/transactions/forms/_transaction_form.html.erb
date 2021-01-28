@@ -1,4 +1,3 @@
-<% @warehouse ||= warehouse %>
 <%= form_for [@warehouse, @transaction] do |f| %>
     <% if transaction.errors.any? %>
         <div id="error_explanation">
@@ -26,12 +25,12 @@
     <div class="input-field" >
         <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
         <%= f.label :quantity, t('.quantity') %>
-        <%= f.number_field :quantity, required: true %>
+        <%= f.number_field :quantity, required: true, step: 'any' %>
     </div>
     <div class="input-field" >
         <i class="material-icons prefix">timer</i>
         <%= f.label :date, t('.date') %>
-        <%= f.text_field :date, class: 'datepicker' %>
+        <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
     </div>
       <div class="input-field row" >
           <% if transaction_type == 'transfert' %>
@@ -50,14 +49,14 @@
     <div class="input-field" >
         <p>
           <% if transaction_type == 'transfert' %>
-              <%= f.hidden_field :transaction_type, value: 'out' %> </b>
+              <%= f.hidden_field :transaction_type, value: 'out' %> 
           <% else %>
-              <%= f.hidden_field :transaction_type, value: transaction_type %> </b>
+              <%= f.hidden_field :transaction_type, value: transaction_type %>
               <%= f.label :numero_de_commande %>
               <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, selected: order_id if order_id %>
               <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, prompt: '' unless order_id %>
           <% end %>
-
+          <%= f.hidden_field :user_id, value: current_user.id %>
         </p>
     </div>
     <br>

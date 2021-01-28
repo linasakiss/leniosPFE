@@ -39,16 +39,18 @@ $(document).ready(function(){
     $('.filters').toggleClass('hide');
   });
 
-  $('#company_settings_form').each(function() {
-    $(this).change(function(){
-      $('#company_settings_form').submit();
-    });
-  })
-
   var elmnt = document.getElementById("active");
   
   if (elmnt) {
     elmnt.scrollIntoView({block: 'end'});
   }
+
+  // Automation Settings
+
+  $('#company_settings_form').each(function() {
+    $(this).change(function(){
+      $('#company_settings_form').submit();
+    });
+  });
  
 });

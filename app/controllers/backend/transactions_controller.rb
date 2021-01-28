@@ -1,8 +1,8 @@
 module Backend
   class TransactionsController < BackendController
-    before_action :set_warehouse, only: %i[show index new create new_in_place edit update]
+    before_action :set_warehouse, only: %i[show index new create new_in_place edit update destroy]
     before_action :set_transaction_by_product, only: [:show]
-    before_action :set_transaction, only: %i[edit update]
+    before_action :set_transaction, only: %i[edit update destroy]
     before_action :set_transaction_data, only: %i[new_in_place edit]
 
     def index
@@ -19,6 +19,22 @@ module Backend
       @transaction = Transaction.new
     end
 
+    def create
+      @transaction = @warehouse.transactions.new(transaction_params)
+      Transactions::Updater.product_finder(params[:product_name], @transaction)
+      @transaction.date = Time.zone.now if transaction_params[:date].blank?
+      return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
+      
+      Transaction.transaction do
+        if @transaction.save
+          update_destination_warehouse if params[:destination_warehouse_id]
+          redirect_back(fallback_location: @warehouse, notice: t('.created'))
+        else
+          redirect_to @warehouse, alert: t('.alert_unknown')
+        end
+      end
+    end
+
     def edit; end
 
     def update
@@ -28,7 +44,7 @@ module Backend
 
       return redirect_to @warehouse, alert: t('.transaction_alert') if product.blank?
 
-      if @transaction.update(transaction_params_edit.merge(product_id: product.id, transaction_type: transaction_type))
+      if @transaction.update(transaction_params.merge(product_id: product.id, transaction_type: transaction_type))
         return redirect_to @transaction.delivery_note if @transaction.delivery_note
 
         redirect_to @warehouse
@@ -37,22 +53,23 @@ module Backend
       end
     end
 
-    def create
-      @transaction = @warehouse.transactions.new(transaction_params)
-      Transactions::Updater.product_finder(params[:product_name], @transaction)
-      @transaction.user = current_user
-      @transaction.date = Time.zone.now if transaction_params[:date].blank?
-      return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
+   
 
-      if @transaction.save
-        update_destination_warehouse if params[:destination_warehouse_id]
-        redirect_back(fallback_location: @warehouse, notice: t('.created'))
+    def destroy
+      return redirect_to warehouse_transactions_path(@warehouse), alert: t('.not_admin') unless user_has_role_admin?
+
+      if @transaction.destroy
+        redirect_back(fallback_location: warehouse_transactions_path(@warehouse), notice: t('.notice'))
       else
-        redirect_to @warehouse, alert: t('.alert_unknown')
+        redirect_back(fallback_location: warehouse_transactions_path(@warehouse), alert: @transaction.errors.full_messages.join(', '))
       end
     end
 
     private
+
+    def find_transaction
+      @transaction = Transaction.find(params[:id])
+    end
 
     def set_transaction_data
       @order_id = params[:order_id] if params[:order_id]
@@ -74,11 +91,7 @@ module Backend
     end
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :quantity, :transaction_type, :note, :order_id, :date)
-    end
-
-    def transaction_params_edit
-      params.require(:transaction).permit(:product_id, :product_name, :quantity, :transaction_type, :note, :order_id, :date)
+      params.require(:transaction).permit(:product_id, :user_id, :product_name, :quantity, :transaction_type, :note, :order_id, :date)
     end
 
     def update_destination_warehouse

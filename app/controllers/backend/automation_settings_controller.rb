@@ -12,7 +12,9 @@ module Backend
     def company_params
       params.require(:company).permit(
         :production_auto_sync_final_products_stock,
-        :production_auto_sync_final_products_default_warehouse_id
+        :production_auto_sync_final_products_default_warehouse_id,
+        :production_auto_sync_raw_material_default_warehouse_id,
+        :production_auto_sync_raw_material_stock
       )
     end
   end

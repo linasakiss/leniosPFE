@@ -94,7 +94,7 @@ fr:
           invited: Invité
         user_uuid: Utilisateur
       product:
-        Type: Type
+        default_warehouse: Entrepôt par défaut (Automatisation)
         is_component: Matiere première / composante
         is_final_product: Produit fini
         is_semi_finished: Produit semi fini
@@ -102,6 +102,7 @@ fr:
         product_category: Catégorie d'article
         quantity: Quantité
         reference: Référence
+        type: Type
       product_category:
         final_product: Produits finis
         name: Name
@@ -306,8 +307,10 @@ fr:
       manufacturing:
         title: Production
       settings:
-        production_auto_sync_final_products_default_warehouse_id: Choisir L'entrepot par default ou les articles produits seront ajouter
-        production_auto_sync_final_products_stock: Ajouter automatiquement les articles finis au stock lors de l'ajout d'un rapport de production
+        production_auto_sync_final_products_default_warehouse_id: Choisir L'entrepôt par default ou les articles produits seront ajouter
+        production_auto_sync_final_products_stock: Ajouter automatiquement les <b>articles finis</b> au stock lors de l'ajout d'un rapport de production
+        production_auto_sync_raw_material_default_warehouse_id: Choisir L'entrepôt par default ou les composantes / matière première seront déduites
+        production_auto_sync_raw_material_stock: Retirer automatiquement les <b>matière première / composantes</b> du stock lors de l'ajout d'un rapport de production
       update:
         notice: Les paramètres ont été sauvegardés avec succés!
     breadcrumb:
@@ -614,6 +617,11 @@ fr:
         alert: L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme
         alert_unknown: Une Erreur a eu lieu
         created: le Mouvement de stock a été crée avec succès
+        intern_transaction_from: transfert interne de
+        intern_transaction_to: transfert interne vers
+      destroy:
+        not_admin: Cette action n'est pas permise. Le role d'administrateur est requis!
+        notice: Transaction supprimée avec succés
       edit:
         all_transactions: Tous Les Mouvements
         back: retour
@@ -636,6 +644,7 @@ fr:
         link: retour
         panel_heading: 'Ajouter un Mouvement de Stock à '
       transaction:
+        confirm: Êtes-vous sûre de vouloir supprimer cette transaction?
         order: 'Commande : '
       update:
         alert: Une Erreur a eu lieu
@@ -1025,7 +1034,6 @@ fr:
         add_new_downtime: Ajouter un temps d'arrêt
         choose_collaborator: Choisir l'opérateur
         choose_downtime_issue: Choisir le type d'arrêt
-        close: Fermer
         planned_downtime: Arrêt planifié ?
       header:
         destroy: Supprimer
@@ -1034,7 +1042,7 @@ fr:
         notice: le Temps d'arrêt a été modifié avec succès
     machine:
       panel_head: Ajouter un Client
-      text2: " Aucune production n'est enregistrée sur cette machine."
+      text2: " Aucune production n'est enregistrée sur cette machine pour la période selectonnée."
       text30: Modifier les Informations du Client
     machines:
       create:
@@ -1149,7 +1157,7 @@ fr:
         close: Fermer
         confirm: Ete vous sur de supprimer L'ordre de fabrication ?
         duplicate: Dupliquer
-        duplicate_description: Afin de pouvoir attribuer cette commande à plusieur Opérateurs/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.
+        duplicate_description: Afin de pouvoir attribuer cet Order de fabrication à plusieur Opérateurs/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.
         duplicate_workorder: Dupliquer le Bon de travail
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         required_components: Matiére première / composantes requise
@@ -1176,7 +1184,7 @@ fr:
     form_css: form form-inline
     input_css: form-control
     ok: <span class="btn-floating btn-small ml-1">Ok</span>
-    tooltip: Clickez pour modifier ...
+    tooltip: Cliquer pour modifier ...
   ordering:
     customers:
       create:

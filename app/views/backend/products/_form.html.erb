@@ -21,26 +21,26 @@
     <div class="input-field" >
         <i class="material-icons prefix">category</i>
         <%= f.label :product_category %>
-        <%= text_field_tag :product_category ,@product.product_category&.name, class: 'product_category-autocomplete', id: 'autocomplete-input' %>
+        <%= text_field_tag :product_category, @product.product_category&.name, class: 'product_category-autocomplete', id: 'autocomplete-input' %>
     </div>
 
-    <div class="row input-field pl-3">
+    <div class="row input-field pl-3 mt-2">
         <div class="col s12 m4 mb-1">
           <label>
             <%= f.check_box :is_component %>
-            <span> <b><%= f.label :is_component %></b>   </span>
+            <span> <b><%= f.label :is_component %></b></span>
            </label>
         </div>
         <div class="col s12 m4 mb-1">
            <label>
              <%= f.check_box :is_semi_finished %>
-             <span> <b>  <%= f.label :is_semi_finished %> </b>   </span>
+             <span> <b>  <%= f.label :is_semi_finished %></b></span>
           </label>
         </div>
         <div class="col s12 m4 mb-1">
            <label>
              <%= f.check_box :is_final_product %>
-             <span> <b>  <%= f.label :is_final_product %> </b>   </span>
+             <span> <b>  <%= f.label :is_final_product %></b></span>
           </label>
         </div>
     </div>

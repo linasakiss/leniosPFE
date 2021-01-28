@@ -8,9 +8,11 @@
       <small><%= t('activerecord.attributes.product.name') %></small>
     </div>
   </div>
-  <% unless local_assigns[:without_component] %>
-    <%= link_to new_association_path(product_id: product.id), remote: true, class: 'btn-floating light-green hang modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": "Ajouter une composante" do %>
-      <i class="material-icons">add_circle</i>
+  <% if user_has_role_admin? %>
+    <% unless local_assigns[:without_component] %>
+      <%= link_to new_association_path(product_id: product.id), remote: true, class: 'btn-floating light-green hang modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": "Ajouter une composante" do %>
+        <i class="material-icons">add_circle</i>
+      <% end %>
     <% end %>
   <% end %>
 </div>

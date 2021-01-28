@@ -8,9 +8,11 @@
         <div class="row scroll-x">
             <%= render 'backend/products/product_tree' %>
         </div>
-        <div class="row center-align">
-            <%= link_to t('.add_component'), new_association_path(product_id: @product.id), remote: true, class: "modal-trigger btn-flat" %>
-        </div>
+        <% if user_has_role_admin? %>
+            <div class="row center-align">
+                <%= link_to t('.add_component'), new_association_path(product_id: @product.id), remote: true, class: "modal-trigger btn-flat" %>
+            </div>
+        <% end %>
         <% if @product.components.any? %>
             <hr>
             <div class="result center-align">

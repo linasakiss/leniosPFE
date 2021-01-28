@@ -20,6 +20,7 @@ class Product < ApplicationRecord
   has_many :productions, dependent: :destroy
 
   belongs_to :foreign_portal, class_name: 'Portal', optional: true
+  belongs_to :default_warehouse, class_name: 'Warehouse', optional: true
 
   # Deprecated
   belongs_to :company, optional: true

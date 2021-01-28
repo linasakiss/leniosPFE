@@ -10,6 +10,9 @@
     <% if show_warehouse %>
       <td> <%= transaction.warehouse.name %> </td>
     <% end %>
-    <td><%= link_to icon('edit'), edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating" %> </td>
+    <td>
+      <%= link_to icon('edit'), edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating" %>
+      <%= link_to icon('delete'), warehouse_transaction_path(transaction.warehouse, transaction) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %>
+    </td>
   </tr>
 <% end %>

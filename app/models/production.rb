@@ -8,7 +8,9 @@ class Production < ApplicationRecord
   belongs_to :machine, optional: true
   belongs_to :workorder, optional: true
 
-  has_one :warehouse_transaction, class_name: 'Transaction', as: :transactionable, dependent: :nullify
+  before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
+
+  has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :nullify
   has_many :wastes, dependent: :destroy
   accepts_nested_attributes_for :wastes
 
@@ -20,11 +22,9 @@ class Production < ApplicationRecord
 
   validates_associated :wastes
 
-  after_save :check_date
-
-  after_create :assign_number, :apply_company_automation_settings
-  before_destroy :remove_related_transaction
-  after_update :run_important_update_callbacks
+  after_create :check_date, :assign_number, :apply_company_automation_settings
+  
+  around_update :run_important_update_callbacks
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -89,32 +89,72 @@ class Production < ApplicationRecord
 
   def apply_company_automation_settings
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
+    create_raw_material_transactions if user.company.production_auto_sync_raw_material_stock
   end
 
-  def remove_related_transaction
-    delete_final_product_transactions if warehouse_transaction
+  def remove_related_transactions
+    delete_raw_material_transactions if warehouse_transactions.where(transaction_type: :out, product_id: product.final_product_associations.map(&:component_id)).count > 0
+    delete_final_product_transactions if warehouse_transactions.where(transaction_type: :in, product: product).count > 0
   end
 
   def run_important_update_callbacks
-    reset_transaction if user.company.production_auto_sync_final_products_stock && quantity_changed?
+    quantity_attributes_changed = quantity_changed? || defective_quantity_changed? || wastes.any?(&:changed?)
+    return unless quantity_attributes_changed
+
+    yield
+
+    reset_finished_products_transactions 
+    reset_raw_material_transactions
   end
 
   private
 
+  def create_raw_material_transactions
+    product.final_product_associations.includes(:component).each do |association|
+      target_warehouse_id = association.component.default_warehouse_id || user.company.production_auto_sync_raw_material_default_warehouse_id
+      waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
+      transaction_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)
+      Transaction.create(transaction_type: :out, product: association.component, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now)
+    end
+  end
+
   def create_final_product_transactions
-    Transaction.create(transaction_type: :in, product: product, quantity: quantity, warehouse_id: user.company.production_auto_sync_final_products_default_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now)
+    target_warehouse_id = product.default_warehouse_id || user.company.production_auto_sync_final_products_default_warehouse_id
+    Transaction.create(transaction_type: :in, product: product, quantity: quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now)
   end
 
   def delete_final_product_transactions
-    warehouse_transaction.update_column(:note, "DELETED PRODUCTION N: #{id}")
-    Transaction.create(transaction_type: 'out', product: product, quantity: warehouse_transaction.quantity, warehouse_id: warehouse_transaction.warehouse_id, transactionable_type: 'Production', user_id: user.id, date: Time.zone.now, note: "DELETED PRODUCTION N: #{id}")
+    warehouse_transaction = warehouse_transactions.find_by(product: product)&.destroy
   end
 
-  def reset_transaction
-    return unless warehouse_transaction
+  def delete_raw_material_transactions
+    product.final_product_associations.includes(:component).each do |association|
+      warehouse_transactions.find_by(product: association.component)&.tap do |warehouse_transaction|
+        warehouse_transaction.destroy
+      end
+    end
+  end
 
-    Transactions::Updater.reset_quantities(warehouse_transaction)
-    warehouse_transaction.update(quantity: quantity)
+  def reset_finished_products_transactions
+    return unless warehouse_transactions.where(transaction_type: :in).count > 0
+
+    transaction = warehouse_transactions.where(transaction_type: :in).first
+    Transactions::Updater.reset_quantities(transaction)
+    transaction.update(quantity: quantity)
+  end
+
+  def reset_raw_material_transactions
+    return unless warehouse_transactions.where(transaction_type: :out).count > 0
+
+    Transaction.transaction do
+      warehouse_transactions.where(transaction_type: :out).each do |transaction|
+        Transactions::Updater.reset_quantities(transaction)
+        association = product.final_product_associations.find_by(component_id: transaction.product_id)
+        waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
+        transaction_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)
+        transaction.update(quantity: transaction_quantity)
+      end
+    end
   end
 end
 
