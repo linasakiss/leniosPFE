@@ -8,6 +8,9 @@ IMG := ${REGISTRY}/${NAMESPACE}/${NAME}
 # tag of nginx
 IMG_VERSION ?= latest
 
+HELM_CHART_URL  ?= https://leanios.jfrog.io/artifactory/helm-charts/
+HELM_CHART_USER ?= leanios
+
 render_prod_stack:
 	@echo "Render Stack file";
 	sed -e "s/@LEANIOS_DOCKER_IMAGE_TAG/${IMG_VERSION}/" -i docker-compose.yml
@@ -29,4 +32,16 @@ delayed_jobs:
 rails:
 	bundle exec rails s
 
-.PHONY: rails delayed_jobs render_prod_stack build push clean
+# Build Helm Chart
+build_chart:
+	@echo "Building the Helm Chart ..."; \
+	helm package helm_chart/leanios-core/ --destination helm_chart/
+
+# Push Helm Chart
+push_chart:
+	$(eval VERSION := $(shell helm show chart helm_chart/*/ | grep "^version:" | grep -oE "(\d+.?){3}"))
+	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}".tgz"))
+	@echo "chart: ${CHART_NAME}"; \
+	curl -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
+
+.PHONY: rails delayed_jobs render_prod_stack build push cleann build_chart push_chart

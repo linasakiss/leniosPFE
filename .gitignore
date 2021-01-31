@@ -73,3 +73,4 @@ app/assets/images/\.DS_Store
 docker-compose-dev.yml
 ToDo.md
 .env.development.local
+helm_chart/leanios-core/helm_vars/secrets.yaml.dec
