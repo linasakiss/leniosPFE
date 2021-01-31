@@ -24,6 +24,11 @@ jobs:
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
         make render_prod_stack
+    - name: Push Helm Chart
+      run: |
+        export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
+        make build_chart
+        make push_chart
     - name: Deploy to Production
       if: ${{ job.status == 'success'}}
       uses: wshihadeh/docker-deployment-action@v1
