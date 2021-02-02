@@ -5,6 +5,11 @@
       <%= link_to icon('add_circle_outline'),'#modal-new-product', class: "btn-floating modal-trigger #{ 'pulse' unless Product.any? }"  %>
     </div>
   </div>
+  <div class="input-field w-50 ml-2">
+      <i class="material-icons prefix">search</i>
+      <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'warehouses-products', 'warehouse-product')", autocomplete: "off" } %>
+      <%= label_tag :search, t('.search') %>
+    </div>
   <div class="panel-body">
     <% if @warehouses_products.any? %>
       <div class="row align center" >
