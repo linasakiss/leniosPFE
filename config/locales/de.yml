@@ -729,6 +729,7 @@ de:
         name: Name
         no_products: Dieses Lager hat noch keine Artikel
         products_list: Liste der Artikel
+        search: Suchen
         wording: Wortlaut
       show:
         add_delivery_note: Fügen Sie einen Lieferschein hinzu

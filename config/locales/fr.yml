@@ -729,6 +729,7 @@ fr:
         name: Nom
         no_products: Cet Entrepot n'a pas encore d'articles
         products_list: Liste des Articles
+        search: Rechercher
         wording: libellé
       show:
         add_delivery_note: Ajouter Un Bon De Livraison
