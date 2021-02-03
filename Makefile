@@ -10,7 +10,6 @@ IMG_VERSION ?= latest
 
 HELM_CHART_URL  ?= https://leanios.jfrog.io/artifactory/helm-charts/
 HELM_CHART_USER ?= leanios
-VERSION         ?= '0.0.1.'
 
 render_prod_stack:
 	@echo "Render Stack file";
@@ -40,8 +39,9 @@ build_chart:
 
 # Push Helm Chart
 push_chart:
-	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}"tgz"))
+	$(eval VERSION := $(shell helm show chart helm_chart/*/ | awk '$$1 == "version:"  {print $$2}'))
+	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}".tgz"))
 	@echo "chart: ${CHART_NAME}"; \
-	curl -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
+	curl -fs -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
 
 .PHONY: rails delayed_jobs render_prod_stack build push cleann build_chart push_chart

@@ -27,7 +27,7 @@ jobs:
     - name: Push Helm Chart
       run: |
         export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
-        VERSION=`make build_chart | grep -Eo '(\d+.){3}'`
+        make build_chart
         make push_chart
     - name: Deploy to Production
       if: ${{ job.status == 'success'}}
