@@ -10,6 +10,7 @@ IMG_VERSION ?= latest
 
 HELM_CHART_URL  ?= https://leanios.jfrog.io/artifactory/helm-charts/
 HELM_CHART_USER ?= leanios
+VERSION         ?= '0.0.1.'
 
 render_prod_stack:
 	@echo "Render Stack file";
@@ -39,8 +40,7 @@ build_chart:
 
 # Push Helm Chart
 push_chart:
-	$(eval VERSION := $(shell helm show chart helm_chart/*/ | grep "^version:" | grep -oE "(\d+.?){3}"))
-	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}".tgz"))
+	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}"tgz"))
 	@echo "chart: ${CHART_NAME}"; \
 	curl -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
 
