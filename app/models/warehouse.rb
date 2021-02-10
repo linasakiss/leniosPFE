@@ -6,6 +6,7 @@ class Warehouse < ApplicationRecord
   has_many :warehouses_products, dependent: :destroy
   has_many :inventories, dependent: :destroy
   has_many :products, through: :warehouses_products, dependent: :nullify
+  has_many :automation_products, class_name: 'Product', foreign_key: :default_warehouse_id, dependent: :nullify
 
   validates :name, presence: true
 

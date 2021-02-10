@@ -11,6 +11,10 @@ class Workorder < ApplicationRecord
 
   scope :internal, -> { where(internal: true) }
   scope :external, -> { where(internal: false) }
+  scope :pending, -> { where(status: 'pending') }
+  scope :in_production, -> { where(status: 'production') }
+
+  enum status: %w[pending production paused completed]
 
   def user_name
     user&.firstname
@@ -19,6 +23,7 @@ class Workorder < ApplicationRecord
   def produced
     @produced ||= productions.where(product: product).sum(:quantity).to_i
   end
+
 
   def remaining
     rest = quantity - produced

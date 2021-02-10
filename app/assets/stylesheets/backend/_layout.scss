@@ -416,6 +416,12 @@ nav{
   }
 }
 
+.duedate{
+  padding-left: 4px;
+  padding-right: 4px;
+  display: inline-block;
+}
+
 // On the Spot edit Customization
 .on_the_spot_editing{
   &:after {

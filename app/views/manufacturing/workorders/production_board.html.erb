@@ -54,7 +54,8 @@
             <div class="machine-header-deco">
             </div>
             <h5><%= machine.name %></h5>
-            <%= link_to icon('trending_down'), new_machine_downtime_path(machine), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>
+            <%= link_to icon('trending_down'), new_machine_downtime_path(machine, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>
+            <%= link_to icon('airplay'), operator_view_path(machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view') if @current_company.manufacturing_operator_view_feature %>
             <div class="downtime-dots">
               <% machine.downtimes.recent.each do |downtime| %>
                 <span class="dot tooltipped" data-position="top"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue.safe_name} | #{downtime.user.full_name}" %>"></span>

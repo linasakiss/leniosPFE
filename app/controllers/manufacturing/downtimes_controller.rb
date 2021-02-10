@@ -5,6 +5,7 @@ module Manufacturing
 
     def new
       @downtime = @machine.downtimes.new
+      @origin_path = params[:origin_path]
       @downtime_issues = DowntimeIssue.all
       @users = User.with_any_role(:production, :production_admin)
     end
@@ -12,8 +13,12 @@ module Manufacturing
     def create
       @downtime = @machine.downtimes.new(downtime_params)
       if @downtime.save
+        return redirect_to params[:back_url], notice: t('.notice') unless params[:back_url].blank?
+
         redirect_to production_board_path, notice: t('.notice')
       else
+        return redirect_to params[:back_url], alert: @downtime.errors.full_messages.join(', ') unless params[:back_url].blank?
+
         redirect_to production_board_path, alert: @downtime.errors.full_messages.join(', ')
       end
     end

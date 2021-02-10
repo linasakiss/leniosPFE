@@ -1073,6 +1073,21 @@ de:
       update:
         alert: Ein Problem ist aufgetreten, der Sender / Kanal wurde nicht geändert
         notice: Sender / Kanal wurde erfolgreich geändert
+    operator_views:
+      pending_workorder:
+        tooltip:
+          already_produced: Menge bereits produziert
+          ordered_quantity: Bestellmenge
+          start_production: Produktion Starten
+      production_workorder:
+        add_production: " Produktionsbericht hinzufügen"
+        tooltip:
+          cancel_production: Produktion Abbrechen
+      show:
+        add_downtime: " Ausfallzeit hinzufügen"
+        close: Schließen
+        in_production: In Produktion
+        pending: Warteschlange
     productions:
       create:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht erstellt
@@ -1123,6 +1138,7 @@ de:
         stock_preview: Bestandsvorschau
         tooltip:
           add_downtime: Ausfallzeit hinzufügen
+          operator_view: Zur Bediener-/Maschinenansicht
       production_form:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen

@@ -33,6 +33,7 @@
       <%= f.hidden_field :machine_id, value: @workorder&.machine&.id %>
       <%= f.hidden_field :order_id, value: @workorder&.order&.id %>
       <br>
+      <%= hidden_field_tag :back_url, @origin_path&.presence %>
 
       <ul class="collapsible expandable">
         <li>

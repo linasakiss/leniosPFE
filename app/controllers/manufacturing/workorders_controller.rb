@@ -46,15 +46,23 @@ module Manufacturing
     def add_production
       production = Production.new(production_params)
       if production.save
-        Workorder.find(production_params[:workorder_id]).update(machine: nil)
+        wo = Workorder.find(production_params[:workorder_id])
+        wo.update(machine: nil)
+        wo.complete? ? wo.completed! : wo.pending!
+           
+        return redirect_to params[:back_url], notice: t('.success') unless params[:back_url].blank?
+
         redirect_to production_board_path, notice: t('.success')
       else
+        return redirect_to params[:back_url], alert: production.errors.full_messages.join(' | ') unless params[:back_url].blank?
+
         redirect_to production_board_path, alert: production.errors.full_messages.join(' | ')
       end
     end
 
     def new_production_modal
       @production = Production.new
+      @origin_path = params[:origin_path]
       
       @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
     end

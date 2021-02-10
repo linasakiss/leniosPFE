@@ -37,7 +37,7 @@
     <%= render partial: 'layouts/navs/sidenav_core' %>
 
     <div class="content <%= 'subnav-margin' if content_for? :subnav %> <%= 'extra-margin' if ['stock/products', 'backend/products'].include?(controller_path) %>">
-      <div class="container">
+      <div class="container<%= '-fluid' if content_for? :container_fluid %>">
         <div id="loading-bar" class="progress hide" style="width:80%; margin-left:auto;margin-right:auto;">
           <div class="indeterminate"></div>
         </div>

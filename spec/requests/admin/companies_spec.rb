@@ -42,9 +42,10 @@ describe 'Companies', type: 'request' do
         expect { post admin_companies_path, params: { company: attributes_for(:company) } }.to change(Company, :count).by(1)
       end
 
-      it 'redirects to companies path' do
+      it 'redirects to company show path' do
         post admin_companies_path, params: { company: attributes_for(:company) }
-        expect(response).to redirect_to admin_companies_path
+        expect(response).to redirect_to admin_company_path(Company.last)
+        
       end
     end
     context 'with invalid attributes' do
@@ -62,10 +63,10 @@ describe 'Companies', type: 'request' do
         expect(company.reload.name).to eq 'updatecompanie'
         expect(company.reload.description).to eq 'testdescription'
       end
-      it 'redirect to admin companies path' do
+      it 'redirect to admin company show path' do
         company = create(:company)
         patch admin_company_path company, params: { company: attributes_for(:company, name: 'updatecompanie', description: 'testdescription') }
-        expect(response).to redirect_to admin_companies_path
+        expect(response).to redirect_to admin_company_path(company)
       end
     end
 

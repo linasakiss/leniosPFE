@@ -1,0 +1,64 @@
+<%= content_for :container_fluid, true %>
+
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.workorders.board'), production_board_path %>
+  <%= bc_link @machine.name %>
+<% end %>
+  
+<div class="row operator-view mb-0">
+  <div class="production col s12 l9 xl10 push-l3 push-xl2 pl-1">
+    <div class="panel h-100">
+      <div class="panel-heading pb-0 center-align hide-on-small-only">
+        <h3><%= @machine.name %></h3>
+        <h4><%= t('.in_production') %></h4>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="display-view">
+            <% @machine.workorders.in_production.each do |workorder| %>
+              <%= render 'production_workorder', workorder: workorder %>
+            <% end %>
+          </div>
+          <div class="w-100 center-align downtimes">
+            <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes"  %>
+            <div class="downtime-dots mt-1">
+              <% @machine.downtimes.recent.each do |downtime| %>
+                <span class="dot tooltipped" data-position="bottom"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue.safe_name} | #{downtime.user.full_name}" %>"></span>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  <div class="pending col s12 l3 xl2 pull-l9 pull-xl10 p-0">
+    <div class="panel h-100 mb-0 scroll-y">
+      <div class="panel-heading pb-0 center-align">
+        <h4><%= t('.pending') %></h4>
+      </div>
+      <div class="panel-body">
+        <% @machine.workorders.pending.each do |workorder| %>
+          <%= render 'pending_workorder', workorder: workorder %>
+        <% end %>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<!-- ADD this for (remote) modal production forms -->
+<div id="production-modal" class="modal remote-modal">
+    <%= render 'shared/modal_loading' %>
+</div>
+
+<!-- ADD this for (remote) modal downtimes -->
+<div id="modal-downtimes" class="modal" style="min-height: 70%;">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
+</div>

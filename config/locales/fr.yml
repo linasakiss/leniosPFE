@@ -1073,6 +1073,21 @@ fr:
       update:
         alert: Un problème est survenu, la Station / chaine n'a pas été modifiée
         notice: Station / chaine a été modifiée avec succès
+    operator_views:
+      pending_workorder:
+        tooltip:
+          already_produced: Quantitée déjà produite
+          ordered_quantity: Quantitée commandée
+          start_production: Commencer la production
+      production_workorder:
+        add_production: " Ajouter une production"
+        tooltip:
+          cancel_production: Annuler/Arrêter la Production
+      show:
+        add_downtime: " Ajouter un arrêt"
+        close: Fermer
+        in_production: En Production
+        pending: En Attente
     productions:
       create:
         alert: Un problème est survenu, la production n'a pas été créée
@@ -1123,6 +1138,7 @@ fr:
         stock_preview: Aperçu sur les stocks
         tooltip:
           add_downtime: Ajouter un arrêt
+          operator_view: Vers la vue Opérateur/Machine
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production

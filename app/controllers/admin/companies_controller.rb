@@ -15,7 +15,7 @@ module Admin
     def create
       @company = Company.new(company_params)
       if @company.save
-        redirect_to admin_companies_path, notice: 'société créée avec succès'
+        redirect_to admin_company_path(@company), notice: 'société créée avec succès'
       else
         render 'new', alert: 'une erreur a eu lieu'
       end
@@ -30,7 +30,7 @@ module Admin
 
     def update
       if @company.update(company_params)
-        redirect_to admin_companies_path, notice: 'société mise a jour avec succès'
+        redirect_to admin_company_path(@company), notice: 'société mise a jour avec succès'
       else
         render 'edit', alert: 'une erreur a eu lieu'
       end
@@ -39,7 +39,7 @@ module Admin
     private
 
     def company_params
-      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address)
+      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address, :manufacturing_operator_view_feature)
     end
 
     def find_company

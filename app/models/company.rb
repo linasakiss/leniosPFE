@@ -2,6 +2,7 @@ class Company < ApplicationRecord
   include WithUUID
   include Storext.model
   store :settings, coder: JSON
+  store :features, coder: JSON
 
 
   EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
@@ -55,6 +56,10 @@ class Company < ApplicationRecord
     production_auto_sync_final_products_default_warehouse_id Integer
     production_auto_sync_raw_material_stock Boolean, default: false
     production_auto_sync_raw_material_default_warehouse_id Integer
+  end
+
+  store_attributes :features do
+    manufacturing_operator_view_feature Boolean, default: false
   end
 
   def link

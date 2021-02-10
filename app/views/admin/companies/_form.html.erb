@@ -30,13 +30,23 @@
       <p> <%= f.label :company_type %></p>
         <%= f.collection_select :company_type_id, @companie_types, :id, :name  %>
     </div>
-    <div class="input-field" , id= "select_option">
+    <div class="input-field" id="select_option">
       <p> <%= f.label :locale_lang %></p>
       <%= f.select :locale_lang, BIVISION_AVAILABLE_LANGUAGES  %>
 
     </div>
 
     <br>
+    <div class="row center-align">
+      Active Features
+      <div class="col s12">    
+        <label>
+          <%= f.check_box :manufacturing_operator_view_feature  %>
+          <span> <b>  <%= f.label :manufacturing_operator_view_feature %> </b>   </span> 
+        </label>
+      </div>
+    </div>
+
     <ul class="collapsible">
       <li>
         <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.company_details') %></div>

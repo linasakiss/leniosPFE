@@ -1,0 +1,21 @@
+<div class="card pending-workorder z-depth-2 p-1 pr-0">
+  <div class="main pr-1">
+    <span class="left"><%= workorder.product.name %></span>
+    <span class="right"><b><%= workorder.quantity - workorder.produced  %></b></span>
+    <div class="progress" style="margin:0.5rem 0 0.2rem 0">
+        <div class="determinate" style="width: <%= workorder.produced.percent_of(workorder.quantity) %>%"></div>
+    </div>
+    <div class="right">
+      <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= produced = workorder.produced %></span> /
+      <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.quantity_rounded %></span>
+    </div>
+    <small><%= workorder.user.full_name %></small>
+    <br>
+    <small><%= workorder.order.customized_number %></small>
+    <span class="duedate <%= duedate_to_color(workorder.order.duedate) %>"> <%= l(workorder.order.duedate, format: '%d %b') %> </span>
+  </div>
+
+  <div class="action-buttons valign-wrapper grey lighten-2 center-align">
+    <%= link_to icon('play_arrow'), to_production_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating btn-small waves-effect waves-light light-green tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.start_production') %>
+  </div>
+</div>

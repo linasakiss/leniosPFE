@@ -248,6 +248,14 @@ Rails.application.routes.draw do
         resources :downtimes, except: [:index, :show]
       end
 
+      resources :operator_views, only: [:show], param: :machine_id do
+        member do
+          put 'to_production/:workorder_id', to: 'operator_views#to_production', as: :to_production
+          put 'to_pending/:workorder_id', to: 'operator_views#to_pending', as: :to_pending
+          get 'new_production/:workorder_id', to: 'operator_views#new_production', as: :new_production
+        end
+      end
+
       resources :downtimes
 
       resources :productions
