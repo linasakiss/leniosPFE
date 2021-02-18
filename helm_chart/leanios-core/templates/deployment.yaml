@@ -4,7 +4,7 @@ metadata:
   name: {{ template "leanios-core.name" . }}-web
   annotations:
     checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum  }}
-    checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum  }}
+    checksum/secret: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum  }}
   labels:
     app: {{ template "leanios-core.name" . }}
     chart: {{ template "leanios-core.chart" . }}
@@ -20,7 +20,7 @@ spec:
     metadata:
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum  }}
-        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum  }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum  }}
       labels:
         app: {{ template "leanios-core.name" . }}
         release: {{ .Release.Name }}
@@ -64,7 +64,7 @@ metadata:
   name: {{ template "leanios-core.name" . }}-delayed-jobs
   annotations:
     checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum  }}
-    checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum  }}
+    checksum/secret: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum  }}
   labels:
     app: {{ template "leanios-core.name" . }}
     chart: {{ template "leanios-core.chart" . }}
@@ -80,7 +80,7 @@ spec:
     metadata:
       annotations:
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum  }}
-        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum  }}
+        checksum/secret: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum  }}
       labels:
         app: {{ template "leanios-core.name" . }}
         release: {{ .Release.Name }}
