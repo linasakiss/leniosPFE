@@ -253,6 +253,7 @@ Rails.application.routes.draw do
           put 'to_production/:workorder_id', to: 'operator_views#to_production', as: :to_production
           put 'to_pending/:workorder_id', to: 'operator_views#to_pending', as: :to_pending
           get 'new_production/:workorder_id', to: 'operator_views#new_production', as: :new_production
+          put 'add_production', to: 'operator_views#add_production', as: :add_production
         end
       end
 

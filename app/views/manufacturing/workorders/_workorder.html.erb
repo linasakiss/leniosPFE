@@ -1,5 +1,6 @@
 <div class="workorder card z-depth-3 <%= 'internal' if workorder.internal %> <%= 'min-height' unless workorder.complete? %>">
   <%= link_to icon('help_outline', 'grey-text'), manufacturing_workorder_path(workorder), remote: true, style: 'position: absolute;right: 20px;', class: 'loading-trigger' %>
+  <span class="status"><%= workorder_status_to_icon(workorder.status) if @current_company.manufacturing_operator_view_feature && workorder.machine.present? %></span>
   <div class="row mb-0">
     <div class="col s12">
       <div class="quantity">
@@ -7,9 +8,17 @@
           <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= produced = workorder.produced %></span> |
           <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.internal ? (on_the_spot_edit workorder, :quantity, display_method: :quantity_rounded, callback: :toast_workorder_quantity_edited) : workorder.quantity_rounded %></span>
         </small>
-        <div class="progress" style="margin:0.5rem 0 0.2rem 0">
-           <div class="determinate" style="width: <%= produced.percent_of(workorder.quantity) %>%"></div>
-        </div>
+        
+        <% if workorder.production? %>
+          <div class="meter">
+            <span style="width: <%= produced.percent_of(workorder.quantity) %>%"></span>
+          </div>
+        <% else %>
+          <div class="progress" style="margin:0.5rem 0 0.2rem 0">
+            <div class="determinate" style="width: <%= produced.percent_of(workorder.quantity) %>%"></div>
+          </div>
+        <% end %>
+        
         <span> <small><%= t('.quantity_to_produce') %> : </small> <strong><%= workorder.quantity.to_i - produced %></strong></span>
       </div>
       <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
@@ -25,7 +34,7 @@
       <br>
 
       <div class="small-note mt-1">
-        <%= workorder.order.note%>
+        <%= workorder.order.note %>
       </div>
 
       <div class="infos">

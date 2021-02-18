@@ -1,6 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
-    before_action :set_workorder, only: %i[update set_workorder_to_waiting show duplicate new_production_modal destroy]
+    before_action :set_workorder, only: %i[update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
     can_edit_on_the_spot is_allowed: :check_edit_workorder_quantity_access
     
     def production_board
@@ -63,12 +63,17 @@ module Manufacturing
     def new_production_modal
       @production = Production.new
       @origin_path = params[:origin_path]
-      
+      @users = User.with_any_role(:production, :production_admin)
       @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
     end
 
     def set_workorder_to_waiting
-      @workorder.update(machine: nil)
+      if @workorder.production?
+        @workorder.stopping!
+      else
+        @workorder.update(machine: nil) 
+        @workorder.pending!
+      end
       redirect_to production_board_path
     end
 

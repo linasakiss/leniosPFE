@@ -1074,6 +1074,8 @@ fr:
         alert: Un problème est survenu, la Station / chaine n'a pas été modifiée
         notice: Station / chaine a été modifiée avec succès
     operator_views:
+      add_production:
+        success: Rapport de Production a été ajouté avec succés
       pending_workorder:
         tooltip:
           already_produced: Quantitée déjà produite
@@ -1081,6 +1083,7 @@ fr:
           start_production: Commencer la production
       production_workorder:
         add_production: " Ajouter une production"
+        stop_this_production: Arrêter cette production
         tooltip:
           cancel_production: Annuler/Arrêter la Production
       show:
@@ -1142,6 +1145,7 @@ fr:
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
+        choose_collaborator: Choisir Opérateur / Équipe
         choose_unit: Choisir unité
         close: Fermer
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.

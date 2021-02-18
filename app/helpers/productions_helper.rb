@@ -7,6 +7,17 @@ module ProductionsHelper
     hour, min = min.divmod(60)
     "#{hour}h #{min}m"
   end
+
+  def workorder_status_to_icon(status)
+    case status
+    when 'pending'
+      icon('access_time', 'small')
+    when 'production'
+      icon('play_arrow', 'small light-green-text')
+    when 'stopping'
+      icon('stop', 'small red-text')
+    end
+  end
 end
 
 class Numeric

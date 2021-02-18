@@ -1074,6 +1074,8 @@ de:
         alert: Ein Problem ist aufgetreten, der Sender / Kanal wurde nicht geändert
         notice: Sender / Kanal wurde erfolgreich geändert
     operator_views:
+      add_production:
+        success: Produktionsbericht wurde erfolgreich hinzugefügt.
       pending_workorder:
         tooltip:
           already_produced: Menge bereits produziert
@@ -1081,6 +1083,7 @@ de:
           start_production: Produktion Starten
       production_workorder:
         add_production: " Produktionsbericht hinzufügen"
+        stop_this_production: Diese Produktion aufhalten
         tooltip:
           cancel_production: Produktion Abbrechen
       show:
@@ -1142,6 +1145,7 @@ de:
       production_form:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen
+        choose_collaborator: Maschinenbediener / Team auswählen
         choose_unit: Einheit wählen
         close: Schließen
         this_product_has_no_components_defined: Rohrmaterial oder die Komponenten sind nicht definiert für diesen Produkt.

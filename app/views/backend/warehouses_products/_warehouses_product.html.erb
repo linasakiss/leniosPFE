@@ -4,7 +4,7 @@
   <td><%= t('.raw_material') if warehouses_product.product.is_component %>
   <%= ' / ' if warehouses_product.product.is_final_product && warehouses_product.product.is_component %>
   <%= t('.final_product') if warehouses_product.product.is_final_product %></td>
-  <td><%= warehouses_product.quantity %></td>
+  <td><%= formatted_number(warehouses_product.quantity) %></td>
   <td>
     <%= link_to icon('add_box'), new_in_place_warehouse_transactions_path(
       warehouse_id: @warehouse.id,

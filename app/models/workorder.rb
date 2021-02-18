@@ -12,9 +12,9 @@ class Workorder < ApplicationRecord
   scope :internal, -> { where(internal: true) }
   scope :external, -> { where(internal: false) }
   scope :pending, -> { where(status: 'pending') }
-  scope :in_production, -> { where(status: 'production') }
+  scope :in_production, -> { where(status: %w[production stopping]) }
 
-  enum status: %w[pending production paused completed]
+  enum status: %w[pending production stopping paused completed]
 
   def user_name
     user&.firstname
