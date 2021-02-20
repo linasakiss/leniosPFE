@@ -28,7 +28,6 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     # Expectations by first order
     expect(page).to have_text('Commande a été ajoutée avec succès')
 
-
     find(".pending-cards")
 
     within '.pending-cards' do
@@ -65,7 +64,6 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       expect(page).to have_text('0002')
       expect(page).to have_text(I18n.l(Time.zone.now + 10.days, format: '%d %b').upcase)
     end
-
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       click_on(class: "extend-order-#{Order.last.id}")

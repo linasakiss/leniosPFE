@@ -12,7 +12,6 @@ require 'apartment/elevators/host'
 # Apartment Configuration
 #
 Apartment.configure do |config|
-
   # Add any models that you do not want to be multi-tenanted, but remain in the global (public) namespace.
   # A typical example would be a Customer or Tenant model that stores each Tenant's information.
   #
@@ -52,7 +51,6 @@ Apartment.configure do |config|
   #   end
   # end
   #
-
 
   # PostgreSQL:
   #   Specifies whether to use PostgreSQL schemas or create a new database per Tenant.

@@ -39,7 +39,6 @@ RSpec.describe PortalMailer, type: :mailer do
       expect(@mail.subject).to eq( "Commande Confirmer")
       expect(@mail.to).to eq([@portal_user.user.email])
       expect(@mail.body.encoded).to match(@portal.supplier.name)
-
     end
   end
 end

@@ -1,6 +1,5 @@
 module Notify
   class ConfirmedPortalOrder < ApplicationJob
-
     def initialize(portal_user_id, portal_order_id)
       @portal_user_id = portal_user_id
       @portal_order_id = portal_order_id

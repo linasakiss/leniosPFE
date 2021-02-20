@@ -43,7 +43,6 @@ namespace :db_architecture_migration do
 
   desc 'Migrate company warehouses'
   task migrate_warehouses: :environment do
-
     p '------------Migrating warehouses------------'
     bar = ProgressBar.new Warehouse.count
 
@@ -74,7 +73,6 @@ namespace :db_architecture_migration do
 
   desc 'Migrate company products'
   task migrate_products: :environment do
-
     p '------------Migrating Products------------'
     bar = ProgressBar.new Product.count
 
@@ -105,7 +103,6 @@ namespace :db_architecture_migration do
 
   desc 'Migrate company customers'
   task migrate_customers: :environment do
-
     p '------------Migrating Customers------------'
     bar = ProgressBar.new Customer.count
 
@@ -239,7 +236,6 @@ namespace :db_architecture_migration do
 
   desc 'Migrate company machines'
   task migrate_machines: :environment do
-
     p '------------Migrating Machines------------'
     bar = ProgressBar.new Machine.count
 

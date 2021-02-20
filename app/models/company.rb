@@ -4,7 +4,6 @@ class Company < ApplicationRecord
   store :settings, coder: JSON
   store :features, coder: JSON
 
-
   EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
 
   validates_exclusion_of :subdomain, in: EXCLUDED_SUBDOMAINS,

@@ -10,14 +10,14 @@ module BiHelper
   def hash_to_percentage(hash)
     hash.map do |k,v|
       k = k,
-      v = (v / hash.values.sum) * 100
+          v = (v / hash.values.sum) * 100
     end
   end
 
   def nested_hash_to_percentage(hash)
     hash.map do |k, v|
       k = k,
-      v = (v.values.sum / (sum_all_hash_values(hash).nonzero? || 1)) * 100
+          v = (v.values.sum / (sum_all_hash_values(hash).nonzero? || 1)) * 100
     end
   end
 

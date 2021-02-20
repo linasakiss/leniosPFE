@@ -151,11 +151,11 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
      accept_alert
 
      within '.internal-workorders-cards' do
-      expect(page).to_not have_text('Qte. à produire : 5')  
+       expect(page).to_not have_text('Qte. à produire : 5')  
       expect(page).to_not have_text(@product.name)
       expect(page).to_not have_text('note')
       expect(page).to_not have_text('30 sept') 
-    end 
+     end 
   end
 
   it 'enables me to duplicate an internal workorder' do
@@ -188,5 +188,4 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       expect(page).to have_text('30 sept') 
     end 
   end
-
 end

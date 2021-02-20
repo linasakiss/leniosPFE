@@ -71,7 +71,6 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     expect(page).to have_text('500')
   end
 
-
   it 'Can add and confirm an inventory without sync stock' do
     visit stock_warehouses_overview_path
     expect(page).to have_text(@warehouse.name)

@@ -1,5 +1,4 @@
 class ProductCategory < ApplicationRecord
-
   validates :name, presence: true
   validates :name, uniqueness: {  message: "La Catégorie existe deja" }
 

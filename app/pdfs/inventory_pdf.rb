@@ -15,7 +15,6 @@ class InventoryPdf < Prawn::Document
     @@bad_values_range_1= range_1
     @@bad_values_range_2= range_2
 
-
     product_name = I18n.t('activerecord.pdfs.inventory_pdf.product_name')
     quantity = I18n.t('activerecord.pdfs.inventory_pdf.quantity')
     buy_prices = I18n.t('activerecord.pdfs.inventory_pdf.buy_price')
@@ -144,7 +143,6 @@ class InventoryPdf < Prawn::Document
       total = inventory.quantity + total
     end 
     text "#{I18n.t('activerecord.pdfs.inventory_pdf.total_quantity')} : " "#{total}", style: :bold, size: 10
-
 
     total_amount = 0.0
     @inventory_items.map do |inventory|

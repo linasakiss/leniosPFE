@@ -14,15 +14,15 @@ module Backend
       @transactions = @warehouse.transactions.limit(5)
     end
 
-     # TODO: Move to stock module
+    # TODO: Move to stock module
     def new
       @warehouse = Warehouse.new
     end
 
-     # TODO: Move to stock module
+    # TODO: Move to stock module
     def edit; end
 
-     # TODO: Move to stock module
+    # TODO: Move to stock module
     def create
       @warehouse = Warehouse.new(warehouse_params)
       if @warehouse.save
@@ -32,7 +32,7 @@ module Backend
       end
     end
 
-     # TODO: Move to stock module
+    # TODO: Move to stock module
     def update
       if @warehouse.update(warehouse_params)
         redirect_to @warehouse
@@ -41,7 +41,7 @@ module Backend
       end
     end
 
-     # TODO: Move to stock module
+    # TODO: Move to stock module
     def destroy
       @warehouse.destroy
       redirect_to warehouses_path, notice: t('.warehouse_destroyed')

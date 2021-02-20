@@ -20,7 +20,6 @@ module Bi
         @machines_productions_quantity_percentage = hash_to_percentage(@machines_productions_quantity)
         @downtime_issues_mapping = DowntimeIssue.all.each_with_object({}) { |downtime_issue, hsh| hsh[downtime_issue.id] = downtime_issue.safe_name }
       end
-
     end
   end
 end

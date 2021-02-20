@@ -18,6 +18,7 @@ module Devise
       def custom_validate(resource)
         company = set_company
         return false if company.blank?
+
         company.employee?(resource)
       end
 

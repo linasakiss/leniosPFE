@@ -33,7 +33,6 @@ module Admin
       end
     end
 
-
     def destroy
       respond_to do |format|
         if @subscription.destroy

@@ -1,5 +1,4 @@
 class Waste < ApplicationRecord
-
   belongs_to :product
   belongs_to :production
   has_one :machine, through: :production

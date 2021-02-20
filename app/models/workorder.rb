@@ -24,7 +24,6 @@ class Workorder < ApplicationRecord
     @produced ||= productions.where(product: product).sum(:quantity).to_i
   end
 
-
   def remaining
     rest = quantity - produced
     return 0 if rest.negative?

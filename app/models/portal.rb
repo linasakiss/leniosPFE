@@ -63,5 +63,4 @@ class Portal < ApplicationRecord
       result
     end
   end
-
 end

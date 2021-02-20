@@ -8,113 +8,15 @@
 
 
 
-# Offense count: 2
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle, IndentationWidth.
-# SupportedStyles: with_first_element, with_fixed_indentation
-Layout/ArrayAlignment:
-  Exclude:
-    - 'app/helpers/bi_helper.rb'
 
-# Offense count: 2
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyleAlignWith.
-# SupportedStylesAlignWith: either, start_of_block, start_of_line
-Layout/BlockAlignment:
-  Exclude:
-    - 'spec/factories/downtimue_issue.rb'
-    - 'spec/system/backend/manufacturing_module/production_board_system_spec.rb'
 
-# Offense count: 2
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle, IndentOneStep, IndentationWidth.
-# SupportedStyles: case, end
-Layout/CaseIndentation:
-  Exclude:
-    - 'app/helpers/portal_core/portal_helper.rb'
 
-# Offense count: 9
-# Cop supports --auto-correct.
-Layout/CommentIndentation:
-  Exclude:
-    - 'app/controllers/backend/warehouses_controller.rb'
-    - 'app/models/adminuser.rb'
-    - 'config/routes.rb'
-    - 'db/migrate/20180914173126_devise_create_adminusers.rb'
 
-# Offense count: 3
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyleAlignWith, AutoCorrect, Severity.
-# SupportedStylesAlignWith: start_of_line, def
-Layout/DefEndAlignment:
-  Exclude:
-    - 'app/controllers/supply/purchase_orders_controller.rb'
-    - 'app/models/delivery_note.rb'
 
-# Offense count: 2
-# Cop supports --auto-correct.
-Layout/EmptyLineAfterGuardClause:
-  Exclude:
-    - 'app/helpers/portal_core/portal_helper.rb'
-    - 'app/lib/devise/strategies/database_authenticatable_for_company_employee.rb'
 
-# Offense count: 3
-# Cop supports --auto-correct.
-# Configuration parameters: AllowAdjacentOneLineDefs, NumberOfEmptyLines.
-Layout/EmptyLineBetweenDefs:
-  Exclude:
-    - 'app/controllers/admin/subscriptions_controller.rb'
-    - 'app/controllers/backend/transactions_controller.rb'
-    - 'app/models/workorder.rb'
 
-# Offense count: 18
-# Cop supports --auto-correct.
-Layout/EmptyLines:
-  Exclude:
-    - 'app/controllers/admin/subscriptions_controller.rb'
-    - 'app/controllers/portal_core/portal_backend_controller.rb'
-    - 'app/models/company.rb'
-    - 'app/models/downtime_issue.rb'
-    - 'app/models/role.rb'
-    - 'app/models/workorder.rb'
-    - 'app/pdfs/inventory_pdf.rb'
-    - 'config/environments/development.rb'
-    - 'config/initializers/apartment.rb'
-    - 'db/migrate/20180914173126_devise_create_adminusers.rb'
-    - 'spec/rails_helper.rb'
-    - 'spec/system/backend/companies_system_spec.rb'
-    - 'spec/system/backend/ordering_module/orders_board_system_spec.rb'
-    - 'spec/system/backend/stock_module/inventory_system_spec.rb'
 
-# Offense count: 11
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: empty_lines, no_empty_lines
-Layout/EmptyLinesAroundBlockBody:
-  Exclude:
-    - 'config/initializers/apartment.rb'
-    - 'config/initializers/rack_attack.rb'
-    - 'lib/tasks/one_time/one_time_db_architecture_migration.rake'
-    - 'spec/factories/portal_user.rb'
-    - 'spec/mailers/portal_mailer_spec.rb'
-    - 'spec/system/backend/manufacturing_module/production_board_system_spec.rb'
-    - 'spec/system/backend/ordering_module/customers_system_spec.rb'
 
-# Offense count: 10
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: empty_lines, empty_lines_except_namespace, empty_lines_special, no_empty_lines, beginning_only, ending_only
-Layout/EmptyLinesAroundClassBody:
-  Exclude:
-    - 'app/controllers/bi/manufacturing/machines_controller.rb'
-    - 'app/jobs/notify/confirmed_portal_order.rb'
-    - 'app/mailers/notify_user_mailer.rb'
-    - 'app/mailers/portal_mailer.rb'
-    - 'app/models/portal.rb'
-    - 'app/models/product_category.rb'
-    - 'app/models/waste.rb'
-    - 'db/migrate/20190806180416_create_versions.rb'
-    - 'test/controllers/users_controller_test.rb'
 
 # Offense count: 1
 # Cop supports --auto-correct.

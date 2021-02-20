@@ -51,9 +51,7 @@ module Backend
       else
         render 'edit', alert: t('.alert')
       end
-    end
-
-   
+    end   
 
     def destroy
       return redirect_to warehouse_transactions_path(@warehouse), alert: t('.not_admin') unless user_has_role_admin?

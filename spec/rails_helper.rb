@@ -48,8 +48,6 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
 
-
-
 Capybara.default_max_wait_time = 20
 Capybara.server = :puma
 Capybara.configure do |config|
