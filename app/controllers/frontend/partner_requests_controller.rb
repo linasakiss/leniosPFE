@@ -18,7 +18,7 @@ module Frontend
       end
     end
 
-   private
+    private
 
     def partner_request_params
       params.require(:partner_request).permit(:full_name, :company, :email, :telephone, :status, :company_type_id)

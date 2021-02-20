@@ -51,19 +51,19 @@ module Manufacturing
 
     def production_params
       params.require(:production).permit(:machine_id,
-        :user_id,
-        :order_id,
-        :product_id,
-        :workorder_id,
-        :quantity,
-        :defective_quantity,
-        :number,
-        :date,
-        wastes_attributes: [:product_id, :quantity, :unit]
-      ).merge(
-        duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
-        labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
-      )
+                                         :user_id,
+                                         :order_id,
+                                         :product_id,
+                                         :workorder_id,
+                                         :quantity,
+                                         :defective_quantity,
+                                         :number,
+                                         :date,
+                                         wastes_attributes: [:product_id, :quantity, :unit]
+                                        ).merge(
+                                          duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
+                                          labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
+                                        )
     end
   end
 end

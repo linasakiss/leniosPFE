@@ -13,12 +13,12 @@ Rails.application.configure do
   config.eager_load = true
 
   config.middleware.use ExceptionNotification::Rack,
-    slack: {
-      webhook_url: ENV['SLACK_WEBHOOK_URL'],
-      channel: ENV['SLACK_CHANNEL'],
-      additional_parameters: { mrkdwn: true },
-      username: ENV['SLACK_USERNAME']
-    }
+                        slack: {
+                          webhook_url: ENV['SLACK_WEBHOOK_URL'],
+                          channel: ENV['SLACK_CHANNEL'],
+                          additional_parameters: { mrkdwn: true },
+                          username: ENV['SLACK_USERNAME']
+                        }
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true

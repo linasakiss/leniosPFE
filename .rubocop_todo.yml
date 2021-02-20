@@ -7,26 +7,6 @@
 # versions of RuboCop, may require this file to be generated again.
 
 
-# Offense count: 1
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle, IndentationWidth.
-# SupportedStyles: outdent, indent
-Layout/AccessModifierIndentation:
-  Exclude:
-    - 'app/controllers/frontend/partner_requests_controller.rb'
-
-# Offense count: 22
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle, IndentationWidth.
-# SupportedStyles: with_first_argument, with_fixed_indentation
-Layout/ArgumentAlignment:
-  Exclude:
-    - 'app/controllers/manufacturing/operator_views_controller.rb'
-    - 'app/controllers/manufacturing/workorders_controller.rb'
-    - 'app/models/role.rb'
-    - 'app/pdfs/inventory_pdf.rb'
-    - 'config/environments/production.rb'
-    - 'config/environments/staging.rb'
 
 # Offense count: 2
 # Cop supports --auto-correct.
