@@ -33,9 +33,9 @@ class Production < ApplicationRecord
 
     result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
-    result = result.where("productions.date >= ?", params[:since]) if params[:since]
+    result = result.where('productions.date >= ?', params[:since]) if params[:since]
 
-    result = result.where("productions.date <= ?", params[:till]) if params[:till]
+    result = result.where('productions.date <= ?', params[:till]) if params[:till]
 
     result = result.where(user_id: params[:user_id]) if params[:user_id]
 

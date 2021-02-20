@@ -14,7 +14,7 @@ Rails.application.routes.draw do
     ## Frontend (Website)
     get '/', to: redirect("/#{I18n.default_locale}")
 
-    scope "/:locale", constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
+    scope '/:locale', constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
       root 'frontend/pages#index', as: :frontend_root
       get 'under_construction', to: 'frontend/pages#under_construction'
       scope module: :frontend do
@@ -48,7 +48,7 @@ Rails.application.routes.draw do
     get 'pending_user', to: 'backend/pages#pending_user'
 
     I18n.available_locales.each do |lcl|
-      get "/#{lcl}", to: redirect("/")
+      get "/#{lcl}", to: redirect('/')
     end
 
     ## PORTAL
@@ -138,11 +138,11 @@ Rails.application.routes.draw do
     # Backend : Stock managament
     scope module: :backend do
       # Service Worker Routes
-      get '/serviceworker.js', to: "service_worker#service_worker"
-      get '/manifest.json', to: "service_worker#manifest"
-      get '/offline.html', to: "service_worker#offline"
+      get '/serviceworker.js', to: 'service_worker#service_worker'
+      get '/manifest.json', to: 'service_worker#manifest'
+      get '/offline.html', to: 'service_worker#offline'
 
-      resources :automation_settings, only: [:index, :update]
+      resources :automation_settings, only: %i[index update]
 
       resources :companies, only: %i[show edit update] do
         member do
@@ -245,7 +245,7 @@ Rails.application.routes.draw do
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
       resources :machines do
-        resources :downtimes, except: [:index, :show]
+        resources :downtimes, except: %i[index show]
       end
 
       resources :operator_views, only: [:show], param: :machine_id do

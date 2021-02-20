@@ -20,7 +20,7 @@ class Order < ApplicationRecord
 
   after_commit :assign_number_and_status, on: :create
 
-  enum step: { "pending" => 0, "production" => 1, "stocked" => 2, "delivered" => 3, "archived" => 4 }
+  enum step: { 'pending' => 0, 'production' => 1, 'stocked' => 2, 'delivered' => 3, 'archived' => 4 }
 
   scope :internal, -> { where(internal: true) }
   scope :external, -> { where(internal: false) }

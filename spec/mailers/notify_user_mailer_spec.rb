@@ -1,4 +1,4 @@
-require "rails_helper"
+require 'rails_helper'
 
 RSpec.describe NotifyUserMailer, type: :mailer do
   include SpecHelpers
@@ -17,7 +17,7 @@ RSpec.describe NotifyUserMailer, type: :mailer do
         @user2 = create(:user, company_id: @current_company.id)
         @user2.company_id = @current_company.id
         @mail = NotifyUserMailer.pending_user(@user.id, @user2.id).deliver_now
-        expect(@mail.subject).to eq("Nouvel utilisateur en attente")
+        expect(@mail.subject).to eq('Nouvel utilisateur en attente')
         expect(@mail.to).to eq([@user2.email])
       end
     end

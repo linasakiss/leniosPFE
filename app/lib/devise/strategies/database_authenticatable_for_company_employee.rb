@@ -12,7 +12,7 @@ module Devise
         end
 
         mapping.to.new.password = password if !hashed && Devise.paranoid
-        fail(:not_found_in_database) unless resource
+        raise(:not_found_in_database) unless resource
       end
 
       def custom_validate(resource)

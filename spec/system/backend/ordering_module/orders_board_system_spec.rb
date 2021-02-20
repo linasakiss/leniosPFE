@@ -28,7 +28,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     # Expectations by first order
     expect(page).to have_text('Commande a été ajoutée avec succès')
 
-    find(".pending-cards")
+    find('.pending-cards')
 
     within '.pending-cards' do
       expect(page).to have_text(@customers[0].name)

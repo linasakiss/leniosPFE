@@ -1,5 +1,5 @@
 class Transaction < ApplicationRecord
-  default_scope { order("date DESC NULLS LAST") }
+  default_scope { order('date DESC NULLS LAST') }
 
   belongs_to :warehouse
   belongs_to :product

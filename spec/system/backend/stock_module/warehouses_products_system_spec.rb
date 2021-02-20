@@ -1,6 +1,6 @@
-require "rails_helper"
+require 'rails_helper'
 
-RSpec.describe "Warehouse Products management", type: :system do
+RSpec.describe 'Warehouse Products management', type: :system do
   include SpecHelpers
 
   before do
@@ -10,35 +10,35 @@ RSpec.describe "Warehouse Products management", type: :system do
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it "enables me to create products within a warehouse" do
+  it 'enables me to create products within a warehouse' do
     visit "/warehouses/#{@warehouse.id}"
-    click_on "add_circle_outline"
+    click_on 'add_circle_outline'
 
-    fill_in "product[name]", with: "My test Product 1"
-    fill_in "product[tag_name]", with: "divers"
+    fill_in 'product[name]', with: 'My test Product 1'
+    fill_in 'product[tag_name]', with: 'divers'
 
-    check "product[is_final_product]"
+    check 'product[is_final_product]'
 
-    click_button id: "submit-warehouse-product"
+    click_button id: 'submit-warehouse-product'
 
-    expect(page).to have_text("My test Product 1")
-    expect(page).to have_text("Produit Fini")
-    expect(page).to_not have_text("Matière Premiere")
+    expect(page).to have_text('My test Product 1')
+    expect(page).to have_text('Produit Fini')
+    expect(page).to_not have_text('Matière Premiere')
 
     # click_on "delete"
     # accept_alert
     # expect(page).to_not have_text("My test Product 1")
 
-    click_on "add_circle_outline"
+    click_on 'add_circle_outline'
 
-    fill_in "product[name]", with: "My test Product 2"
-    fill_in "product[tag_name]", with: "divers"
+    fill_in 'product[name]', with: 'My test Product 2'
+    fill_in 'product[tag_name]', with: 'divers'
 
-    check "product[is_component]"
+    check 'product[is_component]'
 
-    click_button id: "submit-warehouse-product"
+    click_button id: 'submit-warehouse-product'
 
-    expect(page).to have_text("My test Product 2")
-    expect(page).to have_text("Matiere Premiere")
+    expect(page).to have_text('My test Product 2')
+    expect(page).to have_text('Matiere Premiere')
   end
 end

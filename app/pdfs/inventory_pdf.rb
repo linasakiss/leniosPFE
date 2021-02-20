@@ -66,25 +66,25 @@ class InventoryPdf < Prawn::Document
       end
     end
     @inventory_items.each do |inventory|
-      buy_price = inventory.product.buy_price || "N/A"
-      sell_price = inventory.product.sell_price || "N/A"
+      buy_price = inventory.product.buy_price || 'N/A'
+      sell_price = inventory.product.sell_price || 'N/A'
       if @buy_price.present? == false && @sell_price.present? == false
         @d << [inventory.product.name, inventory.quantity]
-      elsif @buy_price.present? == false && sell_price != "N/A"
+      elsif @buy_price.present? == false && sell_price != 'N/A'
         @d << [inventory.product.name, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
-      elsif @buy_price.present? == false && sell_price == "N/A"
+      elsif @buy_price.present? == false && sell_price == 'N/A'
         @d << [inventory.product.name, sell_price, inventory.quantity]
-      elsif @sell_price.present? == false && buy_price != "N/A"
+      elsif @sell_price.present? == false && buy_price != 'N/A'
         @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", inventory.quantity]
-      elsif @sell_price.present? == false && buy_price == "N/A"
+      elsif @sell_price.present? == false && buy_price == 'N/A'
         @d << [inventory.product.name, buy_price, inventory.quantity]
-      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != "N/A" && sell_price != "N/A"
+      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != 'N/A' && sell_price != 'N/A'
         @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
-      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != "N/A" && sell_price == "N/A"
+      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != 'N/A' && sell_price == 'N/A'
         @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", sell_price.to_s, inventory.quantity]
-      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == "N/A" && sell_price != "N/A"
+      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == 'N/A' && sell_price != 'N/A'
         @d << [inventory.product.name, buy_price.to_s, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
-      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == "N/A" && sell_price == "N/A"
+      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == 'N/A' && sell_price == 'N/A'
         @d << [inventory.product.name, buy_price.to_s, sell_price.to_s, inventory.quantity]
       end
     end
@@ -92,7 +92,7 @@ class InventoryPdf < Prawn::Document
 
     table_data = [
       [Prawn::Table::Cell::Text.new([0, 0],
-                                    content: "Title", align: :center,
+                                    content: 'Title', align: :center,
                                     inline_format: true, size: 12, font_size: :bold)], @d
     ]
     if @@bad_values_range_1.present? && @@bad_values_range_2.present?
@@ -103,12 +103,12 @@ class InventoryPdf < Prawn::Document
         good_quantity = quantity_values.filter do |cell|
           cell.content.to_i <= @@bad_values_range_2.to_i && cell.content.to_i >= @@bad_values_range_1.to_i
         end
-        good_quantity.background_color = "AAFFAA"
+        good_quantity.background_color = 'AAFFAA'
 
         bad_quantity = quantity_values.filter do |cell|
           cell.content.to_i < @@bad_values_range_1.to_i || cell.content.to_i > @@bad_values_range_2.to_i
         end
-        bad_quantity.background_color = "FFAAAA"
+        bad_quantity.background_color = 'FFAAAA'
       end
     else
       table(@d, column_widths: [120, 120, 120, 120], header: true) do
@@ -125,7 +125,7 @@ class InventoryPdf < Prawn::Document
       row(0).font = 'Helvetica'
       row(0).color = 'DDDDDD'
       columns(1..3).align = :right
-      self.row_colors = ['DDDDDD', 'FFFFFF']
+      self.row_colors = %w[DDDDDD FFFFFF]
       self.column_widths = [340, 140]
       row(0..length).size = @text_size
       row(0..length).padding = 10

@@ -1,4 +1,4 @@
-require "rails_helper"
+require 'rails_helper'
 
 RSpec.describe PortalMailer, type: :mailer do
   include SpecHelpers
@@ -17,7 +17,7 @@ RSpec.describe PortalMailer, type: :mailer do
     @customer = create(:customer)
     @user = create(:user)
     @portal = PortalCore::Portal::CreationService.new(@current_company, supplier_id: @supplier.id, customer_id: @customer.id, supplier_customer_id: @customer.uuid, minimum_delivery_days: 15, interactive: true, show_global_status: true, show_stock: true, show_production_status: true).call
-    @portal_user = PortalCore::PortalUser::CreationService.new(@portal, email: "rspec@gmail.com").call
+    @portal_user = PortalCore::PortalUser::CreationService.new(@portal, email: 'rspec@gmail.com').call
   end
 
   describe 'instructions' do
@@ -36,7 +36,7 @@ RSpec.describe PortalMailer, type: :mailer do
 
       @mail = PortalMailer.confirmed_order(@portal_user.id, @portal_order.id).deliver_now
 
-      expect(@mail.subject).to eq("Commande Confirmer")
+      expect(@mail.subject).to eq('Commande Confirmer')
       expect(@mail.to).to eq([@portal_user.user.email])
       expect(@mail.body.encoded).to match(@portal.supplier.name)
     end

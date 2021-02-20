@@ -12,7 +12,7 @@ class DowntimeIssue < ApplicationRecord
 
     result = current_scope || self
     if params[:search].present?
-      result = result.where("name ilike :search OR slug ilike :search", search: "%#{params[:search].strip}%")
+      result = result.where('name ilike :search OR slug ilike :search', search: "%#{params[:search].strip}%")
     end
     result
   end

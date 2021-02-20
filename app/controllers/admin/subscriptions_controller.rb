@@ -15,7 +15,7 @@ module Admin
     def create
       @subscription = Subscription.new(subscription_params)
       if @subscription.save
-        redirect_to admin_subscriptions_path, notice: "Abonnement créé avec succès"
+        redirect_to admin_subscriptions_path, notice: 'Abonnement créé avec succès'
       else
         render 'new', alert: 'une erreur a eu lieu'
       end
@@ -27,7 +27,7 @@ module Admin
 
     def update
       if @subscription.update(subscription_params)
-        redirect_to admin_subscription_path, notice: "Abonnement mis a jour avec succès"
+        redirect_to admin_subscription_path, notice: 'Abonnement mis a jour avec succès'
       else
         render 'new', alert: 'une erreur a eu lieu'
       end

@@ -41,7 +41,7 @@ RSpec.describe 'Products management', type: :system do
     click_on 'edit'
     fill_in 'product[name]', with: 'Modified Article'
     check 'product[is_component]'
-    fill_in 'product_category', with: "Modified Category"
+    fill_in 'product_category', with: 'Modified Category'
 
     click_button 'Modifier ce(tte) Article'
 

@@ -1,6 +1,6 @@
-require "async_view/version"
-require "async_view/routes_mapper"
-require_relative "../app/helpers/async_helper"
+require 'async_view/version'
+require 'async_view/routes_mapper'
+require_relative '../app/helpers/async_helper'
 
 module AsyncView
   class Error < StandardError; end

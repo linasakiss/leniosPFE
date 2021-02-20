@@ -10,7 +10,7 @@ FactoryBot.define do
   end
 
   factory :company_type_public, class: 'CompanyType' do |f|
-    f.name { "customer" }
+    f.name { 'customer' }
     f.ordering { false }
     f.stock { false }
     f.manufacturing { false }

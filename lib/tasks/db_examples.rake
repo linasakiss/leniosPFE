@@ -2,7 +2,7 @@ namespace :db_examples do
   require 'progress_bar'
   require 'awesome_print'
   require 'date'
-  desc "seed dummy examples"
+  desc 'seed dummy examples'
   task seed_dummy: :environment do
     dummy_company = Company.find_or_create_by(subdomain: 'dummy', name: 'Dummy Company', description: 'un example de societe')
     Apartment::Tenant.switch(dummy_company.subdomain) do
@@ -72,7 +72,7 @@ namespace :db_examples do
         note: 'test',
         user: user,
         date: Time.zone.now,
-        uuid: "5026f362-c745-41b7-a2de-5487a5217402"
+        uuid: '5026f362-c745-41b7-a2de-5487a5217402'
       )
 
       t2 = warehouse_2.transactions.create(
@@ -82,7 +82,7 @@ namespace :db_examples do
         note: 'test',
         user: user,
         date: Time.zone.now,
-        uuid: "5026f362-c745-41b7-a2de-5487a5217992"
+        uuid: '5026f362-c745-41b7-a2de-5487a5217992'
       )
 
       t3 = warehouse.transactions.create(
@@ -92,7 +92,7 @@ namespace :db_examples do
         note: 'test',
         user: user,
         date: Time.zone.now,
-        uuid: "5026f362-c745-41b7-a2de-5487a5217552"
+        uuid: '5026f362-c745-41b7-a2de-5487a5217552'
       )
 
       t4 = warehouse_2.transactions.create(
@@ -102,7 +102,7 @@ namespace :db_examples do
         note: 'test',
         user: user,
         date: Time.zone.now,
-        uuid: "5026f362-c745-41b7-a2de-5487a5217882"
+        uuid: '5026f362-c745-41b7-a2de-5487a5217882'
       )
 
       ap warehouse.transactions

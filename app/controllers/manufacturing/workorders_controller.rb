@@ -9,7 +9,7 @@ module Manufacturing
       @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @closed_workorders = workorders
                            .where(machine: nil)
-                           .where("workorders.updated_at  >= ?", 2.weeks.ago)
+                           .where('workorders.updated_at  >= ?', 2.weeks.ago)
                            .order(updated_at: :desc)
                            .reject(&:open?).first(20)
       @machines = Machine.order(updated_at: :desc).all
@@ -35,11 +35,11 @@ module Manufacturing
     end
 
     def destroy
-      unless @workorder.internal && user_has_role_production_admin?
-        redirect_to production_board_path, alert: t('.alert')
-      else
+      if @workorder.internal && user_has_role_production_admin?
         @workorder.destroy
         redirect_to production_board_path, notice: t('.notice')
+      else
+        redirect_to production_board_path, alert: t('.alert')
       end
     end
 
@@ -111,7 +111,7 @@ module Manufacturing
                                          :defective_quantity,
                                          :number,
                                          :date,
-                                         wastes_attributes: [:product_id, :quantity, :unit]).merge(
+                                         wastes_attributes: %i[product_id quantity unit]).merge(
                                            duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
                                            labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
                                          )

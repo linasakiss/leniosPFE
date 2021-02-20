@@ -81,7 +81,7 @@ class DeliveryNotePdf < Prawn::Document
       row(0).font = 'Helvetica'
       row(0).color = 'DDDDDD'
       columns(1..3).align = :right
-      self.row_colors = ['DDDDDD', 'FFFFFF']
+      self.row_colors = %w[DDDDDD FFFFFF]
       self.column_widths = [340, 140]
       row(0..length).size = @text_size
       row(0..length).padding = 10

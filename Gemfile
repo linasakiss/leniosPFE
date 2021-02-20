@@ -136,7 +136,7 @@ group :test do
   gem 'factory_bot_rails'
   gem 'i18n-tasks', '~> 0.9.29'
   gem 'launchy'
-  gem 'pdf-inspector', require: "pdf/inspector"
+  gem 'pdf-inspector', require: 'pdf/inspector'
   gem 'rails-controller-testing'
   gem 'rspec-retry'
   gem 'selenium-webdriver'

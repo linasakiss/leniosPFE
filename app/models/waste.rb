@@ -12,13 +12,13 @@ class Waste < ApplicationRecord
 
     result = current_scope || self
 
-    result = result.joins(:production).where("productions.date >= ?", params[:since]) if params[:since]
+    result = result.joins(:production).where('productions.date >= ?', params[:since]) if params[:since]
 
-    result = result.joins(:production).where("productions.date <= ?", params[:till]) if params[:till]
+    result = result.joins(:production).where('productions.date <= ?', params[:till]) if params[:till]
 
-    result = result.joins(:production).where("productions.user_id = ?", params[:user_id]) if params[:user_id]
+    result = result.joins(:production).where('productions.user_id = ?', params[:user_id]) if params[:user_id]
 
-    result = result.joins(:production).where("productions.machine_id = ?", params[:machine_id]) if params[:machine_id]
+    result = result.joins(:production).where('productions.machine_id = ?', params[:machine_id]) if params[:machine_id]
 
     result
   end

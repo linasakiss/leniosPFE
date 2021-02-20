@@ -101,6 +101,6 @@ end
 
 # Subdoain Exclusions
 
-Apartment::Elevators::Host.ignored_first_subdomains = ['www', 'bivision-stage']
-Apartment::Elevators::Subdomain.excluded_subdomains = ['www', 'bivision-stage']
-Apartment::Elevators::FirstSubdomain.excluded_subdomains = ['www', 'bivision-stage']
+Apartment::Elevators::Host.ignored_first_subdomains = %w[www bivision-stage]
+Apartment::Elevators::Subdomain.excluded_subdomains = %w[www bivision-stage]
+Apartment::Elevators::FirstSubdomain.excluded_subdomains = %w[www bivision-stage]
