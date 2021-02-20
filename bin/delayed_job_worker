@@ -6,7 +6,7 @@ require 'delayed/command'
 worker_options = {
   min_priority: ENV.fetch('DELAYED_JOB_MIN_PRIORITY', 10),
   max_priority: ENV.fetch('DELAYED_JOB_MAX_PRIORITY', 100),
-  queues: (ENV.fetch('DELAYED_JOB_WORKER_QUEUES', 'default')).split(','),
+  queues: ENV.fetch('DELAYED_JOB_WORKER_QUEUES', 'default').split(','),
   quiet: ENV.fetch('DELAYED_JOB_QUIET', 'true'),
 }
 

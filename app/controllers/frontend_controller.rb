@@ -8,6 +8,6 @@ class FrontendController < ApplicationController
 
   def redirect_german
     # remove this when DE is ready
-    return redirect_to under_construction_path if (params[:locale] == 'de' && !(request.original_fullpath.split('/').include? 'under_construction'))
+    return redirect_to under_construction_path if params[:locale] == 'de' && !(request.original_fullpath.split('/').include? 'under_construction')
   end
 end

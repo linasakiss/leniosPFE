@@ -54,7 +54,7 @@ class InventoryPdf < Prawn::Document
       bounding_box([0, cursor], width: 200) do
         font ('Helvetica') do
           indent(15) do
-            pad(12) { text "#{@inventory_number}", align: :left, size: @label_size }
+            pad(12) { text @inventory_number.to_s, align: :left, size: @label_size }
             float { text "#{I18n.t('activerecord.pdfs.inventory_pdf.warehouse_name')} : " "#{@warehouse.name}\n", align: :left, size: @caption_size, style: :bold }
           end
         end
@@ -81,22 +81,22 @@ class InventoryPdf < Prawn::Document
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != "N/A" && sell_price != "N/A"
         @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != "N/A" && sell_price == "N/A"
-        @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", "#{sell_price}", inventory.quantity]
+        @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", sell_price.to_s, inventory.quantity]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == "N/A" && sell_price != "N/A"
-        @d << [inventory.product.name, "#{buy_price}", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
+        @d << [inventory.product.name, buy_price.to_s, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == "N/A" && sell_price == "N/A"
-        @d << [inventory.product.name, "#{buy_price}", "#{sell_price}", inventory.quantity]
+        @d << [inventory.product.name, buy_price.to_s, sell_price.to_s, inventory.quantity]
       end
     end
     move_down 200
 
     table_data = [
       [Prawn::Table::Cell::Text.new([0, 0],
-                                    :content => "Title", :align => :center,
-                                    :inline_format => true, :size => 12, :font_size => :bold)], @d
+                                    content: "Title", align: :center,
+                                    inline_format: true, size: 12, font_size: :bold)], @d
     ]
-    if (@@bad_values_range_1.present? && @@bad_values_range_2.present?)
-      table(@d, :column_widths => [120, 120, 120, 120], :header => true) do
+    if @@bad_values_range_1.present? && @@bad_values_range_2.present?
+      table(@d, column_widths: [120, 120, 120, 120], header: true) do
         row(0).font_style = :bold
         # values = cells.columns(1..2).rows(1..-1)
         quantity_values = cells.columns(-1).rows(1..-1)
@@ -111,7 +111,7 @@ class InventoryPdf < Prawn::Document
         bad_quantity.background_color = "FFAAAA"
       end
     else
-      table(@d, :column_widths => [120, 120, 120, 120], :header => true) do
+      table(@d, column_widths: [120, 120, 120, 120], header: true) do
         row(0).font_style = :bold
       end
     end

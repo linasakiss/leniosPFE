@@ -26,12 +26,10 @@ Delayed::Worker.plugins << MultiTenantPlugin
 class DelayedJobExceptionNotification < Delayed::Plugin
   callbacks do |lifecycle|
     lifecycle.around(:invoke_job) do |job, *args, &block|
-      begin
-        block.call(job, *args)
-      rescue StandardError => e
-        ExceptionNotifier.notify_exception(e, data: { job: job, job_id: job.id })
-        raise e
-      end
+      block.call(job, *args)
+    rescue StandardError => e
+      ExceptionNotifier.notify_exception(e, data: { job: job, job_id: job.id })
+      raise e
     end
   end
 end

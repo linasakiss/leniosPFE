@@ -37,7 +37,7 @@ class Application < Rails::Application
   config.x.host.name = ENV.fetch('HOST_NAME', 'lvh.me:3000')
   config.action_mailer.deliver_later_queue_name = ENV.fetch('DELAYED_JOB_DEFAULT_QUEUE', 'mailer')
   config.action_mailer.delivery_method = :smtp
-  config.action_mailer.default_url_options = { :host => config.x.host.name }
+  config.action_mailer.default_url_options = { host: config.x.host.name }
   config.action_mailer.smtp_settings = {
     address: ENV['SMTP_SERVER_ADDRESS'],
     port: ENV['SMTP_SERVER_PORT'],

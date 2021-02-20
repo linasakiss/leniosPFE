@@ -16,7 +16,7 @@ class DeliveryNotePdf < Prawn::Document
     pad(10) { text "#{I18n.t('activerecord.models.delivery_note')} #{Prawn::BASEDIR}", style: :bold, size: @header_size }
     stroke_horizontal_rule
     move_down 5
-    text "#{@delivery_note.beautiful_number}", size: @label_size, align: :center
+    text @delivery_note.beautiful_number.to_s, size: @label_size, align: :center
   end
 
   def other_info
@@ -34,7 +34,7 @@ class DeliveryNotePdf < Prawn::Document
       bounding_box([0, cursor], width: 200) do
         font ('Helvetica') do
           indent(15) do
-            pad(12) { text "#{I18n.t('activerecord.models.customer')}", align: :left, size: @label_size }
+            pad(12) { text I18n.t('activerecord.models.customer').to_s, align: :left, size: @label_size }
             float { text "#{@delivery_note&.order&.customer&.name}\n", align: :left, size: @caption_size, style: :bold }
           end
         end
@@ -51,21 +51,21 @@ class DeliveryNotePdf < Prawn::Document
     end
 
     formatted_text_box [
-      { text: "#{I18n.t('backend.delivery_notes.show.warehouse_shop')}", size: @label_size, align: :left, kerning: true },
+      { text: I18n.t('backend.delivery_notes.show.warehouse_shop').to_s, size: @label_size, align: :left, kerning: true },
       { text: "\t\s#{@delivery_note.warehouse.name}\n", size: @label_size, align: :right, kerning: true, styles: [:bold] },
       { text: "#{I18n.t('activerecord.pdfs.delivery_note_pdf.total_quantity')} :", size: @label_size, align: :left, kerning: true },
       { text: "\t\s#{show_total}", size: @label_size, align: :right, kerning: true, styles: [:bold] }
     ], at: [0, 480]
     stroke do
-      pad(20) { text "#{I18n.t('activerecord.models.delivery_note')}", style: :bold, size: @header_size, align: :right }
+      pad(20) { text I18n.t('activerecord.models.delivery_note').to_s, style: :bold, size: @header_size, align: :right }
       horizontal_line 266, 500, at: 590
     end
     formatted_text_box [
-      { text: "#{I18n.t('activerecord.models.company')}", size: @label_size, align: :right, leading: 10, kerning: true },
+      { text: I18n.t('activerecord.models.company').to_s, size: @label_size, align: :right, leading: 10, kerning: true },
       { text: "#{@current_company.name} \n", size: @label_size, align: :right, styles: [:bold], kerning: true },
-      { text: "#{I18n.t('activerecord.pdfs.delivery_note_pdf.delivery_note_number')}", size: @label_size, align: :right, leading: 10, kerning: true },
+      { text: I18n.t('activerecord.pdfs.delivery_note_pdf.delivery_note_number').to_s, size: @label_size, align: :right, leading: 10, kerning: true },
       { text: "\t##{@delivery_note.beautiful_number} \n", size: @label_size, align: :right, styles: [:bold], kerning: true },
-      { text: "#{I18n.t('activerecord.attributes.delivery_note.date')}", size: 14, kerning: true },
+      { text: I18n.t('activerecord.attributes.delivery_note.date').to_s, size: 14, kerning: true },
       { text: "\t\s#{@delivery_note&.duedate}", styles: [:bold], size: @label_size, kerning: true }
     ], at: [266, 570]
     move_down 150
@@ -91,7 +91,7 @@ class DeliveryNotePdf < Prawn::Document
   end
 
   def line_item_rows
-    [["#{I18n.t('activerecord.pdfs.delivery_note_pdf.product_designation')}", "#{I18n.t('activerecord.pdfs.delivery_note_pdf.quantity')}"]] +
+    [[I18n.t('activerecord.pdfs.delivery_note_pdf.product_designation').to_s, I18n.t('activerecord.pdfs.delivery_note_pdf.quantity').to_s]] +
       @delivery_note.transactions.map do |tran|
         [tran.product.name, tran.quantity]
       end
@@ -99,12 +99,12 @@ class DeliveryNotePdf < Prawn::Document
 
   def show_total
     total = 0
-    [["#{I18n.t('activerecord.pdfs.delivery_note_pdf.product_designation')}", "#{I18n.t('activerecord.pdfs.delivery_note_pdf.quantity')}"]] +
+    [[I18n.t('activerecord.pdfs.delivery_note_pdf.product_designation').to_s, I18n.t('activerecord.pdfs.delivery_note_pdf.quantity').to_s]] +
       @delivery_note.transactions.map do |tran|
         [tran.product.name, tran.quantity]
         total += tran.quantity
       end
-    return total
+    total
   end
 
   def footer

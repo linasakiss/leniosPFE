@@ -91,7 +91,7 @@ class User < ApplicationRecord
 
     administrators = User.with_role(:administrator)
     administrators.each do |administrator|
-      Delayed::Job.enqueue(Notify::PendingUserJob.new(self.id, administrator.id))
+      Delayed::Job.enqueue(Notify::PendingUserJob.new(id, administrator.id))
     end
   end
 end

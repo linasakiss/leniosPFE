@@ -87,7 +87,7 @@ class Product < ApplicationRecord
       final_product_associations.each do |association|
         total += association.component.try(:buy_price) * association.proportion
       end
-      return total.round(3)
+      total.round(3)
     rescue NoMethodError
       "Veuillez definir les prix d'achat de toutes les composantes pour calucler les couts fixes"
     end

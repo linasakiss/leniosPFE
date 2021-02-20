@@ -1,8 +1,8 @@
 module AsyncView
   module Action
-    def async_action(name, name_space: self.to_s.underscore.gsub("_controller", ''), &block)
+    def async_action(name, name_space: to_s.underscore.gsub("_controller", ''), &block)
       define_method name do
-        self.instance_eval &block
+        instance_eval &block
         render layout: false
       end
 

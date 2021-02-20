@@ -28,14 +28,14 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
   it 'enables me to search a product' do
     visit "/articles/overview"
     fill_in id: "icon_prefix",	with: @product.name
-    expect(page).to have_text(@product.name, :count => 1)
+    expect(page).to have_text(@product.name, count: 1)
     expect(page).to_not have_text(@product_2.name)
     expect(page).to_not have_text(@product_3.name)
     click_on @product.name
     expect(page).to have_text(@product.name)
     expect(page).to have_text(@product.quantity)
     fill_in id: "icon_prefix",	with: @product_2.name
-    expect(page).to have_text(@product_2.name, :count => 1)
+    expect(page).to have_text(@product_2.name, count: 1)
     click_on @product_2.name
     expect(page).to have_text(@product_2.name)
     expect(page).to have_text(@product_2.quantity)
@@ -86,7 +86,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     expect(page).to have_text("Property1")
     expect(page).to have_text("random_value")
 
-    find(".edit-chracteristic", :visible => false).click
+    find(".edit-chracteristic", visible: false).click
     fill_in "product[custom_fields][Property1]", with: 'Edited_Property'
     click_on 'ok'
     expect(page).to have_text("Edited_Property")
@@ -158,7 +158,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
   it 'enables to me add a product picture' do
     visit "/articles/overview"
     click_on @product.name
-    find(:xpath, '//*[@name="product[picture]"]', :visible => false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
+    find(:xpath, '//*[@name="product[picture]"]', visible: false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
     expect(page).to have_text("L'image de l'article a été actualisée avec succés")
   end
 end

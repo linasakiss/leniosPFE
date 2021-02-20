@@ -60,7 +60,7 @@ class PortalOrder < ApplicationRecord
 
   def send_confirmation_email
     portal.portal_users.where(status: 'accepted').find_each do |user|
-      Delayed::Job.enqueue(Notify::ConfirmedPortalOrder.new(user.id, self.id))
+      Delayed::Job.enqueue(Notify::ConfirmedPortalOrder.new(user.id, id))
     end
   end
 end

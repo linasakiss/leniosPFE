@@ -8,7 +8,7 @@ class CompanyType < ApplicationRecord
 
   def available_roles
     Role.all.map do |role|
-      role if (role.name == 'administrator' || send(roles_module_mapping[role.name.to_sym]))
+      role if role.name == 'administrator' || send(roles_module_mapping[role.name.to_sym])
     rescue TypeError
       next
     end.compact

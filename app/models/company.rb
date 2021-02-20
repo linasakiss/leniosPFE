@@ -109,6 +109,6 @@ class Company < ApplicationRecord
   private
 
   def manage_cloudflare?
-    %w(1 true yes).include? ENV.fetch('CLOUDFLARE_MANAGE_DNS', 'false').to_s.downcase
+    %w[1 true yes].include? ENV.fetch('CLOUDFLARE_MANAGE_DNS', 'false').to_s.downcase
   end
 end

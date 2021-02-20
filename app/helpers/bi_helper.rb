@@ -1,6 +1,6 @@
 module BiHelper
   def formatted_number(number)
-    number_with_delimiter(number, :delimiter => ' ').concat(' ').gsub(',0 ', '')
+    number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
   end
 
   def sum_all_hash_values(hash)

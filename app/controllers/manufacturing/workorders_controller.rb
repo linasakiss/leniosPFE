@@ -35,7 +35,7 @@ module Manufacturing
     end
 
     def destroy
-      unless (@workorder.internal && user_has_role_production_admin?)
+      unless @workorder.internal && user_has_role_production_admin?
         redirect_to production_board_path, alert: t('.alert')
       else
         @workorder.destroy
