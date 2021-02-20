@@ -66,89 +66,89 @@ namespace :db_examples do
       ap '------------Creating transactions Product------------'
 
       t = warehouse.transactions.create(
-          product_id: product_component.id,
-          quantity: 10,
-          transaction_type: 0,
-          note: 'test',
-          user: user,
-          date: Time.zone.now,
-          uuid: "5026f362-c745-41b7-a2de-5487a5217402"
-        )
+        product_id: product_component.id,
+        quantity: 10,
+        transaction_type: 0,
+        note: 'test',
+        user: user,
+        date: Time.zone.now,
+        uuid: "5026f362-c745-41b7-a2de-5487a5217402"
+      )
 
-        t2 = warehouse_2.transactions.create(
-          product_id: product_component_1.id,
-          quantity: 10,
-          transaction_type: 0,
-          note: 'test',
-          user: user,
-          date: Time.zone.now,
-          uuid: "5026f362-c745-41b7-a2de-5487a5217992"
-        )
+      t2 = warehouse_2.transactions.create(
+        product_id: product_component_1.id,
+        quantity: 10,
+        transaction_type: 0,
+        note: 'test',
+        user: user,
+        date: Time.zone.now,
+        uuid: "5026f362-c745-41b7-a2de-5487a5217992"
+      )
 
-        t3 = warehouse.transactions.create(
-          product_id: product_final.id,
-          quantity: 10,
-          transaction_type: 0,
-          note: 'test',
-          user: user,
-          date: Time.zone.now,
-          uuid: "5026f362-c745-41b7-a2de-5487a5217552"
-        )
+      t3 = warehouse.transactions.create(
+        product_id: product_final.id,
+        quantity: 10,
+        transaction_type: 0,
+        note: 'test',
+        user: user,
+        date: Time.zone.now,
+        uuid: "5026f362-c745-41b7-a2de-5487a5217552"
+      )
 
-        t4 = warehouse_2.transactions.create(
-          product_id: product_final_1.id,
-          quantity: 10,
-          transaction_type: 0,
-          note: 'test',
-          user: user,
-          date: Time.zone.now,
-          uuid: "5026f362-c745-41b7-a2de-5487a5217882"
-        )
+      t4 = warehouse_2.transactions.create(
+        product_id: product_final_1.id,
+        quantity: 10,
+        transaction_type: 0,
+        note: 'test',
+        user: user,
+        date: Time.zone.now,
+        uuid: "5026f362-c745-41b7-a2de-5487a5217882"
+      )
 
-        ap warehouse.transactions
-        ap warehouse_2.transactions
+      ap warehouse.transactions
+      ap warehouse_2.transactions
 
-        ap '------------Creating  Machines------------'
+      ap '------------Creating  Machines------------'
 
-        machine_wood = Machine.find_or_create_by(name: 'machine_1', description: 'Wood Producer')
-        steel_machine = Machine.find_or_create_by(name: ' Forgery', description: 'Steel producer')
-        bar.increment! 1
-        ap machine_wood
-        ap steel_machine
-        puts 'Done'.green
+      machine_wood = Machine.find_or_create_by(name: 'machine_1', description: 'Wood Producer')
+      steel_machine = Machine.find_or_create_by(name: ' Forgery', description: 'Steel producer')
+      bar.increment! 1
+      ap machine_wood
+      ap steel_machine
+      puts 'Done'.green
 
-        ap '------------Creating  Orders------------'
+      ap '------------Creating  Orders------------'
 
-        prod = Product.find_by(name: 'Chair')
-        prod2 = Product.find_by(name: 'Computer')
-        w = Workorder.find_or_create_by(machine_id: nil, user_id: user.id, quantity: 50, product_id:  prod.id, internal: false)
-        w2 = Workorder.find_or_create_by(machine_id: nil, user_id: user.id, quantity: 20, product_id:  prod2.id, internal: false)
-        ap w
+      prod = Product.find_by(name: 'Chair')
+      prod2 = Product.find_by(name: 'Computer')
+      w = Workorder.find_or_create_by(machine_id: nil, user_id: user.id, quantity: 50, product_id: prod.id, internal: false)
+      w2 = Workorder.find_or_create_by(machine_id: nil, user_id: user.id, quantity: 20, product_id: prod2.id, internal: false)
+      ap w
 
-        order = Order.find_or_initialize_by(uuid: '7392-12312-1231-2112').tap do |order|
-          order.duedate = Time.now + 1.month
-          order.note ='note'
-          order.customer_id = customer.id
-          order.workorders << w
-          order.pending!
-          order.save
-        end
+      order = Order.find_or_initialize_by(uuid: '7392-12312-1231-2112').tap do |order|
+        order.duedate = Time.now + 1.month
+        order.note ='note'
+        order.customer_id = customer.id
+        order.workorders << w
+        order.pending!
+        order.save
+      end
 
-        order2 = Order.find_or_initialize_by(uuid: '5622-12312-1231-2112').tap do |order|
-          order.duedate = Time.now + 1.month
-          order.note ='note'
-          order.customer_id = customer.id
-          order.workorders << w2
-          order.pending!
-          order.save
-        end
+      order2 = Order.find_or_initialize_by(uuid: '5622-12312-1231-2112').tap do |order|
+        order.duedate = Time.now + 1.month
+        order.note ='note'
+        order.customer_id = customer.id
+        order.workorders << w2
+        order.pending!
+        order.save
+      end
 
-        ap '------------Creating  Productions------------'
+      ap '------------Creating  Productions------------'
 
-        production = Production.find_or_create_by(quantity: 5, duration: 3, product_id: prod.id , user_id: User.all.first.id, order_id: order.id , machine_id: machine_wood.id , date: Time.now ,defective_quantity: 1, workorder_id: w.id)
-        production2 = Production.find_or_create_by(quantity: 10, duration: 4, product_id: prod2.id , user_id: User.all.first.id, order_id: order2.id , machine_id: steel_machine.id , date: Time.now ,defective_quantity: 2, workorder_id: w2.id)
-        ap production
-        ap production2
+      production = Production.find_or_create_by(quantity: 5, duration: 3, product_id: prod.id , user_id: User.all.first.id, order_id: order.id , machine_id: machine_wood.id , date: Time.now ,defective_quantity: 1, workorder_id: w.id)
+      production2 = Production.find_or_create_by(quantity: 10, duration: 4, product_id: prod2.id , user_id: User.all.first.id, order_id: order2.id , machine_id: steel_machine.id , date: Time.now ,defective_quantity: 2, workorder_id: w2.id)
+      ap production
+      ap production2
     end
   end
 end

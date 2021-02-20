@@ -24,6 +24,6 @@ class Waste < ApplicationRecord
   end
 
   def init
-    self.unit  ||= 'kg'
+    self.unit ||= 'kg'
   end
 end

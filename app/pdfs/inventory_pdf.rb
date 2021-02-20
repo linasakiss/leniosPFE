@@ -11,7 +11,7 @@ class InventoryPdf < Prawn::Document
     @current_company = current_company
     @buy_price = buy_price
     @sell_price = sell_price
-    #@@bad_values = bad_values
+    # @@bad_values = bad_values
     @@bad_values_range_1= range_1
     @@bad_values_range_2= range_2
 
@@ -34,7 +34,7 @@ class InventoryPdf < Prawn::Document
     @label_size = 12
     @caption_size = 10
     @text_size = 11
-     title
+    title
     other_info
   end
 
@@ -67,7 +67,7 @@ class InventoryPdf < Prawn::Document
     end
     @inventory_items.each do |inventory|
       buy_price = inventory.product.buy_price|| "N/A"
-      sell_price = inventory.product.sell_price  || "N/A"
+      sell_price = inventory.product.sell_price || "N/A"
       if @buy_price.present? == false && @sell_price.present? == false
         @d<<[inventory.product.name, inventory.quantity]
       elsif @buy_price.present? == false && sell_price != "N/A"
@@ -98,7 +98,7 @@ class InventoryPdf < Prawn::Document
     if ( @@bad_values_range_1.present? && @@bad_values_range_2.present?)
       table(@d, :column_widths => [120, 120,120, 120], :header => true) do
         row(0).font_style = :bold
-        #values = cells.columns(1..2).rows(1..-1)
+        # values = cells.columns(1..2).rows(1..-1)
         quantity_values = cells.columns(-1).rows(1..-1)
         good_quantity = quantity_values.filter do |cell|
           cell.content.to_i <= @@bad_values_range_2.to_i && cell.content.to_i >= @@bad_values_range_1.to_i
@@ -150,7 +150,7 @@ class InventoryPdf < Prawn::Document
         buy_price_amount =  inventory.product.buy_price * inventory.quantity|| 0.0
         total_amount = buy_price_amount + total_amount 
       else
-        buy_price_amount =  0.0
+        buy_price_amount = 0.0
         total_amount = buy_price_amount + total_amount 
       end
     end 
@@ -161,7 +161,7 @@ class InventoryPdf < Prawn::Document
     total_sell_price = 0.0
     @inventory_items.map do |inventory|
       if inventory.quantity && inventory.product.sell_price
-        sell_price_amount =  inventory.product.sell_price * inventory.quantity  || 0.0
+        sell_price_amount =  inventory.product.sell_price * inventory.quantity || 0.0
         total_sell_price = sell_price_amount + total_sell_price
       else
         sell_price_amount = 0.0

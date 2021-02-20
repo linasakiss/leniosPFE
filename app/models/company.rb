@@ -48,7 +48,7 @@ class Company < ApplicationRecord
   # Callbacks
   after_create :create_tenant, :seed_default_data, :create_dns_record
   after_destroy :destroy_dns_record
-  after_save  :update_dns_records, if: :subdomain_changed?
+  after_save :update_dns_records, if: :subdomain_changed?
 
   store_attributes :settings do
     production_auto_sync_final_products_stock Boolean, default: false

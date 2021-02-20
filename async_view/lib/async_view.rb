@@ -10,6 +10,6 @@ module AsyncView
 
   ActionView::Base.include ::AsyncHelper
   
-  autoload :Action,  'async_view/action'
+  autoload :Action, 'async_view/action'
 end
 

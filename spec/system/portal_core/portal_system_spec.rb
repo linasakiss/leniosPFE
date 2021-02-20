@@ -20,7 +20,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     expect(page).to have_text(@customer.name)  
     expect(page).to have_text(15)
 
-    ##Adding products
+    # #Adding products
     within '.partial_products' do
       click_link 'add_circle_outline'
       select @product.name, from: 'portal_product[product_uuid]'
@@ -38,7 +38,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
       expect(page).to have_text('portaluser@gmail.com') 
     end
     
-    ##Connecting portal user
+    # #Connecting portal user
     click_link id: 'copy-clipboard'
     fill_in 'user[email]', with: 'portaluser@gmail.com'
     fill_in 'user[password]', with: PortalUser.first.password
@@ -51,7 +51,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     fill_in 'user[password_confirmation]', with: 'test1234'
     find('#submit-change-password').click
     
-    ##Ordering a product
+    # #Ordering a product
     within"#product_#{@product.id}" do
       find('.activator').click
       fill_in 'portal_order_item[quantity]', with: 100
@@ -66,7 +66,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     end
     expect(page).to have_text("La commande a été envoyée avec succès")
     
-    ##Confirming the order
+    # #Confirming the order
     host! "http://#{@current_company.subdomain}.lvh.me"
     visit board_orders_path
     click_link 'Portail'

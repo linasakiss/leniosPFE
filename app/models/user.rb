@@ -55,7 +55,7 @@ class User < ApplicationRecord
     result = current_scope || self
 
     if params[:search].present?
-			   result = result.where('firstname ilike :search OR lastname ilike :search OR email ilike :search', search: "%#{params[:search].strip}%")
+      result = result.where('firstname ilike :search OR lastname ilike :search OR email ilike :search', search: "%#{params[:search].strip}%")
     end
 
     result

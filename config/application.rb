@@ -21,13 +21,13 @@ class Application < Rails::Application
     g.helper false
     g.assets false
 
-    g.test_framework :rspec,  fixtures:         true,
-                              view_specs:       false,
-                              helper_specs:     false,
-                              routing_specs:    false,
+    g.test_framework :rspec,  fixtures: true,
+                              view_specs: false,
+                              helper_specs: false,
+                              routing_specs: false,
                               controller_specs: false,
-                              request_specs:    true,
-                              feature_specs:    true
+                              request_specs: true,
+                              feature_specs: true
 
     g.fixture_replacement :factory_BOT, dir: 'spec/factories'
   end

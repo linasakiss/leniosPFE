@@ -1,6 +1,6 @@
 class ProductCategory < ApplicationRecord
   validates :name, presence: true
-  validates :name, uniqueness: {  message: "La Catégorie existe deja" }
+  validates :name, uniqueness: { message: "La Catégorie existe deja" }
 
   has_many :products, dependent: :nullify
 

@@ -49,7 +49,7 @@ class Production < ApplicationRecord
   end
 
   def assign_number
-		  update_column(:number, number_from_id) if number.blank?
+    update_column(:number, number_from_id) if number.blank?
   end
 
   def batch_number

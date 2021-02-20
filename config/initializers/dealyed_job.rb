@@ -1,4 +1,3 @@
-
 Delayed::Worker.sleep_delay = ENV.fetch('DELAYED_JOB_SLEEP_DELAY', 2).to_i
 Delayed::Worker.default_priority = 10
 Delayed::Worker.destroy_failed_jobs = false

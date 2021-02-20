@@ -26,8 +26,8 @@ module Backend
       @product.name.strip! if @product.name.present?
       if params[:product_category]
         product_category = ProductCategory.find_or_create_by(name: params[:product_category].strip) 
-        product_category.update(final_product: @product.is_final_product) if  @product.is_final_product
-        product_category.update(raw_material: @product.is_component) if  @product.is_component
+        product_category.update(final_product: @product.is_final_product) if @product.is_final_product
+        product_category.update(raw_material: @product.is_component) if @product.is_component
         @product.product_category = product_category
       end
       respond_to do |format|
@@ -53,8 +53,8 @@ module Backend
     def update
       path = product_params[:custom_fields].present? ? products_navigator_path(@product, anchor: 'characteristic-panel') : products_navigator_path(@product)
       product_category = ProductCategory.find_or_create_by(name: params[:product_category])
-      product_category.update(final_product: @product.is_final_product) if  @product.is_final_product
-      product_category.update(raw_material: @product.is_component) if  @product.is_component
+      product_category.update(final_product: @product.is_final_product) if @product.is_final_product
+      product_category.update(raw_material: @product.is_component) if @product.is_component
       product_category.name.strip! if product_category.name.present?
       @product.product_category = product_category
       respond_to do |format|

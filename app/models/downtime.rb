@@ -3,7 +3,7 @@ class Downtime < ApplicationRecord
   belongs_to :machine
   belongs_to :user
 
-  has_many :downtimes_workorders,  dependent: :destroy
+  has_many :downtimes_workorders, dependent: :destroy
   has_many :workorders, through: :downtimes_workorders, dependent: :destroy
 
   validates :duration, presence: true

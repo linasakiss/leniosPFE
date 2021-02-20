@@ -19,17 +19,17 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     visit "/warehouses/#{@warehouse.id}"
     click_on 'library_books'
     
-    #adding inventory
+    # adding inventory
     inventory_number = find('#inventory_number').value
     click_on 'Ajouter un Article'
     find("select[name*='product_id']").select @product.name
     find("input[name*='quantity']").fill_in(with: 250)
     
-    #adding inventory items
+    # adding inventory items
     click_on 'Ajouter un Article'
     all("select[name*='product_id']")[1].select @product_2.name
     all("input[name*='quantity']")[1].fill_in(with: 20)
-    #Saving inventory draft
+    # Saving inventory draft
     click_button 'Créer un(e) Inventaire'
 
     visit "/warehouses/#{@warehouse.id}"
@@ -40,7 +40,7 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     expect(page).to have_text(@product_2.name)
     expect(page).to have_text('20')
 
-    #adding another inventory item
+    # adding another inventory item
     click_on 'add'
     find("select[name*='product_id']").select @product_3.name
     find("input[name*='quantity']").fill_in(with: 500)
@@ -53,13 +53,13 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     expect(page).to have_text(@product_3.name)
     expect(page).to have_text('500')
 
-    #deleting inventory item
+    # deleting inventory item
     click_on('delete', match: :first)
     page.driver.browser.switch_to.alert.accept
     expect(page).to_not have_text(@product.name)
     expect(page).to_not have_text('3411')
 
-    #Saving and synchro the quantity
+    # Saving and synchro the quantity
     click_on('Confirmer et synchroniser le stock')
     page.driver.browser.switch_to.alert.accept
     expect(page).to have_text('0.0 %')

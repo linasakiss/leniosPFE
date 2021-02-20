@@ -22,7 +22,7 @@ class Transaction < ApplicationRecord
   validates :transaction_type, presence: true, inclusion: { in: %w[in out] }
 
   def update_counts
-    #return if rake_command?
+    # return if rake_command?
 
     transaction do
       update_product_count

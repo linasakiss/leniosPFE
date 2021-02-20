@@ -49,7 +49,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     visit production_board_path
-    #to improve the manual launch of the machine in the future
+    # to improve the manual launch of the machine in the future
     within find(".machines") do
       find('a.activator').click
       find('a.btn-small.light-green.modal-trigger').click       
@@ -62,7 +62,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     click_on 'Ajouter Production'
     
-    expect(page).to  have_text("Rapport de Production a été ajouté avec succés")
+    expect(page).to have_text("Rapport de Production a été ajouté avec succés")
 
     # Go to productions index
 
@@ -103,7 +103,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     
     click_button 'commit'
 
-     expect(page).to have_text('Commande interne a été ajouté avec succèss')  
+    expect(page).to have_text('Commande interne a été ajouté avec succèss')  
 
     within '.internal-workorders-cards' do
       expect(page).to have_text(@product.name)
@@ -124,12 +124,12 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     
     click_button 'commit'
 
-     within '.internal-workorders-cards' do
-       find(".on_the_spot_editing", visible: false).click
+    within '.internal-workorders-cards' do
+      find(".on_the_spot_editing", visible: false).click
       find('input.form-control').fill_in(with:'10')
       find('span.btn-floating.btn-small.ml-1',text: 'Ok',visible:false).click
       expect(page).to have_text('10')  
-     end
+    end
   end
 
   it 'enables me to remove an internal workorder' do
@@ -143,19 +143,19 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     
     click_button 'commit'
 
-     within '.workorder.card.z-depth-3.internal.min-height' do
-       first(".loading-trigger").click
-     end
+    within '.workorder.card.z-depth-3.internal.min-height' do
+      first(".loading-trigger").click
+    end
 
     click_on 'delete'
-     accept_alert
+    accept_alert
 
-     within '.internal-workorders-cards' do
-       expect(page).to_not have_text('Qte. à produire : 5')  
+    within '.internal-workorders-cards' do
+      expect(page).to_not have_text('Qte. à produire : 5')  
       expect(page).to_not have_text(@product.name)
       expect(page).to_not have_text('note')
       expect(page).to_not have_text('30 sept') 
-     end 
+    end 
   end
 
   it 'enables me to duplicate an internal workorder' do
@@ -175,7 +175,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
      
     within "#modal-workorder" do
       find(".collapsible-header",text: 'Dupliquer le Bon de travail').click
-     find("#workorder_quantity",visible:false).fill_in(with:3)
+      find("#workorder_quantity",visible:false).fill_in(with:3)
     end
     
     click_button 'commit'

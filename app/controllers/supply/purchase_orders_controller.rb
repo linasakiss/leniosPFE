@@ -15,7 +15,7 @@ module Supply
      
     def receive
       @portal_order.received!
-     redirect_to board_purchase_orders_path, notice: t('.notice')
+      redirect_to board_purchase_orders_path, notice: t('.notice')
    end
 
     private

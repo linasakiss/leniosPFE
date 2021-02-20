@@ -40,7 +40,7 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
 
   [
-    'headless',           # Comment this line out, to display the browser
+    'headless', # Comment this line out, to display the browser
     'window-size=1280x880',
     'disable-gpu' # https://developers.google.com/web/updates/2017/04/headless-chrome
   ].each { |arg| options.add_argument(arg) }
