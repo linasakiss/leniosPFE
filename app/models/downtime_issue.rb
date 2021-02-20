@@ -4,7 +4,7 @@ class DowntimeIssue < ApplicationRecord
 
   def safe_name
     translated_slug = slug.present? ? I18n.t("defaults.downtime_issues.#{slug}") : nil
-    name.present? ? name : translated_slug
+    name.presence || translated_slug
   end
 
   def self.filtred_params(params)

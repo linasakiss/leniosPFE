@@ -6,11 +6,11 @@ class Company < ApplicationRecord
 
   EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
 
-  validates_exclusion_of :subdomain, in: EXCLUDED_SUBDOMAINS,
-                                     message: :not_authorized
+  validates :subdomain, exclusion: { in: EXCLUDED_SUBDOMAINS,
+                                     message: :not_authorized }
 
-  validates_format_of :subdomain, with: /\A[\w\-]+\Z/i, allow_blank: true,
-                                  message: :not_authorized
+  validates :subdomain, format: { with: /\A[\w\-]+\Z/i, allow_blank: true,
+                                  message: :not_authorized }
 
   validates :subdomain, presence: true, uniqueness: true
   validates :name, presence: true

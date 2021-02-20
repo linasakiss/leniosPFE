@@ -21,15 +21,15 @@ class InventoryPdf < Prawn::Document
     sell_prices = I18n.t('activerecord.pdfs.inventory_pdf.sell_price')
     total_cost_price = I18n.t('activerecord.pdfs.inventory_pdf.total_cost_price')
 
-    if @buy_price.present? == false && @sell_price.present? == false
-      @d = [[product_name, quantity]]
-    elsif @buy_price.present? == false
-      @d = [[product_name, sell_prices, quantity]]
-    elsif @sell_price.present? == false
-      @d = [[product_name, buy_prices, quantity]]
-    else
-      @d = [[product_name, buy_prices, sell_prices, quantity]]
-    end
+    @d = if @buy_price.present? == false && @sell_price.present? == false
+           [[product_name, quantity]]
+         elsif @buy_price.present? == false
+           [[product_name, sell_prices, quantity]]
+         elsif @sell_price.present? == false
+           [[product_name, buy_prices, quantity]]
+         else
+           [[product_name, buy_prices, sell_prices, quantity]]
+         end
     @header_size = 18
     @label_size = 12
     @caption_size = 10

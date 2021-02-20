@@ -42,7 +42,7 @@ module Manufacturing
 
     def destroy
       if @production.destroy
-        return redirect_to_back(fallback_location: productions_path, notice: t('.notice')) unless /productions\/\d+/.match(request.headers['HTTP_REFERER'])
+        return redirect_to_back(fallback_location: productions_path, notice: t('.notice')) unless /productions\/\d+/.match?(request.headers['HTTP_REFERER'])
 
         redirect_to productions_path, notice: t('.notice')
       else

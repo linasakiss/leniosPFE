@@ -110,7 +110,7 @@ class Production < ApplicationRecord
   private
 
   def create_raw_material_transactions
-    product.final_product_associations.includes(:component).each do |association|
+    product.final_product_associations.includes(:component).find_each do |association|
       target_warehouse_id = association.component.default_warehouse_id || user.company.production_auto_sync_raw_material_default_warehouse_id
       waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
       transaction_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)
@@ -128,7 +128,7 @@ class Production < ApplicationRecord
   end
 
   def delete_raw_material_transactions
-    product.final_product_associations.includes(:component).each do |association|
+    product.final_product_associations.includes(:component).find_each do |association|
       warehouse_transactions.find_by(product: association.component)&.tap do |warehouse_transaction|
         warehouse_transaction.destroy
       end
@@ -147,7 +147,7 @@ class Production < ApplicationRecord
     return unless warehouse_transactions.where(transaction_type: :out).count > 0
 
     Transaction.transaction do
-      warehouse_transactions.where(transaction_type: :out).each do |transaction|
+      warehouse_transactions.where(transaction_type: :out).find_each do |transaction|
         Transactions::Updater.reset_quantities(transaction)
         association = product.final_product_associations.find_by(component_id: transaction.product_id)
         waste_quantity = wastes.find_by(product: association.component)&.quantity || 0

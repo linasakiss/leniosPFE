@@ -2,7 +2,7 @@ module AsyncHelper
   def async_view(path, css_class: nil, preloader: nil, after_success: '')
     id = generate_id
     content_tag :div, class: css_class, id: id do
-      return unless path.present?
+      return if path.blank?
 
       render_async_view(path, preloader, id, after_success)
     end

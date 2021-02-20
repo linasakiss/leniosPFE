@@ -14,7 +14,7 @@ class Workorder < ApplicationRecord
   scope :pending, -> { where(status: 'pending') }
   scope :in_production, -> { where(status: %w[production stopping]) }
 
-  enum status: %w[pending production stopping paused completed]
+  enum status: { "pending" => 0, "production" => 1, "stopping" => 2, "paused" => 3, "completed" => 4 }
 
   def user_name
     user&.firstname

@@ -70,7 +70,7 @@ class User < ApplicationRecord
       update!(password_params.merge(password_changed: true))
       if User.active.count == 1
         add_role(:administrator)
-        User.where.not(id: id).each do |user|
+        User.where.not(id: id).find_each do |user|
           user.remove_role(:administrator)
           user.update(pending: true)
         end

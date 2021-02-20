@@ -9,7 +9,7 @@ module Manufacturing
       @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @closed_workorders = workorders
                            .where(machine: nil)
-                           .where("workorders.updated_at  >= ?", 2.week.ago)
+                           .where("workorders.updated_at  >= ?", 2.weeks.ago)
                            .order(updated_at: :desc)
                            .reject(&:open?).first(20)
       @machines = Machine.order(updated_at: :desc).all
@@ -50,11 +50,11 @@ module Manufacturing
         wo.update(machine: nil)
         wo.complete? ? wo.completed! : wo.pending!
 
-        return redirect_to params[:back_url], notice: t('.success') unless params[:back_url].blank?
+        return redirect_to params[:back_url], notice: t('.success') if params[:back_url].present?
 
         redirect_to production_board_path, notice: t('.success')
       else
-        return redirect_to params[:back_url], alert: production.errors.full_messages.join(' | ') unless params[:back_url].blank?
+        return redirect_to params[:back_url], alert: production.errors.full_messages.join(' | ') if params[:back_url].present?
 
         redirect_to production_board_path, alert: production.errors.full_messages.join(' | ')
       end

@@ -126,7 +126,7 @@ namespace :db_examples do
       ap w
 
       order = Order.find_or_initialize_by(uuid: '7392-12312-1231-2112').tap do |order|
-        order.duedate = Time.now + 1.month
+        order.duedate = Time.zone.now + 1.month
         order.note = 'note'
         order.customer_id = customer.id
         order.workorders << w
@@ -135,7 +135,7 @@ namespace :db_examples do
       end
 
       order2 = Order.find_or_initialize_by(uuid: '5622-12312-1231-2112').tap do |order|
-        order.duedate = Time.now + 1.month
+        order.duedate = Time.zone.now + 1.month
         order.note = 'note'
         order.customer_id = customer.id
         order.workorders << w2
@@ -145,8 +145,8 @@ namespace :db_examples do
 
       ap '------------Creating  Productions------------'
 
-      production = Production.find_or_create_by(quantity: 5, duration: 3, product_id: prod.id, user_id: User.all.first.id, order_id: order.id, machine_id: machine_wood.id, date: Time.now, defective_quantity: 1, workorder_id: w.id)
-      production2 = Production.find_or_create_by(quantity: 10, duration: 4, product_id: prod2.id, user_id: User.all.first.id, order_id: order2.id, machine_id: steel_machine.id, date: Time.now, defective_quantity: 2, workorder_id: w2.id)
+      production = Production.find_or_create_by(quantity: 5, duration: 3, product_id: prod.id, user_id: User.all.first.id, order_id: order.id, machine_id: machine_wood.id, date: Time.zone.now, defective_quantity: 1, workorder_id: w.id)
+      production2 = Production.find_or_create_by(quantity: 10, duration: 4, product_id: prod2.id, user_id: User.all.first.id, order_id: order2.id, machine_id: steel_machine.id, date: Time.zone.now, defective_quantity: 2, workorder_id: w2.id)
       ap production
       ap production2
     end

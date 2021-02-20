@@ -1,5 +1,5 @@
 class PartnerRequest < ApplicationRecord
-  enum status: %w[pending contacted account_created rejected]
+  enum status: { "pending" => 0, "contacted" => 1, "account_created" => 2, "rejected" => 3 }
   after_create :send_slack_notification
 
   def send_slack_notification
