@@ -28,9 +28,9 @@ class DelayedJobExceptionNotification < Delayed::Plugin
     lifecycle.around(:invoke_job) do |job, *args, &block|
       begin
         block.call(job, *args)
-      rescue StandardError => error
-        ExceptionNotifier.notify_exception(error, data: { job: job, job_id: job.id })
-        raise error
+      rescue StandardError => e
+        ExceptionNotifier.notify_exception(e, data: { job: job, job_id: job.id })
+        raise e
       end
     end
   end

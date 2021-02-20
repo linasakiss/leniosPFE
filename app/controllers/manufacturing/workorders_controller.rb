@@ -117,7 +117,7 @@ module Manufacturing
                                          )
     end
 
-    def check_edit_workorder_quantity_access(object, field)
+    def check_edit_workorder_quantity_access(object, _field)
       user_has_role_production_admin? && object.internal
     end
   end

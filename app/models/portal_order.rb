@@ -9,9 +9,9 @@ class PortalOrder < ApplicationRecord
     result = []
     p_o_items = portal_order_items.pluck(:id, :product_uuid, :quantity)
     Apartment::Tenant.switch(portal.supplier.subdomain) do
-      Product.where(uuid: portal_order_items.pluck(:product_uuid)).each_with_index do |product, i|
+      Product.where(uuid: portal_order_items.pluck(:product_uuid)).each_with_index do |product, _i|
         result << OpenStruct.new.tap do |portal_order_item|
-          po_item = p_o_items.select { |a| a[1] == product.uuid }.first
+          po_item = p_o_items.find { |a| a[1] == product.uuid }
           portal_order_item.id = po_item[0]
           portal_order_item.quantity = po_item[2]
           portal_order_item.product = product

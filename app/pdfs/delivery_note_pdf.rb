@@ -34,7 +34,7 @@ class DeliveryNotePdf < Prawn::Document
       bounding_box([0, cursor], width: 200) do
         font ('Helvetica') do
           indent(15) do
-            pad(12) { text "#{I18n.t('activerecord.models.customer').to_s}", align: :left, size: @label_size }
+            pad(12) { text "#{I18n.t('activerecord.models.customer')}", align: :left, size: @label_size }
             float { text "#{@delivery_note&.order&.customer&.name}\n", align: :left, size: @caption_size, style: :bold }
           end
         end
