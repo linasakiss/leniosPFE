@@ -40,7 +40,7 @@ class DeliveryNote < ApplicationRecord
 
     if params[:search].present?
       result = result.joins(:order).joins(:warehouse)
-      .where('CAST (delivery_notes.number AS VARCHAR) ILIKE :search OR CAST (orders.number AS VARCHAR) ILIKE :search OR warehouses.name ILIKE :search ', search: "%#{params[:search].strip}%")
+                     .where('CAST (delivery_notes.number AS VARCHAR) ILIKE :search OR CAST (orders.number AS VARCHAR) ILIKE :search OR warehouses.name ILIKE :search ', search: "%#{params[:search].strip}%")
     end
 
     result

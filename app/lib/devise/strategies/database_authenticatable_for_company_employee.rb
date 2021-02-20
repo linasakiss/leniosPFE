@@ -5,9 +5,9 @@ module Devise
         resource = valid_password? && mapping.to.find_for_database_authentication(authentication_hash)
         hashed = false
 
-        if validate(resource){ hashed = true; resource.valid_password?(password) } &&
-          #  custom_validate(resource)
-          resource.after_database_authentication
+        if validate(resource) { hashed = true; resource.valid_password?(password) } &&
+           #  custom_validate(resource)
+           resource.after_database_authentication
           success!(resource)
         end
 
@@ -23,7 +23,7 @@ module Devise
       end
 
       def set_company
-        subdomain = request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN',''), '')
+        subdomain = request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '')
         Company.find_by(subdomain: subdomain)
       end
     end

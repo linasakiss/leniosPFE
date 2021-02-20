@@ -8,7 +8,7 @@ module BiHelper
   end
 
   def hash_to_percentage(hash)
-    hash.map do |k,v|
+    hash.map do |k, v|
       k = k,
           v = (v / hash.values.sum) * 100
     end

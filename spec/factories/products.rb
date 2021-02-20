@@ -17,7 +17,7 @@ FactoryBot.define do
 
   factory :final_product_with_quantity, class: 'Product' do |f|
     f.name { Faker::Name.unique.first_name }
-    f.quantity { Faker::Number.digit}
+    f.quantity { Faker::Number.digit }
     f.is_final_product { true }
   end
 end

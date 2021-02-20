@@ -60,13 +60,13 @@ Rails.application.configure do
 
   # Use the lowest log level to ensure availability of diagnostic information
   # when problems arise.
-  config.log_level = ENV.fetch('LOG_LEVEL','debug').to_sym
+  config.log_level = ENV.fetch('LOG_LEVEL', 'debug').to_sym
 
   # Prepend all log lines with the following tags.
   config.log_tags = [
     :request_id,
     lambda do |req|
-      "tenant: #{req.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN',''), '')}"
+      "tenant: #{req.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '')}"
     end
   ]
 

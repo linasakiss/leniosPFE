@@ -45,7 +45,7 @@ module Admin
     private
 
     def subscription_type_params
-      params.require(:subscription_type).permit(:name, :stock, :ordering, :manufacturing, :user_included , :base_price)
+      params.require(:subscription_type).permit(:name, :stock, :ordering, :manufacturing, :user_included, :base_price)
     end
 
     def find_subscription_type

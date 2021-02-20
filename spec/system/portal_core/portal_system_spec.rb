@@ -52,7 +52,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     find('#submit-change-password').click
     
     # #Ordering a product
-    within"#product_#{@product.id}" do
+    within "#product_#{@product.id}" do
       find('.activator').click
       fill_in 'portal_order_item[quantity]', with: 100
       click_on 'OK'

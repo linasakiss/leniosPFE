@@ -388,7 +388,7 @@ namespace :db_architecture_migration do
       warehouses = company.warehouses
       warehouses.each do |warehouse|
         warehouses_products = warehouse.warehouses_products
-        result = warehouses_products.map { |instance| transform_id_to_uuid(instance, 'Product')}
+        result = warehouses_products.map { |instance| transform_id_to_uuid(instance, 'Product') }
         warehouse_uuid = warehouse.uuid
         Apartment::Tenant.switch(company.subdomain) do
           warehouses_products = result.map { |instance| transform_uuid_to_id(instance, 'Product') }

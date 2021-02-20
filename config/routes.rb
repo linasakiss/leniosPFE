@@ -146,7 +146,7 @@ Rails.application.routes.draw do
 
       resources :companies, only: %i[show edit update] do
         member do
-          patch 'update_logo', constraints: {format: :js}
+          patch 'update_logo', constraints: { format: :js }
         end
       end
 
@@ -154,7 +154,7 @@ Rails.application.routes.draw do
 
       resources :users do
         member do
-          patch 'update_avatar', constraints: {format: :js}
+          patch 'update_avatar', constraints: { format: :js }
           patch 'update_password'
           put 'accept'
           put 'decline'
@@ -185,11 +185,11 @@ Rails.application.routes.draw do
           get 'prices/buy/new', to: 'prices#new_buy'
           get 'price_history'
           delete 'destroy_characteristic'
-          patch 'update_picture', constraints: {format: :js}
+          patch 'update_picture', constraints: { format: :js }
         end
       end
 
-      resources :associations, except: %i[index show ]
+      resources :associations, except: %i[index show]
 
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end

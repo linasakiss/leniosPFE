@@ -47,7 +47,7 @@ module Admin
     private
 
     def subscription_params
-      params.require(:subscription).permit(:start_date, :end_date, :state, :total_price, :subscription_type_id , :company_id)
+      params.require(:subscription).permit(:start_date, :end_date, :state, :total_price, :subscription_type_id, :company_id)
     end
 
     def find_subscription_types

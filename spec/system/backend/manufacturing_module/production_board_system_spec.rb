@@ -10,8 +10,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     seed_machine
     seed_order(@customer)
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @order.workorders.create(product: @product, quantity: 1298 , user_id: @user.id)
-      @order.workorders.create(product: @product, quantity: 2020 , user_id: @user.id, machine_id: @machine.id)
+      @order.workorders.create(product: @product, quantity: 1298, user_id: @user.id)
+      @order.workorders.create(product: @product, quantity: 2020, user_id: @user.id, machine_id: @machine.id)
     end
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -126,8 +126,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     within '.internal-workorders-cards' do
       find(".on_the_spot_editing", visible: false).click
-      find('input.form-control').fill_in(with:'10')
-      find('span.btn-floating.btn-small.ml-1',text: 'Ok',visible:false).click
+      find('input.form-control').fill_in(with: '10')
+      find('span.btn-floating.btn-small.ml-1', text: 'Ok', visible: false).click
       expect(page).to have_text('10')  
     end
   end
@@ -174,8 +174,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
      
     within "#modal-workorder" do
-      find(".collapsible-header",text: 'Dupliquer le Bon de travail').click
-      find("#workorder_quantity",visible:false).fill_in(with:3)
+      find(".collapsible-header", text: 'Dupliquer le Bon de travail').click
+      find("#workorder_quantity", visible: false).fill_in(with: 3)
     end
     
     click_button 'commit'

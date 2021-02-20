@@ -16,8 +16,8 @@ namespace :db_examples do
 
       ap '------------Creating Customers------------'
   
-      customer = Customer.find_or_create_by(name: 'customer1', contact_name: 'Mr. John', telephone: '12345678', email: 'john.doe@gmail.com', note: ' my first client' )
-      customer2 = Customer.find_or_create_by(name: 'Milka', contact_name: 'Mr. David', telephone: '2312345678', email: 'david.milka@gmail.com', note: ' the milka man' )
+      customer = Customer.find_or_create_by(name: 'customer1', contact_name: 'Mr. John', telephone: '12345678', email: 'john.doe@gmail.com', note: ' my first client')
+      customer2 = Customer.find_or_create_by(name: 'Milka', contact_name: 'Mr. David', telephone: '2312345678', email: 'david.milka@gmail.com', note: ' the milka man')
       bar.increment! 1
       ap customer
       ap customer2
@@ -25,8 +25,8 @@ namespace :db_examples do
 
       ap '------------Creating Product Component ------------'
   
-      product_component = Product.find_or_create_by(name: 'wood', quantity: '0', is_component: true, is_final_product: false, reference: 'reference#0111', code: '145021458' )
-      product_component_1 = Product.find_or_create_by(name: 'steel', quantity: '0', is_component: true, is_final_product: false, reference: 'reference#0222', code: '1450232158' )
+      product_component = Product.find_or_create_by(name: 'wood', quantity: '0', is_component: true, is_final_product: false, reference: 'reference#0111', code: '145021458')
+      product_component_1 = Product.find_or_create_by(name: 'steel', quantity: '0', is_component: true, is_final_product: false, reference: 'reference#0222', code: '1450232158')
       bar.increment! 1
       ap product_component
       ap product_component_1
@@ -34,12 +34,12 @@ namespace :db_examples do
       
       ap '------------Creating  Final Product------------'
       
-      product_final = Product.find_or_create_by(name: 'Chair', quantity: '0', is_component: false, is_final_product: true, reference: 'reference#0123', code: '01234859713' )
+      product_final = Product.find_or_create_by(name: 'Chair', quantity: '0', is_component: false, is_final_product: true, reference: 'reference#0123', code: '01234859713')
       product_final_1 = Product.find_or_create_by(name: 'Computer', quantity: '0', is_component: false, is_final_product: true, reference: 'reference#912', code: '1242084')
       bar.increment! 1
       ap product_final
       ap product_final_1
-      puts'Done'.green
+      puts 'Done'.green
 
       ap '------------Creating  Association------------'
 
@@ -127,7 +127,7 @@ namespace :db_examples do
 
       order = Order.find_or_initialize_by(uuid: '7392-12312-1231-2112').tap do |order|
         order.duedate = Time.now + 1.month
-        order.note ='note'
+        order.note = 'note'
         order.customer_id = customer.id
         order.workorders << w
         order.pending!
@@ -136,7 +136,7 @@ namespace :db_examples do
 
       order2 = Order.find_or_initialize_by(uuid: '5622-12312-1231-2112').tap do |order|
         order.duedate = Time.now + 1.month
-        order.note ='note'
+        order.note = 'note'
         order.customer_id = customer.id
         order.workorders << w2
         order.pending!
@@ -145,8 +145,8 @@ namespace :db_examples do
 
       ap '------------Creating  Productions------------'
 
-      production = Production.find_or_create_by(quantity: 5, duration: 3, product_id: prod.id , user_id: User.all.first.id, order_id: order.id , machine_id: machine_wood.id , date: Time.now ,defective_quantity: 1, workorder_id: w.id)
-      production2 = Production.find_or_create_by(quantity: 10, duration: 4, product_id: prod2.id , user_id: User.all.first.id, order_id: order2.id , machine_id: steel_machine.id , date: Time.now ,defective_quantity: 2, workorder_id: w2.id)
+      production = Production.find_or_create_by(quantity: 5, duration: 3, product_id: prod.id, user_id: User.all.first.id, order_id: order.id, machine_id: machine_wood.id, date: Time.now, defective_quantity: 1, workorder_id: w.id)
+      production2 = Production.find_or_create_by(quantity: 10, duration: 4, product_id: prod2.id, user_id: User.all.first.id, order_id: order2.id, machine_id: steel_machine.id, date: Time.now, defective_quantity: 2, workorder_id: w2.id)
       ap production
       ap production2
     end

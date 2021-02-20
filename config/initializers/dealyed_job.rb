@@ -29,7 +29,7 @@ class DelayedJobExceptionNotification < Delayed::Plugin
       begin
         block.call(job, *args)
       rescue StandardError => error
-        ExceptionNotifier.notify_exception(error, data: {job: job, job_id: job.id})
+        ExceptionNotifier.notify_exception(error, data: { job: job, job_id: job.id })
         raise error
       end
     end

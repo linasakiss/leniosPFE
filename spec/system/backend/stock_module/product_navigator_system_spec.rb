@@ -158,7 +158,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
   it 'enables to me add a product picture' do
     visit "/articles/overview"
     click_on @product.name
-    find(:xpath, '//*[@name="product[picture]"]' , :visible => false , match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
+    find(:xpath, '//*[@name="product[picture]"]', :visible => false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
     expect(page).to have_text("L'image de l'article a été actualisée avec succés")
   end
 end

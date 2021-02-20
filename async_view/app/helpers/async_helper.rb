@@ -33,7 +33,8 @@ module AsyncHelper
         target_elem.html(`#{render_preloader(preloader)}`);
         #{render_js_view(path, target_id, after_success)}
        })
-      ")
+      "
+    )
   end
 
   def render_async_view(path, preloader, id, after_success)

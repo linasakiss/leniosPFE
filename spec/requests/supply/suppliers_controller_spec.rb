@@ -23,7 +23,7 @@ describe 'Suppliers', type: 'request' do
 
   describe 'Get Show suppliers' do
     let!(:customer) { create :supplier }
-    it'returns a succesful response' do
+    it 'returns a succesful response' do
       get supplier_path customer.id
       expect(response).to be_successful
     end
