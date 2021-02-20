@@ -95,7 +95,7 @@ class InventoryPdf < Prawn::Document
       [Prawn::Table::Cell::Text.new( [0,0], 
                    :content => "Title", :align => :center, 
                    :inline_format => true, :size => 12, :font_size => :bold)], @d
-      ]
+    ]
     if ( @@bad_values_range_1.present? && @@bad_values_range_2.present?)
       table(@d, :column_widths => [120, 120,120, 120], :header => true) do
         row(0).font_style = :bold

@@ -1,48 +1,48 @@
 class DeliveryNote < ApplicationRecord
-	include WithUUID
+	 include WithUUID
 
-	belongs_to :company, optional: true
-	belongs_to :warehouse
-	belongs_to :order, optional: true
-	has_many :transactions, as: :transactionable
+	 belongs_to :company, optional: true
+	 belongs_to :warehouse
+	 belongs_to :order, optional: true
+	 has_many :transactions, as: :transactionable
 
-	accepts_nested_attributes_for :transactions
+	 accepts_nested_attributes_for :transactions
 
-	validates :number, uniqueness: true
+	 validates :number, uniqueness: true
 
-	after_commit :check_date, on: :create
-	after_commit :assign_number, on: :create
+	 after_commit :check_date, on: :create
+	 after_commit :assign_number, on: :create
 
-	def assign_number
-		self.number = self.class.find_number if number.blank?
-	end
+	 def assign_number
+ 		 self.number = self.class.find_number if number.blank?
+ 	end
 
-	def beautiful_number
-		number.to_s.rjust(4, '0')
-	end
+	 def beautiful_number
+ 		 number.to_s.rjust(4, '0')
+ 	end
 
-	def check_date
-		update(duedate: Time.zone.now) if duedate.nil?
-	end
+	 def check_date
+ 		 update(duedate: Time.zone.now) if duedate.nil?
+ 	end
 
-	def duedate
-		super&.strftime('%d %b, %Y')
-	end
+	 def duedate
+ 		 super&.strftime('%d %b, %Y')
+ 	end
 
-	def self.find_number
-		DeliveryNote.maximum(:number).to_i + 1
-	end
+	 def self.find_number
+ 		 DeliveryNote.maximum(:number).to_i + 1
+ 	end
 
-	def self.filtred_params(params)
+	 def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
 
     if params[:search].present?
-			result = result.joins(:order).joins(:warehouse)
-			.where('CAST (delivery_notes.number AS VARCHAR) ILIKE :search OR CAST (orders.number AS VARCHAR) ILIKE :search OR warehouses.name ILIKE :search ', search: "%#{params[:search].strip}%")
+			   result = result.joins(:order).joins(:warehouse)
+   			.where('CAST (delivery_notes.number AS VARCHAR) ILIKE :search OR CAST (orders.number AS VARCHAR) ILIKE :search OR warehouses.name ILIKE :search ', search: "%#{params[:search].strip}%")
     end
 
     result
-  end
+   end
 end

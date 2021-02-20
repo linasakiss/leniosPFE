@@ -125,7 +125,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     click_button 'commit'
 
      within '.internal-workorders-cards' do
-      find(".on_the_spot_editing", visible: false).click
+       find(".on_the_spot_editing", visible: false).click
       find('input.form-control').fill_in(with:'10')
       find('span.btn-floating.btn-small.ml-1',text: 'Ok',visible:false).click
       expect(page).to have_text('10')  
@@ -144,7 +144,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     click_button 'commit'
 
      within '.workorder.card.z-depth-3.internal.min-height' do
-      first(".loading-trigger").click
+       first(".loading-trigger").click
      end
 
     click_on 'delete'
@@ -174,7 +174,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
      
     within "#modal-workorder" do
-     find(".collapsible-header",text: 'Dupliquer le Bon de travail').click
+      find(".collapsible-header",text: 'Dupliquer le Bon de travail').click
      find("#workorder_quantity",visible:false).fill_in(with:3)
     end
     

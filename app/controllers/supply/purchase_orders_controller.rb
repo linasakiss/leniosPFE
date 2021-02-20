@@ -13,10 +13,10 @@ module Supply
       @portals = @current_company.foreign_portals
      end
      
-     def receive
+    def receive
       @portal_order.received!
-      redirect_to board_purchase_orders_path, notice: t('.notice')
-    end
+     redirect_to board_purchase_orders_path, notice: t('.notice')
+   end
 
     private
 
