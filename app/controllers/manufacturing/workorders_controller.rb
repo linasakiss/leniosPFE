@@ -2,7 +2,7 @@ module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_workorder, only: %i[update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
     can_edit_on_the_spot is_allowed: :check_edit_workorder_quantity_access
-    
+
     def production_board
       workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil)
       @open_workorders = workorders.order('orders.duedate').external.reject(&:complete?)
@@ -35,7 +35,7 @@ module Manufacturing
     end
 
     def destroy
-      unless (@workorder.internal && user_has_role_production_admin?) 
+      unless (@workorder.internal && user_has_role_production_admin?)
         redirect_to production_board_path, alert: t('.alert')
       else
         @workorder.destroy
@@ -49,7 +49,7 @@ module Manufacturing
         wo = Workorder.find(production_params[:workorder_id])
         wo.update(machine: nil)
         wo.complete? ? wo.completed! : wo.pending!
-           
+
         return redirect_to params[:back_url], notice: t('.success') unless params[:back_url].blank?
 
         redirect_to production_board_path, notice: t('.success')
@@ -71,7 +71,7 @@ module Manufacturing
       if @workorder.production?
         @workorder.stopping!
       else
-        @workorder.update(machine: nil) 
+        @workorder.update(machine: nil)
         @workorder.pending!
       end
       redirect_to production_board_path

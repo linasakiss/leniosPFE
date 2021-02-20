@@ -67,7 +67,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       click_on(class: "extend-order-#{Order.last.id}")
-      
+
       expect(page).to have_text(@products[1].name)
       expect(page).to_not have_text(@products[0].name)
       expect(page).to have_text(123)

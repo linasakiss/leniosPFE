@@ -18,7 +18,7 @@ class CompanyType < ApplicationRecord
     {
       production_admin: 'manufacturing',
       orders_admin: 'ordering',
-      stock_admin: 'stock', 
+      stock_admin: 'stock',
       production: 'manufacturing',
       orders: 'ordering',
       stock: 'stock',

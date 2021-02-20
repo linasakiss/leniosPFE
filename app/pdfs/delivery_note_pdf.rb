@@ -91,7 +91,7 @@ class DeliveryNotePdf < Prawn::Document
   end
 
   def line_item_rows
-    [["#{I18n.t('activerecord.pdfs.delivery_note_pdf.product_designation')}", "#{I18n.t('activerecord.pdfs.delivery_note_pdf.quantity') }"]] +
+    [["#{I18n.t('activerecord.pdfs.delivery_note_pdf.product_designation')}", "#{I18n.t('activerecord.pdfs.delivery_note_pdf.quantity')}"]] +
       @delivery_note.transactions.map do |tran|
         [tran.product.name, tran.quantity]
       end
@@ -99,7 +99,7 @@ class DeliveryNotePdf < Prawn::Document
 
   def show_total
     total = 0
-    [["#{I18n.t('activerecord.pdfs.delivery_note_pdf.product_designation')}", "#{I18n.t('activerecord.pdfs.delivery_note_pdf.quantity') }"]] +
+    [["#{I18n.t('activerecord.pdfs.delivery_note_pdf.product_designation')}", "#{I18n.t('activerecord.pdfs.delivery_note_pdf.quantity')}"]] +
       @delivery_note.transactions.map do |tran|
         [tran.product.name, tran.quantity]
         total += tran.quantity

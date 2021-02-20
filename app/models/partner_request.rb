@@ -7,7 +7,7 @@ class PartnerRequest < ApplicationRecord
       notifier = Slack::Notifier.new ENV.fetch('SLACK_WEBHOOK_URL', '') do
         defaults channel: "#partner-requests",
                  username: "Leanios-concierge"
-      end    
+      end
       notifier.ping "A partner Requests has been seent by #{self.full_name} on behalf of #{self.company} check it out on the dashboard
         :champagne: :champagne: \n> Email: #{self.email} \n> Phone: #{self.telephone}
         \n> ENV : #{Rails.env}"

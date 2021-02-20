@@ -45,7 +45,7 @@ class User < ApplicationRecord
     if User.all.count == 1 || User.active.count.zero?
       add_role(:administrator)
     else
-      add_role(:supply) if company.company_type.customer? 
+      add_role(:supply) if company.company_type.customer?
     end
   end
 

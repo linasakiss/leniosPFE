@@ -12,8 +12,8 @@ Rails.application.routes.draw do
   ######
   constraints(Constraints::SubdomainNotRequired) do
     ## Frontend (Website)
-    get '/', to: redirect("/#{ I18n.default_locale }")
-    
+    get '/', to: redirect("/#{I18n.default_locale}")
+
     scope "/:locale", constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
       root 'frontend/pages#index', as: :frontend_root
       get 'under_construction', to: 'frontend/pages#under_construction'
@@ -75,7 +75,7 @@ Rails.application.routes.draw do
           resources :users, only: %i[new create destroy] do
             #  get :portal_invitation
             put :portal_invitation
-          end 
+          end
           resources :orders, only: [], param: :uuid do
             member do
               put 'confirm'

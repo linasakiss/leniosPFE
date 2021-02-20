@@ -6,6 +6,6 @@ module Async
       action_method = prefix_method.last
       "#{prefix.join('::')}::Controller".constantize.public_send(action_method, self)
       render partial: "async/#{prefix.map(&:underscore).join('/')}/#{action_method}", layout: false
-    end     
+    end
   end
 end

@@ -9,7 +9,7 @@ module Bi
           @categories_components_waste[category.name] = {}
           Production.joins(:product).filtred_params(params).group(:product).sum(:quantity).each do |product, quantity|
             product.final_product_associations.includes(component: :product_category).where(product_categories: { id: category.id }).each do |association|
-              @categories_components_quantity[category.name][association.component.name] = 0 unless @categories_components_quantity[category.name][association.component.name].present?  
+              @categories_components_quantity[category.name][association.component.name] = 0 unless @categories_components_quantity[category.name][association.component.name].present?
               @categories_components_quantity[category.name][association.component.name] += quantity * association.proportion
             end
           end

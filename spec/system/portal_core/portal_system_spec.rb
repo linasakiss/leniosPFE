@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Portal System', type: :system, js: true do
   include SpecHelpers
-  
+
   before do
     setup_account_and_sign_in
     seed_customer
@@ -17,7 +17,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
 
     select @customer.name, from: 'portal[supplier_customer_id]'
     click_button 'commit'
-    expect(page).to have_text(@customer.name)  
+    expect(page).to have_text(@customer.name)
     expect(page).to have_text(15)
 
     # #Adding products
@@ -25,7 +25,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
       click_link 'add_circle_outline'
       select @product.name, from: 'portal_product[product_uuid]'
       click_on "Ajouter l'article au portail"
-      expect(page).to have_text(@product.name)  
+      expect(page).to have_text(@product.name)
       expect(page).to have_text(100)
       expect(page).to have_text(1000000)
     end
@@ -35,9 +35,9 @@ RSpec.describe 'Portal System', type: :system, js: true do
       click_link 'add_circle_outline'
       fill_in 'portal_user[email]', with: 'portaluser@gmail.com'
       click_on 'Ajouter comme utilisateur à ce portail'
-      expect(page).to have_text('portaluser@gmail.com') 
+      expect(page).to have_text('portaluser@gmail.com')
     end
-    
+
     # #Connecting portal user
     click_link id: 'copy-clipboard'
     fill_in 'user[email]', with: 'portaluser@gmail.com'
@@ -50,14 +50,14 @@ RSpec.describe 'Portal System', type: :system, js: true do
     fill_in 'user[password]', with: 'test1234'
     fill_in 'user[password_confirmation]', with: 'test1234'
     find('#submit-change-password').click
-    
+
     # #Ordering a product
     within "#product_#{@product.id}" do
       find('.activator').click
       fill_in 'portal_order_item[quantity]', with: 100
       click_on 'OK'
     end
-    
+
     ## Confirming the product
     within '.cart-placeholder' do
       expect(page).to have_text(@product.name)
@@ -65,7 +65,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
       click_button 'commit'
     end
     expect(page).to have_text("La commande a été envoyée avec succès")
-    
+
     # #Confirming the order
     host! "http://#{@current_company.subdomain}.lvh.me"
     visit board_orders_path

@@ -18,13 +18,13 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
 
     visit "/warehouses/#{@warehouse.id}"
     click_on 'library_books'
-    
+
     # adding inventory
     inventory_number = find('#inventory_number').value
     click_on 'Ajouter un Article'
     find("select[name*='product_id']").select @product.name
     find("input[name*='quantity']").fill_in(with: 250)
-    
+
     # adding inventory items
     click_on 'Ajouter un Article'
     all("select[name*='product_id']")[1].select @product_2.name
@@ -34,7 +34,7 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
 
     visit "/warehouses/#{@warehouse.id}"
     click_on inventory_number
-    
+
     expect(page).to have_text(@product.name)
     expect(page).to have_text('250')
     expect(page).to have_text(@product_2.name)
@@ -63,7 +63,7 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     click_on('Confirmer et synchroniser le stock')
     page.driver.browser.switch_to.alert.accept
     expect(page).to have_text('0.0 %')
-    
+
     visit "/warehouses/#{@warehouse.id}"
     expect(page).to have_text(@product_2.name)
     expect(page).to have_text('20')
@@ -93,7 +93,7 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     click_on 'Ajouter un Article'
     find("select[name*='product_id']").select @product.name
     find("input[name*='quantity']").fill_in(with: 500)
-    
+
     click_on 'Ajouter un Article'
     all("select[name*='product_id']")[1].select @product_2.name
     all("input[name*='quantity']")[1].fill_in(with: 895)
@@ -101,13 +101,13 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     click_button 'Créer un(e) Inventaire'
     visit "/warehouses/#{@warehouse.id}"
     click_on inventory_number
-    
+
     expect(page).to have_text(@product.name)
     expect(page).to have_text('500')
     expect(page).to have_text(@product_2.name)
     expect(page).to have_text('895')
     click_on 'add'
-    
+
     find("select[name*='product_id']").select @product_3.name
     find("input[name*='quantity']").fill_in(with: 968)
     click_on 'Créer un(e) Inventory item'

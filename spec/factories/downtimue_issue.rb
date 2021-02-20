@@ -3,4 +3,3 @@ FactoryBot.define do
     f.name { Faker::Name.first_name }
   end
 end
-  

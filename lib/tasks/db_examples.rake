@@ -15,7 +15,7 @@ namespace :db_examples do
       puts 'Done'.green
 
       ap '------------Creating Customers------------'
-  
+
       customer = Customer.find_or_create_by(name: 'customer1', contact_name: 'Mr. John', telephone: '12345678', email: 'john.doe@gmail.com', note: ' my first client')
       customer2 = Customer.find_or_create_by(name: 'Milka', contact_name: 'Mr. David', telephone: '2312345678', email: 'david.milka@gmail.com', note: ' the milka man')
       bar.increment! 1
@@ -24,16 +24,16 @@ namespace :db_examples do
       puts 'Done'.green
 
       ap '------------Creating Product Component ------------'
-  
+
       product_component = Product.find_or_create_by(name: 'wood', quantity: '0', is_component: true, is_final_product: false, reference: 'reference#0111', code: '145021458')
       product_component_1 = Product.find_or_create_by(name: 'steel', quantity: '0', is_component: true, is_final_product: false, reference: 'reference#0222', code: '1450232158')
       bar.increment! 1
       ap product_component
       ap product_component_1
       puts 'Done'.green
-      
+
       ap '------------Creating  Final Product------------'
-      
+
       product_final = Product.find_or_create_by(name: 'Chair', quantity: '0', is_component: false, is_final_product: true, reference: 'reference#0123', code: '01234859713')
       product_final_1 = Product.find_or_create_by(name: 'Computer', quantity: '0', is_component: false, is_final_product: true, reference: 'reference#912', code: '1242084')
       bar.increment! 1

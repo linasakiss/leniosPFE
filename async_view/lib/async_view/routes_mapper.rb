@@ -3,7 +3,7 @@ class ActionDispatch::Routing::Mapper
     controller_files = `grep -wrl "extend AsyncView::Action" --include "*.rb" app/controllers`
     controller_files.split("\n").each do |c_file|
       load c_file
-    rescue 
+    rescue
       next
     end
   end

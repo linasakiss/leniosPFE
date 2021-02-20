@@ -9,7 +9,7 @@ module AsyncHelper
   end
 
   def async_link_to(path, target_id: '', css_class: '', preloader: nil, after_success: '', &block)
-    id = generate_id 
+    id = generate_id
     link_to(path, id: id, class: css_class, remote: true) do
       instance_eval(&block)
     end +
@@ -52,7 +52,7 @@ module AsyncHelper
           });
 
           let html = await response.text();
-          
+
           $('##{target_id}').html(html);
           #{after_success};
         }

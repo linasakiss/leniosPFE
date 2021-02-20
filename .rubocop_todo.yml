@@ -7,63 +7,6 @@
 # versions of RuboCop, may require this file to be generated again.
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# Offense count: 6
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: space, no_space
-Layout/SpaceInsideStringInterpolation:
-  Exclude:
-    - 'app/pdfs/delivery_note_pdf.rb'
-    - 'app/pdfs/inventory_pdf.rb'
-    - 'config/routes.rb'
-
-# Offense count: 18
-# Cop supports --auto-correct.
-# Configuration parameters: EnforcedStyle.
-# SupportedStyles: final_newline, final_blank_line
-Layout/TrailingEmptyLines:
-  Enabled: false
-
-# Offense count: 105
-# Cop supports --auto-correct.
-# Configuration parameters: AllowInHeredoc.
-Layout/TrailingWhitespace:
-  Enabled: false
-
-# Offense count: 1
-Lint/AmbiguousOperator:
-  Exclude:
-    - 'async_view/lib/async_view/action.rb'
-
-# Offense count: 1
-# Configuration parameters: AllowSafeAssignment.
-Lint/AssignmentInCondition:
-  Exclude:
-    - 'app/lib/devise/strategies/database_authenticatable_for_company_employee.rb'
-
-# Offense count: 3
-Lint/ParenthesesAsGroupedExpression:
-  Exclude:
-    - 'app/pdfs/delivery_note_pdf.rb'
-    - 'app/pdfs/inventory_pdf.rb'
-    - 'lib/tasks/one_time/one_time_db_architecture_migration.rake'
-
 # Offense count: 1
 # Cop supports --auto-correct.
 Lint/RedundantStringCoercion:

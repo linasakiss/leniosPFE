@@ -4,7 +4,7 @@ class FrontendController < ApplicationController
   layout 'frontend'
   before_action :set_locale, :redirect_german
 
-  private 
+  private
 
   def redirect_german
     # remove this when DE is ready

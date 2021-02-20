@@ -12,7 +12,7 @@ module Supply
     def set_foreign_portals
       @portals = @current_company.foreign_portals
      end
-     
+
     def receive
       @portal_order.received!
       redirect_to board_purchase_orders_path, notice: t('.notice')

@@ -28,7 +28,7 @@ RSpec.describe 'Delivery Notes management', type: :system, js: true do
       fill_in 'delivery_note[transactions_attributes][replace_this][quantity]', with: 55
     end
     click_on 'Créer Un Bon de Livraison'
-    
+
     expect(page).to have_text('Le bon de livraison a été créé avec succès')
     expect(page).to have_text(@warehouse.name)
     expect(page).to have_text('NOTICE LEANIOS')

@@ -10,7 +10,7 @@ RSpec.describe 'Users management', type: :system, js: true do
 
   it 'enables me to list active users' do
     @users = []
-    
+
     2.times { @users << seed_user }
     visit '/users'
 
@@ -53,7 +53,7 @@ RSpec.describe 'Users management', type: :system, js: true do
     click_link 'Invitations en Attente'
     click_on 'Déclin'
     accept_alert
-    
+
     expect(page).to_not have_text(user.email)
   end
 

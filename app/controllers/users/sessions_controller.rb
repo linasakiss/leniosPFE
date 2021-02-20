@@ -5,7 +5,7 @@ module Users
     include Authentication
 
     layout 'backend'
-    
+
     before_action :find_company, only: [:new]
 
     def new

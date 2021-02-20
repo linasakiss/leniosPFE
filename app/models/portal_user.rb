@@ -15,5 +15,3 @@ class PortalUser < ApplicationRecord
     update(status: 'invited')
   end
 end
-
-

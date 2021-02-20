@@ -2,7 +2,7 @@ module Manufacturing
   class OperatorViewsController < ManufacturingController
     before_action :check_access, :set_machine
     before_action :set_workorder, except: %i[show add_production]
-  
+
     def show; end
 
     def new_production
@@ -35,7 +35,7 @@ module Manufacturing
       redirect_to operator_view_path
     end
 
-    private 
+    private
 
     def check_access
       return redirect_to production_board_path, alert: 'Permission Denied !' unless @current_company.manufacturing_operator_view_feature

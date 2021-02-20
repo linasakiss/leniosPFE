@@ -9,7 +9,7 @@ module Frontend
       @partner_request = PartnerRequest.new(partner_request_params)
 
       respond_to do |format|
-        if verify_recaptcha(model: @partner_request) && @partner_request.save 
+        if verify_recaptcha(model: @partner_request) && @partner_request.save
           format.html { redirect_to root_path, notice: t('.notice') }
         else
           format.html { render :new }

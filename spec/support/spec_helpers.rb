@@ -67,7 +67,7 @@ module SpecHelpers
   def seed_company_type_public
     @company_type = create(:company_type_public)
   end
-  
+
   def seed_downtime_issue
     Apartment::Tenant.switch(@current_company.subdomain) do
       @downtime_issue = create(:downtime_issue)

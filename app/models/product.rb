@@ -39,7 +39,7 @@ class Product < ApplicationRecord
     result = current_scope || self
 
     result = result.where(is_component: true) if params[:component].present?
-    
+
     result = result.where(is_final_product: true) if params[:final].present?
 
     result = result.where(is_semi_finished: true) if params[:semi_finished].present?

@@ -50,7 +50,7 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
 
   it 'enables me to delete warehouses' do
     visit "/warehouses/#{@warehouse.id}"
-    
+
     click_on 'Supprimer cet Entrepot'
     page.driver.browser.switch_to.alert.accept
 

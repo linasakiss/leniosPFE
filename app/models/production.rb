@@ -23,7 +23,7 @@ class Production < ApplicationRecord
   validates_associated :wastes
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
-  
+
   around_update :run_important_update_callbacks
 
   def self.filtred_params(params)
@@ -55,7 +55,7 @@ class Production < ApplicationRecord
   def batch_number
     number || number_from_id
   end
-  
+
   def number_from_id
     (id || self.class.last&.id&.next || 1).to_s.rjust(7, '0')
   end
@@ -83,7 +83,7 @@ class Production < ApplicationRecord
 
   def date
     return unless super
-    
+
     I18n.l(super, format: :short)
   end
 
@@ -103,7 +103,7 @@ class Production < ApplicationRecord
 
     yield
 
-    reset_finished_products_transactions 
+    reset_finished_products_transactions
     reset_raw_material_transactions
   end
 
@@ -157,4 +157,3 @@ class Production < ApplicationRecord
     end
   end
 end
-

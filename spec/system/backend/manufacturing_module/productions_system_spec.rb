@@ -28,7 +28,6 @@ RSpec.describe 'Productions management', type: :system, js: true do
     expect(page).to have_text("1 h 30 m")
     expect(page).to have_text(@machine.name)
   end
-  
 
   it 'enables me to edit productions' do
     seed_production
