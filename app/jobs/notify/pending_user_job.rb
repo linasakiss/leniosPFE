@@ -1,6 +1,5 @@
 module Notify
   class PendingUserJob < ApplicationJob
-    
     def initialize(pending_user_id, user_id)
       @pending_user_id = pending_user_id
       @user_id = user_id

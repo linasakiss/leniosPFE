@@ -8,7 +8,6 @@ RSpec.describe 'Company management', type: :system, js: true do
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
-
   it 'enables me to edit the company' do
     visit "/companies/#{@current_company.id}"
 

@@ -24,7 +24,7 @@ module Backend
       Transactions::Updater.product_finder(params[:product_name], @transaction)
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
-      
+
       Transaction.transaction do
         if @transaction.save
           update_destination_warehouse if params[:destination_warehouse_id]
@@ -52,8 +52,6 @@ module Backend
         render 'edit', alert: t('.alert')
       end
     end
-
-   
 
     def destroy
       return redirect_to warehouse_transactions_path(@warehouse), alert: t('.not_admin') unless user_has_role_admin?

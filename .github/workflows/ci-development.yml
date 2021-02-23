@@ -23,10 +23,20 @@ jobs:
     - uses: actions/setup-ruby@v1
       with:
         ruby-version: '2.5.8'
+    - name: Cache gems
+      uses: actions/cache@v1
+      with:
+        path: vendor/bundle
+        key: ${{ runner.os }}-ci-development-${{ hashFiles('**/Gemfile.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-ci-development-
     - name: Install Dependencies
       run: |
         gem install bundler -v 1.17.3
-        bundle install --jobs=4 --retry=3 --path vendor/bundle
+        bundle config path vendor/bundle
+        bundle install --jobs 4 --retry 3
+    - name: Run RuboCop
+      run: bundle exec rubocop --parallel
     - uses: nanasess/setup-chromedriver@master
     - uses: harmon758/postgresql-action@v1
       with:
@@ -45,6 +55,7 @@ jobs:
       run: |
         RAILS_ENV=test bundle exec rake parallel:spec
     - name: Upload rspec screenshots
+      if: ${{ job.status != 'success' }}
       uses: actions/upload-artifact@master
       with:
         name: rspec-screenshots

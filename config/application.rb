@@ -6,7 +6,7 @@ require 'rails/all'
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
-BIVISION_AVAILABLE_LANGUAGES = [:de, :fr]
+BIVISION_AVAILABLE_LANGUAGES = %i[de fr]
 
 class Application < Rails::Application
   config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}')]
@@ -21,13 +21,13 @@ class Application < Rails::Application
     g.helper false
     g.assets false
 
-    g.test_framework :rspec,  fixtures:         true,
-                              view_specs:       false,
-                              helper_specs:     false,
-                              routing_specs:    false,
+    g.test_framework :rspec,  fixtures: true,
+                              view_specs: false,
+                              helper_specs: false,
+                              routing_specs: false,
                               controller_specs: false,
-                              request_specs:    true,
-                              feature_specs:    true
+                              request_specs: true,
+                              feature_specs: true
 
     g.fixture_replacement :factory_BOT, dir: 'spec/factories'
   end
@@ -37,7 +37,7 @@ class Application < Rails::Application
   config.x.host.name = ENV.fetch('HOST_NAME', 'lvh.me:3000')
   config.action_mailer.deliver_later_queue_name = ENV.fetch('DELAYED_JOB_DEFAULT_QUEUE', 'mailer')
   config.action_mailer.delivery_method = :smtp
-  config.action_mailer.default_url_options = { :host => config.x.host.name }
+  config.action_mailer.default_url_options = { host: config.x.host.name }
   config.action_mailer.smtp_settings = {
     address: ENV['SMTP_SERVER_ADDRESS'],
     port: ENV['SMTP_SERVER_PORT'],

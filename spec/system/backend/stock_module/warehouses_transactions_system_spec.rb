@@ -77,7 +77,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
       end
 
       # product_warehouse was deleted from
-      expect("#warehouses-products").to_not have_text(@product.name)
+      expect('#warehouses-products').to_not have_text(@product.name)
 
       # OUT transaction was created
 

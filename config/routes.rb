@@ -12,9 +12,9 @@ Rails.application.routes.draw do
   ######
   constraints(Constraints::SubdomainNotRequired) do
     ## Frontend (Website)
-    get '/', to: redirect("/#{ I18n.default_locale }")
-    
-    scope "/:locale", constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
+    get '/', to: redirect("/#{I18n.default_locale}")
+
+    scope '/:locale', constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
       root 'frontend/pages#index', as: :frontend_root
       get 'under_construction', to: 'frontend/pages#under_construction'
       scope module: :frontend do
@@ -48,7 +48,7 @@ Rails.application.routes.draw do
     get 'pending_user', to: 'backend/pages#pending_user'
 
     I18n.available_locales.each do |lcl|
-      get "/#{lcl}", to: redirect("/")
+      get "/#{lcl}", to: redirect('/')
     end
 
     ## PORTAL
@@ -73,9 +73,9 @@ Rails.application.routes.draw do
         resources :portals, param: :uuid do
           resources :products, only: %i[new create destroy]
           resources :users, only: %i[new create destroy] do
-          #  get :portal_invitation
+            #  get :portal_invitation
             put :portal_invitation
-          end 
+          end
           resources :orders, only: [], param: :uuid do
             member do
               put 'confirm'
@@ -138,15 +138,15 @@ Rails.application.routes.draw do
     # Backend : Stock managament
     scope module: :backend do
       # Service Worker Routes
-      get '/serviceworker.js', to: "service_worker#service_worker"
-      get '/manifest.json', to: "service_worker#manifest"
-      get '/offline.html', to: "service_worker#offline"
+      get '/serviceworker.js', to: 'service_worker#service_worker'
+      get '/manifest.json', to: 'service_worker#manifest'
+      get '/offline.html', to: 'service_worker#offline'
 
-      resources :automation_settings, only: [:index, :update]
+      resources :automation_settings, only: %i[index update]
 
       resources :companies, only: %i[show edit update] do
         member do
-          patch 'update_logo', constraints: {format: :js}
+          patch 'update_logo', constraints: { format: :js }
         end
       end
 
@@ -154,7 +154,7 @@ Rails.application.routes.draw do
 
       resources :users do
         member do
-          patch 'update_avatar', constraints: {format: :js}
+          patch 'update_avatar', constraints: { format: :js }
           patch 'update_password'
           put 'accept'
           put 'decline'
@@ -185,11 +185,11 @@ Rails.application.routes.draw do
           get 'prices/buy/new', to: 'prices#new_buy'
           get 'price_history'
           delete 'destroy_characteristic'
-          patch 'update_picture', constraints: {format: :js}
+          patch 'update_picture', constraints: { format: :js }
         end
       end
 
-      resources :associations, except: %i[index show ]
+      resources :associations, except: %i[index show]
 
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end
@@ -245,7 +245,7 @@ Rails.application.routes.draw do
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
       resources :machines do
-        resources :downtimes, except: [:index, :show]
+        resources :downtimes, except: %i[index show]
       end
 
       resources :operator_views, only: [:show], param: :machine_id do

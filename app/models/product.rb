@@ -1,7 +1,7 @@
 class Product < ApplicationRecord
   include WithUUID
 
-  default_scope { order("is_final_product DESC NULLS LAST, name ASC") }
+  default_scope { order('is_final_product DESC NULLS LAST, name ASC') }
 
   validates :name, presence: true
   validates :name, uniqueness: { scope: :company,
@@ -39,7 +39,7 @@ class Product < ApplicationRecord
     result = current_scope || self
 
     result = result.where(is_component: true) if params[:component].present?
-    
+
     result = result.where(is_final_product: true) if params[:final].present?
 
     result = result.where(is_semi_finished: true) if params[:semi_finished].present?
@@ -87,7 +87,7 @@ class Product < ApplicationRecord
       final_product_associations.each do |association|
         total += association.component.try(:buy_price) * association.proportion
       end
-      return total.round(3)
+      total.round(3)
     rescue NoMethodError
       "Veuillez definir les prix d'achat de toutes les composantes pour calucler les couts fixes"
     end

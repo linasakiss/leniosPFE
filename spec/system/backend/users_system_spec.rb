@@ -10,7 +10,7 @@ RSpec.describe 'Users management', type: :system, js: true do
 
   it 'enables me to list active users' do
     @users = []
-    
+
     2.times { @users << seed_user }
     visit '/users'
 
@@ -53,7 +53,7 @@ RSpec.describe 'Users management', type: :system, js: true do
     click_link 'Invitations en Attente'
     click_on 'Déclin'
     accept_alert
-    
+
     expect(page).to_not have_text(user.email)
   end
 
@@ -109,7 +109,7 @@ RSpec.describe 'Users management', type: :system, js: true do
   it 'enables me to add an avatar' do
     visit '/users'
     click_link @user.email
-    find(:xpath, '//*[@name="user[avatar]"]' , :visible => false , match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
+    find(:xpath, '//*[@name="user[avatar]"]', visible: false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
     expect(@user.avatar).to be_present
     expect(page).to have_text('Votre image de profil a été actualisée avec succès')
   end

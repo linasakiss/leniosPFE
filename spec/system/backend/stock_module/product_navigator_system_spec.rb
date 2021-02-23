@@ -13,7 +13,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
   end
 
   it 'enables me to navigate between products' do
-    visit "/articles/overview"
+    visit '/articles/overview'
     click_on @product.name
     expect(page).to have_text(@product.name)
     expect(page).to have_text(@product.quantity)
@@ -26,23 +26,23 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
   end
 
   it 'enables me to search a product' do
-    visit "/articles/overview"
-    fill_in id: "icon_prefix",	with: @product.name
-    expect(page).to have_text(@product.name, :count => 1)
+    visit '/articles/overview'
+    fill_in id: 'icon_prefix',	with: @product.name
+    expect(page).to have_text(@product.name, count: 1)
     expect(page).to_not have_text(@product_2.name)
     expect(page).to_not have_text(@product_3.name)
     click_on @product.name
     expect(page).to have_text(@product.name)
     expect(page).to have_text(@product.quantity)
-    fill_in id: "icon_prefix",	with: @product_2.name
-    expect(page).to have_text(@product_2.name, :count => 1)
+    fill_in id: 'icon_prefix',	with: @product_2.name
+    expect(page).to have_text(@product_2.name, count: 1)
     click_on @product_2.name
     expect(page).to have_text(@product_2.name)
     expect(page).to have_text(@product_2.quantity)
   end
 
   it 'enables me to add in/out transactions' do
-    visit "/articles/overview"
+    visit '/articles/overview'
     click_on @product.name
 
     click_on 'add_box'
@@ -54,7 +54,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
       fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
       click_button 'Entrée en stock'
     end
-    expect(page).to have_text("le Mouvement de stock a été crée avec succès")
+    expect(page).to have_text('le Mouvement de stock a été crée avec succès')
     expect(page).to have_text(@product.name)
     expect(page).to have_text(@product.quantity)
     expect(page).to have_text(@warehouse.name)
@@ -68,7 +68,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
       fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
       click_button 'Sortie de stock'
     end
-    expect(page).to have_text("le Mouvement de stock a été crée avec succès")
+    expect(page).to have_text('le Mouvement de stock a été crée avec succès')
     expect(page).to have_text(@product.name)
     expect(page).to have_text(@product.quantity)
     expect(page).to have_text(30)
@@ -76,30 +76,30 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
   end
 
   it 'enables me to add/edit/remove product charactertistics' do
-    visit "/articles/overview"
+    visit '/articles/overview'
     click_on @product.name
-    find("#add-characteristic-btn").click
+    find('#add-characteristic-btn').click
     fill_in 'property', with: 'Property1'
     fill_in 'product[custom_fields][keyboard]', with: 'random_value'
     click_button "Ajouter une Caractéristique de l'article"
     expect(page).to have_text("l'article a été mis a jour avec succès")
-    expect(page).to have_text("Property1")
-    expect(page).to have_text("random_value")
+    expect(page).to have_text('Property1')
+    expect(page).to have_text('random_value')
 
-    find(".edit-chracteristic", :visible => false).click
-    fill_in "product[custom_fields][Property1]", with: 'Edited_Property'
+    find('.edit-chracteristic', visible: false).click
+    fill_in 'product[custom_fields][Property1]', with: 'Edited_Property'
     click_on 'ok'
-    expect(page).to have_text("Edited_Property")
+    expect(page).to have_text('Edited_Property')
 
     click_on 'delete'
     page.driver.browser.switch_to.alert.accept
 
-    expect(page).to_not have_text("Edited_Property")
-    expect(page).to_not have_text("Property1")
+    expect(page).to_not have_text('Edited_Property')
+    expect(page).to_not have_text('Property1')
   end
 
   it 'enables me to add components' do
-    visit "/articles/overview"
+    visit '/articles/overview'
     click_on @product.name
 
     click_on 'Nomenclature'
@@ -156,9 +156,9 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
   end
 
   it 'enables to me add a product picture' do
-    visit "/articles/overview"
+    visit '/articles/overview'
     click_on @product.name
-    find(:xpath, '//*[@name="product[picture]"]' , :visible => false , match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
+    find(:xpath, '//*[@name="product[picture]"]', visible: false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
     expect(page).to have_text("L'image de l'article a été actualisée avec succés")
   end
 end

@@ -2,14 +2,14 @@ module AsyncHelper
   def async_view(path, css_class: nil, preloader: nil, after_success: '')
     id = generate_id
     content_tag :div, class: css_class, id: id do
-      return unless path.present?
+      return if path.blank?
 
       render_async_view(path, preloader, id, after_success)
     end
   end
 
   def async_link_to(path, target_id: '', css_class: '', preloader: nil, after_success: '', &block)
-    id = generate_id 
+    id = generate_id
     link_to(path, id: id, class: css_class, remote: true) do
       instance_eval(&block)
     end +
@@ -33,7 +33,8 @@ module AsyncHelper
         target_elem.html(`#{render_preloader(preloader)}`);
         #{render_js_view(path, target_id, after_success)}
        })
-      ")
+      "
+    )
   end
 
   def render_async_view(path, preloader, id, after_success)
@@ -51,7 +52,7 @@ module AsyncHelper
           });
 
           let html = await response.text();
-          
+
           $('##{target_id}').html(html);
           #{after_success};
         }

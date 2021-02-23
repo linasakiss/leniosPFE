@@ -1,5 +1,5 @@
 class InventoryPdf < Prawn::Document
-  def initialize(document, current_company, buy_price, sell_price, range_1, range_2 )
+  def initialize(document, current_company, buy_price, sell_price, range_1, range_2)
     super(margin: [50, 50, 50, 70])
     @current_company = current_company
     @inventory = document
@@ -11,10 +11,9 @@ class InventoryPdf < Prawn::Document
     @current_company = current_company
     @buy_price = buy_price
     @sell_price = sell_price
-    #@@bad_values = bad_values
-    @@bad_values_range_1= range_1
-    @@bad_values_range_2= range_2
-
+    # @@bad_values = bad_values
+    @@bad_values_range_1 = range_1
+    @@bad_values_range_2 = range_2
 
     product_name = I18n.t('activerecord.pdfs.inventory_pdf.product_name')
     quantity = I18n.t('activerecord.pdfs.inventory_pdf.quantity')
@@ -22,20 +21,20 @@ class InventoryPdf < Prawn::Document
     sell_prices = I18n.t('activerecord.pdfs.inventory_pdf.sell_price')
     total_cost_price = I18n.t('activerecord.pdfs.inventory_pdf.total_cost_price')
 
-    if @buy_price.present? == false && @sell_price.present? == false
-      @d = [[product_name, quantity]]
-    elsif @buy_price.present? == false    
-      @d = [[product_name, sell_prices, quantity]]
-    elsif @sell_price.present? == false
-      @d = [[product_name, buy_prices, quantity]]
-    else
-      @d = [[product_name, buy_prices, sell_prices, quantity]]
-    end  
+    @d = if @buy_price.present? == false && @sell_price.present? == false
+           [[product_name, quantity]]
+         elsif @buy_price.present? == false
+           [[product_name, sell_prices, quantity]]
+         elsif @sell_price.present? == false
+           [[product_name, buy_prices, quantity]]
+         else
+           [[product_name, buy_prices, sell_prices, quantity]]
+         end
     @header_size = 18
     @label_size = 12
     @caption_size = 10
     @text_size = 11
-     title
+    title
     other_info
   end
 
@@ -55,7 +54,7 @@ class InventoryPdf < Prawn::Document
       bounding_box([0, cursor], width: 200) do
         font ('Helvetica') do
           indent(15) do
-            pad(12) { text "#{@inventory_number}", align: :left, size: @label_size }
+            pad(12) { text @inventory_number.to_s, align: :left, size: @label_size }
             float { text "#{I18n.t('activerecord.pdfs.inventory_pdf.warehouse_name')} : " "#{@warehouse.name}\n", align: :left, size: @caption_size, style: :bold }
           end
         end
@@ -67,52 +66,52 @@ class InventoryPdf < Prawn::Document
       end
     end
     @inventory_items.each do |inventory|
-      buy_price = inventory.product.buy_price|| "N/A"
-      sell_price = inventory.product.sell_price  || "N/A"
+      buy_price = inventory.product.buy_price || 'N/A'
+      sell_price = inventory.product.sell_price || 'N/A'
       if @buy_price.present? == false && @sell_price.present? == false
-        @d<<[inventory.product.name, inventory.quantity]
-      elsif @buy_price.present? == false && sell_price != "N/A"
-        @d<<[inventory.product.name, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
-      elsif @buy_price.present? == false && sell_price == "N/A"
-        @d<<[inventory.product.name, sell_price, inventory.quantity]
-      elsif @sell_price.present? == false && buy_price != "N/A"
-        @d<<[inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", inventory.quantity]
-      elsif @sell_price.present? == false && buy_price == "N/A"
-        @d<<[inventory.product.name, buy_price, inventory.quantity]
-      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != "N/A" && sell_price != "N/A"
-        @d<<[inventory.product.name,"#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U","#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
-      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != "N/A" && sell_price == "N/A"
-        @d<<[inventory.product.name,"#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U","#{sell_price}", inventory.quantity]
-      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == "N/A" && sell_price != "N/A"
-        @d<<[inventory.product.name,"#{buy_price }","#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
-      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == "N/A" && sell_price == "N/A"
-        @d<<[inventory.product.name,"#{buy_price }","#{sell_price}", inventory.quantity]
+        @d << [inventory.product.name, inventory.quantity]
+      elsif @buy_price.present? == false && sell_price != 'N/A'
+        @d << [inventory.product.name, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
+      elsif @buy_price.present? == false && sell_price == 'N/A'
+        @d << [inventory.product.name, sell_price, inventory.quantity]
+      elsif @sell_price.present? == false && buy_price != 'N/A'
+        @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", inventory.quantity]
+      elsif @sell_price.present? == false && buy_price == 'N/A'
+        @d << [inventory.product.name, buy_price, inventory.quantity]
+      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != 'N/A' && sell_price != 'N/A'
+        @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
+      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != 'N/A' && sell_price == 'N/A'
+        @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", sell_price.to_s, inventory.quantity]
+      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == 'N/A' && sell_price != 'N/A'
+        @d << [inventory.product.name, buy_price.to_s, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
+      elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == 'N/A' && sell_price == 'N/A'
+        @d << [inventory.product.name, buy_price.to_s, sell_price.to_s, inventory.quantity]
       end
     end
     move_down 200
 
     table_data = [
-      [Prawn::Table::Cell::Text.new( [0,0], 
-                   :content => "Title", :align => :center, 
-                   :inline_format => true, :size => 12, :font_size => :bold)], @d
-      ]
-    if ( @@bad_values_range_1.present? && @@bad_values_range_2.present?)
-      table(@d, :column_widths => [120, 120,120, 120], :header => true) do
+      [Prawn::Table::Cell::Text.new([0, 0],
+                                    content: 'Title', align: :center,
+                                    inline_format: true, size: 12, font_size: :bold)], @d
+    ]
+    if @@bad_values_range_1.present? && @@bad_values_range_2.present?
+      table(@d, column_widths: [120, 120, 120, 120], header: true) do
         row(0).font_style = :bold
-        #values = cells.columns(1..2).rows(1..-1)
+        # values = cells.columns(1..2).rows(1..-1)
         quantity_values = cells.columns(-1).rows(1..-1)
         good_quantity = quantity_values.filter do |cell|
           cell.content.to_i <= @@bad_values_range_2.to_i && cell.content.to_i >= @@bad_values_range_1.to_i
         end
-        good_quantity.background_color = "AAFFAA"
-  
+        good_quantity.background_color = 'AAFFAA'
+
         bad_quantity = quantity_values.filter do |cell|
           cell.content.to_i < @@bad_values_range_1.to_i || cell.content.to_i > @@bad_values_range_2.to_i
         end
-        bad_quantity.background_color = "FFAAAA"
+        bad_quantity.background_color = 'FFAAAA'
       end
     else
-      table(@d, :column_widths => [120, 120,120, 120], :header => true) do
+      table(@d, column_widths: [120, 120, 120, 120], header: true) do
         row(0).font_style = :bold
       end
     end
@@ -126,7 +125,7 @@ class InventoryPdf < Prawn::Document
       row(0).font = 'Helvetica'
       row(0).color = 'DDDDDD'
       columns(1..3).align = :right
-      self.row_colors = ['DDDDDD', 'FFFFFF']
+      self.row_colors = %w[DDDDDD FFFFFF]
       self.column_widths = [340, 140]
       row(0..length).size = @text_size
       row(0..length).padding = 10
@@ -142,20 +141,19 @@ class InventoryPdf < Prawn::Document
     total = 0.0
     @inventory_items.map do |inventory|
       total = inventory.quantity + total
-    end 
+    end
     text "#{I18n.t('activerecord.pdfs.inventory_pdf.total_quantity')} : " "#{total}", style: :bold, size: 10
-
 
     total_amount = 0.0
     @inventory_items.map do |inventory|
       if inventory.quantity && inventory.product.buy_price
-        buy_price_amount =  inventory.product.buy_price * inventory.quantity|| 0.0
-        total_amount = buy_price_amount + total_amount 
+        buy_price_amount =  inventory.product.buy_price * inventory.quantity || 0.0
+        total_amount = buy_price_amount + total_amount
       else
-        buy_price_amount =  0.0
-        total_amount = buy_price_amount + total_amount 
+        buy_price_amount = 0.0
+        total_amount = buy_price_amount + total_amount
       end
-    end 
+    end
     if @buy_price.present?
       text "\n #{I18n.t('activerecord.pdfs.inventory_pdf.total_buy_price')} : " "#{total_amount}", style: :bold, size: 10, align: :left, kerning: true
     end
@@ -163,14 +161,14 @@ class InventoryPdf < Prawn::Document
     total_sell_price = 0.0
     @inventory_items.map do |inventory|
       if inventory.quantity && inventory.product.sell_price
-        sell_price_amount =  inventory.product.sell_price * inventory.quantity  || 0.0
+        sell_price_amount =  inventory.product.sell_price * inventory.quantity || 0.0
         total_sell_price = sell_price_amount + total_sell_price
       else
         sell_price_amount = 0.0
         total_sell_price = sell_price_amount + total_sell_price
       end
-    end 
-    if @sell_price.present? 
+    end
+    if @sell_price.present?
       text "\n #{I18n.t('activerecord.pdfs.inventory_pdf.total_sell_price')} : " "#{total_sell_price}", style: :bold, size: 10, align: :left, kerning: true
     end
   end

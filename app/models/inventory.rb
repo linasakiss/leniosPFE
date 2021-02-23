@@ -14,7 +14,7 @@ class Inventory < ApplicationRecord
   validates :number, presence: true, uniqueness: { scope: :status }
   validates :date, presence: true
 
-  enum status: %w[draft confirmed]
+  enum status: { 'draft' => 0, 'confirmed' => 1 }
 
   def self.find_number
     last_number = last&.number

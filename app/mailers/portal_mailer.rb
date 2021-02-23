@@ -1,5 +1,4 @@
 class PortalMailer < ApplicationMailer
-
   def portal_invitation(id)
     @portal_user = PortalUser.find(id)
     @portal = @portal_user.portal
@@ -12,7 +11,7 @@ class PortalMailer < ApplicationMailer
     @portal = @portal_user.portal
     @user = @portal_user.user
     @portal_order = PortalOrder.find(portal_order_id)
-	  mail to: @user.email, subject: "#{t('.confirmed')}"
+    mail to: @user.email, subject: t('.confirmed').to_s
   end
 
   def domain_changed(domain_was, domain)

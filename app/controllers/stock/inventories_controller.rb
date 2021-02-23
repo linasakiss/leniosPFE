@@ -45,8 +45,8 @@ module Stock
     def generate_pdf
       buy_price = params[:buy_price]
       sell_price = params[:sell_price]
-      bad_values= params[:bad_values]
-      min_quantity= params[:min_quantity]
+      bad_values = params[:bad_values]
+      min_quantity = params[:min_quantity]
       max_quantity = params[:max_quantity]
       file_name = "#{t('activerecord.models.inventory')}_#{@inventory.number}.pdf"
       pdf = InventoryPdf.new(@inventory, @current_company, buy_price, sell_price, min_quantity, max_quantity)

@@ -13,12 +13,12 @@ Rails.application.configure do
   config.eager_load = true
 
   config.middleware.use ExceptionNotification::Rack,
-  slack: {
-    webhook_url: ENV['SLACK_WEBHOOK_URL'],
-    channel: ENV['SLACK_CHANNEL'],
-    additional_parameters: { mrkdwn: true },
-    username: ENV['SLACK_USERNAME']
-  }
+                        slack: {
+                          webhook_url: ENV['SLACK_WEBHOOK_URL'],
+                          channel: ENV['SLACK_CHANNEL'],
+                          additional_parameters: { mrkdwn: true },
+                          username: ENV['SLACK_USERNAME']
+                        }
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true
@@ -61,13 +61,13 @@ Rails.application.configure do
 
   # Use the lowest log level to ensure availability of diagnostic information
   # when problems arise.
-  config.log_level = ENV.fetch('LOG_LEVEL','debug').to_sym
+  config.log_level = ENV.fetch('LOG_LEVEL', 'debug').to_sym
 
   # Prepend all log lines with the following tags.
   config.log_tags = [
     :request_id,
     lambda do |req|
-      "tenant: #{req.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN',''), '')}"
+      "tenant: #{req.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '')}"
     end
   ]
 
@@ -98,7 +98,7 @@ Rails.application.configure do
   # require 'syslog/logger'
   # config.logger = ActiveSupport::TaggedLogging.new(Syslog::Logger.new 'app-name')
 
-  if ENV["RAILS_LOG_TO_STDOUT"].present?
+  if ENV['RAILS_LOG_TO_STDOUT'].present?
     logger           = ActiveSupport::Logger.new(STDOUT)
     logger.formatter = config.log_formatter
     config.logger    = ActiveSupport::TaggedLogging.new(logger)

@@ -3,15 +3,15 @@ class PortalOrder < ApplicationRecord
   belongs_to :order, optional: true, primary_key: :uuid, foreign_key: :supplier_order_uuid, inverse_of: :portal_order
   has_many :portal_order_items, dependent: :destroy
 
-  enum status: %w[cart draft submitted confirmed received rejected archived]
+  enum status: { 'cart' => 0, 'draft' => 1, 'submitted' => 2, 'confirmed' => 3, 'received' => 4, 'rejected' => 5, 'archived' => 6 }
 
   def portal_order_items_with_instances
     result = []
     p_o_items = portal_order_items.pluck(:id, :product_uuid, :quantity)
     Apartment::Tenant.switch(portal.supplier.subdomain) do
-      Product.where(uuid: portal_order_items.pluck(:product_uuid)).each_with_index do |product, i|
+      Product.where(uuid: portal_order_items.pluck(:product_uuid)).each_with_index do |product, _i|
         result << OpenStruct.new.tap do |portal_order_item|
-          po_item = p_o_items.select { |a| a[1] == product.uuid }.first
+          po_item = p_o_items.find { |a| a[1] == product.uuid }
           portal_order_item.id = po_item[0]
           portal_order_item.quantity = po_item[2]
           portal_order_item.product = product
@@ -59,8 +59,8 @@ class PortalOrder < ApplicationRecord
   end
 
   def send_confirmation_email
-    portal.portal_users.where(status: 'accepted').each do |user|
-      Delayed::Job.enqueue(Notify::ConfirmedPortalOrder.new(user.id,self.id))
+    portal.portal_users.where(status: 'accepted').find_each do |user|
+      Delayed::Job.enqueue(Notify::ConfirmedPortalOrder.new(user.id, id))
     end
   end
 end

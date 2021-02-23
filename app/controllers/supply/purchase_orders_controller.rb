@@ -3,7 +3,7 @@ module Supply
     before_action :set_poral_purchase_order, :check_status, only: [:receive]
 
     def board
-      @draft_purchase_orders = @current_company.portal_purchase_orders.where(status: ['draft', 'cart']).reject { |po| po.portal_order_items.count.zero? }
+      @draft_purchase_orders = @current_company.portal_purchase_orders.where(status: %w[draft cart]).reject { |po| po.portal_order_items.count.zero? }
       @submitted_purchase_orders = @current_company.portal_purchase_orders.where(status: ['submitted'])
       @confirmed_purchase_orders = @current_company.portal_purchase_orders.where(status: ['confirmed'])
       @received_purchase_orders = @current_company.portal_purchase_orders.where(status: ['received'])
@@ -12,11 +12,11 @@ module Supply
     def set_foreign_portals
       @portals = @current_company.foreign_portals
      end
-     
-     def receive
+
+    def receive
       @portal_order.received!
       redirect_to board_purchase_orders_path, notice: t('.notice')
-    end
+   end
 
     private
 

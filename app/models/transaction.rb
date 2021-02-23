@@ -1,5 +1,5 @@
 class Transaction < ApplicationRecord
-  default_scope { order("date DESC NULLS LAST") }
+  default_scope { order('date DESC NULLS LAST') }
 
   belongs_to :warehouse
   belongs_to :product
@@ -9,7 +9,7 @@ class Transaction < ApplicationRecord
   belongs_to :inventory, optional: true
   belongs_to :transactionable, polymorphic: true, optional: true
 
-  enum transaction_type: %i[in out]
+  enum transaction_type: { in: 0, out: 1 }
 
   after_commit :update_counts, on: :create
   after_commit :update_product_count, on: :update
@@ -22,7 +22,7 @@ class Transaction < ApplicationRecord
   validates :transaction_type, presence: true, inclusion: { in: %w[in out] }
 
   def update_counts
-    #return if rake_command?
+    # return if rake_command?
 
     transaction do
       update_product_count

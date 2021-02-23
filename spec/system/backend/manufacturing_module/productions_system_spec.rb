@@ -25,10 +25,9 @@ RSpec.describe 'Productions management', type: :system, js: true do
 
     expect(page).to have_text(@product.name)
     expect(page).to have_text(10.00)
-    expect(page).to have_text("1 h 30 m")
+    expect(page).to have_text('1 h 30 m')
     expect(page).to have_text(@machine.name)
   end
-  
 
   it 'enables me to edit productions' do
     seed_production
@@ -50,6 +49,6 @@ RSpec.describe 'Productions management', type: :system, js: true do
 
     expect(page).to have_text(@product.name)
     expect(page).to have_text(10.00)
-    expect(page).to have_text("2 h 30 m")
+    expect(page).to have_text('2 h 30 m')
   end
 end

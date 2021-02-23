@@ -71,10 +71,10 @@ module PermissionsHandler
   end
 
   def user_has_role_supply?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:supply) 
+    current_user.has_role?(ROLES[0]) || current_user.has_role?(:supply)
   end
 
   def user_has_role_portals?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:portals) 
+    current_user.has_role?(ROLES[0]) || current_user.has_role?(:portals)
   end
 end

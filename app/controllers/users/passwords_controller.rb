@@ -3,7 +3,7 @@
 module Users
   class PasswordsController < Devise::PasswordsController
     layout 'backend'
-  
+
     # GET /resource/password/new
     # def new
     #   super

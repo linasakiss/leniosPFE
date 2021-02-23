@@ -22,7 +22,7 @@ RSpec.describe 'DowntimeIssue management', type: :system, js: true do
   it 'enables me to edit a downtime_issue' do
     visit '/downtime_issues'
 
-    within "##{dom_id(@downtime_issue)}" do 
+    within "##{dom_id(@downtime_issue)}" do
       click_link 'edit'
     end
 

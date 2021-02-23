@@ -2,7 +2,6 @@ module PortalCore
   class PortalBackendController < BackendController
     before_action :check_company_type, :check_portals_permissions!
 
-
     private
 
     def check_company_type

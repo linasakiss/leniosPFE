@@ -4,10 +4,10 @@ require_relative '../config/environment'
 require 'delayed/command'
 
 worker_options = {
-  min_priority: ENV.fetch('DELAYED_JOB_MIN_PRIORITY',10),
-  max_priority: ENV.fetch('DELAYED_JOB_MAX_PRIORITY',100),
-  queues: (ENV.fetch('DELAYED_JOB_WORKER_QUEUES','default')).split(','),
-  quiet: ENV.fetch('DELAYED_JOB_QUIET', 'true'),
+  min_priority: ENV.fetch('DELAYED_JOB_MIN_PRIORITY', 10),
+  max_priority: ENV.fetch('DELAYED_JOB_MAX_PRIORITY', 100),
+  queues: ENV.fetch('DELAYED_JOB_WORKER_QUEUES', 'default').split(','),
+  quiet: ENV.fetch('DELAYED_JOB_QUIET', 'true')
 }
 
 worker_options[:sleep_delay] = ENV['DELAYED_JOB_SLEEP_DELAY'].to_i if ENV['DELAYED_JOB_SLEEP_DELAY']

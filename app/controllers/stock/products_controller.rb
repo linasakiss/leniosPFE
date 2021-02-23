@@ -16,7 +16,7 @@ module Stock
 
     private
 
-    def check_edit_default_warehouse_access(object, field)
+    def check_edit_default_warehouse_access(_object, _field)
       user_has_role_admin?
     end
   end

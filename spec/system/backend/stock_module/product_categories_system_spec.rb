@@ -21,7 +21,7 @@ RSpec.describe 'Product Categories management', type: :system do
   end
 
   it 'enables me to edit product category' do
-    visit "/product_categories"
+    visit '/product_categories'
 
     click_on 'edit'
 

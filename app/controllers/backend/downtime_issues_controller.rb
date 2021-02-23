@@ -14,7 +14,7 @@ module Backend
       @downtime_issue = DowntimeIssue.find(params[:id])
       respond_to do |format|
         if @downtime_issue.update(downtime_issue_params)
-          format.html { redirect_to downtime_issues_path, notice: t(".updated") }
+          format.html { redirect_to downtime_issues_path, notice: t('.updated') }
           format.json { render :show, status: :ok, location: @downtime_issue }
         else
           format.html { render :edit }
@@ -46,11 +46,11 @@ module Backend
     end
 
     def destroy
-        @downtime_issue.destroy
-        respond_to do |format|
-          format.html { redirect_to downtime_issues_url, notice: t(".destroyed") }
-          format.json { head :no_content }
-        end
+      @downtime_issue.destroy
+      respond_to do |format|
+        format.html { redirect_to downtime_issues_url, notice: t('.destroyed') }
+        format.json { head :no_content }
+      end
     end
 
     private

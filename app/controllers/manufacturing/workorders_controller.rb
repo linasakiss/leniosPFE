@@ -2,16 +2,16 @@ module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_workorder, only: %i[update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
     can_edit_on_the_spot is_allowed: :check_edit_workorder_quantity_access
-    
+
     def production_board
       workorders = Workorder.includes(:order, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil)
       @open_workorders = workorders.order('orders.duedate').external.reject(&:complete?)
       @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @closed_workorders = workorders
-        .where(machine: nil )
-        .where("workorders.updated_at  >= ?", 2.week.ago)
-        .order(updated_at: :desc)
-        .reject(&:open?).first(20)
+                           .where(machine: nil)
+                           .where('workorders.updated_at  >= ?', 2.weeks.ago)
+                           .order(updated_at: :desc)
+                           .reject(&:open?).first(20)
       @machines = Machine.order(updated_at: :desc).all
       @users = User.with_any_role(:production, :production_admin)
     end
@@ -35,11 +35,11 @@ module Manufacturing
     end
 
     def destroy
-      unless (@workorder.internal && user_has_role_production_admin?) 
-        redirect_to production_board_path, alert: t('.alert')
-      else
+      if @workorder.internal && user_has_role_production_admin?
         @workorder.destroy
         redirect_to production_board_path, notice: t('.notice')
+      else
+        redirect_to production_board_path, alert: t('.alert')
       end
     end
 
@@ -49,12 +49,12 @@ module Manufacturing
         wo = Workorder.find(production_params[:workorder_id])
         wo.update(machine: nil)
         wo.complete? ? wo.completed! : wo.pending!
-           
-        return redirect_to params[:back_url], notice: t('.success') unless params[:back_url].blank?
+
+        return redirect_to params[:back_url], notice: t('.success') if params[:back_url].present?
 
         redirect_to production_board_path, notice: t('.success')
       else
-        return redirect_to params[:back_url], alert: production.errors.full_messages.join(' | ') unless params[:back_url].blank?
+        return redirect_to params[:back_url], alert: production.errors.full_messages.join(' | ') if params[:back_url].present?
 
         redirect_to production_board_path, alert: production.errors.full_messages.join(' | ')
       end
@@ -71,7 +71,7 @@ module Manufacturing
       if @workorder.production?
         @workorder.stopping!
       else
-        @workorder.update(machine: nil) 
+        @workorder.update(machine: nil)
         @workorder.pending!
       end
       redirect_to production_board_path
@@ -103,22 +103,21 @@ module Manufacturing
 
     def production_params
       params.require(:production).permit(:machine_id,
-        :user_id,
-        :order_id,
-        :product_id,
-        :workorder_id,
-        :quantity,
-        :defective_quantity,
-        :number,
-        :date,
-        wastes_attributes: [:product_id, :quantity, :unit]
-      ).merge(
-        duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
-        labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
-      )
+                                         :user_id,
+                                         :order_id,
+                                         :product_id,
+                                         :workorder_id,
+                                         :quantity,
+                                         :defective_quantity,
+                                         :number,
+                                         :date,
+                                         wastes_attributes: %i[product_id quantity unit]).merge(
+                                           duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
+                                           labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
+                                         )
     end
 
-    def check_edit_workorder_quantity_access(object, field)
+    def check_edit_workorder_quantity_access(object, _field)
       user_has_role_production_admin? && object.internal
     end
   end

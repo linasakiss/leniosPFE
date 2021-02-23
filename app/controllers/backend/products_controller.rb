@@ -1,9 +1,9 @@
 module Backend
   class ProductsController < BackendController
     can_edit_on_the_spot is_allowed: :check_edit_default_warehouse_access
-    
+
     before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture]
-    
+
     def index
       @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
       @warehouses = Warehouse.all
@@ -25,9 +25,9 @@ module Backend
       @product = Product.new(product_params)
       @product.name.strip! if @product.name.present?
       if params[:product_category]
-        product_category = ProductCategory.find_or_create_by(name: params[:product_category].strip) 
-        product_category.update(final_product: @product.is_final_product) if  @product.is_final_product
-        product_category.update(raw_material: @product.is_component) if  @product.is_component
+        product_category = ProductCategory.find_or_create_by(name: params[:product_category].strip)
+        product_category.update(final_product: @product.is_final_product) if @product.is_final_product
+        product_category.update(raw_material: @product.is_component) if @product.is_component
         @product.product_category = product_category
       end
       respond_to do |format|
@@ -53,8 +53,8 @@ module Backend
     def update
       path = product_params[:custom_fields].present? ? products_navigator_path(@product, anchor: 'characteristic-panel') : products_navigator_path(@product)
       product_category = ProductCategory.find_or_create_by(name: params[:product_category])
-      product_category.update(final_product: @product.is_final_product) if  @product.is_final_product
-      product_category.update(raw_material: @product.is_component) if  @product.is_component
+      product_category.update(final_product: @product.is_final_product) if @product.is_final_product
+      product_category.update(raw_material: @product.is_component) if @product.is_component
       product_category.name.strip! if product_category.name.present?
       @product.product_category = product_category
       respond_to do |format|
@@ -106,7 +106,7 @@ module Backend
       params.require(:product).permit(:picture)
     end
 
-    def check_edit_default_warehouse_access(object, field)
+    def check_edit_default_warehouse_access(_object, _field)
       user_has_role_admin?
     end
   end

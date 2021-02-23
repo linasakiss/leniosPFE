@@ -13,11 +13,11 @@ module Manufacturing
     def create
       @downtime = @machine.downtimes.new(downtime_params)
       if @downtime.save
-        return redirect_to params[:back_url], notice: t('.notice') unless params[:back_url].blank?
+        return redirect_to params[:back_url], notice: t('.notice') if params[:back_url].present?
 
         redirect_to production_board_path, notice: t('.notice')
       else
-        return redirect_to params[:back_url], alert: @downtime.errors.full_messages.join(', ') unless params[:back_url].blank?
+        return redirect_to params[:back_url], alert: @downtime.errors.full_messages.join(', ') if params[:back_url].present?
 
         redirect_to production_board_path, alert: @downtime.errors.full_messages.join(', ')
       end
