@@ -68,8 +68,19 @@ jobs:
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop') }}
       run: |
         export IMG_VERSION=${GITHUB_REF#refs/heads/}
+        export TIME_IMG_VERSION=${IMG_VERSION}-`date +'%Y-%m-%d-%H%M%S'`
+        echo "TIME_IMG_VERSION=${TIME_IMG_VERSION}" >> $GITHUB_ENV
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
+    - name: Stage K8s Deployment
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/integrate_k8s') }}
+      uses: benc-uk/workflow-dispatch@v1
+      with:
+        workflow: CI-RELEASE-LEANIOS-CORE
+        repo: LeaniosTech/leanios-infrastructure
+        ref: 'main'
+        token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
+        inputs: '{ "environment": "stage",  "image_tag": "${{ env.TIME_IMG_VERSION }}"}'
     - name: Stage Deployment
       if: ${{ job.status == 'success' && github.ref == 'refs/heads/develop' }}
       uses: wshihadeh/docker-deployment-action@v1

@@ -46,10 +46,10 @@ tolerations: []
 
 affinity: {}
 
+imagePullSecretName: leanios-core-docker-config
+# existingSecret: name-of-existing-secret
+
 environment:
-  cloudflare_dns_token: 'changeme'
-  cloudflare_destination_ip: 'changeme'
-  cloudflare_zone_id: 'changeme'
   database_name: 'changeme'
   database_port: 'changeme'
   database_ssl_mode: 'changeme'
@@ -79,6 +79,9 @@ environment:
   tracking_enabled: 'false'
   cloudflare_manage_dns: 'changeme'
   # Sensitive data that need to be stored and managed with helm secrets
+  cloudflare_dns_token: 'changeme'
+  cloudflare_destination_ip: 'changeme'
+  cloudflare_zone_id: 'changeme'
   database_host: 'changeme'
   database_password: 'changeme'
   google_recaptcha_secret_key: 'changeme'

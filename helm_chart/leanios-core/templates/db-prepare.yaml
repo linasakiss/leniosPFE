@@ -24,20 +24,23 @@ spec:
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
         imagePullPolicy: {{ .Values.image.pullPolicy }}
         command: ["/docker-entrypoint.sh"]
-        args: ["rake", "db:extensions", "db:migrate ", "db:seed"]
+        args: ["rake", "db:extensions", "db:migrate", "db:seed"]
         envFrom:
         - configMapRef:
             name: {{ template "leanios-core.name" . }}-configmap
         - secretRef:
-            name: {{ template "leanios-core.name" . }}-secrets
+            name: {{ if .Values.existingSecret }}{{ .Values.existingSecret }}{{- else }}{{ template "leanios-core.name" . }}-secrets{{- end }}
       initContainers:
       - name: init-wait-for-dependencies
-        image: wshihadeh/wait_for:v1.1
+        image: wshihadeh/wait_for:v1.2
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
         command: ["/docker-entrypoint.sh"]
         args: ["wait_for_tcp", "postgress:DATABASE_HOST:DATABASE_PORT"]
         envFrom:
         - configMapRef:
             name: {{ template "leanios-core.name" . }}-configmap
         - secretRef:
-            name: {{ template "leanios-core.name" . }}-secrets
+            name: {{ if .Values.existingSecret }}{{ .Values.existingSecret }}{{- else }}{{ template "leanios-core.name" . }}-secrets{{- end }}
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecretName }}
       restartPolicy: Never
