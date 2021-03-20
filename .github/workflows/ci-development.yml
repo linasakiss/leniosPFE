@@ -73,7 +73,7 @@ jobs:
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
     - name: Stage K8s Deployment
-      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/integrate_k8s') }}
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/develop') }}
       uses: benc-uk/workflow-dispatch@v1
       with:
         workflow: CI-RELEASE-LEANIOS-CORE
