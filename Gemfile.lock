@@ -9,7 +9,7 @@ GEM
     Ascii85 (1.1.0)
     acl9 (3.1.0)
       rails (~> 5.0)
-    action_service (1.1.0)
+    action_service (2.1.0)
     actioncable (5.2.4.2)
       actionpack (= 5.2.4.2)
       nio4r (~> 2.0)
