@@ -2,7 +2,7 @@
     <div class="panel-heading">
         <h4><%= t('.downtimes') %></h4>
     </div>
-    <div class="panel-body">
+    <div class="panel-body" id="machine-downtimes">
     <%  if @downtimes.count.positive?  %>
         <table class="highlight responsive-table">
           <%= render 'manufacturing/downtimes/header' %>

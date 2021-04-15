@@ -74,6 +74,12 @@ module SpecHelpers
     end
   end
 
+  def seed_downtime(options = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @downtime = create(:downtime, options)
+    end
+  end
+
   def seed_supplier
     Apartment::Tenant.switch(@current_company.subdomain) do
       @supplier = create(:supplier)
