@@ -47,4 +47,8 @@ module ApplicationHelper
       image_url('default-logo.png')
     end
   end
+
+  def formatted_number(number)
+    number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
+  end
 end

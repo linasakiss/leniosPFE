@@ -109,7 +109,7 @@ group :development, :test do
   gem 'faker'
   gem 'parallel_tests'
   gem 'rspec-rails'
-  gem 'rubocop'
+  gem 'rubocop', '~> 0.9'
   gem 'rubocop-performance'
   gem 'rubocop-rails', require: false
 end

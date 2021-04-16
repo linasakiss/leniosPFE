@@ -1,7 +1,7 @@
 class Portal < ApplicationRecord
   belongs_to :supplier, class_name: 'Company'
   belongs_to :customer, class_name: 'Company'
-  belongs_to :supplier_customer, class_name: 'Customer', foreign_key: :supplier_customer_id, inverse_of: :portal, primary_key: :uuid
+  belongs_to :supplier_customer, class_name: 'Customer', inverse_of: :portal, primary_key: :uuid
   has_many :portal_products, dependent: :destroy
   has_many :portal_users, dependent: :destroy
   has_many :portal_orders, dependent: :nullify

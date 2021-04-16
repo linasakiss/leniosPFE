@@ -21,6 +21,20 @@ class Transaction < ApplicationRecord
   validates :quantity, presence: true
   validates :transaction_type, presence: true, inclusion: { in: %w[in out] }
 
+  def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+
+    result = current_scope || self
+
+    if params[:search].present?
+      result = result
+               .joins(:warehouse, :product, :user)
+               .where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
+    end
+
+    result
+  end
+
   def update_counts
     # return if rake_command?
 

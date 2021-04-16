@@ -2,7 +2,7 @@
   <div class="container center-align">
     <div class="modal-header">
       <h4><%= @workorder.product.name %></h4>
-      <h3 class="center-align"><%= @workorder.quantity %></h3>
+      <h3 class="center-align"><%= formatted_number(@workorder.quantity) %></h3>
       <%= t('.total_quantity') %>
     </div>
     <div class="modal-body">

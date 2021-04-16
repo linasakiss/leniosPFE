@@ -20,7 +20,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     visit production_board_path
 
     within '.pending-cards' do
-      expect(page).to have_text(1298)
+      expect(page).to have_text('1 298')
       expect(page).to have_text(@product.name)
     end
   end
@@ -73,9 +73,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     expect(page).to have_text('1 h 30 m')
-    expect(page).to have_text('10.0')
+    expect(page).to have_text('10')
     expect(page).to have_text(@product.name)
-    expect(page).to have_text(5.3)
+    expect(page).to have_text('5,3')
     expect(page).to have_text('component-a-1')
     expect(page).to have_text('kg')
   end

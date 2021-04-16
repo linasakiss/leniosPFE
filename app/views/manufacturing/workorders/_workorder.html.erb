@@ -6,7 +6,7 @@
       <div class="quantity">
         <small>
           <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= produced = workorder.produced %></span> |
-          <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.internal ? (on_the_spot_edit workorder, :quantity, display_method: :quantity_rounded, callback: :toast_workorder_quantity_edited) : workorder.quantity_rounded %></span>
+          <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.internal ? (on_the_spot_edit workorder, :quantity, display_method: :quantity_rounded, callback: :toast_workorder_quantity_edited) : formatted_number(workorder.quantity) %></span>
         </small>
         
         <% if workorder.production? %>
@@ -19,7 +19,7 @@
           </div>
         <% end %>
         
-        <span> <small><%= t('.quantity_to_produce') %> : </small> <strong><%= workorder.quantity.to_i - produced %></strong></span>
+        <span> <small><%= t('.quantity_to_produce') %> : </small> <strong><%= formatted_number(workorder.quantity - produced) %></strong></span>
       </div>
       <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
         <span class="card-title"><%= workorder&.product&.name %></span>
@@ -44,7 +44,7 @@
 
           <br>
 
-          <%= t('.in_warehouses') %>: <b><big><%= workorder&.product&.quantity.to_i %></b></big> |
+          <%= t('.in_warehouses') %>: <b><big><%= formatted_number(workorder&.product&.quantity) %></b></big> |
 
         <% end %>
 

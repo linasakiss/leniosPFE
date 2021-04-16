@@ -33,9 +33,9 @@
         <tr>
           <td><%= link_to clean_workorder[0].name, products_navigator_path(clean_workorder[0]) %></td>
           <td><%= clean_workorder[1] %></td>
-          <td><%= clean_workorder[0].quantity %></td>
+          <td><%= formatted_number(clean_workorder[0].quantity) %></td>
           <td><%= produced = order.produced_quantity_for_product(clean_workorder[0]) %></td>
-          <td><%= clean_workorder[1] - produced %></td>
+          <td><%= formatted_number(clean_workorder[1] - produced) %></td>
         </tr>
       <% end %>
     </table>

@@ -22,7 +22,7 @@
     <div class="row">
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= @production.quantity %></dt>
+          <dt><%= formatted_number @production.quantity %></dt>
           <dd><%= t('activerecord.attributes.production.quantity') %></dd>
         </dl>
       </div>
@@ -95,7 +95,7 @@
           <% @production.wastes.each do |waste| %>
             <tr>
               <td><%= waste.product.try(:name) %></td>
-              <td><%= waste.quantity %></td>
+              <td><%= formatted_number waste.quantity %></td>
               <td><%= waste.unit %></td>
             </tr>
           <% end %>

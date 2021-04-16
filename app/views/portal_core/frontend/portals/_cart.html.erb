@@ -18,7 +18,7 @@
       <div class="row">
         <ul class="collection col s12">
           <% @portal_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
-            <li class="collection-item"> <small class="quantity"><%= poi.quantity %></small> <%= poi.product.name.capitalize %><div class="secondary-content"> <%= link_to icon('clear', 'tiny red-text'), portal_remove_order_item_path(@portal.supplier.subdomain, poi.id), method: :delete, remote: true %></div> </li>
+            <li class="collection-item"> <small class="quantity"><%= formatted_number poi.quantity %></small> <%= poi.product.name.capitalize %><div class="secondary-content"> <%= link_to icon('clear', 'tiny red-text'), portal_remove_order_item_path(@portal.supplier.subdomain, poi.id), method: :delete, remote: true %></div> </li>
           <% end %>
         </ul>
       </div>

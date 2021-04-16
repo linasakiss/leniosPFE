@@ -3,8 +3,9 @@ $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 require 'async_view/version'
 
 Gem::Specification.new do |spec|
+  spec.required_ruby_version = '>= 2.5.8'
   spec.name          = 'async_view'
-  spec.version       = AsyncView::VERSION
+  spec.version       = AsyncView::VERSION || '0.1.0'
   spec.authors       = ['belkhiriaa']
   spec.email         = ['belkhiria.amine@gmail.com']
 
