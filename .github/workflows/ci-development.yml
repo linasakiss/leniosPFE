@@ -82,19 +82,3 @@ jobs:
         ref: 'main'
         token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
         inputs: '{ "environment": "stage",  "image_tag": "${{ env.TIME_IMG_VERSION }}"}'
-    - name: Stage Deployment
-      if: ${{ job.status == 'success' && github.ref == 'refs/heads/develop' }}
-      uses: wshihadeh/docker-deployment-action@v1
-      with:
-        remote_docker_host: ${{ secrets.STAGE_HOST }}
-        ssh_private_key: ${{ secrets.STAGE_PRIVATE_KEY }}
-        ssh_public_key: ${{ secrets.STAGE_PUBLIC_KEY }}
-        deployment_mode: docker-compose
-        copy_stack_file: true
-        deploy_path: /root/deployment-stacks
-        stack_file_name: docker-compose-stage.yml
-        keep_files: 3
-        args: -p leanios up -d
-        docker_prune: true
-        pre_deployment_command_args: 'run app bundle exec rake db:extensions db:migrate db:seed'
-        pull_images_first: true
