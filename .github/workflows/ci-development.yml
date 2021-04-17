@@ -73,6 +73,13 @@ jobs:
         echo "TIME_IMG_VERSION=${TIME_IMG_VERSION}" >> $GITHUB_ENV
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
+    - name: Push Helm Chart
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/develop') }}
+      run: |
+        export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
+        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -Eo "\d.\d.\d-alpha.\d\d?")
+        echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
+        make push_chart
     - name: Stage K8s Deployment
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/develop') }}
       uses: benc-uk/workflow-dispatch@v1
@@ -81,4 +88,4 @@ jobs:
         repo: LeaniosTech/leanios-infrastructure
         ref: 'main'
         token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
-        inputs: '{ "environment": "stage",  "image_tag": "${{ env.TIME_IMG_VERSION }}"}'
+        inputs: '{ "environment": "stage",  "image_tag": "${{ env.TIME_IMG_VERSION }}", "chart_version": "${{ env.CHART_VERSION }}" }'

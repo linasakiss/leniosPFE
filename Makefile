@@ -45,6 +45,6 @@ push_chart:
 	$(eval VERSION := $(shell helm show chart helm_chart/*/ | awk '$$1 == "version:"  {print $$2}'))
 	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}".tgz"))
 	@echo "chart: ${CHART_NAME}"; \
-	curl -fs -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
+	curl  -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
 
 .PHONY: rails delayed_jobs render_prod_stack build push cleann build_chart push_chart
