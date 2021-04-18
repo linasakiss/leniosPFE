@@ -21,27 +21,38 @@ jobs:
     - name: Push Docker Image
       run: |
         export IMG_VERSION=${GITHUB_REF#refs/tags/}
+        export TIME_IMG_VERSION=${IMG_VERSION}-`date +'%Y-%m-%d-%H%M%S'`
+        echo "TIME_IMG_VERSION=${TIME_IMG_VERSION}" >> $GITHUB_ENV
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
-        make render_prod_stack
     - name: Push Helm Chart
       run: |
         export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
-        make build_chart
+        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d")
+        echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
         make push_chart
-    - name: Deploy to Production
-      if: ${{ job.status == 'success'}}
-      uses: wshihadeh/docker-deployment-action@v1
+    - name: Prod K8s Deployment
+      if: ${{ job.status == 'success' }}
+      uses: benc-uk/workflow-dispatch@v1
       with:
-        remote_docker_host: ${{ secrets.PRODUCTION_HOST }}
-        ssh_private_key: ${{ secrets.PRODUCTION_PRIVATE_KEY }}
-        ssh_public_key: ${{ secrets.PRODUCTION_PUBLIC_KEY }}
-        deployment_mode: docker-compose
-        copy_stack_file: true
-        deploy_path: /root/deployment-stacks
-        stack_file_name: docker-compose.yml
-        keep_files: 3
-        args: -p leanios up -d
-        docker_prune: true
-        pre_deployment_command_args: 'run app bundle exec rake db:extensions db:migrate db:seed'
-        pull_images_first: true
+        workflow: CI-RELEASE-LEANIOS-CORE
+        repo: LeaniosTech/leanios-infrastructure
+        ref: 'main'
+        token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
+        inputs: '{ "environment": "prod",  "image_tag": "${{ env.TIME_IMG_VERSION }}", "chart_version": "${{ env.CHART_VERSION }}" }'
+    - name: Bump helm_chart version
+      id: helm_chart
+      uses: christian-draeger/increment-semantic-version@1.0.2
+      with:
+        current-version: "${{ env.CHART_VERSION }}"
+        version-fragment: 'bug'
+    - name: Update helm_chart version
+      run: |
+        cd helm_chart/leanios-core/
+        sed -i 's/version: .*/version: ${{ steps.helm_chart.outputs.next-version  }}-alpha.1/g' Chart.yaml
+        git diff
+    - uses: stefanzweifel/git-auto-commit-action@v4
+      with:
+        commit_message: Update leanios helm chart version 
+        commit_user_name: Leanios-CI
+        commit_user_email: leaniosci@leanios.com
