@@ -27,6 +27,8 @@ jobs:
         make push
     - name: Push Helm Chart
       run: |
+        cd helm_chart/leanios-core/
+        sed -i 's/-alpha.*//g' Chart.yaml
         export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
         export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d")
         echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
@@ -53,6 +55,8 @@ jobs:
         git diff
     - uses: stefanzweifel/git-auto-commit-action@v4
       with:
+        branch: develop
+        commit_options: '--no-verify --signoff'
         commit_message: Update leanios helm chart version 
         commit_user_name: Leanios-CI
         commit_user_email: leaniosci@leanios.com
