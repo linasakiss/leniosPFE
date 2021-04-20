@@ -27,8 +27,7 @@ jobs:
         make push
     - name: Push Helm Chart
       run: |
-        cd helm_chart/leanios-core/
-        sed -i 's/-alpha.*//g' Chart.yaml
+        sed -i 's/-alpha.*//g' helm_chart/leanios-core/Chart.yaml
         export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
         export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d")
         echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
