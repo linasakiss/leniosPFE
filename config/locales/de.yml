@@ -1279,6 +1279,8 @@ de:
     date_range_filters:
       since: Von
       till: Bis
+    modal:
+      close: Schließen
     panel_search:
       search: Suchen
     searchable_nav:

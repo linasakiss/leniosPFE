@@ -1,0 +1,21 @@
+<div class="modal-content">
+  <table class="highlight responsive-table sticky-header">
+    <thead>
+      <tr>
+        <th><%= t('activerecord.attributes.downtime.end_datetime') %></th>
+        <th><%= t('activerecord.attributes.downtime.machine') %></th>
+        <th><%= t('activerecord.attributes.downtime.user') %></th>
+        <th><%= t('activerecord.attributes.downtime.downtime_issue') %></th>
+        <th><%= t('activerecord.attributes.downtime.note') %></th>
+        <th><%= t('activerecord.attributes.downtime.duration') %></th>
+        <th><%= t('activerecord.attributes.downtime.planned') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <%= render partial: 'downtime', collection: @downtimes %>
+    </tbody>
+</table>
+</div>
+<div class="modal-footer">
+  <a href="#!" class="modal-close waves-effect waves-green btn-flat" id="close-reload"> <%= t('partials.modal.close') %></a>
+</div>

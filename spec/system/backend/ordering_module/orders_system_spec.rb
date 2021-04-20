@@ -58,7 +58,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     expect(page).to have_text(note)
 
     expect(page).to have_text(@products[0].name)
-    expect(page).to have_text(3411)
+    expect(page).to have_text('3 411')
   end
 
   it 'enables me to delete orders' do

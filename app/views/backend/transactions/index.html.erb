@@ -12,7 +12,7 @@
                     <%= form_tag warehouse_transactions_path(@warehouse), method: :get , autocomplete: 'off', id: 'seach-form' do %>
                         <div class="input-field" >
 
-                            <%= text_field_tag :search, nil, id: 'search', type: 'search' %>
+                            <%= text_field_tag :search, params[:search], id: 'search', type: 'search' %>
 
                             <label class="label-icon" for="search"><i class="material-icons">search</i></label>
                             <i class="material-icons" id="hide-search"><%= t('.close') %></i>
@@ -20,9 +20,6 @@
                     <% end %>
                 </div>
             </nav>
-        </div>
-        <div class="col s1 filter-icon center-align">
-            <i class="material-icons small" id="hide-search">filter_list</i>
         </div>
     </div>
 </div>
@@ -43,4 +40,4 @@
     </div>
 </div>
 
-<%= link_to  t('.link'), warehouse_path(@warehouse) %>
+<%= link_to t('.link'), warehouse_path(@warehouse) %>
