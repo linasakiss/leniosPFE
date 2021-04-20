@@ -5,7 +5,7 @@ module Swiver
       @quantity = quantity
       @total_cost = total_cost
       @note = "transaction vers #{warehouse_name} - Bivision WebBot"
-      @browser = Watir::Browser.new :chrome,  {timeout: 120, url: "http://selenium:4444/wd/hub"}
+      @browser = Watir::Browser.new :chrome, { timeout: 120, url: 'http://selenium:4444/wd/hub' }
     end
 
     def call

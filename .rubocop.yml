@@ -1,9 +1,12 @@
+inherit_from: .rubocop_todo.yml
+
 AllCops:
   TargetRubyVersion: 2.5
   TargetRailsVersion: 4.2
   Exclude:
     - db/schema.rb
     - db/seeds/*.rb
+    - '**/vendor/**/*'
 
 Rails:
   Enabled: true
@@ -22,7 +25,7 @@ Rails/CreateTableWithTimestamps:
   Enabled: false
 
 Rails/SkipsModelValidations:
-  Blacklist:
+  ForbiddenMethods:
     - 'decrement!'
     - 'decrement_counter'
     - 'increment!'

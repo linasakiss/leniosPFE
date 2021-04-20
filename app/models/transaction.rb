@@ -1,5 +1,5 @@
 class Transaction < ApplicationRecord
-  default_scope { order("date DESC NULLS LAST") }
+  default_scope { order('date DESC NULLS LAST') }
 
   belongs_to :warehouse
   belongs_to :product
@@ -9,7 +9,7 @@ class Transaction < ApplicationRecord
   belongs_to :inventory, optional: true
   belongs_to :transactionable, polymorphic: true, optional: true
 
-  enum transaction_type: %i[in out]
+  enum transaction_type: { in: 0, out: 1 }
 
   after_commit :update_counts, on: :create
   after_commit :update_product_count, on: :update
@@ -21,8 +21,22 @@ class Transaction < ApplicationRecord
   validates :quantity, presence: true
   validates :transaction_type, presence: true, inclusion: { in: %w[in out] }
 
+  def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+
+    result = current_scope || self
+
+    if params[:search].present?
+      result = result
+               .joins(:warehouse, :product, :user)
+               .where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
+    end
+
+    result
+  end
+
   def update_counts
-    #return if rake_command?
+    # return if rake_command?
 
     transaction do
       update_product_count

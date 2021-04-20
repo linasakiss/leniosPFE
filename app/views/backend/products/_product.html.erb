@@ -8,7 +8,7 @@
     <%= ' | ' if product.is_final_product && product.is_semi_finished %>
     <%= t('activerecord.attributes.product.is_semi_finished') if product.is_semi_finished %> 
   </td>
-  <td><%= product.quantity %></td>
+  <td><%= formatted_number product.quantity %></td>
   <td>
     <a class='dropdown-trigger btn light-green' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons'>add_box</i></a>
     <a class='dropdown-trigger btn red accent-2' href='#' data-target='out-product-<%= product.id %>'><i class='material-icons'>indeterminate_check_box</i></a>

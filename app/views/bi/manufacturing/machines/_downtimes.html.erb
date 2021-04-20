@@ -12,9 +12,9 @@
           <td><strong>Total</strong></td>
           <td><strong><%= float_to_human_readable_duration @machine_downtimes[machine].values.sum.round(2) %></strong></td>
         </tr>
-        <% @machine_downtimes[machine].each do |downtime_id, downtime_duration| %>
+        <% @machine_downtimes[machine].each do |downtime_issue_id, downtime_duration| %>
           <tr>
-            <td><%=  @downtime_issues_mapping[downtime_id] %></td>
+            <td> <%= link_to @downtime_issues_mapping[downtime_issue_id], downtimes_bi_manufacturing_machines_path({downtime_issue_id: downtime_issue_id, machine_id: @machines_mapping[machine], since: params[:since], till: params[:till]}), remote: true, class: 'modal-trigger', "data-target": "modal-downtimes" %></td>
             <td><%= float_to_human_readable_duration downtime_duration.round(2) %></td>
           </tr>
         <% end %>
@@ -23,4 +23,13 @@
   <% else %>
     <%= render 'bi/shared/blank' %>
   <% end %>
+</div>
+
+<div id="modal-downtimes" class="modal">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('partials.modal.close') %></a>
+  </div>
 </div>

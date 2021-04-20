@@ -10,8 +10,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     seed_machine
     seed_order(@customer)
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @order.workorders.create(product: @product, quantity: 1298 , user_id: @user.id)
-      @order.workorders.create(product: @product, quantity: 2020 , user_id: @user.id, machine_id: @machine.id)
+      @order.workorders.create(product: @product, quantity: 1298, user_id: @user.id)
+      @order.workorders.create(product: @product, quantity: 2020, user_id: @user.id, machine_id: @machine.id)
     end
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -20,13 +20,13 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     visit production_board_path
 
     within '.pending-cards' do
-      expect(page).to have_text(1298)
+      expect(page).to have_text('1 298')
       expect(page).to have_text(@product.name)
     end
   end
 
   it 'enables me to launch a production + waste' do
-    # adding product + component 
+    # adding product + component
     visit products_navigator_path(@product)
 
     find('#product-structure-trigger').click
@@ -49,10 +49,10 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     visit production_board_path
-    #to improve the manual launch of the machine in the future
-    within find(".machines") do
+    # to improve the manual launch of the machine in the future
+    within find('.machines') do
       find('a.activator').click
-      find('a.btn-small.light-green.modal-trigger').click       
+      find('a.btn-small.light-green.modal-trigger').click
     end
 
     fill_in 'duration_hours', with: 1
@@ -61,8 +61,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'production[wastes_attributes][0][quantity]', with: 5.3
 
     click_on 'Ajouter Production'
-    
-    expect(page).to  have_text("Rapport de Production a été ajouté avec succés")
+
+    expect(page).to have_text('Rapport de Production a été ajouté avec succés')
 
     # Go to productions index
 
@@ -72,10 +72,10 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       click_on Production.last.batch_number
     end
 
-    expect(page).to have_text("1 h 30 m")
-    expect(page).to have_text("10.0")
+    expect(page).to have_text('1 h 30 m')
+    expect(page).to have_text('10')
     expect(page).to have_text(@product.name)
-    expect(page).to have_text(5.3)
+    expect(page).to have_text('5,3')
     expect(page).to have_text('component-a-1')
     expect(page).to have_text('kg')
   end
@@ -90,7 +90,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
   #   click_link 'Dupliquer le Bon de travail', visible: false
 
   # end
-   
+
   it 'enables me to add an internal workorder' do
     visit production_board_path
 
@@ -98,12 +98,12 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
     fill_in 'order[note]', with: 'note'
-    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name);
+    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
-    
+
     click_button 'commit'
 
-     expect(page).to have_text('Commande interne a été ajouté avec succèss')  
+    expect(page).to have_text('Commande interne a été ajouté avec succèss')
 
     within '.internal-workorders-cards' do
       expect(page).to have_text(@product.name)
@@ -119,17 +119,17 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     click_link 'add_circle_outline'
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
     fill_in 'order[note]', with: 'note'
-    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name);
+    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
-    
+
     click_button 'commit'
 
-     within '.internal-workorders-cards' do
-      find(".on_the_spot_editing", visible: false).click
-      find('input.form-control').fill_in(with:'10')
-      find('span.btn-floating.btn-small.ml-1',text: 'Ok',visible:false).click
-      expect(page).to have_text('10')  
-     end
+    within '.internal-workorders-cards' do
+      find('.on_the_spot_editing', visible: false).click
+      find('input.form-control').fill_in(with: '10')
+      find('span.btn-floating.btn-small.ml-1', text: 'Ok', visible: false).click
+      expect(page).to have_text('10')
+    end
   end
 
   it 'enables me to remove an internal workorder' do
@@ -138,24 +138,24 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     click_link 'add_circle_outline'
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
     fill_in 'order[note]', with: 'note'
-    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name);
+    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
-    
+
     click_button 'commit'
 
-     within '.workorder.card.z-depth-3.internal.min-height' do
-      first(".loading-trigger").click
-     end
+    within '.workorder.card.z-depth-3.internal.min-height' do
+      first('.loading-trigger').click
+    end
 
     click_on 'delete'
-     accept_alert
+    accept_alert
 
-     within '.internal-workorders-cards' do
-      expect(page).to_not have_text('Qte. à produire : 5')  
+    within '.internal-workorders-cards' do
+      expect(page).to_not have_text('Qte. à produire : 5')
       expect(page).to_not have_text(@product.name)
       expect(page).to_not have_text('note')
-      expect(page).to_not have_text('30 sept') 
-    end 
+      expect(page).to_not have_text('30 sept')
+    end
   end
 
   it 'enables me to duplicate an internal workorder' do
@@ -164,29 +164,28 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     click_link 'add_circle_outline'
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
     fill_in 'order[note]', with: 'note'
-    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name);
+    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
-    
+
     click_button 'commit'
 
     within '.workorder.card.z-depth-3.internal.min-height' do
-      first(".loading-trigger").click
+      first('.loading-trigger').click
     end
-     
-    within "#modal-workorder" do
-     find(".collapsible-header",text: 'Dupliquer le Bon de travail').click
-     find("#workorder_quantity",visible:false).fill_in(with:3)
+
+    within '#modal-workorder' do
+      find('.collapsible-header', text: 'Dupliquer le Bon de travail').click
+      find('#workorder_quantity', visible: false).fill_in(with: 3)
     end
-    
+
     click_button 'commit'
 
     within '.internal-workorders-cards' do
-      expect(page).to have_text('Qte. à produire : 3')  
-      expect(page).to have_text('Qte. à produire : 2')  
+      expect(page).to have_text('Qte. à produire : 3')
+      expect(page).to have_text('Qte. à produire : 2')
       expect(page).to have_text(@product.name)
       expect(page).to have_text('note')
-      expect(page).to have_text('30 sept') 
-    end 
+      expect(page).to have_text('30 sept')
+    end
   end
-
 end

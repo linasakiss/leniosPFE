@@ -50,7 +50,6 @@ RSpec.describe 'Customers management', type: :system, js: true do
   end
 
   it 'enables me to delete a customer' do
-
     visit customer_path(@customer)
     click_on 'delete'
     accept_alert

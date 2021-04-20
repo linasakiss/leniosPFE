@@ -12,9 +12,7 @@ metadata:
     release: {{ .Release.Name }}
     heritage: {{ .Release.Service }}
 data:
-  CLOUDFLARE_DNS_TOKEN: '{{ .Values.environment.cloudflare_dns_token }}'
-  CLOUDFLARE_DESTINATION_IP: '{{ .Values.environment.cloudflare_destination_ip }}'
-  CLOUDFLARE_ZONE_ID: '{{ .Values.environment.cloudflare_zone_id }}'
+  CLOUDFLARE_MANAGE_DNS: '{{ .Values.environment.cloudflare_manage_dns }}'
   DATABASE_NAME: '{{ .Values.environment.database_name }}'
   DATABASE_PORT: '{{ .Values.environment.database_port }}'
   DATABASE_SSL_MODE: '{{ .Values.environment.database_ssl_mode }}'

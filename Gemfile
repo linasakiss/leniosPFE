@@ -97,49 +97,49 @@ gem 'prawn'
 
 gem 'prawn-table', '~> 0.1.0'
 
-gem 'delayed_job_active_record'
 gem 'daemons'
+gem 'delayed_job_active_record'
 
 gem 'cloudflair'
 gem 'faraday', '>=0.13', '<0.14'
 
 group :development, :test do
   gem 'byebug', platform: :mri
-  gem 'faker'
-  gem 'rspec-rails'
-  gem 'rubocop'
-  gem 'rubocop-performance'
-  gem 'parallel_tests'
-  gem 'rubocop-rails', require: false
   gem 'dotenv-rails'
+  gem 'faker'
+  gem 'parallel_tests'
+  gem 'rspec-rails'
+  gem 'rubocop', '~> 0.9'
+  gem 'rubocop-performance'
+  gem 'rubocop-rails', require: false
 end
 
 group :development do
   gem 'better_errors'
   gem 'binding_of_caller'
+  gem 'easy_translate'
   gem 'guard-rspec', require: false
   gem 'heavens_door'
+  gem 'i18n-debug'
   gem 'listen', '~> 3.0.5'
+  gem 'pry'
+  gem 'rb-readline'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
   gem 'web-console'
-  gem 'pry'
-  gem 'easy_translate'
-  gem 'i18n-debug'
-  gem 'rb-readline'
 end
 
 group :test do
   gem 'capybara-select2'
+  gem 'capybara-selenium'
   gem 'database_cleaner'
   gem 'factory_bot_rails'
   gem 'i18n-tasks', '~> 0.9.29'
   gem 'launchy'
+  gem 'pdf-inspector', require: 'pdf/inspector'
   gem 'rails-controller-testing'
-  gem 'selenium-webdriver'
-  gem 'capybara-selenium'
   gem 'rspec-retry'
-  gem 'pdf-inspector', require: "pdf/inspector"
+  gem 'selenium-webdriver'
   gem 'simplecov', require: false
   gem 'webdrivers', '~> 3.0'
 end

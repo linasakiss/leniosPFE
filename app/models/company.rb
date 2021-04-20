@@ -4,14 +4,13 @@ class Company < ApplicationRecord
   store :settings, coder: JSON
   store :features, coder: JSON
 
-
   EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
 
-  validates_exclusion_of :subdomain, in: EXCLUDED_SUBDOMAINS,
-                                     message: :not_authorized
+  validates :subdomain, exclusion: { in: EXCLUDED_SUBDOMAINS,
+                                     message: :not_authorized }
 
-  validates_format_of :subdomain, with: /\A[\w\-]+\Z/i, allow_blank: true,
-                                  message: :not_authorized
+  validates :subdomain, format: { with: /\A[\w\-]+\Z/i, allow_blank: true,
+                                  message: :not_authorized }
 
   validates :subdomain, presence: true, uniqueness: true
   validates :name, presence: true
@@ -49,7 +48,7 @@ class Company < ApplicationRecord
   # Callbacks
   after_create :create_tenant, :seed_default_data, :create_dns_record
   after_destroy :destroy_dns_record
-  after_save  :update_dns_records, if: :subdomain_changed?
+  after_save :update_dns_records, if: :subdomain_changed?
 
   store_attributes :settings do
     production_auto_sync_final_products_stock Boolean, default: false
@@ -110,6 +109,6 @@ class Company < ApplicationRecord
   private
 
   def manage_cloudflare?
-    %w(1 true yes).include? ENV.fetch('CLOUDFLARE_MANAGE_DNS', 'false').to_s.downcase
+    %w[1 true yes].include? ENV.fetch('CLOUDFLARE_MANAGE_DNS', 'false').to_s.downcase
   end
 end

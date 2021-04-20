@@ -45,7 +45,6 @@ describe 'Companies', type: 'request' do
       it 'redirects to company show path' do
         post admin_companies_path, params: { company: attributes_for(:company) }
         expect(response).to redirect_to admin_company_path(Company.last)
-        
       end
     end
     context 'with invalid attributes' do

@@ -15,7 +15,7 @@
     <span class="card-title"><%= portal_order.portal.supplier_customer.name %><i class="material-icons right">close</i></span>
     <p>
       <% portal_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
-        <%= poi.product.name.capitalize %> <span class="black-text">|</span><span class="blue-text" style="float: right;">  <%= poi.quantity %></span><br>
+        <%= poi.product.name.capitalize %> <span class="black-text">|</span><span class="blue-text" style="float: right;">  <%= formatted_number poi.quantity %></span><br>
       <% end %>
     </p>
     <hr>

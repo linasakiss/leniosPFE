@@ -23,7 +23,7 @@ class Production < ApplicationRecord
   validates_associated :wastes
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
-  
+
   around_update :run_important_update_callbacks
 
   def self.filtred_params(params)
@@ -33,15 +33,15 @@ class Production < ApplicationRecord
 
     result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
-    result = result.where("productions.date >= ?", params[:since]) if params[:since]
+    result = result.where('productions.date >= ?', params[:since]) if params[:since]
 
-    result = result.where("productions.date <= ?", params[:till]) if params[:till]
+    result = result.where('productions.date <= ?', params[:till]) if params[:till]
 
     result = result.where(user_id: params[:user_id]) if params[:user_id]
 
     result = result.where(machine_id: params[:machine_id]) if params[:machine_id]
 
-    result = result.where(products: {name: params[:product_name]}) if params[:product_name]
+    result = result.where(products: { name: params[:product_name] }) if params[:product_name]
 
     result = result.where(product_id: params[:product_id]) if params[:product_id]
 
@@ -49,13 +49,13 @@ class Production < ApplicationRecord
   end
 
   def assign_number
-		update_column(:number, number_from_id) if number.blank?
+    update_column(:number, number_from_id) if number.blank?
   end
 
   def batch_number
     number || number_from_id
   end
-  
+
   def number_from_id
     (id || self.class.last&.id&.next || 1).to_s.rjust(7, '0')
   end
@@ -83,7 +83,7 @@ class Production < ApplicationRecord
 
   def date
     return unless super
-    
+
     I18n.l(super, format: :short)
   end
 
@@ -103,14 +103,14 @@ class Production < ApplicationRecord
 
     yield
 
-    reset_finished_products_transactions 
+    reset_finished_products_transactions
     reset_raw_material_transactions
   end
 
   private
 
   def create_raw_material_transactions
-    product.final_product_associations.includes(:component).each do |association|
+    product.final_product_associations.includes(:component).find_each do |association|
       target_warehouse_id = association.component.default_warehouse_id || user.company.production_auto_sync_raw_material_default_warehouse_id
       waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
       transaction_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)
@@ -128,7 +128,7 @@ class Production < ApplicationRecord
   end
 
   def delete_raw_material_transactions
-    product.final_product_associations.includes(:component).each do |association|
+    product.final_product_associations.includes(:component).find_each do |association|
       warehouse_transactions.find_by(product: association.component)&.tap do |warehouse_transaction|
         warehouse_transaction.destroy
       end
@@ -147,7 +147,7 @@ class Production < ApplicationRecord
     return unless warehouse_transactions.where(transaction_type: :out).count > 0
 
     Transaction.transaction do
-      warehouse_transactions.where(transaction_type: :out).each do |transaction|
+      warehouse_transactions.where(transaction_type: :out).find_each do |transaction|
         Transactions::Updater.reset_quantities(transaction)
         association = product.final_product_associations.find_by(component_id: transaction.product_id)
         waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
@@ -157,4 +157,3 @@ class Production < ApplicationRecord
     end
   end
 end
-

@@ -45,7 +45,7 @@ class User < ApplicationRecord
     if User.all.count == 1 || User.active.count.zero?
       add_role(:administrator)
     else
-      add_role(:supply) if company.company_type.customer? 
+      add_role(:supply) if company.company_type.customer?
     end
   end
 
@@ -55,7 +55,7 @@ class User < ApplicationRecord
     result = current_scope || self
 
     if params[:search].present?
-			result = result.where('firstname ilike :search OR lastname ilike :search OR email ilike :search', search: "%#{params[:search].strip}%")
+      result = result.where('firstname ilike :search OR lastname ilike :search OR email ilike :search', search: "%#{params[:search].strip}%")
     end
 
     result
@@ -70,7 +70,7 @@ class User < ApplicationRecord
       update!(password_params.merge(password_changed: true))
       if User.active.count == 1
         add_role(:administrator)
-        User.where.not(id: id).each do |user|
+        User.where.not(id: id).find_each do |user|
           user.remove_role(:administrator)
           user.update(pending: true)
         end
@@ -91,7 +91,7 @@ class User < ApplicationRecord
 
     administrators = User.with_role(:administrator)
     administrators.each do |administrator|
-      Delayed::Job.enqueue(Notify::PendingUserJob.new(self.id, administrator.id))
+      Delayed::Job.enqueue(Notify::PendingUserJob.new(id, administrator.id))
     end
   end
 end

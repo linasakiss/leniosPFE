@@ -20,13 +20,24 @@ jobs:
     - uses: actions/checkout@v1
       with:
         fetch-depth: 1
-    - uses: actions/setup-ruby@v1
+    - uses: ruby/setup-ruby@v1
       with:
         ruby-version: '2.5.8'
+        bundler-cache: true
+    - name: Cache gems
+      uses: actions/cache@v1
+      with:
+        path: vendor/bundle
+        key: ${{ runner.os }}-ci-development-${{ hashFiles('**/Gemfile.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-ci-development-
     - name: Install Dependencies
       run: |
         gem install bundler -v 1.17.3
-        bundle install --jobs=4 --retry=3 --path vendor/bundle
+        bundle config path vendor/bundle
+        bundle install --jobs 4 --retry 3
+    - name: Run RuboCop
+      run: bundle exec rubocop --parallel
     - uses: nanasess/setup-chromedriver@master
     - uses: harmon758/postgresql-action@v1
       with:
@@ -45,6 +56,7 @@ jobs:
       run: |
         RAILS_ENV=test bundle exec rake parallel:spec
     - name: Upload rspec screenshots
+      if: ${{ job.status != 'success' }}
       uses: actions/upload-artifact@master
       with:
         name: rspec-screenshots
@@ -57,21 +69,23 @@ jobs:
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop') }}
       run: |
         export IMG_VERSION=${GITHUB_REF#refs/heads/}
+        export TIME_IMG_VERSION=${IMG_VERSION}-`date +'%Y-%m-%d-%H%M%S'`
+        echo "TIME_IMG_VERSION=${TIME_IMG_VERSION}" >> $GITHUB_ENV
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
-    - name: Stage Deployment
-      if: ${{ job.status == 'success' && github.ref == 'refs/heads/develop' }}
-      uses: wshihadeh/docker-deployment-action@v1
+    - name: Push Helm Chart
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/develop') }}
+      run: |
+        export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
+        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d-alpha.\d\d?")
+        echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
+        make push_chart
+    - name: Stage K8s Deployment
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/develop') }}
+      uses: benc-uk/workflow-dispatch@v1
       with:
-        remote_docker_host: ${{ secrets.STAGE_HOST }}
-        ssh_private_key: ${{ secrets.STAGE_PRIVATE_KEY }}
-        ssh_public_key: ${{ secrets.STAGE_PUBLIC_KEY }}
-        deployment_mode: docker-compose
-        copy_stack_file: true
-        deploy_path: /root/deployment-stacks
-        stack_file_name: docker-compose-stage.yml
-        keep_files: 3
-        args: -p leanios up -d
-        docker_prune: true
-        pre_deployment_command_args: 'run app bundle exec rake db:extensions db:migrate db:seed'
-        pull_images_first: true
+        workflow: CI-RELEASE-LEANIOS-CORE
+        repo: LeaniosTech/leanios-infrastructure
+        ref: 'main'
+        token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
+        inputs: '{ "environment": "stage",  "image_tag": "${{ env.TIME_IMG_VERSION }}", "chart_version": "${{ env.CHART_VERSION }}" }'

@@ -23,7 +23,7 @@ describe 'Customers', type: 'request' do
 
   describe 'Get Show customers' do
     let!(:customer) { create :customer }
-    it'returns a succesful response' do
+    it 'returns a succesful response' do
       get customer_path customer.id
       expect(response).to be_successful
     end

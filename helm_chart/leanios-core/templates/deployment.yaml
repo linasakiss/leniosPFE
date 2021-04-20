@@ -26,6 +26,8 @@ spec:
         release: {{ .Release.Name }}
         service: web
     spec:
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecretName }}
       containers:
         - name: {{ template "leanios-core.name" . }}-web
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -36,7 +38,7 @@ spec:
           - configMapRef:
               name: {{ template "leanios-core.name" . }}-configmap
           - secretRef:
-              name: {{ template "leanios-core.name" . }}-secrets
+              name: {{ if .Values.existingSecret }}{{ .Values.existingSecret }}{{- else }}{{ template "leanios-core.name" . }}-secrets{{- end }}
           ports:
             - name: http
               containerPort: 8080
@@ -85,6 +87,8 @@ spec:
         app: {{ template "leanios-core.name" . }}
         release: {{ .Release.Name }}
     spec:
+      imagePullSecrets:
+      - name: {{ .Values.imagePullSecretName }}
       containers:
         - name: {{ .Chart.Name }}-delayed-jobs
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -95,7 +99,7 @@ spec:
           - configMapRef:
               name: {{ template "leanios-core.name" . }}-configmap
           - secretRef:
-              name: {{ template "leanios-core.name" . }}-secrets
+              name:  {{ if .Values.existingSecret }}{{ .Values.existingSecret }}{{- else }}{{ template "leanios-core.name" . }}-secrets{{- end }}
           livenessProbe:
             exec:
               command:

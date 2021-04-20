@@ -40,15 +40,13 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
 
   [
-    'headless',           # Comment this line out, to display the browser
+    'headless', # Comment this line out, to display the browser
     'window-size=1280x880',
     'disable-gpu' # https://developers.google.com/web/updates/2017/04/headless-chrome
   ].each { |arg| options.add_argument(arg) }
 
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
-
-
 
 Capybara.default_max_wait_time = 20
 Capybara.server = :puma
@@ -70,11 +68,11 @@ RSpec.configure do |config|
     ex.run_with_retry retry: 3
   end
 
-  # callback to be run between retries  
+  # callback to be run between retries
   config.retry_callback = proc do |ex|
     # run some additional clean up task - can be filtered by example metadata
     if ex.metadata[:js]
-      Capybara.reset!     
+      Capybara.reset!
     end
   end
 

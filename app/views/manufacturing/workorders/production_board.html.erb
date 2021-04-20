@@ -64,7 +64,7 @@
             
           </div>
           <div class="workorders">
-            <%= render machine.workorders.order(updated_at: :asc) %>
+            <%= render machine.workorders.includes(:productions, :order, :user).order(status: :desc, updated_at: :asc) %>
             <% if machine.workorders.blank? %>
               <br><br>
               <div class="center-align">

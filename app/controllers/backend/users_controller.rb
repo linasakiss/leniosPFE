@@ -47,7 +47,7 @@ module Backend
       end
     end
 
-    def index 
+    def index
       @users = User.active.filtred_params(params).order('created_at DESC')
       @pending_users = User.pending.filtred_params(params).order('created_at DESC')
     end
@@ -56,7 +56,7 @@ module Backend
 
     def update_password
       @user.change_password_flow(update_password_params)
-      
+
       bypass_sign_in @user, scope: :user
       redirect_to_back(notice: t('.notice'))
     end
@@ -83,7 +83,6 @@ module Backend
     end
 
     private
-    
 
     def check_user_permissions
       check_admin_permissions! if current_user.uuid != @user&.uuid

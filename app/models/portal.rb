@@ -1,7 +1,7 @@
 class Portal < ApplicationRecord
   belongs_to :supplier, class_name: 'Company'
   belongs_to :customer, class_name: 'Company'
-  belongs_to :supplier_customer, class_name: 'Customer', foreign_key: :supplier_customer_id, inverse_of: :portal, primary_key: :uuid
+  belongs_to :supplier_customer, class_name: 'Customer', inverse_of: :portal, primary_key: :uuid
   has_many :portal_products, dependent: :destroy
   has_many :portal_users, dependent: :destroy
   has_many :portal_orders, dependent: :nullify
@@ -15,8 +15,8 @@ class Portal < ApplicationRecord
     pps = portal_products.order(id: :asc)
     pps_uuids = pps.pluck(:product_uuid)
     Apartment::Tenant.switch(supplier.subdomain) do
-      Product.where(uuid: pps_uuids).each_with_index do |product, i|
-        pp = pps.select { |pp| pp.product_uuid == product.uuid}.first
+      Product.where(uuid: pps_uuids).each_with_index do |product, _i|
+        pp = pps.find { |pp| pp.product_uuid == product.uuid }
         result << OpenStruct.new.tap do |portal_product|
           portal_product.id = pp.id
           portal_product.product = product
@@ -63,5 +63,4 @@ class Portal < ApplicationRecord
       result
     end
   end
-
 end

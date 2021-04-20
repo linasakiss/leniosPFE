@@ -7,6 +7,7 @@ REGISTRY ?= index.docker.io
 IMG := ${REGISTRY}/${NAMESPACE}/${NAME}
 # tag of nginx
 IMG_VERSION ?= latest
+TIME_IMG_VERSION ?=  ${IMG_VERSION}-`date +'%Y-%m-%d-%H%M%S'`
 
 HELM_CHART_URL  ?= https://leanios.jfrog.io/artifactory/helm-charts/
 HELM_CHART_USER ?= leanios
@@ -22,6 +23,8 @@ build:
 push:
 	@echo "Push docker image";
 	@docker push ${IMG}:${IMG_VERSION}
+	@docker tag  ${IMG}:${IMG_VERSION} ${IMG}:${TIME_IMG_VERSION}
+	@docker push ${IMG}:${TIME_IMG_VERSION}
 
 clean:
 	@docker rmi -f ${IMG}:${IMG_VERSION}
@@ -42,6 +45,6 @@ push_chart:
 	$(eval VERSION := $(shell helm show chart helm_chart/*/ | awk '$$1 == "version:"  {print $$2}'))
 	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}".tgz"))
 	@echo "chart: ${CHART_NAME}"; \
-	curl -fs -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
+	curl  -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
 
 .PHONY: rails delayed_jobs render_prod_stack build push cleann build_chart push_chart

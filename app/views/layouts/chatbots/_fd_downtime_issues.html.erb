@@ -1,4 +1,4 @@
-<% if @current_user && @current_company.company_type.name == 'autre' %>
+<% if @current_user && @current_company.company_type.name == 'autre' && controller_name != 'operator_views' %>
   <script>
     var myLandbot = new Landbot.Livechat({
       configUrl: "https://chats.landbot.io/v3/H-743602-SDVVV3CMLYBBZWPP/index.json",

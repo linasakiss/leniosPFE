@@ -1,7 +1,6 @@
 module Backend
   class AutomationSettingsController < BackendController
-    def index
-    end
+    def index; end
 
     def update
       @current_company.update(company_params)

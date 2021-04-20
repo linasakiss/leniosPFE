@@ -22,7 +22,7 @@
     <p> 
       <br>
       <% portal_purchase_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
-        <%= poi.product.name.capitalize %> <span class="black-text">|</span><span class="blue-text" style="float: right;">  <%= poi.quantity %></span><br>
+        <%= poi.product.name.capitalize %> <span class="black-text">|</span><span class="blue-text" style="float: right;"> <%= formatted_number poi.quantity %></span><br>
       <% end %>
     </p>
     <hr>

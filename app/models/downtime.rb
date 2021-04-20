@@ -3,13 +3,13 @@ class Downtime < ApplicationRecord
   belongs_to :machine
   belongs_to :user
 
-  has_many :downtimes_workorders,  dependent: :destroy
+  has_many :downtimes_workorders, dependent: :destroy
   has_many :workorders, through: :downtimes_workorders, dependent: :destroy
 
   validates :duration, presence: true
   validates :end_datetime, presence: true
 
-  scope :recent, -> { where("end_datetime >= ?", Time.zone.today.beginning_of_day) }
+  scope :recent, -> { where('end_datetime >= ?', Time.zone.today.beginning_of_day) }
 
   after_create :associate_workorders
 
@@ -18,9 +18,9 @@ class Downtime < ApplicationRecord
 
     result = current_scope || self
 
-    result = result.where("end_datetime >= ?", params[:since]) if params[:since]
+    result = result.where('end_datetime >= ?', params[:since]) if params[:since]
 
-    result = result.where("end_datetime <= ?", params[:till]) if params[:till]
+    result = result.where('end_datetime <= ?', params[:till]) if params[:till]
 
     result = result.where(user_id: params[:user_id]) if params[:user_id]
 

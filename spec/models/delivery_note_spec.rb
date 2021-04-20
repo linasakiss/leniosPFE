@@ -38,7 +38,7 @@ RSpec.describe DeliveryNote, type: :model do
       rendered_pdf = pdf.render
       @text_analysis = PDF::Inspector::Text.analyze(rendered_pdf)
       expect(@text_analysis.strings).to include("\t #{@warehouse.name}")
-      expect(@text_analysis.strings).to include("Notice: test")
+      expect(@text_analysis.strings).to include('Notice: test')
       expect(@text_analysis.strings).to include("\t#0001 ")
       expect(@text_analysis.strings).to include("\t #{delivery_note.duedate}")
     end

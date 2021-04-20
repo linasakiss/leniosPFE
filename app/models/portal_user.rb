@@ -2,7 +2,7 @@ class PortalUser < ApplicationRecord
   belongs_to :portal
   validates :user_uuid, presence: true, uniqueness: { scope: :portal, message: :has_already_user }
 
-  enum status: %w[invited accepted]
+  enum status: { 'invited' => 0, 'accepted' => 1 }
 
   def user
     Apartment::Tenant.switch(portal.customer.subdomain) do
@@ -11,9 +11,7 @@ class PortalUser < ApplicationRecord
   end
 
   def send_invitation_mail
-    PortalMailer.portal_invitation(self.id).deliver_later
+    PortalMailer.portal_invitation(id).deliver_later
     update(status: 'invited')
   end
 end
-
-

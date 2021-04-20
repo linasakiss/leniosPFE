@@ -1,6 +1,6 @@
 <tr>
   <td><%= inventory_item.product.name %></td>
-  <td><%= inventory_item.quantity %></td>
+  <td><%= formatted_number(inventory_item.quantity) %></td>
   <td><%= inventory_item.balance_accuracy %> %</td>
   <% if @inventory.draft? %>
     <td>

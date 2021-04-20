@@ -400,6 +400,14 @@ table {
   border-collapse: collapse;
   border-spacing: 0;
 
+  &.sticky-header{
+    th {
+      position: sticky;
+      top: 0;
+      background-color: whitesmoke;
+    }
+  }
+
   &.striped {
     tr {
       border-bottom: none;

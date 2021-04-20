@@ -1,5 +1,6 @@
 module SpecHelpers
   include DeviseSpecHelpers
+  include ActionView::Helpers::NumberHelper
 
   def setup_account
     @current_company = create(:company)
@@ -65,12 +66,18 @@ module SpecHelpers
   end
 
   def seed_company_type_public
-   @company_type = create(:company_type_public)
+    @company_type = create(:company_type_public)
   end
-  
+
   def seed_downtime_issue
     Apartment::Tenant.switch(@current_company.subdomain) do
       @downtime_issue = create(:downtime_issue)
+    end
+  end
+
+  def seed_downtime(options = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @downtime = create(:downtime, options)
     end
   end
 
@@ -96,5 +103,9 @@ module SpecHelpers
     Apartment::Tenant.switch(@current_company.subdomain) do
       @production = create(:production, user: @user, machine: @machine)
     end
+  end
+
+  def formatted_number(number)
+    number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
   end
 end

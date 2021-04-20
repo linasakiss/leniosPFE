@@ -1,10 +1,10 @@
 module ApplicationHelper
   def flash_class(level)
     case level
-    when 'info' then "blue-alert"
-    when 'notice' then "green-alert"
-    when 'error 'then "red-alert"
-    when 'alert' then "red-alert"
+    when 'info' then 'blue-alert'
+    when 'notice' then 'green-alert'
+    when 'error 'then 'red-alert'
+    when 'alert' then 'red-alert'
     end
   end
 
@@ -46,5 +46,9 @@ module ApplicationHelper
     else
       image_url('default-logo.png')
     end
+  end
+
+  def formatted_number(number)
+    number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
   end
 end

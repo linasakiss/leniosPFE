@@ -45,7 +45,7 @@ module Backend
 
     def update
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
-      
+
       respond_to do |format|
         if @association.update(association_params)
           format.html { redirect_to products_navigator_path(@association.final_product, anchor: 'product-structure'), notice: t('.association_updated') }

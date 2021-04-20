@@ -24,11 +24,10 @@ RSpec.describe 'Productions management', type: :system, js: true do
     visit productions_path
 
     expect(page).to have_text(@product.name)
-    expect(page).to have_text(10.00)
-    expect(page).to have_text("1 h 30 m")
+    expect(page).to have_text(10)
+    expect(page).to have_text('1 h 30 m')
     expect(page).to have_text(@machine.name)
   end
-  
 
   it 'enables me to edit productions' do
     seed_production
@@ -36,7 +35,7 @@ RSpec.describe 'Productions management', type: :system, js: true do
     visit production_path(@production)
 
     expect(page).to have_text(@production.product.name)
-    expect(page).to have_text(@production.quantity)
+    expect(page).to have_text(formatted_number(@production.quantity))
     expect(page).to have_text(@production.machine.name)
 
     click_on 'edit'
@@ -49,7 +48,7 @@ RSpec.describe 'Productions management', type: :system, js: true do
     click_on id: 'submit-production'
 
     expect(page).to have_text(@product.name)
-    expect(page).to have_text(10.00)
-    expect(page).to have_text("2 h 30 m")
+    expect(page).to have_text(10)
+    expect(page).to have_text('2 h 30 m')
   end
 end

@@ -6,20 +6,21 @@ module PortalCore
 
     def portal_external_image(portal, img)
       return rails_blob_url(img).gsub(portal.customer.subdomain, portal.supplier.subdomain) if img.attached?
+
       image_path('portal_core/not-found.png')
     end
 
     def portal_order_status_icon(status)
       case status
       when 'draft'
-        content_tag :span, icon('insert_drive_file'), class: 'tooltipped yellow darken-2', "data-position": "bottom", "data-tooltip": status
-    	when 'submitted'
-    		content_tag :span, icon('send'), class: 'tooltipped light-blue-text', "data-position": "bottom", "data-tooltip": status
-		  when 'confirmed'
-        content_tag :span, icon('done_all'), class: 'tooltipped light-green-text', "data-position": "bottom", "data-tooltip": status
+        content_tag :span, icon('insert_drive_file'), class: 'tooltipped yellow darken-2', "data-position": 'bottom', "data-tooltip": status
+      when 'submitted'
+        content_tag :span, icon('send'), class: 'tooltipped light-blue-text', "data-position": 'bottom', "data-tooltip": status
+      when 'confirmed'
+        content_tag :span, icon('done_all'), class: 'tooltipped light-green-text', "data-position": 'bottom', "data-tooltip": status
       when 'received'
-        content_tag :span, icon('local_shipping'), class: 'tooltipped green-text', "data-position": "bottom", "data-tooltip": status
-    	end
+        content_tag :span, icon('local_shipping'), class: 'tooltipped green-text', "data-position": 'bottom', "data-tooltip": status
+      end
     end
 
     def portal_user_status(status)

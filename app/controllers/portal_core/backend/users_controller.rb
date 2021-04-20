@@ -40,4 +40,3 @@ module PortalCore
     end
   end
 end
-

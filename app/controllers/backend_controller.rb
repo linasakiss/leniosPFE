@@ -6,9 +6,9 @@ class BackendController < ApplicationController
 
   before_action :set_tenant_in_slack_notification
   before_action :find_company
-  before_action :authenticate_user!, except: [:service_worker, :manifest]
+  before_action :authenticate_user!, except: %i[service_worker manifest]
   before_action :set_locale
-  before_action :redirect_pending_users, except: [:update_password, :notify_admins, :service_worker, :manifest]
+  before_action :redirect_pending_users, except: %i[update_password notify_admins service_worker manifest]
 
   def default_url_options
     { host: "https://#{@current_company.subdomain}.#{Rails.configuration.x.host.name}" }
@@ -21,6 +21,6 @@ class BackendController < ApplicationController
   private
 
   def set_tenant_in_slack_notification
-    request.env['exception_notifier.exception_data'] = { 'Tenant' => request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN',''), '') }
+    request.env['exception_notifier.exception_data'] = { 'Tenant' => request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '') }
   end
 end

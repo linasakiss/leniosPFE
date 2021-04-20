@@ -10,14 +10,14 @@ FactoryBot.define do
   end
 
   factory :final_product, class: 'Product' do |f|
-    f.name { Faker::Name.unique.first_name  }
+    f.name { Faker::Name.unique.first_name }
     f.quantity { 0 }
     f.is_final_product { true }
   end
 
   factory :final_product_with_quantity, class: 'Product' do |f|
-    f.name { Faker::Name.unique.first_name  }
-    f.quantity { Faker::Number.digit}
+    f.name { Faker::Name.unique.first_name }
+    f.quantity { Faker::Number.digit }
     f.is_final_product { true }
   end
 end

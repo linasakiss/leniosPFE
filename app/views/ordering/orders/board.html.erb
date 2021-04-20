@@ -16,7 +16,7 @@
         <% if @current_company.company_type.portals %>
           <%= render 'orders_with_portal' %>
         <% else %>
-          <%= render 'orders_with_portal' %>
+          <%= render 'orders_without_portal' %>
         <% end %>
       </div>
       <div class="col m3 s12 center-align">
