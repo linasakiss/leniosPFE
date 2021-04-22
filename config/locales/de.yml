@@ -632,6 +632,7 @@ de:
           add_stock: Fügen Sie eine Lagerbewegung zu hinzu
           close: Schließen
         transaction_form:
+          choose_order: Bestellung wählen
           date: Datum
           quantity: Menge
           submit_btn: Bestätigen

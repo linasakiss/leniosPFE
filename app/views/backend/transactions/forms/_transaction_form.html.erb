@@ -49,12 +49,11 @@
     <div class="input-field" >
         <p>
           <% if transaction_type == 'transfert' %>
-              <%= f.hidden_field :transaction_type, value: 'out' %> 
+              <%= f.hidden_field :transaction_type, value: 'out' %>
           <% else %>
               <%= f.hidden_field :transaction_type, value: transaction_type %>
               <%= f.label :numero_de_commande %>
-              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, selected: order_id if order_id %>
-              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, prompt: '' unless order_id %>
+              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] }, class: 'select2 browser-default' %>
           <% end %>
           <%= f.hidden_field :user_id, value: current_user.id %>
         </p>
