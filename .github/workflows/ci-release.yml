@@ -36,8 +36,7 @@ jobs:
     - name: Push Helm Chart
       if: ${{ steps.helm_chart_updated.outputs.changed == 'true' }}
       run: |
-        cd helm_chart/leanios-core/
-        sed -i 's/-alpha.*//g' Chart.yaml
+        sed -i 's/-alpha.*//g' helm_chart/leanios-core/Chart.yaml
         export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
         make build_chart
         make push_chart
