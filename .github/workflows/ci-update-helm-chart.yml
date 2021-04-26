@@ -27,5 +27,5 @@ jobs:
         committer: Leanios-CI <leaniosci@leanios.com>
         branch: updat-helm-chart
         delete-branch: true
-      title: 'Update Helm chart version'
-      body: Update leanios core helm chart to ${{ github.event.inputs.chart_version }}
+        title: 'Update Helm chart version'
+        body: Update leanios core helm chart to ${{ github.event.inputs.chart_version }}
