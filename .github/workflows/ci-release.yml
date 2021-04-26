@@ -25,12 +25,20 @@ jobs:
         echo "TIME_IMG_VERSION=${TIME_IMG_VERSION}" >> $GITHUB_ENV
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
+    - name: Helm Chart changed
+      id: helm_chart_updated
+      run: |
+         cd  helm_chart/leanios-core/
+         changed=$(grep -q 'alpha' Chart.yaml  && echo "true" || echo "false");
+         CHART_VERSION=$(grep -iPo "\d.\d.\d" Chart.yaml)
+         echo ::set-output name=changed::"$changed"
+         echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
     - name: Push Helm Chart
+      if: ${{ steps.helm_chart_updated.outputs.changed == 'true' }}
       run: |
         sed -i 's/-alpha.*//g' helm_chart/leanios-core/Chart.yaml
         export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
-        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d")
-        echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
+        make build_chart
         make push_chart
     - name: Prod K8s Deployment
       if: ${{ job.status == 'success' }}
@@ -41,21 +49,12 @@ jobs:
         ref: 'main'
         token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
         inputs: '{ "environment": "prod",  "image_tag": "${{ env.TIME_IMG_VERSION }}", "chart_version": "${{ env.CHART_VERSION }}" }'
-    - name: Bump helm_chart version
-      id: helm_chart
-      uses: christian-draeger/increment-semantic-version@1.0.2
+    - name: Update Chart version
+      if: ${{ steps.helm_chart_updated.outputs.changed == 'true' && job.status == 'success' }}
+      uses: benc-uk/workflow-dispatch@v1
       with:
-        current-version: "${{ env.CHART_VERSION }}"
-        version-fragment: 'bug'
-    - name: Update helm_chart version
-      run: |
-        cd helm_chart/leanios-core/
-        sed -i 's/version: .*/version: ${{ steps.helm_chart.outputs.next-version  }}-alpha.1/g' Chart.yaml
-        git diff
-    - uses: stefanzweifel/git-auto-commit-action@v4
-      with:
-        branch: develop
-        commit_options: '--no-verify --signoff'
-        commit_message: Update leanios helm chart version 
-        commit_user_name: Leanios-CI
-        commit_user_email: leaniosci@leanios.com
+        workflow: CI-LEANIOS-CORE-UPDATE-CHART-VERSION
+        repo: LeaniosTech/Leanios_core
+        ref: 'develop'
+        token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
+        inputs: '{ "chart_version": "${{ env.CHART_VERSION }}" }'

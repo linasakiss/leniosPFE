@@ -14,7 +14,7 @@ gem 'async_view', path: 'async_view'
 gem 'action_service'
 
 gem 'apartment'
-
+gem 'appsignal'
 gem 'awesome_print'
 
 gem 'aws-sdk-s3', require: false

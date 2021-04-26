@@ -1,2 +1,5 @@
-$('#modal-transaction').html("<%= j render 'backend/transactions/forms/modal_form', transaction_type: @transaction_type, product: @product, order_id: @order_id %>");
-MaterialDateTimePicker.create($('#datetime'));
+$('#modal-transaction').html("<%= j render 'backend/transactions/forms/modal_form', transaction_type: @transaction_type, product: @product, order_id: @order_id %>");  
+MaterialDateTimePicker.create($('#datetime')); 
+$(".select2").select2({
+    dropdownParent: $('#modal-transaction')
+});

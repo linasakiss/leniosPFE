@@ -1,0 +1,27 @@
+name: CI-LEANIOS-CORE-UPDATE-CHART-VERSION
+
+on:
+  workflow_dispatch:
+    inputs:
+      chart_version:
+        required: true
+        description: 'helm chart version'
+
+jobs:
+  update-docker-image:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+      with:
+        fetch-depth: 1
+        ref: develop
+    - name: Update Leanios Core helm chart
+      run: |
+        cd helm_chart/leanios-core/
+        sed -i 's/version: .*/version: ${{ github.event.inputs.chart_version }}/g' Chart.yaml
+        git diff
+    - uses: stefanzweifel/git-auto-commit-action@v4
+      with:
+        commit_message: Update leanios core helm chart to ${{ github.event.inputs.chart_version }}
+        commit_user_name: Leanios-CI
+        commit_user_email: leaniosci@leanios.com

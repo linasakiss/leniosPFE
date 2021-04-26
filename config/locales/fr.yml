@@ -632,6 +632,7 @@ fr:
           add_stock: Ajouter un mouvement de Stock à
           close: Fermer
         transaction_form:
+          choose_order: choisir la commande
           date: Date
           quantity: quantités
           submit_btn: Confirmér
