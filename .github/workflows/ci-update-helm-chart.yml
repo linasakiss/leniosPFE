@@ -8,7 +8,7 @@ on:
         description: 'helm chart version'
 
 jobs:
-  update-docker-image:
+  update-helm-chart:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v2
@@ -20,8 +20,11 @@ jobs:
         cd helm_chart/leanios-core/
         sed -i 's/version: .*/version: ${{ github.event.inputs.chart_version }}/g' Chart.yaml
         git diff
-    - uses: stefanzweifel/git-auto-commit-action@v4
-      with:
-        commit_message: Update leanios core helm chart to ${{ github.event.inputs.chart_version }}
-        commit_user_name: Leanios-CI
-        commit_user_email: leaniosci@leanios.com
+    - name: Create Pull Request
+      uses: peter-evans/create-pull-request@v3
+      commit-message: Update leanios core helm chart to ${{ github.event.inputs.chart_version }}
+      committer: Leanios-CI <leaniosci@leanios.com>
+      branch: updat-helm-chart
+      delete-branch: true
+      title: 'Update Helm chart version'
+      body: Update leanios core helm chart to ${{ github.event.inputs.chart_version }}
