@@ -59,6 +59,8 @@ GEM
       parallel (>= 0.7.1)
       public_suffix (>= 2)
       rack (>= 1.3.6)
+    appsignal (3.0.3)
+      rack
     arel (9.0.0)
     ast (2.4.2)
     awesome_print (1.9.2)
@@ -490,6 +492,7 @@ DEPENDENCIES
   acl9 (~> 3.0)
   action_service
   apartment
+  appsignal
   async_view!
   awesome_print
   aws-sdk-s3
