@@ -13,6 +13,7 @@ metadata:
     heritage: {{ .Release.Service }}
 data:
   APPSIGNAL_ACTIVE: '{{ .Values.environment.appsignal_active }}'
+  APPSIGNAL_APP_ENV: '{{ .Values.environment.appsignal_app_env }}'
   APPSIGNAL_APP_NAME: '{{ .Values.environment.appsignal_app_name }}'
   APPSIGNAL_PUSH_API_KEY: '{{ .Values.environment.appsignal_push_api_key }}'
   CLOUDFLARE_MANAGE_DNS: '{{ .Values.environment.cloudflare_manage_dns }}'

@@ -51,6 +51,7 @@ imagePullSecretName: leanios-core-docker-config
 
 environment:
   appsignal_active: 'false'
+  appsignal_app_env: 'stage'
   appsignal_app_name: 'leanios-core'
   appsignal_push_api_key: 'changeme'
   database_name: 'changeme'
