@@ -20,7 +20,8 @@ RSpec.describe 'Warehouses Overview (Stock management)', type: :system, js: true
       click_on 'add_box'
     end
 
-    fill_in 'product_name', with: @product.name
+    # fill_in 'product_name', with: @product.name
+    select @product.name, from: 'transaction[product_id]'
     fill_in 'transaction[quantity]', with: '9'
     fill_in 'transaction[note]', with: 'inbound transaction test 2'
     click_button 'Entrée en stock'

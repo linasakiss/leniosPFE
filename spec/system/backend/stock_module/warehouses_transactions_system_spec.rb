@@ -16,7 +16,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     # first Inbound Transaction
 
     click_on 'Entrée en stock'
-    fill_in 'product_name', with: @product.name
+    # fill_in 'product_name', with: @product.name
+    select @product.name, from: 'transaction[product_id]'
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
@@ -27,7 +28,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     # Second Inbound Transaction
 
     click_on 'Entrée en stock'
-    fill_in 'product_name', with: @product.name
+    # fill_in 'product_name', with: @product.name
+    select @product.name, from: 'transaction[product_id]'
     fill_in 'transaction[quantity]', with: '9'
     fill_in 'transaction[note]', with: 'inbound transaction test 2'
     click_button 'Entrée en stock'
@@ -39,7 +41,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     # first Outbound Transaction
 
     click_on 'Sortie de stock'
-    fill_in 'product_name', with: @product.name
+    # fill_in 'product_name', with: @product.name
+    select @product.name, from: 'transaction[product_id]'
     fill_in 'transaction[quantity]', with: '30'
     fill_in 'transaction[note]', with: 'outbound transaction test'
     click_button 'Sortie de stock'
@@ -51,7 +54,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     # Second Outbound Transaction
 
     click_on 'Sortie de stock'
-    fill_in 'product_name', with: @product.name
+    # fill_in 'product_name', with: @product.name
+    select @product.name, from: 'transaction[product_id]'
     fill_in 'transaction[quantity]', with: '22'
     fill_in 'transaction[note]', with: 'outbound transaction test 2'
     click_button 'Sortie de stock'
@@ -65,7 +69,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     visit "/warehouses/#{@warehouse.id}"
 
     click_on 'Entrée en stock'
-    fill_in 'product_name', with: @product.name
+    # fill_in 'product_name', with: @product.name
+    select @product.name, from: 'transaction[product_id]'
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'

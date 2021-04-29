@@ -635,6 +635,7 @@ fr:
           choose_order: choisir la commande
           date: Date
           quantity: quantités
+          select_product: Choisir l’article
           submit_btn: Confirmér
       index:
         all_transactions: Tous les mouvements
@@ -649,7 +650,7 @@ fr:
         order: 'Commande : '
       update:
         alert: Une Erreur a eu lieu
-        transaction_alert: Modification Annulée, L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme
+        notice: Le mouvement a été mis à jour avec success
       update_destination_warehouse:
         intern_transaction_from: transfert interne de
         intern_transaction_to: transfert interne vers
