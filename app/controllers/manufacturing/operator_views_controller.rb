@@ -16,7 +16,7 @@ module Manufacturing
       production = Production.new(production_params)
       if production.save
         wo = Workorder.find(production_params[:workorder_id])
-        wo.update(machine: nil) if wo.produced >= wo.quantity
+        wo.update(machine: nil) if wo.produced_quantity >= wo.quantity
         wo.update_column(:user_id, nil)
         wo.completed! if wo.complete?
         redirect_to operator_view_path(@machine), notice: t('.success')
