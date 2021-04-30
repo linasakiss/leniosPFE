@@ -7,7 +7,7 @@
       <table class="highlight responsive-table">
         <%= render 'stock/inventories/header' %>
         <tbody>
-            <%= render partial: 'stock/inventories/inventory', collection: @warehouse.inventories.reverse, as: :inventory %>
+            <%= render partial: 'stock/inventories/inventory', collection: @warehouse.inventories.order(date: :desc), as: :inventory %>
         </tbody>
       </table>
     <% else %>
