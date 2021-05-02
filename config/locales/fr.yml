@@ -494,6 +494,8 @@ fr:
       edit:
         link: Retour
         panel_heading: Modifier une Catégorie d'article
+      form:
+        choose_color: Choisir la couleur de la catégorie
       header:
         delete: Supprimer
         edit: Modifier

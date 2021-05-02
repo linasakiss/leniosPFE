@@ -16,15 +16,22 @@
         <%= f.label :name %>
         <%= f.text_field :name %>
     </div>
+    <div class="row input-field">
+      <div class="col s12 m6 offset-s2 offset-m2">
+        <%= f.label :color, t('.choose_color') %>
+        <br><br>
+        <%= f.color_field :color, value: @product_category.color %>
+      </div>
+    </div>
     <br>
     <div class="row input-field">
-        <div class="col s12 m5 offset-m2">
+        <div class="col s12 m5 offset-s2 offset-m2">
             <label>
                 <%= f.check_box :final_product %>
                 <span><b><%= f.label :final_product %></b></span>
             </label>
          </div>
-         <div class="col s12 m5">
+         <div class="col s12 m5 offset-s2 offset-m2">
             <label>
                 <%= f.check_box :raw_material %>
                 <span><b><%= f.label :raw_material %> </b> </span>

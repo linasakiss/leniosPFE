@@ -494,6 +494,8 @@ de:
       edit:
         link: Zurück
         panel_heading: Ändern Sie eine Artikelkategorie
+      form:
+        choose_color: Kategorie Farbe Auswählen
       header:
         delete: Löschen
         edit: Bearbeiten
