@@ -30,7 +30,7 @@
         <h4><%= t('.internal_workorders') %></h4>
         <small class="ml-3"><%= t('.pending') %></small>
         <div class="action-box">
-          <%= link_to icon('add_circle_outline'), new_internal_orders_path, class: "btn-floating #{ 'pulse' unless User.any? }" %>
+          <%= link_to icon('add_circle_outline'), new_internal_orders_path, class: "btn-floating" %>
         </div>
       </div>
       <%= render @open_internal_workorders %>
@@ -64,7 +64,7 @@
             
           </div>
           <div class="workorders">
-            <%= render machine.workorders.includes(:productions, :order, :user).order(status: :desc, updated_at: :asc) %>
+            <%= render machine.workorders.includes(:productions, :order, :user, :product).order(status: :desc, updated_at: :asc) %>
             <% if machine.workorders.blank? %>
               <br><br>
               <div class="center-align">

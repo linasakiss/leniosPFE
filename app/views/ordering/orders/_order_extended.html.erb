@@ -31,10 +31,10 @@
       <%= render 'ordering/workorders/header' %>
       <tr>
         <td><strong>Total</strong></td>
-        <td><strong><%= formatted_number(@clean_workorders.map { |wo| wo[1] }.sum) %></strong></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td><strong><%= formatted_number(total_ordred = @clean_workorders.map { |wo| wo[1] }.sum) %></strong></td>
+        <td><strong><%= formatted_number(@clean_workorders.map { |wo| wo[0].quantity }.sum) %></strong></td>
+        <td><strong><%= formatted_number(total_produced = @clean_workorders.map { |wo| order.produced_quantity_for_product(wo[0]) }.sum) %></strong></td>
+        <td><strong><%= formatted_number(total_ordred  - total_produced) %></strong></td>
       </tr>
       <% @clean_workorders.each_with_index do |clean_workorder, index| %>
         <tr>

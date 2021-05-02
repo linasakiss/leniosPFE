@@ -19,7 +19,8 @@
     <% else %>
       <div class="input-field" >
         <p> <%= f.label :article %></p>
-        <%= text_field_tag :product_name, nil, type: 'search', required: true, placeholder: 'Article...', autocomplete: 'off', value: @transaction.product.try(:name) %>
+        <%= f.collection_select :product_id, Product.all, :id, :name, {prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default' %>
+
       </div>
     <% end %>
     <div class="input-field" >
@@ -53,7 +54,7 @@
           <% else %>
               <%= f.hidden_field :transaction_type, value: transaction_type %>
               <%= f.label :numero_de_commande %>
-              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] }, class: 'select2 browser-default' %>
+              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] || @transaction.order_id }, class: 'select2 browser-default' %>
           <% end %>
           <%= f.hidden_field :user_id, value: current_user.id %>
         </p>

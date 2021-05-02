@@ -55,6 +55,8 @@
       </div>
     </div>
 
+    <%= link_to icon('keyboard_arrow_left'), :back, class: 'btn-floating grey accent-2 tooltipped', style: 'position:fixed;bottom: 25px; left: 25px;', 'data-position': 'top', "data-tooltip": t('.tooltip_back') %>
+
     <% unless controller_name == 'sessions' || controller_name == 'passwords'  %>
       <% unless current_user.password_changed %>
         <%= render 'shared/change_password' %>

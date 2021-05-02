@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_02_02_125751) do
+ActiveRecord::Schema.define(version: 2021_05_01_184617) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -352,6 +352,7 @@ ActiveRecord::Schema.define(version: 2021_02_02_125751) do
     t.datetime "updated_at", null: false
     t.boolean "final_product", default: false
     t.boolean "raw_material", default: false
+    t.string "color"
   end
 
   create_table "productions", force: :cascade do |t|
@@ -582,6 +583,7 @@ ActiveRecord::Schema.define(version: 2021_02_02_125751) do
     t.bigint "user_id"
     t.bigint "machine_id"
     t.boolean "internal", default: false
+    t.float "produced_quantity", default: 0.0
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"

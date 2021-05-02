@@ -20,25 +20,21 @@ class Workorder < ApplicationRecord
     user&.firstname
   end
 
-  def produced
-    @produced ||= productions.where(product: product).sum(:quantity).to_i
-  end
-
   def remaining
-    rest = quantity - produced
+    rest = quantity - produced_quantity
     return 0 if rest.negative?
 
     rest
   end
 
   def complete?
-    return true if produced >= quantity && machine.nil?
+    return true if produced_quantity >= quantity && machine.nil?
 
     false
   end
 
   def open?
-    return true if produced < quantity
+    return true if produced_quantity < quantity
 
     false
   end

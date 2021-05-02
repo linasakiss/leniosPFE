@@ -494,6 +494,8 @@ de:
       edit:
         link: Zurück
         panel_heading: Ändern Sie eine Artikelkategorie
+      form:
+        choose_color: Kategorie Farbe Auswählen
       header:
         delete: Löschen
         edit: Bearbeiten
@@ -635,6 +637,7 @@ de:
           choose_order: Bestellung wählen
           date: Datum
           quantity: Menge
+          select_product: Artikel Auswählen
           submit_btn: Bestätigen
       index:
         all_transactions: Alle Bewegungen
@@ -649,7 +652,7 @@ de:
         order: 'Auftrag:'
       update:
         alert: Ein Fehler ist aufgetreten
-        transaction_alert: Änderung abgebrochen, der ausgewählte Artikel wurde nicht gefunden. Bitte fügen Sie den Artikel zuerst dem System hinzu
+        notice: Lager Bewegung wurde erfolgreich geändert
       update_destination_warehouse:
         intern_transaction_from: Interne Warentransfer von
         intern_transaction_to: Interne Warentransfer an
@@ -965,6 +968,8 @@ de:
         bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
         company_name: Firmenname
   layouts:
+    backend:
+      tooltip_back: Zurück
     frontend:
       Features: Module
       Visit: Tour

@@ -23,7 +23,7 @@ class Production < ApplicationRecord
   validates_associated :wastes
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
-
+  after_save :calculate_produced_quantity
   around_update :run_important_update_callbacks
 
   def self.filtred_params(params)
@@ -85,6 +85,13 @@ class Production < ApplicationRecord
     return unless super
 
     I18n.l(super, format: :short)
+  end
+
+  def calculate_produced_quantity
+    return unless workorder
+
+    total_produced_quantity = workorder.productions.where(product_id: product_id).sum(:quantity)
+    workorder.update_column(:produced_quantity, total_produced_quantity)
   end
 
   def apply_company_automation_settings

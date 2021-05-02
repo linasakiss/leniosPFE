@@ -21,7 +21,6 @@ module Backend
 
     def create
       @transaction = @warehouse.transactions.new(transaction_params)
-      Transactions::Updater.product_finder(params[:product_name], @transaction)
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
 
@@ -40,14 +39,11 @@ module Backend
     def update
       transaction_type = @transaction.transaction_type
       Transactions::Updater.reset_quantities(@transaction)
-      product = Transactions::Updater.product_finder(params[:product_name], @transaction)
 
-      return redirect_to @warehouse, alert: t('.transaction_alert') if product.blank?
-
-      if @transaction.update(transaction_params.merge(product_id: product.id, transaction_type: transaction_type))
+      if @transaction.update(transaction_params.merge(transaction_type: transaction_type))
         return redirect_to @transaction.delivery_note if @transaction.delivery_note
 
-        redirect_to @warehouse
+        redirect_to @warehouse, notice: t('.notice')
       else
         render 'edit', alert: t('.alert')
       end
@@ -89,7 +85,7 @@ module Backend
     end
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :user_id, :product_name, :quantity, :transaction_type, :note, :order_id, :date)
+      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date)
     end
 
     def update_destination_warehouse
