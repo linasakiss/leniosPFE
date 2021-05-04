@@ -48,50 +48,51 @@
 
 <% if @categories_components_quantity.any? %>
 <div class="row mt-1">
-  <% @categories_components_quantity.sort.each do |product_category, component_quantities| %>
-    <div class="col s12 m4 xl3">
-      <div class="panel" >
-        <div class="panel-heading">
-          <h4><%= product_category %></h4>
-        </div>
-        <div class="panel-body pt-0 scroll-y" style="height:350px">
-          <% if component_quantities.any? %>
-            <table class="highlight responsive-table">
-              <thead>
-                <tr>
-                  <th><%= t('activerecord.attributes.production.product') %></th>
-                  <th><%= t('.consumed_quantity') %></th>
-                  <th><%= t('.wasted_quantity') %></th>
-                  <th><%= t('.waste_rate') %></th>
-                </tr>
-              </thead>
-
-              <tbody>
-                
-                <tr>
-                  <td><strong>Total</strong></td>
-                  <td><strong><%= formatted_number total_consumed = component_quantities.values.sum.round(2) %></strong></td>
-                  <td><strong><%= formatted_number total_wasted = @categories_components_waste[product_category].values.sum.round(2) %></strong></td>
-                  <td><strong><%= "#{total_wasted&.percent_of(total_consumed)&.round(2)} %" || '0 %' %></strong></td>
-                </tr>
-
-                <% component_quantities.each do |component, quantity| %>
+    <% @categories_components_quantity.sort.each do |product_category, component_quantities| %>
+      <div class="col s12 m4 xl3">
+        <div class="panel" style="border-top: 4px solid <%= @colors[product_category]%>;border-bottom: 4px solid <%= @colors[product_category]%>">
+          <div class="panel-heading">
+            <h4><%= product_category %></h4>
+          </div>
+          <div class="panel-body pt-0 scroll-y" style="height:350px">
+            <% if component_quantities.any? %>
+              <table class="highlight responsive-table">
+                <thead>
                   <tr>
-                    <td><%=  component %></td>
-                    <td><%= formatted_number quantity&.round(2) %></td>
-                    <td><%= formatted_number @categories_components_waste[product_category][component]&.round(2) || 0 %></td>
-                    <td><%= "#{ @categories_components_waste[product_category][component]&.percent_of(quantity)&.round(2) } %" || '0 %' %></td>  
+                    <th><%= t('activerecord.attributes.production.product') %></th>
+                    <th><%= t('.consumed_quantity') %></th>
+                    <th><%= t('.wasted_quantity') %></th>
+                    <th><%= t('.waste_rate') %></th>
                   </tr>
-                <% end %>
-              </tbody>
-            </table>
-          <% else %>
-            <%= render 'bi/shared/blank' %>
-          <% end %>
+                </thead>
+
+                <tbody>
+
+                  <tr>
+                    <td><strong>Total</strong></td>
+                    <td><strong><%= formatted_number total_consumed = component_quantities.values.sum.round(2) %></strong></td>
+                    <td><strong><%= formatted_number total_wasted = @categories_components_waste[product_category].values.sum.round(2) %></strong></td>
+                    <td><strong><%= "#{total_wasted&.percent_of(total_consumed)&.round(2)} %" || '0 %' %></strong></td>
+                  </tr>
+
+                  <% component_quantities.each do |component, quantity| %>
+                    <tr>
+                      <td><%=  component %></td>
+                      <td><%= formatted_number quantity&.round(2) %></td>
+                      <td><%= formatted_number @categories_components_waste[product_category][component]&.round(2) || 0 %></td>
+                      <td><%= "#{ @categories_components_waste[product_category][component]&.percent_of(quantity)&.round(2) } %" || '0 %' %></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            <% else %>
+              <%= render 'bi/shared/blank' %>
+            <% end %>
+          </div>
         </div>
       </div>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 </div>
 <% else %>
   <div class="row mt-1">
@@ -110,6 +111,3 @@
     $('.container').css('max-width', '2000px');
   });
 </script>
-
-
-
