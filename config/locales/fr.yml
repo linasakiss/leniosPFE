@@ -968,6 +968,8 @@ fr:
         bivision_power: Démontrez votre puissance d'innovation et de gestion moderne.
         company_name: Nom de la société
   layouts:
+    backend:
+      tooltip_back: Revenir à la page précédente
     frontend:
       Features: Fonctionnalités
       Visit: Aperçu

@@ -968,6 +968,8 @@ de:
         bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
         company_name: Firmenname
   layouts:
+    backend:
+      tooltip_back: Zurück
     frontend:
       Features: Module
       Visit: Tour
