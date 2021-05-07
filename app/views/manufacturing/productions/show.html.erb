@@ -78,35 +78,9 @@
   </div>
 </div>
 
-<div class="panel">
-  <div class="panel-heading">
-    <h4><%= t('.wastes') %> </h4>
-  </div>
-  <div class="panel-body center-align">
-    <% if @production.wastes.any? %>
-      <table class="highlight responsive-table">
-        <thead>
-          <tr>
-            <th><%= t('activerecord.attributes.waste.product') %></th>
-            <th><%= t('activerecord.attributes.waste.quantity') %></th>
-            <th><%= t('activerecord.attributes.waste.unit') %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @production.wastes.each do |waste| %>
-            <tr>
-              <td><%= waste.product.try(:name) %></td>
-              <td><%= formatted_number waste.quantity %></td>
-              <td><%= waste.unit %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    <% else %>
-      <%= t('.no_wastes') %>
-    <% end %>
-  </div>
-</div>
+<%= render 'consumed_articles' %>
+<%= render 'wastes' %>
+
 <% if false %>
   <!-- Revoir code apres ajout des productions -->
   <div class="panel">

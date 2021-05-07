@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_01_184617) do
+ActiveRecord::Schema.define(version: 2021_05_06_193623) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -104,6 +104,19 @@ ActiveRecord::Schema.define(version: 2021_05_01_184617) do
     t.integer "company_id"
     t.index ["company_id"], name: "index_company_users_on_company_id"
     t.index ["user_id"], name: "index_company_users_on_user_id"
+  end
+
+  create_table "consumed_articles", force: :cascade do |t|
+    t.bigint "production_id"
+    t.float "quantity"
+    t.float "cost"
+    t.float "scrap_rate"
+    t.string "unit"
+    t.bigint "product_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_consumed_articles_on_product_id"
+    t.index ["production_id"], name: "index_consumed_articles_on_production_id"
   end
 
   create_table "customers", force: :cascade do |t|
@@ -593,6 +606,8 @@ ActiveRecord::Schema.define(version: 2021_05_01_184617) do
   end
 
   add_foreign_key "companies", "company_types"
+  add_foreign_key "consumed_articles", "productions"
+  add_foreign_key "consumed_articles", "products"
   add_foreign_key "customers", "companies"
   add_foreign_key "downtimes", "downtime_issues"
   add_foreign_key "downtimes", "machines"

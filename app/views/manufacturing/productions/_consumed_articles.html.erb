@@ -1,0 +1,33 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.title') %> </h4>
+  </div>
+  <div class="panel-body center-align">
+    <% if @production.consumed_articles.any? %>
+      <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.consumed_article.product') %></th>
+            <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
+            <th><%= t('activerecord.attributes.consumed_article.cost') %></th>
+            <th><%= t('activerecord.attributes.consumed_article.unit') %></th>
+            <th><%= t('activerecord.attributes.consumed_article.scrap_rate') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @production.consumed_articles.each do |consumed_article| %>
+            <tr>
+              <td><%= consumed_article.product.try(:name) %></td>
+              <td><%= formatted_number consumed_article.quantity %></td>
+              <td><%= formatted_number(consumed_article&.cost.round(3) || 0) %></td>
+              <td><%= consumed_article.unit %></td>
+              <td><%= consumed_article.scrap_rate %> %</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <%= t('.nothing_consumed') %>
+    <% end %>
+  </div>
+</div>
