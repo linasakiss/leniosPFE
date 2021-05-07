@@ -70,7 +70,7 @@
               </div>
               <div class="col s4  left-align">
                 <%= waste_fields.label :unit %>
-                <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s )%>
+                <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
               </div>
             <% end %>
           <% else %>

@@ -1,114 +1,124 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link t('backend.breadcrumb.warehouses.stock_management'), stock_warehouses_overview_path %>
-    <%= bc_link @warehouse.name %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.warehouses.stock_management'), stock_warehouses_overview_path %>
+  <%= bc_link @warehouse.name %>
 <% end %>
-
 <% content_for :subnav do %>
+  <div>
+    <h4 style="font-weight:600;color:grey;font-size:18px"> <%= @warehouse.name %></h4>
+  </div>
   <div class="center-align">
     <%= link_to icon('delete_forever', 'left') + t('.delete_warehouse'),  @warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn red accent-2" %>
   </div>
   <br>
 <% end %>
-
-<div class="panel">
-    <div class="panel-heading">
-      <h4><%= t('.panel_heading') %></h4>
-      <div class="action-box">
-        <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
+<div class="row">
+  <div class="col m6 l6 s12">
+    <div class="panel">
+      <div class="panel-heading">
+        <h4><%= t('.panel_heading') %></h4>
+        <div class="action-box">
+          <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="row">
+          <div class="col m6 s12">
+            <dl class="info-caption">
+              <dt><%= @warehouse.name %></dt>
+              <dd><%= t('activerecord.attributes.warehouse.name') %></dd>
+            </dl>
+          </div>
+          <div class="col m6 s12">
+            <dl class="info-caption">
+              <dt class="grey-text"><%= @warehouse.description %></dt>
+              <dd><%= t('activerecord.attributes.warehouse.description') %></dd>
+            </dl>
+          </div>
+          <div class="col s12 center-align">
+            <dl class="info-caption">
+              <dt class="grey-text"><%= @warehouse.note %></dt>
+              <dd><%= t('activerecord.attributes.warehouse.note') %></dd>
+            </dl>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="panel-body">
-        <div class="row">
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @warehouse.name %></dt>
-                    <dd><%= t('activerecord.attributes.warehouse.name') %></dd>
-                </dl>
-            </div>
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt class="grey-text"><%= @warehouse.description %></dt>
-                    <dd><%= t('activerecord.attributes.warehouse.description') %></dd>
-                </dl>
-            </div>
-            <div class="col s12 center-align">
-                <dl class="info-caption">
-                    <dt class="grey-text"><%= @warehouse.note %></dt>
-                    <dd><%= t('activerecord.attributes.warehouse.note') %></dd>
-                </dl>
-            </div>
-        </div>
+  </div>
+
+  <div class="col m6 l6 s12">
+    <div class="panel">
+      <div class="panel-body">
         <div class="row center-align">
           <br>
-          <div class="col m3 s12 center-align">
+          <div class="col m6 s12 center-align">
             <%= link_to icon('add_box', 'left') + t('.add_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'),remote: true, class: 'waves-effect waves-light btn light-green modal-trigger', "data-target": "modal-transaction" %>
-            <br><br>
+            <br>
+            <br>
           </div>
           <div class="col m6 s12 center-align">
-            <%= link_to icon('swap_horiz', 'left') + t('.transfer_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'),remote: true, class: 'waves-effect waves-light btn orange accent-2 modal-trigger', "data-target": "modal-transaction" %>
-              <br><br>
-          </div>
-          <div class="col m3 s12 center-align">
             <%= link_to icon('indeterminate_check_box', 'left') + t('.stock_exit'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),remote: true, class: 'waves-effect waves-light btn red accent-2 modal-trigger', "data-target": "modal-transaction" %>
-              <br><br>
+            <br>
+            <br>
+          </div>
+          <div class="col m12 s12 center-align">
+            <%= link_to icon('swap_horiz', 'left') + t('.transfer_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'),remote: true, class: 'waves-effect waves-light btn orange accent-2 modal-trigger', "data-target": "modal-transaction" %>
+            <br>
+            <br>
           </div>
         </div>
         <div class="row center-align">
-          <div class="col m6 s12 center-align">
+          <div class="col m7 s12 center-align">
             <%= link_to icon('local_shipping', 'left') + t('.add_delivery_note'), new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn' %>
-            <br><br>
+            <br>
+            <br>
           </div>
-          <div class="col m6 s12 center-align">
+          <div class="col m5 s12 center-align">
             <%= link_to icon('library_books', 'left') + t('.add_inventory'), new_warehouse_inventory_path(@warehouse), class: 'waves-effect waves-light btn purple lighten-1' %>
-            <br><br>
+            <br>
+            <br>
           </div>
-
         </div>
+      </div>
     </div>
+  </div>
 </div>
-
 <%= render 'backend/warehouses/products', warehouse: @warehouse %>
-
 <div class="panel">
-    <div class="panel-heading">
-        <h4><%= t('.last_transactions') %></h4>
-    </div>
-    <div class="panel-body">
-      <% if @transactions.any? %>
-        <table class="highlight responsive-table">
-          <%= render 'backend/transactions/header', show_warehouse: false %>
-          <tbody>
-              <%= render @transactions, show_warehouse: false %>
-          </tbody>
-        </table>
-        <br>
-        <div class="row center-align">
-            <%= link_to t('.link4'), warehouse_transactions_path(@warehouse), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger" %>
+  <div class="panel-heading">
+    <h4><%= t('.last_transactions') %></h4>
+  </div>
+  <div class="panel-body">
+    <% if @transactions.any? %>
+      <table class="highlight responsive-table">
+        <%= render 'backend/transactions/header', show_warehouse: false %>
+        <tbody>
+          <%= render @transactions, show_warehouse: false %>
+        </tbody>
+      </table>
+      <br>
+      <div class="row center-align">
+        <%= link_to t('.link4'), warehouse_transactions_path(@warehouse), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger" %>
+      </div>
+    <% else %>
+      <div class="row">
+        <div class="col s12 center-align">
+          <%= t('.warehouse_text') %>
         </div>
-      <% else %>
-        <div class="row">
-          <div class="col s12 center-align">
-            <%= t('.warehouse_text') %>
-          </div>
-        </div>
-      <% end %>
-    </div>
+      </div>
+    <% end %>
+  </div>
 </div>
-
+ 
 <%= render 'stock/inventories/panel' %>
-
 <%= link_to t('.back'), stock_warehouses_overview_path %>
-
 <!-- ADD this for (remote) modal transaction forms -->
-
 <div id="modal-transaction" class="modal remote-modal">
   <%= render 'shared/modal_loading' %>
 </div>
 <!--  -->
-
 <script type="text/javascript">
-    $(document).ready(function(){
-      $('.modal').modal();
-    });
+  $(document).ready(function(){
+    $('.modal').modal();
+  });
 </script>

@@ -77,7 +77,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     expect(page).to have_text(@product.name)
     expect(page).to have_text('5,3')
     expect(page).to have_text('component-a-1')
-    expect(page).to have_text('kg')
+    expect(page).to have_text('pcs')
   end
 
   # it 'enables me to duplicate workorders' do

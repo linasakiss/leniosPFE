@@ -23,6 +23,12 @@ fr:
         portals: Portails
         stock: Stock
         supply: Achats
+      consumed_article:
+        cost: Couts
+        product: Article
+        quantity: Quantitée
+        scrap_rate: Taux de déchet
+        unit: Unité
       customer:
         contact_name: Nom du contact
         email: E-mail
@@ -1098,6 +1104,9 @@ fr:
         in_production: En Production
         pending: En Attente
     productions:
+      consumed_articles:
+        nothing_consumed: Aucuns articles consommés
+        title: Matière première / Composante consommées
       create:
         alert: Un problème est survenu, la production n'a pas été créée
         notice: Production a été crée avec succès
@@ -1108,6 +1117,7 @@ fr:
         back: Vers details de la production
         panel_heading: Modifier la production
       form:
+        choose_unit: Choisir l'unité
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       index:
         add_production: Ajouter une Production
@@ -1120,12 +1130,13 @@ fr:
         confirm_delete: Voulez-vous vraiment supprimer ce rapport définitivement?
         delete_production: Supprimer La Production
         edit_production: Modifier La Production
-        no_wastes: Pas de déchets enregistrés pour cette production
         panel_heading: Rapport de Production N˚
-        wastes: Déchets
       update:
         alert: Un problème est survenu, la production n'a pas été modifiée
         notice: La Production a été modifiée avec succès
+      wastes:
+        no_wastes: Pas de déchets enregistrés pour cette production
+        wastes: Déchets
     workorders:
       add_production:
         success: Rapport de Production a été ajouté avec succés
