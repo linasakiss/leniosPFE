@@ -23,6 +23,12 @@ de:
         portals: Portale
         stock: Lagerbestand
         supply: Einkauf
+      consumed_article:
+        cost: Kosten
+        product: Artikel
+        quantity: Menge
+        scrap_rate: Abfall Rate
+        unit: Unité
       customer:
         contact_name: Kontaktname
         email: E-Mail
@@ -1098,6 +1104,9 @@ de:
         in_production: In Produktion
         pending: Warteschlange
     productions:
+      consumed_articles:
+        nothing_consumed: Kein Material Verbrauch
+        title: Verbrauchtes Material
       create:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht erstellt
         notice: Produktion wurde erfolgreich erstellt
@@ -1108,6 +1117,7 @@ de:
         back: Zu den Details der Produktion
         panel_heading: Ändern Sie die Produktion
       form:
+        choose_unit: Einheit Auswählen
         this_product_has_no_components_defined: la matière première ou composante de ce produit ne sont pas definit.
       index:
         add_production: Fügen Sie eine Produktion hinzu
@@ -1120,12 +1130,13 @@ de:
         confirm_delete: Confirm delete
         delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
-        no_wastes: Kein Abfall
         panel_heading: Angaben zur Produktions-ID
-        wastes: Abfall
       update:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
         notice: Die Produktion wurde erfolgreich geändert
+      wastes:
+        no_wastes: Kein Abfall
+        wastes: Abfall
     workorders:
       add_production:
         success: Produktionsbericht wurde erfolgreich hinzugefügt.

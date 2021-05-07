@@ -12,6 +12,7 @@ class Production < ApplicationRecord
 
   has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :nullify
   has_many :wastes, dependent: :destroy
+  has_many :consumed_articles, dependent: :destroy
   accepts_nested_attributes_for :wastes
 
   has_paper_trail on: [:update]
@@ -23,7 +24,7 @@ class Production < ApplicationRecord
   validates_associated :wastes
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
-  after_save :calculate_produced_quantity
+  after_save :calculate_workorder_produced_quantity, :calculate_and_save_consumed_articles
   around_update :run_important_update_callbacks
 
   def self.filtred_params(params)
@@ -87,11 +88,22 @@ class Production < ApplicationRecord
     I18n.l(super, format: :short)
   end
 
-  def calculate_produced_quantity
+  def calculate_workorder_produced_quantity
     return unless workorder
 
     total_produced_quantity = workorder.productions.where(product_id: product_id).sum(:quantity)
     workorder.update_column(:produced_quantity, total_produced_quantity)
+  end
+
+  def calculate_and_save_consumed_articles
+    product.final_product_associations.includes(:component).find_each do |association|
+      waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
+      consumed_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)
+      price = Price.where('created_at >= ?', Date.parse(date)).where(product_id: association.component_id, price_type: 0).order(created_at: :asc).last&.amount || 0
+      consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
+        consumed_article.update_columns(quantity: consumed_quantity, scrap_rate: (waste_quantity / consumed_quantity), unit: association.unit, cost: (consumed_quantity * price))
+      end
+    end
   end
 
   def apply_company_automation_settings
@@ -116,6 +128,7 @@ class Production < ApplicationRecord
 
   private
 
+  # Move this function to consumed_articles
   def create_raw_material_transactions
     product.final_product_associations.includes(:component).find_each do |association|
       target_warehouse_id = association.component.default_warehouse_id || user.company.production_auto_sync_raw_material_default_warehouse_id
@@ -134,6 +147,7 @@ class Production < ApplicationRecord
     warehouse_transaction = warehouse_transactions.find_by(product: product)&.destroy
   end
 
+  # Move this function to consumed_articles
   def delete_raw_material_transactions
     product.final_product_associations.includes(:component).find_each do |association|
       warehouse_transactions.find_by(product: association.component)&.tap do |warehouse_transaction|
@@ -150,6 +164,7 @@ class Production < ApplicationRecord
     transaction.update(quantity: quantity)
   end
 
+  # Move this function to consumed_articles
   def reset_raw_material_transactions
     return unless warehouse_transactions.where(transaction_type: :out).count > 0
 

@@ -64,7 +64,7 @@ module Manufacturing
       @production = Production.new
       @origin_path = params[:origin_path]
       @users = User.with_any_role(:production, :production_admin)
-      @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
+      @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit) }
     end
 
     def set_workorder_to_waiting
