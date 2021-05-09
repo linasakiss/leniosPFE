@@ -82,9 +82,8 @@ a {
 
 /* 12dp elevation modified*/
 .z-depth-3 {
-  box-shadow: 0 8px 17px 2px rgba(0,0,0,0.14),
-              0 3px 14px 2px rgba(0,0,0,0.12),
-              0 5px 5px -3px rgba(0, 0, 0, 0.2);
+  -webkit-box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 10%);
+  box-shadow: 0 4px 24px 0 rgba(34, 41, 47, 10%);
 }
 
 /* 16dp elevation */
@@ -219,7 +218,7 @@ video.responsive-video {
 // Breadcrumbs
 .breadcrumb {
   font-size: 16px;
-  color: rgba(255,255,255, .7);
+  color: #6e6b7b;
 
   i,
   [class^="mdi-"], [class*="mdi-"],
@@ -246,7 +245,7 @@ video.responsive-video {
   }
 
   &:last-child {
-    color: #fff;
+    color: $secondary-color;
   }
 }
 

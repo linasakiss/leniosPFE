@@ -7,15 +7,12 @@
   <% if @current_company.company_type.stock && user_has_role_stock? %>
     <div class="col s12 m6 xl4">
       <%= link_to stock_warehouses_overview_path do %>
-        <div class="card bivision-border-bottom hoverable">
-          <div class="card-image video-bg-color">
-            <%= video_tag 'animations/stock_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
-            <span class="card-title"><%= t('.stock') %></span>
+        <div class="card bivision-border hoverable module-card video-bg-color">
+          <div class="card-image video-bg-color bivision-border">
+            <%= video_tag 'animations/stock_small.mp4', autoplay: true, muted: true, loop: true, width: '100%', class: 'bivision-border' %>
           </div>
-          <div class="card-content">
-            <div class="stock-header-deco"></div>
-            <p><%= t('.stock_management')%></p>
-          </div>
+          <span class="card-title"><%= t('.stock') %></span>
+          <p class="subtitle"><%= t('.stock_management') %></p>
         </div>
       <% end %>
     </div>
@@ -24,18 +21,15 @@
   <% if @current_company.company_type.ordering  && user_has_role_orders? %>
     <div class="col s12 m6 xl4">
       <%= link_to board_orders_path do %>
-        <div class="card bivision-border-bottom hoverable">
-          <div class="card-image video-bg-color">
-            <%= video_tag 'animations/orders_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
-            <span class="card-title">
-              <%= render 'portal_core/backend/portal_orders/badge' %><br>
-              <%= t('.orders') %>
-            </span>
+        <div class="card bivision-border hoverable module-card video-bg-color">
+          <div class="card-image bivision-border">
+            <%= video_tag 'animations/orders_small.mp4', autoplay: true, muted: true, loop: true, width: '100%', class: 'bivision-border' %>
           </div>
-          <div class="card-content">
-           <div class="ordering-header-deco"></div>
-            <p><%= t('.orders_management') %> </p>
-          </div>
+          <span class="card-title">
+            <%= render 'portal_core/backend/portal_orders/badge' %><br>
+            <%= t('.orders') %>
+          </span>
+          <p class="subtitle"><%= t('.orders_management') %></p>
         </div>
       <% end %>
     </div>
@@ -44,15 +38,13 @@
   <% if @current_company.company_type.manufacturing && user_has_role_production? %>
     <div class="col s12 m6 xl4">
         <%= link_to production_board_path do %>
-          <div class="card bivision-border-bottom hoverable">
-            <div class="card-image video-bg-color">
+          <div class="card bivision-border hoverable module-card video-bg-color">
+            <div class="card-image bivision-border">
               <%= video_tag 'animations/production_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
-              <span class="card-title"><%= t('.manufacturing') %></span>
+              
             </div>
-            <div class="card-content">
-              <div class="production-header-deco"></div>
-              <p><%=  t('.manufacturing_management') %></p>
-            </div>
+            <span class="card-title"><%= t('.manufacturing') %></span>
+            <p class="subtitle"><%=  t('.manufacturing_management') %></p>
           </div>
         <% end %>
     </div>
@@ -62,15 +54,12 @@
     <% if @current_company.company_type.supply %>
       <div class="col s12 m6 xl4">
         <%= link_to board_purchase_orders_path do %>
-          <div class="card bivision-border-bottom hoverable">
-            <div class="card-image video-bg-color">
+          <div class="card bivision-border hoverable module-card video-bg-color">
+            <div class="card-image bivision-border">
               <%= video_tag 'animations/supply_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
-              <span class="card-title"><%= t('.supply') %></span>
             </div>
-            <div class="card-content">
-              <div class="stock-header-deco"></div>
-              <p><%= t('.supply_management')%></p>
-            </div>
+            <span class="card-title"><%= t('.supply') %></span>
+            <p class="subtitle"><%= t('.supply_management')%></p>
           </div>
         <% end %>
       </div>
@@ -79,15 +68,13 @@
     <% if @current_company.company_type.portals && current_user.has_role?(:administrator) %>
       <div class="col s12 m6 xl4">
         <%= link_to portals_path do %>
-          <div class="card bivision-border-bottom hoverable">
-            <div class="card-image video-bg-color">
+          <div class="card bivision-border hoverable module-card video-bg-color">
+            <div class="card-image bivision-border">
               <%= video_tag 'animations/portals_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
-              <span class="card-title"><%= t('.portals') %></span>
+              
             </div>
-            <div class="card-content">
-              <div class="ordering-header-deco"></div>
-              <p><%= t('.portals_management') %></p>
-            </div>
+            <span class="card-title"><%= t('.portals') %></span>
+            <p class="subtitle"><%= t('.portals_management') %></p>
           </div>
         <% end %>
       </div>
@@ -103,14 +90,12 @@
   <% unless @current_company.company_type.customer? %>
     <div class="col s12 m6 xl4">
       <%= link_to bi_manufacturing_products_path do%>
-        <div class="card bivision-border-bottom" >
-          <div class="card-image video-bg-color">
+        <div class="card bivision-border hoverable module-card video-bg-color" >
+          <div class="card-image bivision-border">
             <%= video_tag 'animations/bi_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
-            <span class="card-title"><%= t('.bi') %></span>
           </div>
-          <div class="card-content">
-            <p><%= t('.bi_center') %></p>
-          </div>
+          <span class="card-title"><%= t('.bi') %></span>
+          <p class="subtitle"><%= t('.bi_center') %></p>
         </div>
       <%end%>
     </div>

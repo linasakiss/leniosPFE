@@ -36,7 +36,7 @@ $primary-color: #030021 !default;
 $primary-color-light: lighten($primary-color, 15%) !default;
 $primary-color-dark: darken($primary-color, 15%) !default;
 
-$secondary-color: #1976d2 !default;
+$secondary-color: #5c69ce !default;
 $success-color: color("green", "base") !default;
 $error-color: color("red", "base") !default;
 $link-color: #04a3dc !default;
@@ -49,9 +49,9 @@ $error-color: #fd8383 !default;
 // Bivision Custom
 // ==========================================================================
 
-$primary-dark-bg: #060817;
-$secondary-dark-bg: #0e1726;
-$element-dark-bg: #1f2c42;
+$primary-dark-bg: #161d31;
+$secondary-dark-bg: #283046;
+$element-dark-bg: #343d55;
 $dark-border-color: #4e5154;
 
 $production-color: repeating-linear-gradient(
@@ -135,15 +135,15 @@ $button-floating-radius: 50% !default;
 
 // Bivison Customs
 
-$bivision-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
-$bivision-border-radius: 12px;
+$bivision-shadow: 0 4px 24px 0 rgba(34, 41, 47, 10%);
+$bivision-border-radius: .75rem;
 
 
 // 4. Cards
 // ==========================================================================
 
 $card-padding: 20px !default;
-$card-bg-color: #fff !default;
+$card-bg-color: #ffffff !default;
 $card-link-color: color("orange", "accent-2") !default;
 $card-link-color-light: lighten($card-link-color, 20%) !default;
 
@@ -290,9 +290,9 @@ $navbar-line-height: $navbar-height !default;
 $navbar-height-mobile: 56px !default;
 $navbar-line-height-mobile: $navbar-height-mobile !default;
 $navbar-font-size: 1rem !default;
-$navbar-font-color: white !default;
+$navbar-font-color: #6e6b7b !default;
 $navbar-brand-font-size: 2.1rem !default;
-$navbar-bg-color: #060817 !default;
+$navbar-bg-color: #ffffff !default;
 
 // 14. Side Navigation
 // ==========================================================================
@@ -322,7 +322,7 @@ $spinner-default-color: $secondary-color !default;
 // 17. Tabs
 // ==========================================================================
 
-$tabs-underline-color: $secondary-color!default;
+$tabs-underline-color: $secondary-color !default;
 $tabs-text-color: $primary-color !default;
 $tabs-bg-color: #fff !default;
 
