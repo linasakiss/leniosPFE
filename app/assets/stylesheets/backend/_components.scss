@@ -808,16 +808,23 @@
         border-radius: $bivision-border-radius;
     }
 
-    .card-title{
-        bottom: 18px;
-        line-height: 34px;
-    }
     .subtitle{
         color: grey;
         font-size: 16px;  
         position: absolute;
         bottom: -5px;
         left: 20px;
+    }
+
+    .card-title {
+        bottom: 18px;
+        line-height: 34px;
+        color: $card-bg-color;
+        position: absolute;
+        left: 0;
+        max-width: 100%;
+        padding: $card-padding;
+        font-size: xx-large;
     }
 }
 
