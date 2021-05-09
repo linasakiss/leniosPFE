@@ -11,7 +11,7 @@
 <nav class="bivision-shadow">
     <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
     
-    <a class="brand-logo" href="/"><%= image_tag 'logo-square.png', height: '32px' %> Leanios</a>
+    <a class="brand-logo" href="/"><%= image_tag 'icon-192x192.png', height: '32px' %> Leanios</a>
     <% if content_for? :breadcrumb %>
         <div class="breadcrumb-wrapper hide-on-small-only">
             <div class="center-align">
@@ -31,9 +31,11 @@
 </nav>
 
 <% if content_for? :subnav %>
+    <div class="subnav-bg">
+    </div>
     <div class="subnav valign-wrapper bivision-shadow">
         <%= yield :subnav %>
-    </div> 
+    </div>
 <% end %>
 
 <!-- SideNAV-->

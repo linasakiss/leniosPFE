@@ -3,7 +3,7 @@
 :focus {outline:none;}
 
 body{
-  background-color: #ecebef;
+  background-color: #f8f8f8;
   font-weight: 300;
 
   @media (prefers-color-scheme: dark) {
@@ -101,7 +101,6 @@ a{
 
 nav{
     position: fixed;
-    top: 0px;
     z-index: 10;
     // border-bottom-right-radius: 16px;
     // border-bottom-left-radius: 16px;
@@ -130,10 +129,10 @@ nav{
 }
 
 .content{
-  margin-top: 68px;
+  margin-top: 76px;
 
   &.subnav-margin{
-    margin-top: 120px !important;
+    margin-top: 150px !important;
     padding-top: 10px !important;
 
     &.extra-margin{
@@ -152,7 +151,7 @@ nav{
 .tabs-panel{
   position: fixed;
   overflow: hidden;
-  height: 89vh;
+  height: 82vh;
   right: 6px;
   width: inherit;
   box-shadow: $bivision-shadow;

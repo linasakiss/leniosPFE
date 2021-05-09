@@ -1,23 +1,39 @@
 // SubNavigation
+.subnav-bg{
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 110px;
+    background: $secondary-color;
+    position: fixed;
+    z-index: 2;
+}
 
 .subnav{
     position: fixed;
-    width: 100%;
+    width: auto;
+    left: 1.7rem;
+    right: 1.7rem;
+    border-radius: $bivision-border-radius;
+    box-shadow: $bivision-shadow;
     z-index: 5;
-    top: $navbar-height;
-    padding: 5px;
+    top: $navbar-height + 18px;
+    padding: 8px;
     display: flex;
     justify-content: space-around;
 
     background-color: #fafafa;
 
     @media (prefers-color-scheme: dark) {
-        background-color: rgb(26, 28, 45);
+        background-color: $secondary-dark-bg;
     }
     // background: linear-gradient(90deg,  #243552 50%, rgba(0,212,255,1) 100%);
 
     @media (max-width: 600px){
-        top: $navbar-height-mobile;
+        top: $navbar-height-mobile + 13px;
+        left: 1rem;
+        right: 1rem;
     }
 
     div{
@@ -78,7 +94,7 @@
     padding: 0;
     overflow-x: auto;
     position: sticky;
-    top: 120px;
+    top: 142px;
     background-color: whitesmoke;
     z-index: 2;
 
@@ -342,7 +358,7 @@
     box-shadow: $bivision-shadow;
     margin-bottom: 20px;
     border-radius: $bivision-border-radius;
-    background-color: white;
+    background-color: #ffffff;
 
     @media (prefers-color-scheme: dark) {
         background-color: $secondary-dark-bg;
@@ -526,7 +542,7 @@
 //Workorders
 
 .full-height-scrollable-column{
-    height: 90vh;
+    height: 86vh;
     overflow-y: auto;
 }
 
@@ -627,6 +643,7 @@
         margin-bottom: 20px !important;
         padding-top: 44px;
         z-index: 1;
+        background: #f5eed8;
         clip: rect(0px,0px,0px,0px);
         box-sizing: border-box;
         min-height: 330px;
@@ -780,6 +797,28 @@
 .small-note{
     font-size: 10px;
     color: grey;
+}
+
+.module-card{
+    height: 260px;
+    width: 100%;
+    border-radius: $bivision-border-radius;
+
+    video{
+        border-radius: $bivision-border-radius;
+    }
+
+    .card-title{
+        bottom: 18px;
+        line-height: 34px;
+    }
+    .subtitle{
+        color: grey;
+        font-size: 16px;  
+        position: absolute;
+        bottom: -5px;
+        left: 20px;
+    }
 }
 
 .jumbotron{

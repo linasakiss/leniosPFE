@@ -13,15 +13,19 @@ nav {
     }
   }
 
+  top: 0rem;
+  border-radius: .357rem;
   color: $navbar-font-color;
   @extend .z-depth-1;
   background-color: $navbar-bg-color;
   width: 100%;
   height: $navbar-height-mobile;
   line-height: $navbar-line-height-mobile;
+  box-shadow: $bivision-shadow;
 
   @media (prefers-color-scheme: dark) {
     border-bottom: 2px solid $dark-border-color;
+    background-color: $secondary-dark-bg
   }
 
 
@@ -65,13 +69,17 @@ nav {
   // Logo
   .brand-logo {
     position: absolute;
-    color: white;
+    color: #6e6b7b;
     display: inline-block;
     font-size: 1.5rem;
     font-weight: 600;
     padding: 0;
     margin-left: 0px;
 
+    @media (prefers-color-scheme: dark) {
+      color: #d0d2d6;
+    }
+    
     img {
       margin-right: 10px;
     }

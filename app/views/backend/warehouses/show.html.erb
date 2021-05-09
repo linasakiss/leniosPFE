@@ -5,7 +5,7 @@
 <% end %>
 <% content_for :subnav do %>
   <div>
-    <h4 style="font-weight:600;color:grey;font-size:18px"> <%= @warehouse.name %></h4>
+    <h4 class="hide-on-small-only" style="font-weight:600;color:grey;font-size:18px"> <%= @warehouse.name %></h4>
   </div>
   <div class="center-align">
     <%= link_to icon('delete_forever', 'left') + t('.delete_warehouse'),  @warehouse, method: :delete, data: { confirm: t('.confirm') }, class: "btn red accent-2" %>
@@ -13,7 +13,7 @@
   <br>
 <% end %>
 <div class="row">
-  <div class="col m6 l6 s12">
+  <div class="col m6 l6 s12 pl-0">
     <div class="panel">
       <div class="panel-heading">
         <h4><%= t('.panel_heading') %></h4>
@@ -46,7 +46,7 @@
     </div>
   </div>
 
-  <div class="col m6 l6 s12">
+  <div class="col m6 l6 s12 pr-0">
     <div class="panel">
       <div class="panel-body">
         <div class="row center-align">

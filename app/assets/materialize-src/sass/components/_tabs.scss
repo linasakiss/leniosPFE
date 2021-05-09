@@ -51,11 +51,11 @@
     a {
       &:focus,
       &:focus.active {
-        background-color: transparentize($tabs-underline-color, .8);
+        background-color: #f1f1f1;
         outline: none;
 
         @media (prefers-color-scheme: dark) {
-          background-color: #242425;
+          background-color: $element-dark-bg;
         }
       }
 
@@ -65,7 +65,7 @@
         color: $secondary-color;
 
         @media (prefers-color-scheme: dark) {
-          background-color: #242425;
+          background-color: $element-dark-bg;
         }
       }
 
