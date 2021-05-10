@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout:v1.2.0
         with:
           fetch-depth: 1
 
@@ -31,9 +31,6 @@ jobs:
 
       - name: Set up chart-testing
         uses: helm/chart-testing-action@v2.0.1
-
-      - name: see files
-        run: ls -alh 
 
       - name: Run chart-testing (lint)
         run: ct lint  --debug  --chart-dirs helm_chart
