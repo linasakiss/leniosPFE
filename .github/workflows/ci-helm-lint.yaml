@@ -32,5 +32,8 @@ jobs:
       - name: Set up chart-testing
         uses: helm/chart-testing-action@v2.0.1
 
+      - name: see files
+        run: ls -alh 
+
       - name: Run chart-testing (lint)
         run: ct lint --chart-dirs helm_chart
