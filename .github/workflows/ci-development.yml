@@ -3,13 +3,11 @@ name: CI-DEVELOPMENT
 on:
   push:
     branches:
-      - master
-      - develop
+      - main
 
   pull_request:
     branches:
-      - develop
-      - master
+      - main
 
 jobs:
   rspec:
