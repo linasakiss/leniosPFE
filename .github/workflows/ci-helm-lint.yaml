@@ -18,7 +18,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v2
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Set up Helm
         uses: azure/setup-helm@v1
@@ -36,4 +36,4 @@ jobs:
         run: ls -alh 
 
       - name: Run chart-testing (lint)
-        run: ct lint --chart-dirs helm_chart
+        run: ct lint  --debug  --chart-dirs helm_chart
