@@ -99,7 +99,7 @@ class Production < ApplicationRecord
     product.final_product_associations.includes(:component).find_each do |association|
       waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
       consumed_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)
-      price = Price.where('created_at >= ?', Date.parse(date)).where(product_id: association.component_id, price_type: 0).order(created_at: :asc).last&.amount || 0
+      price = date.present? ? (Price.where('created_at <= ?', Date.parse(date)).where(product_id: association.component_id, price_type: 0).order(created_at: :asc).last&.amount || 0) : 0
       consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
         consumed_article.update_columns(quantity: consumed_quantity, scrap_rate: (waste_quantity / consumed_quantity), unit: association.unit, cost: (consumed_quantity * price))
       end
