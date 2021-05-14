@@ -19,7 +19,7 @@
   <ul id='users-dropdown' class='dropdown-content'>
     <li><%= link_to t('.all_operators'), bi_manufacturing_machines_path(permitted_filter_params.except(:user_id)) %></li>
     <% User.with_any_role(:production, :production_admin, :administrator).each do |user| %>
-      <li><%= link_to user.full_name, bi_manufacturing_machines_path(permitted_filter_params.merge(user_id: user.id)), target: '_self' %></li>
+      <li><%= link_to user.full_name, bi_manufacturing_machines_path(permitted_filter_params.merge(user_id: user.id)), class: 'dropdown-button' %></li>
     <% end %>
   </ul>
 
@@ -123,5 +123,6 @@
     $('.container').css('width', '95%');
     $('.container').css('max-width', '2000px');
     $('.tabs').tabs('updateTabIndicator');
+   
   });
 </script>

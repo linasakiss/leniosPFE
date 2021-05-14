@@ -4,7 +4,7 @@ class Workorder < ApplicationRecord
   belongs_to :product
   belongs_to :user, optional: true
   belongs_to :machine, optional: true
-  has_many   :productions, dependent: :nullify
+  has_many :productions, dependent: :nullify
 
   validates :quantity, presence: true
   validates :quantity, numericality: { greater_than: 0.0 }

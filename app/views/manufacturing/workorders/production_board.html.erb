@@ -44,8 +44,11 @@
   </div>
 
   <div class="machines col m5 l7 s12 center-align full-height-scrollable-column">
-    <h5 class="dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
-    <small>( <%= l(Time.zone.now, format: :short) %> )</small>
+    <h5 class="header dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
+      <small>( <%= l(Time.zone.now, format: :short) %> )</small>
+      <div class="action-btn-left">
+        <%= link_to icon('home'), stock_warehouses_overview_path, remote: true, class: 'btn-floating blue tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
+      </div>
     </h5>
     <% @machines.each do |machine| %>
       <div class="col s12 m12 l6" id="machine-<%= machine.id %> ">
@@ -85,10 +88,6 @@
       <%= render @closed_workorders %>
     </div>
   </div>
-</div>
-
-<div class="fixed-action-btn">
-  <%= link_to icon('home', 'large'), stock_warehouses_overview_path, remote: true, class: 'btn-floating btn-large blue tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
 </div>
 
 <!-- ADD this for (remote) modal Workorder extended -->

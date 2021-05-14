@@ -634,6 +634,20 @@
     flex-wrap: wrap;
     background-color: #f7d2597a;
     
+    .header{
+        position: sticky;
+        top: 0px;
+        z-index: 2;
+        background-color: #f7e6b0;
+        padding: 0.5rem;
+
+        .action-btn-left{
+            position: absolute;
+            top: 6px;
+            left: 0px;
+        }
+    }
+    
     h5{
         color: #4a4949;
         font-weight: 700;

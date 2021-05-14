@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_06_193623) do
+ActiveRecord::Schema.define(version: 2021_05_11_222533) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -631,7 +631,6 @@ ActiveRecord::Schema.define(version: 2021_05_06_193623) do
   add_foreign_key "productions", "orders"
   add_foreign_key "productions", "products"
   add_foreign_key "productions", "users"
-  add_foreign_key "productions", "workorders"
   add_foreign_key "products", "companies"
   add_foreign_key "products", "product_categories"
   add_foreign_key "products", "warehouses", column: "default_warehouse_id"
