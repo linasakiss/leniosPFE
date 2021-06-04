@@ -1,0 +1,27 @@
+$("#modal-operation-body").html("<%= j render 'backend/operations/form' %>");
+
+$('.collapsible').collapsible();
+
+Numerous.init({
+  'operations-machines' : {
+    'add' : function(form){
+      $('.select2').select2();
+    },
+    'remove' : function(form){
+      $('.numerous-remove-field').remove();
+    }
+  }
+});
+
+
+$( ".num-remove" ).on( "click", function(e) {
+  // console.log($(this).closest(".input-field").find('input:checkbox:first').val('1'));
+  $(this).parent().find('.destroy_workorder').prop('checked', true);
+  $(this).closest(".input-field").hide();
+  e.preventDefault();
+});
+
+$(".select2").select2({
+  width: "100%",
+  dropdownParent: $('#modal-operation-body')
+});

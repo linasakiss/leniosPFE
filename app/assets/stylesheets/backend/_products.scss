@@ -15,6 +15,7 @@
 
     .card{
         border-radius: $bivision-border-radius;
+        margin-bottom: 8px;
     }
 
     .card-title{
@@ -26,11 +27,16 @@
         position: absolute !important;
         left: 50%;
         transform: translateX(-50%);
-        bottom: -20px;
+        bottom: -44px;
+    }
+
+    .product-operations{
+        position: relative;
     }
 }
 
 .product-component{
+    position: relative;
     z-index: 5;
     margin: auto;
     display: inline-block;
@@ -59,7 +65,7 @@
 
     .add-component{
         position: absolute;
-        bottom: -28px;
+        bottom: -40px;
         left: 50%;
         transform: translateX(-50%);
     }

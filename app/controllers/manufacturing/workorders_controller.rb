@@ -4,7 +4,8 @@ module Manufacturing
     can_edit_on_the_spot is_allowed: :check_edit_workorder_quantity_access
 
     def production_board
-      workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil)
+      displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
+      workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(orders: { step: displayed_steps }, machine_id: nil)
       @open_workorders = workorders.order('orders.duedate').external.reject(&:complete?)
       @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @closed_workorders = workorders
@@ -12,6 +13,14 @@ module Manufacturing
                            .where('workorders.updated_at  >= ?', 2.weeks.ago)
                            .order(updated_at: :desc)
                            .reject(&:open?).first(20)
+      @machines = Machine.includes(:downtimes, workorders: %i[user order product productions]).order(updated_at: :desc).all
+      @users = User.with_any_role(:production, :production_admin)
+    end
+
+    def aps_board
+      workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil)
+      @open_workorders = workorders.order('orders.duedate').external.reject(&:complete?)
+      @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @machines = Machine.includes({ workorders: %i[user order product productions] }).order(updated_at: :desc).all
       @users = User.with_any_role(:production, :production_admin)
     end
@@ -94,7 +103,7 @@ module Manufacturing
     private
 
     def set_workorder
-      @workorder = Workorder.find(params[:id])
+      @workorder = Workorder.includes(:order, product: :final_product_associations).find(params[:id])
     end
 
     def workorder_params

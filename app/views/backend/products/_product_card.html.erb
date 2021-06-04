@@ -15,4 +15,12 @@
       <% end %>
     <% end %>
   <% end %>
+  <% unless local_assigns[:without_component] %>
+    <div class="product-operations">
+      <%= link_to t('.add_operation'), new_product_operation_path(product), remote: true, class: 'btn btn-small modal-trigger', "data-target": "modal-operation" unless product.operations.any? %>
+      <% if product.operations.any? %>
+        <%= render 'backend/operations/operation', operation: product.default_operation %>
+      <% end %>
+    </div>
+  <% end %>
 </div>

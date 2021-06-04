@@ -1,0 +1,12 @@
+<% if product.operations.any? %>
+  <div class="operation-durations">
+    <% product.operations&.first&.operations_machines&.each do |operation_machine| %>
+      <%= content_tag :span, "",class: "new badge vertical-mid-align tooltipped", "data-badge-caption": float_to_human_readable_duration(operation_machine.speed * quantity), "data-position": 'top', "data-tooltip": operation_machine.machine.name, style: "background-color:##{local_assigns[:color]};color: black;" %>
+      <% unless local_assigns[:inline] %>
+        <br>
+      <% end %>
+    <% end %>
+    <small><%= product.operations&.first.name %></small>
+  </div>
+<% end %>
+

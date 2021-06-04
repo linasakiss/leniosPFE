@@ -3,45 +3,10 @@
     <%= bc_link t('backend.breadcrumb.workorders.board') %>
 <% end %>
 
-<div class="row">
-  <div class="panel col m4 l3 s12 center-align full-height-scrollable-column" id="pending-workorders">
-    <div class="input-field col s12">
-      <i class="material-icons prefix">search</i>
-      <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'pending-workorders', 'workorder')", autocomplete: "off" } %>
-      <%= label_tag :search, t('.search') %>
-    </div>
-    
-    <div class="panel pending-cards drop-column workorders-cards">
-      <div class="panel-heading workorders-header">
-        <h4><%= t('.final_product_workorders') %></h4>
-        <small><%= t('.pending') %></small>
-      </div>
-      <%= render @open_workorders %>
-      <% unless @open_workorders.any? %>
-        <p class="text-holder">
-          <%= t('.no_workorders') %><br>
-          <b><%= link_to t('.new_order'), new_order_path %></b>
-        </p>
-      <% end %>
-    </div>
+<%= content_for :container_fluid do %>use container fluid<% end %>
 
-    <div class="panel drop-column-internal internal-workorders-cards">
-      <div class="panel-heading workorders-header">
-        <h4><%= t('.internal_workorders') %></h4>
-        <small class="ml-3"><%= t('.pending') %></small>
-        <div class="action-box">
-          <%= link_to icon('add_circle_outline'), new_internal_orders_path, class: "btn-floating" %>
-        </div>
-      </div>
-      <%= render @open_internal_workorders %>
-      <% unless @open_internal_workorders.any? %>
-        <p class="text-holder">
-          <%= t('.no_internal_workorders') %><br>
-          <b><%= link_to t('.new_internal_workorder'), new_internal_orders_path %> </b>
-        </p>
-      <% end %>
-    </div>
-  </div>
+<div class="row">
+  <%= render 'open_workorders' %>
 
   <div class="machines col m5 l7 s12 center-align full-height-scrollable-column">
     <h5 class="header dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
@@ -67,7 +32,7 @@
             
           </div>
           <div class="workorders">
-            <%= render machine.workorders.includes(:productions, :order, :user, :product).order(status: :desc, updated_at: :asc) %>
+            <%= render machine.workorders.order(status: :desc, updated_at: :asc) %>
             <% if machine.workorders.blank? %>
               <br><br>
               <div class="center-align">
@@ -124,8 +89,6 @@
 
 <script type="text/javascript">
   $(document).ready(function(){
-      $('.container').css('width', '95%');
-      $('.container').css('max-width', '2000px');
       $('.modal').modal();
   });
 </script>

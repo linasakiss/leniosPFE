@@ -24,7 +24,7 @@ class Production < ApplicationRecord
   validates_associated :wastes
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
-  after_save :calculate_workorder_produced_quantity, :calculate_and_save_consumed_articles
+  after_save :calculate_workorder_produced_quantity, :calculate_and_save_consumed_articles, :change_wo_estimated_finish_datetime
   around_update :run_important_update_callbacks
 
   def self.filtred_params(params)
@@ -86,6 +86,12 @@ class Production < ApplicationRecord
     return unless super
 
     I18n.l(super, format: :short)
+  end
+
+  def change_wo_estimated_finish_datetime
+    return unless workorder
+
+    workorder.estimate_finish_datetime!
   end
 
   def calculate_workorder_produced_quantity

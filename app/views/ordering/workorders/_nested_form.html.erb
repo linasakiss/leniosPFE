@@ -25,7 +25,7 @@
         <div class="row">
           <div class="col s7" >
             <%= workorder_field.label :article %>
-            <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: 'Choisissez un Article' }, class: 'browser-default select2' %>
+            <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_article') }, class: 'browser-default select2' %>
           </div>
           <div class="col s4" >
             <%= workorder_field.label :quantite %>

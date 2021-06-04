@@ -24,6 +24,10 @@
       <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
         <span class="card-title"><%= workorder&.product&.name %></span>
       <% end %>
+      <% if workorder.production? %>
+        <%= tag :br if workorder.estimated_finish_datetime %>
+        <small> <%= t('activerecord.attributes.workorder.estimated_finish_datetime') if workorder.estimated_finish_datetime %> : <%= "( #{l(workorder.estimated_finish_datetime, format: :short)} ) " if workorder.estimated_finish_datetime %></small>
+      <% end %>
 
       <% if workorder.machine.blank? %>
         <a class="waves-effect waves-light btn-small light-green activator" name="launch-production"> <%= 're' if workorder.complete? %><%= t('.launch') %></a>
@@ -32,6 +36,9 @@
       <% end %>
 
       <br>
+      <% if workorder.pending? %>
+        <%= render 'backend/products/operation_durations', product: workorder.product, quantity: workorder.remaining, inline: true, color: workorder.order.color, machine: workorder.machine %>
+      <% end %>
 
       <div class="small-note mt-1">
         <%= workorder.order.note %>

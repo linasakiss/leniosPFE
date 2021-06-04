@@ -1,0 +1,23 @@
+<%= form_for [@product, @operation], html: {class: 'container'} do |f| %>
+  <div class="input-field">
+    <i class="material-icons prefix">bookmark_border</i>
+
+    <%= f.label :name, class: 'active' %>
+    <%= f.text_field :name, required: true %>
+  </div>
+  <ul class="collapsible">
+    <li class="active">
+      <div class="collapsible-header"><i class="material-icons">precision_manufacturing</i><%= t('.machine') %></div>
+      <div class="collapsible-body p-1">
+        <%= render 'nested_machines_form', operation_form: f %>
+      </div>
+    </li>
+  </ul>
+
+  <%= f.hidden_field :operation_type, value: 'associative' %>
+  <%= f.hidden_field :step, value: 0 %>
+
+  <div class="input-field">
+    <%= f.submit class: 'btn' %>
+  </div>
+<% end %>

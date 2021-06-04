@@ -1,6 +1,6 @@
 
 <div class="product-component" style="min-width: 200px;" id="component-<%= association.id%>">
-  <div class="card">
+  <div class="card mb-0 mt-2">
     <div class="card-image" style="max-height: 220px;">
       <%= render 'backend/products/product_picture', product: association.component %>
       <% if user_has_role_admin? %>
@@ -40,10 +40,16 @@
         </div>
       </span>
     </div>
-    <% if user_has_role_admin? %>
-      <%= link_to new_association_path(product_id: association.component.id), remote: true, class: 'btn-floating light-green add-component modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_component', product: association.component.name) do %>
-        <i class="material-icons">add_circle</i>
-      <% end %>
+  </div>
+  <% if user_has_role_admin? %> 
+    <%= link_to new_association_path(product_id: association.component.id), remote: true, class: 'btn-floating light-green add-component modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_component', product: association.component.name) do %>
+      <i class="material-icons">add_circle</i>
+    <% end %>
+  <% end %>
+  <div class="product-operations">
+    <%= link_to t('.add_operation'), new_product_operation_path(association.component), remote: true, class: 'btn btn-small modal-trigger mt-1', "data-target": "modal-operation" unless association.component.operations.any? || !user_has_role_admin? %>
+    <% if association.component.operations.any? %>
+      <%= render 'backend/operations/operation', operation: association.component.default_operation %>
     <% end %>
   </div>
 </div>

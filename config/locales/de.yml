@@ -190,6 +190,7 @@ de:
         quantity: Menge / Gewicht
         unit: Einheit
       workorder:
+        estimated_finish_datetime: End Datum Gesch.
         produced_quantity: Menge produziert
         product: Artikel
         quantity: Anz. gesteuert
@@ -381,6 +382,7 @@ de:
         new_inventory: Inventar hinzufügen
         stock_management: Lagerverwaltung
       workorders:
+        aps_board: Planungstabelle
         board: Produktionstabelle
     companies:
       edit:
@@ -457,6 +459,19 @@ de:
         panel_heading: Ursache bearbeiten
       update:
         updated: Ausfallzeit Ursache wurde bearbeitet
+    operations:
+      create:
+        notice: Vorgang wurde erfolgreich erstellt.
+      form:
+        machine: Maschine / Arbeitstation / Produktionsline
+      nested_machines_form:
+        add_machine: Andere Arbeitstation
+        choose_machine: Maschine Auswählen
+      operation:
+        tooltip:
+          edit_operation: Vorgang bearbeiten
+      update:
+        notice: Vorgang erfolgreich aktualisiert
     pages:
       foreign_portals:
         supplier_portals: Portals Liste (Liferanten)
@@ -590,7 +605,10 @@ de:
         confirmation_message: Möchten Sie diesen Artikel wirklich löschen? Alle Produktionsberichte, Lagertransaktionen und Lieferungen werden gelöscht!
         final_product: Fertiges Produkt
         raw_material: Rohstoff
+      product_card:
+        add_operation: "+ Vorgang"
       product_component:
+        add_operation: "+ Vorgang"
         confirm_delete: Sind Sie sich sicher?
         define_buy_price: Definieren Sie den Kaufpreis
         tooltip:
@@ -1143,11 +1161,8 @@ de:
       destroy:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
-      production_board:
-        close: Schließen
-        done: fertig
+      open_workorders:
         final_product_workorders: Arbeitaufträge
-        in_production: In der Produktion
         internal_workorders: Interne Arbeitaufträge
         new_internal_workorder: Fügen Sie eine interne Bestellung/ Arbeitsaufträge hinzu
         new_order: Fügen Sie eine Bestellung hinzu
@@ -1155,6 +1170,11 @@ de:
         no_workorders: Es steht kein Arbeitsauftrag aus
         pending: Ausstehend
         search: Suchen
+      production_board:
+        close: Schließen
+        done: fertig
+        in_production: In der Produktion
+        no_workorders: Es steht kein Arbeitsauftrag aus
         stock_preview: Bestandsvorschau
         tooltip:
           add_downtime: Ausfallzeit hinzufügen
@@ -1189,6 +1209,7 @@ de:
           component: Komponente
           create_internal_workorder: Erstellen Sie einen internen Arbeitsauftrag
           quantity_in_warehouses: Anz. auf lager
+          required_duration: Zeit erforderlich
           required_quantity: Anz. noch erforderlich
           total_required_quantity: Anz. insgesamt erforderlich
       workorder_extended:
@@ -1249,6 +1270,7 @@ de:
       board:
         add_order: Neue Bestellung hinzufügen
         delivered: Geliefert
+        display_in_production_board: In der Produktion einblenden ?
         in_production: In der Produktion
         in_warehouses: Auf Lager
       create:
@@ -1292,6 +1314,9 @@ de:
         message: Teilweise geliefert.
       partially_produced:
         message: Teilweise hergestellt.
+    workorders:
+      nested_form:
+        choose_article: Artikel Auswählen
   partials:
     date_range_filters:
       since: Von

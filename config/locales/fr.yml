@@ -190,6 +190,7 @@ fr:
         quantity: Qté / Poids
         unit: Unité
       workorder:
+        estimated_finish_datetime: Date fin. est.
         produced_quantity: Quantitée produite
         product: Article
         quantity: Qte. commandée
@@ -381,6 +382,7 @@ fr:
         new_inventory: Ajouter inventaire
         stock_management: Gestion de stock
       workorders:
+        aps_board: Tableau de planification
         board: Tableau de Production
     companies:
       edit:
@@ -457,6 +459,19 @@ fr:
         panel_heading: Ajouter un Type d’arrêt
       update:
         updated: Le Type d'arrêt a été mis a jour
+    operations:
+      create:
+        notice: Opération a été ajoutée avec succés
+      form:
+        machine: Machine / Station / Ligne de production
+      nested_machines_form:
+        add_machine: Ajouter Station
+        choose_machine: Choisir machine
+      operation:
+        tooltip:
+          edit_operation: Modifier l'opération
+      update:
+        notice: Opération mise à jour avec succés
     pages:
       foreign_portals:
         supplier_portals: Liste des Portails (Fournisseurs)
@@ -590,7 +605,10 @@ fr:
         confirmation_message: Etes vous Sure de supprimer cet article? tous les rapports de production, les transactions du stock et livraisons seront supprimer!
         final_product: Produit fini
         raw_material: Matiere Premiere
+      product_card:
+        add_operation: "+ Opération"
       product_component:
+        add_operation: "+ Opération"
         confirm_delete: Êtes vous sure?
         define_buy_price: Definisser le prix d'achat
         tooltip:
@@ -1143,11 +1161,8 @@ fr:
       destroy:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
-      production_board:
-        close: Fermer
-        done: Terminé
+      open_workorders:
         final_product_workorders: OF Externes
-        in_production: En Production
         internal_workorders: OF Internes
         new_internal_workorder: Ajouter une commande interne
         new_order: Ajouter une commande
@@ -1155,6 +1170,11 @@ fr:
         no_workorders: Aucun Ordre de Fabrication n'est en attente
         pending: En Attente
         search: Rechercher
+      production_board:
+        close: Fermer
+        done: Terminé
+        in_production: En Production
+        no_workorders: Aucun Ordre de Fabrication n'est en attente
         stock_preview: Aperçu sur les stocks
         tooltip:
           add_downtime: Ajouter un arrêt
@@ -1189,6 +1209,7 @@ fr:
           component: Composante
           create_internal_workorder: Créer un O.F interne
           quantity_in_warehouses: Qté. en Stock
+          required_duration: Durée min. requise
           required_quantity: Qté. encore requise
           total_required_quantity: Qté. requise totale
       workorder_extended:
@@ -1249,6 +1270,7 @@ fr:
       board:
         add_order: Ajouter une nouvelle commande
         delivered: Livrée
+        display_in_production_board: Afficher à la production?
         in_production: En Production
         in_warehouses: En Stock
       create:
@@ -1292,6 +1314,9 @@ fr:
         message: Partiel. livrée
       partially_produced:
         message: Partiel. produite
+    workorders:
+      nested_form:
+        choose_article: Choisir l'article
   partials:
     date_range_filters:
       since: Du

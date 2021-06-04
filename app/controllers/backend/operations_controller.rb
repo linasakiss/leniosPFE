@@ -1,0 +1,55 @@
+module Backend
+  class OperationsController < BackendController
+    before_action :set_product, only: %i[new create edit edit update]
+    before_action :set_operation, only: %i[edit update]
+
+    access_control do
+      allow logged_in, only: %i[index]
+      allow :administrator, only: %i[new edit create update]
+    end
+
+    def new
+      @operation = @product.operations.new
+    end
+
+    def edit; end
+
+    def create
+      @operation = @product.operations.new(operation_params)
+
+      respond_to do |format|
+        if @operation.save
+          format.html { return redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product), notice: t('.notice')) }
+        else
+          format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
+        end
+      end
+    end
+
+    def update
+      @operation.attributes = operation_params
+
+      respond_to do |format|
+        if @operation.save
+          format.html { return redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product), notice: t('.notice')) }
+        else
+          format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
+        end
+      end
+    end
+
+    private
+
+    def set_operation
+      @operation = Operation.find(params[:id])
+    end
+
+    def set_product
+      @product = Product.find(params[:product_id])
+    end
+
+    def operation_params
+      params.require(:operation).permit(:name, :operation_type, :step, operations_machines_attributes: %i[id machine_id quantity batch_size batch_duration])
+    end
+  end
+end

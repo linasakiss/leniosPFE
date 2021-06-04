@@ -5,17 +5,19 @@
       <th><%= t('.thead.total_required_quantity') %></th>
       <th><%= t('.thead.quantity_in_warehouses') %></th>
       <th><%= t('.thead.required_quantity') %></th>
+      <th><%= t('.thead.required_duration') %></th>
       <th><%= t('.thead.create_internal_workorder') %></th>
     </tr>
   </thead>
 
   <tbody>
-    <% @workorder.product.final_product_associations.includes(:component).order('products.is_semi_finished').each do |association| %>
+    <% @workorder.product.final_product_associations.includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
       <tr>
         <td><b><%= link_to association.component.name, products_navigator_path(association.component) %> </b></td>
         <td><%= formatted_number(association.proportion * @workorder.quantity) %></td>
         <td><%= formatted_number association.component.quantity %></td>
         <td><%= component_remaining_quantity = association.proportion * @workorder.remaining %></td>
+        <td><%= render 'backend/products/operation_durations', product: association.component, quantity: component_remaining_quantity %></td>
         <td>
           <% if association.component.is_semi_finished %>
             <%= component :edit_me do %>

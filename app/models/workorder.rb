@@ -27,6 +27,15 @@ class Workorder < ApplicationRecord
     rest
   end
 
+  def estimate_finish_datetime!
+    speed = product.default_operation.find_operation_machine(machine)&.speed
+    return unless speed
+
+    duration = speed * remaining.hours
+    estimated_finish_time = Time.zone.now + duration
+    update_column(:estimated_finish_datetime, estimated_finish_time)
+  end
+
   def complete?
     return true if produced_quantity >= quantity && machine.nil?
 

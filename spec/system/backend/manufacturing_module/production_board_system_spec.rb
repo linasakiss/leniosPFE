@@ -25,11 +25,21 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
   end
 
-  it 'enables me to launch a production + waste' do
-    # adding product + component
+  it 'enables me to launch a production + waste + operation' do
     visit products_navigator_path(@product)
 
+    # adding operation
+
     find('#product-structure-trigger').click
+
+    within "##{dom_id(@product)}" do
+      click_on '+ Opération'
+    end
+
+    fill_in 'operation[name]', with: 'operation 1'
+    click_on 'commit'
+
+    # adding product + component
 
     within "##{dom_id(@product)}" do
       click_on 'add_circle'

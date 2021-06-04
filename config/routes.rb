@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   constraints(Constraints::SubdomainNotRequired) do
     ## Frontend (Website)
     get '/', to: redirect("/#{I18n.default_locale}")
+    get 'books', to: 'books#index'
 
     scope '/:locale', constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
       root 'frontend/pages#index', as: :frontend_root
@@ -187,6 +188,7 @@ Rails.application.routes.draw do
           delete 'destroy_characteristic'
           patch 'update_picture', constraints: { format: :js }
         end
+        resources :operations, except: %i[index show]
       end
 
       resources :associations, except: %i[index show]
@@ -281,6 +283,7 @@ Rails.application.routes.draw do
       end
 
       get 'production/board', to: 'workorders#production_board'
+      get 'production/aps_board', to: 'workorders#aps_board'
       put 'add_production', to: 'workorders#add_production'
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'
       get 'workorder_components', to: 'workorders#workorder_components', format: :js

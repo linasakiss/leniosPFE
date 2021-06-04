@@ -1,7 +1,6 @@
 module Ordering
   class OrdersController < OrderingController
     extend AsyncView::Action
-    HHS = 'afsassdfaas'.freeze
 
     before_action :set_order, except: %w[index new create board new_internal pending_orders production_orders delivered_orders]
 

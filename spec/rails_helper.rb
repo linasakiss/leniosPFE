@@ -41,7 +41,7 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
 
   [
     'headless', # Comment this line out, to display the browser
-    'window-size=1480x920',
+    'window-size=1580x990',
     'disable-gpu' # https://developers.google.com/web/updates/2017/04/headless-chrome
   ].each { |arg| options.add_argument(arg) }
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_11_222533) do
+ActiveRecord::Schema.define(version: 2021_05_29_172013) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -241,6 +241,28 @@ ActiveRecord::Schema.define(version: 2021_05_11_222533) do
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
+  end
+
+  create_table "operations", force: :cascade do |t|
+    t.string "name"
+    t.integer "operation_type"
+    t.integer "step"
+    t.bigint "product_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_operations_on_product_id"
+  end
+
+  create_table "operations_machines", force: :cascade do |t|
+    t.boolean "default"
+    t.float "batch_size"
+    t.float "batch_duration"
+    t.bigint "operation_id"
+    t.bigint "machine_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["machine_id"], name: "index_operations_machines_on_machine_id"
+    t.index ["operation_id"], name: "index_operations_machines_on_operation_id"
   end
 
   create_table "orders", force: :cascade do |t|
@@ -597,6 +619,9 @@ ActiveRecord::Schema.define(version: 2021_05_11_222533) do
     t.bigint "machine_id"
     t.boolean "internal", default: false
     t.float "produced_quantity", default: 0.0
+    t.datetime "estimated_finish_datetime"
+    t.datetime "planned_finish_datetime"
+    t.datetime "planned_start_datetime"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"
@@ -618,6 +643,9 @@ ActiveRecord::Schema.define(version: 2021_05_11_222533) do
   add_foreign_key "inventories", "warehouses"
   add_foreign_key "inventory_items", "inventories"
   add_foreign_key "inventory_items", "products"
+  add_foreign_key "operations", "products"
+  add_foreign_key "operations_machines", "machines"
+  add_foreign_key "operations_machines", "operations"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
   add_foreign_key "portal_order_items", "portal_orders"

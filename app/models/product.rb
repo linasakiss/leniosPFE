@@ -15,6 +15,7 @@ class Product < ApplicationRecord
   has_many :warehouses_products, dependent: :destroy
   has_many :warehouses, -> { order 'quantity desc' }, through: :warehouses_products
   has_many :workorders, dependent: :destroy
+  has_many :operations, dependent: :destroy
 
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
   has_many :productions, dependent: :destroy
@@ -47,6 +48,10 @@ class Product < ApplicationRecord
     result = result.where('name ilike :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
     result
+  end
+
+  def default_operation
+    operations.first
   end
 
   def buy_price

@@ -1,17 +1,10 @@
 module Backend
   class AssociationsController < BackendController
-    before_action :set_association, only: %i[show edit update destroy]
+    before_action :set_association, only: %i[edit update destroy]
 
     access_control do
-      allow logged_in, only: %i[index show]
       allow :administrator, only: %i[new edit create update destroy]
     end
-
-    def index
-      @associations = Association.all
-    end
-
-    def show; end
 
     def new
       @association = Association.new

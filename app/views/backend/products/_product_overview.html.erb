@@ -32,11 +32,11 @@
                         <h4><%= t('.latest_transaction') %></h4>
                     </div>
                     <div class="panel-body">
-                    <% if @product.transactions.count.positive? %>
+                    <% if @product.transactions.any? %>
                         <table class="highlight responsive-table">
                         <%= render 'backend/transactions/header', show_warehouse: true %>
                         <tbody>
-                            <%= render partial: 'backend/transactions/transaction', collection: @product.transactions, locals: { show_warehouse: true } %>
+                            <%= render partial: 'backend/transactions/transaction', collection: @product.transactions.includes(:product, :warehouse, :user, :transactionable), locals: { show_warehouse: true } %>
                         </tbody>
                         </table>
                         <br>
@@ -56,11 +56,11 @@
                         <h4><%= t('.panel_heading') %></h4>
                     </div>
                     <div class="panel-body">
-                        <%  if @product.productions.count.positive?  %>
+                        <%  if @product.productions.any?  %>
                             <table class="highlight responsive-table">
                             <%= render 'manufacturing/productions/header' %>
                             <tbody>
-                                <%= render partial: 'backend/productions/production', collection: @product.productions  %>
+                                <%= render partial: 'backend/productions/production', collection: @product.productions.includes(:order, :machine, :user, :product)  %>
 
                             </tbody>
                             </table>
@@ -104,6 +104,17 @@
     <div class="modal-content">
         <div id="modal-association-body" class="panel-body container center-align">
 
+        </div>
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+    </div>
+</div>
+
+<div id="modal-operation" class="modal">
+    <div class="modal-content">
+        <div id="modal-operation-body" class="panel-body container center-align">
+            <%= render 'shared/modal_loading' %>
         </div>
     </div>
     <div class="modal-footer">

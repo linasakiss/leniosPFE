@@ -55,6 +55,7 @@ class Company < ApplicationRecord
     production_auto_sync_final_products_default_warehouse_id Integer
     production_auto_sync_raw_material_stock Boolean, default: false
     production_auto_sync_raw_material_default_warehouse_id Integer
+    production_display_pending_orders_in_production_board Boolean, default: true
   end
 
   store_attributes :features do

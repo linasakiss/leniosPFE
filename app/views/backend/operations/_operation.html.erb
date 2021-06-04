@@ -1,0 +1,28 @@
+<div class="operation card mb-0 mt-1">
+  <%= icon('settings', 'left') %>
+  <strong><%= operation.name %></strong>
+  <% if user_has_role_admin? %>
+    <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+      <i class="material-icons">edit</i>
+    <% end %>
+  <% end %>
+</div>
+
+<% if operation.operations_machines.any? %>
+  <div class="card operation-machine p-1 mt-0">
+    <table class="striped">
+      <tbody>
+        <% operation.operations_machines.includes(:machine).each do |operation_machine| %>
+          <tr>
+            <td><%= operation_machine.machine.name %></td>
+            <td><%= operation_machine.batch_size %></td>
+            <td><%= operation_machine.batch_duration %> h</td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+
+   

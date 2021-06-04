@@ -28,7 +28,9 @@ $reverse: false;
   text-align: center;
 	list-style-type: none;
 	position: relative;
-	padding: 1em .5em 0 .5em;
+  padding: 1em .5em 0 .5em;
+  margin-top: 20px;
+
   &::before,
   &::after {
     content: '';

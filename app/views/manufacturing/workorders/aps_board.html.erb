@@ -1,0 +1,19 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.workorders.aps_board') %>
+<% end %>
+
+<%= content_for :container_fluid do %>use container fluid<% end %>
+
+<div class="row">
+  <%= render 'open_workorders' %>
+
+  <div class="machines col m8 l9 s12 center-align full-height-scrollable-column">
+    <div class="leanios-gant">
+      <div class="scale">
+      
+      </div>
+    
+    </div>
+  </div>
+</div>

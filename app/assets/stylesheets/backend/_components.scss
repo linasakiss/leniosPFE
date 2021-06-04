@@ -782,6 +782,15 @@
     }
 }
 
+.operation-durations{
+    display: inline-block;
+    vertical-align: inherit;
+
+    .badge{
+        line-height: 27px;
+    }
+}
+
 // Solo Classes
 
 .vertical-mid-align{
@@ -849,5 +858,35 @@
 
     @media (prefers-color-scheme: dark) {
         background-color: $element-dark-bg;
+    }
+}
+
+.operation{
+    color: white;
+    background-color: #ff5252;
+    padding: 10px;
+    border-radius: $bivision-border-radius;
+
+    .edit{
+        position: absolute;
+        right: 4px;
+        top: 1px;
+    }
+}
+
+.operation-machine{
+    border: 2px solid #ff5252;
+}
+
+.leanios-gant{
+    min-width: 700px;
+    height: 500px;
+    background-color: black;
+    overflow-x: auto;
+
+    .scale{
+        width: 100%;
+        height: 5px;
+        background-color: red;
     }
 }

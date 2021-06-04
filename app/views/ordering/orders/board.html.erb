@@ -3,16 +3,25 @@
     <%= bc_link t('backend.breadcrumb.orders.board') %>
 <% end %>
 
+<%= content_for :container_fluid do %>use container fluid<% end %>
+
 <% content_for :subnav do %>
   <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add' %>
 <% end %>
 
 <div class="panel">
   <br>
+
   <%= render 'partials/pages_toggle', paths: [board_orders_path, orders_path], icons: ['featured_video', 'format_list_bulleted'] %>
   <div class="panel-body scroll-y">
     <div class="row">
       <div class=" col m3 s12 center-align">
+        <% if @current_company.company_type.manufacturing %>
+          <%= form_with model: @current_company, url: automation_setting_path(@current_company), html: {id: 'company_settings_form', class: 'display-in-manufacturing'}, local: false do |f| %>
+            <small><%= t('.display_in_production_board') %></small>
+            <%= component :switch, form: f, object: @current_company, field_key: :production_display_pending_orders_in_production_board %>
+          <% end %>
+        <% end %>
         <% if @current_company.company_type.portals %>
           <%= render 'orders_with_portal' %>
         <% else %>
@@ -61,8 +70,6 @@
 
 <script type="text/javascript">
   $(document).ready(function(){
-    $('.container').removeClass('container');
-
     $('.dropdown-trigger').dropdown();
 
     $('.remote-modal').modal({
