@@ -28,10 +28,12 @@ class Workorder < ApplicationRecord
   end
 
   def estimate_finish_datetime!
+    return unless product.default_operation
+
     speed = product.default_operation.find_operation_machine(machine)&.speed
     return unless speed
 
-    duration = speed * remaining.hours
+    duration = (speed * remaining).hours
     estimated_finish_time = Time.zone.now + duration
     update_column(:estimated_finish_datetime, estimated_finish_time)
   end
