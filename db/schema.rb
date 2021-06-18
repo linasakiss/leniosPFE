@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_29_172013) do
+ActiveRecord::Schema.define(version: 2021_06_09_215118) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -261,6 +261,8 @@ ActiveRecord::Schema.define(version: 2021_05_29_172013) do
     t.bigint "machine_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.float "setup_time", default: 0.0
+    t.boolean "recurring_setup_time", default: false
     t.index ["machine_id"], name: "index_operations_machines_on_machine_id"
     t.index ["operation_id"], name: "index_operations_machines_on_operation_id"
   end
@@ -622,12 +624,17 @@ ActiveRecord::Schema.define(version: 2021_05_29_172013) do
     t.datetime "estimated_finish_datetime"
     t.datetime "planned_finish_datetime"
     t.datetime "planned_start_datetime"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.uuid "parent_uuid"
+    t.datetime "starting_datetime_deadline"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"
     t.index ["order_id"], name: "index_workorders_on_order_id"
+    t.index ["parent_uuid"], name: "index_workorders_on_parent_uuid"
     t.index ["product_id"], name: "index_workorders_on_product_id"
     t.index ["user_id"], name: "index_workorders_on_user_id"
+    t.index ["uuid"], name: "index_workorders_on_uuid", unique: true
   end
 
   add_foreign_key "companies", "company_types"

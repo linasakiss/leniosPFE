@@ -1,4 +1,4 @@
-<div class="operation card mb-0 mt-1">
+<div class="operation card mb-0 mt-1 left-align">
   <%= icon('settings', 'left') %>
   <strong><%= operation.name %></strong>
   <% if user_has_role_admin? %>
@@ -15,8 +15,8 @@
         <% operation.operations_machines.includes(:machine).each do |operation_machine| %>
           <tr>
             <td><%= operation_machine.machine.name %></td>
-            <td><%= operation_machine.batch_size %></td>
-            <td><%= operation_machine.batch_duration %> h</td>
+            <td><%= formatted_number operation_machine.capacity %> / h</td>
+            <td><%= float_to_duration operation_machine.setup_time %></td>
           </tr>
         <% end %>
       </tbody>

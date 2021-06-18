@@ -113,7 +113,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     fill_in 'product', with: 'component-a-1'
     find(id: 'proprtion-1-2').click
 
-    click_on 'commit'
+    click_on 'Ajouter Matiere Premiere'
 
     expect(page).to have_text('component-a-1')
     expect(page).to have_text('0.5')
@@ -129,7 +129,15 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     fill_in 'product', with: 'component-b-1'
     find('#proprtion-1-4').click
 
-    click_on 'commit'
+    click_on 'Ajouter Matiere Premiere'
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @component_b_1_id = Association.last.id
+    end
+
+    component = find("#component-#{@component_b_1_id}")
+
+    scroll_to(component, align: :top)
 
     expect(page).to have_text('component-b-1')
     expect(page).to have_text('0.25')
@@ -141,7 +149,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     fill_in 'product', with: 'component-a-2'
     find('#proprtion-1-10').click
 
-    click_on 'commit'
+    click_on 'Ajouter Matiere Premiere'
 
     expect(page).to have_text('component-a-2')
     expect(page).to have_text('0.1')
@@ -155,7 +163,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     expect(page).to_not have_css("#component-#{@component_1_id}")
   end
 
-  it 'enables to me add a product picture' do
+  it 'enables me to add a product picture' do
     visit '/articles/overview'
     click_on @product.name
     find(:xpath, '//*[@name="product[picture]"]', visible: false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)

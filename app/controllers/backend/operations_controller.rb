@@ -49,7 +49,7 @@ module Backend
     end
 
     def operation_params
-      params.require(:operation).permit(:name, :operation_type, :step, operations_machines_attributes: %i[id machine_id quantity batch_size batch_duration])
+      params.require(:operation).permit(:name, :operation_type, :step, operations_machines_attributes: %i[id machine_id quantity batch_size batch_duration setup_time recurring_setup_time _destroy])
     end
   end
 end

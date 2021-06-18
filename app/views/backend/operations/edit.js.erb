@@ -15,9 +15,10 @@ Numerous.init({
 
 
 $( ".num-remove" ).on( "click", function(e) {
-  $(this).closest(".operation-machine").find('.destroy_operation_machine').prop('checked', true);
-  $(this).closest(".operation-machine").hide();
+  $(this).closest(".operation-machine-input").find('.destroy_operation_machine').prop('checked', true);
+  $(this).closest(".operation-machine-input").hide();
   e.preventDefault();
+  console.log('khsdhkas');
 });
 
 $(".select2").select2({

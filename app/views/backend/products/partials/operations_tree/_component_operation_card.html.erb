@@ -1,0 +1,11 @@
+
+<div class="product-component" style="min-width: 200px;" id="component-<%= association.id%>">
+  <%= render 'backend/products/partials/operations_tree/product_operation_card', product: association.component, quantity: association.proportion * local_assigns[:quantity] %>
+</div>
+<ul>
+  <% association.component.final_product_associations.each do |sub_association| %>
+    <li>
+      <%= render 'backend/products/partials/operations_tree/component_operation_card', association: sub_association, quantity: local_assigns[:quantity] %>
+    </li>
+  <% end %>
+</ul>

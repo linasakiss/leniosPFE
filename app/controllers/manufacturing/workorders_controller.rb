@@ -5,8 +5,8 @@ module Manufacturing
 
     def production_board
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
-      workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(orders: { step: displayed_steps }, machine_id: nil)
-      @open_workorders = workorders.order('orders.duedate').external.reject(&:complete?)
+      workorders = Workorder.includes({ order: :customer }, :machine, :user, product: [:components, { operations: [{ operations_machines: :machine }] }]).where(machine_id: nil)
+      @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.reject(&:complete?)
       @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @closed_workorders = workorders
                            .where(machine: nil)
@@ -89,7 +89,7 @@ module Manufacturing
     def duplicate
       order = @workorder.order
       order.transaction do
-        new_workorder = order.workorders.create(@workorder.attributes.slice!('id', 'machine_id', 'quantity').merge(quantity: workorder_params[:quantity]))
+        new_workorder = order.workorders.create(@workorder.attributes.slice!('id', 'machine_id', 'quantity', 'uuid').merge(quantity: workorder_params[:quantity]))
         rest = @workorder.quantity - new_workorder.quantity
         @workorder.update(quantity: rest)
       end
@@ -107,23 +107,25 @@ module Manufacturing
     end
 
     def workorder_params
-      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id, :defective_quantity)
+      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id, :defective_quantity, :parent_uuid)
     end
 
     def production_params
-      params.require(:production).permit(:machine_id,
-                                         :user_id,
-                                         :order_id,
-                                         :product_id,
-                                         :workorder_id,
-                                         :quantity,
-                                         :defective_quantity,
-                                         :number,
-                                         :date,
-                                         wastes_attributes: %i[product_id quantity unit]).merge(
-                                           duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
-                                           labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
-                                         )
+      params.require(:production).permit(
+        :machine_id,
+        :user_id,
+        :order_id,
+        :product_id,
+        :workorder_id,
+        :quantity,
+        :defective_quantity,
+        :number,
+        :date,
+        wastes_attributes: %i[product_id quantity unit]
+      ).merge(
+        duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
+        labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
+      )
     end
 
     def check_edit_workorder_quantity_access(object, _field)

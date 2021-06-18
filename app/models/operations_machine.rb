@@ -2,11 +2,28 @@ class OperationsMachine < ApplicationRecord
   belongs_to :machine
   belongs_to :operation
 
-  validates :machine_id, uniqueness: { scope: :operation_id }  # rubocop:disable Rails/UniqueValidationWithoutIndex
+  validates :machine_id, uniqueness: { scope: :operation_id } # rubocop:disable Rails/UniqueValidationWithoutIndex
+  validates :batch_size, presence: true
+  validates :batch_duration, presence: true
 
   scope :default, -> { find_by(default: true) }
 
-  def speed
-    batch_duration / batch_size
+  def unit_duration
+    return batch_duration if batch_size.nil? || batch_size.zero?
+
+    (batch_duration / batch_size)
+  end
+
+  def capacity
+    return batch_size if batch_duration.nil? || batch_size.zero?
+
+    (batch_size / batch_duration).round(3)
+  end
+
+  def estimated_duration(quantity)
+    return (unit_duration * quantity) + setup_time unless recurring_setup_time
+    return 0 if batch_size.zero?
+
+    ((quantity / batch_size).ceil * setup_time) + (unit_duration * quantity)
   end
 end

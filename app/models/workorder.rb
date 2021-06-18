@@ -4,6 +4,8 @@ class Workorder < ApplicationRecord
   belongs_to :product
   belongs_to :user, optional: true
   belongs_to :machine, optional: true
+  belongs_to :parent, class_name: 'Workorder', primary_key: :uuid, foreign_key: :parent_uuid, optional: true, inverse_of: :children
+  has_many :children, class_name: 'Workorder', foreign_key: :parent_uuid, dependent: :nullify, inverse_of: :parent
   has_many :productions, dependent: :nullify
 
   validates :quantity, presence: true
@@ -30,12 +32,16 @@ class Workorder < ApplicationRecord
   def estimate_finish_datetime!
     return unless product.default_operation
 
-    speed = product.default_operation.find_operation_machine(machine)&.speed
-    return unless speed
+    unit_duration = product.default_operation.find_operation_machine(machine)&.unit_duration
+    return unless unit_duration
 
     duration = (speed * remaining).hours
     estimated_finish_time = Time.zone.now + duration
     update_column(:estimated_finish_datetime, estimated_finish_time)
+  end
+
+  def find_best_path
+    product.default_operation&.best_path(remaining)
   end
 
   def complete?

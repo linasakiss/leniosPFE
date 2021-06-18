@@ -187,6 +187,7 @@ Rails.application.routes.draw do
           get 'price_history'
           delete 'destroy_characteristic'
           patch 'update_picture', constraints: { format: :js }
+          get 'estimation'
         end
         resources :operations, except: %i[index show]
       end

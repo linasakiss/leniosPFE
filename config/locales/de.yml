@@ -67,6 +67,12 @@ de:
       machine:
         description: Beschreibung
         name: Bezeichnung
+      operations_machine:
+        batch_duration: Dauer min.
+        batch_size: Anzl.
+        machine_id: Station/ Maschine / Ligne
+        recurring_setup_time: wiederkehrend?
+        setup_time: Rustzeit
       order:
         customer: Kunde
         duedate: Lieferdatum
@@ -545,6 +551,10 @@ de:
       edit:
         Back: Zurück
         edit_product: Produkt bearbeiten
+      estimate:
+        estimate: Schätzen
+      estimation:
+        estimation: Schätzung
       form:
         article_references: Artikelreferenzen? (Optional)
         code: Barcode / QR-Code

@@ -11,4 +11,20 @@ class Operation < ApplicationRecord
   def find_operation_machine(machine = nil)
     machine ? operations_machines.find_by(machine: machine) : operations_machines.first
   end
+
+  def all_paths_durations(quantity)
+    operations_machines.map do |operation_machine|
+      { machine: operation_machine.machine, duration: operation_machine.estimated_duration(quantity) }
+    end
+  end
+
+  def operations_machines_durations(quantity)
+    operations_machines.map do |op_mc|
+      op_mc.estimated_duration(quantity)
+    end
+  end
+
+  def best_path(quantity)
+    all_paths_durations(quantity).min_by(:duration)
+  end
 end

@@ -27,6 +27,8 @@ class Product < ApplicationRecord
   belongs_to :company, optional: true
   belongs_to :product_category, optional: true
 
+  scope :semi_finshed, -> { where(is_semi_finished: true) }
+
   # Other Associations
   has_one_attached :picture
 
@@ -73,6 +75,18 @@ class Product < ApplicationRecord
     end.uniq
   end
 
+  def all_components_recursion
+    components.map do |component|
+      component.all_components_recursion << component
+    end
+  end
+
+  def all_operations_recursion
+    components.map do |component|
+      component.all_operations_recursion << component.default_operation&.name
+    end
+  end
+
   def sell_price
     prices.where(price_type: 1).where.not(amount: nil).first&.amount
   end
@@ -96,5 +110,11 @@ class Product < ApplicationRecord
     rescue NoMethodError
       "Veuillez definir les prix d'achat de toutes les composantes pour calucler les couts fixes"
     end
+  end
+
+  def calculate_best_path_duration
+    components.map do |component|
+      component.default_operation.best_path_duration
+    end.max
   end
 end

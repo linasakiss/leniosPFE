@@ -6,7 +6,7 @@
     </div>
     <div class="panel-body align-center">
         <div class="row scroll-x">
-            <%= render 'backend/products/product_tree' %>
+            <%= render 'backend/products/product_tree', quantity: 50 %>
         </div>
         <% if user_has_role_admin? %>
             <div class="row center-align">

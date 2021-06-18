@@ -2,7 +2,7 @@ module Backend
   class ProductsController < BackendController
     can_edit_on_the_spot is_allowed: :check_edit_default_warehouse_access
 
-    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture]
+    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture estimation]
 
     def index
       @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
@@ -91,6 +91,8 @@ module Backend
       @product.update(picture_params)
       redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product.id), notice: t('.notice'))
     end
+
+    def estimation; end
 
     private
 

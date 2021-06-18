@@ -51,4 +51,24 @@ module ApplicationHelper
   def formatted_number(number)
     number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
   end
+
+  def greatest_of_array?(array, element)
+    return true if element == array.max
+
+    false
+  end
+
+  def greatest_to_color(array, element)
+    'red-text' if greatest_of_array?(array, element)
+  end
+
+  def smallest_of_array?(array, element)
+    return true if element == array.min
+
+    false
+  end
+
+  def smallest_to_color(array, element)
+    'green-text accent-3' if smallest_of_array?(array, element)
+  end
 end

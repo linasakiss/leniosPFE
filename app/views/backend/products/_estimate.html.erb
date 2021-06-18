@@ -1,0 +1,12 @@
+<div class="row center-align">
+  <%= form_with url: estimation_product_path(@product), method: :get do |form| %>
+    <div class="col s8 input-field">
+      <%= form.label :quantity %>
+      <%= form.text_field :quantity, value: params[:quantity] %>
+    </div>
+    <div class="col s4">
+      <br>
+      <%= form.submit t('.estimate'), class: 'btn' %>
+    </div>
+  <% end %>
+</div>

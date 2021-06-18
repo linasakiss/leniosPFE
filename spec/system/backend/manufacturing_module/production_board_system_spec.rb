@@ -37,7 +37,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     fill_in 'operation[name]', with: 'operation 1'
-    click_on 'commit'
+    click_on 'Créer un(e) Operation'
 
     # adding product + component
 
@@ -49,7 +49,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     find('#proprtion-1-2').click
     find('label[for="association_wastable"]').click
 
-    click_on 'commit'
+    click_on 'Ajouter Matiere Premiere'
 
     expect(page).to have_text('component-a-1')
     expect(page).to have_text('0.5')

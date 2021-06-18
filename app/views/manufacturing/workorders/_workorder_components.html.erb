@@ -27,6 +27,7 @@
                 <%= f.hidden_field :internal, value: true %>
                 <%= f.hidden_field :product_id, value: association.component.id %>
                 <%= f.hidden_field :order_id, value: @workorder.order.id %>
+                <%= f.hidden_field :parent_uuid, value: @workorder.uuid %>
                 <div class="input-field col m10">
                   <%= f.number_field :quantity, value: component_remaining_quantity %>
                   <%= f.label :quantity, class: 'active' %>

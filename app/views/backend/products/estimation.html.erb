@@ -1,0 +1,19 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
+    <%= bc_link @product.name, products_navigator_path(@product) %>
+    <%= bc_link t('.estimation') %>
+<% end %>
+
+<%= content_for :container_fluid do %>use container fluid<% end %>
+
+<div class="panel pt-1">
+  <div class="row mb-0">
+    <div class="col s12 m2 offset-m5">
+      <%= render 'backend/products/estimate' %>
+    </div>
+  </div>
+  <div class="row scroll-x">
+    <%= render 'backend/products/partials/operations_tree/product_operations_tree', product: @product, quantity: params[:quantity].to_f %>
+  </div>
+</div>

@@ -1,4 +1,5 @@
 <div class="product-card" id="<%= dom_id(product) %>">
+  <%= render partial: 'backend/products/estimate' unless local_assigns[:without_component] %>
   <div class="card">
     <div class="card-image">
       <%= render 'backend/products/product_picture', product: @product %>

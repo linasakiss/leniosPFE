@@ -1,0 +1,14 @@
+<div class="tree">
+	<ul>
+    <li>
+      <%= render 'backend/products/partials/operations_tree/product_operation_card', product: @product, quantity: local_assigns[:quantity] %>
+      <ul>
+        <% @product.final_product_associations.each do |association| %>
+          <li>
+            <%= render 'backend/products/partials/operations_tree/component_operation_card', association: association, quantity: local_assigns[:quantity] %>
+          </li>
+        <% end %>
+      </ul>
+    </li>
+  </ul>
+</div>
