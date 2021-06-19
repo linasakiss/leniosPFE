@@ -10,6 +10,25 @@ module Manufacturing
       @users = User.with_any_role(:production, :production_admin)
     end
 
+    def new_global
+      @global_downtime = Downtime.new
+      @origin_path = params[:origin_path]
+      @downtime_issues = DowntimeIssue.all
+      @users = User.with_any_role(:production, :production_admin)
+    end
+
+    def create_global
+      @global_downtime = Downtime.new(downtime_params.merge(machine_id: 1))
+      if @global_downtime.valid?
+        Machine.all.each do |machine|
+          machine.downtimes.create(downtime_params)
+        end
+        redirect_to production_board_path, notice: t('.notice')
+      elsif params[:back_url].present?
+        redirect_to params[:back_url], alert: @global_downtime.errors.full_messages.join(', ')
+      end
+    end
+
     def create
       @downtime = @machine.downtimes.new(downtime_params)
       if @downtime.save

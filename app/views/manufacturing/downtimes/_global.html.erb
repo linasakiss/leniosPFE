@@ -1,0 +1,45 @@
+<div class="container center-align">
+  <h6> <%= t('.add_new_global_downtime') %></h6>
+  <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= Machine.all.map(&:name).join(', ') %> </b></small><br>
+  <div class="row mt-3">
+      <%= form_with model: @global_downtime,url: form_url, html: { method: :post }  do |f| %>
+        <div class="col s12 l8 offset-l2">
+          <div class="row">
+            <div class="input-field col s12">
+              <i class="material-icons prefix grey-text">date_range</i>
+              <%= f.text_field :end_datetime, value: l(@global_downtime.end_datetime || Time.zone.now, format: :short), class: 'datepicker', id: 'datetime' %>
+              <%= f.label :end_datetime, class: 'active' %>
+            </div>
+          </div>
+
+          <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected:@global_downtime.user_id },class: 'select2 browser-default', required: true %>
+          <br> <br>
+          <%= f.collection_select :downtime_issue_id, @downtime_issues, :id, :safe_name,  { prompt: t('.choose_downtime_issue') } ,class: 'select2 browser-default', required: true  %>
+
+          <br><br>
+
+          <div class="input-field" >
+            <i class="material-icons prefix">note</i>
+
+            <%= f.label :note %>
+            <%= f.text_field :note %>
+          </div>
+
+          <%= component :duration_fields, object: @downtime %>
+
+          <br>
+
+          <div class="row">
+            <label>
+              <%= f.check_box :planned %>
+              <span> <b>  <%= f.label :planned, t('.planned_downtime') %> </b>   </span>
+            </label>
+          </div>
+
+          <%= hidden_field_tag :back_url, @origin_path&.presence %>
+
+          <%= f.submit class: 'btn-small light-green loading-trigger mt-2' %>
+        </div>
+      <% end %>
+  </div>
+</div>

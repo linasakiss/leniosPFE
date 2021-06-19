@@ -265,6 +265,8 @@ Rails.application.routes.draw do
       end
 
       resources :downtimes
+      get 'new_global', to: 'downtimes#new_global'
+      post 'add_global_downtime', to: 'downtimes#create_global'
 
       resources :productions
 

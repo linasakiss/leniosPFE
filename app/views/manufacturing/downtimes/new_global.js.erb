@@ -1,0 +1,8 @@
+$('#modal-global_downtimes .modal-content').html("<%= j render 'global', form_url: add_global_downtime_path  %>");
+
+$(".js-duration").intialize_js_duration();
+$(".select2").select2({
+    dropdownParent: $('#modal-global_downtimes')
+});
+$('.datepicker').datepicker();
+MaterialDateTimePicker.create($('#datetime'));

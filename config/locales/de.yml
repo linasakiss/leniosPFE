@@ -1064,6 +1064,8 @@ de:
     downtimes:
       create:
         notice: Ausfallzeit wurde erfolgreich hinzugefügt
+      create_global:
+        notice: globale Ausfallzeit erstellt
       destroy:
         notice: Ausfallzeit wurde erfolgreich gelöscht
       downtime:
@@ -1076,6 +1078,11 @@ de:
         choose_collaborator: Maschinenbediener auswählen
         choose_downtime_issue: Ausfallzeit Typ auswählen
         planned_downtime: geplannte Ausfallzeit?
+      global:
+        add_new_global_downtime: neue globale Ausfallzeit hinzufügen
+        choose_collaborator: Mitarbeiter auswählen
+        choose_downtime_issue: Ausfallzeitproblem auswählen
+        planned_downtime: geplante Ausfallzeit
       header:
         destroy: Löschen
         edit: Bearbeiten

@@ -1064,6 +1064,8 @@ fr:
     downtimes:
       create:
         notice: Temps d'arrêt a été ajouté avec succès
+      create_global:
+        notice: temps d'arrêt global créer
       destroy:
         notice: le Temps d'arrêt a été supprimé avec succès
       downtime:
@@ -1076,6 +1078,11 @@ fr:
         choose_collaborator: Choisir l'opérateur
         choose_downtime_issue: Choisir le type d'arrêt
         planned_downtime: Arrêt planifié ?
+      global:
+        add_new_global_downtime: ajouter un nouveau temps d'arrêt global
+        choose_collaborator: choisir un collaborateur
+        choose_downtime_issue: choisir le problème de temps d'arrêt
+        planned_downtime: temps d'arrêt prévu
       header:
         destroy: Supprimer
         edit: Modifier

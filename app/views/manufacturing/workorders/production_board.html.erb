@@ -3,6 +3,8 @@
     <%= bc_link t('backend.breadcrumb.workorders.board') %>
 <% end %>
 
+
+
 <%= content_for :container_fluid do %>use container fluid<% end %>
 
 <div class="row">
@@ -14,11 +16,16 @@
       <div class="action-btn-left">
         <%= link_to icon('home'), stock_warehouses_overview_path, remote: true, class: 'btn-floating blue tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
       </div>
+      <div class="action-btn-right">
+        <%= link_to icon('trending_down'), new_global_path(@machines, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-global_downtimes" %>
+      </div>
+
     </h5>
+
     <% @machines.each do |machine| %>
       <div class="col s12 m12 l6" id="machine-<%= machine.id %> ">
         <div class="drop-column machine">
-          <div class="machine-header">
+          <div class="machine-header" class="machine3">
             <div class="machine-header-deco">
             </div>
             <h5><%= machine.name %></h5>
@@ -29,7 +36,7 @@
                 <span class="dot tooltipped" data-position="top"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue.safe_name} | #{downtime.user.full_name}" %>"></span>
               <% end %>
             </div>
-            
+
           </div>
           <div class="workorders">
             <%= render machine.workorders.order(status: :desc, updated_at: :asc) %>
@@ -79,6 +86,17 @@
 
 <!-- ADD this for (remote) modal downtimes -->
 <div id="modal-downtimes" class="modal" style="min-height: 70%;">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
+</div>
+
+
+<!-- ADD this for (remote) modal downtimes -->
+<div id="modal-global_downtimes" class="modal" style="min-height: 70%;">
   <div class="modal-content">
     <%= render 'shared/modal_loading' %>
   </div>

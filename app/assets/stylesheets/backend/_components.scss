@@ -45,18 +45,18 @@
             // color: white;
 
             &.active{
-                // color: white !important; 
+                // color: white !important;
             }
         }
 
         input{
            //  border-bottom: 1px solid white !important;
-       
+
         }
 
         label{
            //  color: white !important;
-            
+
             &.active{
                 font-size: 11px;
                 transform: translateY(-1px) !important;
@@ -104,7 +104,7 @@
 
     li{
         display: table-cell;
-        
+
         a {
             display: block;
             color: grey;
@@ -426,7 +426,7 @@
 
     .panel-body{
         padding: 20px;
-        
+
         @media (max-width: 600px){
             padding: 10px;
         }
@@ -633,7 +633,7 @@
 .machines{
     flex-wrap: wrap;
     background-color: #f7d2597a;
-    
+
     .header{
         position: sticky;
         top: 0px;
@@ -646,8 +646,13 @@
             top: 6px;
             left: 0px;
         }
+        .action-btn-right{
+            position: absolute;
+            top: 6px;
+            right: 0px;
+        }
     }
-    
+
     h5{
         color: #4a4949;
         font-weight: 700;
@@ -833,7 +838,7 @@
 
     .subtitle{
         color: grey;
-        font-size: 16px;  
+        font-size: 16px;
         position: absolute;
         bottom: -5px;
         left: 20px;

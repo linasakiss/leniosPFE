@@ -16,9 +16,9 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
 
   it 'enables me to create forgery downtime' do
     visit production_board_path
-
-    click_on 'trending_down'
-
+    within '.machine-header' do
+      click_on 'trending_down'
+    end
     fill_in 'downtime[end_datetime]',	with: Time.zone.today
     select @user.full_name, from: 'downtime_user_id'
     find('select[name="downtime[downtime_issue_id]"').select(@downtime_issue.name)
@@ -33,9 +33,9 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
 
   it 'enable me to create machine_1 downtime' do
     visit production_board_path
-
-    click_link 'trending_down'
-
+    within '.machine-header' do
+      click_link 'trending_down'
+    end
     fill_in 'downtime[end_datetime]', with: Time.zone.today
     select @user.full_name, from: 'downtime_user_id'
     find('select[name="downtime[downtime_issue_id]"').select(@downtime_issue.name)
