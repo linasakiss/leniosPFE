@@ -10,12 +10,12 @@
       <tbody>
         <tr>
           <td><strong>Total</strong></td>
-          <td><strong><%= float_to_human_readable_duration @machine_downtimes[machine].values.sum.round(2) %></strong></td>
+          <td><strong><%= bi_compare(@machine_downtimes[machine].values.sum&.round(2), @compared_machine_downtimes[machine]&.values&.sum&.round(2), duration: true, invert_colors: true) %></strong></td>
         </tr>
         <% @machine_downtimes[machine].each do |downtime_issue_id, downtime_duration| %>
           <tr>
             <td> <%= link_to @downtime_issues_mapping[downtime_issue_id], downtimes_bi_manufacturing_machines_path({downtime_issue_id: downtime_issue_id, machine_id: @machines_mapping[machine], since: params[:since], till: params[:till]}), remote: true, class: 'modal-trigger', "data-target": "modal-downtimes" %></td>
-            <td><%= float_to_human_readable_duration downtime_duration.round(2) %></td>
+            <td><%= bi_compare(downtime_duration.round(2), @compared_machine_downtimes.dig(machine, downtime_issue_id)&.round(2), duration: true, invert_colors: true) %></td>
           </tr>
         <% end %>
       </tbody>

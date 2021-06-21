@@ -71,6 +71,10 @@
     }
 }
 
+.compare-fields{
+    display: none;
+}
+
 .panel-search{
     .suffix{
         position: absolute;
@@ -469,7 +473,7 @@
         left: 8px !important;
     }
 
-    .filter-icon{
+    .filter-icon{        
         a{
             margin-top: 14px;
             color: $secondary-color;
@@ -485,6 +489,10 @@
     }
 }
 
+.btn-secondary{
+    background-color: $secondary-color !important;
+    background-image: none;
+}
 
 // Info Caption
 

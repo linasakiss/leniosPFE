@@ -1,5 +1,7 @@
 module BiHelper
   def sum_all_hash_values(hash)
+    return nil if hash.blank?
+
     hash.values.map { |second_hash| second_hash.values.sum }.sum
   end
 
@@ -21,5 +23,36 @@ module BiHelper
     hours = duration_float.floor
     minutes = ("0.#{duration_float.to_s.split(/[.,]/).last}"&.to_f * 60).round
     "#{hours} h #{minutes} m"
+  end
+
+  def bi_compare(value, compared_value = nil, options = {})
+    return float_to_human_readable_duration(value) if compared_value.nil? && options[:duration]
+    return formatted_number(value) if compared_value.nil?
+
+    content_tag :div, class: 'compared-numbers' do
+      concat options[:duration] ? float_to_human_readable_duration(value) : formatted_number(value)
+      concat bi_percentage_change(value.percent_change(compared_value), options[:invert_colors])
+      concat tag(:br)
+      concat bi_raw_change(value, compared_value, invert_colors: options[:invert_colors], duration: options[:duration])
+    end
+  end
+
+  def bi_percentage_change(value, invert_colors = false)
+    color = value.positive? ? 'green' : 'red' unless invert_colors
+    color = value.positive? ? 'red' : 'green' if invert_colors
+
+    content_tag :span, class: ['percentage', color] do
+      concat " #{value}% "
+    end
+  end
+
+  def bi_raw_change(value, compared_value, options = {})
+    raw_change = value - compared_value
+    formatted_raw_change = options[:duration] ? float_to_human_readable_duration(raw_change) : formatted_number(raw_change)
+
+    content_tag :small do
+      concat options[:duration] ? float_to_human_readable_duration(compared_value) : formatted_number(compared_value)
+      concat content_tag :span, " (#{'+ ' if raw_change.positive?}#{formatted_raw_change})", class: 'grey-text'
+    end
   end
 end

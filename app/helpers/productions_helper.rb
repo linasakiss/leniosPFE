@@ -25,6 +25,13 @@ class Numeric
     to_f / total.to_f * 100.0
   end
 
+  def percent_change(compared_value)
+    return 0 if compared_value.zero? && to_f.zero?
+    return 999 if compared_value.zero?
+
+    (((to_f - compared_value.to_f) / compared_value.to_f) * 100).round(1)
+  end
+
   def display_normal
     splitted_number = to_s.split('e-')
     added_value = splitted_number.first.split(/[,.]/).last.to_i.zero? ? 0 : splitted_number.first.split(/[,.]/).last.length

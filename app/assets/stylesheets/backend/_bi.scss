@@ -1,0 +1,27 @@
+.compared-numbers{
+  display: inline-block;
+  font-size: 16px;
+  vertical-align: bottom;
+  line-height: 16px;
+  text-align: center;
+
+  .percentage{
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    margin-left: 4px;
+    
+    .red{
+      background-color: red;
+    }
+
+    .red{
+      background-color: lightgreen;
+    }
+  }
+
+  small{
+    font-size: 12px;
+    color: grey;
+  }
+}

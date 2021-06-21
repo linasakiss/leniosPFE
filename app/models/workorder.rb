@@ -35,7 +35,7 @@ class Workorder < ApplicationRecord
     unit_duration = product.default_operation.find_operation_machine(machine)&.unit_duration
     return unless unit_duration
 
-    duration = (speed * remaining).hours
+    duration = (unit_duration * remaining).hours
     estimated_finish_time = Time.zone.now + duration
     update_column(:estimated_finish_datetime, estimated_finish_time)
   end

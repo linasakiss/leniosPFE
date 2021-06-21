@@ -17,8 +17,6 @@ $(document).ready(function(){
 
   $('select').formSelect();
 
-
-
   $(".select2").select2();
 
   $('.datepicker').datepicker();
@@ -52,5 +50,23 @@ $(document).ready(function(){
       $('#company_settings_form').submit();
     });
   });
+
+  $('.compare-fields-trigger').click(function(){
+    $('.compare-fields').toggle();
+  });
+
+  // BI Compare feature
+
+  var url = new URL(window.location.href);
+  var compared_since_field = url.searchParams.get("compared_since");
+  var compared_till_field = url.searchParams.get("compared_till");
+  
+  if(compared_since_field || compared_till_field)
+    return $('.compare-fields').show();
+  else
+    return false;
+  //
+
  
 });
+
