@@ -7,7 +7,7 @@ class Product < ApplicationRecord
   validates :name, uniqueness: { scope: :company,
                                  message: "Le produit existe deja. Si vous voulez l'ajouter a un entrepot. ajouter directement une entree de stock." }
 
-  has_many :final_product_associations, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
+  has_many :final_product_associations, -> { order(created_at: :asc) }, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
   has_many :components, through: :final_product_associations, source: :component
   has_many :component_associations, foreign_key: 'component_id', class_name: 'Association', dependent: :destroy, inverse_of: 'component'
   has_many :transactions, dependent: :destroy
