@@ -2,6 +2,11 @@
 de:
   activerecord:
     attributes:
+      app:
+        access_token: Token-Zugriff
+        api_key: Api Key
+        name: Anwendungsname
+        user: User
       association:
         proportion: Mengenverhältnis
         unit: Einheit
@@ -237,6 +242,7 @@ de:
           one: 1 Fehler ist aufgetreten
           other: "%{count} Fehler, bitte kreuzen Sie die folgenden Kästchen an"
     models:
+      app: Application
       company: Unternehmen
       company_type: Art des Unternehmens
       customer: Kunde
@@ -297,6 +303,29 @@ de:
       new:
         add_subscription: Abonnement hinzufügen
   backend:
+    apps:
+      create:
+        notice: Anwendung erfolgreich erstellt
+      destroy:
+        destroyed: Anwendung erfolgreich entfernen
+      edit:
+        link: Rückkehr
+        panel_heading: Neue Anwendung hinzufügen
+      header:
+        show: konsultieren
+      index:
+        add_app: Anwendung hinzufügen
+        no_apps_found: Keine Anwendungssuche
+        panel_heading: Bewerbungslisten
+      new:
+        link: Rückkehr
+        panel_heading: Neue Anwendung hinzufügen
+      show:
+        back: Rückkehr
+        confirm_delete: Löschung bestätigen
+        delete_app: Löschen Sie die Anwendung
+      update:
+        updated: bearbeiten
     associations:
       create:
         alert_association_unlogical: Achtung! Diese Zuordnung funktioniert nicht
@@ -327,6 +356,10 @@ de:
       update:
         notice: Parametern wurden erfolgreich gespeichert!
     breadcrumb:
+      app:
+        edit: Modifier
+        index: Liste des applications
+        new: Nouvelle application
       bi: BI
       company:
         configuration: Konfiguration von
@@ -1030,6 +1063,7 @@ de:
       who_are_we: Wer sind wir
     navs:
       configuration_nav:
+        apps: Apps
         company: Firmen Einstellungen
         users: Mitarbeiter / Benutzer
       manufacturing_nav:

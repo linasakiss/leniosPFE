@@ -1,0 +1,70 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.app.index'), apps_path %>
+    <%= bc_link @app.name %>
+<% end %>
+
+<% content_for :subnav do %>
+  <% if  user_has_role_admin? %>
+    <div class="center-align">
+        <%= link_to icon('delete_forever', 'left') + t('.delete_app'),  @app, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2" %>
+    </div>
+  <% end %>
+  <br>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('activerecord.models.app') %></h4>
+        <div class="action-box">
+        <%= link_to icon('edit'), edit_app_path(@app), class: "btn-floating" %>
+      </div>
+			<% if  user_has_role_admin? %>
+			<div class="action-box">
+				<%= link_to icon('delete'), @app, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>
+			</div>
+			<% end %>
+    </div>
+    <div class="panel-body">
+
+
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @app.name %></dt>
+                    <dd><%= t('activerecord.attributes.app.name')%></dd>
+                </dl>
+            </div>
+            <div class="col s12">
+                <dl class="info-caption">
+                    <dt>
+                      <p class="flow-text">
+                          <%= @app.api_key %>
+                      </p>
+                     </dt>
+                    <dd>
+                    <%= t('activerecord.attributes.app.api_key') %>
+                    </dd>
+                </dl>
+            </div>
+            <div class="col s12">
+                <dl class="info-caption">
+                    <dt class="orange-indicator">
+                    <p class="flow-text"><%= @app.access_token %> </p>
+                    </dt>
+                    <dd> <%= t('activerecord.attributes.app.access_token') %> </dd>
+                </dl>
+                <dl class="info-caption">
+                    <dt class="orange-indicator">
+                    <p class="flow-text"><%= @app.user.full_name %> </p>
+                    </dt>
+                    <dd> <%= t('activerecord.attributes.app.user') %> </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<%= link_to t('.back'), apps_path %>

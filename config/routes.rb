@@ -175,6 +175,7 @@ Rails.application.routes.draw do
       end
 
       resources :product_categories
+      resources :apps
       resources :downtime_issues
       resources :products do
         collection do

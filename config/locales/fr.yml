@@ -2,6 +2,11 @@
 fr:
   activerecord:
     attributes:
+      app:
+        access_token: Jeton d'accés
+        api_key: Api Key
+        name: Nom de l'application
+        user: Utilisateur
       association:
         proportion: Proportion
         unit: Unité
@@ -237,6 +242,7 @@ fr:
           one: 1 erreur s'est produite
           other: "%{count} erreurs, veuillez verifier les cases suivantes"
     models:
+      app: Application
       company: Société
       company_type: type de la société
       customer: Client
@@ -297,6 +303,29 @@ fr:
       new:
         add_subscription: Ajouter Abonnement
   backend:
+    apps:
+      create:
+        notice: Application crée avec succès
+      destroy:
+        destroyed: Application Supprimer avec succès
+      edit:
+        link: Retour
+        panel_heading: Ajout Nouvelle Application
+      header:
+        show: Consulter
+      index:
+        add_app: Ajouter Application
+        no_apps_found: Aucune Application Trouver
+        panel_heading: Listes des applications
+      new:
+        link: Retour
+        panel_heading: Ajout Nouvelle Application
+      show:
+        back: Retour
+        confirm_delete: Confirmer la suppresion
+        delete_app: Supprimer l'Application
+      update:
+        updated: Application modifiée avec succès
     associations:
       create:
         alert_association_unlogical: Attention! Cette association n'est pas logique
@@ -327,6 +356,10 @@ fr:
       update:
         notice: Les paramètres ont été sauvegardés avec succés!
     breadcrumb:
+      app:
+        edit: Modifier
+        index: Liste des applications
+        new: Nouvelle application
       bi: BI
       company:
         configuration: Configuration de
@@ -1030,6 +1063,7 @@ fr:
       who_are_we: Qui sommes nous?
     navs:
       configuration_nav:
+        apps: Apps
         company: Configuration de la société
         users: Employés / Utilisateurs
       manufacturing_nav:
