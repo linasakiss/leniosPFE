@@ -7,16 +7,20 @@ class BiController < BackendController
   private
 
   def set_since_till_params
-    params[:till] = params[:till].present? ? DateTime.parse(params[:till]).end_of_day : Time.zone.today.end_of_day
-    params[:since] = params[:since].present? ? DateTime.parse(params[:since]).beginning_of_day : Time.zone.today.beginning_of_day
+    params[:till] = params[:till].present? ? parse_till_params(:till) : Time.zone.today.end_of_day
+    params[:since] = params[:since].present? ? parse_since_params(:since) : Time.zone.today.beginning_of_day
   end
 
   def intitalize_compare_since_till_params
-    params[:compared_since].blank? ? params.delete(:compared_since) : parse_date_param(:compared_since)
-    params[:compared_till].blank? ? params.delete(:compared_till) : parse_date_param(:compared_till)
+    params[:compared_since].blank? ? params.delete(:compared_since) : parse_since_params(:compared_since)
+    params[:compared_till].blank? ? params.delete(:compared_till) : parse_till_params(:compared_till)
   end
 
-  def parse_date_param(key)
+  def parse_since_params(key)
     params[key] = DateTime.parse(params[key]).beginning_of_day
+  end
+
+  def parse_till_params(key)
+    params[key] = DateTime.parse(params[key]).end_of_day
   end
 end
