@@ -35,6 +35,9 @@ Rails.application.routes.draw do
     resources :subscriptions
     resources :companies do
       resources :users
+      get '/production_chart', to: 'companies#production_chart'
+      get '/workorder_chart', to: 'companies#workorder_chart'
+      get '/transaction_chart', to: 'companies#transaction_chart'
     end
     resources :partner_requests, only: %i[index update]
   end

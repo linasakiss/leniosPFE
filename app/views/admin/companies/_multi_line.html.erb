@@ -1,0 +1,10 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4>Multi Line Leanios</h4>
+  </div>
+  <div class="panel-body">
+    <%= line_chart admin_company_production_chart_path(@company),  title: 'Production' %>
+    <%= line_chart admin_company_workorder_chart_path(@company),  title: 'Wokorders' %>
+    <%= line_chart admin_company_transaction_chart_path(@company),  title: 'Transactions' %>
+  </div>
+</div>
