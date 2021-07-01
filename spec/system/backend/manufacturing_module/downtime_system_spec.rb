@@ -16,7 +16,7 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
 
   it 'enables me to create forgery downtime' do
     visit production_board_path
-    within '.machine-header' do
+    within find('.machine-header', match: :first) do
       click_on 'trending_down'
     end
     fill_in 'downtime[end_datetime]',	with: Time.zone.today
@@ -33,7 +33,7 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
 
   it 'enable me to create machine_1 downtime' do
     visit production_board_path
-    within '.machine-header' do
+    within find('.machine-header', match: :first) do
       click_link 'trending_down'
     end
     fill_in 'downtime[end_datetime]', with: Time.zone.today
@@ -68,5 +68,31 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
 
     expect(page).to have_text("le Temps d'arrêt a été modifié avec succès")
     expect(page).to have_text('some edited text')
+  end
+
+  it 'enables me to create global downtime' do
+    visit production_board_path
+    within '.action-btn-right' do
+      click_link 'trending_down'
+    end
+
+    fill_in 'downtime[end_datetime]', with: Time.zone.today
+    select @user.full_name, from: 'downtime[user_id]'
+    find('select[name="downtime[downtime_issue_id]"').select(@downtime_issue.name)
+    fill_in 'downtime[note]', with: 'notes'
+    fill_in 'duration_hours', with: 2
+    fill_in 'duration_minutes', with: 5
+
+    click_button 'commit'
+
+    expect(page).to have_text("temps d'arrêt global créer")
+
+    visit machine_path(@machine.id)
+
+    page.should have_content(@downtime_issue.name)
+
+    visit machine_path(@machine2.id)
+
+    page.should have_content(@downtime_issue.name)
   end
 end

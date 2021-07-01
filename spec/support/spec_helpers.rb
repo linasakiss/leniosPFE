@@ -96,6 +96,7 @@ module SpecHelpers
   def seed_machine
     Apartment::Tenant.switch(@current_company.subdomain) do
       @machine = create(:machine)
+      @machine2 = create(:machine)
     end
   end
 
