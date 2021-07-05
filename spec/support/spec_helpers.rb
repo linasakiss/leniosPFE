@@ -106,6 +106,12 @@ module SpecHelpers
     end
   end
 
+  def seed_app
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @app = create(:app)
+    end
+  end
+
   def formatted_number(number)
     number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
   end
