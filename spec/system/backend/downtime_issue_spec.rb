@@ -19,6 +19,15 @@ RSpec.describe 'DowntimeIssue management', type: :system, js: true do
     expect(page).to have_text('categorie_x')
   end
 
+  it 'enables me to search downtime' do
+    visit downtime_issues_path
+    # simulate enter using capybara
+    find('#search-form', visible: false).fill_in(with: @downtime_issue.name.to_s).native.send_keys(:return)
+
+    expect(page).to have_text(@downtime_issue.name.to_s)
+    expect(page).to_not have_text(@downtime_issue1.name.to_s)
+  end
+
   it 'enables me to edit a downtime_issue' do
     visit '/downtime_issues'
 

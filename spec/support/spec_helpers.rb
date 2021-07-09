@@ -29,6 +29,7 @@ module SpecHelpers
   def seed_warehouse
     Apartment::Tenant.switch(@current_company.subdomain) do
       @warehouse = create(:warehouse)
+      @warehouse2 = create(:warehouse)
     end
   end
 
@@ -72,6 +73,7 @@ module SpecHelpers
   def seed_downtime_issue
     Apartment::Tenant.switch(@current_company.subdomain) do
       @downtime_issue = create(:downtime_issue)
+      @downtime_issue1 = create(:downtime_issue)
     end
   end
 

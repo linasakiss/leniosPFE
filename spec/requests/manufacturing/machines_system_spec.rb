@@ -21,6 +21,14 @@ RSpec.describe 'Machine management', type: :system, js: true do
     expect(page).to have_text('machine_car_description')
   end
 
+  it 'enables me to search machines' do
+    visit machines_path
+    find('#search-form', visible: false).fill_in(with: @machine.name.to_s).native.send_keys(:return)
+
+    expect(page).to have_text(@machine.name.to_s)
+    expect(page).to_not have_text(@machine2.name.to_s)
+  end
+
   it 'enables me to edit a machine' do
     visit '/machines'
 

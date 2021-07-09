@@ -9,6 +9,15 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
+  it 'enables me to search warehouses' do
+    visit stock_warehouses_overview_path
+    # simulate enter using capybara
+    find('#search-form', visible: false).fill_in(with: @warehouse.name.to_s).native.send_keys(:return)
+
+    expect(page).to have_text(@warehouse.name.to_s)
+    expect(page).to_not have_text(@warehouse2.name.to_s)
+  end
+
   it 'enables me to create warehouses' do
     visit stock_warehouses_overview_path
 
