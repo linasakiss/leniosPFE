@@ -54,4 +54,14 @@ RSpec.describe 'Supplier management', type: :system, js: true do
 
     expect(page).to_not have_text(@supplier.name)
   end
+
+  it 'narrows results by a supplier search' do
+    visit suppliers_path
+
+    fill_in :search, with: @supplier.name
+
+    page.execute_script("$('#search-form').submit()")
+
+    expect(page).to have_text(@supplier.name)
+  end
 end

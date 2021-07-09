@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Product Categories management', type: :system do
+RSpec.describe 'Product Categories management', type: :system, js: true do
   include SpecHelpers
 
   before do
@@ -35,7 +35,18 @@ RSpec.describe 'Product Categories management', type: :system do
   it 'enables me to delete product category' do
     visit product_categories_path
     click_on 'delete'
+    accept_alert
 
     expect(page).to_not have_text(@product_category.name)
+  end
+
+  it 'narrows results by a product category search' do
+    visit product_categories_path
+
+    fill_in :search, with: @product_category.name
+
+    page.execute_script("$('#search-form').submit()")
+
+    expect(page).to have_text(@product_category.name)
   end
 end

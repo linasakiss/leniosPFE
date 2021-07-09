@@ -56,4 +56,14 @@ RSpec.describe 'Customers management', type: :system, js: true do
 
     expect(page).to_not have_text(@customer.name)
   end
+
+  it 'narrows results by a customer search' do
+    visit customers_path
+
+    fill_in :search, with: @customer.name
+
+    page.execute_script("$('#search-form').submit()")
+
+    expect(page).to have_text(@customer.name)
+  end
 end
