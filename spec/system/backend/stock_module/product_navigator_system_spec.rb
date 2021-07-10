@@ -81,7 +81,10 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     find('#add-characteristic-btn').click
     fill_in 'property', with: 'Property1'
     fill_in 'product[custom_fields][keyboard]', with: 'random_value'
-    click_button "Ajouter une Caractéristique de l'article"
+
+    button = find('#add-characteristic-btn', visible: false)
+    execute_script('arguments[0].scrollIntoView(true)', button)
+    click_button "Ajouter une Caractéristique de l'article", visible: false
     expect(page).to have_text("l'article a été mis a jour avec succès")
     expect(page).to have_text('Property1')
     expect(page).to have_text('random_value')

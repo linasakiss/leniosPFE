@@ -1,0 +1,21 @@
+<div class="avatar">
+  <div class="avatar-image" style="background-image: url('<%= adminuser_avatar(adminuser) %>')">
+  </div>
+
+  <%= form_with url: update_avatar_admin_adminuser_path(adminuser), method: :patch, scope: :adminuser, id: "edit-avatar-form", local: false do |f| %>
+    <div class="edit-avatar file-field input-field">
+      <div class="btn-floating waves-effect waves-light">
+        <%= icon('add_a_photo', 'tiny white-text') %>
+        <%= f.file_field :avatar, accept:'image/*', class: 'avatar-field', id: 'input_avatar_field' %>
+        <%= f.submit '', id: 'update-avatar' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+<script>
+  $(document).ready(function() {
+    $(".avatar-field").change(function(){
+      $(this).siblings('#update-avatar').click();
+    })
+  });
+</script>

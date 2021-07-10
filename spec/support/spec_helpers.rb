@@ -102,6 +102,10 @@ module SpecHelpers
     end
   end
 
+  def seed_adminuser
+    @adminuser = create(:adminuser)
+  end
+
   def seed_production
     Apartment::Tenant.switch(@current_company.subdomain) do
       @production = create(:production, user: @user, machine: @machine)

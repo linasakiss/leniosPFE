@@ -34,6 +34,20 @@ describe 'Adminusers', type: 'request' do
     end
   end
 
+  describe 'GET #ADMINUSERS_INDEX' do
+    it 'returns a successful response' do
+      get admin_adminusers_path
+      expect(response).to be_successful
+    end
+  end
+
+  describe 'GET #ADMINUSERS_NEW' do
+    it 'returns a successful response' do
+      get new_admin_adminuser_path
+      expect(response).to be_successful
+    end
+  end
+
   describe 'Get #Company users new by admin' do
     let(:company) { create(:company) }
     it 'returns a successful response ' do
@@ -115,6 +129,53 @@ describe 'Adminusers', type: 'request' do
     it 'returns a true finding' do
       @current_adminuser = Adminuser.first
       expect(@adminuser == @current_adminuser).to be true
+    end
+  end
+
+  describe 'Post adminusers by admin #create' do
+    context 'with valid attributes' do
+      it 'creates the record in the database' do
+        $count = Adminuser.count
+        post admin_adminusers_path(@adminuser.id), params: { adminuser: attributes_for(:adminuser) }
+        $count += 1
+        expect(Adminuser.count).to eq($count)
+      end
+
+      it 'redirect_to adminusers_index' do
+        post admin_adminusers_path(@adminuser.id), params: { adminuser: attributes_for(:adminuser) }
+        expect(response).to redirect_to admin_adminusers_path
+      end
+    end
+
+    context 'with invalid attributes' do
+      it 'does not creates the record in the database' do
+        $count = Adminuser.count
+        post admin_adminusers_path(@adminuser.id), params: { adminuser: attributes_for(:adminuser, email: nil) }
+        expect(Adminuser.count).to eq($count)
+      end
+    end
+  end
+
+  describe 'DELETE adminuser #destroy' do
+    it 'deletes the adminuser by admin' do
+      count = Adminuser.count
+      delete admin_adminuser_path(@adminuser.id)
+      count -= 1
+      expect(Adminuser.count).to eq(count)
+    end
+  end
+
+  describe 'PATCH #update  adminuser  by admin' do
+    context 'with valid attributes' do
+      it 'updates the adminuser ' do
+        patch admin_adminuser_path(@adminuser.id), params: { adminuser: attributes_for(:adminuser, email: 'emailtest@gmail.com') }
+        expect(Adminuser.first.reload.email).to eq 'emailtest@gmail.com'
+      end
+
+      it 'redirects to company user show' do
+        patch admin_adminuser_path(@adminuser.id), params: { adminuser: attributes_for(:adminuser, email: 'emailtest@gmail.com') }
+        expect(response).to redirect_to admin_adminuser_path(@adminuser.id)
+      end
     end
   end
 end

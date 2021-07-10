@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('admin.breadcrumb.dashboard'), admin_dashboard_path %>
+    <%= bc_link t('admin.breadcrumb.administrateurs'), admin_adminusers_path %>
+    <%= bc_link t('.new') %>
+
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+       <div class="panel ">
+          <div class="panel-heading">
+            <h4><%= t('.add_adminuser') %></h4>
+          </div>
+             <div class="panel-body">
+                <%= render '/admin/adminusers/form', adminuser: @adminuser %>
+                  </div>
+            <br>
+        </div>
+    </div>
+</div>

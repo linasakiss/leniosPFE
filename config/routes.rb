@@ -40,6 +40,11 @@ Rails.application.routes.draw do
       get '/transaction_chart', to: 'companies#transaction_chart'
     end
     resources :partner_requests, only: %i[index update]
+    resources :adminusers do
+      member do
+        patch 'update_avatar', constraints: { format: :js }
+      end
+    end
   end
 
   ######

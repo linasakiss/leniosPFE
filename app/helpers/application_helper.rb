@@ -32,6 +32,14 @@ module ApplicationHelper
     end
   end
 
+  def adminuser_avatar(adminuser)
+    if adminuser.avatar.attached?
+      url_for adminuser.avatar
+    else
+      image_url('profile.png')
+    end
+  end
+
   def product_picture(product)
     if product.picture.attached?
       url_for product.picture

@@ -2,6 +2,11 @@
 de:
   activerecord:
     attributes:
+      adminuser:
+        created_at: Erstellt am
+        email: E-mail
+        firstname: Vorname
+        lastname: Nachname
       app:
         access_token: Token-Zugriff
         api_key: Api Key
@@ -282,6 +287,31 @@ de:
         total_sell_price: Gesamtverkaufspreis
         warehouse_name: Lagername
   admin:
+    adminusers:
+      create:
+        adminuser_created: Registrierter Administrator
+      destroy:
+        adminuser_destroyed: Administrator erfolgreich gelöscht
+      edit:
+        back: Zurück
+        edit_adminuser: Administrator bearbeiten
+      index:
+        adminusers_list: Liste der Administratoren
+      new:
+        add_adminuser: Administrator hinzufügen
+        new: erstellen
+      show:
+        back: Zurück
+        confirm_delete: Sind Sie sicher, dass Sie diesen Administrator löschen?
+      subnav_search:
+        search: Suchen
+      update:
+        adminuser_updated: Administrator erfolgreich geändert
+      update_avatar:
+        notice: Ihr Profilbild wurde erfolgreich aktualisiert
+    breadcrumb:
+      administrateurs: Administratoren
+      dashboard: Dashboard
     companies:
       edit:
         company_config: Firma Konfiguration
@@ -889,6 +919,7 @@ de:
       final_products_inventory: Lagerstopp (Fertigprodukte)
       personal_breaks: Personalmangel
       raw_material: Rohmaterial Mangel
+  edit: Bearbeiten
   frontend:
     pages:
       index:

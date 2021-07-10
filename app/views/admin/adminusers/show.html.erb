@@ -1,0 +1,57 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('admin.breadcrumb.dashboard'), admin_dashboard_path %>
+    <%= bc_link t('admin.breadcrumb.administrateurs'), admin_adminusers_path %>
+    <%= bc_link @adminuser.firstname %>
+
+<% end %>
+
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('activerecord.models.user') %></h4>
+        <div class="action-box">
+        <%= link_to icon('edit'), edit_admin_adminuser_path(@adminuser), class: "btn-floating" %>
+      </div>
+      <div class="action-box">
+				<%= link_to icon('delete'), admin_adminuser_path(@adminuser), method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>
+      </div>
+		
+    </div>
+    <div class="panel-body">
+        <div class="center-align">
+            <%= render 'admin/adminusers/avatar', adminuser: @adminuser %>
+        </div>
+
+        <div class="row">
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @adminuser.firstname %></dt>
+                    <dd><%= t('activerecord.attributes.user.firstname')%></dd>
+                </dl>
+            </div>
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @adminuser.lastname %></dt>
+                    <dd><%= t('activerecord.attributes.user.lastname') %></dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @adminuser.email %></dt>
+                    <dd> <%= t('activerecord.attributes.user.email') %> </dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt class="orange-indicator"><%= @adminuser.last_sign_in_at.presence || '0' %></dt>
+                    <dd><%= t('activerecord.attributes.user.last_sign_in_at') %> </dd>
+                </dl>
+            </div>
+        </div>
+      
+    </div>
+</div>
+
+
+
+<%= link_to t('.back'), admin_adminusers_path %>
