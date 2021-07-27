@@ -7,6 +7,11 @@ module SpecHelpers
     seed_user
   end
 
+  def setup_admin_account
+    @current_company = create(:company)
+    seed_admin_user
+  end
+
   def setup_account_and_sign_in
     setup_account
     Apartment::Tenant.switch(@current_company.subdomain) do
@@ -14,9 +19,22 @@ module SpecHelpers
     end
   end
 
+  def setup_admin_account_and_sign_in
+    setup_admin_account
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      sign_in @admin_user
+    end
+  end
+
   def seed_user
     Apartment::Tenant.switch(@current_company.subdomain) do
       @user = create(:user)
+    end
+  end
+
+  def seed_admin_user
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @admin_user = create(:admin_user)
     end
   end
 

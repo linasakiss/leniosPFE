@@ -4,7 +4,7 @@ RSpec.describe 'Users management', type: :system, js: true do
   include SpecHelpers
 
   before do
-    setup_account_and_sign_in
+    setup_admin_account_and_sign_in
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -76,7 +76,7 @@ RSpec.describe 'Users management', type: :system, js: true do
   it 'enables me to edit and sign in users' do
     visit '/users'
 
-    click_link @user.email
+    click_link @admin_user.email
 
     click_link 'edit'
 
@@ -108,9 +108,21 @@ RSpec.describe 'Users management', type: :system, js: true do
 
   it 'enables me to add an avatar' do
     visit '/users'
-    click_link @user.email
+    click_link @admin_user.email
     find(:xpath, '//*[@name="user[avatar]"]', visible: false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
-    expect(@user.avatar).to be_present
+    expect(@admin_user.avatar).to be_present
     expect(page).to have_text('Votre image de profil a été actualisée avec succès')
+  end
+
+  it 'allows me to visit the app path' do
+    visit apps_path
+    expect(page).to have_text('Aucune Application Trouver')
+  end
+
+  it 'forbid me from accessing the app path' do
+    seed_user
+    sign_in @user
+    visit apps_path
+    expect(page).to have_text('Permission denied! Administrator Role is required')
   end
 end
