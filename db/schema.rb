@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_24_005350) do
+ActiveRecord::Schema.define(version: 2021_07_05_150317) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -82,6 +82,7 @@ ActiveRecord::Schema.define(version: 2021_06_24_005350) do
     t.datetime "updated_at", null: false
     t.string "unit", default: "pcs"
     t.boolean "wastable", default: false
+    t.boolean "variable_consumption", default: false
   end
 
   create_table "companies", id: :serial, force: :cascade do |t|

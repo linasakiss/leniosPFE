@@ -15,6 +15,7 @@ fr:
       association:
         proportion: Proportion
         unit: Unité
+        variable_consumption: Consommation Variable
         wastable: Presence De Déchets
       company:
         address: Address
@@ -131,6 +132,7 @@ fr:
         raw_material: Matière première
       production:
         capacity: Capacité (pcs/h)
+        consommation_variables: Consommation variables
         created_at: Date
         date: Date
         defective_quantity: Qté. Non Conforme

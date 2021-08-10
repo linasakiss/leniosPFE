@@ -74,6 +74,7 @@ module Manufacturing
       @origin_path = params[:origin_path]
       @users = User.with_any_role(:production, :production_admin)
       @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit) }
+      @workorder.product.final_product_associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: 0, scrap_rate: 0, unit: association.unit, cost: 0) }
     end
 
     def set_workorder_to_waiting
@@ -121,7 +122,8 @@ module Manufacturing
         :defective_quantity,
         :number,
         :date,
-        wastes_attributes: %i[product_id quantity unit]
+        wastes_attributes: %i[product_id quantity unit],
+        consumed_articles_attributes: %i[product_id quantity unit]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)

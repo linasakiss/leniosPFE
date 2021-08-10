@@ -2,6 +2,8 @@ class ConsumedArticle < ApplicationRecord
   belongs_to :production
   belongs_to :product
 
+  validates :product_id, uniqueness: { scope: :production_id } # rubocop:disable Rails/UniqueValidationWithoutIndex
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 

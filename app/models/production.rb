@@ -14,6 +14,7 @@ class Production < ApplicationRecord
   has_many :wastes, dependent: :destroy
   has_many :consumed_articles, dependent: :destroy
   accepts_nested_attributes_for :wastes
+  accepts_nested_attributes_for :consumed_articles
 
   has_paper_trail on: [:update]
 
@@ -22,6 +23,7 @@ class Production < ApplicationRecord
   validates :number, uniqueness: true
 
   validates_associated :wastes
+  validates_associated :consumed_articles
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
   after_save :calculate_workorder_produced_quantity, :calculate_and_save_consumed_articles, :change_wo_estimated_finish_datetime
@@ -104,12 +106,17 @@ class Production < ApplicationRecord
   def calculate_and_save_consumed_articles
     product.final_product_associations.includes(:component).find_each do |association|
       waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
-      consumed_quantity = association.proportion.present? && quantity.present? ? quantity * association.proportion : 0
-      consumed_defective_quantity = association.proportion.present? && defective_quantity.present? ? (defective_quantity * association.proportion) : 0
-      total_consumed_quantity = consumed_quantity + waste_quantity + consumed_defective_quantity
-      price = date.present? ? (Price.where('created_at <= ?', Date.parse(date)).where(product_id: association.component_id, price_type: 0).order(created_at: :asc).last&.amount || 0) : 0
       consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
-        consumed_article.update_columns(quantity: total_consumed_quantity, scrap_rate: (waste_quantity / total_consumed_quantity), unit: association.unit, cost: (total_consumed_quantity * price))
+        consumed_defective_quantity = association.proportion.present? && defective_quantity.present? ? (defective_quantity * association.proportion) : 0
+        price = consumed_article.product.buy_price || 0
+        if association.variable_consumption
+          # we are not adding here the consumed defective quantity
+          consumed_article.update_columns(scrap_rate: (waste_quantity / consumed_article.quantity), unit: association.unit, cost: (consumed_article.quantity * price))
+        else
+          consumed_quantity = association.proportion.present? && quantity.present? ? quantity * association.proportion : 0
+          total_consumed_quantity = consumed_quantity + waste_quantity + consumed_defective_quantity
+          consumed_article.update_columns(quantity: total_consumed_quantity, scrap_rate: (waste_quantity / total_consumed_quantity), unit: association.unit, cost: (total_consumed_quantity * price))
+        end
       end
     end
   end
