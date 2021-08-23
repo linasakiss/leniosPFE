@@ -4,7 +4,7 @@ class Adminuser < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
   devise :database_authenticatable,
-         :recoverable, :rememberable, :trackable, :validatable
+         :rememberable, :trackable, :validatable
 
   # This method overwrites devise's own `send_devise_notification`
   # to capture all email notifications and enqueue it for background

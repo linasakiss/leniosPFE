@@ -9,7 +9,7 @@
               <div class="row center-align">
                 <%= image_tag company_logo(@current_company), style: 'max-height:90px; max-width: 80%;' %>
               </div>
-              
+
               <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
                 <div class="field">
                   <%= f.label :email %><br />
