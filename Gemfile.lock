@@ -131,7 +131,7 @@ GEM
       execjs
     coffee-script-source (1.12.2)
     color-generator (0.0.4)
-    concurrent-ruby (1.1.8)
+    concurrent-ruby (1.1.9)
     cookies_eu (1.7.7)
       js_cookie_rails (~> 2.2.0)
     crass (1.0.6)
@@ -181,7 +181,7 @@ GEM
     factory_bot_rails (6.1.0)
       factory_bot (~> 6.1.0)
       railties (>= 5.0.0)
-    faker (2.17.0)
+    faker (2.19.0)
       i18n (>= 1.6, < 2)
     faraday (0.13.1)
       multipart-post (>= 1.2, < 3)
