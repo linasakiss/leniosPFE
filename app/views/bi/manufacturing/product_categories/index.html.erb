@@ -4,10 +4,10 @@
   <%= bc_link t('backend.breadcrumb.product_categories.index') %>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_product_categories_path %>
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_product_categories_path , compare_feature: true %>
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
-  <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
+  <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id,:compared_since, :compared_till) %>
   <!-- Users Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
     <% if params['user_id'].present? %>
@@ -47,7 +47,7 @@
 
 <% if @categories_products_quantity.any? %>
   <div class="row mt-1">
-    <%  @categories_products_quantity.sort.each do |category, product_quantities| %>
+    <% @categories_products_quantity.sort.each do |category, product_quantities| %>
       <div class="col s12 m4 xl3">
         <div class="panel" style="border-top: 4px solid <%= @colors[category]%>;border-bottom: 4px solid <%= @colors[category]%>">
           <div class="panel-heading">
@@ -68,16 +68,16 @@
               <tbody>
                 <tr>
                   <td><strong>Total</strong></td>
-                  <td><strong><%= formatted_number product_quantities.values.sum.round %></strong></td>
-                  <td><strong><%= formatted_number @categories_products_duration[category].values.sum.round(2) %></strong></td>
-                  <td><strong><%= formatted_number @categories_products_labor_time[category].values.sum.round(2) %></strong></td>
+                  <td><strong><%= bi_compare(product_quantities.values.sum.round,@compared_categories_products_quantity[category]&.values&.sum&.round(0)) %></strong></td>
+                  <td><strong><%= bi_compare(@categories_products_duration[category].values.sum.round(2),@compared_categories_products_duration[category]&.values&.sum&.round(2), duration: true) %></strong></td>
+                  <td><strong><%= bi_compare(@categories_products_labor_time[category].values.sum.round(2), @compared_categories_products_labor_time[category]&.values&.sum&.round(2), duration: true, invert_colors: true) %></strong></td>
                 </tr>
                 <% product_quantities.each do |product, quantity| %>
                   <tr>
-                    <td><%=  product %></td>
-                    <td><%= formatted_number quantity.round %></td>
-                    <td><%= formatted_number @categories_products_duration[category][product].round(2) %></td>
-                    <td><%= formatted_number @categories_products_labor_time[category][product].round(2) %></td>  
+                    <td> <%=  product %></td>
+                    <td><%= bi_compare(quantity.round, @compared_categories_products_quantity.dig(category, product)&.round) %></td> 
+                    <td><%= bi_compare(@categories_products_duration[category][product].round(2), @compared_categories_products_duration.dig(category, product)&.round(2), duration: true) %></td>
+                    <td><%= bi_compare(@categories_products_labor_time[category][product].round(2), @compared_categories_products_labor_time.dig(category, product)&.round(2), duration: true, invert_colors: true)%></td>  
                     </tr>
                   <% end %>
                 </tbody>
