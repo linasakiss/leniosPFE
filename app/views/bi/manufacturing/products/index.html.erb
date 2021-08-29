@@ -4,7 +4,7 @@
   <%= bc_link t('backend.breadcrumb.products.index') %>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path %>
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path , compare_feature: true %>
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
