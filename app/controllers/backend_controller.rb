@@ -23,4 +23,8 @@ class BackendController < ApplicationController
   def set_tenant_in_slack_notification
     request.env['exception_notifier.exception_data'] = { 'Tenant' => request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '') }
   end
+
+  def choose_delice
+    Apartment::Tenant.switch!('delice')
+  end
 end

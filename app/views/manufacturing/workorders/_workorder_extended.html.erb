@@ -13,23 +13,27 @@
         <li class="active">
           <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
           <div class="collapsible-body">
-            <% if @workorder.product.final_product_associations.count.zero? %>
-            <%= component :alert do %>
-              <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
-            <% end %>
-            <% else %>
-              <%= render 'workorder_components' %>
-            <% end %>
+            <div class="p-6">
+              <% if @workorder.product.final_product_associations.count.zero? %>
+                <%= component :alert do %>
+                  <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
+                <% end %>
+              <% else %>
+                <%= render 'workorder_components' %>
+              <% end %>
+            </div>
           </div>
         </li>
         <li>
           <a class="collapsible-header"><i class="material-icons">content_copy</i><%= t('.duplicate_workorder') %></a>
           <div class="collapsible-body">
-            <span><%= t('.duplicate_description') %></span>
-            <%= form_for @workorder, url: duplicate_manufacturing_workorder_path(@workorder) do |f| %>
-              <%= f.number_field :quantity, value: (@workorder.quantity / 2).round(0), step: 'any' %>
-              <%= f.submit t('.duplicate'), class: 'btn' %>
-            <% end %>
+            <div class="p-6">
+              <span><%= t('.duplicate_description') %></span>
+              <%= form_for @workorder, url: duplicate_manufacturing_workorder_path(@workorder) do |f| %>
+                <%= f.number_field :quantity, value: (@workorder.quantity / 2).round(0), step: 'any' %>
+                <%= f.submit t('.duplicate'), class: 'btn' %>
+              <% end %>
+            </div>
           </div>
         </li>
       </ul>

@@ -100,7 +100,7 @@ class Production < ApplicationRecord
     return unless workorder
 
     total_produced_quantity = workorder.productions.where(product_id: product_id).sum(:quantity)
-    workorder.update_column(:produced_quantity, total_produced_quantity)
+    workorder.update(produced_quantity: total_produced_quantity)
   end
 
   def calculate_and_save_consumed_articles

@@ -5,15 +5,15 @@ module Manufacturing
 
     def production_board
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
-      workorders = Workorder.includes({ order: :customer }, :machine, :user, product: [:components, { operations: [{ operations_machines: :machine }] }]).where(machine_id: nil)
+      workorders = Workorder.includes({ order: :customer }, :machine, :user, product: [:components, { operations: { operations_machines: :machine } }]).where(machine_id: nil)
       @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.reject(&:complete?)
       @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @closed_workorders = workorders
                            .where(machine: nil)
                            .where('workorders.updated_at  >= ?', 2.weeks.ago)
                            .order(updated_at: :desc)
-                           .reject(&:open?).first(20)
-      @machines = Machine.includes(:downtimes, workorders: %i[user order product productions]).order(updated_at: :desc).all
+                           .reject(&:open?).first(15)
+      @machines = Machine.includes(:downtimes, workorders: [{ order: :customer }, :machine, :user, product: [:components, { operations: { operations_machines: :machine } }]]).order(updated_at: :desc).all
       @users = User.with_any_role(:production, :production_admin)
     end
 
@@ -55,9 +55,8 @@ module Manufacturing
     def add_production
       production = Production.new(production_params)
       if production.save
-        wo = Workorder.find(production_params[:workorder_id])
-        wo.update(machine: nil)
-        wo.complete? ? wo.completed! : wo.pending!
+        production.workorder.update(machine: nil)
+        production.workorder.complete? ? production.workorder.completed! : production.workorder.pending!
 
         return redirect_to params[:back_url], notice: t('.success') if params[:back_url].present?
 
@@ -78,11 +77,12 @@ module Manufacturing
     end
 
     def set_workorder_to_waiting
+      return redirect_to production_board_path unless @workorder.machine
+
       if @workorder.production?
         @workorder.stopping!
       else
-        @workorder.update(machine: nil)
-        @workorder.pending!
+        @workorder.to_pending!
       end
       redirect_to production_board_path
     end

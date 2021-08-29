@@ -209,11 +209,13 @@ fr:
         unit: Unité
       workorder:
         estimated_finish_datetime: Date fin. est.
+        estimated_remaining_duration: Durée est.
+        machine: Ligne / Station
         produced_quantity: Quantitée produite
         product: Article
-        quantity: Qte. commandée
-        quantity_in_stock: Qte. en stock
-        quantity_to_produce: Quantitée à produire
+        quantity: Qté.
+        quantity_in_stock: Qté. en stock
+        quantity_to_produce: Qté. à produire
     errors:
       models:
         company:
@@ -442,6 +444,8 @@ fr:
         semi_finished: Produits semi finis
       purchase_orders:
         board: Commandes d'achats
+      smart_planner:
+        index: Smart Planner
       suppliers:
         index: Fournisseurs
       users:
@@ -1239,6 +1243,27 @@ fr:
       wastes:
         no_wastes: Pas de déchets enregistrés pour cette production
         wastes: Déchets
+    smart_planner:
+      index:
+        finished_products: Produits finis
+      partials:
+        demand_table:
+          add_demand: Ajouter demande
+          demand: Demande
+          week: Semaine
+        planning_table:
+          add_workorder: Ajouter O.F
+          confirm: Êtes-vous sûre de supprimer cet O.F ?
+          week: Semaine
+      product_planned_workorders:
+        planned_workorders: Ordres de Fabrication planifiés
+      product_planning_card:
+        production_plan: Plan de Production
+        stock_levels_projections: Projection des niveaux de stock
+      product_unplanned_workorders:
+        unplanned_orders: Commandes non-planifiées
+      show:
+        components: Inputs
     workorders:
       add_production:
         success: Rapport de Production a été ajouté avec succés
@@ -1259,6 +1284,7 @@ fr:
         done: Terminé
         in_production: En Production
         no_workorders: Aucun Ordre de Fabrication n'est en attente
+        smart_planner: Smart Planner
         stock_preview: Aperçu sur les stocks
         tooltip:
           add_downtime: Ajouter un arrêt
@@ -1277,6 +1303,7 @@ fr:
         choose_collaborator: Choisir un employé
         choose_machine: Choisir une machine
         deadline: Delais
+        delayed: En retard
         in_warehouses: En Stock
         launch: Lancer
         order: Commande
@@ -1620,7 +1647,6 @@ fr:
       overview:
         add_warehouse: ajouter un entrepôt
       warehouse:
-        goto_warehouse: Vers l'entrepot
         on_the_spot_edit_warehouse_note_tooltip: Clickez pour ajouter une note ...
         tooltip:
           add_delivery_note: Ajouter un bon de livraison

@@ -44,7 +44,7 @@ module ApplicationHelper
     if product.picture.attached?
       url_for product.picture
     else
-      image_url('profile.png')
+      image_path('portal_core/not-found.png')
     end
   end
 

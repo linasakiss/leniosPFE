@@ -1,0 +1,35 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4>Smart Planner : <%= @product.name %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class=" p-2">
+        <%= render 'product_infos_card', product: @product %>
+      </div>
+      <div class="col-span-1 p-2">
+        <div class="rounded-2xl shadow-xl my-3">
+          <%= render 'product_unplanned_workorders' %>
+        </div>
+        <div class="rounded-2xl shadow-xl p-4 my-3">
+          <%= render 'product_planned_workorders' %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.components') %> : <%= @product.name %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <% @components.each do |product| %>
+        <div class="col s12 m4 center-align">
+          <%= render 'product_infos_card', product: product %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

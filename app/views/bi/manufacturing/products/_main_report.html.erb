@@ -1,8 +1,5 @@
-<div class="row mb-0">
-  <ul class="z-depth-4 bivision-border p-1 amber lighten-2 black-text">
-    <strong>TOTAL : </strong> <%= t('activerecord.attributes.production.quantity') %> : <strong> <%= formatted_number @product_quantities.values.sum.round(0) %></strong> | <%= t('activerecord.attributes.production.duration') %> : <strong> <%= formatted_number @product_durations.values.sum.round(2) %> </strong>
-  </ul>
-</div>
+<%= render 'total_bar' %>
+
 <div class="row">
   <div class="col s12 m6">
     <div class="panel mt-1">

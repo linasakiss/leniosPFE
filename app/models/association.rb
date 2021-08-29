@@ -23,4 +23,12 @@ class Association < ApplicationRecord
   def unlogic_association?
     final_product.all_final_products_ids_recursion.include?(component.id) || component.id == final_product.id
   end
+
+  def reserved_component_quantity_for_planned_workorders
+    Workorder.assigned_to_machine.where(product_id: component.all_final_products_ids_recursion).map(&:remaining).sum * proportion
+  end
+
+  def component_quantity_needed(quantity)
+    proportion * quantity
+  end
 end

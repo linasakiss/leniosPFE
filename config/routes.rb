@@ -263,6 +263,15 @@ Rails.application.routes.draw do
 
     # Manufacturing :  Manufacturing Mangement
     scope module: :manufacturing do
+      resources :smart_planner, only: %i[index show] do
+        member do
+          get 'estimated_stock_level_chart'
+          patch 'update_workorder'
+          patch 'update_demand'
+          put 'add_workorder'
+          put 'add_demand'
+        end
+      end
       resources :machines do
         resources :downtimes, except: %i[index show]
       end

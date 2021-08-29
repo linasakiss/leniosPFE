@@ -57,16 +57,24 @@ $(document).ready(function(){
 
   // BI Compare feature
 
-  var url = new URL(window.location.href);
-  var compared_since_field = url.searchParams.get("compared_since");
-  var compared_till_field = url.searchParams.get("compared_till");
-  
-  if(compared_since_field || compared_till_field)
-    return $('.compare-fields').show();
-  else
-    return false;
-  //
+   var url = new URL(window.location.href);
+   var compared_since_field = url.searchParams.get("compared_since");
+   var compared_till_field = url.searchParams.get("compared_till");
+   
+   if(compared_since_field || compared_till_field) {
+     return $('.compare-fields').show();
+   }
+   else {
+     return false;
+   };
 
  
 });
 
+
+document.addEventListener('DOMContentLoaded', function() {
+  var elems = document.querySelectorAll('.fixed-action-btn');
+  var instances = M.FloatingActionButton.init(elems, {
+    direction: 'bottom'
+  });
+});

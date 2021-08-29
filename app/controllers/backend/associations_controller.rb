@@ -7,8 +7,8 @@ module Backend
     end
 
     def new
-      @association = Association.new
       @product = Product.find(params[:product_id]) if params[:product_id]
+      @association = @product.final_product_associations.new
     end
 
     def edit

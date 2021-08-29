@@ -65,11 +65,17 @@
         </div>
 
         <div class="row center-align">
-            Active Features :<br>
+            Active Features :<br><br>
             <div class="col s6">
                 <dl class="info-caption">
                     <dt><%= bool_to_icon @company.manufacturing_operator_view_feature %></dt>
                     <dd>manufacturing_operator_view_feature</dd>
+                </dl>
+            </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= bool_to_icon @company.manufacturing_smart_planner_feature %></dt>
+                    <dd>manufacturing_smart_planner_feature</dd>
                 </dl>
             </div>
         </div>

@@ -1,0 +1,5 @@
+console.log('Demand Line Item UPDATED !');
+$('#demand-<%= dom_id(@line_item.product) %>').html("<%= j render 'manufacturing/smart_planner/partials/demand_table', product: @line_item.product, demand_week_visible: @line_item.duedate_week_number %>");
+$('select').formSelect();
+$('.datepicker').datepicker();
+$('.collapsible').collapsible();

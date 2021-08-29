@@ -9,7 +9,7 @@ class Operation < ApplicationRecord
   enum operation_type: { associative: 0, dissociative: 1 }
 
   def find_operation_machine(machine = nil)
-    machine ? operations_machines.find_by(machine: machine) : operations_machines.first
+    machine ? operations_machines.where(machine: machine)&.first : operations_machines.first
   end
 
   def all_paths_durations(quantity)

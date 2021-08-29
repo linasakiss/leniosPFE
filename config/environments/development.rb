@@ -62,4 +62,5 @@ Rails.application.configure do
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
 
   config.middleware.use Apartment::Elevators::Subdomain
+  # config.middleware.use Apartment::Elevators::HostHash, {'stupid-hound-49.loca.lt' => 'delice'}
 end

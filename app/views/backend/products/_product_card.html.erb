@@ -2,7 +2,7 @@
   <%= render partial: 'backend/products/estimate' unless local_assigns[:without_component] %>
   <div class="card">
     <div class="card-image">
-      <%= render 'backend/products/product_picture', product: @product %>
+      <%= render 'backend/products/product_picture', product: product %>
     </div>
     <div class="card-content center-align">
       <span class="card-title"><%= product.name %></span>

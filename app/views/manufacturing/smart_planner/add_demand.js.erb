@@ -1,0 +1,3 @@
+$('#demand-<%= dom_id(@product) %>').html("<%= j render 'manufacturing/smart_planner/partials/demand_table', product: @product, demand_week_visible: @line_item.duedate_week_number %>");
+$('.collapsible').collapsible();
+$('.datepicker').datepicker();

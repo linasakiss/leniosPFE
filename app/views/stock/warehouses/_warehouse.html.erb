@@ -1,33 +1,27 @@
 <div class="col s12 m6">
-  <div class="card warehouse-card bivision-border z-depth-3" id="<%= dom_id(warehouse) %>">
-    <div class="card-image">
-      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'in'), remote: true, class: 'btn-floating btn-large light-green halfway-fab btn modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_inbound_transaction'), "data-target": "modal-transaction" do %>
+  <div class="flex flex-col items-center justify-center max-w-s px-4 mx-auto my-8 relative" id="<%= dom_id warehouse %>">
+    <div class="flex flex-row absolute -top-8">
+      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'in'), remote: true, class: 'm-1 btn-floating light-green btn modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_inbound_transaction'), "data-target": "modal-transaction" do %>
         <i class="material-icons">add_box</i>
       <% end %>
-      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'out'), remote: true, class: 'btn-floating btn-large red accent-2 halfway-fab modal-trigger tooltipped', style: "right:100px", "data-position": "bottom", "data-tooltip": t('.tooltip.add_outbound_transaction'), "data-target": "modal-transaction" do %>
+      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'out'), remote: true, class: 'm-1 btn-floating red accent-2 modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_outbound_transaction'), "data-target": "modal-transaction" do %>
         <i class="material-icons">indeterminate_check_box</i>
       <% end %>
-      <%= link_to new_delivery_note_path(warehouse_id: warehouse.id), class: 'btn-floating btn-large halfway-fab tooltipped', style: "right:176px", "data-position": "bottom", "data-tooltip": t('.tooltip.add_delivery_note') do %>
+      <%= link_to new_delivery_note_path(warehouse_id: warehouse.id), class: 'm-1 btn-floating tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_delivery_note') do %>
         <i class="material-icons">local_shipping</i>
       <% end %>
     </div>
-    <div class="card-content">
-      <span class="card-title"><%= link_to warehouse.name, warehouse %></span>
-      <p>
-        <%= warehouse.description %>
-      </p>
-      <hr>
-      <%= on_the_spot_edit warehouse, :note, tooltip: t('.on_the_spot_edit_warehouse_note_tooltip') %>
-      <hr>
-      <%= link_to icon('home', 'left') + t('.goto_warehouse'), warehouse_path(warehouse), class: 'waves-effect waves-orange btn-flat' %>
-      <i class="material-icons right activator">more_vert</i>
-    </div>
-    <div class="card-reveal">
-      <span class="card-title grey-text text-darken-4"><%= warehouse.name %><i class="material-icons right">close</i></span>
-      <% warehouse.warehouses_products.includes(:product).where("quantity > ?", 0).each do |warehouses_product| %>
-        <%= warehouses_product.product.name %> <span class="blue-text" style="float: right;"> <span class="black-text"></span> <%= formatted_number(warehouses_product.quantity) %></span><br>
+    <div class="w-full h-64 bg-gray-100 bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0">
+      <% warehouse.warehouses_products.order(quantity: :desc).includes(:product).where("quantity > ?", 0).each do |warehouses_product| %>
+        <%= render 'warehouse_product', warehouses_product: warehouses_product  %>
       <% end %>
     </div>
+    <div class="w-96 -mt-10 overflow-hidden bg-white rounded-lg shadow-lg md:w-64 dark:bg-gray-900 z-10">
+      <h3 class="py-4 mb-6 font-bold tracking-wide text-center text-gray-800 dark:text-white"><%= link_to warehouse.name, warehouse, class: 'text-gray-800' %></h3>
+      <p class="text-center -mt-5 mb-1"><%= warehouse.description %></p>
+      <div class="flex items-center justify-between px-3 py-2 bg-gray-200 dark:bg-gray-700">
+        <%= on_the_spot_edit warehouse, :note, tooltip: t('.on_the_spot_edit_warehouse_note_tooltip') %>
+      </div>
+    </div>
   </div>
-  <br><br>
 </div>

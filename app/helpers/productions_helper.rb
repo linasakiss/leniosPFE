@@ -18,6 +18,19 @@ module ProductionsHelper
       icon('stop', 'small red-text')
     end
   end
+
+  def workorder_status_to_color(status)
+    case status
+    when 'pending'
+      'gray'
+    when 'production'
+      'green'
+    when 'stopping', 'paused'
+      'red'
+    else
+      'gray'
+    end
+  end
 end
 
 class Numeric

@@ -4,5 +4,6 @@ FactoryBot.define do
     f.description { Faker::Company.catch_phrase }
     f.subdomain { Faker::Internet.unique.domain_word }
     f.company_type_id { FactoryBot.create(:company_type).id }
+    f.manufacturing_smart_planner_feature { true }
   end
 end

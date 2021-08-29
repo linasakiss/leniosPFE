@@ -9,6 +9,7 @@ module Authentication
 
   def find_company
     subdomain = request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '')
+    # @current_company = Company.find_by(subdomain: 'delice')
     @current_company = Company.find_by(subdomain: subdomain)
   end
 

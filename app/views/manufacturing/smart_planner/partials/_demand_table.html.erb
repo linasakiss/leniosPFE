@@ -1,0 +1,80 @@
+<ul class="collapsible w-full" style="margin:0px">
+  <li class="<%= 'active' if local_assigns[:demand_week_visible] %>">
+    <div class="collapsible-header"><i class="material-icons">shopping_cart</i><%= t('.demand') %></div>
+    <div class="collapsible-body">
+      <% product.external_orders_demand_workorders.order('orders.duedate').each do |workorder| %>
+        <%= form_with(model: workorder, url: update_workorder_smart_planner_path(workorder.uuid), method: :patch, local: false, id: dom_id(workorder)) do |form| %>
+          <div class="card grid grid-cols-5 py-2 bg-gray-50" style="margin:0px;border-left: solid 4px #<%= workorder.order.color unless workorder.internal %>">
+            <div class="col-span-1 flex justify-between border-transparent pr-4 align-middle border-l-0 border-r-0 border-b-0 p-0 text-left bg-gray-50" onchange="submit_form('<%= dom_id(workorder) %>')">
+              <i class="material-icons right activator mt-5 mr-4 ml-0">more_vert</i>
+            </div>
+            <div class="col-span-2 border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50" onchange="submit_form('<%= dom_id(workorder) %>')">
+              <%= form.text_field :duedate, value: workorder.duedate.strftime("%d-%m"), class: 'datepicker', disabled: !workorder.internal %>
+            </div>
+            <div class="col-span-2 border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50" onchange="submit_form('<%= dom_id(workorder) %>')">
+              <%= form.number_field :quantity, value: workorder.quantity.to_i, class: 'submit-on-change', disabled: !workorder.internal %>
+              <%= form.submit class: 'w-1 h-1' %>
+            </div>
+            <div class="card-reveal border-gray-50 border-t-0 border-l-0 border-r-0 border-b-8" style="overflow:hidden;">
+              <div class="flex w-full justify-between">
+                <div class="card-title pt-1">
+                  <i class="material-icons left">close</i>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+      <ul class="relative collapsible w-full" style="margin:0; border: none;">
+        <% @demand_by_week =  product.demand_line_items.internal_open.records_grouped_by_calander_week('duedate') %>
+        <% @demand_by_week.each do |week_number, line_items| %>
+          <li class="<%= 'active' if @demand_by_week.keys.last == week_number || local_assigns[:demand_week_visible] == week_number %>">
+            <div class="collapsible-header flex items-center justify-between p-0">
+              <div class="flex flex-col text-center">
+                <span class="text-xs mb-1 -mt-1"><%= t('.week') %> </span><span class="text-center text-sm p-1 rounded bg-gray-200"><%= week_number %></span>
+              </div>
+              <div class="text-xs p-0">
+                <%= "#{Date.commercial(line_items.first.duedate.year, week_number, 1)} -> #{Date.commercial(line_items.first.duedate.year, week_number, 7)}".html_safe %>
+              </div>
+              <div>
+                <span class="p-1.5 rounded-lg bg-indigo-500 white-text"><%= formatted_number line_items.map(&:quantity).sum %></span>
+              </div>
+            </div>
+            <div class="collapsible-body bg-gray-50" >
+              <% line_items.each do |line_item| %>
+                <%= form_with(model: line_item, url: update_demand_smart_planner_path(line_item.uuid), method: :patch, local: false, id: dom_id(line_item)) do |form| %>
+                  <div class="card grid grid-cols-7 py-2 bg-gray-50" style="margin:0px;">
+                    <div class="col-span-1 flex justify-between border-transparent pr-4 align-middle border-l-0 border-r-0 border-b-0 p-0 text-left bg-gray-50">
+                      <i class="material-icons right activator mt-5 mr-4 ml-0">more_vert</i>
+                    </div>
+                    <div class="col-span-3 border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50" onchange="submit_form('<%= dom_id(line_item) %>')">
+                      <%= form.text_field :duedate, value: line_item.duedate.strftime("%F"), class: 'datepicker' %>
+                    </div>
+                    <div class="col-span-3 border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50" onchange="submit_form('<%= dom_id(line_item) %>')">
+                      <%= form.number_field :quantity, value: line_item.quantity.to_i, class: 'submit-on-change', disabled: line_item.order.present? %>
+                      <%= form.submit class: 'w-1 h-1' %>
+                    </div>
+                    <div class="card-reveal border-gray-50 border-t-0 border-l-0 border-r-0 border-b-8" style="overflow:hidden;">
+                      <div class="flex w-full justify-between">
+                        <div class="card-title pt-1">
+                          <i class="material-icons left">close</i>
+                        </div> 
+                        <div>
+                          <%#= link_to icon('delete'), manufacturing_workorder_path(workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+      <div class="flex justify-center p-4">
+        <%= link_to t('.add_demand'), add_demand_smart_planner_path(product.uuid), method: :put, remote: true, class: 'btn' %>
+      </div>
+    </div>
+  </li>
+</ul>
+

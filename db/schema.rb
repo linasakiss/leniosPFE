@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_05_150317) do
+ActiveRecord::Schema.define(version: 2021_07_19_185901) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -176,6 +176,21 @@ ActiveRecord::Schema.define(version: 2021_07_05_150317) do
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["uuid"], name: "index_delivery_notes_on_uuid", unique: true
+  end
+
+  create_table "demand_line_items", force: :cascade do |t|
+    t.bigint "product_id"
+    t.float "quantity", default: 0.0
+    t.bigint "order_id"
+    t.datetime "duedate"
+    t.integer "demand_days_period", default: 1
+    t.integer "status", default: 0
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_demand_line_items_on_order_id"
+    t.index ["product_id"], name: "index_demand_line_items_on_product_id"
+    t.index ["uuid"], name: "index_demand_line_items_on_uuid"
   end
 
   create_table "downtime_issues", force: :cascade do |t|
@@ -643,6 +658,8 @@ ActiveRecord::Schema.define(version: 2021_07_05_150317) do
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.uuid "parent_uuid"
     t.datetime "starting_datetime_deadline"
+    t.integer "step"
+    t.jsonb "data", default: "{}", null: false
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"
@@ -658,6 +675,8 @@ ActiveRecord::Schema.define(version: 2021_07_05_150317) do
   add_foreign_key "consumed_articles", "productions"
   add_foreign_key "consumed_articles", "products"
   add_foreign_key "customers", "companies"
+  add_foreign_key "demand_line_items", "orders"
+  add_foreign_key "demand_line_items", "products"
   add_foreign_key "downtimes", "downtime_issues"
   add_foreign_key "downtimes", "machines"
   add_foreign_key "downtimes", "users"

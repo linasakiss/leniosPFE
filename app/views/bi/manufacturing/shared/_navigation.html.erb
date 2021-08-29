@@ -1,32 +1,36 @@
 <% content_for :subnav do %>
   <div>
-    <%= form_tag local_assigns[:search_path], method: :get , autocomplete: 'off', id: 'filters-form', class: 'row mb-0' do %>
-      <div class="subnav-search input-field col s6 pl-0">
-        <i class="material-icons prefix">date_range</i>
-        <%= text_field_tag :since, params[:since].strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
-        <label for="icon_prefix white-text"><%= t('.since') %></label>
-        <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
-      </div>
-      <div class="subnav-search input-field col s6 pl-1">
-        <i class="material-icons prefix">date_range</i>
-        <%= text_field_tag :till, params[:till].strftime('%v') || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
-        <label for="icon_prefix white-text"><%= t('.till') %></label>
-        <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
-      </div>
+    <%= form_tag local_assigns[:search_path], method: :get , autocomplete: 'off', id: 'filters-form', class: 'mb-0' do %>
+      <div class="grid grid-cols-2">
+        <div class="subnav-search input-field pl-0">
+          <i class="material-icons prefix">date_range</i>
+          <%= text_field_tag :since, params[:since].strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
+          <label for="icon_prefix white-text"><%= t('.since') %></label>
+          <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+        </div>
+        <div class="subnav-search input-field pl-1">
+          <i class="material-icons prefix">date_range</i>
+          <%= text_field_tag :till, params[:till].strftime('%v') || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
+          <label for="icon_prefix white-text"><%= t('.till') %></label>
+          <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+        </div>
+      </div>  
+
       <% if local_assigns[:compare_feature] %>
         <div class="compare-fields">
-          <br><br><br>
-          <div class="subnav-search input-field col s6 pl-0">
-            <i class="material-icons prefix">date_range</i>
-            <%= text_field_tag :compared_since, params[:compared_since]&.strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
-            <label for="icon_prefix white-text"><%= t('.since') %></label>
-            <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
-          </div>
-          <div class="subnav-search input-field col s6 pl-1">
-            <i class="material-icons prefix">date_range</i>
-            <%= text_field_tag :compared_till, params[:compared_till]&.strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
-            <label for="icon_prefix white-text"><%= t('.till') %></label>
-            <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+          <div class="grid grid-cols-2">
+            <div class="subnav-search input-field pl-0">
+              <i class="material-icons prefix">date_range</i>
+              <%= text_field_tag :compared_since, params[:compared_since]&.strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
+              <label for="icon_prefix white-text"><%= t('.since') %></label>
+              <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+            </div>
+            <div class="subnav-search input-field pl-1">
+              <i class="material-icons prefix">date_range</i>
+              <%= text_field_tag :compared_till, params[:compared_till]&.strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
+              <label for="icon_prefix white-text"><%= t('.till') %></label>
+              <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+            </div>
           </div>
         </div>
       <% end %>

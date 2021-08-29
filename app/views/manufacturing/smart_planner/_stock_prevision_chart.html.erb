@@ -1,0 +1,3 @@
+<%= content_tag :div, class: "p-2" do %>
+  <%= area_chart(estimated_stock_level_chart_smart_planner_path(product.uuid), height: "250px", colors: ["#34D399","#F87171"], points: false, legend: true, curve: true, refresh: 5, dataset: {borderWidth: 1}, descrete: false) %>
+<% end %>

@@ -99,6 +99,8 @@ Apartment.configure do |config|
   # config.pg_excluded_names = ["uuid_generate_v4"]
 end
 
+## Just for protoyping workshop local tunnel
+
 # Subdoain Exclusions
 
 Apartment::Elevators::Host.ignored_first_subdomains = %w[www bivision-stage]

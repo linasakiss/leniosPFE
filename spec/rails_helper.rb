@@ -36,6 +36,8 @@ rescue ActiveRecord::PendingMigrationError => e
   exit 1
 end
 
+Webdrivers.cache_time = 0
+
 Capybara.register_driver :custom_selenium_chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
 
@@ -98,7 +100,7 @@ RSpec.configure do |config|
   end
 
   config.before(:each, type: :system, js: true) do
-    DatabaseCleaner.strategy = :truncation
+    DatabaseCleaner.strategy = :deletion
     driven_by :custom_selenium_chrome_headless
   end
 

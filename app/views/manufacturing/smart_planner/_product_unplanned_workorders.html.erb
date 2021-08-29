@@ -1,0 +1,42 @@
+<div class="rounded-t mb-0 px-4 py-3 border-0 w-full break-words">
+  <div class="flex flex-wrap items-center">
+    <div class="relative w-full px-4 max-w-full flex-grow flex-1">
+      <h3 class="font-semibold text-base text-gray-700">
+        <%= t('.unplanned_orders') %>
+      </h3>
+    </div>
+  </div>
+</div>
+<div class="block w-full overflow-x-auto">
+  <!-- Projects table -->
+  <table class="items-center w-full bg-transparent border-collapse">
+    <thead class="thead-light">
+      <tr>
+        <th class="px-6 bg-gray-50 text-gray-500 align-middle border border-solid border-gray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left">
+          <%= t('activerecord.attributes.workorder.estimated_remaining_duration') %>
+        </th>
+        <th class="px-6 bg-gray-50 text-gray-500 align-middle border border-solid border-gray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left min-w-140-px">
+          <%= t('activerecord.attributes.order.duedate') %>
+        </th>
+        <th class="px-6 bg-gray-50 text-gray-500 align-middle border border-solid border-gray-100 py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left min-w-140-px">
+          <%= t('activerecord.attributes.workorder.quantity') %>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @product.unplanned_pending_workroders.each do |workorder| %>
+        <tr>
+          <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
+            <%= render 'backend/products/operation_durations', product: workorder.product, quantity: workorder.remaining, inline: true, color: workorder.order.color %>
+          </td>
+          <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
+            <div class="<%= duedate_to_color(workorder.order.duedate) %> px-2 py-1 ml-1 inline-block rounded"><%= l(workorder.order.duedate, format: '%d %b') %> </div>
+          </td>
+          <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
+            <%= formatted_number workorder.produced_quantity %> / <%= formatted_number workorder.quantity %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

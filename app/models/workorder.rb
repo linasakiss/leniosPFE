@@ -1,4 +1,6 @@
 class Workorder < ApplicationRecord
+  include TenantUtils
+
   belongs_to :company, optional: true
   belongs_to :order, optional: true
   belongs_to :product
@@ -8,6 +10,8 @@ class Workorder < ApplicationRecord
   has_many :children, class_name: 'Workorder', foreign_key: :parent_uuid, dependent: :nullify, inverse_of: :parent
   has_many :productions, dependent: :nullify
 
+  delegate :duedate, to: :order
+
   validates :quantity, presence: true
   validates :quantity, numericality: { greater_than: 0.0 }
 
@@ -15,8 +19,18 @@ class Workorder < ApplicationRecord
   scope :external, -> { where(internal: false) }
   scope :pending, -> { where(status: 'pending') }
   scope :in_production, -> { where(status: %w[production stopping]) }
+  scope :assigned_to_machine, -> { includes(:order).where.not(machine_id: nil) }
 
   enum status: { 'pending' => 0, 'production' => 1, 'stopping' => 2, 'paused' => 3, 'completed' => 4 }
+
+  # before_save :machine_assigned_estimate_finish_date_time
+
+  around_update :re_estimte_finish_datetimes
+  after_create :estimate_finish_datetime_creation_callback
+
+  def self.delete_all_estimated_finish_datetime!
+    all.find_each { |wo| wo.update_column(:estimated_finish_datetime, nil) }
+  end
 
   def user_name
     user&.firstname
@@ -29,15 +43,65 @@ class Workorder < ApplicationRecord
     rest
   end
 
-  def estimate_finish_datetime!
+  def estimated_remaining_duration
+    return 'N/A' unless machine && product.default_operation&.find_operation_machine(machine)
+
+    product.default_operation&.find_operation_machine(machine)&.estimated_duration(remaining)
+  end
+
+  def to_pending!
+    transaction do
+      cached_machine = machine
+      update_column(:machine_id, nil)
+      cached_machine.re_estimte_workorders_finish_datetimes!
+      pending!
+    end
+  end
+
+  def estimate_finish_datetime_creation_callback
+    return unless machine
+
+    estimate_finish_datetime!(machine.available_at)
+  end
+
+  def estimate_finish_datetime!(starting_time = nil)
     return unless product.default_operation
 
-    unit_duration = product.default_operation.find_operation_machine(machine)&.unit_duration
+    product_operation_machine = product.default_operation.find_operation_machine(machine)
+    unit_duration = product_operation_machine&.unit_duration
     return unless unit_duration
 
-    duration = (unit_duration * remaining).hours
-    estimated_finish_time = Time.zone.now + duration
-    update_column(:estimated_finish_datetime, estimated_finish_time)
+    duration = production? ? (unit_duration * remaining).hours : product_operation_machine.estimated_duration(remaining) * 3600
+    Time.use_zone(current_company.timezone) do
+      starting_time ||= Time.zone.now
+      estimated_finish_time = starting_time + duration
+      update_column(:estimated_finish_datetime, estimated_finish_time)
+    end
+  end
+
+  def re_estimte_finish_datetimes
+    update_column(:estimated_finish_datetime, nil)
+
+    cached_machine_id = machine_id_was || machine_id
+    yield
+
+    return unless cached_machine_id
+
+    machine = Machine.find(cached_machine_id)
+    return if machine.workorders&.last&.uuid == uuid
+
+    machine.re_estimte_workorders_finish_datetimes!
+  end
+
+  def self.records_grouped_by_calander_week(field = 'created_at')
+    all.includes(:order).order('orders.duedate ASC, workorders.step ASC').each_with_object({}) do |workorder, hash|
+      hash[workorder.send(field).strftime('%U').to_i] = [] unless hash[workorder.send(field).strftime('%U').to_i]
+      hash[workorder.send(field).strftime('%U').to_i] << workorder
+    end
+  end
+
+  def duedate_week_number
+    duedate.strftime('%U').to_i
   end
 
   def find_best_path

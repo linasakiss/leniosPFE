@@ -10,6 +10,11 @@ module Users
 
     def new
       super
+      respond_to do |format|
+        format.js
+        format.html
+        format.json
+      end
     end
 
     # POST /resource/sign_in

@@ -1,5 +1,14 @@
 class Product < ApplicationRecord
-  include WithUUID
+  include SmartPlannerProductTools
+
+  attribute :max_producable_quantity, default: 0
+  attribute :max_producable_quantity_planned, default: 0
+  attribute :max_producable_quantity_stock, default: 0
+  attribute :unavailable_to_produce, default: false
+  attribute :cached_total_demand_quantity, default: 0
+  attribute :cached_planned_quantity
+
+  attribute :temporary_reserved_quantity, default: 0
 
   default_scope { order('is_final_product DESC NULLS LAST, name ASC') }
 
@@ -9,6 +18,7 @@ class Product < ApplicationRecord
 
   has_many :final_product_associations, -> { order(created_at: :asc) }, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
   has_many :components, through: :final_product_associations, source: :component
+  has_many :final_products, through: :final_product_associations, source: :final_product
   has_many :component_associations, foreign_key: 'component_id', class_name: 'Association', dependent: :destroy, inverse_of: 'component'
   has_many :transactions, dependent: :destroy
   has_many :final_products, through: :component_associations, source: :final_product
@@ -16,6 +26,7 @@ class Product < ApplicationRecord
   has_many :warehouses, -> { order 'quantity desc' }, through: :warehouses_products
   has_many :workorders, dependent: :destroy
   has_many :operations, dependent: :destroy
+  has_many :demand_line_items, dependent: :destroy
 
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
   has_many :productions, dependent: :destroy
@@ -28,6 +39,7 @@ class Product < ApplicationRecord
   belongs_to :product_category, optional: true
 
   scope :semi_finshed, -> { where(is_semi_finished: true) }
+  scope :finished, -> { where(is_final_product: true) }
 
   # Other Associations
   has_one_attached :picture
@@ -51,6 +63,14 @@ class Product < ApplicationRecord
 
     result
   end
+
+  # def self.max_producable_products_based_on_components_availability_and_schedule
+  #   all.map do |product|
+  #     product.calculate_max_producable_quantities
+  #   end.compact.sort_by do |product|
+  #     [product.max_producable_quantity, product.max_producable_quantity_planned, product.max_producable_quantity_stock, (product.cached_total_demand_quantity - product.cached_planned_quantity - product.quantity)]
+  #   end.reverse!
+  # end
 
   def default_operation
     operations.first

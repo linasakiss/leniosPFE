@@ -24,6 +24,9 @@ module Manufacturing
     def create
       @production = Productions::Finder.find_product(@current_company, production_params, params[:product_name])
       if @production.save
+        if @production.workorder
+          @production.workorder.complete? ? @production.workorder.completed! : @production.workorder.pending!
+        end
         redirect_to productions_path, notice: t('.notice')
       else
         render :new, alert: t('.alert')

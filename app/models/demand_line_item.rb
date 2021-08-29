@@ -1,0 +1,19 @@
+class DemandLineItem < ApplicationRecord
+  belongs_to :product
+  belongs_to :order, optional: true
+
+  scope :internal_open, -> { where('duedate > ? OR status = ?', Time.zone.today, 0).where(order: nil) }
+
+  enum status: { open: 0, closed: 1 }
+
+  def self.records_grouped_by_calander_week(field = 'created_at')
+    all.each_with_object({}) do |line_item, hash|
+      hash[line_item.send(field).strftime('%U').to_i] = [] unless hash[line_item.send(field).strftime('%U').to_i]
+      hash[line_item.send(field).strftime('%U').to_i] << line_item
+    end
+  end
+
+  def duedate_week_number
+    duedate.strftime('%U').to_i
+  end
+end

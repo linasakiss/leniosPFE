@@ -1,0 +1,5 @@
+console.log('WORKORDER UPDATED !');
+$('#plan-<%= dom_id(@workorder.product) %>').html("<%= j render 'manufacturing/smart_planner/partials/planning_table', product: @workorder.product, week_visible: @workorder.duedate_week_number %>");
+$('select').formSelect();
+$('.datepicker').datepicker();
+$('.collapsible').collapsible();

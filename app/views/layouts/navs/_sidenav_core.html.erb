@@ -8,10 +8,10 @@
 </ul>
 
 <!-- Top Bar NAV-->
-<nav class="bivision-shadow">
+<nav class="bivision-shadow z-30">
     <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
     
-    <a class="brand-logo" href="/"><%= image_tag 'icon-192x192.png', height: '32px' %> Leanios</a>
+    <a class="brand-logo" href="/"><%= image_tag 'icon-192x192.png' %> Leanios</a>
     <% if content_for? :breadcrumb %>
         <div class="breadcrumb-wrapper hide-on-small-only">
             <div class="center-align">
@@ -31,9 +31,9 @@
 </nav>
 
 <% if content_for? :subnav %>
-    <div class="subnav-bg">
+    <div class="subnav-bg z-20">
     </div>
-    <div class="subnav valign-wrapper bivision-shadow">
+    <div class="subnav valign-wrapper bivision-shadow z-30">
         <%= yield :subnav %>
     </div>
 <% end %>

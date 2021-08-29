@@ -90,17 +90,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     expect(page).to have_text('pcs')
   end
 
-  # it 'enables me to duplicate workorders' do
-  #   visit production_board_path
-
-  #   visit '/production_board'
-
-  #   click_link 'help_outline'
-
-  #   click_link 'Dupliquer le Bon de travail', visible: false
-
-  # end
-
   it 'enables me to add an internal workorder' do
     visit production_board_path
 
@@ -135,7 +124,10 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     click_button 'commit'
 
     within '.internal-workorders-cards' do
-      find('.on_the_spot_editing', visible: false).click
+      find('.on_the_spot_editing').click
+      find('.on_the_spot_editing').click
+      sleep(0.5)
+
       find('input.form-control').fill_in(with: '10')
       find('span.btn-floating.btn-small.ml-1', text: 'Ok', visible: false).click
       expect(page).to have_text('10')
@@ -153,8 +145,12 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     click_button 'commit'
 
-    within '.workorder.card.z-depth-3.internal.min-height' do
-      first('.loading-trigger').click
+    find('.internal')
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      within id: dom_id(Workorder.last) do
+        first('.loading-trigger').click
+      end
     end
 
     click_on 'delete'
@@ -175,24 +171,26 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
     fill_in 'order[note]', with: 'note'
     find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
-    fill_in 'order[workorders_attributes][0][quantity]', with: '5'
+    fill_in 'order[workorders_attributes][0][quantity]', with: '5000'
 
     click_button 'commit'
 
-    within '.workorder.card.z-depth-3.internal.min-height' do
-      first('.loading-trigger').click
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      within id: dom_id(Workorder.last) do
+        first('.loading-trigger').click
+      end
     end
 
     within '#modal-workorder' do
       find('.collapsible-header', text: 'Dupliquer le Bon de travail').click
-      find('#workorder_quantity', visible: false).fill_in(with: 3)
+      find('#workorder_quantity', visible: false).fill_in(with: 3000)
     end
 
     click_button 'commit'
 
     within '.internal-workorders-cards' do
-      expect(page).to have_text('Qte. à produire : 3')
-      expect(page).to have_text('Qte. à produire : 2')
+      expect(page).to have_text('3000')
+      expect(page).to have_text('2000')
       expect(page).to have_text(@product.name)
       expect(page).to have_text('note')
       expect(page).to have_text('30 sept')

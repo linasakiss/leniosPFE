@@ -209,6 +209,8 @@ de:
         unit: Einheit
       workorder:
         estimated_finish_datetime: End Datum Gesch.
+        estimated_remaining_duration: Dauer Gesch.
+        machine: Pro. Linie / Arbeitst.
         produced_quantity: Menge produziert
         product: Artikel
         quantity: Anz. gesteuert
@@ -442,6 +444,8 @@ de:
         semi_finished: Halbfabrikate
       purchase_orders:
         board: Portal Bestellungen
+      smart_planner:
+        index: Smart Planner
       suppliers:
         index: Lieferanten
       users:
@@ -1239,6 +1243,27 @@ de:
       wastes:
         no_wastes: Kein Abfall
         wastes: Abfall
+    smart_planner:
+      index:
+        finished_products: Fertigprodukte
+      partials:
+        demand_table:
+          add_demand: Nachfrage hinzufügen
+          demand: Nachfrage
+          week: Woche
+        planning_table:
+          add_workorder: Produktionsauftrag hinzufügen
+          confirm: Sind Sie sicher, diesen Produktionsauftrag löschen zu wollen ?
+          week: Woche
+      product_planned_workorders:
+        planned_workorders: Geplannte Produktionsaufträge
+      product_planning_card:
+        production_plan: Produktionsplan
+        stock_levels_projections: Lagerbestandsvorausschätzung
+      product_unplanned_workorders:
+        unplanned_orders: Ungeplannte Bestellungen
+      show:
+        components: Inputs
     workorders:
       add_production:
         success: Produktionsbericht wurde erfolgreich hinzugefügt.
@@ -1259,6 +1284,7 @@ de:
         done: fertig
         in_production: In der Produktion
         no_workorders: Es steht kein Arbeitsauftrag aus
+        smart_planner: Smart Planner
         stock_preview: Bestandsvorschau
         tooltip:
           add_downtime: Ausfallzeit hinzufügen
@@ -1277,6 +1303,7 @@ de:
         choose_collaborator: Wählen Sie einen Mitarbeiter
         choose_machine: Wählen Sie eine Maschine
         deadline: Verzögerungen
+        delayed: Verspätet
         in_warehouses: Auf Lager
         launch: Start
         order: bestellen
@@ -1620,7 +1647,6 @@ de:
       overview:
         add_warehouse: Lager hinzufügen
       warehouse:
-        goto_warehouse: Zum Lager
         on_the_spot_edit_warehouse_note_tooltip: Hier Klicken um ein Notiz hinzufügen ...
         tooltip:
           add_delivery_note: Fügen Sie einen Lieferschein hinzu

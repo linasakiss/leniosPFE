@@ -1,8 +1,9 @@
 class Machine < ApplicationRecord
-  include WithUUID
+  include ActionView::Helpers::DateHelper
+  include TenantUtils
 
   belongs_to :company, optional: true
-  has_many :workorders, dependent: :nullify
+  has_many :workorders, -> { order(status: :desc, step: :asc, updated_at: :asc) }, dependent: :nullify, inverse_of: :machine
   has_many :productions, dependent: :nullify
   has_many :downtimes, dependent: :destroy
 
@@ -18,5 +19,44 @@ class Machine < ApplicationRecord
     end
 
     result
+  end
+
+  def last_estimated_ending_workorder
+    workorders.where.not(estimated_finish_datetime: nil).order(estimated_finish_datetime: :asc).last
+  end
+
+  def available_at
+    unless last_estimated_ending_workorder
+      Time.use_zone(current_company.timezone) do
+        return Time.zone.now
+      end
+    end
+
+    last_estimated_ending_workorder.estimated_finish_datetime
+  end
+
+  def available_in
+    return 'N/A' unless available_at
+
+    Time.use_zone(current_company.timezone) do
+      available_at - Time.zone.now
+    end
+  end
+
+  def available_in_human_readable
+    return 'N/A' if available_in.is_a?(String)
+
+    distance_of_time_in_words(available_in)
+  end
+
+  def re_estimte_workorders_finish_datetimes!
+    workorders.delete_all_estimated_finish_datetime!
+    workorders.each do |wo|
+      wo.estimate_finish_datetime!(available_at)
+    end
+  end
+
+  def machine_next_available_step
+    workorders.maximum(:step).present? ? (workorders.maximum(:step) + 1) : 0
   end
 end

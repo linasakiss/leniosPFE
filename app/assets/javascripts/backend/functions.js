@@ -12,6 +12,11 @@ function find_sortable_status(element) {
   return status;
 }
 
+function submit_form(form_id) {
+  
+  $("#" + form_id).trigger('submit.rails');
+}
+
 function copyClipboard(elem, toast) {
   var copyText = document.getElementById("copy-clipboard");
 

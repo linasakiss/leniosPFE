@@ -7,7 +7,6 @@
     height: 110px;
     background: $secondary-color;
     position: fixed;
-    z-index: 2;
 }
 
 .subnav{
@@ -17,7 +16,6 @@
     right: 1.7rem;
     border-radius: $bivision-border-radius;
     box-shadow: $bivision-shadow;
-    z-index: 5;
     top: $navbar-height + 18px;
     padding: 8px;
     display: flex;
@@ -70,7 +68,6 @@
         }
     }
 }
-
 .compare-fields{
     display: none;
 }
@@ -269,16 +266,14 @@
 
 .workorder{
   width: 96%;
-  padding: 10px;
-  font-size: 20px;
   overflow: visible !important;
   margin-left: auto;
   margin-right: auto;
   border-radius: $bivision-border-radius;
 
   &.internal{
-    border-top: 6px solid $secondary-color;
-    border-bottom: 6px solid $secondary-color;
+    border-top: 6px solid #9CA3AF;
+    border-bottom: 6px solid #9CA3AF;
   }
 
   .status{
@@ -360,7 +355,7 @@
 
 .panel {
     box-shadow: $bivision-shadow;
-    margin-bottom: 20px;
+    margin-bottom: 8px;
     border-radius: $bivision-border-radius;
     background-color: #ffffff;
 
@@ -640,13 +635,13 @@
 
 .machines{
     flex-wrap: wrap;
-    background-color: #f7d2597a;
+  
 
     .header{
         position: sticky;
         top: 0px;
         z-index: 2;
-        background-color: #f7e6b0;
+
         padding: 0.5rem;
 
         .action-btn-left{
@@ -670,11 +665,11 @@
         margin-bottom: 20px !important;
         padding-top: 44px;
         z-index: 1;
-        background: #f5eed8;
+ 
         clip: rect(0px,0px,0px,0px);
         box-sizing: border-box;
         min-height: 330px;
-        box-shadow: 0 4px 8px 0 rgba(255, 213, 79, 0.85), 0 6px 8px 0 rgba(255, 213, 79, 0.85);
+        // box-shadow: 0 4px 8px 0 rgba(255, 213, 79, 0.85), 0 6px 8px 0 rgba(255, 213, 79, 0.85);
 
         .machine-header{
             z-index: 100;
@@ -687,13 +682,13 @@
             .operator-button{
                 position: absolute;
                 right: 12px;
-                top: 16px;
+                top: 14px;
             }
 
             .downtime{
                 position: absolute;
                 left: 12px;
-                top: 16px;
+                top: 14px;
             }
 
             .downtime-dots{
@@ -848,7 +843,7 @@
         color: grey;
         font-size: 16px;
         position: absolute;
-        bottom: -5px;
+        bottom: 10px;
         left: 20px;
     }
 

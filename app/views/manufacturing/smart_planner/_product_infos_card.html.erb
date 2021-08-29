@@ -1,0 +1,54 @@
+
+<div class="my-2 mx-auto overflow-hidden bg-white rounded-2xl shadow-xl dark:bg-gray-800">
+  <div class="p-6">
+    <%= render 'stock_prevision_chart', product: product %> 
+  </div>  
+  
+  <%= link_to smart_planner_path(product.uuid) do %>
+    <div class="flex px-6 py-2 <%= producable_quantity_to_bg_color(product.max_producable_quantity, product.max_producable_quantity_planned, product.unavailable_to_produce) %>">
+        <h2 class="mx-3 text-lg font-semibold text-white mx-auto"><%= product.name %></h2>
+    </div>
+    
+    <div class="px-5 py-5">
+      <div class="flex flex-nowrap">
+        <div class="w-1/4 pt-8 pr-4">
+          <div class="bg-contain bg-no-repeat bg-center h-28" style="background-image:url('<%= product_picture(product) %>')">
+          </div>
+        </div>
+        <div class="w-3/4 pl-4">
+          <div class="flex items-center mt-5 text-gray-700 dark:text-gray-200">
+            <%= icon('home') %>
+
+            <h3 class="px-2 text-base"> <%= formatted_number product.quantity.round(3) %></h3>
+          </div>
+
+          <div class="flex items-center my-4.5 text-gray-700 dark:text-gray-200">
+            <%= icon 'shopping_cart' %>
+
+            <h3 class="px-2 text-base"><%= formatted_number product.total_demand_quantity(@max_range) %></h3>
+          </div>
+
+          <div class="flex items-center my-4.5 text-gray-700 dark:text-gray-200">
+            <%= icon 'date_range' %>
+
+            <h3 class="px-2 text-base"><%= formatted_number product.planned_quantity(@max_range) %></h3>
+          </div>
+        </div>
+      </div>
+        
+      <hr>
+
+      <% if product.default_operation %>
+        <% product.default_operation.operations_machines.includes(:machine).each do |op_machine| %>
+          <div class="flex items-center mb-4.5 text-gray-700 dark:text-gray-200">
+            <%= icon 'precision_manufacturing' %>
+
+            <h2 class="px-2 text-base"><span class="text-xs"><%= op_machine.machine.name %></h2>
+            
+            <%= machine_available_in(op_machine.machine.available_in, op_machine.machine.available_in_human_readable) %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

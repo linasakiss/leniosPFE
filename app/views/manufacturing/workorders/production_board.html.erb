@@ -3,15 +3,23 @@
     <%= bc_link t('backend.breadcrumb.workorders.board') %>
 <% end %>
 
-
+<% if @current_company.manufacturing_smart_planner_feature %>
+  <% content_for :subnav do %>   
+    <div class="center-align">
+      <%= render 'partials/subnav_link', path: smart_planner_index_path, text: t('.smart_planner'), icon_key: 'fiber_smart_record' %>
+    </div>
+  <% end %>
+<% end %>
+  
 
 <%= content_for :container_fluid do %>use container fluid<% end %>
 
 <div class="row">
   <%= render 'open_workorders' %>
 
-  <div class="machines col m5 l7 s12 center-align full-height-scrollable-column">
-    <h5 class="header dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
+  <div class="machines col m5 l7 s12 center-align full-height-scrollable-column bg-gray-200 rounded-xl">
+    <h5 class="header dotted-border-bottom bg-gray-200 py-5"> 
+      <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
       <small>( <%= l(Time.zone.now, format: :short) %> )</small>
       <div class="action-btn-left">
         <%= link_to icon('home'), stock_warehouses_overview_path, remote: true, class: 'btn-floating blue tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
@@ -19,16 +27,16 @@
       <div class="action-btn-right">
         <%= link_to icon('trending_down'), new_global_path(@machines, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-global_downtimes" %>
       </div>
+    
 
     </h5>
 
     <% @machines.each do |machine| %>
-      <div class="col s12 m12 l6" id="machine-<%= machine.id %> ">
-        <div class="drop-column machine">
-          <div class="machine-header" class="machine3">
-            <div class="machine-header-deco">
-            </div>
+      <div class="col s12 m12 l6" id="machine-<%= machine.id %>">
+        <div class="drop-column machine bg-gray-50 shadow-lg rounded-xl">
+          <div class="machine-header rounded-t-xl">
             <h5><%= machine.name %></h5>
+            
             <%= link_to icon('trending_down'), new_machine_downtime_path(machine, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>
             <%= link_to icon('airplay'), operator_view_path(machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view') if @current_company.manufacturing_operator_view_feature %>
             <div class="downtime-dots">
@@ -39,7 +47,7 @@
 
           </div>
           <div class="workorders">
-            <%= render machine.workorders.order(status: :desc, updated_at: :asc) %>
+            <%= render machine.workorders %>
             <% if machine.workorders.blank? %>
               <br><br>
               <div class="center-align">

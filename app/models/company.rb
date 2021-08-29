@@ -51,15 +51,22 @@ class Company < ApplicationRecord
   after_save :update_dns_records, if: :subdomain_changed?
 
   store_attributes :settings do
+    # Automation
     production_auto_sync_final_products_stock Boolean, default: false
     production_auto_sync_final_products_default_warehouse_id Integer
     production_auto_sync_raw_material_stock Boolean, default: false
     production_auto_sync_raw_material_default_warehouse_id Integer
+
+    # Custom
     production_display_pending_orders_in_production_board Boolean, default: true
+
+    # Global / General
+    timezone String, default: 'Africa/Tunis'
   end
 
   store_attributes :features do
     manufacturing_operator_view_feature Boolean, default: false
+    manufacturing_smart_planner_feature Boolean, default: false
   end
 
   def link

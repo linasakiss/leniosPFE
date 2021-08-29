@@ -1,0 +1,4 @@
+$('#plan-<%= dom_id(@product) %>').html("<%= j render 'manufacturing/smart_planner/partials/planning_table', product: @product %>");
+$('select').formSelect();
+$('.collapsible').collapsible();
+ $('.datepicker').datepicker();
