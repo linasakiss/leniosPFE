@@ -15,15 +15,15 @@ module SmartPlanner
     end
 
     def demand
-      @demand ||= dates_array.each_with_object({}) { |date, demand| demand[date] = demand_workorders_by_day.fetch(date, 0) }
+      @demand ||= dates_array.each_with_object({}) { |date, demand| demand[date] = demand_line_items_by_day.fetch(date, 0) }
     end
 
     def planned_workorders_by_day
       @planned_workorders_by_day ||= @product.planned_workorders.where('estimated_finish_datetime <= ?', @time_range).group_by_day(:estimated_finish_datetime).sum(:quantity)
     end
 
-    def demand_workorders_by_day
-      @demand_workorders_by_day ||= @product.demand_line_items.internal_open.where('duedate <= ?', @time_range).group_by_day(:duedate).sum(:quantity)
+    def demand_line_items_by_day
+      @demand_line_items_by_day ||= @product.demand_line_items.internal_open.where('duedate <= ?', @time_range).group_by_day(:duedate).sum(:quantity)
     end
 
     private
@@ -42,11 +42,11 @@ module SmartPlanner
     end
 
     def dates_array
-      @dates_array ||= planned_workorders_by_day.keys + demand_workorders_by_day.keys
+      @dates_array ||= planned_workorders_by_day.keys + demand_line_items_by_day.keys
     end
 
     def demand_vs_planned
-      @demand_vs_planned ||= dates_array.each_with_object({}) { |date, demand_vs_planned| demand_vs_planned[date] = planned_workorders_by_day.fetch(date, 0) - demand_workorders_by_day.fetch(date, 0) }
+      @demand_vs_planned ||= dates_array.each_with_object({}) { |date, demand_vs_planned| demand_vs_planned[date] = planned_workorders_by_day.fetch(date, 0) - demand_line_items_by_day.fetch(date, 0) }
     end
 
     def split_values_in_negatives_and_postives!(grouped_hash)

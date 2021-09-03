@@ -3,7 +3,7 @@
 <% end %>
 
 <br class="hide-on-small-only">
-<div class="row">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
   <% if @current_company.company_type.stock && user_has_role_stock? %>
     <div class="col s12 m6 xl4">
       <%= link_to stock_warehouses_overview_path do %>

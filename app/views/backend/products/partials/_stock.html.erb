@@ -27,9 +27,9 @@
   <hr>
   <div class="row">
     <div class="col s12 pl-2 pr-2">
-      <dl class="info-caption">
+      <dl class="info-caption p-4">
           <%= on_the_spot_edit @product, :default_warehouse_id, :type => :select, :data => Warehouse.all.pluck(:id, :name), input_css: 'browser-default'%>
-          <br><br>
+         
           <dd><%=  t('activerecord.attributes.product.default_warehouse') %></dd>
       </dl>
     </div>

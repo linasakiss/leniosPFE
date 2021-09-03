@@ -5,8 +5,8 @@ RSpec.describe 'Partner Request Feature', type: :system, js: true do
 
   it 'enable me to view Homepage' do
     visit '/'
-    within '.navbar' do
-      click_link 'Demander Leanios Maintenant'
+    within 'nav' do
+      click_link 'Essayer Leanios'
     end
     fill_in 'partner_request[company]', with: 'Rspec Company'
     fill_in 'partner_request[full_name]', with: 'M.Rspec'

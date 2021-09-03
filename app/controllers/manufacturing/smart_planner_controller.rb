@@ -9,6 +9,10 @@ module Manufacturing
       @machines = Machine.all
     end
 
+    def overview
+      @producable_products = Product.finished
+    end
+
     def show
       # @product.calculate_max_producable_quantities
       @components = @product.components

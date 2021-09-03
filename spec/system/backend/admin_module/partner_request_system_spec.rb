@@ -10,8 +10,8 @@ RSpec.describe 'Partner Request Feature', type: :system, js: true do
 
   it 'enables Us to see the partner Requests in the admin module' do
     visit frontend_root_path('fr')
-    within '.navbar' do
-      click_on 'Demander Leanios Maintenant'
+    within 'nav' do
+      click_on 'Essayer Leanios'
     end
     fill_in 'partner_request[company]', with: 'Rspec Company'
     fill_in 'partner_request[full_name]', with: 'Rspec Ruby'

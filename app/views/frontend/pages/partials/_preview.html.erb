@@ -1,36 +1,16 @@
-<section id="preview" class="tour-4 section section--padding white position-relative pt-4">
-    <div class="container">
-        <div class="row pb-4">
-            <div class="col-lg-5 left-side neumorph-white pt-4">
-                <div class="preamble text-center">
-                    <h3 class="title mt-4"><%= t('.tour.leanios_overview') %></h3>
-                </div>
-                <nav class="grey-text">
-                    <div class="nav nav-tabs tour__tabs" id="nav-tab" role="tablist">
-                        <div class="nav-link active d-flex align-items-center mb-4 neumorph-white-invert" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-selected="true">
-                            <i class="grey-text icon icon-Sidebar-Window icon--md"></i>
-                            <div>
-                                <h5 class="header grey-text"><%= t('.tour.tab1.title')%></h5>
-                                <p class="p-3 grey-text"><%= t('.tour.tab1.description')%></p>
-                            </div>
-                        </div>
-                        <div class="nav-item nav-link d-flex align-items-center" id="nav-profile-tab" data-toggle="tab" href="#nav-profile" role="tab" aria-selected="false">
-                            <i class="grey-text icon icon-Big-Data icon--md"></i>
-                            <div>
-                                <h5 class="header grey-text"><%= t('.tour.tab2.title')%></h5>
-                                <p class="p-3 grey-text"><%= t('.tour.tab2.description')%></p>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-            </div>
-            <div class="col-lg-6 offset-lg-1 right-side pt-4">
-                <br><br><br>
-                <%= image_tag 'frontend/first-moqups2.png', width: "100%" %>
-            </div>
-        </div>
+<div id="preview" class="bg-white dark:bg-gray-800">
+    <div class="text-center w-full mx-auto py-4 px-4 sm:px-6 lg:py-16 lg:px-8 z-20">
+        <%= image_tag 'logo.png', class: "h-12 mx-auto m-8" %>
+        <h2 class="text-3xl font-extrabold text-black dark:text-white sm:text-4xl">
+            <span class="block">
+                LEANIOS
+            </span>
+            <span class="block text-blue-900">
+                <%= t('.tour.leanios_overview') %>
+            </span>
+        </h2>
     </div>
-</section>
+</div>
 
 <section class="preview section white position-relative">
     <div class="container-fluid">

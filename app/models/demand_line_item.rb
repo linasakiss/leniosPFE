@@ -2,7 +2,8 @@ class DemandLineItem < ApplicationRecord
   belongs_to :product
   belongs_to :order, optional: true
 
-  scope :internal_open, -> { where('duedate > ? OR status = ?', Time.zone.today, 0).where(order: nil) }
+  scope :internal, -> { where(order: nil) }
+  scope :internal_open, -> { internal.where('duedate > ? OR status = ?', Time.zone.today, 0) }
 
   enum status: { open: 0, closed: 1 }
 

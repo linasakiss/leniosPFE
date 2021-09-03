@@ -34,7 +34,7 @@
     <% @machines.each do |machine| %>
       <div class="col s12 m12 l6" id="machine-<%= machine.id %>">
         <div class="drop-column machine bg-gray-50 shadow-lg rounded-xl">
-          <div class="machine-header rounded-t-xl">
+          <div class="machine-header rounded-t-xl py-1">
             <h5><%= machine.name %></h5>
             
             <%= link_to icon('trending_down'), new_machine_downtime_path(machine, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>

@@ -1,0 +1,144 @@
+<section class="position-relative">
+    <div id="features-functionnalities" class="bg-white dark:bg-gray-800">
+        <div class="text-center w-full mx-auto py-8 pb-4 px-4 sm:px-6 lg:py-16 lg:px-8 z-20">
+            <%= image_tag 'logo.png', class: "h-12 mx-auto m-8" %>
+            <h2 class="text-3xl font-extrabold text-black dark:text-white sm:text-4xl">
+                <span class="block">
+                    LEANIOS
+                </span>
+                <span class="block text-blue-900">
+                    <%= t('.lean_agile') %>
+                </span>
+            </h2>
+            <p class="text-xl mt-4 max-w-md mx-auto text-gray-400">
+                <%= t('.description') %>
+            </p>
+        </div>
+    </div>
+
+    <div  class="bg-white section--padding section scrollspy">
+        <div class="container">
+            <div class="row" id="features-modules">
+                <div class="service col-lg-4 my-2">
+                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                        <span class="material-icons text-6xl">account_tree</span>
+                        <br><br>
+                        <h4 class="service__header text-center"><%= t('.features.production_management.title')%></h4>
+                        <p class="service__text p-3">
+                            <%= t('.features.production_management.description')%>
+                        </p>
+                        <ul class="service__list list-unstyled mb-0 text-left">
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_1')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_2')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_3')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_4')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_5')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_6')%></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service col-lg-4 mb-lg-0 my-2">
+                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                        <span class="material-icons text-6xl">event_available</span>
+                        <br><br>
+                        <h4 class="service__header text-center"><%= t('.features.execution_management.title') %></h4>
+
+                        <p class="service__text p-3">
+                            <%= t('.features.execution_management.description') %>
+                        </p>
+                        <ul class="service__list list-unstyled mb-0 text-left">
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.execution_management.point_1')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.execution_management.point_2')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.execution_management.point_3')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.execution_management.point_4')%></li>
+                        </ul>
+                    </div>     
+                </div>
+                <div class="service col-lg-4 my-2">
+                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                       <span class="material-icons text-6xl mb-9">dashboard</span>
+                        <br>
+                        <h4 class="service__header text-center"><%= t('.features.order_management.title')%></h4>
+
+                        <p class="service__text p-3">
+                            <%= t('.features.order_management.description')%>
+                        </p>
+                        <ul class="service__list list-unstyled mb-0 text-left">
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_1')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_2')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_3')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_4')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_5')%></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row my-4 hide" id="hidden-features-modules">
+                <div class="service col-lg-4">
+                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                        <br>
+                        <span class="material-icons text-6xl mb-9">insert_chart</span>
+                        <br><br>
+                        <h4 class="service__header text-center"><%= t('.features.supply_management.title') %></h4>
+                        <p class="service__text p-3">
+                            <%= t('.features.supply_management.description') %>
+                        </p>
+                        <br>
+                        <ul class="service__list list-unstyled mb-0 text-left">
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_1')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_2')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_3') %></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_4') %></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_5') %></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service col-lg-4 mb-5 mb-lg-0">
+                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                        <br>
+                        <span class="material-icons text-6xl mt-2 mb-9">inventory_2</span>
+                        <br>
+                        <h4 class="service__header text-center"><%= t('.features.stock_management.title') %></h4>
+                        <p class="service__text p-3">
+                            <%= t('.features.stock_management.description') %></p>
+                        <ul class="service__list list-unstyled mb-0 mt-8 text-left">
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_1')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_2')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_3') %></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_4') %></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_5')%></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service col-lg-4">
+                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                        <br>
+                        <span class="material-icons text-6xl mb-12">dvr</span>
+                        <br>
+                        <h4 class="service__header text-center"><%= t('.features.portals_management.title') %></h4>
+                        <p class="service__text p-3">
+                            <%= t('.features.portals_management.description') %>
+                        </p>
+                        <br>
+                        <ul class="service__list list-unstyled mb-0 text-left">
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_1')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_2')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_3') %></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_4') %></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <br><br>
+            <div class="row text-center">
+                <a href="#hidden-features-modules" class="m-auto show-hidden-features-modules"> <%= t('.more_modules') %></a>
+            </div>
+
+            <div class="row text-center mt-4">
+                <div class="rounded-md shadow mt-4 w-max mx-auto">
+                    <%= link_to t('.try_leanios'), new_partner_request_path, class: 'h-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-900 hover:bg-blue-700 md:py-4 md:text-lg md:px-10' %>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -10,7 +10,9 @@
   <div class="panel-heading">
     <h4><%= t('.finished_products') %></h4>
   </div>
-  <div class="panel-body">   
+  <div class="panel-body">
+    <%= render 'partials/pages_toggle', paths: [smart_planner_index_path, overview_smart_planner_index_path], icons: ['fiber_smart_record', 'featured_video'] %>
+    <br>
     <div class="flex flex-nowrap overflow-x-auto">
       <% @producable_products.select { |p| p.is_final_product }.each do |product| %>
         <div class="w-full lg:w-1/2 2xl:w-1/3 center-align p-2.5">

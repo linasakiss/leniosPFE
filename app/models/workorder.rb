@@ -65,18 +65,21 @@ class Workorder < ApplicationRecord
   end
 
   def estimate_finish_datetime!(starting_time = nil)
-    return unless product.default_operation
+    if product.default_operation
+      product_operation_machine = product.default_operation.find_operation_machine(machine)
+      unit_duration = product_operation_machine&.unit_duration
+      return unless unit_duration
 
-    product_operation_machine = product.default_operation.find_operation_machine(machine)
-    unit_duration = product_operation_machine&.unit_duration
-    return unless unit_duration
-
-    duration = production? ? (unit_duration * remaining).hours : product_operation_machine.estimated_duration(remaining) * 3600
+      duration = production? ? (unit_duration * remaining).hours : product_operation_machine.estimated_duration(remaining) * 3600
+    else
+      productions = Production.where(product: product, machine: machine).last(10)
+      duration = productions.any? ? ((productions.sum(:duration) / productions.sum(:quantity)) * remaining) * 3600 : 0
+    end
     Time.use_zone(current_company.timezone) do
       starting_time ||= Time.zone.now
-      estimated_finish_time = starting_time + duration
-      update_column(:estimated_finish_datetime, estimated_finish_time)
+      @estimated_finish_time = starting_time + duration
     end
+    update_column(:estimated_finish_datetime, @estimated_finish_time)
   end
 
   def re_estimte_finish_datetimes

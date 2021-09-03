@@ -1,5 +1,6 @@
-
-    <div class="main-content squared-blue-bg">
+    <%= render 'frontend/pages/partials/hero' %>
+   <% if false %>
+      <div class="main-content squared-blue-bg">
         <div class="container-fluid h-100">
             <div class="row pt-5 mt-5">  
                 <div class="col-s-12 col-lg-8 offset-lg-1 h-100 text-left pr-4">
@@ -41,128 +42,20 @@
         </div>
         <br><br>
     </div>
+   <% end %> 
 </main>
 
-<section class="position-relative">
-    <div id="features-functionnalities" class="bivision-white-bg-gradient section--padding section scrollspy">
-        <div class="container">
-            <div class="preamble neumorph-white-invert col-lg-8 offset-lg-2 mt-4 text-center">
-                <br><br><br><br>
-                <div class="neumorph-white d-inline-block">
-                    <h2 class="m-0"><%= image_tag 'logo.png', width: '28px' %> LEANIOS</h2>
-                </div>
-                
-                <h3 class="title mt-4 pt-4"><%= t('.modern_agile') %></h3>
-                <p class="lead"><%= t('.bivision_helping_message') %></p>
-            </div>
-            <div class="row" id="features-modules">
-                <div class="service col-lg-4 my-2">
-                    <div class="neumorph-white neumorph-white-hover text-center m-1">
-                        <%= image_tag 'frontend/production.png', width: '98%' %>
-                        <br><br>
-                        <h4 class="service__header text-center"><%= t('.features.production_management.title')%></h4>
-                        <p class="service__text p-3">
-                            <%= t('.features.production_management.description')%>
-                        </p>
-                        <ul class="service__list list-unstyled mb-0 text-left">
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_1')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_2')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_3')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_4')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_5')%></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="service col-lg-4 mb-lg-0 my-2">
-                    <div class="neumorph-white neumorph-white-hover text-center m-1">
-                        <%= image_tag 'frontend/portals.png', width: '62%' %>
-                        <br><br>
-                        <h4 class="service__header text-center"><%= t('.features.portals_management.title') %></h4>
 
-                        <p class="service__text p-3">
-                            <%= t('.features.portals_management.description') %>
-                        </p>
-                        <ul class="service__list list-unstyled mb-0 text-left">
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_1')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_2')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_3')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.portals_management.point_4')%></li>
-                        </ul>
-                    </div>     
-                </div>
-                <div class="service col-lg-4 my-2">
-                    <div class="neumorph-white neumorph-white-hover text-center m-1">
-                        <%= image_tag 'frontend/orders.png', width: '94%' %>
-                        <br>
-                        <h4 class="service__header text-center"><%= t('.features.order_management.title')%></h4>
+ <%= render 'frontend/pages/partials/features' %>
 
-                        <p class="service__text p-3">
-                            <%= t('.features.order_management.description')%>
-                        </p>
-                        <ul class="service__list list-unstyled mb-0 text-left">
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_1')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_2')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_3')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_4')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.order_management.point_5')%></li>
-                        </ul>
-                        <br>
-                    </div>
-                </div>
-            </div>
-            <div class="row my-4 hide" id="hidden-features-modules">
-                <div class="service col-lg-4 mb-5 mb-lg-0 offset-lg-2">
-                    <div class="neumorph-white neumorph-white-hover text-center m-1">
-                        <%= image_tag 'frontend/stock.png', width: '95%' %>
-                        <br><br>
-                        <h4 class="service__header text-center"><%= t('.features.stock_management.title') %></h4>
-                        <p class="service__text p-3">
-                            <%= t('.features.stock_management.description') %></p>
-                        <ul class="service__list list-unstyled mb-0 text-left">
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_1')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_2')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_3') %></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_4') %></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.stock_management.point_5')%></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="service col-lg-4">
-                    <div class="neumorph-white neumorph-white-hover text-center m-1">
-                        <br>
-                        <%= image_tag 'frontend/suppliers.png', width: '72%' %>
-                        <br><br>
-                        <h4 class="service__header text-center"><%= t('.features.supply_management.title') %></h4>
-                        <p class="service__text p-3">
-                            <%= t('.features.supply_management.description') %>
-                        </p>
-                        <br>
-                        <ul class="service__list list-unstyled mb-0 text-left">
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_1')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_2')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_3') %></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_4') %></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <br><br>
-            <div class="row text-center">
-                <a href="#hidden-features-modules" class="m-auto show-hidden-features-modules"> <%= t('.more_modules') %></a>
-            </div>
-            <br>
-            <div class="row text-center my-4">
-                <%= link_to t('.beta_partner'), new_partner_request_path, class: "neumorph-btn white-btn leanios-orange-bg btn--lg m-auto d-inline-flex align-items-center text-light" %>
-            </div>
-        </div>
-    </div>
-</section>
 
 <%= render 'frontend/pages/partials/preview' %>
 
-<div class="container-fluid">
-    <div class="row text-center my-4 pb-4">
-        <%= link_to t('.beta_partner'), new_partner_request_path, class: "neumorph-btn white-btn leanios-orange-bg btn--lg m-auto d-inline-flex align-items-center text-light" %>
+<div class="container-fluid pb-8">
+    <div class="row text-center my-4">
+        <div class="rounded-md shadow mt-4 w-max mx-auto">
+            <%= link_to t('.try_leanios'), new_partner_request_path, class: 'h-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-900 hover:bg-blue-700 md:py-4 md:text-lg md:px-10' %>
+        </div>
     </div>
 </div>
 
@@ -203,66 +96,6 @@
   </div>
 </section>
 
-<% if false %>
-  <section class="services services-3 section white position-relative">
-    <div class="features carousel-materialize carousel-slider text-center ">
-        <div class="carousel-item-m white-text" href="#two!">
-            <div class="half-wrapper-left bivision-gradient-bottom video-bg">
-            </div>
-            <%= video_tag 'animations/orders_medium.mp4', autoplay: true, muted: true, loop: true, class: 'moqup-animaton-left', onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
-
-            <%= image_tag 'frontend/screenshots/orders-screen.png', class: 'moqup-right neumorph-blue p-2' %>
-            <h3 class="carousel-title-left white-texte" style="color:white"><small><%= t('.services.slide1.text')%></small><br><span class="big"><%= t('.services.slide1.big_title')%></span></h2>
-        </div>
-        <div class="carousel-item-m white-text" href="#two!">
-            <div class="half-wrapper-right bivision-gradient-bottom video-bg">
-            </div>
-            <%= video_tag 'animations/portals_medium.mp4', class: 'moqup-animaton-right', autoplay: true, muted: true, loop: true, onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
-            <%= image_tag 'frontend/screenshots/portal-screen.png', class: 'moqup-left neumorph-blue p-2' %>
-            <h3 class="carousel-title-right white-texte" style="color:white"><small><%= t('.services.slide2.text')%></small><br><span class="big"><%= t('.services.slide2.big_title')%></span></h2>
-        </div>
-         <div class="carousel-item-m white-text" href="#one!">
-            <div class="half-wrapper-left bivision-gradient-bottom video-bg">
-            </div>
-            <%= video_tag 'animations/stock_medium.mp4', class: 'moqup-animaton-left', autoplay: true, muted: true, loop: true, onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
-            <%= image_tag 'frontend/screenshots/stock-screen.png', class: 'moqup-right neumorph-blue p-2' %>
-            <h3 class="carousel-title-left white-texte" style="color:white"><small><%= t('.services.slide3.text')%></small><br><span class="big"><%= t('.services.slide3.big_title')%></span></h2>
-        </div>
-        <div class="carousel-item-m white-text" href="#three!">
-            <div class="half-wrapper-right bivision-gradient-bottom video-bg">
-            </div>
-            <%= video_tag 'animations/production_medium.mp4', class: 'moqup-animaton-right', muted: true, loop: true, onplay: "setVideoBgColorDelayed(this)", oncanplay: "setVideoBgColorDelayed(this)" %>
-            <%= image_tag 'frontend/screenshots/production-screen.png', class: 'moqup-left neumorph-blue p-2' %>
-            <h3 class="carousel-title-right white-texte" style="color:white"><small><%= t('.services.slide4.text')%></small><br><span class="big"><%= t('.services.slide4.big_title')%></span></h2>
-        </div>
-    </div>
-</section>
-
-<section id="features" class="features-6 section section--padding bivision-gradient-top position-relative">
-  <div class="container">
-      <div class="row">
-          <div class="preamble col-lg-8 offset-lg-2">
-              <i class="material-icons large text-warning" style="font-size:82px;">lock</i>
-              <br><br>
-              <h3 class="title white-texte"><%= t('.features.advantages.accessible_and_secured')%></h3>
-              <p class="lead"><%= t('.features.advantages.latest_technologies')%></p>
-          </div>
-      </div>
-      <div class="row">
-          <div class="col-lg-6 text-center feature mb-5 mb-lg-0">
-                <%= image_tag 'frontend/testcomp.gif', width: '85%' %>
-                <br><br>
-                <h4 class="mb-3 white-texte"><%= t('.features.advantages.cloud_based')%></h4>
-                <p class="p-3 pl-4"><%= t('.features.advantages.cloud_based_details') %></p>
-          </div>
-          <div class="col-lg-6 text-center">
-              <%= image_tag 'frontend/testphone.gif', width: '85%' %><br><br>
-              <h4 class="mb-3 white-texte"><%= t('.features.advantages.smartphone_accessible') %></h4>
-              <p class="p-3 pl-4"><%= t('.features.advantages.smartphone_accessible_details') %></p>
-          </div>
-      </div>
-  </div>
-</section>
 
 <% if false %>
   <section id="pricing" class="pricing-4 section section--padding__top bivision-gradient">
@@ -334,47 +167,46 @@
         </div>
     </div>
   </section>
-<% end %>
 
-<section id="questions" class="faq-2 section section--padding__wmargin bivision-faq-bg position-relative">
-  <div class="container">
-      <div class="row" >
-          <div class="col-lg-6">
-            <div class="neumorph-blue-invert">
-                <div class="question">
-                  <h5 class="white-texte"><%= t('.questions.question1.title') %></h5>
-                  <p><%= t('.questions.question1.answer') %></p>
+    <section id="questions" class="faq-2 section section--padding__wmargin bivision-faq-bg position-relative">
+        <div class="container">
+            <div class="row" >
+                <div class="col-lg-6">
+                    <div class="neumorph-blue-invert">
+                        <div class="question">
+                        <h5 class="white-texte"><%= t('.questions.question1.title') %></h5>
+                        <p><%= t('.questions.question1.answer') %></p>
+                        </div>
+                        <div class="question">
+                            <h5 class="white-texte"><%= t('.questions.question2.title') %></h5>
+                            <p><%= t('.questions.question2.answer') %></p>
+                        </div>
+                        <div class="question">
+                            <h5 class="white-texte"><%= t('.questions.question3.title') %></h5>
+                            <p><%= t('.questions.question3.answer') %></p>
+                        </div>
+                    </div>
+                    
                 </div>
-                <div class="question">
-                    <h5 class="white-texte"><%= t('.questions.question2.title') %></h5>
-                    <p><%= t('.questions.question2.answer') %></p>
-                </div>
-                <div class="question">
-                    <h5 class="white-texte"><%= t('.questions.question3.title') %></h5>
-                    <p><%= t('.questions.question3.answer') %></p>
+                <div class="col-lg-6">
+                        <div class="neumorph-blue-invert">
+                            <div class="question">
+                                <h5 class="white-texte"><%= t('.questions.question4.title') %> </h5>
+                                <p><%= t('.questions.question4.answer') %></p>
+                            </div>
+                            <div class="question">
+                                <h5 class="white-texte"><%= t('.questions.question5.title') %></h5>
+                                <p><%= t('.questions.question5.answer') %></p>
+                            </div>
+                            <div class="question">
+                                <h5 class="white-texte"><%= t('.questions.question6.title') %></h5>
+                                <p><%= t('.questions.question6.answer') %></p>
+                            </div>
+                        </div>
                 </div>
             </div>
-              
-          </div>
-          <div class="col-lg-6">
-                <div class="neumorph-blue-invert">
-                    <div class="question">
-                        <h5 class="white-texte"><%= t('.questions.question4.title') %> </h5>
-                        <p><%= t('.questions.question4.answer') %></p>
-                    </div>
-                    <div class="question">
-                        <h5 class="white-texte"><%= t('.questions.question5.title') %></h5>
-                        <p><%= t('.questions.question5.answer') %></p>
-                    </div>
-                    <div class="question">
-                        <h5 class="white-texte"><%= t('.questions.question6.title') %></h5>
-                        <p><%= t('.questions.question6.answer') %></p>
-                    </div>
-                </div>
-          </div>
-      </div>
-  </div>
-</section>
+        </div>
+    </section>
 <% end %>
 <script>
     $(document).ready(function(){

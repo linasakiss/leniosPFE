@@ -1,28 +1,57 @@
-<div class="operation card mb-0 mt-1 left-align">
-  <%= icon('settings', 'left') %>
-  <strong><%= operation.name %></strong>
-  <% if user_has_role_admin? %>
-    <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
-      <i class="material-icons">edit</i>
+<% if false %>
+  <div class="operation card mb-0 mt-1 left-align">
+    <%= icon('settings', 'left') %>
+    <strong><%= operation.name %></strong>
+    <% if user_has_role_admin? %>
+      <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+        <i class="material-icons">edit</i>
+      <% end %>
     <% end %>
-  <% end %>
-</div>
-
-<% if operation.operations_machines.any? %>
-  <div class="card operation-machine p-1 mt-0">
-    <table class="striped">
-      <tbody>
-        <% operation.operations_machines.includes(:machine).each do |operation_machine| %>
-          <tr>
-            <td><%= operation_machine.machine.name %></td>
-            <td><%= formatted_number operation_machine.capacity %> / h</td>
-            <td><%= float_to_duration operation_machine.setup_time %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
   </div>
+
+  <% if operation.operations_machines.any? %>
+    <div class="card operation-machine p-1 mt-0">
+      <table class="striped">
+        <tbody>
+          <% operation.operations_machines.includes(:machine).each do |operation_machine| %>
+            <tr>
+              <td><%= operation_machine.machine.name %></td>
+              <td><%= formatted_number operation_machine.capacity %> / h</td>
+              <td><%= float_to_duration operation_machine.setup_time %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
 <% end %>
+
+<ul class="collapsible">
+  <li class="active">
+    <div class="collapsible-header relative"><i class="material-icons">splitscreen</i>
+      <%= operation.name %>
+      <% if user_has_role_admin? %>
+        <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+          <i class="material-icons">edit</i>
+        <% end %>
+      <% end %>
+    </div>
+    <div class="collapsible-body">
+      <table class="striped">
+        <tbody>
+          <% operation.operations_machines.includes(:machine).each do |operation_machine| %>
+            <tr>
+              <td><%= operation_machine.machine.name %></td>
+              <td><%= formatted_number operation_machine.capacity %> / h</td>
+              <td><%= float_to_duration operation_machine.setup_time %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </li>
+</ul>
+
 
 
    

@@ -36,7 +36,7 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
     end
   end
 
-  it 'enables me to add demand' do
+  it 'enables me to plan workorders' do
     visit smart_planner_index_path
 
     within id: "plan-#{dom_id(@products.first)}" do

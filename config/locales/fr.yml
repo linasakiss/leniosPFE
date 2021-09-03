@@ -929,70 +929,21 @@ fr:
   frontend:
     pages:
       index:
-        beta_partner: Demander Leanios Maintenant
-        bivision_helping_message: Leanios vous offre une solution cloud avant-gardiste pour organiser votre production et assurer la continuité de votre chaine de valeurs.
+        beta_partner: Essayer Leanios Maintenant
         bivision_pricing: Tarifs ​​de Leanios
         company_and_user: 1 Société, 2 Utilisateurs (inclus)
         company_user: 1 Société, 1 Utilisateur (inclu)
         company_user_unlimited: 1 Société, 2 Utilisateurs (inclus)
         delivery_notes: Bons de Livraison
-        features:
-          advantages:
-            accessible_and_secured: Accessible et Securisé partout où vous êtes
-            cloud_based: Basé Cloud
-            cloud_based_details: Profitez de toute la puissance, la flexibilité et la sécurité qu'offre le Cloud. Offrez à votre sociéte un système de management et d'information, conçu avec les derniėres technologies du Cloud Computing et accessible depuis le monde entier via internet.
-            latest_technologies: Un Systėme puissant développé avec les dernières Technologies.
-            smartphone_accessible: Accessible via Smartphone
-            smartphone_accessible_details: Leanios a été conçu pour être fonctionel sur tous les types de tablette et Smartphone. Ne perdez plus de vue vos opérations. Même si vous êtes en déplacement, vous allez pouvoir suivre les états ainsi que les résultats en temps réel depuis votre appareil mobile
-          order_management:
-            description: Maitriser la gestion des commandes clients et garder une vue intégrale de l'évolution des commandes et des délais de livraison.
-            point_1: Gestion des Commandes clients
-            point_2: Gestion des délais de livraison
-            point_3: Tableau Kanban
-            point_4: Synchronisation des OFs
-            point_5: Synchronisation des Stocks
-            title: Gestion des Commandes
-          portals_management:
-            description: Offer à vos clients ou à vos collaborateurs la possibilité de passer leurs commandes digitalement et de suivre leurs progressions en temps réel.
-            point_1: Portails Clients / B2B Shops
-            point_2: Configurer les articles par client
-            point_3: Accés des utilisateurs configurables
-            point_4: Quantité à commande réglable (minimum & maximum)
-            title: Portails Clients individuels
-          production_management:
-            description: Gérer les informations nécessaires au suivi et à l’optimisation des activités allant de la création de l’ordre de fabrication au produit fini.
-            point_1: Gestion des ordres de fabrication
-            point_2: Tableau Kanban
-            point_3: Rapports de production
-            point_4: Mesure des performances
-            point_5: Optimisations des rebuts et déchets
-            title: Gestion de Production
-          stock_management:
-            description: Maîtriser vos stocks en temps réel. Avec Leanios, vous pouvez définir vos articles, matières premières ou produits finis. Vous pouvez aussi administrer plusieurs entrepôts ou magasins et contrôler tous vos stocks.
-            point_1: Multi-entrepôts / Magasin
-            point_2: Produits finis / Matières Premières
-            point_3: Prix ​​d'achat et de vente
-            point_4: Analyse des Prix, coûts et mouvements
-            point_5: Nomenclature et spécifications des articles
-            title: Gestion de Stock
-          supply_management:
-            description: Gérer vos fournisseurs et achats en suivant vos commandes et les délais de livraisons en temps réel. Organisez votre processus d'approvisionnement grâce au tableau kanban et synchroniser le tout avec vos stocks et production.
-            point_1: Gestion des fournisseurs
-            point_2: Gestion des achats
-            point_3: Tableau Kanban
-            point_4: Synchronisation des stocks
-            title: Gestion des Fournisseurs / Achats
         get_started: Commencer
-        headliner: DIGITAL MANUFACTURING MADE SIMPLE
+        headliner: GPAO / MES POUR L'INDUSTRIE ALIMENTAIRE, DES BOISSONS ET DE L'EMBALLAGE
         industries:
           food_and_beverages: Agro -alimentaire
           household_care: Produits ménagers
           paper_and_packaging: Emballages & Papier
           personal_care: Pharma & Cosmétique
         inventory_management: Gestion des Stocks
-        modern_agile: Gérer Lean, Gérer Agile
-        moderne_enterprises: Agile M.E.S for scaling FMCG Manufacturers
-        more_modules: "+ Afficher plus de modules"
+        moderne_enterprises: Optimisation radicale des process de production par la digitalisation
         order_unlimited: Gestion des Commandes
         per_month: "/mois"
         powerful: Un logiciel si puissant, pour des prix très abordables
@@ -1017,35 +968,82 @@ fr:
           question6:
             answer: Seul les modules que vous choisissez d'utiliser seront facturés, c'est la raison pour laquelle nous vous proposons des packs variables selon votre utilisation.
             title: Pourquoi les prix sont variables ?
-        services:
-          slide1:
-            big_title: COMMANDES
-            text: Organisez, suivez et ne ratez plus vos
-          slide2:
-            big_title: PORTAILS CLIENTS
-            text: Recevez des commandes à travers vos
-          slide3:
-            big_title: STOCKS
-            text: Optimisez et Maitrisez les états de
-          slide4:
-            big_title: PRODUCTION
-            text: Modernisez et digitaliser la gestion de
         startUp: Commerciale
         starter: Solo
+        try_leanios: Essayer Leanios
         user_per_month: Utilisateur / mois
+      navigation:
+        features: Fonctionnalités
+        product: Produit
+        try_leanios: Essayer Leanios
+        who_are_we: Qui sommes nous?
       partials:
         bi:
-          beta_partner: Demander Leanios Maintenant
+          beta_partner: Essayer Leanios Maintenant
           performance_through_digital_transformation: Améliorer la performance grâce à la transformation numérique
+        features:
+          description: Leanios vous offre une solution cloud avant-gardiste pour numériser votre production et assurer la continuité de votre chaine de valeurs.
+          features:
+            execution_management:
+              description: Organiser et dispatcher les OFs necaissaires à la fabrication de vos produits en prenant en compte les contraintes de production.
+              point_1: Ordonnancement des OFs et sous-OFs
+              point_2: Dispatching agile par Ligne, équipe et opérateur
+              point_3: Compte / Terminal opérateur
+              point_4: Pilotage en temps réel
+              title: Ordonnancement et Pilotage
+            order_management:
+              description: Suivez la production en temps réel-(ou presque) avec votre PC ou votre Smartphone, partout ou vous soyez.
+              point_1: Etat/statut des lignes et machines
+              point_2: Avancements des OFs
+              point_3: Historique des productions et des arrêts
+              point_4: Durée machine et main d'oeuvre
+              point_5: Taux de déchets et consommation des matériaux
+              title: Suivi de production
+            portals_management:
+              description: Offer à vos clients ou à vos collaborateurs la possibilité de passer leurs commandes digitalement et de suivre leurs progressions en temps réel.
+              point_1: Portails Clients / B2B Shops
+              point_2: Configurer les articles par client
+              point_3: Accés des utilisateurs configurables
+              point_4: Quantité à commande réglable (minimum & maximum)
+              title: Portails Clients individuels
+            production_management:
+              description: Gérer les informations nécessaires à la production de vos produits et planifier les ordres de fabrication et les commandes.
+              point_1: Nomenclature arborescente
+              point_2: Multi Operations
+              point_3: Capacités par ligne ou machine
+              point_4: Création/Importation des OFs
+              point_5: Planification & suivi des commandes
+              point_6: Projection des stocks
+              title: Planification
+            stock_management:
+              description: Maîtriser les stocks des articles finis, semi-finis ou matière premiére en temps réel. Administrer plusieurs localisations et contrôler le flux des stocks.
+              point_1: Multi-entrepôts / Magasin
+              point_2: Produits finis / semi-finis / Matières Premières
+              point_3: Synchronisation avec la production
+              point_4: Prix ​​d'achat et de vente
+              point_5: Tracabilité
+              title: Gestion de Stock
+            supply_management:
+              description: 'Gangner en visibilté partout ou que vous soyez. Rechercher, filtrer ou grouper toutes les données: Rapports, Résultats et KPIs de la production grâce au module Business Intelligence.'
+              point_1: Tableaux de bord multiples
+              point_2: Affichage des KPIs automatique
+              point_3: Filtre période, équipes, opérateurs et lignes
+              point_4: Comparaison entre 2 periodes
+              point_5: Traçabilité
+              title: Analyse & B.I
+          lean_agile: Entrer dans le monde de l'industrie 4.0
+          more_modules: "+ Afficher plus de modules"
+          try_leanios: Essayer Leanios
+        hero:
+          description: Optimisation radicale des process de production par la digitalisation
+          discover: Découvrir
+          headliner: POUR L'INDUSTRIE ALIMENTAIRE, DES BOISSONS ET DE L'EMBALLAGE
+          pps_mes: GPAO / MES
+          they_trust_us: Ils nous font confiance
+          try_leanios: Essayer Leanios
         preview:
           tour:
-            leanios_overview: Aperçu sur Leanios
-            tab1:
-              description: Une Plateforme de production pour plus d'efficacité et une meilleure transparence.
-              title: Simple mais puissant
-            tab2:
-              description: Vous n'avez pas à vous souçier d'un serveur interne ou d'un réseau intranet. Leanios vous offre le luxe et la flexibilité du Cloud.
-              title: Le comfort du cloud
+            leanios_overview: Aperçu sur le produit
       who_are_we:
         Ambition: Notre Ambition
         Ambition_story: L'un de nos principaux critères de sélection reste la création d'un outil de gestion performant et intuitives.
@@ -1069,7 +1067,7 @@ fr:
         Send: Envoyer
         Terms_of_service: Condition d'utilisation
         apply_for_bivision: Déposer une demande pour utiliser
-        bivision_power: Démontrez votre puissance d'innovation et de gestion moderne.
+        bivision_power: Vos premiers pas vers l'industrie 4.0
         company_name: Nom de la société
   layouts:
     backend:
@@ -1077,7 +1075,7 @@ fr:
     frontend:
       Features: Fonctionnalités
       Visit: Aperçu
-      bivision_beta: Demander Leanios Maintenant
+      bivision_beta: Essayer Leanios Maintenant
       footer:
         bottom:
           contact_us:
@@ -1092,11 +1090,12 @@ fr:
           leanios_company:
             title: Leanios Company
             who_are_we: Qui sommes nous?
-        leanios_beta: Demander Leanios Maintenant
+        leanios_beta: Essayer Leanios Maintenant
         title:
-          new_vision: Une nouvelle vision
-          revolutionize_business: pour révolutionner votre entreprise
+          new_vision: Vos premiers pas dans le monde de
+          revolutionize_business: l'industrie 4.0
       pricing: Tarifs
+      title: GPAO / MES pour l'industrie alimentaire, des boissons et de l'emballage
       who_are_we: Qui sommes nous?
     navs:
       configuration_nav:
@@ -1245,6 +1244,8 @@ fr:
         wastes: Déchets
     smart_planner:
       index:
+        finished_products: Produits finis
+      overview:
         finished_products: Produits finis
       partials:
         demand_table:

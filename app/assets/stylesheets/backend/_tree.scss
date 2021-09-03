@@ -9,7 +9,7 @@ $reverse: false;
   }
 }
 
-.tree ul {
+.tree .tree-ul {
   position: relative;
 	padding: 1em 0;
   white-space: nowrap;
@@ -22,7 +22,7 @@ $reverse: false;
   }
 }
 
-.tree li {
+.tree .tree-li {
   display: inline-block; // need white-space fix
   vertical-align: top;
   text-align: center;
@@ -66,7 +66,7 @@ $reverse: false;
   }
 }
 
-.tree ul ul::before{
+.tree .tree-ul .tree-ul::before{
 	content: '';
 	position: absolute;
   top: 0;

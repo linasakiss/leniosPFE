@@ -1,5 +1,5 @@
 .operator-view{
-  height: 91vh;
+  height: 88vh;
   overflow: hidden;
 
   @media #{$medium-and-down} {
@@ -11,7 +11,7 @@
     height: 100%;
 
     @media #{$medium-and-down} {
-      height: 35vh !important;
+      height: 25% !important;
     }
 
     .panel .panel-body {
@@ -23,7 +23,7 @@
     height: 100%;
 
     @media #{$medium-and-down} {
-      height: 63vh !important;
+      height: 70% !important;
     }
 
     .panel{

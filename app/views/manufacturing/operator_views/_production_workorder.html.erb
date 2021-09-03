@@ -1,4 +1,4 @@
-<div class="in-production-wo h-100">
+<div class="in-production-wo h-full flex flex-col">
   <% if workorder.stopping?  %>
     <div class="alert alert-danger small white-text" role="alert">
       <%= icon('warning') %>
@@ -14,8 +14,8 @@
   <% end %>
   <h2><%= workorder.product.name %></h2>
   <p class="m-0"> <%= workorder.order.note %></p>
-  <h2 class="jumbo"><%= formatted_number workorder.remaining %></h2>
-  <div class="row mb-1">
+  <h2 class="jumbo my-6"><%= formatted_number workorder.remaining %></h2>
+  <div class="row mb-2">
     <%= link_to icon('keyboard_backspace'), to_pending_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating btn-small waves-effect waves-light grey tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
     <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), remote: true, class: 'ml-1 btn btn-small light-green waves-effect waves-light modal-trigger', 'data-target': 'production-modal' %>
   </div>

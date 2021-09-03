@@ -493,6 +493,7 @@
 
 .info-caption{
     text-align: center;
+    margin: 12px;
 
     dt{
         margin: 0 !important;
@@ -527,6 +528,7 @@
 // Searchable Navigation
 .searchable-nav{
     position: fixed;
+    left: 7px;
     z-index: -8;
     width: 15%;
 

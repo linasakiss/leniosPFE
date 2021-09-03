@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Leanios - Digital Manufacturing made simple</title>
-    <meta name="description" content="Une Platforme cloud pour le pilotage de la production. Gérer en temps réel les informations nécessaires au pilotage et l'optimisation des activités industrielles allant de la création de l’ordre de fabrication au produit fini. Configurer des B2B Portails pour vos clients, fournisseurs ou Départements internes, afin de collaborer ensemble autour des commandes d'une manière digitale">
+    <title>Leanios - <%= t('.title') %></title>
+    <meta name="description" content="Une Platforme cloud pour la gestion de la production. Gérer en temps réel les informations nécessaires au pilotage et l'optimisation des activités industrielles allant de la création de l’ordre de fabrication au produit fini.">
     <%= csrf_meta_tags %>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:700%7COpen+Sans:400,600" rel="stylesheet">
@@ -12,8 +12,10 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta property="og:image" content="<%= image_url('frontend/hero-crop.gif') %>" />
+     <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
     <%= stylesheet_link_tag    'frontend', media: 'all' %>
     <%= javascript_include_tag 'frontend' %>
+    
 
    <% if ENV.fetch('TRACKING_ENABLED', 'false') == 'true' %>
         <!-- Hotjar Tracking Code for www.bivision.cloud -->
@@ -40,7 +42,8 @@
   </head>
 
   <body class="bivision-blue">
-    <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center pt-0">
+    <% if false %>
+      <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center pt-0">
             <div class="navigation container bivision-blue p-2">
                 <%= link_to frontend_root_path, class: 'navbar-brand' do %>
                     <h4 class="white-texte m-0 ml-4"><%= image_tag 'logo.png', width: '18px' %> LEANIOS</h4>
@@ -91,6 +94,8 @@
                 </div>
             </div>
         </nav>
+    <% end %>
+    
     <main id="main" class="main main-4 bivision-blue video-bg">
         
 
@@ -112,7 +117,7 @@
                     <div class="row">
                         <div class="col-lg-12 text-center">
                             <br><br>
-                            <h2 style="color: white;"><%= image_tag 'logo.png', width: '30px' %> LEANIOS</h2>
+                            <h2 style="color: white;" class="mx-auto"><%= image_tag 'logo.png', width: '60px', class: "mx-auto mb-8" %> LEANIOS</h2>
                         </div>
                         <div class="preamble preamble--light mb-4 col-lg-10 offset-lg-1">
                             <h3 style="color: white;"><%= t('.footer.title.new_vision') %><br>

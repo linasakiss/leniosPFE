@@ -271,6 +271,9 @@ Rails.application.routes.draw do
           put 'add_workorder'
           put 'add_demand'
         end
+        collection do
+          get 'overview'
+        end
       end
       resources :machines do
         resources :downtimes, except: %i[index show]

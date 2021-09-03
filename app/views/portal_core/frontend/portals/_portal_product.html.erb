@@ -20,7 +20,7 @@
             <%= t('.no_details') %>
           </div>
         <% end %>
-        <div class="center-align w-100 h-100">
+        <div class="center-align w-100 h-full">
           <% portal_product.product.custom_fields&.each do |field_key, field_value| %>
             <dl class="info-caption mt-0 mb-0">
                 <dt><span class="key-field"><%= field_value %></span></dt>

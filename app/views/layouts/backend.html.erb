@@ -9,8 +9,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <meta property="og:image" content="<%= image_url('logo-square.png') %>" />
 
-    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
     <%= stylesheet_link_tag 'backend', media: 'all' %>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+
     <%= javascript_include_tag 'backend' %>
 
     <%= javascript_include_tag :on_the_spot %>
@@ -38,7 +39,7 @@
     <%= render partial: 'layouts/navs/sidenav_core' %>
 
     <div class="content <%= 'subnav-margin' if content_for? :subnav %> <%= 'extra-margin' if ['stock/products', 'backend/products'].include?(controller_path) %>">
-      <div class="container<%= '-fluid' if content_for? :container_fluid %>">
+      <div class="mx-auto px-1 container <%=  content_for?(:container_fluid) ? 'md:px-0' : 'md:px-32' %>">
         <div id="loading-bar" class="progress hide" style="width:80%; margin-left:auto;margin-right:auto;">
           <div class="indeterminate"></div>
         </div>
