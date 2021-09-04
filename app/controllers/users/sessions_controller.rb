@@ -3,6 +3,7 @@
 module Users
   class SessionsController < Devise::SessionsController
     include Authentication
+    respond_to :html, :json, :js
 
     layout 'backend'
 

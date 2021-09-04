@@ -73,7 +73,7 @@ class Workorder < ApplicationRecord
       duration = production? ? (unit_duration * remaining).hours : product_operation_machine.estimated_duration(remaining) * 3600
     else
       productions = Production.where(product: product, machine: machine).last(10)
-      duration = productions.any? ? ((productions.sum(:duration) / productions.sum(:quantity)) * remaining) * 3600 : 0
+      duration = productions.any? ? ((productions.sum(&:duration) / productions.sum(&:quantity)) * remaining) * 3600 : 0
     end
     Time.use_zone(current_company.timezone) do
       starting_time ||= Time.zone.now

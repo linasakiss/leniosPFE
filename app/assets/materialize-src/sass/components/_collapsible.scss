@@ -19,7 +19,7 @@
   border-radius: $bivision-border-radius;
   -webkit-tap-highlight-color: transparent;
   line-height: 1.5;
-  padding: 1rem;
+  padding: 1rem !important;
   background-color: $collapsible-header-color;
   border-bottom: 1px solid $collapsible-border-color;
 

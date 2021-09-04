@@ -17,16 +17,14 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
 
     within id: "demand-#{dom_id(@products.first)}" do
       find('.collapsible-header').click
-      sleep(0.7)
       click_on 'Ajouter demande'
-      sleep(1.5)
 
       # expect week number is displayed
-      expect(page).to have_text(Time.zone.now.strftime('%U').to_i)
+      expect(page).to have_text((Time.zone.now + 1.day).strftime('%U').to_i)
 
       fill_in 'demand_line_item[quantity]', with: '1200'
       click_on 'Ajouter demande'
-      sleep(0.7)
+      sleep(1)
 
       Apartment::Tenant.switch(@current_company.subdomain) do
         expect(DemandLineItem.count).to eq(2) # Expect two demand line items were added
@@ -41,7 +39,6 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
 
     within id: "plan-#{dom_id(@products.first)}" do
       find('.add-workorder').click
-      sleep(1)
 
       # expect week number is displayed
       expect(page).to have_text(Time.zone.now.strftime('%U').to_i)
@@ -49,7 +46,7 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
       fill_in 'workorder[quantity]', with: '220'
 
       find('.add-workorder').click
-      sleep(1.6)
+      sleep(2)
 
       Apartment::Tenant.switch(@current_company.subdomain) do
         expect(Workorder.count).to eq(2) # Expect two demand line items were added
