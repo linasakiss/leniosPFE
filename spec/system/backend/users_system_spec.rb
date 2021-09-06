@@ -114,6 +114,22 @@ RSpec.describe 'Users management', type: :system, js: true do
     expect(page).to have_text('Votre image de profil a été actualisée avec succès')
   end
 
+  it 'enables me to check user production_permisions' do
+    seed_user
+    sign_in @user
+    visit production_board_path
+
+    expect(page).to have_text('Permission denied! Administrator or Production Role is required')
+  end
+
+  it 'allow me to access production board' do
+    seed_production_user
+    setup_production_account_and_sign_in
+    visit production_board_path
+
+    expect(page).to have_text('Tableau de Production')
+  end
+
   it 'allows me to visit the app path' do
     visit apps_path
     expect(page).to have_text('Aucune Application Trouver')
