@@ -142,9 +142,9 @@ module SpecHelpers
     @adminuser = create(:adminuser)
   end
 
-  def seed_production
+  def seed_production(options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @production = create(:production, user: @user, machine: @machine)
+      @production = create(:production, { user: @user, machine: @machine }.merge(options))
     end
   end
 

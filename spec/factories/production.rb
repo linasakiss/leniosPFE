@@ -5,6 +5,6 @@ FactoryBot.define do
     f.product_id { FactoryBot.create(:product).id }
     f.user_id { FactoryBot.create(:user).id }
     f.order_id { FactoryBot.create(:order).id }
-    f.date { Faker::Date.forward(days: 10) }
+    f.date { Time.zone.now }
   end
 end
