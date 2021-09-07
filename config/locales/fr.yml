@@ -943,7 +943,7 @@ fr:
           paper_and_packaging: Emballages & Papier
           personal_care: Pharma & Cosmétique
         inventory_management: Gestion des Stocks
-        moderne_enterprises: Optimisation radicale des process de production par la digitalisation
+        moderne_enterprises: Optimisation radicale des process de production par la transformation digitale
         order_unlimited: Gestion des Commandes
         per_month: "/mois"
         powerful: Un logiciel si puissant, pour des prix très abordables
@@ -985,14 +985,14 @@ fr:
           description: Leanios vous offre une solution cloud avant-gardiste pour numériser votre production et assurer la continuité de votre chaine de valeurs.
           features:
             execution_management:
-              description: Organiser et dispatcher les OFs necaissaires à la fabrication de vos produits en prenant en compte les contraintes de production.
+              description: Organiser et dispatcher les OF nécessaires à la fabrication de vos produits en prenant en compte les contraintes de production.
               point_1: Ordonnancement des OFs et sous-OFs
               point_2: Dispatching agile par Ligne, équipe et opérateur
               point_3: Compte / Terminal opérateur
               point_4: Pilotage en temps réel
               title: Ordonnancement et Pilotage
             order_management:
-              description: Suivez la production en temps réel-(ou presque) avec votre PC ou votre Smartphone, partout ou vous soyez.
+              description: Suivez la production en temps quasi-réel avec votre PC ou votre Smartphone, partout où que vous soyez
               point_1: Etat/statut des lignes et machines
               point_2: Avancements des OFs
               point_3: Historique des productions et des arrêts
@@ -1000,7 +1000,7 @@ fr:
               point_5: Taux de déchets et consommation des matériaux
               title: Suivi de production
             portals_management:
-              description: Offer à vos clients ou à vos collaborateurs la possibilité de passer leurs commandes digitalement et de suivre leurs progressions en temps réel.
+              description: Offrez à vos clients ou à vos collaborateurs la possibilité de passer leurs commandes digitalement et de suivre leurs progressions en temps réel.
               point_1: Portails Clients / B2B Shops
               point_2: Configurer les articles par client
               point_3: Accés des utilisateurs configurables
@@ -1035,9 +1035,9 @@ fr:
           more_modules: "+ Afficher plus de modules"
           try_leanios: Essayer Leanios
         hero:
-          description: Optimisation radicale des process de production par la digitalisation
+          description: Optimisation radicale des process de production par la transformation digitale
           discover: Découvrir
-          headliner: POUR L'INDUSTRIE ALIMENTAIRE, DES BOISSONS ET DE L'EMBALLAGE
+          headliner: Pour les industries agroalimentaires, de conditionnement et d'emballage
           pps_mes: GPAO / MES
           they_trust_us: Ils nous font confiance
           try_leanios: Essayer Leanios
