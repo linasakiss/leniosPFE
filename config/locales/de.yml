@@ -42,6 +42,7 @@ de:
         unit: Unité
       customer:
         contact_name: Kontaktname
+        customer_orders: Kundenbestellungen
         email: E-Mail
         name: Firmenname
         note: Notiz
@@ -85,6 +86,7 @@ de:
         recurring_setup_time: wiederkehrend?
         setup_time: Rustzeit
       order:
+        beautiful_number: schöne nummer
         customer: Kunde
         duedate: Lieferdatum
         note: Bekanntmachung
