@@ -19,7 +19,9 @@ module Ordering
       end
     end
 
-    def show; end
+    def show
+      @orders = Order.external.includes(:customer).filtred_params(params).order(duedate: :desc).paginate(page: params[:page], per_page: 100)
+    end
 
     def edit; end
 
