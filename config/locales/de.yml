@@ -776,7 +776,7 @@ de:
         edit_user: Benutzer bearbeiten
       index:
         active: Aktive Benutzern
-        add_user: Benutzer hinzufügen
+        no_users_found: keine Benutzer gefunden
         pending: Nutzer Einladungen
         users_list: Liste aller Benutzer
       new:
