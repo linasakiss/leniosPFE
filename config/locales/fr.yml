@@ -841,8 +841,8 @@ fr:
         search: Rechercher
         wording: libellé
       show:
-        add_delivery_note: Ajouter Un Bon De Livraison
-        add_inventory: Ajouter un inventaire
+        add_delivery_note: "+ Bon De Livraison"
+        add_inventory: "+ inventaire"
         add_stock: Entrée en stock
         back: Retour
         confirm: Etes vous Sure de supprimer definitivement cet Entrepot?

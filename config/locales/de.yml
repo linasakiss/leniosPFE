@@ -841,8 +841,8 @@ de:
         search: Suchen
         wording: Wortlaut
       show:
-        add_delivery_note: Fügen Sie einen Lieferschein hinzu
-        add_inventory: Inventar hinzufügen
+        add_delivery_note: "+ Lieferschein"
+        add_inventory: "+ Inventar"
         add_stock: Einstieg ins Lager
         back: Zurück
         confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
