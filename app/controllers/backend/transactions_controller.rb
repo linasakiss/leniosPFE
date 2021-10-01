@@ -39,8 +39,10 @@ module Backend
     def update
       transaction_type = @transaction.transaction_type
       Transactions::Updater.reset_quantities(@transaction)
+      old_value = @transaction.quantity
 
       if @transaction.update(transaction_params.merge(transaction_type: transaction_type))
+        Transactions::Updater.remaining_quantity(@transaction, old_value)
         return redirect_to @transaction.delivery_note if @transaction.delivery_note
 
         redirect_to @warehouse, notice: t('.notice')

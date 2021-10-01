@@ -41,6 +41,7 @@ class Transaction < ApplicationRecord
     transaction do
       update_product_count
       update_warehouse_product_relation
+      update_remaining_quantity
     end
   end
 
@@ -58,6 +59,11 @@ class Transaction < ApplicationRecord
     warehouse_product.quantity += quantity if transaction_type == 'in'
     warehouse_product.quantity -= quantity if transaction_type == 'out'
     warehouse_product.save
+  end
+
+  def update_remaining_quantity
+    warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
+    update_column(:remaining_quantity, warehouse_product.quantity)
   end
 
   def reset_counts

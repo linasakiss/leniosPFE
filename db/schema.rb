@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_19_185901) do
+ActiveRecord::Schema.define(version: 2021_09_23_094545) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -54,8 +54,8 @@ ActiveRecord::Schema.define(version: 2021_07_19_185901) do
     t.datetime "locked_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "firstname"
-    t.string "lastname"
+    t.string "firstname", default: "", null: false
+    t.string "lastname", default: "", null: false
     t.index ["email"], name: "index_adminusers_on_email", unique: true
     t.index ["reset_password_token"], name: "index_adminusers_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_adminusers_on_unlock_token", unique: true
@@ -545,6 +545,7 @@ ActiveRecord::Schema.define(version: 2021_07_19_185901) do
     t.bigint "inventory_id"
     t.string "transactionable_type"
     t.bigint "transactionable_id"
+    t.float "remaining_quantity", default: 0.0
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"

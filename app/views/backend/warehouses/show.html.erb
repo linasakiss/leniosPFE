@@ -88,7 +88,7 @@
   <div class="panel-heading">
     <h4><%= t('.last_transactions') %></h4>
   </div>
-  <div class="panel-body">
+  <div class="panel-body" id="last-transactions">
     <% if @transactions.any? %>
       <table class="highlight responsive-table">
         <%= render 'backend/transactions/header', show_warehouse: false %>
