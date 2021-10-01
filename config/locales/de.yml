@@ -10,6 +10,7 @@ de:
       app:
         access_token: Token-Zugriff
         api_key: Api Key
+        encrypted_password: Password
         name: Anwendungsname
         user: User
       association:

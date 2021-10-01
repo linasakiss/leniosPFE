@@ -17,14 +17,4 @@ class BackendController < ApplicationController
   def redirect_pending_users
     return render 'backend/pages/pending_user' if current_user.pending
   end
-
-  private
-
-  def set_tenant_in_slack_notification
-    request.env['exception_notifier.exception_data'] = { 'Tenant' => request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '') }
-  end
-
-  def choose_delice
-    Apartment::Tenant.switch!('delice')
-  end
 end

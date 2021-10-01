@@ -316,19 +316,13 @@ Rails.application.routes.draw do
       get 'workorder_components', to: 'workorders#workorder_components', format: :js
     end
 
-    # Bepack specific routes (out of project scope)
-    namespace :bepack do
-      get 'dashboard', to: 'pages#dashboard'
+    # API
 
-      get 'trello', to: 'pages#trello'
-
-      # Swiver Module
-      get 'swiver', to: 'swiver#index'
-      get 'swiver_add_invoice', to: 'swiver#new_invoice'
-      get 'swiver_new_delivery', to: 'swiver#new_delivery'
-      post 'create_transaction',  to: 'swiver#create_transaction'
-      post 'update_transactions', to: 'swiver#update_transactions'
+    namespace :api do
+      namespace :v1 do
+        get 'ping', to: 'base#ping'
+        resources :productions
+      end
     end
-    ### end###
   end
 end

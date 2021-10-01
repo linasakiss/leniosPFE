@@ -10,6 +10,7 @@ fr:
       app:
         access_token: Jeton d'accés
         api_key: Api Key
+        encrypted_password: Password
         name: Nom de l'application
         user: Utilisateur
       association:

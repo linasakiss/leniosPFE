@@ -1,4 +1,8 @@
 class ApiController < ApplicationController
+  include Authentication
+
+  before_action :set_tenant_in_slack_notification
+  before_action :find_company
   before_action :set_default_format
   before_action :authenticate!
 
@@ -9,9 +13,9 @@ class ApiController < ApplicationController
   end
 
   def authenticate!
-    authenticate_or_request_with_http_basic do |app_name, access_token|
-      app = App.find_by(name: app_name)
-      app && app.access_token == access_token
+    authenticate_or_request_with_http_basic do |api_key, password|
+      app = App.find_by(api_key: api_key)
+      app && app.encrypted_password == password
     end
   end
 end

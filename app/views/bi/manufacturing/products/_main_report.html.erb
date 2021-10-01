@@ -29,6 +29,7 @@
             <tbody>
               <% @product_quantities.sort.each_with_index do |product_quantity, index| %>
                 <tr class="product-search-element">
+                  <td>
                     <%  product_name = product_quantity[0] %>
                     <%  compared_product_name = @compared_product_quantities.keys[0] %>
                     <%= link_to product_name, productions_bi_manufacturing_products_path({product_name: product_name, since: params[:since], till: params[:till]}.merge(production_filter)), remote: true, class: 'modal-trigger', "data-target": "modal-productions" %>

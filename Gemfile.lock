@@ -33,6 +33,11 @@ GEM
       erubi (~> 1.4)
       rails-dom-testing (~> 2.0)
       rails-html-sanitizer (~> 1.0, >= 1.0.3)
+    active_model_serializers (0.10.12)
+      actionpack (>= 4.1, < 6.2)
+      activemodel (>= 4.1, < 6.2)
+      case_transform (>= 0.2)
+      jsonapi-renderer (>= 0.1.1.beta1, < 0.3)
     activejob (5.2.6)
       activesupport (= 5.2.6)
       globalid (>= 0.3.6)
@@ -113,6 +118,8 @@ GEM
     capybara-selenium (0.0.6)
       capybara
       selenium-webdriver
+    case_transform (0.2)
+      activesupport
     chartkick (3.4.2)
     childprocess (3.0.0)
     cloudflair (0.3.0)
@@ -243,6 +250,7 @@ GEM
       railties (>= 3.1)
     json (2.5.1)
     json_pure (2.5.1)
+    jsonapi-renderer (0.2.2)
     launchy (2.5.0)
       addressable (~> 2.7)
     listen (3.0.8)
@@ -492,6 +500,7 @@ PLATFORMS
 DEPENDENCIES
   acl9 (~> 3.0)
   action_service
+  active_model_serializers (~> 0.10.0)
   apartment
   appsignal
   async_view!
