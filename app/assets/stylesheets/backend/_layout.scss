@@ -112,6 +112,7 @@ nav{
 
     .notifications{
       .icons-wrapper{
+        display: none;
         display: inherit;
         position: absolute;
         right: 2px;
@@ -463,7 +464,7 @@ nav{
     video {
       filter: saturate(0.5);
     }
-    
+
   }
 }
 

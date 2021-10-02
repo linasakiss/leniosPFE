@@ -43,4 +43,10 @@ module Authentication
     yield
     Rails.loger.info '-------------------------reached the bottom'
   end
+
+  private
+
+  def set_tenant_in_slack_notification
+    request.env['exception_notifier.exception_data'] = { 'Tenant' => request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '') }
+  end
 end

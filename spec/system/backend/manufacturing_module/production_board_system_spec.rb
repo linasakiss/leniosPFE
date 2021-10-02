@@ -154,6 +154,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     click_on 'delete'
+
     accept_alert
 
     within '.internal-workorders-cards' do

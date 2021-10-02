@@ -22,5 +22,18 @@ module Transactions
       end
       product
     end
+
+    def self.remaining_quantity(transaction, old_value)
+      old_transactions = Transaction.where(product_id: transaction.product.id, warehouse_id: transaction.warehouse.id).where('transactions.date >= ?', transaction.date)
+      new_value = transaction.quantity
+      if transaction.transaction_type == 'in'
+        diff = new_value - old_value
+      elsif transaction.transaction_type == 'out'
+        diff = old_value - new_value
+      end
+      old_transactions.each do |t|
+        t.update_column(:remaining_quantity, t.remaining_quantity + diff)
+      end
+    end
   end
 end

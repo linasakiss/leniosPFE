@@ -182,7 +182,6 @@ Rails/UniqueValidationWithoutIndex:
 Style/ClassAndModuleChildren:
   Exclude:
     - 'app/helpers/ordering/duedate_helper.rb'
-    - 'app/jobs/bepack/swiver_jobs/update_lot_job.rb'
     - 'async_view/lib/async_view/routes_mapper.rb'
     - 'test/controllers/backend/products_controller_test.rb'
     - 'test/models/backend/product_test.rb'

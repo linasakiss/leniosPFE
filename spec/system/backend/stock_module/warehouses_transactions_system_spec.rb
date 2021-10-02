@@ -23,8 +23,9 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     click_button 'Entrée en stock'
 
     expect(page).to have_text('inbound transaction test')
-    expect(page).to have_text('121')
-
+    within '#last-transactions' do
+      expect(page).to have_text('121', count: 2) # transaction quantity + remaining quantity
+    end
     # Second Inbound Transaction
 
     click_on 'Entrée en stock'
@@ -35,8 +36,16 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     click_button 'Entrée en stock'
 
     expect(page).to have_text('inbound transaction test 2')
-    expect(page).to have_text('9') # Transaction quantity
-    expect(page).to have_text('130') # Product quantity
+
+    within '#warehouses-products' do
+      expect(page).to have_text('130') # Product quantity
+    end
+
+    within '#last-transactions' do
+      expect(page).to have_text('9') # Transaction quantity
+      expect(page).to have_text('121') # First Remaining quantity
+      expect(page).to have_text('130') # Second Remaining quantity
+    end
 
     # first Outbound Transaction
 
@@ -48,8 +57,17 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     click_button 'Sortie de stock'
 
     expect(page).to have_text('outbound transaction test')
-    expect(page).to have_text('30') # Transaction quantity
-    expect(page).to have_text('100') # Product quantity
+
+    within '#warehouses-products' do
+      expect(page).to have_text('100') # Product quantity
+    end
+
+    within '#last-transactions' do
+      expect(page).to have_text('30') # Transaction quantity
+      expect(page).to have_text('121') # First Remaining quantity
+      expect(page).to have_text('130') # Second Remaining quantity
+      expect(page).to have_text('100') # Third Remaining quantity
+    end
 
     # Second Outbound Transaction
 
@@ -61,8 +79,52 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     click_button 'Sortie de stock'
 
     expect(page).to have_text('outbound transaction test 2')
-    expect(page).to have_text('30') # Transaction quantity
-    expect(page).to have_text('78') # Product quantity
+    within '#warehouses-products' do
+      expect(page).to have_text('78') # Product quantity
+    end
+
+    within '#last-transactions' do
+      expect(page).to have_text('22') # Transaction quantity
+      expect(page).to have_text('121') # First Remaining quantity
+      expect(page).to have_text('130') # Second Remaining quantity
+      expect(page).to have_text('100') # Third Remaining quantity
+      expect(page).to have_text('78') # Fourth Remaining quantity
+    end
+
+    # Modify one old inbound transaction quantity
+    visit edit_warehouse_transaction_path(warehouse_id: 1, id: 1)
+    fill_in 'transaction[quantity]', with: '150'
+    click_button 'Confirmer'
+    visit "/warehouses/#{@warehouse.id}"
+
+    within '#warehouses-products' do
+      expect(page).to have_text('107') # Product quantity
+    end
+
+    within '#last-transactions' do
+      expect(page).to have_text('150', count: 2) # First Remaining quantity + transaction quantity
+      expect(page).to have_text('159') # Second Remaining quantity
+      expect(page).to have_text('129') # Third Remaining quantity
+      expect(page).to have_text('107') # Fourth Remaining quantity
+    end
+
+    # Modify one old outbound transaction quantity
+    visit edit_warehouse_transaction_path(warehouse_id: 1, id: 3)
+    fill_in 'transaction[quantity]', with: '40'
+    click_button 'Confirmer'
+    visit "/warehouses/#{@warehouse.id}"
+
+    within '#warehouses-products' do
+      expect(page).to have_text('97') # Product quantity
+    end
+
+    within '#last-transactions' do
+      expect(page).to have_text('40') # Transaction quantity
+      expect(page).to have_text('150', count: 2) # First Remaining quantity + transaction quantity
+      expect(page).to have_text('159') # Second Remaining quantity
+      expect(page).to have_text('119') # Third Remaining quantity
+      expect(page).to have_text('97') # Fourth Remaining quantity
+    end
   end
 
   it 'enables me to delete safely a product_warehouse' do

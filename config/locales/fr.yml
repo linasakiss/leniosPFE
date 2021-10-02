@@ -10,6 +10,7 @@ fr:
       app:
         access_token: Jeton d'accés
         api_key: Api Key
+        encrypted_password: Password
         name: Nom de l'application
         user: Utilisateur
       association:
@@ -173,6 +174,7 @@ fr:
       transactions:
         created_at: crée le
         quantity: Quantitée
+        remaining_quantity: Quantitée restante
         transactionable: Relié à
         type: Type
       user:
@@ -743,7 +745,7 @@ fr:
           date: Date
           quantity: quantités
           select_product: Choisir l’article
-          submit_btn: Confirmér
+          submit_btn: Confirmer
       index:
         all_transactions: Tous les mouvements
         close: fermer
@@ -776,7 +778,7 @@ fr:
         edit_user: Modifier l'utilisateur
       index:
         active: Utilisateurs Actifs
-        add_user: Ajouter un utilisateur
+        no_users_found: aucun utilisateur trouvé
         pending: Invitations en Attente
         users_list: Liste des Utilisateurs
       new:
@@ -841,8 +843,8 @@ fr:
         search: Rechercher
         wording: libellé
       show:
-        add_delivery_note: Ajouter Un Bon De Livraison
-        add_inventory: Ajouter un inventaire
+        add_delivery_note: "+ Bon De Livraison"
+        add_inventory: "+ inventaire"
         add_stock: Entrée en stock
         back: Retour
         confirm: Etes vous Sure de supprimer definitivement cet Entrepot?

@@ -1,7 +1,8 @@
 <tr>
   <td><%= app.name %></td>
-  <td><%= app.access_token %></td>
+  <td><%= app.api_key %></td>
+  <td><%= app.encrypted_password %></td>
   <td>
-  <%= link_to icon('remove_red_eye'), app_path(app), class: "btn-floating blue accent-1" %>
+    <%= link_to icon('remove_red_eye'), app_path(app), class: "btn-floating blue accent-1" %>
   </td>
 </tr>
