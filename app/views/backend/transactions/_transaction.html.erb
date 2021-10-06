@@ -9,7 +9,7 @@
     <td><%= transaction.delivery_note.try(:beautiful_number) ||  ( link_to("#{t("activerecord.models.#{transaction.transactionable_type.underscore }")} #  #{transaction.transactionable_id}", polymorphic_url(transaction.transactionable_type.tableize.singularize, :id => transaction.transactionable_id)) if transaction.transactionable_id) %>
     <td> <%= formatted_number transaction.remaining_quantity %> </td>
     <% if show_warehouse %>
-      <td> <%= transaction.warehouse.name %> </td>
+      <td> <%= transaction.warehouse.try(:name) %> </td>
     <% end %>
     <td>
       <%= link_to icon('edit'), edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating" %>
