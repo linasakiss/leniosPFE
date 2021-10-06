@@ -12,8 +12,10 @@
       <td> <%= transaction.warehouse.try(:name) %> </td>
     <% end %>
     <td>
-      <%= link_to icon('edit'), edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating" %>
-      <%= link_to icon('delete'), warehouse_transaction_path(transaction.warehouse, transaction) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %>
+      <% if transaction.warehouse %>
+        <%= link_to icon('edit'), edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating" %>
+        <%= link_to icon('delete'), warehouse_transaction_path(transaction.warehouse, transaction) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %>
+      <% end %>
     </td>
   </tr>
 <% end %>
