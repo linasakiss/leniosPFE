@@ -20,7 +20,7 @@ module Ordering
     end
 
     def show
-      @orders = Order.external.includes(:customer).filtred_params(params).order(duedate: :desc).paginate(page: params[:page], per_page: 100)
+      @orders = Order.external.includes(:customer).where(customer_id: params[:id]).filtred_params(params).order(step: :asc).paginate(page: params[:page], per_page: 100)
     end
 
     def edit; end
