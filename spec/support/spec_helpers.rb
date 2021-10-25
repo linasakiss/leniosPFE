@@ -75,6 +75,12 @@ module SpecHelpers
     end
   end
 
+  def seed_semi_finished_product
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @product = create(:semi_finished)
+    end
+  end
+
   def seed_product_category
     Apartment::Tenant.switch(@current_company.subdomain) do
       @product_category = create(:product_category)

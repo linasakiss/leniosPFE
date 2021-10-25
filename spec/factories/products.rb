@@ -15,6 +15,12 @@ FactoryBot.define do
     f.is_final_product { true }
   end
 
+  factory :semi_finished, class: 'Product' do |f|
+    f.name { Faker::Name.unique.first_name }
+    f.quantity { 0 }
+    f.is_semi_finished { true }
+  end
+
   factory :final_product_with_quantity, class: 'Product' do |f|
     f.name { Faker::Name.unique.first_name }
     f.quantity { Faker::Number.digit }
