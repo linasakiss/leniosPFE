@@ -129,6 +129,7 @@ de:
         quantity: Menge
         reference: Referenz
         type: Typ
+        weight: Gewicht (in KG)
       product_category:
         final_product: Fertig Produkte
         name: Bezeichnung

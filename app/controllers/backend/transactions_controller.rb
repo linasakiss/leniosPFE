@@ -17,6 +17,7 @@ module Backend
 
     def new_in_place
       @transaction = Transaction.new
+      @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
     end
 
     def create
@@ -34,7 +35,9 @@ module Backend
       end
     end
 
-    def edit; end
+    def edit
+      @products = Product.all
+    end
 
     def update
       transaction_type = @transaction.transaction_type

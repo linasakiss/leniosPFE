@@ -22,8 +22,8 @@
         <%= f.label :product_category %>
         <%= text_field_tag :product_category, @product.product_category&.name, class: 'product_category-autocomplete', id: 'autocomplete-input' %>
     </div>
-
-    <div class="row input-field pl-3 mt-2">
+    <br>
+    <div class="row input-field pl-3 my-4">
         <div class="col s12 m4 mb-1">
           <label>
             <%= f.check_box :is_component %>
@@ -43,6 +43,7 @@
           </label>
         </div>
     </div>
+    <br>
     <ul class="collapsible">
       <li>
         <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.article_references') %></div>
@@ -68,8 +69,12 @@
         </div>
       </li>
     </ul>
+    <div class="input-field" >
+        <i class="material-icons prefix">monitor_weight</i>
+        <%= f.label :weight %>
+        <%= f.number_field :weight, step: 0.0001, min: 0 %>
+    </div>
     <br>
-
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>

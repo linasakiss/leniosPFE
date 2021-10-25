@@ -19,7 +19,7 @@
     <% else %>
       <div class="input-field" >
         <p> <%= f.label :article %></p>
-        <%= f.collection_select :product_id, Product.all, :id, :name, {prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default' %>
+        <%= f.collection_select :product_id, @products, :id, :name, {prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default' %>
 
       </div>
     <% end %>

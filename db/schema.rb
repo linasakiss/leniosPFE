@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_23_094545) do
+ActiveRecord::Schema.define(version: 2021_10_23_174319) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -231,6 +231,20 @@ ActiveRecord::Schema.define(version: 2021_09_23_094545) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "incoming_ot_requests", force: :cascade do |t|
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.string "request_type"
+    t.integer "status", default: 0
+    t.uuid "machine_uuid"
+    t.uuid "app_uuid"
+    t.datetime "timestamp"
+    t.jsonb "ot_counter_data"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status"], name: "index_incoming_ot_requests_on_status"
+    t.index ["uuid"], name: "index_incoming_ot_requests_on_uuid", unique: true
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -466,6 +480,7 @@ ActiveRecord::Schema.define(version: 2021_09_23_094545) do
     t.bigint "product_category_id"
     t.boolean "is_semi_finished"
     t.bigint "default_warehouse_id"
+    t.float "weight"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"

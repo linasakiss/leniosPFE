@@ -129,6 +129,7 @@ fr:
         quantity: Quantité
         reference: Référence
         type: Type
+        weight: Poids (en KG)
       product_category:
         final_product: Produits finis
         name: Name
