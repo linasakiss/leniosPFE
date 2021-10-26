@@ -1230,8 +1230,8 @@ de:
         choose_unit: Einheit Auswählen
         this_product_has_no_components_defined: la matière première ou composante de ce produit ne sont pas definit.
       index:
-        add_production: Fügen Sie eine Produktion hinzu
         panel_heading: Liste der Produktionen
+        production_board: Produktionstafel
       new:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu
