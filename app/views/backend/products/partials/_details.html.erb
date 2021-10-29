@@ -11,25 +11,31 @@
                 <br>
                 <%= render 'backend/products/product_card', product: @product, without_component: true %>
             </div>
-            <div class="col s6">
+            <div class="col s6 m6">
                 <dl class="info-caption">
                     <dt><%= @product.product_category.try(:name).presence || 'N/A' %></dt>
                     <dd><%=  t('activerecord.models.product_category') %></dd>
                 </dl>
             </div>
-            <div class="col s6">
+            <div class="col s6 m6">
+                <dl class="info-caption">
+                    <dt><%= @product.try(:weight).presence || 'N/A' %></dt>
+                    <dd><%=  t('activerecord.attributes.product.weight') %></dd>
+                </dl>
+            </div>
+            <div class="col s6 m4">
                 <dl class="info-caption">
                     <dt><%= @product.reference.presence || 'N/A' %></dt>
                     <dd><%=  t('.reference') %></dd>
                 </dl>
             </div>
-            <div class="col s6">
+            <div class="col s6 m4">
                 <dl class="info-caption">
                     <dt><%= @product.customer_reference.presence || 'N/A' %></dt>
                     <dd><%=  t('.customer_reference') %></dd>
                 </dl>
             </div>
-            <div class="col s6">
+            <div class="col s6 m4">
                 <dl class="info-caption">
                     <dt><%= @product.code.presence || 'N/A' %></dt>
                     <dd><%=  t('.code') %></dd>
