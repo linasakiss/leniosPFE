@@ -54,8 +54,8 @@ ActiveRecord::Schema.define(version: 2021_10_23_174319) do
     t.datetime "locked_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "firstname", default: "", null: false
-    t.string "lastname", default: "", null: false
+    t.string "firstname"
+    t.string "lastname"
     t.index ["email"], name: "index_adminusers_on_email", unique: true
     t.index ["reset_password_token"], name: "index_adminusers_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_adminusers_on_unlock_token", unique: true
@@ -231,20 +231,6 @@ ActiveRecord::Schema.define(version: 2021_10_23_174319) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "incoming_ot_requests", force: :cascade do |t|
-    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
-    t.string "request_type"
-    t.integer "status", default: 0
-    t.uuid "machine_uuid"
-    t.uuid "app_uuid"
-    t.datetime "timestamp"
-    t.jsonb "ot_counter_data"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["status"], name: "index_incoming_ot_requests_on_status"
-    t.index ["uuid"], name: "index_incoming_ot_requests_on_uuid", unique: true
   end
 
   create_table "inventories", force: :cascade do |t|

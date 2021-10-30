@@ -1,5 +1,4 @@
 <%= render 'total_bar' %>
-
 <div class="row">
   <div class="col s12 m6">
     <div class="panel mt-1">
@@ -31,10 +30,11 @@
                 <tr class="product-search-element">
                   <td>
                     <%  product_name = product_quantity[0] %>
-                    <%  compared_product_name = @compared_product_quantities.keys[0] %>
+                    <%  compared_product_quantity = @compared_product_quantities.select { |k, v| k == product_name } %>
+                    <%  compared_product_name = compared_product_quantity.keys[0]%>
                     <%= link_to product_name, productions_bi_manufacturing_products_path({product_name: product_name, since: params[:since], till: params[:till]}.merge(production_filter)), remote: true, class: 'modal-trigger', "data-target": "modal-productions" %>
                   </td>
-                  <td><%= bi_compare(quantity = product_quantity[1].round(0),compared_quantity = @compared_product_quantities.values[index]&.round(0)) %></td>
+                  <td><%= bi_compare(quantity = product_quantity[1].round(0),compared_quantity = compared_product_quantity.values[0]&.round(0)) %></td>
                   <td><%= bi_compare(duration = @product_durations[product_name].round(2),compared_duration = @compared_product_durations.dig(compared_product_name)&.round(2)) %></td>
                   <% capacity = (duration.nil? || duration.zero? ) ? 0 : (quantity / duration).round %>
                   <% compared_capacity = (compared_duration.nil? || compared_duration.zero?) ? 0 : (compared_quantity / compared_duration).round %>
