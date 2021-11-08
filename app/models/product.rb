@@ -137,4 +137,8 @@ class Product < ApplicationRecord
       component.default_operation.best_path_duration
     end.max
   end
+
+  def reset_and_calculate_global_stock
+    self.quantity = warehouses_products.sum(:quantity)
+  end
 end

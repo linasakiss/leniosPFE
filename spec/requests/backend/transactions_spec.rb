@@ -26,15 +26,15 @@ describe 'Transactions', type: 'request' do
         expect(transaction.reload.quantity).to eq 3.0
       end
 
-      xit 'redirects to warehouse show' do
+      it 'redirects to warehouse show' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction) }
-        sleep(3)
+        sleep(1)
         expect(response).to redirect_to @warehouse
       end
 
       it 'update product and warehouse product quantity' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction, quantity: 3) }
-        expect(transaction.product.reload.quantity).to eq 11
+        expect(transaction.product.reload.quantity).to eq 9
       end
 
       it 'update warehouse product quantity' do
@@ -48,7 +48,7 @@ describe 'Transactions', type: 'request' do
 
       it 'update product quantity' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction, quantity: 3) }
-        expect(transaction.product.reload.quantity).to eq 5
+        expect(transaction.product.reload.quantity).to eq 3
       end
 
       it 'update warehouse product quantity' do

@@ -11,11 +11,9 @@ class Transaction < ApplicationRecord
 
   enum transaction_type: { in: 0, out: 1 }
 
-  after_commit :update_counts, on: :create
-  after_commit :update_product_count, on: :update
-  after_commit :update_warehouse_product_relation, on: :update
+  after_commit :update_counts_on_create, on: :create
+  after_commit :update_counts_on_update, on: :update
   before_destroy :reset_counts
-  # after_commit :update_swiver, on: :create
 
   validates :quantity, numericality: { other_than: 0.0 }
   validates :quantity, presence: true
@@ -35,34 +33,43 @@ class Transaction < ApplicationRecord
     result
   end
 
-  def update_counts
-    # return if rake_command?
-
+  def update_counts_on_create
     transaction do
+      update_warehouse_product_relation_on_create
       update_product_count
-      update_warehouse_product_relation
-      update_remaining_quantity
+    end
+  end
+
+  def update_counts_on_update
+    transaction do
+      update_warehouse_product_relation_on_update
+      update_product_count
     end
   end
 
   def update_product_count
-    if transaction_type == 'in'
-      product.quantity += quantity
-    elsif transaction_type == 'out'
-      product.quantity -= quantity
-    end
-    product.save
+    product.reset_and_calculate_global_stock
+    product.save!
   end
 
-  def update_warehouse_product_relation
+  def update_warehouse_product_relation_on_create
     warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
+    update_warehouse_product_quantity(warehouse_product)
+    update_remaining_quantity(warehouse_product)
+  end
+
+  def update_warehouse_product_relation_on_update
+    warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
+    update_warehouse_product_quantity(warehouse_product)
+  end
+
+  def update_warehouse_product_quantity(warehouse_product)
     warehouse_product.quantity += quantity if transaction_type == 'in'
     warehouse_product.quantity -= quantity if transaction_type == 'out'
     warehouse_product.save
   end
 
-  def update_remaining_quantity
-    warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
+  def update_remaining_quantity(warehouse_product)
     update_column(:remaining_quantity, warehouse_product.quantity)
   end
 
@@ -92,14 +99,4 @@ class Transaction < ApplicationRecord
   def rake_command?
     ENV['_']&.include? 'rake'
   end
-
-  # # Bepack Specific function
-  # def update_swiver
-  #   return unless Rails.env.production?
-  #   return if order.blank?
-  #   return unless transaction_type == 'in'
-  #   return unless product.is_final_product
-  #   return unless warehouse.company.subdomain == 'bepack'
-  #   Bepack::SwiverJobs::UpdateLotJob.perform_later(id)
-  # end
 end
