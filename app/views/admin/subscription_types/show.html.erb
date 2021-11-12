@@ -6,7 +6,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4>Information du type D'abonnement</h4>
+        <h4><%=t('.info_subscription_type') %></h4>
         <div class="action-box">
           <%= link_to icon('edit'), edit_admin_subscription_type_path(@subscription_type), class: "btn-floating" %>
         </div>
@@ -19,36 +19,89 @@
             <div class="col m4 s12">
                 <dl class="info-caption">
                     <dt><%= @subscription_type.name %></dt>
-                    <dd>Name</dd>
+                    <dd><%= t('activerecord.attributes.subscription_types.name') %></dd>
                 </dl>
             </div>
             <div class="col m4 s12">
                 <dl class="info-caption">
                     <dt><%= @subscription_type.user_included %></dt>
-                    <dd>Utilisateur inclus</dd>
+                    <dd><%= t('activerecord.attributes.subscription_types.user_included') %></dd>
                 </dl>
             </div>
             <div class="col m4 s12">
                 <dl class="info-caption">
                     <dt><%= @subscription_type.base_price %></dt>
-                    <dd>Prix de Base</dd>
+                    <dd><%= t('activerecord.attributes.subscription_types.base_price') %></dd>
                 </dl>
             </div>
         </div>
 
-        <div class="row center-align">
-          <dl class="info-caption col s12 m4">
-              <dt><%= bool_to_icon(@subscription_type.stock) %></dt>
-              <dd>Stock</dd>
-          </dl>
-          <dl class="info-caption col s12 m4">
-              <dt><%= bool_to_icon(@subscription_type.ordering) %></dt>
-              <dd>Ordering</dd>
-          </dl>
-          <dl class="info-caption col s12 m4">
-              <dt><%= bool_to_icon(@subscription_type.manufacturing) %></dt>
-              <dd>Manufacturing</dd>
-          </dl>
-        </div>
+        <div class="divider"></div>
+				<div class="panel">
+    				<div class="panel-heading">
+								<h4><%= t('.modules') %></h4>
+						</div>
+					<div class="row center-align">
+						<dl class="info-caption col s12 m4">
+							<dt><%= bool_to_icon(@subscription_type.stock) %></dt>
+							<dd><%= t('activerecord.attributes.subscription_types.stock') %></dd>
+						</dl>
+						<dl class="info-caption col s12 m4">
+							<dt><%= bool_to_icon(@subscription_type.ordering) %></dt>
+							<dd><%= t('activerecord.attributes.subscription_types.ordering') %></dd>
+						</dl>
+						<dl class="info-caption col s12 m3">
+							<dt><%= bool_to_icon(@subscription_type.manufacturing) %></dt>
+							<dd><%= t('activerecord.attributes.subscription_types.manufacturing') %></dd>
+						</dl>
+						<dl class="info-caption col s12 m4">
+							<dt><%= bool_to_icon(@subscription_type.supply) %></dt>
+							<dd><%= t('activerecord.attributes.subscription_types.supply') %></dd>
+						</dl>
+						<dl class="info-caption col s12 m4">
+							<dt><%= bool_to_icon(@subscription_type.portal) %></dt>
+							<dd><%= t('activerecord.attributes.subscription_types.portal') %></dd>
+						</dl>
+						<dl class="info-caption col s12 m3">
+							<dt><%= bool_to_icon(@subscription_type.bi) %></dt>
+							<dd><%= t('activerecord.attributes.subscription_types.bi') %></dd>
+						</dl>
+					</div>
+				</div>
+
+        <div class="divider"></div>
+
+				<div class="panel">
+    				<div class="panel-heading">
+								<h4><%= t('.usage_limits') %></h4>
+						</div>
+					<div class="row center-align">
+						<dl class="info-caption col s12 m4">
+                <dl class="info-caption">
+                    <dt><%= @subscription_type.max_orders %></dt>
+                    <dd><%= t('activerecord.attributes.subscription_types.max_orders') %></dd>
+                </dl>
+						</dl>
+						<dl class="info-caption col s12 m4">
+                <dl class="info-caption">
+                    <dt><%= @subscription_type.max_productions %></dt>
+                    <dd><%= t('activerecord.attributes.subscription_types.max_productions') %></dd>
+                </dl>
+						</dl>
+						<dl class="info-caption col s12 m3">
+                <dl class="info-caption">
+                    <dt><%= @subscription_type.max_warehouse_transactions %></dt>
+                    <dd><%= t('activerecord.attributes.subscription_types.max_warehouse_transactions') %></dd>
+                </dl>
+						</dl>
+						<dl class="info-caption col s12 m4">
+                <dl class="info-caption">
+                    <dt><%= @subscription_type.max_portals %></dt>
+                    <dd><%= t('activerecord.attributes.subscription_types.max_portals') %></dd>
+                </dl>
+						</dl>
+					</div>
+				</div>
+				<div class="divider"></div>
     </div>
 </div>

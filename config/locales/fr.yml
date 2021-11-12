@@ -161,10 +161,17 @@ fr:
         total_price: Prix Total
       subscription_types:
         base_price: Prix de base
+        bi: B.I
         manufacturing: Productions
+        max_orders: Limite De Commandes
+        max_portals: Limite de Portails
+        max_productions: Limite De Productions
+        max_warehouse_transactions: Limite De Transactions de Stock
         name: Nom
         ordering: Commandes
+        portal: Portail
         stock: Stock
+        supply: Fournisseur
         user_included: Utilisateur inclus
       supplier:
         contact_name: Nom du contact
@@ -336,8 +343,15 @@ fr:
       new:
         add_company_type: Ajouter Type de Societée
     subscription_types:
+      form:
+        modules: Modules
+        usage_limits: Limites Utilisation
       new:
         add_subscription_type: Ajouter type d'abonnement
+      show:
+        info_subscription_type: Information du type D'abonnement
+        modules: Modules
+        usage_limits: Limites Utilisation
     subscriptions:
       new:
         add_subscription: Ajouter Abonnement
