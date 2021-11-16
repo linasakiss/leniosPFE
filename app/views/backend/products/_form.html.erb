@@ -12,16 +12,17 @@
     <% end %>
 
     <div class="input-field">
-        <i class="material-icons prefix">bookmark_border</i>
+      <i class="material-icons prefix">bookmark_border</i>
+      <%= f.label :name %>
+      <%= f.text_field :name %>
+    </div>
 
-        <%= f.label :name %>
-        <%= f.text_field :name %>
-    </div>
     <div class="input-field" >
-        <i class="material-icons prefix">category</i>
-        <%= f.label :product_category %>
-        <%= text_field_tag :product_category, @product.product_category&.name, class: 'product_category-autocomplete', id: 'autocomplete-input' %>
+      <i class="material-icons prefix">category</i>
+      <%= f.label :product_category, class: 'active' %>
+      <%= f.collection_select :product_category_ids, ProductCategory.all, :uuid, :name, {}, :multiple => 'true' %>
     </div>
+
     <br>
     <div class="row input-field pl-3 my-4">
         <div class="col s12 m4 mb-1">

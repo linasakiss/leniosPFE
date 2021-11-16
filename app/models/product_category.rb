@@ -2,7 +2,10 @@ class ProductCategory < ApplicationRecord
   validates :name, presence: true
   validates :name, uniqueness: { message: 'La Catégorie existe deja' }
 
-  has_many :products, dependent: :nullify
+  has_many :products_categories, foreign_key: :product_category_uuid, primary_key: :uuid, inverse_of: :product_category, dependent: :destroy
+  has_many :products, through: :products_categories
+
+  after_commit :add_color, on: :create
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -14,5 +17,21 @@ class ProductCategory < ApplicationRecord
     end
 
     result
+  end
+
+  def add_color
+    return if color.present?
+
+    update_column(:color, choose_color(id))
+  end
+
+  def choose_color(number)
+    generator = ColorGenerator.new saturation: 0.73, lightness: 0.68
+
+    (number % 16).times do
+      generator.create_hex
+    end
+
+    generator.create_hex
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_09_101217) do
+ActiveRecord::Schema.define(version: 2021_11_13_203846) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -421,6 +421,7 @@ ActiveRecord::Schema.define(version: 2021_11_09_101217) do
     t.boolean "final_product", default: false
     t.boolean "raw_material", default: false
     t.string "color"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
   end
 
   create_table "productions", force: :cascade do |t|
@@ -475,6 +476,17 @@ ActiveRecord::Schema.define(version: 2021_11_09_101217) do
     t.index ["product_category_id"], name: "index_products_on_product_category_id"
     t.index ["reference"], name: "index_products_on_reference"
     t.index ["uuid"], name: "index_products_on_uuid", unique: true
+  end
+
+  create_table "products_categories", force: :cascade do |t|
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.uuid "product_uuid"
+    t.uuid "product_category_uuid"
+    t.bigint "company_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_products_categories_on_company_id"
+    t.index ["uuid"], name: "index_products_categories_on_uuid"
   end
 
   create_table "roles", force: :cascade do |t|
@@ -711,6 +723,7 @@ ActiveRecord::Schema.define(version: 2021_11_09_101217) do
   add_foreign_key "products", "companies"
   add_foreign_key "products", "product_categories"
   add_foreign_key "products", "warehouses", column: "default_warehouse_id"
+  add_foreign_key "products_categories", "companies"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "transactions", "inventories"

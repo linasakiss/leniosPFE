@@ -37,6 +37,10 @@ class Product < ApplicationRecord
   # Deprecated
   belongs_to :company, optional: true
   belongs_to :product_category, optional: true
+  has_many :products_categories, foreign_key: :product_uuid, primary_key: :uuid, inverse_of: :product, dependent: :destroy
+  has_many :product_categories, through: :products_categories, class_name: 'ProductCategory'
+
+  accepts_nested_attributes_for :product_categories
 
   scope :semi_finshed, -> { where(is_semi_finished: true) }
   scope :finished, -> { where(is_final_product: true) }

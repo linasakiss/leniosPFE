@@ -812,7 +812,6 @@ fr:
         delete_user: Supprimer Utilisateur
         last_transactions: Dernièrs Mouvements de stock
         more_transactions: Plus de Transactions
-        performance: Performance
         user_roles: Roles
       update:
         user_updated: Utilisateur mis a jour avec succès

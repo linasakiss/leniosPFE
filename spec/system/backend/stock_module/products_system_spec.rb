@@ -17,12 +17,9 @@ RSpec.describe 'Products management', type: :system do
     fill_in 'product[name]', with: 'Mon Article'
     check 'product[is_component]'
 
-    fill_in 'product_category', with: @product_category.name
-
     click_button 'Créer un(e) Article'
 
     expect(page).to have_text('Mon Article')
-    expect(page).to have_text(@product_category.name)
 
     visit '/products'
 
@@ -41,12 +38,10 @@ RSpec.describe 'Products management', type: :system do
     click_on 'edit'
     fill_in 'product[name]', with: 'Modified Article'
     check 'product[is_component]'
-    fill_in 'product_category', with: 'Modified Category'
 
     click_button 'Modifier ce(tte) Article'
 
     expect(page).to have_text('Modified Article')
-    expect(page).to have_text('Modified Category')
   end
 
   it 'enables me to delete products' do

@@ -812,7 +812,6 @@ de:
         delete_user: Benutzer löschen
         last_transactions: Letzte Transaktionen
         more_transactions: Weitere Transaktionen
-        performance: Arbeitsleistung
         user_roles: Nutzer Rollen
       update:
         user_updated: Benutzer erfolgreich aktualisiert

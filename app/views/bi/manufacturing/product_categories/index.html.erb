@@ -46,14 +46,14 @@
 </div>
 
 <% if @categories_products_quantity.any? %>
-  <div class="row mt-1">
+  <div class="row mt-2">
     <% @categories_products_quantity.sort.each do |category, product_quantities| %>
       <div class="col s12 m4 xl3">
-        <div class="panel" style="border-top: 4px solid <%= @colors[category]%>;border-bottom: 4px solid <%= @colors[category]%>">
+        <div class="panel" style="height:380px;border-top: 4px solid <%= @colors[category]%>;border-bottom: 4px solid <%= @colors[category]%>">
           <div class="panel-heading">
             <h4><%= category %></h4>
           </div>
-          <div class="panel-body pt-0 scroll-y" style="height:350px">
+          <div class="panel-body pt-0 scroll-y">
             <% if product_quantities.any? %>
               <table class="highlight responsive-table">
                 <thead>
