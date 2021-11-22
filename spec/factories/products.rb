@@ -26,4 +26,10 @@ FactoryBot.define do
     f.quantity { Faker::Number.digit }
     f.is_final_product { true }
   end
+  factory :raw_material, class: 'Product' do |f|
+    f.name { Faker::Name.unique.first_name }
+    f.quantity { Faker::Number.digit }
+    f.is_component { true }
+    f.product_category
+  end
 end

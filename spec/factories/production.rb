@@ -4,7 +4,9 @@ FactoryBot.define do
     f.duration { Faker::Number.positive }
     f.product_id { FactoryBot.create(:product).id }
     f.user_id { FactoryBot.create(:user).id }
+    f.machine
     f.order_id { FactoryBot.create(:order).id }
     f.date { Time.zone.now }
+    f.defective_quantity { Faker::Number.positive }
   end
 end

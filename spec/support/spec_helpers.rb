@@ -95,6 +95,34 @@ module SpecHelpers
     end
   end
 
+  def seed_raw_material_product_category
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @product_category = create(:raw_material_product_category)
+    end
+  end
+
+  def seed_final_product
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @product = create(:final_product)
+    end
+  end
+
+  def seed_raw_material(options = {})
+    @product = create(:raw_material, options)
+  end
+
+  def seed_wastes(options = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @waste = create(:waste, options)
+    end
+  end
+
+  def seed_association(options = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @association = create(:association, options)
+    end
+  end
+
   def seed_warehouse_products
     Apartment::Tenant.switch(@current_company.subdomain) do
       @product = create(:final_product)
@@ -150,7 +178,7 @@ module SpecHelpers
 
   def seed_production(options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @production = create(:production, { user: @user, machine: @machine }.merge(options))
+      @production = create(:production, { user: @user || @production_user, machine: @machine }.merge(options))
     end
   end
 
