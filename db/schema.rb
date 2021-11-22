@@ -485,7 +485,6 @@ ActiveRecord::Schema.define(version: 2021_11_13_203846) do
     t.bigint "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["company_id"], name: "index_products_categories_on_company_id"
     t.index ["uuid"], name: "index_products_categories_on_uuid"
   end
 
