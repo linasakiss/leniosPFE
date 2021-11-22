@@ -24,7 +24,8 @@ class CompanyType < ApplicationRecord
       stock: 'stock',
       finances: false,
       supply: 'supply',
-      portals: 'portals'
+      portals: 'portals',
+      read_only: 'manufacturing'
     }
   end
 end

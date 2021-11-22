@@ -1119,7 +1119,8 @@ fr:
       configuration_nav:
         apps: Apps
         company: Configuration de la société
-        users: Employés / Utilisateurs
+        user_roles: Roles et contrôle d'accès
+        users: Utilisateurs / Opérateurs
       manufacturing_nav:
         machines: Machines
         production_board: Tableau de Production
@@ -1583,6 +1584,7 @@ fr:
     orders_admin: Admin Commandes
     production: Production
     production_admin: Admin Production
+    read_only: Consultation (Seulement)
     stock: Stock
     stock_admin: Admin Stock
     supply: Achats

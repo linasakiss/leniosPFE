@@ -3,7 +3,9 @@
     <div class="tabs-panel-header">
         <ul class="tabs">
             <li class="tab col s3"><a class="active" href="#test1"><%= icon 'info', 'vertical-mid-align' %> <span class="hide-on-small-only"><%= t('.tabs.information') %></span></a></li>
-            <li class="tab col s3"><a id="product-structure-trigger" href="#test2"><%= icon 'device_hub', 'vertical-mid-align' %><span class="hide-on-small-only"> <%= t('.tabs.structure') %></span></a></li>
+            <% if user_has_role_admin? %>
+                <li class="tab col s3"><a id="product-structure-trigger" href="#test2"><%= icon 'device_hub', 'vertical-mid-align' %><span class="hide-on-small-only"> <%= t('.tabs.structure') %></span></a></li>
+            <% end %>
             <li class="tab col s3"><a href="#test3"><%= icon 'swap_vert', 'vertical-mid-align' %><span class="hide-on-small-only"> <%= t('.tabs.stock') %></span></a></li>
             <li class="tab col s3"><a href="#test4"><%= icon 'settings_applications', 'vertical-mid-align' %><span class="hide-on-small-only"> <%= t('.tabs.productions') %></span></a></li>
         </ul>
@@ -23,9 +25,11 @@
                     </div>
                 </div>
             </div>
-            <div id="test2" class="col s12 panel-body">
-            <%= render 'backend/products/partials/structure' %>
-            </div>
+            <% if user_has_role_admin? %>
+                <div id="test2" class="col s12 panel-body">
+                    <%= render 'backend/products/partials/structure' %>
+                </div>
+            <% end %>
             <div id="test3" class="col s12 panel-body">
                 <div class="panel">
                     <div class="panel-heading">

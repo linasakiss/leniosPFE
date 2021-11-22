@@ -1119,6 +1119,7 @@ de:
       configuration_nav:
         apps: Apps
         company: Firmen Einstellungen
+        user_roles: Benutzer Rollen
         users: Mitarbeiter / Benutzer
       manufacturing_nav:
         machines: Anlagen / Stationen
@@ -1583,6 +1584,7 @@ de:
     orders_admin: Admin Bestellungen
     production: Produktion
     production_admin: Admin Produktion
+    read_only: Nur Lesezugriff
     stock: Lager
     stock_admin: Admin Lager
     supply: Einkauf

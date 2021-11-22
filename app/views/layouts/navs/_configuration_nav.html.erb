@@ -1,8 +1,12 @@
 <ul>
-  <li class="<%= 'active' if controller_name == 'users' %>"><%= link_to users_path do %><i class="material-icons">supervisor_account</i><%= t('.users') %> <%= render 'backend/users/pending_users_badge' %></a><% end %></li>
   <li class="<%= 'active' if controller_name == 'companies' %>"><%= link_to company_path(@current_company) do %><i class="material-icons">business</i><%= t('.company') %></a><% end %></li>
+  <li class="<%= 'active' if controller_name == 'users' %>"><%= link_to users_path do %><i class="material-icons">supervisor_account</i><%= t('.users') %> <%= render 'backend/users/pending_users_badge' %></a><% end %></li>
   <% if user_has_role_admin? %>
-    <li class="<%= 'active' if controller_name == 'apps' %>"><%= link_to apps_path do %><i class="material-icons">settings_applications</i><%= t('.apps') %></a><% end %> 
-    </li>
+    <% if false %> 
+      Uncomment this when working on roles CRUD
+      <li class="<%= 'active' if controller_name == 'roles' %>"><%= link_to roles_path do %><i class="material-icons">manage_accounts</i><%= t('.user_roles') %> <%= render 'backend/users/pending_users_badge' %></a><% end %></li>
+    <% end %>
+    
+    <li class="<%= 'active' if controller_name == 'apps' %>"><%= link_to apps_path do %><i class="material-icons">settings_applications</i><%= t('.apps') %></a><% end %></li>
   <% end %>
 </ul>

@@ -2,6 +2,8 @@ module PermissionsHandler
   extend ActiveSupport::Concern
 
   included do
+    rescue_from Acl9::AccessDenied, with: :render_permission_error
+
     helper_method :check_admin_permissions!
     helper_method :check_production_permissions!
     helper_method :check_ordering_permissions!
@@ -19,6 +21,10 @@ module PermissionsHandler
   private
 
   # Permissions and Roles helpers
+
+  def render_permission_error
+    redirect_back(fallback_location: root_path, alert: 'Permission denied!')
+  end
 
   def check_admin_permissions!
     redirect_back(fallback_location: root_path, alert: 'Permission denied! Administrator Role is required') \

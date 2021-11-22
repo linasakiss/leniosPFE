@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_13_203846) do
+ActiveRecord::Schema.define(version: 2021_11_22_163227) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -494,6 +494,8 @@ ActiveRecord::Schema.define(version: 2021_11_13_203846) do
     t.bigint "resource_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "permitted_modules", default: "{}", null: false
+    t.jsonb "permitted_actions", default: "{}", null: false
     t.index ["name", "resource_type", "resource_id"], name: "index_roles_on_name_and_resource_type_and_resource_id"
     t.index ["resource_type", "resource_id"], name: "index_roles_on_resource_type_and_resource_id"
   end
@@ -722,7 +724,6 @@ ActiveRecord::Schema.define(version: 2021_11_13_203846) do
   add_foreign_key "products", "companies"
   add_foreign_key "products", "product_categories"
   add_foreign_key "products", "warehouses", column: "default_warehouse_id"
-  add_foreign_key "products_categories", "companies"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "transactions", "inventories"
