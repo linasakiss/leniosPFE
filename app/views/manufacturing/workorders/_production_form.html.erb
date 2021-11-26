@@ -25,12 +25,19 @@
       <% end %>
 
       <%= component :duration_fields, object: @production %>
-
-      <div class="input-field" style="margin-bottom: 0px;">
-        <i class="material-icons prefix">add_box</i>
-        <%= f.number_field :quantity, step: 0, required: true %>
-        <%= f.label :quantity %>
+      <div class="row mb-0">
+        <div class="input-field col s8 m9" style="margin-bottom: 0px;">
+          <i class="material-icons prefix">add_box</i>
+          <%= f.number_field :quantity, step: 0, required: true %>
+          <%= f.label :quantity %>
+        </div>
+        <div class="input-field col s4 m3" style="margin-bottom: 0px;">
+          <i class="material-icons prefix">monitor_weight</i>
+          <%= f.number_field :weight, step: 0.001, required: false %>
+          <%= f.label :weight %>
+        </div>
       </div>
+      
 
       <%= f.hidden_field :product_id, value: @workorder&.product&.id  %>
       <%= f.hidden_field :workorder_id, value: @workorder&.id %>
@@ -59,19 +66,31 @@
               <div class="row">
                 <% if @production.wastes.any? %>
                   <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
-                    <div class="col s4 m4 left-align">
-                      <%= waste_fields.label :product %>
-                      <%= waste_fields.collection_select :product_id, @workorder.product.components, :id, :name, disabled: true %>
-                      <%= waste_fields.hidden_field :product_id %>
+                    <div class="flex">
+                      <div class="flex-auto p-2 pl-4 left-align">
+                        <%= waste_fields.label :product %>
+                        <%= waste_fields.collection_select :product_id, @workorder.product.components, :id, :name, disabled: true %>
+                        <%= waste_fields.hidden_field :product_id %>
+                      </div>
+                      <% if waste_fields.object.wastable %>
+                        <div class="flex-auto p-2 left-align">
+                          <%= waste_fields.label :quantity %>
+                          <%= waste_fields.number_field :quantity, step: 0.0001 %>
+                        </div>
+                      <% end %>
+                      
+                      <% if waste_fields.object.scrapable %>
+                        <div class="flex-auto p-2 left-align">
+                          <%= waste_fields.label :scrap_quantity %>
+                          <%= waste_fields.number_field :scrap_quantity, step: 0.0001 %>
+                        </div>
+                      <% end %>
+                      <div class="flex-auto p-2 pr-4 left-align">
+                        <%= waste_fields.label :unit %>
+                        <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+                      </div>
                     </div>
-                    <div class="col s4 m4  left-align">
-                      <%= waste_fields.label :quantity %>
-                      <%= waste_fields.number_field :quantity, step: 0.0001 %>
-                    </div>
-                    <div class="col s4 m4 left-align">
-                      <%= waste_fields.label :unit %>
-                      <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
-                    </div>
+                    
                   <% end %>
                 <% else %>
                   <%= t('.this_product_has_no_components_defined') %>
@@ -80,6 +99,7 @@
             </div>
           </li>
         <% end %>
+        
 
         <% if @production.consumed_articles.any? %>
           <li class="<%= 'active' if @production.consumed_articles.any? %>">

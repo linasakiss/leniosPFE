@@ -14,16 +14,23 @@
     <% end %>
      <%= f.hidden_field :product, value: product %>
     <br>
-    <label>
-        <%= f.check_box :wastable, class: 'filled-in' %>
-        <span><b><%= f.label :wastable %> </b></span>
-    </label>
-    
-    <label>
-        <%= f.check_box :variable_consumption, class: 'filled-in' %>
-        <span><b><%= f.label :variable_consumption %> </b></span>
-    </label>
-    <br><br>
+    <div class="grid grid-cols-3 gap-2">
+        <label>
+            <%= f.check_box :wastable %>
+            <span><b><%= f.label :wastable %> </b></span>
+        </label>
+
+        <label>
+            <%= f.check_box :variable_consumption %>
+            <span><b><%= f.label :variable_consumption %> </b></span>
+        </label>
+
+        <label>
+            <%= f.check_box :scrapable %>
+            <span><b><%= f.label :scrapable %> </b></span>
+        </label>
+    </div>
+    <br>
     <div class="row">
       <div class="input-field col s7" >
         <%= f.label :Number_of_pieces_or_proportion,t('.label'), id: 'proportion-label' %>

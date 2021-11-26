@@ -20,17 +20,25 @@
         <%= f.label :Article %>
         <%= text_field_tag :product ,nil, class: 'products-autocomplete', id: 'autocomplete-input', required: true %>
     </div>
-
     <br>
-    <label>
-        <%= f.check_box :wastable, class: 'filled-in' %>
-        <span><b><%= f.label :wastable %> </b></span>
-    </label>
+    
+    <div class="grid grid-cols-3 gap-2">
+        <label>
+            <%= f.check_box :wastable %>
+            <span><b><%= f.label :wastable %> </b></span>
+        </label>
 
-    <label>
-        <%= f.check_box :variable_consumption, class: 'filled-in' %>
-        <span><b><%= f.label :variable_consumption %> </b></span>
-    </label>
+        <label>
+            <%= f.check_box :variable_consumption %>
+            <span><b><%= f.label :variable_consumption %> </b></span>
+        </label>
+
+        <label>
+            <%= f.check_box :scrapable %>
+            <span><b><%= f.label :scrapable %> </b></span>
+        </label>
+    </div>
+    
     <br><br>
     <div class="row">
       <div class="input-field col s7" >

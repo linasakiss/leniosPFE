@@ -50,7 +50,7 @@
 <div class="row mt-2">
     <% @categories_components_quantity.sort.each do |product_category, component_quantities| %>
       <div class="col s12 m4 xl3">
-        <div class="panel" style="height:380px;border-top: 4px solid <%= @colors[product_category]%>;border-bottom: 4px solid <%= @colors[product_category]%>">
+        <div class="panel panel-bi" style="border-top: 4px solid <%= @colors[product_category]%>;border-bottom: 4px solid <%= @colors[product_category]%>">
           <div class="panel-heading">
             <h4><%= product_category %></h4>
           </div>

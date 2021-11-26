@@ -71,7 +71,8 @@ module Manufacturing
         :defective_quantity,
         :workorder_id,
         :number,
-        wastes_attributes: %i[id product_id quantity unit],
+        :weight,
+        wastes_attributes: %i[id product_id quantity unit scrap_quantiy],
         consumed_articles_attributes: %i[id product_id quantity unit]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),

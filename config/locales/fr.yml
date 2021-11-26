@@ -15,9 +15,10 @@ fr:
         user: Utilisateur
       association:
         proportion: Proportion
+        scrapable: Présence de Chute
         unit: Unité
         variable_consumption: Consommation Variable
-        wastable: Presence De Déchets
+        wastable: Présence De Déchets
       company:
         address: Address
         created_at: Crée le
@@ -149,6 +150,7 @@ fr:
         quantity: Qté Conforme
         user: Opérateur
         wastes: Déchets
+        weight: poids
       products:
         Type: Type
         name: Nom
@@ -217,7 +219,8 @@ fr:
         note: Notice
       waste:
         product: Article
-        quantity: Qté / Poids
+        quantity: Qté Déchet
+        scrap_quantity: Qté. Chute
         unit: Unité
       workorder:
         estimated_finish_datetime: Date fin. est.

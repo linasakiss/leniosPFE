@@ -424,12 +424,36 @@
     }
 
     .panel-body{
-        padding: 20px;
+        padding: 16px;
 
         @media (max-width: 600px){
-            padding: 10px;
+            padding: 8px;
         }
     }
+}
+
+// Panel BI
+
+.panel-bi{
+    height:380px;
+    
+    .panel-heading{
+        height: 60px;
+    }
+
+    .panel-body{
+        padding: 4px;
+        height: 320px;
+
+        @media (max-width: 600px){
+            padding: 4px;
+        }
+
+        td, th {
+            padding: 8px 5px;
+        }
+    }
+        
 }
 
 // search-bar

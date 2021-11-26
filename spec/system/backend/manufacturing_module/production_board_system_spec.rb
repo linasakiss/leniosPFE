@@ -65,7 +65,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       find('a.btn-small.light-green.modal-trigger').click
     end
 
-    fill_in 'duration_hours', with: 1
+    fill_in 'duration_hours', with: 1, visible: false
     fill_in 'duration_minutes', with: 30
     fill_in 'production[quantity]', with: 10.00
     fill_in 'production[wastes_attributes][0][quantity]', with: 5.3
@@ -122,11 +122,13 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
 
     click_button 'commit'
+    sleep(1)
 
     within '.internal-workorders-cards' do
-      find('.on_the_spot_editing').click
-      find('.on_the_spot_editing').click
-      sleep(0.5)
+      find('#edit_workorder').click
+      # find('.on_the_spot_editing').click
+      # sleep(0.5)
+      find('.on_the_spot_over').click
 
       find('input.form-control').fill_in(with: '10')
       find('span.btn-floating.btn-small.ml-1', text: 'Ok', visible: false).click
@@ -138,7 +140,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     visit production_board_path
 
     click_link 'add_circle_outline'
-    fill_in 'order[duedate]', with: 'Sep 30, 2020'
+    fill_in 'order[duedate]', with: 'Sep 30, 2020', wait: 3
     fill_in 'order[note]', with: 'note'
     find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
@@ -153,7 +155,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       end
     end
 
-    click_on 'delete'
+    sleep(1)
+
+    click_on 'delete', wait: 3
 
     accept_alert
 

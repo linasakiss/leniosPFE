@@ -22,8 +22,26 @@
     <div class="row">
       <div class="col m6 s12">
         <dl class="info-caption">
+          <dt><%= @production.product&.name %></dt>
+          <dd><%= t('activerecord.attributes.production.product') %></dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
           <dt><%= formatted_number @production.quantity %></dt>
           <dd><%= t('activerecord.attributes.production.quantity') %></dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%=  @production.weight || 'n/a' %></dt>
+          <dd><%= t('activerecord.attributes.production.weight') %></dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production&.defective_quantity %></dt>
+          <dd><%= t('activerecord.attributes.production.defective_quantity') %></dd>
         </dl>
       </div>
       <div class="col m6 s12">
@@ -46,12 +64,6 @@
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= @production.product&.name %></dt>
-          <dd><%= t('activerecord.attributes.production.product') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
           <dt><%= @production.order&.customized_number || "N/A" %></dt>
           <dd><%= t('activerecord.attributes.production.order') %></dd>
         </dl>
@@ -66,12 +78,6 @@
         <dl class="info-caption">
           <dt><%= @production.user&.full_name %></dt>
           <dd><%= t('activerecord.attributes.production.user') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production&.defective_quantity %></dt>
-          <dd><%= t('activerecord.attributes.production.defective_quantity') %></dd>
         </dl>
       </div>
     </div>

@@ -15,9 +15,10 @@ de:
         user: User
       association:
         proportion: Mengenverhältnis
+        scrapable: Unvermeidbar Abfallvorkommen
         unit: Einheit
         variable_consumption: Variabler Verbrauch
-        wastable: verschwenderisch
+        wastable: Vermeidbar Abfallvorkommen
       company:
         address: Address
         created_at: Erstellt am
@@ -149,6 +150,7 @@ de:
         quantity: Menge
         user: Benutzer
         wastes: Abfall
+        weight: Last
       products:
         Type: Typ
         name: Name
@@ -217,7 +219,8 @@ de:
         note: Notiz
       waste:
         product: Artikel
-        quantity: Menge / Gewicht
+        quantity: verm. Abfall Menge
+        scrap_quantity: unverm. Abfall Menge
         unit: Einheit
       workorder:
         estimated_finish_datetime: End Datum Gesch.

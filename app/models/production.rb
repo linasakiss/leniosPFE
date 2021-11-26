@@ -106,6 +106,7 @@ class Production < ApplicationRecord
   def calculate_and_save_consumed_articles
     product.final_product_associations.includes(:component).find_each do |association|
       waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
+      scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
       consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
         consumed_defective_quantity = association.proportion.present? && defective_quantity.present? ? (defective_quantity * association.proportion) : 0
         price = consumed_article.product.buy_price || 0
@@ -114,7 +115,7 @@ class Production < ApplicationRecord
           consumed_article.update_columns(scrap_rate: (waste_quantity / consumed_article.quantity), unit: association.unit, cost: (consumed_article.quantity * price))
         else
           consumed_quantity = association.proportion.present? && quantity.present? ? quantity * association.proportion : 0
-          total_consumed_quantity = consumed_quantity + waste_quantity + consumed_defective_quantity
+          total_consumed_quantity = consumed_quantity + waste_quantity + scrap_quantity + consumed_defective_quantity
           consumed_article.update_columns(quantity: total_consumed_quantity, scrap_rate: (waste_quantity / total_consumed_quantity), unit: association.unit, cost: (total_consumed_quantity * price))
         end
       end

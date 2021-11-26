@@ -39,20 +39,24 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
 
     within id: "plan-#{dom_id(@products.first)}" do
       find('.add-workorder').click
+    end
 
-      # expect week number is displayed
-      expect(page).to have_text(Time.zone.now.strftime('%U').to_i)
+    sleep(1)
+    # expect week number is displayed
+    expect(page).to have_text(Time.zone.now.strftime('%U').to_i)
 
-      fill_in 'workorder[quantity]', with: '220'
+    fill_in 'workorder[quantity]', with: '220'
 
+    within id: "plan-#{dom_id(@products.first)}" do
       find('.add-workorder').click
-      sleep(2)
+    end
 
-      Apartment::Tenant.switch(@current_company.subdomain) do
-        expect(Workorder.count).to eq(2) # Expect two demand line items were added
-        expect(Workorder.last.quantity).to eq(220) # Expect demand quantity to be persisted
-        expect(Workorder.last.order.duedate.strftime('%F')).to eq((Time.zone.now + 1.day).strftime('%F'))
-      end
+    sleep(1)
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(Workorder.count).to eq(2) # Expect two workorders were added
+      expect(Workorder.last.quantity).to eq(220)
+      expect(Workorder.last.order.duedate.strftime('%F')).to eq((Time.zone.now + 1.day).strftime('%F'))
     end
   end
 end

@@ -7,6 +7,9 @@ class Waste < ApplicationRecord
 
   after_initialize :init
 
+  attribute :wastable, default: false
+  attribute :scrapable, default: false
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 

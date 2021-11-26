@@ -9,6 +9,10 @@
           <tr>
             <th><%= t('activerecord.attributes.waste.product') %></th>
             <th><%= t('activerecord.attributes.waste.quantity') %></th>
+            <% unless @production.wastes.all?(&:blank?) %>
+              <th><%= t('activerecord.attributes.waste.scrap_quantity') %></th>
+            <% end %>
+            
             <th><%= t('activerecord.attributes.waste.unit') %></th>
           </tr>
         </thead>
@@ -17,6 +21,9 @@
             <tr>
               <td><%= waste.product.try(:name) %></td>
               <td><%= formatted_number waste.quantity %></td>
+              <% unless @production.wastes.all?(&:blank?) %>
+                 <td><%= formatted_number waste.scrap_quantity if waste.scrap_quantity %></td>
+              <% end %>
               <td><%= waste.unit %></td>
             </tr>
           <% end %>

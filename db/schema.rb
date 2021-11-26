@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_22_163227) do
+ActiveRecord::Schema.define(version: 2021_11_26_071136) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -83,6 +83,7 @@ ActiveRecord::Schema.define(version: 2021_11_22_163227) do
     t.string "unit", default: "pcs"
     t.boolean "wastable", default: false
     t.boolean "variable_consumption", default: false
+    t.boolean "scrapable", default: false
   end
 
   create_table "companies", id: :serial, force: :cascade do |t|
@@ -440,6 +441,7 @@ ActiveRecord::Schema.define(version: 2021_11_22_163227) do
     t.float "defective_quantity", default: 0.0
     t.float "labor_time", default: 0.0
     t.string "number"
+    t.float "weight"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
@@ -654,6 +656,7 @@ ActiveRecord::Schema.define(version: 2021_11_22_163227) do
     t.string "unit"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.float "scrap_quantity"
     t.index ["product_id"], name: "index_wastes_on_product_id"
     t.index ["production_id"], name: "index_wastes_on_production_id"
   end

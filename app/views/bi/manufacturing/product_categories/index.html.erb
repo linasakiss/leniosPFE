@@ -49,11 +49,11 @@
   <div class="row mt-2">
     <% @categories_products_quantity.sort.each do |category, product_quantities| %>
       <div class="col s12 m4 xl3">
-        <div class="panel" style="height:380px;border-top: 4px solid <%= @colors[category]%>;border-bottom: 4px solid <%= @colors[category]%>">
+        <div class="panel panel-bi" style="border-top: 4px solid <%= @colors[category]%>;border-bottom: 4px solid <%= @colors[category]%>">
           <div class="panel-heading">
             <h4><%= category %></h4>
           </div>
-          <div class="panel-body pt-0 scroll-y">
+          <div class="panel-body p-0 scroll-y">
             <% if product_quantities.any? %>
               <table class="highlight responsive-table">
                 <thead>
@@ -65,19 +65,19 @@
                   </tr>
                 </thead>
 
-              <tbody>
-                <tr>
-                  <td><strong>Total</strong></td>
-                  <td><strong><%= bi_compare(product_quantities.values.sum.round,@compared_categories_products_quantity[category]&.values&.sum&.round(0)) %></strong></td>
-                  <td><strong><%= bi_compare(@categories_products_duration[category].values.sum.round(2),@compared_categories_products_duration[category]&.values&.sum&.round(2), duration: true) %></strong></td>
-                  <td><strong><%= bi_compare(@categories_products_labor_time[category].values.sum.round(2), @compared_categories_products_labor_time[category]&.values&.sum&.round(2), duration: true, invert_colors: true) %></strong></td>
-                </tr>
-                <% product_quantities.each do |product, quantity| %>
+                <tbody>
                   <tr>
-                    <td> <%=  product %></td>
-                    <td><%= bi_compare(quantity.round, @compared_categories_products_quantity.dig(category, product)&.round) %></td> 
-                    <td><%= bi_compare(@categories_products_duration[category][product].round(2), @compared_categories_products_duration.dig(category, product)&.round(2), duration: true) %></td>
-                    <td><%= bi_compare(@categories_products_labor_time[category][product].round(2), @compared_categories_products_labor_time.dig(category, product)&.round(2), duration: true, invert_colors: true)%></td>  
+                    <td><strong>Total</strong></td>
+                    <td><strong><%= bi_compare(product_quantities.values.sum.round,@compared_categories_products_quantity[category]&.values&.sum&.round(0)) %></strong></td>
+                    <td><strong><%= bi_compare(@categories_products_duration[category].values.sum.round(2),@compared_categories_products_duration[category]&.values&.sum&.round(2), duration: true) %></strong></td>
+                    <td><strong><%= bi_compare(@categories_products_labor_time[category].values.sum.round(2), @compared_categories_products_labor_time[category]&.values&.sum&.round(2), duration: true, invert_colors: true) %></strong></td>
+                  </tr>
+                  <% product_quantities.each do |product, quantity| %>
+                    <tr>
+                      <td> <%=  product %></td>
+                      <td><%= bi_compare(quantity.round, @compared_categories_products_quantity.dig(category, product)&.round) %></td> 
+                      <td><%= bi_compare(@categories_products_duration[category][product].round(2), @compared_categories_products_duration.dig(category, product)&.round(2), duration: true) %></td>
+                      <td><%= bi_compare(@categories_products_labor_time[category][product].round(2), @compared_categories_products_labor_time.dig(category, product)&.round(2), duration: true, invert_colors: true)%></td>  
                     </tr>
                   <% end %>
                 </tbody>
