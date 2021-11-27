@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe 'Partner Request Feature', type: :system, js: true do
   include SpecHelpers
 
-  it 'enable me to view Homepage' do
+  xit 'enable me to make a partner request ' do
     visit '/'
     within 'nav' do
       click_link 'Essayer Leanios'

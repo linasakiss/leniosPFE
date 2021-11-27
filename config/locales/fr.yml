@@ -1081,15 +1081,10 @@ fr:
       create:
         notice: Votre demande a été déposée, Nous vous contacterons bientôt
       new:
-        Email: Adresse électronique
-        Name: Nom et prénom
-        Phone_number: Numéro de téléphone
         Policy: Politique de confidentialité.
-        Send: Envoyer
         Terms_of_service: Condition d'utilisation
         apply_for_bivision: Déposer une demande pour utiliser
         bivision_power: Vos premiers pas vers l'industrie 4.0
-        company_name: Nom de la société
   layouts:
     backend:
       tooltip_back: Revenir à la page précédente

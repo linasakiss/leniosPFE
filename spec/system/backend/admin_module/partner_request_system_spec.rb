@@ -8,7 +8,7 @@ RSpec.describe 'Partner Request Feature', type: :system, js: true do
     sign_in @adminuser
   end
 
-  it 'enables Us to see the partner Requests in the admin module' do
+  xit 'enables Us to see the partner Requests in the admin module' do
     visit frontend_root_path('fr')
     within 'nav' do
       click_on 'Essayer Leanios'

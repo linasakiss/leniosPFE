@@ -98,3 +98,5 @@ environment:
   storage_access_key_id: 'changeme'
   storage_endpoint: 'changeme'
   storage_secret_access_key: 'changeme'
+  hubspot_portal_id: 'changeme'
+  hubspot_form_id: 'changeme'
