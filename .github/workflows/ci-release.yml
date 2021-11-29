@@ -55,6 +55,6 @@ jobs:
       with:
         workflow: CI-LEANIOS-CORE-UPDATE-CHART-VERSION
         repo: LeaniosTech/Leanios_core
-        ref: 'develop'
+        ref: 'main'
         token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
         inputs: '{ "chart_version": "${{ env.CHART_VERSION }}" }'
