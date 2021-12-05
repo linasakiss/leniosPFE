@@ -196,7 +196,7 @@ class Production < ApplicationRecord
   end
 
   def calculate_quality_and_performance
-    quality = quantity.to_f / total_quantity
+    quality = total_quantity.zero? ? 0 : quantity.to_f / total_quantity
     operation_machine = find_operation_machine
     performance = operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil
     update_column(:quality, (quality * 100).round(2))
