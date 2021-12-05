@@ -26,7 +26,7 @@ class Production < ApplicationRecord
   validates_associated :consumed_articles
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
-  after_save :calculate_workorder_produced_quantity, :calculate_and_save_consumed_articles, :change_wo_estimated_finish_datetime
+  after_save :calculate_workorder_produced_quantity, :calculate_and_save_consumed_articles, :change_wo_estimated_finish_datetime, :calculate_quality_and_performance
   around_update :run_important_update_callbacks
 
   def self.filtred_params(params)
@@ -193,5 +193,21 @@ class Production < ApplicationRecord
         transaction.update(quantity: transaction_quantity)
       end
     end
+  end
+
+  def calculate_quality_and_performance
+    quality = quantity / total_quantity
+    operation_machine = find_operation_machine
+    performance = operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil
+    update_column(:quality, (quality * 100).round(2))
+    update_column(:performance, (performance * 100).round(2)) if performance
+  end
+
+  def find_operation_machine
+    OperationsMachine.find_by(machine: machine, operation: product.default_operation)
+  end
+
+  def total_quantity
+    quantity + defective_quantity
   end
 end

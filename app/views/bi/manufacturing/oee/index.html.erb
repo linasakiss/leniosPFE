@@ -1,0 +1,53 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi') %>
+  <%= bc_link t('backend.breadcrumb.oee') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_oee_index_path %>
+
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :user_id, :compared_since, :compared_till) %>
+  <!-- Users Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+    <% if params['user_id'].present? %>
+      <%= User.find(params[:user_id]).full_name %>
+    <% else %>
+      <%= t('.all_operators') %>
+    <% end %>
+  </a>
+  <ul id='users-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_operators'), bi_manufacturing_oee_index_path(permitted_filter_params.except(:user_id)) %></li>
+    <% User.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+      <li><%= link_to user.full_name, bi_manufacturing_oee_index_path(permitted_filter_params.merge(user_id: user.id)), class: 'dropdown-button' %></li>
+    <% end %>
+  </ul>
+
+  <!-- End Users Filter -->
+
+  <%= link_to icon('close'), bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+<div class="row mt-4">
+  <% @machine_performances.each do |machine_name, performance| %>
+    <div class="col s12 m4 xl3">
+      <div class="panel" >
+        <div class="panel-heading center-align">
+          <h4><%= machine_name %></h4>
+        </div>
+        <div class="panel-body">
+          <%= column_chart({ "#{t('.performance')}": performance, "#{t('.quality')}": @machine_qualities[machine_name], "#{t('.availability')}": @machine_availabilities[machine_name] }, height: "250px", max: 100, colors: ['#1976d2']) %>
+          <br>
+          <% oee_rate =  ((performance *  @machine_qualities[machine_name] * @machine_availabilities[machine_name]).round(2) / 10000).round(2) %>
+          <div class="pl-6 p-2 pt-0">
+            <%= t('.oee') %>: <h2><%= oee_rate %> %</h2>
+            <div class="progress" style="margin:0.5rem 0 0.2rem 0;height:8px">
+              <div class="determinate" style="width: <%= oee_rate %>%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+

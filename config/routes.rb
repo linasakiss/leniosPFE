@@ -226,6 +226,7 @@ Rails.application.routes.draw do
         end
         resources :wastes, only: [:index]
         resources :product_categories, only: [:index]
+        resources :oee, only: [:index]
       end
     end
 

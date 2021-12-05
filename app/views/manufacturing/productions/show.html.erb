@@ -34,13 +34,13 @@
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%=  @production.weight || 'n/a' %></dt>
+          <dt><%=  formatted_number(@production.weight) || 'n/a' %></dt>
           <dd><%= t('activerecord.attributes.production.weight') %></dd>
         </dl>
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= @production&.defective_quantity %></dt>
+          <dt><%= formatted_number(@production&.defective_quantity) %></dt>
           <dd><%= t('activerecord.attributes.production.defective_quantity') %></dd>
         </dl>
       </div>
@@ -80,6 +80,18 @@
           <dd><%= t('activerecord.attributes.production.user') %></dd>
         </dl>
       </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.quality %> %</dt>
+          <dd><%= t('activerecord.attributes.production.quality') %></dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @production.performance.presence || 'N/A' %> %</dt>
+          <dd><%= t('activerecord.attributes.production.performance') %></dd>
+        </dl>
+      </div>
     </div>
   </div>
 </div>
@@ -116,7 +128,7 @@
       <%  else  %>
         <div class="row">
           <div class="col s12 center-align">
-            <%= "Pas de changements"%>
+            <%= "Pas de changements" %>
           </div>
         </div>
       <%  end %>

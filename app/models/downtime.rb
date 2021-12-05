@@ -10,6 +10,7 @@ class Downtime < ApplicationRecord
   validates :end_datetime, presence: true
 
   scope :recent, -> { where('end_datetime >= ?', Time.zone.today.beginning_of_day) }
+  scope :unplanned, -> { where(planned: false) }
 
   after_create :associate_workorders
 

@@ -35,7 +35,7 @@ fr:
         ordering: Commandes
         portals: Portails
         stock: Stock
-        supply: Achats
+        supply: Approvisonnement
       consumed_article:
         cost: Couts
         product: Article
@@ -146,7 +146,9 @@ fr:
         machine: Machine / Ligne
         number: N° Lot
         order: Commande
+        performance: Taux de Performance
         product: Article
+        quality: Taux de Qualité
         quantity: Qté Conforme
         user: Opérateur
         wastes: Déchets
@@ -439,6 +441,7 @@ fr:
         edit_downtime: Modifier l'arrêt
         index: Stations
       new: Ajouter
+      oee: TRS
       orders:
         board: Tableaux De Commandes
         edit: Modifier
@@ -465,7 +468,7 @@ fr:
         new_buy_price: Ajouter prix d'achat
         semi_finished: Produits semi finis
       purchase_orders:
-        board: Commandes d'achats
+        board: Commandes d'approvisionnement
       smart_planner:
         index: Smart Planner
       suppliers:
@@ -584,8 +587,8 @@ fr:
         portals_management: Créer et configurer des Shops B2B
         stock: STOCK
         stock_management: Gestion de stock
-        supply: ACHATS
-        supply_management: Gestion des achats et des fournisseurs
+        supply: Approvisionnement
+        supply_management: Gestion des appros et des fournisseurs
       pending_user:
         message: Votre utilisateur doit être valider par l'un des administrateurs de ce compte.
         notify_admins: Notifier les administrateurs
@@ -887,6 +890,13 @@ fr:
           downtimes: Arrêts
           production_machine_percentage: Qté des articles conforme produits par machine / ligne (en %)
           productions: Productions
+      oee:
+        index:
+          all_operators: Tous les Opérateurs
+          availability: Disponibilité
+          oee: TRS
+          performance: Performance
+          quality: Qualité
       product_categories:
         index:
           all_machines: Toutes Les machines
@@ -913,6 +923,7 @@ fr:
       shared:
         navigation:
           machines: Machines / Lignes
+          oee: TRS
           product_categories: Catégorie/Famille d'articles
           products: Articles finis
           semi_finished: Semi finis
@@ -1138,14 +1149,14 @@ fr:
         production: Production
         settings: Paramétrage
         stock: Stock
-        supply: Achats
+        supply: Approvisionnement
       stock_nav:
         add_warehouse: Ajouter Entrepot
         articles_overview: Articles
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock
       supply_nav:
-        purchase_orders: Commandes d'achats
+        purchase_orders: Commandes d'appro
         suppliers: Fournisseus
   manufacturing:
     downtimes:
@@ -1552,7 +1563,7 @@ fr:
       dear: Cher
       due_date: Delais de livraison
       have_been_confirmed: a été confirmée par
-      portel_link: Vers le Tableaux des commandes (Achats)
+      portel_link: Vers le Tableaux des commandes (Appro)
       product_list: Liste des articles
       quantity: quantitée
       your_order: Votre commande
@@ -1585,7 +1596,7 @@ fr:
     read_only: Consultation (Seulement)
     stock: Stock
     stock_admin: Admin Stock
-    supply: Achats
+    supply: Approvisonnement
   shared:
     change_password:
       change_later: Changer plus tard
@@ -1683,7 +1694,7 @@ fr:
         no_purchase_orders: La liste des commandes est vide pour cette étape
       board:
         add_purchase_order: Ajouter un bon de commande
-        purchase_orders: Liste des commandes d'achats
+        purchase_orders: Liste des commandes d'approvisionnemt
       confirmed_purchase_orders:
         confirmed: Confirmée
       draft_purchase_orders:

@@ -13,6 +13,5 @@ $(document).ready(function(){
   $("#toggle-mobile-menu").click(function(){
     $(".mobile-menu").toggleClass('opacity-100');
   });
-
-  document.getElementById("hero-video").playbackRate = 0.5;
 });
+document.getElementById("hero-video").playbackRate = 0.5;
