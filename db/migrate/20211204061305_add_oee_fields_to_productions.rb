@@ -3,7 +3,7 @@ class AddOeeFieldsToProductions < ActiveRecord::Migration[5.2]
     add_column :productions, :performance, :float
     add_column :productions, :quality, :float
 
-    Production.find_each(&:save)
+    Production.last(1000).find_all(&:save)
   end
 
   def down
