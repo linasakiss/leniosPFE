@@ -1,0 +1,16 @@
+<ul class="p-1">
+  <% parent_workorder.children.each do |workorder|  %>
+    <div class="collapsible p-2 overflow-x-auto">
+      <div id="workorder-inline-<%= workorder.uuid %>">
+        <%= render 'workorder_inline', workorder: workorder, parent_workorder: parent_workorder %>
+      </div>
+      <div class="ml-4">
+        <%= render 'plan_workorder', parent_workorder: workorder %>
+      </div>
+    </div>
+    
+  <% end %>
+  <% parent_workorder.product.final_product_associations.where.not(component_id: parent_workorder.children.pluck(:product_id)).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
+    <%= render 'workorder_component_inline', association: association, parent_workorder: parent_workorder %>
+  <% end %>
+</ul>

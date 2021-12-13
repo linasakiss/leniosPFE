@@ -5,6 +5,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
+    @user.add_role(:production_admin)
     seed_product
     seed_customer
     seed_machine

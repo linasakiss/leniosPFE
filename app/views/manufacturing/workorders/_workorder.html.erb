@@ -1,67 +1,4 @@
 <div class="workorder card relative flex flex-col min-w-0 break-words bg-white rounded mb-1 xl:mb-0 pt-0 shadow-lg <%= 'internal' if workorder.internal %> <%= 'min-height' unless workorder.complete? %>" id="<%= dom_id(workorder) %>">
-  <% if false %>
-    <%= link_to icon('help_outline', 'grey-text'), manufacturing_workorder_path(workorder), remote: true, style: 'position: absolute;right: 20px;', class: 'loading-trigger' %>
-    <span class="status"><%= workorder_status_to_icon(workorder.status) if @current_company.manufacturing_operator_view_feature && workorder.machine.present? %></span>
-    <div class="row mb-0">
-      <div class="col s12">
-        <div class="quantity">
-          <small>
-            <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= formatted_number workorder.produced_quantity %></span> |
-            <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.internal ? (on_the_spot_edit workorder, :quantity, display_method: :quantity_rounded, callback: :toast_workorder_quantity_edited) : formatted_number(workorder.quantity) %></span>
-          </small>
-          
-          <% if workorder.production? %>
-            <div class="meter">
-              <span style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%"></span>
-            </div>
-          <% else %>
-            <div class="progress" style="margin:0.5rem 0 0.2rem 0">
-              <div class="determinate" style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%"></div>
-            </div>
-          <% end %>
-          
-          <span> <small><%= t('.quantity_to_produce') %> : </small> <strong><%= formatted_number(workorder.remaining) %></strong></span>
-        </div>
-        <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger' do %>
-          <span class="card-title"><%= workorder&.product&.name %></span>
-        <% end %>
-        <% if workorder.production? %>
-          <%= tag :br if workorder.estimated_finish_datetime %>
-          <small> <%= t('activerecord.attributes.workorder.estimated_finish_datetime') if workorder.estimated_finish_datetime %> : <%= "( #{l(workorder.estimated_finish_datetime, format: :short)} ) " if workorder.estimated_finish_datetime %></small>
-        <% end %>
-
-        <% if workorder.machine.blank? %>
-          <a class="waves-effect waves-light btn-small light-green activator" name="launch-production"> <%= 're' if workorder.complete? %><%= t('.launch') %></a>
-        <% else %>
-          <a class="waves-effect red lighten-1 waves-light btn-small activator" name="stop-production"><%= t('.stop') %></a>
-        <% end %>
-
-        <br>
-        <% if workorder.pending? %>
-          <%= render 'backend/products/operation_durations', product: workorder.product, quantity: workorder.remaining, inline: true, color: workorder.order.color, machine: workorder.machine %>
-        <% end %>
-
-        <div class="small-note mt-1">
-          <%= workorder.order.note %>
-        </div>
-
-        <div class="infos">
-          <% unless workorder.complete? %>
-            <%= "#{workorder&.user&.full_name}" %> <%= icon('person', 'tiny') %> |
-            <b> <%= t('.deadline') %>: </b><span class="<%= duedate_to_color(workorder.order.duedate) %>"><%= l(workorder.order.duedate, format: '%d %b') %> </span>
-
-            <br>
-
-            <%= t('.in_warehouses') %>: <b><big><%= formatted_number(workorder&.product&.quantity) %></b></big> |
-
-          <% end %>
-
-          <b> <%= t('.order') %>: </b><span style="background-color:#<%= workorder.order.color %>"> <%= workorder.order.customized_number %> </span>
-
-        </div>
-      </div>
-    </div>
-  <% end %>
   <div class="flex-auto p-3 text-left pl-6">
     <div class="flex flex-wrap">
       <div class="relative pt-1 w-full">
@@ -84,6 +21,9 @@
               <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.internal ? (on_the_spot_edit workorder, :quantity, display_method: :quantity_rounded, callback: :toast_workorder_quantity_edited) : formatted_number(workorder.quantity) %></span>
             </span>
           </div>
+          <% unless workorder.machine %>
+            <%= link_to icon('view_timeline'), schedule_workorder_manufacturing_workorder_path(workorder), class: "btn-floating btn-small waves-effect waves-light" %>
+          <% end %>
         </div>
         <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200">
           <div style="width:<%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>
@@ -109,11 +49,7 @@
             <%= icon('home', 'tiny inline-block align-middle') %> <span class="text-base"><%= formatted_number(workorder&.product&.quantity) %></span>
           </div>
         </div>
-        <% unless workorder.complete? || workorder.machine %>
-          <div class="text-center mt-4">
-            <%= render 'backend/products/operation_durations', product: workorder.product, quantity: workorder.remaining, inline: false, color: workorder.order.color, machine: workorder.machine %>
-          </div>
-        <% end %> 
+
       <% end %>
     </div>
 

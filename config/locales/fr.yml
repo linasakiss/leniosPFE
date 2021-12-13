@@ -1177,10 +1177,10 @@ fr:
         choose_downtime_issue: Choisir le type d'arrêt
         planned_downtime: Arrêt planifié ?
       global:
-        add_new_global_downtime: ajouter un nouveau temps d'arrêt global
-        choose_collaborator: choisir un collaborateur
-        choose_downtime_issue: choisir le problème de temps d'arrêt
-        planned_downtime: temps d'arrêt prévu
+        add_new_global_downtime: Ajouter un temps d'arrêt global
+        choose_collaborator: choisir un Opérateur
+        choose_downtime_issue: choisir le type d'arrêt
+        planned_downtime: Arrêt planifié ?
       header:
         destroy: Supprimer
         edit: Modifier
@@ -1296,6 +1296,8 @@ fr:
     workorders:
       add_production:
         success: Rapport de Production a été ajouté avec succés
+      create:
+        notice: O.F Créé avec succés!
       destroy:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
@@ -1326,6 +1328,7 @@ fr:
         close: Fermer
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       update:
+        notice: O.F Ordonnancé avec succés!
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
       workorder:
         add_production: Ajouter production
@@ -1333,10 +1336,7 @@ fr:
         choose_machine: Choisir une machine
         deadline: Delais
         delayed: En retard
-        in_warehouses: En Stock
         launch: Lancer
-        order: Commande
-        quantity_to_produce: Qte. à produire
         stop: Arrêter
         stop_this_production: Arrêter cette Production
         to_waiting: En Attente
@@ -1344,7 +1344,7 @@ fr:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
       workorder_components:
-        create_internal_workorder: Créer O.F interne
+        create_internal_workorder: Créer O.F
         thead:
           component: Composante
           create_internal_workorder: Créer un O.F interne
@@ -1361,6 +1361,9 @@ fr:
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         required_components: Matiére première / composantes requise
         total_quantity: Quantité totale
+      workorder_inline:
+        choose_machine: Choisir Machine
+        choose_operator: Choisir Opérateur
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepot

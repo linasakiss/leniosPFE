@@ -1,0 +1,50 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.workorders.board'), production_board_path %>
+    <%= bc_link @workorder.product.name + ' | ' + @workorder.id.to_s %>
+<% end %>
+
+<% if @current_company.manufacturing_smart_planner_feature %>
+  <% content_for :subnav do %>   
+    <div class="center-align">
+      <%= render 'partials/subnav_link', path: production_board_path, text: t('backend.breadcrumb.workorders.board'), icon_key: 'dashboard' %>
+    </div>
+  <% end %>
+<% end %>
+  
+
+<%= content_for :container_fluid do %>use container fluid<% end %>
+
+<div class="row">
+  <div class="panel">
+    <div class="panel-heading">
+      <div class="flex flex-wrap justify-between items-center">
+        <div>
+          <h4><%= @workorder.product.name %> </h4>
+        </div>
+        <div class="text-center">
+          <%= render 'backend/products/operation_durations', product: @workorder.product, quantity: @workorder.remaining, inline: true, color: @workorder.order.color, machine: @workorder.machine %>
+        </div>
+        <div class="my-3">
+          <p class="text-sm text-center text-gray-700 my-0 p-1">
+            <%= icon('shopping_cart', 'tiny inline-block align-middle') %> <span class="inline-block p-1"> <%= @workorder.order.customized_number %> </span>
+          </p>
+        </div>
+        <div class="<%= duedate_to_color(@workorder.order.duedate) %> px-2 py-1 ml-1 inline-block rounded"><%= l(@workorder.order.duedate, format: '%d %b') %> </div>
+        <div class="my-2 flex justify-between items-center">
+          <div class="flex flex-col text-center mr-4">
+            <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.required_quantity') %> </span>
+            <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number(@workorder.remaining) %></span>
+          </div>
+          <div class="flex flex-col text-center mr-4">
+            <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.total_required_quantity') %> </span>
+            <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number(@workorder.quantity) %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-body" id="planning-panel">
+      <%= render 'plan_workorder', parent_workorder: @workorder %>
+    </div>
+  </div>
+</div>

@@ -1,25 +1,28 @@
 <div class="modal-content">
   <div class="container center-align">
     <div class="modal-header">
-      <h4><%= @workorder.product.name %></h4>
+      <h4><%= @workorder.product&.name %></h4>
       <h3 class="center-align"><%= formatted_number(@workorder.quantity) %></h3>
       <%= t('.total_quantity') %>
     </div>
     <div class="modal-body">
       <% if @workorder.internal && user_has_role_production_admin? %>
-        <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %>
+        <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 absolute top-4 left-4" %>
       <%end%>
       <ul class="collapsible">
         <li class="active">
           <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
           <div class="collapsible-body">
-            <div class="p-6">
+            <div class="p-0" id="planning-panel">
               <% if @workorder.product.final_product_associations.count.zero? %>
                 <%= component :alert do %>
                   <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
                 <% end %>
               <% else %>
-                <%= render 'workorder_components' %>
+                <% @workorder.product.final_product_associations.includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
+                  <%= render 'workorder_component_inline', association: association, parent_workorder: @workorder %>
+                <% end %>
+              
               <% end %>
             </div>
           </div>

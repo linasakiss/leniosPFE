@@ -3,3 +3,6 @@ $('#modal-workorder').html("<%= j render 'manufacturing/workorders/workorder_ext
 $('.modal').modal();
 $('#modal-workorder').modal('open');
 $('#loading-bar').addClass('hide');
+$(".select2").select2({
+    dropdownParent: $('#modal-workorder')
+});

@@ -1,0 +1,46 @@
+<div class="relative p-2 border-b">
+  <div class="flex justify-between items-center">
+    <% component_remaining_quantity = association.proportion.to_f * parent_workorder.remaining.to_f %>
+    <div class="w-80 text-left">
+      <div class="inline-flex items-center bg-white leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+        <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, component_remaining_quantity) %>"><%= formatted_number(local_assigns[:association]&.component&.quantity.round(3)) %></span>
+        <span class="inline-flex px-2 truncate"><%= local_assigns[:association]&.component&.name %></span>
+      </div>
+    </div>
+    <div class="flex justify-between items-center">
+      <div class="flex flex-col text-center mr-4">
+        <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.required_quantity') %> </span>
+        <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number((local_assigns[:association].proportion.to_f * parent_workorder.remaining.to_f).round(3)) %></span>
+      </div>
+      <div class="flex flex-col text-center">
+        <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.total_required_quantity') %> </span>
+        <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number((local_assigns[:association].proportion.to_f * parent_workorder.quantity.to_f).round(3)) %></span>
+      </div>
+    </div>
+    
+    <% if association.component.is_semi_finished && parent_workorder.children.where(product: association.component).count.zero? %>
+      <div class="">
+        <%= component :edit_me do %>
+
+          <%= link_to t('manufacturing.workorders.workorder_components.create_internal_workorder'), '#', class: 'inline-block text-purple-500 bg-transparent border border-solid border-purple-500 hover:bg-purple-500 hover:text-white active:bg-purple-600 font-bold uppercase text-xs px-4 py-2 rounded-full outline-none focus:outline-none mr-1 mb-2 ease-linear transition-all duration-150 edit-me-activator w-full' %>
+          
+          <%= form_for @new_workorder, url: manufacturing_workorders_path(id: @workorder.id), method: :post, remote: true do |f| %>
+            <%= f.hidden_field :internal, value: true %>
+            <%= f.hidden_field :product_id, value: local_assigns[:association]&.component.id %>
+            <%= f.hidden_field :order_id, value: @workorder.order.id %>
+            <%= f.hidden_field :parent_uuid, value: parent_workorder.uuid %>
+            <div class="flex justify-between">
+              <div class="input-field m-0">
+                <%= f.number_field :quantity, value: component_remaining_quantity, step: 0.001 %>
+                <%= f.label :quantity, class: 'active' %>
+              </div>
+              <div>
+                <%= f.submit 'OK', class: 'btn-floating' %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

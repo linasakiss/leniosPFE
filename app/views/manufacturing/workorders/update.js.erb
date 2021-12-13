@@ -1,0 +1,13 @@
+$("#workorder-inline-<%= @workorder.uuid %>").html("<%= j render 'manufacturing/workorders/workorder_inline', workorder: @workorder, parent_workorder: @workorder.parent %>");
+
+$(".select2").select2({
+    dropdownParent: $('#planning-panel')
+});
+
+$('.tooltipped').tooltip();
+
+M.toast({
+  html: "<%= t(".notice") %>",
+  displayLength: 2000
+});
+

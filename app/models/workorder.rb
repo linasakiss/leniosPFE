@@ -7,8 +7,9 @@ class Workorder < ApplicationRecord
   belongs_to :user, optional: true
   belongs_to :machine, optional: true
   belongs_to :parent, class_name: 'Workorder', primary_key: :uuid, foreign_key: :parent_uuid, optional: true, inverse_of: :children
-  has_many :children, class_name: 'Workorder', foreign_key: :parent_uuid, dependent: :nullify, inverse_of: :parent
+  has_many :children, class_name: 'Workorder', primary_key: :uuid, foreign_key: :parent_uuid, dependent: :nullify, inverse_of: :parent
   has_many :productions, dependent: :nullify
+  has_many :downtimes_workorders, dependent: :destroy
 
   delegate :duedate, to: :order
 

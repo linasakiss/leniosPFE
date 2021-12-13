@@ -15,9 +15,7 @@ FactoryBot.define do
     f.password   { @pass = Faker::Internet.password }
     f.password_confirmation { @pass }
 
-    factory :administrator do
-      after(:create) { |user| user.add_role(:administrator) }
-    end
+    after(:create) { |user| user.add_role(:administrator) }
   end
 
   factory :production_user, class: 'User' do |f|

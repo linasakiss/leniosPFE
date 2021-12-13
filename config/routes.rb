@@ -302,6 +302,7 @@ Rails.application.routes.draw do
 
         member do
           get 'new_production_modal', format: :js
+          get 'schedule_workorder'
         end
 
         collection do

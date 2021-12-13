@@ -1,6 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
-    before_action :set_workorder, only: %i[update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
+    before_action :set_workorder, only: %i[schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
     can_edit_on_the_spot is_allowed: :check_edit_workorder_quantity_access
 
     def production_board
@@ -31,15 +31,24 @@ module Manufacturing
 
     def create
       Workorder.create(workorder_params)
-      redirect_to production_board_path
+      @new_workorder = Workorder.new
+    end
+
+    def schedule_workorder
+      @new_workorder = Workorder.new
     end
 
     def update
-      if workorder_params[:machine_id].empty?
-        redirect_to production_board_path, alert: t('.select_machine_to_start_production')
-      else
-        @workorder.update(workorder_params)
-        redirect_to production_board_path
+      respond_to do |format|
+        format.html do
+          if workorder_params[:machine_id].empty?
+            redirect_to production_board_path, alert: t('.select_machine_to_start_production')
+          else
+            @workorder.update(workorder_params)
+            redirect_to production_board_path
+          end
+        end
+        format.js { @workorder.update(workorder_params) }
       end
     end
 

@@ -1296,6 +1296,8 @@ de:
     workorders:
       add_production:
         success: Produktionsbericht wurde erfolgreich hinzugefügt.
+      create:
+        notice: Arbeitsauftrag wurde erfolgreich erstellt!
       destroy:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
@@ -1326,6 +1328,7 @@ de:
         close: Schließen
         this_product_has_no_components_defined: Rohrmaterial oder die Komponenten sind nicht definiert für diesen Produkt.
       update:
+        notice: Arbeitsauftrag wurde erfolgreich zugewiesen!
         select_machine_to_start_production: Bitte wählen Sie eine Maschine aus, um die Produktion zu starten!
       workorder:
         add_production: Produktion hinzufügen
@@ -1333,10 +1336,7 @@ de:
         choose_machine: Wählen Sie eine Maschine
         deadline: Verzögerungen
         delayed: Verspätet
-        in_warehouses: Auf Lager
         launch: Start
-        order: bestellen
-        quantity_to_produce: Anz. zu produzieren
         stop: Anhalten
         stop_this_production: Produktion anhalten
         to_waiting: Ausstehend
@@ -1361,6 +1361,9 @@ de:
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Komponenten sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         required_components: Rohmaterial / Komponenten erforderlich
         total_quantity: Gesamtmenge
+      workorder_inline:
+        choose_machine: Maschine Auswählen
+        choose_operator: Produktionsmitarbeiter Auswählen
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
