@@ -139,7 +139,8 @@
                         </div>
                         <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
                             <h5 class="color--white"><%= t('.footer.bottom.leanios_company.title') %></h5>
-                            <%= link_to t('.footer.bottom.leanios_company.who_are_we'), who_are_we_path , class: "nav-link" %>
+                            <p><%= link_to t('.footer.bottom.leanios_company.who_are_we'), who_are_we_path %></p>
+                            <p> <%= link_to t('.footer.bottom.information.cookies') , cookies_consent_path %></p>
                         </div>
                         <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
                             <h5 class="color--white"><%= t('.footer.bottom.follow_us.title') %></h5>
@@ -155,7 +156,6 @@
                     </div>
                 </div>
             </div>
-            <script id="CookieDeclaration" src="https://consent.cookiebot.com/bb6efedd-2115-4f8d-9892-d2b7831c1236/cd.js" type="text/javascript" async></script>
         </footer>
     <% end %>
     <%= render 'cookies_eu/consent_banner' , link: 'https://share.nuclino.com/p/Cookie-Policy-for-Leanios-GMBH-V-20-1QXKsWjLxKKaDA_nR9_1e5', target: '_blank'%>

@@ -960,6 +960,9 @@ fr:
   edit: modifier
   frontend:
     pages:
+      cookies_consent:
+        cookies_declaration: Déclaration relative aux cookies
+        cookies_statement: Consentement de cookies utilisés
       index:
         beta_partner: Essayer Leanios Maintenant
         bivision_pricing: Tarifs ​​de Leanios
@@ -1110,6 +1113,7 @@ fr:
           follow_us:
             title: Nous Suivre
           information:
+            cookies: Déclaration relative aux cookies
             frequent_questions: Questions Fréquentes
             how_to_join: Comment nous rejoindre ?
             our_team: Notre Equipe
