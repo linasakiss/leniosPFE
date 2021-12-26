@@ -35,9 +35,14 @@ module Oee
     end
 
     def total_opening_time(since, till)
-      till = Time.zone.now if till.today?
-      time_diff = till - since
-      time_diff_in_days = time_diff.to_f / 1.day
+      if till.today?
+        till = Time.zone.now
+        time_diff = till - since
+        time_diff_in_days = time_diff.to_f / 1.day
+      else
+        time_diff_in_days = time_diff
+      end
+
       time_diff_in_hours = time_diff_in_days * @current_company.opening_hours_per_day
       if @filter_params[:user_id].present?
         shift_duration = (@current_company.opening_hours_per_day / @current_company.number_of_shifts_per_day).to_i
