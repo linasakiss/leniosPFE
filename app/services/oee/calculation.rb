@@ -40,7 +40,7 @@ module Oee
         time_diff = till - since
         time_diff_in_days = time_diff.to_f / 1.day
       else
-        time_diff_in_days = time_diff
+        time_diff_in_days = till - since
       end
 
       time_diff_in_hours = time_diff_in_days * @current_company.opening_hours_per_day
