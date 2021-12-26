@@ -2,6 +2,8 @@ class DowntimeIssue < ApplicationRecord
   validates :name, presence: true, unless: ->(downtime_issue) { downtime_issue.slug.present? }
   validates :name, uniqueness: { message: :exists_already }, unless: ->(downtime_issue) { downtime_issue.slug.present? }
 
+  enum oee_type: { affecting_availability: 0, affecting_performance: 1 }
+
   def safe_name
     translated_slug = slug.present? ? I18n.t("defaults.downtime_issues.#{slug}") : nil
     name.presence || translated_slug

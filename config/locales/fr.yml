@@ -65,6 +65,10 @@ fr:
         user: Opérateur
       downtime_issue:
         name: Nom
+        oee_type: Affecte le TRS/TRG
+        oee_types:
+          affecting_availability: Taux de disponibilté
+          affecting_performance: Taux de performance
       inventory:
         agree: Valider
         bad_quantity: Seuil Quantitée a Marquer en rouge

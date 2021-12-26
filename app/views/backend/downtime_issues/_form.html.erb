@@ -17,6 +17,11 @@
         <%= f.text_field :name, value: @downtime_issue.safe_name %>
     </div>
     <br>
+    <div class="input-field" >
+        <i class="material-icons prefix">timeline</i>
+        <%= f.label :oee_type, class: 'active' %>
+        <%= f.collection_select :oee_type, DowntimeIssue.oee_types.map {|oee_type| [t("activerecord.attributes.downtime_issue.oee_types.#{oee_type.first}"), oee_type.first]}, :last, :first %></td>
+    </div>
     
     <br>
     <div class="actions">

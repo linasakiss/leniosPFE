@@ -8,6 +8,7 @@ class Machine < ApplicationRecord
   has_many :downtimes, dependent: :destroy
 
   validates :name, presence: true
+  validates :name, uniqueness: true
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

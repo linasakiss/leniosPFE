@@ -57,11 +57,16 @@ class Company < ApplicationRecord
     production_auto_sync_raw_material_stock Boolean, default: false
     production_auto_sync_raw_material_default_warehouse_id Integer
 
-    # Custom
+    # Orders / Production Board
     production_display_pending_orders_in_production_board Boolean, default: true
 
     # Global / General
     timezone String, default: 'Africa/Tunis'
+
+    # OEE related
+    opening_days_per_week Integer, default: 7 # logic in Oee::Calculation to be done
+    opening_hours_per_day Integer, default: 24
+    number_of_shifts_per_day Integer, default: 3
   end
 
   store_attributes :features do

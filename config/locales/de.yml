@@ -65,6 +65,10 @@ de:
         user: Machienenbediener
       downtime_issue:
         name: Name
+        oee_type: OEE Einfluss
+        oee_types:
+          affecting_availability: beeinflusst Verfügbarkeit
+          affecting_performance: beeinflusst Leistung
       inventory:
         agree: Weiter
         bad_quantity: Seuil Quantitée a Marquer en rouge

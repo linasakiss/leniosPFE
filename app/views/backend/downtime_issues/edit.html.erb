@@ -1,7 +1,7 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.downtime_issues.index'), downtime_issues_path %>
-    <%= bc_link @downtime_issue.name %>
+    <%= bc_link @downtime_issue.safe_name %>
     <%= bc_link t('backend.breadcrumb.downtime_issues.edit') %>
 <% end %>
 

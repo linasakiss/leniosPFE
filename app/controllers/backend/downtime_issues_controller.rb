@@ -60,7 +60,7 @@ module Backend
     end
 
     def downtime_issue_params
-      params.require(:downtime_issue).permit(:name, :text)
+      params.require(:downtime_issue).permit(:name, :text, :oee_type)
     end
   end
 end

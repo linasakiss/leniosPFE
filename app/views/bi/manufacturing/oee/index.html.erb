@@ -38,11 +38,10 @@
         <div class="panel-body">
           <%= column_chart({ "#{t('.performance')}": performance, "#{t('.quality')}": @machine_qualities[machine_name], "#{t('.availability')}": @machine_availabilities[machine_name] }, height: "250px", max: 100, colors: ['#1976d2']) %>
           <br>
-          <% oee_rate =  ((performance *  @machine_qualities[machine_name] * @machine_availabilities[machine_name]).round(2) / 10000).round(2) %>
           <div class="pl-6 p-2 pt-0">
-            <%= t('.oee') %>: <h2><%= oee_rate %> %</h2>
+            <%= t('.oee') %>: <h2><%= @machine_oees[machine_name] %> %</h2>
             <div class="progress" style="margin:0.5rem 0 0.2rem 0;height:8px">
-              <div class="determinate" style="width: <%= oee_rate %>%"></div>
+              <div class="determinate" style="width: <%= @machine_oees[machine_name] %>%"></div>
             </div>
           </div>
         </div>

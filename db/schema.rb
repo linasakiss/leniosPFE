@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_12_04_061305) do
+ActiveRecord::Schema.define(version: 2021_12_19_223800) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -199,6 +199,7 @@ ActiveRecord::Schema.define(version: 2021_12_04_061305) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "slug"
+    t.integer "oee_type", default: 0
   end
 
   create_table "downtimes", force: :cascade do |t|
@@ -272,6 +273,7 @@ ActiveRecord::Schema.define(version: 2021_12_04_061305) do
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.index ["company_id"], name: "index_machines_on_company_id"
+    t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
   end
 
