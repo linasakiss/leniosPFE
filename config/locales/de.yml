@@ -69,6 +69,13 @@ de:
         oee_types:
           affecting_availability: beeinflusst Verfügbarkeit
           affecting_performance: beeinflusst Leistung
+      goal:
+        action: Bearbeiten
+        cumulated_ytd: Kumuliert
+        current: Realisiert
+        goalable: Subjekt
+        name: Ziel Beschreibung
+        target: Zielwert
       inventory:
         agree: Weiter
         bad_quantity: Seuil Quantitée a Marquer en rouge
@@ -138,6 +145,7 @@ de:
       product_category:
         final_product: Fertig Produkte
         name: Bezeichnung
+        products: Artikeln
         raw_material: Rohrmaterial
       production:
         capacity: Kapazität (Stk / Std)
@@ -279,6 +287,7 @@ de:
       delivery_note: Lieferschein
       downtime: Ausfallzeit
       downtime_issue: Ausfallzeit Ursachen
+      goal: Ziel
       inventory: Inventar
       order: Bestellung
       portal: Portal
@@ -438,6 +447,10 @@ de:
         index: Ausfallzeit Ursachen
         new: Neu
       edit: Bearbeiten
+      goals:
+        index: Ziele
+        new: Hinzufügen
+        update: Bearbeiten
       inventory_items:
         new: Artikel hinzufügen
       machines:
@@ -887,6 +900,25 @@ de:
         final_product: Fertiges Produkt
         raw_material: Rohstoff
   bi:
+    goals:
+      create:
+        notice: Ziel wurde erfolgreich hinzugefügt
+      destroy:
+        notice: Ziel wurde gelöscht
+      edit:
+        back: Zurück
+        panel_heading: Ziel bearbeiten
+      goal:
+        confirm: Sind sie sicher?
+        last_year: Leztes jahr
+      index:
+        add_goal: Ziel hinzufügen
+        no_goals: Fügen Sie erst Ziele hinzu.
+      new:
+        back: Zurück
+        panel_heading: Ziel hinzufügen
+      update:
+        notice: Ziel wurde erfolgreich bearbeitet
     manufacturing:
       machines:
         index:
@@ -943,6 +975,24 @@ de:
           no_raw_material_categories: Sie haben noch keine Kategorien, die als Rohmaterial markiert sind.
           waste_rate: Abfallrate
           wasted_quantity: Abfall Menge
+    pages:
+      index:
+        custom:
+          browse: Zum Dashboard
+          description: "(Sie haben noch kein custom Dashboard)"
+          title: Personalisierte Dashboard
+        goals:
+          browse: Ziele verfolgen
+          description: Ziele für Ihre Produkte, Teams und Produktionslinien setzen und verfolgen
+          title: Ziele
+        inventory:
+          browse: Daten durchsuchen
+          description: Daten und Warenbewegungen erkunden
+          title: Inventory Data
+        production:
+          browse: Daten durchsuchen
+          description: Produktionsdaten und KPIs durchsuchen
+          title: Production Data
     shared:
       blank:
         no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern

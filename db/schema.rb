@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_12_19_223800) do
+ActiveRecord::Schema.define(version: 2021_12_27_180651) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -233,6 +233,19 @@ ActiveRecord::Schema.define(version: 2021_12_19_223800) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "goals", force: :cascade do |t|
+    t.string "name"
+    t.string "goalable_type"
+    t.bigint "goalable_id"
+    t.integer "goal_type"
+    t.integer "goal_timeframe"
+    t.float "target"
+    t.jsonb "settings", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["goalable_type", "goalable_id"], name: "index_goals_on_goalable_type_and_goalable_id"
   end
 
   create_table "inventories", force: :cascade do |t|

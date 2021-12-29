@@ -16,6 +16,11 @@
         <%= f.label :name %>
         <%= f.text_field :name %>
     </div>
+    
+     
+      <%= f.label :products %>
+      <%= f.collection_select :product_ids, Product.all, :uuid, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
+  
     <div class="row input-field">
       <div class="col s12 m6 offset-s2 offset-m2">
         <%= f.label :color, t('.choose_color') %>
@@ -25,13 +30,13 @@
     </div>
     <br>
     <div class="row input-field">
-        <div class="col s12 m5 offset-s2 offset-m2">
+        <div class="col s12 m5 offset-m2">
             <label>
                 <%= f.check_box :final_product %>
                 <span><b><%= f.label :final_product %></b></span>
             </label>
          </div>
-         <div class="col s12 m5 offset-s2 offset-m2">
+         <div class="col s12 m5">
             <label>
                 <%= f.check_box :raw_material %>
                 <span><b><%= f.label :raw_material %> </b> </span>

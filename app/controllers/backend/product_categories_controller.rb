@@ -54,7 +54,7 @@ module Backend
     end
 
     def product_category_params
-      params.require(:product_category).permit(:name, :final_product, :raw_material, :color)
+      params.require(:product_category).permit(:name, :final_product, :raw_material, :color, product_ids: [])
     end
   end
 end

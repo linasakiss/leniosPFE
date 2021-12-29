@@ -89,7 +89,7 @@
 
   <% unless @current_company.company_type.customer? %>
     <div class="col s12 m6 xl4">
-      <%= link_to bi_manufacturing_products_path do%>
+      <%= link_to bi_path do%>
         <div class="card bivision-border hoverable module-card video-bg-color" >
           <div class="card-image bivision-border">
             <%= video_tag 'animations/bi_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>

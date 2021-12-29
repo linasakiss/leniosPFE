@@ -1,0 +1,36 @@
+<%= form_for [:bi, @goal] do |f| %>
+    <% if @goal.errors.any? %>
+        <div id="error_explanation">
+            <h2><%= pluralize(@goal.errors.count, "error") %> prohibited this app from being saved:</h2>
+
+            <ul>
+                <% @goal.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
+
+    <div class="input-field" >
+        <i class="material-icons prefix">category</i>
+        <%= f.label :name %>
+        <%= f.text_field :name %>
+    </div>
+    <div class="input-field p-4">
+      <p> <%= f.label :goalable %></p>
+      <%= f.collection_select :goalable_id, ProductCategory.all, :id, :name, {}, class: 'select2 browser-default'  %>
+    </div>
+    <%= f.hidden_field :goalable_type, value: 'ProductCategory' %>
+    <%= f.hidden_field :goal_type, value: :production_quantity %>
+    <%= f.hidden_field :goal_timeframe, value: :monthly %>
+    <div class="input-field" >
+        <i class="material-icons prefix">track_changes</i>
+        <%= f.label :target %>
+        <%= f.number_field :target, step: 0.001 %>
+    </div>
+    <br>
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+    <br>
+<% end %>

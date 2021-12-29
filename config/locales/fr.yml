@@ -69,6 +69,13 @@ fr:
         oee_types:
           affecting_availability: Taux de disponibilté
           affecting_performance: Taux de performance
+      goal:
+        action: Action
+        cumulated_ytd: Cumulé
+        current: Réalisé
+        goalable: Sujet
+        name: Désig. Objectif
+        target: Objectif
       inventory:
         agree: Valider
         bad_quantity: Seuil Quantitée a Marquer en rouge
@@ -138,6 +145,7 @@ fr:
       product_category:
         final_product: Produits finis
         name: Name
+        products: Articles
         raw_material: Matière première
       production:
         capacity: Capacité (pcs/h)
@@ -279,6 +287,7 @@ fr:
       delivery_note: Bon de Livraison
       downtime: Temps d’arrêt
       downtime_issue: Type d’arrêt
+      goal: Objectif
       inventory: Inventaire
       order: Commande
       portal: Portail
@@ -438,6 +447,10 @@ fr:
         index: Liste des types d'arrêt
         new: Nouveau
       edit: Modifier
+      goals:
+        index: Objectifs
+        new: Ajouter
+        update: Modifier
       inventory_items:
         new: Ajouter article
       machines:
@@ -887,6 +900,25 @@ fr:
         final_product: Produit Fini
         raw_material: Matiere Premiere
   bi:
+    goals:
+      create:
+        notice: Objectif ajouté avec succés
+      destroy:
+        notice: L'objectif a été detruit
+      edit:
+        back: Retour
+        panel_heading: Modifier l'objectif
+      goal:
+        confirm: Etes-vous sure de vouloir supprimer cet objectif?
+        last_year: L'année dernière
+      index:
+        add_goal: Ajouter Objectif
+        no_goals: Aucun Objectif créé. Commencer par en  ajouter un.
+      new:
+        back: Retour
+        panel_heading: Ajouter un objectif
+      update:
+        notice: Objectif mis à jour avec succés
     manufacturing:
       machines:
         index:
@@ -943,6 +975,24 @@ fr:
           no_raw_material_categories: Vous n'avez pas encore des catégories marqués comme matière première
           waste_rate: Taux de déchet
           wasted_quantity: Qté Déchet
+    pages:
+      index:
+        custom:
+          browse: Vers le tableau
+          description: "(vous n'avez pas encore de tableau personalisé)"
+          title: Tableau de bord personalisé
+        goals:
+          browse: Explorer les objectifs
+          description: Fixer et suivre des objectifs pour vos familles de produits
+          title: Objectifs
+        inventory:
+          browse: "(Bientôt disponible)"
+          description: Explorer les données et mouvements de stock (Bientôt disponible)
+          title: Inventory Data
+        production:
+          browse: Explorer les données
+          description: Explorer les données et les KPIs de production
+          title: Production Data
     shared:
       blank:
         no_data: Pas de données pour la période ou les filtres selectionnés

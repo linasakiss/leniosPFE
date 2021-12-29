@@ -5,6 +5,10 @@ class ProductCategory < ApplicationRecord
   has_many :products_categories, foreign_key: :product_category_uuid, primary_key: :uuid, inverse_of: :product_category, dependent: :destroy
   has_many :products, through: :products_categories
 
+  has_many :goals, as: :goalable, dependent: :destroy, inverse_of: :goalable
+
+  accepts_nested_attributes_for :products, allow_destroy: true
+
   after_commit :add_color, on: :create
 
   def self.filtred_params(params)

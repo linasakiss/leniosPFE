@@ -1,0 +1,95 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi') %>
+<% end %>
+
+<div class="mt-16 xl:mt-32 relative mb-4">
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+    <div class="snap-center">
+        <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-3xl">
+          <img 
+            src="https://images.unsplash.com/photo-1581574919402-5b7d733224d6?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80" 
+            alt="" 
+            class="absolute inset-0 w-full h-full object-cover object-bottom" 
+          />
+          <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-black" ></div>
+          <div class="relative h-80 w-[768px] p-12 flex flex-col justify-between items-start">
+            <div>
+              <p class="font-medium text-white"><%= t('.goals.title') %></p>
+              <h2 class="mt-3 w-full xl:w-2/3 text-3xl font-semibold tracking-tight text-white">
+                <%= t('.goals.description') %>
+              </h2>
+            </div>
+            <%= link_to bi_goals_path, class: 'px-4 py-3 rounded-lg bg-white text-slate-900 text-sm font-medium' do %>
+              <%= t('.goals.browse') %>
+            <% end %>
+          </div>
+        </div>
+    </div>
+     <div class="snap-center">
+        <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-3xl">
+          <img 
+            src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1706&q=80" 
+            alt="" 
+            class="absolute inset-0 w-full h-full object-cover object-bottom" 
+          />
+          <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-black" ></div>
+          <div class="relative h-80 w-[768px] p-12 flex flex-col justify-between items-start">
+            <div>
+              <p class="font-medium text-white"><%= t('.production.title') %></p>
+              <h2 class="mt-3 w-full xl:w-2/3 text-3xl font-semibold tracking-tight text-white">
+                <%= t('.production.description') %>
+              </h2>
+            </div>
+            <%= link_to bi_manufacturing_products_path, class: 'px-4 py-3 rounded-lg bg-white text-slate-900 text-sm font-medium' do %>
+              <%= t('.production.browse') %>
+            <% end %>
+          </div>
+        </div>
+    </div>
+    <div class="snap-center">
+        <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-3xl">
+          <img 
+            src="https://images.unsplash.com/photo-1553413077-190dd305871c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1035&q=80" 
+            alt="" 
+            class="absolute inset-0 w-full h-full object-cover object-top" 
+          />
+          <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-black" ></div>
+          <div class="relative h-80 w-[768px] p-12 flex flex-col justify-between items-start">
+            <div>
+              <p class="font-medium text-white"><%= t('.inventory.title') %></p>
+              <h2 class="mt-3 w-full xl:w-2/3 text-3xl font-semibold tracking-tight text-white">
+                <%= t('.inventory.description') %>
+              </h2>
+            </div>
+            <a href="#" class="px-4 py-3 rounded-lg bg-white text-slate-900 text-sm font-medium">
+              <%= t('.inventory.browse') %>
+            </a>
+          </div>
+        </div>
+    </div>
+     <div class="snap-center">
+        <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-3xl">
+          <img 
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80" 
+            alt="" 
+            class="absolute inset-0 w-full h-full object-cover object-bottom" 
+          />
+          <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-black" ></div>
+          <div class="relative h-80 w-[768px] p-12 flex flex-col justify-between items-start">
+            <div>
+              <p class="font-medium text-white"><%= t('.custom.title') %></p>
+              <h2 class="mt-3 w-full xl:w-2/3 text-3xl font-semibold tracking-tight text-white">
+                <%= t('.custom.description') %>
+              </h2>
+            </div>
+            <% if false %>
+              <a href="#" class="px-4 py-3 rounded-lg bg-white text-slate-900 text-sm font-medium">
+                <%= t('.custom.browse') %>
+              </a>
+            <% end %>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>
