@@ -40,7 +40,7 @@
                         <table class="highlight responsive-table">
                         <%= render 'backend/transactions/header', show_warehouse: true %>
                         <tbody>
-                            <%= render partial: 'backend/transactions/transaction', collection: @product.transactions.includes(:product, :warehouse, :user, :transactionable), locals: { show_warehouse: true } %>
+                            <%= render partial: 'backend/transactions/transaction', collection: @product.transactions.includes(:product, :warehouse, :user, :transactionable).last(20).reverse, locals: { show_warehouse: true } %>
                         </tbody>
                         </table>
                         <br>
@@ -64,7 +64,7 @@
                             <table class="highlight responsive-table">
                             <%= render 'manufacturing/productions/header' %>
                             <tbody>
-                                <%= render partial: 'backend/productions/production', collection: @product.productions.includes(:order, :machine, :user, :product)  %>
+                                <%= render partial: 'backend/productions/production', collection: @product.productions.includes(:order, :machine, :user, :product).last(20)  %>
 
                             </tbody>
                             </table>

@@ -1,5 +1,5 @@
 class Transaction < ApplicationRecord
-  default_scope { order('date DESC NULLS LAST') }
+  scope :ordred, -> { order('date DESC NULLS LAST') }
 
   belongs_to :warehouse
   belongs_to :product
@@ -24,11 +24,15 @@ class Transaction < ApplicationRecord
 
     result = current_scope || self
 
+    result = result.includes(:warehouse, :product, :user)
+
     if params[:search].present?
-      result = result
-               .joins(:warehouse, :product, :user)
-               .where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
+      result = result.where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
     end
+
+    result = result.where('transactions.date >= ?', params[:since]) if params[:since]
+
+    result = result.where('transactions.date <= ?', params[:till]) if params[:till]
 
     result
   end

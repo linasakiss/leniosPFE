@@ -62,9 +62,9 @@
                 <%= t('.inventory.description') %>
               </h2>
             </div>
-            <a href="#" class="px-4 py-3 rounded-lg bg-white text-slate-900 text-sm font-medium">
+            <%= link_to bi_stock_warehouses_path, class: 'px-4 py-3 rounded-lg bg-white text-slate-900 text-sm font-medium' do %>
               <%= t('.inventory.browse') %>
-            </a>
+            <% end %>
           </div>
         </div>
     </div>

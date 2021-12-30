@@ -9,12 +9,13 @@ class DemandLineItem < ApplicationRecord
 
   def self.records_grouped_by_calander_week(field = 'created_at')
     all.each_with_object({}) do |line_item, hash|
-      hash[line_item.send(field).strftime('%U').to_i] = [] unless hash[line_item.send(field).strftime('%U').to_i]
-      hash[line_item.send(field).strftime('%U').to_i] << line_item
+      week_nbr = line_item.send(field).strftime('%U').to_i.zero? ? 52 : line_item.send(field).strftime('%U').to_i
+      hash[week_nbr] = [] unless hash[line_item.send(field).strftime('%U').to_i]
+      hash[week_nbr] << line_item
     end
   end
 
   def duedate_week_number
-    duedate.strftime('%U').to_i
+    duedate.strftime('%U').to_i.zero? ? 52 : duedate.strftime('%U').to_i
   end
 end

@@ -197,6 +197,9 @@ de:
         telephone: Telefon
       transactions:
         created_at: Erstellt am
+        inbound_quantity: Wareneingang
+        outbound_quantity: Warenausgang
+        product: Artikel
         quantity: Menge
         remaining_quantity: verbleibende Menge
         transactionable: veknüpft mit
@@ -996,6 +999,12 @@ de:
     shared:
       blank:
         no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern
+    stock:
+      shared:
+        navigation:
+          by_warehouse: Bei Lager
+          since: Seit
+          till: Bis
   components:
     alert:
       tooltip:

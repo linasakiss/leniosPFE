@@ -1,0 +1,43 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path %>
+  <%= bc_link t('backend.breadcrumb.warehouses.index') %>
+<% end %>
+
+<%= render 'bi/stock/shared/navigation', search_path: bi_stock_warehouses_path, compare_feature: false %>
+
+<div class="row mt-2">
+  <% @warehouses_products_inbound_quantity.sort.each do |warehouse, inbound_quantities| %>
+    <div class="col s12 m6 xl6">
+      <div class="panel" >
+        <div class="panel-heading center-align">
+          <h4><%= warehouse %></h4>
+        </div>
+        <div class="panel-body pt-0 scroll-y" style="height:350px">
+          <% if inbound_quantities.any? %>
+            <table class="highlight responsive-table">
+              <thead>
+                <tr>
+                  <th><%= t('activerecord.attributes.transactions.product') %></th>
+                  <th><%= t('activerecord.attributes.transactions.inbound_quantity') %></th>
+                  <th><%= t('activerecord.attributes.transactions.outbound_quantity') %></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% inbound_quantities.each do |product, quantity| %>
+                  <tr>
+                    <td><%= product %></td>
+                    <td class="p-2"><%= transaction_type_icon('in') %> <%= formatted_number(quantity) %></td>
+                    <td class="p-2"><%= transaction_type_icon('out') %> <%= formatted_number @warehouses_products_outbound_quantity[warehouse][product]&.round(2) || 0 %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          <% else %>
+            <%= render 'bi/shared/blank' %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

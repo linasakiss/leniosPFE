@@ -197,6 +197,9 @@ fr:
         telephone: téléphone
       transactions:
         created_at: crée le
+        inbound_quantity: Entrée / Réception
+        outbound_quantity: Sortie / Livraison
+        product: Article
         quantity: Quantitée
         remaining_quantity: Quantitée restante
         transactionable: Relié à
@@ -986,8 +989,8 @@ fr:
           description: Fixer et suivre des objectifs pour vos familles de produits
           title: Objectifs
         inventory:
-          browse: "(Bientôt disponible)"
-          description: Explorer les données et mouvements de stock (Bientôt disponible)
+          browse: Explorer les données
+          description: Explorer les données et mouvements de stock
           title: Inventory Data
         production:
           browse: Explorer les données
@@ -996,6 +999,12 @@ fr:
     shared:
       blank:
         no_data: Pas de données pour la période ou les filtres selectionnés
+    stock:
+      shared:
+        navigation:
+          by_warehouse: Par Stock
+          since: Du
+          till: Jusqu'au
   components:
     alert:
       tooltip:

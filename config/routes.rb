@@ -213,8 +213,14 @@ Rails.application.routes.draw do
     # Stock : Module
 
     namespace :bi do
-      resources :goals, except: [:show]
       get '/', to: 'pages#index'
+
+      resources :goals, except: [:show]
+
+      namespace :stock do
+        resources :warehouses, only: [:index]
+      end
+
       namespace :manufacturing do
         resources :products, only: [:index] do
           collection do

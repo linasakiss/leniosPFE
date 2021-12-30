@@ -99,8 +99,9 @@ class Workorder < ApplicationRecord
 
   def self.records_grouped_by_calander_week(field = 'created_at')
     all.includes(:order).order('orders.duedate ASC, workorders.step ASC').each_with_object({}) do |workorder, hash|
-      hash[workorder.send(field).strftime('%U').to_i] = [] unless hash[workorder.send(field).strftime('%U').to_i]
-      hash[workorder.send(field).strftime('%U').to_i] << workorder
+      week_number = workorder.send(field).strftime('%U').to_i.zero? ? 52 : workorder.send(field).strftime('%U').to_i
+      hash[week_number] = [] unless hash[week_number]
+      hash[week_number] << workorder
     end
   end
 
