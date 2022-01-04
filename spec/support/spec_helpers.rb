@@ -194,6 +194,12 @@ module SpecHelpers
     end
   end
 
+  def seed_subscription_type
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @subscription_type = create(:subscription_type)
+    end
+  end
+
   def formatted_number(number)
     number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
   end
