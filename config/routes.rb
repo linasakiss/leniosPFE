@@ -42,6 +42,7 @@ Rails.application.routes.draw do
       get '/production_chart', to: 'companies#production_chart'
       get '/workorder_chart', to: 'companies#workorder_chart'
       get '/transaction_chart', to: 'companies#transaction_chart'
+      get '/usage_limits', to: 'companies#usage_limits'
     end
     resources :partner_requests, only: %i[index update]
     resources :adminusers do

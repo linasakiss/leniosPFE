@@ -3,6 +3,7 @@ module Admin
     before_action :find_company, only: %i[show edit update production_chart workorder_chart transaction_chart]
     before_action :find_company_types
     around_action :choose_tenant, only: %i[show production_chart workorder_chart transaction_chart]
+    before_action :usage_limits, only: [:show]
 
     def new
       @company = Company.new
@@ -24,6 +25,25 @@ module Admin
     def show
       @subscriptions = Subscription.where(company_id: params[:id])
       @employees = User.all
+    end
+
+    def usage_limits
+      Apartment::Tenant.switch(@company.subdomain) do
+        @orders = Order.group_by_month(:created_at).count
+        @productions = Production.group_by_month(:created_at).count
+        @transactions = Transaction.group(:date).count
+        @portals = Portal.group_by_month(:created_at).count
+      end
+      Apartment::Tenant.switch('public') do
+        @max_orders = Subscription.where(company_id: params[:id]).last&.subscription_type&.max_orders
+        @max_productions = Subscription.where(company_id: params[:id]).last&.subscription_type&.max_productions
+        @max_transactions = Subscription.where(company_id: params[:id]).last&.subscription_type&.max_warehouse_transactions
+        @max_portals = Subscription.where(company_id: params[:id]).last&.subscription_type&.max_portals
+      end
+      @orders_limit = limit_counter(@orders, @max_orders)
+      @productions_limit = limit_counter(@productions, @max_productions)
+      @transactions_limit = limit_counter(@transactions, @max_transactions)
+      @portals_limit = limit_counter(@portals, @max_portals)
     end
 
     def production_chart
@@ -64,6 +84,10 @@ module Admin
 
     def find_company_types
       @companie_types = CompanyType.all
+    end
+
+    def limit_counter(usage, max)
+      (usage.count * 100 / max) unless max.nil?
     end
   end
 end
