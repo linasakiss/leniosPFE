@@ -87,9 +87,9 @@ module SpecHelpers
     end
   end
 
-  def seed_product_category
+  def seed_product_category(options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @product_category = create(:product_category)
+      @product_category = create(:product_category, options)
     end
   end
 
