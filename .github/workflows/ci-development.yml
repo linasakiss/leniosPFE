@@ -64,7 +64,7 @@ jobs:
         export IMG_VERSION=`echo "$GITHUB_REF" | sed -e 's|refs/||g' -e 's|/|_|g' -e 's|heads_||g' -e 's|_merge||g'`
         make build
     - name: Push Docker Image
-      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/develop') }}
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
       run: |
         export IMG_VERSION=${GITHUB_REF#refs/heads/}
         export TIME_IMG_VERSION=${IMG_VERSION}-`date +'%Y-%m-%d-%H%M%S'`
@@ -72,14 +72,14 @@ jobs:
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
     - name: Push Helm Chart
-      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/develop') }}
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
       run: |
         export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
         export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d(-alpha.\d\d?)?")
         echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
         make push_chart
     - name: Stage K8s Deployment
-      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/develop') }}
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
       uses: benc-uk/workflow-dispatch@v1
       with:
         workflow: CI-RELEASE-LEANIOS-CORE
