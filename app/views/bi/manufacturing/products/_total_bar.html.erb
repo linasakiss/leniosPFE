@@ -14,7 +14,7 @@
       <br>
       <%= t('activerecord.attributes.production.duration') %>
       <br>
-      <%= bi_compare(@product_durations.values.sum.round(2), @product_durations.values.sum.round(2), duration: true) %>
+      <%= bi_compare(@product_durations.values.sum.round(2), @compared_product_durations.values.sum.round(2), duration: true) %>
     </div>
   </div>
 </div>
