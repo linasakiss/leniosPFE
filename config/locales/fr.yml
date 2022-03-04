@@ -1005,6 +1005,13 @@ fr:
           by_warehouse: Par Stock
           since: Du
           till: Jusqu'au
+      warehouses:
+        index:
+          close: Fermer
+        transaction:
+          order: commande
+        transactions:
+          close: Fermer
   components:
     alert:
       tooltip:

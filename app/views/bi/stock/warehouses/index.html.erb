@@ -11,7 +11,7 @@
     <div class="col s12 m6 xl6">
       <div class="panel" >
         <div class="panel-heading center-align">
-          <h4><%= warehouse %></h4>
+          <h4><%= warehouse.name %></h4>
         </div>
         <div class="panel-body pt-0 scroll-y" style="height:350px">
           <% if inbound_quantities.any? %>
@@ -26,7 +26,7 @@
               <tbody>
                 <% inbound_quantities.each do |product, quantity| %>
                   <tr>
-                    <td><%= product %></td>
+                    <td><%= link_to product,  transactions_bi_stock_warehouses_path(warehouse_id: warehouse.id, product_name: product, since: params[:since], till: params[:till]), remote: true, class: 'modal-trigger', "data-target": "modal-transactions" %></td>
                     <td class="p-2"><%= transaction_type_icon('in') %> <%= formatted_number(quantity) %></td>
                     <td class="p-2"><%= transaction_type_icon('out') %> <%= formatted_number @warehouses_products_outbound_quantity[warehouse][product]&.round(2) || 0 %></td>
                   </tr>
@@ -40,4 +40,14 @@
       </div>
     </div>
   <% end %>
+</div>
+
+
+<div id="modal-transactions" class="modal">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
 </div>

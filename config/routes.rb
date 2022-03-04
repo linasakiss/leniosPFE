@@ -219,7 +219,11 @@ Rails.application.routes.draw do
       resources :goals, except: [:show]
 
       namespace :stock do
-        resources :warehouses, only: [:index]
+        resources :warehouses, only: [:index] do
+          collection do
+            get 'transactions'
+          end
+        end
       end
 
       namespace :manufacturing do

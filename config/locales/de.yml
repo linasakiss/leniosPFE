@@ -1005,6 +1005,13 @@ de:
           by_warehouse: Bei Lager
           since: Seit
           till: Bis
+      warehouses:
+        index:
+          close: nah dran
+        transaction:
+          order: Befehl
+        transactions:
+          close: nah dran
   components:
     alert:
       tooltip:

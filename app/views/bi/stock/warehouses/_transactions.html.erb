@@ -1,0 +1,23 @@
+<div class="modal-content">
+  <table class="highlight responsive-table sticky-header">
+        <thead>
+        <tr>
+            <th><%= t('activerecord.models.product') %></th>
+            <th><%= t('activerecord.attributes.transactions.created_at') %></th>
+            <th><%= t('activerecord.attributes.transactions.quantity') %></th>
+            <th><%= t('activerecord.attributes.transactions.type')%></th>
+            <th><%= t('activerecord.models.user') %></th>
+            <th><%= t('activerecord.attributes.transactions.note ') %></th>
+            <th ><%= t('activerecord.attributes.transactions.transactionable')%></th>
+            <th ><%= t('activerecord.attributes.transactions.remaining_quantity')%></th>
+            <th> <%= t('activerecord.models.warehouse')%></th>
+        </tr>
+        </thead>
+        <tbody>
+              <%= render partial: 'transaction', collection: @transactions %>
+            </tbody>
+  </table>
+</div>
+<div class="modal-footer">
+  <a href="#!" class="modal-close waves-effect waves-green btn-flat" id="close-reload"> <%= t('.close') %></a>
+</div>
