@@ -26,7 +26,7 @@
           <tbody>
             <% @companies.each do |company| %>
                 <tr>
-                  <td><%= link_to company.name, admin_company_url(company) %></td>
+                  <td><%= link_to company.name, admin_company_path(company) %></td>
                   <td><%= company.description %></td>
                   <td><%= company.subdomain %></td>
                   <td><%= company.locale_lang %></td>
