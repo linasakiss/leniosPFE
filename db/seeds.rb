@@ -5,7 +5,7 @@
 #
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
-default = CompanyType.find_or_create_by(name: 'autre', ordering: true, manufacturing: true, stock: true, expenses: true)
+default = CompanyType.find_or_create_by(name: 'autre', ordering: true, manufacturing: true, stock: true, expenses: true, portals: true)
 CompanyType.find_or_create_by(name: 'customer', ordering: false, manufacturing: false, stock: false, expenses: false)
 
 dummy_company = Company.find_or_create_by(subdomain: 'dummy', name: 'Dummy Company', description: 'un example de societe')
