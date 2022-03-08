@@ -9,8 +9,6 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
     seed_machine
     @user.add_role(:production_admin)
 
-    
-
     Apartment::Tenant.switch(@current_company.subdomain) do
       @component = create(:raw_material)
 
