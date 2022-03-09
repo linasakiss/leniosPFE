@@ -5,7 +5,7 @@
       <ul class="tree-ul">
         <% @product.final_product_associations.each do |association| %>
           <li class="tree-li">
-            <%= render 'backend/products/partials/operations_tree/component_operation_card', association: association, quantity: local_assigns[:quantity] %>
+            <%= render 'backend/products/partials/operations_tree/component_operation_card', association: association, quantity: local_assigns[:quantity] * association.proportion %>
           </li>
         <% end %>
       </ul>
