@@ -9,7 +9,8 @@ module Manufacturing
       @production = Production.new
       @origin_path = params[:origin_path]
       @users = User.with_any_role(:production, :production_admin)
-      @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
+      # @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
+      @workorder.product.final_product_associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
     end
 
     def add_production
@@ -61,7 +62,7 @@ module Manufacturing
         :defective_quantity,
         :number,
         :date,
-        wastes_attributes: %i[product_id quantity unit]
+        wastes_attributes: %i[id product_id quantity unit scrap_quantiy]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
