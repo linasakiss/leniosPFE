@@ -1294,7 +1294,6 @@ de:
         notice: Sender / Kanal wurde erfolgreich geändert
     operator_views:
       add_production:
-       
         success: Produktionsbericht wurde erfolgreich hinzugefügt.
       pending_workorder:
         tooltip:
@@ -1303,8 +1302,8 @@ de:
           start_production: Produktion Starten
       production_workorder:
         add_production: " Produktionsbericht hinzufügen"
-        stop_this_production: Diese Produktion aufhalten
         needed_material: Benötigtes Material
+        stop_this_production: Diese Produktion aufhalten
         tooltip:
           cancel_production: Produktion Abbrechen
       show:

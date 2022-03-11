@@ -1301,8 +1301,8 @@ fr:
           ordered_quantity: Quantitée commandée
           start_production: Commencer la production
       production_workorder:
-        needed_material: Articles nécessaires
         add_production: " Ajouter une production"
+        needed_material: Articles nécessaires
         stop_this_production: Arrêter cette production
         tooltip:
           cancel_production: Annuler/Arrêter la Production
