@@ -1301,9 +1301,9 @@ fr:
           ordered_quantity: Quantitée commandée
           start_production: Commencer la production
       production_workorder:
+        needed_material: Articles nécessaires
         add_production: " Ajouter une production"
         stop_this_production: Arrêter cette production
-        Needed_material: "Articles nécessaires"
         tooltip:
           cancel_production: Annuler/Arrêter la Production
       show:
@@ -1427,7 +1427,6 @@ fr:
           required_duration: Durée min. requise
           required_quantity: Qté. encore requise
           total_required_quantity: Qté. requise totale
-          
       workorder_extended:
         close: Fermer
         confirm: Ete vous sur de supprimer L'ordre de fabrication ?
