@@ -248,6 +248,7 @@ de:
         quantity: Anz. gesteuert
         quantity_in_stock: Menge auf Lager
         quantity_to_produce: Menge zu produzieren
+        
     errors:
       models:
         company:
@@ -1295,6 +1296,7 @@ de:
     operator_views:
       add_production:
         success: Produktionsbericht wurde erfolgreich hinzugefügt.
+        Needed_material: "benötigtes Material"
       pending_workorder:
         tooltip:
           already_produced: Menge bereits produziert
