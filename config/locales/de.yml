@@ -1302,6 +1302,8 @@ de:
           start_production: Produktion Starten
       production_workorder:
         add_production: " Produktionsbericht hinzufügen"
+        back: zurück
+        needed_material: Benötigtes Material
         stop_this_production: Diese Produktion aufhalten
         tooltip:
           cancel_production: Produktion Abbrechen
