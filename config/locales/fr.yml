@@ -1302,9 +1302,9 @@ fr:
           start_production: Commencer la production
       production_workorder:
         add_production: " Ajouter une production"
+        back: retour
         needed_material: Articles nécessaires
         stop_this_production: Arrêter cette production
-        back: retour
         tooltip:
           cancel_production: Annuler/Arrêter la Production
       show:
