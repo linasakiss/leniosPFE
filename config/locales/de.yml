@@ -1304,6 +1304,7 @@ de:
         add_production: " Produktionsbericht hinzufügen"
         needed_material: Benötigtes Material
         stop_this_production: Diese Produktion aufhalten
+        back: zurück
         tooltip:
           cancel_production: Produktion Abbrechen
       show:

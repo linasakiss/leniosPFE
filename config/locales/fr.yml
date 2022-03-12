@@ -1304,6 +1304,7 @@ fr:
         add_production: " Ajouter une production"
         needed_material: Articles nécessaires
         stop_this_production: Arrêter cette production
+        back: retour
         tooltip:
           cancel_production: Annuler/Arrêter la Production
       show:
