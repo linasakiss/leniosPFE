@@ -382,7 +382,7 @@ fr:
         notice: Application crée avec succès
       destroy:
         destroyed: Application Supprimer avec succès
-      eit:
+      edit:
         link: Retour
         panel_heading: Ajout Nouvelle Application
       header:
