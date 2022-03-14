@@ -3,7 +3,7 @@ module Manufacturing
     before_action :find_machine, only: %i[show edit update destroy new_new]
 
     def index
-      @machines = Machine.all.filtred_params(params)
+      @machines = Machine.all.filtred_params(params).order(:sort)
     end
 
     def show

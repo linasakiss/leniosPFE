@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_12_27_180651) do
+ActiveRecord::Schema.define(version: 2022_03_11_085244) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -84,6 +84,19 @@ ActiveRecord::Schema.define(version: 2021_12_27_180651) do
     t.boolean "wastable", default: false
     t.boolean "variable_consumption", default: false
     t.boolean "scrapable", default: false
+  end
+
+  create_table "batches", force: :cascade do |t|
+    t.uuid "uuid"
+    t.string "number"
+    t.float "quantity"
+    t.float "locked_quantity"
+    t.bigint "supplier_id"
+    t.datetime "expiration_date"
+    t.datetime "production_date"
+    t.bigint "product_id"
+    t.index ["product_id"], name: "index_batches_on_product_id"
+    t.index ["supplier_id"], name: "index_batches_on_supplier_id"
   end
 
   create_table "companies", id: :serial, force: :cascade do |t|
@@ -285,6 +298,7 @@ ActiveRecord::Schema.define(version: 2021_12_27_180651) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.integer "sort"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
@@ -583,6 +597,7 @@ ActiveRecord::Schema.define(version: 2021_12_27_180651) do
     t.string "transactionable_type"
     t.bigint "transactionable_id"
     t.float "remaining_quantity", default: 0.0
+    t.jsonb "meta_params", default: "{}", null: false
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
@@ -710,6 +725,8 @@ ActiveRecord::Schema.define(version: 2021_12_27_180651) do
   end
 
   add_foreign_key "apps", "users"
+  add_foreign_key "batches", "products"
+  add_foreign_key "batches", "suppliers"
   add_foreign_key "companies", "company_types"
   add_foreign_key "consumed_articles", "productions"
   add_foreign_key "consumed_articles", "products"

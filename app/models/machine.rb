@@ -1,6 +1,7 @@
 class Machine < ApplicationRecord
   include ActionView::Helpers::DateHelper
   include TenantUtils
+  include RailsSortable::Model
 
   belongs_to :company, optional: true
   has_many :workorders, -> { order(status: :desc, step: :asc, updated_at: :asc) }, dependent: :nullify, inverse_of: :machine
@@ -9,6 +10,8 @@ class Machine < ApplicationRecord
 
   validates :name, presence: true
   validates :name, uniqueness: true
+
+  set_sortable :sort, without_updating_timestamps: true
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

@@ -13,7 +13,7 @@ module Manufacturing
                            .where('workorders.updated_at  >= ?', 2.weeks.ago)
                            .order(updated_at: :desc)
                            .reject(&:open?).first(15)
-      @machines = Machine.includes(:downtimes, workorders: [{ order: :customer }, :machine, :user, product: [:components, { operations: { operations_machines: :machine } }]]).order(updated_at: :desc).all
+      @machines = Machine.includes(:downtimes, workorders: [{ order: :customer }, :machine, :user, product: [:components, { operations: { operations_machines: :machine } }]]).order(:sort).all
       @users = User.with_any_role(:production, :production_admin)
     end
 

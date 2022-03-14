@@ -23,9 +23,9 @@
               <th><%= t('activerecord.attributes.machine.name') %></th>
             </tr>
           </thead>
-          <tbody>
-            <% @machines.each do |machine| %>
-                <tr>
+          <tbody class="sortable">
+            <% @machines.each_with_sortable_id do |machine, sortable_id| %>
+                <tr id="<%= sortable_id %>">
                   <td><%= link_to machine.name, machine %></td>
                   <td><%= machine.description %></td>
                 </tr>
@@ -36,3 +36,7 @@
 </div>
 
 <br>
+
+<script type="text/javascript">
+  sorting("sortable");
+</script>

@@ -71,3 +71,7 @@ function ux_search(input, collection_id, element_class) {
 function toggle(element_class) {
   $("." + element_class).toggleClass("hide");
 }
+
+function sorting(element_class) {
+  $("." + element_class).railsSortable();
+} 
