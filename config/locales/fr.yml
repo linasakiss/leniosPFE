@@ -486,6 +486,7 @@ fr:
         navigator: Articles
         new: Nouveau
         new_buy_price: Ajouter prix d'achat
+        new_clone: Cloner
         semi_finished: Produits semi finis
       purchase_orders:
         board: Commandes d'approvisionnement
@@ -714,6 +715,7 @@ fr:
           total_quantity: Quantitée totale
         structure:
           add_component: Ajouter une composante
+          clone: Cloner
           product_fix_cost: Cout fix du produit (Matiere premiere)
           title: Structure / Composition
           tooltip:
@@ -1743,6 +1745,9 @@ fr:
         add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
         back: Retour
     products:
+      new_clone:
+        link: retour
+        panel_heading: Cloner un Article
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article

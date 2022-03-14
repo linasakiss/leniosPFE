@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
+    <%= bc_link @old_product.name, products_navigator_path(@old_product) %>
+    <%= bc_link t('backend.breadcrumb.products.new_clone') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <p><h4><%= t('.panel_heading')%> : <%= @old_product.name %></h4></p> 
+            </div>
+            <div class="panel-body">
+                  <%= render 'clone_form', product: @product %>
+            </div>
+        </div>
+      <%= link_to t('.link'), products_navigator_path(id: @old_product.id, anchor: 'product-structures') %>
+    </div>
+</div>

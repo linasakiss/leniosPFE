@@ -5,6 +5,8 @@
         </h4>
     </div>
     <div class="panel-body align-center">
+        <%= link_to icon('content_copy'), new_clone_products_navigator_path, class: 'btn-floating tooltipped btn-large waves-effect waves-light deep-purple darken-2', 'data-position': 'centre', "data-tooltip": t('.clone')  %>
+        
         <div class="row scroll-x">
             <%= render 'backend/products/product_tree', quantity: 50 %>
         </div>
