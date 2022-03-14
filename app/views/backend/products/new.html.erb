@@ -1,19 +1,21 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link t('backend.breadcrumb.productions.index'), productions_path %>
-    <%= bc_link t('backend.breadcrumb.new') %>
+    <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
+    <%= bc_link t('backend.breadcrumb.products.new') %>
 <% end %>
+
 <div class="row">
     <br>
     <div class="col s12 m6 offset-m3">
         <div class="panel ">
             <div class="panel-heading">
-                <h4><%= t('.panel_heading') %></h4>
+                <h4><%= t('.panel_heading')%></h4>
             </div>
             <div class="panel-body">
-                  <%= render 'form', production: @production %>
+                  <%= render 'form', product: @product %>
             </div>
         </div>
+        <br>
         <%= link_to t('.link'), overview_products_navigator_index_path %>
     </div>
 </div>

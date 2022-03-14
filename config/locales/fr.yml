@@ -461,7 +461,6 @@ fr:
         edit_downtime: Modifier l'arrêt
         index: Stations
       new: Ajouter
-      new_clone: Cloner
       oee: TRS
       orders:
         board: Tableaux De Commandes
@@ -487,6 +486,7 @@ fr:
         navigator: Articles
         new: Nouveau
         new_buy_price: Ajouter prix d'achat
+        new_clone: Cloner
         semi_finished: Produits semi finis
       purchase_orders:
         board: Commandes d'approvisionnement
@@ -715,9 +715,9 @@ fr:
           total_quantity: Quantitée totale
         structure:
           add_component: Ajouter une composante
+          clone: Cloner
           product_fix_cost: Cout fix du produit (Matiere premiere)
           title: Structure / Composition
-          clone: Cloner
           tooltip:
             define_component_prices: Definir le prix d'achat de cette composante
             title: La liste de tous les ingrédients ou composants élémentaires entrant dans la composition d'un article
@@ -1743,6 +1743,9 @@ fr:
         add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
         back: Retour
     products:
+      new_clone:
+        link: retour
+        panel_heading: Cloner un Article
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article
@@ -1752,9 +1755,6 @@ fr:
         add_buy_price: Ajouter prix d'achat
         add_product: Ajouter un Article
         close: Fermer
-      new_clone:
-        link: retour
-        panel_heading: Cloner un Article   
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt
