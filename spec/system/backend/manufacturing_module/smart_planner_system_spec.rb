@@ -18,6 +18,7 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
     within id: "demand-#{dom_id(@products.first)}" do
       find('.collapsible-header').click
       click_on 'Ajouter demande'
+      sleep(1)
 
       # expect week number is displayed
       expect(page).to have_text((Time.zone.now + 1.day).strftime('%U').to_i)
