@@ -123,6 +123,11 @@ Rails.application.routes.draw do
           put :update_attribute_on_the_spot
           get :get_attribute_on_the_spot
         end
+
+        member do
+          get 'new_clone'
+          post 'clone'
+        end
       end
 
       resources :warehouse, only: [] do

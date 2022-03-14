@@ -145,4 +145,10 @@ class Product < ApplicationRecord
   def reset_and_calculate_global_stock
     self.quantity = warehouses_products.sum(:quantity)
   end
+
+  def clone_associations(old_product)
+    old_product.final_product_associations.each do |association|
+      final_product_associations.create(association.attributes.except('id', 'created_at', 'updated_at', 'final_product_id'))
+    end
+  end
 end

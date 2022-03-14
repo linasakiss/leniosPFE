@@ -382,7 +382,7 @@ fr:
         notice: Application crée avec succès
       destroy:
         destroyed: Application Supprimer avec succès
-      edit:
+      eit:
         link: Retour
         panel_heading: Ajout Nouvelle Application
       header:
@@ -461,6 +461,7 @@ fr:
         edit_downtime: Modifier l'arrêt
         index: Stations
       new: Ajouter
+      new_clone: Cloner
       oee: TRS
       orders:
         board: Tableaux De Commandes
@@ -716,6 +717,7 @@ fr:
           add_component: Ajouter une composante
           product_fix_cost: Cout fix du produit (Matiere premiere)
           title: Structure / Composition
+          clone: Cloner
           tooltip:
             define_component_prices: Definir le prix d'achat de cette composante
             title: La liste de tous les ingrédients ou composants élémentaires entrant dans la composition d'un article
@@ -1750,6 +1752,9 @@ fr:
         add_buy_price: Ajouter prix d'achat
         add_product: Ajouter un Article
         close: Fermer
+      new_clone:
+        link: retour
+        panel_heading: Cloner un Article   
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt

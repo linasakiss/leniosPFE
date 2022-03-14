@@ -461,6 +461,7 @@ de:
         edit_downtime: Ausfallzeit bearbeiten
         index: Stationen
       new: Hinzufügen
+      new_clone: klon
       oee: OEE
       orders:
         board: Kontrollfelder
@@ -716,6 +717,7 @@ de:
           add_component: Fügen Sie eine Komponente hinzu
           product_fix_cost: Fixkosten des Produktes (Rohmaterial)
           title: Struktur / Zusammensetzung
+          clone: klon
           tooltip:
             define_component_prices: Definieren Sie den Kaufpreis dieser Komponente
             title: Die Liste aller grundlegenden Inhaltsstoffe oder Komponenten, die in der Zusammensetzung eines Artikels verwendet werden
@@ -1750,6 +1752,9 @@ de:
         add_buy_price: Kaufpreis hinzufügen
         add_product: Artikel hinzufügen
         close: schließen
+      new_clone:
+        link: Zurück
+        panel_heading: Artikel klonen
     warehouses:
       overview:
         add_warehouse: Lager hinzufügen
