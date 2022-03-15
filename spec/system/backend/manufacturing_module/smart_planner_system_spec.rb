@@ -23,16 +23,16 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
       sleep(1)
 
       # expect week number is displayed
-      expect(page).to have_text((Time.zone.now + 1.day).strftime('%U').to_i)
+      expect(page).to have_text((Time.zone.now + 1.day).strftime('%U').to_i, wait: 3)
 
       fill_in 'demand_line_item[quantity]', with: '1200'
       click_on 'Ajouter demande'
-      sleep(1)
-
-      Apartment::Tenant.switch(@current_company.subdomain) do
-        expect(DemandLineItem.count).to eq(2) # Expect two demand line items were added
-        expect(DemandLineItem.last.quantity).to eq(1200) # Expect demand quantity to be persisted
-        expect(DemandLineItem.last.duedate.strftime('%F')).to eq((Time.zone.now + 2.days).strftime('%F'))
+      using_wait_time 5 do
+        Apartment::Tenant.switch(@current_company.subdomain) do
+          expect(DemandLineItem.count).to eq(2) # Expect two demand line items were added
+          expect(DemandLineItem.last.quantity).to eq(1200) # Expect demand quantity to be persisted
+          expect(DemandLineItem.last.duedate.strftime('%F')).to eq((Time.zone.now + 2.days).strftime('%F'))
+        end
       end
     end
   end
@@ -48,7 +48,7 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
 
     sleep(1)
     # expect week number is displayed
-    expect(page).to have_text(Time.zone.now.strftime('%U').to_i)
+    expect(page).to have_text(Time.zone.now.strftime('%U').to_i, wait: 3)
 
     fill_in 'workorder[quantity]', with: '220'
 
