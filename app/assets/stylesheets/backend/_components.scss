@@ -358,7 +358,6 @@
     margin-bottom: 8px;
     border-radius: $bivision-border-radius;
     background-color: #ffffff;
-
     @media (prefers-color-scheme: dark) {
         background-color: $secondary-dark-bg;
     }
@@ -425,9 +424,9 @@
 
     .panel-body{
         padding: 16px;
-
         @media (max-width: 600px){
             padding: 8px;
+            
         }
     }
 }

@@ -158,7 +158,7 @@ Rails.application.routes.draw do
     scope module: :backend do
       # Service Worker Routes
       get '/serviceworker.js', to: 'service_worker#service_worker'
-      get '/manifest.json', to: 'service_worker#manifest'
+      get '/manifest.json', to: 'service_worker#manifest', as: :manifest
       get '/offline.html', to: 'service_worker#offline'
 
       resources :automation_settings, only: %i[index update]

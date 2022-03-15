@@ -67,7 +67,7 @@
 .btn {
   text-decoration: none;
   color: $button-raised-color;
-  background-image: $button-raised-background;
+  background-image: $button-raised-background !important;
   text-align: center;
   letter-spacing: .5px;
   @extend .z-depth-1;
