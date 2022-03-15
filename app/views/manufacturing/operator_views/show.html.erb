@@ -24,6 +24,7 @@
             <% end %>
           </div>
           <div class="w-full center-align downtimes">
+            <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes"  %>
             <div class="downtime-dots mt-4">
               <% @machine.downtimes.recent.each do |downtime| %>
                 <span class="dot tooltipped" data-position="bottom"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue.safe_name} | #{downtime.user.full_name}" %>"></span>
@@ -61,10 +62,7 @@
   <div class="modal-content">
     <%= render 'shared/modal_loading' %>
   </div>
-
-
   <div class="modal-footer">
     <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
   </div>
-
 </div>
