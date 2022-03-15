@@ -28,17 +28,17 @@
   <%= link_to icon('close'), bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
 
-<div class="row mt-4">
+<div class="row mt-4 print:grid grid-cols-2 gap-x-5 gap-y-28 ">
   <% @machine_performances.each do |machine_name, performance| %>
-    <div class="col s12 m4 xl3">
-      <div class="panel" >
+    <div class="col s12 m4 xl3 ">
+      <div class="panel">
         <div class="panel-heading center-align">
           <h4><%= machine_name %></h4>
         </div>
         <div class="panel-body">
           <%= column_chart({ "#{t('.performance')}": performance, "#{t('.quality')}": @machine_qualities[machine_name], "#{t('.availability')}": @machine_availabilities[machine_name] }, height: "250px", max: 100, colors: ['#1976d2']) %>
           <br>
-          <div class="pl-6 p-2 pt-0">
+          <div class="pl-6 p-2 pt-0 ">
             <%= t('.oee') %>: <h2><%= @machine_oees[machine_name] %> %</h2>
             <div class="progress" style="margin:0.5rem 0 0.2rem 0;height:8px">
               <div class="determinate" style="width: <%= @machine_oees[machine_name] %>%"></div>
