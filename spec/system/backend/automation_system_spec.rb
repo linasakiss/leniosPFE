@@ -32,7 +32,7 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
 
     visit warehouse_path(@warehouse.id)
 
-    expect(page).to have_text('100') # production quantity
-    expect(page).to have_text('-1 000') # raw materials quantity
+    expect(page).to have_text('100', wait: 3) # production quantity
+    expect(page).to have_text('-1 000', wait: 3) # raw materials quantity
   end
 end
