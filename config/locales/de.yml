@@ -249,6 +249,10 @@ de:
         quantity_in_stock: Menge auf Lager
         quantity_to_produce: Menge zu produzieren
     errors:
+      model:
+        product:
+          reference:
+            already_existing: Bereits vorhanden
       models:
         company:
           attributes:
@@ -274,6 +278,10 @@ de:
           attributes:
             user_uuid:
               has_already_user: existiert bereit in der liste
+        product:
+          attributes:
+            reference:
+              already_existing: Un produit avec la meme reference existe deja.
         product_category:
           attributes:
             name:
@@ -683,6 +691,7 @@ de:
         all: Alle
         filters: Filter
         final_product: Fertiges Produkt
+        import_products: Import products
         no_article_found: Keine Artikel gefunden. Zuerst Artikel hinzufügen.
         panel_heading: Liste der Produkte
         raw_material: Rohstoff
@@ -1757,6 +1766,14 @@ de:
         add_buy_price: Kaufpreis hinzufügen
         add_product: Artikel hinzufügen
         close: schließen
+    products_imports:
+      create:
+        notice: Alle Produkte wurden erfolgreich importiert
+      new:
+        error: Wir wurden daran gehindert, Ihre Datei hochzuladen. Bitte versuchen Sie es noch einmal, indem Sie die Datei erneut auswählen.
+        note: Importieren Sie die Excel-Dateien, indem Sie in der ersten Spalte die Produktreferenz und in der zweiten Spalte die Produktbezeichnung eingeben
+        select_file: Eine Datei auswählen
+        title: Artikel aus einer externen Datei importieren
     warehouses:
       overview:
         add_warehouse: Lager hinzufügen

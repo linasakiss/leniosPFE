@@ -1,0 +1,20 @@
+<h1><%=t('.title') %></h1>
+
+<p>
+<%=t('.note') %>
+</p>
+
+
+<h5><%=t('.select_file') %></h5>
+<%= form_for @products_import do |f| %>
+  <% if @products_import.errors.any? %>
+    <%= pluralize(@products_import.errors.count, "error") %> <%=t('.error') %>
+    <ul>
+      <% @products_import.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <%= f.file_field :file %>
+  <%= f.submit "Import File", class: "btn" %>
+<% end %>

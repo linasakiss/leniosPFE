@@ -249,6 +249,10 @@ fr:
         quantity_in_stock: Qté. en stock
         quantity_to_produce: Qté. à produire
     errors:
+      model:
+        product:
+          reference:
+            already_existing: Un produit avec la meme reference existe deja.
       models:
         company:
           attributes:
@@ -274,6 +278,10 @@ fr:
           attributes:
             user_uuid:
               has_already_user: est deja un utilisateur du portail
+        product:
+          attributes:
+            reference:
+              already_existing: Un produit avec la meme reference existe deja.
         product_category:
           attributes:
             name:
@@ -683,6 +691,7 @@ fr:
         all: Tous
         filters: Filtres
         final_product: Produit fini
+        import_products: Importer Des Articles
         no_article_found: Pas d'articles trouvés. Ajouter tout d'abord des articles.
         panel_heading: Liste des Produits
         raw_material: Matiere Premiere
@@ -1757,6 +1766,14 @@ fr:
         add_buy_price: Ajouter prix d'achat
         add_product: Ajouter un Article
         close: Fermer
+    products_imports:
+      create:
+        notice: Tous les produits on été importés avec succès
+      new:
+        error: Nous on empecher de uploader votre fichier , veuillez réessayer en selectionnant a nouveau le fichier
+        note: Importer les fichiers excels en mettant en dans la première colonne la reference du produit et dans la deuxième colonne la designation du produit
+        select_file: Selectionner un Fichier
+        title: Importer des Articles Depuis un Fichier externe
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt
