@@ -24,16 +24,16 @@ class Transaction < ApplicationRecord
 
     result = current_scope || self
 
-    result = result.includes(:warehouse, :product, :user)
     if params[:search].present?
-      result = result.includes(:warehouse, :product, :user).where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
+      result = result.joins(:warehouse, :product, :user).where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
 
     end
-
+    result = result.includes(:warehouse, :product, :user)
     result = result.where('transactions.date >= ?', params[:since]) if params[:since]
 
     result = result.where('transactions.date <= ?', params[:till]) if params[:till]
 
+    result = result.where(transaction_type: params[:transaction_type]) if params[:transaction_type]
     result = result.where(warehouse_id: params[:warehouse_id]) if params[:warehouse_id]
     result = result.includes(:product).where(products: { name: params[:product_name] }) if params[:product_name]
     result

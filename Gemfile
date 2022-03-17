@@ -61,6 +61,8 @@ gem 'devise', '~> 4.4'
 
 gem 'rails-i18n'
 
+gem 'roo', '~> 2.7.0'
+
 gem 'groupdate'
 
 gem 'jquery-rails'

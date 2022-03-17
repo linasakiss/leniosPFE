@@ -117,6 +117,7 @@ Rails.application.routes.draw do
     # Module Inventory (Stock)
 
     scope module: :stock do
+      resources :products_imports, only: %i[new create]
       resources :products, as: 'products_navigator', path: 'articles', only: [:show] do
         collection do
           get 'overview'

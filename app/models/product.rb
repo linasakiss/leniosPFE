@@ -12,6 +12,7 @@ class Product < ApplicationRecord
 
   default_scope { order('is_final_product DESC NULLS LAST, name ASC') }
 
+  validates :reference, uniqueness: { allow_blank: true, scope: :company, message: I18n.t('activerecord.errors.model.product.reference.already_existing') }
   validates :name, presence: true
   validates :name, uniqueness: { scope: :company,
                                  message: "Le produit existe deja. Si vous voulez l'ajouter a un entrepot. ajouter directement une entree de stock." }
