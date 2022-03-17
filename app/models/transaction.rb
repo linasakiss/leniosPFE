@@ -33,6 +33,7 @@ class Transaction < ApplicationRecord
 
     result = result.where('transactions.date <= ?', params[:till]) if params[:till]
 
+    result = result.where(transaction_type: params[:transaction_type]) if params[:transaction_type]
     result = result.where(warehouse_id: params[:warehouse_id]) if params[:warehouse_id]
     result = result.includes(:product).where(products: { name: params[:product_name] }) if params[:product_name]
     result
