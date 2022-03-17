@@ -4,12 +4,12 @@
   <%= bc_link @production.batch_number %>
 <% end %>
 <% content_for :subnav do %>
-  <div class="center-align">
+  <div class="center-align print:hidden">
     <%= render 'partials/subnav_link', path: edit_production_path(@production), text: t('.edit_production'), icon_key: 'edit' %>
   </div>
   <div>
     <% if user_has_role_production_admin? %>
-      <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2" %>
+      <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
     <% end %>
   </div>
 <% end %>
@@ -19,7 +19,7 @@
     <h4><%= t('.panel_heading') %> : <%= @production.batch_number %></h4>
   </div>
   <div class="panel-body">
-    <div class="row">
+    <div class="row print:grid grid-rows-3 grid-flow-col gap-4">
       <div class="col m6 s12">
         <dl class="info-caption">
           <dt><%= @production.product&.name %></dt>
@@ -135,4 +135,4 @@
     </div>
   </div>
 <% end %>
-<%= link_to 'Back', :back %>
+<%= link_to 'Back', :back ,class: "print:hidden" %>
