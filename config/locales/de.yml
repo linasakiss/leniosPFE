@@ -490,6 +490,7 @@ de:
         add_price: Preis hinzufügen
         choose_product: Wählen Sie einen Artikel
         edit: Bearbeiten
+        import_products: Importieren
         index: Artikel
         navigator: Artikel-Navigator
         new: Neu
@@ -691,7 +692,7 @@ de:
         all: Alle
         filters: Filter
         final_product: Fertiges Produkt
-        import_products: Import products
+        import_articles: Produkte durch xls oder csv Datein importieren
         no_article_found: Keine Artikel gefunden. Zuerst Artikel hinzufügen.
         panel_heading: Liste der Produkte
         raw_material: Rohstoff
@@ -1760,6 +1761,7 @@ de:
       overview:
         add_product: Artikel hinzufügen
         choose_a_product: Bitte wählen Sie einen Artikel aus
+        import_articles: Produkte durch xls oder csv Datein importieren
         new_product_link: Bitte fügen Sie einen Artikel hinzu
         no_products: Es sind keine Artikel vorhanden.
       show:
@@ -1768,11 +1770,13 @@ de:
         close: schließen
     products_imports:
       create:
+        alert: 'Einige Fehler beim Importieren der Zeilen :'
         notice: Alle Produkte wurden erfolgreich importiert
       new:
+        back: Zurück
         error: Wir wurden daran gehindert, Ihre Datei hochzuladen. Bitte versuchen Sie es noch einmal, indem Sie die Datei erneut auswählen.
+        import: Importieren
         note: Importieren Sie die Excel-Dateien, indem Sie in der ersten Spalte die Produktreferenz und in der zweiten Spalte die Produktbezeichnung eingeben
-        select_file: Eine Datei auswählen
         title: Artikel aus einer externen Datei importieren
     warehouses:
       overview:

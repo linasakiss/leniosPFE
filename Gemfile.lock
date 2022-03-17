@@ -563,7 +563,7 @@ DEPENDENCIES
   rb-readline
   recaptcha
   rolify
-  roo (~> 2.7.0)
+  roo (~> 2.7.1)
   rspec-rails
   rspec-retry
   rubocop (~> 0.9)

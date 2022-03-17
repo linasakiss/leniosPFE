@@ -490,6 +490,7 @@ fr:
         add_price: Ajouter un Prix
         choose_product: Choisir un Article
         edit: Modifier
+        import_products: Importer
         index: Articles
         navigator: Articles
         new: Nouveau
@@ -691,7 +692,7 @@ fr:
         all: Tous
         filters: Filtres
         final_product: Produit fini
-        import_products: Importer Des Articles
+        import_articles: Importer des produits par fichier xls ou csv
         no_article_found: Pas d'articles trouvés. Ajouter tout d'abord des articles.
         panel_heading: Liste des Produits
         raw_material: Matiere Premiere
@@ -1760,6 +1761,7 @@ fr:
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article
+        import_articles: Importer des produits par fichier xls ou csv
         new_product_link: Ajouter un Article
         no_products: Vous n'avez pas d'articles.
       show:
@@ -1768,12 +1770,14 @@ fr:
         close: Fermer
     products_imports:
       create:
-        notice: Tous les produits on été importés avec succès
+        alert: 'Quelques erreurs en important les lignes : '
+        notice: produits on été importés avec succès!
       new:
+        back: Retour
         error: Nous on empecher de uploader votre fichier , veuillez réessayer en selectionnant a nouveau le fichier
-        note: Importer les fichiers excels en mettant en dans la première colonne la reference du produit et dans la deuxième colonne la designation du produit
-        select_file: Selectionner un Fichier
-        title: Importer des Articles Depuis un Fichier externe
+        import: Importer
+        note: Importer les fichiers .xls ou .xlsx en mettant dans la 1 ere colonne la reference du produit et dans 2 eme colonne la designation du produit
+        title: Importer des Produits Depuis un Fichier externe
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt
