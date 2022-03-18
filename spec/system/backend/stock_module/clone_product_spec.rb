@@ -6,7 +6,7 @@ RSpec.describe 'Products management', type: :system do
   before do
     setup_account_and_sign_in
     seed_product
-    
+
     Apartment::Tenant.switch(@current_company.subdomain) do
       @component = create(:raw_material)
 
