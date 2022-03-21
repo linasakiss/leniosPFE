@@ -7,6 +7,8 @@ class Goal < ApplicationRecord
   enum goal_type: { production_quantity: 0 }
   enum goal_timeframe: { daily: 0, weekly: 1, monthly: 2, yearly: 5 }
 
+  validates :target, presence: true
+
   store_attributes :settings do
     year Integer, default: 2021
     compare_last_year Boolean, default: true
