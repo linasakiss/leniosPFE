@@ -1,0 +1,35 @@
+<% content_for :breadcrumb do %>  
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.navigator'), overview_products_navigator_index_path %>
+    <%= bc_link t('backend.breadcrumb.products.import_products') %>
+<% end %>
+
+<div class="row">
+  <br>
+  <div class="col s12 m6 offset-m3">
+    <div class="panel mb-4">
+      <div class="panel-heading">
+        <h4> <%= t('.title') %> </h4>
+      </div>
+      <div class="panel-body">
+        <p class="text-center mb-8 p-4  rounded-xl bg-orange-100">
+          <%=t('.note') %>
+        </p>
+
+        <%= form_with scope: :products_import, url: products_imports_path, class: 'my-4 text-center' do |f| %>
+          <% if @products_import.errors.any? %>
+            <%= pluralize(@products_import.errors.count, "error") %> <%= t('.error') %>
+            <ul>
+              <% @products_import.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          <% end %>
+          <%= f.file_field :file, required: true, accept: ".xls,.xlsx" %>
+          <%= f.submit t('.import'), class: "btn" %>
+        <% end %>
+      </div>
+    </div>
+    <%= link_to t('.back'), overview_products_navigator_index_path %>
+  </div>
+</div>

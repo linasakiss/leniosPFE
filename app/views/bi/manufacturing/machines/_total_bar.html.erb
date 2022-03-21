@@ -1,5 +1,5 @@
-<div class="grid grid-cols-1 md:grid-cols-4 gap-2 mb-0 mt-3 total">
-  <div class="panel mb-1">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-2 mb-0 mt-3 total print:flex space-x-4">
+  <div class="panel mb-1 print:w-1/2	">
     <div class="panel-body center-align">
       <strong>Total</strong>
       <br>
@@ -8,7 +8,7 @@
       <%= bi_compare(sum_all_hash_values(@machines_products_quantity).round(0), sum_all_hash_values(@compared_machines_products_quantity)&.round(0)) %>
     </div>
   </div>
-  <div class="panel mb-1">
+  <div class="panel mb-1 print:w-1/2">
     <div class="panel-body center-align">
       <strong>Total</strong>
       <br>
@@ -17,7 +17,7 @@
       <%= bi_compare(sum_all_hash_values(@machines_products_duration).round(2), sum_all_hash_values(@compared_machines_products_duration)&.round(2), duration: true) %>
     </div>
   </div>
-  <div class="panel mb-1">
+  <div class="panel mb-1 print:w-1/2">
     <div class="panel-body center-align">
       <strong>Total</strong>
       <br>
@@ -26,7 +26,7 @@
       <%= bi_compare(sum_all_hash_values(@machines_products_labor_time).round(2), sum_all_hash_values(@compared_machines_products_labor_time)&.round(2), duration: true, invert_colors: true) %>
     </div>
   </div>
-  <div class="panel mb-1">
+  <div class="panel mb-1 print:w-1/2">
     <div class="panel-body center-align">
       <strong>Total</strong>
       <br>

@@ -249,6 +249,10 @@ fr:
         quantity_in_stock: Qté. en stock
         quantity_to_produce: Qté. à produire
     errors:
+      model:
+        product:
+          reference:
+            already_existing: Un produit avec la meme reference existe deja.
       models:
         company:
           attributes:
@@ -274,6 +278,10 @@ fr:
           attributes:
             user_uuid:
               has_already_user: est deja un utilisateur du portail
+        product:
+          attributes:
+            reference:
+              already_existing: Un produit avec la meme reference existe deja.
         product_category:
           attributes:
             name:
@@ -482,6 +490,7 @@ fr:
         add_price: Ajouter un Prix
         choose_product: Choisir un Article
         edit: Modifier
+        import_products: Importer
         index: Articles
         navigator: Articles
         new: Nouveau
@@ -683,6 +692,7 @@ fr:
         all: Tous
         filters: Filtres
         final_product: Produit fini
+        import_articles: Importer des produits par fichier xls ou csv
         no_article_found: Pas d'articles trouvés. Ajouter tout d'abord des articles.
         panel_heading: Liste des Produits
         raw_material: Matiere Premiere
@@ -1751,12 +1761,23 @@ fr:
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article
+        import_articles: Importer des produits par fichier xls ou csv
         new_product_link: Ajouter un Article
         no_products: Vous n'avez pas d'articles.
       show:
         add_buy_price: Ajouter prix d'achat
         add_product: Ajouter un Article
         close: Fermer
+    products_imports:
+      create:
+        alert: 'Quelques erreurs en important les lignes : '
+        notice: produits on été importés avec succès!
+      new:
+        back: Retour
+        error: Nous on empecher de uploader votre fichier , veuillez réessayer en selectionnant a nouveau le fichier
+        import: Importer
+        note: Importer les fichiers .xls ou .xlsx en mettant dans la 1 ere colonne la reference du produit et dans 2 eme colonne la designation du produit
+        title: Importer des Produits Depuis un Fichier externe
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt

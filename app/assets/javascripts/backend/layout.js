@@ -5,7 +5,7 @@ $(document).ready(function(){
   setTimeout(function(){
     $('.flash').fadeOut();
     $('.new-feature').removeClass('pulse');
-  }, 5000);
+  }, 8000);
 
   jQuery(".best_in_place").best_in_place();
 

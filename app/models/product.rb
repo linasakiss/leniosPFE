@@ -12,9 +12,9 @@ class Product < ApplicationRecord
 
   default_scope { order('is_final_product DESC NULLS LAST, name ASC') }
 
+  validates :reference, uniqueness: { allow_blank: true, scope: :company }
   validates :name, presence: true
-  validates :name, uniqueness: { scope: :company,
-                                 message: "Le produit existe deja. Si vous voulez l'ajouter a un entrepot. ajouter directement une entree de stock." }
+  validates :name, uniqueness: { scope: :company }
 
   has_many :final_product_associations, -> { order(created_at: :asc) }, foreign_key: 'final_product_id', class_name: 'Association', dependent: :destroy, inverse_of: 'final_product'
   has_many :components, through: :final_product_associations, source: :component

@@ -97,12 +97,14 @@
   <div class="row">
     <div class="col s12">
       <div class="panel">
-        <ul class="tabs">
-          <li class="tab col s3"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
+        <ul class="tabs print:hidden">
+          <li class="tab col s3"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text')%></a></li>
         </ul>
         <div id="donut-chart">
-          <div class="panel-body">
-            <%= pie_chart nested_hash_to_percentage(@categories_products_quantity), suffix: "%",round: 2, donut: true, download: { filename: t('.products_categories_percentage') }, messages: {empty: "no data"}, title: t('.products_categories_percentage') %>
+          <div class="panel-body w-full">
+            <div class="mx-auto w-fit">
+              <%= pie_chart nested_hash_to_percentage(@categories_products_quantity),suffix: "%",round: 2, donut: true,download: { filename: t('.products_categories_percentage') }, messages: {empty: "no data"}, title: t('.products_categories_percentage') %>
+            </div>
           </div>
         </div>
       </div>
