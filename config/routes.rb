@@ -117,6 +117,7 @@ Rails.application.routes.draw do
     # Module Inventory (Stock)
 
     scope module: :stock do
+      resources :products_imports, only: %i[new create]
       resources :products, as: 'products_navigator', path: 'articles', only: [:show] do
         collection do
           get 'overview'
@@ -158,7 +159,7 @@ Rails.application.routes.draw do
     scope module: :backend do
       # Service Worker Routes
       get '/serviceworker.js', to: 'service_worker#service_worker'
-      get '/manifest.json', to: 'service_worker#manifest'
+      get '/manifest.json', to: 'service_worker#manifest', as: :manifest
       get '/offline.html', to: 'service_worker#offline'
 
       resources :automation_settings, only: %i[index update]

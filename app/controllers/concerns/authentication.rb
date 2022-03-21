@@ -30,11 +30,9 @@ module Authentication
     lg.in?([:en, BIVISION_AVAILABLE_LANGUAGES]) ? lg : nil
   end
 
-  def wrap_database_management_module
+  def wrap_database_management_module(&block)
     # ADD management Module for Multi Databases
-    my_method do
-      yield
-    end
+    my_method(&block)
   end
 
   # Remove this function once 'wrap_database_management_module' updated to manage

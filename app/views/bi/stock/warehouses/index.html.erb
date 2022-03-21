@@ -13,7 +13,7 @@
         <div class="panel-heading center-align">
           <h4><%= warehouse.name %></h4>
         </div>
-        <div class="panel-body pt-0 scroll-y" style="height:350px">
+        <div class="panel-body pt-0 scroll-y h-96	print:h-max	">
           <% if inbound_quantities.any? %>
             <table class="highlight responsive-table">
               <thead>
@@ -26,9 +26,9 @@
               <tbody>
                 <% inbound_quantities.each do |product, quantity| %>
                   <tr>
-                    <td><%= link_to product,  transactions_bi_stock_warehouses_path(warehouse_id: warehouse.id, product_name: product, since: params[:since], till: params[:till]), remote: true, class: 'modal-trigger', "data-target": "modal-transactions" %></td>
-                    <td class="p-2"><%= transaction_type_icon('in') %> <%= formatted_number(quantity) %></td>
-                    <td class="p-2"><%= transaction_type_icon('out') %> <%= formatted_number @warehouses_products_outbound_quantity[warehouse][product]&.round(2) || 0 %></td>
+                    <td><%= link_to product, transactions_bi_stock_warehouses_path(warehouse_id: warehouse.id, product_name: product, since: params[:since], till: params[:till]), remote: true, class: 'modal-trigger', "data-target": "modal-transactions" %></td> 
+                    <td class="p-2"><%= link_to transactions_bi_stock_warehouses_path(warehouse_id: warehouse.id, product_name: product, since: params[:since], till: params[:till], transaction_type: :in), remote: true, class: 'modal-trigger', "data-target": "modal-transactions" do %><%= transaction_type_icon('in') %><%= formatted_number(quantity) %><% end %></td>
+                    <td class="p-2"><%= link_to transactions_bi_stock_warehouses_path(warehouse_id: warehouse.id, product_name: product, since: params[:since], till: params[:till], transaction_type: :out), remote: true, class: 'modal-trigger', "data-target": "modal-transactions" do %><%= transaction_type_icon('out') %><%= formatted_number @warehouses_products_outbound_quantity[warehouse][product]&.round(2) || 0 %><% end %></td>
                   </tr>
                 <% end %>
               </tbody>
