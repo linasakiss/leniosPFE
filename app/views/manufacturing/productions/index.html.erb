@@ -4,7 +4,9 @@
 <% end %>
 <% content_for :subnav do %>
   <%= render 'partials/date_range_filters', search_path: productions_path %>
-  <%= render 'partials/subnav_link', path: production_board_path , text: t('.production_board'), icon_key: 'developer_board' %>
+  <div class="print:hidden">
+    <%= render 'partials/subnav_link', path: production_board_path , text: t('.production_board'), icon_key: 'developer_board'%>
+  </div>
 <% end %>
 
 <div class="panel">
@@ -34,12 +36,12 @@
               <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
               <td><%= production&.machine.try(:name) %></td>
               <td style="display: -webkit-inline-box;">
-                <div class="action-box">
+                  <div class="action-box print:hidden">
                   <%= link_to icon('edit'), edit_production_path(production), class: "btn-floating" %>
-                </div>
-                  <div class="action-box" style="margin-left: 10px;">
+                  </div>
+                  <div class="action-box print:hidden" style="margin-left: 10px;">
                   <%= link_to icon('visibility'), production_path(production), class: "btn-floating" %>
-                </div>
+                  </div>
               </td>
             </tr>
           <% end %>

@@ -4,11 +4,14 @@
 <% end %>
 
 <% content_for :subnav do %>
-  <%= render 'partials/subnav_search', path: orders_path %>
-  <%= render 'partials/subnav_link', path: '#', text: 'Filters', icon_key: 'filter_list', class_name: 'filter-icon' %>
-  <div class="center-align">
-    <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add_circle_outline' %>
-  </div>
+
+    <%= render 'partials/subnav_search', path: orders_path %>
+    <div class="print:hidden">
+      <%= render 'partials/subnav_link', path: '#', text: 'Filters', icon_key: 'filter_list', class_name: 'filter-icon' %>
+    </div>
+    <div class="center-align print:hidden">
+      <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add_circle_outline' %>
+    </div>
 <% end %>
 
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">

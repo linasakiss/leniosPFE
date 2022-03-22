@@ -1,4 +1,4 @@
 <div>
-  <%= link_to icon(icon_key, 'left') + text, path, class: "waves-effect waves-light btn hide-on-small-only #{ class_name if local_assigns[:class_name]}" %>
+  <%= link_to icon(icon_key, 'left') + text, path, class: "waves-effect waves-light btn hide-on-small-only #{ class_name if local_assigns[:class_name]} print:hidden" %>
   <%= link_to icon(icon_key), path, class: "waves-effect waves-light btn btn-floating hide-on-med-and-up #{ class_name if local_assigns[:class_name]}" %>
 </div>
