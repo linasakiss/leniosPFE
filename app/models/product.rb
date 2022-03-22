@@ -150,5 +150,12 @@ class Product < ApplicationRecord
     old_product.final_product_associations.each do |association|
       final_product_associations.create(association.attributes.except('id', 'created_at', 'updated_at', 'final_product_id'))
     end
+    old_product.operations.each do |operation|
+      operations.create!(operation.attributes.except('id', 'updated_at', 'product_id', 'created_at')).tap do |op|
+        operation.operations_machines.each do |operationmachine|
+          op.operations_machines.create!(operationmachine.attributes.except('id', 'created_at', 'updated_at', 'operation_id'))
+        end
+      end
+    end
   end
 end
