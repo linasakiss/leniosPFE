@@ -600,6 +600,7 @@ de:
       operation:
         tooltip:
           edit_operation: Vorgang bearbeiten
+          view_attached_file: Document tonen
       update:
         notice: Vorgang erfolgreich aktualisiert
     pages:
@@ -1319,6 +1320,7 @@ de:
         stop_this_production: Diese Produktion aufhalten
         tooltip:
           cancel_production: Produktion Abbrechen
+          view_attached_file: Bekijk bijgevoegd bestand
       show:
         add_downtime: " Ausfallzeit hinzufügen"
         close: Schließen

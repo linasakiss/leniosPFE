@@ -209,7 +209,11 @@ Rails.application.routes.draw do
           patch 'update_picture', constraints: { format: :js }
           get 'estimation'
         end
-        resources :operations, except: %i[index show]
+        resources :operations, except: %i[index show] do
+          member do
+            get 'preview_pdf'
+          end
+        end
       end
 
       resources :associations, except: %i[index show]

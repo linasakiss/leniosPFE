@@ -600,6 +600,7 @@ fr:
       operation:
         tooltip:
           edit_operation: Modifier l'opération
+          view_attached_file: Afficher le document
       update:
         notice: Opération mise à jour avec succés
     pages:
@@ -1319,6 +1320,7 @@ fr:
         stop_this_production: Arrêter cette production
         tooltip:
           cancel_production: Annuler/Arrêter la Production
+          view_attached_file: voir le fichier joint
       show:
         add_downtime: " Ajouter un arrêt"
         close: Fermer
