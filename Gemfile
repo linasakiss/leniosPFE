@@ -9,7 +9,7 @@ end
 
 gem 'active_model_serializers', '~> 0.10.0'
 
-gem 'acl9', '~> 3.0'
+gem 'acl9', '~> 3.2', '>= 3.2.0'
 
 gem 'async_view', path: 'async_view'
 
@@ -29,7 +29,7 @@ gem 'image_processing'
 
 gem 'mini_magick'
 
-gem 'rails', '~> 5.2'
+gem 'rails', '~> 5.2', '>= 5.2.6.3'
 
 gem 'paper_trail'
 
