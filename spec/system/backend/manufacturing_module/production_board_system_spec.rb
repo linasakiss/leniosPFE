@@ -120,16 +120,16 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
     fill_in 'order[note]', with: 'note'
     find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
-    fill_in 'order[workorders_attributes][0][quantity]', with: '5'
+    fill_in 'order[workorders_attributes][0][quantity]', with: '500000'
 
     click_button 'commit'
     sleep(1)
 
     within '.internal-workorders-cards' do
-      find('#edit_workorder').click
+      # find('#edit_workorder').click
       # find('.on_the_spot_editing').click
       # sleep(0.5)
-      find('.on_the_spot_over').click
+      find('.on_the_spot_editing').click
 
       find('input.form-control').fill_in(with: '10')
       find('span.btn-floating.btn-small.ml-1', text: 'Ok', visible: false).click
@@ -150,13 +150,15 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     find('.internal')
 
+    sleep(0.5)
+
     Apartment::Tenant.switch(@current_company.subdomain) do
       within id: dom_id(Workorder.last) do
         first('.loading-trigger').click
       end
     end
 
-    sleep(1)
+    sleep(0.5)
 
     click_on 'delete', wait: 3
 
@@ -186,6 +188,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
         first('.loading-trigger').click
       end
     end
+
+    sleep(0.5)
 
     within '#modal-workorder' do
       find('.collapsible-header', text: 'Dupliquer le Bon de travail').click

@@ -18,28 +18,31 @@
   <div class="row mb-2">
     <%= link_to icon('keyboard_backspace'), to_pending_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating btn-small waves-effect waves-light grey tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
     <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), remote: true, class: 'ml-1 btn btn-small light-green waves-effect waves-light modal-trigger', 'data-target': 'production-modal' %>
-  <!-- Modal Trigger -->
- <%= link_to icon('assignment'), "#modal1" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
-  <!-- Modal Structure -->
-  <div id="modal1" class="modal"> 
-    <div class="modal-content">
-      <div> 
-        <%= workorder.product.name %>
-      </div>
-      <% workorder.product.final_product_associations.includes(:component).each do |association|%>
-        <div class="grid grid-cols-1">
-          <div class="w-min inline-flex items-center bg-white leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
-            <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center bg-red-500">
-              <%=formatted_number((association.proportion.to_f * workorder.remaining.to_f).round(3)) %> <%= association.unit %>
-            </span> 
-            <span class="inline-flex px-2 truncate"><%= association.component.name %></span> 
-          </div>
+    <!-- Modal Trigger -->
+    <%= link_to icon('assignment'), "#modal1" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
+    <!-- Modal Structure -->
+    <div id="modal1" class="modal"> 
+      <div class="modal-content">
+        <div> 
+          <%= workorder.product.name %>
         </div>
-      <% end %>
+        <% workorder.product.final_product_associations.includes(:component).each do |association|%>
+          <div class="grid grid-cols-1">
+            <div class="w-min inline-flex items-center bg-white leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+              <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center bg-red-500">
+                <%=formatted_number((association.proportion.to_f * workorder.remaining.to_f).round(3)) %> <%= association.unit %>
+              </span> 
+              <span class="inline-flex px-2 truncate"><%= association.component.name %></span> 
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <div class="modal-footer">
+        <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
+      </div>
     </div>
-    <div class="modal-footer">
-      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
-    </div>
+    <% if workorder.product.default_operation&.document&.attached? %>
+      <%= link_to icon('picture_as_pdf'), preview_pdf_product_operation_path(workorder.product, workorder.product.default_operation), remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
+    <% end %>
   </div>
-     </div>
 </div>

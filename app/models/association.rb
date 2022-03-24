@@ -1,6 +1,7 @@
 class Association < ApplicationRecord
   belongs_to :component, class_name: 'Product', inverse_of: 'component_associations'
   belongs_to :final_product, class_name: 'Product', inverse_of: 'final_product_associations'
+  has_many :allocated_products, dependent: :destroy
 
   validates :component_id, uniqueness: { scope: :final_product_id }
   validates :proportion, presence: true
@@ -10,6 +11,14 @@ class Association < ApplicationRecord
   after_commit :update_type, on: :create
 
   before_destroy :check_and_update_type
+
+  def required_component_quantity(workorder)
+    workorder.remaining.to_f * proportion.to_f
+  end
+
+  def unallocated_component_quantity(workorder)
+    (workorder.remaining.to_f * proportion.to_f) - workorder.allocated_products.for_product(component.id).sum(:quantity)
+  end
 
   def update_type
     component.update(is_component: true)

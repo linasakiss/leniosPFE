@@ -10,6 +10,7 @@ class Workorder < ApplicationRecord
   has_many :children, class_name: 'Workorder', primary_key: :uuid, foreign_key: :parent_uuid, dependent: :nullify, inverse_of: :parent
   has_many :productions, dependent: :nullify
   has_many :downtimes_workorders, dependent: :destroy
+  has_many :allocated_products, dependent: :destroy
 
   delegate :duedate, to: :order
 

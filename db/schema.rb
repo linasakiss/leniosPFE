@@ -61,6 +61,20 @@ ActiveRecord::Schema.define(version: 2022_03_11_085244) do
     t.index ["unlock_token"], name: "index_adminusers_on_unlock_token", unique: true
   end
 
+  create_table "allocated_products", force: :cascade do |t|
+    t.bigint "product_id"
+    t.bigint "workorder_id"
+    t.bigint "association_id"
+    t.bigint "batch_id"
+    t.float "quantity", default: 0.0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["association_id"], name: "index_allocated_products_on_association_id"
+    t.index ["batch_id"], name: "index_allocated_products_on_batch_id"
+    t.index ["product_id"], name: "index_allocated_products_on_product_id"
+    t.index ["workorder_id"], name: "index_allocated_products_on_workorder_id"
+  end
+
   create_table "apps", force: :cascade do |t|
     t.string "name", default: "", null: false
     t.string "api_key", default: "", null: false
@@ -84,6 +98,21 @@ ActiveRecord::Schema.define(version: 2022_03_11_085244) do
     t.boolean "wastable", default: false
     t.boolean "variable_consumption", default: false
     t.boolean "scrapable", default: false
+  end
+
+  create_table "batches", force: :cascade do |t|
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.string "number"
+    t.float "quantity", default: 0.0
+    t.float "locked_quantity", default: 0.0
+    t.bigint "supplier_id"
+    t.datetime "expiration_date"
+    t.datetime "production_date"
+    t.bigint "product_id"
+    t.index ["number"], name: "index_batches_on_number", unique: true
+    t.index ["product_id"], name: "index_batches_on_product_id"
+    t.index ["supplier_id"], name: "index_batches_on_supplier_id"
+    t.index ["uuid"], name: "index_batches_on_uuid"
   end
 
   create_table "companies", id: :serial, force: :cascade do |t|
@@ -584,6 +613,8 @@ ActiveRecord::Schema.define(version: 2022_03_11_085244) do
     t.string "transactionable_type"
     t.bigint "transactionable_id"
     t.float "remaining_quantity", default: 0.0
+    t.bigint "batch_id"
+    t.jsonb "meta_params", default: "{}", null: false
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
@@ -710,7 +741,13 @@ ActiveRecord::Schema.define(version: 2022_03_11_085244) do
     t.index ["uuid"], name: "index_workorders_on_uuid", unique: true
   end
 
+  add_foreign_key "allocated_products", "associations"
+  add_foreign_key "allocated_products", "batches"
+  add_foreign_key "allocated_products", "products"
+  add_foreign_key "allocated_products", "workorders"
   add_foreign_key "apps", "users"
+  add_foreign_key "batches", "products"
+  add_foreign_key "batches", "suppliers"
   add_foreign_key "companies", "company_types"
   add_foreign_key "consumed_articles", "productions"
   add_foreign_key "consumed_articles", "products"

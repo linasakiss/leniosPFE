@@ -1,0 +1,18 @@
+[
+  {
+    "uuid": <%= @production.uuid.to_json %>,
+    "number": <%= @production.number.to_json %>,
+    "end_date": <%= @production.date.to_json %>,
+    "product_id": <%= @production.product_id.to_json %>,
+    "product_name": <%= @production.product.name.to_json %>,
+    "product_ref": <%= @production.product.reference.to_json %>,
+    "machine_id": <%= @production.machine_id.to_json %>,
+    "quantity": <%= @production.quantity.to_json %>,
+    "defective_quantity": <%= @production.defective_quantity.to_json %>,
+    "duration": <%= @production.duration.to_json %>,
+    "labor_time": <%= @production.labor_time.to_json %>,
+    "order_id": <%= @production.order_id.to_json %>,
+    "workorder_id": <%= @production.workorder_id.to_json %>,
+    "consumed_articles": []
+  }
+]

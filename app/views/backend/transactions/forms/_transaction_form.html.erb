@@ -1,107 +1,140 @@
 <%= form_for [@warehouse, @transaction] do |f| %>
-    <% if transaction.errors.any? %>
-        <div id="error_explanation">
-            <h2><%= pluralize(transaction.errors.count, "error") %> prohibited this product from being saved:</h2>
+  <% if transaction.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(transaction.errors.count, "error") %> prohibited this product from being saved:</h2>
 
-            <ul>
-              <% transaction.errors.full_messages.each do |message| %>
-                <li><%= message %></li>
-              <% end %>
-            </ul>
-        </div>
-    <% end %>
-    <% if @product.present? %>
-      <div class="input-field" >
-        Article: <h5><b><%=  @product.name %></b></h5>
-        <%= f.hidden_field :product_id, value: @product.id %>
-      </div>
-      <br>
-    <% else %>
-      <div class="input-field" >
-        <p> <%= f.label :article %></p>
-        <%= f.collection_select :product_id, @products, :id, :name, {prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default' %>
-
-      </div>
-    <% end %>
-    <div class="input-field" >
-        <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
-        <%= f.label :quantity, t('.quantity') %>
-        <%= f.number_field :quantity, required: true, step: 'any' %>
+      <ul>
+        <% transaction.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
     </div>
-    <div class="input-field" >
-        <i class="material-icons prefix">timer</i>
-        <%= f.label :date, t('.date') %>
-        <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
-    </div>
-      <div class="input-field row" >
-          <% if transaction_type == 'transfert' %>
+  <% end %>
 
-            <div class="col s6">
-              <%= f.text_field :note , value: 'Transfert interne vers '%>
+  <%# Batch Feature below %>
+
+  <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 rounded-xl pt-2 mx-2' do %>
+    <div class="row">
+      <div class="mx-auto text-center">
+        <span class="text-xs"><%= t('.batch_and_supplier') %></span>
+        <%= component :switch, form: f, object: @transaction, field_key: :batch_sync_link %>
+      </div>
+    </div>
+
+    <div class="batch-fields row <%= 'hide' unless @transaction.batch_sync_link %>">
+      <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>
+        <% if transaction_type == 'in' || @transaction.transaction_type == 'in' %>
+          <div class="row mb-0">
+            <div class="col s6"> 
+              <div class="input-field" >
+                <i class="material-icons prefix">pin</i>
+                <%= batch_fields.label :number, class: 'active' %>
+                <%= batch_fields.text_field :number, value: batch_fields.object&.number || batch_fields.object.number_from_id %>
+              </div>
             </div>
             <div class="col s6">
-              <%= select_tag :destination_warehouse_id, options_from_collection_for_select(Warehouse.where.not(id: @warehouse.id), "id", "name") %>
+              <div class="input-field" >
+                <%= batch_fields.collection_select :supplier_id, Supplier.all, :id, :name, {prompt: t('.select_supplier'), selected: batch_fields.object&.supplier_id }, class: 'select2 browser-default w-full' %>
+              </div>
             </div>
-          <% else %>
-            <%= f.label :note %>
-            <%= f.text_field :note %>
-          <% end %>
-      </div>
-    <div class="input-field" >
-        <p>
-          <% if transaction_type == 'transfert' %>
-              <%= f.hidden_field :transaction_type, value: 'out' %>
-          <% else %>
-              <%= f.hidden_field :transaction_type, value: transaction_type %>
-              <%= f.label :numero_de_commande %>
-              <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] || @transaction.order_id }, class: 'select2 browser-default' %>
-          <% end %>
-          <%= f.hidden_field :user_id, value: current_user.id %>
-        </p>
-    </div>
-    <br>
-    <div class="actions">
-      <% if transaction_type == 'in' %>
-        <%= button_tag icon('add_box', 'left') + 'Entrée en stock', class: 'btn' %>
-      <% elsif transaction_type == 'out' %>
-        <%= button_tag icon('indeterminate_check_box', 'left') + 'Sortie de stock', class: 'btn red accent-2' %>
-      <% elsif transaction_type == 'transfert' %>
-        <%= button_tag icon('swap_horiz', 'left') + 'transfert vers un autre stock', class: 'btn amber lighten-2' %>
+          </div>
+          <div class="row">
+            <div class="col s12 m6">
+              <div class="input-field" >
+                <i class="material-icons prefix">date_range</i>
+                <%= batch_fields.label :expiration_date %>
+                <%= batch_fields.text_field :expiration_date, class: 'datepicker' %>
+              </div>
+            </div>
+            <div class="col s12 m6">
+              <div class="input-field" >
+                <i class="material-icons prefix">date_range</i>
+                <%= batch_fields.label :production_date %>
+                <%= batch_fields.text_field :production_date, class: 'datepicker' %>
+              </div>
+            </div>
+          </div>
+        <% else %>
+          <div id="batch-select">
+            <div class="input-field px-8" >
+              <%= collection_select :transaction, :batch_id, @batches, :id, :name, { prompt: t('.select_batch'), selected: @batches.first }, class: 'select2 browser-default w-full', id: 'batches-select2' %>
+            </div>
+          </div>
+        <% end %>
       <% end %>
     </div>
+  <% end %>
 
+  <%# End Batch Feature %>
+
+  <% if @product.present? %>
+    <div class="input-field" >
+      Article: <h5><b><%=  @product.name %></b></h5>
+      <%= f.hidden_field :product_id, value: @product.id %>
+    </div>
     <br>
-    <% if action_name == 'edit' %>
-      <div class="actions">
-          <%= f.submit t('.submit_btn'), class: 'btn' %>
-      </div>
+  <% else %>
+    <div class="input-field" >
+      <p> <%= f.label :article %></p>
+      <%= f.collection_select :product_id, @products, :id, :name, {prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default' %>
+    </div>
+  <% end %>
+  <div class="input-field" >
+    <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
+    <%= f.label :quantity, t('.quantity') %>
+    <%= f.number_field :quantity, required: true, step: 'any' %>
+  </div>
+  <div class="input-field" >
+    <i class="material-icons prefix">timer</i>
+    <%= f.label :date, t('.date') %>
+    <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
+  </div>
+    <div class="input-field row" >
+      <% if transaction_type == 'transfert' %>
+        <div class="col s6">
+          <%= f.text_field :note , value: t('.transfert_note') %>
+        </div>
+        <div class="col s6">
+          <%= select_tag :destination_warehouse_id, options_from_collection_for_select(Warehouse.where.not(id: @warehouse.id), "id", "name") %>
+        </div>
+      <% else %>
+        <%= f.label :note %>
+        <%= f.text_field :note %>
+      <% end %>
+    </div>
+  <div class="input-field" >
+    <p>
+      <% if transaction_type == 'transfert' %>
+          <%= f.hidden_field :transaction_type, value: 'out' %>
+      <% else %>
+        <%= f.hidden_field :transaction_type, value: transaction_type %>
+        <% if transaction_type == 'out' %>
+          <%= f.label :numero_de_commande %>
+          <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] || @transaction.order_id }, class: 'select2 browser-default' %>
+        <% end %>
+       
+      <% end %>
+      <%= f.hidden_field :user_id, value: current_user.id %>
+    </p>
+  </div>
+
+  <br>
+
+  <div class="actions">
+    <% if transaction_type == 'in' %>
+      <%= button_tag icon('add_box', 'left') + 'Entrée en stock', class: 'btn' %>
+    <% elsif transaction_type == 'out' %>
+      <%= button_tag icon('indeterminate_check_box', 'left') + 'Sortie de stock', class: 'btn red accent-2' %>
+    <% elsif transaction_type == 'transfert' %>
+      <%= button_tag icon('swap_horiz', 'left') + 'transfert vers un autre stock', class: 'btn amber lighten-2' %>
     <% end %>
+  </div>
+
+  <br>
+
+  <% if action_name == 'edit' %>
+    <div class="actions">
+      <%= f.submit t('.submit_btn'), class: 'btn' %>
+    </div>
+  <% end %>
 <% end %>
-
-<script type="text/javascript">
-    $(document).ready(function(){
-      $('select').formSelect();
-
-      // Autocomplete for Products
-
-      var obj = {};
-
-      $.get( "/products.json", function( products ) {
-
-
-          for (const product of products) {
-              obj[product.name] = null;
-          }
-
-          $('input[type=search]').autocomplete({
-              data: obj
-          });
-      });
-    });
-</script>
-<script type="text/javascript">
-  $(document).ready(function(){
-    $('select').formSelect();
-    $('.datepicker').datepicker()
-  });
-</script>

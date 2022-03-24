@@ -10,6 +10,8 @@ class Warehouse < ApplicationRecord
 
   validates :name, presence: true
 
+  attribute :available_batch_quantity, default: 0.0
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 

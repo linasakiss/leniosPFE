@@ -5,7 +5,7 @@
     </div>
     <div class="card-content center-align">
       <span class="text-xs"><%= product.default_operation&.name %></span>  <%= content_tag :span, formatted_number(local_assigns[:quantity].round(3)), class: 'text-2xl' %>
-      <span class="card-title"><%= product.name %></span>
+      <span class="card-title"><%= product.name %> </span>
       <% if product.default_operation&.operations_machines&.any? && local_assigns[:quantity] %>
         <% product.default_operation&.operations_machines.each do |operation_machine| %>
           <dl class="info-caption d-inline p-1">

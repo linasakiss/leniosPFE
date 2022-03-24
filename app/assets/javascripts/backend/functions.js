@@ -68,6 +68,34 @@ function ux_search(input, collection_id, element_class) {
   }
 }
 
+function initialize_drag_and_drop(){
+  $(function() {
+    $('.sortable').railsSortable({
+        connectWith: '.sortable',
+        receive: function  ($item, container, _super) {
+          var card_id = find_card_id(container.item[0], 'order');
+          var target_status = find_sortable_status($item.target);
+          var url = '/orders/' + card_id + '/set_to_' + target_status + '?drag_and_drop=true'
+          $.ajax({
+            url: url,
+            type: "put",
+            data: "",
+            success: function(data) {
+              $("#loading-bar").addClass('hide');
+            },
+            error: function(data) {
+              alert('Error! please refresh the page and try again');
+            }
+          });
+        },
+        update: function(event, ui){
+          $("#loading-bar").addClass('hide');
+        }
+      }
+    );
+  });
+}
+
 function toggle(element_class) {
   $("." + element_class).toggleClass("hide");
 }
@@ -75,3 +103,7 @@ function toggle(element_class) {
 function sorting(element_class) {
   $("." + element_class).railsSortable();
 } 
+
+function initialize_batches_dropdown(){
+  $('select2').select2();
+}
