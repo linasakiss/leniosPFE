@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby '2.5.8'
+ruby '2.7.5'
 
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?('/')
@@ -25,7 +25,7 @@ gem 'best_in_place'
 
 gem 'bootsnap'
 
-gem 'image_processing'
+gem 'image_processing', '>= 1.12.2'
 
 gem 'mini_magick'
 

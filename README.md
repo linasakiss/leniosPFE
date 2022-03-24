@@ -6,7 +6,7 @@
 
 Make sure that the follwing requirements are installed on your system and postgres is running on port
 
-* Ruby with RVM: -v 2.5.8
+* Ruby with RVM: -v 2.7.5
 
 * Rails -v 5.2.3
 

@@ -18,7 +18,7 @@
 
     <%= favicon_link_tag asset_path('favicon-32x32.png') %>
 
-    <link rel="manifest" href="<%= manifest_url %>"> 
+    <link rel="manifest" href="<%= manifest_url(subdomain: @current_company.subdomain) %>"> 
 
     <%= yield :head %>
   </head>
