@@ -15,8 +15,16 @@ module Stock
     end
 
     def new_clone
+      @products = Product.all
       @old_product = Product.find params[:id]
       @product = Product.new(name: "clone - #{@old_product.name}")
+    end
+
+    def clone_select
+      old_product = Product.find(params[:product][:parent_product_id])
+      product = Product.find params[:id]
+      product.clone_associations(old_product)
+      redirect_to products_navigator_path(anchor: 'product-structures')
     end
 
     def clone
