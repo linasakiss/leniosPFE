@@ -16,6 +16,10 @@ body{
   }
 }
 
+[type=button], [type=reset], [type=submit], button {
+  background-image: inherit;
+}
+
 b, strong{
   font-weight: 700;
 }

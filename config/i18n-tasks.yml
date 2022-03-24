@@ -91,9 +91,8 @@ translation:
 #   deepl_api_key: "48E92789-57A3-466A-9959-1A1A1A1A1A1A"
 
 ## Do not consider these keys missing:
-# ignore_missing:
-# - 'errors.messages.{accepted,blank,invalid,too_short,too_long}'
-# - '{devise,simple_form}.*'
+ignore_missing:
+- 'backend.transactions.forms.transaction_form.{batch_and_supplier, select_batch, select_supplier}'
 
 ## Consider these keys used:
 ignore_unused:
@@ -105,6 +104,7 @@ ignore_unused:
   - 'errors.messages.*'
   - 'roles.*'
   - 'on_the_spot.*'
+  - 'components.interactive_jumbotron_panel.*'
   - 'backend.transactions.create.*'
 # - '{devise,kaminari,will_paginate}.*'
 # - 'simple_form.{yes,no}'

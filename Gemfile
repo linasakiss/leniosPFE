@@ -29,7 +29,7 @@ gem 'image_processing', '>= 1.12.2'
 
 gem 'mini_magick'
 
-gem 'rails', '~> 5.2', '>= 5.2.6.3'
+gem 'rails', '~> 5.2.6.3'
 
 gem 'paper_trail'
 
@@ -39,7 +39,7 @@ gem 'pg'
 
 gem 'progress_bar'
 
-gem 'puma', '~> 4.3'
+gem 'puma', '>= 4.3.11'
 
 gem 'sass-rails', '~> 5.0'
 

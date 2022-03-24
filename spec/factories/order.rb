@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :order do |f|
-    f.number { Faker::Number.digit }
+    f.number { Faker::Number.leading_zero_number }
     f.customer { FactoryBot.create(:customer) }
     f.step { 0 }
     f.duedate { Faker::Date.forward(days: 10) }

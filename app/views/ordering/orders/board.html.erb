@@ -75,38 +75,7 @@
     $('.remote-modal').modal({
       onCloseEnd: function(){
         $('.modal').html("<%= j render 'shared/modal_loading' %>");
-        console.log('start')
       }
     });
   });
-
-
-  
-  function initialize_drag_and_drop(){
-    $(function() {
-      $('.sortable').railsSortable({
-          connectWith: '.sortable',
-          receive: function  ($item, container, _super) {
-            var card_id = find_card_id(container.item[0], 'order');
-            var target_status = find_sortable_status($item.target);
-            var url = '/orders/' + card_id + '/set_to_' + target_status + '?drag_and_drop=true'
-            $.ajax({
-              url: url,
-              type: "put",
-              data: "",
-              success: function(data) {
-                $("#loading-bar").addClass('hide');
-              },
-              error: function(data) {
-                alert('Error! please refresh the page and try again');
-              }
-            });
-          },
-          update: function(event, ui){
-            $("#loading-bar").addClass('hide');
-          }
-        }
-      );
-    });
-  }
 </script>

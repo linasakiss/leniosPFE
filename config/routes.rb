@@ -142,6 +142,10 @@ Rails.application.routes.draw do
       end
 
       resources :warehouses_products, only: [:destroy]
+
+      resources :batches, only: %i[index show]
+
+      resources :allocated_products, only: %i[create update destroy]
     end
 
     namespace :stock do
@@ -287,6 +291,7 @@ Rails.application.routes.draw do
     end
 
     # Manufacturing :  Manufacturing Mangement
+
     scope module: :manufacturing do
       resources :smart_planner, only: %i[index show] do
         member do
@@ -300,6 +305,7 @@ Rails.application.routes.draw do
           get 'overview'
         end
       end
+
       resources :machines do
         resources :downtimes, except: %i[index show]
       end
@@ -314,6 +320,7 @@ Rails.application.routes.draw do
       end
 
       resources :downtimes
+
       get 'new_global', to: 'downtimes#new_global'
       post 'add_global_downtime', to: 'downtimes#create_global'
 

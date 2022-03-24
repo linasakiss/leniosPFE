@@ -1,0 +1,30 @@
+module Stock
+  class AllocatedProductsController < StockController
+    before_action :find_allocated_product, except: [:create]
+
+    def create
+      @allocated_product = AllocatedProduct.new(allocated_product_params)
+      @allocated_product.save
+    end
+
+    def destroy
+      @parent_workorder = @allocated_product.workorder
+      @association = @allocated_product.product_association
+      @allocated_product.destroy
+    end
+
+    def update
+      @allocated_product.update(allocated_product_params)
+    end
+
+    private
+
+    def find_allocated_product
+      @allocated_product = AllocatedProduct.find(params[:id])
+    end
+
+    def allocated_product_params
+      params.require(:allocated_product).permit(:workorder_id, :product_id, :association_id, :batch_id, :quantity)
+    end
+  end
+end

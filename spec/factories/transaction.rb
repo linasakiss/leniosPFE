@@ -11,4 +11,20 @@ FactoryBot.define do
     f.user { nil }
     f.product { nil }
   end
+
+  factory :inbound_transaction, class: 'Transaction' do |f|
+    f.quantity { Faker::Number.digit }
+    f.user { FactoryBot.create(:user) }
+    f.product { FactoryBot.create(:product) }
+    f.warehouse { FactoryBot.create(:warehouse) }
+    f.transaction_type { :in }
+  end
+
+  factory :outbound_transaction, class: 'Transaction' do |f|
+    f.quantity { Faker::Number.digit }
+    f.user { FactoryBot.create(:user) }
+    f.product { FactoryBot.create(:product) }
+    f.warehouse { FactoryBot.create(:warehouse) }
+    f.transaction_type { :out }
+  end
 end

@@ -1,0 +1,7 @@
+$('#batches-select2').empty().trigger('change');
+
+<% @batches&.each do |batch| %>
+  $('#batches-select2').append(
+    new Option("<%= batch.name %>", "<%= batch.id %>", false, false)
+  ).trigger('change');
+<% end %>
