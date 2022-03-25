@@ -1800,12 +1800,12 @@ fr:
     products:
       clone_select_form:
         choose_article: Choisir un article
-        clone: Cloner cette article
+        clone: Cloner cet article
       new_clone:
         link: retour
         tabs:
-          new_clone: Cloner
-          new_clone_select: Cloner vers un article
+          new_clone: Cloner vers un article
+          new_clone_select: Cloner à partir d'un article
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article
