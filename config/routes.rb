@@ -129,6 +129,10 @@ Rails.application.routes.draw do
           get 'new_clone'
           post 'clone'
         end
+        member do
+          get 'new_clone_select'
+          post 'clone_select'
+        end
       end
 
       resources :warehouse, only: [] do

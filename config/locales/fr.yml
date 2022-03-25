@@ -1798,9 +1798,14 @@ fr:
         add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
         back: Retour
     products:
+      clone_select_form:
+        choose_article: Choisir un article
+        clone: Cloner cet article
       new_clone:
         link: retour
-        panel_heading: Cloner un Article
+        tabs:
+          new_clone: Cloner vers un article
+          new_clone_select: Cloner à partir d'un article
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article
