@@ -13,15 +13,18 @@ module Backend
 
     def new
       @transaction = @warehouse.transactions.new
+      @batches = Batch.available
     end
 
     def new_in_place
       @transaction = Transaction.new
+      @batches = Batch.available
       @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
     end
 
     def create
       @transaction = @warehouse.transactions.new(transaction_params)
+      @transaction.batch.product = @transaction.product if @transaction.batch
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
 
@@ -37,6 +40,7 @@ module Backend
 
     def edit
       @products = Product.all
+      @batches = Batch.available
     end
 
     def update
@@ -45,11 +49,14 @@ module Backend
       old_value = @transaction.quantity
 
       if @transaction.update(transaction_params.merge(transaction_type: transaction_type))
+        @transaction.batch&.update_column(:product_id, @transaction.product.id)
         Transactions::Updater.remaining_quantity(@transaction, old_value)
         return redirect_to @transaction.delivery_note if @transaction.delivery_note
 
         redirect_to @warehouse, notice: t('.notice')
       else
+        @products = Product.all
+        @batches = Batch.available
         render 'edit', alert: t('.alert')
       end
     end
@@ -65,6 +72,10 @@ module Backend
     end
 
     private
+
+    def transaction_params
+      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
+    end
 
     def find_transaction
       @transaction = Transaction.find(params[:id])
@@ -89,13 +100,9 @@ module Backend
       @warehouse = Warehouse.find(params[:warehouse_id])
     end
 
-    def transaction_params
-      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date)
-    end
-
     def update_destination_warehouse
       destination_warehouse = Warehouse.find(params[:destination_warehouse_id])
-      @transaction.update_column(:note, "#{t('.intern_transaction_to')}#{destination_warehouse.name}")
+      @transaction.update_column(:note, "#{t('.intern_transaction_to')} #{destination_warehouse.name}")
       destination_warehouse.products << @transaction.product unless destination_warehouse.products.include?(@transaction.product)
       destination_warehouse.transactions.create(
         product: @transaction.product,
@@ -104,7 +111,8 @@ module Backend
         date: @transaction.date,
         order_id: @transaction.order_id,
         user: current_user,
-        note: "#{t('.intern_transaction_from')} #{@warehouse.name}"
+        note: "#{t('.intern_transaction_from')} #{@warehouse.name}",
+        batch_id: @transaction.batch_id
       )
     end
   end

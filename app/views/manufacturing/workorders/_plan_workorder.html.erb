@@ -11,6 +11,8 @@
     
   <% end %>
   <% parent_workorder.product.final_product_associations.where.not(component_id: parent_workorder.children.pluck(:product_id)).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
-    <%= render 'workorder_component_inline', association: association, parent_workorder: parent_workorder %>
+    <div id="workorder-component-inline-<%= association.id %>">
+      <%= render 'workorder_component_inline', association: association, parent_workorder: parent_workorder %>
+    </div>
   <% end %>
 </ul>

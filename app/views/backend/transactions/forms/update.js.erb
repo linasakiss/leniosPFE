@@ -1,0 +1,7 @@
+$('#settings-page').html("<%= j render 'modal_forms' %>");
+$('select').formSelect();
+$('#transaction_form').each(function() {
+  $(this).change(function(){
+    $('#transaction_form').submit();
+  });
+})

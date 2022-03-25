@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby '2.5.8'
+ruby '2.7.5'
 
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?('/')
@@ -9,7 +9,7 @@ end
 
 gem 'active_model_serializers', '~> 0.10.0'
 
-gem 'acl9', '~> 3.0'
+gem 'acl9', '~> 3.2', '>= 3.2.0'
 
 gem 'async_view', path: 'async_view'
 
@@ -25,11 +25,11 @@ gem 'best_in_place'
 
 gem 'bootsnap'
 
-gem 'image_processing'
+gem 'image_processing', '>= 1.12.2'
 
 gem 'mini_magick'
 
-gem 'rails', '~> 5.2'
+gem 'rails', '~> 5.2.6.3'
 
 gem 'paper_trail'
 
@@ -39,7 +39,7 @@ gem 'pg'
 
 gem 'progress_bar'
 
-gem 'puma', '~> 4.3'
+gem 'puma', '>= 4.3.11'
 
 gem 'sass-rails', '~> 5.0'
 

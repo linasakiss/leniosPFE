@@ -36,6 +36,7 @@ module Manufacturing
 
     def schedule_workorder
       @new_workorder = Workorder.new
+      @allocated_product = AllocatedProduct.new
     end
 
     def update

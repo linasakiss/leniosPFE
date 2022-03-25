@@ -1,9 +1,19 @@
 <%= form_for [@product, @operation], html: {class: 'container'} do |f| %>
-  <div class="input-field">
-    <i class="material-icons prefix">bookmark_border</i>
-
-    <%= f.label :name, class: 'active' %>
-    <%= f.text_field :name, required: true %>
+  <div class="grid grid-cols-2 gap-4 " >
+    <div class="input-field">
+      <i class="material-icons prefix">bookmark_border</i>
+      <%= f.label :name, class: 'active' %>
+      <%= f.text_field :name, required: true %>
+    </div> 
+    <div class="file-field input-field" >
+      <div class="btn">
+          <i class="material-icons prefix">cloud_download</i>
+          <%= f.label :document, class: 'active' %>
+          <%= f.file_field :document, accept:'.pdf' %>
+      </div>
+      <div class="file-path-wrapper">
+        <input class="file-path validate" type="text" placeholder="Upload a pdf file">  </div>
+      </div>
   </div>
   <ul class="collapsible">
     <li class="active">

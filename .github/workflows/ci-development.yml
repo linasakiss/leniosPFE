@@ -20,7 +20,7 @@ jobs:
         fetch-depth: 1
     - uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '2.5.8'
+        ruby-version: '2.7.5'
         bundler-cache: true
     - name: Cache gems
       uses: actions/cache@v1
