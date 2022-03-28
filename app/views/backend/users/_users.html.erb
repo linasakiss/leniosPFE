@@ -4,7 +4,7 @@
       <th><%= t('activerecord.attributes.user.email') %></th>
       <th><%= t('activerecord.attributes.user.firstname') %></th>
       <th><%= t('activerecord.attributes.user.lastname') %></th>
-      <th><%= t('activerecord.attributes.user.created_at') %></th>
+      <th><%= t('activerecord.attributes.user.role') %></th>
     </tr>
   </thead>
   <tbody>
@@ -13,9 +13,8 @@
           <td><%= link_to user.email, user %></td>
           <td><%= user.firstname %></td>
           <td><%= user.lastname %></td>
-          <td><%= user.created_at %></td>
-
+           <td><% user.roles.each do |role| %><br/><%= role.translated_name %><% end %></td>
         </tr>
       <% end %>
   </tbody>
-</table>
+</table>                

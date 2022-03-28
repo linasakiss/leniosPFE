@@ -7,6 +7,7 @@ de:
         email: E-mail
         firstname: Vorname
         lastname: Nachname
+        role: Rolle
       app:
         access_token: Token-Zugriff
         api_key: Api Key
