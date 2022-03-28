@@ -8,6 +8,10 @@ de:
         firstname: Vorname
         lastname: Nachname
         role: Rolle
+      allocated_product:
+        batch: Charge
+        product: Produkt
+        quantity: Menge
       app:
         access_token: Token-Zugriff
         api_key: Api Key
@@ -20,6 +24,14 @@ de:
         unit: Einheit
         variable_consumption: Variabler Verbrauch
         wastable: Vermeidbar Abfallvorkommen
+      batch:
+        expiration_date: Ablaufsdatum
+        locked_quantity: Zugeordnete Menge
+        number: Chargennummer
+        product: Artikel
+        production_date: Herstellungsdatum
+        quantity: Menge
+        supplier: Lieferant
       company:
         address: Address
         created_at: Erstellt am
@@ -255,6 +267,11 @@ de:
           reference:
             already_existing: Bereits vorhanden
       models:
+        allocated_product:
+          attributes:
+            quantity:
+              no_match_with_batch_product: nicht dasselbe ist wie das Produkt der Charge/Los
+              unsuficient_batch_quantity: die zugewiesen ist, grösser als die Verfügbare Chargen/Los Menge.
         company:
           attributes:
             subdomain:
@@ -292,7 +309,8 @@ de:
           one: 1 Fehler ist aufgetreten
           other: "%{count} Fehler, bitte kreuzen Sie die folgenden Kästchen an"
     models:
-      app: Application
+      app: Applikation
+      batch: Charge
       company: Unternehmen
       company_type: Art des Unternehmens
       customer: Kunde
@@ -440,9 +458,11 @@ de:
         notice: Parametern wurden erfolgreich gespeichert!
     breadcrumb:
       app:
-        edit: Modifier
-        index: Liste des applications
-        new: Nouvelle application
+        edit: Bearbeiten
+        index: Apps
+        new: App Hinzufügen
+      batches:
+        index: Chargen
       bi: BI
       company:
         configuration: Konfiguration von
@@ -601,6 +621,7 @@ de:
       operation:
         tooltip:
           edit_operation: Vorgang bearbeiten
+          view_attached_file: Document tonen
       update:
         notice: Vorgang erfolgreich aktualisiert
     pages:
@@ -800,6 +821,7 @@ de:
           quantity: Menge
           select_product: Artikel Auswählen
           submit_btn: Bestätigen
+          transfert_note: Interne Warentransfer an
       index:
         all_transactions: Alle Bewegungen
         close: Schließen
@@ -1031,6 +1053,10 @@ de:
         define_component_prices: 'Definieren Sie die Einkaufspreise der Komponenten durch Drücken von: $'
     duration_fields:
       duration: Dauer
+    interactive_jumbotron_panel:
+      batch_and_supplier: Chargenverfolgung?
+      select_batch: Chargen Auswählen
+      select_supplier: Lieferant Auswählen
     labor_time_fields:
       duration: Dauer
   defaults:
@@ -1240,6 +1266,7 @@ de:
       stock_nav:
         add_warehouse: Lager hinzufügen
         articles_overview: Artikel-Browser
+        batches: Liste des Lots
         delivery_notes: Lieferschein
         stock_management: Lagerverwaltung
       supply_nav:
@@ -1320,6 +1347,7 @@ de:
         stop_this_production: Diese Produktion aufhalten
         tooltip:
           cancel_production: Produktion Abbrechen
+          view_attached_file: Bekijk bijgevoegd bestand
       show:
         add_downtime: " Ausfallzeit hinzufügen"
         close: Schließen
@@ -1399,6 +1427,13 @@ de:
         no_workorders: Es steht kein Arbeitsauftrag aus
         pending: Ausstehend
         search: Suchen
+      partials:
+        batch_fields:
+          allocated_products_exceed_required_quantity: Die gesamte zugewiesene Menge übersteigt die noch benötigte Menge!
+          confirm_delete: Sind sie sicher diese Zuweisung löschen zu wollen?
+          create: Zuweisen
+          select_batch: Los/Charge Auswählen
+          update: Ändern
       production_board:
         close: Schließen
         done: fertig
@@ -1432,6 +1467,8 @@ de:
         tooltip:
           already_produced: Menge bereits produziert
           ordered_quantity: Bestellmenge
+      workorder_component_inline:
+        identify_batch: Produktionslos identifizieren?
       workorder_components:
         create_internal_workorder: Internen Arbeitsauftrag erstellen
         thead:
@@ -1699,6 +1736,12 @@ de:
       password_auto_generated_please_change: Ihre aktuelles Passwort wurde automatisch generiert. Bitte ändern Sie es jetzt.
       password_missmatch: Achtung! Passwörter stimmen nicht überein.
   stock:
+    batches:
+      index:
+        available_batches: verfügbare Chargen
+        unavailable_batches: Chargengeschichte
+      show:
+        batch_transactions: Chargenrückverfolgung
     inventories:
       confirm:
         alert: Ein Problem ist aufgetreten!
@@ -1756,9 +1799,14 @@ de:
         add_inventory_item: 'Fügen Sie dem Inventar einen Artikel hinzu: %{inventory_number}'
         back: Zurück
     products:
+      clone_select_form:
+        choose_article: Artikel wählen
+        clone: Klonen Sie diesen Artikel
       new_clone:
         link: Zurück
-        panel_heading: Artikel klonen
+        tabs:
+          new_clone: Artikel klonen
+          new_clone_select: Klon aus Artikel
       overview:
         add_product: Artikel hinzufügen
         choose_a_product: Bitte wählen Sie einen Artikel aus

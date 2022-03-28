@@ -31,10 +31,15 @@
     <div class="collapsible-header relative"><i class="material-icons">splitscreen</i>
       <%= operation.name %>
       <% if user_has_role_admin? %>
-        <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
-          <i class="material-icons">edit</i>
-        <% end %>
-      <% end %>
+         <% if operation.document.attached? %>
+           <%= link_to preview_pdf_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-12 top-2 btn-floating btn-flat  btn-small float-right text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') do %>
+              <i class="material-icons">picture_as_pdf</i>
+            <%end%>
+         <%end%>
+          <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+            <i class="material-icons">edit</i>
+          <% end %>
+    <% end %>
     </div>
     <div class="collapsible-body">
       <table class="striped">
@@ -51,7 +56,3 @@
     </div>
   </li>
 </ul>
-
-
-
-   

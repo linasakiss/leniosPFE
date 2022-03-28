@@ -1,6 +1,11 @@
 class Transaction < ApplicationRecord
-  scope :ordred, -> { order('date DESC NULLS LAST') }
+  include Storext.model
 
+  scope :ordred, -> { order('date DESC NULLS LAST') }
+  scope :inbound, -> { where(transaction_type: :in) }
+  scope :outbound, -> { where(transaction_type: :out) }
+
+  store :meta_params, coder: JSON
   belongs_to :warehouse
   belongs_to :product
   belongs_to :user
@@ -8,6 +13,9 @@ class Transaction < ApplicationRecord
   belongs_to :delivery_note, optional: true
   belongs_to :inventory, optional: true
   belongs_to :transactionable, polymorphic: true, optional: true
+  belongs_to :batch, optional: true
+
+  accepts_nested_attributes_for :batch
 
   enum transaction_type: { in: 0, out: 1 }
 
@@ -19,6 +27,10 @@ class Transaction < ApplicationRecord
   validates :quantity, presence: true
   validates :transaction_type, presence: true, inclusion: { in: %w[in out] }
 
+  store_attributes :meta_params do
+    batch_sync_link Boolean, default: false
+  end
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 
@@ -26,15 +38,17 @@ class Transaction < ApplicationRecord
 
     if params[:search].present?
       result = result.joins(:warehouse, :product, :user).where('products.name ILIKE :search OR users.firstname ILIKE :search OR warehouses.name ILIKE :search OR transactions.note ILIKE :search', search: "%#{params[:search].strip}%")
-
     end
+
     result = result.includes(:warehouse, :product, :user)
+
     result = result.where('transactions.date >= ?', params[:since]) if params[:since]
 
     result = result.where('transactions.date <= ?', params[:till]) if params[:till]
 
     result = result.where(transaction_type: params[:transaction_type]) if params[:transaction_type]
     result = result.where(warehouse_id: params[:warehouse_id]) if params[:warehouse_id]
+
     result = result.includes(:product).where(products: { name: params[:product_name] }) if params[:product_name]
     result
   end
@@ -43,6 +57,7 @@ class Transaction < ApplicationRecord
     transaction do
       update_warehouse_product_relation_on_create
       update_product_count
+      update_batch_quantity if batch
     end
   end
 
@@ -50,7 +65,13 @@ class Transaction < ApplicationRecord
     transaction do
       update_warehouse_product_relation_on_update
       update_product_count
+      update_batch_quantity if batch
     end
+  end
+
+  def update_batch_quantity
+    batch_quantity = batch.transactions.where(transaction_type: :in).sum(:quantity) - batch.transactions.where(transaction_type: :out).sum(:quantity)
+    batch.update_column(:quantity, batch_quantity)
   end
 
   def update_product_count
@@ -83,6 +104,20 @@ class Transaction < ApplicationRecord
     transaction do
       reset_product_count
       reset_warehouse_product_relation
+      reset_batch_count if batch
+    end
+  end
+
+  def reset_batch_count
+    if batch.transactions.count > 1
+      if transaction_type == 'in'
+        batch.quantity -= quantity
+      elsif transaction_type == 'out'
+        batch.quantity += quantity
+      end
+      batch.save
+    else
+      batch.destroy
     end
   end
 
@@ -100,9 +135,5 @@ class Transaction < ApplicationRecord
     warehouse_product.quantity -= quantity if transaction_type == 'in'
     warehouse_product.quantity += quantity if transaction_type == 'out'
     warehouse_product.save
-  end
-
-  def rake_command?
-    ENV['_']&.include? 'rake'
   end
 end

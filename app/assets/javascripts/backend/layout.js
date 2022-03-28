@@ -43,6 +43,13 @@ $(document).ready(function(){
     elmnt.scrollIntoView({block: 'end'});
   }
 
+  // checkbox toggle div
+  $('.checkbox-toggle-div').change(function(){
+    var target_div = $(this).data("target")
+    $('#' + target_div).toggleClass('hide');
+    $(".select2").select2();
+  })
+
   // Automation Settings
 
   $('#company_settings_form').each(function() {
@@ -55,22 +62,32 @@ $(document).ready(function(){
     $('.compare-fields').toggle();
   });
 
+  
+
+  // Batch Feature / transactions
+
+  $('input[name="transaction[batch_sync_link]"]').change(function(){
+    $('.batch-fields').toggleClass('hide');
+    $('.select2').select2({
+      dropdownParent: $('.batch-fields')
+    });
+    $('.datepicker').datepicker();
+  });
+
+
   // BI Compare feature
 
-   var url = new URL(window.location.href);
-   var compared_since_field = url.searchParams.get("compared_since");
-   var compared_till_field = url.searchParams.get("compared_till");
-   
-   if(compared_since_field || compared_till_field) {
-     return $('.compare-fields').show();
-   }
-   else {
-     return false;
-   };
+  var url = new URL(window.location.href);
+  var compared_since_field = url.searchParams.get("compared_since");
+  var compared_till_field = url.searchParams.get("compared_till");
 
- 
+  if(compared_since_field || compared_till_field) {
+    $('.compare-fields').show();
+  }
 });
 
+
+// Extendible floating action buttons
 
 document.addEventListener('DOMContentLoaded', function() {
   var elems = document.querySelectorAll('.fixed-action-btn');

@@ -13,6 +13,7 @@ class Production < ApplicationRecord
   has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :nullify
   has_many :wastes, dependent: :destroy
   has_many :consumed_articles, dependent: :destroy
+
   accepts_nested_attributes_for :wastes
   accepts_nested_attributes_for :consumed_articles
 
@@ -26,7 +27,12 @@ class Production < ApplicationRecord
   validates_associated :consumed_articles
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
-  after_save :calculate_workorder_produced_quantity, :calculate_and_save_consumed_articles, :change_wo_estimated_finish_datetime, :calculate_quality_and_performance
+
+  after_save :calculate_workorder_produced_quantity,
+             :calculate_and_save_consumed_articles,
+             :change_wo_estimated_finish_datetime,
+             :calculate_quality_and_performance
+
   around_update :run_important_update_callbacks
 
   def self.filtred_params(params)
@@ -112,12 +118,13 @@ class Production < ApplicationRecord
         price = consumed_article.product.buy_price || 0
         if association.variable_consumption
           # we are not adding here the consumed defective quantity
-          consumed_article.update_columns(scrap_rate: (waste_quantity / consumed_article.quantity), unit: association.unit, cost: (consumed_article.quantity * price))
+          consumed_article.attributes = { scrap_rate: (waste_quantity / consumed_article.quantity), unit: association.unit, cost: (consumed_article.quantity * price) }
         else
           consumed_quantity = association.proportion.present? && quantity.present? ? quantity * association.proportion : 0
           total_consumed_quantity = consumed_quantity + waste_quantity + scrap_quantity + consumed_defective_quantity
-          consumed_article.update_columns(quantity: total_consumed_quantity, scrap_rate: (waste_quantity / total_consumed_quantity), unit: association.unit, cost: (total_consumed_quantity * price))
+          consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (waste_quantity / total_consumed_quantity), unit: association.unit, cost: (total_consumed_quantity * price) }
         end
+        consumed_article.save
       end
     end
   end
@@ -139,7 +146,7 @@ class Production < ApplicationRecord
     yield
 
     reset_finished_products_transactions
-    reset_raw_material_transactions
+    # reset_raw_material_transactions
   end
 
   private
@@ -166,9 +173,7 @@ class Production < ApplicationRecord
   # Move this function to consumed_articles
   def delete_raw_material_transactions
     product.final_product_associations.includes(:component).find_each do |association|
-      warehouse_transactions.find_by(product: association.component)&.tap do |warehouse_transaction|
-        warehouse_transaction.destroy
-      end
+      warehouse_transactions.where(product: association.component)&.each(&:destroy)
     end
   end
 

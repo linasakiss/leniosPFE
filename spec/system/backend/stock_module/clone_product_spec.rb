@@ -27,21 +27,18 @@ RSpec.describe 'Products management', type: :system do
 
     expect(page).to have_text('Clone Article')
 
-    Apartment::Tenant.switch!(@current_company.subdomain) do
-      expect(Product.last.final_product_associations.first.component_id).to eq(@component.id)
-      expect(Product.last.final_product_associations.first.final_product_id).to eq(@product.id)
-      expect(Product.last.final_product_associations.first.proportion).to eq(@association.proportion)
-      expect(Product.last.final_product_associations.first.wastable).to eq(@association.wastable)
-      expect(Product.last.final_product_associations.first.variable_consumption).to eq(@association.variable_consumption)
-      expect(Product.last.final_product_associations.first.unit).to eq(@association.unit)
+    Apartment::Tenant.switch! @current_company.subdomain
+    new_product = Product.find(Product.pluck(:id).max)
+    expect(new_product.final_product_associations.first.component_id).to eq(@component.id)
+    expect(new_product.final_product_associations.first.proportion).to eq(@association.proportion)
+    expect(new_product.final_product_associations.first.wastable).to eq(@association.wastable)
+    expect(new_product.final_product_associations.first.variable_consumption).to eq(@association.variable_consumption)
+    expect(new_product.final_product_associations.first.unit).to eq(@association.unit)
 
-      expect(Product.last.operations.first.operation_type).to eq(@operation.operation_type)
-      expect(Product.last.operations.first.step).to eq(@operation.step)
-      expect(Product.last.operations.first.product).to eq(@product.product)
+    expect(new_product.operations.first.operation_type).to eq(@operation.operation_type)
+    expect(new_product.operations.first.step).to eq(@operation.step)
 
-      expect(Product.last.operation.operations_machines.first.operation).to eq(@operation.operation)
-      expect(Product.last.operation.operations_machines.first.batch_size).to eq(@operationmachine.batch_size)
-      expect(Product.last.operation.operations_machines.first.batch_duration).to eq(@operationmachine.batch_duration)
-    end
+    expect(new_product.default_operation.operations_machines.first.batch_size).to eq(@operationmachine.batch_size)
+    expect(new_product.default_operation.operations_machines.first.batch_duration).to eq(@operationmachine.batch_duration)
   end
 end

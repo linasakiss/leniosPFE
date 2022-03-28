@@ -57,6 +57,20 @@
     <%= render 'shared/modal_loading' %>
 </div>
 
+
+<div id="modal-operation-document" class="modal">
+    <div class="modal-content">
+        <div id="pdf-modal" class="panel-body container center-align">
+            <%= render 'shared/modal_loading' %>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+    </div>
+</div>
+
+
+
 <!-- ADD this for (remote) modal downtimes -->
 <div id="modal-downtimes" class="modal" style="min-height: 70%;">
   <div class="modal-content">

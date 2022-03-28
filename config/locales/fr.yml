@@ -8,6 +8,10 @@ fr:
         firstname: Prénom
         lastname: Nom
         role: rôle
+      allocated_product:
+        batch: Lot
+        product: Produit
+        quantity: Qté
       app:
         access_token: Jeton d'accés
         api_key: Api Key
@@ -20,6 +24,14 @@ fr:
         unit: Unité
         variable_consumption: Consommation Variable
         wastable: Présence De Déchets
+      batch:
+        expiration_date: Date d'expiration
+        locked_quantity: Qté Allouée
+        number: N du Lot
+        product: Produit
+        production_date: Date de production
+        quantity: Qté
+        supplier: fournisseur
       company:
         address: Address
         created_at: Crée le
@@ -201,8 +213,8 @@ fr:
         inbound_quantity: Entrée / Réception
         outbound_quantity: Sortie / Livraison
         product: Article
-        quantity: Quantitée
-        remaining_quantity: Quantitée restante
+        quantity: Qté
+        remaining_quantity: Qté restante totale
         transactionable: Relié à
         type: Type
       user:
@@ -255,6 +267,11 @@ fr:
           reference:
             already_existing: Un produit avec la meme reference existe deja.
       models:
+        allocated_product:
+          attributes:
+            quantity:
+              no_match_with_batch_product: n'est pas le même que le produit du Lot
+              unsuficient_batch_quantity: alloué est superieure à la qté disponible du lot choisit.
         company:
           attributes:
             subdomain:
@@ -293,6 +310,7 @@ fr:
           other: "%{count} erreurs, veuillez verifier les cases suivantes"
     models:
       app: Application
+      batch: Lot
       company: Société
       company_type: type de la société
       customer: Client
@@ -443,6 +461,8 @@ fr:
         edit: Modifier
         index: Liste des applications
         new: Nouvelle application
+      batches:
+        index: Lots
       bi: BI
       company:
         configuration: Configuration de
@@ -601,6 +621,7 @@ fr:
       operation:
         tooltip:
           edit_operation: Modifier l'opération
+          view_attached_file: Afficher le document
       update:
         notice: Opération mise à jour avec succés
     pages:
@@ -800,6 +821,7 @@ fr:
           quantity: quantités
           select_product: Choisir l’article
           submit_btn: Confirmer
+          transfert_note: Transfert interne vers
       index:
         all_transactions: Tous les mouvements
         close: fermer
@@ -1031,6 +1053,10 @@ fr:
         define_component_prices: 'Definissez les Prix d''achat des composantes en appuyant sur : $'
     duration_fields:
       duration: Durée
+    interactive_jumbotron_panel:
+      batch_and_supplier: Identifier le Lot?
+      select_batch: Choisir le Lot
+      select_supplier: Choisir Fournisseur
     labor_time_fields:
       duration: Durée
   defaults:
@@ -1240,6 +1266,7 @@ fr:
       stock_nav:
         add_warehouse: Ajouter Entrepot
         articles_overview: Articles
+        batches: Liste des Lots
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock
       supply_nav:
@@ -1320,6 +1347,7 @@ fr:
         stop_this_production: Arrêter cette production
         tooltip:
           cancel_production: Annuler/Arrêter la Production
+          view_attached_file: voir le fichier joint
       show:
         add_downtime: " Ajouter un arrêt"
         close: Fermer
@@ -1399,6 +1427,13 @@ fr:
         no_workorders: Aucun Ordre de Fabrication n'est en attente
         pending: En Attente
         search: Rechercher
+      partials:
+        batch_fields:
+          allocated_products_exceed_required_quantity: La quantité allouée totale dépasse la quantité encore requise!
+          confirm_delete: Etes vous sûre de vouloir supprimer l'allocation du lot à cet OF?
+          create: Allouer
+          select_batch: Choisir Lot
+          update: Modifier
       production_board:
         close: Fermer
         done: Terminé
@@ -1432,6 +1467,8 @@ fr:
         tooltip:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
+      workorder_component_inline:
+        identify_batch: Identifier le Lot ?
       workorder_components:
         create_internal_workorder: Créer O.F
         thead:
@@ -1699,6 +1736,12 @@ fr:
       password_auto_generated_please_change: Votre mot de passe actuel a été généré automatiquement. Veuillez le  changer maintenent
       password_missmatch: Attention! la confirmation du mot de passe a échoué
   stock:
+    batches:
+      index:
+        available_batches: Lots disponible
+        unavailable_batches: Historique des lots
+      show:
+        batch_transactions: Tracabilité et Mouvements du Lot
     inventories:
       confirm:
         alert: Un Problème est survenue!
@@ -1756,9 +1799,14 @@ fr:
         add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
         back: Retour
     products:
+      clone_select_form:
+        choose_article: Choisir un article
+        clone: Cloner cet article
       new_clone:
         link: retour
-        panel_heading: Cloner un Article
+        tabs:
+          new_clone: Cloner vers un article
+          new_clone_select: Cloner à partir d'un article
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article

@@ -1,6 +1,7 @@
 class Operation < ApplicationRecord
   belongs_to :product
   has_many :operations_machines, dependent: :destroy
+  has_one_attached :document
 
   validates :name, presence: true
 
