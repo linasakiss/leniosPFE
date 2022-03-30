@@ -363,6 +363,7 @@ GEM
     recaptcha (5.9.0)
       json
     regexp_parser (2.2.1)
+    render_async (2.1.11)
     request_store (1.5.1)
       rack (>= 1.4)
     responders (3.0.1)
@@ -566,6 +567,7 @@ DEPENDENCIES
   rails_sortable
   rb-readline
   recaptcha
+  render_async
   rolify
   roo (~> 2.7.1)
   rspec-rails

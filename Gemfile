@@ -75,6 +75,8 @@ gem 'rails_sortable'
 
 gem 'recaptcha'
 
+gem 'render_async'
+
 gem 'turbolinks', '~> 5'
 
 gem 'jbuilder', '~> 2.5'

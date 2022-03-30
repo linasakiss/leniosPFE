@@ -43,11 +43,35 @@ $(document).ready(function(){
     elmnt.scrollIntoView({block: 'end'});
   }
 
+  // Render async BI
+
+  document.addEventListener("bi-report-loaded", function(event) {
+    
+    // Toggle Div
+    var toggles = document.getElementsByClassName("toggle-div");
+    Array.prototype.forEach.call(toggles, function(element) {
+      element.onclick = function(){
+        var target_div = element.dataset.target;
+        document.getElementById(target_div).classList.toggle('hide');
+      };
+    });
+
+    // Materialize select
+    var elems = document.querySelectorAll('select');
+    var instances = M.FormSelect.init(elems, {});
+  });
+
   // checkbox toggle div
   $('.checkbox-toggle-div').change(function(){
     var target_div = $(this).data("target")
     $('#' + target_div).toggleClass('hide');
     $(".select2").select2();
+  })
+
+  // link toggle div
+  $('.toggle-div').click(function(){
+    var target_div = $(this).data("target")
+    $('#' + target_div).toggleClass('hide');
   })
 
   // Automation Settings

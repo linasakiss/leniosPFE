@@ -3,3 +3,5 @@ Chartkick.options = {
   height: '470px',
   colors: Array.new(8, COLORS).flatten
 }
+
+RenderAsync.configuration.jquery = true
