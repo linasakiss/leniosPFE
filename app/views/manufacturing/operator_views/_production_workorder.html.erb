@@ -20,6 +20,7 @@
     <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), remote: true, class: 'ml-1 btn btn-small light-green waves-effect waves-light modal-trigger', 'data-target': 'production-modal' %>
     <!-- Modal Trigger -->
     <%= link_to icon('assignment'), "#modal1" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
+   
     <!-- Modal Structure -->
     <div id="modal1" class="modal"> 
       <div class="modal-content">
@@ -45,4 +46,5 @@
       <%= link_to icon('picture_as_pdf'), preview_pdf_product_operation_path(workorder.product, workorder.product.default_operation), remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
     <% end %>
   </div>
-</div>
+
+

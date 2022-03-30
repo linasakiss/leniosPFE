@@ -4,22 +4,19 @@ class Goal < ApplicationRecord
 
   belongs_to :goalable, polymorphic: true
 
+  after_commit :calculate_current_achievement, on: %i[create update]
+
   enum goal_type: { production_quantity: 0 }
   enum goal_timeframe: { daily: 0, weekly: 1, monthly: 2, yearly: 5 }
 
   validates :target, presence: true
 
   store_attributes :settings do
-    year Integer, default: 2021
     compare_last_year Boolean, default: true
   end
 
-  def current_value
-    "Goals::#{goal_type.to_s.camelcase}".constantize.new(self).current_value
-  end
-
   def current_cumulative_value
-    "Goals::#{goal_type.to_s.camelcase}".constantize.new(self).current_cumulative_value
+    Production.where(product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, 1).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity)
   end
 
   def last_year_value
@@ -37,11 +34,27 @@ class Goal < ApplicationRecord
     when :weekly
       target * Time.now.strftime('%U').to_i
     when :monthly
-      target * Time.zone.now.month
+      Goal.where(goalable: goalable, goal_timeframe: goal_timeframe, goal_type: goal_type, year: year).where('month <= ?', month).sum(:target)
     when :yearly
       target
     else
       0
     end
+  end
+
+  def calculate_current_achievement
+    case goal_timeframe.to_sym
+    when :daily
+      # TO DO
+    when :weekly
+      # TO DO
+    when :monthly
+      produced_quantity = Production.where(product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, month).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity)
+    when :yearly
+      # TO DO
+    else
+      0
+    end
+    update_column(:current_achievement, produced_quantity)
   end
 end

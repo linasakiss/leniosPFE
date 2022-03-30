@@ -28,7 +28,17 @@
         <%= f.label :target %>
         <%= f.number_field :target, step: 0.001, required: true %>
     </div>
-    <br>
+     <div class="ml-6 mr-6 grid grid-cols-2 gap-4">
+        <label class="block text-gray-350 text-sm font-bold mb-2"><%= t('.month') %></label>
+        <label class="block text-gray-350 text-sm font-bold mb-2"><%= t('.year') %></label>
+    </div>
+    <div class="ml-6 mr-6 grid grid-cols-2 gap-4">
+        <%= f.select("month", Array.new(12) {|index_month| index_month+1 }, class: '') %>
+        <%= f.select("year", Array.new(3) {|index| Time.zone.now.year + index }, class: '') %>
+    </div>
+   
+   
+<br>
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>

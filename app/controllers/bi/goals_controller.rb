@@ -40,7 +40,7 @@ module Bi
     end
 
     def goal_params
-      params.require(:goal).permit(:name, :target, :goalable_id, :goalable_type, :goal_timeframe, :goal_type)
+      params.require(:goal).permit(:name, :target, :goalable_id, :goalable_type, :goal_timeframe, :goal_type, :year, :month, :cumulative_target)
     end
   end
 end

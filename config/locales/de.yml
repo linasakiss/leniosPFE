@@ -949,6 +949,9 @@ de:
       edit:
         back: Zurück
         panel_heading: Ziel bearbeiten
+      form:
+        month: monat
+        year: jahr
       goal:
         confirm: Sind sie sicher?
         last_year: Leztes jahr

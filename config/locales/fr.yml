@@ -949,6 +949,9 @@ fr:
       edit:
         back: Retour
         panel_heading: Modifier l'objectif
+      form:
+        month: mois
+        year: année
       goal:
         confirm: Etes-vous sure de vouloir supprimer cet objectif?
         last_year: L'année dernière
