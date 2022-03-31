@@ -32,7 +32,8 @@ class Production < ApplicationRecord
              :change_wo_estimated_finish_datetime,
              :calculate_quality_and_performance
 
-  around_update :run_important_update_callbacks
+  after_update :run_important_update_callbacks
+
   after_destroy :calculate_goals_current_achievement
 
   after_commit :calculate_goals_current_achievement, on: %i[create update]
@@ -157,10 +158,7 @@ class Production < ApplicationRecord
     quantity_attributes_changed = quantity_changed? || defective_quantity_changed? || wastes.any?(&:changed?)
     return unless quantity_attributes_changed
 
-    yield
-
     reset_finished_products_transactions
-    # reset_raw_material_transactions
   end
 
   private
