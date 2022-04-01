@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'BI Products Category', type: :system, js: true do
+RSpec.describe 'BI Products Category', type: :system do
   include SpecHelpers
   include BiHelper
 
@@ -54,7 +54,7 @@ RSpec.describe 'BI Products Category', type: :system, js: true do
     end
   end
 
-  it 'enable me to test comparing feature' do
+  it 'enable me to test comparing feature', js: true do
     visit bi_manufacturing_product_categories_path
 
     find('.compare-fields-trigger').click

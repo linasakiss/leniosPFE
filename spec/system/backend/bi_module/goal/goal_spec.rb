@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'test for ', type: :system do
+RSpec.describe 'Bi Goals ', type: :system do
   include SpecHelpers
 
   before do
@@ -62,19 +62,8 @@ RSpec.describe 'test for ', type: :system do
       expect(page).to have_content('400 / 700')
     end
   end
-end
 
-RSpec.describe 'test for ', js: true do
-  include SpecHelpers
-
-  before do
-    setup_account_and_sign_in
-    seed_product
-    seed_goal
-    host! "http://#{@current_company.subdomain}.lvh.me"
-  end
-
-  context 'when deleting a goal' do
+  context 'when deleting a goal', js: true do
     it 'enables me to delete a goal' do
       visit bi_goals_path
       click_on 'delete'

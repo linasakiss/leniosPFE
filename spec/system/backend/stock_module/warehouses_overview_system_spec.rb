@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Warehouses Overview (Stock management)', type: :system, js: true do
+RSpec.describe 'Warehouses Overview (Stock management)', type: :system do
   include SpecHelpers
 
   before do
@@ -10,7 +10,7 @@ RSpec.describe 'Warehouses Overview (Stock management)', type: :system, js: true
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'enables me to display warehouses and add transactions' do
+  it 'enables me to display warehouses and add transactions', js: true do
     visit stock_warehouses_overview_path
 
     expect(page).to have_text(@warehouse.name)

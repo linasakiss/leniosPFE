@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Warehouses management', type: :system, js: true do
+RSpec.describe 'Warehouses management', type: :system do
   include SpecHelpers
 
   before do
@@ -9,7 +9,7 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'enables me to search warehouses' do
+  it 'enables me to search warehouses', js: true do
     visit stock_warehouses_overview_path
     # simulate enter using capybara
     find('#search-form', visible: false).fill_in(with: @warehouse.name.to_s).native.send_keys(:return)
@@ -57,7 +57,7 @@ RSpec.describe 'Warehouses management', type: :system, js: true do
     expect(page).to have_text('modified description')
   end
 
-  it 'enables me to delete warehouses' do
+  it 'enables me to delete warehouses', js: true do
     visit "/warehouses/#{@warehouse.id}"
 
     click_on 'Supprimer cet Entrepot'

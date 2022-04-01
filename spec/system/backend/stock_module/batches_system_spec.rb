@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Testing Batches and allocated products feature', type: :system, js: true do
+RSpec.describe 'Testing Batches and allocated products feature', type: :system do
   include SpecHelpers
 
   def create_batches_and_workorder
@@ -38,7 +38,7 @@ RSpec.describe 'Testing Batches and allocated products feature', type: :system, 
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'enables me to add transactions with Batch' do
+  it 'enables me to add transactions with Batch', js: true do
     # 1) Inbound Transactions
     visit warehouse_path(@warehouse)
 
@@ -89,7 +89,7 @@ RSpec.describe 'Testing Batches and allocated products feature', type: :system, 
     expect(page).to have_text(200) # Inbound transaction quantity
   end
 
-  it 'enables allocating products on workorders' do
+  it 'enables allocating products on workorders', js: true do
     create_batches_and_workorder
 
     visit schedule_workorder_manufacturing_workorder_path(@workorder)
