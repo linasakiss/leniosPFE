@@ -15,6 +15,14 @@ class Goal < ApplicationRecord
     compare_last_year Boolean, default: true
   end
 
+  def self.current
+    where(year: Time.zone.now.year, month: Time.zone.now.month, day: Time.zone.now.day).or(
+      where(year: Time.zone.now.year, week: Time.zone.now.strftime('%U').to_i).or(
+        where(year: Time.zone.now.year, month: Time.zone.now.month)
+      )
+    )
+  end
+
   def current_cumulative_value
     Production.where(product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, 1).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity)
   end
@@ -30,9 +38,9 @@ class Goal < ApplicationRecord
   def cumulative_target
     case goal_timeframe.to_sym
     when :daily
-      target * Time.zone.today.yday
+      Goal.where(goalable: goalable, goal_timeframe: goal_timeframe, goal_type: goal_type, year: year).where('day <= ? AND month <= ?', day, month).sum(:target)
     when :weekly
-      target * Time.now.strftime('%U').to_i
+      Goal.where(goalable: goalable, goal_timeframe: goal_timeframe, goal_type: goal_type, year: year).where('week <= ?', week).sum(:target)
     when :monthly
       Goal.where(goalable: goalable, goal_timeframe: goal_timeframe, goal_type: goal_type, year: year).where('month <= ?', month).sum(:target)
     when :yearly

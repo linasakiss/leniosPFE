@@ -29,7 +29,7 @@ $(document).ready(function(){
 
   $(".js-duration").intialize_js_duration();
 
-  $("#filters-form input").change(function(){
+  $("#filters-form input, #filters-form select").change(function(){
     $("#filters-form").submit();
   });
 
