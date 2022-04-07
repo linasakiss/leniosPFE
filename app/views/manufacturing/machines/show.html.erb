@@ -27,8 +27,8 @@
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %></h4>
         <div class="action-box">
-        <%= link_to icon('edit'), edit_machine_path(@machine), class: "btn-floating" %>
-      </div>
+          <%= link_to icon('edit'), edit_machine_path(@machine), class: "btn-floating" %>
+        </div>
         <div class="action-box">
           <%= link_to icon('delete'), @machine, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red" %>
         </div>

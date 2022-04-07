@@ -12,7 +12,7 @@ class Product < ApplicationRecord
 
   default_scope { order('is_final_product DESC NULLS LAST, name ASC') }
 
-  validates :reference, uniqueness: { allow_blank: true, scope: :company }
+  validates :reference, uniqueness: { allow_blank: true }
   validates :name, presence: true
   validates :name, uniqueness: { scope: :company }
 

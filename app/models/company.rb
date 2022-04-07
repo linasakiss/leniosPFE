@@ -67,6 +67,10 @@ class Company < ApplicationRecord
     opening_days_per_week Integer, default: 7 # logic in Oee::Calculation to be done
     opening_hours_per_day Integer, default: 24
     number_of_shifts_per_day Integer, default: 3
+
+    # Bi Overview Report
+    reports_excluded_user_ids Array, default: []
+    reports_excluded_machine_ids Array, default: []
   end
 
   store_attributes :features do

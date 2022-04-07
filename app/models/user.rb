@@ -30,6 +30,12 @@ class User < ApplicationRecord
            :recoverable, :rememberable, :trackable, :validatable
   end
 
+  def self.produced_quantity_per_user(company, params)
+    where.not(id: company.reports_excluded_user_ids.map(&:to_i)).with_any_role(:production, :production_admin).each_with_object({}) do |user, hash|
+      hash[user.full_name] = user.productions.includes(:product).where(products: { is_final_product: true }).filtred_params(params).sum(:quantity)
+    end
+  end
+
   def active?
     !pending && password_changed
   end

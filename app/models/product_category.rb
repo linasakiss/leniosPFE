@@ -3,7 +3,7 @@ class ProductCategory < ApplicationRecord
   validates :name, uniqueness: { message: 'La Catégorie existe deja' }
 
   has_many :products_categories, foreign_key: :product_category_uuid, primary_key: :uuid, inverse_of: :product_category, dependent: :destroy
-  has_many :products, through: :products_categories
+  has_many :products, through: :products_categories, primary_key: :uuid
 
   has_many :goals, as: :goalable, dependent: :destroy, inverse_of: :goalable
 

@@ -480,6 +480,7 @@ de:
         new: Neu
       edit: Bearbeiten
       goals:
+        history: Verlauf
         index: Ziele
         new: Hinzufügen
         update: Bearbeiten
@@ -551,6 +552,9 @@ de:
         notice: Firma erfolgreich aktualisiert
       update_logo:
         notice: Das Firmenlogo wurde erfolgreich aktualisiert
+      update_settings:
+        alert: Ein Fehler ist aufgetreten
+        notice: Konfiguration  erfolgreich aktualisiert
     delivery_notes:
       create:
         alert: Ein Fehler ist aufgetreten
@@ -946,11 +950,19 @@ de:
       edit:
         back: Zurück
         panel_heading: Ziel bearbeiten
+      form:
+        month: monat
+        year: jahr
       goal:
         confirm: Sind sie sicher?
         last_year: Leztes jahr
+      history:
+        last_year: Leztes Jahr
+        monthly_goals: Monatlische Ziele
+        product_category: Artikel Kategorie
       index:
         add_goal: Ziel hinzufügen
+        goals_history: Verlauf
         no_goals: Fügen Sie erst Ziele hinzu.
       new:
         back: Zurück
@@ -1014,23 +1026,31 @@ de:
           waste_rate: Abfallrate
           wasted_quantity: Abfall Menge
     pages:
-      index:
+      navigation:
         custom:
-          browse: Zum Dashboard
-          description: "(Sie haben noch kein custom Dashboard)"
           title: Personalisierte Dashboard
         goals:
-          browse: Ziele verfolgen
-          description: Ziele für Ihre Produkte, Teams und Produktionslinien setzen und verfolgen
           title: Ziele
         inventory:
-          browse: Daten durchsuchen
-          description: Daten und Warenbewegungen erkunden
-          title: Inventory Data
+          title: BI Bestände
         production:
-          browse: Daten durchsuchen
-          description: Produktionsdaten und KPIs durchsuchen
-          title: Production Data
+          title: BI Produktion
+      subnav:
+        since: Von
+        till: Bis
+    reports:
+      productions_per_machine:
+        exclude_description: Linie od. Anlage vom Bericht ausschließen
+        excluded_resources: Ausgeschlossene Linien oder Anlagen
+        production_per_machine: Produktion pro Linie / Anlage
+        total: Total
+        update: Bestätigen
+      productions_per_user:
+        exclude_description: Operatoren oder Teams vom Bericht ausschließen
+        excluded_resources: Ausgeschlossene Operateure oder Teams
+        production_per_operator: Produktion pro Team / Operator
+        total: Total
+        update: Bestätigen
     shared:
       blank:
         no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern

@@ -5,9 +5,8 @@
 <% end %>
 
 <% content_for :subnav do %>
-  <div class="center-align">
-      <%= render 'partials/subnav_link', path: new_bi_goal_path, text: t('.add_goal'), icon_key: 'add_circle_outline' %>
-  </div>
+  <%= render 'partials/subnav_link', path: history_bi_goals_path, text: t('.goals_history'), icon_key: 'history' %>
+  <%= render 'partials/subnav_link', path: new_bi_goal_path, text: t('.add_goal'), icon_key: 'add_circle_outline' %>
 <% end %>
 
 <div class="card rounded-xl shadow-lg p-2 pb-4 w-full overflow-x-auto">

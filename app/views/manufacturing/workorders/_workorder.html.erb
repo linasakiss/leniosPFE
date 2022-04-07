@@ -10,7 +10,7 @@
               </span>
             </div>
           <% end %>
-          <% if workorder.estimated_finish_datetime && workorder.estimated_finish_datetime > workorder.duedate %>
+          <% if workorder.estimated_finish_datetime && workorder.estimated_finish_datetime > workorder.duedate && !workorder.completed? %>
             <div class="p-1.5 px-4 pulse uppercase bg-red-500 text-white font-bold">
               <%= t('.delayed') %>
             </div>
@@ -21,7 +21,7 @@
               <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= workorder.internal ? (on_the_spot_edit workorder, :quantity, display_method: :quantity_rounded, callback: :toast_workorder_quantity_edited) : formatted_number(workorder.quantity) %></span>
             </span>
           </div>
-          <% unless workorder.machine %>
+          <% unless workorder.machine || workorder.completed? %>
             <%= link_to icon('view_timeline'), schedule_workorder_manufacturing_workorder_path(workorder), class: "btn-floating btn-small waves-effect waves-light" %>
           <% end %>
         </div>

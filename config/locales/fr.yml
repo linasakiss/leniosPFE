@@ -480,6 +480,7 @@ fr:
         new: Nouveau
       edit: Modifier
       goals:
+        history: Historique
         index: Objectifs
         new: Ajouter
         update: Modifier
@@ -548,9 +549,12 @@ fr:
         no_subscription: Aucun Abonnement n'est actif.
       update:
         alert: Une erreur a eu lieu
-        notice: Société mise à jour avec succès
+        notice: Configuration mise à jour avec succès
       update_logo:
         notice: Le logo de l'entreprise a été mis a jour avec succès
+      update_settings:
+        alert: Une erreur a eu lieu
+        notice: Configuration mise à jour avec succès
     delivery_notes:
       create:
         alert: Une erreur s'est produite
@@ -946,11 +950,19 @@ fr:
       edit:
         back: Retour
         panel_heading: Modifier l'objectif
+      form:
+        month: mois
+        year: année
       goal:
         confirm: Etes-vous sure de vouloir supprimer cet objectif?
         last_year: L'année dernière
+      history:
+        last_year: L'année dernière
+        monthly_goals: Objectifs par Mois
+        product_category: Famille d'article
       index:
         add_goal: Ajouter Objectif
+        goals_history: Historique
         no_goals: Aucun Objectif créé. Commencer par en  ajouter un.
       new:
         back: Retour
@@ -1014,23 +1026,31 @@ fr:
           waste_rate: Taux de déchet
           wasted_quantity: Qté Déchet
     pages:
-      index:
+      navigation:
         custom:
-          browse: Vers le tableau
-          description: "(vous n'avez pas encore de tableau personalisé)"
-          title: Tableau de bord personalisé
+          title: BI personalisé
         goals:
-          browse: Explorer les objectifs
-          description: Fixer et suivre des objectifs pour vos familles de produits
           title: Objectifs
         inventory:
-          browse: Explorer les données
-          description: Explorer les données et mouvements de stock
-          title: Inventory Data
+          title: BI Stock
         production:
-          browse: Explorer les données
-          description: Explorer les données et les KPIs de production
-          title: Production Data
+          title: BI Production
+      subnav:
+        since: Depuis
+        till: Jusqu'au
+    reports:
+      productions_per_machine:
+        exclude_description: Exclure des Lignes ou machines du rapport
+        excluded_resources: Lignes ou Machines exclues
+        production_per_machine: Production par Ligne / Machine
+        total: Total
+        update: Valider
+      productions_per_user:
+        exclude_description: Exclure des Opérateurs ou des Equipes du rapport
+        excluded_resources: Opérateurs ou Èquipes exclus
+        production_per_operator: Production par Équipe / Opérateur
+        total: Total
+        update: Valider
     shared:
       blank:
         no_data: Pas de données pour la période ou les filtres selectionnés

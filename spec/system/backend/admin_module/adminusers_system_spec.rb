@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Adminusers management', type: :system, js: true do
+RSpec.describe 'Adminusers management', type: :system do
   include SpecHelpers
 
   before do
@@ -39,7 +39,7 @@ RSpec.describe 'Adminusers management', type: :system, js: true do
     expect(page).to have_content('test2')
   end
 
-  it 'enables me to delete an adminuser' do
+  it 'enables me to delete an adminuser', js: true do
     visit admin_adminuser_path(@adminuser)
     click_on 'delete'
     accept_alert
@@ -55,7 +55,7 @@ RSpec.describe 'Adminusers management', type: :system, js: true do
   #   expect(page).to have_text('Votre image de profil a été actualisée avec succès')
   # end
 
-  it 'narrows results by an adminuser search' do
+  it 'narrows results by an adminuser search', js: true do
     visit admin_adminusers_path
 
     fill_in :search, with: @adminuser.email

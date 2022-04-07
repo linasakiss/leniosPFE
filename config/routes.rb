@@ -175,6 +175,7 @@ Rails.application.routes.draw do
       resources :companies, only: %i[show edit update] do
         member do
           patch 'update_logo', constraints: { format: :js }
+          patch 'update_settings'
         end
       end
 
@@ -229,12 +230,21 @@ Rails.application.routes.draw do
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end
 
-    # Stock : Module
+    # BI : Module
 
     namespace :bi do
       get '/', to: 'pages#index'
 
-      resources :goals, except: [:show]
+      namespace :reports do
+        get 'productions_per_user'
+        get 'productions_per_machine'
+      end
+
+      resources :goals, except: [:show] do
+        collection do
+          get 'history'
+        end
+      end
 
       namespace :stock do
         resources :warehouses, only: [:index] do

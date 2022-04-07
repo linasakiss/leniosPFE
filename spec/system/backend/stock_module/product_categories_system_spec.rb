@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Product Categories management', type: :system, js: true do
+RSpec.describe 'Product Categories management', type: :system do
   include SpecHelpers
 
   before do
@@ -32,7 +32,7 @@ RSpec.describe 'Product Categories management', type: :system, js: true do
     expect(page).to have_text('Modified Category')
   end
 
-  it 'enables me to delete product category' do
+  it 'enables me to delete product category', js: true do
     visit product_categories_path
     click_on 'delete'
     accept_alert
@@ -40,7 +40,7 @@ RSpec.describe 'Product Categories management', type: :system, js: true do
     expect(page).to_not have_text(@product_category.name)
   end
 
-  it 'narrows results by a product category search' do
+  it 'narrows results by a product category search', js: true do
     visit product_categories_path
 
     fill_in :search, with: @product_category.name
