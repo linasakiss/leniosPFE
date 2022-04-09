@@ -11,10 +11,6 @@ module Api
         render json: @product, status: :ok
       end
 
-      def new
-        @product = Product.new
-      end
-
       def create
         @product = Product.new(product_params)
         if @product.save
@@ -23,6 +19,8 @@ module Api
           render json: @product.errors, status: :unprocessable_entity
         end
       end
+
+      private
 
       def product_params
         params.require(:product).permit(:id, :name, :quantity, :is_component, :is_final_product, :uuid, :tag_name, :reference, :code, :weight, :is_semi_finished, :product_category_id)
