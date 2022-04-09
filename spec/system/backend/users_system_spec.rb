@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Users management', type: :system, js: true do
+RSpec.describe 'Users management', type: :system do
   include SpecHelpers
 
   before do
@@ -46,7 +46,7 @@ RSpec.describe 'Users management', type: :system, js: true do
     expect(page).to have_text(user.email)
   end
 
-  it 'enables me to decline pending users' do
+  it 'enables me to decline pending users', js: true do
     user = seed_pending_user
 
     visit '/users'
@@ -66,14 +66,14 @@ RSpec.describe 'Users management', type: :system, js: true do
     fill_in 'user[lastname]', with: 'tester'
     fill_in 'user[password]', with: 'test1234'
     fill_in 'user[password_confirmation]', with: 'test1234'
-    click_button 'commit'
+    click_on 'Créer un(e) Utilisateur'
 
     expect(page).to have_text('test@example.com')
     expect(page).to have_text('testi')
     expect(page).to have_text('tester')
   end
 
-  it 'enables me to edit and sign in users' do
+  it 'enables me to edit and sign in users', js: true do
     visit '/users'
 
     click_link @admin_user.email
@@ -96,7 +96,7 @@ RSpec.describe 'Users management', type: :system, js: true do
     expect(page).to have_text('tester')
   end
 
-  it 'enables me to delete users' do
+  it 'enables me to delete users', js: true do
     user = seed_user
 
     visit user_path(user)
@@ -106,7 +106,7 @@ RSpec.describe 'Users management', type: :system, js: true do
     expect(page).to_not have_text(user.email)
   end
 
-  it 'enables me to add an avatar' do
+  it 'enables me to add an avatar', js: true do
     visit '/users'
     click_link @admin_user.email
     find(:xpath, '//*[@name="user[avatar]"]', visible: false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)

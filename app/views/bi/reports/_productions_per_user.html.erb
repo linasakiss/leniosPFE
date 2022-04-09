@@ -1,0 +1,43 @@
+<div class="panel mt-4">
+  <div class="panel-heading">
+    <h4><%= t('.production_per_operator') %></h4>
+
+    <div class="action-box print:hidden">
+      <%= link_to icon('settings'), '#', class: "btn-floating btn-small bg-amber-300 toggle-div", "data-target": 'report-user-settings' %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 hide" id="report-user-settings">
+      <%= t('.exclude_description') %>
+      <br>
+      <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
+        <div class="field max-w-lg mx-auto">
+            <%= f.label :excluded_resources, t('.excluded_resources') %><br>
+            <%= f.collection_select :reports_excluded_user_ids, User.with_any_role(:production, :production_admin), :id, :full_name, {}, :multiple => 'true' %>
+            <%= f.submit t('.update'), class: 'btn' %><br>
+        </div>
+      <% end %>
+    </div>
+
+    <%= column_chart @productions_per_user, library: { animation: { easing: 'easeOutQuart' } }, height: "230px", zeros: true, donut: true, defer: true, remote: true %>
+
+    <table class="table-auto">
+      <thead>
+        <tr>
+          <% @productions_per_user.each do |user_name, quantity| %>
+            <th><%= user_name %></th>
+          <% end %>
+          <th><b><%= t('.total') %></b></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <% @productions_per_user.each do |user_name, quantity| %>
+            <td><%= formatted_number quantity %></td>
+          <% end %>
+          <td><b><%= formatted_number @productions_per_user.values.sum %></b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

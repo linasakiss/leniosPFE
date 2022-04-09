@@ -215,4 +215,10 @@ module SpecHelpers
   def formatted_number(number)
     number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
   end
+
+  def seed_goal(options = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @goal = create(:goal, options)
+    end
+  end
 end

@@ -9,7 +9,6 @@ class Production < ApplicationRecord
   belongs_to :workorder, optional: true
 
   before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
-
   has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :nullify
   has_many :wastes, dependent: :destroy
   has_many :consumed_articles, dependent: :destroy
@@ -33,7 +32,11 @@ class Production < ApplicationRecord
              :change_wo_estimated_finish_datetime,
              :calculate_quality_and_performance
 
-  around_update :run_important_update_callbacks
+  after_update :run_important_update_callbacks
+
+  after_destroy :calculate_goals_current_achievement
+
+  after_commit :calculate_goals_current_achievement, on: %i[create update]
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -55,6 +58,18 @@ class Production < ApplicationRecord
     result = result.where(product_id: params[:product_id]) if params[:product_id]
 
     result
+  end
+
+  def calculate_goals_current_achievement
+    dayly_goals = Goal.where(goal_timeframe: :daily).where(day: date.day, month: date.month, year: date.year)
+    weekly_goals = Goal.where(goal_timeframe: :weekly).where(week: date.strftime('%-V'), year: date.year)
+    monthly_goals = Goal.where(goal_timeframe: :monthly).where(month: date.month, year: date.year)
+    yearly_goals = Goal.where(goal_timeframe: :yearly).where(year: date.year)
+
+    dayly_goals.each(&:calculate_current_achievement)
+    weekly_goals.each(&:calculate_current_achievement)
+    monthly_goals.each(&:calculate_current_achievement)
+    yearly_goals.each(&:calculate_current_achievement)
   end
 
   def assign_number
@@ -90,10 +105,10 @@ class Production < ApplicationRecord
     update_column(:date, Time.zone.now) if date.nil?
   end
 
-  def date
-    return unless super
+  def translated_date
+    return unless date
 
-    I18n.l(super, format: :short)
+    I18n.l(date, format: :short)
   end
 
   def change_wo_estimated_finish_datetime
@@ -143,10 +158,7 @@ class Production < ApplicationRecord
     quantity_attributes_changed = quantity_changed? || defective_quantity_changed? || wastes.any?(&:changed?)
     return unless quantity_attributes_changed
 
-    yield
-
     reset_finished_products_transactions
-    # reset_raw_material_transactions
   end
 
   private

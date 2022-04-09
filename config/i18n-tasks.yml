@@ -93,6 +93,7 @@ translation:
 ## Do not consider these keys missing:
 ignore_missing:
 - 'backend.transactions.forms.transaction_form.{batch_and_supplier, select_batch, select_supplier}'
+- 'date.month_names'
 
 ## Consider these keys used:
 ignore_unused:

@@ -10,6 +10,8 @@ class Warehouse < ApplicationRecord
 
   validates :name, presence: true
 
+  default_scope { where(deleted: false) }
+  scope :deleted_warehouse, -> { where(deleted: true) }
   attribute :available_batch_quantity, default: 0.0
 
   def self.filtred_params(params)
@@ -22,5 +24,10 @@ class Warehouse < ApplicationRecord
     end
 
     result
+  end
+
+  def soft_delete
+    update(deleted: true)
+    update(name: "#{name} (warehouse_deleted) ")
   end
 end

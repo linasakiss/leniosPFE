@@ -10,8 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_03_11_085244) do
 
+ActiveRecord::Schema.define(version: 2022_04_05_195935) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "plpgsql"
@@ -274,7 +274,16 @@ ActiveRecord::Schema.define(version: 2022_03_11_085244) do
     t.jsonb "settings", default: "{}", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "day"
+    t.integer "week"
+    t.integer "month"
+    t.integer "year"
+    t.float "current_achievement", default: 0.0
+    t.index ["day"], name: "index_goals_on_day"
     t.index ["goalable_type", "goalable_id"], name: "index_goals_on_goalable_type_and_goalable_id"
+    t.index ["month"], name: "index_goals_on_month"
+    t.index ["week"], name: "index_goals_on_week"
+    t.index ["year"], name: "index_goals_on_year"
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -684,6 +693,7 @@ ActiveRecord::Schema.define(version: 2022_03_11_085244) do
     t.integer "company_id"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.string "note"
+    t.boolean "deleted", default: false
     t.index ["company_id"], name: "index_warehouses_on_company_id"
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end

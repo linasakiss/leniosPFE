@@ -14,6 +14,14 @@ module Backend
       end
     end
 
+    def update_settings
+      if @current_company.update(company_params)
+        redirect_to_back(fallback_location: company_path(@current_company), notice: t('.notice'))
+      else
+        render 'edit', alert: t('.alert')
+      end
+    end
+
     def update_logo
       @current_company.logo.purge
       image = params[:company][:logo]
@@ -29,7 +37,16 @@ module Backend
     end
 
     def company_params
-      params.require(:company).permit(:name, :description, :locale_lang, :email, :phone_number, :address)
+      params.require(:company).permit(
+        :name,
+        :description,
+        :locale_lang,
+        :email,
+        :phone_number,
+        :address,
+        reports_excluded_user_ids: [],
+        reports_excluded_machine_ids: []
+      )
     end
   end
 end

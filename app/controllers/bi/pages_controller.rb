@@ -1,5 +1,5 @@
 module Bi
-  class PagesController < BackendController
+  class PagesController < BiController
     def index; end
   end
 end
