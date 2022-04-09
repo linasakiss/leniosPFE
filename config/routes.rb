@@ -238,6 +238,7 @@ Rails.application.routes.draw do
       namespace :reports do
         get 'productions_per_user'
         get 'productions_per_machine'
+        get 'productions_per_family'
       end
 
       resources :goals, except: [:show]
