@@ -14,8 +14,8 @@ class ApiController < ApplicationController
 
   def authenticate!
     authenticate_or_request_with_http_basic do |api_key, password|
-      app = App.find_by(api_key: api_key)
-      app && app.encrypted_password == password
+      @current_app = App.find_by(api_key: api_key)
+      @current_app && @current_app.encrypted_password == password
     end
   end
 end

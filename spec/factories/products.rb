@@ -16,6 +16,7 @@ FactoryBot.define do
     f.quantity { 0 }
     f.is_final_product { true }
     f.reference { Faker::Barcode.unique.ean }
+    f.uuid { SecureRandom.uuid }
   end
 
   factory :semi_finished, class: 'Product' do |f|
