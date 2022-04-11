@@ -480,6 +480,7 @@ fr:
         new: Nouveau
       edit: Modifier
       goals:
+        history: Historique
         index: Objectifs
         new: Ajouter
         update: Modifier
@@ -955,8 +956,13 @@ fr:
       goal:
         confirm: Etes-vous sure de vouloir supprimer cet objectif?
         last_year: L'année dernière
+      history:
+        last_year: L'année dernière
+        monthly_goals: Objectifs par Mois
+        product_category: Famille d'article
       index:
         add_goal: Ajouter Objectif
+        goals_history: Historique
         no_goals: Aucun Objectif créé. Commencer par en  ajouter un.
       new:
         back: Retour
