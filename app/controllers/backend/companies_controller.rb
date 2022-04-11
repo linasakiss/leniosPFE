@@ -30,6 +30,14 @@ module Backend
       redirect_to_back(fallback_location: company_path(@current_company), notice: t('.notice'))
     end
 
+    def reinitialize
+      account_reinitilizer = AccountUtils::Reinitializer.new(@current_company)
+      account_reinitilizer.destroy_old_data
+      account_reinitilizer.seed_basic_data
+
+      redirect_to root_path, notice: 'it worked'
+    end
+
     private
 
     def logo_params

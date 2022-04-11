@@ -5,7 +5,7 @@
 
 <div class="panel">
     <div class="panel-heading">
-        <h4><%= t('.company_info') %></h4>
+        <h4><%= t('.company_info') %></h4> 
         <div class="action-box">
           <%= link_to icon('edit'), edit_company_path(@current_company), class: "btn-floating" %>
         </div>
@@ -59,6 +59,12 @@
                     <dd><%= t('activerecord.attributes.company.email') %></dd>
                 </dl>
             </div>
+        </div>
+        <div class="action-box center-align">
+          <%= link_to reinitialize_company_path, class: 'waves-effect waves-light btn red accent-2', "data-confirm": "Vous êtes sûr? " do %>
+            <i class="material-icons left">restart_alt</i> 
+            Réinitialiser Tous les Données
+          <% end %> 
         </div>
     </div>
 </div>
