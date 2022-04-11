@@ -16,7 +16,7 @@ module Bi
 
     def productions_per_family
       @productions_per_family = ProductCategory.where(final_product: true).where.not(id: @current_company.reports_excluded_product_category_ids.map(&:to_i)).each_with_object({}) do |product_category, hash|
-      hash[product_category.name] = Production.where(product_id: product_category.products.pluck(:id)).filtred_params(params).sum(:quantity)
+        hash[product_category.name] = Production.where(product_id: product_category.products.pluck(:id)).filtred_params(params).sum(:quantity)
       end
 
       render partial: 'productions_per_family'
