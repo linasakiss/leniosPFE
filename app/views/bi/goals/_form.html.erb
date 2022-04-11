@@ -18,7 +18,7 @@
     </div>
     <div class="input-field p-4">
       <p> <%= f.label :goalable %></p>
-      <%= f.collection_select :goalable_id, ProductCategory.all, :id, :name, {}, class: 'select2 browser-default'  %>
+      <%= f.collection_select :goalable_id, ProductCategory.all, :id, :name, { selected: params[:goalable_id] || @goal.goalable_id }, class: 'select2 browser-default'  %>
     </div>
     <%= f.hidden_field :goalable_type, value: 'ProductCategory' %>
     <%= f.hidden_field :goal_type, value: :production_quantity %>
@@ -33,8 +33,8 @@
         <label class="block text-gray-350 text-sm font-bold mb-2"><%= t('.year') %></label>
     </div>
     <div class="ml-6 mr-6 grid grid-cols-2 gap-4">
-        <%= f.select("month", Array.new(12) {|index_month| index_month+1 }, class: '') %>
-        <%= f.select("year", Array.new(3) {|index| Time.zone.now.year + index }, class: '') %>
+        <%= f.select("month", Array.new(12) {|index_month| index_month+1 }, class: '', selected: params[:month] || @goal.month) %>
+        <%= f.select("year", Array.new(3) {|index| Time.zone.now.year + index }, class: '', selected: params[:year] || @goal.year) %>
     </div>
    
    

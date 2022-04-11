@@ -1,8 +1,19 @@
 module Bi
   class GoalsController < BackendController
     before_action :set_goal, only: %i[edit update destroy]
+
     def index
-      @goals = Goal.all
+      @goals = Goal.current.all
+    end
+
+    def history
+      params[:selected_year] = Time.zone.now.year unless params[:selected_year]
+      @monthly_goals = ProductCategory.all.each_with_object({}) do |product_category, hash|
+        current_year_goals = product_category.goals.where(goal_timeframe: :monthly, goal_type: :production_quantity, year: params[:selected_year])
+        next if current_year_goals.count.zero?
+
+        hash[product_category] = current_year_goals
+      end
     end
 
     def new
@@ -40,7 +51,7 @@ module Bi
     end
 
     def goal_params
-      params.require(:goal).permit(:name, :target, :goalable_id, :goalable_type, :goal_timeframe, :goal_type, :year, :month, :cumulative_target)
+      params.require(:goal).permit(:name, :target, :goalable_id, :goalable_type, :goal_timeframe, :goal_type, :year, :month)
     end
   end
 end

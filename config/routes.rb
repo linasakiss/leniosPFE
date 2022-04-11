@@ -241,7 +241,11 @@ Rails.application.routes.draw do
         get 'productions_per_family'
       end
 
-      resources :goals, except: [:show]
+      resources :goals, except: [:show] do
+        collection do
+          get 'history'
+        end
+      end
 
       namespace :stock do
         resources :warehouses, only: [:index] do

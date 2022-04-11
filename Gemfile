@@ -39,7 +39,7 @@ gem 'pg'
 
 gem 'progress_bar'
 
-gem 'puma', '>= 4.3.11'
+gem 'puma', '>= 5.6.4'
 
 gem 'sass-rails', '~> 5.0'
 

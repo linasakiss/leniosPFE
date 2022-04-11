@@ -480,6 +480,7 @@ de:
         new: Neu
       edit: Bearbeiten
       goals:
+        history: Verlauf
         index: Ziele
         new: Hinzufügen
         update: Bearbeiten
@@ -955,8 +956,13 @@ de:
       goal:
         confirm: Sind sie sicher?
         last_year: Leztes jahr
+      history:
+        last_year: Leztes Jahr
+        monthly_goals: Monatlische Ziele
+        product_category: Artikel Kategorie
       index:
         add_goal: Ziel hinzufügen
+        goals_history: Verlauf
         no_goals: Fügen Sie erst Ziele hinzu.
       new:
         back: Zurück

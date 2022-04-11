@@ -29,6 +29,10 @@ a{
 }
 // general classes and components
 
+.display-element-on-hover:hover .hide {
+  display: block !important;
+}
+
 #error_explanation{
   padding: 24px;
   text-align: center;
