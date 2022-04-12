@@ -39,7 +39,7 @@ module Manufacturing
     end
 
     def destroy
-      if @machine.destroy
+      if @machine.soft_delete
         redirect_to machines_path, notice: t('.notice')
       else
         redirect_to @machine, alert: t('.alert')

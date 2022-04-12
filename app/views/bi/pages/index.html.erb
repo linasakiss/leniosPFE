@@ -10,6 +10,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
   <%= render_async bi_reports_productions_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+  <%= render_async bi_reports_productions_per_family_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
 </div>
 
 <%= content_for :render_async %>
