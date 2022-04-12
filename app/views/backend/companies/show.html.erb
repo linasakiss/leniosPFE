@@ -60,12 +60,14 @@
                 </dl>
             </div>
         </div>
-        <div class="action-box center-align">
-          <%= link_to reinitialize_company_path, class: 'waves-effect waves-light btn red accent-2', "data-confirm": "Vous êtes sûr? " do %>
-            <i class="material-icons left">restart_alt</i> 
-            Réinitialiser Tous les Données
-          <% end %> 
-        </div>
+        <% if @current_company.company_type.name == 'education' %>
+            <div class="action-box center-align">
+                <%= link_to reinitialize_company_path, class: 'waves-effect waves-light btn red accent-2', "data-confirm": t('.confirm_reinitializing') do %>
+                    <i class="material-icons left">restart_alt</i> 
+                   <%= t('.Reset_All_Data')%> 
+                <% end %> 
+            </div>
+        <% end %>
     </div>
 </div>
 

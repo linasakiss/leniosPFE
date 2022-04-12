@@ -547,11 +547,16 @@ de:
       show:
         company_info: Unternehmensinformationen
         no_subscription: Es ist kein Abonnement aktiv.
+        Reset_All_Data: Alle gegevens resetten
+        confirm_reinitializing: Weet je het zeker?
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Firma erfolgreich aktualisiert
       update_logo:
         notice: Das Firmenlogo wurde erfolgreich aktualisiert
+      reinitialize:
+        Permission_Denied: Toestemming geweigerd
+        Reinitializing_data_is_done_successfully: Het opnieuw initialiseren van gegevens is gelukt
       update_settings:
         alert: Ein Fehler ist aufgetreten
         notice: Konfiguration  erfolgreich aktualisiert
