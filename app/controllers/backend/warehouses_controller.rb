@@ -43,7 +43,7 @@ module Backend
 
     # TODO: Move to stock module
     def destroy
-      @warehouse.destroy
+      @warehouse.soft_delete
       redirect_to warehouses_path, notice: t('.warehouse_destroyed')
     end
 

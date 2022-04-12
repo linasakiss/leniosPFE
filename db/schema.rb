@@ -693,6 +693,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_195935) do
     t.integer "company_id"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.string "note"
+    t.boolean "deleted", default: false
     t.index ["company_id"], name: "index_warehouses_on_company_id"
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end

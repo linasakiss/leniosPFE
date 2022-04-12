@@ -1235,6 +1235,8 @@ fr:
         bivision_power: Vos premiers pas vers l'industrie 4.0
   layouts:
     backend:
+      invoices_delayed: Vos factures sont en retard de paiement! Merci de prévenir le responsable.
+      payment_problem: Problème de paiement
       tooltip_back: Revenir à la page précédente
     frontend:
       Features: Fonctionnalités
