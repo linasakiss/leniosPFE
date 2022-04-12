@@ -13,6 +13,11 @@ class Machine < ApplicationRecord
 
   set_sortable :sort, without_updating_timestamps: true
 
+  default_scope { where(deleted: false) }
+  scope :with_both, -> { unscope(where: :deleted) }
+  # negating the default_scope
+  scope :deleted_machine, -> { with_both.where(deleted: true) }
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 
@@ -62,5 +67,10 @@ class Machine < ApplicationRecord
 
   def machine_next_available_step
     workorders.maximum(:step).present? ? (workorders.maximum(:step) + 1) : 0
+  end
+
+  def soft_delete
+    update(deleted: true)
+    update(name: "#{name} machine_deleted ")
   end
 end
