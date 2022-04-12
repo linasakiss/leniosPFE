@@ -19,4 +19,3 @@ end
 
 Adminuser.create(email: 'mehdi@blockbrains.solutions', password: 'test1234')
 Adminuser.create(email: 'amine@blockbrains.solutions', password: 'test1234')
-
