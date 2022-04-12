@@ -1044,6 +1044,12 @@ fr:
         since: Depuis
         till: Jusqu'au
     reports:
+      productions_per_family:
+        exclude_description: Exclure des familles d'articles  du rapport
+        excluded_resources: familles exclus
+        production_per_family: Production par famille d'articles
+        total: Total
+        update: Valider
       productions_per_machine:
         exclude_description: Exclure des Lignes ou machines du rapport
         excluded_resources: Lignes ou Machines exclues
