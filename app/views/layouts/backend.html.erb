@@ -39,12 +39,22 @@
     <%= render 'layouts/i18n_scripts' %>
     
     <%= render partial: 'layouts/navs/sidenav_core' %>
+    
 
     <div class="content <%= 'subnav-margin' if content_for? :subnav %> <%= 'extra-margin' if ['stock/products', 'backend/products'].include?(controller_path) %>">
       <div class="mx-auto px-1 container <%=  content_for?(:container_fluid) ? 'md:px-0' : 'md:px-32' %>">
         <div id="loading-bar" class="progress hide" style="width:80%; margin-left:auto;margin-right:auto;">
           <div class="indeterminate"></div>
         </div>
+
+        <% if user_signed_in? && @current_company&.current_active_subscription&.unpaid? %>
+          <div class="bg-orange-100 border-l-4 border-orange-500 text-orange-700 p-4 mb-2" role="alert">
+            <p class="font-bold"><%= t('.payment_problem') %></p>
+            <p><%= t('.invoices_delayed') %></p>
+          </div>
+        <% end %>
+        
+
         <% flash.each do |key, value| %>
             <div class="card-panel flash">
               <div class="flash-icon <%= flash_class(key) %>">
