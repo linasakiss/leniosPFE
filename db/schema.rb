@@ -324,6 +324,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_195935) do
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.integer "sort"
+    t.boolean "deleted", default: false
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
