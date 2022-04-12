@@ -544,19 +544,19 @@ fr:
         company_details: Details de l'entreprise
       logo:
         upload_company_logo: Importer Logo d'entreprise
+      reinitialize:
+        Permission_Denied: Permission refusée
+        Reinitializing_data_is_done_successfully: La réinitialisation des données est effectuée avec succès
       show:
-        company_info: Information de la société
-        no_subscription: Aucun Abonnement n'est actif.
         Reset_All_Data: Réinitialiser Tous les Données
+        company_info: Information de la société
         confirm_reinitializing: Êtes vous sure?
+        no_subscription: Aucun Abonnement n'est actif.
       update:
         alert: Une erreur a eu lieu
         notice: Configuration mise à jour avec succès
       update_logo:
         notice: Le logo de l'entreprise a été mis a jour avec succès
-      reinitialize:
-        Permission_Denied: Permission refusée
-        Reinitializing_data_is_done_successfully: La réinitialisation des données est effectuée avec succès
       update_settings:
         alert: Une erreur a eu lieu
         notice: Configuration mise à jour avec succès
