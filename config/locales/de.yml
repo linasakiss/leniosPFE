@@ -1236,6 +1236,8 @@ de:
         bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
   layouts:
     backend:
+      invoices_delayed: Ihre Rechnungen sind überfällig! Bitte informieren Sie den Zahlungsmanager.
+      payment_problem: Zahlungsproblem
       tooltip_back: Zurück
     frontend:
       Features: Module

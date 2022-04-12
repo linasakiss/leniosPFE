@@ -79,6 +79,10 @@ class Company < ApplicationRecord
     manufacturing_smart_planner_feature Boolean, default: false
   end
 
+  def current_active_subscription
+    subscriptions.where('start_date <= ? AND end_date >= ?', Time.zone.now, Time.zone.now).last
+  end
+
   def link
     Rails.application.routes.url_helpers.root_url(host: Rails.configuration.x.host.name, subdomain: subdomain, protocol: :https).gsub('blockbrains.solutions', Rails.configuration.x.host.name)
   end
