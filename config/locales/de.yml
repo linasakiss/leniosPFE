@@ -1039,6 +1039,12 @@ de:
         since: Von
         till: Bis
     reports:
+      productions_per_family:
+        exclude_description: Kategorien vom Bericht ausschließen
+        excluded_resources: Ausgeschlossene Kategorien
+        production_per_family: Produktion pro Kategorie
+        total: Total
+        update: Bestätigen
       productions_per_machine:
         exclude_description: Linie od. Anlage vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Linien oder Anlagen
