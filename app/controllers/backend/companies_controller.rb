@@ -45,7 +45,8 @@ module Backend
         :phone_number,
         :address,
         reports_excluded_user_ids: [],
-        reports_excluded_machine_ids: []
+        reports_excluded_machine_ids: [],
+        reports_excluded_product_category_ids: []
       )
     end
   end
