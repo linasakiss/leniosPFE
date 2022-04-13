@@ -370,6 +370,7 @@ Rails.application.routes.draw do
         get 'ping', to: 'base#ping'
         resources :productions
         resources :products
+        resources :customers
       end
     end
   end
