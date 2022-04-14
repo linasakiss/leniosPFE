@@ -8,6 +8,8 @@
 default = CompanyType.find_or_create_by(name: 'autre', ordering: true, manufacturing: true, stock: true, expenses: true, portals: true)
 CompanyType.find_or_create_by(name: 'customer', ordering: false, manufacturing: false, stock: false, expenses: false)
 
+CompanyType.find_or_create_by(name: 'education', ordering: true, manufacturing: true, stock: true, expenses: true, portals: true)
+
 dummy_company = Company.find_or_create_by(subdomain: 'dummy', name: 'Dummy Company', description: 'un example de societe')
 dummy_company.update(company_type: default) if dummy_company.company_type.nil?
 
