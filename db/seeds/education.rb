@@ -33,7 +33,7 @@ OperationsMachine.create(operation_id: op_remplissage.id ,machine_id: m_rempliss
 OperationsMachine.create(operation_id: op_mixage.id ,machine_id: m_mixage.id, batch_duration:1, batch_size:50)
 
 #Associations of the final product 
-Association.create(component_id: mixed_juice.id, final_product_id: finished_product.id, proportion: 1 , unit:'L')
+Association.create(component_id: mixed_juice.id, final_product_id: finished_product.id, proportion: 0.25 , unit:'L')
 Association.create(component_id: bouchon.id, final_product_id: finished_product.id, proportion: 1)
 Association.create(component_id: bouteille.id, final_product_id: finished_product.id, proportion: 1)
 Association.create(component_id: etiquette.id , final_product_id: finished_product.id, proportion: 1) 
