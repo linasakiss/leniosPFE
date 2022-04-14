@@ -545,8 +545,8 @@ de:
       logo:
         upload_company_logo: Firmenlogo importieren
       reinitialize:
-        Permission_Denied: Toestemming geweigerd
-        Reinitializing_data_is_done_successfully: Het opnieuw initialiseren van gegevens is gelukt
+        Permission_Denied: Zugang verweigert
+        Reinitializing_data_is_done_successfully: Die Reinitialisierung der Daten wurde erfolgreich durchgeführt
       show:
         Reset_All_Data: Alle gegevens resetten
         company_info: Unternehmensinformationen
