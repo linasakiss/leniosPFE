@@ -71,11 +71,16 @@ class Company < ApplicationRecord
     # Bi Overview Report
     reports_excluded_user_ids Array, default: []
     reports_excluded_machine_ids Array, default: []
+    reports_excluded_product_category_ids Array, default: []
   end
 
   store_attributes :features do
     manufacturing_operator_view_feature Boolean, default: false
     manufacturing_smart_planner_feature Boolean, default: false
+  end
+
+  def current_active_subscription
+    subscriptions.where('start_date <= ? AND end_date >= ?', Time.zone.now, Time.zone.now).last
   end
 
   def link
