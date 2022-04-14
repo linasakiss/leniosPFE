@@ -17,7 +17,7 @@ bouchon.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/educat
 bouteille = Product.create(name: 'Bouteille 250 ml', is_component: true, is_semi_finished: true, reference: 'B250ML' ) 
 bouteille.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/education/bottle.jpg')), filename: 'bottle')
 
-etiquette = Product.create(name: 'Etiquette', is_component: true, is_semi_finished: true )
+etiquette = Product.create(name: 'Etiquette Orange and mango 250 ml', is_component: true, is_semi_finished: true )
 etiquette.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/education/etiquette.jpg')), filename: 'etiquette')
 
 #operations
