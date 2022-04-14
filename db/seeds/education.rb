@@ -14,7 +14,7 @@ mango.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/educatio
 bouchon = Product.create(name: 'Bouchon', is_component: true, is_semi_finished: true ) 
 bouchon.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/education/bouchon.jpeg')), filename: 'bouchon')
 
-bouteille = Product.create(name: 'Bouteille', is_component: true, is_semi_finished: true, reference: 'B1L' ) 
+bouteille = Product.create(name: 'Bouteille 250 ml', is_component: true, is_semi_finished: true, reference: 'B250ML' ) 
 bouteille.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/education/bottle.jpg')), filename: 'bottle')
 
 etiquette = Product.create(name: 'Etiquette', is_component: true, is_semi_finished: true )
