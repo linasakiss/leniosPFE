@@ -14,10 +14,10 @@ mango.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/educatio
 bouchon = Product.create(name: 'Bouchon', is_component: true, is_semi_finished: true ) 
 bouchon.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/education/bouchon.jpeg')), filename: 'bouchon')
 
-bouteille = Product.create(name: 'Bouteille', is_component: true, is_semi_finished: true, reference: 'B1L' ) 
+bouteille = Product.create(name: 'Bouteille 250 ml', is_component: true, is_semi_finished: true, reference: 'B250ML' ) 
 bouteille.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/education/bottle.jpg')), filename: 'bottle')
 
-etiquette = Product.create(name: 'Etiquette', is_component: true, is_semi_finished: true )
+etiquette = Product.create(name: 'Etiquette Orange and mango 250 ml', is_component: true, is_semi_finished: true )
 etiquette.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/education/etiquette.jpg')), filename: 'etiquette')
 
 #operations
@@ -33,7 +33,7 @@ OperationsMachine.create(operation_id: op_remplissage.id ,machine_id: m_rempliss
 OperationsMachine.create(operation_id: op_mixage.id ,machine_id: m_mixage.id, batch_duration:1, batch_size:50)
 
 #Associations of the final product 
-Association.create(component_id: mixed_juice.id, final_product_id: finished_product.id, proportion: 1 , unit:'L')
+Association.create(component_id: mixed_juice.id, final_product_id: finished_product.id, proportion: 0.25 , unit:'L')
 Association.create(component_id: bouchon.id, final_product_id: finished_product.id, proportion: 1)
 Association.create(component_id: bouteille.id, final_product_id: finished_product.id, proportion: 1)
 Association.create(component_id: etiquette.id , final_product_id: finished_product.id, proportion: 1) 
