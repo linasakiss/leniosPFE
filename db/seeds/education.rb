@@ -1,5 +1,5 @@
 #Products
-finished_product = Product.create(name: 'Orange and mango Juice', quantity: 1, is_final_product: true)
+finished_product = Product.create(name: 'Orange and mango Juice 250 ml', quantity: 1, is_final_product: true)
 finished_product.picture.attach(io: File.open(File.join(Rails.root,'db/seeds/files/education/orange_mango_juice.png')), filename: 'orange_mango_juice')
 
 mixed_juice = Product.create(name: 'Mixed Juice', is_component: true, is_semi_finished: true ) 
