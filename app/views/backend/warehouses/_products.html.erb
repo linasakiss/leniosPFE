@@ -13,7 +13,7 @@
   <div class="panel-body">
     <% if @warehouses_products.any? %>
       <div class="row align center" >
-        <%= will_paginate @warehouses_products   %>
+        <%= will_paginate @warehouses_products %>
       </div>
       <table class="highlight responsive-table">
         <%= render 'backend/products/header' %>
