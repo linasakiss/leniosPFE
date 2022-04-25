@@ -3,7 +3,7 @@
     <h4><%= t('.production_per_family') %></h4>
 
     <div class="action-box print:hidden">
-      <%= link_to icon('settings'), '#', class: "btn-floating btn-small bg-amber-300 toggle-div", "data-target": 'report-product_category-settings' %>
+      <%= link_to icon('settings'),'javascript:void(0);', class: "btn-floating btn-small bg-amber-300 toggle-div", "data-target": 'report-product_category-settings' %>
     </div>
   </div>
   <div class="panel-body">
@@ -13,7 +13,7 @@
       <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
         <div class="field max-w-lg mx-auto">
             <%= f.label :excluded_resources, t('.excluded_resources') %><br>
-            <%= f.collection_select :reports_excluded_product_category_ids, ProductCategory.all, :id, :name, {}, :multiple => 'true' %>
+            <%= f.collection_select :reports_excluded_product_category_ids, ProductCategory.where(final_product: true), :id, :name, {}, :multiple => 'true' %>
             <%= f.submit t('.update'), class: 'btn' %><br>
         </div>
       <% end %>

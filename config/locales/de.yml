@@ -1039,6 +1039,9 @@ de:
         since: Von
         till: Bis
     reports:
+      monthly_goal_rate:
+        last_year: letztes Jahr
+        monthly_goal_rate: monatliche Zielerreichungsquote
       productions_per_family:
         exclude_description: Kategorien vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Kategorien

@@ -21,5 +21,17 @@ module Bi
 
       render partial: 'productions_per_family'
     end
+
+    def monthly_goal_rate
+      goals = Goal.where(goal_timeframe: :monthly, month: params[:since].month, year: params[:since].year)
+      @goals_target = goals.sum(:target)
+      @goals_achievement = goals.sum(:current_achievement)
+      @last_year_achievement = 0
+      goals.each do |goal|
+        @last_year_achievement += goal.last_year_value
+      end
+
+      render partial: 'monthly_goal_rate'
+    end
   end
 end
