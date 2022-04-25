@@ -102,7 +102,7 @@ Rails.application.routes.draw do
       end
     end
 
-    # Portal : (Backend - Portal orders managament - Custoner interface)
+    # Portal : (Backend - Portal orders managament - Customer interface)
 
     scope module: :portal_core do
       scope module: :backend do
@@ -176,6 +176,7 @@ Rails.application.routes.draw do
         member do
           patch 'update_logo', constraints: { format: :js }
           patch 'update_settings'
+          get 'reinitialize'
         end
       end
 
@@ -372,6 +373,7 @@ Rails.application.routes.draw do
         get 'ping', to: 'base#ping'
         resources :productions
         resources :products
+        resources :customers
       end
     end
   end

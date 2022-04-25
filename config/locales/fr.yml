@@ -544,8 +544,13 @@ fr:
         company_details: Details de l'entreprise
       logo:
         upload_company_logo: Importer Logo d'entreprise
+      reinitialize:
+        Permission_Denied: Permission refusée
+        Reinitializing_data_is_done_successfully: La réinitialisation des données est effectuée avec succès
       show:
+        Reset_All_Data: Réinitialiser Tous les Données
         company_info: Information de la société
+        confirm_reinitializing: Êtes vous sure?
         no_subscription: Aucun Abonnement n'est actif.
       update:
         alert: Une erreur a eu lieu
@@ -1208,9 +1213,9 @@ fr:
           more_modules: "+ Afficher plus de modules"
           try_leanios: Essayer Leanios
         hero:
-          description: Optimisation radicale des process de production par la transformation digitale
+          description: Leanios numérise entièrement la gestion de production et les processus de planifcation, d'ordonnancement et de suivit afin de les rendre plus pratiques, transparents et efficaces
           discover: Découvrir
-          headliner: Pour les industries agroalimentaires, de conditionnement et d'emballage
+          headliner: Pour une Optimisation radicale des processus de production
           pps_mes: GPAO / MES
           they_trust_us: Ils nous font confiance
           try_leanios: Essayer Leanios
