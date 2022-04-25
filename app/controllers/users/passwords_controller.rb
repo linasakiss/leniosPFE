@@ -4,6 +4,13 @@ module Users
   class PasswordsController < Devise::PasswordsController
     layout 'backend'
 
+    before_action :find_company
+
+    def find_company
+      subdomain = request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '')
+      @current_company = Company.find_by(subdomain: subdomain)
+    end
+
     # GET /resource/password/new
     # def new
     #   super
