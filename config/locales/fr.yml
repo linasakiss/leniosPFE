@@ -1044,6 +1044,9 @@ fr:
         since: Depuis
         till: Jusqu'au
     reports:
+      monthly_goal_rate:
+        last_year: l'année dernière
+        monthly_goal_rate: taux de réalisation d'objectif mensuel
       productions_per_family:
         exclude_description: Exclure des familles d'articles  du rapport
         excluded_resources: familles exclus
