@@ -16,7 +16,6 @@ describe '/api/v1/customers', type: :request do
   context '#index' do
     it 'renders customer list json' do
       get api_v1_customers_url, headers: { "Authorization": "Basic #{token}" }
-
       expect(JSON.parse(response.body)).to eq(api_json_fixture('customers'))
     end
   end
