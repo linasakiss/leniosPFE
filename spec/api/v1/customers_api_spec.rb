@@ -21,11 +21,23 @@ describe '/api/v1/customers', type: :request do
     end
   end
 
-  context '#show' do
-    it 'renders customer json' do
-      get api_v1_customer_url(@customer.id), headers: { "Authorization": "Basic #{token}" }
+  describe '#show' do
+    before { get api_v1_customer_url(customer_id), headers: { "Authorization": "Basic #{token}" } }
+    let(:customer_id) { @customer.id }
 
-      expect(JSON.parse(response.body)).to eq(api_json_fixture('customer'))
+    context '#when customer_id does not exist' do
+      let(:customer_id) { 0 }
+
+      it 'returns status code 404' do
+        expect(response).to have_http_status(:not_found)
+        expect(response.body).to eq('{"error":"customer-not-found"}')
+      end
+    end
+
+    context '#when customer_id exist' do
+      it 'renders customer json' do
+        expect(JSON.parse(response.body)).to eq(api_json_fixture('customer'))
+      end
     end
   end
 
