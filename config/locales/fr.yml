@@ -1044,6 +1044,9 @@ fr:
         since: Depuis
         till: Jusqu'au
     reports:
+      monthly_goal_rate:
+        last_year: l'année dernière
+        monthly_goal_rate: taux de réalisation d'objectif mensuel
       productions_per_family:
         exclude_description: Exclure des familles d'articles  du rapport
         excluded_resources: familles exclus
@@ -1210,9 +1213,9 @@ fr:
           more_modules: "+ Afficher plus de modules"
           try_leanios: Essayer Leanios
         hero:
-          description: Optimisation radicale des process de production par la transformation digitale
+          description: Leanios numérise entièrement la gestion de production et les processus de planifcation, d'ordonnancement et de suivit afin de les rendre plus pratiques, transparents et efficaces
           discover: Découvrir
-          headliner: Pour les industries agroalimentaires, de conditionnement et d'emballage
+          headliner: Pour une Optimisation radicale des processus de production
           pps_mes: GPAO / MES
           they_trust_us: Ils nous font confiance
           try_leanios: Essayer Leanios

@@ -38,6 +38,7 @@ describe '/api/v1/customers', type: :request do
       it 'renders customer json' do
         expect(JSON.parse(response.body)).to eq(api_json_fixture('customer'))
       end
+
     end
   end
 
