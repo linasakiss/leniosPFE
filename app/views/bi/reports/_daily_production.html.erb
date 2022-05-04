@@ -13,13 +13,17 @@
       <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
         <div class="field max-w-lg mx-auto">
             <%= f.label :excluded_resources, t('.excluded_resources') %><br>
-            <%= f.collection_select :reports_excluded_daily_production_ids, daily_production, :id, :name, {}, :multiple => 'true' %>
+            <%= f.collection_select :reports_excluded_user_ids, User.with_any_role(:production, :production_admin), :id, :full_name, {}, :multiple => 'true' %>
             <%= f.submit t('.update'), class: 'btn' %><br>
         </div>
       <% end %>
     </div>
 
-    <%= line_chart daily_production.group_by_day(:created_at).quantity %>
+    <!--A refaire et améliorer -->
+    <%= line_chart @daily_production.map { |production|
+    {name: production[0], data: production[1]}
+}
+ %>
     
   </div>
 </div>

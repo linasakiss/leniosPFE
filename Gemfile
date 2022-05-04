@@ -89,6 +89,8 @@ gem 'slack-notifier'
 
 gem 'storext'
 
+gem "groupdate"
+
 gem 'watir', '~> 6.1'
 
 gem 'will_paginate', '~> 3.1.0'
