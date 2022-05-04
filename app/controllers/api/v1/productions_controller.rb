@@ -17,11 +17,8 @@ module Api
       end
 
       def create
-        @production = Productions::Finder.find_product(@current_company, production_params, params[:product_name])
+        @production = Production.new(production_params)
         if @production.save
-          if @production.workorder
-            @production.workorder.complete? ? @production.workorder.completed! : @production.workorder.pending!
-          end
           render json: @production, status: :ok
         else
           render json: @production.errors, status: :unprocessable_entity
@@ -46,8 +43,6 @@ module Api
           :user_id,
           :end_date,
           :product_id,
-          :product_name,
-          :product_ref,
           :machine_id,
           :quantity,
           :defective_quantity,

@@ -59,7 +59,7 @@ describe '/api/v1/customers', type: :request do
   context '#update' do
     let!(:customer_2) { OpenStruct.new(name: 'test_update', contact_name: 'test', telephone: '', email: '', note: '') }
     it 'update customer json' do
-      post api_v1_customers_url(@customer.id), params: {
+      put api_v1_customer_url(@customer.id), params: {
         customer: {
           "name": customer_2.name,
           "contact_name": customer_2.contact_name,
