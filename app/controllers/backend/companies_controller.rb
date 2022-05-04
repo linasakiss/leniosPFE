@@ -1,5 +1,10 @@
 module Backend
   class CompaniesController < BackendController
+    access_control do
+      allow logged_in, only: %i[show]
+      allow :administrator, only: %i[new edit update update_settings update_logo reinitialize]
+    end
+
     def show
       @subscriptions = Subscription.where(company_id: params[:id])
     end
@@ -30,6 +35,16 @@ module Backend
       redirect_to_back(fallback_location: company_path(@current_company), notice: t('.notice'))
     end
 
+    def reinitialize
+      return redirect_to root_path, alert: t('.Permission_Denied') unless @current_company.company_type.name == 'education'
+
+      account_reinitilizer = AccountUtils::Reinitializer.new(@current_company)
+      account_reinitilizer.destroy_old_data
+      account_reinitilizer.seed_basic_data
+
+      redirect_to root_path, notice: t('.Reinitializing_data_is_done_successfully')
+    end
+
     private
 
     def logo_params
@@ -45,7 +60,8 @@ module Backend
         :phone_number,
         :address,
         reports_excluded_user_ids: [],
-        reports_excluded_machine_ids: []
+        reports_excluded_machine_ids: [],
+        reports_excluded_product_category_ids: []
       )
     end
   end

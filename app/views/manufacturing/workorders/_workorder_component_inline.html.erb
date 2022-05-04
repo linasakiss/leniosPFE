@@ -22,7 +22,7 @@
     </div>
     
     
-    <% if association.component.is_semi_finished && parent_workorder.children.where(product: association.component).count.zero? %>
+    <% if association.component.is_semi_finished %>
       <div class="">
         <%= component :edit_me do %>
 

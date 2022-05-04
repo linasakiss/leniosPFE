@@ -544,8 +544,13 @@ de:
         company_details: Unternehmensdetails
       logo:
         upload_company_logo: Firmenlogo importieren
+      reinitialize:
+        Permission_Denied: Zugang verweigert
+        Reinitializing_data_is_done_successfully: Die Reinitialisierung der Daten wurde erfolgreich durchgeführt
       show:
+        Reset_All_Data: Alle Daten zurücksetzen
         company_info: Unternehmensinformationen
+        confirm_reinitializing: Neuinitialisierung bestätigen ?
         no_subscription: Es ist kein Abonnement aktiv.
       update:
         alert: Ein Fehler ist aufgetreten
