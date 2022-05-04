@@ -33,5 +33,12 @@ module Bi
 
       render partial: 'monthly_goal_rate'
     end
+
+    def daily_production
+      @daily_production = Production.joins(:product).where('products.is_final_product = ?', 'true').where.not(id: @current_company.reports_excluded_daily_productions_ids.map(&:to_i)).each_with_object({}) do |production, hash|
+        hash[production.name] = production.where(month: params[:since].month, year: params[:till].year).filtred_params(params).sum(:quantity)
+      end
+      render partial: 'daily_production'
+    end
   end
 end

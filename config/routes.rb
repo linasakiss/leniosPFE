@@ -240,6 +240,7 @@ Rails.application.routes.draw do
         get 'productions_per_machine'
         get 'productions_per_family'
         get 'monthly_goal_rate'
+        get 'daily_production'
       end
 
       resources :goals, except: [:show] do
