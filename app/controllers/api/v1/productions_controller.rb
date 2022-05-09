@@ -41,7 +41,7 @@ module Api
           :uuid,
           :number,
           :user_id,
-          :end_date,
+          :date,
           :product_id,
           :machine_id,
           :quantity,
