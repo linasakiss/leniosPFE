@@ -1044,6 +1044,8 @@ de:
         since: Von
         till: Bis
     reports:
+      daily_production:
+        daily_production: Tägliche Erzeugung
       monthly_goal_rate:
         last_year: letztes Jahr
         monthly_goal_rate: monatliche Zielerreichungsquote
