@@ -76,7 +76,6 @@ class Company < ApplicationRecord
     reports_excluded_user_ids Array, default: []
     reports_excluded_machine_ids Array, default: []
     reports_excluded_product_category_ids Array, default: []
-    reports_excluded_goal_ids Array, default: []
   end
 
   store_attributes :features do
