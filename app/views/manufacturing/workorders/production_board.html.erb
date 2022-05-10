@@ -70,6 +70,14 @@
   </div>
 </div>
 
+<button href="#modal-note" class="h-10 px-5 text-white transition-colors duration-150 bg-indigo-600 rounded-2xl focus:shadow-outline hover:bg-indigo-800 modal-trigger" style="position:fixed; top: 84px; left: 32px;z-index:99">
+  <%= icon('speaker_notes', 'tiny vertical-mid-align') %>
+  <span class="mr-2"><%= t('.note') %></span>
+  <% unless @current_company.production_notice.blank? %>
+    <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">1</span>
+  <% end %>
+</button>
+
 <!-- ADD this for (remote) modal Workorder extended -->
 <div id="modal-workorder" class="modal" >
 </div>
@@ -113,8 +121,22 @@
   </div>
 </div>
 
-<script type="text/javascript">
-  $(document).ready(function(){
-      $('.modal').modal();
-  });
-</script>
+
+<!-- ADD this for modal production notice -->
+<div id="modal-note" class="modal">
+  <div class="modal-content text-center">
+    <b><%= t('.add_note') %></b>
+
+    <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
+      <div class="input-field max-w-lg mx-auto mt-10">
+          <%= f.label :production_notice, t('.production_notice') %><br>
+          <%= f.text_area :production_notice, class: 'materialize-textarea' %>
+          <%= f.submit t('.update_notice'), class: 'btn' %><br>
+      </div>
+    <% end %>
+    
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
+</div>

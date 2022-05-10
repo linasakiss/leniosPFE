@@ -59,6 +59,7 @@ module Backend
         :email,
         :phone_number,
         :address,
+        :production_notice,
         reports_excluded_user_ids: [],
         reports_excluded_machine_ids: [],
         reports_excluded_product_category_ids: []
