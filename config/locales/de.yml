@@ -1471,15 +1471,19 @@ de:
           select_batch: Los/Charge Auswählen
           update: Ändern
       production_board:
+        add_note: Produktionshinweis hinzufügen
         close: Schließen
         done: fertig
         in_production: In der Produktion
         no_workorders: Es steht kein Arbeitsauftrag aus
+        note: Hinweis
+        production_notice: Produktionshinweis
         smart_planner: Smart Planner
         stock_preview: Bestandsvorschau
         tooltip:
           add_downtime: Ausfallzeit hinzufügen
           operator_view: Zur Bediener-/Maschinenansicht
+        update_notice: Hinweis speichern
       production_form:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen

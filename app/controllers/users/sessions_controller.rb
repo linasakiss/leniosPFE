@@ -20,7 +20,11 @@ module Users
 
     # POST /resource/sign_in
     def create
-      super
+      if verify_recaptcha(model: @user)
+        super
+      else
+        redirect_to_back(fallback_location: new_user_session_path, notice: notice)
+      end
     end
 
     # DELETE /resource/sign_out

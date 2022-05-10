@@ -15,7 +15,11 @@ module Adminusers
 
     # POST /resource/sign_in
     def create
-      super
+      if verify_recaptcha(model: @adminuser)
+        super
+      else
+        redirect_to_back(fallback_location: new_adminuser_session_path, notice: notice)
+      end
     end
 
     # DELETE /resource/sign_out

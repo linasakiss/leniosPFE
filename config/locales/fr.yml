@@ -1471,15 +1471,19 @@ fr:
           select_batch: Choisir Lot
           update: Modifier
       production_board:
+        add_note: Ajouter une notice de production
         close: Fermer
         done: Terminé
         in_production: En Production
         no_workorders: Aucun Ordre de Fabrication n'est en attente
+        note: Notice
+        production_notice: Notice de production
         smart_planner: Smart Planner
         stock_preview: Aperçu sur les stocks
         tooltip:
           add_downtime: Ajouter un arrêt
           operator_view: Vers la vue Opérateur/Machine
+        update_notice: Enregister la Note
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
