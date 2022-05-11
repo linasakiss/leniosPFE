@@ -68,11 +68,14 @@ class Company < ApplicationRecord
     opening_hours_per_day Integer, default: 24
     number_of_shifts_per_day Integer, default: 3
 
+    # User notices and notes
+
+    production_notice String, default: ''
+
     # Bi Overview Report
     reports_excluded_user_ids Array, default: []
     reports_excluded_machine_ids Array, default: []
     reports_excluded_product_category_ids Array, default: []
-    reports_excluded_goal_ids Array, default: []
   end
 
   store_attributes :features do

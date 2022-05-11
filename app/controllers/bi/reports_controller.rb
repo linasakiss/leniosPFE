@@ -33,5 +33,11 @@ module Bi
 
       render partial: 'monthly_goal_rate'
     end
+
+    def daily_production
+      @daily_production = Production.joins(:product).where('products.is_final_product = ?', 'true').group_by_day(:date).filtred_params(params).sum(:quantity)
+
+      render partial: 'daily_production'
+    end
   end
 end
