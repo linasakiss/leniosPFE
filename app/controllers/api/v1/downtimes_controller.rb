@@ -37,7 +37,15 @@ module Api
       private
 
       def downtime_params
-        params.require(:downtime).permit(:downtime_issue_id, :duration, :end_datetime, :note, :planned, :machine_id, :user_id)
+        params.require(:downtime).permit(
+          :downtime_issue_id,
+          :duration, 
+          :end_datetime,
+          :note, 
+          :planned, 
+          :machine_id, 
+          :user_id
+        )
       end
     end
   end
