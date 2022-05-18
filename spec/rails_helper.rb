@@ -11,6 +11,7 @@ require 'support/factory_bot'
 require 'support/devise_spec_helpers'
 require 'support/spec_helpers'
 require 'support/api_helpers'
+require 'support/wait_for_ajax'
 # Add additional requires below this line. Rails is not loaded until this point!
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
@@ -90,6 +91,7 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
 
   config.include ActionView::RecordIdentifier
+  config.include WaitForAjax, type: :system
 
   config.before(:each, type: :system) do
     DatabaseCleaner.start
