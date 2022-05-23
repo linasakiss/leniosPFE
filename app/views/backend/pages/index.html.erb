@@ -10,7 +10,7 @@
       <%= link_to stock_warehouses_overview_path do %>
         <div class="card bivision-border hoverable module-card video-bg-color">
           <div class="card-image video-bg-color bivision-border">
-            <%= video_tag 'animations/stock_small.mp4', autoplay: true, muted: true, loop: true, width: '100%', class: 'bivision-border' %>
+            <%= video_tag 'animations/stock_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%', class: 'bivision-border' %>
           </div>
           <span class="card-title"><%= t('.stock') %></span>
           <p class="subtitle"><%= t('.stock_management') %></p>
@@ -24,7 +24,7 @@
       <%= link_to board_orders_path do %>
         <div class="card bivision-border hoverable module-card video-bg-color">
           <div class="card-image bivision-border">
-            <%= video_tag 'animations/orders_small.mp4', autoplay: true, muted: true, loop: true, width: '100%', class: 'bivision-border' %>
+            <%= video_tag 'animations/orders_small.mp4', autoplay: true, muted: true, loop: true, width: '100%', class: 'bivision-border' , skip_pipeline: true %>
           </div>
           <span class="card-title">
             <%= render 'portal_core/backend/portal_orders/badge' %><br>
@@ -41,7 +41,7 @@
         <%= link_to production_board_path do %>
           <div class="card bivision-border hoverable module-card video-bg-color">
             <div class="card-image bivision-border">
-              <%= video_tag 'animations/production_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
+              <%= video_tag 'animations/production_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
               
             </div>
             <span class="card-title"><%= t('.manufacturing') %></span>
@@ -57,7 +57,7 @@
         <%= link_to board_purchase_orders_path do %>
           <div class="card bivision-border hoverable module-card video-bg-color">
             <div class="card-image bivision-border">
-              <%= video_tag 'animations/supply_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
+              <%= video_tag 'animations/supply_small.mp4',skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
             </div>
             <span class="card-title"><%= t('.supply') %></span>
             <p class="subtitle"><%= t('.supply_management')%></p>
@@ -71,7 +71,7 @@
         <%= link_to portals_path do %>
           <div class="card bivision-border hoverable module-card video-bg-color">
             <div class="card-image bivision-border">
-              <%= video_tag 'animations/portals_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
+              <%= video_tag 'animations/portals_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
               
             </div>
             <span class="card-title"><%= t('.portals') %></span>
@@ -93,7 +93,7 @@
       <%= link_to bi_path do%>
         <div class="card bivision-border hoverable module-card video-bg-color" >
           <div class="card-image bivision-border">
-            <%= video_tag 'animations/bi_small.mp4', autoplay: true, muted: true, loop: true, width: '100%' %>
+            <%= video_tag 'animations/bi_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
           </div>
           <span class="card-title"><%= t('.bi') %></span>
           <p class="subtitle"><%= t('.bi_center') %></p>
