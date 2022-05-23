@@ -372,7 +372,9 @@ Rails.application.routes.draw do
     namespace :api do
       namespace :v1 do
         get 'ping', to: 'base#ping'
-        resources :productions
+        resources :productions do
+          resources :consumed_articles
+        end
         resources :products
         resources :customers
       end
