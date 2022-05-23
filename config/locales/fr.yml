@@ -1044,6 +1044,8 @@ fr:
         since: Depuis
         till: Jusqu'au
     reports:
+      daily_production:
+        daily_production: Production journalière
       monthly_goal_rate:
         last_year: l'année dernière
         monthly_goal_rate: taux de réalisation d'objectif mensuel
