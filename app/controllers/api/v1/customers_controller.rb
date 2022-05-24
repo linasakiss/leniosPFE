@@ -7,7 +7,7 @@ module Api
       end
 
       def show
-        @customer = Customer.find(params[:id])
+        @customer = Customer.find_by(id: params[:id])
         if @customer.nil?
           error_info = { error: 'customer-not-found' }
           render json: error_info.to_json, status: :not_found
