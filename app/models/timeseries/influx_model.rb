@@ -44,7 +44,7 @@ module Timeseries
         self.tag_names += attrs.map(&:to_s)
       end
 
-      def validates_presence_of(*args)
+      def mondatory_attributes(*args)
         self.non_optional_fields ||= []
         self.non_optional_fields += args.map(&:to_s)
       end
