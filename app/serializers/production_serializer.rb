@@ -1,5 +1,5 @@
 class ProductionSerializer < ActiveModel::Serializer
-  attributes :uuid, :number, :end_date, :product_id, :product_name, :product_ref, :machine_id, :quantity, :defective_quantity, :duration, :labor_time, :order_id, :workorder_id
+  attributes :uuid, :number, :user_id, :end_date, :product_id, :product_name, :product_ref, :machine_id, :quantity, :defective_quantity, :duration, :labor_time, :order_id, :workorder_id
 
   has_many :consumed_articles
 

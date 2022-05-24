@@ -5,6 +5,53 @@ module Api
         @productions = Production.last(50)
         render json: @productions, status: :ok
       end
+
+      def show
+        @production = Production.find_by(id: params[:id])
+        if @production.nil?
+          error_info = { error: 'production-not-found' }
+          render json: error_info.to_json, status: :not_found
+        else
+          render json: @production, status: :ok
+        end
+      end
+
+      def create
+        @production = Production.new(production_params)
+        if @production.save
+          render json: @production, status: :ok
+        else
+          render json: @production.errors, status: :unprocessable_entity
+        end
+      end
+
+      def update
+        @production = Production.find(params[:id])
+        if @production.update(production_params)
+          render json: @production, status: :ok
+        else
+          render json: @production.errors, status: :unprocessable_entity
+        end
+      end
+
+      private
+
+      def production_params
+        params.require(:production).permit(
+          :uuid,
+          :number,
+          :user_id,
+          :date,
+          :product_id,
+          :machine_id,
+          :quantity,
+          :defective_quantity,
+          :duration,
+          :labor_time,
+          :order_id,
+          :workorder_id
+        )
+      end
     end
   end
 end
