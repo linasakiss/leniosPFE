@@ -376,10 +376,7 @@ Rails.application.routes.draw do
         resources :products
         resources :customers
         resources :influxdb
-        # resources :otcount
         post 'ot/counter', to: 'otcount#create'
-        get 'otcount/show', to: 'otcount#show_all'
-        get 'otcount/where', to: 'otcount#get_data_where'
       end
     end
   end
