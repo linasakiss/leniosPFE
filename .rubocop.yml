@@ -21,6 +21,9 @@ Rails/UnknownEnv:
 Rails/HasAndBelongsToMany:
   Enabled: false
 
+Rails/Validation:
+  Enabled: false
+
 Rails/CreateTableWithTimestamps:
   Enabled: false
 
