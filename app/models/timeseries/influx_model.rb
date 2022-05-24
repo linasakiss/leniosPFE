@@ -1,0 +1,122 @@
+require 'influxdb-client'
+
+module Timeseries
+  class InfluxModel
+    include ActiveModel::Model
+
+    attr_accessor :processed
+    def initialize(company_subdomain)
+      @company_subdomain = company_subdomain
+      @client = InfluxDB2::Client.new(ENV.fetch('INFLUXDB_HOST'), ENV.fetch('INFLUXDB_ADMIN_TOKEN'),
+                                      precision: InfluxDB2::WritePrecision::SECOND, use_ssl: false)
+    end
+
+    def name
+      raise 'undefined name for point'
+    end
+
+    class << self
+      attr_accessor :tag_names
+      attr_accessor :measurement_names
+      attr_accessor :non_optional_fields
+
+      def attributes(*attrs)
+        attrs.each do |name|
+          define_method("#{name}=") do |val|
+            @attributes[name] = val
+          end
+
+          define_method(name.to_s) do
+            @attributes[name]
+          end
+        end
+      end
+
+      def measurements(*attrs)
+        attributes(*attrs)
+        self.measurement_names ||= []
+        self.measurement_names += attrs.map(&:to_s)
+      end
+
+      def tags(*attrs)
+        attributes(*attrs)
+        self.tag_names ||= []
+        self.tag_names += attrs.map(&:to_s)
+      end
+
+      def validates_presence_of(*args)
+        self.non_optional_fields ||= []
+        self.non_optional_fields += args.map(&:to_s)
+      end
+    end
+
+    def create(json_data)
+      write_api = @client.create_write_api
+      if json_data['_json']&.is_a?(Array)
+        json_data['_json'].each do |data|
+          valid?(data)
+          write_api.write(data: formatted_data(data), bucket: @company_subdomain, org: ENV.fetch('INFLUXDB_ORGANIZATION')) if errors.empty?
+        end
+      else
+        erros.add(:base, 'payload is invalid, JSON objetcs must be wrapped in []')
+      end
+
+      errors.empty? ? true : false
+    end
+
+    def tag_names
+      self.class.tag_names
+    end
+
+    def measurement_names
+      self.class.measurement_names
+    end
+
+    def format_tags(data)
+      tag_names.each_with_object({}) do |tag_name, hash|
+        hash[tag_name] = data.dig(tag_name.to_sym)
+      end
+    end
+
+    def format_measurements(data)
+      measurement_names.each_with_object({}) do |measurement_name, hash|
+        hash[measurement_name] = data.dig(measurement_name.to_sym)
+      end
+    end
+
+    def where(params = {})
+      query = "from(bucket: \"#{@company_subdomain}\")
+      |> range(start: 0)
+      |> filter(fn: (r) => r[\"_measurement\"] == \"#{name}\")
+      "
+      params.each do |key, value|
+        query += "|> filter(fn: (r) => r[\"#{key}\"] == \"#{value}\")"
+      end
+      clean @client.create_query_api.query(query: query, org: ENV.fetch('INFLUXDB_ORGANIZATION'))
+    end
+
+    def valid?(data)
+      self.class.non_optional_fields.each do |field|
+        errors.add(field, 'must be present') if data.dig(field.to_sym).blank?
+      end
+      return unless data.dig(:timestamp)
+
+      errors.add(:timestamp, 'is not valid, it should be in UNIX format (precision: seconds). exp: 1653319231') unless data.dig(:timestamp).is_a?(Integer) && data.dig(:timestamp).to_s.length == 10
+    end
+
+    private
+
+    def clean(result)
+      result.map do |_k, v|
+        v.records&.map { |record| record.values }
+      end&.flatten
+    end
+
+    def formatted_data(data)
+      { name: name,
+        tags: { processed: false }.merge(format_tags(data)),
+        fields: format_measurements(data),
+        time: data.dig(:timestamp) || Time.zone.now.to_i }
+    end
+  end
+end
