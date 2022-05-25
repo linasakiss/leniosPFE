@@ -377,6 +377,7 @@ Rails.application.routes.draw do
         end
         resources :products
         resources :customers
+        resources :downtimes
       end
     end
   end
