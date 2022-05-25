@@ -7,7 +7,11 @@ module Timeseries
     attr_accessor :processed
     def initialize(company_subdomain)
       @company_subdomain = company_subdomain
-      @client = InfluxDB2::Client.new(ENV.fetch('INFLUXDB_HOST'), ENV.fetch('INFLUXDB_ADMIN_TOKEN'),
+      @org = ENV.fetch('INFLUXDB_ORGANIZATION') || 'Leanios'
+      @host = ENV.fetch('INFLUXDB_HOST')
+      @token = ENV.fetch('INFLUXDB_ADMIN_TOKEN')
+      validate_client_db_params
+      @client = InfluxDB2::Client.new(@host, @token,
                                       precision: InfluxDB2::WritePrecision::SECOND, use_ssl: false)
     end
 
@@ -55,7 +59,7 @@ module Timeseries
       if json_data['_json']&.is_a?(Array)
         json_data['_json'].each do |data|
           valid?(data)
-          write_api.write(data: formatted_data(data), bucket: @company_subdomain, org: ENV.fetch('INFLUXDB_ORGANIZATION')) if errors.empty?
+          write_api.write(data: formatted_data(data), bucket: @company_subdomain, org: @org) if errors.empty?
         end
       else
         erros.add(:base, 'payload is invalid, JSON objetcs must be wrapped in []')
@@ -92,7 +96,7 @@ module Timeseries
       params.each do |key, value|
         query += "|> filter(fn: (r) => r[\"#{key}\"] == \"#{value}\")"
       end
-      clean @client.create_query_api.query(query: query, org: ENV.fetch('INFLUXDB_ORGANIZATION'))
+      clean @client.create_query_api.query(query: query, org: @org)
     end
 
     def valid?(data)
@@ -117,6 +121,15 @@ module Timeseries
         tags: { processed: false }.merge(format_tags(data)),
         fields: format_measurements(data),
         time: data.dig(:timestamp) || Time.zone.now.to_i }
+    end
+
+    def validate_client_db_params
+      params = { company_subdomain: @company_subdomain, organisation: @org, token: @token, host: @host }
+      params.each do |key, value|
+        if value.blank?
+          errors.add(:base, "Influxdb #{key} must be present")
+        end
+      end
     end
   end
 end
