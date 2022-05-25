@@ -30,6 +30,17 @@ class Workorder < ApplicationRecord
   around_update :re_estimte_finish_datetimes
   after_create :estimate_finish_datetime_creation_callback
 
+  attr_accessor :product_uuid, :product_ref
+
+  after_initialize :find_product_id
+
+  def find_product_id
+    return if product_id
+
+    self.product_id = Product.find_by(uuid: product_uuid).id if product_uuid
+    self.product_id = Product.find_by(reference: product_ref).id if product_ref
+  end
+
   def self.delete_all_estimated_finish_datetime!
     all.find_each { |wo| wo.update_column(:estimated_finish_datetime, nil) }
   end

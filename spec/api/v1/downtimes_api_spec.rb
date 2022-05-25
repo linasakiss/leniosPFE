@@ -51,7 +51,7 @@ describe '/api/v1/productions', type: :request do
       post api_v1_downtimes_url, params: {
         downtime: {
           "downtime_issue_id": downtime_2.downtime_issue_id,
-          "duration": downtime_2.duration,
+          "duration": downtime_2.duration.round(2),
           "end_datetime": downtime_2.end_datetime,
           "note": downtime_2.note,
           "planned": downtime_2.planned,
@@ -69,7 +69,7 @@ describe '/api/v1/productions', type: :request do
       put api_v1_downtime_url(@downtime.id), params: {
         downtime: {
           "downtime_issue_id": downtime_2.downtime_issue_id,
-          "duration": downtime_2.duration,
+          "duration": downtime_2.duration.round(2),
           "end_datetime": downtime_2.end_datetime,
           "note": downtime_2.note,
           "planned": downtime_2.planned,
