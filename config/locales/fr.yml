@@ -1045,7 +1045,8 @@ fr:
         till: Jusqu'au
     reports:
       daily_production:
-        daily_production: Production journalière
+        average_production: Production Moyenne
+        daily_production: Production Journalière
       monthly_goal_rate:
         last_year: l'année dernière
         monthly_goal_rate: taux de réalisation d'objectif mensuel

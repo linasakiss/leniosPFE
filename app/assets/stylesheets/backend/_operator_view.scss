@@ -7,15 +7,15 @@
   }
 
   .pending{
-    overflow-y: auto;
+
     height: 100%;
 
-    @media #{$medium-and-down} {
-      height: 25% !important;
-    }
-
-    .panel .panel-body {
-      padding: 6px;
+    .panel {
+      .panel-body {
+        padding: 6px;
+  
+        overflow-y: auto;
+      }
     }
   }
 
@@ -27,7 +27,6 @@
     }
 
     .panel{
-      
       overflow-y: auto;
 
       @media #{$medium-and-down} {
