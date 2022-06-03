@@ -1,5 +1,4 @@
 $(document).ready(function(){
-  $('.parallax').parallax();
   $('.flash').fadeIn();
 
   setTimeout(function(){
@@ -14,4 +13,9 @@ $(document).ready(function(){
     $(".mobile-menu").toggleClass('opacity-100');
   });
 });
-document.getElementById("hero-video").playbackRate = 0.5;
+
+document.addEventListener("DOMContentLoaded", function() {
+  document.getElementById("hero-video").playbackRate = 0.5;
+  var elems = document.querySelectorAll('.parallax');
+  M.Parallax.init(elems, options);
+});
