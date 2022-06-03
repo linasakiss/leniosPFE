@@ -1115,7 +1115,9 @@ fr:
         company_and_user: 1 Société, 2 Utilisateurs (inclus)
         company_user: 1 Société, 1 Utilisateur (inclu)
         company_user_unlimited: 1 Société, 2 Utilisateurs (inclus)
+        contact_us: Contactez-nous
         delivery_notes: Bons de Livraison
+        discuss_needs: afin de discuter vos besoins.
         get_started: Commencer
         headliner: GPAO / MES POUR L'INDUSTRIE ALIMENTAIRE, DES BOISSONS ET DE L'EMBALLAGE
         industries:
@@ -1125,6 +1127,8 @@ fr:
           personal_care: Pharma & Cosmétique
         inventory_management: Gestion des Stocks
         moderne_enterprises: Optimisation radicale des process de production par la transformation digitale
+        no_industry: Vous ne trouvez pas votre domaine ?
+        no_problem: Pas de problème!
         order_unlimited: Gestion des Commandes
         per_month: "/mois"
         powerful: Un logiciel si puissant, pour des prix très abordables
@@ -1151,6 +1155,7 @@ fr:
             title: Pourquoi les prix sont variables ?
         startUp: Commerciale
         starter: Solo
+        target_industries: Les industries que nous servons
         try_leanios: Essayer Leanios
         user_per_month: Utilisateur / mois
       navigation:
@@ -1161,21 +1166,32 @@ fr:
       partials:
         bi:
           beta_partner: Essayer Leanios Maintenant
+          business_intelligence: Business Intelligence
+          functionality_of_the_business_intelligence_module: Le module Business Intelligence de Leanios, vous permet d'exploiter et d'analyser toutes les données relatives à votre production en temps quasi-réel
+          get_data_value: Extraire la valeur de vos Données
           performance_through_digital_transformation: Améliorer la performance grâce à la transformation numérique
         features:
           description: Leanios vous offre une solution cloud avant-gardiste pour numériser votre production et assurer la continuité de votre chaine de valeurs.
           features:
+            bi_analyse:
+              description: 'Gagner en visibilté partout ou que vous soyez. Rechercher, filtrer ou grouper toutes les données: Rapports, Résultats et KPIs de la production grâce au module Business Intelligence.'
+              point_1: Tableaux de bord multiples
+              point_2: Affichage et calculs des KPIs automatique
+              point_3: Filtre période, équipes, opérateurs et lignes
+              point_4: Comparaison entre 2 periodes
+              point_5: Defintion et suivit des objectifs
+              title: Business Intelligence
             execution_management:
-              description: Organiser et dispatcher les OF nécessaires à la fabrication de vos produits en prenant en compte les contraintes de production.
+              description: À l'aide d'un smartphone, d'un PDA ou d'une tablette, vous pouvez organiser et attribuer numériquement les ordres de fabrication dont vous avez besoin pour fabriquer vos produits.
               point_1: Ordonnancement des OFs et sous-OFs
               point_2: Dispatching agile par Ligne, équipe et opérateur
               point_3: Compte / Terminal opérateur
               point_4: Pilotage en temps réel
               title: Ordonnancement et Pilotage
             order_management:
-              description: Suivez la production en temps quasi-réel avec votre PC ou votre Smartphone, partout où que vous soyez
+              description: Suivez la production en temps quasi-réel sur tout appreil, partout où que vous soyez
               point_1: Etat/statut des lignes et machines
-              point_2: Avancements des OFs
+              point_2: Progression des OFs
               point_3: Historique des productions et des arrêts
               point_4: Durée machine et main d'oeuvre
               point_5: Taux de déchets et consommation des matériaux
@@ -1185,33 +1201,24 @@ fr:
               point_1: Portails Clients / B2B Shops
               point_2: Configurer les articles par client
               point_3: Accés des utilisateurs configurables
-              point_4: Quantité à commande réglable (minimum & maximum)
+              point_4: Interface et API sécurisée
               title: Portails Clients individuels
             production_management:
-              description: Gérer les informations nécessaires à la production de vos produits et planifier les ordres de fabrication et les commandes.
+              description: Gérer les informations nécessaires à la production de vos produits et configurer efficacement vos processus, opérations et nomenclatures.
               point_1: Nomenclature arborescente
               point_2: Multi Operations
-              point_3: Capacités par ligne ou machine
-              point_4: Création/Importation des OFs
+              point_3: Capacités par ligne et machine
+              point_4: Création/Importation des commandes
               point_5: Planification & suivi des commandes
-              point_6: Projection des stocks
               title: Planification
             stock_management:
               description: Maîtriser les stocks des articles finis, semi-finis ou matière premiére en temps réel. Administrer plusieurs localisations et contrôler le flux des stocks.
               point_1: Multi-entrepôts / Magasin
               point_2: Produits finis / semi-finis / Matières Premières
               point_3: Synchronisation avec la production
-              point_4: Prix ​​d'achat et de vente
+              point_4: Historique des couts et des prix de vente
               point_5: Tracabilité
               title: Gestion de Stock
-            supply_management:
-              description: 'Gangner en visibilté partout ou que vous soyez. Rechercher, filtrer ou grouper toutes les données: Rapports, Résultats et KPIs de la production grâce au module Business Intelligence.'
-              point_1: Tableaux de bord multiples
-              point_2: Affichage des KPIs automatique
-              point_3: Filtre période, équipes, opérateurs et lignes
-              point_4: Comparaison entre 2 periodes
-              point_5: Traçabilité
-              title: Analyse & B.I
           lean_agile: Entrer dans le monde de l'industrie 4.0
           more_modules: "+ Afficher plus de modules"
           try_leanios: Essayer Leanios
@@ -1223,6 +1230,47 @@ fr:
           they_trust_us: Ils nous font confiance
           try_leanios: Essayer Leanios
         preview:
+          analyze_kpis:
+            point_1: Tableaux de bords multiples
+            point_2: Calculs automatisé et en temps réel des résultats et KPIs
+            point_3: Filtres durée, équipe, opérateur, ligne et article
+            point_4: Fonction de comparaison des durées selectionnées
+            title: Analysez les KPIs <br>et les résultats
+          leanios_features:
+            point_1: Toutes les fonctions
+            point_2: Tous les modules
+            point_3: Compatibles avec tablets et smatphones
+            title: Votre Usine <br>partout ou vous êtes
+          monitoring_production:
+            point_1: Dispatching des ordres de Fabrication
+            point_2: Production sur commande ou sur stock
+            point_3: Suivi des rapports de production
+            point_4: Tracabilité et gestion des lots
+            title: Suivez la Production <br>en temps réel
+          process_command:
+            point_1: Gestion des clients
+            point_2: Gestion des commandes client
+            point_3: Tableau Kanban
+            point_4: Délais de Livraison
+            title: Organisez <br>vos Commandes
+          process_planing:
+            point_1: Processus Solo- ou Multi-Étapes
+            point_2: Produits finis et semi finis
+            point_3: Ingrédients, Composantes et Matière première
+            point_4: Spécifications et Caractéristiques
+            title: Définissez la nomenclature <br> et les opérations de vos Produits
+          process_production:
+            point_1: Importation (ERP)/création des Ordres de fabrication
+            point_2: Ordonnacement et dispatching
+            point_3: Pilotage à travers les terminaux/comptes opérateurs
+            point_4: Collection des données et des rapports
+            title: Planifiez, organisez <br>et Pilotez   Suivez la Production <br>en temps réel
+          process_stock:
+            point_1: Multi-entrepôts
+            point_2: Entrée / Sortie
+            point_3: Bons de Livraison
+            point_4: Automatisme et Sync. avec la production
+            title: Maîtrisez vos stocks<br>en Direct
           tour:
             leanios_overview: Aperçu sur le produit
       who_are_we:
@@ -1273,6 +1321,7 @@ fr:
         title:
           new_vision: Vos premiers pas dans le monde de
           revolutionize_business: l'industrie 4.0
+      munich_germany: Munich, Allemagne
       pricing: Tarifs
       title: GPAO / MES pour l'industrie alimentaire, des boissons et de l'emballage
       who_are_we: Qui sommes nous?

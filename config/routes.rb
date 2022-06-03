@@ -20,7 +20,6 @@ Rails.application.routes.draw do
 
     scope '/:locale', constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
       root 'frontend/pages#index', as: :frontend_root
-      get 'under_construction', to: 'frontend/pages#under_construction'
       scope module: :frontend do
         get 'who_are_we', to: 'pages#who_are_we'
         get 'cookies_consent', to: 'pages#cookies_consent'
