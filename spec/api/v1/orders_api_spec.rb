@@ -26,7 +26,7 @@ describe '/api/v1/customers', type: :request do
   describe '#show' do
     let!(:order_uuid) { @order.uuid }
 
-    context '#when order_id does not exist' do
+    context '#when order_uuid does not exist' do
       let!(:order_uuid) { 0 }
 
       it 'returns status code 404' do
