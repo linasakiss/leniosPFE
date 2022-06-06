@@ -17,19 +17,23 @@
             </div>
         </div>
         <div class="row justify-content-center">
-            <div class="col-lg-5">
-                <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/shell.js"></script>
-                <script type="text/javascript">
-                hbspt.forms.create({
-                region: "na1",
-                portalId: "<%= ENV.fetch('HUBSPOT_PORTAL_ID').gsub(/\R+/, '') %>",
-                formId: "<%= ENV.fetch('HUBSPOT_FORM_ID').gsub(/\R+/, '') %>"
-                });
-                </script>
-                <small class="d-block text-center">Signing up signifies you have read and agree to our
-                	<a href="https://share.nuclino.com/p/Leanios-Terms-of-Service-9n77obEJdXkFuy5T3x_ihU"><%= t('.Terms_of_service') %></a> and <a href="https://share.nuclino.com/p/Privacy-Policy-Leanios-roD1s8W1VTswT0GiDDZhLP"><%= t('.Policy') %></a>
-                </small>
-            </div>
+            <% unless params[:locale] == 'de' %>
+              <div class="col-lg-5">
+                    <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/shell.js"></script>
+                    <script type="text/javascript">
+                    hbspt.forms.create({
+                    region: "na1",
+                    portalId: "<%= ENV.fetch('HUBSPOT_PORTAL_ID').gsub(/\R+/, '') %>",
+                    formId: "<%= ENV.fetch('HUBSPOT_FORM_ID').gsub(/\R+/, '') %>"
+                    });
+                    </script>
+                    <small class="d-block text-center">Signing up signifies you have read and agree to our
+                        <a href="https://share.nuclino.com/p/Leanios-Terms-of-Service-9n77obEJdXkFuy5T3x_ihU"><%= t('.Terms_of_service') %></a> and <a href="https://share.nuclino.com/p/Privacy-Policy-Leanios-roD1s8W1VTswT0GiDDZhLP"><%= t('.Policy') %></a>
+                    </small>
+                </div>
+            <% else %>
+                <h3><%= mail_to "info@leanios.com" %></h3>
+            <% end %>
         </div>
     </div>
 </section>

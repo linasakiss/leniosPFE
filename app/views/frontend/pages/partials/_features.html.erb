@@ -3,9 +3,6 @@
         <div class="text-center w-full mx-auto py-8 pb-4 px-4 sm:px-6 lg:py-16 lg:px-8 z-20">
             <%= image_tag 'logo.png', class: "h-12 mx-auto m-8" %>
             <h2 class="text-3xl font-extrabold text-black dark:text-white sm:text-4xl">
-                <span class="block">
-                    LEANIOS
-                </span>
                 <span class="block text-blue-900">
                     <%= t('.lean_agile') %>
                 </span>
@@ -20,7 +17,7 @@
         <div class="container">
             <div class="row" id="features-modules">
                 <div class="service col-lg-4 my-2">
-                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                    <div class="shadow-xl rounded-lg p-6 text-center m-1">
                         <%= image_tag 'frontend/features/plan.png' %>
                         <br>
                         <h4 class="service__header text-center"><%= t('.features.production_management.title')%></h4>
@@ -33,12 +30,11 @@
                             <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_3')%></li>
                             <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_4')%></li>
                             <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_5')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.production_management.point_6')%></li>
                         </ul>
                     </div>
                 </div>
                 <div class="service col-lg-4 mb-lg-0 my-2">
-                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                    <div class="shadow-xl rounded-lg p-6 text-center m-1">
                         <%= image_tag 'frontend/features/control.png' %>
                         <br>
                         <h4 class="service__header text-center"><%= t('.features.execution_management.title') %></h4>
@@ -55,7 +51,7 @@
                     </div>     
                 </div>
                 <div class="service col-lg-4 my-2">
-                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                    <div class="shadow-xl rounded-lg p-6 text-center m-1">
                         <%= image_tag 'frontend/features/monitor.png' %>
                         <br>
                         <h4 class="service__header text-center"><%= t('.features.order_management.title')%></h4>
@@ -73,28 +69,28 @@
                     </div>
                 </div>
             </div>
-            <div class="row my-4 hide" id="hidden-features-modules">
+            <div class="row my-4" id="hidden-features-modules">
                 <div class="service col-lg-4">
-                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                    <div class="shadow-xl rounded-lg p-6 text-center m-1">
                         <br>
                         <%= image_tag 'frontend/features/analyse.png' %>
                         <br>
-                        <h4 class="service__header text-center"><%= t('.features.supply_management.title') %></h4>
+                        <h4 class="service__header text-center"><%= t('.features.bi_analyse.title') %></h4>
                         <p class="service__text p-3">
-                            <%= t('.features.supply_management.description') %>
+                            <%= t('.features.bi_analyse.description') %>
                         </p>
                         <br>
                         <ul class="service__list list-unstyled mb-0 text-left">
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_1')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_2')%></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_3') %></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_4') %></li>
-                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.supply_management.point_5') %></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.bi_analyse.point_1')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.bi_analyse.point_2')%></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.bi_analyse.point_3') %></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.bi_analyse.point_4') %></li>
+                            <li class="d-flex align-items-center"><i class="icon icon-Right mr-3"></i><%= t('.features.bi_analyse.point_5') %></li>
                         </ul>
                     </div>
                 </div>
                 <div class="service col-lg-4 mb-5 mb-lg-0">
-                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                    <div class="shadow-xl rounded-lg p-6 text-center m-1">
                         <br>
                         <%= image_tag 'frontend/features/stock.png' %>
                         <br>
@@ -111,7 +107,7 @@
                     </div>
                 </div>
                 <div class="service col-lg-4">
-                    <div class="shadow-xl rounded-lg p-8 text-center m-1">
+                    <div class="shadow-xl rounded-lg p-6 text-center m-1">
                         <br>
                         <%= image_tag 'frontend/features/portals.png' %>
                         <br>
@@ -130,9 +126,12 @@
                 </div>
             </div>
             <br><br>
-            <div class="row text-center">
-                <a href="#hidden-features-modules" class="m-auto show-hidden-features-modules"> <%= t('.more_modules') %></a>
-            </div>
+            <% if false %>
+                <div class="row text-center">
+                    <a href="#hidden-features-modules" class="m-auto show-hidden-features-modules"> <%= t('.more_modules') %></a>
+                </div>
+            <% end %>
+            
 
             <div class="row text-center mt-4">
                 <div class="rounded-md shadow mt-4 w-max mx-auto">

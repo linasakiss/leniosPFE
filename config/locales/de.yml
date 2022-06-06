@@ -14,17 +14,17 @@ de:
       app:
         access_token: Token-Zugriff
         api_key: Api Key
-        encrypted_password: Password
+        encrypted_password: Passwort
         name: Anwendungsname
-        user: User
+        user: Benutzer
       association:
         proportion: Mengenverhältnis
-        scrapable: Unvermeidbar Abfallvorkommen
+        scrapable: Unvermeidbarer Ausschuss
         unit: Einheit
         variable_consumption: Variabler Verbrauch
-        wastable: Vermeidbar Abfallvorkommen
+        wastable: Vermeidbarer Ausschuss
       batch:
-        expiration_date: Ablaufsdatum
+        expiration_date: Ablaufdatum
         locked_quantity: Zugeordnete Menge
         number: Chargennummer
         product: Artikel
@@ -32,14 +32,14 @@ de:
         quantity: Menge
         supplier: Lieferant
       company:
-        address: Address
+        address: Adresse
         created_at: Erstellt am
         description: Beschreibung
-        email: Kontakt E-mail
+        email: Kontaktemail
         locale_lang: Sprache
         name: Name
         phone_number: Telefonnummer
-        subdomain: Sub-Domain
+        subdomain: Unterdomäne
       company_types:
         expenses: Ausgaben
         manufacturing: Produktion
@@ -52,14 +52,14 @@ de:
         cost: Kosten
         product: Artikel
         quantity: Menge
-        scrap_rate: Abfall Rate
-        unit: Unité
+        scrap_rate: Abfallrate
+        unit: Einheit
       customer:
         contact_name: Kontaktname
         customer_orders: Kundenbestellungen
         email: E-Mail
         name: Firmenname
-        note: Notiz
+        note: Notiz Kunde
         telephone: Telefonnummer
       delivery_note:
         date: Datum
@@ -68,37 +68,37 @@ de:
         order: Bestellung
         warehouse: Lager / Geschäft
       downtime:
-        downtime_issue: Ausfallzeit Typ
+        downtime_issue: Art der Ausfallzeit
         duration: Dauer
         end_datetime: Endzeitpunkt
         machine: Produktionslinie / Maschine
         note: Notiz
-        planned: Geplannt?
-        user: Machienenbediener
+        planned: Geplant?
+        user: Bediener der Maschine
       downtime_issue:
         name: Name
-        oee_type: OEE Einfluss
+        oee_type: Beeinflusst OEE
         oee_types:
-          affecting_availability: beeinflusst Verfügbarkeit
-          affecting_performance: beeinflusst Leistung
+          affecting_availability: Beeinflusst Verfügbarkeit
+          affecting_performance: Beeinflusst Leistung
       goal:
         action: Bearbeiten
         cumulated_ytd: Kumuliert
         current: Realisiert
-        goalable: Subjekt
-        name: Ziel Beschreibung
+        goalable: Angelegenheit
+        name: Zielbeschreibung
         target: Zielwert
       inventory:
         agree: Weiter
-        bad_quantity: Seuil Quantitée a Marquer en rouge
+        bad_quantity: Schwellenwert in rot gekennzeichnet
         balance_accuracy: Genauigkeit
         confirmed: Bestätigen?
         date: Datum
         disagree: Abbrechen
-        number: 'Inventar Nummer:'
+        number: 'Inventarnummer:'
         pdf_downlod: PDF herunterladen
-        product_buy_price: Prix ​​d'achat du produit
-        product_sell_price: Produit vendre Prix
+        product_buy_price: Einkaufspreis des Produktes
+        product_sell_price: Verkaufspreis des Produktes
         sync_stock: Bestand synchronisieren
         warehouse: Lager
       machine:
@@ -106,12 +106,12 @@ de:
         name: Bezeichnung
       operations_machine:
         batch_duration: Dauer min.
-        batch_size: Anzl.
-        machine_id: Station/ Maschine / Ligne
+        batch_size: Anzahl
+        machine_id: Station/ Maschine / Linie
         recurring_setup_time: wiederkehrend?
-        setup_time: Rustzeit
+        setup_time: Rüstzeit
       order:
-        beautiful_number: schöne nummer
+        beautiful_number: Nummer
         customer: Kunde
         duedate: Lieferdatum
         note: Bekanntmachung
@@ -120,12 +120,12 @@ de:
       portal:
         customer: Kunde
         id: Identifikation
-        interactive: interaktiv
+        interactive: Interaktiv
         link: Link zum Portal
         minimum_delivery_days: Mindestlieferzeiten (in Tagen)
-        preview: Portal Ansicht
+        preview: Portalansicht
         show_global_status: Status anzeigen
-        show_production_status: Produktionen zeigen
+        show_production_status: Produktionen anzeigen
         show_stock: Lagerstatus anzeigen
         supplier_customer_id: Kunde
       portal_order:
@@ -134,8 +134,8 @@ de:
       portal_order_item:
         product_uuid: Artikel
       portal_product:
-        max_quantity: Anz. max.
-        min_quantity: Anz. min.
+        max_quantity: Max. Bestellanzahl
+        min_quantity: Min. Bestellanzahl
         product: Artikel
         product_uuid: Artikel
       portal_user:
@@ -145,38 +145,38 @@ de:
         user_uuid: Nutzer
       product:
         default_warehouse: Standardlager (Automatisierung)
-        is_component: Rohrmaterial / Komponente
+        is_component: Rohmaterial / Komponente
         is_final_product: Fertigerzeugnis
         is_semi_finished: Halbfabrikat
         name: Name
-        product_category: Artikel Kategorie
+        product_category: Kategorie des Artikels
         quantity: Menge
         reference: Referenz
         type: Typ
-        weight: Gewicht (in KG)
+        weight: Gewicht (in kg)
       product_category:
-        final_product: Fertig Produkte
+        final_product: Fertigprodukte
         name: Bezeichnung
-        products: Artikeln
-        raw_material: Rohrmaterial
+        products: Artikel
+        raw_material: Rohmaterial
       production:
-        capacity: Kapazität (Stk / Std)
-        consommation_variables: variabler Verbrauch
+        capacity: Kapazität (Anzahl / Std)
+        consommation_variables: Variabler Verbrauch
         created_at: Datum
         date: Datum
-        defective_quantity: Anzahl Defekte
-        duration: Dauer
+        defective_quantity: Menge (nicht konform)
+        duration: Laufzeit Maschine
         labor_time: Arbeitszeit
         machine: Station / Kette
-        number: 'Serien N:'
+        number: Losnummer
         order: Bestellung
         performance: Leistung
         product: Artikel
         quality: Qualität
-        quantity: Menge
+        quantity: Menge (konform)
         user: Benutzer
         wastes: Abfall
-        weight: Last
+        weight: Gewicht
       products:
         Type: Typ
         name: Name
@@ -191,16 +191,16 @@ de:
         base_price: Grundpreis
         bi: B.I
         manufacturing: Produktionen
-        max_orders: Limite De Commandes
+        max_orders: Bestelllimit
         max_portals: Limite de Portails
-        max_productions: Limite De Productions
-        max_warehouse_transactions: Limite De Transactions de Stock
+        max_productions: Produktionslimit
+        max_warehouse_transactions: Bestandsbuchungslimit
         name: Name
         ordering: Bestellungen
-        portal: Portail
+        portal: Portal
         stock: Lager
-        supply: Fournisseur
-        user_included: Benutzer eingeschlossen
+        supply: Lieferant
+        user_included: Inkludierte Benutzer
       supplier:
         contact_name: Name des Kontakts
         email: E-Mail
@@ -209,19 +209,19 @@ de:
         telephone: Telefon
       transactions:
         created_at: Erstellt am
-        inbound_quantity: Wareneingang
-        outbound_quantity: Warenausgang
+        inbound_quantity: Wareneingang / Empfang
+        outbound_quantity: Warenausgang / Versand
         product: Artikel
         quantity: Menge
-        remaining_quantity: verbleibende Menge
-        transactionable: veknüpft mit
+        remaining_quantity: Verbleibende Menge
+        transactionable: Veknüpft mit
         type: Typ
       user:
         confirmation_sent_at: Bestätigung gesendet am
-        confirmation_token: Bestätigungs-Token
+        confirmation_token: Bestätigungs-Token des Passworts
         confirmed_at: Bestätigt am
         created_at: Erstellt am
-        current_password: Bisheriges Passwort
+        current_password: Aktuelles Passwort
         current_sign_in_at: Aktuelle Anmeldung vom
         current_sign_in_ip: IP der aktuellen Anmeldung
         email: E-Mail
@@ -234,13 +234,13 @@ de:
         locked_at: Gesperrt am
         password: Passwort
         password_confirmation: Passwortbestätigung
-        remember_created_at: Angemeldet bleiben vom
+        remember_created_at: Angemeldet bleiben seit
         remember_me: Angemeldet bleiben
-        reset_password_sent_at: Passwort-Zurücksetzen-E-Mail gesendet am
-        reset_password_token: Passwort-Zurücksetzen-Token
+        reset_password_sent_at: Email zum Zurücksetzen-des Passworts gesendet am
+        reset_password_token: Token zum Zurücksetzen des Passworts
         role: Rolle
-        sign_in_count: Anzahl Anmeldungen
-        unconfirmed_email: Unbestätigte E-Mail-Adresse
+        sign_in_count: Anzahl der Anmeldungen
+        unconfirmed_email: Unbestätigte Email-Adresse
         unlock_token: Entsperrungs-Token
         updated_at: Aktualisiert am
       warehouse:
@@ -249,41 +249,41 @@ de:
         note: Notiz
       waste:
         product: Artikel
-        quantity: verm. Abfall Menge
-        scrap_quantity: unverm. Abfall Menge
+        quantity: Menge vermeidbarer Ausschuss
+        scrap_quantity: Menge unvermeidbarer Ausschuss
         unit: Einheit
       workorder:
-        estimated_finish_datetime: End Datum Gesch.
-        estimated_remaining_duration: Dauer Gesch.
-        machine: Pro. Linie / Arbeitst.
+        estimated_finish_datetime: Geschätztes Enddatum
+        estimated_remaining_duration: Geschätzte Dauer
+        machine: Pro. Linie / Arbeitsstation
         produced_quantity: Menge produziert
         product: Artikel
-        quantity: Anz. gesteuert
+        quantity: Menge
         quantity_in_stock: Menge auf Lager
-        quantity_to_produce: Menge zu produzieren
+        quantity_to_produce: Zu produzierende Menge
     errors:
       model:
         product:
           reference:
-            already_existing: Bereits vorhanden
+            already_existing: Es existiert bereits ein Produkt mit der gleichen Referenz.
       models:
         allocated_product:
           attributes:
             quantity:
-              no_match_with_batch_product: nicht dasselbe ist wie das Produkt der Charge/Los
-              unsuficient_batch_quantity: die zugewiesen ist, grösser als die Verfügbare Chargen/Los Menge.
+              no_match_with_batch_product: Entspricht nicht dem Produkt der Charge bzw. des Loses.
+              unsuficient_batch_quantity: Die zugewiesene Menge übersteigt die zur Verfügung stehende Menge der Charge / des Loses.
         company:
           attributes:
             subdomain:
-              not_authorized: ist nicht erlaubt. Bitte wählen Sie eine andere Subdomain
+              not_authorized: Nicht zulässig. Bitte wählen Sie eine andere Unterdomäne.
         downtime_issue:
           attributes:
             name:
-              exists_already: existiert bereits
+              exists_already: Existiert bereits
         portal:
           attributes:
             supplier_customer_id:
-              has_already_portal: hat bereits ein Portal
+              has_already_portal: Hat bereits ein Portal
         portal_order_item:
           attributes:
             product_uuid:
@@ -299,15 +299,15 @@ de:
         product:
           attributes:
             reference:
-              already_existing: Un produit avec la meme reference existe deja.
+              already_existing: Es existiert bereits ein Produkt mit der gleichen Referenz.
         product_category:
           attributes:
             name:
               taken: Existiert bereits
       template:
         header:
-          one: 1 Fehler ist aufgetreten
-          other: "%{count} Fehler, bitte kreuzen Sie die folgenden Kästchen an"
+          one: Ein Fehler ist aufgetreten
+          other: "%{count} Fehler, bitte kreuzen Sie die folgenden Kästchen an."
     models:
       app: Applikation
       batch: Charge
@@ -316,7 +316,7 @@ de:
       customer: Kunde
       delivery_note: Lieferschein
       downtime: Ausfallzeit
-      downtime_issue: Ausfallzeit Ursachen
+      downtime_issue: Art der Ausfallzeit
       goal: Ziel
       inventory: Inventar
       order: Bestellung
@@ -340,12 +340,12 @@ de:
         total_quantity: Gesamtmenge
       inventory_pdf:
         buy_price: Kaufpreis
-        date: Date
+        date: Datum
         inventory: Inventar
         product_name: Artikelname
         quantity: Menge
         sell_price: Verkaufspreis
-        total_buy_price: Gesamtkaufpreis
+        total_buy_price: Gesamteinkaufspreis
         total_cost_price: Gesamtkosten
         total_quantity: Gesamtmenge
         total_sell_price: Gesamtverkaufspreis
@@ -355,7 +355,7 @@ de:
       create:
         adminuser_created: Registrierter Administrator
       destroy:
-        adminuser_destroyed: Administrator erfolgreich gelöscht
+        adminuser_destroyed: Der Administrator wurde erfolgreich gelöscht
       edit:
         back: Zurück
         edit_adminuser: Administrator bearbeiten
@@ -363,10 +363,10 @@ de:
         adminusers_list: Liste der Administratoren
       new:
         add_adminuser: Administrator hinzufügen
-        new: erstellen
+        new: Erstellen
       show:
         back: Zurück
-        confirm_delete: Sind Sie sicher, dass Sie diesen Administrator löschen?
+        confirm_delete: Sind Sie sicher, dass Sie diesen Administrator löschen möchten?
       subnav_search:
         search: Suchen
       update:
@@ -378,7 +378,7 @@ de:
       dashboard: Dashboard
     companies:
       edit:
-        company_config: Firma Konfiguration
+        company_config: Konfiguration der Firma
       form:
         company_details: Unternehmensdetails
       index:
@@ -392,14 +392,14 @@ de:
         add_company_type: Firmentyp hinzufügen
     subscription_types:
       form:
-        modules: Modules
-        usage_limits: Limites Utilisation
+        modules: Module
+        usage_limits: Nutzungslimit
       new:
         add_subscription_type: Abonnementtyp hinzufügen
       show:
-        info_subscription_type: Information du type D'abonnement
-        modules: Modules
-        usage_limits: Limites Utilisation
+        info_subscription_type: Information über die Art des Abonnements
+        modules: Module
+        usage_limits: Nutzungslimit
     subscriptions:
       new:
         add_subscription: Abonnement hinzufügen
@@ -417,50 +417,50 @@ de:
       index:
         add_app: Anwendung hinzufügen
         no_apps_found: Keine Anwendungssuche
-        panel_heading: Bewerbungslisten
+        panel_heading: Liste der Anwendungen
       new:
-        link: Rückkehr
+        link: Zurück
         panel_heading: Neue Anwendung hinzufügen
       show:
-        back: Rückkehr
+        back: Zurück
         confirm_delete: Löschung bestätigen
-        delete_app: Löschen Sie die Anwendung
+        delete_app: Löschen der Anwendung
       update:
-        updated: bearbeiten
+        updated: Anwendung erfolgreich bearbeitet.
     associations:
       create:
-        alert_association_unlogical: Achtung! Diese Zuordnung funktioniert nicht
+        alert_association_unlogical: Achtung! Diese Zuordnung ist nicht möglich.
         alert_product: Keine Komponente ausgewählt
-        notice_product: Assoziation erfolgreich erstellt.
+        notice_product: Verbindung erfolgreich erstellt.
         notice_product_alert: Oops. Es gab ein Problem. Versuchen Sie es noch einmal.
       destroy:
-        association_destroyed: Assoziation erfolgreich gelöscht
+        association_destroyed: Verbindung erfolgreich gelöscht
       edit_form:
-        change_association: Ändern Sie die Assoziation
+        change_association: Ändern Sie die Verbindung
         label: Stückzahl oder Anteil
-        update_association: Aktualisieren Sie die Assoziation
+        update_association: Aktualisieren Sie die Verbindung
       form:
         define_premiere: Definieren Sie den Rohstoff für
         label: Stückzahl oder Anteil
         submit_text: Rohstoff hinzufügen
       update:
-        alert_association_unlogical: Alert association unlogical
-        association_updated: Assoziation wurde aktualisiert
+        alert_association_unlogical: 'Hinweis: diese Zuordnung ist nicht logisch.'
+        association_updated: Verbindung wurde aktualisiert
     automation_settings:
       manufacturing:
         title: Produktion
       settings:
-        production_auto_sync_final_products_default_warehouse_id: Wählen Sie die Lager wo die produzierten Artikeln hinzugefügt werden sollen.
-        production_auto_sync_final_products_stock: "<b>Fertigprodukte</b> automatisch in Lager hinzufügen bei Produktionsbericht Erstellung"
-        production_auto_sync_raw_material_default_warehouse_id: Wählen Sie die Lager wo die Rohstoffe/Komponenten abgezogen werden sollen.
-        production_auto_sync_raw_material_stock: "<b>Rohstoffe/Komponenten</b> automatisch aus der Lager abziehen bei Produktionsbericht Erstellung"
+        production_auto_sync_final_products_default_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
+        production_auto_sync_final_products_stock: Die <b>Fertigprodukte</b> automatisch zum Lager hinzufügen bei der Erstellung des Produktionsberichtes
+        production_auto_sync_raw_material_default_warehouse_id: Wählen Sie das Lager, von denen die Rohstoffe/Komponenten abgezogen werden sollen.
+        production_auto_sync_raw_material_stock: Die <b>Rohstoffe/Komponenten</b> automatisch dem Lager entnehmen bei Erstellung des Produktionsberichtes
       update:
-        notice: Parametern wurden erfolgreich gespeichert!
+        notice: Die Parameter wurden erfolgreich gespeichert!
     breadcrumb:
       app:
         edit: Bearbeiten
-        index: Apps
-        new: App Hinzufügen
+        index: Liste der Anwendungen
+        new: Neue Anwendung
       batches:
         index: Chargen
       bi: BI
@@ -476,7 +476,7 @@ de:
         new: Erstellen Sie einen Lieferschein
       downtime_issues:
         edit: Bearbeiten
-        index: Ausfallzeit Ursachen
+        index: Liste der Ursachen für Ausfallzeit
         new: Neu
       edit: Bearbeiten
       goals:
@@ -499,13 +499,13 @@ de:
         new: Neue Bestellung
         new_internal: Innenauftrag hinzufügen
       portals:
-        edit: Projektierungs
-        index: Portale
-        new: schaffen
+        edit: Konfigurieren
+        index: Portal
+        new: Erstellen
       product_categories:
         edit: Bearbeiten
-        index: Artikelkategories
-        new: Neue
+        index: Artikelkategorien
+        new: Neu
       productions:
         index: Produktionen
       products:
@@ -514,13 +514,13 @@ de:
         edit: Bearbeiten
         import_products: Importieren
         index: Artikel
-        navigator: Artikel-Navigator
+        navigator: Artikel
         new: Neu
         new_buy_price: Kaufpreis hinzufügen
-        new_clone: klonen
+        new_clone: Duplizieren
         semi_finished: Halbfabrikate
       purchase_orders:
-        board: Portal Bestellungen
+        board: Beschaffungsauftrag
       smart_planner:
         index: Smart Planner
       suppliers:
@@ -528,7 +528,7 @@ de:
       users:
         index: Benutzer
       warehouses:
-        edit: Veränderung
+        edit: Ändern
         index: Lager
         new: Neues Lager
         new_inventory: Inventar hinzufügen
@@ -577,7 +577,7 @@ de:
         number: Menge
       index:
         add_delivery_note: Lieferschein hinzufügen
-        first_message: Kein Lieferschein gefunden. Fügen Sie bitte zuerst die Lieferscheine hinzu.
+        first_message: Kein Lieferschein gefunden. Fügen Sie bitte zuerst Lieferscheine hinzu.
         panel_heading: Liste der Lieferscheine
       nested_form:
         Quantity: Menge
@@ -591,7 +591,7 @@ de:
         confim_delete: Möchten Sie diesen Lieferschein wirklich löschen?
         date: Datum
         delete_delivery_note: Lieferschein löschen
-        download: Download
+        download: Herunterladen
         edit_delivery_note: Lieferschein ändern
         notice: Notiz
         warehouse_shop: " Lager / Geschäft"
@@ -599,11 +599,11 @@ de:
         updated: Der Lieferschein wurde erfolgreich aktualisiert.
     downtime_issues:
       create:
-        notice: Ursache wurde erfolgreich erstellt
+        notice: Ursache für Ausfallzeit wurde erfolgreich erstellt
       destroy:
-        destroyed: Ursache wurde entfernt
+        destroyed: Ursache für Ausfallzeit wurde erfolgreich entfernt
       downtime_issue:
-        confirmation_message: Wollen Sie diese Ursache definitiv löschen?
+        confirmation_message: Wollen Sie diese Ursache für eine Ausfallzeit definitiv löschen?
       edit:
         link: Zurück
         panel_heading: Ursache bearbeiten
@@ -611,14 +611,14 @@ de:
         delete: Löschen
         edit: Bearbeiten
       index:
-        add_downtime_issue: Ausfallzeit Ursache hinzufügen
-        no_downtime_issue_found: Keine Ausfallzeit Ursachen hinterlegt.
-        panel_heading: Ursache bearbeiten
+        add_downtime_issue: Ursache für Ausfallzeit hinzufügen
+        no_downtime_issue_found: Keine Ursache für Ausfallzeit hinterlegt.
+        panel_heading: Liste der Ursache für Ausfallzeit
       new:
         link: Zurück
-        panel_heading: Ursache bearbeiten
+        panel_heading: Ursache für Ausfallzeit bearbeiten
       update:
-        updated: Ausfallzeit Ursache wurde bearbeitet
+        updated: Ursache für Ausfallzeit wurde bearbeitet
     operations:
       create:
         notice: Vorgang wurde erfolgreich erstellt.
@@ -626,22 +626,22 @@ de:
         machine: Maschine / Arbeitstation / Produktionsline
       nested_machines_form:
         add_machine: Andere Arbeitstation
-        choose_machine: Maschine Auswählen
+        choose_machine: Maschine auswählen
       operation:
         tooltip:
           edit_operation: Vorgang bearbeiten
-          view_attached_file: Document tonen
+          view_attached_file: Dokument anhängen
       update:
         notice: Vorgang erfolgreich aktualisiert
     pages:
       foreign_portals:
-        supplier_portals: Portals Liste (Liferanten)
+        supplier_portals: Liste der Portale (Lieferanten)
         to_portal: Zum Portal
       index:
         bi: BUSINESS INTELLIGENCE
         bi_center: Business Intelligence Center (bald)
         manufacturing: PRODUKTION
-        manufacturing_management: Produktionsleitung
+        manufacturing_management: Produktionssteuerung
         orders: BESTELLUNGEN
         orders_management: Auftragsverwaltung
         portals: PORTALE
@@ -651,8 +651,8 @@ de:
         supply: EINKAUF
         supply_management: Einkauf und Lieferantenverwaltung
       pending_user:
-        message: Ihre Nutzer muss von einem Administrator bestätigt werden.
-        notify_admins: Administartoren benachrichtigen
+        message: Ihr Nutzer muss von einem Administrator bestätigt werden.
+        notify_admins: Administratoren benachrichtigen
     prices:
       create:
         created: Der Preis wurde aktualisiert
@@ -662,37 +662,37 @@ de:
         price_submit: Preis hinzufügen
         price_text: Betrag
       new:
-        add_prices: Preis hinzufügen
+        add_prices: Einkaufs und Verkaufspreis hinzufügen
         back: Zurück
-        define_buy_price: Neuen Kaufpreis festlegen
+        define_buy_price: Neuen Einkaufspreis festlegen
         define_sell_price: Neuen Verkaufspreis festlegen
       new_buy:
-        add_buy_price: Kaufpreis hinzufügen
+        add_buy_price: Einkaufspreis hinzufügen
     product_categories:
       create:
-        notice: Die Artikel Kategorie wurde erfolgreich erstellt
+        notice: Die Artikelkategorie wurde erfolgreich erstellt
       destroy:
-        destroyed: Die Artikel Kategorie wurde erfolgreich zerstört
+        destroyed: Die Artikelkategorie wurde erfolgreich entfernt
       edit:
         link: Zurück
         panel_heading: Ändern Sie eine Artikelkategorie
       form:
-        choose_color: Kategorie Farbe Auswählen
+        choose_color: Farbe für Kategorie auswählen
       header:
         delete: Löschen
         edit: Bearbeiten
       index:
         add_product_category: Neue Kategorie hinzufügen
-        no_product_category_found: Kein Artikelkategorie gefunden
+        no_product_category_found: Keine Artikelkategorie gefunden
         panel_heading: Liste der Artikelkategorien
-        product_navigator: Artikel-Navigator
+        product_navigator: Artikelnavigator
       new:
         link: Zurück
         panel_heading: Neue Kategorie hinzufügen
       product_category:
-        confirmation_message: Sind Sie sicher, diese Kategorie zu löschen?
+        confirmation_message: Sind Sie sicher, dass Sie diese Kategorie löschen möchten?
       update:
-        updated: Kategorie wurde erfolgreich aktualisiert
+        updated: Die Kategorie wurde erfolgreich aktualisiert
     products:
       create:
         created: Der Artikel wurde erfolgreich erstellt
@@ -702,7 +702,7 @@ de:
       destroy:
         product_destroyed: Der Artikel wurde erfolgreich entfernt
       destroy_characteristic:
-        product_updated: Artikeleigenschaft wurde erfolgreich entfernt
+        product_updated: Die Artikeleigenschaft wurde erfolgreich entfernt
       edit:
         Back: Zurück
         edit_product: Produkt bearbeiten
@@ -716,15 +716,15 @@ de:
         customer_reference: Kundenreferenz
         reference: Artikelreferenz
       header:
-        action: Lageraktion
+        action: Lagerbewegung
         delete: Entfernen
       index:
         add_product: Artikel hinzufügen
         all: Alle
         filters: Filter
-        final_product: Fertiges Produkt
-        import_articles: Produkte durch xls oder csv Datein importieren
-        no_article_found: Keine Artikel gefunden. Zuerst Artikel hinzufügen.
+        final_product: Fertigprodukt
+        import_articles: Produkte durch xls oder csv Datei importieren
+        no_article_found: Keine Artikel gefunden. Bitte zuerst einen Artikel hinzufügen.
         panel_heading: Liste der Produkte
         raw_material: Rohstoff
         type_of_article: Artikeltyp
@@ -740,28 +740,28 @@ de:
           product_characteristics: Artikeleigenschaften
           value: Wert
         details:
-          add_sell_purchase_price: Fügen Sie diesem Artikel einen Kaufpreis oder einen Verkaufspreis hinzu
+          add_sell_purchase_price: Fügen Sie diesem Artikel einen Einkaufs- oder einen Verkaufspreis hinzu
           code: Barcode / QR-Code
           customer_reference: Kundenreferenz
           price_history: Preisentwicklung
           reference: Referenz
-          refresh_sel_price: Aktualisieren Sie den Kauf- und Verkaufspreis
+          refresh_sel_price: Aktualisieren Sie den Einkaufs- und Verkaufspreis
           selling_price: Verkaufspreis
           total_cost: Gesamtkosten des Produkts (Kaufpreis)
           wording: Wortlaut
         stock:
           in_stock: Auf Lager
-          out_stock: Nicht vorrättig
+          out_stock: Nicht vorrätig
           stock_management: Lagerverwaltung
           total_quantity: Gesamtmenge
         structure:
           add_component: Fügen Sie eine Komponente hinzu
-          clone: klonen
+          clone: Duplizieren
           product_fix_cost: Fixkosten des Produktes (Rohmaterial)
           title: Struktur / Zusammensetzung
           tooltip:
             define_component_prices: Definieren Sie den Kaufpreis dieser Komponente
-            title: Die Liste aller grundlegenden Inhaltsstoffe oder Komponenten, die in der Zusammensetzung eines Artikels verwendet werden
+            title: Die Liste aller grundlegenden Inhaltsstoffe oder Komponenten, die in der Stückliste dieses Artikels verwendet werden
       price_history:
         bc_link: Preisentwicklung
         buy_price: Kaufpreis
@@ -777,14 +777,14 @@ de:
       product_component:
         add_operation: "+ Vorgang"
         confirm_delete: Sind Sie sich sicher?
-        define_buy_price: Definieren Sie den Kaufpreis
+        define_buy_price: Definieren Sie den Einkaufspreis
         tooltip:
           add_component: Fügen Sie eine Komponente zu %{product} hinzu
-          add_product_price: Fügen Sie den Kaufpreis zu %{product} hinzu
+          add_product_price: Fügen Sie den Einkaufspreis zu %{product} hinzu
           delete_association: Diese Zuordnung löschen (Komponente)
-          edit_association: Aktualisieren Sie die Assoziation
+          edit_association: Aktualisieren Sie die Verbindung.
       product_overview:
-        add_buy_price: Kaufpreis hinzufügen
+        add_buy_price: Einkaufspreis hinzufügen
         close: Schließen
         latest_transaction: Letzte Transaktionen
         no_movement_warehouse: In diesem Lager wird keine Bewegung aufgezeichnet. Beginnen Sie mit dem Hinzufügen eines Eintrags im Lager.
@@ -799,21 +799,21 @@ de:
       product_picture:
         add_product_picture: Fügen Sie dem Artikel ein Bild hinzu
       update:
-        product_updated: Artikel wurde erfolgreich aktualisiert
+        product_updated: Der Artikel wurde erfolgreich aktualisiert
       update_picture:
         notice: Das Artikelbild wurde erfolgreich aktualisiert
     service_worker:
       offline:
-        no_internet_connection: Bitte Prüfen sie Ihre Internet Verbindung
+        no_internet_connection: Bitte prüfen sie Ihre Internetverbindung
     transactions:
       create:
         alert: Das ausgewählte Element wurde nicht gefunden. Bitte fügen Sie es zuerst dem System hinzu
         alert_unknown: Ein Fehler ist aufgetreten
         created: Die Lagerbewegung wurde erfolgreich angelegt
-        intern_transaction_from: Interne Warentransfer von
-        intern_transaction_to: Interne Warentransfer an
+        intern_transaction_from: Interner Warentransfer von
+        intern_transaction_to: Interner Warentransfer an
       destroy:
-        not_admin: Diese Aktion ist nicht zulässig. Administrator Rolle ist benötigt!
+        not_admin: Diese Aktion ist nicht zulässig. Administratorrolle wird benötigt!
         notice: Die Transaktion wurde erfolgreich gelöscht.
       edit:
         all_transactions: Alle Bewegungen
@@ -828,9 +828,9 @@ de:
           choose_order: Bestellung wählen
           date: Datum
           quantity: Menge
-          select_product: Artikel Auswählen
+          select_product: Artikel auswählen
           submit_btn: Bestätigen
-          transfert_note: Interne Warentransfer an
+          transfert_note: Interner Warentransfer an
       index:
         all_transactions: Alle Bewegungen
         close: Schließen
@@ -838,16 +838,16 @@ de:
         panel_heading: Liste der Bewegungen
       new:
         link: Zurück
-        panel_heading: Fügen Sie eine Lagerbewegung zu hinzu
+        panel_heading: Fügen Sie eine Lagerbewegung hinzu
       transaction:
         confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
         order: 'Auftrag:'
       update:
         alert: Ein Fehler ist aufgetreten
-        notice: Lager Bewegung wurde erfolgreich geändert
+        notice: Die Lagerbewegung wurde erfolgreich geändert
       update_destination_warehouse:
-        intern_transaction_from: Interne Warentransfer von
-        intern_transaction_to: Interne Warentransfer an
+        intern_transaction_from: Interner Warentransfer von
+        intern_transaction_to: Interner Warentransfer an
     users:
       accept:
         user_accept: Benutzeranforderung akzeptieren
@@ -862,46 +862,46 @@ de:
         back: Zurück
         edit_user: Benutzer bearbeiten
       index:
-        active: Aktive Benutzern
+        active: Aktive Benutzer
         no_users_found: keine Benutzer gefunden
-        pending: Nutzer Einladungen
+        pending: Nutzereinladungen
         users_list: Liste aller Benutzer
       new:
         add_user: Benutzer hinzufügen
       notify_admins:
         notice: Eine E-Mail wurde an die Administratoren dieses Kontos gesendet
       pending_users:
-        accept: Annhemen
-        action: Annhemen / Entfernen
+        accept: Annehmen
+        action: Annehmen / Entfernen
         confirm_reject: Möchten Sie diesen Benutzer wirklich ablehnen ?
         invited_by: Eingeladen von
         reject: Ablehnen
       show:
         back: Zurück
-        confirm_delete: Möchten Sie den Benutzer wirklich entfernen? Ist der Benutzer in Berichten nicht mehr nachverfolgbar?
+        confirm_delete: Möchten Sie den Benutzer wirklich entfernen? Der Benutzer ist somit in Berichten nicht mehr nachverfolgbar.
         delete_user: Benutzer löschen
         last_transactions: Letzte Transaktionen
         more_transactions: Weitere Transaktionen
-        user_roles: Nutzer Rollen
+        user_roles: Nutzerrollen
       update:
         user_updated: Benutzer erfolgreich aktualisiert
       update_avatar:
         notice: Ihr Profilbild wurde erfolgreich aktualisiert
       update_password:
-        notice: Der Passwort wurde erfolgreich geändert
+        notice: Das Passwort wurde erfolgreich geändert
     versions:
       changes_header_production:
-        change_requestor: verantwortlich
-        changes: Veränderung
+        change_requestor: Verantwortlich
+        changes: Änderung
         date_of_change: Datumsänderung
     warehouses:
       create:
         alert: Ein Fehler ist aufgetreten. Versuchen Sie es erneut
         warehouse_created: Lager erfolgreich erstellt
       destroy:
-        warehouse_destroyed: Lager erfolgreich zerstört
+        warehouse_destroyed: Lager erfolgreich gelöscht
       edit:
-        Edit_warehouse: Aktualisiertes Lager
+        Edit_warehouse: Lager aktualisiert
         Warehouses: Lagerliste
         back: Zurück
       form:
@@ -918,8 +918,8 @@ de:
         back: Zurück
       products:
         add_article: Artikel hinzufügen zu
-        close: schließen
-        is_component: ist Komponente
+        close: Schließen
+        is_component: Rohmaterial
         is_final: Fertiges Produkt
         name: Name
         no_products: Dieses Lager hat noch keine Artikel
@@ -929,23 +929,23 @@ de:
       show:
         add_delivery_note: "+ Lieferschein"
         add_inventory: "+ Inventar"
-        add_stock: Einstieg ins Lager
+        add_stock: Eingang ins Lager
         back: Zurück
         confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
         delete_warehouse: Lager löschen
-        last_transactions: Letzte Transaktionen
+        last_transactions: Letzte Lagerbewegungen
         link4: Liste aller Transaktionen
         panel_heading: Lager / Geschäft
         stock_exit: Ausverkauft
-        transfer_stock: Umlagerung in einen anderen Bestand
-        warehouse_text: In diesem Lager wird keine Bewegung aufgezeichnet. Beginnen Sie mit dem Hinzufügen eines Eintrags in Stock.
+        transfer_stock: Umbuchung in ein anderes Lager
+        warehouse_text: In diesem Lager wurde keine Bewegung erfasst. Beginnen Sie mit dem Hinzufügen eines Eintrags zum Lager.
       update:
         alert: Ein Fehler ist aufgetreten. Versuchen Sie es erneut
     warehouses_products:
       warehouses_product:
-        confirmation_message: Bist du dir sicher?
+        confirmation_message: Sind Sie sicher?
         final_product: Fertiges Produkt
-        raw_material: Rohstoff
+        raw_material: Rohmaterial
   bi:
     goals:
       create:
@@ -956,19 +956,19 @@ de:
         back: Zurück
         panel_heading: Ziel bearbeiten
       form:
-        month: monat
-        year: jahr
+        month: Monat
+        year: Jahr
       goal:
-        confirm: Sind sie sicher?
-        last_year: Leztes jahr
+        confirm: Sind Sie sicher?
+        last_year: Letztes Jahr
       history:
-        last_year: Leztes Jahr
-        monthly_goals: Monatlische Ziele
-        product_category: Artikel Kategorie
+        last_year: Letztes Jahr
+        monthly_goals: Monatliche Ziele
+        product_category: Artikelkategorie
       index:
         add_goal: Ziel hinzufügen
         goals_history: Verlauf
-        no_goals: Fügen Sie erst Ziele hinzu.
+        no_goals: Fügen Sie bitte erst Ziele hinzu.
       new:
         back: Zurück
         panel_heading: Ziel hinzufügen
@@ -979,7 +979,7 @@ de:
         index:
           all_operators: Alle Maschinenbediener
           downtimes: Ausfallzeiten
-          production_machine_percentage: Stückzahl Konforme Produkte nach Maschinen (in %)
+          production_machine_percentage: Stückzahl der konformen Produkte nach Maschine (in %)
           productions: Produktion
       oee:
         index:
@@ -992,20 +992,20 @@ de:
         index:
           all_machines: Alle Maschinen / Anlagen
           all_operators: Alle Maschinenbediener
-          categories_link: Zum Kategorien
-          no_final_product_categories: Sie haben noch keine Kategorien (Fertig Produkte) hinzugefügt.
-          products_categories_percentage: Stückzahl Konforme Produkte nach Kategorien (in %)
+          categories_link: Zu Kategorien
+          no_final_product_categories: Sie haben noch keine Kategorien (Fertigprodukte) hinzugefügt.
+          products_categories_percentage: Stückzahl der konformen Produkte nach Kategorien (in %)
       products:
         index:
           all_machines: Alle Maschinen / Anlagen
           all_operators: Alle Maschinenbediener
         main_report:
-          article_durations: Dauer der hergestellten Artikeln (in Std)
+          article_durations: Dauer der hergestellten Artikeln (in h)
           article_quantities: Anzahl der hergestellten Artikeln (in Stück)
-          article_quantities_percentage: Menge der produzierten Artikel (in%)
+          article_quantities_percentage: Anteil der produzierten Artikel (in%)
           close: Schließen
-          no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern
-          produced_products: Hergestellt Artikeln
+          no_data: Keine Daten für den ausgewählten Zeitraum verfügbar
+          produced_products: Hergestellte Artikel
         productions:
           close: Schließen
         semi_finished:
@@ -1015,7 +1015,7 @@ de:
         navigation:
           machines: Maschinen / Anlagen
           oee: OEE
-          product_categories: Produkt Kategorien
+          product_categories: Produktkategorien
           products: Produkte
           semi_finished: Halbfabrikate
           since: Von
@@ -1025,15 +1025,15 @@ de:
         index:
           all_machines: Alle Maschinen / Anlagen
           all_operators: Alle Maschinenbediener
-          categories_link: Zum Kategorien
+          categories_link: Zur Verwaltung der Kategorien
           consumed_quantity: Verbrauchte Menge
-          no_raw_material_categories: Sie haben noch keine Kategorien, die als Rohmaterial markiert sind.
+          no_raw_material_categories: Sie haben noch keine Kategorien als Rohmaterial markiert
           waste_rate: Abfallrate
-          wasted_quantity: Abfall Menge
+          wasted_quantity: Abfallmenge
     pages:
       navigation:
         custom:
-          title: Personalisierte Dashboard
+          title: Personalisiertes Dashboard
         goals:
           title: Ziele
         inventory:
@@ -1045,45 +1045,45 @@ de:
         till: Bis
     reports:
       daily_production:
-        average_production: Durchschnittsproduktion
+        average_production: Durchschnittliche Produktion
         daily_production: Tägliche Produktion
       monthly_goal_rate:
-        last_year: letztes Jahr
-        monthly_goal_rate: monatliche Zielerreichungsquote
+        last_year: Letztes Jahr
+        monthly_goal_rate: Monatliche Zielerreichungsquote
       productions_per_family:
-        exclude_description: Kategorien vom Bericht ausschließen
-        excluded_resources: Ausgeschlossene Kategorien
+        exclude_description: Artikelkategorien vom Bericht ausschließen
+        excluded_resources: Ausgeschlossene Artikelkategorien
         production_per_family: Produktion pro Kategorie
         total: Total
         update: Bestätigen
       productions_per_machine:
-        exclude_description: Linie od. Anlage vom Bericht ausschließen
-        excluded_resources: Ausgeschlossene Linien oder Anlagen
-        production_per_machine: Produktion pro Linie / Anlage
+        exclude_description: Linie od. Maschine vom Bericht ausschließen
+        excluded_resources: Ausgeschlossene Linien oder Maschine
+        production_per_machine: Produktion pro Linie / Maschine
         total: Total
         update: Bestätigen
       productions_per_user:
-        exclude_description: Operatoren oder Teams vom Bericht ausschließen
-        excluded_resources: Ausgeschlossene Operateure oder Teams
-        production_per_operator: Produktion pro Team / Operator
+        exclude_description: Maschinenbediener oder Teams vom Bericht ausschließen
+        excluded_resources: Ausgeschlossene Maschinenbediener oder Teams
+        production_per_operator: Produktion pro Team / Maschinenbediener
         total: Total
         update: Bestätigen
     shared:
       blank:
-        no_data: Keine Daten für den ausgewählten Zeitraum oder Filtern
+        no_data: Keine Daten für den ausgewählten Zeitraum verfügbar
     stock:
       shared:
         navigation:
-          by_warehouse: Bei Lager
+          by_warehouse: Pro Lager
           since: Seit
           till: Bis
       warehouses:
         index:
-          close: nah dran
+          close: Schließen
         transaction:
           order: Befehl
         transactions:
-          close: nah dran
+          close: Schließen
   components:
     alert:
       tooltip:
@@ -1092,8 +1092,8 @@ de:
       duration: Dauer
     interactive_jumbotron_panel:
       batch_and_supplier: Chargenverfolgung?
-      select_batch: Chargen Auswählen
-      select_supplier: Lieferant Auswählen
+      select_batch: Charge auswählen
+      select_supplier: Lieferant auswählen
     labor_time_fields:
       duration: Dauer
   defaults:
@@ -1102,149 +1102,197 @@ de:
       cleaning: Reinigung
       final_products_inventory: Lagerstopp (Fertigprodukte)
       personal_breaks: Personalmangel
-      raw_material: Rohmaterial Mangel
+      raw_material: Mangel an Rohmaterial
   edit: Bearbeiten
   frontend:
     pages:
       cookies_consent:
         cookies_declaration: Cookie-Erklärung
-        cookies_statement: Zustimmung der verwendeten Cookies
+        cookies_statement: Zustimmung zu verwendeten Cookies
       index:
         beta_partner: Probieren Sie Leanios jetzt aus
         bivision_pricing: Leanios Preise
-        company_and_user: 1 Firma, 2 Benutzer (inklusive)
-        company_user: 1 Firma, 1 Benutzer (eingeschlossen)
-        company_user_unlimited: 1 Firma, 2 Benutzer (inklusive)
+        company_and_user: 1 Firma, 2 Benutzer (enthalten)
+        company_user: 1 Firma, 1 Benutzer (enthalten)
+        company_user_unlimited: 1 Firma, 2 Benutzer (enthalten)
+        contact_us: kontaktieren Sie uns
         delivery_notes: Lieferscheine
+        discuss_needs: gerne, um mehr über Ihre Anforderungen zu erfahren.
         get_started: Start
-        headliner: PPS / MES FÜR DIE LEBENSMITTEL-, GETRÄNKE- UND VERPACKUNGSINDUSTRIE
+        headliner: Produktionsplanungssystem (PPS) / Manufacturing Execution System (MES) Plattform für kleine und mittelständische Industriebetriebe.
         industries:
-          food_and_beverages: Lebensmittel und Getränke
-          household_care: Haushalt Produkte
-          paper_and_packaging: Papier und Verpackung
+          food_and_beverages: Getränke & Lebensmittel
+          household_care: Haushalts- Produkte
+          paper_and_packaging: Papier & Verpackung
           personal_care: Pharma & Kosmetik
         inventory_management: Lagerverwaltung
-        moderne_enterprises: Agile M.E.S for scaling FMCG Manufacturers
+        moderne_enterprises: Ein agiles Produktionsplanungsystem für wachsende Unternehmen aus der Konsumgüterbranche
+        no_industry: Sie finden Ihre Industrie nicht?
+        no_problem: Kein Problem,
         order_unlimited: Auftragsverwaltung
         per_month: "/ Monat"
-        powerful: Solch leistungsstarke Software zu sehr günstigen Preisen
+        powerful: Eine sehr leistungsstarke Lösung zu einem wettbewerbsfähigen Preis.
         product_unlimited: Produktionsleitung
         professional: industriell
         questions:
           question1:
-            answer: Leanios eignet sich für Industrie- und Handelsunternehmen, die den Status ihrer Bestellungen, Lagerbestände, Maschinen, Erträge und Produktionsberichte verfolgen möchten. Das Ganze bringt auf derselben Plattform zusammen.
-            title: Für wen ist Leanios?
+            answer: Leanios eignet sich für solche Industrie- und Handelsunternehmen, die den Status ihrer Bestellungen, Lagerbestände und Maschinen in Echtzeit verfolgen möchten. Die Aufstellung der Erträge und Produktionsberichte werden auf derselben Plattform bereit gestellt.
+            title: Für wen eignet sich Leanios besonders?
           question2:
-            answer: Nachdem Sie Ihre Anfrage gesendet haben, wird unser Team sie untersuchen und wir werden uns so schnell wie möglich mit Ihnen in Verbindung setzen, um Ihnen Ihren privaten Zugang zu unserer Plattform zu ermöglichen, damit Sie die Vorteile unserer Erfahrung voll nutzen können.
-            title: Wie greife ich auf Leanios zu?
+            answer: Nachdem Sie Ihre Anfrage gesendet haben, wird unser Team diese bearbeiten und wir werden uns so schnell wie möglich mit Ihnen in Verbindung setzen. Anschließend richten wir Ihren Zugang zu unserer Plattform ein, damit Sie die Vorteile unserer Lösung vollumfänglich nutzen können.
+            title: Wie kann ich auf Leanios zugreifen?
           question3:
-            answer: Nein, wir haben an Sie gedacht, indem wir über unsere Plattform ein 100% sicheres Zahlungsmittel per Karte eingerichtet haben.
-            title: Muss ich reisen, um den Service zu bezahlen?
+            answer: Nein, wir haben an Sie gedacht, indem wir über unsere Plattform einen 100% sicheren Zahlungsweg per Kreditkarte eingerichtet haben.
+            title: Muss ich mich bewegen, um die Dienstleistung zu bezahlen?
           question4:
-            answer: Keine Sorge, die Bedienung ist sehr einfach. Sie finden alle erforderlichen Unterlagen, die leicht zu befolgen sind, um Ihnen den Einstieg zu erleichtern. Darüber hinaus hilft Ihnen unser Team gerne weiter und steht Ihnen bei Problemen zur Verfügung.
-            title: Ich weiß nicht, wie man Leanios benutzt
+            answer: Keine Sorge, die Bedienung ist sehr intuitiv. Sie erhalten alle erforderlichen Unterlagen, um Ihnen den Einstieg zu erleichtern. Darüber hinaus hilft Ihnen unser Team gerne weiter und steht Ihnen bei Problemen zur Verfügung.
+            title: Ich weiß nicht, wie man Leanios benutzt.
           question5:
-            answer: Offensichtlich sind Ihre Daten sicher und werden auf unseren Servern gespeichert, die regelmäßig gewartet werden. Sie sind die einzige Person, die Zugriff auf die Daten hat.
+            answer: Selbstverständlich sind Ihre Daten sicher und werden auf unseren Servern gespeichert, die gegen externen Zugriff gesichert sind und regelmäßig gewartet werden. Sie sind die einzige Person, die Zugriff auf die Daten hat.
             title: Sind meine Daten sicher?
           question6:
-            answer: Es werden nur die Module berechnet, die Sie verwenden möchten. Aus diesem Grund bieten wir je nach Verwendung variable Pakete an.
-            title: Warum sind die Preise variabel?
+            answer: Es werden nur die Module in Rechnung gestellt, die Sie verwenden möchten. Aus diesem Grund bieten wir je nach Verwendungszweck variabel konfigurierbare Pakete an.
+            title: Weshalb sind die Preise variabel?
         startUp: kommerziell
         starter: Solo
-        try_leanios: Leanios Ausprobieren
+        target_industries: Industrien, in denen wir vertreten sind
+        try_leanios: Leanios ausprobieren
         user_per_month: Benutzer / Monat
       navigation:
         features: Features
         product: Produkt
         try_leanios: Leanios ausprobieren
-        who_are_we: Wer sind wir?
+        who_are_we: Über uns
       partials:
         bi:
-          beta_partner: Probieren Sie Leanios jetzt aus
-          performance_through_digital_transformation: Mehr Leistung durch Digitale Transformation
+          beta_partner: Probieren Sie Leanios jetzt aus.
+          business_intelligence: Business Intelligence
+          functionality_of_the_business_intelligence_module: Das Business Intelligence-Modul von Leanios, ermöglicht es Ihnen, alle Ihre Produktionsdaten quasi in Echtzeit auszuwerten und zu analysieren.
+          get_data_value: Holen Sie das Maximum aus Ihren Daten raus
+          performance_through_digital_transformation: Steigern Sie Ihre Produktivität durch digitale Prozessabläufe.
         features:
-          description: Leanios vous offre une solution cloud avant-gardiste pour numériser votre production et assurer la continuité de votre chaine de valeurs.
+          description: Leanios bietet Ihnen eine innovative Cloud-Plattform, um Ihre Produktionsprozesse zu digitalisieren und die Durchgängigkeit Ihrer Wertschöpfungskette zu gewährleisten.
           features:
+            bi_analyse:
+              description: 'Haben Sie stets den Überblick, wo auch immer Sie sich befinden. Suchen, filtern oder gruppieren Sie alle Daten: Berichte, Ergebnisse und Kennzahlen aus der Produktion mit dem Modul Business Intelligence.'
+              point_1: Mehrere Dashboards
+              point_2: Automatisches Anzeigen und Berechnung von Kennzahlen
+              point_3: Filter nach Zeitraum, Teams, Bedienern und Produktionslinien
+              point_4: Vergleich zwischen Zeiträumen
+              point_5: Ziele definieren und verfolgen
+              title: Business Intelligence
             execution_management:
-              description: Leanios bietet Ihnen ein einzigartiges Erlebnis. Konfigurieren und zeigen Sie Ihre Artikel über einzelne Kundenportale an. B2B-Online-Shops, mit denen Ihre Kunden ihre Bestellungen digital einzahlen und verfolgen können.
-              point_1: Kundenportale / B2B-Shops
-              point_2: Artikel nach Kunden konfigurieren
-              point_3: Konfigurierbarer Benutzerzugriff
-              point_4: Bestellmenge einstellbar (min & max)
-              title: Individuelle Kundenportale
+              description: Über Smartphones, PDAs oder Tablets können Sie die für die Herstellung Ihrer Produkte benötigten Arbeitsaufträge organisieren und digital zuweisen.
+              point_1: Terminierung von Aufträgen und Unteraufträgen
+              point_2: Agile Termin- und Kapazitätsplanung
+              point_3: Bedienerkonto / -terminal
+              point_4: Produktionssteuerung in Echtzeit
+              title: Produktionsterminierung und -steuerung
             order_management:
-              description: Ein modernes und agiles Tool zur Beherrschung der Verwaltung von Kundenaufträgen. Dank des Kanban-Boards behalten Sie die Entwicklung von Bestellungen, Fristen und Lieferungen weltweit im Auge.
-              point_1: Auftragsverwaltung
-              point_2: Kunden- und Liefermanagement
-              point_3: Kanban Board
-              point_4: Synchronisation der Arbeitaufträge
-              point_5: Synchronisation der Bestände
-              title: Auftragsverwaltung
+              description: Überwachen Sie die Produktion quasi in Echtzeit auf jedem Gerät und von überall.
+              point_1: Status von Produktionslinien und -maschinen
+              point_2: Fortschritt der Arbeitsaufträge
+              point_3: Historie des Produktionsverlaufes und der Stillstandszeiten
+              point_4: Verfolgung der Auslastung von Arbeitsressourcen und Maschinen
+              point_5: Ausschussrate und Materialverbrauch
+              title: Produktionsüberwachung
             portals_management:
-              description: Leanios bietet Ihnen ein einzigartiges Erlebnis. Konfigurieren und zeigen Sie Ihre Artikel über einzelne Kundenportale an. B2B-Online-Shops, mit denen Ihre Kunden ihre Bestellungen digital einzahlen und verfolgen können.
-              point_1: Kundenportale / B2B-Shops
-              point_2: Artikel nach Kunden konfigurieren
-              point_3: Konfigurierbarer Benutzerzugriff
-              point_4: Bestellmenge einstellbar (min & max)
-              title: Individuelle Kundenportale
+              description: Konfigurieren Sie und bieten Sie Ihre Artikel über diverse Kundenportale an. Die B2B Portale ermöglichen die digitale Verwaltung von Bestellungen zwischen Kunden und Lieferanten, um die Transparenz der Lieferkette zu gewährleisten.
+              point_1: Kundenportale
+              point_2: Kundenindividuelle Konfiguration von Artikeln
+              point_3: Konfigurierbare Benutzerkonten
+              point_4: Sichere UI- und APi-Schnittstelle
+              title: Individuelle B2B Portale
             production_management:
-              description: Ein leistungsstarkes, agiles und modernes System zur Verwaltung Ihrer Fabrik oder Werkstatt. Durch die Verknüpfung von Bestellungen und Lagerbeständen mit der Produktion Ihrer Maschinen können Sie mit Leanios Ihre Produktion intelligent steuern.
-              point_1: Arbeitsauftragsverwaltung
-              point_2: Kanban Board
-              point_3: Produktionsberichte
-              point_4: Leistungsmessung
-              point_5: Abfall-Optimierung
-              point_6: Projektion der Bestände
-              title: Produktionsmanagement
+              description: Verwalten Sie die Informationen, die Sie für die Herstellung Ihrer Produkte benötigen, und richten Sie Ihre Prozesse, Arbeitsabläufe und Stücklisten effizient ein.
+              point_1: Stücklisten und Prozessablaufplanung
+              point_2: Mehrphasige Arbeitsabläufe
+              point_3: Kapazitätsplanung pro Linie und Maschine
+              point_4: Erstellung/Import von Aufträgen
+              point_5: Planung und Verfolgung von Aufträgen
+              title: Produktionsplanung
             stock_management:
-              description: Mit Leanios verlieren Sie Ihre Waren nicht mehr aus den Augen. Sie können Ihre Artikel, Rohstoffe oder fertigen Produkte definieren. Sie können auch Ihre Lager oder Geschäfte hinzufügen und die Kontrolle über Ihre Lagerbestände haben.
-              point_1: Multi-Lager
-              point_2: Fertige Produkte / Rohstoffe
-              point_3: Kauf- und Verkaufspreis
-              point_4: Analyse von Preisen, Kosten und Bewegungen
-              point_5: Nomenklatur und Spezifikationen der Artikel
-              title: Lagerverwaltung
-            supply_management:
-              description: Verwalten Sie Ihre Lieferanten und Einkäufe, indem Sie Ihre Bestellungen und Lieferzeiten befolgen. Organisieren Sie Ihren Lieferprozess mithilfe der Kanban-Tafel und synchronisieren Sie alles mit Ihrer Produktion.
-              point_1: Bestellverwaltung
-              point_2: Lieferantenmanagement
-              point_3: Kanban Board
-              point_4: Synchronisation mit Aktien
+              description: Mit Leanios verlieren Sie den Lagerbestand nicht mehr aus den Augen. Sie können Artikel, Rohstoffe halbfertige- oder fertige Produkte definieren, um die Kontrolle über Ihre Bestände in Echtzeit zu behalten.
+              point_1: Verschiedene Lager
+              point_2: Fertigprodukte / Halbfabrikate / Rohstoffe
+              point_3: Automatische Synchronisation mit der Produktion
+              point_4: Historie von Kosten und Preisen
               point_5: Rückverfolgbarkeit
-              title: Einkauf und Lieferantenmanagement
-          lean_agile: Treten Sie in die Welt der Industrie 4.0 ein.
+              title: Lagerverwaltung
+          lean_agile: Werden Sie Teil von Industrie 4.0
           more_modules: "+ Mehr Module"
           try_leanios: Leanios ausprobieren
         hero:
-          description: Radikale Optimierung der Produktionsprozesse durch Digitalisierung
+          description: Leanios ermöglicht eine digitalisierte Planung und Überwachung von Produktionsprozessen zur radikalen Optimierung der gesamten Wertschöpfungskette.
           discover: Entdecken
-          headliner: für die Lebensmittel-, Getränke- und Verpackungsindustrie
-          pps_mes: PPS / MES
-          they_trust_us: sie vertrauen uns
+          headliner: für kleine und mittelständische Industriebetriebe.
+          pps_mes: PRODUKTIONSPLANUNGS UND -STEUERUNGSPLATTFORM
+          they_trust_us: Kunden und Partner, die uns vertrauen.
           try_leanios: Leanios ausprobieren
         preview:
+          analyze_kpis:
+            point_1: Mehrere Dashboards
+            point_2: Automatisches Anzeigen von Kennzahlen
+            point_3: Filter nach Zeitraum, Teams, Bedienern und Produktionslinien
+            point_4: Vergleich zwischen Zeiträumen
+            title: Analysieren Sie Kennzahlen.
+          leanios_features:
+            point_1: Alle Module verfügbar in der Cloud
+            point_2: Alle Funktionen auf Smartphone und Tablet verfügbar
+            point_3: Intuitiv und einfach bedienbar
+            title: Nehmen Sie Ihre Produktionsstätte <br>überall mit hin
+          monitoring_production:
+            point_1: Dispatching von Fertigungsaufträgen
+            point_2: Produktion auf Bestellung oder auf Lager
+            point_3: Verfolgung des Fortschrittes der Arbeitsaufträge
+            point_4: Rückverfolgbarkeit und Chargenverwaltung
+            title: Überwachen Sie die Produktion in Echtzeit
+          process_command:
+            point_1: Verwaltung von Kunden
+            point_2: Verwaltung und Verfolgung von Aufträgen
+            point_3: Kanban-Tabelle
+            point_4: Überwachung von Lieferfristen
+            title: Organisieren Sie <br>Ihre Aufträge
+          process_planing:
+            point_1: Einfacher oder mehrstufiger Prozess
+            point_2: Fertig- und Halbfabrikate
+            point_3: Zutaten, Bestandteile und Rohstoffe
+            point_4: Merkmale
+            title: Definieren Sie die Nomenklatur und den Herstellungsprozess Ihrer Produkte
+          process_production:
+            point_1: Synchronisation mit ERP oder manuelle Erstellung von Aufträgen
+            point_2: Terminierung und Dispatching
+            point_3: Steuerung über Bedienerkonten
+            point_4: Sammeln von Produktionsdaten
+            title: Planen, organisieren <br>und steuern Sie die Produktion in Echtzeit
+          process_stock:
+            point_1: Verschiedene Lager
+            point_2: Fertigprodukte / Halbfabrikate / Rohstoffe
+            point_3: Rückverfolgbarkeit
+            point_4: Automatische Synchronisation mit der Produktion
+            title: Übernehmen Sie die Kontrolle über Ihre Bestände
           tour:
-            leanios_overview: Übersicht über Leanios
+            leanios_overview: Plattform Übersicht
       who_are_we:
-        Ambition: Ehrgeiz
+        Ambition: Unser Anspruch
         Ambition_story: Eines unserer Hauptauswahlkriterien, um die Schaffung eines Qualitätsprodukts zu gewährleisten.
         Communication: Kommunikation
-        Communication_story: Stets aufmerksam, Gedanken- und Meinungsaustausch ist ein wesentlicher Bestandteil unserer Teampolitik. Wir verpflichten uns, dasselbe Prinzip auch bei unseren Kunden anzuwenden, um effektive Lösungen zu gewährleisten, die ihren Anforderungen am besten entsprechen
+        Communication_story: Stets aufmerksam sein und einen offenen, konstruktiven Gedanken- und Meinungsaustausch pflegen. Dies sind wesentliche Merkmale unserer Arbeitsweise. Wir fühlen uns verpflichtet, diese Prinzipien auch ggenüber unseren Kunden anzuwenden, um nachhaltige Lösungen zu garantieren, die Ihren Anforderungen entsprechen
         Knowledge: Wissen
-        Knowledge_story: Das gesamte Team ist immer auf der Suche nach Wissen und auf der Suche nach den neuesten Technologien. Workshops und Präsentationen finden regelmäßig statt.
-        bivision_catch_phrase: Anders, aber alle von derselben Leidenschaft vereint.
+        Knowledge_story: Wir möchten, dass das Wissen jedes Teammitglieds stets auf dem neuesten Stand ist. Daher fördern wir Maßnahmen, um die Mitarbeiterinnen und Mitarbeiter im Rahmen von Workshops und Präsentation in Kontakt mit neuesten Technologien sowie Methodiken zu bringen.
+        bivision_catch_phrase: Verschieden, aber alle das gleiche Ziel.
         bivision_team: Das Leanios-Team
-        company_revolution: um Ihr Geschäft zu revolutionieren
-        innovative_software: Eine intelligente, intuitive und innovative Plattform, die Sie effizienter und produktiver macht.
-        team_passion: Die Frucht eines leidenschaftlichen Teams
+        company_revolution: ihre Geschäftsprozesse zu perfektionieren.
+        innovative_software: Eine intelligente, intuitiv bedienbare und innovative Plattform, welche die Abläufe in Ihrem Unternehmen effizienter und Ihre Wertschöpfungskette produktiver macht.
+        team_passion: Unser Anspruch ist es
     partner_requests:
       create:
         notice: Ihre Anfrage wurde übermittelt. Wir werden Sie in Kürze kontaktieren
       new:
-        Policy: Vertraulichkeitspolitik.
+        Policy: Datenschutzbestimmungen
         Terms_of_service: Nutzungsbedingungen
-        apply_for_bivision: Senden Sie eine Anfrage, um die Platfrom zu nutzen
-        bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
+        apply_for_bivision: Kontaktieren Sie uns, um unsere Plattform zu nutzen.
+        bivision_power: Investieren Sie in die Digitalisierung Ihrer Produktionsprozesse, es lohnt sich.
   layouts:
     backend:
       invoices_delayed: Ihre Rechnungen sind überfällig! Bitte informieren Sie den Zahlungsmanager.
@@ -1252,47 +1300,48 @@ de:
       tooltip_back: Zurück
     frontend:
       Features: Module
-      Visit: Tour
-      bivision_beta: Probieren Sie Leanios jetzt aus
+      Visit: Vorschau
+      bivision_beta: Probieren Sie Leanios jetzt aus.
       footer:
         bottom:
           contact_us:
-            title: Kontaktieren Sie uns
+            title: Kontaktieren Sie uns.
           follow_us:
-            title: Folgen Sie uns
+            title: Folgen Sie uns.
           information:
             cookies: Cookie-Erklärung
             frequent_questions: Häufig gestellte Fragen
-            how_to_join: Wie kann ich mich uns anschließen?
+            how_to_join: Leanios als Arbeitgeber
             our_team: Unser Team
             title: Informationen
           leanios_company:
-            title: Leanios Company
-            who_are_we: Wer sind wir
-        leanios_beta: Fordern Sie jetzt Leanios an
+            title: Das Unternehmen Leanios
+            who_are_we: Wer wir sind
+        leanios_beta: Probieren Sie Leanios jetzt aus
         title:
-          new_vision: Eine neue Vision
-          revolutionize_business: um Ihr Geschäft zu revolutionieren
+          new_vision: Die Lösung
+          revolutionize_business: um Ihre Profitabilität zu steigern.
+      munich_germany: München, Deutschland
       pricing: Preise
-      title: PPS / MES für die lebensmittel-, getränke- und verpackungsindustrie
-      who_are_we: Wer sind wir
+      title: Produktionsplanungssystem (PPS) / Manufacturing Execution System (MES) Plattform für kleine und mittelständische Industriebetriebe.
+      who_are_we: Wer wir sind
     navs:
       configuration_nav:
         apps: Apps
-        company: Firmen Einstellungen
-        user_roles: Benutzer Rollen
-        users: Mitarbeiter / Benutzer
+        company: Konfiguration des Unternehmens
+        user_roles: Benutzerrollen und -verwaltung
+        users: Benutzer / Maschinenbediener
       manufacturing_nav:
-        machines: Anlagen / Stationen
+        machines: Maschinen
         production_board: Produktionstabelle
         productions_list: Produktionslisten
       ordering_nav:
         customers: Kundenliste
-        ordering_board: Bestellungsübersicht
+        ordering_board: Übersicht der Bestellungen
       settings_nav:
         automation_settings: Automatisierung
-        downtime_issues: Ausfallzeit Ursachen
-        product_categories: Artikel Kategorien
+        downtime_issues: Ursache für Ausfallzeit
+        product_categories: Artikelkategorien
       sidenav_core:
         board: Dashboard
         configuration: Administration und Konfiguration
@@ -1305,60 +1354,60 @@ de:
       stock_nav:
         add_warehouse: Lager hinzufügen
         articles_overview: Artikel-Browser
-        batches: Liste des Lots
+        batches: Liste der Chargen
         delivery_notes: Lieferschein
         stock_management: Lagerverwaltung
       supply_nav:
-        purchase_orders: Portal Bestellungen
+        purchase_orders: tbd
         suppliers: Lieferanten
   manufacturing:
     downtimes:
       create:
         notice: Ausfallzeit wurde erfolgreich hinzugefügt
       create_global:
-        notice: globale Ausfallzeit erstellt
+        notice: Globale Ausfallzeit erstellt
       destroy:
         notice: Ausfallzeit wurde erfolgreich gelöscht
       downtime:
-        confirm_delete: Sind Sie sicher, diese Ausfallzeit löschen zu wollen ?
+        confirm_delete: Sind Sie sicher, dass Sie diese Ausfallzeit löschen möchten ?
       edit:
         back: Zurück
         panel_heading: Ausfallzeit bearbeiten
       form:
         add_new_downtime: Eine Ausfallzeit hinzufügen
         choose_collaborator: Maschinenbediener auswählen
-        choose_downtime_issue: Ausfallzeit Typ auswählen
-        planned_downtime: geplannte Ausfallzeit?
+        choose_downtime_issue: Art der Ausfallzeit wählen
+        planned_downtime: Geplante Ausfallzeit?
       global:
-        add_new_global_downtime: neue globale Ausfallzeit hinzufügen
-        choose_collaborator: Mitarbeiter auswählen
-        choose_downtime_issue: Ausfallzeitproblem auswählen
+        add_new_global_downtime: Neue globale Ausfallzeit hinzufügen
+        choose_collaborator: Maschinenbediener auswählen
+        choose_downtime_issue: Art der Ausfallzeit auswählen
         planned_downtime: geplante Ausfallzeit
       header:
         destroy: Löschen
         edit: Bearbeiten
       update:
-        notice: Ausfallzeit wurde erfolgreich bearbeitet
+        notice: Die Ausfallzeit wurde erfolgreich bearbeitet
     machine:
       panel_head: Client hinzufügen
-      text2: " Auf dieser Maschine wird keine Produktion aufgezeichnet."
+      text2: Auf dieser Maschine wurde für den gewählten Zeitraum keine Produktion aufgezeichnet.
       text30: Kundeninformationen bearbeiten
     machines:
       create:
-        alert: Ein Problem ist aufgetreten, die Station / Kette wurde nicht erstellt
-        notice: Station / Anlage wurde erfolgreich angelegt
+        alert: Ein Problem ist aufgetreten, die Station / Maschine wurde nicht erstellt
+        notice: Die Station / Maschine wurde erfolgreich angelegt
       destroy:
         alert: Ein Fehler ist aufgetreten.
         notice: Anlage / Station wurde erfolgreich gelöscht
       downtimes:
-        downtimes: Ausfallzeiten Liste
-        no_downtimes: Keine Ausfallzeiten für den ausgewälten Zeitrahmen
+        downtimes: Liste der Ausfallzeiten
+        no_downtimes: Keine Ausfallzeiten für den ausgewählten Zeitraum
       edit:
         back: Zurück
         panel_heading: Station bearbeiten
       index:
         add_machine: Anlage hinzufügen
-        panel_heading: Liste der Station / Anlage
+        panel_heading: Liste der Stationen / Maschinen
       new:
         back: Zurück
         panel_heading: Station hinzufügen
@@ -1369,24 +1418,24 @@ de:
         since: Schon seit
         till: Bis
       update:
-        alert: Ein Problem ist aufgetreten, der Sender / Kanal wurde nicht geändert
-        notice: Sender / Kanal wurde erfolgreich geändert
+        alert: Ein Problem ist aufgetreten, die Station / Kette wurde nicht geändert
+        notice: Station / Kette wurde erfolgreich geändert
     operator_views:
       add_production:
-        success: Produktionsbericht wurde erfolgreich hinzugefügt.
+        success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       pending_workorder:
         tooltip:
-          already_produced: Menge bereits produziert
+          already_produced: Bereits produzierte Menge
           ordered_quantity: Bestellmenge
-          start_production: Produktion Starten
+          start_production: Produktion starten
       production_workorder:
         add_production: " Produktionsbericht hinzufügen"
         back: zurück
         needed_material: Benötigtes Material
-        stop_this_production: Diese Produktion aufhalten
+        stop_this_production: Produktionsvorgang stoppen
         tooltip:
-          cancel_production: Produktion Abbrechen
-          view_attached_file: Bekijk bijgevoegd bestand
+          cancel_production: Produktionsvorgang abbrechen
+          view_attached_file: siehe angehängtes Dokument
       show:
         add_downtime: " Ausfallzeit hinzufügen"
         close: Schließen
@@ -1394,29 +1443,29 @@ de:
         pending: Warteschlange
     productions:
       consumed_articles:
-        nothing_consumed: Kein Material Verbrauch
+        nothing_consumed: Kein Material verbraucht
         title: Verbrauchtes Material
       create:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht erstellt
-        notice: Produktion wurde erfolgreich erstellt
+        notice: Die Produktion wurde erfolgreich erstellt
       destroy:
         alert: Ein Fehler ist aufgetreten.
-        notice: Produktion wurde erfolgreich gelöscht
+        notice: Die Produktion wurde erfolgreich gelöscht
       edit:
         back: Zu den Details der Produktion
         panel_heading: Ändern Sie die Produktion
       form:
-        choose_unit: Einheit Auswählen
-        this_product_has_no_components_defined: la matière première ou composante de ce produit ne sont pas definit.
+        choose_unit: Einheit wählen
+        this_product_has_no_components_defined: Die Rohmaterialien oder -bestandteile dieses Produktes wurden nicht definiert.
       index:
         panel_heading: Liste der Produktionen
-        production_board: Produktionstafel
+        production_board: Produktionstabelle
       new:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu
       show:
         changes: Änderungen seit der Erstellung der Bericht
-        confirm_delete: Confirm delete
+        confirm_delete: Möchten Sie diesen Bericht endgültig löschen?
         delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
         panel_heading: Angaben zur Produktions-ID
@@ -1424,7 +1473,7 @@ de:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
         notice: Die Produktion wurde erfolgreich geändert
       wastes:
-        no_wastes: Kein Abfall
+        no_wastes: Kein Abfall wurde für diese Produktion registriert.
         wastes: Abfall
     smart_planner:
       index:
@@ -1438,46 +1487,46 @@ de:
           week: Woche
         planning_table:
           add_workorder: Produktionsauftrag hinzufügen
-          confirm: Sind Sie sicher, diesen Produktionsauftrag löschen zu wollen ?
+          confirm: Sind Sie sicher, dass Sie diesen Produktionsauftrag löschen möchten ?
           week: Woche
       product_planned_workorders:
-        planned_workorders: Geplannte Produktionsaufträge
+        planned_workorders: Geplante Produktionsaufträge
       product_planning_card:
         production_plan: Produktionsplan
-        stock_levels_projections: Lagerbestandsvorausschätzung
+        stock_levels_projections: Lagerbestandsschätzung
       product_unplanned_workorders:
-        unplanned_orders: Ungeplannte Bestellungen
+        unplanned_orders: Ungeplante Bestellungen
       show:
-        components: Inputs
+        components: Eingang
     workorders:
       add_production:
-        success: Produktionsbericht wurde erfolgreich hinzugefügt.
+        success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       create:
-        notice: Arbeitsauftrag wurde erfolgreich erstellt!
+        notice: Der Arbeitsauftrag wurde erfolgreich erstellt.
       destroy:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
       open_workorders:
-        final_product_workorders: Arbeitaufträge
-        internal_workorders: Interne Arbeitaufträge
-        new_internal_workorder: Fügen Sie eine interne Bestellung/ Arbeitsaufträge hinzu
+        final_product_workorders: Externe Arbeitsaufträge
+        internal_workorders: Interne Arbeitsaufträge
+        new_internal_workorder: Fügen Sie eine interne Bestellung/ Arbeitsauftrag hinzu
         new_order: Fügen Sie eine Bestellung hinzu
-        no_internal_workorders: Es steht kein interner Gutschein aus
+        no_internal_workorders: Es steht kein interner Arbeitsauftrag aus
         no_workorders: Es steht kein Arbeitsauftrag aus
         pending: Ausstehend
         search: Suchen
       partials:
         batch_fields:
           allocated_products_exceed_required_quantity: Die gesamte zugewiesene Menge übersteigt die noch benötigte Menge!
-          confirm_delete: Sind sie sicher diese Zuweisung löschen zu wollen?
+          confirm_delete: Sind sie sicher, dass Sie diese Zuweisung löschen möchten?
           create: Zuweisen
           select_batch: Los/Charge Auswählen
           update: Ändern
       production_board:
         add_note: Produktionshinweis hinzufügen
         close: Schließen
-        done: fertig
-        in_production: In der Produktion
+        done: Beendet
+        in_production: In Produktion
         no_workorders: Es steht kein Arbeitsauftrag aus
         note: Hinweis
         production_notice: Produktionshinweis
@@ -1493,22 +1542,22 @@ de:
         choose_collaborator: Maschinenbediener / Team auswählen
         choose_unit: Einheit wählen
         close: Schließen
-        this_product_has_no_components_defined: Rohrmaterial oder die Komponenten sind nicht definiert für diesen Produkt.
+        this_product_has_no_components_defined: Das Rohmaterial oder die Komponenten für dieses Produkt sind nicht definiert.
       update:
-        notice: Arbeitsauftrag wurde erfolgreich zugewiesen!
-        select_machine_to_start_production: Bitte wählen Sie eine Maschine aus, um die Produktion zu starten!
+        notice: Der Arbeitsauftrag wurde erfolgreich zugewiesen.
+        select_machine_to_start_production: Bitte wählen Sie eine Maschine aus, um die Produktion zu starten.
       workorder:
         add_production: Produktion hinzufügen
         choose_collaborator: Wählen Sie einen Mitarbeiter
         choose_machine: Wählen Sie eine Maschine
         deadline: Verzögerungen
         delayed: Verspätet
-        launch: Start
+        launch: Starten
         stop: Anhalten
-        stop_this_production: Produktion anhalten
+        stop_this_production: Die Produktion anhalten
         to_waiting: Ausstehend
         tooltip:
-          already_produced: Menge bereits produziert
+          already_produced: Bereits produzierte Menge
           ordered_quantity: Bestellmenge
       workorder_component_inline:
         identify_batch: Produktionslos identifizieren?
@@ -1517,22 +1566,22 @@ de:
         thead:
           component: Komponente
           create_internal_workorder: Erstellen Sie einen internen Arbeitsauftrag
-          quantity_in_warehouses: Anz. auf lager
-          required_duration: Zeit erforderlich
-          required_quantity: Anz. noch erforderlich
-          total_required_quantity: Anz. insgesamt erforderlich
+          quantity_in_warehouses: Anzahl auf Lager
+          required_duration: Erforderliche Mindestzeit
+          required_quantity: Noch benötigte Anzahl
+          total_required_quantity: Insgesamt benötigte Anzahl
       workorder_extended:
         close: Schließen
-        confirm: Sind Sie sicher, Le Bon de Travaille zu löschen?
+        confirm: Sind Sie sicher, dass Sie den Produktionsauftrag löschen wollen?
         duplicate: Duplizieren
         duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu erstellen.
         duplicate_workorder: Arbeitsauftrag duplizieren
-        no_components: Die für dieses Produkt notwendigen Rohstoffe oder Komponenten sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
+        no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         required_components: Rohmaterial / Komponenten erforderlich
         total_quantity: Gesamtmenge
       workorder_inline:
-        choose_machine: Maschine Auswählen
-        choose_operator: Produktionsmitarbeiter Auswählen
+        choose_machine: Maschine auswählen
+        choose_operator: Produktionsmitarbeiter auswählen
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
@@ -1544,23 +1593,23 @@ de:
       has_been_invited: wurde von Ihren Lieferanten eingeladen
       leanios: Leanios
       new_user_pending: Ein neuer Benutzer wurde eingeladen
-      prg_one: Damit dieser Benutzer auf das Konto zugreifen und Bestellungen bei Lieferanten aufgeben kann, können Sie die Einladung auf dieser Seite annehmen
-      prg_two_one: Diese E-Mail wurde an Ihnen gesendet, weil
+      prg_one: Damit dieser Benutzer auf das Konto zugreifen und Bestellungen bei Lieferanten aufgeben kann, müssen Sie die Einladung auf dieser Seite annehmen
+      prg_two_one: Diese E-Mail wurde an Sie gesendet, weil
       prg_two_two: hat uns gebeten, Sie zu benachrichtigen.
       the_user: Der Benutzer
       to_join: um Ihrem Leanios-Konto beizutreten.
   on_the_spot:
-    access_not_allowed: Sie haben keine Rechte (Nutzer Rolle) Diesen Eintrag zu ändern.
+    access_not_allowed: Sie verfügen nicht über die erforderlichen Nutzerrechte um diesen Eintrag zu ändern.
     cancel: <span class="btn-floating btn-small red accent-2 ml-1">X</span>
     form_css: form form-inline
     input_css: form-control
     ok: <span class="btn-floating btn-small ml-1">Ok</span>
-    tooltip: zum Bearbeiten anklicken ...
+    tooltip: zum Bearbeiten klicken ...
   ordering:
     customers:
       create:
         alert: Ein Problem ist aufgetreten, der Kunde konnte nicht erstellt werden
-        notice: Kunde wurde erfolgreich angelegt
+        notice: Der Kunde wurde erfolgreich angelegt
       destroy:
         alert: Ein Fehler ist aufgetreten.
         notice: Der Kunde wurde erfolgreich entfernt
@@ -1569,12 +1618,12 @@ de:
       index:
         add_customer: Kunde hinzufügen
         no_customers: Keine Kunden in der Datenbank. Bitte fügen Sie zuerst einen Kunden hinzu.
-        panel_heading: Liste der Kunden
+        panel_heading: Kundenliste
       new:
         back: Zurück
       show:
         confirm_delete: Möchten Sie diesen Kunden wirklich löschen?
-        panel_heading: Kundeninformation
+        panel_heading: Kundeninformationen
       update:
         alert: Ein Problem ist aufgetreten, der Kunde konnte nicht geändert werden
         notice: Der Kunde wurde erfolgreich geändert
@@ -1586,7 +1635,7 @@ de:
         in_production: In der Produktion
         in_warehouses: Auf Lager
       create:
-        internal_create_notice: Interne Bestellung wurde erfolgreich hinzugefügt
+        internal_create_notice: Eine interne Bestellung wurde erfolgreich hinzugefügt
       edit:
         back: Zurück
         edit_order: Ändern Sie die Reihenfolge
@@ -1603,20 +1652,20 @@ de:
         add_internal_order: Fügen Sie einen interne Bestellung hinzu
         back: Zurück
       order:
-        archive: archivieren
+        archive: Archivieren
       order_extended:
         add_delivery_note: Lieferschein hinzufügen
         add_production: Fügen Sie einen Produktionsbericht hinzu
-        articles: Waren
+        articles: Artikel
         delete_confirmation: Möchten Sie diese Bestellung wirklich löschen? Alle Produktions- und Lieferberichte werden gelöscht
         delivered_products: Gelieferte Artikel
         deliveries: Lieferungen
         edit_order: Ändern Sie die Reihenfolge
-        no_deliveries: Für diese Bestellung gab es noch keine Lieferung.
+        no_deliveries: Für diese Bestellung liegt noch keine Lieferung vor.
         no_item_order: Kein Artikel bestellt
-        no_productions: Zu dieser Bestellung gibt es bisher keinen Produktionsbericht.
+        no_productions: Zu dieser Bestellung liegt bislang kein Produktionsbericht vor.
         ordered_products: Artikel bestellt
-        productions: Produktionsberichte
+        productions: Produktionen
       orders_with_portal:
         portal: Portal
         waiting: Ausstehend
@@ -1645,12 +1694,12 @@ de:
     backend:
       orders:
         confirm:
-          notice: Die Bestellung wurde erfolgreich bestätigt!
+          notice: Die Bestellung wurde erfolgreich bestätigt.
       portal_orders:
         portal_order:
-          confirm: confirm
-          items: Waren
-          reject: ablehnen
+          confirm: Bestätigen
+          items: Artikel
+          reject: Ablehnen
       portals:
         create:
           notice: Das Portal wurde erfolgreich erstellt
@@ -1661,12 +1710,12 @@ de:
           choose_customer: Wählen Sie einen Kunden
           choose_customer_question: Für welchen Kunden ist dieses Portal bestimmt?
           tooltip:
-            interactive: Benutzer dieser Portale können chatten und Bestellungen Kommentare hinzufügen
-            show_global_status: Der Kunde kann den Status der Bestellung sehen (teilweise. Produziert, teilweise. Geliefert, ...)
-            show_production_status: Zeigen Sie den genauen Fortschritt der Produktionen der Bestellungen an
-            show_stock: Der Kunde kann die in meinen Lagern verfügbaren Mengen einsehen.
+            interactive: Benutzer dieser Portale können chatten und Bestellungen sowie Kommentare hinzufügen
+            show_global_status: Der Kunde kann den Status der Bestellung sehen (teilweise produziert, teilweise geliefert, ...)
+            show_production_status: Zeigen Sie den genauen Fortschritt der Produktionen der jeweiligen Bestellungen an
+            show_stock: Der Kunde kann die in meinen Lägern verfügbaren Mengen einsehen.
         index:
-          add_portails: Portails hinzufügen
+          add_portails: Portale hinzufügen
           no_portals: Die Liste ist leer. Neues Portal hinzufügen
           panel_heading: Liste der Kundenportale
         new:
@@ -1675,21 +1724,21 @@ de:
         partials:
           products:
             add_portal_product: Fügen Sie dem Portal einen Artikel hinzu
-            add_products_to_portal: Fügen Sie Artikel hinzu, damit Ihr Kunde sie im Portal sehen und bestellen kann
-            close: schließen
+            add_products_to_portal: Fügen Sie Artikel hinzu, damit Ihr Kunde diese im Portal sehen und bestellen kann
+            close: Schließen
             confirmation_message: Möchten Sie den Artikel wirklich aus dem Portal entfernen?
-            portal_products_list: Liste der Portalartikel
+            portal_products_list: Liste der Artikel im Portal
           users:
-            add_and_invite_users: Fügen Sie Benutzer (von Ihrem Kunden) zu diesem Portal hinzu und laden Sie sie ein
+            add_and_invite_users: Fügen Sie Benutzer (von Ihrem Kunden) zu diesem Portal hinzu und laden Sie diese ein.
             add_portal_user: Fügen Sie dem Portal einen Benutzer hinzu
-            close: schließen
+            close: Schließen
             confirmation_message: Möchten Sie diesen Benutzer wirklich aus dem Portal entfernen?
             invite: Einladen
-            portal_users_list: Portalbenutzer
+            portal_users_list: Portalnutzer
         show:
-          link_copied: Portal Link wurde kopiert!
+          link_copied: Der Link zum Portal wurde kopiert!
         update:
-          alert: Sie können den Portal-Client nicht ändern.
+          alert: Sie können den Kunden des Portals nicht ändern.
           notice: Die Portalkonfiguration wurde aktualisiert.
       products:
         create:
@@ -1709,93 +1758,93 @@ de:
           add_to_portal: Als Benutzer zu diesem Portal hinzufügen
           portal_users_can_access_and_execute_orders_on_the_portal: Diese Benutzer können über dieses Portal auf Bestellungen zugreifen und diese aufgeben
         portal_invitation:
-          alert: Ihre Einladungsmail ist fehlgeschlagen. Bitte versuche es erneut.
+          alert: Das Senden Ihrer Einladungsmail ist fehlgeschlagen. Bitte versuchen Sie es erneut.
           notice: Ihre Einladungsmail wurde erfolgreich gesendet
     frontend:
       cart:
         add_to_cart:
-          alert: Fehler! Bestellungsliste enthält schon diesen Artikel
-          notice: Artikel wurde zum Bestellung hinzugefügt
+          alert: Fehler! Die Bestellliste enthält diesen Artikel bereits
+          notice: Der Artikel wurde zur Bestellung hinzugefügt
         submit_order:
-          duedate_alert: Die Lieferzeiten müssen innerhalb der autorisierten Zeitrahmen liegen
+          duedate_alert: Die Lieferzeiten müssen innerhalb des autorisierten Zeitraumes liegen
           notice: Die Bestellung wurde erfolgreich gesendet
       portals:
         cart:
           no_portal_orer_items: Die Liste ist leer. Artikel zur Bestellung hinzufügen.
-          order_overview: Artikel zu bestellen
-          submit: send
+          order_overview: Zu bestellende Artikel
+          submit: Senden
         portal_product:
           no_details: Keine Details
-          order: bestellen
+          order: Bestellen
   portal_mailer:
     confirmed_order:
       confirmed: Bestellbestätigung
       cordially: Grüße
       customer: Kunde
       dear: Lieber
-      due_date: Lieferungsverspätung
+      due_date: Verspätete Lieferung
       have_been_confirmed: wurde bestätigt von
-      portel_link: Zur Einkaufstabelle
+      portel_link: Zur Tabelle der Einkäufe
       product_list: Liste der Artikel
       quantity: Menge
-      your_order: Die Bestellung
+      your_order: Ihre Bestellung
     domain_changed:
       cordially: Mit freundlichen Grüßen
       dear: Lieber
-      message: Die Subdomain Ihres Kontos wurde geändert von
-      new_link_is: Der neue Link für Ihr Konto lautet
+      message: Die Unterdomäne Ihres Kontos wurde geändert von
+      new_link_is: Der neue Link zu Ihrem Konto lautet
       to: auf
     portal_invitation:
       cordially: Grüße
       customer: Kunde
       dear: Lieber
       follow_orders: Auftragsstatus Verfolgen
-      have_already_account: "(Sie haben bereits ein Leanios account). Clicken Sie Passwort vergessen, Falls das Passwort Ihnen nicht mehr bekannt ist."
+      have_already_account: "(Sie haben bereits einen Leanios Account). Klicken Sie Passwort vergessen falls Ihnen das Passwort nicht mehr bekannt ist."
       notice: lädt Sie zu einem individuell konfigurierten Kundenportal ein. Sie können die folgenden Aktionen über die Plattform ausführen
       order_history: Übersicht über die Bestellhistorie
       password: Passwort
-      portal_information: Kunden Portal Information
-      portel_link: Portal-Link
+      portal_information: Information Kundenportal
+      portel_link: Link zum Portal
       submit_purches: Bestellungen abschicken
       user_name: Benutzername
   roles:
     administrator: Administrator
     finances: Finanzen
     orders: Bestellungen
-    orders_admin: Admin Bestellungen
+    orders_admin: Verwaltung der Bestellungen
     production: Produktion
-    production_admin: Admin Produktion
+    production_admin: Verwaltung der Produktion
     read_only: Nur Lesezugriff
     stock: Lager
-    stock_admin: Admin Lager
+    stock_admin: Verwaltung der Läger
     supply: Einkauf
   shared:
     change_password:
-      change_later: später ändern
-      change_now: jetzt ändern
+      change_later: Später ändern
+      change_now: Jetzt ändern
       change_password_now: Passwort jetzt ändern
-      change_your_password: Passwort ändern.
+      change_your_password: Passwort ändern
       new_password: Neues Passwort
       password_auto_generated_please_change: Ihre aktuelles Passwort wurde automatisch generiert. Bitte ändern Sie es jetzt.
-      password_missmatch: Achtung! Passwörter stimmen nicht überein.
+      password_missmatch: Achtung! Die Passwörter stimmen nicht überein.
   stock:
     batches:
       index:
-        available_batches: verfügbare Chargen
-        unavailable_batches: Chargengeschichte
+        available_batches: Verfügbare Chargen
+        unavailable_batches: Chargenverlauf
       show:
         batch_transactions: Chargenrückverfolgung
     inventories:
       confirm:
         alert: Ein Problem ist aufgetreten!
-        already_confirmed_alert: Sie können bereits bestätigtes Inventar nicht nochmal bestätigen!
+        already_confirmed_alert: Sie können bereits bestätigtes Inventar nicht noch einmal bestätigen!
         notice: Das Inventar wurde erfolgreich bestätigt
       create:
         alert: Ein Fehler ist aufgetreten.
         notice: Das Inventar wurde erfolgreich hinzugefügt!
       destroy:
         already_confirmed_alert: Sie können ein bereits bestätigtes Inventar nicht entfernen!
-        notice: Inventar wurde erfolgreich gelöscht
+        notice: Das Inventar wurde erfolgreich gelöscht
       header:
         delete: Entfernen
       inventory:
@@ -1807,7 +1856,7 @@ de:
         add_inventory: Fügen Sie Inventar zu %{warehouse} hinzu
         back: Zurück
       panel:
-        no_inventories: Dieses Lager hat noch keine Lagerbestände
+        no_inventories: Dieses Lager verfügt derzeit über keine Lagerbestände
         title: Liste der Lagerbestände
       show:
         advanced_functions: Mehr Funktionen
@@ -1818,7 +1867,7 @@ de:
         draft: "(Entwurf)"
         from: Geben Sie die minimale Menge ein
         inventory_items_list: Liste der Artikel
-        mark_quantity: Geben Sie den Intervall der Grün markiert werden soll.
+        mark_quantity: Geben Sie das Intervall an, das grün markiert werden soll.
         no_inventory_items: Fügen Sie Artikel zu diesem Inventar hinzu
         range_end: Min. Menge
         range_start: Max. Menge
@@ -1826,10 +1875,10 @@ de:
         to: Geben Sie die maximale Menge ein
     inventory_items:
       alerts:
-        impossible_operation: Dieser Vorgang ist nicht möglich! Das Inventar ist bereits bestätigt
+        impossible_operation: Dieser Vorgang ist nicht möglich! Das Inventar wurde bereits bestätigt
       create:
         alert: Ein Fehler ist aufgetreten
-        notice: Der Artikel wurde dem Inventar hinzugefügt
+        notice: Der Artikel wurde diesem Inventar hinzugefügt
       destroy:
         notice: Der Artikel wurde aus diesem Inventar entfernt
       form:
@@ -1844,12 +1893,12 @@ de:
     products:
       clone_select_form:
         choose_article: Artikel wählen
-        clone: Klonen Sie diesen Artikel
+        clone: Duplizieren Sie diesen Artikel
       new_clone:
         link: Zurück
         tabs:
-          new_clone: Artikel klonen
-          new_clone_select: Klon aus Artikel
+          new_clone: Artikel duplizieren
+          new_clone_select: Artikel duplizieren
       overview:
         add_product: Artikel hinzufügen
         choose_a_product: Bitte wählen Sie einen Artikel aus
@@ -1857,16 +1906,16 @@ de:
         new_product_link: Bitte fügen Sie einen Artikel hinzu
         no_products: Es sind keine Artikel vorhanden.
       show:
-        add_buy_price: Kaufpreis hinzufügen
+        add_buy_price: Einkaufspreis hinzufügen
         add_product: Artikel hinzufügen
-        close: schließen
+        close: Schließen
     products_imports:
       create:
         alert: 'Einige Fehler beim Importieren der Zeilen :'
         notice: Alle Produkte wurden erfolgreich importiert
       new:
         back: Zurück
-        error: Wir wurden daran gehindert, Ihre Datei hochzuladen. Bitte versuchen Sie es noch einmal, indem Sie die Datei erneut auswählen.
+        error: Wir konnten Ihre Datei leider nicht hochladen. Bitte versuchen Sie es noch einmal, indem Sie die Datei erneut auswählen.
         import: Importieren
         note: Importieren Sie die Excel-Dateien, indem Sie in der ersten Spalte die Produktreferenz und in der zweiten Spalte die Produktbezeichnung eingeben
         title: Artikel aus einer externen Datei importieren
@@ -1874,7 +1923,7 @@ de:
       overview:
         add_warehouse: Lager hinzufügen
       warehouse:
-        on_the_spot_edit_warehouse_note_tooltip: Hier Klicken um ein Notiz hinzufügen ...
+        on_the_spot_edit_warehouse_note_tooltip: Hier Klicken um eine Notiz hinzufügen ...
         tooltip:
           add_delivery_note: Fügen Sie einen Lieferschein hinzu
           add_inbound_transaction: Fügen Sie einen Lagereingang hinzu
@@ -1897,29 +1946,29 @@ de:
       draft_purchase_orders:
         draft: Entwurf
       portal_purchase_order:
-        receive: erhalten
+        receive: Erhalten
         to_portal: Zum Portal
       portal_purchase_order_items_badge:
         items: Artikel
       receive:
         notice: Status erfolgreich aktualisiert!
       received_purchase_orders:
-        received: erhalten
+        received: Erhalten
       set_foreign_portals:
         close: Schließen
         link: Portal-Link
         massage: Leider haben Sie noch keine Einladung zur Nutzung eines Lieferantenportals erhalten
         name: Name des Lieferanten
-        panel_heading: lieferanten Portale
+        panel_heading: Liste der Lieferantenportale
       submitted_purchase_orders:
         submitted: Eingereicht
     suppliers:
       create:
         alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht erstellt
-        notice: Lieferant wurde erfolgreich erstellt
+        notice: Der Lieferant wurde erfolgreich erstellt
       destroy:
         alert: Ein Fehler ist aufgetreten.
-        notice: Lieferant wurde erfolgreich gelöscht
+        notice: Der Lieferant wurde erfolgreich gelöscht
       edit:
         back: Zurück
       index:
@@ -1929,20 +1978,20 @@ de:
       new:
         back: Zurück
       show:
-        confirm_delete: Sind Sie sicher, diesen Lieferanten zu löschen?
+        confirm_delete: Sind Sie sicher, dass Sie diesen Lieferanten löschen möchten?
         delete_supplier: Lieferanten löschen
         panel_heading: Lieferanteninformationen
       update:
         alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht geändert
-        notice: Lieferant wurde erfolgreich gewechselt
+        notice: Der Lieferant wurde erfolgreich gewechselt
   toasts:
-    workorder_quantity_edited: Die Menge wurde erfolgreich geändert. <br> Laden Sie die Seite Neue um den Status des Arbeitsauftrags zu aktualisieren.
+    workorder_quantity_edited: Die Menge wurde erfolgreich geändert. <br> Laden Sie die Seite neu um den Status des Arbeitsauftrags zu aktualisieren.
   users:
     mailer:
       reset_password_instructions:
         change_my_password: Mein Passwort jetzt ändern
         hello: Hallo
-        line_1: Jemand hat bei Ihre Leanios account eine Passwortänderung angefragt. Hierfür können Sie diesen Link verwenden
+        line_1: Jemand hat bereits für Sie eine Passwortänderung angefragt. Hierfür können Sie diesen Link verwenden
         line_2: Wenn Sie dies nicht angefordert haben, ignorieren Sie bitte diese E-Mail.
         line_3: Ihr Passwort ändert sich erst, wenn Sie auf den Link zugreifen und einen neuen erstellen.
     sessions:

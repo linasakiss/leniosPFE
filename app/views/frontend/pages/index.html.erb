@@ -64,7 +64,7 @@
 <section class="services services-3 section bivision-blue position-relative screen-bloc py-4">
   <div class="container">
       <div class="row pt-4 mb-4 text-center">
-          <h2 class="leanios-white-text m-auto pt-4">Les industries que nous servons</h2>
+          <h2 class="leanios-white-text m-auto pt-4"><%= t('.target_industries') %></h2>
       </div>
       <br>
       <div class="row py-4">
@@ -89,8 +89,10 @@
      <br>
       <div class="row">
         <p class="m-auto my-4 text-center">
-            Vous ne trouvez pas votre domaine ? <br><br> Pas de problème! 
-             <%= link_to 'Contactez-nous', new_partner_request_path %> afin de discuter vos besoins
+            <%= t('.no_industry') %>
+            
+            <br><br> <%= t('.no_problem') %> 
+             <%= link_to t('.contact_us'), new_partner_request_path %> <%= t('.discuss_needs') %>
         </p>
       </div>
   </div>

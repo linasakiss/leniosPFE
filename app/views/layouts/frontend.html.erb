@@ -57,7 +57,7 @@
     <% if false %>
       <nav class="navbar navbar-1 navbar-expand-lg navbar-light justify-content-center pt-0">
             <div class="navigation container bivision-blue p-2">
-                <%= link_to frontend_root_path, class: 'navbar-brand' do %>
+                <%= link_to frontend_root_path(locale: params[:locale]), class: 'navbar-brand' do %>
                     <h4 class="white-texte m-0 ml-4"><%= image_tag 'logo.png', width: '18px' %> LEANIOS</h4>
                 <% end %>
                 <button class="navbar-toggler leanios-white-text" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -97,7 +97,6 @@
                     <a class='dropdown-trigger btn ml-4' href='#' data-target='dropdown1'><i class="material-icons right">expand_more</i><%= locale %></a>
 
                     <!-- Dropdown Structure -->
-                   
                     <ul id='dropdown1' class='dropdown-content'>
                         <% I18n.available_locales.each do |lcl| %>
                             <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale ) %></a></li>
@@ -109,6 +108,16 @@
     <% end %>
     
     <main id="main" class="main main-4 bivision-blue video-bg">
+        <!-- Dropdown Trigger -->
+        <a class='dropdown-trigger btn ml-4 lang-switch' href='#' data-target='dropdown1'><i class="material-icons right">expand_more</i><%= locale %></a>
+
+        <!-- Dropdown Structure -->
+        
+        <ul id='dropdown1' class='dropdown-content'>
+            <% I18n.available_locales.each do |lcl| %>
+                <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale ) %></a></li>
+            <% end %>
+        </ul>
         
 
         <% flash.each do |key, value| %>
@@ -120,9 +129,9 @@
             </div>
         <% end %>
 
-     <%= yield %>
+        <%= yield %>
 
-    <% if params[:locale] == 'fr' %>
+
         <footer id="footer" class="footer-4 section--gradient__2 bivision-gradient position-relative">
             <div class="footer__top section section--padding">
                 <div class="container">
@@ -156,21 +165,22 @@
                         </div>
                         <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
                             <h5 class="color--white"><%= t('.footer.bottom.follow_us.title') %></h5>
-                            <p>LinkedIn</p>
-                            <p>Facebook</p>
+                            <p><%= link_to 'LinkedIn', "https://www.linkedin.com/company/leanios", target: 'blank' %></p>
+                            <p><%= link_to 'facebook', "https://www.facebook.com/LeaniosMES", target: 'blank' %></p>
                         </div>
                         <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
                             <h5 class="color--white"><%= t('.footer.bottom.contact_us.title') %></h5>
-                            <p> Leanios GmbH <br>
-                                Munich, Germany
+                            <p> 
+                                Leanios GmbH <br>
+                                <%= t('.munich_germany') %>
                             </p>
+                            <p><%= link_to 'Impressum', '' %></p>
                         </div>
                     </div>
                 </div>
             </div>
         </footer>
-    <% end %>
-    <%= render 'cookies_eu/consent_banner' , link: 'https://share.nuclino.com/p/Cookie-Policy-for-Leanios-GMBH-V-20-1QXKsWjLxKKaDA_nR9_1e5', target: '_blank'%>
+  
     
     <script type="text/javascript">
         $(document).ready(function(){
