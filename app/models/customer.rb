@@ -3,8 +3,9 @@ class Customer < ApplicationRecord
 
   belongs_to :company, optional: true
   has_many :orders, dependent: :nullify
-  has_one :portal, foreign_key: :supplier_customer_id, inverse_of: :supplier_customer, dependent: :destroy
+  has_one :portal, foreign_key: :supplier_customer_id, primary_key: :uuid, inverse_of: :supplier_customer, dependent: :destroy
   validates :name, presence: true
+  validates :reference, uniqueness: { allow_blank: true }
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -16,5 +17,15 @@ class Customer < ApplicationRecord
     end
 
     result
+  end
+
+  def self.smart_find(identifier)
+    if /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.match?(identifier.to_s.downcase)
+      find_by(uuid: identifier.to_s.downcase)
+    elsif /^\d+/.match?(identifier.to_s.downcase)
+      find_by(id: identifier)
+    else
+      find_by(reference: identifier.to_s)
+    end
   end
 end

@@ -1,11 +1,11 @@
 [
-    {
-        "downtime_issue_id": <%= @downtime.downtime_issue_id.to_json %>,
-        "duration": <%= @downtime.duration.round(2).to_json %>,
-        "end_datetime": <%= @downtime.end_datetime.to_json %>,
-        "note": <%= @downtime.note.to_json %>,
-        "planned": <%= @downtime.planned.to_json %>,
-        "machine_id": <%= @downtime.machine_id.to_json %>,
-        "user_id": <%= @downtime.user_id.to_json %>
-    }
+  {
+    "downtime_issue_id": <%= @downtime.downtime_issue_id.to_json %>,
+    "duration": <%= @downtime.duration.round(2).to_json %>,
+    "end_datetime": <%= @downtime.end_datetime.to_json %>,
+    "note": <%= @downtime.note.to_json %>,
+    "planned": <%= @downtime.planned.to_json %>,
+    "machine_id": <%= @downtime.machine_id.to_json %>,
+    "user_id": <%= @downtime.user_id.to_json %>
+  }
 ]
