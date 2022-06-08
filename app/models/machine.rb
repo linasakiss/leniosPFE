@@ -10,6 +10,7 @@ class Machine < ApplicationRecord
 
   validates :name, presence: true
   validates :name, uniqueness: true
+  validates :reference, uniqueness: { allow_blank: true }
 
   set_sortable :sort, without_updating_timestamps: true
 
@@ -32,6 +33,16 @@ class Machine < ApplicationRecord
 
   def last_estimated_ending_workorder
     workorders.where.not(estimated_finish_datetime: nil).order(estimated_finish_datetime: :asc).last
+  end
+
+  def self.smart_find(identifier)
+    if /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.match?(identifier.to_s.downcase)
+      find_by(uuid: identifier.to_s.downcase)
+    elsif /^\d+/.match?(identifier.to_s.downcase)
+      find_by(id: identifier)
+    else
+      find_by(reference: identifier.to_s)
+    end
   end
 
   def available_at

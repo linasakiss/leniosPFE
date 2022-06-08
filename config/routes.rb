@@ -381,6 +381,7 @@ Rails.application.routes.draw do
         resources :orders do
           resources :workorders
         end
+        resources :machines
       end
     end
   end

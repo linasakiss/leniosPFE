@@ -190,6 +190,12 @@ module SpecHelpers
     end
   end
 
+  def seed_machines
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @machine = create(:machine)
+    end
+  end
+
   def seed_adminuser
     @adminuser = create(:adminuser)
   end

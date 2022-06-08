@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-describe '/api/v1/customers', type: :request do
+describe '/api/v1/orders', type: :request do
   include SpecHelpers
   include ApiHelpers
 
