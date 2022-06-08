@@ -1068,6 +1068,8 @@ de:
         production_per_operator: Produktion pro Team / Maschinenbediener
         total: Total
         update: Bestätigen
+      topdowntime:
+        topdowntime: Top Ausfallzeiten
     shared:
       blank:
         no_data: Keine Daten für den ausgewählten Zeitraum verfügbar

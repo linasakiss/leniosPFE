@@ -3,6 +3,8 @@
     <h4><%= t('.daily_production') %></h4>
   </div>
   <div class="panel-body">
-    <%= line_chart @daily_production %>
+    <!--A refaire et améliorer -->
+    <%= line_chart @daily_production , id: 'daily_production'%>
+    
+ 
   </div>
-</div>
