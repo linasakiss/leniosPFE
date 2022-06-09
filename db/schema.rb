@@ -372,7 +372,6 @@ ActiveRecord::Schema.define(version: 2022_06_07_090607) do
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.boolean "internal", default: false
     t.integer "sort"
-    t.string "order_ref"
     t.string "reference"
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
