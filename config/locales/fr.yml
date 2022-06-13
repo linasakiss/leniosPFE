@@ -468,6 +468,7 @@ fr:
         configuration: Configuration de
         edit: Modifier
       customers:
+        import_customers: Importer Clients
         index: Clients
       dashboard: Acceuil
       delivery_notes:
@@ -1295,6 +1296,10 @@ fr:
         Terms_of_service: Condition d'utilisation
         apply_for_bivision: Déposer une demande pour utiliser
         bivision_power: Vos premiers pas vers l'industrie 4.0
+  importers:
+    customers_import:
+      load_imported_customers:
+        error_note: n'existe pas en tant qu'en-tête dans le fichier téléchargé, merci de vérifier l'orthographe.
   layouts:
     backend:
       invoices_delayed: Vos factures sont en retard de paiement! Merci de prévenir le responsable.
@@ -1619,6 +1624,7 @@ fr:
         back: Retour
       index:
         add_customer: Ajouter un client
+        import_customers: Importer Clients
         no_customers: Aucun client dans la base de données. Ajouter tout d'abord un Client.
         panel_heading: Liste des Clients
       new:
@@ -1629,6 +1635,15 @@ fr:
       update:
         alert: Un problèmee est survenu, le client n'a pas été modifié
         notice: Client a été modifié avec succès
+    customers_imports:
+      create:
+        notice: Clients ont été importés avec succès
+      new:
+        back: retour
+        error: erreur
+        import: Importer
+        note_html: Importer les fichiers .csv ou .xls ou .xlsx en mettant dans les en-têtes  <b> name </b>, <b> contact_name </b>,<b> email </b> and <b> telephone </b>
+        title: Importer des Clients depuis un Fichier externe
     orders:
       board:
         add_order: Ajouter une nouvelle commande

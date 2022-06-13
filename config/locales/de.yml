@@ -468,6 +468,7 @@ de:
         configuration: Konfiguration von
         edit: Bearbeiten
       customers:
+        import_customers: Kunden importieren
         index: Kundschaft
       dashboard: Startseite
       delivery_notes:
@@ -1293,8 +1294,12 @@ de:
       new:
         Policy: Datenschutzbestimmungen
         Terms_of_service: Nutzungsbedingungen
-        apply_for_bivision: Kontaktieren Sie uns, um unsere Plattform zu nutzen.
-        bivision_power: Investieren Sie in die Digitalisierung Ihrer Produktionsprozesse, es lohnt sich.
+        apply_for_bivision: Senden Sie eine Anfrage, um die Platfrom zu nutzen
+        bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
+  importers:
+    customers_import:
+      load_imported_customers:
+        error_note: als Header in der hochgeladenen Datei nicht vorhanden ist, überprüfen Sie bitte die Rechtschreibung.
   layouts:
     backend:
       invoices_delayed: Ihre Rechnungen sind überfällig! Bitte informieren Sie den Zahlungsmanager.
@@ -1619,6 +1624,7 @@ de:
         back: Zurück
       index:
         add_customer: Kunde hinzufügen
+        import_customers: Kunden importieren
         no_customers: Keine Kunden in der Datenbank. Bitte fügen Sie zuerst einen Kunden hinzu.
         panel_heading: Kundenliste
       new:
@@ -1629,6 +1635,15 @@ de:
       update:
         alert: Ein Problem ist aufgetreten, der Kunde konnte nicht geändert werden
         notice: Der Kunde wurde erfolgreich geändert
+    customers_imports:
+      create:
+        notice: Clients wurden erfolgreich importiert
+      new:
+        back: der Rücken
+        error: Fehler
+        import: importieren
+        note_html: Importieren Sie .xls- oder .xlsx-Dateien in die Dateien <b> name </b> , <b> contact_name </b>,<b> email </b> and <b> telephone </b>
+        title: Importieren Sie Kunden aus einer externen Datei
     orders:
       board:
         add_order: Neue Bestellung hinzufügen

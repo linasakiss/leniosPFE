@@ -6,10 +6,10 @@
 
 <% content_for :subnav do %> 
     <%= render 'partials/subnav_search', path: customers_path %>
-    
-    <div class="center-align">
+    <div class="grid grid-cols-2 gap-4">
         <%= render 'partials/subnav_link', path: new_customer_path, text: t('.add_customer'), icon_key: 'add_circle_outline' %>
-    </div>
+        <%= render 'partials/subnav_link', path: new_customers_import_path, text: t('.import_customers'), icon_key: 'download' %>
+   </div>
 <% end %>
 
 <div class="panel">
