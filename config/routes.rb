@@ -377,8 +377,8 @@ Rails.application.routes.draw do
         end
         resources :products
         resources :customers
-        resources :influxdb
         post 'ot/counter', to: 'otcount#create'
+        resources :downtimes
       end
     end
   end
