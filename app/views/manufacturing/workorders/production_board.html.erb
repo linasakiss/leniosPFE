@@ -3,13 +3,22 @@
     <%= bc_link t('backend.breadcrumb.workorders.board') %>
 <% end %>
 
-<% if @current_company.manufacturing_smart_planner_feature %>
-  <% content_for :subnav do %>   
-    <div class="center-align">
+
+<% content_for :subnav do %>
+  <div class="center-align">
+    <% if @current_company.manufacturing_smart_planner_feature %>
       <%= render 'partials/subnav_link', path: smart_planner_index_path, text: t('.smart_planner'), icon_key: 'fiber_smart_record' %>
-    </div>
-  <% end %>
+    <% end %>
+    <button href="#modal-note" class="h-10 px-5 text-white transition-colors duration-150 bg-indigo-600 rounded-2xl focus:shadow-outline hover:bg-indigo-800 modal-trigger" style="position:absolute; top: 10px; right: 20px;z-index:99">
+      <%= icon('speaker_notes', 'tiny vertical-mid-align') %>
+      <span class="mr-2"><%= t('.note') %></span>
+      <% unless @current_company.production_notice.blank? %>
+        <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">1</span>
+      <% end %>
+    </button>
+  </div>
 <% end %>
+
   
 
 <%= content_for :container_fluid do %>use container fluid<% end %>
@@ -69,14 +78,6 @@
     </div>
   </div>
 </div>
-
-<button href="#modal-note" class="h-10 px-5 text-white transition-colors duration-150 bg-indigo-600 rounded-2xl focus:shadow-outline hover:bg-indigo-800 modal-trigger" style="position:fixed; top: 84px; left: 32px;z-index:99">
-  <%= icon('speaker_notes', 'tiny vertical-mid-align') %>
-  <span class="mr-2"><%= t('.note') %></span>
-  <% unless @current_company.production_notice.blank? %>
-    <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">1</span>
-  <% end %>
-</button>
 
 <!-- ADD this for (remote) modal Workorder extended -->
 <div id="modal-workorder" class="modal" >

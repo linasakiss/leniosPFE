@@ -17,12 +17,12 @@
         <div class="row screen-bloc pb-4">
             <div class="col-lg-5 offset-lg-1 text-left">
                 <br><br>
-               <h2 class="m-4">Définissez la nomenclature<br>de vos Produits</h2>
+               <h2 class="m-4"><%= t('.process_planing.title').html_safe %></h2>
                <ul class="ml-4 text-leftt-4 my-4">
-                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Processus Solo- ou Multi-Étapes</li>
-                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Produits finis et semi finis</li>
-                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Ingrédients, Composantes et Matière première</li>
-                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Spécifications et Caractéristiques</li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i><%= t('.process_planing.point_1') %></li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i><%= t('.process_planing.point_2') %></li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i><%= t('.process_planing.point_3') %></li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i><%= t('.process_planing.point_4') %></li>
                 </ul>
             </div>
             <div class="col-lg-6 text-center mb-4">
@@ -36,12 +36,12 @@
             <div class="col-lg-6 col-sm-pull-12 order-1 order-lg-2">
                 <div class="mr-4 mt-4">
                     <br>
-                    <h2 class="m-4">Planifiez, organisez <br>et Pilotez</h2>
+                    <h2 class="m-4"><%= t('.process_production.title').html_safe %></h2>    
                     <ul class="ml-4">
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Importation (ERP)/création des Ordres de fabrication</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Ordonnacement et dispatching</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Pilotage à travers les terminaux/comptes opérateurs</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Collection des données et des rapports</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.process_production.point_1') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.process_production.point_2') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.process_production.point_3') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.process_production.point_4') %></li>
                     </ul>
                 </div>
             </div>
@@ -50,12 +50,12 @@
             <div class="col-lg-5 offset-lg-1 text-left">
                 <div class="mr-4 mt-4">
                     <br>
-                    <h2 class="m-4">Suivez la Production <br>en temps réel</h2>
+                    <h2 class="m-4"><%= t('.monitoring_production.title').html_safe %></h2>
                     <ul class="ml-4">
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Dispatching des ordres de Fabrication</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Production sur commande ou sur stock</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Suivi des rapports de production</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Tracabilité et gestion des lots</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.monitoring_production.point_1') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.monitoring_production.point_2') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.monitoring_production.point_3') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.monitoring_production.point_4') %></li>
                     </ul>
                 </div>
                
@@ -71,12 +71,12 @@
             <div class="col-lg-6 col-sm-pull-12 order-1 order-lg-2">
                 <div class="mr-4 mt-4">
                     <br>
-                    <h2 class="m-4">Analysez les KPIs <br>et les résultats</h2>
+                    <h2 class="m-4"><%= t('.analyze_kpis.title').html_safe %></h2>
                     <ul class="ml-4">
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Tableaux de bords multiples</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Calculs automatisé et en temps réel des résultats et KPIs</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Filtres durée, équipe, opérateur, ligne et article</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Fonction de comparaison des durées selectionnées</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.analyze_kpis.point_1') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.analyze_kpis.point_2') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.analyze_kpis.point_3') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.analyze_kpis.point_4') %></li>
                     </ul>
                 </div>
             </div>
@@ -84,12 +84,12 @@
         <div class="row screen-bloc pb-4">
             <div class="col-lg-5 offset-lg-1 text-left">
                 <br><br>
-               <h2 class="m-4">Organisez <br>vos Commandes</h2>
+               <h2 class="m-4"><%= t('.process_command.title').html_safe %></h2>
                <ul class="ml-4 text-leftt-4 my-4">
-                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> Gestion des clients</li>
-                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> Gestion des commandes client</li>
-                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> Tableau Kanban</li>
-                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> Délais de Livraison</li>
+                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> <%= t('.process_command.point_1') %></li>
+                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> <%= t('.process_command.point_2') %></li>
+                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> <%= t('.process_command.point_3') %></li>
+                    <li class="my-3"><i class="icon icon-Tag mr-3"></i> <%= t('.process_command.point_4') %></li>
                 </ul>
             </div>
             <div class="col-lg-6 text-center mb-4">
@@ -103,12 +103,12 @@
             <div class="col-lg-6 col-sm-pull-12 order-1 order-lg-2">
                 <div class="mr-4 mt-4">
                     <br>
-                    <h2 class="m-4">Maîtrisez vos stocks<br>en Direct</h2>
+                    <h2 class="m-4"><%= t('.process_stock.title').html_safe %></h2>
                     <ul class="ml-4">
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Multi-entrepôts</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Entrée / Sortie</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Bons de Livraison</li>
-                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Automatisme et Sync. avec la production</li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.process_stock.point_1') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.process_stock.point_2') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.process_stock.point_3') %></li>
+                        <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.process_stock.point_4') %></li>
                     </ul>
                 </div>
             </div>
@@ -116,11 +116,11 @@
         <div class="row screen-bloc">
             <div class="col-lg-5 offset-lg-2 text-left">
                 <br><br>
-               <h2 class="m-4">Votre Usine <br>partout ou vous êtes</h2>
+               <h2 class="m-4"><%= t('.leanios_features.title').html_safe %></h2>
                <ul class="ml-4 text-leftt-4 my-4">
-                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Toutes les fonctions</li>
-                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Tous les modules</li>
-                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> Compatibles avec tablets et smatphones</li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.leanios_features.point_1') %></li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.leanios_features.point_2') %></li>
+                    <li class="my-3 d-flex align-items-center"><i class="icon icon-Tag mr-3"></i> <%= t('.leanios_features.point_3') %></li>
                 </ul>
             </div>
             <div class="col-lg-5 text-center mb-4">

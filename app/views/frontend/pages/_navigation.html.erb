@@ -3,9 +3,9 @@
     <nav class="relative flex items-center justify-between sm:h-10 lg:justify-start" aria-label="Global">
       <div class="flex items-center flex-grow flex-shrink-0 lg:flex-grow-0">
         <div class="flex items-center justify-between w-full md:w-auto">
-          <a href="/">
+          <%= link_to frontend_root_path do %>
             <%= image_tag 'logo.png', class: "h-8 w-auto sm:h-10" %>
-          </a>
+          <% end %>
           
           <div class="-mr-2 flex items-center md:hidden">
             <button type="button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-expanded="false">
@@ -44,6 +44,16 @@
           <%= image_tag 'logo.png', class: "h-8 w-auto sm:h-10" %>
         </a>
         <h5>Leanios</h5>
+        <!-- Dropdown Trigger -->
+        <a class='dropdown-trigger btn ml-4' href='#' data-target='dropdown-mobile'><i class="material-icons right">expand_more</i><%= locale %></a>
+
+        <!-- Dropdown Structure -->
+        
+        <ul id='dropdown-mobile' class='dropdown-content'>
+            <% I18n.available_locales.each do |lcl| %>
+                <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale ) %></a></li>
+            <% end %>
+        </ul>
         <div class="-mr-2">
           <button id="toggle-mobile-menu" type="button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" style="position: absolute;top: 20px;right: 14px;">
             <!-- Heroicon name: outline/x -->

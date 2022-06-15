@@ -2,6 +2,14 @@ html {
   scroll-behavior: smooth;
 }
 
+.lang-switch{
+  z-index: 10;
+  border: 1px solid white;
+  position: absolute;
+  top : 12px;
+  right: 18px;
+}
+
 .screen-bloc{
   min-height: 78vh;
 }
@@ -68,7 +76,7 @@ html {
   text-transform: uppercase;
   display: inline-block;
   text-align: center;
-  padding: 1.6em;
+  padding: 1em;
   border-radius: 50%;
   background: linear-gradient(145deg, #110f76, #0e0d63);
   box-shadow:  20px 20px 60px #0c0a4f, 

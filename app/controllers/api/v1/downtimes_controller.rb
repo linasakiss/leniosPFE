@@ -21,7 +21,7 @@ module Api
         if @downtime.save
           render json: @downtime, status: :ok
         else
-          render json: @downtime.errors, status: :unprocessable_entity
+          render json: { errors: @downtime.errors }, status: :unprocessable_entity
         end
       end
 
@@ -30,7 +30,7 @@ module Api
         if @downtime.update(downtime_params)
           render json: @downtime, status: :ok
         else
-          render json: @downtime.errors, status: :unprocessable_entity
+          render json: { errors: @downtime.errors }, status: :unprocessable_entity
         end
       end
 
