@@ -1048,6 +1048,8 @@ fr:
       daily_production:
         average_production: Production Moyenne
         daily_production: Production Journalière
+      daily_productions_per_machine:
+        title: Production journalière par Ligne / Machine
       monthly_goal_rate:
         last_year: l'année dernière
         monthly_goal_rate: taux de réalisation d'objectif mensuel
@@ -1070,7 +1072,7 @@ fr:
         total: Total
         update: Valider
       topdowntime:
-        topdowntime: principaux temps d'arrêt
+        topdowntime: Principaux temps d'arrêt
     shared:
       blank:
         no_data: Pas de données pour la période ou les filtres selectionnés

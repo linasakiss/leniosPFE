@@ -51,6 +51,8 @@ class ConsumedArticle < ApplicationRecord
     return unless production.user.company.production_auto_sync_raw_material_stock
 
     transaction_quantity = quantity - transaction_quantity_created
+    return if transaction_quantity.zero?
+
     target_warehouse_id = product.default_warehouse_id || production.user.company.production_auto_sync_raw_material_default_warehouse_id
     Transaction.create(transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now)
   end
