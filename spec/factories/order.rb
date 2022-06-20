@@ -1,6 +1,8 @@
 FactoryBot.define do
   factory :order do |f|
-    f.number { Faker::Number.leading_zero_number }
+    f.number { Faker::Number.number(digits: 5) }
+    f.uuid { SecureRandom.uuid }
+    f.reference { Faker::Invoice.creditor_reference }
     f.customer { FactoryBot.create(:customer) }
     f.step { 0 }
     f.duedate { Faker::Date.forward(days: 10) }

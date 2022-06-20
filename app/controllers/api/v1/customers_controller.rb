@@ -7,7 +7,7 @@ module Api
       end
 
       def show
-        @customer = Customer.find_by(id: params[:id])
+        @customer = Customer.smart_find(params[:id])
         if @customer.nil?
           error_info = { error: 'customer-not-found' }
           render json: error_info.to_json, status: :not_found
@@ -21,23 +21,31 @@ module Api
         if @customer.save
           render json: @customer, status: :ok
         else
-          render json: @customer.errors, status: :unprocessable_entity
+          render json: { errors: @customer.errors }, status: :unprocessable_entity
         end
       end
 
       def update
-        @customer = Customer.find(params[:id])
+        @customer = Customer.smart_find(params[:id])
         if @customer.update(customer_params)
           render json: @customer, status: :ok
         else
-          render json: @customer.errors, status: :unprocessable_entity
+          render json: { errors: @customer.errors }, status: :unprocessable_entity
         end
       end
 
       private
 
       def customer_params
-        params.require(:customer).permit(:name, :contact_name, :telephone, :email, :note)
+        params.require(:customer).permit(
+          :uuid,
+          :reference,
+          :name,
+          :contact_name,
+          :telephone,
+          :email,
+          :note
+        )
       end
     end
   end

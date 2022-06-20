@@ -20,7 +20,6 @@ Rails.application.routes.draw do
 
     scope '/:locale', constraints: { locale: /(#{BIVISION_AVAILABLE_LANGUAGES.join('|')})/ } do
       root 'frontend/pages#index', as: :frontend_root
-      get 'under_construction', to: 'frontend/pages#under_construction'
       scope module: :frontend do
         get 'who_are_we', to: 'pages#who_are_we'
         get 'cookies_consent', to: 'pages#cookies_consent'
@@ -242,6 +241,7 @@ Rails.application.routes.draw do
         get 'productions_per_family'
         get 'monthly_goal_rate'
         get 'daily_production'
+        get 'topdowntime'
       end
 
       resources :goals, except: [:show] do
@@ -279,6 +279,7 @@ Rails.application.routes.draw do
     # Ordering : Orders Management
     scope module: :ordering do
       resources :customers
+      resources :customers_imports, only: %i[new create]
       resources :orders do
         member do
           put 'set_to_production'
@@ -379,6 +380,10 @@ Rails.application.routes.draw do
         resources :customers
         post 'ot/counter', to: 'otcount#create'
         resources :downtimes
+        resources :orders do
+          resources :workorders
+        end
+        resources :machines
       end
     end
   end

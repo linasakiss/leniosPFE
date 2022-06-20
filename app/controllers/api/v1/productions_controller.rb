@@ -21,7 +21,7 @@ module Api
         if @production.save
           render json: @production, status: :ok
         else
-          render json: @production.errors, status: :unprocessable_entity
+          render json: { errors: @production.errors }, status: :unprocessable_entity
         end
       end
 
@@ -30,7 +30,7 @@ module Api
         if @production.update(production_params)
           render json: @production, status: :ok
         else
-          render json: @production.errors, status: :unprocessable_entity
+          render json: { errors: @production.errors }, status: :unprocessable_entity
         end
       end
 

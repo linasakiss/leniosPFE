@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-describe '/api/v1/productions', type: :request do
+describe '/api/v1/downtimes ', type: :request do
   include SpecHelpers
   include ApiHelpers
 

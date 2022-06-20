@@ -1,4 +1,4 @@
-<div class="panel mt-4 lg:col-span-2" id="production-per_user">
+<div class="panel mt-4 lg:col-span-2" id="production-per-user">
   <div class="panel-heading">
     <h4><%= t('.production_per_operator') %></h4>
 
@@ -12,9 +12,9 @@
       <br>
       <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
         <div class="field max-w-lg mx-auto">
-            <%= f.label :excluded_resources, t('.excluded_resources') %><br>
-            <%= f.collection_select :reports_excluded_user_ids, User.with_any_role(:production, :production_admin), :id, :full_name, {}, :multiple => 'true' %>
-            <%= f.submit t('.update'), class: 'btn' %><br>
+          <%= f.label :excluded_resources, t('.excluded_resources') %><br>
+          <%= f.collection_select :reports_excluded_user_ids, User.with_any_role(:production, :production_admin), :id, :full_name, {}, :multiple => 'true' %>
+          <%= f.submit t('.update'), class: 'btn' %><br>
         </div>
       <% end %>
     </div>

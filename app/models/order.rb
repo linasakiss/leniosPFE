@@ -17,6 +17,8 @@ class Order < ApplicationRecord
 
   validates :customer, presence: true, if: -> { !internal }
   validates :duedate, presence: true
+  validates :number, uniqueness: true
+  validates :reference, uniqueness: { allow_blank: true }
 
   after_commit :assign_number_and_status, on: :create
 
@@ -45,6 +47,16 @@ class Order < ApplicationRecord
     workorder_productions.where(product: product).sum(:quantity)
   end
 
+  def self.smart_find(identifier)
+    if /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.match?(identifier.to_s.downcase)
+      find_by(uuid: identifier.to_s.downcase)
+    elsif /^\d+/.match?(identifier.to_s.downcase)
+      find_by(number: identifier)
+    else
+      find_by(reference: identifier.to_s)
+    end
+  end
+
   def beautiful_number
     number.to_s.rjust(4, '0')
   end
@@ -57,9 +69,13 @@ class Order < ApplicationRecord
   def assign_number_and_status
     return if rake_command?
 
-    number = Order.maximum(:number).to_i + 1
-    update(number: number, color: choose_color(number))
-    pending!
+    if number.blank?
+      new_number = Order.maximum(:number).to_i + 1
+      update(number: new_number)
+    end
+
+    update(color: choose_color(number))
+    pending! if step.blank?
   end
 
   def choose_color(number)
