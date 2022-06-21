@@ -75,7 +75,7 @@ jobs:
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
       run: |
         export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
-        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d(-alpha.\d\d?)?")
+        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d(-alpha(.\d\d)?)?")
         echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
         make push_chart
     - name: Stage K8s Deployment
