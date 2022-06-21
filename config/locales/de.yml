@@ -1048,6 +1048,8 @@ de:
       daily_production:
         average_production: Durchschnittliche Produktion
         daily_production: Tägliche Produktion
+      daily_productions_per_machine:
+        title: Tägliche Produktion per Linie / Maschine
       monthly_goal_rate:
         last_year: Letztes Jahr
         monthly_goal_rate: Monatliche Zielerreichungsquote

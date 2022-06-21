@@ -1,17 +1,10 @@
-<div class="panel mt-4 lg:col-span-2">
+<div class="panel mt-4 lg:col-span-4">
   <div class="panel-heading">
     <h4><%= t('.topdowntime') %></h4>
   </div>
   <div class="panel-body">
-
-   
-
-    <%= column_chart @chart, library: { animation: { easing: 'easeOutQuart' } }, height: "230px", zeros: true, id: 'topdowntime', stacked: true %>  
+    <%= column_chart @chart, library: { animation: { easing: 'easeOutQuart' } }, height: "350px", zeros: true, id: 'topdowntime', stacked: true %>  
   </div>
 </div>
-
- <% if false %>
-re = {"Nettoyage"=>14.0, "Manque d'effectif"=>13.0, "Arrêt Matière première"=>13.0, "Réglages et changement de série"=>1.0}
-  <% end %>
 
  
