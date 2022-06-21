@@ -9,6 +9,10 @@ end
 
 gem 'active_model_serializers', '~> 0.10.0'
 
+gem 'influxdb-client'
+
+gem 'influxdb-client-apis'
+
 gem 'acl9', '~> 3.2', '>= 3.2.0'
 
 gem 'async_view', path: 'async_view'

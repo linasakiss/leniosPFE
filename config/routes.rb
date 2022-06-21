@@ -379,6 +379,7 @@ Rails.application.routes.draw do
         end
         resources :products
         resources :customers
+        post 'ot/counter', to: 'otcount#create'
         resources :downtimes
         resources :orders do
           resources :workorders
