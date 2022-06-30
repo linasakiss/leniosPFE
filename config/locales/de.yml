@@ -527,6 +527,7 @@ de:
       suppliers:
         index: Lieferanten
       users:
+        import_users: Benutzer importieren
         index: Benutzer
       warehouses:
         edit: Ändern
@@ -863,7 +864,8 @@ de:
         back: Zurück
         edit_user: Benutzer bearbeiten
       index:
-        active: Aktive Benutzer
+        active: Aktive Benutzern
+        import_users: Benutzer importieren
         no_users_found: keine Benutzer gefunden
         pending: Nutzereinladungen
         users_list: Liste aller Benutzer
@@ -889,7 +891,20 @@ de:
       update_avatar:
         notice: Ihr Profilbild wurde erfolgreich aktualisiert
       update_password:
-        notice: Das Passwort wurde erfolgreich geändert
+        notice: Der Passwort wurde erfolgreich geändert
+      update_roles:
+        user_not_updated: Benutzer nicht aktualisiert!
+        user_updated: Benutzer erfolgreich aktualisiert
+    users_imports:
+      create:
+        alert: 'Einige Fehler beim Importieren der Zeilen : '
+        notice: Benutzer wurden erfolgreich importiert!
+      new:
+        back: Zurück
+        error: Error!
+        import: Importieren
+        note_html: Importieren Sie .xls- oder .xlsx-Dateien, indem Sie <b> firstname </b> , <b> lastname </b> , <b> email </b> in die Kopfzeilen einfügen.
+        title: Importieren Sie Benutzer aus einer externen Datei
     versions:
       changes_header_production:
         change_requestor: Verantwortlich
@@ -1301,6 +1316,9 @@ de:
   importers:
     customers_import:
       load_imported_customers:
+        error_note: als Header in der hochgeladenen Datei nicht vorhanden ist, überprüfen Sie bitte die Rechtschreibung.
+    users_import:
+      load_imported_users:
         error_note: als Header in der hochgeladenen Datei nicht vorhanden ist, überprüfen Sie bitte die Rechtschreibung.
   layouts:
     backend:

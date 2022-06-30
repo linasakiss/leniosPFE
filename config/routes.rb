@@ -180,9 +180,11 @@ Rails.application.routes.draw do
       end
 
       resources :delivery_notes
+      resources :users_imports, only: %i[new create]
 
       resources :users do
         member do
+          patch 'update_roles'
           patch 'update_avatar', constraints: { format: :js }
           patch 'update_password'
           put 'accept'

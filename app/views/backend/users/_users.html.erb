@@ -13,7 +13,27 @@
           <td><%= link_to user.email, user %></td>
           <td><%= user.firstname %></td>
           <td><%= user.lastname %></td>
-           <td> <% user.roles.each do |role| %><br/><div class="chip cyan lighten-1 white-text"><%= role.translated_name %></div><% end %></td>
+          <td>
+              <% if user_has_role_admin? %>
+                <% if user.roles.empty? %> 
+                  <%= form_with model: user, local: true, url: update_roles_user_path(user) do |f| %> 
+                    <div class="field">
+                      <%= f.collection_select( :role_ids, @current_company.company_type.available_roles, :id, :translated_name, {}, multiple: true) %>
+                    </div></td>
+                    <td><div class="actions">
+                      <button class="btn-floating waves-effect waves-light btn ml-2 " > 
+                        <i class="material-icons"> check </i> 
+                        <%= f.submit %>
+                      </button>   
+                    </div>
+                  <% end %>
+                 <% else %>
+                 <% user.roles.each do |role| %>
+                    <div class="chip cyan lighten-1 white-text"><%= role.translated_name %></div>
+                  <% end %>
+                <% end %>
+              <% end %>
+             </div></td>
         </tr>
       <% end %>
   </tbody>

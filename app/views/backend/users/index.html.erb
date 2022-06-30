@@ -15,6 +15,7 @@
         <h4><%= t('.users_list') %><span class="badge">total <%= @users.count %></span></h4>
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_user_path, class: "btn-floating #{ 'pulse' unless User.any? }" %>
+            <%= link_to icon('upload'), new_users_import_path, class: "btn-floating waves-effect waves-light btn ml-2 tooltipped", "data-position": "bottom", "data-tooltip": t('.import_users') %>
         </div>
     </div>
     <div class="panel-body">
