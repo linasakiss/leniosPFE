@@ -12,7 +12,7 @@ class BackendController < ApplicationController
 
   access_control do
     allow logged_in
-    deny :read_only, only: %i[edit update_logo update_picture create_warehouse_product create_global add_production to_production to_pending update_workorder add_workorder add_demand update_demand duplicate set_to_production set_to_pending set_to_stocked set_to_delivered set_to_archived confirm create update destroy receive]
+    deny :read_only, only: %i[edit update_logo update_picture create_warehouse_product create_global add_production to_production to_pending update_workorder add_workorder add_demand update_demand duplicate set_to_production set_to_pending set_to_stocked set_to_delivered set_to_archived confirm create update destroy receive update_roles]
   end
 
   def default_url_options

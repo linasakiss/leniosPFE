@@ -41,6 +41,15 @@ module Bi
       render partial: 'daily_production'
     end
 
+    def daily_productions_per_machine
+      @daily_productions = Machine.all.map do |machine|
+        { name: machine.name,
+          data: machine.productions.joins(:product).where('products.is_final_product = ?', 'true').group_by_day(:date).filtred_params(params).sum(:quantity) }
+      end
+
+      render partial: 'daily_productions_per_machine'
+    end
+
     def topdowntime
       downtimes = Downtime.joins(:downtime_issue).filtred_params(params).group('downtime_issues.id').sum(:duration)
       sorted_downtimes = downtimes.sort_by { |_k, v| v }[0..9].reverse.to_h

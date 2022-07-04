@@ -180,9 +180,11 @@ Rails.application.routes.draw do
       end
 
       resources :delivery_notes
+      resources :users_imports, only: %i[new create]
 
       resources :users do
         member do
+          patch 'update_roles'
           patch 'update_avatar', constraints: { format: :js }
           patch 'update_password'
           put 'accept'
@@ -241,6 +243,7 @@ Rails.application.routes.draw do
         get 'productions_per_family'
         get 'monthly_goal_rate'
         get 'daily_production'
+        get 'daily_productions_per_machine'
         get 'topdowntime'
       end
 
@@ -279,6 +282,7 @@ Rails.application.routes.draw do
     # Ordering : Orders Management
     scope module: :ordering do
       resources :customers
+      resources :customers_imports, only: %i[new create]
       resources :orders do
         member do
           put 'set_to_production'
@@ -377,6 +381,7 @@ Rails.application.routes.draw do
         end
         resources :products
         resources :customers
+        post 'ot/counter', to: 'otcount#create'
         resources :downtimes
         resources :orders do
           resources :workorders

@@ -146,7 +146,6 @@ class Production < ApplicationRecord
 
   def apply_company_automation_settings
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
-    create_raw_material_transactions if user.company.production_auto_sync_raw_material_stock
   end
 
   def remove_related_transactions
@@ -163,7 +162,7 @@ class Production < ApplicationRecord
 
   private
 
-  # Move this function to consumed_articles
+  # Deprecated | Moved to consumed_articles Model | This function needs to be removed after testing in prod
   def create_raw_material_transactions
     product.final_product_associations.includes(:component).find_each do |association|
       target_warehouse_id = association.component.default_warehouse_id || user.company.production_auto_sync_raw_material_default_warehouse_id

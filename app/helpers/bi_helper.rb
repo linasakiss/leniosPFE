@@ -55,4 +55,8 @@ module BiHelper
       concat content_tag :span, " (#{'+ ' if raw_change.positive?}#{formatted_raw_change})", class: 'grey-text'
     end
   end
+
+  def goals_monthly_marker
+    Time.zone.now.day / ((Time.zone.now.end_of_month - Time.zone.now.beginning_of_month) / 1.day) * 100
+  end
 end

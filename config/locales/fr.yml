@@ -468,6 +468,7 @@ fr:
         configuration: Configuration de
         edit: Modifier
       customers:
+        import_customers: Importer Clients
         index: Clients
       dashboard: Acceuil
       delivery_notes:
@@ -526,6 +527,7 @@ fr:
       suppliers:
         index: Fournisseurs
       users:
+        import_users: importer des utilisateurs
         index: Utilisateurs
       warehouses:
         edit: Modifier
@@ -863,6 +865,7 @@ fr:
         edit_user: Modifier l'utilisateur
       index:
         active: Utilisateurs Actifs
+        import_users: importer des utilisateurs
         no_users_found: aucun utilisateur trouvé
         pending: Invitations en Attente
         users_list: Liste des Utilisateurs
@@ -889,6 +892,19 @@ fr:
         notice: Votre image de profil a été actualisée avec succès
       update_password:
         notice: Le mot de passe a été changé avec succés
+      update_roles:
+        user_not_updated: Utilisateur non mis à jour!
+        user_updated: Utilisateur mis a jour avec succès
+    users_imports:
+      create:
+        alert: 'Quelques erreurs en important les lignes : '
+        notice: utilisateurs on été importés avec succès!
+      new:
+        back: Retour
+        error: Erreur!
+        import: Importer
+        note_html: Importer les fichiers .xls ou .xlsx en mettant <b> firstname </b> , <b> lastname </b> , <b>  email </b> dans les en-têtes.
+        title: Importer des Utilisateurs Depuis un Fichier externe
     versions:
       changes_header_production:
         change_requestor: Responsable
@@ -1047,6 +1063,8 @@ fr:
       daily_production:
         average_production: Production Moyenne
         daily_production: Production Journalière
+      daily_productions_per_machine:
+        title: Production journalière par Ligne / Machine
       monthly_goal_rate:
         last_year: l'année dernière
         monthly_goal_rate: taux de réalisation d'objectif mensuel
@@ -1069,7 +1087,7 @@ fr:
         total: Total
         update: Valider
       topdowntime:
-        topdowntime: principaux temps d'arrêt
+        topdowntime: Principaux temps d'arrêt
     shared:
       blank:
         no_data: Pas de données pour la période ou les filtres selectionnés
@@ -1295,6 +1313,13 @@ fr:
         Terms_of_service: Condition d'utilisation
         apply_for_bivision: Déposer une demande pour utiliser
         bivision_power: Vos premiers pas vers l'industrie 4.0
+  importers:
+    customers_import:
+      load_imported_customers:
+        error_note: n'existe pas en tant qu'en-tête dans le fichier téléchargé, merci de vérifier l'orthographe.
+    users_import:
+      load_imported_users:
+        error_note: n'existe pas en tant qu'en-tête dans le fichier téléchargé, merci de vérifier l'orthographe.
   layouts:
     backend:
       invoices_delayed: Vos factures sont en retard de paiement! Merci de prévenir le responsable.
@@ -1619,6 +1644,7 @@ fr:
         back: Retour
       index:
         add_customer: Ajouter un client
+        import_customers: Importer Clients
         no_customers: Aucun client dans la base de données. Ajouter tout d'abord un Client.
         panel_heading: Liste des Clients
       new:
@@ -1629,6 +1655,15 @@ fr:
       update:
         alert: Un problèmee est survenu, le client n'a pas été modifié
         notice: Client a été modifié avec succès
+    customers_imports:
+      create:
+        notice: Clients ont été importés avec succès
+      new:
+        back: retour
+        error: erreur
+        import: Importer
+        note_html: Importer les fichiers .csv ou .xls ou .xlsx en mettant dans les en-têtes  <b> name </b>, <b> contact_name </b>,<b> email </b> and <b> telephone </b>
+        title: Importer des Clients depuis un Fichier externe
     orders:
       board:
         add_order: Ajouter une nouvelle commande
