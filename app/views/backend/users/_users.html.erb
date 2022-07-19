@@ -17,8 +17,8 @@
               <% if user_has_role_admin? %>
                 <% if user.roles.empty? %> 
                   <%= form_with model: user, local: true, url: update_roles_user_path(user) do |f| %> 
-                    <div class="field">
-                      <%= f.collection_select( :role_ids, @current_company.company_type.available_roles, :id, :translated_name, {}, multiple: true) %>
+                    <div class="field" id="roles">
+                      <%= f.collection_select( :role_ids, @current_company.company_type.available_roles, :id, :translated_name, {}, multiple: true, class:"roles") %>
                     </div></td>
                     <td><div class="actions">
                       <button class="btn-floating waves-effect waves-light btn ml-2 " > 
