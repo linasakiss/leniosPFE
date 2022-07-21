@@ -19,6 +19,8 @@ class User < ApplicationRecord
   scope :active, -> { where(pending: false, password_changed: true) }
   scope :pending, -> { where(pending: true) }
 
+  scope :production_operators, -> { with_any_role(:production, :production_admin) }
+
   after_commit :assign_default_role, on: :create
   before_create :assign_company
 

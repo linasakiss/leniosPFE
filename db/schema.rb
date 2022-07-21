@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_06_07_090607) do
+ActiveRecord::Schema.define(version: 2022_06_28_094821) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -129,6 +129,7 @@ ActiveRecord::Schema.define(version: 2022_06_07_090607) do
     t.string "address"
     t.jsonb "settings", default: "{}", null: false
     t.jsonb "features", default: "{}", null: false
+    t.boolean "connected_factory", default: false
     t.index ["company_type_id"], name: "index_companies_on_company_type_id"
     t.index ["uuid"], name: "index_companies_on_uuid", unique: true
   end
@@ -243,6 +244,7 @@ ActiveRecord::Schema.define(version: 2022_06_07_090607) do
     t.bigint "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "status", default: 0
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
     t.index ["machine_id"], name: "index_downtimes_on_machine_id"
@@ -328,10 +330,16 @@ ActiveRecord::Schema.define(version: 2022_06_07_090607) do
     t.integer "sort"
     t.boolean "deleted", default: false
     t.string "reference"
+    t.boolean "ot_counter_active", default: false
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
+  end
+
+  create_table "my_metrics", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "operations", force: :cascade do |t|
@@ -376,7 +384,6 @@ ActiveRecord::Schema.define(version: 2022_06_07_090607) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end
@@ -506,6 +513,8 @@ ActiveRecord::Schema.define(version: 2022_06_07_090607) do
     t.float "weight"
     t.float "performance"
     t.float "quality"
+    t.integer "status", default: 0
+    t.jsonb "ot_data", default: {}, null: false
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["order_id"], name: "index_productions_on_order_id"

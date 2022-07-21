@@ -7,10 +7,10 @@ describe '/api/v1/productions', type: :request do
   before do
     setup_account
     seed_app
-    seed_production
     seed_product
-    seed_machine
+    seed_machines
     seed_user
+    seed_production
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 

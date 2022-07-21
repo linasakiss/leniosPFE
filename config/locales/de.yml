@@ -625,7 +625,9 @@ de:
       create:
         notice: Vorgang wurde erfolgreich erstellt.
       form:
+        instructions: Anweisungen
         machine: Maschine / Arbeitstation / Produktionsline
+        upload_file: Anweisungen als PDF hochladen
       nested_machines_form:
         add_machine: Andere Arbeitstation
         choose_machine: Maschine auswählen
@@ -1450,11 +1452,25 @@ de:
     operator_views:
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
+      open_downtime_form:
+        choose_collaborator: Maschinenbediener / Team auswählen
+        choose_downtime_issue: Art der Ausfallzeit wählen
+        planned_downtime: Geplante Ausfallzeit?
+      open_production_form:
+        choose_operator: Machinenbediener / team auswählen
+        choose_workrorder: Arbeitauftrag auswählen
+      open_productions_and_downtimes:
+        close: Schließen
       pending_workorder:
         tooltip:
           already_produced: Bereits produzierte Menge
           ordered_quantity: Bestellmenge
           start_production: Produktion starten
+      production_form:
+        choose_unit: Einheit auswählen
+        close: Fermer
+        this_product_has_no_components_defined: Stückliste / struktur undefiniert
+        update_production: Produkion bearbeiten
       production_workorder:
         add_production: " Produktionsbericht hinzufügen"
         back: zurück
@@ -1468,6 +1484,12 @@ de:
         close: Schließen
         in_production: In Produktion
         pending: Warteschlange
+      update_open_downtime:
+        success: Die Ausfallzeit wurde erfolgreich bearbeitet
+      update_open_production:
+        success: Der Produktionsbericht wurde erfolgreich bearbeitet.
+      update_production:
+        success: Produktion erfolgreich bearbeitet
     productions:
       consumed_articles:
         nothing_consumed: Kein Material verbraucht
@@ -1533,6 +1555,8 @@ de:
       destroy:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
+      machine:
+        no_workorders: Es steht kein Arbeitsauftrag aus
       open_workorders:
         final_product_workorders: Externe Arbeitsaufträge
         internal_workorders: Interne Arbeitsaufträge
@@ -1554,7 +1578,6 @@ de:
         close: Schließen
         done: Beendet
         in_production: In Produktion
-        no_workorders: Es steht kein Arbeitsauftrag aus
         note: Hinweis
         production_notice: Produktionshinweis
         smart_planner: Smart Planner

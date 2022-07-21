@@ -625,7 +625,9 @@ fr:
       create:
         notice: Opération a été ajoutée avec succés
       form:
+        instructions: Instructions
         machine: Machine / Station / Ligne de production
+        upload_file: Télecharger les Instructions comme fichier PDF
       nested_machines_form:
         add_machine: Ajouter Station
         choose_machine: Choisir machine
@@ -1067,7 +1069,7 @@ fr:
         title: Production journalière par Ligne / Machine
       monthly_goal_rate:
         last_year: l'année dernière
-        monthly_goal_rate: taux de réalisation d'objectif mensuel
+        monthly_goal_rate: Taux de réalisation d'objectif mensuel
       productions_per_family:
         exclude_description: Exclure des familles d'articles  du rapport
         excluded_resources: familles exclus
@@ -1394,7 +1396,7 @@ fr:
       create_global:
         notice: temps d'arrêt global créer
       destroy:
-        notice: le Temps d'arrêt a été supprimé avec succès
+        notice: le Temps d'arrêt a été modifié avec succès
       downtime:
         confirm_delete: Êtes vous sûre de vouloir supprimer ce temps d'arrêt ?
       edit:
@@ -1450,11 +1452,25 @@ fr:
     operator_views:
       add_production:
         success: Rapport de Production a été ajouté avec succés
+      open_downtime_form:
+        choose_collaborator: Choisir Opérateur / Équipe
+        choose_downtime_issue: Choisir le type d'arrêt
+        planned_downtime: Arrêt planifié ?
+      open_production_form:
+        choose_operator: Choisir l'operateur / Equipe
+        choose_workrorder: Choisir l'O.F
+      open_productions_and_downtimes:
+        close: fermer
       pending_workorder:
         tooltip:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
           start_production: Commencer la production
+      production_form:
+        choose_unit: choisir l'unité
+        close: Fermer
+        this_product_has_no_components_defined: Nomenclature du produit non définit
+        update_production: Mettre à jour la Production
       production_workorder:
         add_production: " Ajouter une production"
         back: retour
@@ -1468,6 +1484,12 @@ fr:
         close: Fermer
         in_production: En Production
         pending: En Attente
+      update_open_downtime:
+        success: La production a été mise à jour avec succés
+      update_open_production:
+        success: La production a été mise à jour avec succés
+      update_production:
+        success: La production a été mise à jour avec succès!
     productions:
       consumed_articles:
         nothing_consumed: Aucuns articles consommés
@@ -1533,6 +1555,8 @@ fr:
       destroy:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
+      machine:
+        no_workorders: Aucun Ordre de Fabrication n'est en attente
       open_workorders:
         final_product_workorders: OF Externes
         internal_workorders: OF Internes
@@ -1554,7 +1578,6 @@ fr:
         close: Fermer
         done: Terminé
         in_production: En Production
-        no_workorders: Aucun Ordre de Fabrication n'est en attente
         note: Notice
         production_notice: Notice de production
         smart_planner: Smart Planner

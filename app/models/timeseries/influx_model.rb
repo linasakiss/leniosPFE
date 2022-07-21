@@ -5,6 +5,9 @@ module Timeseries
     include ActiveModel::Model
 
     attr_accessor :processed
+
+    attr_accessor :speed
+
     def initialize(company_subdomain)
       @company_subdomain = company_subdomain
       @org = ENV.fetch('INFLUXDB_ORGANIZATION') || 'Leanios'
@@ -54,6 +57,24 @@ module Timeseries
       end
     end
 
+    def valid?(data)
+      self.class.non_optional_fields.each do |field|
+        errors.add(field, 'must be present') if data.dig(field.to_sym).blank?
+      end
+      return unless data.dig(:timestamp)
+
+      errors.add(:timestamp, 'is not valid, it should be in UNIX format (precision: seconds). exp: 1653319231') unless data.dig(:timestamp).is_a?(Integer) && data.dig(:timestamp).to_s.length == 10
+    end
+
+    def formatted_data(data)
+      {
+        name: name,
+        tags: { processed: 'false', speed: '0' }.merge(format_tags(data)),
+        fields: format_measurements(data),
+        time: data.dig(:timestamp) || Time.zone.now.to_i
+      }
+    end
+
     def create(json_data)
       write_api = @client.create_write_api
       if json_data['_json']&.is_a?(Array)
@@ -62,7 +83,8 @@ module Timeseries
           write_api.write(data: formatted_data(data), bucket: @company_subdomain, org: @org) if errors.empty?
         end
       else
-        erros.add(:base, 'payload is invalid, JSON objetcs must be wrapped in []')
+        valid?(json_data)
+        write_api.write(data: formatted_data(json_data), bucket: @company_subdomain, org: @org) if errors.empty?
       end
 
       errors.empty? ? true : false
@@ -78,7 +100,7 @@ module Timeseries
 
     def format_tags(data)
       tag_names.each_with_object({}) do |tag_name, hash|
-        hash[tag_name] = data.dig(tag_name.to_sym)
+        hash[tag_name.to_sym] = data.dig(tag_name.to_sym) if data.dig(tag_name.to_sym)
       end
     end
 
@@ -99,13 +121,21 @@ module Timeseries
       clean @client.create_query_api.query(query: query, org: @org)
     end
 
-    def valid?(data)
-      self.class.non_optional_fields.each do |field|
-        errors.add(field, 'must be present') if data.dig(field.to_sym).blank?
-      end
-      return unless data.dig(:timestamp)
+    def delete(uuid)
+      client_delete = InfluxDB2::Client.new(
+        @host,
+        @token,
+        bucket: @company_subdomain,
+        org: @org,
+        precision: InfluxDB2::WritePrecision::SECOND,
+        use_ssl: false
+      )
 
-      errors.add(:timestamp, 'is not valid, it should be in UNIX format (precision: seconds). exp: 1653319231') unless data.dig(:timestamp).is_a?(Integer) && data.dig(:timestamp).to_s.length == 10
+      client_delete.create_delete_api.delete(
+        DateTime.rfc3339('2010-02-03T04:05:06+07:00'),
+        DateTime.rfc3339('2200-03-03T04:05:06+07:00'),
+        predicate: "\"uuid\" = \"#{uuid}\""
+      )
     end
 
     private
@@ -114,13 +144,6 @@ module Timeseries
       result.map do |_k, v|
         v.records&.map { |record| record.values }
       end&.flatten
-    end
-
-    def formatted_data(data)
-      { name: name,
-        tags: { processed: false }.merge(format_tags(data)),
-        fields: format_measurements(data),
-        time: data.dig(:timestamp) || Time.zone.now.to_i }
     end
 
     def validate_client_db_params

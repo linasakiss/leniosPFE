@@ -2,7 +2,9 @@ class ConsumedArticle < ApplicationRecord
   belongs_to :production
   belongs_to :product
 
-  validates :product_id, uniqueness: { scope: :production_id } # rubocop:disable Rails/UniqueValidationWithoutIndex
+  # rubocop:disable Rails/UniqueValidationWithoutIndex
+  validates :product_id, uniqueness: { scope: :production_id }
+  # rubocop:enable Rails/UniqueValidationWithoutIndex
   validates :quantity, presence: true
 
   after_commit :create_transactions, on: :create

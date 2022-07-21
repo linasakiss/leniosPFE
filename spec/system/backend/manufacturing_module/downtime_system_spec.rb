@@ -5,7 +5,7 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
-    seed_machine
+    seed_machines
     seed_downtime_issue
     Apartment::Tenant.switch(@current_company.subdomain) do
       @user.add_role(:production)

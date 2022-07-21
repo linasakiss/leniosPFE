@@ -17,6 +17,12 @@ module Manufacturing
       @users = User.with_any_role(:production, :production_admin)
     end
 
+    def machine
+      @machine = Machine.find params[:id]
+
+      render partial: 'machine'
+    end
+
     def aps_board
       workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(orders: { step: %w[production pending] }, machine_id: nil)
       @open_workorders = workorders.order('orders.duedate').external.reject(&:complete?)

@@ -34,6 +34,10 @@ class Workorder < ApplicationRecord
 
   after_initialize :find_product_id
 
+  def name
+    "#{product.name} | #{order.customized_number} "
+  end
+
   def find_product_id
     return if product_id
 

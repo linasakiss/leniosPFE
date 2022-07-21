@@ -1,0 +1,8 @@
+$('#production-modal').html("<%= j render 'production_form', form_url: update_production_operator_view_path(@machine, @production)  %>");
+
+$(".select2").select2();
+$('select').formSelect();
+
+$('.collapsible').collapsible();
+
+$('.collapsible.expandable').collapsible({accordion: false});

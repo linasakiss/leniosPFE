@@ -43,23 +43,7 @@ $(document).ready(function(){
     elmnt.scrollIntoView({block: 'end'});
   }
 
-  // Render async BI
-
-  document.addEventListener("bi-report-loaded", function(event) {
-    
-    // Toggle Div
-    var toggles = document.getElementsByClassName("toggle-div");
-    Array.prototype.forEach.call(toggles, function(element) {
-      element.onclick = function(){
-        var target_div = element.dataset.target;
-        document.getElementById(target_div).classList.toggle('hide');
-      };
-    });
-
-    // Materialize select
-    var elems = document.querySelectorAll('select');
-    var instances = M.FormSelect.init(elems, {});
-  });
+ 
 
   // checkbox toggle div
   $('.checkbox-toggle-div').change(function(){
@@ -118,4 +102,29 @@ document.addEventListener('DOMContentLoaded', function() {
   var instances = M.FloatingActionButton.init(elems, {
     direction: 'bottom'
   });
+});
+
+ // Render async BI
+
+ document.addEventListener("bi-report-loaded", function(event) {
+    
+  // Toggle Div
+  var toggles = document.getElementsByClassName("toggle-div");
+  Array.prototype.forEach.call(toggles, function(element) {
+    element.onclick = function(){
+      var target_div = element.dataset.target;
+      document.getElementById(target_div).classList.toggle('hide');
+    };
+  });
+
+  // Materialize select
+  var elems = document.querySelectorAll('select');
+  var instances = M.FormSelect.init(elems, {});
+});
+
+// Render Async Production board
+
+document.addEventListener("machine-loaded", function(event) {
+  var elems = document.querySelectorAll('.tooltipped');
+  M.Tooltip.init(elems, {});
 });

@@ -5,7 +5,7 @@ RSpec.describe 'Machine management', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
-    seed_machine
+    seed_machines
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 

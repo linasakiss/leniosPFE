@@ -3,6 +3,7 @@ class Company < ApplicationRecord
   include Storext.model
   store :settings, coder: JSON
   store :features, coder: JSON
+  store_accessor :features
 
   EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
 

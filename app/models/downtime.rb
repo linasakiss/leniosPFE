@@ -1,13 +1,17 @@
 class Downtime < ApplicationRecord
-  belongs_to :downtime_issue
+  enum status: { complete: 0, open: 1 }
+
+  belongs_to :downtime_issue, optional: true
   belongs_to :machine
-  belongs_to :user
+  belongs_to :user, optional: true
 
   has_many :downtimes_workorders, dependent: :destroy
   has_many :workorders, through: :downtimes_workorders, dependent: :destroy
 
   validates :duration, presence: true
   validates :end_datetime, presence: true
+  validates :user, presence: true, if: -> { complete? }
+  validates :downtime_issue, presence: true, if: -> { complete? }
 
   scope :recent, -> { where('end_datetime >= ?', Time.zone.today.beginning_of_day) }
   scope :unplanned, -> { where(planned: false) }
@@ -16,6 +20,14 @@ class Downtime < ApplicationRecord
   scope :unplanned_affecting_performance, -> { includes(:downtime_issue).where(planned: false, downtime_issues: { oee_type: :affecting_performance }) }
 
   after_create :associate_workorders
+
+  def started_at
+    end_datetime - duration.hours
+  end
+
+  def finished_at
+    end_datetime
+  end
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -32,6 +44,8 @@ class Downtime < ApplicationRecord
   end
 
   def associate_workorders
+    return unless complete?
+
     workorders << machine.workorders
   end
 

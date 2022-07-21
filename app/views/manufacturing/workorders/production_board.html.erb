@@ -41,33 +41,7 @@
     </h5>
 
     <% @machines.each do |machine| %>
-      <div class="col s12 m12 l6" id="machine-<%= machine.id %>">
-        <div class="drop-column machine bg-gray-50 shadow-lg rounded-xl">
-          <div class="machine-header rounded-t-xl py-1">
-            <h5><%= machine.name %></h5>
-            
-            <%= link_to icon('trending_down'), new_machine_downtime_path(machine, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>
-            <%= link_to icon('airplay'), operator_view_path(machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view') if @current_company.manufacturing_operator_view_feature %>
-            <div class="downtime-dots">
-              <% machine.downtimes.recent.each do |downtime| %>
-                <span class="dot tooltipped" data-position="top"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue.safe_name} | #{downtime.user.full_name}" %>"></span>
-              <% end %>
-            </div>
-
-          </div>
-          <div class="workorders">
-            <%= render machine.workorders %>
-            <% if machine.workorders.blank? %>
-              <br><br>
-              <div class="center-align">
-                <%= icon('block', 'large grey-text') %>
-                <br>
-                <%= t('.no_workorders') %>
-              </div>
-            <% end %>
-          </div>
-        </div>
-      </div>
+      <%= render_async machine_production_board_path(machine), interval: 30000, event_name: "machine-loaded"  %>
     <% end %>
   </div>
 
@@ -141,3 +115,5 @@
     <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
   </div>
 </div>
+
+<%= content_for :render_async %>

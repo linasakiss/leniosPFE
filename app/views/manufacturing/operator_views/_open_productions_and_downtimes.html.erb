@@ -1,0 +1,19 @@
+<% @machine.productions.open.order(date: :asc).each do |production| %>
+  <%= link_to icon('warning'), edit_open_production_operator_view_path(@machine, production), remote:true, class: 'btn-floating bg-none bg-lime-500 animate-pulse modal-trigger', "data-target": "modal-open-records" %>
+<% end %>
+<% if  @machine.productions.open.any? %>
+  <br><br>
+<% end %>
+
+<% @machine.downtimes.open.order(end_datetime: :asc).each do |downtime| %>
+  <%= link_to icon('warning'), edit_open_downtime_operator_view_path(@machine, downtime), remote:true, class: 'btn-floating bg-none bg-red-500 animate-pulse modal-trigger', "data-target": "modal-open-records" %>
+<% end %>
+
+<div id="modal-open-records" class="modal remote-modal">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
+</div>

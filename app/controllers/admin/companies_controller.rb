@@ -71,7 +71,7 @@ module Admin
     private
 
     def company_params
-      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address, :manufacturing_operator_view_feature, :manufacturing_smart_planner_feature)
+      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address, :manufacturing_operator_view_feature, :manufacturing_smart_planner_feature, :connected_factory)
     end
 
     def find_company

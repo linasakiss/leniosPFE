@@ -13,7 +13,7 @@ module Api
       private
 
       def point_params
-        params.permit(_json: %w[uuid product_id machine_id counter_type timestamp count])
+        params.permit(_json: %w[uuid product_id machine_id processed speed counter_type timestamp count])
       end
     end
   end

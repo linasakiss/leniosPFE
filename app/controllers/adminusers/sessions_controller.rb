@@ -15,6 +15,8 @@ module Adminusers
 
     # POST /resource/sign_in
     def create
+      return super unless Rails.env.production?
+
       if verify_recaptcha(model: @adminuser)
         super
       else

@@ -8,6 +8,7 @@
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :user_id, :compared_since, :compared_till) %>
+
   <!-- Users Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
     <% if params['user_id'].present? %>
@@ -46,7 +47,7 @@
             </ul>
           </div>
           <div id="<%= "productions-#{Digest::MD5.hexdigest(machine)}" %>" class="col s12">
-            <div class="panel-body pt-0 scroll-y h-96	 print:h-max">
+            <div class="panel-body pt-0 scroll-y h-96 print:h-max">
               <% if product_quantities.any? %>
                 <table class="highlight responsive-table">
                   <thead>

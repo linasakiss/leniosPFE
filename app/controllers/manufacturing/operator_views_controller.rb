@@ -1,9 +1,52 @@
 module Manufacturing
   class OperatorViewsController < ManufacturingController
     before_action :check_access, :set_machine
-    before_action :set_workorder, except: %i[show add_production]
-
+    before_action :set_workorder, only: %i[new_production to_production to_pending]
     def show; end
+
+    def edit_open_production
+      @production = Production.find(params[:production_id])
+      @production.user = current_user
+      @workorders = @machine.workorders
+      @users = User.production_operators
+    end
+
+    def update_open_production
+      @production = Production.find(params[:production_id])
+      @production.update(production_params)
+      @production.product_id = @production.workorder.product.id
+      @production.complete!
+      @production.save
+      redirect_to operator_view_path(@machine), notice: t('.success')
+    end
+
+    def edit_open_downtime
+      @downtime = Downtime.find(params[:downtime_id])
+      @downtime.user = current_user
+      @users = User.production_operators
+      @downtime_issues = DowntimeIssue.all
+    end
+
+    def update_open_downtime
+      @downtime = Downtime.find(params[:downtime_id])
+      @downtime.update(open_downtime_params)
+      @downtime.complete!
+      @downtime.save
+      redirect_to operator_view_path(@machine), notice: t('.success')
+    end
+
+    def edit_production
+      @production = Production.find(params[:production_id])
+    end
+
+    def update_production
+      @production = Production.find(params[:production_id])
+      if @production.update(production_params)
+        redirect_to operator_view_path(@machine), notice: t('.success')
+      else
+        redirect_to operator_view_path(@machine), alert: @production.errors.full_messages
+      end
+    end
 
     def new_production
       @production = Production.new
@@ -52,7 +95,7 @@ module Manufacturing
     end
 
     def production_params
-      params.require(:production).permit(
+      params_hash = params.require(:production).permit(
         :machine_id,
         :user_id,
         :order_id,
@@ -60,12 +103,22 @@ module Manufacturing
         :workorder_id,
         :quantity,
         :defective_quantity,
+        :weight,
         :number,
         :date,
-        wastes_attributes: %i[id product_id quantity unit scrap_quantiy]
-      ).merge(
-        duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
-        labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
+        wastes_attributes: %i[id product_id quantity unit scrap_quantity]
+      )
+      params_hash[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
+      params_hash[:labor_time] = Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f) if params[:labor_time_hours] || params[:labor_time_minutes]
+      params_hash
+    end
+
+    def open_downtime_params
+      params.require(:downtime).permit(
+        :downtime_issue_id,
+        :user_id,
+        :note,
+        :planned
       )
     end
   end

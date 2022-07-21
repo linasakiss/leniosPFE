@@ -1,8 +1,8 @@
 <tr>
   <td><%= l(downtime.end_datetime, format: :short) %></td>
   <td><%= downtime.machine.name %></td>
-  <td><%= downtime.user.full_name %></td>
-  <td><%= downtime.downtime_issue.safe_name %></td>
+  <td><%= downtime&.user&.full_name %></td>
+  <td><%= downtime&.downtime_issue&.safe_name %></td>
   <td><%= downtime&.note %></td>
   <td><%= downtime.human_readable_duration %></td>
   <td><%= bool_to_icon downtime.planned %></td>

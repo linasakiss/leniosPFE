@@ -7,7 +7,7 @@ describe '/api/v1/machines', type: :request do
   before do
     setup_account
     seed_app
-    seed_machines
+    seed_machine
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 

@@ -1,11 +1,19 @@
 class Production < ApplicationRecord
   include WithUUID
+  include Storext.model
+  store :ot_data, coder: JSON
 
-  belongs_to :product
-  belongs_to :user
+  store_attributes :ot_data do
+    good_parts_last_counter_value Integer, default: 0
+  end
+
+  enum status: { complete: 0, open: 1 }
+
+  belongs_to :product, optional: true
+  belongs_to :user, optional: true
   belongs_to :company, optional: true
   belongs_to :order, optional: true
-  belongs_to :machine, optional: true
+  belongs_to :machine
   belongs_to :workorder, optional: true
 
   before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
@@ -21,9 +29,12 @@ class Production < ApplicationRecord
   validates :quantity, presence: true
   validates :duration, numericality: { greater_than: 0 }
   validates :number, uniqueness: true
-
+  validates :user, presence: true, if: -> { complete? }
+  validates :product, presence: true, if: -> { complete? }
   validates_associated :wastes
   validates_associated :consumed_articles
+
+  scope :recent, -> { where('date >= ?', Time.zone.today.beginning_of_day) }
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
 
@@ -58,6 +69,14 @@ class Production < ApplicationRecord
     result = result.where(product_id: params[:product_id]) if params[:product_id]
 
     result
+  end
+
+  def finished_at
+    date
+  end
+
+  def started_at
+    date - duration.hours
   end
 
   def calculate_goals_current_achievement
@@ -125,6 +144,8 @@ class Production < ApplicationRecord
   end
 
   def calculate_and_save_consumed_articles
+    return unless complete?
+
     product.final_product_associations.includes(:component).find_each do |association|
       waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
       scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
@@ -145,15 +166,19 @@ class Production < ApplicationRecord
   end
 
   def apply_company_automation_settings
+    return unless complete?
+
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
   end
 
   def remove_related_transactions
-    delete_raw_material_transactions if warehouse_transactions.where(transaction_type: :out, product_id: product.final_product_associations.map(&:component_id)).count > 0
-    delete_final_product_transactions if warehouse_transactions.where(transaction_type: :in, product: product).count > 0
+    delete_raw_material_transactions if product && warehouse_transactions.where(transaction_type: :out, product_id: product.final_product_associations.map(&:component_id)).count > 0
+    delete_final_product_transactions if product && warehouse_transactions.where(transaction_type: :in, product: product).count > 0
   end
 
   def run_important_update_callbacks
+    return unless complete?
+
     quantity_attributes_changed = quantity_changed? || defective_quantity_changed? || wastes.any?(&:changed?)
     return unless quantity_attributes_changed
 
@@ -212,6 +237,8 @@ class Production < ApplicationRecord
   end
 
   def calculate_quality_and_performance
+    return unless complete?
+
     quality = total_quantity.zero? ? 0 : quantity.to_f / total_quantity
     operation_machine = find_operation_machine
     performance = operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil

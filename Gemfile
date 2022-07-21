@@ -108,6 +108,7 @@ gem 'prawn-table', '~> 0.1.0'
 
 gem 'daemons'
 gem 'delayed_job_active_record'
+gem 'delayed_job_recurring'
 
 gem 'cloudflair'
 gem 'faraday', '>=0.13', '<0.14'

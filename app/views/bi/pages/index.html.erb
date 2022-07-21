@@ -16,8 +16,6 @@
   <%= render_async bi_reports_daily_production_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_daily_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_topdowntime_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
-  
-  
 </div>
 
 <%= content_for :render_async %>

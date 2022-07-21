@@ -156,6 +156,9 @@ GEM
     delayed_job_active_record (4.1.7)
       activerecord (>= 3.0, < 8.0)
       delayed_job (>= 3.0, < 5)
+    delayed_job_recurring (0.3.9)
+      delayed_job (>= 3.0)
+      delayed_job_active_record
     descendants_tracker (0.0.4)
       thread_safe (~> 0.3, >= 0.3.1)
     devise (4.8.1)
@@ -538,6 +541,7 @@ DEPENDENCIES
   daemons
   database_cleaner
   delayed_job_active_record
+  delayed_job_recurring
   devise (~> 4.4)
   dotenv-rails
   easy_translate

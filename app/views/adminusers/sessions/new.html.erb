@@ -27,7 +27,7 @@
                         </div>
                       <% end %>
 
-                      <%= recaptcha_tags %>
+                      <%= recaptcha_tags if Rails.env.production? %> 
 
                       <div class="actions">
                         <%= f.submit "Log in", class:"bg-blue-500 text-white rounded-md px-2 py-1" %>

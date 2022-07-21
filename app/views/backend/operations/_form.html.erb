@@ -7,12 +7,11 @@
     </div> 
     <div class="file-field input-field" >
       <div class="btn">
-          <i class="material-icons prefix">cloud_download</i>
-          <%= f.label :document, class: 'active' %>
+          <span><%= t('.instructions') %></span>
           <%= f.file_field :document, accept:'.pdf' %>
       </div>
       <div class="file-path-wrapper">
-        <input class="file-path validate" type="text" placeholder="Upload a pdf file">  </div>
+        <input class="file-path validate" type="text" placeholder="<%= t('.upload_file') %>">  </div>
       </div>
   </div>
   <ul class="collapsible">
