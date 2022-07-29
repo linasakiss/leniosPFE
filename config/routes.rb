@@ -23,6 +23,7 @@ Rails.application.routes.draw do
       scope module: :frontend do
         get 'who_are_we', to: 'pages#who_are_we'
         get 'cookies_consent', to: 'pages#cookies_consent'
+        get 'impressum', to: 'pages#impressum'
         resources :partner_requests, only: %i[new create]
       end
     end

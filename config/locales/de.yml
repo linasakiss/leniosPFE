@@ -1131,6 +1131,24 @@ de:
       cookies_consent:
         cookies_declaration: Cookie-Erklärung
         cookies_statement: Zustimmung zu verwendeten Cookies
+      impressum:
+        contact: Kontakt
+        court_register: Registergericht
+        dispute_settlement: EU-Streitschlichtung
+        email: E-Mail
+        legal_notice: Angaben gemäß § 5 TMG
+        legal_notice_2: Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit https://ec.europa.eu/consumers/odr/ Unsere E-Mail-Adresse finden Sie oben im Impressum.
+        legal_notice_3: Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+        notice: Hinweis
+        phone: Telefon
+        policy: Verbraucherstreitbeilegung/Universalschlichtungsstelle
+        represented_by: Vertreten durch
+        source: Quelle:https://www.e-recht24.de/impressum-generator.html
+        supervisory_board: Vorsitzender des Aufsichtsrats
+        tax_id: Umsatzsteuer-ID
+        tax_identification_number: Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz
+        title: Impressum
+        trade_register: Handelsregister
       index:
         beta_partner: Probieren Sie Leanios jetzt aus
         bivision_pricing: Leanios Preise

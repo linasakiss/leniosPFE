@@ -1131,6 +1131,24 @@ fr:
       cookies_consent:
         cookies_declaration: Déclaration relative aux cookies
         cookies_statement: Consentement de cookies utilisés
+      impressum:
+        contact: Contact
+        court_register: Tribunal d'enregistrement
+        dispute_settlement: Règlement des litiges de l'UE
+        email: E-Mail
+        legal_notice: Informations selon § 5 TMG
+        legal_notice_2: La Commission européenne met à disposition une plateforme de règlement en ligne des litiges (RLL) https://ec.europa.eu/consumers/odr/ Vous trouverez notre adresse e-mail en haut dans les mentions légales.
+        legal_notice_3: Nous ne sommes pas prêts ou obligés de participer à des procédures de règlement des litiges devant un organisme de conciliation des consommateurs.
+        notice: Avertissement
+        phone: Telephone
+        policy: Règlement des litiges de consommation/organe universel de conciliation
+        represented_by: Représenté par
+        source: source
+        supervisory_board: Président du conseil de surveillance
+        tax_id: Numéro d'identification de la taxe sur le chiffre d'affaires
+        tax_identification_number: Numéro d'identification de la taxe sur le chiffre d'affaires conformément au § 27 a de la loi sur la taxe sur le chiffre d'affaires
+        title: Impressum
+        trade_register: Registre du commerce
       index:
         beta_partner: Essayer Leanios Maintenant
         bivision_pricing: Tarifs ​​de Leanios
