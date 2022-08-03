@@ -1141,9 +1141,9 @@ fr:
         legal_notice_3: Nous ne sommes pas prêts ou obligés de participer à des procédures de règlement des litiges devant un organisme de conciliation des consommateurs.
         notice: Avertissement
         phone: Telephone
-        policy: Règlement des litiges de consommation/organe universel de conciliation
+        policy_1: Règlement des litiges de consommation
+        policy_2: Organe universel de conciliation
         represented_by: Représenté par
-        source: source
         supervisory_board: Président du conseil de surveillance
         tax_id: Numéro d'identification de la taxe sur le chiffre d'affaires
         tax_identification_number: Numéro d'identification de la taxe sur le chiffre d'affaires conformément au § 27 a de la loi sur la taxe sur le chiffre d'affaires
