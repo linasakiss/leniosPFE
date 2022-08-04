@@ -3,7 +3,7 @@
     <h4><%= t('.topdowntime') %></h4>
   </div>
   <div class="panel-body">
-    <%= column_chart @chart, library: { animation: { easing: 'easeOutQuart' } }, height: "350px", zeros: true, id: 'topdowntime', stacked: true %>  
+    <%= column_chart @chart, library: { animation: { easing: 'easeOutQuart' } }, height: "350px", zeros: true, id: 'topdowntime', stacked: true, download: { filename: chart_file_name } %>  
   </div>
 </div>
 

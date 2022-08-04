@@ -1525,8 +1525,8 @@ fr:
         choose_unit: Choisir l'unité
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       index:
+        add_production: Ajouter une Production
         panel_heading: Liste des Productions
-        production_board: Tableau De Production
       new:
         back: Retour
         panel_heading: Ajouter une Production
@@ -2062,6 +2062,11 @@ fr:
       update:
         alert: Un problèmee est survenu, le fournisseur n'a pas été modifié
         notice: Fournisseur a été modifié avec succès
+  time:
+    formats:
+      default: "%d %b %Y %H:%M"
+      long: "%B %d, %Y %H:%M"
+      short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: La quantité de l'OF a été mise à jour avec succés. <br> Veuillez rafraîchir la page pour actualiser le statut de l'OF
   users:

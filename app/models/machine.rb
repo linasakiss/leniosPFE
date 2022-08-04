@@ -7,6 +7,7 @@ class Machine < ApplicationRecord
   has_many :workorders, -> { order(status: :desc, step: :asc, updated_at: :asc) }, dependent: :nullify, inverse_of: :machine
   has_many :productions, dependent: :nullify
   has_many :downtimes, dependent: :destroy
+  has_many :operations_machines, dependent: :destroy
 
   validates :name, presence: true
   validates :name, uniqueness: true
@@ -29,6 +30,10 @@ class Machine < ApplicationRecord
     end
 
     result
+  end
+
+  def products
+    operations_machines.map(&:product)
   end
 
   def last_estimated_ending_workorder

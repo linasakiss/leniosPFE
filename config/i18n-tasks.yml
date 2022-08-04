@@ -107,6 +107,7 @@ ignore_unused:
   - 'on_the_spot.*'
   - 'components.interactive_jumbotron_panel.*'
   - 'backend.transactions.create.*'
+  - 'time.formats.*'
 # - '{devise,kaminari,will_paginate}.*'
 # - 'simple_form.{yes,no}'
 # - 'simple_form.{placeholders,hints,labels}.*'

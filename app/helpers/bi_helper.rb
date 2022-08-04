@@ -59,4 +59,8 @@ module BiHelper
   def goals_monthly_marker
     Time.zone.now.day / ((Time.zone.now.end_of_month - Time.zone.now.beginning_of_month) / 1.day) * 100
   end
+
+  def chart_file_name
+    action_name + ' - ' + l(params[:since], format: :default) + ' - ' + l(params[:till], format: :default) + '.png'
+  end
 end

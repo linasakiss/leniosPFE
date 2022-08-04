@@ -101,7 +101,7 @@
         <div id="donut-chart" class="col s12">
           <div class="panel-body">
             <div class="mx-auto w-fit">
-              <%= pie_chart @machines_productions_quantity_percentage, suffix: "%",round: 3, donut: true, download:{filename: t('.production_machine_percentage')}, messages: {empty: "no data"}, title: t('.production_machine_percentage') %>
+              <%= pie_chart @machines_productions_quantity_percentage, suffix: "%",round: 3, donut: true, download:{filename: t('.production_machine_percentage')}, messages: {empty: "no data"}, title: t('.production_machine_percentage'), download: { filename: chart_file_name } %>
             </div>  
           </div>
         </div>

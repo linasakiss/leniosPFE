@@ -4,7 +4,7 @@
   </div>
   <div class="panel-body">
     <!--A refaire et améliorer -->
-    <%= line_chart @daily_production , id: 'daily_production' %>
+    <%= line_chart @daily_production , id: 'daily_production', download: { filename: chart_file_name } %>
     
   </div>
 </div>

@@ -19,7 +19,7 @@
       <% end %>
     </div>
 
-    <%= column_chart @productions_per_family, library: { animation: { easing: 'easeOutQuart' } }, height: "230px", zeros: true, id: 'productions-per-family' %>
+    <%= column_chart @productions_per_family, library: { animation: { easing: 'easeOutQuart' } }, height: "230px", zeros: true, id: 'productions-per-family', download: { filename: chart_file_name } %>
 
     <table class="table-fixed">
       <thead>

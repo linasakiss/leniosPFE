@@ -5,7 +5,7 @@
 <% content_for :subnav do %>
   <%= render 'partials/date_range_filters', search_path: productions_path %>
   <div class="print:hidden">
-    <%= render 'partials/subnav_link', path: production_board_path , text: t('.production_board'), icon_key: 'developer_board'%>
+    <%= render 'partials/subnav_link', path: new_production_path , text: t('.add_production'), icon_key: 'add_circle'%>
   </div>
 <% end %>
 

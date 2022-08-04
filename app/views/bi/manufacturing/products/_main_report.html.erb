@@ -66,33 +66,24 @@
         </div>
         <div id="donut-chart" class="col s12">
           <div class="panel-body">
-            <%= pie_chart @product_quantities_percentage, donut: true,suffix: "%",round: 3, messages: {empty: t('.no_data')}, title: t('.article_quantities_percentage') %>
+            <%= pie_chart @product_quantities_percentage, donut: true,suffix: "%",round: 3, messages: {empty: t('.no_data')}, title: t('.article_quantities_percentage'), download: { filename: chart_file_name } %>
           </div>
         </div>
         <div id="bars-chart" class="col s12">
           <div class="panel-body">
-            <%= column_chart @product_quantities, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_quantities') %>
+            <%= column_chart @product_quantities, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_quantities'), download: { filename: chart_file_name } %>
           </div>
         </div>
         <div id="duration-donut-chart" class="col s12">
           <div class="panel-body">
-            <%= pie_chart @product_durations, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_durations') %>
+            <%= pie_chart @product_durations, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_durations'), download: { filename: chart_file_name } %>
           </div>
         </div>
         <div id="duration-bars-chart" class="col s12">
           <div class="panel-body">
-            <%= column_chart @product_durations, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_durations') %>
+            <%= column_chart @product_durations, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_durations'), download: { filename: chart_file_name } %>
           </div>
         </div>
-        <% if false %>
-          <div id="multiline-chart" class="col s12">
-            <div class="panel-body">
-              <%= line_chart @product_quantities.map { |product_quantity|
-                  {name: product_quantity[0], data: @productions.where("products.name = ?", product_quantity[0]).group_by_day(:created_at).sum(:quantity)}
-              } %>
-            </div>
-          </div>
-        <% end %>
       </div>
     </div>
   </div>

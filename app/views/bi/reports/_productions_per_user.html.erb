@@ -19,8 +19,7 @@
       <% end %>
     </div>
 
-    <%= column_chart @productions_per_user, library: { animation: { easing: 'easeOutQuart' } }, height: "230px", zeros: true, donut: true, remote: true %>
-
+    <%= column_chart @productions_per_user, library: { animation: { easing: 'easeOutQuart' } }, height: "230px", zeros: true, donut: true, remote: true, download: { filename: chart_file_name } %>
     <table class="table-auto">
       <thead>
         <tr>

@@ -1525,8 +1525,8 @@ de:
         choose_unit: Einheit wählen
         this_product_has_no_components_defined: Die Rohmaterialien oder -bestandteile dieses Produktes wurden nicht definiert.
       index:
+        add_production: Produktion hinzufügen
         panel_heading: Liste der Produktionen
-        production_board: Produktionstabelle
       new:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu
@@ -2062,6 +2062,11 @@ de:
       update:
         alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht geändert
         notice: Der Lieferant wurde erfolgreich gewechselt
+  time:
+    formats:
+      default: "%d %b %Y %H:%M"
+      long: "%B %d, %Y %H:%M"
+      short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: Die Menge wurde erfolgreich geändert. <br> Laden Sie die Seite neu um den Status des Arbeitsauftrags zu aktualisieren.
   users:

@@ -22,7 +22,7 @@ module Manufacturing
     def edit; end
 
     def create
-      @production = Productions::Finder.find_product(@current_company, production_params, params[:product_name])
+      @production = Production.new(production_params)
       if @production.save
         if @production.workorder
           @production.workorder.complete? ? @production.workorder.completed! : @production.workorder.pending!

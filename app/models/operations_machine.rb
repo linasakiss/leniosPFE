@@ -1,6 +1,8 @@
 class OperationsMachine < ApplicationRecord
   belongs_to :machine
   belongs_to :operation
+
+  delegate :product, to: :operation
   # rubocop:disable Rails/UniqueValidationWithoutIndex
   validates :machine_id, uniqueness: { scope: :operation_id }
   # rubocop:enable Rails/UniqueValidationWithoutIndex
