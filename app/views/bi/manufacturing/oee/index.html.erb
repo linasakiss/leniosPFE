@@ -36,7 +36,7 @@
           <h4><%= machine_name %></h4>
         </div>
         <div class="panel-body">
-          <%= column_chart({ "#{t('.performance')}": performance, "#{t('.quality')}": @machine_qualities[machine_name], "#{t('.availability')}": @machine_availabilities[machine_name] }, height: "250px", max: 100, colors: ['#1976d2']), download: { filename: chart_file_name } %>
+          <%= column_chart({ "#{t('.performance')}": performance, "#{t('.quality')}": @machine_qualities[machine_name], "#{t('.availability')}": @machine_availabilities[machine_name] }, height: "250px", max: 100, colors: ['#1976d2'], download: { filename: chart_file_name }) %>
           <br>
           <div class="pl-6 p-2 pt-0 ">
             <%= t('.oee') %>: <h2><%= @machine_oees[machine_name] %> %</h2>
