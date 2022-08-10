@@ -1392,7 +1392,7 @@ fr:
         downtime_issues: Types d'arrêt
         product_categories: Catégories Des Articles
       sidenav_core:
-        board: Tableau de bord
+        board: Acceuil
         configuration: Administarion et Configuration
         orders: Commandes
         portals: Portails Client

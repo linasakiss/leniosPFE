@@ -1,5 +1,5 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link @current_company.name + ' Dashboard' %>
+    <%= bc_link t('backend.breadcrumb.dashboard') + ' ' + @current_company.name  %>
 <% end %>
 
 <br class="hide-on-small-only">
