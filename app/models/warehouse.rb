@@ -14,6 +14,43 @@ class Warehouse < ApplicationRecord
   scope :deleted_warehouse, -> { where(deleted: true) }
   attribute :available_batch_quantity, default: 0.0
 
+  def update_stock(product_params, current_app)
+    validate_payload(product_params)
+    errors.empty? ? update_stock_quantity(product_params, current_app) : false
+  end
+
+  def update_stock_quantity(product_params, current_app)
+    quantity = Warehouse.where(id: product_params[:warehouse_id]).last.products.find_by(id: product_params[:product_id]).quantity || 0
+    diff_quantity = @new_quantity - quantity
+    source_type = product_params.key?(:user_id) ? 'User' : 'App'
+    transactorable_id = product_params.key?(:user_id) ? product_params[:user_id] : current_app.id # we need to change the 1 with the app id
+    if diff_quantity.positive? # create a transaction in
+      Warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity, transaction_type: 0, date: Time.zone.now)
+    elsif diff_quantity.negative? # create a transaction out
+      Warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity.abs, transaction_type: 1, date: Time.zone.now)
+    end
+    true
+  end
+
+  def validate_payload(product_params)
+    unless product_params.key?(:product_id)
+      errors.add(:base, 'product_id must be present')
+      return
+    end
+    if product_params[:quantity].nil? && product_params[:total_weight].nil?
+      errors.add(:base, 'the payload must contain quantity or total_weight')
+    elsif product_params.key?(:piece_weight) && product_params.key?(:total_weight)
+      @new_quantity = product_params[:total_weight] / product_params[:piece_weight]
+    elsif product_params.key?(:quantity)
+      @new_quantity = product_params[:quantity]
+    elsif !product_params.key?(:piece_weight) || product_params.key?(:total_weight)
+      @new_quantity = Product.find_by(id: product_params[:product_id]).weight
+      if @new_quantity.nil?
+        errors.add(:base, 'total_weight & piece_weight must be present or product weight must be defined')
+      end
+    end
+  end
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 

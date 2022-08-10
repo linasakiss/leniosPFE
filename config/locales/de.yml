@@ -835,6 +835,8 @@ de:
           select_product: Artikel auswählen
           submit_btn: Bestätigen
           transfert_note: Interner Warentransfer an
+      header:
+        source: Quelle
       index:
         all_transactions: Alle Bewegungen
         close: Schließen

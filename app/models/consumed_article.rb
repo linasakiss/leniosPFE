@@ -43,7 +43,7 @@ class ConsumedArticle < ApplicationRecord
         break if transaction_quantity_created >= quantity
 
         transaction_quantity = transaction_quantity > warehouse.available_batch_quantity ? warehouse.available_batch_quantity : transaction_quantity
-        Transaction.create(batch_id: allocated_product.batch.id, transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: warehouse.id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now)
+        Transaction.create(batch_id: allocated_product.batch.id, transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: warehouse.id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
         transaction_quantity_created += transaction_quantity
       end
 
@@ -56,7 +56,7 @@ class ConsumedArticle < ApplicationRecord
     return if transaction_quantity.zero?
 
     target_warehouse_id = product.default_warehouse_id || production.user.company.production_auto_sync_raw_material_default_warehouse_id
-    Transaction.create(transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now)
+    Transaction.create(transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
   end
 
   def update_transactions

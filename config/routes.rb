@@ -389,12 +389,12 @@ Rails.application.routes.draw do
         end
         resources :products
         resources :customers
-        post 'ot/counter', to: 'otcount#create'
         resources :downtimes
         resources :orders do
           resources :workorders
         end
         resources :machines
+        patch 'warehouses/:warehouse_id/update_product_quantity', to: 'warehouses#update_product_quantity'
 
         # OT endpoints
         post 'ot/counter', to: 'otcount#create'

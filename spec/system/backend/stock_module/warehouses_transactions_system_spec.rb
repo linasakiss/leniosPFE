@@ -148,7 +148,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
       # OUT transaction was created
 
-      expect(page).to have_text('Article supprimé de cet entrepot')
+      expect(page).to have_text("l'article a été supprimé de cet entrepôt avec succes")
     end
   end
 end

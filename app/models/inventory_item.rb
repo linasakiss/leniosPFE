@@ -37,7 +37,9 @@ class InventoryItem < ApplicationRecord
       user: inventory.user,
       note: inventory.number,
       date: inventory.date,
-      inventory: inventory
+      inventory: inventory,
+      transactorable_type: 'User',
+      transactorable_id: inventory.user.id
     )
   end
 end

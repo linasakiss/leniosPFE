@@ -2,6 +2,7 @@ class App < ApplicationRecord
   include WithUUID
 
   belongs_to :user
+  has_many :transactions, as: :transactorable, dependent: :destroy
 
   before_create :set_api_key
   before_create :set_encrypted_password

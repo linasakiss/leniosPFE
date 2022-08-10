@@ -1,7 +1,8 @@
 FactoryBot.define do
   factory :transaction do |f|
     f.quantity { Faker::Number.digit }
-    f.user { FactoryBot.create(:user) }
+    f.transactorable_type { 'User' }
+    f.transactorable_id { FactoryBot.create(:user).id }
     f.product { FactoryBot.create(:product) }
     f.warehouse { FactoryBot.create(:warehouse) }
   end
@@ -14,7 +15,8 @@ FactoryBot.define do
 
   factory :inbound_transaction, class: 'Transaction' do |f|
     f.quantity { Faker::Number.digit }
-    f.user { FactoryBot.create(:user) }
+    f.transactorable_type { 'User' }
+    f.transactorable_id { FactoryBot.create(:user).id }
     f.product { FactoryBot.create(:product) }
     f.warehouse { FactoryBot.create(:warehouse) }
     f.transaction_type { :in }
@@ -22,7 +24,8 @@ FactoryBot.define do
 
   factory :outbound_transaction, class: 'Transaction' do |f|
     f.quantity { Faker::Number.digit }
-    f.user { FactoryBot.create(:user) }
+    f.transactorable_type { 'User' }
+    f.transactorable_id { FactoryBot.create(:user).id }
     f.product { FactoryBot.create(:product) }
     f.warehouse { FactoryBot.create(:warehouse) }
     f.transaction_type { :out }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_06_28_094821) do
+ActiveRecord::Schema.define(version: 2022_08_01_152552) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -641,10 +641,13 @@ ActiveRecord::Schema.define(version: 2022_06_28_094821) do
     t.float "remaining_quantity", default: 0.0
     t.bigint "batch_id"
     t.jsonb "meta_params", default: "{}", null: false
+    t.string "transactorable_type"
+    t.bigint "transactorable_id"
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
     t.index ["transactionable_type", "transactionable_id"], name: "index_transactionable_type_and_transactionable_id"
+    t.index ["transactorable_type", "transactorable_id"], name: "index_transactions_on_transactorable_type_and_transactorable_id"
     t.index ["uuid"], name: "index_transactions_on_uuid", unique: true
   end
 

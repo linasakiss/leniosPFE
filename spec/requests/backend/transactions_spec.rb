@@ -19,7 +19,7 @@ describe 'Transactions', type: 'request' do
 
   describe 'update transaction' do
     context 'with transaction type in and valid attributes' do
-      let!(:transaction) { create(:transaction, quantity: 2, transaction_type: 'in', product: @product, warehouse: @warehouse, user: @user) }
+      let!(:transaction) { create(:transaction, quantity: 2, transaction_type: 'in', product: @product, warehouse: @warehouse, transactorable_type: 'User', transactorable_id: @user.id) }
 
       it 'updates the record in the database' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction, quantity: 3) }
@@ -44,7 +44,7 @@ describe 'Transactions', type: 'request' do
     end
 
     context 'with transaction type out and valid attributes' do
-      let!(:transaction) { create(:transaction, quantity: 2, transaction_type: 'out', product: @product, warehouse: @warehouse, user: @user) }
+      let!(:transaction) { create(:transaction, quantity: 2, transaction_type: 'out', product: @product, warehouse: @warehouse, transactorable_type: 'User', transactorable_id: @user.id) }
 
       it 'update product quantity' do
         patch warehouse_transaction_path(@warehouse, transaction), params: { product_name: transaction.product.name, transaction: attributes_for(:transaction, quantity: 3) }

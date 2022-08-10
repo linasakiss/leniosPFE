@@ -131,6 +131,7 @@ Rails/InverseOf:
     - 'app/models/production.rb'
     - 'app/models/user.rb'
     - 'app/models/warehouse.rb'
+    - 'app/models/app.rb'
 
 # Offense count: 5
 # Configuration parameters: Include.

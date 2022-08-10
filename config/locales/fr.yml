@@ -835,6 +835,8 @@ fr:
           select_product: Choisir l’article
           submit_btn: Confirmer
           transfert_note: Transfert interne vers
+      header:
+        source: Source
       index:
         all_transactions: Tous les mouvements
         close: fermer

@@ -114,7 +114,9 @@
         <% end %>
        
       <% end %>
-      <%= f.hidden_field :user_id, value: current_user.id %>
+      <%= f.hidden_field :transactorable_id,  value: current_user.id %>
+      <%= f.hidden_field :transactorable_type, value: "User" %>
+
     </p>
   </div>
 

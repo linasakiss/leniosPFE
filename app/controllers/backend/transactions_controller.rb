@@ -4,6 +4,7 @@ module Backend
     before_action :set_transaction_by_product, only: [:show]
     before_action :set_transaction, only: %i[edit update destroy]
     before_action :set_transaction_data, only: %i[new_in_place edit]
+    before_action :find_transactorable, only: %i[new create]
 
     def index
       @transactions = @warehouse.transactions.includes(:product, :user, :warehouse, :delivery_note, order: [:customer]).ordred.filtred_params(params).paginate(page: params[:page], per_page: 100)
@@ -24,6 +25,7 @@ module Backend
 
     def create
       @transaction = @warehouse.transactions.new(transaction_params)
+      @transaction.transactorable = @transactorable
       @transaction.batch.product = @transaction.product if @transaction.batch
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
@@ -74,11 +76,16 @@ module Backend
     private
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
+      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, :transactorable_type, :batch_id, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
     end
 
     def find_transaction
       @transaction = Transaction.find(params[:id])
+    end
+
+    def find_transactorable
+      @klass = transaction_params[:transactorable_type].capitalize.constantize
+      @transactorable = @klass.find(transaction_params[:transactorable_id])
     end
 
     def set_transaction_data

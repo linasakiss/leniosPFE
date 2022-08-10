@@ -21,6 +21,8 @@ module Backend
       @delivery_note.transactions.each { |transaction| transaction.order = @delivery_note.order }
       @delivery_note.transactions.each { |transaction| transaction.warehouse = warehouse }
       @delivery_note.transactions.each { |transaction| transaction.date = Time.zone.now }
+      @delivery_note.transactions.each { |transaction| transaction.transactorable_type = 'User' }
+      @delivery_note.transactions.each { |transaction| transaction.transactorable_id = transaction.user_id }
       respond_to do |format|
         if @delivery_note.save
           format.html { redirect_to @delivery_note, notice: t('.created') }

@@ -6,7 +6,7 @@ class User < ApplicationRecord
 
   # has_many :user_portals, primary_key: :uuid, foreign_key: :user_uuid, inverse_of: :portal_users, dependent: :destroy, class_name: 'Portal'
   has_and_belongs_to_many :companies, class_name: 'Company', join_table: 'company_users'
-  has_many :transactions, dependent: :nullify
+  has_many :transactions, as: :transactorable, dependent: :nullify
   has_many :productions, dependent: :nullify
   has_many :apps, dependent: :nullify
   has_one_attached :avatar
