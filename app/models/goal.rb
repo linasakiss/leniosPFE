@@ -23,6 +23,10 @@ class Goal < ApplicationRecord
     )
   end
 
+  def current?
+    year == Time.zone.now.year && month == Time.zone.now.month ? true : false
+  end
+
   def current_cumulative_value
     Production.where(product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, 1).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity)
   end
@@ -32,7 +36,7 @@ class Goal < ApplicationRecord
   end
 
   def last_year_cumulative_value
-    "Goals::#{goal_type.to_s.camelcase}".constantize.new(self).last_year_cumulative_value
+    Goal.where(goalable: goalable, goal_timeframe: goal_timeframe, goal_type: goal_type, year: (Time.zone.now.end_of_year - 1.year).year).sum(:current_achievement)
   end
 
   def cumulative_target
