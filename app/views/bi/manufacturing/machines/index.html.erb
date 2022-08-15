@@ -67,7 +67,7 @@
                     </tr>
                     <% product_quantities.each do |product, quantity| %>
                       <tr>
-                        <td><%= product %></td>
+                        <td><%= link_to product, productions_bi_manufacturing_machines_path({bi_machine_name: machine, product_name: product, since: params[:since], till: params[:till]}), remote: true, class:"modal-trigger", "data-target": "machine-modal" %></td>
                         <td><%= bi_compare(quantity.round(0), @compared_machines_products_quantity.dig(machine, product)&.round(0)) %></td>
                         <td><%= bi_compare(@machines_products_duration[machine][product].round(2), @compared_machines_products_duration.dig(machine, product)&.round(2), duration: true) %></td>
                         <td><%= bi_compare(@machines_products_labor_time[machine][product].round(2), @compared_machines_products_labor_time.dig(machine, product)&.round(2), duration: true, invert_colors: true) %></td>
@@ -115,6 +115,16 @@
   </div>
   <div class="modal-footer">
     <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('partials.modal.close') %></a>
+  </div>
+</div>
+
+<!-- ADD this for (remote) modal machines overview -->
+<div id="machine-modal" class="modal">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
   </div>
 </div>
 

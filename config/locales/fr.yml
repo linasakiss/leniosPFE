@@ -998,9 +998,12 @@ fr:
       machines:
         index:
           all_operators: Tous les Opérateurs
+          close: Fermer
           downtimes: Arrêts
           production_machine_percentage: Qté des articles conforme produits par machine / ligne (en %)
           productions: Productions
+        productions:
+          close: Fermer
       oee:
         index:
           all_operators: Tous les Opérateurs

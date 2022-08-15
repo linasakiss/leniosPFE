@@ -272,6 +272,7 @@ Rails.application.routes.draw do
         resources :machines, only: [:index] do
           collection do
             get 'downtimes'
+            get 'productions'
           end
         end
         resources :wastes, only: [:index]

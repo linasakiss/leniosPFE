@@ -998,9 +998,12 @@ de:
       machines:
         index:
           all_operators: Alle Maschinenbediener
+          close: Schließen
           downtimes: Ausfallzeiten
           production_machine_percentage: Stückzahl der konformen Produkte nach Maschine (in %)
           productions: Produktion
+        productions:
+          close: Schließen
       oee:
         index:
           all_operators: Alle Maschinenbediener

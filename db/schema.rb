@@ -337,11 +337,6 @@ ActiveRecord::Schema.define(version: 2022_08_01_152552) do
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
   end
 
-  create_table "my_metrics", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "operations", force: :cascade do |t|
     t.string "name"
     t.integer "operation_type"
