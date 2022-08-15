@@ -13,7 +13,7 @@ module Goals
     end
 
     def last_year_value
-      @last_year_value ||= Production.includes(:product).filtred_params(last_year(filter_params)).sum(:quantity)
+      @last_year_value ||= Goal.where(year: @goal.year - 1, month: @goal.month, goalable_type: @goal.goalable_type, goalable_id: @goal.goalable_id).first&.current_achievement || Production.includes(:product).filtred_params(last_year(filter_params)).sum(:quantity)
     end
 
     def last_year_cumulative_value
@@ -49,13 +49,14 @@ module Goals
                        when :weekly
                          Time.zone.now.beginning_of_week
                        when :monthly
-                         Time.zone.now.beginning_of_month
+                         DateTime.new(@goal.year, @goal.month).beginning_of_month
                        when :yearly
                          Time.zone.now.beginning_of_year
                        else
                          Time.zone.beginning_of_day
                        end
-      params[:till] = Time.zone.today.end_of_day
+      params[:till] = @goal.current? ? Time.zone.today.end_of_day : DateTime.new(@goal.year, @goal.month).end_of_month
+
       params
     end
 
