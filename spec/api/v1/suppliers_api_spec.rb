@@ -58,7 +58,7 @@ describe '/api/v1/suppliers', type: :request do
       end
     end
   end
-  
+
   context '#update' do
     let!(:supplier) { OpenStruct.new(id: 1, uuid: 'fbddc1d4-14bc-4236-98f9-5015b2da4bcb', name: 'company_three', contact_name: 'second supplier', email: 'second@gmail.com', telephone: '20202020', portal_url: 'example_3.url.com') }
     it 'update customer json' do
