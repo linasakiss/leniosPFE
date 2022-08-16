@@ -1,0 +1,22 @@
+<div class="modal-content">
+  <table class="highlight responsive-table sticky-header">
+    <thead>
+      <tr>
+        <th><%= t('activerecord.attributes.production.number') %></th>
+        <th><%= t('activerecord.attributes.production.product') %></th>
+        <th><%= t('activerecord.attributes.production.created_at') %></th>
+        <th><%= t('activerecord.attributes.production.quantity') %></th>
+        <th><%= t('activerecord.attributes.production.duration') %></th>
+        <th><%= t('activerecord.attributes.production.user') %></th>
+        <th><%= t('activerecord.attributes.production.order') %></th>
+        <th><%= t('activerecord.attributes.production.machine') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <%= render partial: 'production', collection: @machine_productions %>
+    </tbody>
+</table>
+</div>
+<div class="modal-footer">
+  <a href="#!" class="modal-close waves-effect waves-green btn-flat" id="close-reload"> <%= t('.close') %></a>
+</div>

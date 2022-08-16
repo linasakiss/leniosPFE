@@ -66,6 +66,8 @@ class Production < ApplicationRecord
 
     result = result.where(products: { name: params[:product_name] }) if params[:product_name]
 
+    result = result.where(machine_id: { name: params[:machine_id] }) if params[:machine_id]
+
     result = result.where(product_id: params[:product_id]) if params[:product_id]
 
     result

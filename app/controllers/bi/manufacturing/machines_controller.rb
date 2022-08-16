@@ -27,6 +27,11 @@ module Bi
         @downtimes = Downtime.includes(:machine, :user, :downtime_issue).where(downtime_issue_id: params[:downtime_issue_id], machine_id: params[:machine_id]).filtred_params(params)
       end
 
+      def productions
+        @machine = Machine.find_by(name: params[:bi_machine_name])
+        @machine_productions = Production.joins(:product).filtred_params(params).where(machine_id: @machine.id)
+      end
+
       private
 
       def query_compared_period
