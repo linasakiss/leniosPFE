@@ -1,5 +1,8 @@
 class Workorder < ApplicationRecord
   include TenantUtils
+  include Storext.model
+
+  store :data, coder: JSON
 
   belongs_to :company, optional: true
   belongs_to :order, optional: true
@@ -28,11 +31,47 @@ class Workorder < ApplicationRecord
   # before_save :machine_assigned_estimate_finish_date_time
 
   around_update :re_estimte_finish_datetimes
-  after_create :estimate_finish_datetime_creation_callback
+  after_commit :update_aps_callbacks, on: [:update]
 
-  attr_accessor :product_uuid, :product_ref
+  after_create :estimate_finish_datetime_creation_callback, :generate_color
 
-  after_initialize :find_product_id
+  store_attributes :data do
+    color String, default: '3b5fff'
+  end
+
+  def generate_color
+    color = parent&.color || choose_color(id)
+    self.color = color
+  end
+
+  def choose_color(number)
+    generator = ColorGenerator.new saturation: 0.73, lightness: 0.68
+
+    (number % 16).times do
+      generator.create_hex
+    end
+
+    generator.create_hex
+  end
+
+  def update_aps_callbacks
+    set_planned_times
+    reschedule_following_workorders
+  end
+
+  def reschedule_following_workorders
+    return unless machine
+
+    finsih_time = planned_finish_datetime
+    wo = machine.workorders.where.not(id: id).where('planned_start_datetime < ? AND planned_finish_datetime > ?', planned_finish_datetime, planned_start_datetime).order(planned_start_datetime: :asc).first
+
+    return unless wo
+
+    duration = wo.planned_finish_datetime - wo.planned_start_datetime
+    wo.update_columns(planned_start_datetime: planned_finish_datetime, planned_finish_datetime: finsih_time + duration)
+    wo.reschedule_following_workorders
+    machine.re_estimte_workorders_finish_datetimes!
+  end
 
   def name
     "#{product.name} | #{order.customized_number} "
@@ -43,6 +82,22 @@ class Workorder < ApplicationRecord
 
     self.product_id = Product.find_by(uuid: product_uuid).id if product_uuid
     self.product_id = Product.find_by(reference: product_ref).id if product_ref
+  end
+
+  def set_planned_times
+    if machine
+      return if planned_start_datetime && planned_finish_datetime
+
+      wos = machine.workorders.where.not(planned_finish_datetime: nil).order(planned_finish_datetime: :asc)
+      starting_time = if wos.any?
+                        wos.last.planned_finish_datetime
+                      else
+                        Time.zone.now
+                      end
+      update(planned_start_datetime: starting_time, planned_finish_datetime: starting_time + 8.hours)
+    else
+      update_columns(planned_start_datetime: nil, planned_finish_datetime: nil)
+    end
   end
 
   def self.delete_all_estimated_finish_datetime!
@@ -58,6 +113,10 @@ class Workorder < ApplicationRecord
     return 0 if rest.negative?
 
     rest
+  end
+
+  def planned_duration
+    (planned_finish_datetime - planned_start_datetime) / 3600
   end
 
   def estimated_remaining_duration

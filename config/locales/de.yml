@@ -331,6 +331,7 @@ de:
       supplier: Versorger
       user: Benutzer / Mitarbeiter
       warehouse: Lager
+      workorder: Arbeitauftrag
     pdfs:
       delivery_note_pdf:
         delivery_note_number: Lieferscheinnummer
@@ -1413,6 +1414,21 @@ de:
         purchase_orders: tbd
         suppliers: Lieferanten
   manufacturing:
+    aps:
+      machine_workorder:
+        close: Schließen
+        delayed: Verspätet
+        estimated_time: Geschätzte Dauer
+        planned_time: Geplante Dauer
+        put_waiting: Auf warten setzen
+      pending_workorder:
+        choose_collaborator: Machiennbediener Auswählen
+        choose_machine: Maschine auswählen
+        start: Start
+      pending_workorders:
+        search: Suche
+      update:
+        select_machine_to_start_production: Maschine muss ausgewählt werden
     downtimes:
       create:
         notice: Ausfallzeit wurde erfolgreich hinzugefügt
@@ -1598,6 +1614,7 @@ de:
           update: Ändern
       production_board:
         add_note: Produktionshinweis hinzufügen
+        aps_board: Timeline
         close: Schließen
         done: Beendet
         in_production: In Produktion
@@ -1608,7 +1625,7 @@ de:
         tooltip:
           add_downtime: Ausfallzeit hinzufügen
           operator_view: Zur Bediener-/Maschinenansicht
-        update_notice: Hinweis speichern
+        update_notice: Notiz bearbeiten
       production_form:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen
@@ -1616,9 +1633,11 @@ de:
         choose_unit: Einheit wählen
         close: Schließen
         this_product_has_no_components_defined: Das Rohmaterial oder die Komponenten für dieses Produkt sind nicht definiert.
+      schedule_workorder:
+        aps_board: Timeline
       update:
-        notice: Der Arbeitsauftrag wurde erfolgreich zugewiesen.
-        select_machine_to_start_production: Bitte wählen Sie eine Maschine aus, um die Produktion zu starten.
+        notice: Arbeitauftrag erfolgreich zugewiesen
+        select_machine_to_start_production: Maschine muss ausgewählt werden
       workorder:
         add_production: Produktion hinzufügen
         choose_collaborator: Wählen Sie einen Mitarbeiter

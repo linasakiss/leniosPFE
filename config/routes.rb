@@ -372,9 +372,19 @@ Rails.application.routes.draw do
         end
       end
 
+      resources :aps, as: 'aps', only: [:update] do
+        collection do
+          get 'board'
+        end
+        member do
+          put 'set_workorder_to_waiting'
+          get 'machine_lane'
+        end
+      end
+
       get 'production/board/machine/:id', to: 'workorders#machine', as: :machine_production_board
       get 'production/board', to: 'workorders#production_board'
-      get 'production/aps_board', to: 'workorders#aps_board'
+      get 'production_details/board', to: 'aps#production_board_details'
       put 'add_production', to: 'workorders#add_production'
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'
       get 'workorder_components', to: 'workorders#workorder_components', format: :js

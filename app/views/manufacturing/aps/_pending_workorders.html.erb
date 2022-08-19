@@ -1,0 +1,11 @@
+<div id="pending-workorders" class="shadow-xl rounded-lg center-align bg-gray-300 full-height-scrollable-column px-1">
+  <div class="input-field grid grid-cols-1">
+    <i class="material-icons prefix">search</i>
+    <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'pending-workorders', 'open_workorder')", autocomplete: "off" } %>
+    <%= label_tag :search, t('.search') %>
+  </div>
+
+  <% @open_workorders.each do |open_workorder|  %>
+    <%= render 'pending_workorder', open_workorder: open_workorder %>
+  <% end %> 
+</div> 

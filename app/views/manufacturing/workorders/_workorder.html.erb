@@ -57,8 +57,8 @@
       <p class="text-sm text-center text-gray-700 my-0">
         <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{workorder&.user&.full_name}" %></span>  
       </p>
-      <p class="text-sm text-center text-gray-700 my-0">
-        <%= icon('shopping_cart', 'tiny inline-block align-middle') %> <span class="inline-block p-1"> <%= workorder.order.customized_number %> </span>
+      <p class="text-xs text-center my-0 text-white rounded-lg py-1 px-2"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
+        <%= icon('shopping_cart', 'tiny inline-block align-middle') %> <span class="inline-block"> <%= workorder.order.customized_number %> </span>
       </p>
       <% if workorder.estimated_finish_datetime &&  %>
         <p class="text-sm text-center text-gray-700 my-0">

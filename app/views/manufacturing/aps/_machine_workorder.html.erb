@@ -1,0 +1,120 @@
+
+  <div style="
+        background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);
+        left: <%= aps_workorder_position(workorder) %>%; 
+        width: <%= aps_workorder_width(workorder) %>%" 
+      class="aps-machine-workorder p-1 break-words bg-white rounded-lg ml-0 shadow-lg absolute h-40 overflow-hidden hover:bg-gray-100 hover:shadow-2xl" id="<%= dom_id(workorder) %>">
+    <a href="#<%= dom_id(workorder).camelcase %>" class="modal-trigger">
+      <div class="!overflow-visible mt-0 relative modal-trigger flex flex-col bg-white rounded-lg xl:mb-0">
+        <div class="p-1 pb-0 pt-0 text-center ">
+          <div class= "p-2 text-xs overflow-x-auto h-10">
+          <% if workorder.estimated_finish_datetime && workorder.estimated_finish_datetime > workorder.duedate && !workorder.completed? %>
+            <div class="p-1 px-q text-xs uppercase bg-red-400 text-white font-bold rounded-xl">
+              <%= t('.delayed') %>
+            </div>
+          <% end %>
+          <%= workorder.order.customized_number %>
+          </div>
+          <hr>
+          <div class= "flex w-full pr-0 max-w-full flex-grow flex-1 items-center h-20 overflow-hidden">
+            <div class="w-1/5 ml-1 my-1">
+              <div class="bg-contain bg-no-repeat bg-center h-16" style="background-image:url('<%= product_picture(workorder.product) %>')">
+              </div>
+            </div>
+            <div class="w-8/12 ml-1 text-center py-2 text-xs ">
+              <span class="text-slate-400 mt-8">
+                <%= formatted_number workorder.produced_quantity %> / <span class="text-xs"> <%= formatted_number workorder.quantity %><span>
+              </span>
+              <h4 class="text-center text-black overflow-x-sroll">
+                <%= workorder.product.name %>
+              </h4>
+            </div>
+          </div>
+          <div class="h-8 overflow-hidden">
+            <span class="text-xs inline-block -mt-2 py-1 px-2 uppercase rounded-full text-<%= workorder_status_to_color(workorder.status) %>-600 bg-<%= workorder_status_to_color(workorder.status) %>-200">
+              <%= workorder.status %>
+            </span>
+            <a class="waves-effect waves-light btn modal-trigger hidden" href="#<%= dom_id(workorder).camelcase %>">M</a>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+
+<% if false %>
+  
+
+<div style="left: <%= aps_workorder_position(workorder) %>%; width: <%= aps_workorder_width(workorder) %>%" class="aps-machine-workorder mt-2 break-words bg-white rounded-lg ml-0 mb-1 xl:mb-0 pt-0 shadow-lg absolute h-36 overflow-hidden hover:bg-gray-100 hover:shadow-2xl <%= 'border-blue-400' if workorder.internal %> " id="<%= dom_id(workorder) %>">
+  <div class="w-full text-center text-sm text-black p-1 h-16 flex items-center  w-full leading-tight overflow-auto">
+    <div class="p-1 bg-white text-black rounded-xl" style="background: linear-gradient(180deg, #<%= workorder.order.color %> 50%, #<%= workorder.color %> 100%);" >
+      <%= workorder.name %> 
+    </div>
+    <hr>
+  </div>
+  <div class="grid grid-cols-3 gap-1 w-full items-center">
+    <div class="bg-contain bg-no-repeat bg-center h-16 m-1" style="background-image:url('<%= product_picture(workorder.product) %>')">
+    </div>
+
+    <div class="col-span-2">
+      <span class="font-semibold text-sm text-slate-400 pr-2">
+        <%= formatted_number workorder.produced_quantity %> / <br> <span class="text-xs"> <%= formatted_number workorder.quantity %><span>
+      </span>
+    </div>
+  </div>
+  
+  <a class="btn-floating btn-small modal-trigger text-center absolute bottom-1 right-1" href="#<%= dom_id(workorder).camelcase %>"><%= icon('schedule') %></a>
+</div>
+<% end %>
+
+<div id="<%= dom_id(workorder).camelcase %>" class="modal">
+  <div class="modal-content">
+    <div class="grid grid-cols-1 text-center mb-2">
+      <%= workorder.name %>
+      <b> <%= t('.estimated_time') %> : </b> <%= float_to_duration workorder.estimated_remaining_duration %>
+    </div>
+    <%= form_with model: workorder, url: ap_path(workorder), html: { method: :put } do |f| %>
+      <div class="grid grid-cols-1 lg:grid-cols-3 m-4 p-8">
+        <div class="flex-none center-align">
+          <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto mb-10">
+            <%= icon('play_arrow') %>
+          </div>
+          <p class="mt-4">
+            <div class="input-field">
+              <i class="material-icons prefix grey-text">date_range</i>
+              <%= f.datetime_local_field :planned_start_datetime %>
+              <%= f.label :planned_start_datetime, class: 'active' %>
+            </div>
+          </p>
+        </div>
+        <div class="grow border-t-2 py-2 h-fit ">
+          <b><%= t('.planned_time') %> : </b> <%= float_to_duration workorder.planned_duration  %>
+        </div>
+        <div class="flex-none center-align">
+          <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto mb-10">
+            <%= icon('stop') %>
+          </div>
+          <p class="mt-4">
+            <div class="input-field">
+            <i class="material-icons prefix grey-text">date_range</i>
+              <%= f.datetime_local_field :planned_finish_datetime %>
+              <%= f.label :planned_finish_datetime, class: 'active' %>
+              <%= f.hidden_field :machine_id %>
+            </div>
+          </p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 lg:w-1/2 w-full mx-auto justify-items-center mt-2">
+        <div class="text-center">
+          <%= link_to t('.put_waiting'), set_workorder_to_waiting_ap_path(workorder), method: :put, class: "btn-flat !text-white !bg-red-400" %>
+        </div>
+        <div class="text-center">
+          <%= f.submit class: 'btn-small light-green loading-trigger' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
+  </div>   
+</div>

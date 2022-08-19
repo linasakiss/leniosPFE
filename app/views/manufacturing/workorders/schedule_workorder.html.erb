@@ -6,8 +6,9 @@
 
 <% if @current_company.manufacturing_smart_planner_feature %>
   <% content_for :subnav do %>   
-    <div class="center-align">
+    <div class="center-align flex gap-2">
       <%= render 'partials/subnav_link', path: production_board_path, text: t('backend.breadcrumb.workorders.board'), icon_key: 'dashboard' %>
+      <%= render 'partials/subnav_link', path: board_aps_path, text: t('.aps_board'), icon_key: 'event_note' %>
     </div>
   <% end %>
 <% end %>

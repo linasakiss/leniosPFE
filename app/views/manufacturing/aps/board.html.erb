@@ -1,0 +1,32 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.workorders.board'), production_board_path %>
+  <%= bc_link t('backend.breadcrumb.workorders.board') %>
+<% end %>
+
+<%= content_for :container_fluid do %>use container fluid<% end %>
+
+<div class="grid grid-cols-12 gap-2">
+  <div class="col-span-4 lg:col-span-2 lg:block">
+    <%= render 'pending_workorders' %>
+  </div>
+  <div class="col-span-8 lg:col-span-10 center-align bg-transparent full-height-scrollable-column grid grid-cols-12">
+    
+    <div class="px-1 panel center-align bg-white space-y-0 col-span-12 relative" >  
+      <div style="left: <%= aps_marker_position %>%;" class="font-semibold text-center text-slate-500 border-l-2 border-red-400 h-full absolute left-18 z-10 top-1 w-0"></div><small > <p class="absolute stick text-slate-500 text-left top-1 mt-1" style="left: <%= aps_marker_position + 1 %>%;"><%= l(Time.zone.now, format: :long) %></p></small>   
+      <div class="grid grid-cols-3 text-left h-14">
+        <div class="w-full mr-40 text-slate-500 left-2 self-end border-r-2 border-gray-300"><small> <p> 00:00</p> </small></div>
+        <div class="w-full text-slate-500 self-end border-r-2 border-gray-300"><small> <p class="pl-2"><%= l(Time.zone.tomorrow, format: :long) %> 00:00</p> </small></div>
+        <div class="w-full text-slate-500 self-end"><small> <p class="pl-2"> <%= l(Time.zone.tomorrow + 1, format: :long) %> 00:00</p>  </small></div>
+      </div>  
+      <% @machines.each do |machine| %>
+        <div class="machine relative" id="<%= dom_id machine %>">
+          <%= render_async machine_lane_ap_path(machine), event_name: "machine-loaded", interval: 60000 %>
+        </div>
+      <% end %>       
+    </div>
+  </div>
+</div>
+
+<%= content_for :render_async %>
+    

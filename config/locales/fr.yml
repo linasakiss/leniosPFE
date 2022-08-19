@@ -331,6 +331,7 @@ fr:
       supplier: Fournisseur
       user: Utilisateur
       warehouse: Entrepot
+      workorder: O.F
     pdfs:
       delivery_note_pdf:
         delivery_note_number: Numéro Bon de Livraison
@@ -1413,6 +1414,21 @@ fr:
         purchase_orders: Commandes d'appro
         suppliers: Fournisseus
   manufacturing:
+    aps:
+      machine_workorder:
+        close: Fermer
+        delayed: En Retard
+        estimated_time: Durée estimée
+        planned_time: Durée planifiée
+        put_waiting: Metter en attente
+      pending_workorder:
+        choose_collaborator: Choisir Opérateur / Équipe
+        choose_machine: Choir Machine
+        start: Start
+      pending_workorders:
+        search: Rechercher
+      update:
+        select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
     downtimes:
       create:
         notice: Temps d'arrêt a été ajouté avec succès
@@ -1598,6 +1614,7 @@ fr:
           update: Modifier
       production_board:
         add_note: Ajouter une notice de production
+        aps_board: Timeline
         close: Fermer
         done: Terminé
         in_production: En Production
@@ -1608,7 +1625,7 @@ fr:
         tooltip:
           add_downtime: Ajouter un arrêt
           operator_view: Vers la vue Opérateur/Machine
-        update_notice: Enregister la Note
+        update_notice: Modifier Notice
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
@@ -1616,6 +1633,8 @@ fr:
         choose_unit: Choisir unité
         close: Fermer
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
+      schedule_workorder:
+        aps_board: Timeline
       update:
         notice: O.F Ordonnancé avec succés!
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
