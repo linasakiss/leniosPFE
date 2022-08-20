@@ -4,7 +4,7 @@ module Bi
       include BiHelper
       def index
         @productions = Production.joins(:product).where(products: { is_final_product: true }).filtred_params(params)
-        @product_quantities = @productions.group('products.name').sum(:quantity)
+        @product_quantities = @productions.group('products.name', 'products.reference').sum(:quantity)
         @product_durations = @productions.group('products.name').sum(:duration)
         @product_quantities_percentage = hash_to_percentage(@product_quantities)
         query_compared_period(true)
@@ -12,7 +12,7 @@ module Bi
 
       def semi_finished
         @productions = Production.joins(:product).where(products: { is_semi_finished: true }).filtred_params(params)
-        @product_quantities = @productions.group('products.name').sum(:quantity)
+        @product_quantities = @productions.group('products.name', 'products.reference').sum(:quantity)
         @product_durations = @productions.group('products.name').sum(:duration)
         @product_quantities_percentage = hash_to_percentage(@product_quantities)
         query_compared_period(false)
