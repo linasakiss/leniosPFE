@@ -12,7 +12,7 @@ class AddTransactorableToTransactions < ActiveRecord::Migration[5.2]
 
   def migrate_old_user_data
     Transaction.where.not(user_id: nil).each do |transaction|
-      transaction.update(transactorable_type: 'User', transactorable_id: transaction.user_id)
+      transaction.update_columns(transactorable_type: 'User', transactorable_id: transaction.user_id)
     end
   end
 
