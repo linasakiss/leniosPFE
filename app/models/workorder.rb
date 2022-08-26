@@ -89,7 +89,7 @@ class Workorder < ApplicationRecord
       return if planned_start_datetime && planned_finish_datetime
 
       wos = machine.workorders.where.not(planned_finish_datetime: nil).order(planned_finish_datetime: :asc)
-      starting_time = if wos.any?
+      starting_time = if wos.any? && wos.last.planned_finish_datetime > Time.zone.now
                         wos.last.planned_finish_datetime
                       else
                         Time.zone.now

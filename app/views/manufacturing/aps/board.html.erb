@@ -21,7 +21,7 @@
       </div>  
       <% @machines.each do |machine| %>
         <div class="machine relative" id="<%= dom_id machine %>">
-          <%= render_async machine_lane_ap_path(machine), event_name: "machine-loaded", interval: 60000 %>
+          <%= render_async machine_lane_ap_path(machine), event_name: "timeline-machine-loaded", interval: 100000 %>
         </div>
       <% end %>       
     </div>

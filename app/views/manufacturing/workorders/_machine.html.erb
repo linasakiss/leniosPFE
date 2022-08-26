@@ -13,7 +13,7 @@
 
     </div>
     <div class="workorders">
-      <%= render @machine.workorders %>
+      <%= render @machine.workorders.includes(:product, :user, order: :customer) %>
       <% if @machine.workorders.blank? %>
         <br><br>
         <div class="center-align">

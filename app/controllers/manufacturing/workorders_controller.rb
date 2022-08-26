@@ -5,7 +5,7 @@ module Manufacturing
 
     def production_board
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
-      workorders = Workorder.includes({ order: :customer }, :machine, :user, product: [:components, { operations: { operations_machines: :machine } }]).where(machine_id: nil)
+      workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(machine_id: nil)
       @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.reject(&:complete?)
       @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @closed_workorders = workorders
@@ -13,7 +13,7 @@ module Manufacturing
                            .where('workorders.updated_at  >= ?', 2.weeks.ago)
                            .order(updated_at: :desc)
                            .reject(&:open?).first(15)
-      @machines = Machine.includes(:downtimes, workorders: [{ order: :customer }, :machine, :user, { product: [:components, { operations: { operations_machines: :machine } }] }]).order(:sort).all
+      @machines = Machine.order(:sort).all
       @users = User.with_any_role(:production, :production_admin)
     end
 

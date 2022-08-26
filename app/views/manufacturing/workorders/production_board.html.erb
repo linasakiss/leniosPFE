@@ -44,7 +44,7 @@
     </h5>
 
     <% @machines.each do |machine| %>
-      <%= render_async machine_production_board_path(machine), interval: 300000, event_name: "machine-loaded"  %>
+      <%= render_async machine_production_board_path(machine), interval: 60000, event_name: "machine-loaded" %>
     <% end %>
   </div>
 

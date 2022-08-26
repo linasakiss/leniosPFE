@@ -16,7 +16,6 @@ class Production < ApplicationRecord
   belongs_to :machine
   belongs_to :workorder, optional: true
 
-  before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
   has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :nullify
   has_many :wastes, dependent: :destroy
   has_many :consumed_articles, dependent: :destroy
@@ -48,6 +47,8 @@ class Production < ApplicationRecord
   after_destroy :calculate_goals_current_achievement
 
   after_commit :calculate_goals_current_achievement, on: %i[create update]
+
+  before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -181,9 +182,6 @@ class Production < ApplicationRecord
   def run_important_update_callbacks
     return unless complete?
 
-    quantity_attributes_changed = quantity_changed? || defective_quantity_changed? || wastes.any?(&:changed?)
-    return unless quantity_attributes_changed
-
     reset_finished_products_transactions
   end
 
@@ -219,7 +217,6 @@ class Production < ApplicationRecord
     return unless warehouse_transactions.where(transaction_type: :in).count > 0
 
     transaction = warehouse_transactions.where(transaction_type: :in).first
-    Transactions::Updater.reset_quantities(transaction)
     transaction.update(quantity: quantity)
   end
 
@@ -229,7 +226,6 @@ class Production < ApplicationRecord
 
     Transaction.transaction do
       warehouse_transactions.where(transaction_type: :out).find_each do |transaction|
-        Transactions::Updater.reset_quantities(transaction)
         association = product.final_product_associations.find_by(component_id: transaction.product_id)
         waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
         transaction_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)

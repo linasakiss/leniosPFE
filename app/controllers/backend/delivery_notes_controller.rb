@@ -51,7 +51,6 @@ module Backend
     def update
       respond_to do |format|
         if @delivery_note.update(delivery_note_params)
-          @delivery_note.transactions.each { |trans| Transactions::Updater.reset_quantities(trans) if trans.changed? }
           format.html { redirect_to @delivery_note, notice: t('.updated') }
           format.json { render :show, status: :ok, location: @product }
         else

@@ -20,8 +20,9 @@ class Transaction < ApplicationRecord
 
   enum transaction_type: { in: 0, out: 1 }
 
-  after_commit :update_counts_on_create, on: :create
-  after_commit :update_counts_on_update, on: :update
+  after_commit :update_counts, on: [:create]
+  before_update :update_counts_on_update
+
   before_destroy :reset_counts
 
   validates :quantity, numericality: { other_than: 0.0 }
@@ -54,17 +55,38 @@ class Transaction < ApplicationRecord
     result
   end
 
-  def update_counts_on_create
+  def update_counts_on_update
     transaction do
-      update_warehouse_product_relation_on_create
+      reset_quantities
+      update_warehouse_product_relation
+      reset_remaining_quantity
       update_product_count
       update_batch_quantity if batch
     end
   end
 
-  def update_counts_on_update
+  def reset_remaining_quantity
+    old_transactions = Transaction.where(product_id: product_id, warehouse_id: warehouse_id).where('transactions.date >= ?', date)
+    old_value = quantity_was
+    new_value = quantity
+    if old_transactions.count > 1
+      if transaction_type == 'in'
+        diff = new_value - old_value
+      elsif transaction_type == 'out'
+        diff = old_value - new_value
+      end
+      old_transactions.ordred.each do |t|
+        t.update_column(:remaining_quantity, t.remaining_quantity + diff)
+      end
+    else
+      update_column(:remaining_quantity, WarehousesProduct.find_by(product_id: product_id, warehouse_id: warehouse_id).quantity)
+    end
+  end
+
+  def update_counts
     transaction do
-      update_warehouse_product_relation_on_update
+      update_warehouse_product_relation
+      update_column(:remaining_quantity, WarehousesProduct.find_by(product_id: product_id, warehouse_id: warehouse_id).quantity)
       update_product_count
       update_batch_quantity if batch
     end
@@ -75,18 +97,27 @@ class Transaction < ApplicationRecord
     batch.update_column(:quantity, batch_quantity)
   end
 
+  def reset_quantities
+    warehouse_product = WarehousesProduct.find_or_create_by(warehouse_id: warehouse_id, product: product_id_was)
+    if transaction_type == 'in'
+      product.quantity -= quantity_was
+      warehouse_product.quantity -= quantity_was
+      product.save
+      warehouse_product.save
+    elsif transaction_type == 'out'
+      product.quantity += quantity_was
+      warehouse_product.quantity += quantity_was
+      product.save
+      warehouse_product.save
+    end
+  end
+
   def update_product_count
     product.reset_and_calculate_global_stock
     product.save!
   end
 
-  def update_warehouse_product_relation_on_create
-    warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
-    update_warehouse_product_quantity(warehouse_product)
-    update_remaining_quantity(warehouse_product)
-  end
-
-  def update_warehouse_product_relation_on_update
+  def update_warehouse_product_relation
     warehouse_product = WarehousesProduct.find_or_create_by(warehouse: warehouse, product: product)
     update_warehouse_product_quantity(warehouse_product)
   end
