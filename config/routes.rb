@@ -398,9 +398,13 @@ Rails.application.routes.draw do
         resources :productions do
           resources :consumed_articles
         end
-        resources :products
+        resources :products, only: %i[index show create]
         resources :customers
         resources :downtimes
+        resources :transactions, only: %i[index show create]
+        resources :warehouses, only: %i[index show create] do
+          resources :transactions, only: [:show]
+        end
         resources :orders do
           resources :workorders
         end

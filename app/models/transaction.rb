@@ -168,4 +168,12 @@ class Transaction < ApplicationRecord
     warehouse_product.quantity += quantity if transaction_type == 'out'
     warehouse_product.save
   end
+
+  def self.smart_find(identifier)
+    if /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.match?(identifier.to_s.downcase)
+      find_by(uuid: identifier.to_s.downcase)
+    elsif /^\d+/.match?(identifier.to_s.downcase)
+      find_by(id: identifier)
+    end
+  end
 end
