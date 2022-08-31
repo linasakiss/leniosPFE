@@ -112,9 +112,11 @@ module Backend
         product: @transaction.product,
         quantity: @transaction.quantity,
         transaction_type: 'in',
+        # transactorable_type: @transaction.transactorable_type,
+        # transactorable_id: @transaction.transactorable_id,
+        transactorable: @transaction.transactorable,
         date: @transaction.date,
         order_id: @transaction.order_id,
-        user: current_user,
         note: "#{t('.intern_transaction_from')} #{@warehouse.name}",
         batch_id: @transaction.batch_id
       )
