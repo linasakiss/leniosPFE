@@ -22,6 +22,7 @@
               </div>
             </div>
             <div class="w-8/12 ml-1 text-center py-2 text-xs ">
+              <div> <%= formatted_number workorder.planned_quantity %></div>
               <span class="text-slate-400 mt-8">
                 <%= formatted_number workorder.produced_quantity %> / <span class="text-xs"> <%= formatted_number workorder.quantity %><span>
               </span>
@@ -82,7 +83,7 @@
           <p class="mt-4">
             <div class="input-field">
               <i class="material-icons prefix grey-text">date_range</i>
-              <%= f.datetime_local_field :planned_start_datetime %>
+              <%= f.datetime_local_field :planned_start_datetime, step: :any %>
               <%= f.label :planned_start_datetime, class: 'active' %>
             </div>
           </p>
@@ -97,11 +98,17 @@
           <p class="mt-4">
             <div class="input-field">
             <i class="material-icons prefix grey-text">date_range</i>
-              <%= f.datetime_local_field :planned_finish_datetime %>
+              <%= f.datetime_local_field :planned_finish_datetime, step: :any %>
               <%= f.label :planned_finish_datetime, class: 'active' %>
               <%= f.hidden_field :machine_id %>
             </div>
           </p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 my-2 text-center">
+        <div class="input-field w-36 mx-auto">
+          <%= f.number_field :planned_quantity, step: :any %>
+          <%= f.label :planned_quantity, class: 'active' %>
         </div>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 lg:w-1/2 w-full mx-auto justify-items-center mt-2">

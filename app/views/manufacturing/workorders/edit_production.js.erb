@@ -1,0 +1,8 @@
+$('#production-modal').html("<%= j render 'manufacturing/workorders/partials/production_edit_form', form_url: update_production_manufacturing_workorders_path(@production)  %>");
+
+$(".select2").select2();
+$('select').formSelect();
+
+$('.collapsible').collapsible();
+
+$('.collapsible.expandable').collapsible({accordion: false});

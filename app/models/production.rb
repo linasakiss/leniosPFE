@@ -157,7 +157,8 @@ class Production < ApplicationRecord
         price = consumed_article.product.buy_price || 0
         if association.variable_consumption
           # we are not adding here the consumed defective quantity
-          consumed_article.attributes = { scrap_rate: (waste_quantity / consumed_article.quantity), unit: association.unit, cost: (consumed_article.quantity * price) }
+          consumed_quantity = consumed_article.quantity || (association.proportion * quantity)
+          consumed_article.attributes = { quantity: consumed_quantity, scrap_rate: (waste_quantity / consumed_quantity), unit: association.unit, cost: (consumed_quantity * price) }
         else
           consumed_quantity = association.proportion.present? && quantity.present? ? quantity * association.proportion : 0
           total_consumed_quantity = consumed_quantity + waste_quantity + scrap_quantity + consumed_defective_quantity

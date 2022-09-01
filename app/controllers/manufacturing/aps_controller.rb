@@ -29,7 +29,7 @@ module Manufacturing
     end
 
     def set_workorder_to_waiting
-      return redirect_to production_board_path unless @workorder.machine
+      return redirect_to board_aps_path(anchor: dom_id(@workorder)) unless @workorder.machine
 
       if @workorder.production?
         @workorder.stopping!
@@ -52,7 +52,7 @@ module Manufacturing
     end
 
     def workorder_params
-      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id, :defective_quantity, :parent_uuid, :planned_start_datetime, :planned_finish_datetime)
+      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id, :defective_quantity, :parent_uuid, :planned_start_datetime, :planned_finish_datetime, :planned_quantity)
     end
   end
 end

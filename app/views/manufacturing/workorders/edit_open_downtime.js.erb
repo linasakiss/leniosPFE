@@ -1,0 +1,8 @@
+$('#modal-open-records').html("<%= j render 'manufacturing/workorders/partials/open_downtime_edit_form', form_url: update_open_downtime_manufacturing_workorders_path(@downtime)  %>");
+
+$(".select2").select2();
+$('select').formSelect();
+
+$('.collapsible').collapsible();
+
+$('.collapsible.expandable').collapsible({accordion: false});

@@ -106,7 +106,8 @@ module Manufacturing
         :weight,
         :number,
         :date,
-        wastes_attributes: %i[id product_id quantity unit scrap_quantity]
+        wastes_attributes: %i[id product_id quantity unit scrap_quantity],
+        consumed_articles_attributes: %i[id product_id quantity unit]
       )
       params_hash[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
       params_hash[:labor_time] = Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f) if params[:labor_time_hours] || params[:labor_time_minutes]

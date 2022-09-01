@@ -161,7 +161,7 @@ fr:
         raw_material: Matière première
       production:
         capacity: Capacité (pcs/h)
-        consommation_variables: Consommation variables
+        consommation_variables: Consommation
         created_at: Date
         date: Date
         defective_quantity: Qté. Non Conforme
@@ -256,6 +256,7 @@ fr:
         estimated_finish_datetime: Date fin. est.
         estimated_remaining_duration: Durée est.
         machine: Ligne / Station
+        planned_quantity: Qté. planifiée
         produced_quantity: Quantitée produite
         product: Article
         quantity: Qté.
@@ -1612,6 +1613,20 @@ fr:
           create: Allouer
           select_batch: Choisir Lot
           update: Modifier
+        open_downtime_edit_form:
+          choose_collaborator: Choisir Opérateur / Equipe
+          choose_downtime_issue: Choisir Type d'arrêt
+          close: Fermer
+          planned_downtime: arrêt planifié ?
+        open_production_edit_form:
+          choose_operator: Choisir Opérateur / Equipe
+          choose_workrorder: Choisir l'O.F
+          close: Fermer
+        production_edit_form:
+          choose_unit: Choisir l'unité
+          close: Fermer
+          this_product_has_no_components_defined: Ce produit n'a aucune composante / matière configurer en nomenclature
+          update_production: Modifier production
       production_board:
         add_note: Ajouter une notice de production
         aps_board: Timeline
@@ -1638,6 +1653,12 @@ fr:
       update:
         notice: O.F Ordonnancé avec succés!
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
+      update_open_downtime:
+        success: Temps d'arret a été modifier avec succés
+      update_open_production:
+        success: Production a été mise à jour avec succés
+      update_production:
+        success: Production a été mise à jour avec succés
       workorder:
         add_production: Ajouter production
         choose_collaborator: Choisir un employé

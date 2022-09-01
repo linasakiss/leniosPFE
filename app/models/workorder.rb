@@ -37,6 +37,7 @@ class Workorder < ApplicationRecord
 
   store_attributes :data do
     color String, default: '3b5fff'
+    planned_quantity Float, default: nil
   end
 
   def generate_color

@@ -119,4 +119,21 @@
   </div>
 </div>
 
+
+
+<div id="modal-open-records" class="modal remote-modal">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
+</div>
+
+<!-- ADD this for (remote) modal production forms -->
+<div id="production-modal" class="modal remote-modal">
+    <%= render 'shared/modal_loading' %>
+</div>
+
+
 <%= content_for :render_async %>

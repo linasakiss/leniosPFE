@@ -1,0 +1,124 @@
+<div class="modal-content">
+  <div class="container center-align">
+    <h6> <%= t('.update_production') %></h6>
+    <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @production&.machine&.name %> </b></small><br>
+    <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @production&.user&.full_name %> </b></small><br>
+    <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @production&.product&.name %> </b></small><br>
+    <small><%= t('activerecord.attributes.production.quantity') %> : <b> <%= formatted_number @production&.quantity %> </b></small><br>
+    <div class="flex m-4 p-8">
+      <div class="flex-none center-align">
+        <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto">
+          <%= icon('play_arrow') %>
+        </div>
+        <p class="mt-2"><%= l(@production.started_at, format: :short) %></p>
+      </div>
+      <div class="grow border-b-2 h-fit pb-1">
+        <p><%= @production.human_readable_duration %></p>
+      </div>
+      <div class="flex-none center-align">
+        <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto">
+          <%= icon('stop') %>
+        </div>
+        <p class="mt-2"><%= l(@production.finished_at, format: :short) %></p>
+      </div>
+    </div>
+    
+    <%= form_for @production, url: form_url, html: { method: :patch } do |f| %>
+
+      <ul class="collapsible expandable">
+        <li>
+          <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time')  %></div>
+          <div class="collapsible-body">
+            <%= component :labor_time_fields, object: @production %>
+          </div>
+        </li>
+
+        <% if @production.wastes .any? %>
+          <li class="<%= 'active' if @production.wastes.any? %>">
+            <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
+            <div class="collapsible-body row pl-0 pr-0">
+              <div class="row">
+                <% if @production.wastes.any? %>
+                  <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
+                    <div class="flex">
+                      <div class="flex-auto p-2 pl-4 left-align">
+                        <%= waste_fields.label :product %>
+                        <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
+                        <%= waste_fields.hidden_field :product_id %>
+                      </div>
+                      <% if waste_fields.object.wastable %>
+                        <div class="flex-auto p-2 left-align">
+                          <%= waste_fields.label :quantity %>
+                          <%= waste_fields.number_field :quantity, step: 0.0001 %>
+                        </div>
+                      <% end %>
+                      
+                      <% if waste_fields.object.scrapable %>
+                        <div class="flex-auto p-2 left-align">
+                          <%= waste_fields.label :scrap_quantity %>
+                          <%= waste_fields.number_field :scrap_quantity, step: 0.0001 %>
+                        </div>
+                      <% end %>
+                      <div class="flex-auto p-2 pr-4 left-align">
+                        <%= waste_fields.label :unit %>
+                        <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+                      </div>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <%= t('.this_product_has_no_components_defined') %>
+                <% end %>
+              </div>
+            </div>
+          </li>
+        <% end %>
+        
+        <% if @production.consumed_articles.any? %>
+          <li class="<%= 'active' if @production.consumed_articles.any? %>">
+            <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
+            <div class="collapsible-body row pl-0 pr-0">
+              <div class="row">
+                <% if @production.consumed_articles.any? %>
+                  <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
+                    <div class="col s4 m4 left-align">
+                      <%= consumed_article.label :product %>
+                      <%= consumed_article.collection_select :product_id, @production.product.components , :id, :name, disabled: true %>
+                      <%= consumed_article.hidden_field :product_id %>
+                    </div>
+                    <div class="col s4 m4  left-align">
+                      <%= consumed_article.label :quantity %>
+                      <%= consumed_article.number_field :quantity, step: 0.0001 %>
+                    </div>
+                    <div class="col s4 m4 left-align">
+                      <%= consumed_article.label :unit %>
+                      <%= consumed_article.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <%= t('.this_product_has_no_components_defined') %>
+                <% end %>
+              </div>
+            </div>
+          </li>
+        <% end %>
+
+        <li>
+          <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity') %></div>
+          <div class="collapsible-body">
+            <div class="input-field" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">delete_forever</i>
+              <%= f.number_field :defective_quantity, step: 0.1 %>
+              <%= f.label :defective_quantity, class: 'active' %>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <%= f.submit class: 'btn-small light-green loading-trigger' %>
+    <% end %>
+  </div>
+</div>
+<div class="modal-footer">
+  <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
+</div>
+

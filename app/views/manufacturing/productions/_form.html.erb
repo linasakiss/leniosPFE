@@ -88,7 +88,7 @@
                 <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
                   <div class="col s4 m4 left-align">
                     <%= consumed_article.label :product %>
-                    <%= consumed_article.collection_select :product_id, @production.product.final_product_associations.where(variable_consumption: true).map(&:component), :id, :name, disabled: true %>
+                    <%= consumed_article.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
                     <%= consumed_article.hidden_field :product_id %>
                   </div>
                   <div class="col s4 m4  left-align">

@@ -118,6 +118,53 @@ module Manufacturing
       @new_workorder = Workorder.new
     end
 
+    def edit_open_production
+      @production = Production.find(params[:production_id])
+      @production.user = current_user
+      @workorders = @production.machine.workorders
+      @users = User.production_operators
+    end
+
+    def update_open_production
+      @production = Production.find(params[:production_id])
+      @production.update(production_params)
+      @production.product_id = @production.workorder.product.id
+      @production.complete!
+      @production.save
+      redirect_to production_board_path, notice: t('.success')
+    end
+
+    def edit_open_downtime
+      @downtime = Downtime.find(params[:downtime_id])
+      @downtime.user = current_user
+      @users = User.production_operators
+      @downtime_issues = DowntimeIssue.all
+    end
+
+    def update_open_downtime
+      @downtime = Downtime.find(params[:downtime_id])
+      @downtime.update(open_downtime_params)
+      @downtime.complete!
+      @downtime.save
+      redirect_to production_board_path, notice: t('.success')
+    end
+
+    def edit_production
+      @production = Production.find(params[:production_id])
+      @machine = @production.machine
+      @workorder = @production.workorder
+      @users = User.production_operators
+    end
+
+    def update_production
+      @production = Production.find(params[:production_id])
+      if @production.update(production_params)
+        redirect_to production_board_path, notice: t('.success')
+      else
+        redirect_to production_board_path, alert: @production.errors.full_messages
+      end
+    end
+
     private
 
     def set_workorder
@@ -129,7 +176,7 @@ module Manufacturing
     end
 
     def production_params
-      params.require(:production).permit(
+      pasm = params.require(:production).permit(
         :machine_id,
         :user_id,
         :order_id,
@@ -141,10 +188,21 @@ module Manufacturing
         :number,
         :date,
         wastes_attributes: %i[product_id quantity unit scrap_quantity],
-        consumed_articles_attributes: %i[product_id quantity unit]
-      ).merge(
-        duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
+        consumed_articles_attributes: %i[id product_id quantity unit]
+      ).merge!(
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
+      )
+
+      pasm[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
+      pasm
+    end
+
+    def open_downtime_params
+      params.require(:downtime).permit(
+        :downtime_issue_id,
+        :user_id,
+        :note,
+        :planned
       )
     end
 

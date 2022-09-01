@@ -256,6 +256,7 @@ de:
         estimated_finish_datetime: Geschätztes Enddatum
         estimated_remaining_duration: Geschätzte Dauer
         machine: Pro. Linie / Arbeitsstation
+        planned_quantity: Menge geplannt
         produced_quantity: Menge produziert
         product: Artikel
         quantity: Menge
@@ -1612,6 +1613,20 @@ de:
           create: Zuweisen
           select_batch: Los/Charge Auswählen
           update: Ändern
+        open_downtime_edit_form:
+          choose_collaborator: Team / Maschienenbediener auswählen
+          choose_downtime_issue: Ausfallzeit Typ auswählen
+          close: Schließen
+          planned_downtime: geplannte Ausfallzeit?
+        open_production_edit_form:
+          choose_operator: Team / Maschienenbediener auswählen
+          choose_workrorder: Auftrag / Produkt auswählen
+          close: Schließen
+        production_edit_form:
+          choose_unit: Einheit auswählen
+          close: Schließen
+          this_product_has_no_components_defined: Produkt hat kein Rohrmaterial / Stückliste konfiguriert
+          update_production: Produktion bearbeiten
       production_board:
         add_note: Produktionshinweis hinzufügen
         aps_board: Timeline
@@ -1638,6 +1653,12 @@ de:
       update:
         notice: Arbeitauftrag erfolgreich zugewiesen
         select_machine_to_start_production: Maschine muss ausgewählt werden
+      update_open_downtime:
+        success: Ausfallzeit wurde erfolgreich bearbeitet
+      update_open_production:
+        success: Produktionsbericht wurde erfolgreich bearbeitet
+      update_production:
+        success: Produktionsbericht wurde erfolgreich bearbeitet
       workorder:
         add_production: Produktion hinzufügen
         choose_collaborator: Wählen Sie einen Mitarbeiter

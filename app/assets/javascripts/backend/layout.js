@@ -127,12 +127,6 @@ document.addEventListener('DOMContentLoaded', function() {
 document.addEventListener("machine-loaded", function(event) {
   var elems = document.querySelectorAll('.tooltipped');
   M.Tooltip.init(elems, {});
-
-  // var elems = document.querySelectorAll('.modal');
-  // M.Modal.init(elems, {});
-  
-  const element = document.getElementById(window.location.hash.substring(1));
-  element.scrollIntoView()
 });
 
 document.addEventListener("timeline-machine-loaded", function(event) {
