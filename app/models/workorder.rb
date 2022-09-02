@@ -86,16 +86,17 @@ class Workorder < ApplicationRecord
   end
 
   def set_planned_times
+    default_duration = 8
     if machine
       return if planned_start_datetime && planned_finish_datetime
 
       wos = machine.workorders.where.not(planned_finish_datetime: nil).order(planned_finish_datetime: :asc)
       starting_time = if wos.any? && wos.last.planned_finish_datetime > Time.zone.now
-                        wos.last.planned_finish_datetime
+                        machine.next_available_timeslot(default_duration)
                       else
                         Time.zone.now
                       end
-      update(planned_start_datetime: starting_time, planned_finish_datetime: starting_time + 8.hours)
+      update(planned_start_datetime: starting_time, planned_finish_datetime: starting_time + default_duration.hours)
     else
       update_columns(planned_start_datetime: nil, planned_finish_datetime: nil)
     end

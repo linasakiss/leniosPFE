@@ -49,7 +49,7 @@
       <% end %>
     </div>
   </div>
-  <% open_workorder.children.each do |child_wokroder| %>
+  <% open_workorder.children.where(machine_id: nil).each do |child_wokroder| %>
     <%= render 'manufacturing/aps/pending_workorder', open_workorder: child_wokroder %>
   <% end %>
 </div>

@@ -105,7 +105,7 @@ fr:
         description: Description
         name: Désignation
       operations_machine:
-        batch_duration: Durée min.
+        batch_duration: Durée (en H)
         batch_size: Qté
         machine_id: Station/ Machine / Ligne
         recurring_setup_time: récurrent?

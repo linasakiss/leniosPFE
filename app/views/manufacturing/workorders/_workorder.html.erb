@@ -82,29 +82,28 @@
       <% end %>
     </div>
   </div>
-  <div class="card-reveal" style="overflow-y: inherit;"  > 
+  <div class="card-reveal left-align !overflow-visible ">    
+    <% if workorder.machine.blank? %>
+      <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put, class: 'relative mt-12'}) do |f| %>
 
-    <div class="absolute bottom-1/2 left-8 mx-auto">
-      <span class="card-title"><i class="material-icons left">close</i></span>
-      <% if workorder.machine.blank? %>
-        <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put}) do |f| %>
-
-            <div class="input-field w-100">
-              <i class="material-icons prefix">person</i>
-              <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: workorder.user_id } %>
-            </div>
-            <div class="input-field">
-              <i class="material-icons prefix">settings_applications</i>
-              <%= f.collection_select :machine_id, @machines, :id, :name, prompt: t('.choose_machine'), selected: workorder.machine_id %>
-            </div>
-            <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
-        <% end %>
-      <% else %>
+          <div class="input-field w-100">
+            <i class="material-icons prefix">person</i>
+            <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: workorder.user_id } %>
+          </div>
+          <div class="input-field">
+            <i class="material-icons prefix">settings_applications</i>
+            <%= f.collection_select :machine_id, @machines, :id, :name, prompt: t('.choose_machine'), selected: workorder.machine_id %>
+          </div>
+          <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
+      <% end %>
+    <% else %>
+      <div class="w-full mt-12">
         <p class="center-align mt-0 grey-text"><%= t('.stop_this_production') %></p>
         <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), remote: true, class: 'btn-small light-green modal-trigger', 'data-target': 'production-modal' %> 
         <%= link_to t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
-      <% end %>
-    </div>
+      </div>
+    <% end %>
+    <span class="card-title"><i class="material-icons mt-8">close</i></span>
   </div>
 </div>
 

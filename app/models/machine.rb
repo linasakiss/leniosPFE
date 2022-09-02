@@ -89,4 +89,32 @@ class Machine < ApplicationRecord
     update(deleted: true)
     update(name: "#{name} machine_deleted ")
   end
+
+  # APS Features
+
+  def next_available_times
+    wos = Workorder.where(machine_id: id).where('planned_finish_datetime >= ?', Time.zone.now).order!(planned_finish_datetime: :asc)
+    times = {}
+    if wos.any?
+      available_duration_from_now = ((wos.first.planned_start_datetime - Time.zone.now) / 1.hour).round(3)
+      times[Time.zone.now] = available_duration_from_now if available_duration_from_now.positive?
+      wos.each_with_index do |wo, index|
+        next_wo = wos[index + 1]
+        if next_wo
+          available_duration = ((next_wo.planned_start_datetime - wo.planned_finish_datetime) / 1.hour).round(3)
+
+          times[wo.planned_finish_datetime] = available_duration if available_duration.positive?
+        else
+          times[wo.planned_finish_datetime] = Float::INFINITY
+        end
+      end
+    else
+      times[Time.zone.now] = Float::INFINITY
+    end
+    times
+  end
+
+  def next_available_timeslot(duration = 8)
+    next_available_times.select { |_starting_time, available_duration| available_duration >= duration }&.first&.first
+  end
 end
