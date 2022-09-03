@@ -1,12 +1,11 @@
 
   <div class="absolute left-0 top-1 h-40 text-sm hover:hidden bg-gray-400 opacity-50 text-white p-2 text-center z-10 font-semibold" style="writing-mode: vertical-rl; text-orientation: mixed;"><%= @machine.name %></div>
   <div class="py-1">  
-      <div class="px-2.5 flex h-40 bg-gray-200 rounded-lg relative w-full overflow-x-hidden">
-            <%= @machine.next_available_times %>                     
-          <div class="workorders">
-            <% @machine.workorders.each do |workorder| %>
-              <%= render 'machine_workorder', workorder: workorder %>
-            <% end %>                             
-          </div>
+    <div class="px-2.5 flex h-40 bg-gray-200 rounded-lg relative w-full overflow-x-hidden">                  
+      <div class="workorders">
+        <% @machine.workorders.each do |workorder| %>
+          <%= render 'machine_workorder', workorder: workorder %>
+        <% end %>                             
       </div>
+    </div>
   </div>

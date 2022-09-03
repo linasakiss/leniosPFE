@@ -82,9 +82,9 @@
       <% end %>
     </div>
   </div>
-  <div class="card-reveal left-align !overflow-visible ">    
+  <div class="card-reveal left-align !overflow-visible relative">    
     <% if workorder.machine.blank? %>
-      <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put, class: 'relative mt-12'}) do |f| %>
+      <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put, class: 'relative mt-16'}) do |f| %>
 
           <div class="input-field w-100">
             <i class="material-icons prefix">person</i>
@@ -103,7 +103,7 @@
         <%= link_to t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
       </div>
     <% end %>
-    <span class="card-title"><i class="material-icons mt-8">close</i></span>
+    <span class="card-title !mt-12"><i class="material-icons">close</i></span>
   </div>
 </div>
 
