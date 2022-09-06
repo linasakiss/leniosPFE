@@ -31,8 +31,33 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
     end
 
     visit warehouse_path(@warehouse.id)
-
+    sleep(2)
     expect(page).to have_text('100', wait: 3) # production quantity
     expect(page).to have_text('-1 000', wait: 3) # raw materials quantity
+  end
+
+  it 'enables me to edit the production_quantity' do
+    visit automation_settings_path
+
+    check 'company[production_auto_sync_final_products_stock]', allow_label_click: true
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, quantity: 100, duration: 2.0)
+    end
+    visit productions_path
+
+    sleep(1)
+
+    click_on 'edit'
+
+    fill_in 'production[quantity]', with: 90
+
+    click_button 'commit'
+
+    expect(page).to have_text('La Production a été modifiée avec succès')
+
+    visit warehouse_path(@warehouse.id)
+
+    expect(page).to have_text('90', wait: 3) # production quantity
   end
 end
