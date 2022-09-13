@@ -18,43 +18,23 @@ module Timeseries
                                       precision: InfluxDB2::WritePrecision::SECOND, use_ssl: false)
     end
 
-    def name
-      raise 'undefined name for point'
+    def find_or_create_bucket
+      api = InfluxDB2::API::Client.new(@client)
+      return if api.create_buckets_api.get_buckets(name: @company_subdomain).buckets.any?
+
+      organization = api.create_organizations_api.get_orgs.orgs.find { |org| org.name == @org }
+      retention_rule = InfluxDB2::API::RetentionRule.new(type: 'expire', every_seconds: 0)
+      request = InfluxDB2::API::PostBucketRequest.new(
+        org_id: organization.id,
+        name: @company_subdomain,
+        retention_rules: [retention_rule]
+      )
+
+      api.create_buckets_api.post_buckets(request)
     end
 
-    class << self
-      attr_accessor :tag_names
-      attr_accessor :measurement_names
-      attr_accessor :non_optional_fields
-
-      def attributes(*attrs)
-        attrs.each do |name|
-          define_method("#{name}=") do |val|
-            @attributes[name] = val
-          end
-
-          define_method(name.to_s) do
-            @attributes[name]
-          end
-        end
-      end
-
-      def measurements(*attrs)
-        attributes(*attrs)
-        self.measurement_names ||= []
-        self.measurement_names += attrs.map(&:to_s)
-      end
-
-      def tags(*attrs)
-        attributes(*attrs)
-        self.tag_names ||= []
-        self.tag_names += attrs.map(&:to_s)
-      end
-
-      def mondatory_attributes(*args)
-        self.non_optional_fields ||= []
-        self.non_optional_fields += args.map(&:to_s)
-      end
+    def name
+      raise 'undefined name for point'
     end
 
     def valid?(data)
@@ -132,10 +112,45 @@ module Timeseries
       )
 
       client_delete.create_delete_api.delete(
-        DateTime.rfc3339('2010-02-03T04:05:06+07:00'),
-        DateTime.rfc3339('2200-03-03T04:05:06+07:00'),
+        DateTime.rfc3339('2022-02-03T04:05:06+07:00'),
+        DateTime.rfc3339('2200-03-03T04:05:06+07:00'), # Hi Future! we are Amine & Rached from the past (year 2022) this message is for the people in 2199. Please update the time range to exceed 2200 in order to make this code working for the coming years
         predicate: "\"uuid\" = \"#{uuid}\""
       )
+    end
+
+    class << self
+      attr_accessor :tag_names
+      attr_accessor :measurement_names
+      attr_accessor :non_optional_fields
+
+      def attributes(*attrs)
+        attrs.each do |name|
+          define_method("#{name}=") do |val|
+            @attributes[name] = val
+          end
+
+          define_method(name.to_s) do
+            @attributes[name]
+          end
+        end
+      end
+
+      def measurements(*attrs)
+        attributes(*attrs)
+        self.measurement_names ||= []
+        self.measurement_names += attrs.map(&:to_s)
+      end
+
+      def tags(*attrs)
+        attributes(*attrs)
+        self.tag_names ||= []
+        self.tag_names += attrs.map(&:to_s)
+      end
+
+      def mondatory_attributes(*args)
+        self.non_optional_fields ||= []
+        self.non_optional_fields += args.map(&:to_s)
+      end
     end
 
     private

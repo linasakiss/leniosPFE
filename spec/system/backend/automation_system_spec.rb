@@ -44,9 +44,12 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
     Apartment::Tenant.switch(@current_company.subdomain) do
       Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, quantity: 100, duration: 2.0)
     end
-    visit productions_path
 
-    sleep(1)
+    sleep(0.5)
+
+    host! "http://#{@current_company.subdomain}.lvh.me"
+
+    visit productions_path
 
     click_on 'edit'
 

@@ -1552,6 +1552,8 @@ de:
       new:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu
+      sensors:
+        title: Sensoren
       show:
         changes: Änderungen seit der Erstellung der Bericht
         confirm_delete: Möchten Sie diesen Bericht endgültig löschen?

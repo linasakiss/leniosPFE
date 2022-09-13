@@ -8,7 +8,10 @@ module Manufacturing
       @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 50)
     end
 
-    def show; end
+    def show
+      ot = Timeseries::OtSensor.new(@current_company.subdomain)
+      @sensors = ot.where_production(@production, machine_id: @production.machine_id).group_by { |point| point['sensor_name'] } if @current_company.connected_factory
+    end
 
     def user_for_paper_trail
       current_user.email

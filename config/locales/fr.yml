@@ -1552,6 +1552,8 @@ fr:
       new:
         back: Retour
         panel_heading: Ajouter une Production
+      sensors:
+        title: Capteurs
       show:
         changes: Modifications depuis la création du rapport
         confirm_delete: Voulez-vous vraiment supprimer ce rapport définitivement?

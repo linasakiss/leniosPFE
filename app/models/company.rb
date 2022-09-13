@@ -50,6 +50,7 @@ class Company < ApplicationRecord
   after_create :create_tenant, :seed_default_data, :create_dns_record
   after_destroy :destroy_dns_record
   after_save :update_dns_records, if: :subdomain_changed?
+  after_save :find_or_create_influx_bucket
 
   store_attributes :settings do
     # Automation
@@ -131,6 +132,12 @@ class Company < ApplicationRecord
         DowntimeIssue.find_or_create_by(slug: downtime_issue)
       end
     end
+  end
+
+  def find_or_create_influx_bucket
+    return unless connected_factory
+
+    Timeseries::InfluxModel.new(subdomain).find_or_create_bucket
   end
 
   private
