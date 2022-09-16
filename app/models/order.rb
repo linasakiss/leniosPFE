@@ -1,6 +1,10 @@
 class Order < ApplicationRecord
   include WithUUID
   include RailsSortable::Model
+  include Storext.model
+
+  store :data, coder: JSON
+
   set_sortable :sort
 
   belongs_to :company, optional: true
@@ -9,17 +13,17 @@ class Order < ApplicationRecord
   has_many :transactions, dependent: :nullify
   has_many :workorders, dependent: :destroy
   has_many :workorder_productions, through: :workorders, source: :productions
+  has_many :demand_line_items, -> { order('created_at') }, inverse_of: :order
   has_one :portal_order, foreign_key: :supplier_order_uuid, primary_key: :uuid, inverse_of: :order, dependent: :nullify
 
   validates :note, presence: true, if: -> { customer.blank? }
 
   accepts_nested_attributes_for :workorders, reject_if: :all_blank, allow_destroy: true
+  accepts_nested_attributes_for :demand_line_items, reject_if: :all_blank, allow_destroy: true
 
   validates :customer, presence: true, if: -> { !internal }
   validates :duedate, presence: true
-  # rubocop:disable Rails/UniqueValidationWithoutIndex
   validates :number, uniqueness: true
-  # rubocop:enable Rails/UniqueValidationWithoutIndex
   validates :reference, uniqueness: { allow_blank: true }
 
   after_commit :assign_number_and_status, on: :create
@@ -28,6 +32,14 @@ class Order < ApplicationRecord
 
   scope :internal, -> { where(internal: true) }
   scope :external, -> { where(internal: false) }
+
+  store_attributes :data do
+    user_geolocation String, default: ''
+  end
+
+  def user_geolocation_maps_link
+    "http://www.google.com/maps/place/#{user_geolocation}"
+  end
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -102,6 +114,14 @@ class Order < ApplicationRecord
     return true if Production.where(workorder: workorders.external).any?
 
     false
+  end
+
+  def copy_clean_workorders_in_demand_line_items!
+    return if demand_line_items.any?
+
+    clean_workorders.each do |wo|
+      DemandLineItem.create(order: self, product: wo[0], quantity: wo[1], duedate: duedate)
+    end
   end
 
   def rake_command?

@@ -27,9 +27,9 @@ module Ordering
     end
 
     def show
+      @order.copy_clean_workorders_in_demand_line_items!
       @productions = @order.productions.includes(:product, :user, :machine, order: :customer)
       @productions = Production.where(workorder_id: @order.workorders.external.map(&:id)) unless @productions.any?
-      @clean_workorders = @order.clean_workorders
       @transactions = @order.transactions.ordred.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 1)
     end
 
@@ -47,10 +47,12 @@ module Ordering
 
     def create
       @order = Order.new(order_params)
-
       if @order.save
-        redirect_to board_orders_path, notice: t('users.sessions.order_notice3') unless @order.internal
-        redirect_to production_board_path, notice: t('.internal_create_notice') if @order.internal
+        if @order.internal
+          redirect_to production_board_path, notice: t('.internal_create_notice')
+        else
+          redirect_to board_orders_path, notice: t('users.sessions.order_notice3')
+        end
       else
         @products = Product.where(is_final_product: true) unless @order.internal
         @products = Product.all if @order.internal
@@ -59,13 +61,13 @@ module Ordering
     end
 
     def edit
+      @order.copy_clean_workorders_in_demand_line_items!
       @products = Product.where(is_final_product: true)
       @workorders = @order.clean_workorders
-      @clean_workorders = @workorders.map { |wo| Workorder.new(order: @order, product: wo[0], quantity: wo[1], internal: @order.internal) }
     end
 
     def update
-      if @order.update(calculated_order_attributes)
+      if @order.update(order_params)
         redirect_to orders_path, notice: t('users.sessions.order_notice4')
       else
         @products = Product.where(is_final_product: true)
@@ -109,48 +111,15 @@ module Ordering
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, :internal, workorders_attributes: %i[id product_id quantity _destroy internal])
+      params.require(:order).permit(:customer_id, :duedate, :note, :internal, :user_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
     end
 
     def handle_drag_and_drop
       return head :ok if params['drag_and_drop']
     end
 
-    # Very complex Logic ! please inform Amine for changes
-    def calculated_order_attributes
-      new_order_attributes = order_params
-      new_workorders_attributes = {}
-      Workorder.transaction do
-        order_params[:workorders_attributes].each do |k, v|
-          workorders = @order.workorders.where(product_id: v[:product_id])
-          if v['_destroy'] == '1'
-            workorders.delete_all
-            next
-          else
-            quantity = workorders.sum(:quantity)
-          end
-          if quantity.zero?
-            new_workorders_attributes[k] = v
-          else
-            result = v['quantity'].to_f - quantity
-            next if result.zero?
-
-            the_sum = workorders.last.quantity + result
-            if the_sum.positive?
-              workorders.last.update_column(:quantity, the_sum)
-            else
-              workorders.first.update_column(:quantity, workorders.first.quantity + result)
-            end
-          end
-        end
-      end
-      new_order_attributes.delete(:workorders_attributes)
-      new_order_attributes[:workorders_attributes] = new_workorders_attributes
-      new_order_attributes
-    end
-
     def set_order
-      @order = Order.find(params[:id])
+      @order = Order.includes(demand_line_items: :product).find(params[:id])
     end
   end
 end

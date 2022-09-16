@@ -67,6 +67,10 @@ fr:
         number: Numéro
         order: Commande
         warehouse: Entrepot / Magasin
+      demand_line_item:
+        product: Produit
+        quantity: Qté
+        unit_sell_price: Prix U.HT
       downtime:
         downtime_issue: Type d'arrêt
         duration: Durée
@@ -1770,6 +1774,8 @@ fr:
         add_order: Ajouter une nouvelle commande
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.
         orders_list: Liste des Commandes
+      line_items_form:
+        choose_product: Choisir produit
       new:
         add_order: Ajouter une nouvelle commande
         back: Retour

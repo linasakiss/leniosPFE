@@ -20,8 +20,8 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     # First Order
     select @customers[0].name, from: 'order_customer_id'
     fill_in 'order_duedate', with: (Time.zone.now + 2.days)
-    select @products[0].name, from: 'order[workorders_attributes][0][product_id]'
-    fill_in 'order[workorders_attributes][0][quantity]', with: 34
+    select @products[0].name, from: 'order[demand_line_items_attributes][0][product_id]'
+    fill_in 'order[demand_line_items_attributes][0][quantity]', with: 34
 
     click_on 'commit'
 
@@ -49,8 +49,8 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
 
     select @customers[1].name, from: 'order_customer_id'
     fill_in 'order_duedate', with: (Time.zone.now + 10.days)
-    select @products[1].name, from: 'order[workorders_attributes][0][product_id]'
-    fill_in 'order[workorders_attributes][0][quantity]', with: 123
+    select @products[1].name, from: 'order[demand_line_items_attributes][0][product_id]'
+    fill_in 'order[demand_line_items_attributes][0][quantity]', with: 123
 
     click_on 'commit'
 
@@ -74,7 +74,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     end
   end
 
-  xit 'enables me to edit orders from board' do
+  it 'enables me to edit orders from board' do
     @order = seed_order(@customers[0])
 
     visit board_orders_path

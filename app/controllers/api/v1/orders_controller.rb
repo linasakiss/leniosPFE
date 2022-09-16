@@ -36,7 +36,7 @@ module Api
           :customer_id,
           :step,
           :note,
-          workorders_attributes: %i[
+          demand_line_items_attributes: %i[
             product_id
             product_uuid
             product_ref

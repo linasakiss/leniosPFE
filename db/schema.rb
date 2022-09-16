@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_01_152552) do
+ActiveRecord::Schema.define(version: 2022_09_13_210116) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -221,6 +221,7 @@ ActiveRecord::Schema.define(version: 2022_08_01_152552) do
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "data", default: {}, null: false
     t.index ["order_id"], name: "index_demand_line_items_on_order_id"
     t.index ["product_id"], name: "index_demand_line_items_on_product_id"
     t.index ["uuid"], name: "index_demand_line_items_on_uuid"
@@ -288,6 +289,15 @@ ActiveRecord::Schema.define(version: 2022_08_01_152552) do
     t.index ["month"], name: "index_goals_on_month"
     t.index ["week"], name: "index_goals_on_week"
     t.index ["year"], name: "index_goals_on_year"
+  end
+
+  create_table "integrations", force: :cascade do |t|
+    t.string "type", null: false
+    t.jsonb "connection_paramaters", default: "{}", null: false
+    t.jsonb "jsonb", default: "{}", null: false
+    t.integer "status", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -376,9 +386,11 @@ ActiveRecord::Schema.define(version: 2022_08_01_152552) do
     t.boolean "internal", default: false
     t.integer "sort"
     t.string "reference"
+    t.jsonb "data", default: {}, null: false
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
+    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end
@@ -476,7 +488,10 @@ ActiveRecord::Schema.define(version: 2022_08_01_152552) do
     t.boolean "archived", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "source_type"
+    t.bigint "source_id"
     t.index ["product_id"], name: "index_prices_on_product_id"
+    t.index ["source_type", "source_id"], name: "index_prices_on_source_type_and_source_id"
   end
 
   create_table "product_categories", force: :cascade do |t|
@@ -756,6 +771,7 @@ ActiveRecord::Schema.define(version: 2022_08_01_152552) do
     t.datetime "starting_datetime_deadline"
     t.integer "step"
     t.jsonb "data", default: "{}", null: false
+    t.bigint "demand_line_item_id"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"

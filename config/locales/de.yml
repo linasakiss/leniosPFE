@@ -67,6 +67,10 @@ de:
         number: Anzahl
         order: Bestellung
         warehouse: Lager / Geschäft
+      demand_line_item:
+        product: Produkt
+        quantity: Menge
+        unit_sell_price: Einzelpreis
       downtime:
         downtime_issue: Art der Ausfallzeit
         duration: Dauer
@@ -114,7 +118,7 @@ de:
         beautiful_number: Nummer
         customer: Kunde
         duedate: Lieferdatum
-        note: Bekanntmachung
+        note: Notiz
         number: Anzahl
         step: Status
       portal:
@@ -496,7 +500,7 @@ de:
       new: Hinzufügen
       oee: OEE
       orders:
-        board: Kontrollfelder
+        board: Bestellungen
         edit: Bearbeiten
         index: Bestellungen
         new: Neue Bestellung
@@ -1763,13 +1767,15 @@ de:
         internal_create_notice: Eine interne Bestellung wurde erfolgreich hinzugefügt
       edit:
         back: Zurück
-        edit_order: Ändern Sie die Reihenfolge
+        edit_order: Bestellung ändern
       form:
         choose_customer: Wählen Sie einen Kunden
       index:
         add_order: Neue Bestellung hinzufügen
         no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.
         orders_list: Liste der Bestellungen
+      line_items_form:
+        choose_product: Produkt auswählen
       new:
         add_order: Neue Bestellung hinzufügen
         back: Zurück
@@ -1780,12 +1786,12 @@ de:
         archive: Archivieren
       order_extended:
         add_delivery_note: Lieferschein hinzufügen
-        add_production: Fügen Sie einen Produktionsbericht hinzu
+        add_production: Produktionsbericht hinzufügen
         articles: Artikel
         delete_confirmation: Möchten Sie diese Bestellung wirklich löschen? Alle Produktions- und Lieferberichte werden gelöscht
         delivered_products: Gelieferte Artikel
         deliveries: Lieferungen
-        edit_order: Ändern Sie die Reihenfolge
+        edit_order: Bestellung ändern
         no_deliveries: Für diese Bestellung liegt noch keine Lieferung vor.
         no_item_order: Kein Artikel bestellt
         no_productions: Zu dieser Bestellung liegt bislang kein Produktionsbericht vor.

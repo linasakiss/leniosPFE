@@ -1,5 +1,6 @@
 <div class="card-content white-text" style="background-color:#<%= order.color %>">
   <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2", style: 'float:left;' %>
+  <%= link_to icon('location_on'), order.user_geolocation_maps_link, class: "btn-floating blue accent-2", style: 'float:right;', target: :_blank if user_has_role_admin? %>
   <% if order.partially_delivered? %>
     <div class="right-align">
       <%= render 'partially_delivered' %>
@@ -31,19 +32,18 @@
       <%= render 'ordering/workorders/header' %>
       <tr>
         <td><strong>Total</strong></td>
-        <td><strong><%= formatted_number(total_ordred = @clean_workorders.map { |wo| wo[1] }.sum) %></strong></td>
-        <td><strong><%= formatted_number(@clean_workorders.map { |wo| wo[0].quantity }.sum) %></strong></td>
-        <td><strong><%= formatted_number(total_produced = @clean_workorders.map { |wo| order.produced_quantity_for_product(wo[0]) }.sum) %></strong></td>
-        <td><strong><%= formatted_number(total_ordred  - total_produced) %></strong></td>
+        <td><strong><%= formatted_number(ordered_total = order.demand_line_items.sum(:quantity)) %></strong></td>
+        <td><strong><%= formatted_number(order.demand_line_items.map { |line_item| line_item.product.quantity }.sum) %></strong></td>
+        <td><strong><%= formatted_number(total_produced = order.demand_line_items.map { |line_item| line_item.workorders.sum(:produced_quantity) }.sum) %></strong></td>
+        <td><strong><%= formatted_number(ordered_total  - total_produced) %></strong></td>
       </tr>
-      <% @clean_workorders.each_with_index do |clean_workorder, index| %>
+      <% order.demand_line_items.each do |line_item| %>
         <tr>
-          <td><%= link_to clean_workorder[0].name, products_navigator_path(clean_workorder[0]) %></td>
-          <td><%= formatted_number clean_workorder[1] %></td>
-          <td><%= formatted_number(clean_workorder[0].quantity) %></td>
-          <td><% produced = order.produced_quantity_for_product(clean_workorder[0]) %>
-          <%= formatted_number(produced) %></td>
-          <td><%= formatted_number(clean_workorder[1] - produced) %></td>
+          <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
+          <td><%= formatted_number line_item.quantity %></td>
+          <td><%= formatted_number(line_item.product.quantity) %></td>
+          <td><%= formatted_number line_item.workorders.sum(:produced_quantity) %></td>
+          <td><%= formatted_number line_item.workorders.sum(&:remaining) %></td>
         </tr>
       <% end %>
     </table>
@@ -97,7 +97,7 @@
       <li>
         <div class="collapsible-header"> <%= icon 'local_offer' %> <%= t('.ordered_products') %></div>
         <div class="collapsible-body">
-          <% if @clean_workorders.any? %>
+          <% if order.demand_line_items.any? %>
             <table class="responsive-table centered">
               <thead>
                 <tr>
@@ -107,10 +107,10 @@
               </thead>
               </thead>
               <tbody>
-                <% @clean_workorders.each do |clean_workorder| %>
+                <% order.demand_line_items.each do |line_item| %>
                   <tr>
-                    <td><%= link_to clean_workorder[0].name, products_navigator_path(clean_workorder[0]) %></td>
-                    <td><%= clean_workorder[1] %></td>
+                    <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
+                    <td><%= line_item.quantity %></td>
                   </tr>
                 <% end %>
               </tbody>

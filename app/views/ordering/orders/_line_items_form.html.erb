@@ -1,0 +1,77 @@
+<div id="fields-for-demand_line_items" class="numerous">
+  <%= order_form.fields_for :demand_line_items, @order.demand_line_items.any? ? DemandLineItem.new : @order.demand_line_items.new, :child_index => 'replace_this' do |demand_line_item_field| %>
+    <div class="input-field">
+      <div class="row">
+        <div class="col s5">
+          <%= demand_line_item_field.label :product %>
+          <%= demand_line_item_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
+        </div>
+        <div class="col s3">
+            <%= demand_line_item_field.label :unit_sell_price %>
+            <%= demand_line_item_field.number_field :unit_sell_price, step: :any %>
+          </div>
+        <div class="col s3">
+          <%= demand_line_item_field.label :quantity %>
+          <%= demand_line_item_field.number_field :quantity %>
+        </div>
+        <br><br>
+        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+<div id="demand_line_items">
+  <%= order_form.fields_for :demand_line_items, @order.demand_line_items do |demand_line_item_field| %>
+    <div class="input-field">
+      <div class="row">
+        <div class="col s5">
+          <%= demand_line_item_field.label :product %>
+          <%= demand_line_item_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'browser-default select2' %>
+        </div>
+        <div class="col s3">
+          <%= demand_line_item_field.label :unit_sell_price %>
+          <%= demand_line_item_field.number_field :unit_sell_price, step: :any %>
+        </div>
+        <div class="col s3">
+          <%= demand_line_item_field.label :quantity  %>
+          <%= demand_line_item_field.number_field :quantity %>
+          <% if @order.internal %>
+            <%= demand_line_item_field.hidden_field :internal, value: true %>
+          <% end %>
+          <%= demand_line_item_field.check_box :_destroy, checked: false, class: 'destroy_demand_line_item' %>
+        </div>
+        <br><br>
+        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text num-remove' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to icon('add', 'left') + 'Ajouter article', '#', class: 'btn-flat', :id => 'add-to-demand_line_items' %>
+
+<br><br>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    Numerous.init({
+      'demand_line_items' : {
+        'add' : function(form){
+          $('.head-select').select2();
+          // $(form).find('input').first().css('display', 'contents');
+        },
+        'remove' : function(form){
+            $(form).find('input').remove();
+            $('.numerous-remove-field').remove();
+        }
+      }
+    });
+
+
+    $( ".num-remove" ).on( "click", function(e) {
+      // console.log($(this).closest(".input-field").find('input:checkbox:first').val('1'));
+      $(this).parent().find('.destroy_demand_line_item').prop('checked', true);
+      $(this).closest(".input-field").hide();
+      e.preventDefault();
+    });
+  });
+</script>

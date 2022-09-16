@@ -59,7 +59,7 @@ describe '/api/v1/orders', type: :request do
   end
 
   context '#create' do
-    let!(:workorders) { OpenStruct.new(product_id: @product.id, quantity: 0.2) }
+    let!(:demand_line_items) { OpenStruct.new(product_id: @product.id, quantity: 0.2) }
     let!(:order_3) { OpenStruct.new(number: 599732387, uuid: '05c92e2c-e4f6-419f-a064-aabcb14d08aa', reference: nil, duedate: DateTime.current.beginning_of_day, customer_id: @customer.id, customer_name: @customer.name, step: 'pending', note: 'test_create') }
     it 'create order json' do
       post api_v1_orders_url, params: {
@@ -72,10 +72,10 @@ describe '/api/v1/orders', type: :request do
           "customer_name": order_3.customer_name,
           "step": order_3.step,
           "note": order_3.note,
-          "workorders": [
+          "demand_line_items": [
             {
-              "product_id": workorders.product_id,
-              "quantity": workorders.quantity
+              "product_id": demand_line_items.product_id,
+              "quantity": demand_line_items.quantity
             }
           ]
         }

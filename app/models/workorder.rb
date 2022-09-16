@@ -9,6 +9,7 @@ class Workorder < ApplicationRecord
   belongs_to :product
   belongs_to :user, optional: true
   belongs_to :machine, optional: true
+  belongs_to :demand_line_item, optional: true
   belongs_to :parent, class_name: 'Workorder', primary_key: :uuid, foreign_key: :parent_uuid, optional: true, inverse_of: :children
   has_many :children, class_name: 'Workorder', primary_key: :uuid, foreign_key: :parent_uuid, dependent: :nullify, inverse_of: :parent
   has_many :productions, dependent: :nullify
@@ -38,6 +39,7 @@ class Workorder < ApplicationRecord
   store_attributes :data do
     color String, default: '3b5fff'
     planned_quantity Float, default: nil
+    unit_price Float, default: nil
   end
 
   def generate_color

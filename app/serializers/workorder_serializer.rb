@@ -1,3 +1,3 @@
 class WorkorderSerializer < ActiveModel::Serializer
-  attributes :product_id, :quantity
+  attributes :number, :user_id, :machine_id, :quantity, :status, :planned_finish_datetime, :produced_quantity
 end

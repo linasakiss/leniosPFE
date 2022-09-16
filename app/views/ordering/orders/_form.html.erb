@@ -34,9 +34,19 @@
         <%= f.text_field :note %>
     </div>
 
+    <% unless action_name == 'new_internal' %>
+      <%= f.hidden_field :user_geolocation, id: 'geoloacation', onload: "getLocation()" %>
+    <% end %>
+
     <br>
+
     <div class="workorders-form">
+ 
+    <% if action_name == 'new_internal' %>
       <%= render 'ordering/workorders/nested_form', order_form: f %>
+    <% else %>
+      <%= render 'line_items_form', order_form: f %>
+    <% end %>
     </div>
 
     <br><br>
@@ -44,13 +54,25 @@
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>
-
     <br>
 <% end %>
 
-<script type="text/javascript">
-  $(document).ready(function(){
-    $('select').formSelect();
-    $('.datepicker').datepicker()
-  });
+<script>
+  var x = document.getElementById("geoloacation");
+
+  function getLocation() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(showPosition);
+    } else { 
+      x.value = "Geolocation is not supported by this browser.";
+    }
+    console.log('field loaded')
+  }
+
+  function showPosition(position) {
+    x.value =  position.coords.latitude + 
+    "," + position.coords.longitude 
+  }
+
+  window.onload = getLocation();
 </script>

@@ -1,11 +1,47 @@
 class DemandLineItem < ApplicationRecord
+  include Storext.model
+
+  store :data, coder: JSON
+
   belongs_to :product
   belongs_to :order, optional: true
+  has_many :workorders, dependent: :destroy
+  has_one :price, as: :source, dependent: :destroy, inverse_of: :source
 
   scope :internal, -> { where(order: nil) }
   scope :internal_open, -> { internal.where('duedate > ? OR status = ?', Time.zone.today, 0) }
 
   enum status: { open: 0, closed: 1 }
+
+  after_commit :update_or_create_workorder, :update_sell_price, on: %i[create update]
+
+  store_attributes :data do
+    unit_sell_price Float, default: 0
+  end
+
+  def update_or_create_workorder
+    related_workorders = order.workorders.where(product: product) || workorders
+    if related_workorders.any?
+      related_workorders.each do |workorder|
+        workorder.update(demand_line_item_id: id, product: product)
+      end
+      quantity_diff = quantity - related_workorders.sum(:quantity)
+      return if quantity_diff.zero?
+
+      sum = related_workorders.last.quantity + quantity_diff
+      if sum.positive?
+        related_workorders.last.update(quantity: sum)
+      else
+        related_workorders.first.update(quantity: related_workorders.first.quantity + sum)
+      end
+    else
+      workorders.create(product: product, quantity: quantity, order: order, internal: order.internal)
+    end
+  end
+
+  def update_sell_price
+    price&.update_columns(product_id: product.id, amount: unit_sell_price) || Price.create(product: product, price_type: 1, amount: unit_sell_price, source: self)
+  end
 
   def self.records_grouped_by_calander_week(field = 'created_at')
     all.each_with_object({}) do |line_item, hash|
