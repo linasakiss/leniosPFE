@@ -1,6 +1,6 @@
 module AccountUtils
   class Reinitializer
-    MODELS_TO_DESTROY = %w[Production AllocatedProduct App Association ConsumedArticle Customer DeliveryNote DemandLineItem DowntimeIssue Downtime DowntimesWorkorder DraftCompany Goal InventoryItem Inventory Workorder OperationsMachine Order Price ProductCategory ProductsCategory Supplier Transaction Batch Warehousesproduct Warehouse Waste Machine Operation Product].freeze
+    MODELS_TO_DESTROY = %w[Production AllocatedProduct App Association ConsumedArticle Customer DeliveryNote DemandLineItem DowntimeIssue Downtime DowntimesWorkorder DraftCompany Goal InventoryItem Inventory Workorder OperationsMachine Order Price ProductCategory ProductsCategory Supplier Transaction Batch WarehousesProduct Warehouse Waste Machine Operation Product].freeze
 
     def initialize(current_company)
       @current_company = current_company

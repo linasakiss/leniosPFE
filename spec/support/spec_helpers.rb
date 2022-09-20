@@ -38,6 +38,13 @@ module SpecHelpers
     end
   end
 
+  def set_up_education_acount_and_sign_in
+    @company_type = CompanyType.create(name: 'education', ordering: true, manufacturing: true, stock: true, expenses: true, portals: true)
+    @current_company = create(:company, { company_type_id: @company_type.id })
+    seed_user
+    sign_in @user
+  end
+
   def seed_user
     Apartment::Tenant.switch(@current_company.subdomain) do
       @user = create(:user)
@@ -69,9 +76,9 @@ module SpecHelpers
     end
   end
 
-  def seed_product
+  def seed_product(options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @product = create(:final_product)
+      @product = create(:final_product, options)
     end
   end
 
@@ -105,11 +112,11 @@ module SpecHelpers
     end
   end
 
-  def seed_products
+  def seed_products(options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @product = create(:final_product_with_quantity)
-      @product_2 = create(:final_product_with_quantity)
-      @product_3 = create(:final_product_with_quantity)
+      @product = create(:final_product_with_quantity, options)
+      @product_2 = create(:final_product_with_quantity, options)
+      @product_3 = create(:final_product_with_quantity, options)
     end
   end
 

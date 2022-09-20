@@ -18,4 +18,14 @@ FactoryBot.define do
     f.portals { false }
     f.supply { true }
   end
+
+  factory :company_type_education, class: 'CompanyType' do |f|
+    f.name { 'education' }
+    f.ordering { true }
+    f.stock { true }
+    f.manufacturing { false }
+    f.expenses { true }
+    f.portals { true }
+    f.supply { true }
+  end
 end
