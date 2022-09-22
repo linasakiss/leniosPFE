@@ -54,6 +54,11 @@ fr:
         quantity: Quantitée
         scrap_rate: Taux de déchet
         unit: Unité
+      custom_property:
+        field_type: Type
+        label: Designation
+        related_model: Objet relié
+        required: Champ Obligatoire?
       customer:
         contact_name: Nom du contact
         customer_orders: commandes clients
@@ -108,7 +113,7 @@ fr:
       machine:
         connected: Connectée ?
         description: Description
-        downtime_threshold: Seuil d'arret (en Minutes)
+        downtime_threshold: Seuil des temps d'arrets (en Minutes)
         name: Désignation
       operations_machine:
         batch_duration: Durée (en H)
@@ -475,6 +480,10 @@ fr:
       company:
         configuration: Configuration de
         edit: Modifier
+      custom_properties:
+        edit: Modifier
+        index: Champs personnalisés
+        new: Nouveau
       customers:
         import_customers: Importer Clients
         index: Clients
@@ -570,6 +579,27 @@ fr:
       update_settings:
         alert: Une erreur a eu lieu
         notice: Configuration mise à jour avec succès
+    custom_properties:
+      create:
+        notice: le champ a été créé avec succés
+      custom_property:
+        confirmation_message: Etes vous sure de vouloir supprimer ce champ ? les données associées seront supprimées
+      destroy:
+        destroyed: le champ a été supprimé
+      edit:
+        back: Retour
+        panel_heading: Modifier le champ
+      header:
+        actions: Actions
+      index:
+        add_custom_property: Ajouter un champ
+        no_custom_properties: Aucun champ personnalisé
+        panel_heading: champs personnalisés
+      new:
+        link: Retour
+        panel_heading: Ajouter champ personnalisé
+      update:
+        updated: Le champ a été mis à jour avec succes
     delivery_notes:
       create:
         alert: Une erreur s'est produite
@@ -725,6 +755,7 @@ fr:
       form:
         article_references: Références de l'article ? (Optionelle)
         code: Code-barres / QR-Code
+        custom_properties: Champs personnalisés
         customer_reference: Référence client
         reference: Référence de l'article
       header:
@@ -751,6 +782,8 @@ fr:
           confirmation_message: Êtes-vous sûre de vouloir supprimer cette Caractéristique?
           product_characteristics: Caractéristiques de l'article (Portail)
           value: valeur
+        custom_properties:
+          custom_properties: Champs personnalisés
         details:
           add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente a cet article
           code: Bar-code / QR-code
@@ -1064,7 +1097,7 @@ fr:
     pages:
       navigation:
         custom:
-          title: BI personalisé
+          title: BI personnalisé
         goals:
           title: Objectifs
         inventory:
@@ -1400,9 +1433,11 @@ fr:
         ordering_board: Tableau des Commandes
       settings_nav:
         automation_settings: Automatisation
+        custom_properties: Champs personnalisés
         downtime_issues: Types d'arrêt
         product_categories: Catégories Des Articles
       sidenav_core:
+        articles_overview: Articles
         board: Acceuil
         configuration: Administarion et Configuration
         orders: Commandes
@@ -1413,7 +1448,6 @@ fr:
         supply: Approvisionnement
       stock_nav:
         add_warehouse: Ajouter Entrepot
-        articles_overview: Articles
         batches: Liste des Lots
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock

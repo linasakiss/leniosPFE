@@ -35,8 +35,13 @@ module Api
           :code,
           :weight,
           :is_semi_finished,
-          :product_category_id
+          :product_category_id,
+          *custom_properties
         )
+      end
+
+      def custom_properties
+        CustomProperty.where(related_model: 'Product').pluck(:internal_name)
       end
     end
   end

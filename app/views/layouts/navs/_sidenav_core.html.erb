@@ -60,6 +60,8 @@
 
     <li class="no-padding <%= 'active' if controller_name == 'pages' %>"><%= link_to root_path do %><i class="material-icons">dashboard</i><%= t('.board')%><% end %></li>
 
+      <li class="<%= 'active' if controller_name == 'products' && action_name == 'overview'  %>"><%= link_to overview_products_navigator_index_path do %><i class="material-icons">local_offer</i><%= t('.articles_overview')%><% end %></li>
+
     <% if @current_company.company_type.stock && user_has_role_stock? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
@@ -112,10 +114,10 @@
       </li>
     <% end %>
 
-    <% if @current_company.company_type.stock %>
+    <% if user_has_role_admin? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
-          <li class="<%= 'active' if ( controller_name == 'product_categories' || controller_name == 'automation_settings' || controller_name == 'downtime_issues') %>">
+          <li class="<%= 'active' if ( controller_name == 'product_categories' || controller_name == 'automation_settings' || controller_name == 'downtime_issues' || controller_name == 'custom_properties' ) %>">
             <a class="collapsible-header"><%= t('.settings')%> <i class="material-icons">arrow_drop_down</i></span></a>
             <div class="collapsible-body">
               <%= render 'layouts/navs/settings_nav' %>

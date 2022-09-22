@@ -37,7 +37,8 @@ class Production < ApplicationRecord
 
   after_create :check_date, :assign_number, :apply_company_automation_settings
 
-  after_save :calculate_workorder_produced_quantity,
+  after_save :assign_workorder,
+             :calculate_workorder_produced_quantity,
              :calculate_and_save_consumed_articles,
              :change_wo_estimated_finish_datetime,
              :calculate_quality_and_performance
@@ -80,6 +81,15 @@ class Production < ApplicationRecord
 
   def started_at
     date - duration.hours
+  end
+
+  def assign_workorder
+    return if workorder&.product_id == product_id
+
+    wo = order&.workorders&.where(product: product)&.first
+    return if wo.blank?
+
+    update_column(:workorder_id, wo.id)
   end
 
   def calculate_goals_current_achievement

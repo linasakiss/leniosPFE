@@ -1,5 +1,7 @@
 module Backend
   class AutomationSettingsController < BackendController
+    before_action :check_admin_permissions!
+
     def index; end
 
     def update

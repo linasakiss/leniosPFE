@@ -2,7 +2,9 @@ module Backend
   class ProductsController < BackendController
     can_edit_on_the_spot is_allowed: :check_edit_default_warehouse_access
 
+    before_action :check_admin_permissions!, only: %i[edit update destroy destroy_characteristic]
     before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture estimation]
+    before_action :decorate_product, only: %i[show edit update]
 
     def index
       @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
@@ -16,13 +18,14 @@ module Backend
     end
 
     def new
-      @product = Product.new(is_final_product: true)
+      @product = CustomPropertyDecorator.new(Product.new(is_final_product: true))
     end
 
     def edit; end
 
     def create
-      @product = Product.new(product_params)
+      @product = CustomPropertyDecorator.new(Product.new)
+      @product.assign_attributes(product_params)
       @product.name.strip! if @product.name.present?
       # if params[:product_category]
       #   product_category = ProductCategory.find_or_create_by(name: params[:product_category].strip)
@@ -101,15 +104,23 @@ module Backend
     end
 
     def product_params
-      params.require(:product).permit(:name, :quantity, :weight, :is_component, :tag_name, :is_semi_finished, :is_final_product, :reference, :customer_reference, :product_category, :code, custom_fields: {}, product_category_ids: [])
+      params.require(:product).permit(:name, :quantity, :weight, :is_component, :tag_name, :is_semi_finished, :is_final_product, :reference, :customer_reference, :product_category, :code, *custom_properties, custom_fields: {}, product_category_ids: [])
     end
 
     def picture_params
       params.require(:product).permit(:picture)
     end
 
+    def decorate_product
+      @product = CustomPropertyDecorator.new(@product)
+    end
+
     def check_edit_default_warehouse_access(_object, _field)
       user_has_role_admin?
+    end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'Product').pluck(:internal_name)
     end
   end
 end

@@ -1,5 +1,6 @@
 module Backend
   class ProductCategoriesController < BackendController
+    before_action :check_admin_permissions!
     before_action :set_product_category, only: %i[show edit update destroy]
 
     def index

@@ -208,6 +208,8 @@ Rails.application.routes.draw do
       resources :product_categories
       resources :apps
       resources :downtime_issues
+      resources :custom_properties
+
       resources :products do
         collection do
           put :update_attribute_on_the_spot

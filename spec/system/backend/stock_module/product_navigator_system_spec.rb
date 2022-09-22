@@ -33,11 +33,13 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     expect(page).to_not have_text(@product_3.name)
     click_on @product.name
     expect(page).to have_text(@product.name)
+    find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))
     fill_in id: 'icon_prefix',	with: @product_2.name
     expect(page).to have_text(@product_2.name, count: 1)
     click_on @product_2.name
     expect(page).to have_text(@product_2.name)
+    find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product_2.quantity))
   end
 
@@ -45,6 +47,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     visit '/articles/overview'
     click_on @product.name
 
+    find(id: 'tab-transactions').click
     click_on 'add_box'
     within "#in-product-#{@product.id}" do
       click_on @warehouse.name.to_s
@@ -55,7 +58,9 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
       click_button 'Entrée en stock'
     end
     expect(page).to have_text('le Mouvement de stock a été crée avec succès')
+
     expect(page).to have_text(@product.name)
+    find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))
     expect(page).to have_text(@warehouse.name)
 
@@ -70,6 +75,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
     expect(page).to have_text('le Mouvement de stock a été crée avec succès')
     expect(page).to have_text(@product.name)
+    find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))
     expect(page).to have_text(30)
     expect(page).to have_text(@warehouse.name)

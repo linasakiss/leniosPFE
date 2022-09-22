@@ -35,7 +35,7 @@
     </div>
     <div class="input-field">
       <p> <%= f.label :order %></p>
-        <%= f.collection_select :order_id, Order.all, :id, :customized_number, { selected: params[:order_id],  prompt: true }, class: 'select2 browser-default' %>
+        <%= f.collection_select :order_id, Order.all, :id, :customized_number, { selected: params[:order_id] || @production&.order_id,  prompt: true }, class: 'select2 browser-default' %>
     </div>
     <div class="input-field">
       <p> <%= f.label :machine %></p>

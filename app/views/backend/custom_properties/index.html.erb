@@ -1,0 +1,37 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.custom_properties.index') %>
+<% end %>
+
+<% content_for :subnav do %>
+
+    <div class="center-align">
+        <%= render 'partials/subnav_link', path: new_custom_property_path, text: t('.add_custom_property'), icon_key: 'add_circle_outline' %>
+    </div>
+<% end %>
+
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.panel_heading') %><span class="badge">total  <%= @custom_properties.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_custom_property_path, class: "btn-floating #{ 'pulse' unless CustomProperty.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+      <% if @custom_properties.any? %>
+        <table class="highlight centered responsive-table">
+          <%= render 'header' %>
+          <tbody>
+            <%= render @custom_properties %>
+          </tbody>
+        </table>
+        <br>
+      <% else %>
+        <div class="col s12 center-align">
+          <%= t('.no_custom_properties') %>
+        </div>
+      <% end %>
+    </div>
+</div>
+
+<br>

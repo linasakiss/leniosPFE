@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.custom_properties.index'), custom_properties_path %>
+    <%= bc_link t('backend.breadcrumb.custom_properties.new') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4><%= t('.panel_heading')%></h4>
+            </div>
+            <div class="panel-body">
+              <%= render 'form' %>
+            </div>
+        </div>
+        <br>
+        <%= link_to t('.link'), custom_properties_path %>
+    </div>
+</div>

@@ -1,5 +1,6 @@
 module Backend
   class DowntimeIssuesController < BackendController
+    before_action :check_admin_permissions!
     before_action :set_downtime_issue, only: %i[show edit update destroy]
 
     def index

@@ -54,6 +54,11 @@ de:
         quantity: Menge
         scrap_rate: Abfallrate
         unit: Einheit
+      custom_property:
+        field_type: Data Typ
+        label: Label
+        related_model: Objekt
+        required: Pflichtfeld ?
       customer:
         contact_name: Kontaktname
         customer_orders: Kundenbestellungen
@@ -475,6 +480,10 @@ de:
       company:
         configuration: Konfiguration von
         edit: Bearbeiten
+      custom_properties:
+        edit: Ändern
+        index: Personalisiserte Felder
+        new: Neu
       customers:
         import_customers: Kunden importieren
         index: Kundschaft
@@ -570,6 +579,27 @@ de:
       update_settings:
         alert: Ein Fehler ist aufgetreten
         notice: Konfiguration  erfolgreich aktualisiert
+    custom_properties:
+      create:
+        notice: Feld wurde erfolgreich erstellt.
+      custom_property:
+        confirmation_message: Sind Sie sicher diesen Feld löschen zu wollen? Verbundene Daten werden auch gelöscht
+      destroy:
+        destroyed: Feld wurde gelöscht
+      edit:
+        back: Zurück
+        panel_heading: Feld bearbeiten
+      header:
+        actions: Aktionen
+      index:
+        add_custom_property: Feld hinzufügen
+        no_custom_properties: Keine personnalisierte Felder
+        panel_heading: Personnalisierte Felder
+      new:
+        link: Zurück
+        panel_heading: Personnalisierte Felde hinzufügen
+      update:
+        updated: Feld wurde erfolgreich bearbeitet
     delivery_notes:
       create:
         alert: Ein Fehler ist aufgetreten
@@ -725,6 +755,7 @@ de:
       form:
         article_references: Artikelreferenzen? (Optional)
         code: Barcode / QR-Code
+        custom_properties: Personnaliserte Felder
         customer_reference: Kundenreferenz
         reference: Artikelreferenz
       header:
@@ -751,6 +782,8 @@ de:
           confirmation_message: Möchten Sie diese Funktion wirklich löschen?
           product_characteristics: Artikeleigenschaften
           value: Wert
+        custom_properties:
+          custom_properties: Personnaliserte Felder
         details:
           add_sell_purchase_price: Fügen Sie diesem Artikel einen Einkaufs- oder einen Verkaufspreis hinzu
           code: Barcode / QR-Code
@@ -1400,9 +1433,11 @@ de:
         ordering_board: Übersicht der Bestellungen
       settings_nav:
         automation_settings: Automatisierung
+        custom_properties: Personnalsierte Felder
         downtime_issues: Ursache für Ausfallzeit
         product_categories: Artikelkategorien
       sidenav_core:
+        articles_overview: Artikeln
         board: Dashboard
         configuration: Administration und Konfiguration
         orders: Bestellungen
@@ -1413,7 +1448,6 @@ de:
         supply: Einkauf
       stock_nav:
         add_warehouse: Lager hinzufügen
-        articles_overview: Artikel-Browser
         batches: Liste der Chargen
         delivery_notes: Lieferschein
         stock_management: Lagerverwaltung
