@@ -112,6 +112,7 @@ gem 'delayed_job_recurring'
 
 gem 'cloudflair'
 gem 'faraday', '>=0.13', '<0.14'
+gem 'oj'
 
 group :development, :test do
   gem 'byebug', platform: :mri

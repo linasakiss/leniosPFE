@@ -14,6 +14,8 @@ class Application < Rails::Application
   I18n.default_locale = :fr
   config.i18n.default_locale = :fr
 
+  config.autoload_paths += Dir[Rails.root.join('app', 'models', 'integrated_apps')]
+
   config.load_defaults 5.0
   config.time_zone = 'Casablanca'
 
