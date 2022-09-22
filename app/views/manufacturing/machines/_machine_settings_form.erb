@@ -1,0 +1,14 @@
+<%= form_with model: @machine, url: machine_path(@machine.id), html: {id: 'machine_settings_form', class: 'w-full'}, local: false do |f| %>
+  <%= component :interactive_jumbotron_panel, active: @machine.connected, css_class: 'w-full' do %>
+    <div class="grid grid-cols-1 text-center">
+      <%= t('activerecord.attributes.machine.connected') %>
+      <%= component :switch, form: f, object: @machine, field_key: :connected, class: 'w-full mx-auto center' %>
+    </div>
+    <div class="grid grid-cols-1 <%= 'hide' unless @machine.connected %> mb-0">
+      <div class="input-field">
+        <%= f.label :downtime_threshold, class: 'active' %>
+        <%= f.number_field :downtime_threshold %>
+      </div>
+    </div>
+  <% end %>
+<% end %>

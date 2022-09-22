@@ -106,7 +106,9 @@ fr:
         sync_stock: Synchroniser Stock.
         warehouse: Entrepôt
       machine:
+        connected: Connectée ?
         description: Description
+        downtime_threshold: Seuil d'arret (en Minutes)
         name: Désignation
       operations_machine:
         batch_duration: Durée (en H)

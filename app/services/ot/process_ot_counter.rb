@@ -9,6 +9,9 @@ module OT
       @machine_id = machine_id
       return unless data.any?
 
+      @machine = Machine.find(machine_id)
+      raise 'machine_not_found' unless @machine
+
       @last_production = Production.order(date: :asc).last
       @last_downtime = Downtime.order(end_datetime: :asc).last
 
@@ -93,7 +96,7 @@ module OT
         if (@last_production_date - @last_downtime_date).positive? # last record is a production
           time_diff = (Time.zone.parse(point['_time']) - @last_production_date).to_f / 3600
           if counter_diff.zero? # Counter didn't changed
-            if time_diff >= DOWNTIME_TRESHHOLD # Counter didn't changed and threshold exceeded
+            if time_diff >= @machine.downtime_threshold_in_hours # Counter didn't changed and threshold exceeded
               @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(point['_time']), machine_id: point['machine_id'], status: :open)
               @last_downtime_date = Time.zone.parse(point['_time'])
               @last_downtime_duration = time_diff
@@ -103,7 +106,7 @@ module OT
             end
           end
           if counter_diff.positive? # Counter value has changed
-            if time_diff >= DOWNTIME_TRESHHOLD # we haven't recive any point for a duration great that THREASHOLD
+            if time_diff >= @machine.downtime_threshold_in_hours # we haven't recive any point for a duration great that THREASHOLD
               # create downtime for a duration equal to time diff
               @last_downtime_date = Time.zone.parse(point['_time']) - 1.second
               @last_downtime_duration = time_diff

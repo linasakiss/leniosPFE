@@ -1,0 +1,12 @@
+$('#machine-settings').html("<%= j render 'machine_settings_form' %>");
+
+$('#machine_settings_form').each(function() {
+  $(this).change(function(){
+    $('#machine_settings_form').submit();
+  });
+})
+
+M.toast({
+  html: "<%= t('.notice') %>",
+  displayLength: 2000
+});

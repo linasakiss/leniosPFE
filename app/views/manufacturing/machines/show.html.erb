@@ -24,60 +24,63 @@
 <% end %>
 
 <div class="panel">
-    <div class="panel-heading">
-        <h4><%= t('.panel_heading') %></h4>
-        <div class="action-box">
-          <%= link_to icon('edit'), edit_machine_path(@machine), class: "btn-floating" %>
-        </div>
-        <div class="action-box">
-          <%= link_to icon('delete'), @machine, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red" %>
-        </div>
+  <div class="panel-heading">
+    <h4><%= t('.panel_heading') %></h4>
+    <div class="action-box">
+      <%= link_to icon('edit'), edit_machine_path(@machine), class: "btn-floating" %>
     </div>
-    <div class="panel-body">
-      <%= @machine.next_available_times %>
-        <div class="row">
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @machine.name %></dt>
-                    <dd><%= t('activerecord.attributes.machine.name') %></dd>
-                </dl>
-            </div>
-            <div class="col s6 hide-on-small-only">
-                <dl class="info-caption">
-                    <dt class="orange-indicator"><%= @machine.description %></dt>
-                    <dd><%= t('activerecord.attributes.machine.description') %></dd>
-                </dl>
-            </div>
-        </div>
+    <div class="action-box">
+      <%= link_to icon('delete'), @machine, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red" %>
     </div>
+    <div class="my-6 flex justify-center" id="machine-settings">
+      <%= render 'machine_settings_form'  %>
+    </div>
+    
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @machine.name %></dt>
+          <dd><%= t('activerecord.attributes.machine.name') %></dd>
+        </dl>
+      </div>
+      <div class="col s6 hide-on-small-only">
+        <dl class="info-caption">
+          <dt class="orange-indicator"><%= @machine.description %></dt>
+          <dd><%= t('activerecord.attributes.machine.description') %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Revoir code apres ajout des productions -->
 <div class="panel prod">
-    <div class="panel-heading">
-        <h4><%= t('.last_productions') %></h4>
-    </div>
-    <div class="panel-body">
+  <div class="panel-heading">
+      <h4><%= t('.last_productions') %></h4>
+  </div>
+  <div class="panel-body">
     <%  if @productions.count.positive?  %>
-        <table class="highlight responsive-table">
-          <%= render 'manufacturing/productions/header' %>
-          <tbody>
-            <%=  render @productions.reverse  %>
-          </tbody>
-        </table>
-        <div class="row align center" > <%= will_paginate @productions %>  </div>
-        <br>
-        <div class="row center-align">
-          <%  link_to 'Liste de toutes les Productions', productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
-        </div>
+      <table class="highlight responsive-table">
+        <%= render 'manufacturing/productions/header' %>
+        <tbody>
+          <%=  render @productions.reverse  %>
+        </tbody>
+      </table>
+      <div class="row align center" > <%= will_paginate @productions %>  </div>
+      <br>
+      <div class="row center-align">
+        <%  link_to 'Liste de toutes les Productions', productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+      </div>
     <%  else  %>
-        <div class="row">
-          <div class="col s12 center-align">
-           <%= t('manufacturing.machine.text2')%>
-          </div>
+      <div class="row">
+        <div class="col s12 center-align">
+          <%= t('manufacturing.machine.text2')%>
         </div>
+      </div>
     <%  end %>
-    </div>
+  </div>
 </div>
 
 <%= render 'downtimes' %>

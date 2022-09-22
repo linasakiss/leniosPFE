@@ -2,6 +2,9 @@ class Machine < ApplicationRecord
   include ActionView::Helpers::DateHelper
   include TenantUtils
   include RailsSortable::Model
+  include Storext.model
+
+  store :settings, coder: JSON
 
   belongs_to :company, optional: true
   has_many :workorders, -> { order(status: :desc, step: :asc, updated_at: :asc) }, dependent: :nullify, inverse_of: :machine
@@ -19,6 +22,14 @@ class Machine < ApplicationRecord
   scope :with_both, -> { unscope(where: :deleted) }
   # negating the default_scope
   scope :deleted_machine, -> { with_both.where(deleted: true) }
+
+  store_attributes :settings do
+    downtime_threshold Integer, default: 15
+  end
+
+  def downtime_threshold_in_hours
+    (downtime_threshold.to_f / 60)
+  end
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

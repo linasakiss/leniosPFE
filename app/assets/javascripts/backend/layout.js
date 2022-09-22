@@ -70,6 +70,13 @@ $(document).ready(function(){
     $('.compare-fields').toggle();
   });
 
+  // Machine settings
+
+  $('#machine_settings_form').each(function() {
+    $(this).change(function(){
+      $('#machine_settings_form').submit();
+    });
+  });
   
 
   // Batch Feature / transactions

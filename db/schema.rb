@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_09_13_210116) do
+ActiveRecord::Schema.define(version: 2022_09_20_110741) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -291,15 +291,6 @@ ActiveRecord::Schema.define(version: 2022_09_13_210116) do
     t.index ["year"], name: "index_goals_on_year"
   end
 
-  create_table "integrations", force: :cascade do |t|
-    t.string "type", null: false
-    t.jsonb "connection_paramaters", default: "{}", null: false
-    t.jsonb "jsonb", default: "{}", null: false
-    t.integer "status", default: 0
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "inventories", force: :cascade do |t|
     t.datetime "date"
     t.string "number"
@@ -340,11 +331,17 @@ ActiveRecord::Schema.define(version: 2022_09_13_210116) do
     t.integer "sort"
     t.boolean "deleted", default: false
     t.string "reference"
-    t.boolean "ot_counter_active", default: false
+    t.boolean "connected", default: false
+    t.jsonb "settings", default: "{}", null: false
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
+  end
+
+  create_table "my_metrics", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "operations", force: :cascade do |t|
@@ -390,7 +387,6 @@ ActiveRecord::Schema.define(version: 2022_09_13_210116) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end

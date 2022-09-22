@@ -106,7 +106,9 @@ de:
         sync_stock: Bestand synchronisieren
         warehouse: Lager
       machine:
+        connected: Angeschlossen
         description: Beschreibung
+        downtime_threshold: Stopp-Schwelle (in Minuten)
         name: Bezeichnung
       operations_machine:
         batch_duration: Dauer min.

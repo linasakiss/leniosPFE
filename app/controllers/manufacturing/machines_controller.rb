@@ -28,7 +28,10 @@ module Manufacturing
 
     def update
       if @machine.update(machine_params)
-        redirect_to @machine, notice: t('.notice')
+        respond_to do |format|
+          format.html { redirect_to @machine, notice: t('.notice') }
+          format.js { render 'update' }
+        end
       else
         render 'edit', alert: t('.alert')
       end
@@ -49,7 +52,12 @@ module Manufacturing
     end
 
     def machine_params
-      params.require(:machine).permit(:name, :description)
+      params.require(:machine).permit(
+        :name,
+        :description,
+        :connected,
+        :downtime_threshold
+      )
     end
 
     def date_till

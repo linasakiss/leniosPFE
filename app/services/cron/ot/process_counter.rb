@@ -8,7 +8,7 @@ module Cron
       def call
         @companies.each do |company|
           Apartment::Tenant.switch(company.subdomain) do
-            Machine.where(ot_counter_active: true).each do |machine|
+            Machine.where(connected: true).each do |machine|
               ::OT::ProcessOtCounter.new(company.subdomain, machine.id).call
             end
           end
