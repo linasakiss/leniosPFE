@@ -45,7 +45,7 @@ describe '/api/v1/productions', type: :request do
   end
 
   context '#create' do
-    let!(:production_2) { OpenStruct.new(uuid: '96abb305-3a32-4eb9-b703-662071810be6', number: '0000002', user_id: @user.id, end_date: DateTime.current.beginning_of_day, product_id: @product.id, product_name: @product.name, product_ref: @product.reference, machine_id: @machine.id, quantity: 2.5, defective_quantity: 0.0, duration: 2.0, labor_time: 0.0, order_id: nil, workorder_id: 11) }
+    let!(:production_2) { OpenStruct.new(uuid: '96abb305-3a32-4eb9-b703-662071810be6', number: '0000002', user_id: @user.id, username: @user.full_name, quality: 100.0, end_date: DateTime.current.beginning_of_day, product_id: @product.id, product_name: @product.name, product_ref: @product.reference, machine_id: @machine.id, quantity: 2.5, defective_quantity: 0.0, duration: 2.0, labor_time: 0.0, order_id: nil, workorder_id: 11) }
     it 'create production json' do
       post api_v1_productions_url, params: {
         production: {
@@ -71,7 +71,7 @@ describe '/api/v1/productions', type: :request do
   end
 
   context '#update' do
-    let!(:production_2) { OpenStruct.new(uuid: '96abb305-3a32-4eb9-b703-662071810be6', number: '0000002', user_id: @user.id, end_date: DateTime.current.beginning_of_day, product_id: @product.id, product_name: @product.name, product_ref: @product.reference, machine_id: @machine.id, quantity: 2.5, defective_quantity: 0.0, duration: 2.0, labor_time: 0.0, order_id: nil, workorder_id: 11) }
+    let!(:production_2) { OpenStruct.new(uuid: '96abb305-3a32-4eb9-b703-662071810be6', number: '0000002', user_id: @user.id, username: @user.full_name, quality: 100.0, end_date: DateTime.current.beginning_of_day, product_id: @product.id, product_name: @product.name, product_ref: @product.reference, machine_id: @machine.id, quantity: 2.5, defective_quantity: 0.0, duration: 2.0, labor_time: 0.0, order_id: nil, workorder_id: 11) }
     it 'update production json' do
       put api_v1_production_url(@production.id), params: {
         production: {

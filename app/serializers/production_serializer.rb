@@ -14,8 +14,8 @@ class ProductionSerializer < ActiveModel::Serializer
   def product_ref
     object.product.reference
   end
-  
+
   def username
-    object.user.full_name
+    object.user&.full_name
   end
 end
