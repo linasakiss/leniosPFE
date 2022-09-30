@@ -29,10 +29,6 @@ class Downtime < ApplicationRecord
     end_datetime
   end
 
-  def filtred_data(params)
-    params.key?(:user_id) ? Downtime.where(user_id: params[:user_id]) : return
-  end
-
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 
