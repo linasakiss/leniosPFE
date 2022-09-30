@@ -29,16 +29,29 @@ class Downtime < ApplicationRecord
     end_datetime
   end
 
+  def filtred_data(params)
+    params.key?(:user_id) ? Downtime.where(user_id: params[:user_id]) : return
+  end
+
   def self.filtred_params(params)
+     
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
-
+  
     result = result.where('end_datetime >= ?', params[:since]) if params[:since]
 
     result = result.where('end_datetime <= ?', params[:till]) if params[:till]
 
     result = result.where(user_id: params[:user_id]) if params[:user_id]
+
+    result = result.where(status: params[:status]) if params[:status] 
+
+    result = result.where(user_id: params[:machine_id]) if params[:machine_id]
+
+    result = result.where(machine_id: params[:downtime_issue_id]) if params[:downtime_issue_id]
+
+    result = result.where(planned: params[:planned]) if params[:planned]
 
     result
   end
