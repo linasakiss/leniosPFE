@@ -22,6 +22,7 @@ class Association < ApplicationRecord
 
   def update_type
     component.update(is_component: true)
+    final_product.update(is_semi_finished: true, is_component: false) unless final_product.is_final_product
   end
 
   def check_and_update_type
