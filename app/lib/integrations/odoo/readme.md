@@ -145,6 +145,7 @@ Integrations::Odoo::SyncBom.new(current_company).call
 
 
 1) Synchronises the product if it doesn't exist
+2) Sync BOM to leanios
 2) Synchronises the workorder
 
 
