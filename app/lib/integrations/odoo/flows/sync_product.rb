@@ -19,7 +19,7 @@ module Integrations
           leanios_product.weight = product.weight
           leanios_product.quantity = product.qty_available
           if product.used_in_bom_count.positive? && product.bom_count.positive?
-            leanios_product.is_final_product = true
+            leanios_product.is_semi_finished = true
           elsif product.bom_count.positive?
             leanios_product.is_final_product = true
           else
