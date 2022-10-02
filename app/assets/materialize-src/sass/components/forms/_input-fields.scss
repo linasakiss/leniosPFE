@@ -267,9 +267,6 @@ textarea.materialize-textarea {
   }
 
   .field_with_errors, .field_with_errors > label {
-    margin-left: 3rem;
-    width: 92%;
-    width: calc(100% - 3rem);
     color: $error-color;
  }
 

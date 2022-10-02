@@ -16,6 +16,7 @@ module PermissionsHandler
     helper_method :user_has_role_orders?
     helper_method :user_has_role_supply?
     helper_method :user_has_role_portals?
+    helper_method :user_has_any_of_admin_roles?
   end
 
   private
@@ -29,6 +30,11 @@ module PermissionsHandler
   def check_admin_permissions!
     redirect_back(fallback_location: root_path, alert: 'Permission denied! Administrator Role is required') \
       unless user_has_role_admin?
+  end
+
+  def check_any_of_admin_permissions!
+    redirect_back(fallback_location: root_path, alert: 'Permission denied! Administrator Role is required') \
+      unless user_has_any_of_admin_roles?
   end
 
   def check_production_permissions!
@@ -58,6 +64,10 @@ module PermissionsHandler
 
   def user_has_role_admin?
     current_user.has_role?(ROLES[0])
+  end
+
+  def user_has_any_of_admin_roles?
+    current_user.has_role?(ROLES[0]) || current_user.roles.pluck(:name).map { |role| true if role.include? '_admin' }.include?(true)
   end
 
   def user_has_role_stock?

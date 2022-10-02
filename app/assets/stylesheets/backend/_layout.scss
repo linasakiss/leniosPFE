@@ -118,6 +118,16 @@ nav{
         color: $primary-color;
     }
 
+    .integrations{
+      position: absolute;
+      right: 8px;
+      top: 1px;
+
+      #dropdown{
+        z-index: 999999999999 !important;
+      }
+    }
+
     .notifications{
       .icons-wrapper{
         display: none;

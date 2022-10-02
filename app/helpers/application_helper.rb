@@ -20,6 +20,24 @@ module ApplicationHelper
     end
   end
 
+  def switch_checked?(status)
+    case status
+    when true, 'true', 'TRUE', 'True', 1, '1', 'active'
+      true
+    else
+      false
+    end
+  end
+
+  def integration_status_badge(status)
+    case status
+    when 'active'
+      content_tag :span, status,  class: 'bg-green-100 text-green-800 text-sm font-medium mr-2 my-4 px-2.5 py-1 rounded dark:bg-green-200 dark:text-green-900'
+    else
+      content_tag :span, status,  class: 'bg-gray-100 text-gray-800 text-sm font-medium mr-2 my-4 px-2.5 py-1 rounded dark:bg-gray-700 dark:text-gray-300'
+    end
+  end
+
   def bool_to_icon(bool)
     bool ? icon('check') : icon('close')
   end

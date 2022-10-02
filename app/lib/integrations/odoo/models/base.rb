@@ -33,8 +33,26 @@ module Integrations
         end
 
         def self.find(id)
-          result = client.query_model_request(object_name, 'search_read', ['id', '=', id], {fields: attributes})
-          self.new(result.first) if result.any?
+          result = client.query_model_request(object_name, 'search_read', [['id', '=', id]], { fields: attributes })
+          new(result.first) if result.any?
+        end
+
+        def self.create(params)
+          client.create_model_request(object_name, params)
+        end
+
+        def update(params = {})
+          client.update_model_request(self.class.object_name, id, params)
+        end
+
+        def self.where(params)
+          filters = params.map { |k, v| [k.to_s, '=', v] }
+          result = client.query_model_request(object_name, 'search_read', filters, { fields: attributes })
+          result.map { |instance| new(instance) }
+        end
+
+        def self.find_by(params)
+          where(params).first
         end
 
         def self.list_fields

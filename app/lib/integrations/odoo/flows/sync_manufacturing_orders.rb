@@ -7,11 +7,7 @@ module Integrations
         end
 
         def call
-          starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
           sync_manufacturing_orders_to_leanios
-          ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-          elapsed = ending - starting
-          elapsed # => 9.424242424242424 seconds
         end
 
         def sync_manufacturing_orders_to_leanios
@@ -23,7 +19,7 @@ module Integrations
               order.internal = true
               order.duedate = mo.date_planned_start
               order.note = mo.name
-              order.workorders.build(product: product, quantity: mo.product_qty)
+              order.workorders.build(product: leanios_product, quantity: mo.product_qty)
               order.save if order.changed?
             end
           end

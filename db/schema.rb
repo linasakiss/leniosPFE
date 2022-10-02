@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_09_22_102730) do
+ActiveRecord::Schema.define(version: 2022_10_02_163014) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -305,10 +305,11 @@ ActiveRecord::Schema.define(version: 2022_09_22_102730) do
   create_table "integrations", force: :cascade do |t|
     t.string "type", null: false
     t.jsonb "connection_paramaters", default: "{}", null: false
-    t.jsonb "jsonb", default: "{}", null: false
+    t.jsonb "hidden_fields", default: "{}", null: false
     t.integer "status", default: 0
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "flow_parameters", default: "{}", null: false
   end
 
   create_table "inventories", force: :cascade do |t|

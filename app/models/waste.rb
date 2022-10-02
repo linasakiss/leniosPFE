@@ -10,6 +10,9 @@ class Waste < ApplicationRecord
   attribute :wastable, default: false
   attribute :scrapable, default: false
 
+  after_commit :on_create_integartions_callbacks, on: [:create]
+  after_commit :on_update_integartions_callbacks, on: [:update]
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 
@@ -24,6 +27,14 @@ class Waste < ApplicationRecord
     result = result.joins(:production).where('productions.machine_id = ?', params[:machine_id]) if params[:machine_id]
 
     result
+  end
+
+  def on_create_integartions_callbacks
+    Integration.on_create_callbacks(self)
+  end
+
+  def on_update_integartions_callbacks
+    Integration.on_update_callbacks(self)
   end
 
   def init

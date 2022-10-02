@@ -292,6 +292,10 @@ fr:
           attributes:
             name:
               exists_already: éxiste déjà
+        odoo:
+          attributes:
+            url:
+              not_valid: n'est pas valide
         portal:
           attributes:
             supplier_customer_id:
@@ -502,6 +506,10 @@ fr:
         index: Objectifs
         new: Ajouter
         update: Modifier
+      integrations:
+        edit: Modifier
+        index: Intégrations
+        new: Nouvelle
       inventory_items:
         new: Ajouter article
       machines:
@@ -659,6 +667,26 @@ fr:
         panel_heading: Ajouter un Type d’arrêt
       update:
         updated: Le Type d'arrêt a été mis a jour
+    integrations:
+      apps_integrations_tabs:
+        apps: Apps
+        integrations: Intégrations
+      create:
+        notice: Intégration intialisée avec succés
+      edit:
+        back: Retour
+      integration:
+        active: Activer ?
+        configure: Configurer
+        description:
+          odoo: Intégrer et synchrnoser vos données odoo avec Leanios.
+        integrate: Intégrer
+        title:
+          odoo: Vous utilisez Odoo ERP?
+      new:
+        back: Retour
+      update:
+        notice: Intégration mise à jour avec succés
     operations:
       create:
         notice: Opération a été ajoutée avec succés
@@ -1420,10 +1448,12 @@ fr:
       who_are_we: Qui sommes nous?
     navs:
       configuration_nav:
-        apps: Apps
+        apps: Intégartions / Apps
         company: Configuration de la société
         user_roles: Roles et contrôle d'accès
         users: Utilisateurs / Opérateurs
+      integrations_actions:
+        sync_workorders: Importer les OFs
       manufacturing_nav:
         machines: Machines
         production_board: Tableau de Production

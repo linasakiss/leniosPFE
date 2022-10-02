@@ -1,0 +1,18 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.integrations.index'), integrations_path %>
+    <%= bc_link t('backend.breadcrumb.integrations.new') + " #{@integration.type}" %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel">
+        <div class="panel-body">
+          <%= render 'form' %>
+        </div>
+        </div>
+        <br>
+        <%= link_to t('.back'), integrations_path %>
+    </div>
+</div>

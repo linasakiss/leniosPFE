@@ -1,0 +1,18 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.integrations.index') %>
+<% end %>
+
+
+<% content_for :subnav do %>
+    <%= render 'partials/subnav_search', path: integrations_path %>
+<% end %>
+
+
+<%= render 'backend/integrations/apps_integrations_tabs' %>
+
+<div class="p-2">
+  <% ['Odoo'].each do |integration_name| %>
+    <%= render 'integration', integration_name: integration_name  %>
+  <% end %>
+</div>

@@ -1,6 +1,6 @@
 <div class="switch <%= local_assigns[:class] %>">
   <%= form.label local_assigns[:field_key], class: local_assigns[:field_key] do %>
-    <%= form.check_box local_assigns[:field_key], checked: object.send(local_assigns[:field_key]) %>
+    <%= form.check_box local_assigns[:field_key], checked: switch_checked?(object.send(local_assigns[:field_key])) %>
     <span class="lever"></span>
   <% end %>
 </div>
