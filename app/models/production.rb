@@ -72,6 +72,10 @@ class Production < ApplicationRecord
 
     result = result.where(product_id: params[:product_id]) if params[:product_id]
 
+    result = result.where(workorder_id: params[:workorder_id]) if params[:workorder_id]
+
+    result = result.where(status: params[:status]) if params[:status]
+
     result
   end
 

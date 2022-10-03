@@ -2,7 +2,7 @@ module Api
   module V1
     class ProductionsController < ApiController
       def index
-        @productions = Production.last(50)
+        @productions = Production.filtred_params(params).all
         render json: @productions, status: :ok
       end
 
