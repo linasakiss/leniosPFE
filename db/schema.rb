@@ -402,7 +402,6 @@ ActiveRecord::Schema.define(version: 2022_09_22_102730) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end
