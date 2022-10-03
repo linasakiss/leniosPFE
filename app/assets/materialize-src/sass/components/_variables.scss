@@ -36,10 +36,10 @@ $primary-color: #030021 !default;
 $primary-color-light: lighten($primary-color, 15%) !default;
 $primary-color-dark: darken($primary-color, 15%) !default;
 
-$secondary-color: #5c69ce !default;
+$secondary-color: #3b5fff !default;
 $success-color: color("green", "base") !default;
 $error-color: color("red", "base") !default;
-$link-color: #312E81 !default;
+$link-color: #6e9fff !default;
 
 $error-color: #fd8383 !default;
 
@@ -49,9 +49,9 @@ $error-color: #fd8383 !default;
 // Bivision Custom
 // ==========================================================================
 
-$primary-dark-bg: #161d31;
-$secondary-dark-bg: #283046;
-$element-dark-bg: #343d55;
+$primary-dark-bg: #2e2f32;
+$secondary-dark-bg: #191c20;
+$element-dark-bg: #24272a;
 $dark-border-color: #4e5154;
 
 $production-color: repeating-linear-gradient(
@@ -106,7 +106,7 @@ $button-disabled-background: #DFDFDF !default;
 $button-disabled-color: #9F9F9F !default;
 
 // Raised buttons
-$button-raised-background: linear-gradient(90deg,#6200ea,#1976d2) !default;
+$button-raised-background: linear-gradient(90deg,#3b5fff,#1976d2) !default;
 $button-raised-background-hover: $secondary-color !default;
 $button-raised-color: #fff !default;
 
