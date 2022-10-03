@@ -156,7 +156,7 @@ Synchronised attributes:
 | name    | order.note | 
 | date_planned_start  |  order.duedate | 
 | product_id   | workorder.product | 
-| product_qty  | workorder.product_qty | 
+| product_qty  | workorder.quantity | 
 
     
 

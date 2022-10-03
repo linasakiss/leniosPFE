@@ -8,7 +8,7 @@ class Odoo < Integration
     password String, default: ''
   end
 
-  store_attributes :flow_parameters do
+  store_attributes :hidden_fields do
     uid Integer, default: ''
   end
 
@@ -37,6 +37,7 @@ class Odoo < Integration
       false
     end
   end
+
 
   def on_update_callbacks(object)
     public_send("on_#{object.class.to_s.downcase}_update_callbacks", object)
