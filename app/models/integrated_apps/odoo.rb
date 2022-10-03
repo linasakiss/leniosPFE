@@ -38,7 +38,6 @@ class Odoo < Integration
     end
   end
 
-
   def on_update_callbacks(object)
     public_send("on_#{object.class.to_s.downcase}_update_callbacks", object)
   end
