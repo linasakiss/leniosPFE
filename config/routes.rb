@@ -426,7 +426,7 @@ Rails.application.routes.draw do
           resources :workorders
         end
         resources :machines
-        patch 'warehouses/:warehouse_id/update_product_quantity', to: 'warehouses#update_product_quantity'
+        patch 'warehouses/:warehouse_id/update_product_quantity', to: 'warehouses#update_product_quantity', as: :update_product_quantity_warehouse
         resources :suppliers
         # OT endpoints
         post 'ot/counter', to: 'otcount#create'
