@@ -1,0 +1,15 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.title') %> </h4>
+  </div>
+  
+  <div class="panel-body center-align">
+    <% @sorted_energy_consumptions_datapoints.each do |name, datapoints| %>
+      <%= datapoints.map {|key, value| value }.sum %>
+      <%= datapoints[0][2] %>
+      <%= area_chart datapoints, title: name.capitalize, height: '250px', points: true, discrete: true %>
+    <br>
+    <br>
+    <% end %>
+  </div>
+</div>

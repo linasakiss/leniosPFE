@@ -99,6 +99,7 @@
 <%= render 'consumed_articles' %>
 <%= render 'wastes' %>
 <%= render 'sensors' if @current_company.connected_factory %>
+<%= render 'energy' if @current_company.connected_factory %>
 
 <% if false %>
   <!-- Revoir code apres ajout des productions -->

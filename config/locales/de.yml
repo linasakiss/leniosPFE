@@ -1583,6 +1583,8 @@ de:
       edit:
         back: Zu den Details der Produktion
         panel_heading: Ändern Sie die Produktion
+      energy:
+        title: Verbrauch
       form:
         choose_unit: Einheit wählen
         this_product_has_no_components_defined: Die Rohmaterialien oder -bestandteile dieses Produktes wurden nicht definiert.
