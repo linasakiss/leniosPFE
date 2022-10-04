@@ -15,6 +15,7 @@ nav {
 
   top: 0rem;
   border-radius: .357rem;
+  border-bottom: solid 5px #3b5fff;
   color: $navbar-font-color;
   @extend .z-depth-1;
   background-color: $navbar-bg-color;

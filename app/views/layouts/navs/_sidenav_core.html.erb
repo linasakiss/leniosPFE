@@ -33,11 +33,9 @@
 </nav>
 
 <% if content_for? :subnav %>
-    <div class="subnav-bg z-20">
-    </div>
-    <div class="subnav valign-wrapper bivision-shadow z-30 print:absolute">
-        <%= yield :subnav %>
-    </div>
+  <div class="subnav valign-wrapper bivision-shadow z-20 print:absolute">
+    <%= yield :subnav %>
+  </div>
 <% end %>
 
 <!-- SideNAV-->
