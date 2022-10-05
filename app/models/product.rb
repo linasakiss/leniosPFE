@@ -84,6 +84,18 @@ class Product < ApplicationRecord
     prices.where(price_type: 0).where.not(amount: nil).first&.amount
   end
 
+  def sell_price
+    prices.where(price_type: 1).where.not(amount: nil).first&.amount
+  end
+
+  def add_buy_price(amount)
+    prices.create(price_type: 0, amount: amount)
+  end
+
+  def add_sell_price(amount)
+    prices.create(price_type: 1, amount: amount)
+  end
+
   def total_cost
     raw_cost = components_total_price.is_a?(String) ? 0 : components_total_price
     unless buy_price.nil?
@@ -109,10 +121,6 @@ class Product < ApplicationRecord
     components.map do |component|
       component.all_operations_recursion << component.default_operation&.name
     end
-  end
-
-  def sell_price
-    prices.where(price_type: 1).where.not(amount: nil).first&.amount
   end
 
   def check_components_prices

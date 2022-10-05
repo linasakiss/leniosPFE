@@ -15,20 +15,21 @@
 
     <a class="brand-logo" href="/"><%= image_tag 'Leanios-Small.png' %> Leanios</a>
     <% if content_for? :breadcrumb %>
-        <div class="breadcrumb-wrapper hide-on-small-only">
-            <div class="center-align">
-                <%= yield :breadcrumb %>
-            </div>
+      <div class="breadcrumb-wrapper hide-on-small-only">
+        <div class="center-align">
+          <%= yield :breadcrumb %>
         </div>
+      </div>
     <% end %>
-    <ul class="side-menu-top-nav notifications">
-        <li>
-            <a class="dropdown-trigger valign-wrapper" href="#!" data-target="dropdown-notifications">
-                <div class="icons-wrapper hide">
-                    <%= icon('public') %> <% if false %> <span class="new badge pulse">4</span> <% end %> <i class="material-icons">arrow_drop_down</i>
-                </div>
-            </a>
-        </li>
+    <%= render 'layouts/navs/integrations_actions' %>
+    <ul class="side-menu-top-nav notifications z-30">
+      <li>
+        <a class="dropdown-trigger valign-wrapper" href="#!" data-target="dropdown-notifications">
+          <div class="icons-wrapper hide">
+            <%= icon('public') %> <% if false %> <span class="new badge pulse">4</span> <% end %> <i class="material-icons">arrow_drop_down</i>
+          </div>
+        </a>
+      </li>
     </ul>
 </nav>
 
@@ -127,7 +128,7 @@
 
     <li class="no-padding">
       <ul class="collapsible collapsible-accordion">
-        <li class="<%= 'active' if controller_name == 'users' || controller_name == 'companies' %>">
+        <li class="<%= 'active' if ['users', 'companies', 'apps', 'integrations'].include?(controller_name) %>">
           <a class="collapsible-header"><%= t('.configuration')%> <%= render 'backend/users/pending_users_badge' %> <i class="material-icons">arrow_drop_down</i></span></a>
           <div class="collapsible-body">
             <%= render 'layouts/navs/configuration_nav' %>

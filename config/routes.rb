@@ -206,7 +206,16 @@ Rails.application.routes.draw do
       end
 
       resources :product_categories
+
       resources :apps
+      resources :integrations do
+        member do
+          post :execute_action
+          put :activate
+          put :deactivate
+        end
+      end
+
       resources :downtime_issues
       resources :custom_properties
 

@@ -32,7 +32,7 @@ class Workorder < ApplicationRecord
   # before_save :machine_assigned_estimate_finish_date_time
 
   around_update :re_estimte_finish_datetimes
-  after_commit :update_aps_callbacks, on: [:update]
+  after_commit :update_aps_callbacks, :on_update_integrations_callbacks, on: [:update]
 
   after_create :estimate_finish_datetime_creation_callback, :generate_color
 
@@ -60,6 +60,10 @@ class Workorder < ApplicationRecord
   def update_aps_callbacks
     set_planned_times
     reschedule_following_workorders
+  end
+
+  def on_update_integrations_callbacks
+    Integration.on_update_callbacks(self)
   end
 
   def reschedule_following_workorders

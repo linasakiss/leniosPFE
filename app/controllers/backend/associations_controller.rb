@@ -25,8 +25,6 @@ module Backend
 
       respond_to do |format|
         if @association.save
-          component.update(is_component: true)
-          @association.final_product.update(is_semi_finished: true, is_component: false) unless @association.final_product.is_final_product
           format.html { return redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@association.final_product), notice: t('.notice_product')) }
           format.json { render :show, status: :created, location: @association.final_product }
         else

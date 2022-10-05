@@ -292,6 +292,10 @@ de:
           attributes:
             name:
               exists_already: Existiert bereits
+        odoo:
+          attributes:
+            url:
+              not_valid: n'est ist ungültig
         portal:
           attributes:
             supplier_customer_id:
@@ -502,6 +506,10 @@ de:
         index: Ziele
         new: Hinzufügen
         update: Bearbeiten
+      integrations:
+        edit: Bearbeiten
+        index: Integrationen
+        new: Neu
       inventory_items:
         new: Artikel hinzufügen
       machines:
@@ -659,6 +667,26 @@ de:
         panel_heading: Ursache für Ausfallzeit bearbeiten
       update:
         updated: Ursache für Ausfallzeit wurde bearbeitet
+    integrations:
+      apps_integrations_tabs:
+        apps: Apps
+        integrations: Integrationen
+      create:
+        notice: Integration erfolgreich initialisiert
+      edit:
+        back: Zurück
+      integration:
+        active: Aktivieren ?
+        configure: Konfigurieren
+        description:
+          odoo: Integration und Synchronisation Ihre Odoo Daten mit Leanios
+        integrate: Integrieren
+        title:
+          odoo: Nutzen Sie Odoo ERP?
+      new:
+        back: Zurück
+      update:
+        notice: Intégration erfolgreich berabeitet
     operations:
       create:
         notice: Vorgang wurde erfolgreich erstellt.
@@ -1420,10 +1448,12 @@ de:
       who_are_we: Wer wir sind
     navs:
       configuration_nav:
-        apps: Apps
+        apps: Integrationen / Apps
         company: Konfiguration des Unternehmens
         user_roles: Benutzerrollen und -verwaltung
         users: Benutzer / Maschinenbediener
+      integrations_actions:
+        sync_workorders: Arbeit Aufträge synchronisieren
       manufacturing_nav:
         machines: Maschinen
         production_board: Produktionstabelle

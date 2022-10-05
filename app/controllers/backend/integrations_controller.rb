@@ -1,0 +1,61 @@
+module Backend
+  class IntegrationsController < BackendController
+    before_action :set_integration, only: %i[show edit update execute_action]
+    before_action :check_admin_permissions!, except: [:execute_action]
+
+    def index; end
+
+    def show; end
+
+    def new
+      @integration = Integration.new(type: params[:type])
+    end
+
+    def edit; end
+
+    def create
+      @integration = Integration.new(type: params[:type])
+      @integration.attributes = integration_params
+      respond_to do |format|
+        if @integration.save
+          format.html { redirect_to integrations_path, notice: t('.notice') }
+          format.json { render :show, status: :created, location: integrations_path }
+        else
+          format.html { render :new }
+          format.json { render json: @integration.errors, status: :unprocessable_entity }
+        end
+      end
+    end
+
+    def update
+      respond_to do |format|
+        if @integration.update(integration_params.merge(status: integration_params[:status].to_i))
+          format.html { redirect_to integrations_path, notice: t('.notice') }
+          format.json { render :show, status: :ok, location: @integration }
+        else
+          format.html { render :edit }
+          format.json { render json: @integration.errors, status: :unprocessable_entity }
+        end
+      end
+    end
+
+    def execute_action
+      check_any_of_admin_permissions!
+      if @integration.execute_view_action(params[:view_action_name])
+        redirect_to_back(fallback_location: root_path, notice: 'Synchronisation sucess!')
+      else
+        redirect_to_back(fallback_location: root_path, alert: 'Error or action not found')
+      end
+    end
+
+    private
+
+    def set_integration
+      @integration = Integration.find(params[:id])
+    end
+
+    def integration_params
+      params.require(@integration.type.downcase).permit(@integration.connection_paramaters.keys.push(:status, :type))
+    end
+  end
+end
