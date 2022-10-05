@@ -66,7 +66,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       find('a.activator').click
       find('a.btn-small.light-green.modal-trigger').click
     end
-
+    wait_for_ajax
     fill_in 'duration_hours', with: 1, visible: false
     fill_in 'duration_minutes', with: 30
     fill_in 'production[quantity]', with: 10.00

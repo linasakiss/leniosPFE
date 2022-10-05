@@ -39,7 +39,7 @@ module Timeseries
 
     def valid?(data)
       self.class.non_optional_fields.each do |field|
-        errors.add(field, 'must be present') if data.dig(field.to_sym).blank?
+        errors.add("Point with uuid = #{data['uuid']} should have a ", field) if data.dig(field.to_sym).blank?
       end
       return unless data.dig(:timestamp)
 

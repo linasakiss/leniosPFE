@@ -424,6 +424,7 @@ Rails.application.routes.draw do
         post 'ot/sensor', to: 'otsensor#create'
         get 'ot/counter', to: 'otcount#create'
         get 'ot/sensor', to: 'otsensor#create'
+        post 'ot/energy', to: 'otenergy#create', as: :create_ot_energy_points
       end
     end
   end

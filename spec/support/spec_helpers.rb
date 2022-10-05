@@ -7,6 +7,14 @@ module SpecHelpers
     seed_user
   end
 
+  def mock_influx_client
+    client = double('influx_client')
+    allow(InfluxDB2::Client).to receive(:new) { client }
+    write_api = double('write_api')
+    allow(client).to receive(:create_write_api) { write_api }
+    allow(write_api).to receive(:write) { true }
+  end
+
   def setup_admin_account
     @current_company = create(:company)
     seed_admin_user
