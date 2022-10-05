@@ -13,7 +13,7 @@ describe '/api/v1/suppliers', type: :request do
 
   let(:token) { @app.access_token }
   context '#create' do
-    it 'post point  without all mondatory attributes' do
+    it 'post point  with all mondatory attributes' do
       mock_influx_client
 
       post api_v1_create_ot_energy_points_url, params: {
@@ -23,6 +23,8 @@ describe '/api/v1/suppliers', type: :request do
         "unit": 'bar',
         "value": 30
       }, as: :json, headers: { "Authorization": "Basic #{token}" }
+
+      expect(response.status).to eq(200)
       expect(response.body).to eq('true')
     end
 
@@ -35,12 +37,14 @@ describe '/api/v1/suppliers', type: :request do
         "value": 30
       }
       post api_v1_create_ot_energy_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+
       expect(response.status).to eq(422)
       expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[:uuid]} should have a  machine_id"])
     end
 
-    it 'post multipoints with all mondatory attributes' do
+    it 'post multipoints without one of the mondatory attributes' do
       mock_influx_client
+
       params = [
         {
           "uuid": 'd4oslalmx5w3q6',
@@ -59,12 +63,14 @@ describe '/api/v1/suppliers', type: :request do
         }
       ]
       post api_v1_create_ot_energy_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+
       expect(response.status).to eq(422)
       expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[1][:uuid]} should have a  value"])
     end
 
-    it 'post multipoints with mondatory attributes' do
+    it 'post multipoints with all mondatory attributes' do
       mock_influx_client
+
       params = [
         {
           "uuid": 'df56w3dsa2ssa',
@@ -84,6 +90,7 @@ describe '/api/v1/suppliers', type: :request do
         }
       ]
       post api_v1_create_ot_energy_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+
       expect(response.status).to eq(200)
       expect(JSON.parse(response.body)).to eq(true)
     end

@@ -4,10 +4,13 @@
   </div>
   
   <div class="panel-body center-align">
-    <% @sorted_energy_consumptions_datapoints.each do |name, datapoints| %>
-      <%= datapoints.map {|key, value| value }.sum %>
+    <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
+      <span class="text-4xl"> <%= formatted_number(datapoints.map {|key, value| value }.sum) %> </span>
       <%= datapoints[0][2] %>
-      <%= area_chart datapoints, title: name.capitalize, height: '250px', points: true, discrete: true %>
+      <br>
+      <br>
+      <%= area_chart datapoints, title: name.capitalize, height: '250px', points: false, discrete: true %>
+    <br>
     <br>
     <br>
     <% end %>
