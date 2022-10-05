@@ -110,9 +110,9 @@ a{
 nav{
     position: fixed;
     z-index: 10;
-    // border-bottom-right-radius: 16px;
-    // border-bottom-left-radius: 16px;
-    // border-bottom: 4px solid $secondary-color;
+    border-bottom-right-radius: 16px;
+    border-bottom-left-radius: 16px;
+    border-bottom: 4px solid $secondary-color;
 
     i{
         color: $primary-color;
@@ -121,7 +121,8 @@ nav{
     .integrations{
       position: absolute;
       right: 8px;
-      top: 1px;
+      top: -2px;
+
 
       #dropdown{
         z-index: 999999999999 !important;

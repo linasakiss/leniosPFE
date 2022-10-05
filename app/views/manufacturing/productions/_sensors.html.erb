@@ -3,8 +3,8 @@
     <h4><%= t('.title') %> </h4>
   </div>
   <div class="panel-body center-align">
-    <% @sensors.each do |sensor, points| %>
-      <%= area_chart points.map { |point| [Time.zone.parse(point['_time']).to_s, point['_value']]}, title: sensor, height: '250px', points: false, discrete: true %>
+    <% @sensors&.each do |sensor, points| %>
+      <%= area_chart points.map { |point| [Time.zone.parse(point['_time']).to_s, point['_value']]}.sort_by{ |timestamp, value| timestamp}, title: sensor, height: '250px', points: false, discrete: true %>
     <% end %>
   </div>
 </div>

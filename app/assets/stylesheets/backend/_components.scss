@@ -4,7 +4,7 @@
     left: 0;
     right: 0;
     width: auto;
-    height: 110px;
+    height: 60px;
     background: $secondary-color;
     position: fixed;
 }
@@ -17,7 +17,7 @@
     min-height: 58px;
     border-radius: $bivision-border-radius;
     box-shadow: $bivision-shadow;
-    top: $navbar-height + 18px;
+    top: $navbar-height;
     padding: 8px;
     display: flex;
     justify-content: space-around;
@@ -30,7 +30,7 @@
     // background: linear-gradient(90deg,  #243552 50%, rgba(0,212,255,1) 100%);
 
     @media (max-width: 600px){
-        top: $navbar-height-mobile + 13px;
+        top: $navbar-height-mobile;
         left: 1rem;
         right: 1rem;
     }
