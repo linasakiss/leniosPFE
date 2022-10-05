@@ -17,11 +17,12 @@ module Timeseries
       params.each do |key, value|
         query += "|> filter(fn: (r) => r[\"#{key}\"] == \"#{value}\")"
       end
+
       begin
         clean @client.create_query_api.query(query: query, org: @org)
       rescue InfluxDB2::InfluxError => e
-        Rails.logger.debug
-        puts "Rescued: #{e.inspect}"
+        Rails.logger.debug "Rescued: #{e.inspect}"
+        nil
       end
     end
   end
