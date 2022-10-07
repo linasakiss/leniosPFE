@@ -2,8 +2,23 @@ module Integrations
   module Odoo
     module Models
       class Product < Base
-        ATTRIBUTES = %w[id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id].freeze
-        attr_accessor(*ATTRIBUTES)
+        def self.object_attributes
+          if odoo_integration.installed_modules.include?('mrp')
+            %w[id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id]
+          else
+            %w[id name barcode weight qty_available standard_price list_price uom_id]
+          end
+        end
+
+        def object_attributes
+          if odoo_integration.installed_modules.include?('mrp')
+            %w[id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id]
+          else
+            %w[id name barcode weight qty_available standard_price list_price uom_id]
+          end
+        end
+
+        attr_accessor(*object_attributes)
 
         def self.object_name
           'product.template'

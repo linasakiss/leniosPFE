@@ -9,11 +9,11 @@ module Integrations
         end
 
         def attributes
-          self.class::ATTRIBUTES
+          self&.object_attributes || self.class::ATTRIBUTES
         end
 
         def self.attributes
-          self::ATTRIBUTES
+          method_defined?(:object_attributes) ? self&.object_attributes : self::ATTRIBUTES
         end
 
         def client
