@@ -49,6 +49,7 @@ class Company < ApplicationRecord
   # Callbacks
   after_create :create_tenant, :seed_default_data, :create_dns_record
   after_destroy :destroy_dns_record
+  after_destroy :remove_tenant
   after_save :update_dns_records, if: :subdomain_changed?
   after_save :find_or_create_influx_bucket
 
@@ -95,6 +96,10 @@ class Company < ApplicationRecord
 
   def create_tenant
     Apartment::Tenant.create(subdomain)
+  end
+
+  def remove_tenant
+    Apartment::Tenant.drop(subdomain)
   end
 
   def create_dns_record

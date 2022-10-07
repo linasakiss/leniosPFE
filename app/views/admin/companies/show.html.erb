@@ -9,6 +9,8 @@
         <h4><%= t('.company_info') %></h4>
         <div class="action-box">
           <%= link_to icon('edit'), edit_admin_company_path(@company), class: "btn-floating" %>
+
+          <button  class="btn red accent-2 modal-trigger " href="#delete_form"> <%= t('.delete_company')%><br><br>
         </div>
     </div>
     <div class="panel-body">
@@ -88,7 +90,7 @@
             </div>
         </div>
 
-    </div>
+    </div>    
 </div>
 
 <div class="panel">
@@ -160,7 +162,52 @@
     </div>
 </div>
 
+  <div class="modal fade" id="delete_form" role="dialog">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div role="alert">
+          <div class="bg-red-500 text-white font-bold rounded-t px-4 py-2">
+            <%= t('.danger') %>
+          </div>
+          <div class="border border-t-0 border-red-400 rounded-b bg-red-100 px-4 py-3 text-red-700">
+            <p><%= t('.alert_delete_company') %></p>
+          </div>
+        </div>
+        </div>
+        <%= form_with model: @company, url: admin_company_path(@company), method: :delete , local: true do |form| %>
+        <div class="modal-body">
+          <p><%= t('.confirmation_delete_company') %></p>
+              <div class="input-field">
+                <i class="material-icons prefix">bookmark_border</i>
+                <%= form.label :company_name, class: 'active' %>
+                <%= form.text_field :company_name, required: true %>
+                <%= form.hidden_field :company_subdomain, value: @company.subdomain %>
+              </div>
+              <div class="input-field">
+                <i class="material-icons prefix">bookmark_border</i>
+                <%= form.label :company_subdomain, class: 'active' %>
+                <%= form.text_field :company_subdomain, required: true %>
+              </div> 
+        </div>
+          <div class="center-align ">
+              <%= form.submit t('.delete'), class: 'btn red accent-2' %>
+              <a class="btn btn-warning modal-close"><%= t('.cancel') %></a>
+          </div>
+      <% end %>
+      </div>
+    </div>
+  </div>
+
 <%= render 'admin/companies/usage_limits' %>
 
 
 <%= render 'multi_line' %>
+
+
+<script>
+$(document).ready(function(){
+  $('.modal').modal();
+})
+
+</script>

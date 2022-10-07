@@ -1,6 +1,6 @@
 module Admin
   class CompaniesController < AdminController
-    before_action :find_company, only: %i[show edit update production_chart workorder_chart transaction_chart]
+    before_action :find_company, only: %i[show edit update production_chart workorder_chart transaction_chart destroy]
     before_action :find_company_types
     around_action :choose_tenant, only: %i[show production_chart workorder_chart transaction_chart]
     before_action :usage_limits, only: [:show]
@@ -68,10 +68,29 @@ module Admin
       end
     end
 
+    def destroy
+      respond_to do |format|
+        if @company.name.eql?(company_destroy_params[:company_name]) && @company.subdomain.eql?(company_destroy_params[:company_subdomain])
+          if @company.destroy && clean_portals
+            format.html { redirect_to admin_companies_path, notice: t('.notice_delete') }
+            format.json { head :no_content }
+          else
+            format.json { render json: @company.errors, status: :unprocessable_entity }
+          end
+        else
+          format.html { redirect_to admin_company_path(@company.id), alert: t('.notice_error') }
+        end
+      end
+    end
+
     private
 
     def company_params
       params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address, :manufacturing_operator_view_feature, :manufacturing_smart_planner_feature, :connected_factory)
+    end
+
+    def company_destroy_params
+      params.require(:company).permit(:company_name, :company_subdomain)
     end
 
     def find_company
@@ -88,6 +107,15 @@ module Admin
 
     def limit_counter(usage, max)
       (usage.count * 100 / max) unless max.nil?
+    end
+
+    def clean_portals
+      @company.portals.each(&:destroy)
+      if @company.portals.count.zero?
+        true
+      else
+        false
+      end
     end
   end
 end

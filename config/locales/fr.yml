@@ -394,6 +394,9 @@ fr:
       administrateurs: Administrateurs
       dashboard: Dashboard
     companies:
+      destroy:
+        notice_delete: Société enlevé avec succès
+        notice_error: Erreur Validation Nom
       edit:
         company_config: Configuration de l'entreprise
       form:
@@ -403,7 +406,13 @@ fr:
       new:
         add_company: Ajouter Une Sociétée
       show:
+        alert_delete_company: Vous êtes sûr le point de supprimer cette société ainsi que toutes ces données !
+        cancel: Annuler
         company_info: Information de la société
+        confirmation_delete_company: Vous êtes sûr de vouloir supprimer cette société ?
+        danger: Danger
+        delete: Supprimer
+        delete_company: Supprimer la société
     company_types:
       new:
         add_company_type: Ajouter Type de Societée
