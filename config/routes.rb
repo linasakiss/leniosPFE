@@ -429,7 +429,7 @@ Rails.application.routes.draw do
         patch 'warehouses/:warehouse_id/update_product_quantity', to: 'warehouses#update_product_quantity', as: :update_product_quantity_warehouse
         resources :suppliers
         # OT endpoints
-        post 'ot/counter', to: 'otcount#create'
+        post 'ot/counter', to: 'otcount#create', as: :create_ot_counter_points
         post 'ot/sensor', to: 'otsensor#create', as: :create_ot_sensor_points
         get 'ot/counter', to: 'otcount#create'
         get 'ot/sensor', to: 'otsensor#create'

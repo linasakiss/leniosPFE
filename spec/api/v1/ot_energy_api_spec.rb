@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-describe '/api/v1/suppliers', type: :request do
+describe '/api/v1/ot_energy', type: :request do
   include SpecHelpers
   include ApiHelpers
 
