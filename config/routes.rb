@@ -430,7 +430,7 @@ Rails.application.routes.draw do
         resources :suppliers
         # OT endpoints
         post 'ot/counter', to: 'otcount#create'
-        post 'ot/sensor', to: 'otsensor#create'
+        post 'ot/sensor', to: 'otsensor#create', as: :create_ot_sensor_points
         get 'ot/counter', to: 'otcount#create'
         get 'ot/sensor', to: 'otsensor#create'
         post 'ot/energy', to: 'otenergy#create', as: :create_ot_energy_points

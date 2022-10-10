@@ -39,7 +39,7 @@ describe '/api/v1/suppliers', type: :request do
       post api_v1_create_ot_energy_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
 
       expect(response.status).to eq(422)
-      expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[:uuid]} should have a  machine_id"])
+      expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[:uuid]} should have a machine_id"])
     end
 
     it 'post multipoints without one of the mondatory attributes' do
@@ -65,7 +65,7 @@ describe '/api/v1/suppliers', type: :request do
       post api_v1_create_ot_energy_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
 
       expect(response.status).to eq(422)
-      expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[1][:uuid]} should have a  value"])
+      expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[1][:uuid]} should have a value"])
     end
 
     it 'post multipoints with all mondatory attributes' do
