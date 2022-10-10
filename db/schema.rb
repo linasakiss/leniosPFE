@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_02_163014) do
+ActiveRecord::Schema.define(version: 2022_10_06_161526) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -233,6 +233,7 @@ ActiveRecord::Schema.define(version: 2022_10_02_163014) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "data", default: {}, null: false
+    t.string "reference"
     t.index ["order_id"], name: "index_demand_line_items_on_order_id"
     t.index ["product_id"], name: "index_demand_line_items_on_product_id"
     t.index ["uuid"], name: "index_demand_line_items_on_uuid"
@@ -358,6 +359,11 @@ ActiveRecord::Schema.define(version: 2022_10_02_163014) do
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
+  end
+
+  create_table "my_metrics", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "operations", force: :cascade do |t|

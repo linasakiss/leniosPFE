@@ -2,7 +2,7 @@ module Integrations
   module Odoo
     module Models
       class SaleOrder < Base
-        ATTRIBUTES = %w[id name partner_id order_line].freeze
+        ATTRIBUTES = %w[id name partner_id order_line validity_date commitment_date state].freeze
         attr_accessor(*ATTRIBUTES)
 
         def self.object_name

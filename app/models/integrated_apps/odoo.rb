@@ -1,4 +1,5 @@
 class Odoo < Integration
+  has_secure_password
   validate :auth_is_working_and_uid_saved
 
   store_attributes :connection_paramaters do

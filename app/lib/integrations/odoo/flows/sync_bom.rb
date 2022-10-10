@@ -12,7 +12,7 @@ module Integrations
 
         def sync_bom_to_leanios(leanios_product)
           Apartment::Tenant.switch!(@company.subdomain)
-          # Chamge the following line when multi BOM in Leanios is available
+          # Change the following line when multi BOM in Leanios is available
           bom = Integrations::Odoo::Models::Bom.where_product(leanios_product.reference&.to_i).first
           return unless bom
 
