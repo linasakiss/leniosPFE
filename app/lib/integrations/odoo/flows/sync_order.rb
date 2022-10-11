@@ -16,14 +16,14 @@ module Integrations
             sync_order(so)
             so.order_lines.each do |ol|
               leanios_product = SyncProduct.new(@company).call(ol.product_id[0])
-              leanios_demandline_item = DemandLineItem.find_or_initialize_by(reference: so.id)
+              leanios_demandline_item = DemandLineItem.find_or_initialize_by(reference: so.id.to_s + '-' + ol.id.to_s)
               leanios_demandline_item.product_id = leanios_product.id
               leanios_demandline_item.quantity = ol.product_uom_qty
               leanios_demandline_item.order_id = sync_order(so).id
               leanios_demandline_item.duedate = so.commitment_date if so.commitment_date.present?
               leanios_demandline_item.unit_sell_price = ol.price_unit
               leanios_demandline_item.save if leanios_demandline_item.changed?
-
+              Workorder.find_by(order_id: Order.find_by(note: so.name).id, product_id: leanios_product.id)&.delete if ol.product_uom_qty.zero?
               SyncBom.new(@company).call(leanios_product) if so.odoo_integration.installed_modules.include? 'mrp'
             end
           end
