@@ -33,7 +33,7 @@ gem 'image_processing', '>= 1.12.2'
 
 gem 'mini_magick'
 
-gem 'rails', '~> 5.2.6.3'
+gem 'rails', '~> 5.2.8.1'
 
 gem 'paper_trail'
 
