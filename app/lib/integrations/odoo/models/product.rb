@@ -3,7 +3,7 @@ module Integrations
     module Models
       class Product < Base
         def self.object_attributes
-          if odoo_integration && odoo_integration.installed_modules.include?('mrp')
+          if odoo_integration&.installed_modules&.include?('mrp')
             %w[id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id]
           else
             %w[id name barcode weight qty_available standard_price list_price uom_id]
@@ -11,7 +11,7 @@ module Integrations
         end
 
         def object_attributes
-          if odoo_integration.installed_modules.include?('mrp')
+          if odoo_integration&.installed_modules&.include?('mrp')
             %w[id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id]
           else
             %w[id name barcode weight qty_available standard_price list_price uom_id]
