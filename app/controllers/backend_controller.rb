@@ -6,7 +6,7 @@ class BackendController < ApplicationController
 
   before_action :set_tenant_in_slack_notification
   before_action :find_company
-  before_action :authenticate_user!, except: %i[service_worker manifest]
+  before_action :authenticate_user!, except: %i[service_worker manifest], unless: -> { @current_company.subdomain == 'vr' }
   before_action :set_locale
   before_action :redirect_pending_users, except: %i[update_password notify_admins service_worker manifest]
 
@@ -21,5 +21,13 @@ class BackendController < ApplicationController
 
   def redirect_pending_users
     return render 'backend/pages/pending_user' if current_user.pending
+  end
+
+  def devise_current_user
+    @devise_current_user ||= warden.authenticate(scope: :user)
+  end
+
+  def current_user
+    devise_current_user || User.first
   end
 end

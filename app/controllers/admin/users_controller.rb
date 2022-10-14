@@ -1,7 +1,7 @@
 module Admin
   class UsersController < AdminController
     before_action :find_company
-    around_action :choose_tenant, only: %i[create update show edit destroy]
+    around_action :choose_tenant, only: %i[new create update show edit destroy]
     before_action :find_employee, only: %i[show edit update destroy]
 
     def new
