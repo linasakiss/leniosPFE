@@ -14,7 +14,7 @@
   <% end %>
   <h2 class="mt-2"><%= workorder.product.name %></h2>
   <p class="m-0"> <%= workorder.order.note %></p>
-  <h2 class="jumbo my-6"><%= formatted_number workorder.remaining %></h2>
+  <h2 class="jumbo my-6"><% if workorder.planned_quantity.blank? %><%= formatted_number workorder.remaining %><% else %> <%= formatted_number workorder.planned_quantity %> <% end %></h2>
   <div class="grid grid-cols-2 w-full my-4">
     <div>
       <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto mb-2">
