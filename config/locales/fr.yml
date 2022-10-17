@@ -334,7 +334,9 @@ fr:
       downtime: Temps d’arrêt
       downtime_issue: Type d’arrêt
       goal: Objectif
-      inventory: Inventaire
+      inventory:
+        one: Inventaire
+        other: Inventaires
       order: Commande
       portal: Portail
       portal_product: Article
@@ -629,6 +631,8 @@ fr:
       form:
         Notice: Note
         Warehouse: Entrepot
+        choose_order: Choisissez une commande
+        choose_warehouse: Choisissez un Entrepot
         delivery_date: Date de Livraison
         delivery_note_submit: Créer Un Bon de Livraison
         number: Numero
@@ -637,13 +641,11 @@ fr:
         first_message: " Aucun bon de livraison trouvé. Ajouter d'abord les bons de livraison."
         panel_heading: Liste des Bons de Livraison
       nested_form:
-        Quantity: Quantité
         add_product: Ajouter Article
         choose_product: Choisissez un Article
       new:
         add_delivery_note: Ajouter un bon de livraison
         back_link: Retour
-        choose_product: Choissir Un Article
       show:
         confim_delete: Êtes-vous sûr de vouloir supprimer ce bon de livraison?
         date: Date
@@ -1479,6 +1481,7 @@ fr:
         articles_overview: Articles
         board: Acceuil
         configuration: Administarion et Configuration
+        logout: Se déconnerter
         orders: Commandes
         portals: Portails Client
         production: Production
@@ -1852,6 +1855,7 @@ fr:
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.
         orders_list: Liste des Commandes
       line_items_form:
+        add_item: Ajouter Article
         choose_product: Choisir produit
       new:
         add_order: Ajouter une nouvelle commande

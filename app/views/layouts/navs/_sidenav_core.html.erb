@@ -53,7 +53,7 @@
        <!-- <a href="#user"><%= image_tag 'profile.png', width: '60' %></a>-->
         <a href="#name"><span class="white-text name"> <%= "#{current_user.try(:firstname)} #{current_user.try(:lastname)}" %></span></a>
         <a href="#email"><span class="white-text email"><%= current_user.email %></span></a>
-        <%= link_to icon('exit_to_app', 'vertical-mid-align') + ' Se déconnecter',  destroy_user_session_path, method: :delete, class: 'white-text left' %><br>
+        <%= link_to icon('exit_to_app', 'vertical-mid-align') + ' ' + t('.logout'),  destroy_user_session_path, method: :delete, class: 'white-text left' %><br>
       </div>
     </li>
 

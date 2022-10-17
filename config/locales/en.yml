@@ -1,0 +1,2194 @@
+---
+en:
+  activerecord:
+    attributes:
+      adminuser:
+        created_at: Created the
+        email: E-mail
+        firstname: First name
+        lastname: Last name
+      allocated_product:
+        batch: Batch
+        product: Product
+        quantity: Qty
+      app:
+        access_token: Access token
+        api_key: API Key
+        encrypted_password: Password
+        name: App name
+        user: User
+      association:
+        proportion: Proportion
+        scrapable: Presence of Fall
+        unit: Unity
+        variable_consumption: Variable Consumption
+        wastable: Presence Of Waste
+      batch:
+        expiration_date: Expiration date
+        locked_quantity: Qty Allocated
+        number: Batch No.
+        product: Product
+        production_date: Production date
+        quantity: Qty
+        supplier: vendor
+      company:
+        address: Address
+        created_at: Created the
+        description: Description
+        email: Contact Email
+        locale_lang: Language
+        name: Name
+        phone_number: Phone number
+        subdomain: Subdomain
+      company_types:
+        expenses: Spent
+        manufacturing: Productions
+        name: Name
+        ordering: Orders
+        portals: Portals
+        stock: Stock
+        supply: Supply
+      consumed_article:
+        cost: Costs
+        product: Article
+        quantity: Quantity
+        scrap_rate: Waste rate
+        unit: Unity
+      custom_property:
+        field_type: Type
+        label: Designation
+        related_model: Related object
+        required: Required Field?
+      customer:
+        contact_name: Contact Name
+        customer_orders: customer orders
+        email: E-mail
+        name: Company Name
+        note: Customer notice
+        telephone: telephone
+      delivery_note:
+        date: Date
+        note: Notice
+        number: Number
+        order: Ordered
+        warehouse: Warehouse / Store
+      demand_line_item:
+        product: Product
+        quantity: Qty
+        unit_sell_price: Unit Price
+      downtime:
+        downtime_issue: Type of stop
+        duration: Duration
+        end_datetime: End Date/Time
+        machine: Line / Machine
+        note: Notice
+        planned: Planned?
+        user: Operator
+      downtime_issue:
+        name: Name
+        oee_type: Affects TRS/TRG
+        oee_types:
+          affecting_availability: Availability rate
+          affecting_performance: Performance rate
+      goal:
+        action: Stock
+        cumulated_ytd: Cumulative
+        current: Realized
+        goalable: Topic
+        name: Desig. Objective
+        target: Objective
+      inventory:
+        agree: To validate
+        bad_quantity: Quantity threshold to mark in red
+        balance_accuracy: Precision
+        confirmed: confirmed?
+        date: Date
+        disagree: Return
+        number: 'Inventory N:'
+        pdf_downlod: PDF download
+        product_buy_price: Item purchase price
+        product_sell_price: Item selling price
+        sync_stock: Synchronize Stock.
+        warehouse: Warehouse
+      machine:
+        connected: Connected?
+        description: Description
+        downtime_threshold: Downtime Threshold (in Minutes)
+        name: Designation
+      operations_machine:
+        batch_duration: Duration (in H)
+        batch_size: Qty
+        machine_id: Station / Machine / Line
+        recurring_setup_time: recurrent?
+        setup_time: Setting time
+      order:
+        beautiful_number: Number
+        customer: Customer
+        duedate: Delivery Duedate
+        note: Notice
+        number: Number
+        step: status
+      portal:
+        customer: Customer
+        id: ID
+        interactive: Interactive
+        link: Link to the portal
+        minimum_delivery_days: Minimum delivery times (in days)
+        preview: Insight
+        show_global_status: Show status
+        show_production_status: Show productions
+        show_stock: View stock status
+        supplier_customer_id: Customer
+      portal_order:
+        duedate: Delivery du date
+        note: Notice
+      portal_order_item:
+        product_uuid: Article
+      portal_product:
+        max_quantity: Qty. order max.
+        min_quantity: Qty. order min.
+        product: Article
+        product_uuid: Article
+      portal_user:
+        status:
+          accepted: Invitation accepted
+          invited: Guest
+        user_uuid: User
+      product:
+        default_warehouse: Default Warehouse (Automation)
+        is_component: Raw material / component
+        is_final_product: Finished product
+        is_semi_finished: Semi finished product
+        name: Name
+        product_category: Item category
+        quantity: Amount
+        reference: Reference
+        type: Type
+        weight: Weight (in KG)
+      product_category:
+        final_product: Finished product
+        name: Name
+        products: Items
+        raw_material: Raw material
+      production:
+        capacity: Capacity (pcs/h)
+        consommation_variables: Consumption
+        created_at: Date
+        date: Date
+        defective_quantity: Qty. non-conforming
+        duration: Machine Duration
+        labor_time: Labor Time
+        machine: Machine / Line
+        number: Batch No.
+        order: Ordered
+        performance: Performance Rate
+        product: Article
+        quality: Quality Rate
+        quantity: Qty Compliant
+        user: Operator
+        wastes: Waste
+        weight: weight
+      products:
+        Type: Type
+        name: Name
+        quantity: Amount
+        reference: Reference
+      subscription:
+        end_date: Expiration date
+        start_date: Activation date
+        state: State
+        total_price: Total price
+      subscription_types:
+        base_price: Starting price
+        bi: BI
+        manufacturing: Productions
+        max_orders: Order Limit
+        max_portals: Portal Limit
+        max_productions: Production Limit
+        max_warehouse_transactions: Stock Movements Limit
+        name: Name
+        ordering: Orders
+        portal: Gate
+        stock: Stock
+        supply: Vendor
+        user_included: User included
+      supplier:
+        contact_name: Contact Name
+        email: E-mail
+        name: Company Name
+        portal_url: Portal / shop link
+        telephone: telephone
+      transactions:
+        created_at: Created at
+        inbound_quantity: Entrance / Reception
+        outbound_quantity: Exit / Delivery
+        product: Article
+        quantity: Qty
+        remaining_quantity: Remaining qty
+        transactionable: Related to
+        type: Type
+      user:
+        firstname: First name
+        lastname: Last name
+        role: role
+      warehouse:
+        description: Description
+        name: Name
+        note: Notice
+      waste:
+        product: Article
+        quantity: Qty Waste
+        scrap_quantity: Qty. Fall
+        unit: Unity
+      workorder:
+        estimated_finish_datetime: End date. is.
+        estimated_remaining_duration: Duration is.
+        machine: Line / Station
+        planned_quantity: Qty. planned
+        produced_quantity: Quantity produced
+        product: Article
+        quantity: Qty.
+        quantity_in_stock: Qty. in stock
+        quantity_to_produce: Qty. to produce
+    errors:
+      model:
+        product:
+          reference:
+            already_existing: A product with the same reference already exists.
+      models:
+        allocated_product:
+          attributes:
+            quantity:
+              no_match_with_batch_product: is not the same as the Lot product
+              unsuficient_batch_quantity: allocated is greater than the available quantity of the chosen lot.
+        company:
+          attributes:
+            subdomain:
+              not_authorized: is not authorised. please choose another subdomain
+        downtime_issue:
+          attributes:
+            name:
+              exists_already: Already exists
+        odoo:
+          attributes:
+            url:
+              not_valid: Is not valid
+        portal:
+          attributes:
+            supplier_customer_id:
+              has_already_portal: already has a portal
+        portal_order_item:
+          attributes:
+            product_uuid:
+              has_already_product: is already on the list
+        portal_product:
+          attributes:
+            product_uuid:
+              has_already_product: already exists in this portal
+        portal_user:
+          attributes:
+            user_uuid:
+              has_already_user: is already a portal user
+        product:
+          attributes:
+            reference:
+              already_existing: A product with the same reference already exists.
+        product_category:
+          attributes:
+            name:
+              taken: Already exists
+      template:
+        header:
+          one: 1 error has occurred
+          other: "%{count} errors, please check the following boxes"
+    models:
+      app: Application
+      batch: Batch
+      company: Company
+      company_type: type of company
+      customer: Customer
+      delivery_note: Delivery Note
+      downtime: Break time
+      downtime_issue: Type of stop
+      goal: Objective
+      inventory:
+        one: Inventory Adjustment
+        other: Inventory Adjustments
+      order: Order
+      portal: Gate
+      portal_product: Article
+      product: Article
+      product_category: Item category
+      production: Production
+      products: Items
+      subscription: Subscription
+      subscription_type: Subscription type
+      supplier: Vendor
+      warehouse: Warehouse
+      workorder: M.O.
+    pdfs:
+      delivery_note_pdf:
+        delivery_note_number: Delivery note number
+        order_number: Order number
+        product_designation: Item designation
+        quantity: Quantity
+        total_quantity: Total Quantity
+      inventory_pdf:
+        buy_price: purchase price
+        date: Date
+        inventory: Inventory Adjustment
+        product_name: Article designation
+        quantity: Quantity
+        sell_price: selling price
+        total_buy_price: Total purchase price
+        total_cost_price: Total cost
+        total_quantity: Total Quantity
+        total_sell_price: Total selling price
+        warehouse_name: Name Warehouse
+  admin:
+    adminusers:
+      create:
+        adminuser_created: Registered Administrator
+      destroy:
+        adminuser_destroyed: Administrator deleted successfully
+      edit:
+        back: Return
+        edit_adminuser: Change admin
+      index:
+        adminusers_list: List of administrators
+      new:
+        add_adminuser: Add an Administrator
+        new: Create
+      show:
+        back: Return
+        confirm_delete: Are you sure you want to delete this Administrator?
+      subnav_search:
+        search: Search
+      update:
+        adminuser_updated: Administrator updated successfully
+      update_avatar:
+        notice: Your profile picture has been successfully updated
+    breadcrumb:
+      administrateurs: Administrators
+      dashboard: Dashboard
+    companies:
+      destroy:
+        notice_delete: Company successfully removed
+        notice_error: Error Validation Name
+      edit:
+        company_config: Company Setup
+      form:
+        company_details: Company Details
+      index:
+        companies_list: Company Lists
+      new:
+        add_company: Add a Company
+      show:
+        alert_delete_company: You are sure to delete this company and all this data!
+        cancel: to cancel
+        company_info: Company Information
+        confirmation_delete_company: Are you sure you want to delete this company?
+        danger: Danger
+        delete: Delete
+        delete_company: Delete company
+    company_types:
+      new:
+        add_company_type: Add Company Type
+    subscription_types:
+      form:
+        modules: Modules
+        usage_limits: Limits Use
+      new:
+        add_subscription_type: Add subscription type
+      show:
+        info_subscription_type: Subscription type information
+        modules: Modules
+        usage_limits: Limits Use
+    subscriptions:
+      new:
+        add_subscription: Add Subscription
+  backend:
+    apps:
+      create:
+        notice: Application created successfully
+      destroy:
+        destroyed: Application Delete Successfully
+      edit:
+        link: Return
+        panel_heading: Add New Application
+      header:
+        show: To consult
+      index:
+        add_app: Add App
+        no_apps_found: No Application Find
+        panel_heading: Application Lists
+      new:
+        link: Return
+        panel_heading: Add New Application
+      show:
+        back: Return
+        confirm_delete: Confirm deletion
+        delete_app: Delete App
+      update:
+        updated: Application modified successfully
+    associations:
+      create:
+        alert_association_unlogical: Attention! This association is not logical
+        alert_product: No component selected
+        notice_product: Association created successfully.
+        notice_product_alert: Whoops. There was a problem. To try again.
+      destroy:
+        association_destroyed: The association was successfully destroyed
+      edit_form:
+        change_association: Change the association for
+        label: Number of pieces or proportion
+        update_association: Update association
+      form:
+        define_premiere: Define the Raw Material for
+        label: Number of pieces or proportion
+        submit_text: Add Raw Material
+      update:
+        alert_association_unlogical: Alert not logical association
+        association_updated: The association has been updated
+    automation_settings:
+      manufacturing:
+        title: Production
+      settings:
+        production_auto_sync_final_products_default_warehouse_id: Choose the default warehouse where the produced items will be added
+        production_auto_sync_final_products_stock: Automatically add <b>finished items</b> to stock when adding a production report
+        production_auto_sync_raw_material_default_warehouse_id: Choose the default warehouse where the components / raw materials will be deducted
+        production_auto_sync_raw_material_stock: Automatically remove <b>raw material / components</b> from stock when adding a production report
+      update:
+        notice: Settings have been saved successfully!
+    breadcrumb:
+      app:
+        edit: Edit
+        index: List of apps
+        new: New app
+      batches:
+        index: Batches
+      bi: BI
+      company:
+        configuration: Configuring
+        edit: Edit
+      custom_properties:
+        edit: Edit
+        index: Custom fields
+        new: New
+      customers:
+        import_customers: Import Customers
+        index: Clients
+      dashboard: Home
+      delivery_notes:
+        edit: Edit
+        index: Delivery notes
+        new: create a delivery note
+      downtime_issues:
+        edit: Edit
+        index: List of Downtime Issues
+        new: New
+      edit: Edit
+      goals:
+        history: Historical
+        index: Goals
+        new: To add
+        update: Edit
+      integrations:
+        edit: Edit
+        index: Integrations
+        new: New
+      inventory_items:
+        new: Add Item
+      machines:
+        edit: Edit
+        edit_downtime: Edit stop
+        index: Stations
+      new: To add
+      oee: TRS
+      orders:
+        board: Control Panels
+        edit: Edit
+        index: Orders
+        new: New order
+        new_internal: Add Internal Order
+      portals:
+        edit: Configure
+        index: Portals
+        new: Create
+      product_categories:
+        edit: Edit
+        index: Item Categories
+        new: New
+      productions:
+        index: Productions
+      products:
+        add_price: Add Price
+        choose_product: Choose an Item
+        edit: Edit
+        import_products: Import
+        index: Items
+        navigator: Items
+        new: New
+        new_buy_price: Add purchase price
+        new_clone: Clone
+        semi_finished: Semi-finished products
+      purchase_orders:
+        board: Supply orders
+      smart_planner:
+        index: Smart Planner
+      suppliers:
+        index: Suppliers
+      users:
+        import_users: import users
+        index: Users
+      warehouses:
+        edit: Edit
+        index: Warehouses
+        new: New Warehouse
+        new_inventory: Add inventory adjustment
+        stock_management: Inventory management
+      workorders:
+        aps_board: Planning board
+        board: Production Table
+    companies:
+      edit:
+        back: Return
+        edit_company: Edit company configuration
+      form:
+        company_details: Company Details
+      logo:
+        upload_company_logo: Import Company Logo
+      reinitialize:
+        Permission_Denied: Permission denied
+        Reinitializing_data_is_done_successfully: Data reset is successful
+      show:
+        Reset_All_Data: Reset All Data
+        company_info: Company Information
+        confirm_reinitializing: Are you sure?
+        no_subscription: No Subscription is active.
+      update:
+        alert: An error has occurred
+        notice: Configuration updated successfully
+      update_logo:
+        notice: The company logo has been updated successfully
+      update_settings:
+        alert: An error has occurred
+        notice: Configuration updated successfully
+    custom_properties:
+      create:
+        notice: the field was successfully created
+      custom_property:
+        confirmation_message: Are you sure you want to delete this field? the associated data will be deleted
+      destroy:
+        destroyed: the field has been deleted
+      edit:
+        back: Return
+        panel_heading: Edit field
+      header:
+        actions: Shares
+      index:
+        add_custom_property: Add a field
+        no_custom_properties: No custom fields
+        panel_heading: custom fields
+      new:
+        link: Return
+        panel_heading: Add custom field
+      update:
+        updated: The field was successfully updated
+    delivery_notes:
+      create:
+        alert: An error has occurred
+        created: The delivery note has been created successfully
+      destroy:
+        destroyed: The packing slip has been successfully destroyed.
+      edit:
+        back: Return
+        edit_delivery_note: Edit Delivery Note
+      form:
+        Notice: Note
+        Warehouse: Warehouse
+        choose_order: Choose Order
+        choose_warehouse: Chooss Warehouse
+        delivery_date: Delivery date
+        delivery_note_submit: Create a Delivery Note
+        number: Number
+      index:
+        add_delivery_note: Add a Delivery Note
+        first_message: " No delivery note found. First add the delivery notes."
+        panel_heading: List of Delivery Notes
+      nested_form:
+        add_product: Add Item
+        choose_product: Choose an Item
+      new:
+        add_delivery_note: Add a delivery note
+        back_link: Return
+      show:
+        confim_delete: Are you sure you want to delete this packing slip?
+        date: Date
+        delete_delivery_note: Delete Delivery Note
+        download: Download
+        edit_delivery_note: Edit Delivery Note
+        notice: Notice
+        warehouse_shop: " Warehouse / Store"
+      update:
+        updated: The packing slip has been updated successfully.
+    downtime_issues:
+      create:
+        notice: The Downtime Issue was successfully created
+      destroy:
+        destroyed: Downtime Issue was successfully destroyed
+      downtime_issue:
+        confirmation_message: Are you sure you want to delete this Category?
+      edit:
+        link: Return
+        panel_heading: Change Downtime Issue
+      header:
+        delete: Delete
+        edit: Edit
+      index:
+        add_downtime_issue: Add Downtime Issue
+        no_downtime_issue_found: No Downtime Issue Found
+        panel_heading: List of Downtime Issues
+      new:
+        link: Return
+        panel_heading: Add Downtime Issue
+      update:
+        updated: Downtime Issue has been updated
+    integrations:
+      apps_integrations_tabs:
+        apps: apps
+        integrations: Integrations
+      create:
+        notice: Integration initiated successfully
+      edit:
+        back: Return
+      integration:
+        active: Enable ?
+        configure: Configure
+        description:
+          odoo: Integrate and sync your odoo data with Leanios.
+        integrate: To integrate
+        title:
+          odoo: Do you use Odoo ERP?
+      new:
+        back: Return
+      update:
+        notice: Successfully updated integration
+    operations:
+      create:
+        notice: Operation added successfully
+      form:
+        instructions: Instructions
+        machine: Machine / Station / Production line
+        upload_file: Download Instructions as PDF file
+      nested_machines_form:
+        add_machine: Add Station
+        choose_machine: Choose machine
+      operation:
+        tooltip:
+          edit_operation: Edit operation
+          view_attached_file: Show document
+      update:
+        notice: Operation updated successfully
+    pages:
+      foreign_portals:
+        supplier_portals: List of Portals (Providers)
+        to_portal: To the Portal
+      index:
+        bi: BUSINESS INTELLIGENCE
+        bi_center: Economic Intelligence Center
+        manufacturing: PRODUCTION
+        manufacturing_management: Production management
+        orders: ORDERS
+        orders_management: Order management
+        portals: PORTALS
+        portals_management: Create and configure B2B Shops
+        stock: INVENTORY
+        stock_management: Inventory management
+        supply: Supply
+        supply_management: Supply and supplier management
+      pending_user:
+        message: Your user must be validated by one of the administrators of this account.
+        notify_admins: Notify administrators
+    prices:
+      create:
+        created: The price has been updated
+      destroy:
+        destroyed: The price has been Remove
+      form:
+        price_submit: Add Price
+        price_text: Rising
+      new:
+        add_prices: Add a Sell Price and a Buy Price to
+        back: Return
+        define_buy_price: Set a new purchase price
+        define_sell_price: Set a new selling price
+      new_buy:
+        add_buy_price: Add a Purchase Price
+    product_categories:
+      create:
+        notice: Item Category has been created successfully
+      destroy:
+        destroyed: Item Category has been successfully deleted
+      edit:
+        link: Return
+        panel_heading: Edit an Item Category
+      form:
+        choose_color: Choose category color
+      header:
+        delete: Delete
+        edit: Edit
+      index:
+        add_product_category: Add an Article Category
+        no_product_category_found: No Item Category Found
+        panel_heading: List of Item Categories
+        product_navigator: Item Browser
+      new:
+        link: Return
+        panel_heading: Add an Item Category
+      product_category:
+        confirmation_message: Are you sure you want to delete this Category?
+      update:
+        updated: Item Category has been updated
+    products:
+      create:
+        created: the article was created successfully
+      create_warehouse_product:
+        product_added: the item has been added to the warehouse
+        product_alert: Product Not Added Error
+      destroy:
+        product_destroyed: the item was successfully destroyed
+      destroy_characteristic:
+        product_updated: Item feature was successfully deleted.
+      edit:
+        Back: Return
+        edit_product: Product modification
+      estimate:
+        estimate: Estimate
+      estimation:
+        estimation: Estimate
+      form:
+        article_references: Article references? (Optional)
+        code: Barcode / QR-Code
+        custom_properties: Custom fields
+        customer_reference: Client reference
+        reference: Article reference
+      header:
+        action: Inventory actions
+        delete: Delete
+      index:
+        add_product: Add Item
+        all: All
+        filters: Filters
+        final_product: Finished product
+        import_articles: Import products by xls or csv file
+        no_article_found: No items found. First add items.
+        panel_heading: Products List
+        raw_material: Raw material
+        type_of_article: Item type
+      new:
+        link: return
+        panel_heading: Add Item
+      partials:
+        characteristics:
+          add_product_characteristic: Add A Product Characteristic
+          characteristic: Characteristic
+          characteristic_placeholder: 'Example: Weight'
+          confirmation_message: Are you sure you want to remove this Product Characteristics ?
+          product_characteristics: Product Characteristics (Portal)
+          value: value
+        custom_properties:
+          custom_properties: Custom fields
+        details:
+          add_sell_purchase_price: Add a buy price or a sell price to this item
+          code: Bar code / QR code
+          customer_reference: Client reference
+          price_history: Price history
+          reference: Reference
+          refresh_sel_price: Update buy and sell price
+          selling_price: Selling price
+          total_cost: Total Product Cost (Purchase Price)
+          wording: Tags
+        stock:
+          in_stock: Entry in stock
+          out_stock: Out of stock
+          stock_management: Inventory management
+          total_quantity: Total quantity
+        structure:
+          add_component: Add a component
+          clone: Clone
+          product_fix_cost: Fixed cost of the product (Raw material)
+          title: Structure / composition
+          tooltip:
+            define_component_prices: Define the purchase price of this component
+            title: The list of all the ingredients or elementary components entering into the composition of an article
+      price_history:
+        bc_link: Price history
+        buy_price: Purchase price
+        create_date: Creation date
+        price_history: Price history
+        selling_price: Selling price
+      product:
+        confirmation_message: Are you sure to delete this article? all production reports, stock movements and deliveries will be deleted!
+        final_product: Finished Product
+        raw_material: Raw material
+      product_card:
+        add_operation: "+ Operation"
+      product_component:
+        add_operation: "+ Operation"
+        confirm_delete: Are you sure?
+        define_buy_price: Define the purchase price
+        tooltip:
+          add_component: Add component to %{product}
+          add_product_price: Add the purchase price of %{product}
+          delete_association: Delete this association (component)
+          edit_association: Edit this association
+      product_overview:
+        add_buy_price: Add a purchase price
+        close: close
+        latest_transaction: Last Inventory movements
+        no_movement_warehouse: No movement is recorded on this warehouse. Start by adding a Stock entry.
+        no_production: " No production is recorded for this Item"
+        panel_heading: Latest Productions
+        production_list: List of all Productions
+        tabs:
+          information: Information
+          productions: Productions
+          stock: Inventory Movements
+          structure: Nomenclature
+      product_picture:
+        add_product_picture: Add an image to the article
+      update:
+        product_updated: the article has been updated successfully
+      update_picture:
+        notice: Item image has been successfully updated
+    service_worker:
+      offline:
+        no_internet_connection: No internet connection! Please check your device connectivity
+    transactions:
+      create:
+        alert: The selected item was not found. Please add it to the system first
+        alert_unknown: An error has occurred
+        created: Goods movement has been successfully created
+        intern_transaction_from: internal transfer of
+        intern_transaction_to: internal transfer to
+      destroy:
+        not_admin: This action is not allowed. Administrator role is required!
+        notice: Transaction deleted successfully
+      edit:
+        all_transactions: All Movements
+        back: return
+        edit: Edit
+        panel_heading: Change of Transaction
+      forms:
+        modal_form:
+          add_stock: Add Stock Movement to
+          close: Close
+        transaction_form:
+          choose_order: choose order
+          date: Date
+          quantity: quantities
+          select_product: Choose item
+          submit_btn: To confirm
+          transfert_note: Internal transfer to
+      header:
+        source: Source
+      index:
+        all_transactions: All movements
+        close: close
+        link: return
+        panel_heading: List of movements
+      new:
+        link: return
+        panel_heading: Add Stock Movement to
+      transaction:
+        confirm: Are you sure you want to delete this transaction?
+        order: 'Order N.:'
+      update:
+        alert: An error has occurred
+        notice: The movement has been updated successfully
+      update_destination_warehouse:
+        intern_transaction_from: internal transfer of
+        intern_transaction_to: internal transfer to
+    users:
+      accept:
+        user_accept: user request accept
+      create:
+        alert: An error has occurred
+        user_created: Registered user
+      decline:
+        user_decline: user request cancel
+      destroy:
+        user_destroyed: User successfully destroyed
+      edit:
+        back: Return
+        edit_user: Edit User
+      index:
+        active: Active Users
+        import_users: import users
+        no_users_found: no users found
+        pending: Pending Invitations
+        users_list: Users list
+      new:
+        add_user: Add user
+      notify_admins:
+        notice: An email has been sent to the administrators of this account
+      pending_users:
+        accept: Accept
+        action: Stock
+        confirm_reject: Are you sure you want to deny this user?
+        invited_by: Invited by
+        reject: Decline
+      show:
+        back: Return
+        confirm_delete: Are you sure you want to delete? User will no longer be trackable on Reports?
+        delete_user: Delete User
+        last_transactions: Last inventory movements
+        more_transactions: More Movements
+        user_roles: roles
+      update:
+        user_updated: User updated successfully
+      update_avatar:
+        notice: Your profile picture has been successfully updated
+      update_password:
+        notice: The password has been changed successfully
+      update_roles:
+        user_not_updated: User not updated!
+        user_updated: User updated successfully
+    users_imports:
+      create:
+        alert: 'Some errors when importing the lines:'
+        notice: users have been successfully imported!
+      new:
+        back: Return
+        error: Mistake!
+        import: Import
+        note_html: Import .xls or .xlsx files by putting <b>firstname</b> , <b>lastname</b> , <b>email</b> in the headers.
+        title: Import Users From External File
+    versions:
+      changes_header_production:
+        change_requestor: Responsible
+        changes: Amendment
+        date_of_change: Date Modified
+    warehouses:
+      create:
+        alert: An Error Occurred Try Again
+        warehouse_created: Warehouse created successfully
+      destroy:
+        warehouse_destroyed: Warehouse successfully destroyed
+      edit:
+        Edit_warehouse: Updated Warehouse
+        Warehouses: Warehouses
+        back: Return
+      form:
+        submit: Create Warehouse
+      index:
+        Warehouse_list: List of Warehouses
+        action: Stock
+        add_warehouse: add warehouse
+        confirm: to confirm
+        description: Description
+        name: Name
+      new:
+        add_warehouse: add warehouse
+        back: Return
+      products:
+        add_article: Add item to
+        close: close
+        is_component: Raw material
+        is_final: Finished product
+        name: Name
+        no_products: This Warehouse has no items yet
+        products_list: List of Items
+        search: Search
+        wording: Tags
+      show:
+        add_delivery_note: "+ Delivery note"
+        add_inventory: "+ inventory"
+        add_stock: Entry in stock
+        back: Return
+        confirm: Are you sure to permanently delete this Warehouse?
+        delete_warehouse: Delete this Warehouse
+        last_transactions: Last stock movements
+        link4: List of all Movements
+        panel_heading: Warehouse / Store
+        stock_exit: Out of stock
+        transfer_stock: Transfer to another stock
+        warehouse_text: No movement is recorded on this warehouse. Start by adding a Stock entry.
+      update:
+        alert: An Error Occurred Try Again
+    warehouses_products:
+      warehouses_product:
+        confirmation_message: Are you sure?
+        final_product: Finished Product
+        raw_material: Raw material
+  bi:
+    goals:
+      create:
+        notice: Objective successfully added
+      destroy:
+        notice: The target was destroyed
+      edit:
+        back: Return
+        panel_heading: Change objective
+      form:
+        month: month
+        year: year
+      goal:
+        confirm: Are you sure you want to delete this objective?
+        last_year: Last year
+      history:
+        last_year: Last year
+        monthly_goals: Goals per Month
+        product_category: Article family
+      index:
+        add_goal: Add Goal
+        goals_history: Historical
+        no_goals: No Goal created. Start by adding one.
+      new:
+        back: Return
+        panel_heading: Add a goal
+      update:
+        notice: Objective updated successfully
+    manufacturing:
+      machines:
+        index:
+          all_operators: All Operators
+          close: Close
+          downtimes: Stops
+          production_machine_percentage: Qty of compliant items produced per machine / line (in %)
+          productions: Productions
+        productions:
+          close: Close
+      oee:
+        index:
+          all_operators: All Operators
+          availability: Availablity
+          oee: TRS
+          performance: Performance
+          quality: Quality
+      product_categories:
+        index:
+          all_machines: All machines
+          all_operators: All Operators
+          categories_link: Towards category management
+          no_final_product_categories: You have not yet added categories (finished products).
+          products_categories_percentage: Qty of compliant items produced by category (in %)
+      products:
+        index:
+          all_machines: All Machines
+          all_operators: All Operators
+        main_report:
+          article_durations: Duration of the articles produced (in H)
+          article_quantities: Qty of items produced (in Pcs)
+          article_quantities_percentage: Qty of items produced (in %)
+          close: Close
+          no_data: No data available for the selected duration
+          produced_products: Items Products
+        productions:
+          close: Close
+        semi_finished:
+          all_machines: All Machines
+          all_operators: All Operators
+      shared:
+        navigation:
+          machines: Machines / Lines / Worktation
+          oee: TRS
+          product_categories: Category/Family of articles
+          products: Finished items
+          semi_finished: Semi finished
+          since: From
+          till: Until
+          waste: Raw Material / Waste
+      wastes:
+        index:
+          all_machines: All machines
+          all_operators: All Operators
+          categories_link: Towards category management
+          consumed_quantity: Qty consumed
+          no_raw_material_categories: You don't have any categories marked as raw material yet
+          waste_rate: Waste rate
+          wasted_quantity: Qty Waste
+    pages:
+      navigation:
+        custom:
+          title: Custom BI
+        goals:
+          title: Goals
+        inventory:
+          title: BI Stock
+        production:
+          title: BI Production
+      subnav:
+        since: Since
+        till: Until
+    reports:
+      daily_production:
+        average_production: Average Production
+        daily_production: Daily Production
+      daily_productions_per_machine:
+        title: Daily production per Line / Machine
+      monthly_goal_rate:
+        last_year: Last year
+        monthly_goal_rate: Monthly target achievement rate
+      productions_per_family:
+        exclude_description: Exclude item families from the report
+        excluded_resources: excluded families
+        production_per_family: Production by item family
+        total: Total
+        update: To validate
+      productions_per_machine:
+        exclude_description: Exclude lines or machines from the report
+        excluded_resources: Excluded Lines or Machines
+        production_per_machine: Production by Line / Machine
+        total: Total
+        update: To validate
+      productions_per_user:
+        exclude_description: Exclude Operators or Teams from the report
+        excluded_resources: Excluded Operators or Teams
+        production_per_operator: Production by Team / Operator
+        total: Total
+        update: To validate
+      topdowntime:
+        topdowntime: Main downtimes
+    shared:
+      blank:
+        no_data: No data for the selected period or filters
+    stock:
+      shared:
+        navigation:
+          by_warehouse: By Inventory
+          since: From
+          till: Until
+      warehouses:
+        index:
+          close: Close
+        transaction:
+          order: Order
+        transactions:
+          close: Close
+  components:
+    alert:
+      tooltip:
+        define_component_prices: 'Set Component Purchase Prices by pressing: $'
+    duration_fields:
+      duration: Duration
+    interactive_jumbotron_panel:
+      batch_and_supplier: Identify the Lot?
+      select_batch: Choose the Batch
+      select_supplier: Choose Supplier
+    labor_time_fields:
+      duration: Duration
+  defaults:
+    downtime_issues:
+      changeovers: Setup time and changeover
+      cleaning: Cleaning
+      final_products_inventory: Inventory full
+      personal_breaks: Lack of staff
+      raw_material: Unavailable Raw material
+  edit: edit
+  frontend:
+    pages:
+      cookies_consent:
+        cookies_declaration: Cookie statement
+        cookies_statement: Consent to cookies used
+      impressum:
+        contact: Contact
+        court_register: Registry court
+        dispute_settlement: EU Dispute Resolution
+        email: E-mail
+        legal_notice: Information according to § 5 TMG
+        legal_notice_2: The European Commission provides an online dispute resolution (ODR) platform https://ec.europa.eu/consumers/odr/ You will find our e-mail address at the top of the legal notice.
+        legal_notice_3: We are not prepared or obliged to participate in dispute settlement procedures before a consumer arbitration body.
+        notice: Warning
+        phone: Telephone
+        policy_1: Settlement of consumer disputes
+        policy_2: Universal Conciliation Body
+        represented_by: Represented by
+        supervisory_board: Chairman of the Supervisory Board
+        tax_id: Sales tax identification number
+        tax_identification_number: Sales tax identification number according to § 27 a sales tax law
+        title: Imprint
+        trade_register: The commercial register
+      index:
+        beta_partner: Try Leanios Now
+        bivision_pricing: Leanios Pricing
+        company_and_user: 1 Company, 2 Users (included)
+        company_user: 1 Company, 1 User (included)
+        company_user_unlimited: 1 Company, 2 Users (included)
+        contact_us: contact us
+        delivery_notes: Delivery notes
+        discuss_needs: to discuss your needs.
+        get_started: Begin
+        headliner: CAPM / MES FOR THE FOOD, BEVERAGE AND PACKAGING INDUSTRY
+        industries:
+          food_and_beverages: Agri-food
+          household_care: Household products
+          paper_and_packaging: Packaging & Paper
+          personal_care: Pharma & Cosmetics
+        inventory_management: Inventory management
+        moderne_enterprises: Radical optimization of production processes through digital transformation
+        no_industry: Can't find your domain?
+        no_problem: No problem!
+        order_unlimited: Order management
+        per_month: "/month"
+        powerful: Such powerful software, for very affordable prices
+        product_unlimited: Production management
+        professional: industrial
+        questions:
+          question1:
+            answer: Leanios is suitable for industrial and commercial companies that want to follow the status of their orders, stocks, machines, yields and production reports. All together on the same platform.
+            title: Leanios, who is it for?
+          question2:
+            answer: After sending your request, our team will study it and we will contact you as soon as possible to give you your private access to our platform and so that you can fully benefit from the advantages of our experience.
+            title: How to access Leanios?
+          question3:
+            answer: No, we thought of you by setting up a 100% secure payment method by card through our platform.
+            title: Do I have to travel to pay for the service?
+          question4:
+            answer: Carefree! use is very simple. You will find all the necessary documentation, which is easy to follow in order to accompany you in your beginnings. In addition, our team will be happy to help you and will be at your disposal in the event of a problem.
+            title: I don't know how to use Leanios
+          question5:
+            answer: Of course, your information is secure and stored on our servers, which are regularly maintained. You are the only person able to access the data.
+            title: Are my data secure?
+          question6:
+            answer: Only the modules you choose to use will be billed, which is why we offer variable packs depending on your use.
+            title: Why are the prices variable?
+        startUp: commercial
+        starter: Solo
+        target_industries: The industries we serve
+        try_leanios: Try Leanios
+        user_per_month: User / month
+      navigation:
+        features: Features
+        product: Product
+        try_leanios: Try Leanios
+        who_are_we: Who are we?
+      partials:
+        bi:
+          beta_partner: Try Leanios Now
+          business_intelligence: Business Intelligence
+          functionality_of_the_business_intelligence_module: The Leanios Business Intelligence module allows you to explore and analyze all the data relating to your production in near real time
+          get_data_value: Extract value from your Data
+          performance_through_digital_transformation: Improve performance through digital transformation
+        features:
+          description: Leanios offers you an avant-garde cloud solution to digitize your production and ensure the continuity of your value chain.
+          features:
+            bi_analyse:
+              description: 'Gain visibility wherever you are. Search, filter or group all data: Reports, Results and KPIs of production thanks to the Business Intelligence module.'
+              point_1: Multiple Dashboards
+              point_2: Display and calculation of automatic KPIs
+              point_3: Filter period, teams, operators and lines
+              point_4: Comparison between 2 periods
+              point_5: Definition and monitoring of objectives
+              title: Business Intelligence
+            execution_management:
+              description: Using a smartphone, PDA or tablet, you can digitally organize and assign the production orders you need to manufacture your products.
+              point_1: Scheduling of MOs and sub-MOs
+              point_2: Agile dispatch by line, team and operator
+              point_3: Account / Operator terminal
+              point_4: Real time control
+              title: Scheduling and Control
+            order_management:
+              description: Track production in near real-time on any device, anywhere
+              point_1: State/status of lines and machines
+              point_2: Progression of MOs
+              point_3: History of productions and shutdowns
+              point_4: Machine and labor time
+              point_5: Waste rate and material consumption
+              title: Production monitoring
+            portals_management:
+              description: Give your customers or employees the ability to place their orders digitally and track their progress in real time.
+              point_1: Customer Portals / B2B Shops
+              point_2: Configure items per customer
+              point_3: Configurable user access
+              point_4: Secure interface and API
+              title: Individual Client Portals
+            production_management:
+              description: Manage the information needed to produce your products and efficiently configure your processes, operations and BOMs.
+              point_1: BOM tree
+              point_2: MultiOperations
+              point_3: Capacities per line and machine
+              point_4: Creation/Import of orders
+              point_5: Order planning & tracking
+              title: Planning
+            stock_management:
+              description: Control stocks of finished, semi-finished or raw materials in real time. Administer multiple locations and control stock flow.
+              point_1: Multi-warehouse / Store
+              point_2: Finished / semi-finished products / raw materials
+              point_3: Synchronization with production
+              point_4: History of costs and selling prices
+              point_5: Traceability
+              title: Stock management
+          lean_agile: Enter the world of Industry 4.0
+          more_modules: "+ Show more modules"
+          try_leanios: Try Leanios
+        hero:
+          description: Leanios fully digitizes manufacturing procecessess making production planning, scheduling, controlling and monitoring more convenient, transparent and efficient.
+          discover: Discover
+          headliner: For a radical optimization of production processes
+          pps_mes: CAPM / MES
+          they_trust_us: They trust us
+          try_leanios: Try Leanios
+        preview:
+          analyze_kpis:
+            point_1: Multiple Dashboards
+            point_2: Automated and real-time calculations of results and KPIs
+            point_3: Duration, team, operator, line and item filters
+            point_4: Comparison function of selected durations
+            title: Analyze <br>KPIs and results
+          leanios_features:
+            point_1: All functions
+            point_2: All Modules
+            point_3: Compatible with tablets and smartphones
+            title: Your Factory <br>wherever you are
+          monitoring_production:
+            point_1: Dispatching of manufacturing orders
+            point_2: Production to order or to stock
+            point_3: Follow-up of production reports
+            point_4: Batch traceability and management
+            title: Supervise <br>Production in real time
+          process_command:
+            point_1: Customer management
+            point_2: Customer order management
+            point_3: Kanban board
+            point_4: Delivery Duedates and OTDs
+            title: Organize your Orders
+          process_planing:
+            point_1: Solo- or Multi-Step Process
+            point_2: Finished and semi-finished products
+            point_3: Ingredients, Components and Raw Material
+            point_4: Specifications and Features
+            title: Define the nomenclature <br> and the operations of your Products
+          process_production:
+            point_1: Import (ERP)/creation of Manufacturing orders
+            point_2: Scheduling and dispatching
+            point_3: Piloting through terminals/operator accounts
+            point_4: Collection of data and reports
+            title: Plan, Schedule <br>and and control your Production in real time
+          process_stock:
+            point_1: Multi-warehouses
+            point_2: Scan to enter / exit
+            point_3: Live Overview
+            point_4: Automation and Sync. with production
+            title: Control your stocks<br>in Live
+          tour:
+            leanios_overview: Product overview
+      who_are_we:
+        Ambition: Our ambition
+        Ambition_story: One of our main selection criteria remains the creation of a powerful and intuitive management tool.
+        Communication: Communication
+        Communication_story: Always attentive, the exchange of ideas and opinions is an integral part of our team's policy, we are also committed to applying the same principle with our customers in order to guarantee effective solutions that best meet their demands.
+        Knowledge: The knowledge
+        Knowledge_story: The whole team is always on the lookout for new knowledge and remains on the lookout for the latest technologies. Each newly acquired knowledge is regularly updated in workshops and showcases.
+        bivision_catch_phrase: Different, but all unified by the same passion.
+        bivision_team: The Leanios Team
+        company_revolution: and accessible to every manufacturing company
+        innovative_software: Our mission is to democratize digital transformation among businesses and to reduce the productivity gap between SMEs and large companies.
+        team_passion: We believe that digital transformation can be easy
+    partner_requests:
+      create:
+        notice: Your request has been submitted, we will contact you soon
+      new:
+        Policy: Privacy Policy.
+        Terms_of_service: Terms of use
+        apply_for_bivision: Apply to use
+        bivision_power: Your first steps towards Industry 4.0
+  importers:
+    customers_import:
+      load_imported_customers:
+        error_note: does not exist as a header in the uploaded file, please check the spelling.
+    users_import:
+      load_imported_users:
+        error_note: does not exist as a header in the uploaded file, please check the spelling.
+  layouts:
+    backend:
+      invoices_delayed: Your bills are overdue! Please notify the manager.
+      payment_problem: Payment problem
+      tooltip_back: Go back to the previous page
+    frontend:
+      Features: Features
+      Visit: Insight
+      bivision_beta: Try Leanios Now
+      footer:
+        bottom:
+          contact_us:
+            title: Contact Us
+          follow_us:
+            title: Follow us
+          information:
+            cookies: Cookie statement
+            frequent_questions: Frequently asked Questions
+            how_to_join: How to join us?
+            our_team: Our team
+            title: Information
+          leanios_company:
+            title: Leanios Company
+            who_are_we: Who are we?
+        leanios_beta: Try Leanios Now
+        title:
+          new_vision: Your first steps in the world of
+          revolutionize_business: industry 4.0
+      munich_germany: Munich, Germany
+      pricing: Prices
+      title: CAPM / MES for the food, beverage and packaging industry
+      who_are_we: Who are we?
+    navs:
+      configuration_nav:
+        apps: Integrations / Apps
+        company: Company Setup
+        user_roles: Roles and access control
+        users: Users / Operators
+      integrations_actions:
+        sync_workorders: Import MOs
+      manufacturing_nav:
+        machines: machinery
+        production_board: Production Table
+        productions_list: Lists of productions
+      ordering_nav:
+        customers: Clients
+        ordering_board: Orders Table
+      settings_nav:
+        automation_settings: Automating
+        custom_properties: Custom fields
+        downtime_issues: Types of stop
+        product_categories: Articles Categories
+      sidenav_core:
+        articles_overview: Items
+        board: Home
+        configuration: Administration and Configuration
+        logout: Logout
+        orders: Orders
+        portals: Customer Portals
+        production: Production
+        settings: Setting
+        stock: Stock
+        supply: Supply
+      stock_nav:
+        add_warehouse: Add Warehouse
+        batches: List of Batches
+        delivery_notes: Delivery Note
+        stock_management: Inventory management
+      supply_nav:
+        purchase_orders: Supply orders
+        suppliers: Suppliers
+  manufacturing:
+    aps:
+      machine_workorder:
+        close: Close
+        delayed: Delayed
+        estimated_time: Estimated duration
+        planned_time: Planned duration
+        put_waiting: Hold
+      pending_workorder:
+        choose_collaborator: Choose Operator / Team
+        choose_machine: ChoirMachine
+        start: Start
+      pending_workorders:
+        search: Search
+      update:
+        select_machine_to_start_production: Please select a machine to start production!
+    downtimes:
+      create:
+        notice: Downtime successfully added
+      create_global:
+        notice: global downtime create
+      destroy:
+        notice: Downtime successfully changed
+      downtime:
+        confirm_delete: Are you sure you want to remove this downtime?
+      edit:
+        back: Return
+        panel_heading: Edit Downtime
+      form:
+        add_new_downtime: Add downtime
+        choose_collaborator: Choose operator
+        choose_downtime_issue: Choose the type of stop
+        planned_downtime: Planned shutdown?
+      global:
+        add_new_global_downtime: Add Global Downtime
+        choose_collaborator: choose an Operator
+        choose_downtime_issue: choose the type of stop
+        planned_downtime: Planned shutdown?
+      header:
+        destroy: Delete
+        edit: Edit
+      update:
+        notice: Downtime successfully changed
+    machine:
+      panel_head: Add a Customer
+      text2: " No production is recorded on this machine for the selected period."
+      text30: Edit Customer Information
+    machines:
+      create:
+        alert: A problem has occurred, the Station / channel has not been created
+        notice: Station / channel has been created successfully
+      destroy:
+        alert: An error has occurred.
+        notice: Station / Channel has been successfully deleted
+      downtimes:
+        downtimes: List of downtimes
+        no_downtimes: No downtime for the selected period
+      edit:
+        back: Return
+        panel_heading: Edit station
+      index:
+        add_machine: Add machine
+        panel_heading: List of Machines / Lines / Workstations
+      new:
+        back: Return
+        panel_heading: Add Station
+      show:
+        confirm_delete: Are you sure to delete this Machine / Workstation?
+        last_productions: List of Productions
+        panel_heading: Workstation / Mahine / Line
+        since: Since
+        till: Until
+      update:
+        alert: A problem has occurred, the Workstation / Machine has not been modified
+        notice: Station / channel has been changed successfully
+    operator_views:
+      add_production:
+        success: Production report successfully added
+      open_downtime_form:
+        choose_collaborator: Choose Operator / Team
+        choose_downtime_issue: Choose the type of stop
+        planned_downtime: Planned shutdown?
+      open_production_form:
+        choose_operator: Choose the operator / Team
+        choose_workrorder: Choose the OF
+      open_productions_and_downtimes:
+        close: close
+      pending_workorder:
+        tooltip:
+          already_produced: Quantity already produced
+          ordered_quantity: Ordered Qty
+          start_production: start production
+      production_form:
+        choose_unit: choose unit
+        close: Close
+        this_product_has_no_components_defined: Product nomenclature not defined
+        update_production: Update Production
+      production_workorder:
+        add_production: " Add production"
+        back: return
+        needed_material: Necessary items
+        stop_this_production: Stop this production
+        tooltip:
+          cancel_production: Cancel/Stop Production
+          view_attached_file: see attached file
+      show:
+        add_downtime: " Add a Downtime"
+        close: Close
+        in_production: In production
+        pending: Pending
+      update_open_downtime:
+        success: Production has been successfully updated
+      update_open_production:
+        success: Production has been successfully updated
+      update_production:
+        success: Production has been updated successfully!
+    productions:
+      consumed_articles:
+        nothing_consumed: No items consumed
+        title: Raw material / Component consumed
+      create:
+        alert: A problem occurred, the production was not created
+        notice: Production has been successfully created
+      destroy:
+        alert: An error has occurred.
+        notice: Production was successfully deleted
+      edit:
+        back: To production details
+        panel_heading: Edit Production
+      energy:
+        title: Energy & Resources Consumption
+      form:
+        choose_unit: Choose unit
+        this_product_has_no_components_defined: The raw material or component of this product is not defined.
+      index:
+        add_production: Add Production
+        panel_heading: List of Productions
+      new:
+        back: Return
+        panel_heading: Add Production
+      sensors:
+        title: Sensors
+      show:
+        changes: Changes since report creation
+        confirm_delete: Are you sure you want to permanently delete this report?
+        delete_production: Delete Production
+        edit_production: Modify Production
+        panel_heading: Production Report No.
+      update:
+        alert: A problem has occurred, the production has not been modified
+        notice: Production has been changed successfully
+      wastes:
+        no_wastes: No waste recorded for this production
+        wastes: Waste
+    smart_planner:
+      index:
+        finished_products: Finished products
+      overview:
+        finished_products: Finished products
+      partials:
+        demand_table:
+          add_demand: Add request
+          demand: Request
+          week: Week
+        planning_table:
+          add_workorder: Add C.O.
+          confirm: Are you sure you want to delete this M.O?
+          week: Week
+      product_planned_workorders:
+        planned_workorders: Planned production orders
+      product_planning_card:
+        production_plan: Production plan
+        stock_levels_projections: Projection of stock levels
+      product_unplanned_workorders:
+        unplanned_orders: Unplanned orders
+      show:
+        components: Inputs
+    workorders:
+      add_production:
+        success: Production report successfully added
+      create:
+        notice: M.O Created successfully!
+      destroy:
+        alert: An error has occurred
+        notice: Production Order has been successfully deleted
+      machine:
+        no_workorders: No Production Order is pending
+      open_workorders:
+        final_product_workorders: External MOs
+        internal_workorders: Internal MOs
+        new_internal_workorder: Add an internal command
+        new_order: Add an order
+        no_internal_workorders: No internal OF is pending
+        no_workorders: No Production Order is pending
+        pending: Pending
+        search: Search
+      partials:
+        batch_fields:
+          allocated_products_exceed_required_quantity: The total allocated quantity exceeds the quantity still required!
+          confirm_delete: Are you sure you want to delete the batch allocation to this OF?
+          create: Allocate
+          select_batch: Choose Batch
+          update: Edit
+        open_downtime_edit_form:
+          choose_collaborator: Choose Operator / Team
+          choose_downtime_issue: Choose Downtime Issue
+          close: Close
+          planned_downtime: planned shutdown?
+        open_production_edit_form:
+          choose_operator: Choose Operator / Team
+          choose_workrorder: Choose the OF
+          close: Close
+        production_edit_form:
+          choose_unit: Choose unit
+          close: Close
+          this_product_has_no_components_defined: This product has no component / material configured in the BOM
+          update_production: Modify Production
+      production_board:
+        add_note: Add a production note
+        aps_board: timeline
+        close: Close
+        done: Completed
+        in_production: In production
+        note: Notice
+        production_notice: Production note
+        smart_planner: Smart Planner
+        stock_preview: Inventory Overview
+        tooltip:
+          add_downtime: Add a Downtime
+          operator_view: To Operator/Machine View
+        update_notice: Edit Notice
+      production_form:
+        add_new_production_report: Add a Production report
+        add_production: Add Production
+        choose_collaborator: Choose Operator / Team
+        choose_unit: Choose unit
+        close: Close
+        this_product_has_no_components_defined: The raw material or component of this product is not defined.
+      schedule_workorder:
+        aps_board: timeline
+      update:
+        notice: M.O. updated successfully!
+        select_machine_to_start_production: Please select a machine to start production!
+      update_open_downtime:
+        success: Downtime has been changed successfully
+      update_open_production:
+        success: Production has been updated successfully
+      update_production:
+        success: Production has been updated successfully
+      workorder:
+        add_production: Add production
+        choose_collaborator: Choose an employee
+        choose_machine: Choose a machine
+        deadline: Time limit
+        delayed: Delayed
+        launch: Throw
+        stop: Stop
+        stop_this_production: Stop this Production
+        to_waiting: Pending
+        tooltip:
+          already_produced: Quantity already produced
+          ordered_quantity: Ordered Qty
+      workorder_component_inline:
+        identify_batch: Identify the Lot?
+      workorder_components:
+        create_internal_workorder: Create M.O.
+        thead:
+          component: component
+          create_internal_workorder: Create an internal M.O
+          quantity_in_warehouses: Qty. in stock
+          required_duration: Minimum duration required
+          required_quantity: Qty. still required
+          total_required_quantity: Qty. total required
+      workorder_extended:
+        close: Close
+        confirm: Are you sure to delete the production order?
+        duplicate: Duplicate
+        duplicate_description: In order to be able to assign this Manufacturing Order to several Operators/Machines. Please define the Quantity, to generate a new work order for this Item.
+        duplicate_workorder: Duplicate Work Order
+        no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
+        required_components: Raw material / components required
+        total_quantity: Total quantity
+      workorder_inline:
+        choose_machine: Choose Machine
+        choose_operator: Choose Operator
+  model:
+    warehouses_product:
+      product_deleted_from_warehouse: Item removed from this warehouse
+  notify_user_mailer:
+    pending_user:
+      administrator: Administrator
+      cordially: Cordially
+      dear: Expensive
+      has_been_invited: has been invited by your provider(s)
+      leanios: Leanios
+      new_user_pending: New user pending
+      prg_one: In order to allow this user to access the account, and place orders with suppliers, You can accept the invitation, from this page
+      prg_two_one: This Email was sent because the user
+      prg_two_two: asked us to notify you.
+      the_user: The user
+      to_join: to join your Leanios account.
+  on_the_spot:
+    access_not_allowed: You do not have the necessary permissions (role) to modify this information
+    cancel: <span class="btn-floating btn-small red accent-2 ml-1">X</span>
+    form_css: form form inline
+    input_css: form control
+    ok: <span class="btn-floating btn-small ml-1">OK</span>
+    tooltip: Click to edit...
+  ordering:
+    customers:
+      create:
+        alert: A problem has occurred, the customer has not been created
+        notice: Client was created successfully
+      destroy:
+        alert: An error has occurred.
+        notice: The client has been successfully deleted
+      edit:
+        back: Return
+      index:
+        add_customer: Add a customer
+        import_customers: Import Customers
+        no_customers: No customers in the database. First add a Client.
+        panel_heading: Client List
+      new:
+        back: Return
+      show:
+        confirm_delete: Are you sure you want to delete this Client?
+        panel_heading: Customer information
+      update:
+        alert: A problem has occurred, the client has not been modified
+        notice: Client was changed successfully
+    customers_imports:
+      create:
+        notice: Clients were successfully imported
+      new:
+        back: return
+        error: mistake
+        import: Import
+        note_html: Import .csv or .xls or .xlsx files by putting in the headers <b>name</b> , <b>contact_name</b> , <b>email</b> and <b>telephone</b>
+        title: Import Customers from an External File
+    orders:
+      board:
+        add_order: Add a new order
+        delivered: Deivered
+        display_in_production_board: Show in production board?
+        in_production: In production
+        in_warehouses: In stock
+      create:
+        internal_create_notice: Internal command has been successfully added
+      edit:
+        back: Go to order details
+        edit_order: Edit order
+      form:
+        choose_customer: Choose a Customer
+      index:
+        add_order: Add a new order
+        no_orders: No order found. Add a new order first.
+        orders_list: List of Orders
+      line_items_form:
+        add_item: Add Item
+        choose_product: Choose product
+      new:
+        add_order: Add a new order
+        back: Return
+      new_internal:
+        add_internal_order: Add an internal command
+        back: Return
+      order:
+        archive: Archive
+      order_extended:
+        add_delivery_note: Add a delivery note"
+        add_production: Add Production
+        articles: Items
+        delete_confirmation: Are you sure to delete this order? all production and delivery reports will be deleted
+        delivered_products: Items Delivered
+        deliveries: Deliveries
+        edit_order: Edit order
+        no_deliveries: No delivery has already been made for this order.
+        no_item_order: No Item ordered
+        no_productions: No Productions have already been made for this order.
+        ordered_products: Items ordered
+        productions: Productions
+      orders_with_portal:
+        portal: Portals
+        waiting: Pending
+      orders_without_portal:
+        waiting: Pending
+      partially_delivered:
+        message: Partiel. livery
+      partially_produced:
+        message: Partiel. produced
+    workorders:
+      nested_form:
+        choose_article: Choose item
+  partials:
+    date_range_filters:
+      since: From
+      till: Until
+    modal:
+      close: Close
+    panel_search:
+      search: Search
+    searchable_nav:
+      choose_a: Choose One
+    subnav_search:
+      search: Search
+  portal_core:
+    backend:
+      orders:
+        confirm:
+          notice: The order has been successfully confirmed!
+      portal_orders:
+        portal_order:
+          confirm: To confirm
+          items: Items
+          reject: Dismiss
+      portals:
+        create:
+          notice: The Portal has been created successfully
+        edit:
+          back: Return
+          edit_portal: Configure Portal
+        form:
+          choose_customer: Choose a customer
+          choose_customer_question: For which client is this portal intended?
+          tooltip:
+            interactive: Users of this portal can discuss and add comments to orders
+            show_global_status: The customer can see the status of the order (partial. produced, partial. delivered, ...)
+            show_production_status: Display the exact progress of order productions
+            show_stock: The customer can see the quantities available in my warehouses.
+        index:
+          add_portails: Add Portals
+          no_portals: The list is empty. Add a Customer Portal
+          panel_heading: List of Customer Portals
+        new:
+          add_portal: Add a Customer Portal
+          back: Return
+        partials:
+          products:
+            add_portal_product: Add an article to the portal
+            add_products_to_portal: Add articles, so that your customer can see them and order on the portal
+            close: Close
+            confirmation_message: Are you sure you want to remove the article from the portal?
+            portal_products_list: List of portal articles
+          users:
+            add_and_invite_users: Add and invite users (from your client) to this portal
+            add_portal_user: Add a user to the portal
+            close: Close
+            confirmation_message: Are you sure you want to remove this user from the portal?
+            invite: Invite
+            portal_users_list: Portal users
+        show:
+          link_copied: The Portal link has been copied!
+        update:
+          alert: You cannot change the portal client.
+          notice: The portal configuration has been updated.
+      products:
+        create:
+          notice: The article has been added to the portal successfully
+        destroy:
+          notice: The article has been removed from the portal
+        form:
+          add_to_portal: Add item to portal
+          choose_product: Choose item
+          note_placeholder: 'Price: 40 €'
+      users:
+        create:
+          notice: The user has been added to the portal successfully
+        destroy:
+          notice: The user has been removed from the portal
+        form:
+          add_to_portal: Add as a user to this portal
+          portal_users_can_access_and_execute_orders_on_the_portal: These users can access and place orders through this portal
+        portal_invitation:
+          alert: Failed to send invitation email. Try Again
+          notice: An invitation email has been sent successfully!
+    frontend:
+      cart:
+        add_to_cart:
+          alert: Mistake! The item is already on the list
+          notice: The item has been added to the order
+        submit_order:
+          duedate_alert: Delivery times must be within the authorized deadlines
+          notice: The command was sent successfully
+      portals:
+        cart:
+          no_portal_orer_items: The list is empty. Add Items to Order.
+          order_overview: Items to order
+          submit: Send
+        portal_product:
+          no_details: No Details
+          order: order
+  portal_mailer:
+    confirmed_order:
+      confirmed: Order Confirm
+      cordially: Cordially
+      customer: Customer
+      dear: Expensive
+      due_date: Delivery Duedate
+      have_been_confirmed: has been confirmed by
+      portel_link: To the Command Table (Appro)
+      product_list: List of items
+      quantity: quantity
+      your_order: Your order
+    domain_changed:
+      cordially: Cordially
+      dear: Hello Mr/Ms.
+      message: Your account subdomain has been changed from
+      new_link_is: The new link for your account is
+      to: at
+    portal_invitation:
+      cordially: Cordially
+      customer: Customer
+      dear: Expensive
+      follow_orders: Track order status
+      have_already_account: "(Password not available). Click on forgotten password if you have forgotten yours."
+      notice: 'invites you to use the customer portal, individually configured for you. You can perform the following actions using the platform:'
+      order_history: Overview of order history
+      password: Password
+      portal_information: Customer Portal Information
+      portel_link: Portal link
+      submit_purches: Submit Purchase Orders
+      user_name: username
+  roles:
+    administrator: Administrator
+    finances: Finance
+    orders: Orders
+    orders_admin: Admin Orders
+    production: Production
+    production_admin: Production admin
+    read_only: Consultation (Only)
+    stock: Stock
+    stock_admin: Admin Inventory
+    supply: Supply
+  shared:
+    change_password:
+      change_later: Change later
+      change_now: Change now
+      change_password_now: Change my password now
+      change_your_password: Changing the Password.
+      new_password: New Password
+      password_auto_generated_please_change: Your current password has been automatically generated. Please change it now
+      password_missmatch: Attention! password confirmation failed
+  stock:
+    batches:
+      index:
+        available_batches: Available Batches
+        unavailable_batches: Batch history
+      show:
+        batch_transactions: Batch Traceability and Movements
+    inventories:
+      confirm:
+        alert: A Problem Occurred!
+        already_confirmed_alert: You cannot confirm an inventory that has already been confirmed!
+        notice: the inventory has been successfully confirmed
+      create:
+        alert: An error has occurred.
+        notice: Inventory added successfully!
+      destroy:
+        already_confirmed_alert: You cannot delete an inventory that has already been confirmed!
+        notice: Inventory was successfully deleted
+      header:
+        delete: Delete
+      inventory:
+        confirmation_message: Are you sure you want to delete this inventory adjustment?
+      inventory_items_form:
+        add_inventory_item: Add Item
+        choose_product: Choose item
+      new:
+        add_inventory: Add inventory adjustment to %{warehouse}
+        back: Return
+      panel:
+        no_inventories: This warehouse has no inventories yet
+        title: List of Inventory adjustments
+      show:
+        advanced_functions: Advanced Features
+        confirm_and_sync: Confirm and synchronize stock
+        confirm_only: Confirm Only
+        confirmation_message: The Quantities of the items in this warehouse will be synchronized with the quantities in this inventory. Items not present on this list will be reset Confirm?
+        download: Download
+        draft: "(Draft)"
+        from: Type from which Quantity
+        inventory_items_list: List of articles
+        mark_quantity: Quantity interval to be marked in Green (Quantities outside the interval will be marked in red)
+        no_inventory_items: Add Items to this Inventory
+        range_end: End Interval
+        range_start: Start Interval
+        sync_stock_description: The Quantities of the items in this warehouse will be synchronized with the quantities in this inventory. Items not present on this list will be reset.
+        to: Type up to what quantity
+    inventory_items:
+      alerts:
+        impossible_operation: The operation is not possible! The inventory is already confirmed
+      create:
+        alert: An error has occurred
+        notice: Item has been added to inventory
+      destroy:
+        notice: Item has been removed from this inventory
+      form:
+        choose_product: Choose item
+      header:
+        delete: Delete
+      inventory_item:
+        confirmation_message: Are you sure you want to delete the item from this inventory?
+      new:
+        add_inventory_item: 'Add Item to this Inventory Adjustment: %{inventory_number}'
+        back: Return
+    products:
+      clone_select_form:
+        choose_article: Choose an item
+        clone: Clone this article
+      new_clone:
+        link: return
+        tabs:
+          new_clone: Clone to a new item
+          new_clone_select: Clone from an existing item
+      overview:
+        add_product: Add Item
+        choose_a_product: Please Select Item
+        import_articles: Import products by xls or csv file
+        new_product_link: Add Item
+        no_products: You have no articles.
+      show:
+        add_buy_price: Add purchase price
+        add_product: Add Item
+        close: Close
+    products_imports:
+      create:
+        alert: 'Some errors when importing the lines:'
+        notice: products have been successfully imported!
+      new:
+        back: Return
+        error: We are preventing you from uploading your file, please try again by selecting the file again
+        import: Import
+        note: Import the .xls or .xlsx files by putting the product reference in the 1st column and the product designation in the 2nd column
+        title: Import Products From an External File
+    warehouses:
+      overview:
+        add_warehouse: add warehouse
+      warehouse:
+        on_the_spot_edit_warehouse_note_tooltip: Click to add a note...
+        tooltip:
+          add_delivery_note: Add a delivery note
+          add_inbound_transaction: Add a stock entry
+          add_outbound_transaction: Add a stock issue
+      warehouses_panel:
+        add_warehouse: add warehouse
+        no_warehouses: The list is empty, start with
+    warehouses_products:
+      destroy:
+        notice: the item was successfully removed from this warehouse
+  supply:
+    purchase_orders:
+      blank:
+        no_purchase_orders: The list of orders is empty for this step
+      board:
+        add_purchase_order: Add a purchase order
+        purchase_orders: List of supply orders
+      confirmed_purchase_orders:
+        confirmed: Confirmed
+      draft_purchase_orders:
+        draft: Darft
+      portal_purchase_order:
+        receive: Receive
+        to_portal: To the Portal
+      portal_purchase_order_items_badge:
+        items: Items
+      receive:
+        notice: The status has been updated successfully
+      received_purchase_orders:
+        received: Received
+      set_foreign_portals:
+        close: Close
+        link: link to portal / shop
+        massage: Sorry, you haven't yet received an invitation to use a supplier portal.
+        name: Name of supplier
+        panel_heading: List of portals (Providers)
+      submitted_purchase_orders:
+        submitted: Sent
+    suppliers:
+      create:
+        alert: A problem has occurred, the supplier has not been created
+        notice: Supplier was created successfully
+      destroy:
+        alert: An error has occurred.
+        notice: Supplier has been successfully deleted
+      edit:
+        back: Return
+      index:
+        add_supplier: Add Supplier
+        no_suppliers: The list is empty. Start by adding a supplier
+        panel_heading: List of Suppliers
+      new:
+        back: Return
+      show:
+        confirm_delete: Are you sure you want to delete this Provider?
+        delete_supplier: Delete Supplier
+        panel_heading: Supplier Information
+      update:
+        alert: A problem has occurred, the supplier has not been modified
+        notice: Supplier changed successfully
+  time:
+    formats:
+      default: "%d %b %Y %H:%M"
+      long: "%B %d, %Y %H:%M"
+      short: "%d %b %H:%M"
+  toasts:
+    workorder_quantity_edited: The OF quantity has been successfully updated. <br> Please refresh the page to update the OF status
+  users:
+    mailer:
+      reset_password_instructions:
+        change_my_password: Change my password now
+        hello: Hi
+        line_1: Someone has asked to change your password. For this you can use this link
+        line_2: If you didn't ask for this, please ignore this email.
+        line_3: Your password will not change until you access the link above and create a new one.
+    sessions:
+      order_alert: A problem has occurred
+      order_notice3: Order added successfully
+      order_notice4: The Order has been modified successfully
+      order_notice5: The order has been deleted

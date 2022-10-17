@@ -1,5 +1,19 @@
 ---
 de:
+  activerecord:
+    models:
+      inventory:
+        agree: AGREE
+        balance_accuracy: Balance Accuracy
+        confirmed: confirmed?
+        date: Date
+        disagree: DISAGREE
+        number: Number
+        pdf_download: PDF Download
+        product_buy_price: Product Buy Price
+        product_sell_price: Product Sell Price
+        sync_stock: Sync Stock.
+        warehouse: Warehouse
   devise:
     confirmations:
       confirmed: Ihre E-Mail-Adresse wurde erfolgreich bestätigt.
@@ -91,6 +105,8 @@ de:
     shared:
       links:
         back: Zurück
+        didn_t_receive_confirmation_instructions: Didn't receive confirmation instructions?
+        didn_t_receive_unlock_instructions: Didn't receive unlock instructions?
         didnt_receive_confirmation_instructions: Keine Anleitung zur Bestätigung erhalten?
         didnt_receive_unlock_instructions: Keine Anleitung zum Entsperren erhalten?
         forgot_password: Passwort vergessen?

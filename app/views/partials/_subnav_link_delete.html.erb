@@ -1,4 +1,4 @@
 <div>
-  <%= link_to icon(icon_key,'left')+ text, path, data: message, method: :delete, class: "waves-effect red waves-light btn hide-on-small-only #{ class_name if local_assigns[:class_name]}" %>
-  <%= link_to icon(icon_key), path,data:message,method: :delete, class: "waves-effect red waves-light btn-floating hide-on-med-and-up #{ class_name if local_assigns[:class_name]}" %>
+  <%= link_to icon(icon_key,'left')+ text, path, data: message, method: :delete, class: "waves-effect !bg-none !bg-red-500 btn hide-on-small-only #{ class_name if local_assigns[:class_name]}" %>
+  <%= link_to icon(icon_key), path,data:message,method: :delete, class: "waves-effect !bg-red-600 btn-floating hide-on-med-and-up #{ class_name if local_assigns[:class_name]}" %>
 </div>

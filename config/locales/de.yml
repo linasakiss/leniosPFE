@@ -334,7 +334,9 @@ de:
       downtime: Ausfallzeit
       downtime_issue: Art der Ausfallzeit
       goal: Ziel
-      inventory: Inventar
+      inventory:
+        one: Inventar
+        other: Inventaren
       order: Bestellung
       portal: Portal
       portal_product: Artikel
@@ -629,6 +631,8 @@ de:
       form:
         Notice: Notiz
         Warehouse: Lager
+        choose_order: Bestellung Auswählen
+        choose_warehouse: Lager Auswählen
         delivery_date: Liefertermin
         delivery_note_submit: Erstellen Sie einen Lieferschein
         number: Menge
@@ -637,13 +641,11 @@ de:
         first_message: Kein Lieferschein gefunden. Fügen Sie bitte zuerst Lieferscheine hinzu.
         panel_heading: Liste der Lieferscheine
       nested_form:
-        Quantity: Menge
         add_product: Artikel hinzufügen
         choose_product: Wählen Sie einen Artikel
       new:
         add_delivery_note: Lieferschein hinzufügen
         back_link: Zurück
-        choose_product: Wählen Sie einen Artikel
       show:
         confim_delete: Möchten Sie diesen Lieferschein wirklich löschen?
         date: Datum
@@ -1479,6 +1481,7 @@ de:
         articles_overview: Artikeln
         board: Dashboard
         configuration: Administration und Konfiguration
+        logout: Abmelden
         orders: Bestellungen
         portals: Kundenportale
         production: Produktion
@@ -1852,6 +1855,7 @@ de:
         no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.
         orders_list: Liste der Bestellungen
       line_items_form:
+        add_item: Artikel Hinzufügen
         choose_product: Produkt auswählen
       new:
         add_order: Neue Bestellung hinzufügen

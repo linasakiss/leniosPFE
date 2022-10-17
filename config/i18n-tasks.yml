@@ -3,7 +3,7 @@
 # The "main" locale.
 base_locale: fr
 ## All available locales are inferred from the data by default. Alternatively, specify them explicitly:
-locales: [de, fr]
+locales: [de, fr, en]
 ## Reporting locale, default: en. Available: en, ru.
 # internal_locale: en
 
@@ -85,7 +85,7 @@ search:
 
 # Translation Services
 translation:
-  google_translate_api_key: AIzaSyBHJpfTdGG-bYf5xzZ5lGLSp-9cTXuK8do
+  google_translate_api_key: AIzaSyAd1uEQmAjJ-tXL-BXLTKYilDYNbI7UG_U
 #   # DeepL Pro Translate
 #   # Get an API key and subscription at https://www.deepl.com/pro to use DeepL Pro
 #   deepl_api_key: "48E92789-57A3-466A-9959-1A1A1A1A1A1A"
