@@ -1682,8 +1682,10 @@ en:
           planned_downtime: planned shutdown?
         open_production_edit_form:
           choose_operator: Choose Operator / Team
+          choose_unit: Choose unit
           choose_workrorder: Choose the OF
           close: Close
+          this_product_has_no_components_defined: This product has no component / material configured in the BOM
         production_edit_form:
           choose_unit: Choose unit
           close: Close

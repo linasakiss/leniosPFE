@@ -1706,8 +1706,10 @@ de:
           planned_downtime: geplannte Ausfallzeit?
         open_production_edit_form:
           choose_operator: Team / Maschienenbediener auswählen
+          choose_unit: Einheit auswählen
           choose_workrorder: Auftrag / Produkt auswählen
           close: Schließen
+          this_product_has_no_components_defined: Produkt hat kein Rohrmaterial / Stückliste konfiguriert
         production_edit_form:
           choose_unit: Einheit auswählen
           close: Schließen

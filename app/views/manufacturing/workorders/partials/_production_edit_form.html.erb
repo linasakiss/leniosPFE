@@ -46,12 +46,10 @@
                         <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
                         <%= waste_fields.hidden_field :product_id %>
                       </div>
-                      <% if waste_fields.object.wastable %>
                         <div class="flex-auto p-2 left-align">
                           <%= waste_fields.label :quantity %>
                           <%= waste_fields.number_field :quantity, step: 0.0001 %>
                         </div>
-                      <% end %>
                       
                       <% if waste_fields.object.scrapable %>
                         <div class="flex-auto p-2 left-align">

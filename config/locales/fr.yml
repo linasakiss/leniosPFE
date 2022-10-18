@@ -1706,8 +1706,10 @@ fr:
           planned_downtime: arrêt planifié ?
         open_production_edit_form:
           choose_operator: Choisir Opérateur / Equipe
+          choose_unit: choisir l'unité
           choose_workrorder: Choisir l'O.F
           close: Fermer
+          this_product_has_no_components_defined: Ce produit n'a aucune composante / matière configurer en nomenclature
         production_edit_form:
           choose_unit: Choisir l'unité
           close: Fermer
