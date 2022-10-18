@@ -36,6 +36,7 @@ module Api
           :customer_id,
           :step,
           :note,
+          *custom_properties,
           demand_line_items_attributes: %i[
             product_id
             product_uuid
@@ -43,6 +44,10 @@ module Api
             quantity
           ]
         )
+      end
+
+      def custom_properties
+        CustomProperty.where(related_model: 'Order').pluck(:internal_name)
       end
     end
   end

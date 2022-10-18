@@ -1826,6 +1826,7 @@ en:
         edit_order: Edit order
       form:
         choose_customer: Choose a Customer
+        custom_properties: Custom Properties
       index:
         add_order: Add a new order
         no_orders: No order found. Add a new order first.

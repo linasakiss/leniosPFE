@@ -9,5 +9,6 @@ FactoryBot.define do
     f.priority { Faker::Number.digit }
     f.note { Faker::Company.catch_phrase }
     f.color { Faker::Color.color_name }
+    f.custom_properties { { 'export_to' => 'Germany' } }
   end
 end

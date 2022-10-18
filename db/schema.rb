@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_06_161526) do
+ActiveRecord::Schema.define(version: 2022_10_11_163703) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -406,6 +406,7 @@ ActiveRecord::Schema.define(version: 2022_10_06_161526) do
     t.integer "sort"
     t.string "reference"
     t.jsonb "data", default: {}, null: false
+    t.jsonb "custom_properties"
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"

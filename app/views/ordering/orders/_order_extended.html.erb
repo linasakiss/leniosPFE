@@ -15,6 +15,9 @@
   <span class="card-title"><%= order&.customer&.name %></span>
   <span class="card-title"># <%= order.beautiful_number %></span>
   <p><%= order.note %></p>
+  <% order.custom_properties&.each do |key, value| %>
+        <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>
+      <% end %>
 </div>
 <div class="card-tabs" >
   <ul id="tabs-<%= order.id %>" class="tabs tabs-fixed-width">

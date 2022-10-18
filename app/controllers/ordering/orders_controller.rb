@@ -4,6 +4,8 @@ module Ordering
 
     before_action :set_order, except: %w[index new create board new_internal pending_orders production_orders delivered_orders]
 
+    before_action :decorate_order, only: %i[show edit update]
+
     async_action :pending_orders do
       @pending_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc, duedate: :asc).where(step: 'pending')
     end
@@ -34,19 +36,20 @@ module Ordering
     end
 
     def new
-      @order = Order.new
+      @order = CustomPropertyDecorator.new(Order.new)
       @workorders = @order.workorders.new
       @products = Product.where(is_final_product: true)
     end
 
     def new_internal
-      @order = Order.new(internal: true)
+      @order = CustomPropertyDecorator.new(Order.new(internal: true))
       @workorders = @order.workorders.new(internal: true)
       @products = Product.all
     end
 
     def create
-      @order = Order.new(order_params)
+      @order = CustomPropertyDecorator.new(Order.new)
+      @order.assign_attributes(order_params)
       if @order.save
         if @order.internal
           redirect_to production_board_path, notice: t('.internal_create_notice')
@@ -108,10 +111,18 @@ module Ordering
       handle_drag_and_drop
     end
 
+    def decorate_order
+      @order = CustomPropertyDecorator.new(@order)
+    end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'Order').pluck(:internal_name)
+    end
+
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, :internal, :user_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
+      params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
     end
 
     def handle_drag_and_drop

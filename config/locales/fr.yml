@@ -1850,6 +1850,7 @@ fr:
         edit_order: Modifier la commande
       form:
         choose_customer: Choisir un Client
+        custom_properties: Champs personnalisés
       index:
         add_order: Ajouter une nouvelle commande
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.

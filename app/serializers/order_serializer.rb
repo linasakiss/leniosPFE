@@ -1,5 +1,5 @@
 class OrderSerializer < ActiveModel::Serializer
-  attributes :number, :uuid, :reference, :duedate, :customer_id, :customer_name, :step, :note
+  attributes :number, :uuid, :reference, :duedate, :customer_id, :customer_name, :step, :note, :custom_properties
 
   has_many :demand_line_items
 

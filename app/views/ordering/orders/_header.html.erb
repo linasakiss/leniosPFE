@@ -5,5 +5,8 @@
     <th><%= t('activerecord.attributes.order.step') %></th>
     <th><%= t('activerecord.attributes.order.duedate') %></th>
     <th><%= t('activerecord.attributes.order.note') %></th>
+    <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
+    <th><%=  custom_property.label.capitalize %></th>
+    <% end %>
   </tr>
 </thead>

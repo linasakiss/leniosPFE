@@ -7,5 +7,6 @@
   "customer_name": <%= @order.customer.name.to_json %>,
   "step": <%= @order.step.to_json %>,
   "note": <%= @order.note.to_json %>,
-  "demand_line_items" : []
+  "demand_line_items" : [],
+  "custom_properties": <%= @order.custom_properties.to_json %>
 }

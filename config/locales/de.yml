@@ -1850,6 +1850,7 @@ de:
         edit_order: Bestellung ändern
       form:
         choose_customer: Wählen Sie einen Kunden
+        custom_properties: Benutzerdefinierte Felder
       index:
         add_order: Neue Bestellung hinzufügen
         no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.

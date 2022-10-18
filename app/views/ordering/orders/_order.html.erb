@@ -21,6 +21,11 @@
 
       <p><%= order.note %>
       </p>
+      
+      <% order.custom_properties&.each do |key, value| %>
+        <p><%= key %> : <%= value.blank? ? 'N/A' : value%></p>
+      <% end %>
+        
     </div>
   <% end %>
 
