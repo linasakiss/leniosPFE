@@ -214,4 +214,32 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
 
     page.driver.browser.manage.window.resize_to(1300, 820)
   end
+
+  it 'enable me to create order with custom_property' do
+    seed_customer
+    seed_product
+    seed_custom_properties('Order')
+
+    visit 'orders/new'
+    select @customer.name, from: 'order_customer_id'
+    fill_in 'order[duedate]', with: Time.zone.now + 7.days
+    fill_in 'order[note]', with: 'note'
+    fill_in 'order[test]', with: 'successful'
+    select @product.name, from: 'order[demand_line_items_attributes][0][product_id]'
+    fill_in 'order[demand_line_items_attributes][0][quantity]', with: '30'
+
+    click_button 'commit'
+    click_on(class: 'extend-order-1')
+
+    expect(page).to have_content('test')
+    expect(page).to have_content('successful')
+  end
+
+  it 'display order with custom_property labe and internal_name' do
+    seed_product
+    seed_order(@customer)
+    visit "orders/#{@order.id}"
+    expect(page).to have_text('export_to')
+    expect(page).to have_text('Germany')
+  end
 end

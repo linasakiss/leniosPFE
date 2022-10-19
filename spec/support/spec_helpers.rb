@@ -242,4 +242,10 @@ module SpecHelpers
       @goal = create(:goal, options)
     end
   end
+
+  def seed_custom_properties(model)
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @custom_property = create(:custom_property, related_model: model)
+    end
+  end
 end
