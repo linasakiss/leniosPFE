@@ -2,12 +2,12 @@ module Api
   module V1
     class MachinesController < ApiController
       def index
-        @machines = Machine.filtred_params(params).all
+        @machines = Machine.includes(workorders: :product).filtred_params(params).all
         render json: @machines, status: :ok
       end
 
       def show
-        @machine = Machine.smart_find(params[:id])
+        @machine = Machine.includes(workorders: :product).smart_find(params[:id])
         if @machine.nil?
           error_info = { error: 'machine-not-found' }
           render json: error_info.to_json, status: :not_found
