@@ -124,6 +124,7 @@ fr:
       order:
         beautiful_number: Numéro
         customer: Client
+        delivery_geolocation: Localisation de livraison
         duedate: Délais de livraison
         note: Notice
         number: Numéro
@@ -1197,6 +1198,9 @@ fr:
         define_component_prices: 'Definissez les Prix d''achat des composantes en appuyant sur : $'
     duration_fields:
       duration: Durée
+    geolocation_picker_field:
+      close: Fermer
+      confirm_location: Confirmer Localisation
     interactive_jumbotron_panel:
       batch_and_supplier: Identifier le Lot?
       select_batch: Choisir le Lot

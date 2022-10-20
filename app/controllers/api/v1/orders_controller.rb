@@ -19,6 +19,7 @@ module Api
       def create
         @order = Order.new(order_params)
         if @order.save
+          @order.update(ordered_by: @current_app)
           render json: @order, status: :ok
         else
           render json: { errors: @order.errors }, status: :unprocessable_entity
@@ -37,6 +38,7 @@ module Api
           :step,
           :note,
           *custom_properties,
+          :user_id,
           demand_line_items_attributes: %i[
             product_id
             product_uuid

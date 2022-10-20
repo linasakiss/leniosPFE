@@ -27,14 +27,19 @@
         <%= f.text_field :duedate, class: 'datepicker' %>
     </div>
 
+    <% unless @order.internal %>
+      <%= component :geolocation_picker_field, form: f, object: @order, field_key: :delivery_geolocation %>
+    <% end %>
+
     <div class="input-field" >
         <i class="material-icons prefix">note</i>
 
         <%= f.label :note %>
         <%= f.text_field :note %>
     </div>
-  <ul class="collapsible">
+  
     <% if CustomProperty.where(related_model: 'Order').any? %>
+      <ul class="collapsible">
         <li class="active">
           <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
           <div class="collapsible-body p-4">
@@ -46,8 +51,9 @@
             <% end %>
           </div>
         </li>
+      </ul>
     <% end %>
-  </ul>
+
 
     <% unless action_name == 'new_internal' %>
       <%= f.hidden_field :user_geolocation, id: 'geoloacation', onload: "getLocation()" %>

@@ -107,3 +107,9 @@ function sorting(element_class) {
 function initialize_batches_dropdown(){
   $('select2').select2();
 }
+
+function opengeolocationPickerModal(){
+  modal = document.getElementById('geolocation-picker-modal')
+  var instance = M.Modal.getInstance(modal);
+  instance.open();
+}

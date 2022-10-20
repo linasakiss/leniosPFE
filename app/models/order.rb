@@ -9,6 +9,7 @@ class Order < ApplicationRecord
 
   belongs_to :company, optional: true
   belongs_to :customer, optional: true
+  belongs_to :ordered_by, polymorphic: true, optional: true
   has_many :productions, dependent: :nullify
   has_many :transactions, dependent: :nullify
   has_many :workorders, dependent: :destroy
@@ -23,9 +24,7 @@ class Order < ApplicationRecord
 
   validates :customer, presence: true, if: -> { !internal }
   validates :duedate, presence: true
-  # rubocop:disable Rails/UniqueValidationWithoutIndex
   validates :number, uniqueness: true
-  # rubocop:enable Rails/UniqueValidationWithoutIndex
   validates :reference, uniqueness: { allow_blank: true }
 
   after_commit :assign_number_and_status, on: :create
@@ -37,10 +36,15 @@ class Order < ApplicationRecord
 
   store_attributes :data do
     user_geolocation String, default: ''
+    delivery_geolocation String, default: ''
   end
 
   def user_geolocation_maps_link
     "http://www.google.com/maps/place/#{user_geolocation}"
+  end
+
+  def delivery_geolocation_maps_link
+    "http://www.google.com/maps/place/#{delivery_geolocation}"
   end
 
   def self.filtred_params(params)

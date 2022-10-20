@@ -124,6 +124,7 @@ en:
       order:
         beautiful_number: Number
         customer: Customer
+        delivery_geolocation: Delivery Geolocation
         duedate: Delivery Duedate
         note: Notice
         number: Number
@@ -506,7 +507,7 @@ en:
       new: To add
       oee: TRS
       orders:
-        board: Control Panels
+        board: Orders Board
         edit: Edit
         index: Orders
         new: New order
@@ -1173,6 +1174,9 @@ en:
         define_component_prices: 'Set Component Purchase Prices by pressing: $'
     duration_fields:
       duration: Duration
+    geolocation_picker_field:
+      close: Close
+      confirm_location: Confirm Location
     interactive_jumbotron_panel:
       batch_and_supplier: Identify the Lot?
       select_batch: Choose the Batch

@@ -51,6 +51,7 @@ module Ordering
       @order = CustomPropertyDecorator.new(Order.new)
       @order.assign_attributes(order_params)
       if @order.save
+        @order.update(ordered_by: current_user)
         if @order.internal
           redirect_to production_board_path, notice: t('.internal_create_notice')
         else
@@ -122,7 +123,7 @@ module Ordering
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
+      params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, :delivery_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
     end
 
     def handle_drag_and_drop

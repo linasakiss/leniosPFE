@@ -1,0 +1,21 @@
+<% content_for :head do %>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAd1uEQmAjJ-tXL-BXLTKYilDYNbI7UG_U"></script>
+<% end %>
+
+<div class="input-field" >
+    <i class="material-icons prefix">add_location</i>
+
+    <%= form.label field_key %>
+    <%= form.text_field field_key, onclick: "opengeolocationPickerModal()", id: 'geolocation-field' %>
+</div>
+
+<!-- Modal Structure -->
+<div id="geolocation-picker-modal" class="modal">
+    <div class="modal-content">
+        <div id="map" class="w-full h-[32rem]"></div>
+    </div>
+    <div class="modal-footer">
+        <a class="btn right" id="confirm-location"><%= t('.confirm_location') %></a>
+        <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
+    </div>
+</div>

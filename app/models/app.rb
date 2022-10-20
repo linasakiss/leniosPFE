@@ -3,6 +3,7 @@ class App < ApplicationRecord
 
   belongs_to :user
   has_many :transactions, as: :transactorable, dependent: :destroy
+  has_many :orders, as: :ordered_by, dependent: :nullify
 
   before_create :set_api_key
   before_create :set_encrypted_password

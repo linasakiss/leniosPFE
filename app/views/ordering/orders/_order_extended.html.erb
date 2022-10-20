@@ -1,6 +1,6 @@
 <div class="card-content white-text" style="background-color:#<%= order.color %>">
   <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2", style: 'float:left;' %>
-  <%= link_to icon('location_on'), order.user_geolocation_maps_link, class: "btn-floating blue accent-2", style: 'float:right;', target: :_blank if user_has_role_admin? %>
+  <%= link_to icon('location_on'), order.delivery_geolocation_maps_link, class: "btn-floating blue accent-2", style: 'float:right;', target: :_blank if user_has_role_admin? %>
   <% if order.partially_delivered? %>
     <div class="right-align">
       <%= render 'partially_delivered' %>
