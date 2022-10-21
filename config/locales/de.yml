@@ -794,6 +794,7 @@ de:
         estimation: Schätzung
       form:
         article_references: Artikelreferenzen? (Optional)
+        close: Schließen
         code: Barcode / QR-Code
         custom_properties: Personnaliserte Felder
         customer_reference: Kundenreferenz

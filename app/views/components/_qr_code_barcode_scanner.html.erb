@@ -1,0 +1,11 @@
+<div style="width: 340px;" id="reader" class="mx-auto"></div>
+
+
+<% if local_assigns[:preload] %>
+  <script>
+    var html5QrcodeScanner = new Html5QrcodeScanner(
+      "reader", { fps: 10, qrbox: {width: 320, height: 240} });
+      html5QrcodeScanner.render(eval("<%= local_assigns[:callback] %>"));
+  </script>
+
+<% end %>

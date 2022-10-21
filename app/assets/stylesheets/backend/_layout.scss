@@ -490,3 +490,39 @@ nav{
 .salman-shadow{
   box-shadow: 5px 7px 40px rgba(101, 180, 245, 19%);
 }
+
+#reader{
+  img {
+    display: none;
+  }
+
+  #reader__dashboard_section_csr{
+    border: $button-border;
+    border-radius: $button-radius;
+    margin-bottom: 2px;
+    margin-top: 2px;
+    display: inline-block;
+    height: $button-height;
+    line-height: $button-height;
+    padding: $button-padding;
+    text-transform: uppercase;
+    vertical-align: middle;
+    -webkit-tap-highlight-color: transparent;
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+    border-radius: $bivision-border-radius;
+    text-decoration: none;
+    color: $button-raised-color;
+    background-color: #d62121;
+    text-align: center;
+    letter-spacing: .5px;
+    @extend .z-depth-1;
+    transition: background-color .2s ease-out;
+    cursor: pointer;
+    &:hover {
+      background-color: $button-raised-background-hover;
+      @extend .z-depth-1-half;
+    }
+  }
+}

@@ -8,12 +8,24 @@ threads_count = ENV.fetch('RAILS_MAX_THREADS') { 5 }
 threads threads_count, threads_count
 
 # Specifies the `port` that Puma will listen on to receive requests; default is 3000.
-#
-port        ENV.fetch('PORT') { 3000 }
+
+local_port = File.exist?(File.join('config', 'local-certs', 'localhost-key.pem')) ? 3001 : 3000
+port        ENV.fetch('PORT') { local_port }
 
 # Specifies the `environment` that Puma will run in.
 #
 environment ENV.fetch('RAILS_ENV') { 'development' }
+
+if ENV['RAILS_ENV'] == 'development' && File.exist?(File.join('config', 'local-certs', 'localhost-key.pem'))
+  localhost_key = File.join('config', 'local-certs', 'localhost-key.pem').to_s
+  localhost_crt = File.join('config', 'local-certs', 'localhost.pem').to_s
+  # To be able to use rake etc
+  ssl_bind '0.0.0.0', 3000, {
+    key: localhost_key,
+    cert: localhost_crt,
+    verify_mode: 'none'
+  }
+end
 
 # Specifies the number of `workers` to boot in clustered mode.
 # Workers are forked webserver processes. If using threads and workers together

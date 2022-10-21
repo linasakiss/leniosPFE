@@ -16,8 +16,11 @@
   <span class="card-title"># <%= order.beautiful_number %></span>
   <p><%= order.note %></p>
   <% order.custom_properties&.each do |key, value| %>
-        <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>
-      <% end %>
+    <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>
+  <% end %>
+  <p class="text-sm text-center text-gray-700 my-0 pt-2">
+    <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{order&.ordered_by&.full_name || order&.ordered_by&.name}" %></span>  
+  </p>
 </div>
 <div class="card-tabs" >
   <ul id="tabs-<%= order.id %>" class="tabs tabs-fixed-width">

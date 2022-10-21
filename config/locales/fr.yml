@@ -794,6 +794,7 @@ fr:
         estimation: Estimation
       form:
         article_references: Références de l'article ? (Optionelle)
+        close: Fermer
         code: Code-barres / QR-Code
         custom_properties: Champs personnalisés
         customer_reference: Référence client

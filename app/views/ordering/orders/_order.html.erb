@@ -53,6 +53,9 @@
           <% end %>
         <% end %>
       </div>
+      <p class="text-sm text-center text-gray-700 mt-1">
+        <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{order&.ordered_by&.full_name || order&.ordered_by&.name}" %></span>  
+      </p>
     </div>
   </div>
   <div class="card-reveal">

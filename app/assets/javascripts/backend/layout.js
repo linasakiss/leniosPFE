@@ -176,3 +176,16 @@ document.addEventListener('DOMContentLoaded', function() {
     M.updateTextFields();
   };
 });
+
+// Barcode scanner
+
+document.addEventListener('DOMContentLoaded', function() {
+  var elems = document.querySelectorAll('#qrcode-scanner-modal');
+  var instances = M.Modal.init(elems, {
+    onOpenEnd: function(){
+      var html5QrcodeScanner = new Html5QrcodeScanner(
+        "reader", { fps: 10, qrbox: {width: 320, height: 240} });
+        html5QrcodeScanner.render(onScanSuccessFillinCodeField);
+    },
+  });
+});

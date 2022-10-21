@@ -770,10 +770,11 @@ en:
         estimation: Estimate
       form:
         article_references: Article references? (Optional)
+        close: Close
         code: Barcode / QR-Code
         custom_properties: Custom fields
         customer_reference: Client reference
-        reference: Article reference
+        reference: Item reference
       header:
         action: Inventory actions
         delete: Delete

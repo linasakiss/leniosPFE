@@ -113,3 +113,26 @@ function opengeolocationPickerModal(){
   var instance = M.Modal.getInstance(modal);
   instance.open();
 }
+
+function onScanSuccessConsoleLog(decodedText, decodedResult) {
+  // Handle on success condition with the decoded text or result.
+  console.log(`Scan result: ${decodedText}`, decodedResult);
+}
+
+function onScanSuccessFillinCodeField(decodedText, decodedResult) {
+  // Handle on success condition with the decoded text or result.
+  var field = document.getElementById('product_code');
+  field.value = decodedText;
+  M.updateTextFields();
+  modal = document.getElementById('qrcode-scanner-modal')
+  var instance = M.Modal.getInstance(modal);
+  instance.close();
+ 
+
+}
+
+function load_qrcode_scanner(){
+  var html5QrcodeScanner = new Html5QrcodeScanner(
+    "reader", { fps: 10, qrbox: {width: 310, height: 220} });
+    html5QrcodeScanner.render(eval("<%= local_assigns[:callback] %>"));
+}
