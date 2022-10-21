@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col s5">
           <%= demand_line_item_field.label :product %>
-          <%= demand_line_item_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
+          <%= demand_line_item_field.collection_select :product_id, @products, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
         </div>
         <div class="col s3">
             <%= demand_line_item_field.label :unit_sell_price %>
@@ -26,7 +26,7 @@
       <div class="row">
         <div class="col s5">
           <%= demand_line_item_field.label :product %>
-          <%= demand_line_item_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_product') }, class: 'browser-default select2' %>
+          <%= demand_line_item_field.collection_select :product_id, @products, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, class: 'browser-default select2' %>
         </div>
         <div class="col s3">
           <%= demand_line_item_field.label :unit_sell_price %>

@@ -68,6 +68,10 @@ class Product < ApplicationRecord
     result
   end
 
+  def min_sell_price
+    prices.where(price_type: 1)&.first&.min_sell_price || 0.0
+  end
+
   # def self.max_producable_products_based_on_components_availability_and_schedule
   #   all.map do |product|
   #     product.calculate_max_producable_quantities
@@ -78,6 +82,10 @@ class Product < ApplicationRecord
 
   def default_operation
     operations.first
+  end
+
+  def product_name_with_min_sell_price
+    "#{name} (min: #{min_sell_price} TND)"
   end
 
   def buy_price
@@ -96,7 +104,7 @@ class Product < ApplicationRecord
     prices.create(price_type: 1, amount: amount)
   end
 
-  def total_cost
+  def material_cost
     raw_cost = components_total_price.is_a?(String) ? 0 : components_total_price
     unless buy_price.nil?
       return raw_cost + buy_price
@@ -140,7 +148,7 @@ class Product < ApplicationRecord
       end
       total.round(3)
     rescue NoMethodError
-      "Veuillez definir les prix d'achat de toutes les composantes pour calucler les couts fixes"
+      "Veuillez definir les prix d'achat de toutes les matieres pour calucler les couts fixes"
     end
   end
 

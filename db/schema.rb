@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_20_110941) do
+ActiveRecord::Schema.define(version: 2022_10_21_154721) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -508,6 +508,7 @@ ActiveRecord::Schema.define(version: 2022_10_20_110941) do
     t.datetime "updated_at", null: false
     t.string "source_type"
     t.bigint "source_id"
+    t.jsonb "data", default: "{}", null: false
     t.index ["product_id"], name: "index_prices_on_product_id"
     t.index ["source_type", "source_id"], name: "index_prices_on_source_type_and_source_id"
   end

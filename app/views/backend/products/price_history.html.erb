@@ -7,6 +7,23 @@
 
 <div class="panel">
     <div class="panel-heading">
+        <h4><%= t('.price_history') %></h4>
+    </div>
+    <div class="panel-body">
+       <div class="row">
+            <div class="col s12">  
+                <%= area_chart [
+                    { name: t('.selling_price'), data: @product.prices.where(price_type: 1).pluck(:created_at, :amount).map { |e| [ e[0], e[1] ] } },
+                    { name: t('.buy_price'), data: @product.prices.where(price_type: 0).pluck(:created_at, :amount).map { |e| [ e[0], e[1] ] } },
+                    { name: t('.min_sell_price'), data: @product.prices.where(price_type: 1).pluck(:created_at, :data).map { |e| [ e[0], e[1][:min_sell_price] ] } }
+                ] %>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-heading">
         <h4><%= t('.bc_link') %></h4>
     </div>
     <div class="panel-body">
@@ -16,6 +33,7 @@
                     <thead>
                         <tr>
                             <th><%= t('.selling_price') %></th>
+                            <th><%= t('.min_sell_price') %></th>
                             <th><%= t('.create_date') %></th>
                         </tr>
                     </thead>
@@ -24,6 +42,7 @@
                         <% @product.prices.where(price_type: 1) .each do |price| %>
                             <tr>
                                 <td><%= price.amount %> TND</td>
+                                <td><%= price.min_sell_price %> TND</td>
                                 <td><%= price.created_at %></td>
                             </tr>
                         <% end %>
@@ -53,15 +72,3 @@
     </div>
 </div>
 
-<div class="panel">
-    <div class="panel-heading">
-        <h4><%= t('.price_history') %></h4>
-    </div>
-    <div class="panel-body">
-       <div class="row">
-            <div class="col s12">  <%= area_chart [{ name: "prix de vente", data: @product.prices.where(price_type: 1).pluck(:created_at, :amount).map { |e| [ e[0].strftime("%m/%d/%y %H:%M"), e[1] ] } },
-                                 { name: "prix d'achat", data: @product.prices.where(price_type: 0).pluck(:created_at, :amount).map { |e| [ e[0].strftime("%m/%d/%y %H:%M"), e[1] ] } }] %>
-            </div>
-        </div>
-    </div>
-</div>

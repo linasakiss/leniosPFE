@@ -25,6 +25,14 @@
             <%= f.number_field :amount, step: 0.001, value: price_type == 1 ? @product.sell_price : @product.buy_price %>
         </div>
 
+        <% if price_type == 1 %>
+            <div class="input-field" >
+                <%= f.label :min_sell_price %>
+                <%= f.number_field :min_sell_price, step: 0.001 %>
+            </div>
+        <% end %>
+        
+
         <br>
         <br>
 

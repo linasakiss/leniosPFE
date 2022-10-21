@@ -155,6 +155,12 @@ de:
           accepted: Einladung angenommen
           invited: Eingeladen
         user_uuid: Nutzer
+      price:
+        buy_price: Einkaufspreis
+        min_sell_price: Minimale Verkaufspreis
+        product: Produkt
+        sell_price: Verkausfspreis
+        source: Quelle
       product:
         default_warehouse: Standardlager (Automatisierung)
         is_component: Rohmaterial / Komponente
@@ -829,11 +835,12 @@ de:
           add_sell_purchase_price: Fügen Sie diesem Artikel einen Einkaufs- oder einen Verkaufspreis hinzu
           code: Barcode / QR-Code
           customer_reference: Kundenreferenz
+          material_cost: Gesamtkosten materialkosten (Kaufpreis)
+          min_sell_price: Minimale Veraufspreis
           price_history: Preisentwicklung
           reference: Referenz
           refresh_sel_price: Aktualisieren Sie den Einkaufs- und Verkaufspreis
-          selling_price: Verkaufspreis
-          total_cost: Gesamtkosten des Produkts (Kaufpreis)
+          selling_price: Letzte Verkaufspreis
           wording: Wortlaut
         stock:
           in_stock: Auf Lager
@@ -852,6 +859,7 @@ de:
         bc_link: Preisentwicklung
         buy_price: Kaufpreis
         create_date: Erstellungsdatum
+        min_sell_price: Minimale Verkaufspreis
         price_history: Preisentwicklung
         selling_price: Verkaufspreis
       product:
@@ -1494,7 +1502,6 @@ de:
         stock: Lager
         supply: Einkauf
       stock_nav:
-        add_warehouse: Lager hinzufügen
         batches: Liste der Chargen
         delivery_notes: Lieferschein
         stock_management: Lagerverwaltung

@@ -15,8 +15,8 @@ module Backend
       @price = @product.prices.new(price_params)
       respond_to do |format|
         if @price.save
-          @product.prices.create(price_type: 1, amount: @product.sell_price) if price_params[:price_type] == '0'
-          @product.prices.create(price_type: 0, amount: @product.buy_price) if price_params[:price_type] == '1'
+          @product.prices.create(price_type: 1, amount: @product.sell_price || 0) if price_params[:price_type] == '0'
+          @product.prices.create(price_type: 0, amount: @product.buy_price || 0) if price_params[:price_type] == '1'
           format.html { redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product), notice: t('.created')) }
           format.json { render :show, status: :created, location: @product }
         else
@@ -45,7 +45,7 @@ module Backend
     end
 
     def price_params
-      params.require(:price).permit(:amount, :price_type, :product_id)
+      params.require(:price).permit(:amount, :price_type, :product_id, :min_sell_price)
     end
   end
 end

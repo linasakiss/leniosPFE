@@ -38,7 +38,7 @@ module Ordering
     def new
       @order = CustomPropertyDecorator.new(Order.new)
       @workorders = @order.workorders.new
-      @products = Product.where(is_final_product: true)
+      @products = Product.includes(:prices).where(is_final_product: true)
     end
 
     def new_internal
@@ -66,7 +66,7 @@ module Ordering
 
     def edit
       @order.copy_clean_workorders_in_demand_line_items!
-      @products = Product.where(is_final_product: true)
+      @products = Product.includes(:prices).where(is_final_product: true)
       @workorders = @order.clean_workorders
     end
 

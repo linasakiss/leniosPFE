@@ -155,6 +155,12 @@ en:
           accepted: Invitation accepted
           invited: Guest
         user_uuid: User
+      price:
+        buy_price: Buy/purchase Price
+        min_sell_price: Minimal Sell Price
+        product: Item
+        sell_price: Sell Price
+        source: Source
       product:
         default_warehouse: Default Warehouse (Automation)
         is_component: Raw material / component
@@ -805,11 +811,12 @@ en:
           add_sell_purchase_price: Add a buy price or a sell price to this item
           code: Bar code / QR code
           customer_reference: Client reference
+          material_cost: Total Material Cost (Purchase Price)
+          min_sell_price: Min Sell Price
           price_history: Price history
           reference: Reference
           refresh_sel_price: Update buy and sell price
-          selling_price: Selling price
-          total_cost: Total Product Cost (Purchase Price)
+          selling_price: Last Selling price
           wording: Tags
         stock:
           in_stock: Entry in stock
@@ -828,6 +835,7 @@ en:
         bc_link: Price history
         buy_price: Purchase price
         create_date: Creation date
+        min_sell_price: Minimal selling price
         price_history: Price history
         selling_price: Selling price
       product:
@@ -1470,7 +1478,6 @@ en:
         stock: Stock
         supply: Supply
       stock_nav:
-        add_warehouse: Add Warehouse
         batches: List of Batches
         delivery_notes: Delivery Note
         stock_management: Inventory management

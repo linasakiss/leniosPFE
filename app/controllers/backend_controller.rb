@@ -6,7 +6,7 @@ class BackendController < ApplicationController
 
   before_action :set_tenant_in_slack_notification
   before_action :find_company
-  before_action :authenticate_user!, except: %i[service_worker manifest], unless: -> { @current_company.subdomain == 'vr' }
+  before_action :authenticate_user!, :user_roles, except: %i[service_worker manifest], unless: -> { @current_company.subdomain == 'vr' }
   before_action :set_locale
   before_action :redirect_pending_users, except: %i[update_password notify_admins service_worker manifest]
 
@@ -29,5 +29,9 @@ class BackendController < ApplicationController
 
   def current_user
     devise_current_user || User.first
+  end
+
+  def user_roles
+    @user_roles ||= current_user.roles.pluck(:name)
   end
 end

@@ -63,34 +63,34 @@ module PermissionsHandler
   end
 
   def user_has_role_admin?
-    current_user.has_role?(ROLES[0])
+    user_roles.include?(ROLES[0])
   end
 
   def user_has_any_of_admin_roles?
-    current_user.has_role?(ROLES[0]) || current_user.roles.pluck(:name).map { |role| true if role.include? '_admin' }.include?(true)
+    user_roles.include?(ROLES[0]) || current_user.roles.pluck(:name).map { |role| true if role.include? '_admin' }.include?(true)
   end
 
   def user_has_role_stock?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:stock) || current_user.has_role?(:stock_admin)
+    user_roles.include?(ROLES[0]) || user_roles.include?(:stock) || user_roles.include?(:stock_admin)
   end
 
   def user_has_role_production?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:production) || current_user.has_role?(:production_admin)
+    user_roles.include?(ROLES[0]) || user_roles.include?(:production) || user_roles.include?(:production_admin)
   end
 
   def user_has_role_production_admin?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:production_admin)
+    user_roles.include?(ROLES[0]) || user_roles.include?(:production_admin)
   end
 
   def user_has_role_orders?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:orders) || current_user.has_role?(:orders_admin)
+    user_roles.include?(ROLES[0]) || user_roles.include?(:orders) || user_roles.include?(:orders_admin)
   end
 
   def user_has_role_supply?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:supply)
+    user_roles.include?(ROLES[0]) || user_roles.include?(:supply)
   end
 
   def user_has_role_portals?
-    current_user.has_role?(ROLES[0]) || current_user.has_role?(:portals)
+    user_roles.include?(ROLES[0]) || user_roles.include?(:portals)
   end
 end
