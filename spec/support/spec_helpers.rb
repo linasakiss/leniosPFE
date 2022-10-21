@@ -163,6 +163,12 @@ module SpecHelpers
     end
   end
 
+  def seed_transactions
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @transaction = create(:transaction)
+    end
+  end
+
   def seed_customer
     Apartment::Tenant.switch(@current_company.subdomain) do
       @customer = create(:customer)

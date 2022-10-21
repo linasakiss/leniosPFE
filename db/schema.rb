@@ -756,6 +756,7 @@ ActiveRecord::Schema.define(version: 2022_10_21_154721) do
     t.float "quantity", default: 0.0
     t.float "min_quantity"
     t.float "max_quantity"
+    t.bigint "transactorable_id"
     t.index ["product_id"], name: "index_warehouses_products_on_product_id"
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end
