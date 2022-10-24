@@ -7,7 +7,7 @@ RSpec.describe 'Bi machines', type: :system, js: true do
   before do
     setup_account_and_sign_in
     seed_machine
-    Array.new(3) { seed_downtime(machine: @machine) }
+    @downtimes = Array.new(3) { seed_downtime(machine: @machine) }
     @products = Array.new(2) { seed_product }
     @production_today1 = seed_production(user_id: @user.id, machine: @machine, product: @products[0], quantity: 1000, duration: 2.0)
     @production_today2 = seed_production(user_id: @user.id, machine: @machine, product: @products[1], quantity: 500, duration: 2.0)
@@ -50,5 +50,18 @@ RSpec.describe 'Bi machines', type: :system, js: true do
       expect(page).to have_text('2 h 0 m')
       expect(page).to have_text('100.0%')
     end
+  end
+
+  xit 'enable me to show downtime details in machine/ligne downtimes' do
+    seed_downtime(machine: @machine)
+    visit bi_manufacturing_machines_path
+    fill_in 'since', with: Time.zone.now - 1.day
+    fill_in 'till', with: Time.zone.now + 1.day
+    # within "#col s12" do
+    # lots of other checks...
+    find(@downtimes.first.downtime_issue.name, visible: false)
+    expect(page).to have_text("Type d\'arrêt")
+
+    # end
   end
 end

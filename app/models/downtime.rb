@@ -42,9 +42,9 @@ class Downtime < ApplicationRecord
 
     result = result.where(status: params[:status]) if params[:status]
 
-    result = result.where(user_id: params[:machine_id]) if params[:machine_id]
+    result = result.where(machine_id: params[:machine_id]) if params[:machine_id]
 
-    result = result.where(machine_id: params[:downtime_issue_id]) if params[:downtime_issue_id]
+    result = result.where(downtime_issue_id: params[:downtime_issue_id]) if params[:downtime_issue_id]
 
     result = result.where(planned: params[:planned]) if params[:planned]
 

@@ -43,7 +43,7 @@
           <div class="col s12">
             <ul class="tabs">
               <li class="tab col s6"><a class="active" href="<%= "#productions-#{Digest::MD5.hexdigest(machine)}" %>"><%= t('.productions') %></a></li>
-              <li class="tab col s6"><a href="<%= "#downtimes-#{Digest::MD5.hexdigest(machine)}" %>"><%= t('.downtimes') %></a></li>
+              <li id="<%= machine.parameterize %>-downtimes" class="tab col s6"><a  href="<%= "#downtimes-#{Digest::MD5.hexdigest(machine)}" %>"><%= t('.downtimes') %></a></li>
             </ul>
           </div>
           <div id="<%= "productions-#{Digest::MD5.hexdigest(machine)}" %>" class="col s12">
@@ -101,7 +101,7 @@
         <div id="donut-chart" class="col s12">
           <div class="panel-body">
             <div class="mx-auto w-fit">
-              <%= pie_chart @machines_productions_quantity_percentage, suffix: "%",round: 3, donut: true, download:{filename: t('.production_machine_percentage')}, messages: {empty: "no data"}, title: t('.production_machine_percentage'), download: { filename: chart_file_name } %>
+              <%= pie_chart @machines_productions_quantity_percentage, suffix: "%",round: 3, donut: true, messages: {empty: "no data"}, title: t('.production_machine_percentage'), download: { filename: chart_file_name } %>
             </div>  
           </div>
         </div>
