@@ -71,26 +71,26 @@ module PermissionsHandler
   end
 
   def user_has_role_stock?
-    user_roles.include?(ROLES[0]) || user_roles.include?(:stock) || user_roles.include?(:stock_admin)
+    user_roles.include?(ROLES[0]) || user_roles.include?('stock') || user_roles.include?('stock_admin')
   end
 
   def user_has_role_production?
-    user_roles.include?(ROLES[0]) || user_roles.include?(:production) || user_roles.include?(:production_admin)
+    user_roles.include?(ROLES[0]) || user_roles.include?('production') || user_roles.include?('production_admin')
   end
 
   def user_has_role_production_admin?
-    user_roles.include?(ROLES[0]) || user_roles.include?(:production_admin)
+    user_roles.include?(ROLES[0]) || user_roles.include?('production_admin')
   end
 
   def user_has_role_orders?
-    user_roles.include?(ROLES[0]) || user_roles.include?(:orders) || user_roles.include?(:orders_admin)
+    user_roles.include?(ROLES[0]) || user_roles.include?('orders') || user_roles.include?('orders_admin')
   end
 
   def user_has_role_supply?
-    user_roles.include?(ROLES[0]) || user_roles.include?(:supply)
+    user_roles.include?(ROLES[0]) || user_roles.include?('supply')
   end
 
   def user_has_role_portals?
-    user_roles.include?(ROLES[0]) || user_roles.include?(:portals)
+    user_roles.include?(ROLES[0]) || user_roles.include?('portals')
   end
 end
