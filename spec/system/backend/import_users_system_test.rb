@@ -18,19 +18,9 @@ RSpec.describe 'import products', type: :system, js: true do
     sleep(2)
 
     click_button 'commit'
-    # To add selection of roles later
-    within '#roles' do
-      # select 'production', from: 'user[role_ids][]', disabled: true, visible: false
-      # select @user.roles, from: 'user[role_ids][]', disabled: true, visible: false
-      # find("user[role_ids][]", visible: false).find("option[value='Production']").click
-      # select 'production', from: 'user[role_ids][]'
-      # find("option[value='1']", text: 'Administarteur', visible: false).select_option
-      #   click_button 'commit'
-
-      page.select 'Administarteur', from: 'roles', disabled: true
-    end
-
-    # click_button 'commit'
+    find('#roles').click
+    check 'Stock', allow_label_click: true
+    click_button 'commit'
 
     sleep(2)
     expect(page).to have_text('Utilisateur mis a jour avec succès')

@@ -34,7 +34,7 @@ module Importers
         end
       end
       # header = %w[reference name].to_ary
-      (1..spreadsheet.last_row).map do |i|
+      (2..spreadsheet.last_row).map do |i|
         row = Hash[[@header, spreadsheet.row(i)].transpose]
         next if row['email'].nil?
 

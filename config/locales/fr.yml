@@ -2035,7 +2035,7 @@ fr:
       submit_purches: Soumettre des bons de commande
       user_name: Nom d'utilisateur
   roles:
-    administrator: Administarteur
+    administrator: Administrateur
     finances: Finance
     orders: Commandes
     orders_admin: Admin Commandes
