@@ -53,12 +53,20 @@
                     <dd><%= t('activerecord.attributes.company.phone_number') %></dd>
                 </dl>
             </div>
-            <div class="center-align">
+            <div class="col m6 s12">
                 <dl class="info-caption">
                     <dt><%= @current_company.email.presence || 'N/A' %></dt>
                     <dd><%= t('activerecord.attributes.company.email') %></dd>
                 </dl>
             </div>
+
+            <div class="col m6 s12">
+                <dl class="info-caption">
+                    <dt><%= @current_company.default_currency || 'N/A' %></dt>
+                    <dd><%= t('activerecord.attributes.company.default_currency') %></dd>
+                </dl>
+            </div>
+            
         </div>
         <% if @current_company.company_type.name == 'education' %>
             <div class="action-box center-align">

@@ -26,7 +26,7 @@
       </h3>
       <small>
         <% if association.component.prices.any? %>
-          <b>Prix achat:</b> <%= association.component.buy_price %> TND
+          <b>Prix achat:</b> <%= association.component.buy_price %> <%= @current_company.default_currency %>
         <% else %>
           <%= t('.define_buy_price') %>
         <% end %>

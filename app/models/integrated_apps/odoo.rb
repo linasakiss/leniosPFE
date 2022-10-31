@@ -50,7 +50,7 @@ class Odoo < Integration
   end
 
   def on_workorder_update_callbacks(workorder)
-    Integrations::Odoo::Models::ManufacturingOrder.find(workorder.order.reference).update(qty_producing: workorder.produced_quantity)
+    Integrations::Odoo::Models::ManufacturingOrder.find(workorder.order.reference).update(qty_producing: workorder.produced_quantity) if workorder.order.reference
   end
 
   def on_waste_create_callbacks(waste)

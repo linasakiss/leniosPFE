@@ -85,7 +85,7 @@ class Product < ApplicationRecord
   end
 
   def product_name_with_min_sell_price
-    "#{name} (min: #{min_sell_price} TND)"
+    "#{name} (min: #{min_sell_price})"
   end
 
   def buy_price

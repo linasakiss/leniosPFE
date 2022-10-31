@@ -86,7 +86,7 @@ module Admin
     private
 
     def company_params
-      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address, :manufacturing_operator_view_feature, :manufacturing_smart_planner_feature, :connected_factory)
+      params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address, :manufacturing_operator_view_feature, :manufacturing_smart_planner_feature, :connected_factory, :default_currency)
     end
 
     def company_destroy_params

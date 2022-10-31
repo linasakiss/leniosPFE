@@ -57,14 +57,22 @@
             </div>
         </div>
         <div class="row center-align">
-            <dl class="info-caption">
-                <% @user.roles.each do |role| %>
-                    <div class="chip cyan lighten-1 white-text">
-                    <%= role.translated_name %>
-                    </div>
-                <% end %>
-                <dd><%= t('.user_roles') %> </dd>
-            </dl>
+            <div class="col s12 m6">
+                <dl class="info-caption">
+                    <% @user.roles.each do |role| %>
+                        <div class="chip cyan lighten-1 white-text">
+                        <%= role.translated_name %>
+                        </div>
+                    <% end %>
+                    <dd><%= t('.user_roles') %> </dd>
+                </dl>
+            </div>
+            <div class="col s12 m6">
+                <dl class="info-caption">
+                    <dt><%= @user.language %></dt>
+                    <dd><%= t('activerecord.attributes.user.language') %> </dd>
+                </dl>
+            </div>
         </div>
     </div>
 </div>

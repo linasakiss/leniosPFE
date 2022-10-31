@@ -38,6 +38,11 @@
      <%= f.password_field :password_confirmation, autocomplete: "off" %>
    </div>
 
+    <div class="input-field" id= "select_option">
+        <p> <%= f.label :language %></p>
+        <%= f.select :language, BIVISION_AVAILABLE_LANGUAGES  %>
+    </div>
+
    <div class="field">
         <%= f.label :roles %><br>
         <%= f.collection_select :role_ids, Role.all, :id, :name, {}, :multiple => 'true' %>

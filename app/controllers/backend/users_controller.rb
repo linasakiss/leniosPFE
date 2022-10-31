@@ -109,7 +109,7 @@ module Backend
     end
 
     def user_params
-      params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation, role_ids: [])
+      params.require(:user).permit(:email, :firstname, :lastname, :password, :password_confirmation, :language, role_ids: [])
     end
 
     def avatar_params

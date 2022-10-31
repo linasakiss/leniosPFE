@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_21_154721) do
+ActiveRecord::Schema.define(version: 2022_10_24_141756) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -98,6 +98,7 @@ ActiveRecord::Schema.define(version: 2022_10_21_154721) do
     t.boolean "wastable", default: false
     t.boolean "variable_consumption", default: false
     t.boolean "scrapable", default: false
+    t.boolean "proportional"
   end
 
   create_table "batches", force: :cascade do |t|
@@ -407,7 +408,6 @@ ActiveRecord::Schema.define(version: 2022_10_21_154721) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
@@ -544,10 +544,8 @@ ActiveRecord::Schema.define(version: 2022_10_21_154721) do
     t.float "quality"
     t.integer "status", default: 0
     t.jsonb "ot_data", default: {}, null: false
-    t.bigint "operation_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
-    t.index ["operation_id"], name: "index_productions_on_operation_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
     t.index ["product_id"], name: "index_productions_on_product_id"
     t.index ["user_id"], name: "index_productions_on_user_id"
@@ -711,6 +709,7 @@ ActiveRecord::Schema.define(version: 2022_10_21_154721) do
     t.boolean "password_changed", default: true
     t.hstore "terms_accepted"
     t.bigint "company_id"
+    t.jsonb "preferences", default: {}, null: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -756,7 +755,6 @@ ActiveRecord::Schema.define(version: 2022_10_21_154721) do
     t.float "quantity", default: 0.0
     t.float "min_quantity"
     t.float "max_quantity"
-    t.bigint "transactorable_id"
     t.index ["product_id"], name: "index_warehouses_products_on_product_id"
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end
@@ -805,6 +803,7 @@ ActiveRecord::Schema.define(version: 2022_10_21_154721) do
     t.index ["uuid"], name: "index_workorders_on_uuid", unique: true
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "allocated_products", "associations"
   add_foreign_key "allocated_products", "batches"
   add_foreign_key "allocated_products", "products"
@@ -840,7 +839,6 @@ ActiveRecord::Schema.define(version: 2022_10_21_154721) do
   add_foreign_key "prices", "products"
   add_foreign_key "productions", "companies"
   add_foreign_key "productions", "machines"
-  add_foreign_key "productions", "operations"
   add_foreign_key "productions", "orders"
   add_foreign_key "productions", "products"
   add_foreign_key "productions", "users"

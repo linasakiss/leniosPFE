@@ -15,9 +15,19 @@ module Authentication
 
   def set_locale
     # Remove inappropriate/unnecessary ones
-    I18n.locale = params[:locale] || # Request parameter
+    I18n.locale = current_user&.language&.to_sym ||
+                  params[:locale] || # Request parameter
                   session[:locale] || # Current session
                   @current_company&.locale_lang&.to_sym || # Model saved configuration
+                  extract_locale_from_accept_language_header || # Language header - browser config
+                  I18n.default_locale # Set in your config files, english by super-default
+  end
+
+  # TO OPTIMIZE LATER
+  def set_front_locale
+    # Remove inappropriate/unnecessary ones
+    I18n.locale = params[:locale] || # Request parameter
+                  session[:locale] || # Current session
                   extract_locale_from_accept_language_header || # Language header - browser config
                   I18n.default_locale # Set in your config files, english by super-default
   end

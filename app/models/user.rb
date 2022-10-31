@@ -1,6 +1,10 @@
 class User < ApplicationRecord
-  rolify
   include WithUUID
+  include Storext.model
+
+  store :preferences, coder: JSON
+
+  rolify
 
   belongs_to :company, optional: true
 
@@ -31,6 +35,10 @@ class User < ApplicationRecord
   else
     devise :database_authenticatable, :registerable,
            :recoverable, :rememberable, :trackable, :validatable
+  end
+
+  store_attributes :preferences do
+    language String, default: 'en'
   end
 
   def self.produced_quantity_per_user(company, params)

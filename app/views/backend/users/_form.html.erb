@@ -32,6 +32,12 @@
         <%= f.label :password_confirmation %><br />
         <%= f.password_field :password_confirmation, autocomplete: "off" %>
     </div>
+
+    <div class="input-field" id= "select_option">
+        <p> <%= f.label :language %></p>
+        <%= f.select :language, BIVISION_AVAILABLE_LANGUAGES  %>
+    </div>
+    
     <% if current_user.has_role?(:administrator) %>
         <div class="field">
             <%= f.label :roles %><br>

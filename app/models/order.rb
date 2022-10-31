@@ -24,7 +24,9 @@ class Order < ApplicationRecord
 
   validates :customer, presence: true, if: -> { !internal }
   validates :duedate, presence: true
+  # rubocop:disable Rails/UniqueValidationWithoutIndex
   validates :number, uniqueness: true
+  # rubocop:enable Rails/UniqueValidationWithoutIndex
   validates :reference, uniqueness: { allow_blank: true }
 
   after_commit :assign_number_and_status, on: :create

@@ -1,0 +1,135 @@
+---
+pt:
+  activerecord:
+    models:
+      inventory:
+        agree: APROVADO
+        balance_accuracy: Precisão do saldo
+        confirmed: confirmado?
+        date: Encontro
+        disagree: DISCORDO
+        number: Número
+        pdf_download: Baixar PDF
+        product_buy_price: Preço de compra do produto
+        product_sell_price: Preço de venda do produto
+        sync_stock: Sincronizar estoque.
+        warehouse: Armazém
+  devise:
+    confirmations:
+      confirmed: Sua conta foi confirmada com sucesso.
+      new:
+        resend_confirmation_instructions: Reenviar instruções de confirmação
+      send_instructions: Você receberá um e-mail em alguns minutos com instruções para confirmar sua conta.
+      send_paranoid_instructions: Se o seu e-mail existir em nosso banco de dados, você receberá uma mensagem em alguns minutos com instruções para confirmar sua conta.
+    failure:
+      already_authenticated: Você já está logado.
+      inactive: Sua conta ainda não está ativada.
+      invalid: "%{authentication_keys} ou senha incorreta."
+      last_attempt: Você tem uma chance antes que sua conta seja bloqueada.
+      locked: Sua conta está bloqueada.
+      not_found_in_database: "%{authentication_keys} ou senha incorreta."
+      timeout: Sua sessão expirou, faça login novamente para continuar.
+      unauthenticated: Você deve fazer login ou registrar-se para continuar.
+      unconfirmed: Você deve confirmar sua conta por e-mail.
+    mailer:
+      confirmation_instructions:
+        action: Confirmar meu e-mail
+        greeting: Bem-vindo %{recipient}!
+        instruction: 'Você pode confirmar seu e-mail usando o link abaixo:'
+        subject: Instruções de confirmação
+      email_changed:
+        greeting: Olá %{recipient}!
+        message: Estamos entrando em contato para notificá-lo de que seu endereço de e-mail foi alterado para %{email}.
+        subject: E-mail modificado
+      password_change:
+        greeting: Olá %{recipient}!
+        message: Estamos entrando em contato para notificá-lo de que sua senha foi alterada.
+        subject: Senha alterada
+      reset_password_instructions:
+        action: mudar minha senha
+        greeting: Olá %{recipient}!
+        instruction: 'Alguém pediu um link para alterar sua senha, aqui está:'
+        instruction_2: Se você não enviou esta solicitação, ignore este e-mail.
+        instruction_3: Sua senha não será alterada até que você clique neste link e digite uma nova senha.
+        subject: Instruções para alterar a senha
+      unlock_instructions:
+        action: Desbloquear minha conta
+        greeting: Olá %{recipient}!
+        instruction: 'Siga este link para desbloquear sua conta:'
+        message: Sua conta foi bloqueada devido a muitas tentativas de login com falha.
+        subject: Instruções para desbloquear a conta
+    omniauth_callbacks:
+      failure: 'Não podemos autenticá-lo de %{kind} pelo seguinte motivo: ''%{reason}''.'
+      success: Autorizado pela sua conta %{kind}.
+    passwords:
+      edit:
+        change_my_password: mudar minha senha
+        change_your_password: Mude sua senha
+        confirm_new_password: Confirme sua nova senha
+        new_password: Nova Senha
+      new:
+        forgot_your_password: Esqueceu sua senha ?
+        send_me_reset_password_instructions: Envie-me instruções para redefinir minha senha
+      no_token: Você não pode acessar esta página se não acessá-la a partir de um e-mail de redefinição de senha. Se você realmente vier de um e-mail assim, verifique se copiou todo o endereço URL.
+      send_instructions: Você receberá um e-mail em alguns minutos informando como redefinir sua senha.
+      send_paranoid_instructions: Caso seu e-mail exista em nosso banco de dados, você receberá um link que permite recuperar sua senha.
+      updated: Sua senha foi alterada com sucesso. Agora você está logado.
+      updated_not_active: Sua senha foi alterada com sucesso.
+    registrations:
+      destroyed: Adeus ! Sua conta foi excluída com sucesso. Esperamos vê-lo em breve.
+      edit:
+        are_you_sure: Tem certeza ?
+        cancel_my_account: Deletar minha conta
+        currently_waiting_confirmation_for_email: 'Confirmação pendente para: %{email}'
+        leave_blank_if_you_don_t_want_to_change_it: deixe este campo vazio para deixá-lo inalterado
+        title: Editar %{resource}
+        unhappy: Infeliz ?
+        update: Editar
+        we_need_your_current_password_to_confirm_your_changes: precisamos da sua senha atual para confirmar essas alterações
+      new:
+        sign_up: Cadastro
+      signed_up: Bem-vindo ! Você se registrou com sucesso.
+      signed_up_but_inactive: Você se registrou com sucesso. No entanto, não foi possível fazer login porque sua conta ainda não foi ativada.
+      signed_up_but_locked: Você se registrou com sucesso. No entanto, não foi possível fazer login porque sua conta está bloqueada.
+      signed_up_but_unconfirmed: Uma mensagem com um link de confirmação foi enviada para você por e-mail. Por favor, siga este link para ativar sua conta.
+      update_needs_confirmation: Você alterou sua conta com sucesso, mas precisamos verificar seu novo endereço de e-mail. Verifique seus e-mails e clique no link de confirmação para confirmar seu novo endereço.
+      updated: Sua conta foi modificada com sucesso.
+      updated_but_not_signed_in: Sua conta foi atualizada com sucesso. Você deve fazer login novamente porque sua senha foi alterada.
+    sessions:
+      already_signed_out: Desconectado.
+      new:
+        sign_in: Conecte-se
+      reset_password: Redefinir senha
+      signed_in: Entrar.
+      signed_out: Desconectado.
+    shared:
+      links:
+        back: Retornar
+        didn_t_receive_confirmation_instructions: Não recebeu as instruções de confirmação?
+        didn_t_receive_unlock_instructions: Não recebeu instruções de desbloqueio?
+        didnt_receive_confirmation_instructions: Não recebeu o e-mail de confirmação?
+        didnt_receive_unlock_instructions: Não recebeu o e-mail de desbloqueio?
+        forgot_password: Esqueceu sua senha ?
+        forgot_your_password: Esqueceu sua senha ?
+        sign_in: Entrar
+        sign_in_with_provider: Conexão com %{provider}
+        sign_up: Cadastro
+      minimum_password_length:
+        one: "(%{count} caracteres pelo menos)"
+        other: "(%{count} caracteres pelo menos)"
+    unlocks:
+      new:
+        resend_unlock_instructions: Reenviar instruções de desbloqueio
+      send_instructions: Você receberá um e-mail em alguns minutos com instruções para desbloquear sua conta.
+      send_paranoid_instructions: Se o seu e-mail existir em nosso banco de dados, você receberá uma mensagem em alguns minutos com instruções para desbloquear sua conta.
+      unlocked: Sua conta foi desbloqueada com sucesso. Por favor entre.
+  errors:
+    messages:
+      already_confirmed: ja foi confirmado
+      confirmation_period_expired: deve ser confirmado em %{period}, solicite outro
+      expired: expirou, solicite outro
+      not_found: não foi encontrado
+      not_locked: não foi bloqueado
+      not_saved:
+        one: 'um erro impediu que este %{resource} fosse salvo:'
+        other: 'Erros %{count} impediram que este %{resource} fosse gravado:'

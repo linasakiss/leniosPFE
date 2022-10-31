@@ -53,11 +53,18 @@
                     <dd><%= t('activerecord.attributes.company.phone_number') %></dd>
                 </dl>
             </div>
-            <div class="center-align">
-                <dl class="info-caption">
-                    <dt><%= @company.email %></dt>
-                    <dd><%= t('activerecord.attributes.company.email') %></dd>
-                </dl>
+            <div class="col m6 s12">
+              <dl class="info-caption">
+                <dt><%= @company.email %></dt>
+                <dd><%= t('activerecord.attributes.company.email') %></dd>
+              </dl>
+            </div>
+
+            <div class="col m6 s12">
+              <dl class="info-caption">
+                <dt><%= @company.default_currency || 'N/A' %></dt>
+                <dd><%= t('activerecord.attributes.company.default_currency') %></dd>
+              </dl>
             </div>
 
           <dl class="info-caption">

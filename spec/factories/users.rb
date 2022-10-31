@@ -6,6 +6,7 @@ FactoryBot.define do
     f.password   { @pass = Faker::Internet.password }
     f.password_confirmation { @pass }
     f.pending { false }
+    f.language { 'fr' }
   end
 
   factory :admin_user, class: 'User' do |f|
@@ -14,6 +15,7 @@ FactoryBot.define do
     f.email      { Faker::Internet.email }
     f.password   { @pass = Faker::Internet.password }
     f.password_confirmation { @pass }
+    f.language { 'fr' }
 
     after(:create) { |user| user.add_role(:administrator) }
   end
@@ -24,6 +26,7 @@ FactoryBot.define do
     f.email      { Faker::Internet.email }
     f.password   { @pass = Faker::Internet.password }
     f.password_confirmation { @pass }
+    f.language { 'fr' }
 
     after(:create) { |user| user.add_role(:production) }
   end
@@ -33,6 +36,7 @@ FactoryBot.define do
     f.lastname   { Faker::Name.last_name }
     f.email      { nil }
     f.password { Faker::Internet.password }
+    f.language { 'fr' }
   end
 
   factory :pending_user, class: 'User' do |f|
@@ -42,5 +46,6 @@ FactoryBot.define do
     f.password   { @pass = Faker::Internet.password }
     f.password_confirmation { @pass }
     f.pending { true }
+    f.language { 'fr' }
   end
 end

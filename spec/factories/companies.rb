@@ -5,5 +5,6 @@ FactoryBot.define do
     f.subdomain { Faker::Internet.unique.domain_word }
     f.company_type_id { FactoryBot.create(:company_type).id }
     f.manufacturing_smart_planner_feature { true }
+    f.default_currency { 'EUR' }
   end
 end

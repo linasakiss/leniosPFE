@@ -30,10 +30,15 @@
       <p> <%= f.label :company_type %></p>
         <%= f.collection_select :company_type_id, @companie_types, :id, :name  %>
     </div>
+
     <div class="input-field" id="select_option">
       <p> <%= f.label :locale_lang %></p>
       <%= f.select :locale_lang, BIVISION_AVAILABLE_LANGUAGES  %>
+    </div>
 
+    <div class="input-field" id="select_option">
+      <p> <%= f.label :default_currency %></p>
+      <%= f.select :default_currency, DEFAULT_CURRENCIES  %>
     </div>
 
     <br>

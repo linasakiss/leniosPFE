@@ -65,6 +65,7 @@ class Company < ApplicationRecord
 
     # Global / General
     timezone String, default: 'Africa/Tunis'
+    default_currency String, default: 'EUR'
 
     # OEE related
     opening_days_per_week Integer, default: 7 # logic in Oee::Calculation to be done

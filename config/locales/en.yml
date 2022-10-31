@@ -34,6 +34,7 @@ en:
       company:
         address: Address
         created_at: Created the
+        default_currency: Currency
         description: Description
         email: Contact Email
         locale_lang: Language
@@ -235,9 +236,33 @@ en:
         transactionable: Related to
         type: Type
       user:
-        firstname: First name
-        lastname: Last name
-        role: role
+        confirmation_sent_at: Confirmation sent at
+        confirmation_token: Confirmation token
+        confirmed_at: Confirmed at
+        created_at: Created at
+        current_password: Current password
+        current_sign_in_at: Current sign in at
+        current_sign_in_ip: Current sign in IP
+        email: Email
+        encrypted_password: Encrypted password
+        failed_attempts: Failed attempts
+        firstname: Firstname
+        language: Language
+        last_sign_in_at: Last sign in at
+        last_sign_in_ip: Last sign in IP
+        lastname: Lastname
+        locked_at: Locked at
+        password: Password
+        password_confirmation: Password confirmation
+        remember_created_at: Remember created at
+        remember_me: Remember me
+        reset_password_sent_at: Reset password sent at
+        reset_password_token: Reset password token
+        role: Role
+        sign_in_count: Sign in count
+        unconfirmed_email: Unconfirmed email
+        unlock_token: Unlock token
+        updated_at: Updated at
       warehouse:
         description: Description
         name: Name
@@ -304,6 +329,9 @@ en:
           attributes:
             name:
               taken: Already exists
+        user:
+          one: User
+          other: Users
       template:
         header:
           one: 1 error has occurred
@@ -331,6 +359,7 @@ en:
       subscription: Subscription
       subscription_type: Subscription type
       supplier: Vendor
+      user: User
       warehouse: Warehouse
       workorder: M.O.
     pdfs:

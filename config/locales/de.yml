@@ -34,6 +34,7 @@ de:
       company:
         address: Adresse
         created_at: Erstellt am
+        default_currency: Wàhrung
         description: Beschreibung
         email: Kontaktemail
         locale_lang: Sprache
@@ -246,6 +247,7 @@ de:
         encrypted_password: Verschlüsseltes Passwort
         failed_attempts: Fehlversuche
         firstname: Vorname
+        language: Sprache
         last_sign_in_at: Letzte Anmeldung am
         last_sign_in_ip: IP der letzten Anmeldung
         lastname: Nachname
@@ -327,6 +329,9 @@ de:
           attributes:
             name:
               taken: Existiert bereits
+        user:
+          one: Benutzer
+          other: Benutzern
       template:
         header:
           one: Ein Fehler ist aufgetreten

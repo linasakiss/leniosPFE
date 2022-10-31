@@ -41,8 +41,8 @@
                     <tbody>
                         <% @product.prices.where(price_type: 1) .each do |price| %>
                             <tr>
-                                <td><%= price.amount %> TND</td>
-                                <td><%= price.min_sell_price %> TND</td>
+                                <td><%= price.amount + ' ' + @current_company.default_currency %></td>
+                                <td><%= price.min_sell_price + ' ' + @current_company.default_currency %></td>
                                 <td><%= price.created_at %></td>
                             </tr>
                         <% end %>
@@ -61,7 +61,7 @@
                     <tbody>
                         <% @product.prices.where(price_type: 0).each do |price| %>
                             <tr>
-                                <td><%= price.amount %> TND</td>
+                                <td><%= price.amount %> <%= @current_company.default_currency %></td>
                                 <td><%= price.created_at %></td>
                             </tr>
                         <% end %>

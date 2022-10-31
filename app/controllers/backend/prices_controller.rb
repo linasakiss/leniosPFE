@@ -1,5 +1,6 @@
 module Backend
   class PricesController < BackendController
+    before_action :check_admin_permissions!
     before_action :set_product
     before_action :set_price, only: %i[destroy]
 

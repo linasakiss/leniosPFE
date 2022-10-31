@@ -20,7 +20,7 @@ RSpec.describe 'Product Prices management', type: :system do
       fill_in 'price[amount]', with: '50'
       click_button 'Ajouter Prix'
     end
-    expect(page).to have_text('50.0 TND')
+    expect(page).to have_text('50.0')
   end
 
   it 'enables me to add a buy price to a new product ' do
@@ -32,7 +32,7 @@ RSpec.describe 'Product Prices management', type: :system do
       fill_in 'price[amount]', with: '80'
       click_button 'Ajouter Prix'
     end
-    expect(page).to have_text('80.0 (80.0) TND')
+    expect(page).to have_text('80.0 (80.0)')
   end
 
   it 'enables me to edit a sell price to an old product' do
@@ -44,7 +44,7 @@ RSpec.describe 'Product Prices management', type: :system do
       fill_in 'price[amount]', with: '50'
       click_button 'Ajouter Prix'
     end
-    expect(page).to have_text('50.0 TND')
+    expect(page).to have_text('50.0')
 
     click_on "Actualiser le prix d'achat et de vente"
     click_button 'Définissez un nouveaux prix de vente'
@@ -52,7 +52,7 @@ RSpec.describe 'Product Prices management', type: :system do
       fill_in 'price[amount]', with: '60'
       click_button 'Ajouter Prix'
     end
-    expect(page).to have_text('60.0 TND')
+    expect(page).to have_text('60.0')
   end
 
   it 'enables me to edit a buy price to an old product' do
@@ -64,7 +64,7 @@ RSpec.describe 'Product Prices management', type: :system do
       fill_in 'price[amount]', with: '80'
       click_button 'Ajouter Prix'
     end
-    expect(page).to have_text('80.0 (80.0) TND')
+    expect(page).to have_text('80.0 (80.0)')
 
     click_on "Actualiser le prix d'achat et de vente"
     click_button 'Définissez un nouveaux prix de vente'
@@ -73,6 +73,6 @@ RSpec.describe 'Product Prices management', type: :system do
       fill_in 'price[amount]', with: '100'
       click_button 'Ajouter Prix'
     end
-    expect(page).to have_text('100.0 (100.0) TND')
+    expect(page).to have_text('100.0 (100.0)')
   end
 end

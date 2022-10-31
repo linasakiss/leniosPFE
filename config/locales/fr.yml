@@ -34,6 +34,7 @@ fr:
       company:
         address: Address
         created_at: Crée le
+        default_currency: Devise par default
         description: Description
         email: Contact Email
         locale_lang: Langue
@@ -246,6 +247,7 @@ fr:
         encrypted_password: Mot de passe crypté
         failed_attempts: Tentatives échouées
         firstname: Prénom
+        language: Langue
         last_sign_in_at: Date de la dernière connexion
         last_sign_in_ip: IP de la dernière connexion
         lastname: Nom
@@ -327,6 +329,9 @@ fr:
           attributes:
             name:
               taken: Existe déja
+        user:
+          one: Utilisateur
+          other: Utilisateurs
       template:
         header:
           one: 1 erreur s'est produite
