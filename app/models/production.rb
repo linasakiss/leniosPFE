@@ -43,7 +43,7 @@ class Production < ApplicationRecord
              :change_wo_estimated_finish_datetime,
              :calculate_quality_and_performance
 
-  after_update :run_important_update_callbacks
+  after_update :check_product_changed?, :run_important_update_callbacks
 
   after_destroy :calculate_goals_current_achievement
 
@@ -169,7 +169,13 @@ class Production < ApplicationRecord
       consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
         consumed_defective_quantity = association.proportion.present? && defective_quantity.present? ? (defective_quantity * association.proportion) : 0
         price = consumed_article.product.buy_price || 0
-        if association.variable_consumption
+        if association.flat && !workorder.nil?
+          unless workorder.consumed_article_id.include? association.component_id
+            consumed_quantity = association.proportion
+            consumed_article.attributes = { quantity: consumed_quantity, scrap_rate: (waste_quantity / consumed_quantity), unit: association.unit, cost: (consumed_quantity * price) }
+            workorder.update(consumed_article_id: workorder.consumed_article_id + [association.component_id])
+          end
+        elsif association.variable_consumption
           # we are not adding here the consumed defective quantity
           consumed_quantity = consumed_article.quantity || (association.proportion * quantity)
           consumed_article.attributes = { quantity: consumed_quantity, scrap_rate: (waste_quantity / consumed_quantity), unit: association.unit, cost: (consumed_quantity * price) }
@@ -198,6 +204,12 @@ class Production < ApplicationRecord
     return unless complete?
 
     reset_finished_products_transactions
+  end
+
+  def check_product_changed?
+    return unless saved_changes.include?(:product_id)
+
+    consumed_articles.destroy_all
   end
 
   private
