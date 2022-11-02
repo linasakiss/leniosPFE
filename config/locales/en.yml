@@ -18,6 +18,7 @@ en:
         name: App name
         user: User
       association:
+        flat: Flat
         proportion: Proportion
         scrapable: Presence of Fall
         unit: Unity

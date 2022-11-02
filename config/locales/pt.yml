@@ -18,6 +18,7 @@ pt:
         name: Nome do aplicativo
         user: Do utilizador
       association:
+        flat: Flat
         proportion: Proporção
         scrapable: Presença de outono
         unit: Unidade

@@ -18,6 +18,7 @@ fr:
         name: Nom de l'application
         user: Utilisateur
       association:
+        flat: Forfaitaire
         proportion: Proportion
         scrapable: Présence de Chute
         unit: Unité

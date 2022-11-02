@@ -16,7 +16,7 @@ class Production < ApplicationRecord
   belongs_to :machine
   belongs_to :workorder, optional: true
 
-  has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :nullify
+  has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :destroy
   has_many :wastes, dependent: :destroy
   has_many :consumed_articles, dependent: :destroy
 

@@ -18,6 +18,7 @@ de:
         name: Anwendungsname
         user: Benutzer
       association:
+        flat: Flach
         proportion: Mengenverhältnis
         scrapable: Unvermeidbarer Ausschuss
         unit: Einheit
