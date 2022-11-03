@@ -30,7 +30,7 @@ class ConsumedArticle < ApplicationRecord
 
   def check_product_before_destroy_production
     production.consumed_articles.each do |consumed_article|
-      if production.workorder.consumed_article_id.include? consumed_article.product_id
+      if production.workorder&.consumed_article_id&.include? consumed_article.product_id
         if production.workorder.productions.count > 1
           production.workorder.productions.last.consumed_articles.new(production_id: consumed_article.production_id, quantity: consumed_article.quantity, cost: consumed_article.cost, scrap_rate: consumed_article.scrap_rate, unit: consumed_article.unit, product_id: consumed_article.product_id).save
         else

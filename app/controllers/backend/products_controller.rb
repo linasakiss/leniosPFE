@@ -74,8 +74,12 @@ module Backend
     def destroy
       @product.destroy
       respond_to do |format|
-        format.html { redirect_to products_url, notice: t('.product_destroyed') }
-        format.json { head :no_content }
+        if @product.errors.any?
+          format.html { redirect_to products_url, alert:  @product.errors.full_messages[0] }
+        else
+          format.html { redirect_to products_url, notice: t('.product_destroyed') }
+          format.json { head :no_content }
+        end
       end
     end
 

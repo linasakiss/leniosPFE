@@ -20,16 +20,16 @@ class Product < ApplicationRecord
   has_many :components, through: :final_product_associations, source: :component
   has_many :final_products, through: :final_product_associations, source: :final_product
   has_many :component_associations, foreign_key: 'component_id', class_name: 'Association', dependent: :destroy, inverse_of: 'component'
-  has_many :transactions, dependent: :destroy
+  has_many :transactions, dependent: :restrict_with_error
   has_many :final_products, through: :component_associations, source: :final_product
   has_many :warehouses_products, dependent: :destroy
   has_many :warehouses, -> { order 'quantity desc' }, through: :warehouses_products
-  has_many :workorders, dependent: :destroy
+  has_many :workorders, dependent: :restrict_with_error
   has_many :operations, dependent: :destroy
-  has_many :demand_line_items, dependent: :destroy
-
+  has_many :demand_line_items, dependent: :restrict_with_error
+  has_many :consumed_articles, dependent: :restrict_with_error
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
-  has_many :productions, dependent: :destroy
+  has_many :productions, dependent: :restrict_with_error
 
   belongs_to :foreign_portal, class_name: 'Portal', optional: true
   belongs_to :default_warehouse, class_name: 'Warehouse', optional: true

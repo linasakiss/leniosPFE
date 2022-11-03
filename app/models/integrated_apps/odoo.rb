@@ -1,6 +1,6 @@
 class Odoo < Integration
-  has_secure_password
   validate :auth_is_working_and_uid_saved
+  before_save :update_installed_modules
 
   store_attributes :connection_paramaters do
     url String, default: ''
@@ -14,11 +14,14 @@ class Odoo < Integration
     installed_modules Array, default: []
   end
 
+  def update_installed_modules
+    self.installed_modules = Integrations::Odoo::Models::Module.where(state: 'installed').map(&:name)
+  end
+
   def auth_is_working_and_uid_saved
     uid = Integrations::Odoo::Client.new(url, db, username, password).authenticate
     if uid.is_a?(Integer)
       self.uid = uid
-      self.installed_modules = Integrations::Odoo::Models::Module.where(state: 'installed').map(&:name)
     else
       errors.add(:password, :not_valid)
       errors.add(:username, :not_valid)

@@ -164,6 +164,7 @@ fr:
         sell_price: Prix de vente
         source: Source
       product:
+        consumed_articles: Articles consommés
         default_warehouse: Entrepôt par défaut (Automatisation)
         is_component: Matiere première / composante
         is_final_product: Produit fini
@@ -172,8 +173,10 @@ fr:
         product_category: Catégorie d'article
         quantity: Quantité
         reference: Référence
+        transactions: Mouvement de stock
         type: Type
         weight: Poids (en KG)
+        workorders: OFs
       product_category:
         final_product: Produits finis
         name: Name
@@ -360,6 +363,7 @@ fr:
       subscription: Abonnement
       subscription_type: Type d'abonnement
       supplier: Fournisseur
+      transaction: Mouvement de stock
       user: Utilisateur
       warehouse: Entrepot
       workorder: O.F

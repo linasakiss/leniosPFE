@@ -164,6 +164,7 @@ en:
         sell_price: Sell Price
         source: Source
       product:
+        consumed_articles: Items Consumed
         default_warehouse: Default Warehouse (Automation)
         is_component: Raw material / component
         is_final_product: Finished product
@@ -172,8 +173,10 @@ en:
         product_category: Item category
         quantity: Amount
         reference: Reference
+        transactions: Inventory movement
         type: Type
         weight: Weight (in KG)
+        workorders: WOs
       product_category:
         final_product: Finished product
         name: Name
@@ -360,6 +363,7 @@ en:
       subscription: Subscription
       subscription_type: Subscription type
       supplier: Vendor
+      transaction: Inventory movement
       user: User
       warehouse: Warehouse
       workorder: M.O.
@@ -704,7 +708,7 @@ en:
         configure: Configure
         description:
           odoo: Integrate and sync your odoo data with Leanios.
-        integrate: To integrate
+        integrate: Integrate
         title:
           odoo: Do you use Odoo ERP?
       new:

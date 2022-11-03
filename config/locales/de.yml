@@ -164,6 +164,7 @@ de:
         sell_price: Verkausfspreis
         source: Quelle
       product:
+        consumed_articles: Verbrauchte Gegenstände
         default_warehouse: Standardlager (Automatisierung)
         is_component: Rohmaterial / Komponente
         is_final_product: Fertigerzeugnis
@@ -172,8 +173,10 @@ de:
         product_category: Kategorie des Artikels
         quantity: Menge
         reference: Referenz
+        transactions: Transaktionen
         type: Typ
         weight: Gewicht (in kg)
+        workorders: Arbeit Aufträge
       product_category:
         final_product: Fertigprodukte
         name: Bezeichnung
@@ -360,6 +363,7 @@ de:
       subscription: Abonnement
       subscription_type: Abonnementtyp
       supplier: Versorger
+      transaction: Bewegung von Lagerbeständen
       user: Benutzer / Mitarbeiter
       warehouse: Lager
       workorder: Arbeitauftrag

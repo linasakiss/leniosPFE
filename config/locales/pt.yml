@@ -164,6 +164,7 @@ pt:
         sell_price: Preço de venda
         source: Fonte
       product:
+        consumed_articles: Itens consumidos
         default_warehouse: Armazém Padrão (Automação)
         is_component: Matéria-prima / componente
         is_final_product: Produto final
@@ -172,8 +173,10 @@ pt:
         product_category: Categoria do item
         quantity: Quantia
         reference: Referência
+        transactions: transações
         type: Gentil
         weight: Peso (em KG)
+        workorders: ordens de trabalho
       product_category:
         final_product: Produtos finalizados
         name: Nome
@@ -360,6 +363,7 @@ pt:
       subscription: Inscrição
       subscription_type: Tipo de assinatura
       supplier: Fornecedor
+      transaction: Movimento de estoque
       user: Do utilizador
       warehouse: Armazém
       workorder: DO.
