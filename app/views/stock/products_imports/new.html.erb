@@ -6,7 +6,7 @@
 
 <div class="row">
   <br>
-  <div class="col s12 m6 offset-m3">
+  <div class="col s12 m8 offset-m2">
     <div class="panel mb-4">
       <div class="panel-heading">
         <h4> <%= t('.title') %> </h4>
@@ -25,8 +25,35 @@
               <% end %>
             </ul>
           <% end %>
+          
+          <div class="col s12 m4 mb-1" >
+            <label >
+            <%= f.check_box :is_component%>
+            <span> <b><%= f.label :is_component, t('activerecord.attributes.product.is_component') %></b></span>
+            </label>
+          </div>
+
+          <div class="col s12 m4 mb-1">
+              <label>
+                <%= f.check_box :is_semi_finished %>
+                <span> <b>  <%= f.label :is_semi_finished, t('activerecord.attributes.product.is_semi_finished') %></b></span>
+            </label>
+          </div>
+          
+          <div class="col s12 m4 mb-1">
+            <label>
+                <%= f.check_box :is_final_product %>
+                <span> <b>  <%= f.label :is_final_product, t('activerecord.attributes.product.is_final_product') %></b></span>
+            </label>
+          </div>
+          <br>
+          <br>
           <%= f.file_field :file, required: true, accept: ".xls,.xlsx" %>
           <%= f.submit t('.import'), class: "btn" %>
+          
+          
+          
+
         <% end %>
       </div>
     </div>

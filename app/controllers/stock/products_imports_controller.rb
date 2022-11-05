@@ -16,7 +16,7 @@ module Stock
     private
 
     def products_import_params
-      params.require(:products_import).permit(:file)
+      params.require(:products_import).permit(:file, :is_component, :is_semi_finished, :is_final_product)
     end
   end
 end

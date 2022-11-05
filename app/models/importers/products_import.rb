@@ -3,7 +3,7 @@ module Importers
     include ActiveModel::Model
     require 'roo'
 
-    attr_accessor :file, :success_imported_items
+    attr_accessor :file, :is_component, :is_semi_finished, :is_final_product, :success_imported_items
 
     def initialize(attributes = {})
       attributes.each { |reference, name| send("#{reference}=", name) }
@@ -31,8 +31,11 @@ module Importers
         next unless !row['reference'].nil? && !row['name'].nil?
 
         item = Product.find_by(reference: row['reference']) || Product.new
+
         item.attributes = row.to_hash
-        item.is_final_product = true
+        item.is_component = is_component
+        item.is_semi_finished = is_semi_finished
+        item.is_final_product = is_final_product
         item
       end
     end

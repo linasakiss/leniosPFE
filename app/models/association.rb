@@ -13,7 +13,11 @@ class Association < ApplicationRecord
   before_destroy :check_and_update_type
 
   def required_component_quantity(workorder)
-    workorder.remaining.to_f * proportion.to_f
+    if workorder.consumed_article_id.include? component_id
+      0
+    else
+      flat ? proportion.to_f : workorder.remaining.to_f * proportion.to_f
+    end
   end
 
   def unallocated_component_quantity(workorder)

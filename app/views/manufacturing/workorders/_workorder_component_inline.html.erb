@@ -17,7 +17,8 @@
       </div>
       <div class="flex flex-col text-center">
         <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.total_required_quantity') %> </span>
-        <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number((local_assigns[:association].proportion.to_f * parent_workorder.quantity.to_f).round(3)) %></span>
+        <% local_assigns[:association].flat ? total_required_quantity = local_assigns[:association].proportion :  total_required_quantity = local_assigns[:association].proportion * parent_workorder.quantity.to_f %>
+        <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number(total_required_quantity.round(3)) %></span>
       </div>
     </div>
     
