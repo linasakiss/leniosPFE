@@ -166,6 +166,7 @@ fr:
       product:
         consumed_articles: Articles consommés
         default_warehouse: Entrepôt par défaut (Automatisation)
+        demand_line_items: Eléments de campagne de demande
         is_component: Matiere première / composante
         is_final_product: Produit fini
         is_semi_finished: Produit semi fini

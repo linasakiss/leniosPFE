@@ -179,6 +179,56 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
   end
 
+  it 'prevent users to delete product that has a workorder' do
+    visit products_path
+
+    click_on 'delete', wait: 3
+    accept_alert
+
+    expect(page).to have_text("Vous ne pouvez pas supprimer l'enregistrement parce que les ofs dépendants existent")
+  end
+
+  it 'prevent users to delete product that has a Transaction' do
+    seed_warehouse
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      Transaction.new(product_id: @product.id, quantity: 588, warehouse_id: @warehouse.id, transactorable_type: 'User', transactorable_id: @user.id, transaction_type: 'in').save
+      @order.workorders.destroy_all
+    end
+
+    visit products_path
+
+    click_on 'delete', wait: 3
+    accept_alert
+
+    expect(page).to have_text("Vous ne pouvez pas supprimer l'enregistrement parce que les mouvement de stock dépendants existent")
+  end
+
+  it 'prevent users to delete product that has a Production' do
+    visit products_path
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @order.workorders.destroy_all
+    end
+    seed_production(product_id: @product.id)
+
+    click_on 'delete', wait: 3
+    accept_alert
+
+    expect(page).to have_text("Vous ne pouvez pas supprimer l'enregistrement parce que les productions dépendants existent")
+  end
+
+  it 'prevent users to delete product that has a les demand line items' do
+    visit products_path
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      DemandLineItem.new(product_id: @product.id, quantity: 215, order_id: @order.id).save
+      @order.workorders.destroy_all
+    end
+
+    click_on 'delete', wait: 3
+    accept_alert
+
+    expect(page).to have_text("Vous ne pouvez pas supprimer l'enregistrement parce que les eléments de campagne de demande dépendants existent")
+  end
+
   it 'enables me to duplicate an internal workorder' do
     visit production_board_path
     wait_for_ajax

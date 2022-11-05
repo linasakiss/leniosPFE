@@ -166,6 +166,7 @@ en:
       product:
         consumed_articles: Items Consumed
         default_warehouse: Default Warehouse (Automation)
+        demand_line_items: Demand Line Items
         is_component: Raw material / component
         is_final_product: Finished product
         is_semi_finished: Semi finished product

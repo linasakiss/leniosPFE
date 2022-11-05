@@ -166,6 +166,7 @@ de:
       product:
         consumed_articles: Verbrauchte Gegenstände
         default_warehouse: Standardlager (Automatisierung)
+        demand_line_items: Bedarfseinzelposten
         is_component: Rohmaterial / Komponente
         is_final_product: Fertigerzeugnis
         is_semi_finished: Halbfabrikat

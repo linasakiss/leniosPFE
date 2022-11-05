@@ -166,6 +166,7 @@ pt:
       product:
         consumed_articles: Itens consumidos
         default_warehouse: Armazém Padrão (Automação)
+        demand_line_items: Itens de linha de demanda
         is_component: Matéria-prima / componente
         is_final_product: Produto final
         is_semi_finished: Produtos semi-acabados
