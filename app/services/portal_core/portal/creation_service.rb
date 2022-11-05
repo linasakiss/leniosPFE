@@ -11,8 +11,10 @@ module PortalCore
 
       def call
         ActiveRecord::Base.transaction do
-          @customer_company = create_company
-          @portal = @current_company.portals.create(portal_params)
+          unless @customer.nil?
+            @customer_company = create_company
+            @portal = @current_company.portals.create(portal_params)
+          end
         end
         @portal
       end

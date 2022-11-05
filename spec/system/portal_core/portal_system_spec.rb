@@ -15,6 +15,11 @@ RSpec.describe 'Portal System', type: :system, js: true do
     visit '/portals'
     click_link 'add_circle_outline'
 
+    click_button 'commit'
+    expect(page).to have_text('Pas de client selectionné')
+
+    click_link 'add_circle_outline'
+
     select @customer.name, from: 'portal[supplier_customer_id]'
     click_button 'commit'
     expect(page).to have_text(@customer.name)

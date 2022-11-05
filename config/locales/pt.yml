@@ -1939,6 +1939,7 @@ pt:
           reject: Dispensar
       portals:
         create:
+          customer_not_selected: Nenhum cliente seleccionado
           notice: O Portal foi criado com sucesso
         edit:
           back: Retornar

@@ -12,6 +12,8 @@ module PortalCore
       end
 
       def create
+        return redirect_to portals_path, alert: t('.customer_not_selected') if portal_params[:supplier_customer_id].blank?
+
         @portal = PortalCore::Portal::CreationService.new(@current_company, portal_params).call
         return render :new if @portal.errors.count.positive?
 

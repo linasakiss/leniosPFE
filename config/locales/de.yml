@@ -1939,6 +1939,7 @@ de:
           reject: Ablehnen
       portals:
         create:
+          customer_not_selected: Kein Kunde ausgewählt
           notice: Das Portal wurde erfolgreich erstellt
         edit:
           back: Zurück

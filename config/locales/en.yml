@@ -1939,6 +1939,7 @@ en:
           reject: Dismiss
       portals:
         create:
+          customer_not_selected: No Customer selected
           notice: The Portal has been created successfully
         edit:
           back: Return

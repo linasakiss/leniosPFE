@@ -141,7 +141,7 @@ class Company < ApplicationRecord
   end
 
   def find_or_create_influx_bucket
-    return unless connected_factory
+    return unless connected_factory && ENV['RAILS_ENV'] != 'development'
 
     Timeseries::InfluxModel.new(subdomain).find_or_create_bucket
   end
