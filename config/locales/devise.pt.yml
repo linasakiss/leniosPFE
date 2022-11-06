@@ -1,19 +1,5 @@
 ---
 pt:
-  activerecord:
-    models:
-      inventory:
-        agree: APROVADO
-        balance_accuracy: Precisão do saldo
-        confirmed: confirmado?
-        date: Encontro
-        disagree: DISCORDO
-        number: Número
-        pdf_download: Baixar PDF
-        product_buy_price: Preço de compra do produto
-        product_sell_price: Preço de venda do produto
-        sync_stock: Sincronizar estoque.
-        warehouse: Armazém
   devise:
     confirmations:
       confirmed: Sua conta foi confirmada com sucesso.

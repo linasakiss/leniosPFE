@@ -1,19 +1,5 @@
 ---
 de:
-  activerecord:
-    models:
-      inventory:
-        agree: AGREE
-        balance_accuracy: Balance Accuracy
-        confirmed: confirmed?
-        date: Date
-        disagree: DISAGREE
-        number: Number
-        pdf_download: PDF Download
-        product_buy_price: Product Buy Price
-        product_sell_price: Product Sell Price
-        sync_stock: Sync Stock.
-        warehouse: Warehouse
   devise:
     confirmations:
       confirmed: Ihre E-Mail-Adresse wurde erfolgreich bestätigt.

@@ -34,7 +34,7 @@ gem 'image_processing', '>= 1.12.2'
 
 gem 'mini_magick'
 
-gem 'rails', '~> 6.1'
+gem 'rails', '~> 6.1.7'
 
 gem 'paper_trail'
 
@@ -84,7 +84,7 @@ gem 'turbolinks', '~> 5'
 
 gem 'jbuilder', '~> 2.5'
 
-gem 'tailwindcss-rails', '~> 2.0'
+gem 'tailwindcss-rails', '~> 2.0.14'
 
 gem 'slack-notifier'
 

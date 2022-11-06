@@ -1,6 +1,6 @@
 module Oee
   class Calculation
-    def initialize(current_company, machine, filter_params = {}, compare: false)
+    def initialize(current_company, machine, filter_params = {}, compare = false)
       @current_company = current_company
       @machine = machine
       @filter_params = filter_params

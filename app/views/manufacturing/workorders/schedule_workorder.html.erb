@@ -27,7 +27,7 @@
           <%= render 'backend/products/operation_durations', product: @workorder.product, quantity: @workorder.remaining, inline: true, color: @workorder.order.color, machine: @workorder.machine %>
         </div>
         <div class="my-3">
-          <p class="text-sm text-center text-gray-700 my-0 p-1">
+          <p class="text-sm text-center text-gray-700 dark:text-gray-400 my-0 p-1">
             <%= icon('shopping_cart', 'tiny inline-block align-middle') %> <span class="inline-block p-1"> <%= @workorder.order.customized_number %> </span>
           </p>
         </div>
@@ -35,11 +35,11 @@
         <div class="my-2 flex justify-between items-center">
           <div class="flex flex-col text-center mr-4">
             <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.required_quantity') %> </span>
-            <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number(@workorder.remaining) %></span>
+            <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= formatted_number(@workorder.remaining) %></span>
           </div>
           <div class="flex flex-col text-center mr-4">
             <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.total_required_quantity') %> </span>
-            <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number(@workorder.quantity) %></span>
+            <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= formatted_number(@workorder.quantity) %></span>
           </div>
         </div>
       </div>

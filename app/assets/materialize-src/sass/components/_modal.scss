@@ -32,6 +32,8 @@
   }
   .modal-close {
     cursor: pointer;
+    border: solid 1px gray !important;
+    left: 10px;
   }
 
   .modal-footer {

@@ -7,7 +7,7 @@
     </div>
   </div>
   <div class="panel-body">
-    <div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 hide" id="report-user-settings">
+    <div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 dark:bg-darkelement hide" id="report-user-settings">
       <%= t('.exclude_description') %>
       <br>
       <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>

@@ -1,4 +1,4 @@
-<div class="card pending-workorder z-depth-2 p-1 pr-0">
+<div class="card pending-workorder z-depth-2 p-1 pr-0 dark:bg-darkprimary">
   <div class="main p-2">
     <span class="left"><%= workorder.product.name %></span>
     <span class="right"><b><%= formatted_number workorder.remaining  %></b></span>
@@ -15,7 +15,7 @@
     <span class="duedate <%= duedate_to_color(workorder.order.duedate) %>"> <%= l(workorder.order.duedate, format: '%d %b') %> </span>
   </div>
 
-  <div class="action-buttons valign-wrapper grey lighten-2 center-align">
+  <div class="action-buttons valign-wrapper grey lighten-2 center-align dark:!bg-darkelement">
     <%= link_to icon('play_arrow'), to_production_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating btn-small waves-effect waves-light light-green tooltipped modal-trigger start-prod', "data-position": "top",  "data-tooltip": t('.tooltip.start_production') %>
   </div>
 </div>

@@ -41,6 +41,9 @@ Rails/SkipsModelValidations:
 Naming/VariableNumber:
   Enabled: false
 
+Style/OptionalBooleanParameter:
+  Enabled: false
+
 Metrics/AbcSize:
   Max: 1000
 

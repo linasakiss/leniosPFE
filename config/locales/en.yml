@@ -781,7 +781,7 @@ en:
         delete: Delete
         edit: Edit
       index:
-        add_product_category: Add an Article Category
+        add_product_category: Add an Item Category
         no_product_category_found: No Item Category Found
         panel_heading: List of Item Categories
         product_navigator: Item Browser
@@ -1497,9 +1497,9 @@ en:
         customers: Clients
         ordering_board: Orders Table
       settings_nav:
-        automation_settings: Automating
+        automation_settings: Automation
         custom_properties: Custom fields
-        downtime_issues: Types of stop
+        downtime_issues: Downtime issues
         product_categories: Articles Categories
       sidenav_core:
         articles_overview: Items
@@ -1776,7 +1776,7 @@ en:
         choose_machine: Choose a machine
         deadline: Time limit
         delayed: Delayed
-        launch: Throw
+        launch: Launch
         stop: Stop
         stop_this_production: Stop this Production
         to_waiting: Pending

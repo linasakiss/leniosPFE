@@ -56,10 +56,12 @@
   <div class="panel-heading">
     <h4><%= t('activerecord.models.products') %></h4>
   </div>
-  <table class="highlight responsive-table tran_table_allignment">
-    <%= render 'backend/transactions/header' ,show_warehouse: true%>
-    <tbody>
-      <%= render partial: "backend/transactions/transaction", collection: @delivery_note.transactions, locals: { show_warehouse: true } %>
-    </tbody>
-  </table>
+  <div class="panel-body">
+     <table class="highlight responsive-table tran_table_allignment">
+      <%= render 'backend/transactions/header' ,show_warehouse: true%>
+      <tbody>
+        <%= render partial: "backend/transactions/transaction", collection: @delivery_note.transactions, locals: { show_warehouse: true } %>
+      </tbody>
+    </table>
+  </div>
 </div>

@@ -4,7 +4,7 @@
     <div>
       <% component_remaining_quantity = Association.find_by(final_product: parent_workorder.product, component: workorder.product).proportion.to_f * parent_workorder.remaining.to_f %>
       <div class="text-left">
-        <div class="inline-flex items-center bg-white dark:bg-darkcomponent leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+        <div class="inline-flex items-center bg-white dark:bg-darkcomponent leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm dark:bg-darkelement">
           <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(workorder.product&.quantity, component_remaining_quantity) %>"><%= formatted_number(workorder.product&.quantity) %></span>
           <span class="inline-flex px-2 truncate"><%= workorder.product&.name %></span>
         </div>

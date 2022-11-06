@@ -235,6 +235,10 @@
     @apply dark:!bg-darkelement dark:!text-gray-500;
   }
 
+  .select2-selection__choice{
+    @apply dark:!bg-darkelement;
+  }
+
   .datepicker-calendar-container{
     @apply dark:!bg-darksecondary ;
   }
