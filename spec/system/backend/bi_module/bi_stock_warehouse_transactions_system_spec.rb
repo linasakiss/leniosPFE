@@ -15,7 +15,7 @@ RSpec.describe 'BI stock warehouse transactions', type: :system, js: true do
       @transaction = @warehouse.transactions.new(product_id: @product.id, user_id: @user.id, quantity: 100, transaction_type: 'in', note: 'test', order_id: @order.id, date: Time.zone.now, transactorable_type: 'User', transactorable_id: @user.id)
       @transaction.save
     end
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to test bi stock warehouse products' do

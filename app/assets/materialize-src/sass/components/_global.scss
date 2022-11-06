@@ -38,7 +38,8 @@ ul {
 
 a {
 	color: $link-color;
-	text-decoration: none;
+  text-decoration: none;
+  font-weight: 500;
 
   // Gets rid of tap active state
   -webkit-tap-highlight-color: transparent;
@@ -416,6 +417,10 @@ table {
     > tbody {
       > tr:nth-child(odd) {
         background-color: $table-striped-color;
+        
+        @media (prefers-color-scheme: dark) {
+          background-color: $element-dark-bg;
+        }
       }
 
       > tr > td {
@@ -426,8 +431,13 @@ table {
 
   &.highlight > tbody > tr {
     transition: background-color .25s ease;
+
     &:hover {
       background-color: $table-striped-color;
+
+      @media (prefers-color-scheme: dark) {
+        background-color: $element-dark-bg;
+      }
     }
   }
 
@@ -600,6 +610,7 @@ td, th{
       }
     }
   }
+
   a.collection-item{
     display: block;
     transition: .25s;
@@ -607,6 +618,10 @@ td, th{
     &:not(.active) {
       &:hover {
         background-color: $collection-hover-bg-color;
+
+        @media (prefers-color-scheme: dark) {
+          background-color: $secondary-dark-bg;
+        }
       }
     }
   }

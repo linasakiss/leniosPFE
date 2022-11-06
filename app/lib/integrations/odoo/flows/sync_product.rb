@@ -40,8 +40,8 @@ module Integrations
         private
 
         def update_prices(leanios_product, odoo_product)
-          if odoo_product&.list_price&.positive?
-            leanios_product.add_sell_price(odoo_product.list_price) if odoo_product.list_price != leanios_product.sell_price
+          if odoo_product&.list_price&.positive? && (odoo_product.list_price != leanios_product.sell_price)
+            leanios_product.add_sell_price(odoo_product.list_price)
           end
           return unless odoo_product&.standard_price&.positive?
 

@@ -37,6 +37,9 @@ Rails/SkipsModelValidations:
     # - 'update_column'
     # - 'update_columns'
     - 'update_counters'
+    
+Naming/VariableNumber:
+  Enabled: false
 
 Metrics/AbcSize:
   Max: 1000

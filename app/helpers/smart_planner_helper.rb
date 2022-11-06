@@ -20,7 +20,7 @@ module SmartPlannerHelper
     end
   end
 
-  def producable_quantity_to_bg_color(max_quantity_now, max_quantity_planned, unavailable_to_produce = false)
+  def producable_quantity_to_bg_color(max_quantity_now, max_quantity_planned, unavailable_to_produce: false)
     return 'bg-gray-700' if unavailable_to_produce
     return 'bg-red-400' if max_quantity_planned <= 0
 

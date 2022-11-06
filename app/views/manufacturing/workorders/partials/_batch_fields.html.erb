@@ -26,7 +26,7 @@
     </div>
   <% end %>
   <div class="<%= 'hide' unless parent_workorder.allocated_products.for_product(association.component.id).any? || @allocated_product&.errors&.any? %>" id="allocated-products-<%= association.id %>">
-    <div class="bg-gray-100 p-4 m-2 mr-8">
+    <div class="bg-gray-100 dark:bg-darkelement p-4 m-2 mr-8">
       <% if @allocated_product&.errors&.any? %>
         <p class="ml-2 p-2 text-red-400 text-xs">
           <%= @allocated_product&.errors&.full_messages.join(' / ') %>

@@ -1,5 +1,5 @@
-<div style="background: linear-gradient(180deg, #<%= open_workorder.order.color %> 0%, #<%= open_workorder.color %> 100%);" class="open_workorder shadow-xl p-1 m-1 rounded-xl border-2 border-white">
-  <div class="!overflow-visible card mt-0 pt-0 relative flex flex-col h-54 break-words bg-white rounded-lg xl:mb-0 pt-0 shadow-2xl <%= 'internal' if open_workorder.internal %>" id="<%= dom_id(open_workorder) %>">
+<div style="background: linear-gradient(180deg, #<%= open_workorder.order.color %> 0%, #<%= open_workorder.color %> 100%);" class="open_workorder shadow-xl p-1 m-1 rounded-xl border-2 border-white dark:border-darkborder">
+  <div class="!overflow-visible card mt-0 pt-0 relative flex flex-col h-54 break-words bg-white dark:bg-darkelement rounded-lg xl:mb-0 pt-0 shadow-2xl <%= 'internal' if open_workorder.internal %>" id="<%= dom_id(open_workorder) %>">
     <div class="p-2 pb-0 pt-0 text-center">
       <div style="background: linear-gradient(180deg, #<%= open_workorder.order.color %> 0%, #<%= open_workorder.color %> 100%);" class= "px-2 py-2 my-1 inline-block rounded-xl text-white text-xs"><%= open_workorder.order.customized_number %> </div>
       <hr>
@@ -12,7 +12,7 @@
           <span class="font-semibold text-slate-400 mt-8">
             <%= formatted_number open_workorder.produced_quantity %> / <span class="text-xs"> <%= formatted_number open_workorder.quantity %><span>
           </span>
-          <h4 class="text-sm font-semibold text-center text-black">
+          <h4 class="text-sm font-semibold text-center text-black dark:text-white">
             <%= open_workorder.product.name %>
           </h4>
         </div>

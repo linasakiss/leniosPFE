@@ -86,7 +86,10 @@
     }
 }
 
-
+// best in place
+.best_in_place:hover{
+    color: $link-color;
+}
 
 
 // BI navigation
@@ -96,7 +99,7 @@
     padding: 0;
     overflow-x: auto;
     position: sticky;
-    top: 142px;
+    top: 120px;
     background-color: whitesmoke;
     z-index: 2;
 
@@ -118,10 +121,18 @@
 
         a:hover{
             background-color: #e0e0e0;
+
+            @media (prefers-color-scheme: dark) {
+                background-color: $secondary-dark-bg;
+            }
         }
 
         &.active{
-            background-color: #e0e0e0;
+            background-color: #e0e0e0f1;
+
+            @media (prefers-color-scheme: dark) {
+                background-color: $secondary-dark-bg;
+            }
 
             a{
                 color: $secondary-color;
@@ -329,7 +340,7 @@
     // height: 2.5rem;
     // border-top: dotted 1px #ff9800;
     // border-bottom: dotted 1px #ff9800;
-    display: table;
+    display: inline-block;
     // padding: 0;
     // padding-top: 5px;
 
@@ -705,10 +716,15 @@
     h5{
         color: #4a4949;
         font-weight: 700;
+
+        @media (prefers-color-scheme: dark) {
+            color: white;
+          }
     }
 
     .machine{
-        margin-bottom: 20px !important;
+        margin-bottom: 12px !important;
+        margin-top: 12px !important;
         padding-top: 44px;
         z-index: 1;
  

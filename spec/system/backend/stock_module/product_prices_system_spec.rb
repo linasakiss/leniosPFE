@@ -8,7 +8,7 @@ RSpec.describe 'Product Prices management', type: :system do
     setup_account_and_sign_in
     seed_warehouse
     seed_warehouse_products
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to add a  sell price to a new product' do
@@ -16,7 +16,7 @@ RSpec.describe 'Product Prices management', type: :system do
     click_on "Ajouter un Prix d'achat ou un prix de vente a cet article"
 
     click_button 'Définissez un nouveaux prix de vente'
-    within find('#sell-price-modal') do
+    within '#sell-price-modal' do
       fill_in 'price[amount]', with: '50'
       click_button 'Ajouter Prix'
     end
@@ -28,7 +28,7 @@ RSpec.describe 'Product Prices management', type: :system do
     click_on "Ajouter un Prix d'achat ou un prix de vente a cet article"
     click_button "Définissez un nouveaux prix d'achat"
 
-    within find('#buy-price-modal') do
+    within '#buy-price-modal' do
       fill_in 'price[amount]', with: '80'
       click_button 'Ajouter Prix'
     end
@@ -40,7 +40,7 @@ RSpec.describe 'Product Prices management', type: :system do
     click_on "Ajouter un Prix d'achat ou un prix de vente a cet article"
 
     click_button 'Définissez un nouveaux prix de vente'
-    within find('#sell-price-modal') do
+    within '#sell-price-modal' do
       fill_in 'price[amount]', with: '50'
       click_button 'Ajouter Prix'
     end
@@ -48,7 +48,7 @@ RSpec.describe 'Product Prices management', type: :system do
 
     click_on "Actualiser le prix d'achat et de vente"
     click_button 'Définissez un nouveaux prix de vente'
-    within find('#sell-price-modal') do
+    within '#sell-price-modal' do
       fill_in 'price[amount]', with: '60'
       click_button 'Ajouter Prix'
     end
@@ -60,7 +60,7 @@ RSpec.describe 'Product Prices management', type: :system do
     click_on "Ajouter un Prix d'achat ou un prix de vente a cet article"
     click_button "Définissez un nouveaux prix d'achat"
 
-    within find('#buy-price-modal') do
+    within '#buy-price-modal' do
       fill_in 'price[amount]', with: '80'
       click_button 'Ajouter Prix'
     end
@@ -69,7 +69,7 @@ RSpec.describe 'Product Prices management', type: :system do
     click_on "Actualiser le prix d'achat et de vente"
     click_button 'Définissez un nouveaux prix de vente'
     click_button "Définissez un nouveaux prix d'achat"
-    within find('#buy-price-modal') do
+    within '#buy-price-modal' do
       fill_in 'price[amount]', with: '100'
       click_button 'Ajouter Prix'
     end

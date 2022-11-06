@@ -28,7 +28,7 @@
           </div>
         </div>
         <div class="w-full center-align downtimes">
-          <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes"  %>
+          <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
           <div class="production-dots mt-2">
             <% @machine.productions.complete.recent.order(date: :asc).each do |production| %>
               <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>

@@ -18,5 +18,4 @@
 //= require best_in_place.jquery-ui
 //= require Chart.bundle
 //= require chartkick
-//= require select2
 //= require_tree ./backend

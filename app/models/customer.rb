@@ -20,9 +20,10 @@ class Customer < ApplicationRecord
   end
 
   def self.smart_find(identifier)
-    if /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.match?(identifier.to_s.downcase)
+    case identifier.to_s.downcase
+    when /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
       find_by(uuid: identifier.to_s.downcase)
-    elsif /^\d+/.match?(identifier.to_s.downcase)
+    when /^\d+/
       find_by(id: identifier)
     else
       find_by(reference: identifier.to_s)

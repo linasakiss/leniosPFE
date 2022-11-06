@@ -121,8 +121,6 @@ Rails.application.routes.draw do
       resources :products, as: 'products_navigator', path: 'articles', only: [:show] do
         collection do
           get 'overview'
-          put :update_attribute_on_the_spot
-          get :get_attribute_on_the_spot
         end
 
         member do
@@ -154,13 +152,6 @@ Rails.application.routes.draw do
 
     namespace :stock do
       get 'warehouses/overview', to: 'warehouses#overview'
-
-      resources :warehouses, only: [] do
-        collection do
-          put :update_attribute_on_the_spot
-          get :get_attribute_on_the_spot
-        end
-      end
     end
 
     # Backend : Stock managament
@@ -220,10 +211,6 @@ Rails.application.routes.draw do
       resources :custom_properties
 
       resources :products do
-        collection do
-          put :update_attribute_on_the_spot
-          get :get_attribute_on_the_spot
-        end
         resources :prices
         member do
           get 'prices/buy/new', to: 'prices#new_buy'
@@ -378,8 +365,6 @@ Rails.application.routes.draw do
         end
 
         collection do
-          put :update_attribute_on_the_spot
-          get :get_attribute_on_the_spot
           get 'edit_open_production/:production_id', to: 'workorders#edit_open_production', as: :edit_open_production
           get 'edit_open_downtime/:downtime_id', to: 'workorders#edit_open_downtime', as: :edit_open_downtime
           patch 'update_open_production/:production_id', to: 'workorders#update_open_production', as: :update_open_production

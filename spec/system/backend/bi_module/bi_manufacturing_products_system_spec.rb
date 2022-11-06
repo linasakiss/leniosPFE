@@ -23,7 +23,7 @@ RSpec.describe 'Bi products', type: :system, js: true do
       end
     end
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enable me to test bi manufacturing final product view' do

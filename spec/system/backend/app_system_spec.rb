@@ -6,14 +6,17 @@ RSpec.describe 'test for apps', type: :system, js: true do
   before do
     setup_account_and_sign_in
     seed_app
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create apps' do
     visit apps_path
     click_on 'add_circle_outline'
     fill_in 'app[name]', with: 'name'
-    click_button 'commit'
+
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('Application crée avec succès')
   end
@@ -23,16 +26,20 @@ RSpec.describe 'test for apps', type: :system, js: true do
     click_on 'remove_red_eye'
     click_link 'edit'
     fill_in 'app[name]', with: 'name'
-    click_button 'commit'
+
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('Application modifiée avec succès')
   end
   it 'enables me to delete apps' do
     visit apps_path
     click_on 'remove_red_eye'
-    click_link 'delete'
 
-    accept_alert
+    accept_alert do
+      click_link 'delete'
+    end
 
     expect(page).to have_text('Application Supprimer avec succès')
   end

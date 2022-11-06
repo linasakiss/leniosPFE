@@ -31,13 +31,13 @@ module BiHelper
 
     content_tag :div, class: 'compared-numbers' do
       concat options[:duration] ? float_to_human_readable_duration(value) : formatted_number(value)
-      concat bi_percentage_change(value.percent_change(compared_value), options[:invert_colors])
+      concat bi_percentage_change(value.percent_change(compared_value), invert_colors: options[:invert_colors])
       concat tag(:br)
       concat bi_raw_change(value, compared_value, invert_colors: options[:invert_colors], duration: options[:duration])
     end
   end
 
-  def bi_percentage_change(value, invert_colors = false)
+  def bi_percentage_change(value, invert_colors: false)
     color = value.positive? ? 'green' : 'red' unless invert_colors
     color = value.positive? ? 'red' : 'green' if invert_colors
 
@@ -61,6 +61,6 @@ module BiHelper
   end
 
   def chart_file_name
-    action_name + ' - ' + l(params[:since], format: :default) + ' - ' + l(params[:till], format: :default) + '.png'
+    "#{action_name} - #{l(params[:since], format: :default)} - #{l(params[:till], format: :default)}.png"
   end
 end

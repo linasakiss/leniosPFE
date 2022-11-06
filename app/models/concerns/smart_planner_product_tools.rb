@@ -65,12 +65,12 @@ module SmartPlannerProductTools
 
   # Fetch cached temporary available quantity
   def temporary_available_quantity(products_reservation_cache)
-    available_quantity - products_reservation_cache.dig(uuid).to_i
+    available_quantity - products_reservation_cache[uuid].to_i
   end
 
   # Cache save to reserve quantity
   def temporary_reserve_quantity(products_hash, product_uuid, quantity)
-    reserved = products_hash.dig(product_uuid)
+    reserved = products_hash[product_uuid]
     products_hash[product_uuid] = 0 if reserved.nil?
     products_hash[product_uuid] += quantity
   end

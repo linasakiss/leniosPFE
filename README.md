@@ -52,7 +52,7 @@ rails db_examples:seed_dummy
 * Start Rails
 
 ```
-make rails
+bin/dev
 ```
 
 * Start DealyedJobs
@@ -73,43 +73,6 @@ rake parallel:create
 Then
 ```
 RAILS_ENV=test rake parallel:spec
-```
-## Run App in Production (Not required for developers)
-
-### Connect to Github Package Registry
-
-```
- docker login docker.pkg.github.com -u USERNAME -p PASSWORD/TOKEN
-```
-
-### Build and Tag an Image
-
-* For Production
-
-```
- docker build -t docker.pkg.github.com/amine4videri/bivision/bivision:VERSION \
-  -f docker/app/DockerFile \
-  --build-arg RAILS_ENV=production \
-  --build-arg RAKE_ENV=production \
-  --build-arg WITHOUT_TEST="--without development test" \
-  --no-cache .
-```
-
-* For Staging
-
-```
-  docker build \
-    -t docker.pkg.github.com/amine4videri/bivision/bivision:VERSION-staging \
-    -f docker/app/DockerFile \
-    --build-arg RAILS_ENV=staging \
-    --build-arg RAKE_ENV=staging \
-    --no-cache .
-```
-
-### Push the image to GitHub Package Registry
-
-```
-docker push docker.pkg.github.com/amine4videri/bivision/bivision:VERSION
 ```
 
 ### Seed Dummy examples data

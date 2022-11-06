@@ -10,7 +10,7 @@ RSpec.describe 'Delivery Notes management', type: :system, js: true do
     seed_warehouse
     seed_products
     seed_order(@customer)
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to generate a pdf' do
@@ -18,7 +18,7 @@ RSpec.describe 'Delivery Notes management', type: :system, js: true do
     click_link 'add_circle_outline'
     select @warehouse.name, from: 'delivery_note[warehouse_id]'
     find('#select2-delivery_note_order_id-container').click
-    within find('#order_select') do
+    within '#order_select' do
       select @order.customized_number, from: 'delivery_note[order_id]', visible: false
     end
     fill_in 'delivery_note[note]', with: 'NOTICE LEANIOS'

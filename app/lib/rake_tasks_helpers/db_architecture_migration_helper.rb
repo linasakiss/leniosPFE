@@ -2,8 +2,8 @@ module RakeTasksHelpers
   module DBArchitectureMigrationHelper
     def transform_id_to_uuid(instance, model, model_alias = nil)
       field_name = model_alias.nil? ? model.downcase : model_alias
-      if instance.respond_to?(field_name + '_id')
-        id = instance.send(field_name + '_id')
+      if instance.respond_to?("#{field_name}_id")
+        id = instance.send("#{field_name}_id")
         return instance if id.blank?
 
         object = model.safe_constantize.find(id)

@@ -2,5 +2,5 @@ $("#js-browsable-content").html("<%= j render 'product_overview' %>");
 $('#loading-bar').addClass('hide');
 $('span.breadcrumb').html("<%= @product.name %>");
 $('.tooltipped').tooltip();
-generalOnTheSpotInitializer();
+jQuery(".best_in_place").best_in_place();
 history.pushState(null, "seite 2", "<%= @product.id %>");

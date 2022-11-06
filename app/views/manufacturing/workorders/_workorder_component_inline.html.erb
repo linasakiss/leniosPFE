@@ -1,7 +1,7 @@
-<div class="relative p-2 border-b">
+<div class="relative p-2 border-b dark:border-darkborder">
   <div class="flex justify-between items-start">
     <div class="w-full text-left">
-      <div class="inline-flex items-center bg-white leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+      <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
         <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, local_assigns[:association].required_component_quantity(parent_workorder)) %>"><%= formatted_number(local_assigns[:association]&.component&.quantity.round(3)) %></span>
         <span class="inline-flex px-2 truncate"><%= local_assigns[:association]&.component&.name %></span>
       </div>
@@ -13,7 +13,7 @@
     <div class="flex justify-between items-center">
       <div class="flex flex-col text-center mr-4">
         <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.required_quantity') %> </span>
-        <span class="text-center text-sm p-1 rounded bg-gray-200"><%= formatted_number(local_assigns[:association].required_component_quantity(parent_workorder).round(3)) %></span>
+        <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement "><%= formatted_number(local_assigns[:association].required_component_quantity(parent_workorder).round(3)) %></span>
       </div>
       <div class="flex flex-col text-center">
         <span class="text-xs mb-1 -mt-1"><%= t('manufacturing.workorders.workorder_components.thead.total_required_quantity') %> </span>

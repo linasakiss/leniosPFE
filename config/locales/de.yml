@@ -1822,13 +1822,6 @@ de:
       prg_two_two: hat uns gebeten, Sie zu benachrichtigen.
       the_user: Der Benutzer
       to_join: um Ihrem Leanios-Konto beizutreten.
-  on_the_spot:
-    access_not_allowed: Sie verfügen nicht über die erforderlichen Nutzerrechte um diesen Eintrag zu ändern.
-    cancel: <span class="btn-floating btn-small red accent-2 ml-1">X</span>
-    form_css: form form-inline
-    input_css: form-control
-    ok: <span class="btn-floating btn-small ml-1">Ok</span>
-    tooltip: zum Bearbeiten klicken ...
   ordering:
     customers:
       create:

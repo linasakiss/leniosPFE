@@ -38,8 +38,11 @@
         </div>
 
         <%= hidden_field_tag :back_url, @origin_path&.presence %>
-
-        <%= f.submit class: 'btn-small light-green loading-trigger mt-2' %>
+        
+        <div class="actions">
+          <%= f.submit class: 'btn-small light-green loading-trigger mt-2' %>
+        </div>
+        
       </div>  
     <% end %>
   </div>

@@ -12,7 +12,7 @@
         <h4> <%= t('.title') %> </h4>
       </div>
       <div class="panel-body">
-        <p class="text-center mb-8 p-4  rounded-xl bg-orange-100">
+        <p class="text-center mb-8 p-4  rounded-xl bg-orange-100 dark:bg-darkelement dark:border dark:border-amber-600">
           <%=t('.note') %>
         </p>
 
@@ -49,14 +49,10 @@
           <br>
           <br>
           <%= f.file_field :file, required: true, accept: ".xls,.xlsx" %>
-          <%= f.submit t('.import'), class: "btn" %>
-          
-          
-          
-
+          <%= f.submit t('.import'), class: "btn mt-4" %>
         <% end %>
       </div>
     </div>
-    <%= link_to t('.back'), overview_products_navigator_index_path %>
+    <%= link_to t('.back'), overview_products_navigator_index_path, class: 'dark:text-gray-300' %>
   </div>
 </div>

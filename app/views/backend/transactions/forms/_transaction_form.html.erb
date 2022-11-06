@@ -13,10 +13,10 @@
 
   <%# Batch Feature below %>
 
-  <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 rounded-xl pt-2 mx-2' do %>
+  <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 dark:bg-darkelement rounded-xl pt-2 mx-2' do %>
     <div class="row">
-      <div class="mx-auto text-center">
-        <span class="text-xs"><%= t('.batch_and_supplier') %></span>
+      <div class="mx-auto text-center'">
+        <span class="text-xs dark:text-gray-300"><%= t('.batch_and_supplier') %></span>
         <%= component :switch, form: f, object: @transaction, field_key: :batch_sync_link %>
       </div>
     </div>

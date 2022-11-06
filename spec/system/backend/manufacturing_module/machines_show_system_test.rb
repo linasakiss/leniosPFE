@@ -11,7 +11,7 @@ RSpec.describe 'Machine show page', type: :system, js: true do
 
     @production = seed_production(user_id: @user.id, machine: @machine, product: @products[0], date: Time.zone.now - 7.days, quantity: 100, weight: 50, duration: 2.0)
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to view productions in machine show page' do

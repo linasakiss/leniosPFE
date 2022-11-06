@@ -7,7 +7,7 @@ RSpec.describe 'Warehouses Overview (Stock management)', type: :system do
     setup_account_and_sign_in
     seed_warehouse
     seed_warehouse_products
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to display warehouses and add transactions', js: true do

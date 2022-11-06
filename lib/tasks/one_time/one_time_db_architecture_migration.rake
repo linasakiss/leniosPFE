@@ -1,3 +1,5 @@
+DB_TABLES = %w[associations customers delivery_notes machines orders prices productions products transactions users warehouses warehouses_products workorders].freeze
+
 namespace :db_architecture_migration do
   require 'progress_bar'
 
@@ -462,8 +464,6 @@ namespace :db_architecture_migration do
 
   desc 'Fix DB pKeys'
   task fix_db_pkeys: :environment do
-    DB_TABLES = %w[associations customers delivery_notes machines orders prices productions products transactions users warehouses warehouses_products workorders].freeze
-
     p '------------Fixing DB Primary key counter------------'
     bar = ProgressBar.new (Company.count * DB_TABLES.count)
 

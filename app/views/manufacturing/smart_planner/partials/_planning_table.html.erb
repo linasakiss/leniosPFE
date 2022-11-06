@@ -20,9 +20,9 @@
   <% @workorders_by_week =  product.total_demand_workroders.order("orders.duedate").records_grouped_by_calander_week('duedate') %>
   <% @workorders_by_week.each do |week_number, workorders| %>
     <li class="<%= 'active' if @workorders_by_week.keys.last == week_number || local_assigns[:week_visible] == week_number %>">
-      <div class="collapsible-header flex items-center justify-between p-0">
+      <div class="collapsible-header flex items-center justify-between p-4">
         <div class="flex flex-col text-center">
-          <span class="text-xs mb-1 -mt-1"><%= t('.week') %> </span><span class="text-center text-sm p-1 rounded bg-gray-200"><%= week_number %></span>
+          <span class="text-xs mb-1 -mt-1"><%= t('.week') %> </span><span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkprimary"><%= week_number %></span>
         </div>
         <div class="text-xs p-0">
           <%= "#{Date.commercial(workorders.first.duedate.year, week_number, 1)} -> #{Date.commercial(workorders.first.duedate.year, week_number, 7)}".html_safe %>
@@ -34,19 +34,19 @@
       <div class="collapsible-body bg-gray-50" >
         <% workorders.each do |workorder|  %>
           <%= form_with(model: workorder, url: update_workorder_smart_planner_path(workorder.uuid), method: :patch, local: false, id: dom_id(workorder)) do |form| %>
-            <div class="card grid grid-cols-4 py-2 bg-gray-50" style="margin:0px;border-left: solid 4px #<%= workorder.order.color unless workorder.internal %>">
-              <div class="col-span-2 flex justify-between border-transparent pr-4 align-middle border-l-0 border-r-0 border-b-0 p-0 text-left bg-gray-50" onchange="submit_form('<%= dom_id(workorder) %>')">
+            <div class="card grid grid-cols-4 py-2 bg-gray-50 dark:bg-darksecondary" style="margin:0px;border-left: solid 4px #<%= workorder.order.color unless workorder.internal %>">
+              <div class="col-span-2 flex justify-between border-transparent pr-4 align-middle border-l-0 border-r-0 border-b-0 p-0 text-left bg-gray-50 dark:bg-darksecondary" onchange="submit_form('<%= dom_id(workorder) %>')">
                 <i class="material-icons right activator mt-5 mr-4 ml-0">more_vert</i>
                 <%= form.collection_select(:machine_id, @machines, :id, :name, {prompt: true, selected: workorder.machine_id}, {class: 'browser-default mt-3 w-100'}) %>
               </div>
-              <div class="border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50" onchange="submit_form('<%= dom_id(workorder) %>')">
+              <div class="border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50 dark:bg-darksecondary" onchange="submit_form('<%= dom_id(workorder) %>')">
                 <%= form.text_field :duedate, value: workorder.duedate.strftime("%F"), class: 'datepicker', disabled: !workorder.internal %>
               </div>
-              <div class="border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50" onchange="submit_form('<%= dom_id(workorder) %>')">
+              <div class="border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50 dark:bg-darksecondary" onchange="submit_form('<%= dom_id(workorder) %>')">
                 <%= form.number_field :quantity, value: workorder.quantity.to_i, class: 'submit-on-change', disabled: !workorder.internal %>
                 <%= form.submit class: 'w-1 h-1' %>
               </div>
-              <div class="card-reveal border-gray-50 border-t-0 border-l-0 border-r-0 border-b-8" style="overflow:hidden;">
+              <div class="card-reveal border-gray-50 border-t-0 border-l-0 border-r-0 border-b-8 !p-4" style="overflow:auto;">
                 <div class="flex w-full justify-between">
                   <div class="card-title pt-1">
                     <i class="material-icons left">close</i>

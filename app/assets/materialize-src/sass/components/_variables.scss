@@ -49,9 +49,9 @@ $error-color: #fd8383 !default;
 // Bivision Custom
 // ==========================================================================
 
-$primary-dark-bg: #2e2f32;
-$secondary-dark-bg: #191c20;
-$element-dark-bg: #24272a;
+$primary-dark-bg: #0f141b;
+$secondary-dark-bg: #121920;
+$element-dark-bg: #161f29;
 $dark-border-color: #4e5154;
 
 $production-color: repeating-linear-gradient(
@@ -152,7 +152,7 @@ $card-link-color-light: lighten($card-link-color, 20%) !default;
 // ==========================================================================
 
 $carousel-height: 400px !default;
-$carousel-item-height: $carousel-height / 2 !default;
+$carousel-item-height: calc($carousel-height / 2) !default;
 $carousel-item-width: $carousel-item-height !default;
 
 
@@ -278,8 +278,8 @@ $medium-only: "only screen and (min-width : #{$small-screen-up}) and (max-width 
 
 $num-cols: 12 !default;
 $gutter-width: 1.5rem !default;
-$element-top-margin: $gutter-width/3 !default;
-$element-bottom-margin: ($gutter-width*2)/3 !default;
+$element-top-margin: calc($gutter-width/3) !default;
+$element-bottom-margin: calc(($gutter-width*2)/3) !default;
 
 
 // 13. Navigation Bar
@@ -371,7 +371,7 @@ $footer-copyright-bg-color: rgba(51,51,51,.08) !default;
 
 $range : $large-screen - $small-screen !default;
 $intervals: 20 !default;
-$interval-size: $range / $intervals !default;
+$interval-size: calc($range / $intervals) !default;
 
 
 // 23. Collections

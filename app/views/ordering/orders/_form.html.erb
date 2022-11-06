@@ -1,81 +1,80 @@
-<%= form_for(@order) do |f| %>
-     <% if @order.errors.any? %>
-        <div id="error_explanation">
-            <h2><% number = @order.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %></h2>
-            <ul>
-              <% @order.errors.full_messages.each do |message| %>
-                  <li><%= message %></li>
-              <% end %>
-            </ul>
-        </div>
-    <% end %>
-    <% unless @order.internal %>
-      <div class="input-field" >
-          <i class="material-icons prefix">contacts</i>
-          <%= f.collection_select(:customer_id, Customer.all, :id, :name, { prompt: t('.choose_customer') }, class: 'select2 browser-default') %>
-      </div>
-    <% end %>
-
-    <% if @order.internal %>
-      <%= f.hidden_field :internal, value: true %>
-    <% end %>
-
-    <div class="input-field" >
-        <i class="material-icons prefix">timer</i>
-
-        <%= f.label :duedate %>
-        <%= f.text_field :duedate, class: 'datepicker' %>
-    </div>
-
-    <% unless @order.internal %>
-      <%= component :geolocation_picker_field, form: f, object: @order, field_key: :delivery_geolocation %>
-    <% end %>
-
-    <div class="input-field" >
-        <i class="material-icons prefix">note</i>
-
-        <%= f.label :note %>
-        <%= f.text_field :note %>
-    </div>
-  
-    <% if CustomProperty.where(related_model: 'Order').any? %>
-      <ul class="collapsible">
-        <li class="active">
-          <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
-          <div class="collapsible-body p-4">
-            <% CustomProperty.where(related_model: 'Order').each do |field| %>
-              <div class="input-field">
-                <%= f.label field.label %>
-                <%= custom_field_input(f, field) %>
-              </div>
+<%= form_with model: @order, id: 'orders-form' do |f| %>
+    <% if @order.errors.any? %>
+      <div id="error_explanation">
+          <ul>
+            <% @order.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
             <% end %>
-          </div>
-        </li>
-      </ul>
-    <% end %>
-
-
-    <% unless action_name == 'new_internal' %>
-      <%= f.hidden_field :user_geolocation, id: 'geoloacation', onload: "getLocation()" %>
-    <% end %>
-
-    <br>
-
-    <div class="workorders-form">
- 
-    <% if action_name == 'new_internal' %>
-      <%= render 'ordering/workorders/nested_form', order_form: f %>
-    <% else %>
-      <%= render 'line_items_form', order_form: f %>
-    <% end %>
+          </ul>
+      </div>
+  <% end %>
+  <% unless @order.internal %>
+    <div class="input-field" >
+        <i class="material-icons prefix">contacts</i>
+        <%= f.collection_select(:customer_id, Customer.all, :id, :name, { prompt: t('.choose_customer') }, class: 'select2 browser-default') %>
     </div>
+  <% end %>
 
-    <br><br>
+  <% if @order.internal %>
+    <%= f.hidden_field :internal, value: true %>
+  <% end %>
 
-    <div class="actions">
-        <%= f.submit class: 'btn' %>
-    </div>
-    <br>
+  <div class="input-field" >
+      <i class="material-icons prefix">timer</i>
+
+      <%= f.label :duedate %>
+      <%= f.text_field :duedate, class: 'datepicker' %>
+  </div>
+
+  <% unless @order.internal %>
+    <%= component :geolocation_picker_field, form: f, object: @order, field_key: :delivery_geolocation %>
+  <% end %>
+
+  <div class="input-field" >
+      <i class="material-icons prefix">note</i>
+
+      <%= f.label :note %>
+      <%= f.text_field :note %>
+  </div>
+
+  <% if CustomProperty.where(related_model: 'Order').any? %>
+    <ul class="collapsible">
+      <li class="active">
+        <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+        <div class="collapsible-body p-4">
+          <% CustomProperty.where(related_model: 'Order').each do |field| %>
+            <div class="input-field">
+              <%= f.label field.label %>
+              <%= custom_field_input(f, field) %>
+            </div>
+          <% end %>
+        </div>
+      </li>
+    </ul>
+  <% end %>
+
+
+  <% unless action_name == 'new_internal' %>
+    <%= f.hidden_field :user_geolocation, id: 'geoloacation', onload: "getLocation()" %>
+  <% end %>
+
+  <br>
+
+  <div class="workorders-form">
+
+  <% if action_name == 'new_internal' %>
+    <%= render 'ordering/workorders/nested_form', order_form: f %>
+  <% else %>
+    <%= render 'line_items_form', order_form: f %>
+  <% end %>
+  </div>
+
+  <br><br>
+
+  <div class="actions">
+      <%= f.submit class: 'btn' %>
+  </div>
+  <br>
 <% end %>
 
 <script>

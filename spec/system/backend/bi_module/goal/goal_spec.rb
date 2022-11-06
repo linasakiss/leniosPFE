@@ -7,7 +7,7 @@ RSpec.describe 'Bi Goals ', type: :system do
     setup_account_and_sign_in
     seed_product
     seed_product_category
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   context 'when creating an goal' do

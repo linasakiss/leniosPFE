@@ -11,7 +11,7 @@
         <i class="material-icons">local_shipping</i>
       <% end %>
     </div>
-    <div class="w-full h-64 bg-gray-100 bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0">
+    <div class="w-full h-64 bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
       <% warehouse.warehouses_products.order(quantity: :desc).includes(:product).where("quantity > ?", 0).each do |warehouses_product| %>
         <%= render 'warehouse_product', warehouses_product: warehouses_product  %>
       <% end %>
@@ -20,7 +20,7 @@
       <h3 class="py-4 mb-6 font-bold tracking-wide text-center text-gray-800 dark:text-white"><%= link_to warehouse.name, warehouse, class: 'text-gray-800' %></h3>
       <p class="text-center -mt-5 mb-1"><%= warehouse.description %></p>
       <div class="flex items-center justify-between px-3 py-2 bg-gray-200 dark:bg-gray-700">
-        <%= on_the_spot_edit warehouse, :note, tooltip: t('.on_the_spot_edit_warehouse_note_tooltip') %>
+        <%= best_in_place warehouse, :note, as: :input, place_holder: t('.on_the_spot_edit_warehouse_note_tooltip') %>
       </div>
     </div>
   </div>

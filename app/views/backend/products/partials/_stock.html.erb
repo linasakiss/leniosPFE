@@ -2,7 +2,7 @@
   <div class="panel-heading">
       <h4><%= t('.stock_management') %></h4>
   </div>
-  <div class="panel-body center-align">
+  <div class="panel-body center-align" id="stock-panel-body">
     <div class="row">
         <div class="col m4 s6">
             <dl class="info-caption">
@@ -28,8 +28,9 @@
   <div class="row">
     <div class="col s12 pl-2 pr-2">
       <dl class="info-caption p-4">
-          <%= on_the_spot_edit @product, :default_warehouse_id, :type => :select, :data => Warehouse.all.pluck(:id, :name), input_css: 'browser-default'%>
-         
+
+          <%= best_in_place_if user_has_role_admin?, @product, :default_warehouse_id, :as => :select, :collection => Warehouse.all.pluck(:id, :name), inner_class: 'browser-default' %>
+
           <dd><%=  t('activerecord.attributes.product.default_warehouse') %></dd>
       </dl>
     </div>
@@ -67,6 +68,8 @@
 <script type="text/javascript">
     $(document).ready(function(){
         $('.modal').modal();
-        $('.dropdown-trigger').dropdown();
+        $('.dropdown-trigger').dropdown({
+          container: $('#test3')
+        });
     });
 </script>

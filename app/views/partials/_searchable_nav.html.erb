@@ -15,7 +15,7 @@
       <% collection.each do |object| %>
         <%= link_to object , remote: true, class: 'loading-trigger collection-item clickable', id: "product-element-#{object.id}" do %>
           <strong><%= object.name %></strong><br>
-          <small class="grey-text"><%= object.try(:reference) %></small>
+          <small class="text-gray-400"><%= object.try(:reference) %></small>
         <% end %>
       <% end %>
     </div>

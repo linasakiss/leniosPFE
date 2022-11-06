@@ -12,7 +12,7 @@
         <h4> <%= t('.title') %> </h4>
       </div>
       <div class="panel-body">
-        <p class="text-center mb-8 p-4  rounded-xl bg-orange-100">
+        <p class="text-center mb-8 p-4  rounded-xl bg-orange-100 dark:bg-darkelement dark:border dark:border-amber-600">
           <%=t('.note_html') %>
         </p>
         <%= form_with scope: :customers_import, url: customers_imports_path, class: 'my-4 text-center' do |f| %>

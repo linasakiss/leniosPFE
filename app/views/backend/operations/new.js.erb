@@ -4,7 +4,9 @@ $('.collapsible').collapsible();
 Numerous.init({
   'operations-machines' : {
     'add' : function(form){
-      $('.select2').select2();
+      $('.select2').select2({
+        dropdownParent: $('#modal-operation-body')
+      });
     },
     'remove' : function(form){
       $('.numerous-remove-field').remove();

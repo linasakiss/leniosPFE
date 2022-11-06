@@ -103,7 +103,7 @@
         <div id="donut-chart">
           <div class="panel-body w-full">
             <div class="mx-auto w-fit">
-              <%= pie_chart nested_hash_to_percentage(@categories_products_quantity),suffix: "%",round: 2, donut: true,download: { filename: t('.products_categories_percentage') }, messages: {empty: "no data"}, title: t('.products_categories_percentage'), download: { filename: chart_file_name } %>
+              <%= pie_chart nested_hash_to_percentage(@categories_products_quantity),suffix: "%",round: 2, donut: true, messages: {empty: "no data"}, title: t('.products_categories_percentage'), download: { filename: chart_file_name } %>
             </div>
           </div>
         </div>

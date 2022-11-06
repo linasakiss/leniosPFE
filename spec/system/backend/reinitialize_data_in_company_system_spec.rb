@@ -8,7 +8,7 @@ RSpec.describe 'reinitialize_data_in_company', type: :system, js: true do
     @products_orange = seed_product(name: 'jem_fruit', quantity: 50, is_final_product: true)
     @product_mango = seed_product(name: 'chep_mango', quantity: 20, is_semi_finished: true)
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables reinitialize_data_in_company' do

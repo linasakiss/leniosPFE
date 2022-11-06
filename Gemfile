@@ -7,7 +7,7 @@ git_source(:github) do |repo_name|
   "https://github.com/#{repo_name}.git"
 end
 
-gem 'active_model_serializers', '~> 0.10.0'
+gem 'active_model_serializers', '~> 0.10.13'
 
 gem 'influxdb-client'
 
@@ -19,13 +19,14 @@ gem 'async_view', path: 'async_view'
 
 gem 'action_service'
 
-gem 'apartment'
+gem 'ros-apartment', require: 'apartment'
+
 gem 'appsignal'
 gem 'awesome_print'
 
 gem 'aws-sdk-s3', require: false
 
-gem 'best_in_place'
+gem 'best_in_place', github: 'mmotherwell/best_in_place'
 
 gem 'bootsnap'
 
@@ -33,7 +34,7 @@ gem 'image_processing', '>= 1.12.2'
 
 gem 'mini_magick'
 
-gem 'rails', '~> 5.2.8.1'
+gem 'rails', '~> 6.1'
 
 gem 'paper_trail'
 
@@ -45,7 +46,7 @@ gem 'progress_bar'
 
 gem 'puma', '>= 5.6.4'
 
-gem 'sass-rails', '~> 5.0'
+gem 'cssbundling-rails'
 
 gem 'uglifier', '>= 1.3.0'
 
@@ -55,13 +56,11 @@ gem 'chartkick', '>= 3.2.0'
 
 gem 'color-generator'
 
-gem 'cookies_eu'
-
 gem 'exception_notification'
 
-gem 'coffee-rails', '~> 4.2'
+gem 'coffee-rails', '~> 5.0.0'
 
-gem 'devise', '~> 4.4'
+gem 'devise', '~> 4.8', '>= 4.8.1'
 
 gem 'rails-i18n'
 
@@ -85,9 +84,7 @@ gem 'turbolinks', '~> 5'
 
 gem 'jbuilder', '~> 2.5'
 
-gem 'on_the_spot'
-
-gem 'select2-rails'
+gem 'tailwindcss-rails', '~> 2.0'
 
 gem 'slack-notifier'
 
@@ -113,7 +110,7 @@ gem 'delayed_job_active_record'
 gem 'delayed_job_recurring'
 
 gem 'cloudflair'
-gem 'faraday', '>=0.13', '<0.14'
+gem 'faraday', '>= 0.7.4', '< 1.0'
 gem 'oj'
 
 group :development, :test do
@@ -122,7 +119,7 @@ group :development, :test do
   gem 'faker'
   gem 'parallel_tests'
   gem 'rspec-rails'
-  gem 'rubocop', '~> 0.9'
+  gem 'rubocop'
   gem 'rubocop-performance'
   gem 'rubocop-rails', require: false
 end
@@ -139,15 +136,16 @@ group :development do
   gem 'rb-readline'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
-  gem 'web-console'
+  gem 'web-console', ' >= 4.1.0'
 end
 
 group :test do
   gem 'capybara-select2'
   gem 'capybara-selenium'
+  gem 'cuprite'
   gem 'database_cleaner'
   gem 'factory_bot_rails'
-  gem 'i18n-tasks', '~> 0.9.29'
+  gem 'i18n-tasks', '~> 0.9.37'
   gem 'launchy'
   gem 'pdf-inspector', require: 'pdf/inspector'
   gem 'rails-controller-testing'

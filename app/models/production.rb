@@ -52,9 +52,9 @@ class Production < ApplicationRecord
   before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
 
   def self.filtred_params(params)
-    return (current_scope || self) if params.nil?
-
     result = current_scope || self
+
+    return result if params.nil?
 
     result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
 

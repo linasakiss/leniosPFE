@@ -1,7 +1,5 @@
 module Backend
   class ProductsController < BackendController
-    can_edit_on_the_spot is_allowed: :check_edit_default_warehouse_access
-
     before_action :check_admin_permissions!, only: %i[edit update destroy destroy_characteristic]
     before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture estimation]
     before_action :decorate_product, only: %i[show edit update]
@@ -12,6 +10,7 @@ module Backend
     end
 
     def show
+      @pure_product = Product.find(params[:id])
       @association = Association.new
       @production = @product.productions.new
       @warehouses = Warehouse.all
@@ -107,7 +106,7 @@ module Backend
     end
 
     def product_params
-      params.require(:product).permit(:name, :quantity, :weight, :is_component, :tag_name, :is_semi_finished, :is_final_product, :reference, :customer_reference, :product_category, :code, *custom_properties, custom_fields: {}, product_category_ids: [])
+      params.require(:product).permit(:name, :quantity, :weight, :is_component, :tag_name, :is_semi_finished, :is_final_product, :reference, :customer_reference, :default_warehouse_id, :product_category, :code, *custom_properties, custom_fields: {}, product_category_ids: [])
     end
 
     def picture_params

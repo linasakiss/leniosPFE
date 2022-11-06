@@ -7,7 +7,7 @@ RSpec.describe 'Warehouse Products management', type: :system do
     setup_account_and_sign_in
     seed_warehouse
     seed_warehouse_products
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create products within a warehouse' do

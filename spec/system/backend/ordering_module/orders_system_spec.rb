@@ -9,7 +9,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     @products = []
     @orders = []
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
 
     2.times { @products << seed_product }
     2.times { @customers << seed_customer }
@@ -38,9 +38,9 @@ RSpec.describe 'Orders Management', type: :system, js: true do
 
     click_on 'edit'
 
-    select @customers[1].name, from: 'order_customer_id'
-    fill_in 'order_duedate', with: (Time.zone.now + 2.days)
-    fill_in 'order_note', with: note
+    select @customers[1].name, from: 'order[customer_id]'
+    fill_in 'order[duedate]', with: (Time.zone.now + 2.days)
+    fill_in 'order[note]', with: note
 
     find("select[name*='product_id']").select @products[0].name
     find("input[name*='quantity']").fill_in(with: 3411)

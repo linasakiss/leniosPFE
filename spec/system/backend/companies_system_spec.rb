@@ -5,7 +5,7 @@ RSpec.describe 'Company management', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to edit the company' do
@@ -19,7 +19,10 @@ RSpec.describe 'Company management', type: :system, js: true do
     fill_in 'company[address]', with: 'turken 123'
     fill_in 'company[email]', with: 'leanios@company.com'
     fill_in 'company[phone_number]', with: '123456789'
-    click_button 'commit'
+
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('companyEdited')
     expect(page).to have_text('newDescription')

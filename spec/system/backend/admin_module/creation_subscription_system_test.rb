@@ -7,7 +7,7 @@ RSpec.describe 'subscriptions', type: :system, js: true do
     setup_account_and_sign_in
     seed_adminuser
     sign_in @adminuser
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create new subcription' do

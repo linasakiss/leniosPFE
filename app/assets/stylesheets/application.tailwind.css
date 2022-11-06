@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Dark Mode */
+
+@layer components {
+
+  /* main layout */
+  /*************************/
+
+  body{
+    @apply dark:!text-gray-200;
+  }
+
+  nav {
+    @apply dark:shadow-none dark:bg-darksecondary;
+  }
+
+  .subnav{
+    @apply dark:shadow-none dark:bg-darkelement dark:text-white;
+  }
+
+  .sidenav {
+    @apply dark:bg-darkprimary;
+  }
+
+  .sidenav li > a, .sidenav li > a > i {
+    @apply dark:text-white;
+  }
+
+  .brand-logo{
+    @apply dark:!text-white;
+  }
+
+  .bi-nav{
+    @apply dark:text-gray-200 dark:bg-darksecondary;
+  }
+
+  .bi-nav a:hover{
+    @apply dark:!bg-darkelement;
+  }
+
+  .bi-nav li.active{
+    @apply dark:!bg-darkelement;
+  }
+
+  /* Components */
+  /*************************/
+
+  /* Tables */
+
+  tr{
+    @apply dark:border-b dark:border-gray-600;
+  }
+
+  table.striped > tbody > tr:nth-child(odd) {
+    @apply dark:bg-darkelement;
+  }
+
+  table.sticky-header th{
+    @apply dark:bg-darkelement;
+  }
+
+  table.striped > tbody > tr:hover{
+    @apply dark:!bg-darkelement;
+  }
+
+  table tr:hover{
+    @apply dark:!bg-darkelement;
+  }
+
+
+  .modal {
+    @apply dark:bg-darksecondary;
+  }
+
+  .modal-footer{
+    @apply dark:bg-darksecondary;
+  }
+
+  /* Panel & tabs */
+
+  .panel {
+    @apply dark:shadow-none dark:border dark:border-darkborder dark:bg-darksecondary dark:text-gray-200  dark:!brightness-90;
+  }
+
+  .panel-header h4{
+    @apply dark:!text-gray-200;
+  }
+
+  .tabs-panel{
+    @apply dark:shadow dark:!bg-darkprimary;
+  }
+
+
+  .tabs{
+    @apply dark:shadow-none dark:bg-darkelement dark:!text-white;
+  }
+
+  .tabs .tab a.active{
+    @apply dark:bg-gray-800 dark:!text-white;
+  }
+
+  .tabs .tab a {
+    @apply dark:!text-white;
+  }
+
+
+  /* collapsible */
+
+  .collapsible{
+    @apply dark:border dark:!border-darkborder;
+  }
+
+  .collapsible-header{
+    @apply dark:bg-darkelement dark:!border-b dark:!border-darkborder dark:!text-white;
+  }
+
+  .collapsible-body{
+    @apply dark:bg-darkprimary dark:border-none;
+  }
+
+  /* card */
+
+  .product-component .card, .goals-card{
+    @apply dark:!bg-darkelement;
+  }
+
+  .purshase-orders .card{
+    @apply dark:!bg-darkprimary;
+  }
+
+  .card .card-reveal{
+    @apply dark:bg-darkprimary ; 
+  }
+
+  .card-action{
+    @apply dark:bg-darkelement ; 
+  }
+
+  .card-image{
+    @apply dark:!bg-darkelement;
+  }
+
+  .product-card .card{
+    @apply dark:!bg-darkelement;
+  }
+
+  /* order card */
+
+  .order-card{
+    @apply dark:shadow-none dark:border dark:border-darkborder dark:!bg-darkelement dark:!text-white;
+  }
+
+  .card-title{
+    @apply dark:!text-gray-200;
+  }
+
+  .card-content{
+    @apply dark:!text-gray-200 dark:bg-darkelement;
+  }
+
+  /* collection */
+
+  .collection{
+    @apply dark:!border-darkborder;
+  }
+
+  .collection .collection-item {
+    @apply dark:bg-darkprimary dark:!border-darkborder;
+  }
+
+  .collection .collection-item.active {
+    @apply dark:!text-secondary dark:bg-darkelement;
+  }
+
+  .collection .collection-item:hover {
+    @apply dark:!bg-darksecondary;
+  }
+
+
+  /* alert */
+
+  .jumbotron{
+    @apply dark:!bg-darkprimary;
+  }
+
+  .alert-warning{
+    @apply dark:!bg-darkelement;
+  }
+
+  /* buttons */
+
+  .btn-floating.disabled{
+    @apply dark:bg-amber-900 dark:border-amber-900 dark:text-amber-900;
+  }
+
+
+  .btn-floating.disabled{
+    @apply dark:!bg-black;
+  }
+
+  /* dropdown content  */
+
+  .dropdown-content, .dropdown-content a{
+    @apply dark:bg-darkprimary dark:!text-gray-200 dark:border dark:border-darkborder;
+  }
+
+  /* forms */
+
+  
+  .input-field, input{
+      @apply dark:!text-gray-200;
+    }
+
+  input[type="file"] {
+    @apply dark:!bg-darkelement;
+  }
+
+  .dropdown-content li, .dropdown-content li > a, .dropdown-content li > span{
+    @apply dark:!text-gray-400;
+  }
+
+  .select2-container, .select2, .select2-selection {
+    @apply dark:!bg-darkelement dark:!text-gray-200;
+  }
+
+  .select2-dropdown , .select2-search, .select2-search input, .select2-results, .select2-selection, select , .select2-selection__rendered { 
+    @apply dark:!bg-darksecondary dark:!text-gray-400 dark:!border-darkborder;
+  }
+
+  .select2-results__option[aria-selected=true]{
+    @apply dark:!bg-darkelement dark:!text-gray-500;
+  }
+
+  .datepicker-calendar-container{
+    @apply dark:!bg-darksecondary ;
+  }
+
+  /* canva charts */
+
+  canvas {
+    @apply dark:hue-rotate-180 dark:invert;
+  }
+
+}
+

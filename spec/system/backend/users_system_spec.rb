@@ -5,7 +5,7 @@ RSpec.describe 'Users management', type: :system do
 
   before do
     setup_admin_account_and_sign_in
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to list active users' do
@@ -51,8 +51,10 @@ RSpec.describe 'Users management', type: :system do
 
     visit '/users'
     click_link 'Invitations en Attente'
-    click_on 'Déclin'
-    accept_alert
+
+    accept_alert do
+      click_on 'Déclin'
+    end
 
     expect(page).to_not have_text(user.email)
   end
@@ -85,11 +87,17 @@ RSpec.describe 'Users management', type: :system do
     fill_in 'user[lastname]', with: 'tester'
     fill_in 'user[password]', with: 'test1234'
     fill_in 'user[password_confirmation]', with: 'test1234'
-    click_button 'commit'
+
+    within '.actions' do
+      click_button 'commit'
+    end
 
     fill_in 'Email', with: 'edited@example.com'
     fill_in 'user_password', with: 'test1234'
-    click_button 'commit'
+
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('edited@example.com')
     expect(page).to have_text('edited')
@@ -100,8 +108,10 @@ RSpec.describe 'Users management', type: :system do
     user = seed_user
 
     visit user_path(user)
-    click_on 'delete'
-    accept_alert
+
+    accept_alert do
+      click_on 'delete'
+    end
 
     expect(page).to_not have_text(user.email)
   end
@@ -110,7 +120,9 @@ RSpec.describe 'Users management', type: :system do
     visit '/users'
     click_link @admin_user.email
     find(:xpath, '//*[@name="user[avatar]"]', visible: false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
-    expect(@admin_user.avatar).to be_present
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(@admin_user.reload.avatar.attached?).to be_truthy
+    end
     expect(page).to have_text('Votre image de profil a été actualisée avec succès')
   end
 

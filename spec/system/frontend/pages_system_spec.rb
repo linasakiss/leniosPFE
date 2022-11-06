@@ -1,6 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe 'Frontend Pages Feature', type: :system do
+  before do
+    Capybara.app_host = 'http://lvh.me'
+  end
+
   it 'enable me to view Homepage' do
     visit '/'
 

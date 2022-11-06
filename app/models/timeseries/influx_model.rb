@@ -4,9 +4,7 @@ module Timeseries
   class InfluxModel
     include ActiveModel::Model
 
-    attr_accessor :processed
-
-    attr_accessor :speed
+    attr_accessor :processed, :speed
 
     def initialize(company_subdomain)
       @company_subdomain = company_subdomain
@@ -39,11 +37,11 @@ module Timeseries
 
     def valid?(data)
       self.class.non_optional_fields.each do |field|
-        errors.add("Point with uuid = #{data['uuid']} should have a", field) if data.dig(field.to_sym).blank?
+        errors.add("Point with uuid = #{data['uuid']} should have a", field) if data[field.to_sym].blank?
       end
-      return unless data.dig(:timestamp)
+      return unless data[:timestamp]
 
-      errors.add(:timestamp, 'is not valid, it should be in UNIX format (precision: seconds). exp: 1653319231') unless data.dig(:timestamp).is_a?(Integer) && data.dig(:timestamp).to_s.length == 10
+      errors.add(:timestamp, 'is not valid, it should be in UNIX format (precision: seconds). exp: 1653319231') unless data[:timestamp].is_a?(Integer) && data[:timestamp].to_s.length == 10
     end
 
     def formatted_data(data)
@@ -51,13 +49,13 @@ module Timeseries
         name: name,
         tags: { processed: 'false', speed: '0' }.merge(format_tags(data)),
         fields: format_measurements(data),
-        time: data.dig(:timestamp) || Time.zone.now.to_i
+        time: data[:timestamp] || Time.zone.now.to_i
       }
     end
 
     def create(json_data)
       write_api = @client.create_write_api
-      if json_data['_json']&.is_a?(Array)
+      if json_data['_json'].is_a?(Array)
         json_data['_json'].each do |data|
           valid?(data)
           write_api.write(data: formatted_data(data), bucket: @company_subdomain, org: @org) if errors.empty?
@@ -80,13 +78,13 @@ module Timeseries
 
     def format_tags(data)
       tag_names.each_with_object({}) do |tag_name, hash|
-        hash[tag_name.to_sym] = data.dig(tag_name.to_sym) if data.dig(tag_name.to_sym)
+        hash[tag_name.to_sym] = data[tag_name.to_sym] if data[tag_name.to_sym]
       end
     end
 
     def format_measurements(data)
       measurement_names.each_with_object({}) do |measurement_name, hash|
-        hash[measurement_name] = data.dig(measurement_name.to_sym)
+        hash[measurement_name] = data[measurement_name.to_sym]
       end
     end
 
@@ -119,9 +117,7 @@ module Timeseries
     end
 
     class << self
-      attr_accessor :tag_names
-      attr_accessor :measurement_names
-      attr_accessor :non_optional_fields
+      attr_accessor :tag_names, :measurement_names, :non_optional_fields
 
       def attributes(*attrs)
         attrs.each do |name|
@@ -157,7 +153,7 @@ module Timeseries
 
     def clean(result)
       result.map do |_k, v|
-        v.records&.map { |record| record.values }
+        v.records&.map(&:values)
       end&.flatten
     end
 

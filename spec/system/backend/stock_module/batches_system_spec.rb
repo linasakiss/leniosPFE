@@ -35,7 +35,7 @@ RSpec.describe 'Testing Batches and allocated products feature', type: :system d
       @association1 = seed_association(component_id: @components.first.id, final_product_id: @product.id, proportion: 2, wastable: false, variable_consumption: false, unit: 'pcs')
       @association2 = seed_association(component_id: @components.last.id, final_product_id: @product.id, proportion: 10, wastable: false, variable_consumption: false, unit: 'pcs')
     end
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to add transactions with Batch', js: true do

@@ -14,7 +14,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       @order.workorders.create(product: @product, quantity: 1298, user_id: @user.id)
       @order.workorders.create(product: @product, quantity: 2020, user_id: @user.id, machine_id: @machine.id)
     end
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to view pending workorders' do
@@ -133,11 +133,15 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       # find('#edit_workorder').click
       # find('.on_the_spot_editing').click
       # sleep(0.5)
-      find('.on_the_spot_editing').click
+      find('.best_in_place').click
 
-      find('input.form-control').fill_in(with: '10')
-      find('span.btn-floating.btn-small.ml-1', text: 'Ok', visible: false).click
-      expect(page).to have_text('10')
+      fill_in 'quantity', with: '199'
+    end
+
+    find('.internal-workorders-cards').click
+
+    within '.internal-workorders-cards' do
+      expect(page).to have_text('199')
     end
   end
 
@@ -156,15 +160,11 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     find('.internal')
 
-    sleep(0.5)
-
     Apartment::Tenant.switch(@current_company.subdomain) do
-      within id: dom_id(Workorder.last) do
-        first('.loading-trigger').click
-      end
+      find("##{dom_id(Workorder.last)}").click
     end
 
-    sleep(0.5)
+    wait_for_ajax
 
     click_on 'delete', wait: 3
 
@@ -242,10 +242,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     click_button 'commit'
     wait_for_ajax
 
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      within id: dom_id(Workorder.last) do
-        first('.loading-trigger').click
-      end
+    within '.internal-workorders-cards' do
+      click_on @product.name
     end
 
     sleep(0.5)
@@ -258,9 +256,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     click_button 'commit'
     wait_for_ajax
 
-    within '.internal-workorders-cards' do
-      expect(page).to have_text('3000')
-      expect(page).to have_text('2000')
+    within '#pending-workorders' do
+      expect(page).to have_text('3 000')
+      expect(page).to have_text('2 000')
       expect(page).to have_text(@product.name)
       expect(page).to have_text('note')
       expect(page).to have_text('30 sept')

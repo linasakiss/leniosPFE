@@ -7,7 +7,7 @@ RSpec.describe 'Adminusers management', type: :system do
     setup_account_and_sign_in
     seed_adminuser
     sign_in @adminuser
-    host! 'http://lvh.me'
+    Capybara.app_host = 'http://lvh.me'
   end
 
   it 'enables me to create an adminuser' do
@@ -18,7 +18,10 @@ RSpec.describe 'Adminusers management', type: :system do
     fill_in 'adminuser[password]', with: 'test1234TEST'
     fill_in 'adminuser[password_confirmation]', with: 'test1234TEST'
     fill_in 'adminuser[firstname]', with: 'test1'
-    click_button 'commit'
+
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('test@gmail.com')
     expect(page).to have_text('test1')
@@ -32,7 +35,9 @@ RSpec.describe 'Adminusers management', type: :system do
     fill_in 'adminuser[lastname]', with: 'test2'
     fill_in 'adminuser[firstname]', with: 'test1'
 
-    click_button 'commit'
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_content('test@gmail.com')
     expect(page).to have_content('test1')
@@ -41,8 +46,10 @@ RSpec.describe 'Adminusers management', type: :system do
 
   it 'enables me to delete an adminuser', js: true do
     visit admin_adminuser_path(@adminuser)
-    click_on 'delete'
-    accept_alert
+
+    accept_alert do
+      click_on 'delete'
+    end
 
     expect(page).to_not have_text(@adminuser.email)
   end

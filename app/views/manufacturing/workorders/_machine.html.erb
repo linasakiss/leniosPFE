@@ -1,7 +1,7 @@
 <div class="col s12 m12 l6" id="machine-<%= @machine.id %>">
-  <div class="drop-column machine bg-gray-50 shadow-lg rounded-xl">
-    <div class="machine-header rounded-t-xl py-1">
-      <h5><%= @machine.name %></h5>
+  <div class="drop-column machine bg-gray-50 dark:bg-darkelement dark:!border dark:!border-darkborder shadow-lg rounded-xl">
+    <div class="machine-header rounded-t-xl py-1 dark:!text-white">
+      <h5 class="dark:!text-white"><%= @machine.name %></h5>
       
       <%= link_to icon('trending_down'), new_machine_downtime_path(@machine, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>
       <%= link_to icon('airplay'), operator_view_path(@machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view') if @current_company.manufacturing_operator_view_feature %>

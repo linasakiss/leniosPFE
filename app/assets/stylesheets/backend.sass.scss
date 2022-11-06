@@ -1,11 +1,10 @@
 // Materialize Begin
 @charset "UTF-8";
 
-@import 'select2';
-// Materialize
+@import 'backend/select2';
 
+// Materialize
 @import '../materialize-src/materialize';
-// @import 'material_icons';
 
 
 // Custom
@@ -21,4 +20,3 @@
 @import 'backend/helpers';
 @import 'backend/operator_view';
 @import 'backend/bi';
-

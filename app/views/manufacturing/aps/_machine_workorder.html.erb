@@ -3,9 +3,9 @@
         background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);
         left: <%= aps_workorder_position(workorder) %>%; 
         width: <%= aps_workorder_width(workorder) %>%" 
-      class="aps-machine-workorder p-1 break-words bg-white rounded-lg ml-0 shadow-lg absolute h-40 overflow-hidden hover:bg-gray-100 hover:shadow-2xl" id="<%= dom_id(workorder) %>">
+      class="aps-machine-workorder p-1 break-words bg-white dark:!bg-darkelement rounded-lg ml-0 shadow-lg absolute h-40 overflow-hidden hover:bg-gray-100 hover:shadow-2xl" id="<%= dom_id(workorder) %>">
     <a href="#<%= dom_id(workorder).camelcase %>" class="modal-trigger">
-      <div class="!overflow-visible mt-0 relative modal-trigger flex flex-col bg-white rounded-lg xl:mb-0">
+      <div class="!overflow-visible mt-0 relative modal-trigger flex flex-col bg-white dark:!bg-darkelement rounded-lg xl:mb-0">
         <div class="p-1 pb-0 pt-0 text-center ">
           <div class= "p-2 text-xs overflow-x-auto h-10">
           <% if workorder.estimated_finish_datetime && workorder.estimated_finish_datetime > workorder.duedate && !workorder.completed? %>
@@ -21,12 +21,12 @@
               <div class="bg-contain bg-no-repeat bg-center h-16" style="background-image:url('<%= product_picture(workorder.product) %>')">
               </div>
             </div>
-            <div class="w-8/12 ml-1 text-center py-2 text-xs ">
+            <div class="w-8/12 ml-1 text-center py-2 text-xs dark:text-gray-200">
               <div> <%= formatted_number workorder.planned_quantity %></div>
               <span class="text-slate-400 mt-8">
                 <%= formatted_number workorder.produced_quantity %> / <span class="text-xs"> <%= formatted_number workorder.quantity %><span>
               </span>
-              <h4 class="text-center text-black overflow-x-sroll">
+              <h4 class="text-center text-black dark:text-white overflow-x-sroll">
                 <%= workorder.product.name %>
               </h4>
             </div>

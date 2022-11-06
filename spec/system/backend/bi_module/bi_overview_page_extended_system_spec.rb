@@ -18,7 +18,7 @@ RSpec.describe 'BI overview page', type: :system, js: true do
       @production2 = seed_production(user: @user[1], machine: @machine[1], product_id: @product.id, quantity: 50, date: Time.zone.now, duration: 2.0)
       @production2.save
     end
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   # Test Unstable due to async_render, we need to find a solution for asyn ajax to stay logged in when the page uses an async_rnder

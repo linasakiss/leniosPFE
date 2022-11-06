@@ -24,9 +24,7 @@ class Order < ApplicationRecord
 
   validates :customer, presence: true, if: -> { !internal }
   validates :duedate, presence: true
-  # rubocop:disable Rails/UniqueValidationWithoutIndex
   validates :number, uniqueness: true
-  # rubocop:enable Rails/UniqueValidationWithoutIndex
   validates :reference, uniqueness: { allow_blank: true }
 
   after_commit :assign_number_and_status, on: :create
@@ -70,9 +68,10 @@ class Order < ApplicationRecord
   end
 
   def self.smart_find(identifier)
-    if /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.match?(identifier.to_s.downcase)
+    case identifier.to_s.downcase
+    when /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
       find_by(uuid: identifier.to_s.downcase)
-    elsif /^\d+/.match?(identifier.to_s.downcase)
+    when /^\d+/
       find_by(number: identifier)
     else
       find_by(reference: identifier.to_s)
@@ -85,7 +84,7 @@ class Order < ApplicationRecord
 
   def customized_number
     prefix = customer&.name || note
-    prefix.truncate(16) + ' - ' + beautiful_number
+    "#{prefix.truncate(16)} - #{beautiful_number}"
   end
 
   def assign_number_and_status

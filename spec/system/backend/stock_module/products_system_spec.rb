@@ -7,7 +7,7 @@ RSpec.describe 'Products management', type: :system do
     setup_account_and_sign_in
     seed_product
     seed_product_category
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create products' do

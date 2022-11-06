@@ -8,7 +8,7 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     seed_warehouse
     seed_products
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'Can add and confirm an inventory with sync stock' do

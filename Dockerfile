@@ -15,7 +15,7 @@ RUN addgroup -g 1000 rails && \
     adduser -S -G rails -u 1000 -h /application rails && \
     chown -R rails /usr/local/bundle && \
     apk update && \
-    apk add linux-headers build-base tzdata curl nodejs postgresql-dev git grep && \
+    apk add linux-headers build-base tzdata curl nodejs yarn postgresql-dev git grep && \
     apk add --no-cache imagemagick
 
 USER rails
@@ -30,5 +30,6 @@ ADD . /application
 WORKDIR /application
 COPY ./docker-entrypoint.sh /
 RUN chown -R rails /application && \
+    git config --global --add safe.directory /application && \
     bundle install --without development test && \
     bundle exec rake assets:precompile

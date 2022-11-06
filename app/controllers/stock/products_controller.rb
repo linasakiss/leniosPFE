@@ -1,12 +1,11 @@
 module Stock
   class ProductsController < StockController
-    can_edit_on_the_spot is_allowed: :check_edit_default_warehouse_access
-
     def overview
       @products = Product.all
     end
 
     def show
+      @pure_product = Product.find params[:id]
       @products = Product.all
       @product = Product.find params[:id]
       @association = Association.new

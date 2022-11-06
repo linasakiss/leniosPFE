@@ -16,7 +16,7 @@ RSpec.describe 'Products management', type: :system do
 
       @operationmachine = seed_operation_machines(operation: @operation, batch_size: 1000, batch_duration: 1)
     end
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to clone products' do

@@ -18,7 +18,7 @@ en:
         name: App name
         user: User
       association:
-        flat: Flat
+        flat: Flatrate
         proportion: Proportion
         scrapable: Presence of Fall
         unit: Unity
@@ -1490,7 +1490,7 @@ en:
       integrations_actions:
         sync_workorders: Import MOs
       manufacturing_nav:
-        machines: machinery
+        machines: Machines / Lines
         production_board: Production Table
         productions_list: Lists of productions
       ordering_nav:
@@ -1509,7 +1509,7 @@ en:
         orders: Orders
         portals: Customer Portals
         production: Production
-        settings: Setting
+        settings: Settings
         stock: Stock
         supply: Supply
       stock_nav:
@@ -1822,13 +1822,6 @@ en:
       prg_two_two: asked us to notify you.
       the_user: The user
       to_join: to join your Leanios account.
-  on_the_spot:
-    access_not_allowed: You do not have the necessary permissions (role) to modify this information
-    cancel: <span class="btn-floating btn-small red accent-2 ml-1">X</span>
-    form_css: form form inline
-    input_css: form control
-    ok: <span class="btn-floating btn-small ml-1">OK</span>
-    tooltip: Click to edit...
   ordering:
     customers:
       create:

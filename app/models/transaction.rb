@@ -70,9 +70,10 @@ class Transaction < ApplicationRecord
     old_value = quantity_was
     new_value = quantity
     if old_transactions.count > 1
-      if transaction_type == 'in'
+      case transaction_type
+      when 'in'
         diff = new_value - old_value
-      elsif transaction_type == 'out'
+      when 'out'
         diff = old_value - new_value
       end
       old_transactions.ordred.each do |t|
@@ -99,12 +100,13 @@ class Transaction < ApplicationRecord
 
   def reset_quantities
     warehouse_product = WarehousesProduct.find_or_create_by(warehouse_id: warehouse_id, product: product_id_was)
-    if transaction_type == 'in'
+    case transaction_type
+    when 'in'
       product.quantity -= quantity_was
       warehouse_product.quantity -= quantity_was
       product.save
       warehouse_product.save
-    elsif transaction_type == 'out'
+    when 'out'
       product.quantity += quantity_was
       warehouse_product.quantity += quantity_was
       product.save
@@ -142,9 +144,10 @@ class Transaction < ApplicationRecord
 
   def reset_batch_count
     if batch.transactions.count > 1
-      if transaction_type == 'in'
+      case transaction_type
+      when 'in'
         batch.quantity -= quantity
-      elsif transaction_type == 'out'
+      when 'out'
         batch.quantity += quantity
       end
       batch.save
@@ -154,9 +157,10 @@ class Transaction < ApplicationRecord
   end
 
   def reset_product_count
-    if transaction_type == 'in'
+    case transaction_type
+    when 'in'
       product.quantity -= quantity
-    elsif transaction_type == 'out'
+    when 'out'
       product.quantity += quantity
     end
     product.save
@@ -170,9 +174,10 @@ class Transaction < ApplicationRecord
   end
 
   def self.smart_find(identifier)
-    if /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.match?(identifier.to_s.downcase)
+    case identifier.to_s.downcase
+    when /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
       find_by(uuid: identifier.to_s.downcase)
-    elsif /^\d+/.match?(identifier.to_s.downcase)
+    when /^\d+/
       find_by(id: identifier)
     end
   end

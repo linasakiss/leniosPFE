@@ -1,5 +1,5 @@
 <div class="modal-content">
-    <div class="container center-align">
+    <div class="container center-align dark:text-gray-200">
         <h6><%= t('.add_stock')%> </h6><b><%= @warehouse.name %></b><br><br>
         <%= render 'backend/transactions/forms/transaction_form', transaction: @transaction, transaction_type: @transaction_type, warehouse: @warehouse, order_id: @order_id, html: {id: 'transaction_form' }%>
     </div>

@@ -159,22 +159,24 @@ document.addEventListener("timeline-machine-loaded", function(event) {
 // Location Picker
 document.addEventListener('DOMContentLoaded', function() {
   var map = document.getElementById('map');
-  var instance = new locationPicker(map, {
-      // picker options
-    }, {
-      // Google Maps Options
-  });
+  if (map) {
+    var instance = new locationPicker(map, {
+        // picker options
+      }, {
+        // Google Maps Options
+    });
 
-  var confirmBtn = document.getElementById('confirm-location');
-  var onClickPositionView = document.getElementById('geolocation-field');
-  confirmBtn.onclick = function () {
-    var location = instance.getMarkerPosition();
-    onClickPositionView.value = location.lat + ',' + location.lng;
-    modal = document.getElementById('geolocation-picker-modal');
-    var modal_instance = M.Modal.getInstance(modal);
-    modal_instance.close();
-    M.updateTextFields();
-  };
+    var confirmBtn = document.getElementById('confirm-location');
+    var onClickPositionView = document.getElementById('geolocation-field');
+    confirmBtn.onclick = function () {
+      var location = instance.getMarkerPosition();
+      onClickPositionView.value = location.lat + ',' + location.lng;
+      modal = document.getElementById('geolocation-picker-modal');
+      var modal_instance = M.Modal.getInstance(modal);
+      modal_instance.close();
+      M.updateTextFields();
+    };
+  }
 });
 
 // Barcode scanner

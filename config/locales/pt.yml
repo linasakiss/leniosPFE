@@ -18,7 +18,7 @@ pt:
         name: Nome do aplicativo
         user: Do utilizador
       association:
-        flat: Flat
+        flat: Forfetária
         proportion: Proporção
         scrapable: Presença de outono
         unit: Unidade
@@ -175,7 +175,7 @@ pt:
         quantity: Quantia
         reference: Referência
         transactions: transações
-        type: Gentil
+        type: Tipo
         weight: Peso (em KG)
         workorders: ordens de trabalho
       product_category:
@@ -1822,13 +1822,6 @@ pt:
       prg_two_two: nos pediu para notificá-lo.
       the_user: O usuário
       to_join: para aderir à sua conta Leanios.
-  on_the_spot:
-    access_not_allowed: Você não tem as permissões necessárias (função) para modificar essas informações
-    cancel: <span class="btn-floating btn-small red acento-2 ml-1">X</span>
-    form_css: formulário em linha
-    input_css: controle de formulário
-    ok: <span class="btn-floating btn-small ml-1">OK</span>
-    tooltip: Clique para editar...
   ordering:
     customers:
       create:

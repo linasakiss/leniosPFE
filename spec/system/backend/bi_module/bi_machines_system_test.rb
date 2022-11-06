@@ -15,7 +15,7 @@ RSpec.describe 'Bi machines', type: :system, js: true do
     @production_yesterday1 = seed_production(user_id: @user.id, machine: @machine, product: @products[0], quantity: 500, date: (Time.zone.now - 1.day), duration: 1.0)
     @production_yesterday2 = seed_production(user_id: @user.id, machine: @machine, product: @products[1], quantity: 400, date: (Time.zone.now - 1.day), duration: 1.0)
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enable me to test bi machines view' do

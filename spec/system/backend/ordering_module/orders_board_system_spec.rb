@@ -11,19 +11,21 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     2.times { @products << seed_product }
     2.times { @customers << seed_customer }
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host =  "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create orders' do
     visit new_order_path
 
     # First Order
-    select @customers[0].name, from: 'order_customer_id'
-    fill_in 'order_duedate', with: (Time.zone.now + 2.days)
+    select @customers[0].name, from: 'order[customer_id]'
+    fill_in 'order[duedate]', with: (Time.zone.now + 2.days)
     select @products[0].name, from: 'order[demand_line_items_attributes][0][product_id]'
     fill_in 'order[demand_line_items_attributes][0][quantity]', with: 34
 
-    click_on 'commit'
+    within '.actions' do
+      click_on 'commit'
+    end
 
     # Expectations by first order
     expect(page).to have_text('Commande a été ajoutée avec succès')
@@ -47,12 +49,14 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
 
     visit new_order_path
 
-    select @customers[1].name, from: 'order_customer_id'
-    fill_in 'order_duedate', with: (Time.zone.now + 10.days)
+    select @customers[1].name, from: 'order[customer_id]'
+    fill_in 'order[duedate]', with: (Time.zone.now + 10.days)
     select @products[1].name, from: 'order[demand_line_items_attributes][0][product_id]'
     fill_in 'order[demand_line_items_attributes][0][quantity]', with: 123
 
-    click_on 'commit'
+    within '.actions' do
+      click_on 'commit'
+    end
 
     # Expectations by second Order
     expect(page).to have_text('Commande a été ajoutée avec succès')
@@ -89,8 +93,6 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     @orders = []
     2.times { @orders << seed_order(@customers[0]) }
 
-    page.driver.browser.manage.window.resize_to(600, 1120)
-
     visit board_orders_path
 
     within '.pending-cards' do
@@ -102,6 +104,8 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     within '.production-cards' do
       expect(page).to have_no_css('.card')
     end
+
+    Capybara.page.current_window.resize_to(600, 1120)
 
     within ".card-#{@orders[0].id}" do
       click_on 'arrow_forward'
@@ -211,8 +215,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_css(".card-#{@orders[1].id}")
     end
-
-    page.driver.browser.manage.window.resize_to(1300, 820)
+    Capybara.page.current_window.resize_to(1300, 1920)
   end
 
   it 'enable me to create order with custom_property' do
@@ -221,14 +224,17 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     seed_custom_properties('Order')
 
     visit 'orders/new'
-    select @customer.name, from: 'order_customer_id'
+    select @customer.name, from: 'order[customer_id]'
     fill_in 'order[duedate]', with: Time.zone.now + 7.days
     fill_in 'order[note]', with: 'note'
     fill_in 'order[test]', with: 'successful'
     select @product.name, from: 'order[demand_line_items_attributes][0][product_id]'
     fill_in 'order[demand_line_items_attributes][0][quantity]', with: '30'
 
-    click_button 'commit'
+    within '.actions' do
+      click_button 'commit'
+    end
+
     click_on(class: 'extend-order-1')
 
     expect(page).to have_content('test')

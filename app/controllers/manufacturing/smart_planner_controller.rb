@@ -5,7 +5,7 @@ module Manufacturing
     before_action :max_range
 
     def index
-      @producable_products = Product.finished
+      @producable_products = Product.finished.limit(50)
       @machines = Machine.all
     end
 

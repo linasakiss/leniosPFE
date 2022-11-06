@@ -8,7 +8,7 @@ RSpec.describe 'Products transactions management', type: :system, js: true do
     setup_account_and_sign_in
     seed_warehouse
     seed_product
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to add a transaction to a warehouse product - warehouse' do
@@ -18,7 +18,7 @@ RSpec.describe 'Products transactions management', type: :system, js: true do
     within "#in-product-#{@product.id}" do
       click_on @warehouse.name.to_s
     end
-    within find('#modal-transaction') do
+    within '#modal-transaction' do
       fill_in 'transaction[quantity]', with: '120'
       fill_in 'transaction[date]', with: Time.zone.today
       click_button 'Entrée en stock'

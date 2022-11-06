@@ -1,13 +1,15 @@
 
 <div class="my-2 mx-auto overflow-hidden bg-white rounded-2xl shadow-xl dark:bg-gray-800">
   <%= link_to smart_planner_path(product.uuid) do %>
-    <div class="relative flex px-6 py-2">
-        <div class="absolute bg-contain bg-no-repeat bg-center h-14 w-14 p-2 pt-4" style="background-image:url('<%= product_picture(product) %>')">
+    <div class="flex text-left p-3">
+        <div class="flex-none bg-contain bg-no-repeat bg-center h-14 w-14 p-2 pt-4 ml-4" style="background-image:url('<%= product_picture(product) %>')">
         </div>
-        <h2 class="mx-3 text-lg font-semibold mx-auto"><%= product.name %>
-        <br>
-        <span class="text-xs"><%= t('.stock_levels_projections') %></span>
-        </h2>    
+        <div>
+          <h2 class="mx-3 text-lg font-semibold"><%= product.name %>
+          <br>
+          <span class="text-xs"><%= t('.stock_levels_projections') %></span>
+          </h2> 
+        </div>
     </div>
   <% end %>
 
@@ -21,7 +23,7 @@
 
   <%= link_to smart_planner_path(product.uuid) do %>
     <div class="flex px-6 py-1 bg-indigo-500 ">
-        <h2 class="mx-3 text-lg font-semibold text-white mx-auto"><%= product.name %>
+        <h2 class="text-lg font-semibold text-white mx-auto"><%= product.name %>
         <br>
         <span class="text-sm"><%= t('.production_plan') %></span>
         </h2>    

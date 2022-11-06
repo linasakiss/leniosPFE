@@ -1,7 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_workorder, only: %i[schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
-    can_edit_on_the_spot is_allowed: :check_edit_workorder_quantity_access
 
     def production_board
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
@@ -56,6 +55,10 @@ module Manufacturing
           end
         end
         format.js { @workorder.update(workorder_params) }
+        format.json do
+          @workorder.update(workorder_params)
+          head :ok
+        end
       end
     end
 

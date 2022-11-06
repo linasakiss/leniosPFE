@@ -6,7 +6,7 @@ RSpec.describe 'import customers', type: :system, js: true do
   before do
     setup_account_and_sign_in
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to import customers  with xlsx format' do

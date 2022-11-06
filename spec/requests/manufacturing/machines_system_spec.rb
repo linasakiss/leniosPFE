@@ -6,7 +6,7 @@ RSpec.describe 'Machine management', type: :system, js: true do
   before do
     setup_account_and_sign_in
     seed_machines
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create a machine' do
@@ -15,7 +15,10 @@ RSpec.describe 'Machine management', type: :system, js: true do
 
     fill_in 'machine[name]', with: 'machine_car'
     fill_in 'machine[description]', with: 'machine_car_description'
-    click_button 'commit'
+
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('machine_car')
     expect(page).to have_text('machine_car_description')
@@ -39,7 +42,9 @@ RSpec.describe 'Machine management', type: :system, js: true do
     fill_in 'machine[name]', with: 'machine_plane'
     fill_in 'machine[description]', with: 'machine_plane_description'
 
-    click_button 'commit'
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('machine_plane')
     expect(page).to have_text('machine_plane_description')
@@ -47,8 +52,10 @@ RSpec.describe 'Machine management', type: :system, js: true do
 
   it 'enables me to delete a machine' do
     visit machine_path(@machine)
-    click_on 'delete'
-    accept_alert
+
+    accept_alert do
+      click_on 'delete'
+    end
 
     expect(page).to_not have_text(@machine.name)
   end

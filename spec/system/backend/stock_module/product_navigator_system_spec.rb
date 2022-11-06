@@ -9,7 +9,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     seed_products
     seed_warehouse_products
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to navigate between products' do
@@ -52,7 +52,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     within "#in-product-#{@product.id}" do
       click_on @warehouse.name.to_s
     end
-    within find('#modal-transaction') do
+    within '#modal-transaction' do
       fill_in 'transaction[quantity]', with: '150'
       fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
       click_button 'Entrée en stock'
@@ -68,7 +68,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     within "#out-product-#{@product.id}" do
       click_on @warehouse.name.to_s
     end
-    within find('#modal-transaction') do
+    within '#modal-transaction' do
       fill_in 'transaction[quantity]', with: '120'
       fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
       click_button 'Sortie de stock'

@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'BI Products Category', type: :system do
+RSpec.describe 'BI Products Category', type: :system, js: true do
   include SpecHelpers
   include BiHelper
 
@@ -32,26 +32,18 @@ RSpec.describe 'BI Products Category', type: :system do
       end
     end
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enable me to expect the right quantity and the right duration and the right labor time' do
     visit bi_manufacturing_product_categories_path
 
-    fill_in 'since', with: Time.zone.now
+    fill_in 'since', with: Time.zone.now.beginning_of_day
     fill_in 'till', with: Time.zone.now + 7.days
 
-    within all('.panel')[0] do
-      expect(page).to have_text('400')
-    end
+    expect(page).to have_text('400')
 
-    within all('.panel')[1] do
-      expect(page).to have_text('8 h 0 m')
-    end
-
-    within all('.panel')[2] do
-      expect(page).to have_text('0 h 0 m')
-    end
+    expect(page).to have_text('8 h 0 m')
   end
 
   it 'enable me to test comparing feature', js: true do
@@ -64,16 +56,10 @@ RSpec.describe 'BI Products Category', type: :system do
 
     find('.compare-fields-trigger').click
 
-    within all('.panel')[0] do
-      expect(page).to have_text('400')
-    end
+    expect(page).to have_text('400')
 
-    within all('.panel')[1] do
-      expect(page).to have_text('8 h 0 m')
-    end
+    expect(page).to have_text('8 h 0 m')
 
-    within all('.panel')[2] do
-      expect(page).to have_text('0 h 0 m')
-    end
+    expect(page).to have_text('0 h 0 m')
   end
 end

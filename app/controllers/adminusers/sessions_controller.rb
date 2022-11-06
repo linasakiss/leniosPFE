@@ -6,12 +6,9 @@ module Adminusers
     layout 'admin'
 
     # before_action :configure_sign_in_params, only: [:create]
-    before_action :find_company, only: [:new]
+    before_action :find_company
 
     # GET /resource/sign_in
-    def new
-      super
-    end
 
     # POST /resource/sign_in
     def create

@@ -6,7 +6,7 @@ RSpec.describe 'Products components management', type: :system, js: true do
   before do
     setup_account_and_sign_in
     seed_product
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create components for a product and its component then delete it' do

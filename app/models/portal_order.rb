@@ -53,7 +53,7 @@ class PortalOrder < ApplicationRecord
   end
 
   def set_number
-    next_number = portal.portal_orders.maximum(:number)&.gsub(portal.uuid.split('-').first + '-', '').to_i + 1
+    next_number = portal.portal_orders.maximum(:number)&.gsub("#{portal.uuid.split('-').first}-", '').to_i + 1
     self.number = portal.uuid.split('-').first + "-#{next_number.to_s.rjust(4, '0')}"
     save
   end

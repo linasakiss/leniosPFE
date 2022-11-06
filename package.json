@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "flowbite": "^1.5.3",
+    "sass": "^1.55.0"
+  },
+  "scripts": {
+    "build:css": "bin/build-css"
+  }
+}

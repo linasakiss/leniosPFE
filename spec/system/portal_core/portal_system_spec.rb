@@ -8,7 +8,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     seed_customer
     seed_company_type_public
     seed_products
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create a portal' do
@@ -72,13 +72,13 @@ RSpec.describe 'Portal System', type: :system, js: true do
     expect(page).to have_text('The command was sent successfully')
 
     # #Confirming the order
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
     visit board_orders_path
     click_link 'Portail'
     expect(page).to have_text(@customer.name)
     click_on 'Confirmer'
 
-    host! "http://#{Company.last.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{Company.last.subdomain}.lvh.me"
     visit board_purchase_orders_path
 
     within '.confirmed_purchase_orders' do

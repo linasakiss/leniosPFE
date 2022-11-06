@@ -2,11 +2,11 @@
 # of editing this file, please use the migrations feature of Active Record to
 # incrementally modify your database, and then regenerate this schema definition.
 #
-# Note that this schema.rb definition is the authoritative source for your
-# database schema. If you need to create the application database on another
-# system, you should be using db:schema:load, not running all the migrations
-# from scratch. The latter is a flawed and unsustainable approach (the more migrations
-# you'll amass, the slower it'll run and the greater likelihood for issues).
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
 #
 # It's strongly recommended that you check this file into your version control system.
 
@@ -35,7 +35,14 @@ ActiveRecord::Schema.define(version: 2022_10_26_090916) do
     t.bigint "byte_size", null: false
     t.string "checksum", null: false
     t.datetime "created_at", null: false
+    t.string "service_name", null: false
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
   create_table "adminusers", force: :cascade do |t|
@@ -98,7 +105,6 @@ ActiveRecord::Schema.define(version: 2022_10_26_090916) do
     t.boolean "wastable", default: false
     t.boolean "variable_consumption", default: false
     t.boolean "scrapable", default: false
-    t.boolean "proportional"
     t.boolean "flat"
   end
 
@@ -409,6 +415,7 @@ ActiveRecord::Schema.define(version: 2022_10_26_090916) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
+    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
@@ -545,8 +552,10 @@ ActiveRecord::Schema.define(version: 2022_10_26_090916) do
     t.float "quality"
     t.integer "status", default: 0
     t.jsonb "ot_data", default: {}, null: false
+    t.bigint "operation_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
+    t.index ["operation_id"], name: "index_productions_on_operation_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
     t.index ["product_id"], name: "index_productions_on_product_id"
     t.index ["user_id"], name: "index_productions_on_user_id"
@@ -805,7 +814,7 @@ ActiveRecord::Schema.define(version: 2022_10_26_090916) do
     t.index ["uuid"], name: "index_workorders_on_uuid", unique: true
   end
 
-  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "allocated_products", "associations"
   add_foreign_key "allocated_products", "batches"
   add_foreign_key "allocated_products", "products"
@@ -841,6 +850,7 @@ ActiveRecord::Schema.define(version: 2022_10_26_090916) do
   add_foreign_key "prices", "products"
   add_foreign_key "productions", "companies"
   add_foreign_key "productions", "machines"
+  add_foreign_key "productions", "operations"
   add_foreign_key "productions", "orders"
   add_foreign_key "productions", "products"
   add_foreign_key "productions", "users"

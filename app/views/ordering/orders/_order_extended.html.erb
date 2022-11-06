@@ -1,4 +1,4 @@
-<div class="card-content white-text" style="background-color:#<%= order.color %>">
+<div class="card-content white-text dark:!text-gray-500" style="background-color:#<%= order.color %>">
   <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2", style: 'float:left;' %>
   <%= link_to icon('location_on'), order.delivery_geolocation_maps_link, class: "btn-floating blue accent-2", style: 'float:right;', target: :_blank if user_has_role_admin? %>
   <% if order.partially_delivered? %>
@@ -12,8 +12,8 @@
       <%= render 'partially_produced' %>
     </div>
   <% end %>
-  <span class="card-title"><%= order&.customer&.name %></span>
-  <span class="card-title"># <%= order.beautiful_number %></span>
+  <span class="card-title dark:!text-gray-600"><%= order&.customer&.name %></span>
+  <span class="card-title dark:!text-gray-600"># <%= order.beautiful_number %></span>
   <p><%= order.note %></p>
   <% order.custom_properties&.each do |key, value| %>
     <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>
@@ -100,7 +100,7 @@
         <% end %>
         </div>
       </li>
-      <li>
+      <li class="active">
         <div class="collapsible-header"> <%= icon 'local_offer' %> <%= t('.ordered_products') %></div>
         <div class="collapsible-body">
           <% if order.demand_line_items.any? %>

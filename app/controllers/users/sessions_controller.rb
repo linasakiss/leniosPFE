@@ -7,21 +7,9 @@ module Users
 
     layout 'backend'
 
-    before_action :find_company, only: [:new]
-
-    def new
-      super
-      respond_to do |format|
-        format.js
-        format.html
-        format.json
-      end
-    end
+    before_action :find_company, only: [:new] # rubocop:disable Rails/LexicallyScopedActionFilter
 
     # POST /resource/sign_in
-    def create
-      super
-    end
 
     # DELETE /resource/sign_out
     # def destroy

@@ -5,8 +5,8 @@
   </div>  
   
   <%= link_to smart_planner_path(product.uuid) do %>
-    <div class="flex px-6 py-2 <%= producable_quantity_to_bg_color(product.max_producable_quantity, product.max_producable_quantity_planned, product.unavailable_to_produce) %>">
-        <h2 class="mx-3 text-lg font-semibold text-white mx-auto"><%= product.name %></h2>
+    <div class="flex px-6 py-2 <%= producable_quantity_to_bg_color(product.max_producable_quantity, product.max_producable_quantity_planned, unavailable_to_produce: product.unavailable_to_produce) %>">
+        <h2 class="text-lg font-semibold text-white mx-auto"><%= product.name %></h2>
     </div>
     
     <div class="px-5 py-5">

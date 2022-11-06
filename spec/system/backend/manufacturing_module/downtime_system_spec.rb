@@ -11,7 +11,7 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
       @user.add_role(:production)
       @user.save
     end
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create forgery downtime' do
@@ -26,7 +26,9 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
     fill_in 'duration_hours', with: 5
     fill_in 'duration_minutes', with: 45
 
-    click_button 'commit'
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text("Temps d'arrêt a été ajouté avec succès")
   end
@@ -43,7 +45,9 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
     fill_in 'duration_hours', with: 10
     fill_in 'duration_minutes', with: 30
 
-    click_button 'commit'
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text("Temps d'arrêt a été ajouté avec succès")
   end
@@ -65,7 +69,9 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
     fill_in 'duration_hours', with: 2
     fill_in 'duration_minutes', with: 4
 
-    click_button 'commit'
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text("le Temps d'arrêt a été modifié avec succès")
     expect(page).to have_text('some edited text')
@@ -73,27 +79,27 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
 
   xit 'enables me to create global downtime' do
     visit production_board_path
-    within '.action-btn-right' do
-      click_link 'trending_down'
-    end
 
-    fill_in 'downtime[end_datetime]', with: Time.zone.today
+    find('#add-gloabal-downtime').click
+
     select @user.full_name, from: 'downtime[user_id]'
     find('select[name="downtime[downtime_issue_id]"').select(@downtime_issue.name)
     fill_in 'downtime[note]', with: 'notes'
     fill_in 'duration_hours', with: 2
     fill_in 'duration_minutes', with: 5
 
-    click_button 'commit'
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text("temps d'arrêt global créer")
 
     visit machine_path(@machine.id)
 
-    page.should have_content(@downtime_issue.name)
+    expect(page).to have_text(@downtime_issue.name)
 
     visit machine_path(@machine2.id)
 
-    page.should have_content(@downtime_issue.name)
+    expect(page).to have_text(@downtime_issue.name)
   end
 end

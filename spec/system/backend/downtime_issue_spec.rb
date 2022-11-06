@@ -6,7 +6,7 @@ RSpec.describe 'DowntimeIssue management', type: :system, js: true do
   before do
     setup_account_and_sign_in
     seed_downtime_issue
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create a downtime_issue' do
@@ -14,7 +14,10 @@ RSpec.describe 'DowntimeIssue management', type: :system, js: true do
     click_link 'add_circle_outline'
 
     fill_in 'downtime_issue[name]', with: 'categorie_x'
-    click_button 'commit'
+
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('categorie_x')
   end
@@ -37,7 +40,9 @@ RSpec.describe 'DowntimeIssue management', type: :system, js: true do
 
     fill_in 'downtime_issue[name]', with: 'categorie_y'
 
-    click_button 'commit'
+    within '.actions' do
+      click_button 'commit'
+    end
 
     expect(page).to have_text('categorie_y')
   end
@@ -46,10 +51,10 @@ RSpec.describe 'DowntimeIssue management', type: :system, js: true do
     visit '/downtime_issues'
 
     within "##{dom_id(@downtime_issue)}" do
-      click_link 'delete'
+      accept_alert do
+        click_link 'delete'
+      end
     end
-
-    accept_alert
 
     expect(page).to_not have_text(@downtime_issue.name)
   end

@@ -53,14 +53,14 @@ class Odoo < Integration
   end
 
   def on_workorder_update_callbacks(workorder)
-    Integrations::Odoo::Models::ManufacturingOrder.find(workorder.order.reference).update(qty_producing: workorder.produced_quantity) if workorder.order.reference
+    Integrations::Odoo::Models::ManufacturingOrder.find(workorder.order.reference).update(qty_producing: workorder.produced_quantity) if workorder.product.reference && workorder.produced_quantity_changed?
   end
 
   def on_waste_create_callbacks(waste)
-    Integrations::Odoo::Models::Scrap.create(name: "SP/#{waste.production.batch_number}", product_uom_id: 1, product_id: waste.product.reference, scrap_qty: waste.quantity, state: 'draft')
+    Integrations::Odoo::Models::Scrap.create(name: "SP/#{waste.production.batch_number}", product_uom_id: 1, product_id: waste.product.reference, scrap_qty: waste.quantity, state: 'draft') if waste.product.reference && waste.quantity.positive?
   end
 
   def on_waste_update_callbacks(waste)
-    Integrations::Odoo::Models::Scrap.find_by(name: "SP/#{waste.production.batch_number}", product_id: waste.product.reference.to_i).update(scrap_qty: waste.quantity)
+    Integrations::Odoo::Models::Scrap.find_by(name: "SP/#{waste.production.batch_number}", product_id: waste.product.reference.to_i).update(scrap_qty: waste.quantity) if waste.product.reference
   end
 end

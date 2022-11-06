@@ -24,7 +24,7 @@ RSpec.describe 'BI raw materials', type: :system, js: true do
       @production.save
     end
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to test bi raw materials view ' do

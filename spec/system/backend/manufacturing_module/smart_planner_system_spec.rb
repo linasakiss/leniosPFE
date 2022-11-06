@@ -9,7 +9,7 @@ RSpec.describe 'Smart Planner System Spec', type: :system, js: true do
     @products = Array.new(3) { seed_product }
     @machines = Array.new(2) { seed_machine }
 
-    host! "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   xit 'enables me to add demand' do
