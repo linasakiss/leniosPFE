@@ -308,8 +308,12 @@ de:
               exists_already: Existiert bereits
         odoo:
           attributes:
+            password:
+              not_valid: Ist ungültig
             url:
-              not_valid: n'est ist ungültig
+              not_valid: Ist ungültig
+            username:
+              not_valid: Ist ungültig
         portal:
           attributes:
             supplier_customer_id:

@@ -15,7 +15,7 @@ class Odoo < Integration
   end
 
   def update_installed_modules
-    self.installed_modules = Integrations::Odoo::Models::Module.where(state: 'installed').map(&:name)
+    self.installed_modules = Integrations::Odoo::Models::Module.new({}, self).where(state: 'installed').map(&:name)
   end
 
   def auth_is_working_and_uid_saved

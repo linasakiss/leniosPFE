@@ -5,7 +5,12 @@ module Integrations
         ATTRIBUTES = %w[id name state].freeze
         attr_accessor(*ATTRIBUTES)
 
-        def self.object_name
+        def initialize(params = {}, integration = nil)
+          @integration = integration
+          super(params)
+        end
+
+        def object_name
           'ir.module.module'
         end
       end

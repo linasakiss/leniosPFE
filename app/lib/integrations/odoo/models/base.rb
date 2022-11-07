@@ -9,7 +9,7 @@ module Integrations
         end
 
         def attributes
-          self&.object_attributes || self.class::ATTRIBUTES
+          try(:object_attributes) || self.class::ATTRIBUTES || self::ATTRIBUTES
         end
 
         def self.attributes
@@ -17,7 +17,7 @@ module Integrations
         end
 
         def client
-          @client ||= Integrations::Odoo::Client.new(odoo_integration.url, odoo_integration.db, odoo_integration.username, odoo_integration.password)
+          @client ||= Integrations::Odoo::Client.new(odoo_integration.url, odoo_integration.db, odoo_integration.username, odoo_integration.password, odoo_integration)
         end
 
         def self.client
@@ -25,7 +25,7 @@ module Integrations
         end
 
         def odoo_integration
-          @odoo_integration ||= ::Odoo.last
+          @odoo_integration ||= @integration || ::Odoo.last
         end
 
         def self.odoo_integration
@@ -49,6 +49,12 @@ module Integrations
           filters = params.map { |k, v| [k.to_s, '=', v] }
           result = client.query_model_request(object_name, 'search_read', filters, { fields: attributes })
           result.map { |instance| new(instance) }
+        end
+
+        def where(params)
+          filters = params.map { |k, v| [k.to_s, '=', v] }
+          result = client.query_model_request(object_name, 'search_read', filters, { fields: attributes })
+          result.map { |instance| self.class.new(instance) }
         end
 
         def self.find_by(params)

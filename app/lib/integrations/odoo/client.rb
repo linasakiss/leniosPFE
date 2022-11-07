@@ -3,15 +3,16 @@ require 'xmlrpc/client'
 module Integrations
   module Odoo
     class Client
-      def initialize(url, db, username, password)
+      def initialize(url, db, username, password, integration = nil)
         @url = url
         @db = db
         @username = username
         @password = password
+        @integration = integration
       end
 
       def uid
-        @uid ||= ::Odoo.last.uid
+        @uid ||= @integration.uid || ::Odoo.last.uid
       end
 
       def authenticate

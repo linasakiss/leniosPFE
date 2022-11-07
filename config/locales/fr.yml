@@ -308,7 +308,11 @@ fr:
               exists_already: éxiste déjà
         odoo:
           attributes:
+            password:
+              not_valid: n'est pas valide
             url:
+              not_valid: n'est pas valide
+            username:
               not_valid: n'est pas valide
         portal:
           attributes:
