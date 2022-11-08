@@ -12,7 +12,7 @@ module Integrations
       end
 
       def uid
-        @uid ||= @integration.uid || ::Odoo.last.uid
+        @uid ||= @integration&.uid || ::Odoo.last.uid
       end
 
       def authenticate

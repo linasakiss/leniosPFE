@@ -49,7 +49,9 @@ module Api
           :duration,
           :labor_time,
           :order_id,
-          :workorder_id
+          :workorder_id,
+          :total_weight,
+          :unit_weight
         )
       end
     end

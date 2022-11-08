@@ -198,9 +198,12 @@ de:
         product: Artikel
         quality: Qualität
         quantity: Menge (konform)
+        total_weight: Gesamtgewicht
+        total_weight_with_unit: Gesamtgewicht (in kg)
+        unit_weight: Gewichtseinheit
+        unit_weight_with_unit: Gewichtseinheit (in g)
         user: Benutzer
         wastes: Abfall
-        weight: Gewicht
       products:
         Type: Typ
         name: Name

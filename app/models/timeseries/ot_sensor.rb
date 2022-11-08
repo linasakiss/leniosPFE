@@ -3,7 +3,7 @@ module Timeseries
     tags :uuid, :machine_id, :sensor_name
 
     measurements :sensor_value
-    mondatory_attributes :machine_id, :sensor_name, :sensor_value
+    mondatory_attributes :uuid, :machine_id, :sensor_name, :sensor_value
 
     def name
       'ot_sensor'

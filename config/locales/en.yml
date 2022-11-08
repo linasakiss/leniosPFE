@@ -198,9 +198,12 @@ en:
         product: Article
         quality: Quality Rate
         quantity: Qty Compliant
+        total_weight: total weight
+        total_weight_with_unit: total weight (in kg)
+        unit_weight: unit weight
+        unit_weight_with_unit: unit weight (in g)
         user: Operator
         wastes: Waste
-        weight: weight
       products:
         Type: Type
         name: Name

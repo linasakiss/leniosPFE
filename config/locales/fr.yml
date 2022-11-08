@@ -198,9 +198,12 @@ fr:
         product: Article
         quality: Taux de Qualité
         quantity: Qté Conforme
+        total_weight: poids total
+        total_weight_with_unit: poids total (en kg)
+        unit_weight: poids unitaire
+        unit_weight_with_unit: poids unitaire (en g)
         user: Opérateur
         wastes: Déchets
-        weight: poids
       products:
         Type: Type
         name: Nom

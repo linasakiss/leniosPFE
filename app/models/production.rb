@@ -41,7 +41,8 @@ class Production < ApplicationRecord
              :calculate_workorder_produced_quantity,
              :calculate_and_save_consumed_articles,
              :change_wo_estimated_finish_datetime,
-             :calculate_quality_and_performance
+             :calculate_quality_and_performance,
+             :calculate_weight
 
   after_update :check_product_changed?, :run_important_update_callbacks
 
@@ -77,6 +78,17 @@ class Production < ApplicationRecord
     result = result.where(status: params[:status]) if params[:status]
 
     result
+  end
+
+  def calculate_weight
+    return unless saved_changes.include?(:unit_weight) || saved_changes.include?(:total_weight) || saved_changes.include?(:quantity)
+
+    if !unit_weight.nil? && (saved_changes.include?(:unit_weight) || saved_changes.include?(:quantity))
+      self.total_weight = unit_weight * quantity / 1000
+    elsif !total_weight.nil? && (saved_changes.include?(:total_weight) || saved_changes.include?(:quantity))
+      self.unit_weight = total_weight / quantity * 1000
+    end
+    save
   end
 
   def finished_at

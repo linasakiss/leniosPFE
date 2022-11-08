@@ -28,15 +28,20 @@
       <%= component :duration_fields, object: @production %>
 
       <div class="row mb-0">
-        <div class="input-field col s8 m9" style="margin-bottom: 0px;">
+        <div class="input-field col s6 m6" style="margin-bottom: 0px;">
           <i class="material-icons prefix">add_box</i>
           <%= f.number_field :quantity, step: 'any', required: true %>
           <%= f.label :quantity %>
         </div>
         <div class="input-field col s4 m3" style="margin-bottom: 0px;">
           <i class="material-icons prefix">monitor_weight</i>
-          <%= f.number_field :weight, step: 0.001, required: false %>
-          <%= f.label :weight %>
+          <%= f.number_field :total_weight, step: 0.001, required: false %>
+          <%= f.label :total_weight_with_unit %>
+        </div>
+        <div class="input-field col s4 m3" style="margin-bottom: 0px;">
+          <i class="material-icons prefix">monitor_weight</i>
+          <%= f.number_field :unit_weight, step: 0.001, required: false %>
+           <%= f.label :unit_weight_with_unit %>
         </div>
       </div>
       

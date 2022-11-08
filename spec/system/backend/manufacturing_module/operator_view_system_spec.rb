@@ -36,7 +36,7 @@ RSpec.describe 'Operator View', type: :system, js: true do
     fill_in 'duration_hours', with: '2'
     fill_in 'duration_minutes', with: '0'
     fill_in 'production[quantity]', with: '20'
-    fill_in 'production[weight]', with: '0'
+    fill_in 'production[total_weight]', with: '0'
 
     find('.create-prod').click
 

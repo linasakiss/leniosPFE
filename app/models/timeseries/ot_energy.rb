@@ -3,7 +3,7 @@ module Timeseries
     tags :uuid, :machine_id, :name, :unit
 
     measurements :value
-    mondatory_attributes :uuid, :machine_id, :value, :name
+    mondatory_attributes :uuid, :machine_id, :value, :name, :unit
 
     def name
       'ot_energy'

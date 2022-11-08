@@ -9,7 +9,7 @@ RSpec.describe 'Machine show page', type: :system, js: true do
     @user.add_role(:production_admin)
     @products = Array.new(2) { seed_product }
 
-    @production = seed_production(user_id: @user.id, machine: @machine, product: @products[0], date: Time.zone.now - 7.days, quantity: 100, weight: 50, duration: 2.0)
+    @production = seed_production(user_id: @user.id, machine: @machine, product: @products[0], date: Time.zone.now - 7.days, quantity: 100, total_weight: 50, duration: 2.0)
 
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end

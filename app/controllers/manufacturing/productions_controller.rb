@@ -93,7 +93,8 @@ module Manufacturing
         :defective_quantity,
         :workorder_id,
         :number,
-        :weight,
+        :total_weight,
+        :unit_weight,
         wastes_attributes: %i[id product_id quantity unit scrap_quantiy],
         consumed_articles_attributes: %i[id product_id quantity unit]
       ).merge(

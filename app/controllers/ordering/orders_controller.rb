@@ -38,13 +38,13 @@ module Ordering
     def new
       @order = CustomPropertyDecorator.new(Order.new)
       @workorders = @order.workorders.new
-      @products = Product.includes(:prices).where(is_final_product: true)
+      @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
     end
 
     def new_internal
       @order = CustomPropertyDecorator.new(Order.new(internal: true))
       @workorders = @order.workorders.new(internal: true)
-      @products = Product.all
+      @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
     end
 
     def create
@@ -58,15 +58,15 @@ module Ordering
           redirect_to board_orders_path, notice: t('users.sessions.order_notice3')
         end
       else
-        @products = Product.where(is_final_product: true) unless @order.internal
-        @products = Product.all if @order.internal
+        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true) unless @order.internal
+        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true) if @order.internal
         render :new, alert: t('users.sessions.order_alert')
       end
     end
 
     def edit
       @order.copy_clean_workorders_in_demand_line_items!
-      @products = Product.includes(:prices).where(is_final_product: true)
+      @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
       @workorders = @order.clean_workorders
     end
 
@@ -74,7 +74,7 @@ module Ordering
       if @order.update(order_params)
         redirect_to orders_path, notice: t('users.sessions.order_notice4')
       else
-        @products = Product.where(is_final_product: true)
+        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
         render :new, alert: t('users.sessions.order_alert')
       end
     end

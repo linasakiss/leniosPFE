@@ -198,9 +198,12 @@ pt:
         product: Artigo
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
+        total_weight: peso total
+        total_weight_with_unit: peso total (em kg)
+        unit_weight: peso unitário
+        unit_weight_with_unit: peso unitário (em g)
         user: Operador
         wastes: Desperdício
-        weight: peso
       products:
         Type: Gentil
         name: Sobrenome
