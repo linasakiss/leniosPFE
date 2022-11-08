@@ -14,4 +14,4 @@ worker_options[:sleep_delay] = ENV['DELAYED_JOB_SLEEP_DELAY'].to_i if ENV['DELAY
 worker_options[:read_ahead] = ENV['DELAYED_JOB_READ_AHEAD'].to_i if ENV['DELAYED_JOB_READ_AHEAD']
 
 Delayed::Worker.before_fork
-Delayed::Command.new(ARGV).run(Rails.application.class.parent_name, worker_options)
+Delayed::Command.new(ARGV).run(Rails.application.class.module_parent_name, worker_options)
