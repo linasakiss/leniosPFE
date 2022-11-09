@@ -93,7 +93,7 @@
                   </div>
                   <div class="col s4 m4  left-align">
                     <%= consumed_article.label :quantity %>
-                    <%= consumed_article.number_field :quantity, step: 0.0001 %>
+                    <%= consumed_article.number_field :quantity, step: :any%>
                   </div>
                   <div class="col s4 m4 left-align">
                     <%= consumed_article.label :unit %>
