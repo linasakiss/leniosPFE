@@ -99,7 +99,7 @@ class Transaction < ApplicationRecord
   end
 
   def reset_quantities
-    warehouse_product = WarehousesProduct.find_or_create_by(warehouse_id: warehouse_id, product: product_id_was)
+    warehouse_product = WarehousesProduct.find_or_create_by(warehouse_id: warehouse_id, product_id: product_id_was)
     case transaction_type
     when 'in'
       product.quantity -= quantity_was
