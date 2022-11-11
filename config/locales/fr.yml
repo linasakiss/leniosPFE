@@ -1898,8 +1898,10 @@ fr:
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
         delivered_products: Articles Livrés
         deliveries: Livraisons
+        downtimes: Temps d’arrêt
         edit_order: Modifier la commande
         no_deliveries: Aucune Livraison n'a été deja faite pour cette commande.
+        no_downtimes: Aucune downtimes n'a été deja faite pour cette commande.
         no_item_order: Aucun Article commandé
         no_productions: Aucune Productions n'a été deja faite pour cette commande.
         ordered_products: Articles commandés

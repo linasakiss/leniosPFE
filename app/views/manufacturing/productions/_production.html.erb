@@ -5,7 +5,7 @@
     <td><%= production.translated_date %></td>
     <td><%= formatted_number production.quantity %></td>
     <td><%= formatted_number production.total_weight || 'N/A' %></td>
-    <td><%= production.duration %></td>
+    <td><%= production.human_readable_duration %></td>
     <td><%= "#{production.user.try(:firstname) } #{production.user.try(:lastname) }" %></td>
     <td><%= production&.workorder&.order&.beautiful_number.presence || production&.order&.beautiful_number %></td>
     <td><%= production&.machine.try(:name) %></td>

@@ -1898,8 +1898,10 @@ en:
         delete_confirmation: Are you sure to delete this order? all production and delivery reports will be deleted
         delivered_products: Items Delivered
         deliveries: Deliveries
+        downtimes: Downtimes
         edit_order: Edit order
         no_deliveries: No delivery has already been made for this order.
+        no_downtimes: No downtimes have already been made for this order.
         no_item_order: No Item ordered
         no_productions: No Productions have already been made for this order.
         ordered_products: Items ordered

@@ -1898,8 +1898,10 @@ pt:
         delete_confirmation: Tem certeza de que deseja excluir este pedido? todos os relatórios de produção e entrega serão excluídos
         delivered_products: Itens entregues
         deliveries: Entregas
+        downtimes: Tempo de inatividade
         edit_order: Editar pedido
         no_deliveries: Nenhuma entrega já foi feita para este pedido.
+        no_downtimes: Nenhum tempo de inatividade já foi feito para este pedido.
         no_item_order: Nenhum item pedido
         no_productions: Nenhuma produção já foi feita para este pedido.
         ordered_products: Itens Encomendas

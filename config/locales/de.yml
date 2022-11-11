@@ -1582,7 +1582,7 @@ de:
         notice: Anlage / Station wurde erfolgreich gelöscht
       downtimes:
         downtimes: Liste der Ausfallzeiten
-        no_downtimes: Keine Ausfallzeiten für den ausgewählten Zeitraum
+        no_downtimes: Für diese Bestellung wurden noch keine Downtimes durchgeführt.
       edit:
         back: Zurück
         panel_heading: Station bearbeiten
@@ -1898,8 +1898,10 @@ de:
         delete_confirmation: Möchten Sie diese Bestellung wirklich löschen? Alle Produktions- und Lieferberichte werden gelöscht
         delivered_products: Gelieferte Artikel
         deliveries: Lieferungen
+        downtimes: Ausfallzeiten
         edit_order: Bestellung ändern
         no_deliveries: Für diese Bestellung liegt noch keine Lieferung vor.
+        no_downtimes: Für diesen Auftrag wurden noch keine Ausfallzeiten vorgenommen.
         no_item_order: Kein Artikel bestellt
         no_productions: Zu dieser Bestellung liegt bislang kein Produktionsbericht vor.
         ordered_products: Artikel bestellt
