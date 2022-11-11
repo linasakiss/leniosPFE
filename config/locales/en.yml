@@ -355,7 +355,7 @@ en:
       company_type: type of company
       customer: Customer
       delivery_note: Delivery Note
-      downtime: Break time
+      downtime: Downtime
       downtime_issue: Type of stop
       goal: Objective
       inventory:

@@ -54,7 +54,7 @@ class Downtime < ApplicationRecord
   def associate_workorders
     return unless complete?
 
-    workorders << machine.workorders
+    workorders << machine.current_production_workorders
   end
 
   def self.parse_duration_to_float(hh, mm)

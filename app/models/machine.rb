@@ -43,6 +43,15 @@ class Machine < ApplicationRecord
     result
   end
 
+  def current_production_workorders
+    current_wos = workorders.where(status: %w[production stopping paused])
+    return current_wos if current_wos.any?
+
+    return [workorders.first] if workorders.first
+
+    []
+  end
+
   def products
     operations_machines.map(&:product)
   end

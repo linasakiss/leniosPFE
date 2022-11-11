@@ -35,6 +35,9 @@ delayed_jobs:
 rails:
 	bundle exec rails s
 
+rails_dev:
+	bin/dev
+
 # Build Helm Chart
 build_chart:
 	@echo "Building the Helm Chart ..."; \

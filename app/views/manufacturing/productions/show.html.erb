@@ -101,6 +101,8 @@
   </div>
 </div>
 
+<%= render 'manufacturing/machines/downtimes' %>
+
 <%= render 'consumed_articles' %>
 <%= render 'wastes' %>
 <%= render 'sensors' if @current_company.connected_factory %>

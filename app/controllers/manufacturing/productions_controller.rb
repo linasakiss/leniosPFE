@@ -5,10 +5,16 @@ module Manufacturing
     before_action :set_since_till_params
 
     def index
-      @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 50)
+      @productions =
+        if current_user.has_role? :production
+          Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(user: current_user).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
+        else
+          Production.includes(:product, :user, :machine, order: :customer, workorder: :order).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
+        end
     end
 
     def show
+      @downtimes = @production&.workorder_id ? Downtime.includes(:workorders).where(workorders: { id: @production&.workorder_id }).where('DATE(end_datetime) >= ? AND DATE(end_datetime) <= ?', @production.date.beginning_of_day, @production.date.end_of_day).order(end_datetime: :desc).paginate(page: params[:page], per_page: 100) : Downtime.none.paginate(page: params[:page], per_page: 100)
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
       @sensors = ot_sensor.where_production(@production, machine_id: @production.machine_id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
       ot_energy = Timeseries::OtEnergy.new(@current_company.subdomain)
