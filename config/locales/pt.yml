@@ -756,6 +756,8 @@ pt:
         stock_management: Gestão de inventário
         supply: Fornecer
         supply_management: Gestão de suprimentos e fornecedores
+      operator_page:
+        no_workorders_assigned: Ainda não há ordens de produção.
       pending_user:
         message: Seu usuário deve ser validado por um dos administradores desta conta.
         notify_admins: Notificar administradores

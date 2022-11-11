@@ -14,12 +14,13 @@ module Integrations
           Apartment::Tenant.switch!(@company.subdomain)
           Integrations::Odoo::Models::ManufacturingOrder.all.each do |mo|
             leanios_product = SyncProduct.new(@company).call(mo.product_id[0])
-            SyncBom.new(@company).call(leanios_product)
+            odoo_product = Integrations::Odoo::Models::Product.find(mo.product_id[0])
+            SyncBom.new(@company).call(leanios_product, odoo_product)
             Order.find_or_initialize_by(reference: mo.id) do |order|
               order.internal = true
               order.duedate = mo.date_planned_start
               order.note = mo.name
-              order.workorders.build(product: leanios_product, quantity: mo.product_qty)
+              order.workorders.build(product: leanios_product, quantity: mo.product_qty, internal: true)
               order.save if order.changed?
             end
           end

@@ -14,7 +14,7 @@ module Integrations
           Apartment::Tenant.switch!(@company.subdomain)
 
           odoo_product = Integrations::Odoo::Models::Product.find(product) if product.is_a?(Integer)
-          leanios_product = Product.find_or_create_by(reference: odoo_product&.id)
+          leanios_product = Product.find_or_initialize_by(reference: odoo_product&.id.to_s)
           leanios_product.name = odoo_product.name
           leanios_product.code = odoo_product.barcode
           leanios_product.weight = odoo_product.weight
@@ -23,7 +23,7 @@ module Integrations
           if odoo_product.attributes.include?('used_in_bom_count')
             if odoo_product.used_in_bom_count.positive? && odoo_product.bom_count.positive?
               leanios_product.is_semi_finished = true
-            elsif product.bom_count.positive?
+            elsif odoo_product.bom_count.positive?
               leanios_product.is_final_product = true
             else
               leanios_product.is_component = true
@@ -40,12 +40,12 @@ module Integrations
         private
 
         def update_prices(leanios_product, odoo_product)
-          if odoo_product&.list_price&.positive? && (odoo_product.list_price != leanios_product.sell_price)
-            leanios_product.add_sell_price(odoo_product.list_price)
-          end
+          # if odoo_product&.list_price&.positive? && (odoo_product.list_price != leanios_product.sell_price)
+          #   leanios_product.add_sell_price(odoo_product.list_price)
+          # end
           return unless odoo_product&.standard_price&.positive?
 
-          leanios_product.add_buy_price(odoo_product.standard_price) if odoo_product.standard_price != leanios_product.buy_price
+          leanios_product.add_buy_price(odoo_product.standard_price) if odoo_product.standard_price != leanios_product.buy_price && leanios_product.id
         end
       end
     end

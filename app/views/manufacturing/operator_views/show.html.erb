@@ -5,6 +5,8 @@
   <%= bc_link t('backend.breadcrumb.workorders.board'), production_board_path %>
   <%= bc_link @machine.name %>
 <% end %>
+
+<meta http-equiv="refresh" content="220" id="refresh-page-tag">
   
 <div class="row operator-view mb-0">
   <div class="production col s12 l9 xl10 push-l3 push-xl2 pl-1 p-8">
@@ -58,8 +60,6 @@
     </div>
   </div>
 </div>
-
-<meta http-equiv="refresh" content="220" id="refresh-page-tag">
 
 <!-- ADD this for (remote) modal production forms -->
 <div id="production-modal" class="modal remote-modal">

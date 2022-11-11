@@ -2,27 +2,35 @@ module Integrations
   module Odoo
     module Models
       class Product < Base
-        ATTRIBUTES = %w[id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id].freeze
+        ATTRIBUTES = %w[id product_tmpl_id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id type].freeze
         attr_accessor(*ATTRIBUTES)
+
+        def product_template
+          Integrations::Odoo::Models::ProductTemplate.find(product_tmpl_id[0])
+        end
+
+        def uom
+          Integrations::Odoo::Models::UnitOfMesure.find(uom_id[0])
+        end
 
         def self.object_attributes
           if odoo_integration&.installed_modules&.include?('mrp')
-            %w[id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id]
+            %w[id product_tmpl_id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id type]
           else
-            %w[id name barcode weight qty_available standard_price list_price uom_id]
+            %w[id product_tmpl_id name barcode weight qty_available standard_price list_price uom_id type]
           end
         end
 
         def object_attributes
           if odoo_integration&.installed_modules&.include?('mrp')
-            %w[id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id]
+            %w[id product_tmpl_id name barcode weight qty_available standard_price list_price bom_count used_in_bom_count uom_id type]
           else
-            %w[id name barcode weight qty_available standard_price list_price uom_id]
+            %w[id product_tmpl_id name barcode weight qty_available standard_price list_price uom_id type]
           end
         end
 
         def self.object_name
-          'product.template'
+          'product.product'
         end
       end
     end

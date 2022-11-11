@@ -756,6 +756,8 @@ de:
         stock_management: Lagerverwaltung
         supply: EINKAUF
         supply_management: Einkauf und Lieferantenverwaltung
+      operator_page:
+        no_workorders_assigned: Noch keine Fertigungsaufträge.
       pending_user:
         message: Ihr Nutzer muss von einem Administrator bestätigt werden.
         notify_admins: Administratoren benachrichtigen

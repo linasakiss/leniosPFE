@@ -58,6 +58,7 @@ Rails.application.routes.draw do
   constraints(Constraints::SubdomainRequired) do
     # Pages
     root 'backend/pages#index'
+    get 'operator_page', to: 'backend/pages#operator_page'
 
     get 'pending_user', to: 'backend/pages#pending_user'
 

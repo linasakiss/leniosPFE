@@ -756,6 +756,8 @@ en:
         stock_management: Inventory management
         supply: Supply
         supply_management: Supply and supplier management
+      operator_page:
+        no_workorders_assigned: No manufacturing orders yet.
       pending_user:
         message: Your user must be validated by one of the administrators of this account.
         notify_admins: Notify administrators

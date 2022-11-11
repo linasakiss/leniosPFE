@@ -756,6 +756,8 @@ fr:
         stock_management: Gestion de stock
         supply: Approvisionnement
         supply_management: Gestion des appros et des fournisseurs
+      operator_page:
+        no_workorders_assigned: Aucun ordre de Fabrication pour l'instant.
       pending_user:
         message: Votre utilisateur doit être valider par l'un des administrateurs de ce compte.
         notify_admins: Notifier les administrateurs

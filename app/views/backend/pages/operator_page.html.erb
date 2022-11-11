@@ -1,0 +1,28 @@
+<meta http-equiv="refresh" content="220" id="refresh-page-tag">
+
+<div class="panel">
+  <div class="panel-body">
+    <% if @workorders.any? %>
+      <% @workorders.each do |wo| %>
+        <div class="card rounded-xl dark:bg-darkelement">
+          <div class="grid grid-cols-2 lg:grid-cols-4 p-2 pl-4 pr-4 gap-2 ">
+            <span class="mt-2"><%= wo.product.name %></span>
+            <span class="p-1 bg-amber-500 rounded-lg text-white w-fit h-fit mt-1"><%= wo.machine&.name %></span>
+            <div class="right inline-block mt-3">
+              <span class="text-sm font-semibold inline-block text-gray-400 lg:right">
+                <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('manufacturing.workorders.workorder.tooltip.already_produced') %>"><%= formatted_number wo.produced_quantity %></span> |
+                <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('manufacturing.workorders.workorder.tooltip.ordered_quantity') %>"><%=  formatted_number wo.quantity %></span>
+              </span>
+            </div>
+            <div class="lg:right">
+              <div class="<%= duedate_to_color(wo.order.duedate) %> px-2 py-1 ml-1 inline-block rounded mt-2 text-white"><%= l(wo.order.duedate, format: '%d %b') %> </div>
+              <%= link_to icon('play_arrow'), operator_view_path(wo.machine_id), class: 'btn-floating btn-small waves-effect waves-light right' %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <%= t('.no_workorders_assigned') %>
+    <% end %>
+  </div>
+</div>

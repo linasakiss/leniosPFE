@@ -1,5 +1,6 @@
 module Backend
   class TransactionsController < BackendController
+    before_action :check_stock_permissions!
     before_action :set_warehouse, only: %i[show index new create new_in_place edit update destroy]
     before_action :set_transaction_by_product, only: [:show]
     before_action :set_transaction, only: %i[edit update destroy]

@@ -34,7 +34,7 @@ module ProductionsHelper
 end
 
 def workorder_status(workorder)
-  'text-gray-600 bg-gray-200 text-green-600 bg-green-200 text-red-600 bg-red-200' # rubocop:disable Lint/Void: Literal
+  'text-gray-600 bg-gray-200 bg-gray-500 text-green-600 bg-green-200 text-red-600 bg-red-200' # rubocop:disable Lint/Void: Literal
   content_tag :span, class: "text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-#{workorder_status_to_color(workorder.status)}-600 bg-#{workorder_status_to_color(workorder.status)}-200" do
     workorder.status
   end

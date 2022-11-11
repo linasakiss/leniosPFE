@@ -3,10 +3,10 @@ module Integrations
     module Models
       # Bill of Material | in leanios we call it product struture or Nomenclature
       class Bom < Base
-        ATTRIBUTES = %w[id product_tmpl_id code bom_line_ids].freeze
+        ATTRIBUTES = %w[id product_tmpl_id code bom_line_ids product_qty].freeze
         attr_accessor(*ATTRIBUTES)
 
-        def self.where_product(product_id)
+        def self.where_product_template(product_id)
           result = client.query_model_request(object_name, 'search_read', [['product_tmpl_id', '=', product_id]], { fields: ATTRIBUTES })
           result.map { |instance| new(instance) }
         end

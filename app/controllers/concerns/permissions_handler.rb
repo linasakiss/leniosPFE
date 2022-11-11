@@ -9,6 +9,7 @@ module PermissionsHandler
     helper_method :check_ordering_permissions!
     helper_method :check_supply_permissions!
     helper_method :check_portals_permissions!
+    helper_method :check_stock_permissions!
     helper_method :user_has_role_admin?
     helper_method :user_has_role_stock?
     helper_method :user_has_role_production?

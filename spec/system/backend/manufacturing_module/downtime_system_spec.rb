@@ -8,7 +8,7 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
     seed_machines
     seed_downtime_issue
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @user.add_role(:production)
+      @user.add_role(:production_admin)
       @user.save
     end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
