@@ -5,6 +5,7 @@ class Production < ApplicationRecord
 
   store_attributes :ot_data do
     good_parts_last_counter_value Integer, default: 0
+    user_weight String, default: ''
   end
 
   enum status: { complete: 0, open: 1 }
@@ -38,11 +39,11 @@ class Production < ApplicationRecord
   after_create :check_date, :assign_number, :apply_company_automation_settings
 
   after_save :assign_workorder,
+             :calculate_weight,
              :calculate_workorder_produced_quantity,
              :calculate_and_save_consumed_articles,
              :change_wo_estimated_finish_datetime,
-             :calculate_quality_and_performance,
-             :calculate_weight
+             :calculate_quality_and_performance
 
   after_update :check_product_changed?, :run_important_update_callbacks
 
@@ -83,10 +84,20 @@ class Production < ApplicationRecord
   def calculate_weight
     return unless saved_changes.include?(:unit_weight) || saved_changes.include?(:total_weight) || saved_changes.include?(:quantity)
 
-    if !unit_weight.nil? && (saved_changes.include?(:unit_weight) || saved_changes.include?(:quantity))
-      self.total_weight = unit_weight * quantity / 1000
-    elsif !total_weight.nil? && (saved_changes.include?(:total_weight) || saved_changes.include?(:quantity))
-      self.unit_weight = total_weight / quantity * 1000
+    if user_weight.blank?
+      calculate_unit_weight_or_total_weight
+    else
+      user_weight == 'unit_weight' ? update_column(:total_weight, unit_weight * quantity / 1000) : update_column(:unit_weight, total_weight / quantity * 1000)
+    end
+  end
+
+  def calculate_unit_weight_or_total_weight
+    if saved_changes.include?(:total_weight)
+      update_column(:unit_weight, total_weight / quantity * 1000)
+      self.user_weight = 'total_weight'
+    elsif saved_changes.include?(:unit_weight)
+      update_column(:total_weight, unit_weight * quantity / 1000)
+      self.user_weight = 'unit_weight'
     end
     save
   end
@@ -175,6 +186,8 @@ class Production < ApplicationRecord
   def calculate_and_save_consumed_articles
     return unless complete?
 
+    total_kg_proportion = product.final_product_associations.where(unit: %w[kg KG Kg Kg]).sum(:proportion)
+
     product.final_product_associations.includes(:component).find_each do |association|
       waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
       scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
@@ -192,7 +205,7 @@ class Production < ApplicationRecord
           consumed_quantity = consumed_article.quantity || (association.proportion * quantity)
           consumed_article.attributes = { quantity: consumed_quantity, scrap_rate: (waste_quantity / consumed_quantity), unit: association.unit, cost: (consumed_quantity * price) }
         else
-          consumed_quantity = association.proportion.present? && quantity.present? ? quantity * association.proportion : 0
+          consumed_quantity = calculate_consumed_quantity(association, total_kg_proportion)
           total_consumed_quantity = consumed_quantity + waste_quantity + scrap_quantity + consumed_defective_quantity
           consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (waste_quantity / total_consumed_quantity), unit: association.unit, cost: (total_consumed_quantity * price) }
         end
@@ -234,6 +247,14 @@ class Production < ApplicationRecord
 
     calculate_consumed_electricity&.each do |_name, datapoints|
       update_column(:consumed_electricity, datapoints.map { |_key, value| value }.sum.round(3))
+    end
+  end
+
+  def calculate_consumed_quantity(association, total_kg_proportion)
+    if %w[kg KG Kg Kg].include?(association.unit) && total_weight
+      total_weight * association.proportion / total_kg_proportion
+    else
+      association.proportion.present? && quantity.present? ? quantity * association.proportion : 0
     end
   end
 

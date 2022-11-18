@@ -19,8 +19,11 @@ RSpec.describe 'Operator View', type: :system, js: true do
       @user.save
       @order.workorders.create!(product: @product, quantity: 30, user_id: @user.id, status: :pending)
       @order.workorders.create!(product: @product, quantity: 30, user_id: @user.id, machine_id: @machine.id, status: :pending)
+      @component = create(:raw_material)
+      @component2 = create(:raw_material)
+      @association = seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 0.3, unit: 'kg')
+      @association2 = seed_association(component_id: @component2.id, final_product_id: @product.id, proportion: 0.12, unit: 'kg')
     end
-
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -36,7 +39,6 @@ RSpec.describe 'Operator View', type: :system, js: true do
     fill_in 'duration_hours', with: '2'
     fill_in 'duration_minutes', with: '0'
     fill_in 'production[quantity]', with: '20'
-    fill_in 'production[total_weight]', with: '0'
 
     find('.create-prod').click
 
@@ -65,6 +67,59 @@ RSpec.describe 'Operator View', type: :system, js: true do
     sleep(0.5)
     within '#machine-downtimes' do
       expect(page).to have_text(@downtime_issue.name)
+    end
+  end
+
+  it 'enable user to create production with total_weight' do
+    visit operator_view_path(@machine.id)
+
+    find('.start-prod').click
+
+    find('.add-production').click
+
+    fill_in 'production[date]', with: Time.zone.now
+    fill_in 'production_number', with: '0003'
+    fill_in 'duration_hours', with: '1'
+    fill_in 'duration_minutes', with: '0'
+    fill_in 'production[quantity]', with: '23'
+    fill_in 'production[total_weight]', with: '12'
+
+    find('.create-prod').click
+
+    visit production_path(1)
+    expect(page).to have_text('12 kg')
+    expect(page).to have_text('521,739 g')
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(ConsumedArticle.last.quantity.round(5)).to eq(3.42857)
+      expect(ConsumedArticle.first.quantity.round(5)).to eq(8.57143)
+    end
+  end
+
+  it 'enable user to create production with unit_weight' do
+    visit operator_view_path(@machine.id)
+
+    find('.start-prod').click
+
+    find('.add-production').click
+
+    fill_in 'production[date]', with: Time.zone.now
+    fill_in 'production_number', with: '0004'
+    fill_in 'duration_hours', with: '0'
+    fill_in 'duration_minutes', with: '30'
+    fill_in 'production[quantity]', with: '13'
+    fill_in 'production[unit_weight]', with: '430'
+
+    find('.create-prod').click
+
+    visit production_path(1)
+
+    expect(page).to have_text('5,59 kg')
+    expect(page).to have_text('430 g')
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(ConsumedArticle.last.quantity.round(5)).to eq(1.59714)
+      expect(ConsumedArticle.first.quantity.round(5)).to eq(3.99286)
     end
   end
 end
