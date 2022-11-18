@@ -56,30 +56,30 @@
   </div>
 
   <div id="tab-<%= order.id %>-2">
-      <div class="row">
-        <ul id="tabs-<%= order.id %>2-1" class="tabs tabs-fixed-width">
-          <li class="tab"><a href="#tab-<%= order.id %>-2-1-1"><%= icon('settings_applications', 'vertical-mid-align') %> <%= t('.productions') %> </a></li>
-          <li class="tab"><a href="#tab-<%= order.id %>-2-1-2"><%= icon('trending_down', 'vertical-mid-align') %> <%= t('.downtimes') %> </a></li>
-        </ul>
-      </div>
+    <div class="row">
+      <ul id="tabs-<%= order.id %>2-1" class="tabs tabs-fixed-width">
+        <li class="tab"><a href="#tab-<%= order.id %>-2-1-1"><%= icon('settings_applications', 'vertical-mid-align') %> <%= t('.productions') %> </a></li>
+        <li class="tab"><a href="#tab-<%= order.id %>-2-1-2"><%= icon('trending_down', 'vertical-mid-align') %> <%= t('.downtimes') %> </a></li>
+      </ul>
+    </div>
     <div id="tab-<%= order.id %>-2-1-1">
       <% if @productions.any? %>
-      <div class="row">
-        <%= link_to icon('settings_applications', 'left') + "+ " + t('.add_production'),
-                    new_production_path(order_id: order.id),
-                    style:"background-color:##{ order.color }",
-                    class: 'btn' %>
-      </div>
-      <table class="responsive-table">
-        <%= render 'manufacturing/productions/header' %>
-          <% @productions.each do |production| %>
-            <%= render 'manufacturing/productions/production', production: production %>
-          <% end %>
-      </table>
-      <% else %>
         <div class="row">
-          <br><%= t('.no_productions')%>
+          <%= link_to icon('settings_applications', 'left') + "+ " + t('.add_production'),
+                      new_production_path(order_id: order.id),
+                      style:"background-color:##{ order.color }",
+                      class: 'btn' %>
         </div>
+        <table class="responsive-table">
+          <%= render 'manufacturing/productions/header' %>
+            <% @productions.each do |production| %>
+              <%= render 'manufacturing/productions/production', production: production %>
+            <% end %>
+        </table>
+        <% else %>
+          <div class="row">
+            <br><%= t('.no_productions')%>
+          </div>
       <% end %>
     </div>
 
@@ -100,6 +100,7 @@
         </div>
       <% end %>
     </div>
+  </div>
 
   <div id="tab-<%= order.id %>-3">
     <div class="row">
