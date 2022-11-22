@@ -1,4 +1,4 @@
-<div class="panel mt-4 lg:col-span-2" id="production-per-user">
+<div class="panel mt-1 lg:col-span-2" id="production-per-user">
   <div class="panel-heading">
     <h4><%= t('.production_per_operator') %></h4>
 
@@ -19,7 +19,7 @@
       <% end %>
     </div>
 
-    <%= column_chart @productions_per_user, library: { animation: { easing: 'easeOutQuart' } }, height: "230px", zeros: true, donut: true, remote: true, download: { filename: chart_file_name } %>
+    <%= column_chart @productions_per_user, library: { animation: { easing: 'easeOutQuart' } }, height: "180px", zeros: true, library: { pieSliceText: 'value' }, remote: true, download: { filename: chart_file_name } %>
     <table class="table-auto">
       <thead>
         <tr>

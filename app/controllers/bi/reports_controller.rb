@@ -38,6 +38,18 @@ module Bi
       daily_production = Production.joins(:product).where('products.is_final_product = ?', 'true').group_by_day(:date).filtred_params(params).sum(:quantity)
       average_production = daily_production.map { |k, _v| [k, (daily_production.values.sum / daily_production.values.count).round] }
       @daily_production = [{ name: t('.daily_production'), data: daily_production }, { name: t('.average_production'), data: average_production }]
+
+      downtimes = Downtime.group_by_day(:end_datetime).filtred_params(params).sum(:duration)
+
+      @downtimes = DowntimeIssue.joins(:downtimes).where(downtimes: { end_datetime: ((params[:since])..(params[:till])) }).uniq.map do |downtime_issue|
+        data = downtimes.map do |k, _v|
+          [l(k, format: :short), Downtime.where(end_datetime: ((k.beginning_of_day)..(k.end_of_day))).where(downtime_issue: downtime_issue).sum(:duration)]
+        end
+        {
+          name: downtime_issue.safe_name,
+          data: data
+        }
+      end
       render partial: 'daily_production'
     end
 

@@ -1180,6 +1180,7 @@ fr:
       daily_production:
         average_production: Production Moyenne
         daily_production: Production Journalière
+        downtimes_title: Arrêts (en H)
       daily_productions_per_machine:
         title: Production journalière par Ligne / Machine
       monthly_goal_rate:

@@ -1180,6 +1180,7 @@ pt:
       daily_production:
         average_production: Produção média
         daily_production: Produção diária
+        downtimes_title: Paradas (em H)
       daily_productions_per_machine:
         title: Produção diária por Linha/Máquina
       monthly_goal_rate:

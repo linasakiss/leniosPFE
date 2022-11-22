@@ -100,7 +100,7 @@ en:
         name: Desig. Objective
         target: Objective
       inventory:
-        agree: To validate
+        agree: validate
         bad_quantity: Quantity threshold to mark in red
         balance_accuracy: Precision
         confirmed: confirmed?
@@ -1180,6 +1180,7 @@ en:
       daily_production:
         average_production: Average Production
         daily_production: Daily Production
+        downtimes_title: Downtimes (in H)
       daily_productions_per_machine:
         title: Daily production per Line / Machine
       monthly_goal_rate:
@@ -1190,19 +1191,19 @@ en:
         excluded_resources: excluded families
         production_per_family: Production by item family
         total: Total
-        update: To validate
+        update: validate
       productions_per_machine:
         exclude_description: Exclude lines or machines from the report
         excluded_resources: Excluded Lines or Machines
         production_per_machine: Production by Line / Machine
         total: Total
-        update: To validate
+        update: validate
       productions_per_user:
         exclude_description: Exclude Operators or Teams from the report
         excluded_resources: Excluded Operators or Teams
         production_per_operator: Production by Team / Operator
         total: Total
-        update: To validate
+        update: validate
       topdowntime:
         topdowntime: Main downtimes
     shared:

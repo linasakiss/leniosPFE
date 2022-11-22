@@ -136,3 +136,27 @@ function load_qrcode_scanner(){
     "reader", { fps: 10, qrbox: {width: 310, height: 220} });
     html5QrcodeScanner.render(eval("<%= local_assigns[:callback] %>"));
 }
+
+function initialize_full_screen(){
+  var elem = document.getElementById("fullScreenBoard");
+  if((window.fullScreen) ||
+   (window.innerWidth == screen.width && window.innerHeight == screen.height)) {
+      elems = document.getElementsByClassName('machine-div')
+      const testDivs = Array.prototype.filter.call(
+        elems,
+        (elem) => {
+          elem.classList.remove('l6'),
+          elem.classList.add('l3');
+        }
+      );
+    }else {
+      elems = document.getElementsByClassName('machine-div')
+      const testDivs = Array.prototype.filter.call(
+        elems,
+        (elem) => {
+          elem.classList.remove('l3'),
+          elem.classList.add('l6');
+        }
+      );
+    }
+}

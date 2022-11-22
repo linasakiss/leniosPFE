@@ -3,13 +3,16 @@
   <%= bc_link t('backend.breadcrumb.bi') %>
 <% end %>
 
+<%= content_for :container_fluid do %>use container fluid<% end %>
+
 <%= render 'subnav', search_path: bi_path , compare_feature: false %>
 
 <%= render 'navigation' %>
 
+
 <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
 
-<div class="grid grid-cols-1 lg:grid-cols-4 gap-2">
+<div class="grid grid-cols-1 lg:grid-cols-6 gap-2" id="fullScreenBoard">
   <%= render_async bi_reports_productions_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_productions_per_family_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
@@ -19,3 +22,4 @@
 </div>
 
 <%= content_for :render_async %>
+<%= component :fullscreen_button, class: 'fixed' %>

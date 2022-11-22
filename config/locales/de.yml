@@ -1180,6 +1180,7 @@ de:
       daily_production:
         average_production: Durchschnittliche Produktion
         daily_production: Tägliche Produktion
+        downtimes_title: Haltestellen (in H)
       daily_productions_per_machine:
         title: Tägliche Produktion per Linie / Maschine
       monthly_goal_rate:

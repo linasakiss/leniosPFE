@@ -57,7 +57,7 @@ class Odoo < Integration
   end
 
   def on_waste_create_callbacks(waste)
-    Integrations::Odoo::Models::Scrap.create(name: "SP/#{waste.production.batch_number}", product_uom_id: 1, product_id: waste.product.reference, scrap_qty: waste.quantity, state: 'draft') if waste.product.reference && waste.quantity.positive?
+    Integrations::Odoo::Models::Scrap.create(name: "SP/#{waste.production.batch_number}", product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0], product_id: waste.product.reference, scrap_qty: waste.quantity, state: 'draft') if waste.product.reference && waste.quantity.positive?
   end
 
   def on_waste_update_callbacks(waste)
