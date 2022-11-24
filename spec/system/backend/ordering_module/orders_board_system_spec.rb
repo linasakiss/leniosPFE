@@ -248,4 +248,21 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     expect(page).to have_text('export_to')
     expect(page).to have_text('Germany')
   end
+
+  it 'enable user to add delivered_order from order show' do
+    seed_order(@customer)
+    seed_warehouse
+    seed_product
+    @order.update(step: 'stocked')
+    visit "orders/#{@order.id}"
+    click_on ' Livraisons'
+    click_on '+ Ajouter Un bon de livraison'
+    select @warehouse.name, from: 'delivery_note_warehouse_id'
+    fill_in 'delivery_note[duedate]',	with: Time.zone.today
+    select @product.name, from: 'delivery_note_transactions_attributes_replace_this_product_id'
+    fill_in 'delivery_note[transactions_attributes][replace_this][quantity]',	with: 100
+    click_button 'commit'
+
+    expect(page).to have_text('Le bon de livraison a été créé avec succès')
+  end
 end

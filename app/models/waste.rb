@@ -10,8 +10,8 @@ class Waste < ApplicationRecord
   attribute :wastable, default: false
   attribute :scrapable, default: false
 
-  after_commit :on_create_integartions_callbacks, on: [:create]
   after_commit :on_update_integartions_callbacks, on: [:update]
+  before_create :on_create_integartions_callbacks
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

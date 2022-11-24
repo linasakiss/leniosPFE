@@ -18,7 +18,8 @@ en:
         name: App name
         user: User
       association:
-        flat: Flatrate
+        flat: Flat
+        non_conformity_consumable: Non conformity consumable
         proportion: Proportion
         scrapable: Presence of Fall
         unit: Unity
@@ -1895,7 +1896,7 @@ en:
       order:
         archive: Archive
       order_extended:
-        add_delivery_note: Add a delivery note"
+        add_delivery_note: Add a delivery note
         add_production: Add Production
         articles: Items
         delete_confirmation: Are you sure to delete this order? all production and delivery reports will be deleted

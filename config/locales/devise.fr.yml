@@ -86,7 +86,7 @@ fr:
       new:
         sign_in: Connexion
       reset_password: Réinitialiser le mot de passe
-      signed_in: Se connecter.
+      signed_in: Connecté(e).
       signed_out: Déconnecté(e).
     shared:
       links:

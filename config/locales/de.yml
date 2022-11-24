@@ -19,6 +19,7 @@ de:
         user: Benutzer
       association:
         flat: Flach
+        non_conformity_consumable: Nicht konformes Verbrauchsmaterial
         proportion: Mengenverhältnis
         scrapable: Unvermeidbarer Ausschuss
         unit: Einheit

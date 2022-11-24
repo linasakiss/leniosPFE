@@ -37,6 +37,11 @@ module Integrations
           new(result.first) if result.any?
         end
 
+        def self.find_or_create_by(params)
+          instance = where(params)&.first
+          instance || find(create(params))
+        end
+
         def self.create(params)
           client.create_model_request(object_name, params)
         end

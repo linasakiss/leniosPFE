@@ -14,7 +14,7 @@
     <% end %>
      <%= f.hidden_field :product, value: product %>
     <br>
-    <div class="grid grid-cols-4 gap-2">
+    <div class="grid grid-cols-5 gap-2">
         <label>
             <%= f.check_box :flat %>
             <span><b><%= f.label :flat %> </b></span>
@@ -23,6 +23,11 @@
         <label>
             <%= f.check_box :wastable %>
             <span><b><%= f.label :wastable %> </b></span>
+        </label>
+
+        <label>
+            <%= f.check_box :non_conformity_consumable %>
+            <span><b><%= f.label :non_conformity_consumable %> </b></span>
         </label>
 
         <label>

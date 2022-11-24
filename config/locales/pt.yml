@@ -19,6 +19,7 @@ pt:
         user: Do utilizador
       association:
         flat: Forfetária
+        non_conformity_consumable: Consumíveis não conformes
         proportion: Proporção
         scrapable: Presença de outono
         unit: Unidade
@@ -1895,7 +1896,7 @@ pt:
       order:
         archive: Arquivo
       order_extended:
-        add_delivery_note: Adicionar uma nota de entrega"
+        add_delivery_note: Adicionar uma nota de entrega
         add_production: Adicionar produção
         articles: Itens
         delete_confirmation: Tem certeza de que deseja excluir este pedido? todos os relatórios de produção e entrega serão excluídos

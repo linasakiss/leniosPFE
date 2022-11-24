@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_11_11_103153) do
+ActiveRecord::Schema.define(version: 2022_11_17_091550) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -106,6 +106,7 @@ ActiveRecord::Schema.define(version: 2022_11_11_103153) do
     t.boolean "variable_consumption", default: false
     t.boolean "scrapable", default: false
     t.boolean "flat"
+    t.boolean "non_conformity_consumable", default: false
   end
 
   create_table "batches", force: :cascade do |t|
@@ -806,6 +807,8 @@ ActiveRecord::Schema.define(version: 2022_11_11_103153) do
     t.jsonb "data", default: "{}", null: false
     t.bigint "demand_line_item_id"
     t.jsonb "consumed_article_id", default: [], null: false
+    t.string "name"
+    t.string "reference"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"

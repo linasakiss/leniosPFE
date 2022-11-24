@@ -19,6 +19,7 @@ fr:
         user: Utilisateur
       association:
         flat: Forfaitaire
+        non_conformity_consumable: consommable non conforme
         proportion: Proportion
         scrapable: Présence de Chute
         unit: Unité
@@ -1895,7 +1896,7 @@ fr:
       order:
         archive: Archiver
       order_extended:
-        add_delivery_note: Ajouter Un bon de livraison"
+        add_delivery_note: Ajouter Un bon de livraison
         add_production: Ajouter une Production
         articles: Articles
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer

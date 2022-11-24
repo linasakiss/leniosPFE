@@ -22,6 +22,7 @@ module Integrations
               order.note = mo.name
               order.workorders.build(product: leanios_product, quantity: mo.product_qty, internal: true)
               order.save if order.changed?
+              order.workorders.update(reference: mo.id)
             end
           end
         end

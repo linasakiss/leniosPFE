@@ -34,13 +34,8 @@
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
-          <% if @production.total_weight %>
-            <dt><%=  formatted_number(@production.total_weight&.round(3))%> kg (<%= formatted_number(@production.unit_weight&.round(3)) %> g) </dt>
-            <dd><%= t('activerecord.attributes.production.total_weight') %>  (<%= t('activerecord.attributes.production.unit_weight') %>)</dd>
-          <% else %>
-            <%= 'N/A' %>
-            <dd><%= t('activerecord.attributes.production.total_weight') %></dd>
-          <% end %>
+          <dt><%=  formatted_number(@production.total_weight&.round(3)) || 'N/A'%> kg (<%= formatted_number(@production.unit_weight&.round(3)) || 'N/A'%> g) </dt>
+          <dd><%= t('activerecord.attributes.production.total_weight') %>  (<%= t('activerecord.attributes.production.unit_weight') %>)</dd>
         </dl>
       </div>
       <div class="col m6 s12">
