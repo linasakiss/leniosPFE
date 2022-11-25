@@ -40,8 +40,8 @@
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= formatted_number(@production&.defective_quantity) %></dt>
-          <dd><%= t('activerecord.attributes.production.defective_quantity') %></dd>
+          <dt><%= formatted_number(@production&.defective_quantity) %>(<%= formatted_number(@production.defective_weight) %>) </dt>
+          <dd><%= t('activerecord.attributes.production.defective_quantity') %> (<%= t('activerecord.attributes.production.defective_weight') %>)</dd>
         </dl>
       </div>
       <div class="col m6 s12">

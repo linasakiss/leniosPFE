@@ -194,6 +194,7 @@ module Manufacturing
         :date,
         :total_weight,
         :unit_weight,
+        :defective_weight,
         wastes_attributes: %i[product_id quantity unit scrap_quantity],
         consumed_articles_attributes: %i[id product_id quantity unit]
       ).merge!(

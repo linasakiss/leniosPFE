@@ -18,12 +18,23 @@
     </div>
     
     <%= component :duration_fields, object: @production %>
-
+  <div class="row mb-0">
     <div class="input-field ">
-        <i class="material-icons prefix">add_box</i>
-        <%= f.label :quantity %>
-        <%= f.number_field :quantity, step: 0 %>
+      <i class="material-icons prefix">add_box</i>
+      <%= f.label :quantity %>
+      <%= f.number_field :quantity, step: 0 %>
     </div>
+    <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+      <i class="material-icons prefix">monitor_weight</i>
+      <%= f.number_field :total_weight, step: 0.001, required: false %>
+      <%= f.label :total_weight_with_unit %>
+    </div>
+    <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+      <i class="material-icons prefix">monitor_weight</i>
+      <%= f.number_field :unit_weight, step: 0.001, required: false %>
+      <%= f.label :unit_weight_with_unit %>
+    </div>
+  </div>  
     <div class="input-field">
         <i class="material-icons prefix">timer</i>
         <%= f.label :date %>
@@ -114,6 +125,11 @@
             <i class="material-icons prefix">delete_forever</i>
             <%= f.number_field :defective_quantity, step: 0.1 %>
             <%= f.label :defective_quantity, class: 'active' %>
+          </div>
+          <div class="input-field" style="margin-bottom: 0px;">
+            <i class="material-icons prefix">monitor_weight</i>
+            <%= f.number_field :defective_weight, step: :any %>
+            <%= f.label :defective_weight_kg, class: 'active' %>
           </div>
         </div>
       </li>

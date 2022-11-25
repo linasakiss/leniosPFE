@@ -190,6 +190,8 @@ en:
         created_at: Date
         date: Date
         defective_quantity: Qty. non-conforming
+        defective_weight: Non-conforming Weight
+        defective_weight_kg: Non-conforming Weight (in kg)
         duration: Machine Duration
         labor_time: Labor Time
         machine: Machine / Line

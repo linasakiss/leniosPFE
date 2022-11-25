@@ -143,6 +143,11 @@
               <%= f.number_field :defective_quantity, step: 0.1 %>
               <%= f.label :defective_quantity, class: 'active' %>
             </div>
+            <div class="input-field" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">monitor_weight</i>
+              <%= f.number_field :defective_weight, step: :any %>
+              <%= f.label :defective_weight_kg, class: 'active' %>
+            </div>
           </div>
         </li>
       </ul>

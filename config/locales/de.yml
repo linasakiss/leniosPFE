@@ -190,6 +190,8 @@ de:
         created_at: Datum
         date: Datum
         defective_quantity: Menge (nicht konform)
+        defective_weight: Gewicht nicht konform
+        defective_weight_kg: Gewicht nicht konform (in kg)
         duration: Laufzeit Maschine
         labor_time: Arbeitszeit
         machine: Station / Kette

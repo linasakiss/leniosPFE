@@ -190,6 +190,8 @@ pt:
         created_at: Encontro
         date: Encontro
         defective_quantity: Qtd. Impróprio
+        defective_weight: Peso não conforme
+        defective_weight_kg: Peso não conforme (em kg)
         duration: Duração da Máquina
         labor_time: Duração do Trabalho
         machine: Máquina / Linha
