@@ -46,6 +46,16 @@ module BiHelper
     end
   end
 
+  def raw_percentage_change(value, compared_value, invert_colors: false)
+    change = value.percent_change(compared_value)
+    color = change.positive? ? 'text-green-500' : 'text-red-500' unless invert_colors
+    color = change.positive? ? 'text-red-500' : 'text-green-500' if invert_colors
+
+    content_tag :span, class: [color] do
+      concat " #{change}% "
+    end
+  end
+
   def bi_raw_change(value, compared_value, options = {})
     raw_change = value - compared_value
     formatted_raw_change = options[:duration] ? float_to_human_readable_duration(raw_change) : formatted_number(raw_change)

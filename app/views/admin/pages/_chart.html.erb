@@ -1,0 +1,11 @@
+<div class="relative flex flex-col bg-clip-border rounded-xl bg-white text-gray-700 shadow-md mt-6">
+  <div class="relative bg-clip-border mx-4 rounded-xl overflow-hidden bg-gradient-to-b from-<%= color_from %> to-<%= color_to %> text-white shadow-pink-500/40 shadow-lg -mt-6">
+    <div style="min-height: 235px;" class="p-4">
+      <%= area_chart data, height: '216px', colors: ['white'], points: false %>
+    </div>
+  </div>
+  <div class="p-6">
+    <h6 class="block antialiased tracking-normal font-sans text-base font-semibold leading-relaxed text-blue-gray-900"><%= title %></h6>
+  </div>
+</div>
+

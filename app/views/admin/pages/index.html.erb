@@ -1,62 +1,54 @@
 <div class="row">
-  <div class="col s12 m6">
-    <%= link_to admin_companies_path do %>
-      <div class="card menu-card valign-wrapper amber lighten-2">
-          <h2 class="center-align">Companies<br>
-              <span class="lead center-align">Clients management</span>
-          </h2>
-      </div>
-    <% end %>
+  <div class="grid grid-cols-1 md:grid-cols-3 p-4 gap-4">
+    <%= render 'tile', 
+      icon: 'factory', 
+      model_name: 'new Company', 
+      path: admin_companies_path, 
+      color_from: 'pink-600', 
+      color_to: 'pink-400', 
+      total: Company.all.count,
+      value: Company.where(created_at: (Time.zone.now.beginning_of_month..Time.zone.now.end_of_month)).count, 
+      compared_value: Company.where(created_at: ((Time.zone.now.beginning_of_month - 1.month)..(Time.zone.now.end_of_month - 1.month))).count 
+    %>
+    <%= render 'tile', 
+      icon: 'subscriptions', 
+      model_name: 'active Subscription', 
+      path: admin_subscriptions_path, 
+      color_from: 'blue-600', 
+      color_to: 'blue-400',
+      value: Subscription.where("start_date <= ? AND end_date >= ?", Time.zone.now.beginning_of_month , Time.zone.now.beginning_of_month).count, 
+      compared_value: Subscription.where("start_date <= ? AND end_date >= ?", Time.zone.now.beginning_of_month - 1.month , Time.zone.now.beginning_of_month - 1.month).count
+    %>
+    <%= render 'tile', 
+      icon: 'paid', 
+      model_name: 'MRR', 
+      path: admin_subscriptions_path, 
+      color_from: 'amber-600', 
+      color_to: 'amber-400', 
+      unit: '€',
+      value: Subscription.where("start_date <= ? AND end_date >= ?", Time.zone.now.beginning_of_month , Time.zone.now.beginning_of_month).sum(:total_price), 
+      compared_value: Subscription.where("start_date <= ? AND end_date >= ?", Time.zone.now.beginning_of_month - 1.month , Time.zone.now.beginning_of_month - 1.month).sum(:total_price)
+    %>
   </div>
 
-  <div class="col s12 m6">
-    <%= link_to admin_company_types_path do %>
-      <div class="card menu-card valign-wrapper blue lighten-3">
-          <h2 class="center-align">Companies Type<br>
-              <span class="lead center-align">Module Power</span>
-          </h2>
-      </div>
-    <% end %>
-  </div>
+  <% if false %>
+    <div class="to-pink-400 from-pink-600 from-amber-600 to-amber-400"></div>
+  <% end %>
 
-  <div class="col s12 m6">
-    <%= link_to admin_subscriptions_path do %>
-      <div class="card menu-card valign-wrapper purple lighten-4">
-          <h2 class="center-align">Subscriptions<br>
-              <span class="lead center-align">Subscriptions Of Companies</span>
-          </h2>
-      </div>
-    <% end %>
-  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 p-4 gap-4">
+    <%= render 'chart', 
+      title: 'Monthly New Companies',
+      color_from: 'pink-600', 
+      color_to: 'pink-400', 
+      data: Company.group_by_month(:created_at).count 
+    %>
 
-    <div class="col s12 m6">
-    <%= link_to admin_subscription_types_path do %>
-      <div class="card menu-card valign-wrapper green lighten-3">
-          <h2 class="center-align">Subscription Types<br>
-              <span class="lead center-align">Management Subscription Types</span>
-          </h2>
-      </div>
-    <% end %>
-  </div>
-
-    <div class="col s12 m6">
-    <%= link_to admin_partner_requests_path do %>
-      <div class="card menu-card valign-wrapper blue lighten-4">
-          <h2 class="center-align">Partner Requests<br>
-              <span class="lead center-align">Beta Management List</span>
-          </h2>
-      </div>
-    <% end %>
-  </div>
-
-  <div class="col s12 m6">
-    <%= link_to admin_adminusers_path do %>
-      <div class="card menu-card valign-wrapper amber lighten-2">
-          <h2 class="center-align">Adminusers<br>
-              <span class="lead center-align">Main Administrators</span>
-          </h2>
-      </div>
-    <% end %>
+    <%= render 'chart', 
+      title: 'Monthly Recurrin Revenue',
+      color_from: 'amber-600', 
+      color_to: 'amber-400', 
+      data: (0..12).map { |i| [Time.zone.now.beginning_of_month - i.months ,Subscription.where("start_date <= ? AND end_date >= ?", Time.zone.now.beginning_of_month - i.months , Time.zone.now.beginning_of_month - i.months).sum(:total_price)] }
+    %>
   </div>
 
 </div>

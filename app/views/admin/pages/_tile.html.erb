@@ -1,0 +1,33 @@
+<%= link_to path, class: 'mt-4' do %>
+  <div class="relative flex flex-col bg-clip-border rounded-xl bg-white text-gray-700 shadow-md">
+    <div class="bg-clip-border mx-4 rounded-xl overflow-hidden bg-gradient-to-tr from-<%= color_from %> to-<%= color_to %> text-white shadow-pink-500/40 shadow-lg absolute -mt-4 grid h-20 w-20 place-items-center">
+      <%= icon(icon, 'medium') %>
+    </div>
+    <div class="p-4 text-right">
+      <p class="block antialiased font-sans text-sm leading-normal font-normal text-blue-gray-600">
+        This month's <%= model_name.pluralize %>
+      </p>
+      <div class="grid grid-cols-3">
+        <div class="col-span-2">
+          <% if local_assigns[:total] %>
+            <div class="inline-flex items-center px-4 py-1 text-sm font-medium text-center text-white text-<%= color_from %> rounded-lg focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+              TOTAL
+              <span class="inline-flex justify-center items-center ml-2 w-6 h-6 font-bold text-white bg-<%= color_from %> rounded-full">
+                <%= local_assigns[:total] %>
+              </span>
+            </div>
+          <% end %>
+        </div>
+        <div>
+          <h4 class="block antialiased tracking-normal font-sans text-2xl font-semibold leading-snug text-blue-gray-900"><%= formatted_number value %> <%= local_assigns[:unit] %></h4>
+        </div>
+      </div>
+      
+    </div>
+    <div class="border-t border-blue-gray-50 p-4">
+      <p class="block antialiased font-sans text-base leading-relaxed font-normal text-blue-gray-600">
+        <strong><%= raw_percentage_change(value, compared_value) %></strong>&nbsp;than last month (<%= formatted_number compared_value %> <%= local_assigns[:unit] %>)
+      </p>
+    </div>
+  </div>
+<% end %>
