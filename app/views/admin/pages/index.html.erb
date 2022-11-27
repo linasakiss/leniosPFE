@@ -44,7 +44,7 @@
     %>
 
     <%= render 'chart', 
-      title: 'Monthly Recurrin Revenue',
+      title: 'Monthly Recurring Revenue',
       color_from: 'amber-600', 
       color_to: 'amber-400', 
       data: (0..12).map { |i| [Time.zone.now.beginning_of_month - i.months ,Subscription.where("start_date <= ? AND end_date >= ?", Time.zone.now.beginning_of_month - i.months , Time.zone.now.beginning_of_month - i.months).sum(:total_price)] }
