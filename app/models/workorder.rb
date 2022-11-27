@@ -42,6 +42,17 @@ class Workorder < ApplicationRecord
     unit_price Float, default: nil
   end
 
+  def consumed_articles_with_waste
+    ConsumedArticle.includes(:product).where(production_id: production_ids).group('products.id', 'products.name', 'products.reference').sum(:quantity)
+  end
+
+  def consumed_articles_without_waste
+    ConsumedArticle.includes(:product).where(production_id: production_ids).group('products.id', 'products.name', 'products.reference').sum(:quantity).map do |k, v|
+      waste_qty = Waste.where(production_id: production_ids, product_id: k[0]).sum(:quantity)
+      [k, v - waste_qty]
+    end
+  end
+
   def generate_color
     color = parent&.color || choose_color(id)
     self.color = color

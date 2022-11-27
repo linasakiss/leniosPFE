@@ -45,7 +45,7 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
 
   [
     'headless', # Comment this line out, to display the browser
-    'window-size=1680x1900',
+    'window-size=1380x1990',
     'disable-gpu' # https://developers.google.com/web/updates/2017/04/headless-chrome
   ].each { |arg| options.add_argument(arg) }
 
@@ -60,7 +60,7 @@ end
 
 RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
-  config.fixture_path = "#{::Rails.root}/spec/fixtures"
+  config.fixture_path = Rails.root.join('/spec/fixtures')
 
   # show retry status in spec process
   config.verbose_retry = true
@@ -118,7 +118,9 @@ RSpec.configure do |config|
     Faker::Name.unique.clear
     Faker::UniqueGenerator.clear
     DatabaseCleaner.cleaning do
+      Delayed::Worker.delay_jobs = false
       example.run
+      Delayed::Worker.delay_jobs = true
     end
   end
 

@@ -18,7 +18,7 @@ de:
         name: Anwendungsname
         user: Benutzer
       association:
-        flat: Flach
+        flat: Pauschal
         non_conformity_consumable: Nicht konformes Verbrauchsmaterial
         proportion: Mengenverhältnis
         scrapable: Unvermeidbarer Ausschuss
@@ -485,23 +485,35 @@ de:
         updated: Anwendung erfolgreich bearbeitet.
     associations:
       create:
-        alert_association_unlogical: Achtung! Diese Zuordnung ist nicht möglich.
+        alert_association_unlogical: Achtung! Diese Produktzuordnung ist nicht möglich.
         alert_product: Keine Komponente ausgewählt
         notice_product: Verbindung erfolgreich erstellt.
         notice_product_alert: Oops. Es gab ein Problem. Versuchen Sie es noch einmal.
       destroy:
-        association_destroyed: Verbindung erfolgreich gelöscht
+        association_destroyed: Produktzuordnung erfolgreich gelöscht
       edit_form:
-        change_association: Ändern Sie die Verbindung
-        label: Stückzahl oder Anteil
-        update_association: Aktualisieren Sie die Verbindung
+        association_type: Art des Konsums
+        change_association: Ändern Sie die Produktzuordnung
+        flat_description: Ankreuzen wenn der Verbrauch dieses Materials oder Verbrauchsmaterials festgelegt ist. Bei einem fixen und nicht proportionalen Verbrauch wird die Menge bzw. der Anteil für diese Komponente nur einmal pro Arbeitauftrag verbraucht.
+        non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
+        scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
+        update_association: Aktualisieren Sie die Produktzuordnung
+        variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials manuell einzugeben.
+        wasteable_description: Ankreuzen wenn dieses Verbrauchsmaterial während der Produktion zu vermeidbarem Abfall oder Ausschuss führen kann
+        wastes: Abfall, Verschnitt und Schrott
       form:
+        association_type: Art des Konsums
         define_premiere: Definieren Sie den Rohstoff für
-        label: Stückzahl oder Anteil
+        flat_description: Ankreuzen wenn der Verbrauch dieses Materials oder Verbrauchsmaterials festgelegt ist. Bei einem fixen und nicht proportionalen Verbrauch wird die Menge bzw. der Anteil für diese Komponente nur einmal pro OF verbraucht.
+        non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
+        scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
         submit_text: Rohstoff hinzufügen
+        variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials während der Deklaration manuell einzugeben.
+        wasteable_description: Ankreuzen wenn dieses Verbrauchsmaterial während der Produktion zu vermeidbarem Abfall oder Ausschuss führen kann
+        wastes: Abfall, Verschnitt und Schrott
       update:
         alert_association_unlogical: 'Hinweis: diese Zuordnung ist nicht logisch.'
-        association_updated: Verbindung wurde aktualisiert
+        association_updated: Produktzuordnung wurde aktualisiert
     automation_settings:
       manufacturing:
         title: Produktion
@@ -898,8 +910,8 @@ de:
         tooltip:
           add_component: Fügen Sie eine Komponente zu %{product} hinzu
           add_product_price: Fügen Sie den Einkaufspreis zu %{product} hinzu
-          delete_association: Diese Zuordnung löschen (Komponente)
-          edit_association: Aktualisieren Sie die Verbindung.
+          delete_association: Diese Produktzuordnung löschen (Komponente)
+          edit_association: Aktualisieren Sie die Produktzuordnung.
       product_overview:
         add_buy_price: Einkaufspreis hinzufügen
         close: Schließen

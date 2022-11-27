@@ -36,20 +36,20 @@ class Production < ApplicationRecord
 
   scope :recent, -> { where('date >= ?', Time.zone.today.beginning_of_day) }
 
-  after_create :check_date, :assign_number, :apply_company_automation_settings
+  after_create :check_date, :assign_number, :enqueue_company_automation_execution
 
   after_save :assign_workorder,
-             :calculate_workorder_produced_quantity,
-             :calculate_and_save_consumed_articles,
+             :enqueue_calculate_workorder_produced_quantity,
+             :enqueue_consumption_calculations,
              :calculate_weight,
              :change_wo_estimated_finish_datetime,
              :calculate_quality_and_performance
 
   after_update :check_product_changed?, :run_important_update_callbacks
 
-  after_destroy :calculate_goals_current_achievement
+  after_destroy :enqueue_goals_calculations
 
-  after_commit :calculate_goals_current_achievement, on: %i[create update]
+  after_commit :enqueue_goals_calculations, on: %i[create update]
 
   before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
 
@@ -79,6 +79,18 @@ class Production < ApplicationRecord
     result = result.where(status: params[:status]) if params[:status]
 
     result
+  end
+
+  def enqueue_consumption_calculations
+    Delayed::Job.enqueue(Productions::ConsumptionsCalculationsJob.new(Apartment::Tenant.current, id))
+  end
+
+  def enqueue_company_automation_execution
+    Delayed::Job.enqueue(Productions::CompanyAutomationJob.new(Apartment::Tenant.current, id))
+  end
+
+  def enqueue_goals_calculations
+    Delayed::Job.enqueue(Productions::GoalsCalculationsJob.new(Apartment::Tenant.current, id))
   end
 
   def calculate_weight
@@ -176,11 +188,10 @@ class Production < ApplicationRecord
     workorder.estimate_finish_datetime!
   end
 
-  def calculate_workorder_produced_quantity
+  def enqueue_calculate_workorder_produced_quantity
     return unless workorder
 
-    total_produced_quantity = workorder.productions.where(product_id: product_id).sum(:quantity)
-    workorder.update(produced_quantity: total_produced_quantity)
+    Delayed::Job.enqueue(Productions::CalculateWorkorderProducedQuantityJob.new(Apartment::Tenant.current, id))
   end
 
   def calculate_and_save_consumed_articles
@@ -227,6 +238,8 @@ class Production < ApplicationRecord
     end
 
     save_consumed_electricity
+
+    Integration.on_create_callbacks(self)
   end
 
   def calculate_consumed_electricity
@@ -346,7 +359,12 @@ class Production < ApplicationRecord
   def calculate_quality_and_performance
     return unless complete?
 
-    quality = total_quantity.zero? ? 0 : quantity.to_f / total_quantity
+    quality = if defective_weight.positive?
+                total_weight&.positive? ? (total_weight.to_f / (defective_weight + total_weight)) : 0
+              else
+                total_quantity.zero? ? 0 : (quantity.to_f / total_quantity)
+              end
+
     operation_machine = find_operation_machine
     performance = operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil
     update_column(:quality, (quality * 100).round(2))

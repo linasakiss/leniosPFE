@@ -492,13 +492,25 @@ en:
       destroy:
         association_destroyed: The association was successfully destroyed
       edit_form:
+        association_type: type of consumption
         change_association: Change the association for
-        label: Number of pieces or proportion
+        flat_description: Tick if the consumption of this material or consumable is fixed. A fixed and non-proportional consumption, the qty or the proportion for this component will be consumed only once per OF.
+        non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
+        scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
         update_association: Update association
+        variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked the production operator will be asked to enter the consumption of this material manually.
+        wasteable_description: Check if this consumable can present avoidable waste or scrap during production
+        wastes: Waste, offcuts and scrap
       form:
+        association_type: type of consumption
         define_premiere: Define the Raw Material for
-        label: Number of pieces or proportion
+        flat_description: Tick if the consumption of this material or consumable is fixed. A fixed and non-proportional consumption, the qty or the proportion for this component will be consumed only once per OF.
+        non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
+        scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
         submit_text: Add Raw Material
+        variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked, the production operator will be asked to insert the consumption of this material manually during the declarations.
+        wasteable_description: Check if this consumable can present avoidable waste or scrap during production
+        wastes: Waste, offcuts and scrap
       update:
         alert_association_unlogical: Alert not logical association
         association_updated: The association has been updated

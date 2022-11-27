@@ -215,7 +215,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_css(".card-#{@orders[1].id}")
     end
-    Capybara.page.current_window.resize_to(1300, 1920)
+    Capybara.page.current_window.resize_to(1400, 1990)
   end
 
   it 'enable me to create order with custom_property' do

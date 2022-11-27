@@ -10,7 +10,7 @@ class Company < ApplicationRecord
   validates :subdomain, exclusion: { in: EXCLUDED_SUBDOMAINS,
                                      message: :not_authorized }
 
-  validates :subdomain, format: { with: /\A[\w\-]+\Z/i, allow_blank: true,
+  validates :subdomain, format: { with: /\A[\w-]+\Z/i, allow_blank: true,
                                   message: :not_authorized }
 
   validates :subdomain, presence: true, uniqueness: true

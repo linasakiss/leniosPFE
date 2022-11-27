@@ -11,13 +11,13 @@ class Integration < ApplicationRecord
 
   def self.on_update_callbacks(model)
     Integration.active.each do |integration|
-      integration.on_update_callbacks(model)
+      Delayed::Job.enqueue(Integrations::OnUpdateCallbacksJob.new(Apartment::Tenant.current, integration.id, model))
     end
   end
 
   def self.on_create_callbacks(model)
     Integration.active.each do |integration|
-      integration.on_create_callbacks(model)
+      Delayed::Job.enqueue(Integrations::OnCreateCallbacksJob.new(Apartment::Tenant.current, integration.id, model))
     end
   end
 

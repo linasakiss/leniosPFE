@@ -60,20 +60,17 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     visit production_board_path
-    wait_for_ajax
     # to improve the manual launch of the machine in the future
     within find('.machines') do
       find('a.activator').click
       find('a.btn-small.light-green.modal-trigger').click
     end
-    wait_for_ajax
     fill_in 'duration_hours', with: 1, visible: false
     fill_in 'duration_minutes', with: 30
     fill_in 'production[quantity]', with: 10.00
     fill_in 'production[wastes_attributes][0][quantity]', with: 5.3
 
     click_on 'Ajouter Production'
-    wait_for_ajax
 
     expect(page).to have_text('Rapport de Production a été ajouté avec succés')
 
@@ -95,7 +92,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   it 'enables me to add an internal workorder' do
     visit production_board_path
-    wait_for_ajax
 
     click_link 'add_circle_outline'
 
@@ -118,7 +114,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   it 'enables me to edit  quantity of internal  workorder' do
     visit production_board_path
-    wait_for_ajax
 
     click_link 'add_circle_outline'
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
@@ -147,7 +142,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   it 'enables me to remove an internal workorder' do
     visit production_board_path
-    wait_for_ajax
 
     click_link 'add_circle_outline'
     fill_in 'order[duedate]', with: 'Sep 30, 2020', wait: 3
@@ -156,7 +150,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
 
     click_button 'commit'
-    wait_for_ajax
 
     find('.internal')
 
@@ -164,12 +157,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       find("##{dom_id(Workorder.last)}").click
     end
 
-    wait_for_ajax
-
     click_on 'delete', wait: 3
 
     accept_alert
-    wait_for_ajax
 
     within '.internal-workorders-cards' do
       expect(page).to_not have_text('Qte. à produire : 5')
@@ -231,7 +221,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   it 'enables me to duplicate an internal workorder' do
     visit production_board_path
-    wait_for_ajax
 
     click_link 'add_circle_outline'
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
@@ -240,7 +229,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[workorders_attributes][0][quantity]', with: '5000'
 
     click_button 'commit'
-    wait_for_ajax
 
     within '.internal-workorders-cards' do
       click_on @product.name
@@ -254,7 +242,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     click_button 'commit'
-    wait_for_ajax
 
     within '#pending-workorders' do
       expect(page).to have_text('3 000')

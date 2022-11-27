@@ -33,13 +33,18 @@ module Integrations
         end
 
         def self.find(id)
-          result = client.query_model_request(object_name, 'search_read', [['id', '=', id]], { fields: attributes })
+          result = client.query_model_request(object_name, 'search_read', [['id', '=', id]], { fields: attributes, 'context': { 'lang': odoo_integration.language } })
           new(result.first) if result.any?
         end
 
         def self.find_or_create_by(params)
           instance = where(params)&.first
           instance || find(create(params))
+        end
+
+        def self.where_ids(id)
+          result = client.query_model_request(object_name, 'search_read', [['id', '=', id]], { fields: attributes, limit: 100, 'context': { 'lang': odoo_integration.language } })
+          result.map { |instance| new(instance) }
         end
 
         def self.create(params)
@@ -52,13 +57,13 @@ module Integrations
 
         def self.where(params)
           filters = params.map { |k, v| [k.to_s, '=', v] }
-          result = client.query_model_request(object_name, 'search_read', filters, { fields: attributes })
+          result = client.query_model_request(object_name, 'search_read', filters, { fields: attributes, 'context': { 'lang': odoo_integration.language } })
           result.map { |instance| new(instance) }
         end
 
         def where(params)
           filters = params.map { |k, v| [k.to_s, '=', v] }
-          result = client.query_model_request(object_name, 'search_read', filters, { fields: attributes })
+          result = client.query_model_request(object_name, 'search_read', filters, { fields: attributes, 'context': { 'lang': odoo_integration.language } })
           result.map { |instance| self.class.new(instance) }
         end
 

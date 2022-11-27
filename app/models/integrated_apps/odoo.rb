@@ -7,6 +7,7 @@ class Odoo < Integration
     db String, default: ''
     username String, default: ''
     password String, default: ''
+    language String, default: 'en_US'
   end
 
   store_attributes :hidden_fields do
@@ -52,15 +53,39 @@ class Odoo < Integration
     public_send("on_#{object.class.to_s.downcase}_create_callbacks", object)
   end
 
+  def on_production_create_callbacks(object)
+    return unless object&.workorder&.order&.reference
+
+    mo = Integrations::Odoo::Models::ManufacturingOrder.find(object.workorder.order.reference)
+    leanios_wo_consumptions = object.workorder.consumed_articles_without_waste
+    mo.move_raws.each do |move_raw|
+      product_consumption = leanios_wo_consumptions.select { |consumption| consumption[0][2]&.to_i == move_raw.product_id[0] }&.first&.second
+      next if product_consumption.nil? || product_consumption&.zero? || (move_raw.quantity_done == product_consumption)
+
+      if move_raw.move_line_ids.count > 1
+        rest = product_consumption
+        move_raw.move_lines.each do |move_line|
+          break if rest.zero? || rest.negative?
+
+          qty = rest > move_line.product_uom_qty ? move_line.product_uom_qty : rest
+          move_line.update(qty_done: qty)
+          rest -= qty
+        end
+      else
+        move_raw.update(quantity_done: product_consumption)
+      end
+    end
+  end
+
   def on_workorder_update_callbacks(workorder)
     Integrations::Odoo::Models::ManufacturingOrder.find(workorder.order.reference).update(qty_producing: workorder.produced_quantity) if workorder.product.reference && workorder.order.reference
   end
 
   def on_waste_create_callbacks(waste)
-    Integrations::Odoo::Models::Scrap.create(name: "SP/#{waste.production.batch_number}", date_done: waste.production.created_at.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0], product_id: waste.product.reference, scrap_qty: waste.quantity, state: 'draft') if waste.product.reference && waste.quantity.positive?
+    Integrations::Odoo::Models::Scrap.create(name: "SP/#{waste.production.batch_number}", date_done: waste.production.created_at.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0], product_id: waste.product.reference, scrap_qty: waste.quantity, state: 'draft') if waste.production&.workorder&.reference && waste.product.reference && waste.quantity.positive?
   end
 
   def on_waste_update_callbacks(waste)
-    Integrations::Odoo::Models::Scrap.find_or_create_by(name: "SP/#{waste.production.batch_number}", date_done: waste.production.created_at.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_id: waste.product.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0]).update(scrap_qty: waste.quantity) if waste.product.reference
+    Integrations::Odoo::Models::Scrap.find_or_create_by(name: "SP/#{waste.production.batch_number}", date_done: waste.production.created_at.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_id: waste.product.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0]).update(scrap_qty: waste.quantity) if waste.production&.workorder&.reference && waste.product.reference
   end
 end

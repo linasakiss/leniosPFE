@@ -2,7 +2,7 @@ module Integrations
   module Odoo
     module Models
       class ManufacturingOrder < Base
-        ATTRIBUTES = %w[id name product_id product_qty qty_producing date_planned_start move_raw_ids scrap_ids].freeze
+        ATTRIBUTES = %w[id name product_id product_qty qty_producing date_planned_start move_raw_ids scrap_ids move_raw_ids].freeze
         attr_accessor(*ATTRIBUTES)
 
         def product
@@ -18,9 +18,9 @@ module Integrations
           'mrp.production'
         end
 
-        # def order_lines
-        #   SaleOrderLine.all(['id', '=', order_line])
-        # end
+        def move_raws
+          StockMove.where_ids(move_raw_ids)
+        end
       end
     end
   end

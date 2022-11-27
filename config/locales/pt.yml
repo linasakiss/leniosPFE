@@ -492,13 +492,25 @@ pt:
       destroy:
         association_destroyed: A associação foi destruída com sucesso
       edit_form:
+        association_type: tipo de consumo
         change_association: Altere a associação para
-        label: Número de peças ou proporção
+        flat_description: Marque se o consumo deste material ou consumível é fixo. Consumo fixo e não proporcional, a quantidade ou proporção deste componente será consumida apenas uma vez por OF.
+        non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
+        scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
         update_association: Atualizar associação
+        variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente.
+        wasteable_description: Verifique se este consumível pode apresentar desperdícios ou sucatas evitáveis durante a produção
+        wastes: Resíduos, aparas e sucata
       form:
+        association_type: tipo de consumo
         define_premiere: Defina a matéria-prima para
-        label: Número de peças ou proporção
+        flat_description: Marque se o consumo deste material ou consumível é fixo. Consumo fixo e não proporcional, a quantidade ou proporção deste componente será consumida apenas uma vez por OF.
+        non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
+        scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
         submit_text: Adicionar Matéria Prima
+        variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente durante as declarações.
+        wasteable_description: Verifique se este consumível pode apresentar desperdícios ou sucatas evitáveis durante a produção
+        wastes: Resíduos, aparas e sucata
       update:
         alert_association_unlogical: Alerta não associação lógica
         association_updated: A associação foi atualizada
