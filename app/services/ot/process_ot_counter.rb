@@ -18,8 +18,8 @@ module OT
       @last_production_counter = @last_production&.good_parts_last_counter_value || 0
       @last_downtime_date = @last_downtime&.end_datetime || 0
 
-      @last_production_date = @last_production.date || 0
-      @production_duration = @last_production.duration || 0
+      @last_production_date = @last_production&.date || 0
+      @production_duration = @last_production&.duration || 0
     end
 
     def data
