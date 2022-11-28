@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_11_25_084936) do
+ActiveRecord::Schema.define(version: 2022_11_27_155759) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -107,6 +107,7 @@ ActiveRecord::Schema.define(version: 2022_11_25_084936) do
     t.boolean "scrapable", default: false
     t.boolean "flat"
     t.boolean "non_conformity_consumable", default: false
+    t.boolean "global_waste_consumable"
   end
 
   create_table "batches", force: :cascade do |t|
@@ -556,13 +557,12 @@ ActiveRecord::Schema.define(version: 2022_11_25_084936) do
     t.float "quality"
     t.integer "status", default: 0
     t.jsonb "ot_data", default: {}, null: false
-    t.bigint "operation_id"
     t.float "unit_weight"
     t.float "consumed_electricity"
     t.float "defective_weight", default: 0.0
+    t.float "global_waste", default: 0.0
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
-    t.index ["operation_id"], name: "index_productions_on_operation_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
     t.index ["product_id"], name: "index_productions_on_product_id"
     t.index ["user_id"], name: "index_productions_on_user_id"
@@ -784,6 +784,7 @@ ActiveRecord::Schema.define(version: 2022_11_25_084936) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.float "scrap_quantity"
+    t.integer "waste_type", default: 0
     t.index ["product_id"], name: "index_wastes_on_product_id"
     t.index ["production_id"], name: "index_wastes_on_production_id"
   end
@@ -859,7 +860,6 @@ ActiveRecord::Schema.define(version: 2022_11_25_084936) do
   add_foreign_key "prices", "products"
   add_foreign_key "productions", "companies"
   add_foreign_key "productions", "machines"
-  add_foreign_key "productions", "operations"
   add_foreign_key "productions", "orders"
   add_foreign_key "productions", "products"
   add_foreign_key "productions", "users"

@@ -13,6 +13,8 @@ class Waste < ApplicationRecord
   after_commit :on_update_integartions_callbacks, on: [:update]
   before_create :on_create_integartions_callbacks
 
+  enum waste_type: { common: 0, non_conformity: 1, global: 2 }
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 

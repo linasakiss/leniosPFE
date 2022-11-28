@@ -19,6 +19,7 @@ de:
         user: Benutzer
       association:
         flat: Pauschal
+        global_waste_consumable: Abfall / Globaler Schrott
         non_conformity_consumable: Nicht konformes Verbrauchsmaterial
         proportion: Mengenverhältnis
         scrapable: Unvermeidbarer Ausschuss
@@ -189,10 +190,11 @@ de:
         consommation_variables: Variabler Verbrauch
         created_at: Datum
         date: Datum
-        defective_quantity: Menge (nicht konform)
+        defective_quantity: Menge / Gewicht (nicht konform)
         defective_weight: Gewicht nicht konform
         defective_weight_kg: Gewicht nicht konform (in kg)
         duration: Laufzeit Maschine
+        global_waste: Produkt / Maschinenabfall oder Schrott
         labor_time: Arbeitszeit
         machine: Station / Kette
         number: Losnummer
@@ -279,9 +281,13 @@ de:
         name: Bezeichnung
         note: Notiz
       waste:
+        common: Rohrmaterisl
+        global: Produkt / Maschine
+        non_conformity: Produkt Nichtkonformität
         product: Artikel
         quantity: Menge vermeidbarer Ausschuss
         scrap_quantity: Menge unvermeidbarer Ausschuss
+        type: Type
         unit: Einheit
       workorder:
         estimated_finish_datetime: Geschätztes Enddatum
@@ -495,6 +501,7 @@ de:
         association_type: Art des Konsums
         change_association: Ändern Sie die Produktzuordnung
         flat_description: Ankreuzen wenn der Verbrauch dieses Materials oder Verbrauchsmaterials festgelegt ist. Bei einem fixen und nicht proportionalen Verbrauch wird die Menge bzw. der Anteil für diese Komponente nur einmal pro Arbeitauftrag verbraucht.
+        global_waste_consumable_description: Prüfen Sie, ob dieses Material verbraucht werden muss, wenn der Gesamtabfall/Schrott deklariert wird
         non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
         update_association: Aktualisieren Sie die Produktzuordnung
@@ -505,6 +512,7 @@ de:
         association_type: Art des Konsums
         define_premiere: Definieren Sie den Rohstoff für
         flat_description: Ankreuzen wenn der Verbrauch dieses Materials oder Verbrauchsmaterials festgelegt ist. Bei einem fixen und nicht proportionalen Verbrauch wird die Menge bzw. der Anteil für diese Komponente nur einmal pro OF verbraucht.
+        global_waste_consumable_description: Prüfen Sie, ob dieses Material verbraucht werden muss, wenn der Gesamtabfall/Schrott deklariert wird
         non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
         submit_text: Rohstoff hinzufügen

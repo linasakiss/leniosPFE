@@ -19,6 +19,7 @@ pt:
         user: Do utilizador
       association:
         flat: Forfetária
+        global_waste_consumable: Resíduos / Sucata Global
         non_conformity_consumable: Consumíveis não conformes
         proportion: Proporção
         scrapable: Presença de outono
@@ -189,10 +190,11 @@ pt:
         consommation_variables: Consumo
         created_at: Encontro
         date: Encontro
-        defective_quantity: Qtd. Impróprio
+        defective_quantity: Qtd. / Peso Impróprio
         defective_weight: Peso não conforme
         defective_weight_kg: Peso não conforme (em kg)
         duration: Duração da Máquina
+        global_waste: Resíduos ou Sucata de Produto / Máquina
         labor_time: Duração do Trabalho
         machine: Máquina / Linha
         number: Lote N º.
@@ -279,9 +281,13 @@ pt:
         name: Sobrenome
         note: Perceber
       waste:
+        common: Matéria
+        global: Produto / Máquina
+        non_conformity: Produto não conforme
         product: Artigo
         quantity: Quantidade de Resíduos
         scrap_quantity: Qtd. Cair
+        type: Tipo
         unit: Unidade
       workorder:
         estimated_finish_datetime: Data final. é.
@@ -495,6 +501,7 @@ pt:
         association_type: tipo de consumo
         change_association: Altere a associação para
         flat_description: Marque se o consumo deste material ou consumível é fixo. Consumo fixo e não proporcional, a quantidade ou proporção deste componente será consumida apenas uma vez por OF.
+        global_waste_consumable_description: Verifique se este material deve ser consumido se o resíduo/sucata geral for declarado
         non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
         update_association: Atualizar associação
@@ -505,6 +512,7 @@ pt:
         association_type: tipo de consumo
         define_premiere: Defina a matéria-prima para
         flat_description: Marque se o consumo deste material ou consumível é fixo. Consumo fixo e não proporcional, a quantidade ou proporção deste componente será consumida apenas uma vez por OF.
+        global_waste_consumable_description: Verifique se este material deve ser consumido se o resíduo/sucata geral for declarado
         non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
         submit_text: Adicionar Matéria Prima

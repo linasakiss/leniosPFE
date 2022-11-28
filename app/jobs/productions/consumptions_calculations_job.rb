@@ -1,14 +1,15 @@
 module Productions
   class ConsumptionsCalculationsJob
-    def initialize(subdomain, production_id)
+    def initialize(subdomain, production_id, saved_changes)
       @subdomain = subdomain
       @production_id = production_id
+      @saved_changes = saved_changes
     end
 
     def perform
       Apartment::Tenant.switch(@subdomain) do
         production = Production.find(@production_id)
-        production.calculate_and_save_consumed_articles
+        production.calculate_and_save_consumed_articles(@saved_changes)
       end
     end
 

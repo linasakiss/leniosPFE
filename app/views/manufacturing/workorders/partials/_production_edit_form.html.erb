@@ -38,6 +38,11 @@
             <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
             <div class="collapsible-body row pl-0 pr-0">
               <div class="row">
+                <div class="input-field p-4" >
+                  <i class="material-icons prefix">monitor_weight</i>
+                  <%= f.number_field :global_waste, step: :any %>
+                  <%= f.label :global_waste, class: 'active' %>
+                </div>
                 <% if @production.wastes.any? %>
                   <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
                     <div class="flex">
@@ -108,6 +113,12 @@
               <%= f.number_field :defective_quantity, step: 0.1 %>
               <%= f.label :defective_quantity, class: 'active' %>
             </div>
+            <div class="row">
+              <div class="input-field" >
+                <i class="material-icons prefix">monitor_weight</i>
+                <%= f.number_field :defective_weight, step: :any %>
+                <%= f.label :defective_weight_kg, class: 'active' %>
+              </div>
           </div>
         </li>
       </ul>

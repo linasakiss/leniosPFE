@@ -19,6 +19,7 @@ fr:
         user: Utilisateur
       association:
         flat: Forfaitaire
+        global_waste_consumable: Déchet /Rebut global
         non_conformity_consumable: consommable non conforme
         proportion: Qté ou proportion
         scrapable: Présence de Chute
@@ -189,10 +190,11 @@ fr:
         consommation_variables: Consommation
         created_at: Date
         date: Date
-        defective_quantity: Qté. Non Conforme
+        defective_quantity: Qté. / Poids Non Conforme
         defective_weight: Poids Non Conforme
         defective_weight_kg: Poids Non Conforme (en kg)
         duration: Durée Machine
+        global_waste: Déchets ou Rebut Produit / Machine
         labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
         number: N° Lot
@@ -279,9 +281,13 @@ fr:
         name: Nom
         note: Notice
       waste:
+        common: Matiére
+        global: Produit / Machine
+        non_conformity: Non Conformité Produit
         product: Article
         quantity: Qté Déchet
         scrap_quantity: Qté. Chute
+        type: Type
         unit: Unité
       workorder:
         estimated_finish_datetime: Date fin. est.
@@ -495,16 +501,18 @@ fr:
         association_type: Type de la consommation
         change_association: Modifier l'association pour
         flat_description: Côcher si la consommation de cette matière ou consommable est forfaitaire. Une consommation forfaitaire et non proportionnelle, la qté ou la proportion pour cette composante sera consommé une seule fois par OF.
+        global_waste_consumable_description: Cocher si cette matière doit être consommée si les déchets /rebuts globaux sont déclarés
         non_conformity_consumable_description: Côcher si cette matière doit être consommée si le produit "%{product}" est déclaré non-conforme
         scrapable_description: Côcher si ce consommable peut présenter des chutes ou rebuts inévitable lors de la production
         update_association: Mettre a jour l'association
         variable_consumption_description: Côcher si la consommation de cette matière ou consommable est variable. Si cette case est coché l'opérateur de la production sera demander à insérer la consommation de cette matière manuellement.
-        wasteable_description: Côcher si ce consommable peut présenter des dechets ou rebuts évitable lors de la production
+        wasteable_description: Dechet / Rebut Global Côche r si ce consommable peut présenter des dechets ou rebuts évitable lors de la production
         wastes: Dechets, Chutes et rebuts
       form:
         association_type: Type de la consommation
         define_premiere: Definisser la Matiere Premiere pour
         flat_description: Côcher si la consommation de cette matière ou consommable est forfaitaire. Une consommation forfaitaire et non proportionnelle, la qté ou la proportion pour cette composante sera consommé une seule fois par OF.
+        global_waste_consumable_description: Cocher si cette matière doit être consommée si les déchets /rebuts globaux sont déclarés
         non_conformity_consumable_description: Côcher si cette matière doit être consommée si le produit "%{product}" est déclaré non-conforme
         scrapable_description: Côcher si ce consommable peut présenter des chutes ou rebuts inévitable lors de la production
         submit_text: Ajouter Matiere Premiere

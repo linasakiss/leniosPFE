@@ -84,7 +84,8 @@ module Manufacturing
         :total_weight,
         :unit_weight,
         :defective_weight,
-        wastes_attributes: %i[id product_id quantity unit scrap_quantiy],
+        :global_waste,
+        wastes_attributes: %i[id product_id quantity unit scrap_quantiy waste_type],
         consumed_articles_attributes: %i[id product_id quantity unit]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),

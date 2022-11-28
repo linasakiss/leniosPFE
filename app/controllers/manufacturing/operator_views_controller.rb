@@ -109,8 +109,9 @@ module Manufacturing
         :total_weight,
         :unit_weight,
         :defective_weight,
+        :global_waste,
         :date,
-        wastes_attributes: %i[id product_id quantity unit scrap_quantity],
+        wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
         consumed_articles_attributes: %i[id product_id quantity unit]
       )
       params_hash[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]

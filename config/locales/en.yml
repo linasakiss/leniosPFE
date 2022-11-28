@@ -19,6 +19,7 @@ en:
         user: User
       association:
         flat: Flat
+        global_waste_consumable: Global Waste
         non_conformity_consumable: Non conformity consumable
         proportion: Proportion
         scrapable: Presence of Fall
@@ -189,10 +190,11 @@ en:
         consommation_variables: Consumption
         created_at: Date
         date: Date
-        defective_quantity: Qty. non-conforming
+        defective_quantity: Qty. / Weight Non-Conforming
         defective_weight: Non-conforming Weight
         defective_weight_kg: Non-conforming Weight (in kg)
         duration: Machine Duration
+        global_waste: Product / Machine Waste or Scrap
         labor_time: Labor Time
         machine: Machine / Line
         number: Batch No.
@@ -279,9 +281,13 @@ en:
         name: Name
         note: Notice
       waste:
+        common: Material
+        global: Product / Machine
+        non_conformity: Product Non Conformity
         product: Article
         quantity: Qty Waste
         scrap_quantity: Qty. Fall
+        type: Type
         unit: Unity
       workorder:
         estimated_finish_datetime: End date. is.
@@ -495,6 +501,7 @@ en:
         association_type: type of consumption
         change_association: Change the association for
         flat_description: Tick if the consumption of this material or consumable is fixed. A fixed and non-proportional consumption, the qty or the proportion for this component will be consumed only once per OF.
+        global_waste_consumable_description: Check if this consumable may have scrap or scrap that is inevitable during production
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
         scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
         update_association: Update association
@@ -505,6 +512,7 @@ en:
         association_type: type of consumption
         define_premiere: Define the Raw Material for
         flat_description: Tick if the consumption of this material or consumable is fixed. A fixed and non-proportional consumption, the qty or the proportion for this component will be consumed only once per OF.
+        global_waste_consumable_description: Check if this consumable may have scrap or scrap that is inevitable during production
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
         scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
         submit_text: Add Raw Material
