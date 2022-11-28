@@ -24,7 +24,7 @@ spec:
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
         imagePullPolicy: {{ .Values.image.pullPolicy }}
         command: ["/docker-entrypoint.sh"]
-        args: ["rake", "db:extensions", "db:migrate", "data:migrate", "db:seed"]
+        args: ["rake", "db:extensions", "db:migrate", "data:migrate"]
         envFrom:
         - configMapRef:
             name: {{ template "leanios-core.name" . }}-configmap

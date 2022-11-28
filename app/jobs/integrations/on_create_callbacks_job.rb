@@ -22,7 +22,7 @@ module Integrations
     end
 
     def enqueue(job)
-      job.priority = 6
+      job.priority = 10
     end
   end
 end
