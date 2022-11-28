@@ -30,8 +30,8 @@ module Admin
     def usage_limits
       Apartment::Tenant.switch(@company.subdomain) do
         @orders = Order.group_by_month(:created_at).count
-        @productions = Production.group_by_month(:created_at).count
-        @transactions = Transaction.group(:date).count
+        @productions = Production.group_by_month(:date).count
+        @transactions = Transaction.group_by_month(:date).count
         @portals = Portal.group_by_month(:created_at).count
       end
       Apartment::Tenant.switch('public') do
