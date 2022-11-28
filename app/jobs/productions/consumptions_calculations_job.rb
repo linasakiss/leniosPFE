@@ -17,7 +17,7 @@ module Productions
     end
 
     def queue_name
-      'default'
+      'PRODUCTION_WORKORDERS_STOCK'
     end
 
     def enqueue(job)

@@ -18,7 +18,7 @@ module Integrations
     end
 
     def queue_name
-      'default'
+      'INTEGRATIONS'
     end
 
     def enqueue(job)

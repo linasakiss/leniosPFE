@@ -17,7 +17,7 @@ module Productions
     end
 
     def queue_name
-      'default'
+      'GOALS_CALCULATIONS'
     end
 
     def enqueue(job)
