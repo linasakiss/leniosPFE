@@ -67,9 +67,9 @@ module OT
       @production_duration = time_diff
       speed_point = counter_diff / time_diff
       @last_production = Production.create(date: @last_production_date, quantity: counter_diff, duration: time_diff, machine_id: data[1]['machine_id'].to_i, status: :open, good_parts_last_counter_value: @last_production_counter)
-      delete(@data[0])
+      delete_point(@data[0])
       mark_processed(@data[0], speed_point)
-      delete(@data[1])
+      delete_point(@data[1])
       mark_processed(@data[1], speed_point)
       return unless counter_diff.zero?
 
@@ -77,9 +77,9 @@ module OT
       @last_downtime_duration = time_diff
       @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(@data[1]['_time']), machine_id: data[1]['machine_id'], status: :open)
       speed_point = 0
-      delete(@data[0])
+      delete_point(@data[0])
       mark_processed(@data[0], speed_point)
-      delete(@data[1])
+      delete_point(@data[1])
       mark_processed(@data[1], speed_point)
     end
 
