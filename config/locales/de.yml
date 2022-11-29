@@ -1195,6 +1195,8 @@ de:
           title: Ziele
         inventory:
           title: BI Bestände
+        orders:
+          title: Bestellungen / Verkäufe
         production:
           title: BI Produktion
       subnav:
@@ -1210,6 +1212,12 @@ de:
       monthly_goal_rate:
         last_year: Letztes Jahr
         monthly_goal_rate: Monatliche Zielerreichungsquote
+      ordered_produced_delivered:
+        delivered: Geliefert
+        ordered: Bestellt
+        ordered_produced_delivered: Menge Bestellt / Geplant / Produziert / Geliefert
+        planned: Geplant (Produktion)
+        produced: Produziert
       productions_per_family:
         exclude_description: Artikelkategorien vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Artikelkategorien

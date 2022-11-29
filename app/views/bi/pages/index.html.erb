@@ -13,11 +13,12 @@
 <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
 
 <div class="grid grid-cols-1 lg:grid-cols-6 gap-2" id="fullScreenBoard">
+  <%= render_async bi_reports_ordered_produced_delivered_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+  <%= render_async bi_reports_daily_production_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+  <%= render_async bi_reports_daily_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_productions_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_productions_per_family_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
-  <%= render_async bi_reports_daily_production_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
-  <%= render_async bi_reports_daily_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <%= render_async bi_reports_topdowntime_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
 </div>
 

@@ -19,6 +19,28 @@ class DemandLineItem < ApplicationRecord
     unit_sell_price Float, default: 0
   end
 
+  def self.filtred_params(params)
+    result = current_scope || self
+
+    return result if params.nil?
+
+    # result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
+
+    result = result.includes(:order).where('orders.duedate >= ?', params[:since]) if params[:since]
+
+    result = result.includes(:order).where('orders.duedate <= ?', params[:till]) if params[:till]
+
+    result = result.where(user_id: params[:user_id]) if params[:user_id]
+
+    result = result.includes(:product).where(products: { name: params[:product_name] }) if params[:product_name]
+
+    result = result.where(product_id: params[:product_id]) if params[:product_id]
+
+    result = result.where(status: params[:status]) if params[:status]
+
+    result
+  end
+
   def update_or_create_workorder
     related_workorders = order.workorders.where(product: product) || workorders
     if related_workorders.any?

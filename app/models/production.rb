@@ -208,10 +208,12 @@ class Production < ApplicationRecord
       consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
         if association.non_conformity_consumable == true && (saved_changes.include?(:defective_quantity) || saved_changes.include?(:defective_weight))
           if saved_changes.include?(:defective_quantity)
-            new_quantity = defective_quantity - saved_changes[:defective_quantity][0]
+            defective_quantity ||= 0
+            new_saved_defective_quantity = saved_changes[:defective_quantity][0] || 0
+            new_quantity = defective_quantity - new_saved_defective_quantity
             non_conformity_quantity = association.proportion.present? && new_quantity.present? ? (new_quantity * association.proportion) : 0
           elsif saved_changes.include?(:defective_weight)
-            new_defective_weight = defective_weight - saved_changes[:defective_weight][0]
+            new_defective_weight = defective_weight || 0 - saved_changes[:defective_weight][0] || 0
             non_conformity_quantity = calculate_consumed_quantity(association, total_kg, new_defective_weight)
           end
           waste = wastes.find_or_create_by(product: association.component, waste_type: :non_conformity)

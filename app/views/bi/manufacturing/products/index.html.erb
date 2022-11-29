@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
   <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-  <%= bc_link t('backend.breadcrumb.bi'), bi_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
   <%= bc_link t('backend.breadcrumb.products.index') %>
 <% end %>
 

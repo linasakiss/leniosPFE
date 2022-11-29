@@ -1,5 +1,31 @@
 module Bi
   class ReportsController < BiController
+    def ordered_produced_delivered
+      @chart = [
+        {
+          name: t('.ordered'),
+          data: DemandLineItem.includes(:product).where(products: { is_final_product: true }).filtred_params(params).group('products.name').sum(:quantity),
+          stack: 'stack 1'
+        },
+        {
+          name: t('.planned'),
+          data: Workorder.includes(:product).where(products: { is_final_product: true }).filtred_params(params).group('products.name').sum(:quantity),
+          stack: 'stack 2'
+        },
+        {
+          name: t('.produced'),
+          data: Production.includes(:product).where(products: { is_final_product: true }).filtred_params(params).group('products.name').sum(:quantity),
+          stack: 'stack 3'
+        },
+        {
+          name: t('.delivered'),
+          data: Transaction.includes(:product).where(transaction_type: :out, products: { is_final_product: true }).filtred_params(params).group('products.name').sum(:quantity),
+          stack: 'stack 4'
+        }
+      ]
+      render partial: 'ordered_produced_delivered'
+    end
+
     def productions_per_user
       @productions_per_user = User.produced_quantity_per_user(@current_company, params)
 

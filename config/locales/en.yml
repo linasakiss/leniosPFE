@@ -1195,6 +1195,8 @@ en:
           title: Goals
         inventory:
           title: BI Stock
+        orders:
+          title: Orders / Sales
         production:
           title: BI Production
       subnav:
@@ -1210,6 +1212,12 @@ en:
       monthly_goal_rate:
         last_year: Last year
         monthly_goal_rate: Monthly target achievement rate
+      ordered_produced_delivered:
+        delivered: DeLivered
+        ordered: Ordered
+        ordered_produced_delivered: Qty. Ordered / Planned / Produced / Delivered
+        planned: Scheduled (Production)
+        produced: Produced
       productions_per_family:
         exclude_description: Exclude item families from the report
         excluded_resources: excluded families

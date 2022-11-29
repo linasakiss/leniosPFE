@@ -1195,6 +1195,8 @@ pt:
           title: Metas
         inventory:
           title: Estoque BI
+        orders:
+          title: Pedidos / Vendas
         production:
           title: Produção de BI
       subnav:
@@ -1210,6 +1212,12 @@ pt:
       monthly_goal_rate:
         last_year: Ano passado
         monthly_goal_rate: Taxa de realização da meta mensal
+      ordered_produced_delivered:
+        delivered: Libré
+        ordered: ordenado
+        ordered_produced_delivered: Qtd. Encomendado / Planejado / Produzido / Entregue
+        planned: Programado (Produção)
+        produced: Produzido
       productions_per_family:
         exclude_description: Excluir famílias de itens do relatório
         excluded_resources: famílias excluídas

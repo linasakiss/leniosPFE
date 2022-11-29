@@ -238,6 +238,7 @@ Rails.application.routes.draw do
       get '/', to: 'pages#index'
 
       namespace :reports do
+        get 'ordered_produced_delivered'
         get 'productions_per_user'
         get 'productions_per_machine'
         get 'productions_per_family'
@@ -259,6 +260,10 @@ Rails.application.routes.draw do
             get 'transactions'
           end
         end
+      end
+
+      namespace :ordering do
+        get 'overview', to: 'orders#overview'
       end
 
       namespace :manufacturing do

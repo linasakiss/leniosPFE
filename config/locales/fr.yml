@@ -1195,6 +1195,8 @@ fr:
           title: Objectifs
         inventory:
           title: BI Stock
+        orders:
+          title: Commandes / Ventes
         production:
           title: BI Production
       subnav:
@@ -1210,6 +1212,12 @@ fr:
       monthly_goal_rate:
         last_year: l'année dernière
         monthly_goal_rate: Taux de réalisation d'objectif mensuel
+      ordered_produced_delivered:
+        delivered: Livrée
+        ordered: Commandée
+        ordered_produced_delivered: Qté. Commandée / Planifiée / Produite / Livrée
+        planned: Planifiée (Production)
+        produced: Produite
       productions_per_family:
         exclude_description: Exclure des familles d'articles  du rapport
         excluded_resources: familles exclus

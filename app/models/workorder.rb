@@ -42,6 +42,28 @@ class Workorder < ApplicationRecord
     unit_price Float, default: nil
   end
 
+  def self.filtred_params(params)
+    result = current_scope || self
+
+    return result if params.nil?
+
+    # result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
+
+    result = result.includes(:order).where('orders.duedate >= ?', params[:since]) if params[:since]
+
+    result = result.includes(:order).where('orders.duedate <= ?', params[:till]) if params[:till]
+
+    result = result.where(user_id: params[:user_id]) if params[:user_id]
+
+    result = result.includes(:product).where(products: { name: params[:product_name] }) if params[:product_name]
+
+    result = result.where(product_id: params[:product_id]) if params[:product_id]
+
+    result = result.where(status: params[:status]) if params[:status]
+
+    result
+  end
+
   def consumed_articles_with_waste
     ConsumedArticle.includes(:product).where(production_id: production_ids).group('products.id', 'products.name', 'products.reference').sum(:quantity)
   end
@@ -49,7 +71,9 @@ class Workorder < ApplicationRecord
   def consumed_articles_without_waste
     ConsumedArticle.includes(:product).where(production_id: production_ids).group('products.id', 'products.name', 'products.reference').sum(:quantity).map do |k, v|
       waste_qty = Waste.where(production_id: production_ids, product_id: k[0]).sum(:quantity)
-      [k, v - waste_qty]
+      diff = v - waste_qty
+      diff = diff.negative? ? 0 : diff
+      [k, diff]
     end
   end
 
