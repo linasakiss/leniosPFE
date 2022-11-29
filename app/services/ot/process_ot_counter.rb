@@ -93,7 +93,7 @@ module OT
           counter_diff = point['_value'] - @last_production_counter
         end
 
-        if (@last_production_date - @last_downtime_date).positive? # last record is a production
+        if @last_production_date > @last_downtime_date # last record is a production
           time_diff = (Time.zone.parse(point['_time']) - @last_production_date).to_f / 3600
           if counter_diff.zero? && (time_diff >= @machine.downtime_threshold_in_hours) # Counter didn't changed and threshold exceeded
             @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(point['_time']), machine_id: point['machine_id'], status: :open)

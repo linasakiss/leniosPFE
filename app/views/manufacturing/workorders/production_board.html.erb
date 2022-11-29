@@ -28,7 +28,7 @@
 <div class="row">
   <%= render 'open_workorders' %>
 
-  <div class="machines col m5 l7 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
+  <div id="machines-board" class="machines col m5 l7 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
     <h5 class="header border-b border-gray-200 dark:border-gray-500 bg-gray-200 dark:bg-darkelement dark:text-gray-200 0 py-5"> 
       <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
       <small>( <%= l(Time.zone.now, format: :short) %> )</small>
@@ -59,6 +59,10 @@
     </div>
   </div>
 </div>
+
+<a class="btn-floating waves-effect waves-light fixed bottom-3 right-4" href="#machines-board">
+  <%= icon('arrow_downward') %>
+</a>
 
 <!-- ADD this for (remote) modal Workorder extended -->
 <div id="modal-workorder" class="modal" >

@@ -86,6 +86,6 @@ class Odoo < Integration
   end
 
   def on_waste_update_callbacks(waste)
-    Integrations::Odoo::Models::Scrap.find_or_create_by(name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", date_done: waste.production.created_at.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_id: waste.product.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0]).update(scrap_qty: waste.quantity) if waste.production&.workorder&.reference && waste.product.reference
+    Integrations::Odoo::Models::Scrap.find_or_create_by(name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", date_done: waste.production.created_at.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_id: waste.product.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0]).update(scrap_qty: waste.quantity) if waste.production&.workorder&.reference && waste.product&.reference
   end
 end
