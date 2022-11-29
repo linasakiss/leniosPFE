@@ -139,18 +139,20 @@
           </li>
         <% end %>
 
-        <li>
+        <li class="active">
           <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity_or_weight') %></div>
           <div class="collapsible-body">
-            <div class="input-field" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">delete_forever</i>
-              <%= f.number_field :defective_quantity, step: 0.1 %>
-              <%= f.label :defective_quantity, class: 'active' %>
-            </div>
-            <div class="input-field" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">monitor_weight</i>
-              <%= f.number_field :defective_weight, step: :any %>
-              <%= f.label :defective_weight_kg, class: 'active' %>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="input-field" style="margin-bottom: 0px;">
+                <i class="material-icons prefix">delete_forever</i>
+                <%= f.number_field :defective_quantity, step: 0.1 %>
+                <%= f.label :defective_quantity, class: 'active' %>
+              </div>
+              <div class="input-field" style="margin-bottom: 0px;">
+                <i class="material-icons prefix">monitor_weight</i>
+                <%= f.number_field :defective_weight, step: :any %>
+                <%= f.label :defective_weight_kg, class: 'active' %>
+              </div>
             </div>
           </div>
         </li>

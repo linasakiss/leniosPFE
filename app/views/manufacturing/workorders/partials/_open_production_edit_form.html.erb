@@ -43,51 +43,51 @@
 
 
         <ul class="collapsible expandable">
-        <li>
-          <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time')  %></div>
-          <div class="collapsible-body">
-            <%= component :labor_time_fields, object: @production %>
-          </div>
-        </li>
-
-        <% if @production.wastes.any? %>
-          <li class="<%= 'active' if @production.wastes.any? %>">
-            <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
-            <div class="collapsible-body row pl-0 pr-0">
-              <div class="row">
-                <% if @production.wastes.any? %>
-                  <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
-                    <div class="flex">
-                      <div class="flex-auto p-2 pl-4 left-align">
-                        <%= waste_fields.label :product %>
-                        <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
-                        <%= waste_fields.hidden_field :product_id %>
-                      </div>
-                      <div class="flex-auto p-2 left-align">
-                        <%= waste_fields.label :quantity %>
-                        <%= waste_fields.number_field :quantity, step: 0.0001 %>
-                      </div>
-                    
-                      <% if waste_fields.object.scrapable %>
-                        <div class="flex-auto p-2 left-align">
-                          <%= waste_fields.label :scrap_quantity %>
-                          <%= waste_fields.number_field :scrap_quantity, step: 0.0001 %>
-                        </div>
-                      <% end %>
-                      <div class="flex-auto p-2 pr-4 left-align">
-                        <%= waste_fields.label :unit %>
-                        <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
-                      </div>
-                    </div>
-                  <% end %>
-                <% else %>
-                  <%= t('.this_product_has_no_components_defined') %>
-                <% end %>
-              </div>
+          <li>
+            <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time')  %></div>
+            <div class="collapsible-body">
+              <%= component :labor_time_fields, object: @production %>
             </div>
           </li>
-        <% end %>
 
+          <% if @production.wastes.any? %>
+            <li class="<%= 'active' if @production.wastes.any? %>">
+              <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
+              <div class="collapsible-body row pl-0 pr-0">
+                <div class="row">
+                  <% if @production.wastes.any? %>
+                    <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
+                      <div class="flex">
+                        <div class="flex-auto p-2 pl-4 left-align">
+                          <%= waste_fields.label :product %>
+                          <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
+                          <%= waste_fields.hidden_field :product_id %>
+                        </div>
+                        <div class="flex-auto p-2 left-align">
+                          <%= waste_fields.label :quantity %>
+                          <%= waste_fields.number_field :quantity, step: 0.0001 %>
+                        </div>
+                      
+                        <% if waste_fields.object.scrapable %>
+                          <div class="flex-auto p-2 left-align">
+                            <%= waste_fields.label :scrap_quantity %>
+                            <%= waste_fields.number_field :scrap_quantity, step: 0.0001 %>
+                          </div>
+                        <% end %>
+                        <div class="flex-auto p-2 pr-4 left-align">
+                          <%= waste_fields.label :unit %>
+                          <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+                        </div>
+                      </div>
+                    <% end %>
+                  <% else %>
+                    <%= t('.this_product_has_no_components_defined') %>
+                  <% end %>
+                </div>
+              </div>
+            </li>
+          <% end %>
+        </ul>
         <%= f.submit class: 'btn' %>
       <% end %>
     </div>

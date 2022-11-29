@@ -1,9 +1,9 @@
 module Integrations
   class OnUpdateCallbacksJob
-    def initialize(subdomain, integration_id, model)
+    def initialize(subdomain, integration_id, model_name, model_id)
       @subdomain = subdomain
       @integration_id = integration_id
-      @model = model
+      @model = model_name.constantize.find(model_id)
     end
 
     def perform
