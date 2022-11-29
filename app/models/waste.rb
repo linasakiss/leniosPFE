@@ -11,7 +11,7 @@ class Waste < ApplicationRecord
   attribute :scrapable, default: false
 
   after_commit :on_update_integartions_callbacks, on: [:update]
-  before_create :on_create_integartions_callbacks
+  after_commit :on_create_integartions_callbacks, on: [:create]
 
   enum waste_type: { common: 0, non_conformity: 1, global: 2 }
 

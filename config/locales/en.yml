@@ -190,11 +190,12 @@ en:
         consommation_variables: Consumption
         created_at: Date
         date: Date
-        defective_quantity: Qty. / Weight Non-Conforming
+        defective_quantity: Qty. Non-Conforming
+        defective_quantity_or_weight: Qty. / Weight Non-Conforming
         defective_weight: Non-conforming Weight
         defective_weight_kg: Non-conforming Weight (in kg)
         duration: Machine Duration
-        global_waste: Product / Machine Waste or Scrap
+        global_waste: Product / Machine Waste or Scrap (in kg)
         labor_time: Labor Time
         machine: Machine / Line
         number: Batch No.

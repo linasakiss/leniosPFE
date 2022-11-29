@@ -190,11 +190,12 @@ pt:
         consommation_variables: Consumo
         created_at: Encontro
         date: Encontro
-        defective_quantity: Qtd. / Peso Impróprio
+        defective_quantity: Qtd. Impróprio
+        defective_quantity_or_weight: Qtd. / Peso Impróprio
         defective_weight: Peso não conforme
         defective_weight_kg: Peso não conforme (em kg)
         duration: Duração da Máquina
-        global_waste: Resíduos ou Sucata de Produto / Máquina
+        global_waste: Resíduos ou Sucata de Produto / Máquina (em kg)
         labor_time: Duração do Trabalho
         machine: Máquina / Linha
         number: Lote N º.

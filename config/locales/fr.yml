@@ -190,11 +190,12 @@ fr:
         consommation_variables: Consommation
         created_at: Date
         date: Date
-        defective_quantity: Qté. / Poids Non Conforme
+        defective_quantity: Qté. Non Conforme
+        defective_quantity_or_weight: Qté. / Poids Non Conforme
         defective_weight: Poids Non Conforme
         defective_weight_kg: Poids Non Conforme (en kg)
         duration: Durée Machine
-        global_waste: Déchets ou Rebut Produit / Machine
+        global_waste: Déchets ou Rebut Produit / Machine (en kg)
         labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
         number: N° Lot
@@ -282,7 +283,7 @@ fr:
         note: Notice
       waste:
         common: Matiére
-        global: Produit / Machine
+        global: Déchet Produit / Machine
         non_conformity: Non Conformité Produit
         product: Article
         quantity: Qté Déchet

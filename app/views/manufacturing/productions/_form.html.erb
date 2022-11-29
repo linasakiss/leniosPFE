@@ -65,24 +65,53 @@
           <%= component :labor_time_fields, object: @production %>
         </div>
       </li>
-      <% if @production.wastes.any? %>
-        <li class="<%= 'active' if @production.wastes.any? %>">
-          <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
-          <div class="collapsible-body row pl-1 pr-0 center-align">
-            <% if @production.wastes.any?%>
-              <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
-                <div class="col s4  left-align">
-                  <%= waste_fields.label :product %>
-                  <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
-                  <%= waste_fields.hidden_field :product_id %>
+      <li class="<%= 'active' %>">
+        <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
+        <div class="collapsible-body row pl-1 pr-0 center-align">
+          <div class="input-field p-4" >
+            <i class="material-icons prefix">monitor_weight</i>
+            <%= f.number_field :global_waste, step: :any %>
+            <%= f.label :global_waste, class: 'active' %>
+          </div>
+          <% if @production.wastes.any?%>
+            <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
+              <div class="col s4  left-align">
+                <%= waste_fields.label :product %>
+                <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
+                <%= waste_fields.hidden_field :product_id %>
+              </div>
+              <div class="col s4  left-align">
+                <%= waste_fields.label :quantity %>
+                <%= waste_fields.number_field :quantity, step: :any %>
+              </div>
+              <div class="col s4  left-align">
+                <%= waste_fields.label :unit %>
+                <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+              </div>
+            <% end %>
+          <% else %>
+            <%= t('.this_product_has_no_components_defined') %>
+          <% end %>
+        </div>
+      </li>
+      <% if @production.consumed_articles.any? %>
+        <li class="<%= 'active' if @production.consumed_articles.any? %>">
+          <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
+          <div class="collapsible-body row pl-1 pr-1">
+            <% if @production.consumed_articles.any? %>
+              <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
+                <div class="col s4 m4 left-align">
+                  <%= consumed_article.label :product %>
+                  <%= consumed_article.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
+                  <%= consumed_article.hidden_field :product_id %>
                 </div>
-                <div class="col s4  left-align">
-                  <%= waste_fields.label :quantity %>
-                  <%= waste_fields.number_field :quantity, step: :any %>
+                <div class="col s4 m4  left-align">
+                  <%= consumed_article.label :quantity %>
+                  <%= consumed_article.number_field :quantity, step: :any%>
                 </div>
-                <div class="col s4  left-align">
-                  <%= waste_fields.label :unit %>
-                  <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+                <div class="col s4 m4 left-align">
+                  <%= consumed_article.label :unit %>
+                  <%= consumed_article.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
                 </div>
               <% end %>
             <% else %>
@@ -91,35 +120,9 @@
           </div>
         </li>
       <% end %>
-        <% if @production.consumed_articles.any? %>
-          <li class="<%= 'active' if @production.consumed_articles.any? %>">
-            <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
-            <div class="collapsible-body row pl-1 pr-1">
-              <% if @production.consumed_articles.any? %>
-                <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
-                  <div class="col s4 m4 left-align">
-                    <%= consumed_article.label :product %>
-                    <%= consumed_article.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
-                    <%= consumed_article.hidden_field :product_id %>
-                  </div>
-                  <div class="col s4 m4  left-align">
-                    <%= consumed_article.label :quantity %>
-                    <%= consumed_article.number_field :quantity, step: :any%>
-                  </div>
-                  <div class="col s4 m4 left-align">
-                    <%= consumed_article.label :unit %>
-                    <%= consumed_article.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
-                  </div>
-                <% end %>
-              <% else %>
-                <%= t('.this_product_has_no_components_defined') %>
-              <% end %>
-            </div>
-          </li>
-        <% end %>
 
       <li>
-        <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity') %></div>
+        <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity_or_weight') %></div>
         <div class="collapsible-body">
           <div class="input-field" style="margin-bottom: 0px;">
             <i class="material-icons prefix">delete_forever</i>
