@@ -80,6 +80,8 @@ en:
         product: Product
         quantity: Qty
         unit_sell_price: Unit Price
+      demand_line_items:
+        unit_sell_price: Unit Price
       downtime:
         downtime_issue: Type of stop
         duration: Duration
@@ -129,6 +131,7 @@ en:
         beautiful_number: Number
         customer: Customer
         delivery_geolocation: Delivery Geolocation
+        demand_line_items: Demand Line Iitems
         duedate: Delivery Duedate
         note: Notice
         number: Number
@@ -315,6 +318,10 @@ en:
           attributes:
             subdomain:
               not_authorized: is not authorised. please choose another subdomain
+        demand_line_item:
+          attributes:
+            unit_sell_price:
+              min_sell_price_not_met: Does not respect the minimum sale price
         downtime_issue:
           attributes:
             name:
@@ -365,6 +372,7 @@ en:
       company_type: type of company
       customer: Customer
       delivery_note: Delivery Note
+      demand_line_item: Demand Line Iitem
       downtime: Downtime
       downtime_issue: Type of stop
       goal: Objective

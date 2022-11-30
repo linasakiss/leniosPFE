@@ -21,6 +21,7 @@ class Order < ApplicationRecord
 
   accepts_nested_attributes_for :workorders, reject_if: :all_blank, allow_destroy: true
   accepts_nested_attributes_for :demand_line_items, reject_if: :all_blank, allow_destroy: true
+  validates_associated :demand_line_items
 
   validates :customer, presence: true, if: -> { !internal }
   validates :duedate, presence: true

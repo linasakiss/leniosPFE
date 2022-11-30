@@ -80,6 +80,8 @@ de:
         product: Produkt
         quantity: Menge
         unit_sell_price: Einzelpreis
+      demand_line_items:
+        unit_sell_price: Einzelpreis
       downtime:
         downtime_issue: Art der Ausfallzeit
         duration: Dauer
@@ -129,6 +131,7 @@ de:
         beautiful_number: Nummer
         customer: Kunde
         delivery_geolocation: Localisation de livraison
+        demand_line_items: Bestellte Artikel
         duedate: Lieferdatum
         note: Notiz
         number: Anzahl
@@ -315,6 +318,10 @@ de:
           attributes:
             subdomain:
               not_authorized: Nicht zulässig. Bitte wählen Sie eine andere Unterdomäne.
+        demand_line_item:
+          attributes:
+            unit_sell_price:
+              min_sell_price_not_met: Hält den Mindestverkaufspreis nicht ein
         downtime_issue:
           attributes:
             name:
@@ -365,6 +372,7 @@ de:
       company_type: Art des Unternehmens
       customer: Kunde
       delivery_note: Lieferschein
+      demand_line_item: Artikel bestellt
       downtime: Ausfallzeit
       downtime_issue: Art der Ausfallzeit
       goal: Ziel

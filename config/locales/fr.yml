@@ -80,6 +80,8 @@ fr:
         product: Produit
         quantity: Qté
         unit_sell_price: Prix U.HT
+      demand_line_items:
+        unit_sell_price: Prix U.HT
       downtime:
         downtime_issue: Type d'arrêt
         duration: Durée
@@ -129,6 +131,7 @@ fr:
         beautiful_number: Numéro
         customer: Client
         delivery_geolocation: Localisation de livraison
+        demand_line_items: Articles commandés
         duedate: Délais de livraison
         note: Notice
         number: Numéro
@@ -315,6 +318,10 @@ fr:
           attributes:
             subdomain:
               not_authorized: n'est pas autorisé. veuillez choisir un autre sous-domaine
+        demand_line_item:
+          attributes:
+            unit_sell_price:
+              min_sell_price_not_met: Ne respecte pas le prix minimal de vente
         downtime_issue:
           attributes:
             name:
@@ -365,6 +372,7 @@ fr:
       company_type: type de la société
       customer: Client
       delivery_note: Bon de Livraison
+      demand_line_item: Article commandé
       downtime: Temps d’arrêt
       downtime_issue: Type d’arrêt
       goal: Objectif

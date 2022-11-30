@@ -3,6 +3,8 @@ class DemandLineItem < ApplicationRecord
 
   store :data, coder: JSON
 
+  validate :validate_minimum_sel_price
+
   belongs_to :product
   belongs_to :order, optional: true
   has_many :workorders, dependent: :destroy
@@ -39,6 +41,12 @@ class DemandLineItem < ApplicationRecord
     result = result.where(status: params[:status]) if params[:status]
 
     result
+  end
+
+  def validate_minimum_sel_price
+    return unless unit_sell_price < product.min_sell_price
+
+    errors.add :unit_sell_price, :min_sell_price_not_met
   end
 
   def update_or_create_workorder

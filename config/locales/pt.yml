@@ -79,7 +79,9 @@ pt:
       demand_line_item:
         product: produtos
         quantity: Quantidade
-        unit_sell_price: Preço U.T.
+        unit_sell_price: Preço Unitário
+      demand_line_items:
+        unit_sell_price: Preço Unitário
       downtime:
         downtime_issue: Tipo de parada
         duration: Duração
@@ -129,6 +131,7 @@ pt:
         beautiful_number: Número
         customer: Cliente
         delivery_geolocation: Local de entrega
+        demand_line_items: Itens de linha de demanda
         duedate: Atraso de entrega
         note: Perceber
         number: Número
@@ -315,6 +318,10 @@ pt:
           attributes:
             subdomain:
               not_authorized: não está autorizado. por favor escolha outro subdomínio
+        demand_line_item:
+          attributes:
+            unit_sell_price:
+              min_sell_price_not_met: Não respeita o preço mínimo de venda
         downtime_issue:
           attributes:
             name:
@@ -365,6 +372,7 @@ pt:
       company_type: Tipo de Empresa
       customer: Cliente
       delivery_note: Formulário de entrega
+      demand_line_item: Iten de linha de demanda
       downtime: Intervalo
       downtime_issue: Tipo de parada
       goal: Objetivo
