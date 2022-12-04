@@ -239,6 +239,7 @@ Rails.application.routes.draw do
 
       namespace :reports do
         get 'ordered_produced_delivered'
+        get 'orders_per_user'
         get 'productions_per_user'
         get 'productions_per_machine'
         get 'productions_per_family'

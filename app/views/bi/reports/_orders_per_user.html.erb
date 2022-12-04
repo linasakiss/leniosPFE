@@ -1,0 +1,33 @@
+<div class="panel mt-1 lg:col-span-3" id="orders-per-user">
+  <div class="panel-heading">
+    <h4><%= t('.orders_per_operator') %></h4>
+
+    <div class="action-box print:hidden">
+      <%= link_to icon('settings'), 'javascript:void(0);', class: "btn-floating btn-small bg-amber-300 toggle-div", "data-target": 'report-user-settings' %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 dark:bg-darkelement hide" id="report-user-settings">
+      <%= t('.exclude_description') %>
+      <br>
+      <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
+        <div class="field max-w-lg mx-auto">
+          <%= f.label :excluded_resources, t('.excluded_resources') %><br>
+          <%= f.collection_select :reports_excluded_user_ids, User.with_any_role(:production, :production_admin, :orders, :orders_admin), :id, :full_name, {}, :multiple => 'true' %>
+          <%= f.submit t('.update'), class: 'btn' %><br>
+        </div>
+      <% end %>
+    </div>
+    
+    
+    <%= column_chart @chart, library: { 
+      animation: { easing: 'easeOutQuart' },
+      scales: {
+        y: {
+          type: 'logarithmic',
+          position: 'left',
+        }
+      } 
+    }, height: "40vh", zeros: true, stacked: true, remote: true, download: { filename: chart_file_name } %>
+  </div>
+</div>

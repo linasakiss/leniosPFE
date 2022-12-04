@@ -1226,6 +1226,11 @@ de:
         ordered_produced_delivered: Menge Bestellt / Geplant / Produziert / Geliefert
         planned: Geplant (Produktion)
         produced: Produziert
+      orders_per_user:
+        exclude_description: Schließen Sie Benutzer aus dem Bericht aus
+        excluded_resources: Ausgeschlossene Benutzer
+        orders_per_operator: Bestellungen von Benutzern
+        update: Bestätigen
       productions_per_family:
         exclude_description: Artikelkategorien vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Artikelkategorien

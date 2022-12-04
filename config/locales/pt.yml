@@ -1226,6 +1226,11 @@ pt:
         ordered_produced_delivered: Qtd. Encomendado / Planejado / Produzido / Entregue
         planned: Programado (Produção)
         produced: Produzido
+      orders_per_user:
+        exclude_description: Excluir usuários do relatório
+        excluded_resources: Usuários excluídos
+        orders_per_operator: Pedidos por usuários
+        update: para validar
       productions_per_family:
         exclude_description: Excluir famílias de itens do relatório
         excluded_resources: famílias excluídas

@@ -98,7 +98,7 @@ class Workorder < ApplicationRecord
   end
 
   def on_update_integrations_callbacks
-    Integration.on_update_callbacks(self)
+    Integration.on_update_callbacks(self) if produced_quantity_changed?
   end
 
   def reschedule_following_workorders

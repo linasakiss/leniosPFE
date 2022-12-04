@@ -1,7 +1,7 @@
 class OtProcess
   include Delayed::RecurringJob
 
-  run_every 30.seconds
+  run_every 60.seconds
 
   queue 'OT_PROCESS'
 

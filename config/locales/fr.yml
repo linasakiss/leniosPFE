@@ -1226,6 +1226,11 @@ fr:
         ordered_produced_delivered: Qté. Commandée / Planifiée / Produite / Livrée
         planned: Planifiée (Production)
         produced: Produite
+      orders_per_user:
+        exclude_description: Exclure des utilisateurs du rapport
+        excluded_resources: Utilisateurs exclus
+        orders_per_operator: Commandes par utilisateurs
+        update: Valider
       productions_per_family:
         exclude_description: Exclure des familles d'articles  du rapport
         excluded_resources: familles exclus

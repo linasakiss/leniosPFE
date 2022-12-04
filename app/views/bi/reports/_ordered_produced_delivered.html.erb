@@ -3,7 +3,15 @@
     <h4><%= t('.ordered_produced_delivered') %></h4>
   </div>
   <div class="panel-body">
-    <%= column_chart @chart, library: { animation: { easing: 'easeOutQuart' } }, height: "350px", zeros: true, id: 'ordered-produced-delivered', download: { filename: chart_file_name } %>  
+    <%= column_chart @chart, library: { 
+      animation: { easing: 'easeOutQuart' },
+      scales: {
+        y: {
+          type: 'logarithmic',
+          position: 'left',
+        } 
+      }
+    }, height: "350px", zeros: true, id: 'ordered-produced-delivered', download: { filename: chart_file_name } %>  
   </div>
 </div>
 

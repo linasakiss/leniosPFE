@@ -1226,6 +1226,11 @@ en:
         ordered_produced_delivered: Qty. Ordered / Planned / Produced / Delivered
         planned: Scheduled (Production)
         produced: Produced
+      orders_per_user:
+        exclude_description: Exclude users from the report
+        excluded_resources: Excluded users
+        orders_per_operator: Orders by users
+        update: To validate
       productions_per_family:
         exclude_description: Exclude item families from the report
         excluded_resources: excluded families
