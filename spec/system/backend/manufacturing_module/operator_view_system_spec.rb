@@ -95,9 +95,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
     expect(page).to have_text('521,739 g')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(ConsumedArticle.find_by(product_id: @component.id).quantity.round(5)).to eq(3.21429)
-      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(1.28571)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(7.5)
+      expect(ConsumedArticle.find_by(product_id: @component.id).quantity.round(5)).to eq(8.57143)
+      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(3.42857)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(20.0)
       expect(ConsumedArticle.find_by(product_id: @component4.id).quantity.round(5)).to eq(27.6)
     end
   end
@@ -124,9 +124,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
     expect(page).to have_text('430 g')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(ConsumedArticle.find_by(product_id: @component.id).quantity.round(5)).to eq(1.49732)
-      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(0.59893)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(3.49375)
+      expect(ConsumedArticle.find_by(product_id: @component.id).quantity.round(5)).to eq(3.99286)
+      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(1.59714)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(9.31667)
       expect(ConsumedArticle.find_by(product_id: @component4.id).quantity.round(5)).to eq(15.6)
     end
   end

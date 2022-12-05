@@ -199,7 +199,8 @@ class Production < ApplicationRecord
   def calculate_and_save_consumed_articles(saved_changes)
     return unless complete?
 
-    total_kg_proportion = product.final_product_associations.where(unit: WEIGHT_UNITS).sum(:proportion)
+    # Check this, not sure if this logic will be valid for all customers
+    total_kg_proportion = product.final_product_associations.where(non_conformity_consumable: true, unit: WEIGHT_UNITS).sum(:proportion)
 
     product.final_product_associations.includes(:component).find_each do |association|
       total_kg = product.final_product_associations.where(non_conformity_consumable: true, unit: WEIGHT_UNITS).sum(:proportion)
