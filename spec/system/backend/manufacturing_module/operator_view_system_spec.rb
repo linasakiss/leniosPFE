@@ -150,13 +150,13 @@ RSpec.describe 'Operator View', type: :system, js: true do
     Apartment::Tenant.switch(@current_company.subdomain) do
       expect(Production.last.wastes.find_by(product_id: @component.id, waste_type: 'non_conformity').quantity.round(5)).to eq(5.42857)
       expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'non_conformity').quantity.round(5)).to eq(2.17143)
-      expect(Production.last.wastes.find_by(product_id: @component3.id, waste_type: 'global').quantity.round(5)).to eq(9.3)
+      expect(Production.last.wastes.find_by(product_id: @component3.id, waste_type: 'global').quantity.round(5)).to eq(9)
       expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'common').quantity.round(5)).to eq(3.5)
       expect(Production.last.wastes.find_by(product_id: @component4.id, waste_type: 'common').quantity.round(5)).to eq(2.5)
 
       expect(ConsumedArticle.find_by(product_id: @component.id).quantity.round(5)).to eq(155.42857)
       expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(65.67143)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(359.3)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(359.0)
       expect(ConsumedArticle.find_by(product_id: @component4.id).quantity.round(5)).to eq(602.5)
     end
   end

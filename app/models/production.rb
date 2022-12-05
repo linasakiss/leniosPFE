@@ -224,7 +224,7 @@ class Production < ApplicationRecord
 
         # When product/machine global waste
         if association.global_waste_consumable && saved_changes.include?(:global_waste)
-          new_global_weight = global_waste - saved_changes[:global_waste][0]
+          new_global_weight = global_waste.to_i - saved_changes[:global_waste][0]
           total_kg = product.final_product_associations.where(global_waste_consumable: true, unit: WEIGHT_UNITS).sum(:proportion)
           global_waste_quantity = calculate_consumed_quantity(association, total_kg, new_global_weight)
           waste = wastes.find_or_create_by(product: association.component, waste_type: :global)
