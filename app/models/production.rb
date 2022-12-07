@@ -200,10 +200,8 @@ class Production < ApplicationRecord
     return unless complete?
 
     # Check this, not sure if this logic will be valid for all customers
-    total_kg_proportion = product.final_product_associations.where(non_conformity_consumable: true, unit: WEIGHT_UNITS).sum(:proportion)
-
+    total_kg_proportion = product.final_product_associations.where(non_conformity_consumable: true, global_waste_consumable: true, unit: WEIGHT_UNITS).sum(:proportion)
     product.final_product_associations.includes(:component).find_each do |association|
-      total_kg = product.final_product_associations.where(non_conformity_consumable: true, unit: WEIGHT_UNITS).sum(:proportion)
       waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
       scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
       consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
@@ -214,7 +212,7 @@ class Production < ApplicationRecord
             non_conformity_quantity = association.proportion.present? && new_quantity.present? ? (new_quantity * association.proportion) : 0
           elsif saved_changes.include?(:defective_weight)
             new_defective_weight = defective_weight.to_f - saved_changes[:defective_weight][0].to_f
-            non_conformity_quantity = calculate_consumed_quantity(association, total_kg, new_defective_weight)
+            non_conformity_quantity = calculate_consumed_quantity(association, total_kg_proportion, new_defective_weight)
           end
           waste = wastes.find_or_create_by(product: association.component, waste_type: :non_conformity)
           non_conformity_consumed_quantity = waste.quantity.to_f + non_conformity_quantity
@@ -225,8 +223,7 @@ class Production < ApplicationRecord
         # When product/machine global waste
         if association.global_waste_consumable && saved_changes.include?(:global_waste)
           new_global_weight = global_waste.to_i - saved_changes[:global_waste][0]
-          total_kg = product.final_product_associations.where(global_waste_consumable: true, unit: WEIGHT_UNITS).sum(:proportion)
-          global_waste_quantity = calculate_consumed_quantity(association, total_kg, new_global_weight)
+          global_waste_quantity = calculate_consumed_quantity(association, total_kg_proportion, new_global_weight)
           waste = wastes.find_or_create_by(product: association.component, waste_type: :global)
           global_waste_consumed_quantity = waste.quantity.to_f + global_waste_quantity
           waste&.update_column(:quantity, global_waste_consumed_quantity)
@@ -304,7 +301,7 @@ class Production < ApplicationRecord
   end
 
   def calculate_consumed_quantity(association, total_kg_proportion, total_weight)
-    if WEIGHT_UNITS.include?(association.unit) && total_weight
+    if WEIGHT_UNITS.include?(association.unit) && total_weight && association.non_conformity_consumable == true && association.global_waste_consumable == true
       total_weight * association.proportion / total_kg_proportion
     else
       association.proportion.present? && quantity.present? ? quantity * association.proportion : 0

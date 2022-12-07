@@ -19,14 +19,12 @@ RSpec.describe 'Operator View', type: :system, js: true do
       @user.save
       @order.workorders.create!(product: @product, quantity: 30, user_id: @user.id, status: :pending)
       @order.workorders.create!(product: @product, quantity: 30, user_id: @user.id, machine_id: @machine.id, status: :pending)
-      @component = create(:raw_material)
+      @component1 = create(:raw_material)
       @component2 = create(:raw_material)
       @component3 = create(:raw_material)
-      @component4 = create(:raw_material)
-      @association = seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 0.3, unit: 'kg', non_conformity_consumable: true, wastable: false)
-      @association2 = seed_association(component_id: @component2.id, final_product_id: @product.id, proportion: 0.12, unit: 'kg', non_conformity_consumable: true, wastable: true)
-      @association3 = seed_association(component_id: @component3.id, final_product_id: @product.id, proportion: 0.7, unit: 'kg', global_waste_consumable: true, wastable: false)
-      @association4 = seed_association(component_id: @component4.id, final_product_id: @product.id, proportion: 1.2, unit: 'pcs', wastable: true)
+      @association1 = seed_association(component_id: @component1.id, final_product_id: @product.id, proportion: 0.3, unit: 'kg', wastable: true)
+      @association2 = seed_association(component_id: @component2.id, final_product_id: @product.id, proportion: 0.12, unit: 'kg', global_waste_consumable: true, non_conformity_consumable: true, wastable: false)
+      @association3 = seed_association(component_id: @component3.id, final_product_id: @product.id, proportion: 0.7, unit: 'kg', global_waste_consumable: true, non_conformity_consumable: true, wastable: false)
     end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -95,10 +93,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
     expect(page).to have_text('521,739 g')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(ConsumedArticle.find_by(product_id: @component.id).quantity.round(5)).to eq(8.57143)
-      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(3.42857)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(20.0)
-      expect(ConsumedArticle.find_by(product_id: @component4.id).quantity.round(5)).to eq(27.6)
+      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(6.9)
+      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(1.7561)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(10.2439)
     end
   end
 
@@ -124,13 +121,12 @@ RSpec.describe 'Operator View', type: :system, js: true do
     expect(page).to have_text('430 g')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(ConsumedArticle.find_by(product_id: @component.id).quantity.round(5)).to eq(3.99286)
-      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(1.59714)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(9.31667)
-      expect(ConsumedArticle.find_by(product_id: @component4.id).quantity.round(5)).to eq(15.6)
+      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(0.81805)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(4.77195)
+      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(3.9)
     end
   end
-
+  # TO CHECK OTHER TIME
   it 'create a production with non_conformity_consumable_and_global_waste_consumable' do
     visit operator_view_path(@machine.id)
     find('.start-prod').click
@@ -143,21 +139,22 @@ RSpec.describe 'Operator View', type: :system, js: true do
     fill_in 'production[global_waste]', with: '9.3'
     fill_in 'production[defective_weight]', with: '7.6'
     fill_in 'production[wastes_attributes][0][quantity]', with: '3.5'
-    fill_in 'production[wastes_attributes][1][quantity]', with: '2.5'
 
     find('.create-prod').click
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(Production.last.wastes.find_by(product_id: @component.id, waste_type: 'non_conformity').quantity.round(5)).to eq(5.42857)
-      expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'non_conformity').quantity.round(5)).to eq(2.17143)
-      expect(Production.last.wastes.find_by(product_id: @component3.id, waste_type: 'global').quantity.round(5)).to eq(9)
-      expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'common').quantity.round(5)).to eq(3.5)
-      expect(Production.last.wastes.find_by(product_id: @component4.id, waste_type: 'common').quantity.round(5)).to eq(2.5)
+      # waste quantity for wastable
+      expect(Production.last.wastes.find_by(product_id: @component1.id, waste_type: 'common').quantity.round(5)).to eq(3.5)
+      # waste quantity for non_conformity_consumable
+      expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'non_conformity').quantity.round(5)).to eq(1.1122)
+      expect(Production.last.wastes.find_by(product_id: @component3.id, waste_type: 'non_conformity').quantity.round(5)).to eq(6.4878)
+      # waste quantity for global_waste_consumable
+      expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'global').quantity.round(5)).to eq(1.31707)
+      expect(Production.last.wastes.find_by(product_id: @component3.id, waste_type: 'global').quantity.round(5)).to eq(7.68293)
 
-      expect(ConsumedArticle.find_by(product_id: @component.id).quantity.round(5)).to eq(155.42857)
-      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(65.67143)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(359.0)
-      expect(ConsumedArticle.find_by(product_id: @component4.id).quantity.round(5)).to eq(602.5)
+      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(153.5)
+      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(62.42927)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(364.17073)
     end
   end
 end
