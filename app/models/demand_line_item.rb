@@ -44,7 +44,8 @@ class DemandLineItem < ApplicationRecord
   end
 
   def validate_minimum_sel_price
-    if product.present? && unit_sell_price >= product&.min_sell_price
+    return if product.blank?
+    if unit_sell_price >= product&.min_sell_price
       return
     end
 
