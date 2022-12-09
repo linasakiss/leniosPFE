@@ -61,6 +61,12 @@ module Backend
         :address,
         :production_notice,
         :default_currency,
+        :reports_production_unit_weight,
+        :reports_production_total_weight,
+        :reports_production_labor_time,
+        :reports_production_global_waste,
+        :reports_production_non_conformity_quantity,
+        :reports_production_non_conformity_weight,
         reports_excluded_user_ids: [],
         reports_excluded_machine_ids: [],
         reports_excluded_product_category_ids: []

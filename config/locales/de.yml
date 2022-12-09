@@ -43,6 +43,12 @@ de:
         locale_lang: Sprache
         name: Name
         phone_number: Telefonnummer
+        reports_production_global_waste: Abfall / Globaler Schrott
+        reports_production_labor_time: Arbeitszeit
+        reports_production_non_conformity_quantity: Nicht konforme Menge
+        reports_production_non_conformity_weight: Nicht konformes Gewicht
+        reports_production_total_weight: Gesamtgewicht
+        reports_production_unit_weight: Gewichtseinheit
         subdomain: Unterdomäne
       company_types:
         expenses: Ausgaben
@@ -385,6 +391,7 @@ de:
       product: Artikel
       product_category: Artikel Kategorie
       production: Produktion
+      production_customization: Produktionsform Anpassen
       products: Waren
       subscription: Abonnement
       subscription_type: Abonnementtyp
@@ -647,6 +654,7 @@ de:
         company_info: Unternehmensinformationen
         confirm_reinitializing: Neuinitialisierung bestätigen ?
         no_subscription: Es ist kein Abonnement aktiv.
+        submit_text: Bestätigen
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Firma erfolgreich aktualisiert

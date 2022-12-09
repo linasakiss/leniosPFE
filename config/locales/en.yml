@@ -20,7 +20,7 @@ en:
       association:
         flat: Flat
         global_waste_consumable: Global Waste
-        non_conformity_consumable: Non conformity consumable
+        non_conformity_consumable: Non Conformity Consumable
         proportion: Proportion
         scrapable: Presence of Fall
         unit: Unity
@@ -43,6 +43,12 @@ en:
         locale_lang: Language
         name: Name
         phone_number: Phone number
+        reports_production_global_waste: Global Waste
+        reports_production_labor_time: Labor Time
+        reports_production_non_conformity_quantity: Non-Conforming Quantity
+        reports_production_non_conformity_weight: Non-Conforming Weight
+        reports_production_total_weight: Total Weight
+        reports_production_unit_weight: Unit Weight
         subdomain: Subdomain
       company_types:
         expenses: Spent
@@ -385,6 +391,7 @@ en:
       product: Article
       product_category: Item category
       production: Production
+      production_customization: Production Form Customization
       products: Items
       subscription: Subscription
       subscription_type: Subscription type
@@ -647,6 +654,7 @@ en:
         company_info: Company Information
         confirm_reinitializing: Are you sure?
         no_subscription: No Subscription is active.
+        submit_text: Validate
       update:
         alert: An error has occurred
         notice: Configuration updated successfully

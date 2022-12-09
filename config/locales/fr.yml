@@ -43,6 +43,12 @@ fr:
         locale_lang: Langue
         name: Nom
         phone_number: Numero de Telephone
+        reports_production_global_waste: Déchet /Rebut global
+        reports_production_labor_time: Durée Main D'oeuvre
+        reports_production_non_conformity_quantity: Quantité non conforme
+        reports_production_non_conformity_weight: Poids non conforme
+        reports_production_total_weight: Poids Total
+        reports_production_unit_weight: Poids Unitaire
         subdomain: Sous Domaine
       company_types:
         expenses: Dépense
@@ -385,6 +391,7 @@ fr:
       product: Article
       product_category: Catégorie d'article
       production: Production
+      production_customization: Personnalisation Du Formulaire De Production
       products: Articles
       subscription: Abonnement
       subscription_type: Type d'abonnement
@@ -647,6 +654,7 @@ fr:
         company_info: Information de la société
         confirm_reinitializing: Êtes vous sure?
         no_subscription: Aucun Abonnement n'est actif.
+        submit_text: Valider
       update:
         alert: Une erreur a eu lieu
         notice: Configuration mise à jour avec succès

@@ -80,6 +80,14 @@ class Company < ApplicationRecord
     reports_excluded_user_ids Array, default: []
     reports_excluded_machine_ids Array, default: []
     reports_excluded_product_category_ids Array, default: []
+
+    # Production Report
+    reports_production_unit_weight Boolean, default: true
+    reports_production_total_weight Boolean, default: true
+    reports_production_labor_time Boolean, default: true
+    reports_production_global_waste Boolean, default: true
+    reports_production_non_conformity_quantity Boolean, default: true
+    reports_production_non_conformity_weight Boolean, default: true
   end
 
   store_attributes :features do

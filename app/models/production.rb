@@ -101,7 +101,7 @@ class Production < ApplicationRecord
     if user_weight.blank?
       calculate_unit_weight_or_total_weight
     else
-      user_weight == 'unit_weight' ? update_column(:total_weight, unit_weight * quantity / 1000) : update_column(:unit_weight, total_weight / quantity * 1000)
+      user_weight == 'unit_weight' ? update_column(:total_weight, unit_weight.to_f * quantity / 1000) : update_column(:unit_weight, total_weight.to_f / quantity * 1000)
     end
   end
 

@@ -43,6 +43,12 @@ pt:
         locale_lang: Linguagem
         name: Sobrenome
         phone_number: Número de telefone
+        reports_production_global_waste: Resíduos / Sucata Global
+        reports_production_labor_time: Duração do Trabalho
+        reports_production_non_conformity_quantity: Quantidade Não Conforme
+        reports_production_non_conformity_weight: Peso Não Conforme
+        reports_production_total_weight: Peso Total
+        reports_production_unit_weight: peso Unitário
         subdomain: Subdomínio
       company_types:
         expenses: Gasto
@@ -385,6 +391,7 @@ pt:
       product: Artigo
       product_category: Categoria do item
       production: Produção
+      production_customization: Customização do formulário de produção
       products: Itens
       subscription: Inscrição
       subscription_type: Tipo de assinatura
@@ -647,6 +654,7 @@ pt:
         company_info: Informações da Empresa
         confirm_reinitializing: Tem certeza?
         no_subscription: Nenhuma assinatura está ativa.
+        submit_text: Validar
       update:
         alert: ocorreu um erro
         notice: Configuração atualizada com sucesso
