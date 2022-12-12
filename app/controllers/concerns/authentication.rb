@@ -55,6 +55,6 @@ module Authentication
   private
 
   def set_tenant_in_slack_notification
-    request.env['exception_notifier.exception_data'] = { 'Tenant' => request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '') }
+    request.env['exception_notifier.exception_data'] = { 'Tenant' => request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), ''), 'Environment' => Rails.env }
   end
 end
