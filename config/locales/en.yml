@@ -808,7 +808,7 @@ en:
         destroyed: The price has been Remove
       form:
         price_submit: Add Price
-        price_text: Rising
+        price_text: Price
       new:
         add_prices: Add a Sell Price and a Buy Price to
         back: Return
