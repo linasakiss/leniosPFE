@@ -1,6 +1,8 @@
 class Product < ApplicationRecord
   include SmartPlannerProductTools
 
+  attr_accessor :order_time
+
   attribute :max_producable_quantity, default: 0
   attribute :max_producable_quantity_planned, default: 0
   attribute :max_producable_quantity_stock, default: 0
@@ -68,8 +70,8 @@ class Product < ApplicationRecord
     result
   end
 
-  def min_sell_price
-    prices.where(price_type: 1)&.first&.min_sell_price || 0.0
+  def min_sell_price(order_time)
+    prices.where(price_type: 1)&.where('created_at < ?', order_time)&.order(:created_at)&.first&.min_sell_price || 0.0
   end
 
   # def self.max_producable_products_based_on_components_availability_and_schedule
@@ -85,7 +87,7 @@ class Product < ApplicationRecord
   end
 
   def product_name_with_min_sell_price
-    "#{name} (min: #{min_sell_price})"
+    "#{name} (min: #{min_sell_price(@order_time)})"
   end
 
   def buy_price

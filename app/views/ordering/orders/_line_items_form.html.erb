@@ -2,9 +2,10 @@
   <%= order_form.fields_for :demand_line_items, @order.demand_line_items.any? ? DemandLineItem.new : @order.demand_line_items.new, :child_index => 'replace_this' do |demand_line_item_field| %>
     <div class="input-field">
       <div class="row">
+        <% order_time = @order.persisted? ? @order.created_at : Time.zone.now %>
         <div class="col s5">
           <%= demand_line_item_field.label :product %>
-          <%= demand_line_item_field.collection_select :product_id, @products, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
+          <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
         </div>
         <div class="col s3">
             <%= demand_line_item_field.label :unit_sell_price %>
@@ -24,9 +25,10 @@
   <%= order_form.fields_for :demand_line_items, @order.demand_line_items do |demand_line_item_field| %>
     <div class="input-field">
       <div class="row">
+        <% order_time = @order.persisted? ? @order.created_at : Time.zone.now %>
         <div class="col s5">
           <%= demand_line_item_field.label :product %>
-          <%= demand_line_item_field.collection_select :product_id, @products, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, class: 'browser-default select2' %>
+          <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, class: 'browser-default select2' %>
         </div>
         <div class="col s3">
           <%= demand_line_item_field.label :unit_sell_price %>

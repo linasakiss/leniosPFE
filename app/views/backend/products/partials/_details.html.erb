@@ -84,7 +84,7 @@
                 </div>
                 <div class="col s4">
                     <dl class="info-caption">
-                        <dt class="green-indicator"><%= @product.min_sell_price %> <%= @current_company.default_currency %></dt>
+                        <dt class="green-indicator"><%= @product.min_sell_price(Time.zone.now) %> <%= @current_company.default_currency %></dt>
                         <dd><%=  t('.min_sell_price') %></dd>
                     </dl>
                 </div>

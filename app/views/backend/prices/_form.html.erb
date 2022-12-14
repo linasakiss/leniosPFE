@@ -28,7 +28,7 @@
         <% if price_type == 1 %>
             <div class="input-field" >
                 <%= f.label :min_sell_price %>
-                <%= f.number_field :min_sell_price, step: 0.001, value: @product.min_sell_price %>
+                <%= f.number_field :min_sell_price, step: 0.001, value: @product.min_sell_price(Time.zone.now) %>
             </div>
         <% end %>
         

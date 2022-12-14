@@ -45,9 +45,9 @@ class DemandLineItem < ApplicationRecord
 
   def validate_minimum_sel_price
     order_time = order.persisted? ? order.created_at : Time.zone.now
-    min_sell_price = Price.where(product: product, price_type: 1).where('created_at < ?', order_time).last&.min_sell_price
+    min_sell_price = product.min_sell_price(order_time)
     return if product.blank?
-    return true if min_sell_price.to_f.zero?
+    return true if min_sell_price.zero?
 
     return true unless unit_sell_price.to_f < min_sell_price
 

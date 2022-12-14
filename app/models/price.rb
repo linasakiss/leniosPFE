@@ -17,6 +17,6 @@ class Price < ApplicationRecord
   def update_min_sell_price
     return if price_type.to_i.zero? || min_sell_price.positive?
 
-    self.min_sell_price = product.min_sell_price
+    self.min_sell_price = product.min_sell_price(Time.zone.now)
   end
 end
