@@ -44,9 +44,10 @@ class DemandLineItem < ApplicationRecord
   end
 
   def validate_minimum_sel_price
+    return true unless product
+
     order_time = order.persisted? ? order.created_at : Time.zone.now
     min_sell_price = product.min_sell_price(order_time)
-    return if product.blank?
     return true if min_sell_price.zero?
 
     return true unless unit_sell_price.to_f < min_sell_price
