@@ -9,29 +9,37 @@
   <%= render 'partials/subnav_link', path: new_bi_goal_path, text: t('.add_goal'), icon_key: 'add_circle_outline' %>
 <% end %>
 
-<div class="card goals-card rounded-xl shadow-lg p-2 pb-4 w-full overflow-x-auto">
-  <table class="highlight responsive-table" id="products-list">
-    <thead>
-      <tr class="text-center">
-        <th class="pt-16 md:pt-2 text-center"><%= t('activerecord.attributes.goal.name') %></th>
-        <th class="pt-16 md:pt-2 text-center"><%= t('activerecord.attributes.goal.current') %></th>
-        <th class="pt-16 md:pt-2 text-center"><%= t('activerecord.attributes.goal.cumulated_ytd') %></th>
-        <% if current_user.has_role?(:administrator) %>
-          <th class="pt-16 md:pt-2 text-center"><%= t('activerecord.attributes.goal.action') %></th>
+<div class="p-2" id="fullScreenBoard">
+  <div class="grid grid-cols-1 lg:grid-cols-4 gap-2">
+    <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+    <%= render_async cumulative_goal_rate_bi_goals_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+  </div>
+  <div class="card goals-card rounded-xl shadow-lg p-2 pb-4 w-full overflow-x-auto">
+    <table class="highlight responsive-table" id="products-list">
+      <thead>
+        <tr class="text-center">
+          <th class="pt-16 md:pt-2 text-center"><%= t('activerecord.attributes.goal.name') %></th>
+          <th class="pt-16 md:pt-2 text-center"><%= t('activerecord.attributes.goal.current') %></th>
+          <th class="pt-16 md:pt-2 text-center"><%= t('activerecord.attributes.goal.cumulated_ytd') %></th>
+          <% if current_user.has_role?(:administrator) %>
+            <th class="pt-16 md:pt-2 text-center"><%= t('activerecord.attributes.goal.action') %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% unless @goals.any? %>
+        <tr>
+          <th class="p-8">
+            <%= t('.no_goals') %>
+          </th>
+        </tr>
         <% end %>
-      </tr>
-    </thead>
-    <tbody>
-      <% unless @goals.any? %>
-      <tr>
-        <th class="p-8">
-          <%= t('.no_goals') %>
-        </th>
-      </tr>
-      <% end %>
-      <% @goals.each do |goal| %>
-        <%= render goal %>
-      <% end %>
-    </tbody>
-  </table>
+        <% @goals.each do |goal| %>
+          <%= render goal %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 </div>
+<%= content_for :render_async %>
+<%= component :fullscreen_button, class: 'fixed' %>

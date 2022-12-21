@@ -1120,6 +1120,9 @@ en:
     goals:
       create:
         notice: Objective successfully added
+      cumulative_goal_rate:
+        cumulative_goal_rate: Cumulative Rate
+        last_year: Last year
       destroy:
         notice: The target was destroyed
       edit:

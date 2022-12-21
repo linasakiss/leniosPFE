@@ -44,6 +44,22 @@ module Bi
       redirect_to bi_goals_path, notice: t('.notice')
     end
 
+    def cumulative_goal_rate
+      goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year)
+      @cumulative_goals_target = goals.sum(:target)
+      @cumulative_goals_achievement = goals.sum(:current_achievement)
+      @last_year_achievement = 0
+      @cumulative_goals_achievement_percentage = @cumulative_goals_achievement.percent_of(@cumulative_goals_target).round(2)
+
+      goals.each do |goal|
+        @last_year_achievement += goal.last_year_value
+      end
+
+      @last_year_cumulative_goals_achievement_percentage = (@cumulative_goals_achievement - @last_year_achievement).percent_of(@last_year_achievement).round(2)
+
+      render partial: 'cumulative_goal_rate'
+    end
+
     private
 
     def set_goal

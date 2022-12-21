@@ -21,7 +21,7 @@
           <% @production.wastes.each do |waste| %>
             <tr>
               <td><%= waste.product.try(:name) %></td>
-              <td><%= formatted_number waste.quantity.round(5) %></td>
+              <td><%= formatted_number waste.quantity.to_f.round(5) %></td>
               <% unless @production.wastes.all?(&:blank?) %>
                  <td><%= formatted_number waste.scrap_quantity if waste.scrap_quantity %></td>
               <% end %>

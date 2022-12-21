@@ -18,12 +18,12 @@
     <div class="flex justify-between">  
      
       <div> 
-        <h1 class="capitalize text-lg mt-1 mb-4"><span class="num-9"><%= formatted_number goal.current_achievement %></span>  <span class="text-xs tracking-widest font-extrabold"> / <span class="num-2"><%= formatted_number goal.target %></span></span></h1>
+        <h1 class="capitalize text-2xl mt-1 mb-4"><span class="num-9"><%= formatted_number goal.current_achievement %></span>  <span class="text-lg tracking-widest font-extrabold"> / <span class="num-2"><%= formatted_number goal.target %></span></span></h1>
         
       </div>
       <div>
-        <span class="text font-semibold inline-block py-1 px-2 uppercase rounded-full text-gray-600 bg-gray-200">
-          <%= goal.current_achievement.percent_of(goal.target).round(2) %> %
+        <span class="text-lg font-semibold inline-block py-1 px-2 uppercase rounded-full text-gray-600 bg-gray-200">
+          <%= formatted_number goal.current_achievement.percent_of(goal.target).round(2) %> %
         </span>
       </div>
     </div>
@@ -40,12 +40,12 @@
   <td class="p-4">
     <div class="flex justify-between">  
       <div> 
-        <h1 class="capitalize text-lg mt-1 mb-1"><span class="num-3"><%= formatted_number goal.current_cumulative_value %></span>  <span class="text-xs tracking-widest font-extrabold"> / <span class="num-2"><%= formatted_number goal.cumulative_target %></span></span></h1>
+        <h1 class="capitalize text-2xl mt-1 mb-1"><span class="num-3"><%= formatted_number goal.current_cumulative_value %></span>  <span class="text-lg tracking-widest font-extrabold"> / <span class="num-2"><%= formatted_number goal.cumulative_target %></span></span></h1>
       </div>
 
       <div>
-        <span class="text font-semibold inline-block py-1 px-2 uppercase rounded-full text-gray-600 bg-gray-200">
-          <%= goal.current_cumulative_value.percent_of(goal.cumulative_target).round(2) %> %
+        <span class="text-lg font-semibold inline-block py-1 px-2 uppercase rounded-full text-gray-600 bg-gray-200">
+          <%= formatted_number goal.current_cumulative_value.percent_of(goal.cumulative_target).round(2) %> %
         </span>
       </div>
     </div>

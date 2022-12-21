@@ -1120,6 +1120,9 @@ pt:
     goals:
       create:
         notice: Objetivo adicionado com sucesso
+      cumulative_goal_rate:
+        cumulative_goal_rate: taxa cumulativa
+        last_year: Ano passado
       destroy:
         notice: O alvo foi destruído
       edit:

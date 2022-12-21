@@ -252,6 +252,7 @@ Rails.application.routes.draw do
       resources :goals, except: [:show] do
         collection do
           get 'history'
+          get 'cumulative_goal_rate'
         end
       end
 
