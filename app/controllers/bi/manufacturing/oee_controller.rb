@@ -14,6 +14,9 @@ module Bi
           @machine_qualities[machine.name] = oee.quality
           @machine_availabilities[machine.name] = oee.availability
           @machine_oees[machine.name] = oee.oee
+          if @machine_oees[machine.name] > 100
+            @machine_oees[machine.name] = 100
+          end
         end
       end
     end
