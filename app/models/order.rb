@@ -85,7 +85,7 @@ class Order < ApplicationRecord
 
   def customized_number
     prefix = customer&.name || note
-    "#{prefix.truncate(16)} - #{beautiful_number}"
+    "#{prefix.truncate(33)} - #{beautiful_number}"
   end
 
   def assign_number_and_status
