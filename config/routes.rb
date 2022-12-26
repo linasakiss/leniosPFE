@@ -419,6 +419,8 @@ Rails.application.routes.draw do
           resources :workorders
         end
         resources :machines
+        resources :workorders
+        post 'workorders/close_workorder', to: 'workorders#close_workorder', as: :close_workorder
         patch 'warehouses/:warehouse_id/update_product_quantity', to: 'warehouses#update_product_quantity', as: :update_product_quantity_warehouse
         resources :suppliers
         # OT endpoints
