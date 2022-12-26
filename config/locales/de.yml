@@ -1680,6 +1680,7 @@ de:
       production_form:
         choose_unit: Einheit auswählen
         close: Fermer
+        custom_properties: Benutzerdefinierte Felder
         this_product_has_no_components_defined: Stückliste / struktur undefiniert
         update_production: Produkion bearbeiten
       production_workorder:
@@ -1718,6 +1719,7 @@ de:
         title: Verbrauch
       form:
         choose_unit: Einheit wählen
+        custom_properties: Benutzerdefinierte Felder
         this_product_has_no_components_defined: Die Rohmaterialien oder -bestandteile dieses Produktes wurden nicht definiert.
       index:
         add_production: Produktion hinzufügen
@@ -1802,6 +1804,7 @@ de:
         production_edit_form:
           choose_unit: Einheit auswählen
           close: Schließen
+          custom_properties: Benutzerdefinierte Felder
           this_product_has_no_components_defined: Produkt hat kein Rohrmaterial / Stückliste konfiguriert
           update_production: Produktion bearbeiten
       production_board:
@@ -1824,6 +1827,7 @@ de:
         choose_collaborator: Maschinenbediener / Team auswählen
         choose_unit: Einheit wählen
         close: Schließen
+        custom_properties: Benutzerdefinierte Felder
         this_product_has_no_components_defined: Das Rohmaterial oder die Komponenten für dieses Produkt sind nicht definiert.
       schedule_workorder:
         aps_board: Timeline

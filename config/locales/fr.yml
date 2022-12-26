@@ -1680,6 +1680,7 @@ fr:
       production_form:
         choose_unit: choisir l'unité
         close: Fermer
+        custom_properties: Champs personnalisés
         this_product_has_no_components_defined: Nomenclature du produit non définit
         update_production: Mettre à jour la Production
       production_workorder:
@@ -1718,6 +1719,7 @@ fr:
         title: Consommation
       form:
         choose_unit: Choisir l'unité
+        custom_properties: Champs personnalisés
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       index:
         add_production: Ajouter une Production
@@ -1802,6 +1804,7 @@ fr:
         production_edit_form:
           choose_unit: Choisir l'unité
           close: Fermer
+          custom_properties: Champs personnalisés
           this_product_has_no_components_defined: Ce produit n'a aucune composante / matière configurer en nomenclature
           update_production: Modifier production
       production_board:
@@ -1824,6 +1827,7 @@ fr:
         choose_collaborator: Choisir Opérateur / Équipe
         choose_unit: Choisir unité
         close: Fermer
+        custom_properties: Champs personnalisés
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       schedule_workorder:
         aps_board: Timeline

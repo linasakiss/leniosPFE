@@ -2,17 +2,18 @@ module Manufacturing
   class OperatorViewsController < ManufacturingController
     before_action :check_access, :set_machine
     before_action :set_workorder, only: %i[new_production to_production to_pending]
+    before_action :find_production, only: %i[edit_open_production update_open_production edit_production update_production]
+    before_action :production_custom_properties, except: %i[edit_open_downtime update_open_downtime to_production to_pending]
+
     def show; end
 
     def edit_open_production
-      @production = Production.find(params[:production_id])
       @production.user = current_user
       @workorders = @machine.workorders
       @users = User.production_operators
     end
 
     def update_open_production
-      @production = Production.find(params[:production_id])
       @production.update(production_params)
       @production.product_id = @production.workorder.product.id
       @production.complete!
@@ -35,12 +36,9 @@ module Manufacturing
       redirect_to operator_view_path(@machine), notice: t('.success')
     end
 
-    def edit_production
-      @production = Production.find(params[:production_id])
-    end
+    def edit_production; end
 
     def update_production
-      @production = Production.find(params[:production_id])
       if @production.update(production_params)
         redirect_to operator_view_path(@machine), notice: t('.success')
       else
@@ -49,7 +47,8 @@ module Manufacturing
     end
 
     def new_production
-      @production = Production.new
+      @production = CustomPropertyDecorator.new(Production.new)
+      @production = CustomPropertyDecorator.new(@production)
       @origin_path = params[:origin_path]
       @users = User.with_any_role(:production, :production_admin)
       # @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
@@ -58,7 +57,8 @@ module Manufacturing
     end
 
     def add_production
-      production = Production.new(production_params)
+      production = CustomPropertyDecorator.new(Production.new)
+      production.assign_attributes(production_params)
       if production.save
         wo = Workorder.find(production_params[:workorder_id])
         wo.update(machine: nil) if wo.produced_quantity >= wo.quantity
@@ -106,6 +106,7 @@ module Manufacturing
         :defective_quantity,
         :weight,
         :number,
+        *custom_properties,
         :total_weight,
         :unit_weight,
         :defective_weight,
@@ -117,6 +118,19 @@ module Manufacturing
       params_hash[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
       params_hash[:labor_time] = Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f) if params[:labor_time_hours] || params[:labor_time_minutes]
       params_hash
+    end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'Production').pluck(:internal_name)
+    end
+
+    def production_custom_properties
+      @custom_properties = CustomProperty.where(related_model: 'Production')
+    end
+
+    def find_production
+      @production = Production.find(params[:production_id])
+      @production = CustomPropertyDecorator.new(@production)
     end
 
     def open_downtime_params

@@ -1,6 +1,8 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_workorder, only: %i[schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
+    before_action :find_production, only: %i[edit_production update_production]
+    before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
 
     def production_board
       return redirect_to operator_page_path if current_user.has_role? :production
@@ -74,7 +76,8 @@ module Manufacturing
     end
 
     def add_production
-      production = Production.new(production_params)
+      production = CustomPropertyDecorator.new(Production.new)
+      production.assign_attributes(production_params)
       if production.save
         production.workorder.update(machine: nil)
         production.workorder.complete? ? production.workorder.completed! : production.workorder.pending!
@@ -90,7 +93,8 @@ module Manufacturing
     end
 
     def new_production_modal
-      @production = Production.new
+      @production = CustomPropertyDecorator.new(Production.new)
+      @custom_properties = CustomProperty.where(related_model: 'Production')
       @origin_path = params[:origin_path]
       @users = User.with_any_role(:production, :production_admin)
       @workorder.product.final_product_associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
@@ -155,14 +159,12 @@ module Manufacturing
     end
 
     def edit_production
-      @production = Production.find(params[:production_id])
       @machine = @production.machine
       @workorder = @production.workorder
       @users = User.production_operators
     end
 
     def update_production
-      @production = Production.find(params[:production_id])
       if @production.update(production_params)
         redirect_to production_board_path, notice: t('.success')
       else
@@ -191,6 +193,7 @@ module Manufacturing
         :weight,
         :defective_quantity,
         :number,
+        *custom_properties,
         :date,
         :total_weight,
         :unit_weight,
@@ -204,6 +207,19 @@ module Manufacturing
 
       pasm[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
       pasm
+    end
+
+    def find_production
+      @production = Production.find(params[:production_id])
+      @production = CustomPropertyDecorator.new(@production)
+    end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'Production').pluck(:internal_name)
+    end
+
+    def production_custom_properties
+      @custom_properties = CustomProperty.where(related_model: 'Production')
     end
 
     def open_downtime_params

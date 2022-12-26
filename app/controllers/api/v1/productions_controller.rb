@@ -51,8 +51,13 @@ module Api
           :order_id,
           :workorder_id,
           :total_weight,
-          :unit_weight
+          :unit_weight,
+          *custom_properties
         )
+      end
+
+      def custom_properties
+        CustomProperty.where(related_model: 'Production').pluck(:internal_name)
       end
     end
   end

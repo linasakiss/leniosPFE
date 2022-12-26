@@ -1680,6 +1680,7 @@ en:
       production_form:
         choose_unit: choose unit
         close: Close
+        custom_properties: Custom fields
         this_product_has_no_components_defined: Product nomenclature not defined
         update_production: Update Production
       production_workorder:
@@ -1718,6 +1719,7 @@ en:
         title: Energy & Resources Consumption
       form:
         choose_unit: Choose unit
+        custom_properties: Custom fields
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
       index:
         add_production: Add Production
@@ -1802,6 +1804,7 @@ en:
         production_edit_form:
           choose_unit: Choose unit
           close: Close
+          custom_properties: Custom fields
           this_product_has_no_components_defined: This product has no component / material configured in the BOM
           update_production: Modify Production
       production_board:
@@ -1824,6 +1827,7 @@ en:
         choose_collaborator: Choose Operator / Team
         choose_unit: Choose unit
         close: Close
+        custom_properties: Custom fields
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
       schedule_workorder:
         aps_board: timeline

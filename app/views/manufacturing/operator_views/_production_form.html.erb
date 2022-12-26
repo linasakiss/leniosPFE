@@ -35,11 +35,23 @@
             </div>
           </li>
         <% end %>
-
+        <% if @custom_properties.any? %>
+            <li class="active">
+              <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+              <div class="collapsible-body ">
+                <% @custom_properties.each do |field| %>
+                  <div class="input-field">
+                    <%= f.label field.label, class:'active' %>
+                    <%= custom_field_input(f, field) %>
+                  </div>
+                <% end %>
+              </div>
+            </li>
+        <% end %>
         <% if @current_company.reports_production_global_waste == true || @production.wastes.any? %>
           <li class="active">
             <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
-            <div class="collapsible-body row pl-0 pr-0">
+            <div class="collapsible-body">
               <div class="row">
                 <% if @current_company.reports_production_global_waste == true %>
                   <div class="input-field p-4" >
@@ -145,4 +157,3 @@
 <div class="modal-footer">
   <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
 </div>
-

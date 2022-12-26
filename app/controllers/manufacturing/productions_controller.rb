@@ -3,6 +3,8 @@ module Manufacturing
     before_action :set_paper_trail_whodunnit
     before_action :find_production, only: %i[show edit update destroy]
     before_action :set_since_till_params
+    before_action :decorate_production, only: %i[show edit update]
+    before_action :production_custom_properties, only: %i[new create show edit update]
 
     def index
       @productions =
@@ -25,14 +27,15 @@ module Manufacturing
     end
 
     def new
-      @production = Production.new
+      @production = CustomPropertyDecorator.new(Production.new)
       @production.order_id = params[:order_id] if params[:order_id]
     end
 
     def edit; end
 
     def create
-      @production = Production.new(production_params)
+      @production = CustomPropertyDecorator.new(Production.new)
+      @production.assign_attributes(production_params)
       if @production.save
         if @production.workorder
           @production.workorder.complete? ? @production.workorder.completed! : @production.workorder.pending!
@@ -67,6 +70,7 @@ module Manufacturing
 
     def find_production
       @production = Production.find(params[:id])
+      @production = CustomPropertyDecorator.new(@production)
     end
 
     def production_params
@@ -81,6 +85,7 @@ module Manufacturing
         :defective_quantity,
         :workorder_id,
         :number,
+        *custom_properties,
         :total_weight,
         :unit_weight,
         :defective_weight,
@@ -93,9 +98,21 @@ module Manufacturing
       )
     end
 
+    def decorate_production
+      @production = CustomPropertyDecorator.new(@production)
+    end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'Production').pluck(:internal_name)
+    end
+
     def set_since_till_params
       params[:till] = params[:till].present? ? DateTime.parse(params[:till]).end_of_day : nil
       params[:since] = params[:since].present? ? DateTime.parse(params[:since]).beginning_of_day : nil
+    end
+
+    def production_custom_properties
+      @custom_properties = CustomProperty.where(related_model: 'Production')
     end
   end
 end

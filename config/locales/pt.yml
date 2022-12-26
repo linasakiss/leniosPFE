@@ -1680,6 +1680,7 @@ pt:
       production_form:
         choose_unit: escolher unidade
         close: Perto
+        custom_properties: Os campos personalizados
         this_product_has_no_components_defined: Nomenclatura do produto não definida
         update_production: Atualizar Produção
       production_workorder:
@@ -1718,6 +1719,7 @@ pt:
         title: Consumo
       form:
         choose_unit: Escolher unidade
+        custom_properties: Os campos personalizados
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
       index:
         add_production: Adicionar produção
@@ -1802,6 +1804,7 @@ pt:
         production_edit_form:
           choose_unit: Escolher unidade
           close: Perto
+          custom_properties: Os campos personalizados
           this_product_has_no_components_defined: Este produto não possui componente/material configurado na BOM
           update_production: Modificar a produção
       production_board:
@@ -1824,6 +1827,7 @@ pt:
         choose_collaborator: Escolha Operador/Equipe
         choose_unit: Escolher unidade
         close: Perto
+        custom_properties: Os campos personalizados
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
       schedule_workorder:
         aps_board: Linha do tempo

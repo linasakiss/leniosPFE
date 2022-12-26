@@ -39,9 +39,8 @@ module Api
       end
 
       def close_workorder
-        order = Order.find_by(reference: params[:reference])
-        @workorder = order.workorders.find_by(reference: params[:reference])
-        if @workorder.update(quantity: @workorder.produced_quantity, status: 4)
+        @workorder = Workorder.find_by(reference: params[:id])
+        if @workorder.update(quantity: @workorder.produced_quantity, status: 4, machine_id: nil)
           render json: true, status: :ok
         else
           render json: { errors: @workorder.errors }, status: :unprocessable_entity

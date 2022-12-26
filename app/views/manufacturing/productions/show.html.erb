@@ -98,6 +98,20 @@
           <dd><%= t('activerecord.attributes.production.performance') %></dd>
         </dl>
       </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <% if @custom_properties.any? %>
+            <% @custom_properties.each do |custom_property| %>
+              <% if @production.custom_properties.blank? || @production.custom_properties[custom_property.internal_name].blank? %>
+                <dt><%= 'N/A' %></dt>
+              <% else %>
+                <dt><%= @production.custom_properties[custom_property.internal_name] %></dt>
+              <% end %>
+              <dd><%= custom_property.label %></dd>
+            <% end %>
+          <% end %>
+        </dl>
+      </div>
     </div>
   </div>
 </div>

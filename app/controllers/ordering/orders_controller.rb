@@ -113,18 +113,18 @@ module Ordering
       handle_drag_and_drop
     end
 
+    private
+
+    def order_params
+      params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, :delivery_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
+    end
+
     def decorate_order
       @order = CustomPropertyDecorator.new(@order)
     end
 
     def custom_properties
       CustomProperty.where(related_model: 'Order').pluck(:internal_name)
-    end
-
-    private
-
-    def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, :delivery_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
     end
 
     def handle_drag_and_drop
