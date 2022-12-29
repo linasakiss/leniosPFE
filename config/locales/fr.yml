@@ -75,6 +75,7 @@ fr:
         email: E-mail
         name: Nom de la société
         note: Notice client
+        reference: Reference
         telephone: téléphone
       delivery_note:
         date: Date
@@ -596,6 +597,7 @@ fr:
       orders:
         board: Tableaux De Commandes
         edit: Modifier
+        import_orders: Importer les commandes
         index: Orders
         new: Nouvelle Commande
         new_internal: Ajouter Commande interne
@@ -1512,6 +1514,9 @@ fr:
     customers_import:
       load_imported_customers:
         error_note: n'existe pas en tant qu'en-tête dans le fichier téléchargé, merci de vérifier l'orthographe.
+    orders_import:
+      load_imported_orders:
+        error_note: n'existe pas en tant qu'en-tête dans le fichier téléchargé, merci de vérifier l'orthographe.
     users_import:
       load_imported_users:
         error_note: n'existe pas en tant qu'en-tête dans le fichier téléchargé, merci de vérifier l'orthographe.
@@ -1941,6 +1946,7 @@ fr:
         custom_properties: Champs personnalisés
       index:
         add_order: Ajouter une nouvelle commande
+        import_orders: Importer des commandes
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.
         orders_list: Liste des Commandes
       line_items_form:
@@ -1978,6 +1984,16 @@ fr:
         message: Partiel. livrée
       partially_produced:
         message: Partiel. produite
+    orders_imports:
+      create:
+        notice: Commandes importées avec succées
+      new:
+        back: Retour
+        error: Erreur
+        expected_behaviour: Les nouveaux clients vont etre créer automatiquement en utilisant la reference dans le fichier en cas de leurs absences dans leanios.
+        import: Importer
+        note_html: Importer les fichiers .csv ou .xls ou .xlsx en mettant dans les en-têtes  <b> Order_Ref </b>, <b> Customer_Ref </b>,<b> Customer_Description </b> and <b> Delivery_Date au format(dd/mm/yyyy)</b>
+        title: Importer des commandes depuis un fichier externe
     workorders:
       nested_form:
         choose_article: Choisir l'article

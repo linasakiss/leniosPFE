@@ -75,6 +75,7 @@ de:
         email: E-Mail
         name: Firmenname
         note: Notiz Kunde
+        reference: Referenz
         telephone: Telefonnummer
       delivery_note:
         date: Datum
@@ -596,6 +597,7 @@ de:
       orders:
         board: Bestellungen
         edit: Bearbeiten
+        import_orders: Aufträge importieren
         index: Bestellungen
         new: Neue Bestellung
         new_internal: Innenauftrag hinzufügen
@@ -1512,6 +1514,9 @@ de:
     customers_import:
       load_imported_customers:
         error_note: als Header in der hochgeladenen Datei nicht vorhanden ist, überprüfen Sie bitte die Rechtschreibung.
+    orders_import:
+      load_imported_orders:
+        error_note: als Header in der hochgeladenen Datei nicht vorhanden ist, überprüfen Sie bitte die Rechtschreibung.
     users_import:
       load_imported_users:
         error_note: als Header in der hochgeladenen Datei nicht vorhanden ist, überprüfen Sie bitte die Rechtschreibung.
@@ -1941,6 +1946,7 @@ de:
         custom_properties: Benutzerdefinierte Felder
       index:
         add_order: Neue Bestellung hinzufügen
+        import_orders: Import orders
         no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.
         orders_list: Liste der Bestellungen
       line_items_form:
@@ -1978,6 +1984,16 @@ de:
         message: Teilweise geliefert.
       partially_produced:
         message: Teilweise hergestellt.
+    orders_imports:
+      create:
+        notice: Importierte Befehle mit succées
+      new:
+        back: zurück
+        error: Error
+        expected_behaviour: Neue Kunden werden automatisch mithilfe der Referenz in der Datei angelegt, wenn sie in leanios fehlen.
+        import: Importieren
+        note_html: Importieren Sie die .csv- oder .xls- oder .xlsx-Dateien, indem Sie in den Überschriften  <b> Order_Ref </b>, <b> Customer_Ref </b>,<b> Customer_Description </b> and <b> Delivery_Date im Format(dd/mm/yyyy)</b>
+        title: Befehle aus einer externen Datei importieren
     workorders:
       nested_form:
         choose_article: Artikel Auswählen

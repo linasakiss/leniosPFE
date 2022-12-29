@@ -12,6 +12,7 @@
     <div class="center-align print:hidden">
       <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add_circle_outline' %>
     </div>
+    <%= render 'partials/subnav_link', path: new_orders_import_path, text: t('.import_orders'), icon_key: 'download' %>
 <% end %>
 
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">

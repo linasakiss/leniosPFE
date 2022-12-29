@@ -13,7 +13,7 @@ class Customer < ApplicationRecord
     result = current_scope || self
 
     if params[:search].present?
-      result = result.where('name ilike :search OR contact_name ilike :search OR email ilike :search', search: "%#{params[:search].strip}%")
+      result = result.where('name ilike :search OR contact_name ilike :search OR email ilike :search OR reference ilike :search', search: "%#{params[:search].strip}%")
     end
 
     result

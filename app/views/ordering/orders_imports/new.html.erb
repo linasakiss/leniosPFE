@@ -1,0 +1,37 @@
+<% content_for :breadcrumb do %>  
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.orders.index'), customers_path %>
+    <%= bc_link t('backend.breadcrumb.orders.import_orders') %>
+<% end %>
+
+<div class="row">
+  <br>
+  <div class="col s12 m6 offset-m3">
+    <div class="panel mb-4">
+      <div class="panel-heading">
+        <h4> <%= t('.title') %> </h4>
+      </div>
+      <div class="panel-body">
+        <p class="text-center mb-8 p-4  rounded-xl bg-orange-100 dark:bg-darkelement dark:border dark:border-amber-600">
+          <%=t('.note_html') %>
+        </p>
+        <p class="text-center mb-8 p-4  rounded-xl bg-orange-100 dark:bg-darkelement dark:border dark:border-amber-600">
+          <%=t('.expected_behaviour') %>
+        </p>
+        <%= form_with scope: :orders_import, url: orders_imports_path, class: 'my-4 text-center' do |f| %>
+          <% if @orders_import.errors.any? %>
+            <%= pluralize(@customers_import.errors.count, "error") %> <%= t('.error') %>
+            <ul>
+              <% @orders_import.errors.full_messages.each do |msg| %>
+                <li><%= msg %></li>
+              <% end %>
+            </ul>
+          <% end %>
+          <%= f.file_field :file, required: true, accept: ".csv,.xls,.xlsx" %>
+          <%= f.submit t('.import'), class: "btn" %>
+        <% end %>
+      </div>
+    </div>
+    <%= link_to t('.back'), orders_path %>
+  </div>
+</div>

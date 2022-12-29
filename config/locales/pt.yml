@@ -75,6 +75,7 @@ pt:
         email: E-mail
         name: nome da empresa
         note: Aviso ao cliente
+        reference: Referência
         telephone: Telefone
       delivery_note:
         date: Encontro
@@ -596,6 +597,7 @@ pt:
       orders:
         board: Painéis de controle
         edit: Editar
+        import_orders: Ordens de importação
         index: Encomendas
         new: Nova ordem
         new_internal: Adicionar pedido interno
@@ -1512,6 +1514,9 @@ pt:
     customers_import:
       load_imported_customers:
         error_note: não existe como cabeçalho no arquivo enviado, verifique a ortografia.
+    orders_import:
+      load_imported_orders:
+        error_note: não existe como cabeçalho no arquivo enviado, verifique a ortografia.
     users_import:
       load_imported_users:
         error_note: não existe como cabeçalho no arquivo enviado, verifique a ortografia.
@@ -1941,6 +1946,7 @@ pt:
         custom_properties: Os campos personalizados
       index:
         add_order: Adicionar um novo pedido
+        import_orders: Import orders
         no_orders: Nenhum comando encontrado. Adicione comandos primeiro.
         orders_list: Lista de Comandos
       line_items_form:
@@ -1978,6 +1984,16 @@ pt:
         message: Partiel. libré
       partially_produced:
         message: Partiel. produzido
+    orders_imports:
+      create:
+        notice: Encomendas importadas com sucesso
+      new:
+        back: Voltar
+        error: Error
+        expected_behaviour: Novos clientes serão criados automaticamente utilizando a referência no ficheiro no caso da sua ausência em leanios.
+        import: Importer
+        note_html: Importar ficheiros .csv ou .xls ou .xlsx, colocando os cabeçalhos  <b> Order_Ref </b>, <b> Customer_Ref </b>,<b> Customer_Description </b> and <b> Delivery_Date no formato (dd/mm/yyyy)</b>
+        title: Importação de comandos a partir de um ficheiro externo
     workorders:
       nested_form:
         choose_article: Escolher item

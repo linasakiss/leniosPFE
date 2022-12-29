@@ -291,6 +291,7 @@ Rails.application.routes.draw do
     scope module: :ordering do
       resources :customers
       resources :customers_imports, only: %i[new create]
+      resources :orders_imports, only: %i[new create]
       resources :orders do
         member do
           put 'set_to_production'

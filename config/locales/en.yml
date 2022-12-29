@@ -75,6 +75,7 @@ en:
         email: E-mail
         name: Company Name
         note: Customer notice
+        reference: Reference
         telephone: telephone
       delivery_note:
         date: Date
@@ -596,6 +597,7 @@ en:
       orders:
         board: Orders Board
         edit: Edit
+        import_orders: Import orders
         index: Orders
         new: New order
         new_internal: Add Internal Order
@@ -1512,6 +1514,9 @@ en:
     customers_import:
       load_imported_customers:
         error_note: does not exist as a header in the uploaded file, please check the spelling.
+    orders_import:
+      load_imported_orders:
+        error_note: does not exist as a header in the uploaded file, please check the spelling.
     users_import:
       load_imported_users:
         error_note: does not exist as a header in the uploaded file, please check the spelling.
@@ -1941,6 +1946,7 @@ en:
         custom_properties: Custom Properties
       index:
         add_order: Add a new order
+        import_orders: Import orders
         no_orders: No order found. Add a new order first.
         orders_list: List of Orders
       line_items_form:
@@ -1978,6 +1984,16 @@ en:
         message: Partiel. livery
       partially_produced:
         message: Partiel. produced
+    orders_imports:
+      create:
+        notice: Orders imported successfully
+      new:
+        back: Back
+        error: Error
+        expected_behaviour: New clients will be created automatically using the reference in the file in case of their absence in leanios.
+        import: Import
+        note_html: Import the file in .csv or .xls or .xlsx and put the headers <b> Order_Ref </b>, <b> Customer_Ref </b>,<b> Customer_Description </b> and <b> Delivery_Date in this format(dd/mm/yyyy)</b>
+        title: Import Orders from an external File
     workorders:
       nested_form:
         choose_article: Choose item
