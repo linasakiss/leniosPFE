@@ -1,2 +1,2 @@
 <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">access_time</i> <%= t('.waiting')%></h5>
-<%= render 'pending_orders' %>
+ <%= async_view async_ordering_orders_pending_orders_path, after_success: "initialize_drag_and_drop()" %>

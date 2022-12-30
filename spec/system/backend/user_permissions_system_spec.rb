@@ -15,7 +15,7 @@ RSpec.describe 'Users permisions', type: :system do
 
   it 'Only display Stock mode' do
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @user.add_role(:stock)
+      @user.add_role(:stock_admin)
       @user.save
     end
     visit root_path

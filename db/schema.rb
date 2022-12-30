@@ -203,6 +203,9 @@ ActiveRecord::Schema.define(version: 2022_12_23_095621) do
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
   end
 
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
+  end
+
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -418,6 +421,7 @@ ActiveRecord::Schema.define(version: 2022_12_23_095621) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
+    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
@@ -558,9 +562,9 @@ ActiveRecord::Schema.define(version: 2022_12_23_095621) do
     t.float "consumed_electricity"
     t.float "defective_weight", default: 0.0
     t.float "global_waste", default: 0.0
-    t.jsonb "custom_properties", default: {}, null: false
     t.bigint "operation_id"
     t.float "total_duration", default: 0.0
+    t.jsonb "custom_properties", default: {}, null: false
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["operation_id"], name: "index_productions_on_operation_id"

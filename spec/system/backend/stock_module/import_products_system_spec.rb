@@ -15,14 +15,17 @@ RSpec.describe 'import products', type: :system, js: true do
 
     click_link 'upload'
 
-    attach_file('products_import[file]', 'spec/fixtures/files/test_import_products.xlsx')
+    attach_file('products_import[file]', 'spec/fixtures/files/test_product_import.xlsx')
 
     sleep(2)
 
     click_button 'commit'
+
     sleep(2)
     expect(page).to have_text('produits on été importés avec succès!')
-    expect(page).to have_text('4BD0050AZ0047CR282')
-    expect(page).to have_text('BIDON 500ML BLANC AZZURATOU 47G CARREE DIN28')
+    expect(page).to have_text('t1')
+    expect(page).to have_text('p1')
+    expect(page).to have_text('t2')
+    expect(page).to have_text('p2')
   end
 end

@@ -12,6 +12,7 @@ module Backend
 
     def find_and_redirect_to_user_landing_page
       return production_operator_landing_page if current_user.has_role? :production
+      return redirect_to stock_operator_view_path if current_user.has_role?(:stock) && (current_user.roles.count == 1)
     end
 
     def production_operator_landing_page

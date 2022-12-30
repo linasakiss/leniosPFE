@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'import products', type: :system, js: true do
+RSpec.describe 'import Users', type: :system, js: true do
   include SpecHelpers
   before do
     setup_account_and_sign_in

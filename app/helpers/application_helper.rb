@@ -76,7 +76,7 @@ module ApplicationHelper
   end
 
   def formatted_number(number)
-    number_with_delimiter(number, delimiter: ' ').concat(' ').gsub('.0 ', '').gsub(',0 ', '') if number.present?
+    number_with_delimiter(number&.round(5), delimiter: ' ').concat(' ').gsub(',0 ', '').gsub('.0 ', '') if number.present?
   end
 
   def greatest_of_array?(array, element)

@@ -250,15 +250,19 @@ en:
         name: Company Name
         portal_url: Portal / shop link
         telephone: telephone
-      transactions:
+      transaction:
         created_at: Created at
         inbound_quantity: Entrance / Reception
+        note: Note / connected to
+        order: Order / PO
         outbound_quantity: Exit / Delivery
         product: Article
         quantity: Qty
         remaining_quantity: Remaining qty
         transactionable: Related to
+        transactorable: User
         type: Type
+        warehouse: Warehouse / Area
       user:
         confirmation_sent_at: Confirmation sent at
         confirmation_token: Confirmation token
@@ -989,8 +993,6 @@ en:
           select_product: Choose item
           submit_btn: To confirm
           transfert_note: Internal transfer to
-      header:
-        source: Source
       index:
         all_transactions: All movements
         close: close
@@ -1977,6 +1979,7 @@ en:
         no_productions: No Productions have already been made for this order.
         ordered_products: Items ordered
         productions: Productions
+        receptions: Receptions
       orders_with_portal:
         portal: Portals
         waiting: Pending
@@ -2212,6 +2215,19 @@ en:
       new:
         add_inventory_item: 'Add Item to this Inventory Adjustment: %{inventory_number}'
         back: Return
+    operator_view:
+      create_transaction:
+        success: Movement was successfully added.
+      index:
+        no_transactions_created: No movement created
+        transaction_in: " Starter"
+        transaction_out: " Exit"
+      new_transaction:
+        select_order: Choose Order / OT
+        select_product: Choose Item
+        select_warehouse: Choose Warehouse / area
+        transaction_in: " Starter"
+        transaction_out: " Exit"
     products:
       clone_select_form:
         choose_article: Choose an item
@@ -2245,6 +2261,7 @@ en:
     warehouses:
       overview:
         add_warehouse: add warehouse
+        operator_view: Terminal Operator
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Click to add a note...
         tooltip:

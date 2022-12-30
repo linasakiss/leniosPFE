@@ -250,15 +250,19 @@ pt:
         name: nome da empresa
         portal_url: Link do portal/loja
         telephone: Telefone
-      transactions:
+      transaction:
         created_at: criou o
         inbound_quantity: Entrada / Recepção
+        note: Nota / conectado a
+        order: Pedido / PO
         outbound_quantity: Saída / Entrega
         product: Artigo
         quantity: Quantidade
         remaining_quantity: Quantidade total restante
         transactionable: Relacionado a
+        transactorable: Do utilizador
         type: Gentil
+        warehouse: Armazém / Área
       user:
         confirmation_sent_at: Data em que a confirmação foi enviada
         confirmation_token: Chave de confirmação de senha
@@ -989,8 +993,6 @@ pt:
           select_product: Escolher item
           submit_btn: Confirmar
           transfert_note: Transferência interna para
-      header:
-        source: Fonte
       index:
         all_transactions: Todos os movimentos
         close: perto
@@ -1977,6 +1979,7 @@ pt:
         no_productions: Nenhuma produção já foi feita para este pedido.
         ordered_products: Itens Encomendas
         productions: Produções
+        receptions: Recepções
       orders_with_portal:
         portal: Portão
         waiting: Pendente
@@ -2212,6 +2215,19 @@ pt:
       new:
         add_inventory_item: 'Adicionar item ao inventário: %{inventory_number}'
         back: Retornar
+    operator_view:
+      create_transaction:
+        success: O movimento foi adicionado com sucesso.
+      index:
+        no_transactions_created: Nenhum movimento criado
+        transaction_in: " Iniciante"
+        transaction_out: " Saída"
+      new_transaction:
+        select_order: Escolha Pedido / OT
+        select_product: Escolha o item
+        select_warehouse: Escolha Armazém / área
+        transaction_in: " Iniciante"
+        transaction_out: " Saída"
     products:
       clone_select_form:
         choose_article: Escolha um item
@@ -2245,6 +2261,7 @@ pt:
     warehouses:
       overview:
         add_warehouse: adicionar armazém
+        operator_view: Operador de Terminal
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Clique para adicionar uma nota...
         tooltip:

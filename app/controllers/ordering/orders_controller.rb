@@ -33,7 +33,8 @@ module Ordering
       @productions = @order.productions.includes(:product, :user, :machine, order: :customer)
       @downtimes = Downtime.includes(:workorders).where(workorders: { id: @order.workorder_ids })
       @productions = Production.where(workorder_id: @order.workorders.external.map(&:id)) unless @productions.any?
-      @transactions = @order.transactions.ordred.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 1)
+      @transactions = @order.transactions.ordred.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 1, products: { is_final_product: true })
+      @receptions = @order.transactions.ordred.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 0, products: { is_component: true })
     end
 
     def new

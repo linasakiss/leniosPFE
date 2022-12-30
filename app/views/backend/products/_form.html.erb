@@ -77,8 +77,10 @@
 
             <%= f.label :code, t('.code') %>
             <%= f.text_field :code %> 
-            <a class="btn-floating btn-small waves-effect waves-light btn modal-trigger absolute right-2" href="#qrcode-scanner-modal"><%= icon('camera_alt') %></a>
-              
+
+            <% if false # QR CODE SCANNER %>
+              <a class="btn-floating btn-small waves-effect waves-light btn modal-trigger absolute right-2" href="#qrcode-scanner-modal"><%= icon('camera_alt') %></a>
+            <% end %>             
           </div>
         </div>
       </li>
@@ -95,30 +97,33 @@
     <br>
 <% end %>
 
- <!-- Modal Structure -->
+<% if false # QR CODE SCANNER %>
+   <!-- Modal Structure -->
   <div id="qrcode-scanner-modal" class="modal">
     <div class="modal-content">
-      <%= component :qr_code_barcode_scanner, callback: 'onScanSuccess' %>
+      <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessFillinCodeField', preload: true %>
     </div>
     <div class="modal-footer">
       <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
     </div>
   </div>
 
+<% end %>
+
 <script type="text/javascript">
     // Autocomplete for Products
     $(document).ready(function(){
-        var obj = {};
+      var obj = {};
 
-        $.get( "/product_categories.json", function( product_categories ) {
+      $.get( "/product_categories.json", function( product_categories ) {
 
-            for (const product_category of product_categories) {
-                obj[product_category.name] = null;
-            }
+        for (const product_category of product_categories) {
+          obj[product_category.name] = null;
+        }
 
-            $('.product_category-autocomplete').autocomplete({
-                data: obj,
-            });
+        $('.product_category-autocomplete').autocomplete({
+          data: obj,
         });
+      });
     });
 </script>

@@ -250,15 +250,19 @@ fr:
         name: Nom de la société
         portal_url: Lien du portail / shop
         telephone: téléphone
-      transactions:
+      transaction:
         created_at: crée le
         inbound_quantity: Entrée / Réception
+        note: Note / relié à
+        order: Commande / OT
         outbound_quantity: Sortie / Livraison
         product: Article
         quantity: Qté
-        remaining_quantity: Qté restante totale
-        transactionable: Relié à
+        remaining_quantity: Qté restante
+        transactionable: Source
+        transactorable: Utilisateur
         type: Type
+        warehouse: Entrepot / Zone
       user:
         confirmation_sent_at: Date d'envoi de la confirmation
         confirmation_token: Clé de confirmation du mot de passe
@@ -989,8 +993,6 @@ fr:
           select_product: Choisir l’article
           submit_btn: Confirmer
           transfert_note: Transfert interne vers
-      header:
-        source: Source
       index:
         all_transactions: Tous les mouvements
         close: fermer
@@ -1977,6 +1979,7 @@ fr:
         no_productions: Aucune Productions n'a été deja faite pour cette commande.
         ordered_products: Articles commandés
         productions: Productions
+        receptions: Réceptions
       orders_with_portal:
         portal: Portail
         waiting: En Attente
@@ -2212,6 +2215,19 @@ fr:
       new:
         add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
         back: Retour
+    operator_view:
+      create_transaction:
+        success: Le Mouvement a été ajouté avec succés.
+      index:
+        no_transactions_created: Aucun mouvement créé
+        transaction_in: " Entrée"
+        transaction_out: " Sortie"
+      new_transaction:
+        select_order: Choisir Commande / OT
+        select_product: Choisir Article
+        select_warehouse: Chosir Entrepot / zone
+        transaction_in: " Entrée"
+        transaction_out: " Sortie"
     products:
       clone_select_form:
         choose_article: Choisir un article
@@ -2245,6 +2261,7 @@ fr:
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt
+        operator_view: Terminal Operateur
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Clickez pour ajouter une note ...
         tooltip:

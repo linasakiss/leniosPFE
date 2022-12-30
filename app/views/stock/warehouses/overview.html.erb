@@ -4,11 +4,15 @@
 <% end %>
 
 <% content_for :subnav do %> 
-    <%= render 'partials/subnav_search', path: stock_warehouses_overview_path %>
+    <div class="grid grid-cols-3 lg:contents">
+        <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
     
-    <div class="center-align">
-        <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
+        <div class="center-align grid grid-cols-2 gap-2">
+            <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
+            <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
+        </div>
     </div>
+    
 <% end %>
 
 <%= render 'warehouses_panel' %>

@@ -224,15 +224,15 @@
   }
 
   .select2-container, .select2, .select2-selection {
-    @apply dark:!bg-darkelement dark:!text-gray-200;
+    @apply dark:bg-darkelement dark:text-gray-200;
   }
 
   .select2-dropdown , .select2-search, .select2-search input, .select2-results, .select2-selection, select , .select2-selection__rendered { 
-    @apply dark:!bg-darksecondary dark:!text-gray-400 dark:!border-darkborder;
+    @apply dark:bg-darksecondary dark:!text-gray-200 dark:!border-darkborder;
   }
 
   .select2-results__option[aria-selected=true]{
-    @apply dark:!bg-darkelement dark:!text-gray-500;
+    @apply dark:!bg-darkelement dark:!text-gray-200;
   }
 
   .select2-selection__choice{

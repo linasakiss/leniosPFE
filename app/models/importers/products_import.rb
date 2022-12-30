@@ -25,13 +25,15 @@ module Importers
     def load_imported_items
       spreadsheet = open_spreadsheet
       # header = spreadsheet.row(1)
-      header = %w[reference name].to_ary
+      header = %w[reference name code].to_ary
       (1..spreadsheet.last_row).map do |i|
         row = Hash[[header, spreadsheet.row(i)].transpose]
         next unless !row['reference'].nil? && !row['name'].nil?
 
-        item = Product.find_by(reference: row['reference']) || Product.new
+        item = Product.find_by(reference: row['reference']&.to_s) || Product.new(reference: row['reference']&.to_s)
 
+        item.name = row['name']&.to_s
+        item.code = row['code']&.to_s
         item.attributes = row.to_hash
         item.is_component = is_component
         item.is_semi_finished = is_semi_finished

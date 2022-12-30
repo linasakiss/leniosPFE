@@ -1,11 +1,73 @@
-<div style="width: 340px;" id="reader" class="mx-auto"></div>
+<div style="width: 100%;" id="reader" class="mx-auto <%= local_assigns[:class] %>">
+  
+</div>
+<div class="btn-floating btn-small !bg-none bg-gray-500 fixed left-3 top-[4px] absolute" role="button" id="toggle-flash-light"><%= icon('flash_on') %></div>
+<div class="btn-floating btn-small !bg-none bg-gray-500 fixed right-3 top-[4px] absolute" role="button" id="refresh-page" onclick="reload_document()"><%= icon('refresh') %></div>
 
 
 <% if local_assigns[:preload] %>
   <script>
-    var html5QrcodeScanner = new Html5QrcodeScanner(
-      "reader", { fps: 10, qrbox: {width: 320, height: 240} });
-      html5QrcodeScanner.render(eval("<%= local_assigns[:callback] %>"));
+    const html5QrCode = new Html5Qrcode("reader", { formatsToSupport: [ Html5QrcodeSupportedFormats.EAN_13,  Html5QrcodeSupportedFormats.QR_CODE] });
+    const config =  { 
+      fps: 5, 
+      qrbox: { width: "<%= local_assigns[:qr_box_width] || 320 %>", height: 220 },
+      rememberLastUsedCamera: true,
+      };
+
+    html5QrCode.start({ facingMode: "environment" }, config, eval("<%= local_assigns[:callback] %>"));
+
+
+    // Toggle Flash Light for scanning 
+    document.addEventListener("DOMContentLoaded", () => {
+
+      //Test browser support
+      const SUPPORTS_MEDIA_DEVICES = 'mediaDevices' in navigator;
+
+      if (SUPPORTS_MEDIA_DEVICES) {
+        //Get the environment camera (usually the second one)
+        navigator.mediaDevices.enumerateDevices().then(devices => {
+        
+          const cameras = devices.filter((device) => device.kind === 'videoinput');
+
+          if (cameras.length === 0) {
+            throw 'No camera found on this device.';
+          }
+          const camera = cameras[cameras.length - 1];
+
+          // Create stream and get video track
+          navigator.mediaDevices.getUserMedia({
+            video: {
+              deviceId: camera.deviceId,
+              facingMode: ['user', 'environment']
+            }
+          }).then(stream => {
+            const track = stream.getVideoTracks()[0];
+
+            //Create image capture object and get camera capabilities
+            const imageCapture = new ImageCapture(track)
+            const photoCapabilities = imageCapture.getPhotoCapabilities().then(() => {
+              const flashToggle = document.querySelector('#toggle-flash-light');
+              let flashState = false ;
+              
+              flashToggle.addEventListener('click', function(){
+                flashState =  !flashState;
+
+                track.applyConstraints({
+                  advanced: [{torch: flashState}]
+                });
+              });
+
+              track.applyConstraints({
+                advanced: [{torch: flashState}]
+              });
+            });
+          });
+        });
+      }
+    });
+
+
+
   </script>
 
 <% end %>

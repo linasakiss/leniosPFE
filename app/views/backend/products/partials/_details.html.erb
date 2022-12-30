@@ -42,7 +42,7 @@
             </div>
             <div class="col s6 m4">
                 <dl class="info-caption">
-                    <dt><%= @product.code.presence || 'N/A' %></dt>
+                    <dt><%= @product.code&.to_s || 'N/A' %></dt>
                     <dd><%=  t('.code') %></dd>
                 </dl>
             </div>

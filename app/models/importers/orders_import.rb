@@ -55,6 +55,7 @@ module Importers
         order.reference = row['Order_Ref']
         order.note = row['Order_Ref']
         order.duedate = row['Delivery_Date']
+        order.internal = false
         order
       end
     end

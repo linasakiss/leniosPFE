@@ -250,15 +250,19 @@ de:
         name: Firmenname
         portal_url: Portal / Shop-Link
         telephone: Telefon
-      transactions:
+      transaction:
         created_at: Erstellt am
         inbound_quantity: Wareneingang / Empfang
+        note: Hinweis / verbunden mit
+        order: Bestellung / PO
         outbound_quantity: Warenausgang / Versand
         product: Artikel
         quantity: Menge
         remaining_quantity: Verbleibende Menge
         transactionable: Veknüpft mit
+        transactorable: Benutzer
         type: Typ
+        warehouse: Lager / Fläche
       user:
         confirmation_sent_at: Bestätigung gesendet am
         confirmation_token: Bestätigungs-Token des Passworts
@@ -989,8 +993,6 @@ de:
           select_product: Artikel auswählen
           submit_btn: Bestätigen
           transfert_note: Interner Warentransfer an
-      header:
-        source: Quelle
       index:
         all_transactions: Alle Bewegungen
         close: Schließen
@@ -1977,6 +1979,7 @@ de:
         no_productions: Zu dieser Bestellung liegt bislang kein Produktionsbericht vor.
         ordered_products: Artikel bestellt
         productions: Produktionen
+        receptions: Empfänge
       orders_with_portal:
         portal: Portal
         waiting: Ausstehend
@@ -2212,6 +2215,19 @@ de:
       new:
         add_inventory_item: 'Fügen Sie dem Inventar einen Artikel hinzu: %{inventory_number}'
         back: Zurück
+    operator_view:
+      create_transaction:
+        success: Bewegung wurde erfolgreich hinzugefügt.
+      index:
+        no_transactions_created: Keine Bewegung erstellt
+        transaction_in: " Anlasser"
+        transaction_out: " Ausgang"
+      new_transaction:
+        select_order: Wählen Sie Auftrag / OT
+        select_product: Wählen Sie Artikel
+        select_warehouse: Wählen Sie Lager / Bereich
+        transaction_in: " Anlasser"
+        transaction_out: " Ausgang"
     products:
       clone_select_form:
         choose_article: Artikel wählen
@@ -2245,6 +2261,7 @@ de:
     warehouses:
       overview:
         add_warehouse: Lager hinzufügen
+        operator_view: Terminalbetreiber
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Hier Klicken um eine Notiz hinzufügen ...
         tooltip:

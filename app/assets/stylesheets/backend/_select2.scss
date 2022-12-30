@@ -535,3 +535,18 @@
 
 .select2-container--classic.select2-container--open .select2-dropdown {
   border-color: #5897fb; }
+
+// Style the valid Select2 element using CSS
+.valid .select2-container--default .select2-selection--single .select2-selection__rendered{
+  background-color: lightgreen !important;
+  color: gray !important;
+}
+
+.valid .select2-container--default .select2-results__option--highlighted {
+  background-color: lightgreen !important;
+  color: gray !important;
+}
+
+.dark .valid .select2-container--default .select2-results__option--highlighted { 
+  color: white !important;
+}

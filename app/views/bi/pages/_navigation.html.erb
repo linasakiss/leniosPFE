@@ -1,81 +1,89 @@
 <div class="my-2 relative print:hidden">
   <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-    <div class="snap-center">
-      <%= link_to bi_ordering_overview_path(since: params[:since], till: params[:till]) do %>
-        <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
-          <img 
-            src="https://images.unsplash.com/photo-1580828343064-fde4fc206bc6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1771&q=80" 
-            alt="" 
-            class="absolute inset-0 w-full h-full object-cover object-bottom" 
-          />
-          <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-blue-900"></div>
-          <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
-            <div>
-              <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= t('.orders.title') %>
-              </h2>
+    <% if @current_company.company_type.ordering %>
+      <div class="snap-center">
+        <%= link_to bi_ordering_overview_path(since: params[:since], till: params[:till]) do %>
+          <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
+            <img 
+              src="https://images.unsplash.com/photo-1580828343064-fde4fc206bc6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1771&q=80" 
+              alt="" 
+              class="absolute inset-0 w-full h-full object-cover object-bottom" 
+            />
+            <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-blue-900"></div>
+            <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
+              <div>
+                <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
+                  <%= t('.orders.title') %>
+                </h2>
+              </div>
             </div>
           </div>
-        </div>
-      <% end %>
-    </div>
-    <div class="snap-center">
-      <%= link_to bi_manufacturing_products_path(since: params[:since], till: params[:till]) do %>
-        <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
-          <img 
-            src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1706&q=80" 
-            alt="" 
-            class="absolute inset-0 w-full h-full object-cover object-bottom" 
-          />
-          <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-blue-900"></div>
-          <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
-            <div>
-              <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= t('.production.title') %>
-              </h2>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @current_company.company_type.manufacturing %>
+      <div class="snap-center">
+        <%= link_to bi_manufacturing_products_path(since: params[:since], till: params[:till]) do %>
+          <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
+            <img 
+              src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1706&q=80" 
+              alt="" 
+              class="absolute inset-0 w-full h-full object-cover object-bottom" 
+            />
+            <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-blue-900"></div>
+            <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
+              <div>
+                <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
+                  <%= t('.production.title') %>
+                </h2>
+              </div>
             </div>
           </div>
-        </div>
-      <% end %>
-    </div>
-    <div class="snap-center">
-      <%= link_to bi_stock_warehouses_path(since: params[:since], till: params[:till]) do %>
-        <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
-          <img 
-            src="https://images.unsplash.com/photo-1553413077-190dd305871c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1035&q=80" 
-            alt="" 
-            class="absolute inset-0 w-full h-full object-cover object-top" 
-          />
-          <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-blue-900"></div>
-          <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
-            <div>
-              <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= t('.inventory.title') %>
-              </h2>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @current_company.company_type.stock %>
+      <div class="snap-center">
+        <%= link_to bi_stock_warehouses_path(since: params[:since], till: params[:till]) do %>
+          <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
+            <img 
+              src="https://images.unsplash.com/photo-1553413077-190dd305871c?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1035&q=80" 
+              alt="" 
+              class="absolute inset-0 w-full h-full object-cover object-top" 
+            />
+            <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-blue-900"></div>
+            <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
+              <div>
+                <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
+                  <%= t('.inventory.title') %>
+                </h2>
+              </div>
             </div>
           </div>
-        </div>
-      <% end %>
-    </div>
-    <div class="snap-center">
-      <%= link_to bi_goals_path(since: params[:since], till: params[:till]) do %>
-        <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
-          <img 
-            src="https://images.unsplash.com/photo-1581574919402-5b7d733224d6?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80" 
-            alt="" 
-            class="absolute inset-0 w-full h-full object-cover object-bottom" 
-          />
-          <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-blue-900"></div>
-          <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
-            <div>
-              <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= t('.goals.title') %>
-              </h2>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @current_company.company_type.manufacturing %>
+      <div class="snap-center">
+        <%= link_to bi_goals_path(since: params[:since], till: params[:till]) do %>
+          <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
+            <img 
+              src="https://images.unsplash.com/photo-1581574919402-5b7d733224d6?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1770&q=80" 
+              alt="" 
+              class="absolute inset-0 w-full h-full object-cover object-bottom" 
+            />
+            <div class="absolute inset-0 h-full w-full bg-gradient-to-br from-blue-900"></div>
+            <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
+              <div>
+                <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
+                  <%= t('.goals.title') %>
+                </h2>
+              </div>
             </div>
           </div>
-        </div>
-      <% end %>
-    </div>
+        <% end %>
+      </div>
+    <% end %>
      <div class="snap-center">
       <%= link_to '#' do %>
         <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">

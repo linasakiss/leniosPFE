@@ -25,11 +25,15 @@
 <div class="card-tabs" >
   <ul id="tabs-<%= order.id %>" class="tabs tabs-fixed-width">
     <li class="tab"><a class="active" href="#tab-<%= order.id %>-1"><%= icon('local_offer', 'vertical-mid-align') %> <%= t('.articles') %></a></li>
+    <% if @receptions.any? %>
+       <li class="tab"><a href="#tab-<%= order.id %>-4" class="dropdown-inside"><%= icon('call_received', 'vertical-mid-align') %> <%= t('.receptions') %></a></li>
+    <% end %>
     <li class="tab"><a href="#tab-<%= order.id %>-2"><%= icon('settings_applications', 'vertical-mid-align') %> <%= t('.productions') %> </a></li>
     <li class="tab"><a href="#tab-<%= order.id %>-3" class="dropdown-inside"><%= icon('local_shipping', 'vertical-mid-align') %> <%= t('.deliveries') %></a></li>
   </ul>
 </div>
 <div class="card-content">
+  <%# ORDERED / OVERVIEW  %>
   <div id="tab-<%= order.id %>-1">
     <div class="row">
       <%= link_to icon('edit', 'left') + t('.edit_order'), edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
@@ -54,6 +58,22 @@
       <% end %>
     </table>
   </div>
+
+  <%# RECEPTIONS %>
+
+  <% if @receptions.any? %>
+    <div id="tab-<%= order.id %>-4">
+      <table class="responsive-table centered">
+        <%= render 'backend/transactions/header', show_warehouse: true %>
+
+        <% @receptions.each do |transaction| %>
+          <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
+        <% end %>
+      </table>
+    </div>
+  <% end %>
+
+  <%# PRODUCTIONS %>
 
   <div id="tab-<%= order.id %>-2">
     <div class="row">
@@ -85,15 +105,12 @@
 
     <div id="tab-<%= order.id %>-2-1-2">
       <% if @downtimes.any? %>
-      <div class="row">
-       
-      </div>
-      <table class="responsive-table">
-        <%= render 'manufacturing/downtimes/header' %>
-          <% @downtimes.each do |downtime| %>
-            <%= render 'manufacturing/downtimes/downtime', downtime: downtime %>
-          <% end %>
-      </table>
+        <table class="responsive-table">
+          <%= render 'manufacturing/downtimes/header' %>
+            <% @downtimes.each do |downtime| %>
+              <%= render 'manufacturing/downtimes/downtime', downtime: downtime %>
+            <% end %>
+        </table>
       <% else %>
         <div class="row">
           <br><%= t('.no_downtimes')%>
@@ -102,11 +119,12 @@
     </div>
   </div>
 
+  <%# DELIVERIES / TRANSACTIONS %>
+
   <div id="tab-<%= order.id %>-3">
     <div class="row">
       <%= link_to icon('local_shipping', 'left') + "+ " + t('.add_delivery_note'), new_delivery_note_path(order_id: order.id), style: "background-color:##{ order.color }", class: 'btn' %>
     </div>
-
     <ul class="collapsible expandable">
       <li class="active">
         <div class="collapsible-header"><%= icon('local_shipping') %> <%= t('.delivered_products') %></div>
@@ -155,7 +173,6 @@
         </div>
       </li>
     </ul>
-
   </div>
 </div>
 

@@ -1,0 +1,47 @@
+<%= content_for :container_fluid, true %>
+<div class="panel pb-1">
+  <div class="bg-gray-100 relative">
+    <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectProduct', preload: true %>
+  </div>
+  <div class="panel-body">
+    <% if @transaction.errors.any? %>
+      <div id="error_explanation">
+        <ul>
+          <% @transaction.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    <div class="text-xl">
+      <%= form_with model: [:stock_operator_view, @transaction]  do |f| %>
+        <div class="input-field my-0" >
+          <p> <%= f.label :product %></p>
+          <%= f.collection_select :product_id, @products, :id, :name, {prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default', id: 'scanner-product-select', required: true %>
+        </div>
+        <div class="input-field my-0" >
+          <p> <%= f.label :warehouse %></p>
+          <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse'), selected: @transaction.warehouse_id ||  @warehouses.first }, class: 'select2 browser-default', id: 'scanner-warehouse-select', required: true  %>
+        </div>
+        <div class="input-field my-0" >
+          <p> <%= f.label :order %></p>
+          <%= f.collection_select :order_id, @orders, :id, :customized_number, {prompt: t('.select_order'), selected: @transaction.order_id }, class: 'select2 browser-default', id: 'scanner-order-select' %>
+        </div>
+        <div class="input-field mt-6" >
+          <%= f.label :quantity %>
+          <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true %>
+        </div>
+
+        <%= f.hidden_field :transaction_type, value: params[:transaction_type]  %>
+
+        <div class="input-field" >
+          <% if params[:transaction_type] == 'in' %>
+            <%= f.submit t('.transaction_in'), class: 'btn btn-large right rounded-full !bg-none !bg-green-600 text-white' %>
+          <% elsif params[:transaction_type] == 'out' %>
+            <%= f.submit t('.transaction_out'), class: 'btn btn-large right rounded-full !bg-none !bg-red-600 text-white' %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
