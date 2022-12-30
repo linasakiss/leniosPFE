@@ -38,10 +38,6 @@
     $(".toggle-searchable-nav").click(function(){
       $(".searchable-nav").toggle('slow');
     });
-
-    $(window).bind('popstate', function(){
-      window.location.href  = location.href;
-    })
   });
 
   function searchList(id) {

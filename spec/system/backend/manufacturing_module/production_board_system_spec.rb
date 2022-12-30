@@ -42,8 +42,10 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     # adding product + component
 
+    find('#product-structure-trigger').click
+
     within "##{dom_id(@product)}" do
-      click_on 'add_circle'
+      find('.add-component').click
     end
 
     fill_in 'product', with: 'component-a-1'
@@ -52,6 +54,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     click_on 'Ajouter Matiere Premiere'
 
+    find('#product-structure-trigger').click
     expect(page).to have_text('component-a-1')
     expect(page).to have_text('0.5')
 

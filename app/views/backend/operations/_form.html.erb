@@ -24,7 +24,7 @@
   </ul>
 
   <%= f.hidden_field :operation_type, value: 'associative' %>
-  <%= f.hidden_field :step, value: 0 %>
+  <%= f.hidden_field :step, value: params[:step] || @operation.step %>
 
   <div class="input-field">
     <%= f.submit class: 'btn' %>

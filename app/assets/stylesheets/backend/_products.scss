@@ -16,7 +16,8 @@
     .card{
         border-radius: $bivision-border-radius;
         margin-bottom: 8px;
-        padding: 10px;
+        padding: 6px;
+        max-width: 330px;
     }
 
     .card-title{
@@ -51,7 +52,7 @@
         }
 
         .card-content{
-            padding: 10px;
+            padding: 8px;
         }
 
         .card-action{
@@ -62,13 +63,6 @@
         h3{
             margin: 5px;
         }
-    }
-
-    .add-component{
-        position: absolute;
-        bottom: -33px;
-        left: 50%;
-        transform: translateX(-50%);
     }
 }
 

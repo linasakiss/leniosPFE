@@ -3,7 +3,7 @@
     <h6> <%= t('.update_production') %></h6>
     <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @production&.machine&.name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @production&.user&.full_name %> </b></small><br>
-    <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @production&.product&.name %> </b></small><br>
+    <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @production.name  %> </b></small><br>
     <small><%= t('activerecord.attributes.production.quantity') %> : <b> <%= formatted_number @production&.quantity %> </b></small><br>
     <div class="flex m-4 p-8">
       <div class="flex-none center-align">
@@ -24,13 +24,12 @@
     </div>
     
     <%= form_for @production, url: form_url, html: { method: :patch } do |f| %>
-
+      <div class="input-field w-1/2 mx-auto" style="margin-bottom: 0px;">
+        <i class="material-icons prefix">add_box</i>
+        <%= f.number_field :quantity, step: 'any', required: true %>
+        <%= f.label :quantity, class: 'active'%>
+      </div>
       <ul class="collapsible expandable">
-        <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-          <i class="material-icons prefix">add_box</i>
-          <%= f.number_field :quantity, step: 'any', required: true %>
-          <%= f.label :quantity, class: 'active'%>
-        </div>
         <% if @current_company.reports_production_total_weight == true %>
           <div class="input-field col s4 m3" style="margin-bottom: 0px;">
             <i class="material-icons prefix">monitor_weight</i>
@@ -83,7 +82,7 @@
                     <div class="flex">
                       <div class="flex-auto p-2 pl-4 left-align">
                         <%= waste_fields.label :product %>
-                        <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
+                        <%= waste_fields.collection_select :product_id, @production.workorder.product.components, :id, :name, disabled: true %>
                         <%= waste_fields.hidden_field :product_id %>
                       </div>
                       <div class="flex-auto p-2 left-align">

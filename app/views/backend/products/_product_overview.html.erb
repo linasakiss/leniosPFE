@@ -1,10 +1,9 @@
-
 <div class="tabs-panel mt-6 md:mt-2">
     <div class="tabs-panel-header">
         <ul class="tabs">
             <li class="tab col s3"><a class="active" href="#test1"><%= icon 'info', 'vertical-mid-align' %> <span class="hide-on-small-only"><%= t('.tabs.information') %></span></a></li>
             <% if user_has_role_admin? %>
-                <li class="tab col s3"><a id="product-structure-trigger" href="#test2"><%= icon 'device_hub', 'vertical-mid-align' %><span class="hide-on-small-only"> <%= t('.tabs.structure') %></span></a></li>
+                <li class="tab col s3"><a id="product-structure-trigger" href="#product-structure"><%= icon 'device_hub', 'vertical-mid-align' %><span class="hide-on-small-only"> <%= t('.tabs.structure') %></span></a></li>
             <% end %>
             <li class="tab col s3" id="tab-transactions"><a href="#test3"><%= icon 'swap_vert', 'vertical-mid-align' %><span class="hide-on-small-only"> <%= t('.tabs.stock') %></span></a></li>
             <li class="tab col s3"><a href="#test4"><%= icon 'settings_applications', 'vertical-mid-align' %><span class="hide-on-small-only"> <%= t('.tabs.productions') %></span></a></li>
@@ -26,7 +25,7 @@
                 </div>
             </div>
             <% if user_has_role_admin? %>
-                <div id="test2" class="col s12 panel-body">
+                <div id="product-structure" class="col s12 panel-body">
                     <%= render 'backend/products/partials/structure' %>
                 </div>
             <% end %>
@@ -88,79 +87,3 @@
     </div>
 </div>
 
-<!-- Modal Structures -->
-
-<div id="modal-price" class="modal">
-  <div class="modal-content">
-    <div class="panel ">
-      <div class="panel-heading">
-        <h4><%= t('.add_buy_price') %></h4>
-      </div>
-      <div id="modal-price-body" class="panel-body center-align">
-
-      </div>
-    </div>
-  </div>
-  <div class="modal-footer">
-      <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
-  </div>
-</div>
-
-<div id="modal-association" class="modal">
-    <div class="modal-content">
-        <div id="modal-association-body" class="panel-body container center-align">
-
-        </div>
-    </div>
-    <div class="modal-footer">
-        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
-    </div>
-</div>
-
-<div id="modal-operation" class="modal">
-    <div class="modal-content">
-        <div id="modal-operation-body" class="panel-body container center-align">
-            <%= render 'shared/modal_loading' %>
-        </div>
-    </div>
-    <div class="modal-footer">
-        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
-    </div>
-</div>
-
-<div id="modal-operation-document" class="modal">
-    <div class="modal-content">
-        <div id="pdf-modal" class="panel-body container center-align">
-            <%= render 'shared/modal_loading' %>
-        </div>
-    </div>
-    <div class="modal-footer">
-        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
-    </div>
-</div>
-
-
-<div id="modal-transaction" class="modal remote-modal">
-    <%= render 'shared/modal_loading' %>
-</div>
-
-<script type="text/javascript">
-    $(document).ready(function(){
-        $('.tabs').tabs();
-
-        $('.remote-modal').modal({
-            onCloseEnd: function(){
-                $('.modal').html("<%= j render 'shared/modal_loading' %>");
-                console.log('start')
-            }
-        });
-
-        // trigger open Tab
-        if (window.location.href.indexOf("#product-structure") > -1) {
-            $('.tabs').tabs('select', 'test2');
-            if ($(window).width() < 600){
-                $(".searchable-nav").hide();
-            }
-        }
-    });
-</script>

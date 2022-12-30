@@ -29,17 +29,48 @@ class Workorder < ApplicationRecord
 
   enum status: { 'pending' => 0, 'production' => 1, 'stopping' => 2, 'paused' => 3, 'completed' => 4 }
 
-  # before_save :machine_assigned_estimate_finish_date_time
+  before_save :assign_current_operation
 
-  around_update :re_estimte_finish_datetimes
   after_commit :update_aps_callbacks, :on_update_integrations_callbacks, on: [:update]
 
   after_create :estimate_finish_datetime_creation_callback, :generate_color
+  around_update :re_estimte_finish_datetimes
 
   store_attributes :data do
     color String, default: '3b5fff'
     planned_quantity Float, default: nil
     unit_price Float, default: nil
+    current_operation_id Integer, default: nil
+    produced_operations Hash, default: {}
+  end
+
+  def current_operation
+    product.operations.find(current_operation_id) if current_operation_id
+  end
+
+  def assign_current_operation
+    return unless product.operations.any?
+
+    product.operations&.reverse&.each do |operation|
+      next if produced_operations[operation.id.to_s] && produced_operations[operation.id.to_s] >= quantity
+
+      return self.current_operation_id = operation.id
+    end
+  end
+
+  def assign_to_next_machine
+    return unless current_operation_id
+
+    machines = current_operation.operations_machines&.map(&:machine)
+    return unless machines.any?
+
+    machines.each(&:re_estimte_workorders_finish_datetimes!)
+
+    next_available_machine_id = machines&.each_with_object({}) do |machine, hash|
+      hash[machine.id] = machine.available_at
+    end&.sort_by { |_key, value| value }&.first&.first
+
+    update(machine_id: next_available_machine_id)
   end
 
   def self.filtred_params(params)

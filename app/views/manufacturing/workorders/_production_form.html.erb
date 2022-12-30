@@ -6,6 +6,15 @@
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @workorder&.product&.name %> </b></small><br>
 
     <%= form_for @production, url: form_url, html: { method: :put } do |f| %>
+      <% if @workorder&.product.operations.any? %>
+        <div class="container row mt-2">
+          <div class="col s6 xl6 offset-xl3 offset-s3">
+            <%= f.label :operation %>
+            <%= f.collection_select :operation_id, @workorder&.product.operations, :id, :name, { selected: @workorder.current_operation_id } %>
+          </div>
+        </div>
+      <% end %>
+      
       <div class="row mb-0">
         <div class="input-field col s6 xl3 offset-xl3">
           <i class="material-icons prefix grey-text">date_range</i>
@@ -20,9 +29,11 @@
       </div>
       
       <% unless @workorder&.user %>
-        <br>
-        <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator') },class: 'select2 browser-default', required: true %>
-        <br>
+        <div class="container">
+          <br>
+          <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator') },class: 'select2 browser-default', required: true %>
+          <br>
+        </div>
       <% end %>
 
       <%= component :duration_fields, object: @production %>

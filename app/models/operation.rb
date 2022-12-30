@@ -7,6 +7,8 @@ class Operation < ApplicationRecord
 
   accepts_nested_attributes_for :operations_machines, reject_if: :all_blank, allow_destroy: true
 
+  after_commit :reorder_operations, on: %i[create update]
+
   enum operation_type: { associative: 0, dissociative: 1 }
 
   def find_operation_machine(machine = nil)
@@ -27,5 +29,21 @@ class Operation < ApplicationRecord
 
   def best_path(quantity)
     all_paths_durations(quantity).min_by(:duration)
+  end
+
+  def reorder_operations
+    return unless saved_changes.include?(:step)
+
+    product.operations.where('step >= ?', step).where.not(id: id).find_each do |operation|
+      operation.update_column(:step, step + 1)
+    end
+  end
+
+  def first?
+    product.operations.maximum(:step) == step
+  end
+
+  def last?
+    step.zero?
   end
 end

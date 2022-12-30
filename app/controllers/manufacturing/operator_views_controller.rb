@@ -61,9 +61,8 @@ module Manufacturing
       production.assign_attributes(production_params)
       if production.save
         wo = Workorder.find(production_params[:workorder_id])
-        wo.update(machine: nil) if wo.produced_quantity >= wo.quantity
         wo.update_column(:user_id, nil)
-        wo.completed! if wo.complete?
+
         redirect_to operator_view_path(@machine), notice: t('.success')
       else
         redirect_to operator_view_path(@machine), alert: production.errors.full_messages.join(' | ')
@@ -102,6 +101,7 @@ module Manufacturing
         :order_id,
         :product_id,
         :workorder_id,
+        :operation_id,
         :quantity,
         :defective_quantity,
         :weight,

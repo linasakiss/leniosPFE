@@ -7,7 +7,7 @@ $(document).ready(function(){
     $('.new-feature').removeClass('pulse');
   }, 8000);
 
-  jQuery(".best_in_place").best_in_place();
+  $(".best_in_place").best_in_place();
 
   $('.modal').modal();
 
@@ -107,6 +107,31 @@ $(document).ready(function(){
   if(compared_since_field || compared_till_field) {
     $('.compare-fields').show();
   }
+
+  // trigger open Tab
+  if (window.location.href.indexOf("#product-structure") > -1) {
+    $('.tabs').tabs('select', 'product-structure');
+    return;
+  }
+
+   if ($(window).width() < 600){
+      $(".searchable-nav").hide();
+    }
+
+  // Zomm In , Zoom Out
+
+  var zoom = 1;
+
+  $('.zoom').on('click', function(){
+      zoom += 0.1;
+      $('.zoom-target').css('transform', 'scale(' + zoom + ') translateY(' + zoom * 150 + 'px)');
+      ;
+  });
+
+  $('.zoom-out').on('click', function(){
+      zoom -= 0.1;
+      $('.zoom-target').css('transform', 'scale(' + zoom + ') translateY(-' + zoom * 150 + 'px)');
+  });
 });
 
 

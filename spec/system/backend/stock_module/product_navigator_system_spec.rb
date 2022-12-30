@@ -116,7 +116,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     find('#product-structure-trigger').click
 
     within "##{dom_id(@product)}" do
-      click_on 'add_circle'
+      find('.add-component').click
     end
 
     fill_in 'product', with: 'component-a-1'
@@ -132,7 +132,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     within "#component-#{@component_1_id}" do
-      click_on 'add_circle'
+      find('.add-component').click
     end
 
     fill_in 'product', with: 'component-b-1'
@@ -152,7 +152,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     expect(page).to have_text('0.25')
 
     within "##{dom_id(@product)}" do
-      click_on 'add_circle'
+      find('.add-component').click
     end
 
     fill_in 'product', with: 'component-a-2'

@@ -115,7 +115,7 @@
   }
 
   .collapsible-header{
-    @apply dark:bg-darkelement dark:!border-b dark:!border-darkborder dark:!text-white;
+    @apply dark:bg-darkelement dark:!border-b dark:border-darkborder dark:!text-white;
   }
 
   .collapsible-body{

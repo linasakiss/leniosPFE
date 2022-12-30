@@ -13,7 +13,6 @@ module Backend
       @pure_product = Product.find(params[:id])
       @association = Association.new
       @production = @product.productions.new
-      @warehouses = Warehouse.all
     end
 
     def new

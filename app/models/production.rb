@@ -13,11 +13,14 @@ class Production < ApplicationRecord
   enum status: { complete: 0, open: 1 }
 
   belongs_to :product, optional: true
+  belongs_to :operation, optional: true
   belongs_to :user, optional: true
   belongs_to :company, optional: true
   belongs_to :order, optional: true
   belongs_to :machine
   belongs_to :workorder, optional: true
+
+  before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
 
   has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :destroy
   has_many :wastes, dependent: :destroy
@@ -32,16 +35,18 @@ class Production < ApplicationRecord
   validates :duration, numericality: { greater_than: 0 }
   validates :number, uniqueness: true
   validates :user, presence: true, if: -> { complete? }
-  validates :product, presence: true, if: -> { complete? }
+  validates :product, presence: true, if: -> { validate_product_presence? }
   validates_associated :wastes
   validates_associated :consumed_articles
 
   scope :recent, -> { where('date >= ?', Time.zone.today.beginning_of_day) }
 
+  before_save :clean_up_production
+
   after_create :check_date, :assign_number, :enqueue_company_automation_execution
 
   after_save :assign_workorder,
-             :enqueue_calculate_workorder_produced_quantity,
+             :calculate_workorder_produced_quantity,
              :enqueue_consumption_calculations,
              :calculate_weight,
              :change_wo_estimated_finish_datetime,
@@ -49,11 +54,31 @@ class Production < ApplicationRecord
 
   after_update :check_product_changed?, :run_important_update_callbacks
 
-  after_destroy :enqueue_goals_calculations
-
   after_commit :enqueue_goals_calculations, on: %i[create update]
 
-  before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
+  before_destroy :update_workorder_produced_quantity
+
+  after_destroy :enqueue_goals_calculations
+
+  def update_workorder_produced_quantity
+    return unless workorder
+
+    if product
+      workorder.update(produced_quantity: workorder.produced_quantity - quantity)
+      workorder.complete? ? workorder.completed! : workorder.pending!
+    else
+      op_new_quantity = workorder.produced_operations[operation_id].to_f - quantity
+      op_new_quantity = 0 if op_new_quantity.negative?
+      workorder.update(produced_operations: workorder.produced_operations.merge({ operation_id => op_new_quantity }))
+    end
+  end
+
+  def assign_workorder_to_next_machine
+    return unless workorder
+    return if workorder.current_operation_id == operation_id
+
+    workorder.assign_to_next_machine
+  end
 
   def self.filtred_params(params)
     result = current_scope || self
@@ -81,6 +106,10 @@ class Production < ApplicationRecord
     result = result.where(status: params[:status]) if params[:status]
 
     result
+  end
+
+  def name
+    "#{operation&.product&.name || product&.name} - #{operation&.name}"
   end
 
   def enqueue_consumption_calculations
@@ -122,6 +151,19 @@ class Production < ApplicationRecord
 
   def started_at
     date - duration.hours
+  end
+
+  def validate_product_presence?
+    complete? && operation_id.blank?
+  end
+
+  def clean_up_production
+    # In order for the reports not to count multiple times for the same produced product, when we add production for operati we need to make sure that the production does not have a product_id if it is not the last operation (Step = 0)
+    # Only production with Operation STEP = 0 should count as a produced product
+
+    return unless operation
+
+    self.product_id = nil unless operation.last?
   end
 
   def assign_workorder
@@ -190,10 +232,22 @@ class Production < ApplicationRecord
     workorder.estimate_finish_datetime!
   end
 
-  def enqueue_calculate_workorder_produced_quantity
+  def calculate_workorder_produced_quantity
     return unless workorder
 
-    Delayed::Job.enqueue(Productions::CalculateWorkorderProducedQuantityJob.new(Apartment::Tenant.current, id))
+    if product_id
+      total_produced_quantity = workorder.productions.where(product_id: product_id).sum(:quantity)
+      if workorder.produced_quantity >= workorder.quantity
+        workorder.update(machine: nil, produced_quantity: total_produced_quantity, produced_operations: workorder.produced_operations.merge({ operation_id => total_produced_quantity }))
+      else
+        workorder.update(produced_quantity: total_produced_quantity, produced_operations: workorder.produced_operations.merge({ operation_id => total_produced_quantity }))
+      end
+      workorder.completed! if workorder.complete?
+    else
+      total_produced_quantity = workorder.productions.where(operation_id: operation_id).sum(:quantity)
+      workorder.update(produced_operations: workorder.produced_operations.merge({ operation_id => total_produced_quantity }))
+      assign_workorder_to_next_machine
+    end
   end
 
   def calculate_and_save_consumed_articles(saved_changes)
@@ -396,7 +450,7 @@ class Production < ApplicationRecord
   end
 
   def find_operation_machine
-    OperationsMachine.find_by(machine: machine, operation: product.default_operation)
+    OperationsMachine.find_by(machine: machine, operation: operation || product.default_operation)
   end
 
   def total_quantity

@@ -26,8 +26,9 @@ class Product < ApplicationRecord
   has_many :final_products, through: :component_associations, source: :final_product
   has_many :warehouses_products, dependent: :destroy
   has_many :warehouses, -> { order 'quantity desc' }, through: :warehouses_products
+  has_many :operations, -> { order 'step asc' }, dependent: :destroy, inverse_of: :product
+
   has_many :workorders, dependent: :restrict_with_error
-  has_many :operations, dependent: :destroy
   has_many :demand_line_items, dependent: :restrict_with_error
   has_many :consumed_articles, dependent: :restrict_with_error
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product

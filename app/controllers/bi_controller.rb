@@ -8,7 +8,7 @@ class BiController < BackendController
 
   def set_since_till_params
     params[:till] = params[:till].present? ? parse_till_params(:till) : Time.zone.today.end_of_day
-    params[:since] = params[:since].present? ? parse_since_params(:since) : Time.zone.today.beginning_of_day
+    params[:since] = params[:since].present? ? parse_since_params(:since) : Time.zone.today.beginning_of_month
   end
 
   def intitalize_compare_since_till_params

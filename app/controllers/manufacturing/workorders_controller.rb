@@ -79,7 +79,6 @@ module Manufacturing
       production = CustomPropertyDecorator.new(Production.new)
       production.assign_attributes(production_params)
       if production.save
-        production.workorder.update(machine: nil)
         production.workorder.complete? ? production.workorder.completed! : production.workorder.pending!
 
         return redirect_to params[:back_url], notice: t('.success') if params[:back_url].present?
@@ -187,6 +186,7 @@ module Manufacturing
         :machine_id,
         :user_id,
         :order_id,
+        :operation_id,
         :product_id,
         :workorder_id,
         :quantity,

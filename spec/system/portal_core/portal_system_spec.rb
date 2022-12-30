@@ -60,7 +60,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     within "#product_#{@product.id}" do
       find('.activator').click
       fill_in 'portal_order_item[quantity]', with: 100
-      click_on 'OK'
+      find('.add-to-cart').click
     end
 
     ## Confirming the product
@@ -69,7 +69,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
       expect(page).to have_text('100')
       click_button 'commit'
     end
-    expect(page).to have_text('The command was sent successfully')
+    expect(page).to have_text('The Order was sent successfully')
 
     # #Confirming the order
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"

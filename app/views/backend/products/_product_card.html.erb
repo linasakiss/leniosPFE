@@ -1,6 +1,6 @@
 <div class="product-card" id="<%= dom_id(product) %>">
   <%= render partial: 'backend/products/estimate' unless local_assigns[:without_component] %>
-  <div class="card">
+  <div class="card mb-0">
     <div class="card-image">
       <%= render 'backend/products/product_picture', product: product %>
     </div>
@@ -11,17 +11,27 @@
   </div>
   <% if user_has_role_admin? %>
     <% unless local_assigns[:without_component] %>
-      <%= link_to new_association_path(product_id: product.id), remote: true, class: 'btn-floating light-green hang modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": "Ajouter une composante" do %>
-        <i class="material-icons">add_circle</i>
-      <% end %>
+      <div class="grid grid-cols-<%= product.operations.any? ? '1 ' : '2 ' %> gap-2 h-10 my-6 text-white ">
+        <% unless product.operations.any?  %>
+          <%= link_to new_association_path(product_id: product.id), remote: true, class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase modal-trigger" do %>
+            <%= t('.add_consumable')%>
+          <% end %>
+        <% end %>
+        <%=  link_to new_product_operation_path(product, step: 0), remote: true, class: "bg-indigo-600 modal-trigger hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase modal-trigger", "data-target": "modal-operation" do %>
+          <%= t('.add_operation')%>
+        <% end %>
+      </div>
     <% end %>
   <% end %>
+ 
   <% unless local_assigns[:without_component] %>
     <div class="product-operations">
-      <%= link_to t('.add_operation'), new_product_operation_path(product), remote: true, class: 'btn btn-small modal-trigger', "data-target": "modal-operation" unless product.operations.any? %>
       <% if product.operations.any? %>
-        <%= render 'backend/operations/operation', operation: product.default_operation %>
+        <% product.operations.order(step: :asc).each do |operation| %>
+          <%= render 'backend/operations/operation', operation: operation %>
+        <% end %>
       <% end %>
     </div>
   <% end %>
 </div>
+

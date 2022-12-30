@@ -99,7 +99,7 @@ en:
         user: Operator
       downtime_issue:
         name: Name
-        oee_type: Affects TRS/TRG
+        oee_type: Affects OEE
         oee_types:
           affecting_availability: Availability rate
           affecting_performance: Performance rate
@@ -208,7 +208,7 @@ en:
         global_waste: Product / Machine Waste or Scrap (in kg)
         labor_time: Labor Time
         machine: Machine / Line
-        number: Batch No.
+        number: Prod. No.
         order: Ordered
         performance: Performance Rate
         product: Article
@@ -593,7 +593,7 @@ en:
         edit_downtime: Edit stop
         index: Stations
       new: To add
-      oee: TRS
+      oee: OEE
       orders:
         board: Orders Board
         edit: Edit
@@ -688,7 +688,6 @@ en:
         updated: The field was successfully updated
     delivery_notes:
       create:
-        alert: An error has occurred
         created: The delivery note has been created successfully
       destroy:
         destroyed: The packing slip has been successfully destroyed.
@@ -776,6 +775,8 @@ en:
         add_machine: Add Station
         choose_machine: Choose machine
       operation:
+        add_consumable: "+ Consumable"
+        add_operation: "+ Operation"
         tooltip:
           edit_operation: Edit operation
           view_attached_file: Show document
@@ -917,6 +918,8 @@ en:
           tooltip:
             define_component_prices: Define the purchase price of this component
             title: The list of all the ingredients or elementary components entering into the composition of an article
+          zoom_in: Zoom In
+          zoom_out: Zoom Out
       price_history:
         bc_link: Price history
         buy_price: Purchase price
@@ -929,19 +932,18 @@ en:
         final_product: Finished Product
         raw_material: Raw material
       product_card:
+        add_consumable: "+ Consumable"
         add_operation: "+ Operation"
       product_component:
+        add_consumable: "+ Consumable"
         add_operation: "+ Operation"
         confirm_delete: Are you sure?
         define_buy_price: Define the purchase price
         tooltip:
-          add_component: Add component to %{product}
           add_product_price: Add the purchase price of %{product}
           delete_association: Delete this association (component)
           edit_association: Edit this association
       product_overview:
-        add_buy_price: Add a purchase price
-        close: close
         latest_transaction: Last Inventory movements
         no_movement_warehouse: No movement is recorded on this warehouse. Start by adding a Stock entry.
         no_production: " No production is recorded for this Item"
@@ -1163,7 +1165,7 @@ en:
         index:
           all_operators: All Operators
           availability: Availablity
-          oee: TRS
+          oee: OEE
           performance: Performance
           quality: Quality
       product_categories:
@@ -1192,7 +1194,7 @@ en:
       shared:
         navigation:
           machines: Machines / Lines / Worktation
-          oee: TRS
+          oee: OEE
           product_categories: Category/Family of articles
           products: Finished items
           semi_finished: Semi finished
@@ -1674,7 +1676,7 @@ en:
         planned_downtime: Planned shutdown?
       open_production_form:
         choose_operator: Choose the operator / Team
-        choose_workrorder: Choose the OF
+        choose_workrorder: Choose the MO
       open_productions_and_downtimes:
         close: close
       pending_workorder:
@@ -1782,7 +1784,7 @@ en:
       open_workorders:
         final_product_workorders: External MOs
         internal_workorders: Internal MOs
-        new_internal_workorder: Add an internal command
+        new_internal_workorder: Add an internal Order
         new_order: Add an order
         no_internal_workorders: No internal OF is pending
         no_workorders: No Production Order is pending
@@ -1849,9 +1851,9 @@ en:
         add_production: Add production
         choose_collaborator: Choose an employee
         choose_machine: Choose a machine
-        deadline: Time limit
+        deadline: Duedate
         delayed: Delayed
-        launch: Launch
+        launch: Start
         stop: Stop
         stop_this_production: Stop this Production
         to_waiting: Pending
@@ -1937,7 +1939,7 @@ en:
         in_production: In production
         in_warehouses: In stock
       create:
-        internal_create_notice: Internal command has been successfully added
+        internal_create_notice: Internal Order has been successfully added
       edit:
         back: Go to order details
         edit_order: Edit order
@@ -1956,7 +1958,7 @@ en:
         add_order: Add a new order
         back: Return
       new_internal:
-        add_internal_order: Add an internal command
+        add_internal_order: Add an internal Order
         back: Return
       order:
         archive: Archive
@@ -2087,7 +2089,7 @@ en:
           notice: The item has been added to the order
         submit_order:
           duedate_alert: Delivery times must be within the authorized deadlines
-          notice: The command was sent successfully
+          notice: The Order was sent successfully
       portals:
         cart:
           no_portal_orer_items: The list is empty. Add Items to Order.
@@ -2104,7 +2106,7 @@ en:
       dear: Expensive
       due_date: Delivery Duedate
       have_been_confirmed: has been confirmed by
-      portel_link: To the Command Table (Appro)
+      portel_link: To the Order Table (Appro)
       product_list: List of items
       quantity: quantity
       your_order: Your order
@@ -2222,6 +2224,7 @@ en:
       overview:
         add_product: Add Item
         choose_a_product: Please Select Item
+        close: Close
         import_articles: Import products by xls or csv file
         new_product_link: Add Item
         no_products: You have no articles.
@@ -2310,7 +2313,7 @@ en:
       long: "%B %d, %Y %H:%M"
       short: "%d %b %H:%M"
   toasts:
-    workorder_quantity_edited: The OF quantity has been successfully updated. <br> Please refresh the page to update the OF status
+    workorder_quantity_edited: The MO quantity has been successfully updated. <br> Please refresh the page to update the OF status
   users:
     mailer:
       reset_password_instructions:

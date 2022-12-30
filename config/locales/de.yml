@@ -688,7 +688,6 @@ de:
         updated: Feld wurde erfolgreich bearbeitet
     delivery_notes:
       create:
-        alert: Ein Fehler ist aufgetreten
         created: Der Lieferschein wurde erfolgreich erstellt
       destroy:
         destroyed: Der Lieferschein wurde erfolgreich gelöscht.
@@ -776,6 +775,8 @@ de:
         add_machine: Andere Arbeitstation
         choose_machine: Maschine auswählen
       operation:
+        add_consumable: "+ Verbrauchsmaterial"
+        add_operation: "+ Betrieb"
         tooltip:
           edit_operation: Vorgang bearbeiten
           view_attached_file: Dokument anhängen
@@ -917,6 +918,8 @@ de:
           tooltip:
             define_component_prices: Definieren Sie den Kaufpreis dieser Komponente
             title: Die Liste aller grundlegenden Inhaltsstoffe oder Komponenten, die in der Stückliste dieses Artikels verwendet werden
+          zoom_in: Hineinzoomen
+          zoom_out: Rauszoomen
       price_history:
         bc_link: Preisentwicklung
         buy_price: Kaufpreis
@@ -929,19 +932,18 @@ de:
         final_product: Fertiges Produkt
         raw_material: Rohstoff
       product_card:
+        add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
       product_component:
+        add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
         confirm_delete: Sind Sie sich sicher?
         define_buy_price: Definieren Sie den Einkaufspreis
         tooltip:
-          add_component: Fügen Sie eine Komponente zu %{product} hinzu
           add_product_price: Fügen Sie den Einkaufspreis zu %{product} hinzu
           delete_association: Diese Produktzuordnung löschen (Komponente)
           edit_association: Aktualisieren Sie die Produktzuordnung.
       product_overview:
-        add_buy_price: Einkaufspreis hinzufügen
-        close: Schließen
         latest_transaction: Letzte Transaktionen
         no_movement_warehouse: In diesem Lager wird keine Bewegung aufgezeichnet. Beginnen Sie mit dem Hinzufügen eines Eintrags im Lager.
         no_production: Zu diesem Artikel ist keine Produktion erfasst
@@ -2222,6 +2224,7 @@ de:
       overview:
         add_product: Artikel hinzufügen
         choose_a_product: Bitte wählen Sie einen Artikel aus
+        close: Nah dran
         import_articles: Produkte durch xls oder csv Datein importieren
         new_product_link: Bitte fügen Sie einen Artikel hinzu
         no_products: Es sind keine Artikel vorhanden.

@@ -7,11 +7,11 @@
         <div class="col m4 s6">
             <dl class="info-caption">
                 <i class="material-icons small">filter_none</i><br>
-                <dt class="orange-indicator"><%= formatted_number @product.quantity %></dt>
+                <dt class="orange-indicator"><%= formatted_number product.quantity %></dt>
                 <dd><%= t('.total_quantity') %></dd>
             </dl>
         </div>
-        <% @product.warehouses_products.each do |warehouse_product| %>
+        <% product.warehouses_products.each do |warehouse_product| %>
             <div class="col m4 s6">
                 <dl class="info-caption">
                 <i class="material-icons small">home</i><br>
@@ -29,7 +29,7 @@
     <div class="col s12 pl-2 pr-2">
       <dl class="info-caption p-4">
 
-          <%= best_in_place_if user_has_role_admin?, @product, :default_warehouse_id, :as => :select, :collection => Warehouse.all.pluck(:id, :name), inner_class: 'browser-default' %>
+          <%= best_in_place_if user_has_role_admin?, product, :default_warehouse_id, :as => :select, :collection => Warehouse.all.pluck(:id, :name), inner_class: 'browser-default' %>
 
           <dd><%=  t('activerecord.attributes.product.default_warehouse') %></dd>
       </dl>
@@ -40,7 +40,7 @@
 <!-- Dropdown Structure -->
 
 <ul id='in-product-<%= product.id %>' class='dropdown-content'>
-  <% @warehouses.each do |warehouse| %>
+  <% Warehouse.all.each do |warehouse| %>
     <li>
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
@@ -53,7 +53,7 @@
 </ul>
 
 <ul id='out-product-<%= product.id %>' class='dropdown-content'>
-  <% @warehouses.each do |warehouse| %>
+  <% Warehouse.all.each do |warehouse| %>
     <li>
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
@@ -64,12 +64,3 @@
     </li>
   <% end %>
 </ul>
-
-<script type="text/javascript">
-    $(document).ready(function(){
-        $('.modal').modal();
-        $('.dropdown-trigger').dropdown({
-          container: $('#test3')
-        });
-    });
-</script>

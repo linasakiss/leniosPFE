@@ -15,8 +15,6 @@ module Backend
     end
 
     def create
-      return render :new, alert: t('.alert') if warehouse.nil?
-
       @delivery_note = DeliveryNote.new(delivery_note_params)
       @delivery_note.transactions.each do |transaction|
         transaction.order = @delivery_note.order
@@ -74,7 +72,7 @@ module Backend
     private
 
     def warehouse
-      @warehouse ||= Warehouse.find(delivery_note_params[:warehouse_id])
+      @warehouse ||= Warehouse.find_by(id: delivery_note_params[:warehouse_id])
     end
 
     def set_products

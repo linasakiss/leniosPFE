@@ -1,4 +1,7 @@
 <div class="workorder card relative flex flex-col min-w-0 break-words bg-white dark:bg-darkprimary dark:border dark:border-darkborder rounded-xl mb-1 xl:mb-0 pt-0 shadow-lg <%= 'internal' if workorder.internal %> <%= 'min-height' unless workorder.complete? %>" id="<%= dom_id(workorder) %>">
+  <% unless workorder.machine || workorder.completed? %>
+    <%= link_to icon('view_timeline'), schedule_workorder_manufacturing_workorder_path(workorder), class: "btn-floating btn-small absolute top-0 right-4" %>
+  <% end %>
   <div class="flex-auto p-3 text-left pl-6">
     <div class="flex flex-wrap">
       <div class="relative pt-1 w-full">
@@ -19,13 +22,14 @@
               <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%=  best_in_place_if workorder.internal && user_has_role_production_admin?, workorder, :quantity, as: :input, url: manufacturing_workorder_path(workorder), display_with: lambda { |v| formatted_number(v) }  %></span>
             </span>
           </div>
-          <% unless workorder.machine || workorder.completed? %>
-            <%= link_to icon('view_timeline'), schedule_workorder_manufacturing_workorder_path(workorder), class: "btn-floating btn-small waves-effect waves-light" %>
-          <% end %>
         </div>
-        <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
-          <div style="width:<%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>
-        </div>
+        <% if (workorder.product.operations.count <= 1) || workorder.completed? %>
+          <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
+            <div style="width:<%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>
+          </div>
+        <% else %>
+          <%= render 'manufacturing/workorders/partials/operations_progress_bar', workorder:  workorder %>
+        <% end %>
       </div>
       <%= link_to manufacturing_workorder_path(workorder), remote: true, class: 'loading-trigger flex w-full pr-0 max-w-full flex-grow flex-1' do %>
         <% if workorder.product.picture.attached? %>
@@ -39,12 +43,15 @@
           <h4 class="text-black-400 text-xl font-bold my-1">
             <%= workorder.product.name %>
           </h4>
-          <div class="text-xs text-gray-700 w-32 wrap-text dark:text-gray-400">
+          <% if workorder.current_operation_id && !workorder.completed? %>
+             <div class="text-xs text-white bg-sky-400 w-fit mb-2 font-bold p-1 inline mr-2"><%= workorder.current_operation&.name %></div><%= formatted_number workorder.produced_operations.fetch(workorder.current_operation_id.to_s, 0) %> <span class="text-sm"> / <%= formatted_number workorder.quantity %></span>
+          <% end %>
+          <div class="text-xs text-gray-700 w-28 wrap-text dark:text-gray-400">
             <%= workorder.order.note %>
           </div>
           
           <span class="font-semibold text-3xl text-gray-700 dark:text-gray-400 mr-4">
-            <%= formatted_number workorder.remaining %>
+            <%= formatted_number workorder.remaining %> 
           </span>
           <%= formatted_number workorder.planned_quantity %>
           <div class="my-1 text-xs text-gray-600 dark:text-gray-400">
@@ -60,7 +67,7 @@
         <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{workorder&.user&.full_name}" %></span>  
       </p>
       <p class="text-xs text-center my-0 text-white rounded-lg py-1 px-2"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
-        <%= icon('shopping_cart', 'tiny inline-block align-middle') %> <span class="inline-block w-32 wrap-text"> <%= workorder.order.customized_number %> </span>
+        <%= icon('shopping_cart', 'tiny inline-block align-middle') %> <span class="inline-block w-28 wrap-text"> <%= workorder.order.customized_number %> </span>
       </p>
       <% if workorder.estimated_finish_datetime &&  %>
         <p class="text-sm text-center text-gray-700 dark:text-gray-400 my-0">

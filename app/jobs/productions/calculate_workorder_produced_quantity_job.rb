@@ -8,8 +8,14 @@ module Productions
     def perform
       Apartment::Tenant.switch(@subdomain) do
         production = Production.find(@production_id)
-        total_produced_quantity = production.workorder.productions.where(product_id: production.product_id).sum(:quantity)
-        production.workorder.update(produced_quantity: total_produced_quantity)
+
+        if production.product_id
+          total_produced_quantity = production.workorder.productions.where(product_id: production.product_id).sum(:quantity)
+          production.workorder.update(produced_quantity: total_produced_quantity)
+        else
+          total_produced_quantity = production.workorder.productions.where(operation_id: production.operation_id).sum(:quantity)
+          production.workorder.update(produced_operations: production.workorder.produced_operations.merge({ production.operation_id => total_produced_quantity }))
+        end
       end
     end
 

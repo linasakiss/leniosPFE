@@ -688,7 +688,6 @@ pt:
         updated: O campo foi atualizado com sucesso
     delivery_notes:
       create:
-        alert: ocorreu um erro
         created: A nota de entrega foi criada com sucesso
       destroy:
         destroyed: A guia de remessa foi destruída com sucesso.
@@ -776,6 +775,8 @@ pt:
         add_machine: Adicionar estação
         choose_machine: Escolher máquina
       operation:
+        add_consumable: "+ Consumível"
+        add_operation: "+ Operação"
         tooltip:
           edit_operation: Editar operação
           view_attached_file: Mostrar documento
@@ -917,6 +918,8 @@ pt:
           tooltip:
             define_component_prices: Defina o preço de compra deste componente
             title: A lista de todos os ingredientes ou componentes elementares que entram na composição de um artigo
+          zoom_in: Mais Zoom
+          zoom_out: Reduzir o zoom
       price_history:
         bc_link: Histórico de preços
         buy_price: Preço de compra
@@ -929,19 +932,18 @@ pt:
         final_product: Produto final
         raw_material: Matéria-prima
       product_card:
+        add_consumable: "+ Consumível"
         add_operation: "+ Operação"
       product_component:
+        add_consumable: "+ Consumível"
         add_operation: "+ Operação"
         confirm_delete: Tem certeza?
         define_buy_price: Defina o preço de compra
         tooltip:
-          add_component: Adicionar componente a %{product}
           add_product_price: Adicione o preço de compra de %{product}
           delete_association: Excluir esta associação (componente)
           edit_association: Modificar esta associação
       product_overview:
-        add_buy_price: Adicionar um preço de compra
-        close: perto
         latest_transaction: Últimos movimentos de estoque
         no_movement_warehouse: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
         no_production: " Nenhuma produção é registrada para este item"
@@ -2222,6 +2224,7 @@ pt:
       overview:
         add_product: Adicionar Item
         choose_a_product: Selecione o item
+        close: Perto
         import_articles: Importar produtos por arquivo xls ou csv
         new_product_link: Adicionar Item
         no_products: Você não tem artigos.

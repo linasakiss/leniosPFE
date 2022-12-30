@@ -20,15 +20,15 @@
     <%= render 'backend/products/product_overview' %>
   </div>
 </div>
+<!-- Modal Structures -->
 
-<!-- Modal Structure for prices-->
 <div id="modal-price" class="modal">
   <div class="modal-content">
     <div class="panel ">
       <div class="panel-heading">
         <h4><%= t('.add_buy_price') %></h4>
       </div>
-      <div id="modal-price-body" class="container center-align panel-body">
+      <div id="modal-price-body" class="panel-body center-align">
 
       </div>
     </div>
@@ -38,10 +38,9 @@
   </div>
 </div>
 
-<!-- Modal Structure for association-->
 <div id="modal-association" class="modal">
     <div class="modal-content">
-        <div id="modal-association-body" class="container center-align panel-body">
+        <div id="modal-association-body" class="panel-body container center-align">
 
         </div>
     </div>
@@ -50,6 +49,32 @@
     </div>
 </div>
 
+<div id="modal-operation" class="modal">
+    <div class="modal-content">
+        <div id="modal-operation-body" class="panel-body container center-align">
+            <%= render 'shared/modal_loading' %>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+    </div>
+</div>
+
+<div id="modal-operation-document" class="modal">
+    <div class="modal-content">
+        <div id="pdf-modal" class="panel-body container center-align">
+            <%= render 'shared/modal_loading' %>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+    </div>
+</div>
+
+
+<div id="modal-transaction" class="modal remote-modal">
+    <%= render 'shared/modal_loading' %>
+</div>
 
 
 <script type="text/javascript">

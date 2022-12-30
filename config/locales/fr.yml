@@ -688,7 +688,6 @@ fr:
         updated: Le champ a été mis à jour avec succes
     delivery_notes:
       create:
-        alert: Une erreur s'est produite
         created: Le bon de livraison a été créé avec succès
       destroy:
         destroyed: Le bon de livraison a été détruit avec succès.
@@ -776,6 +775,8 @@ fr:
         add_machine: Ajouter Station
         choose_machine: Choisir machine
       operation:
+        add_consumable: "+ Consommable"
+        add_operation: "+ Opération"
         tooltip:
           edit_operation: Modifier l'opération
           view_attached_file: Afficher le document
@@ -917,6 +918,8 @@ fr:
           tooltip:
             define_component_prices: Definir le prix d'achat de cette composante
             title: La liste de tous les ingrédients ou composants élémentaires entrant dans la composition d'un article
+          zoom_in: Zoom In
+          zoom_out: Zoom Out
       price_history:
         bc_link: Historique des prix
         buy_price: Prix d'achat
@@ -929,19 +932,18 @@ fr:
         final_product: Produit fini
         raw_material: Matiere Premiere
       product_card:
+        add_consumable: "+ Consommable"
         add_operation: "+ Opération"
       product_component:
+        add_consumable: "+ Consommable"
         add_operation: "+ Opération"
         confirm_delete: Êtes vous sure?
         define_buy_price: Definisser le prix d'achat
         tooltip:
-          add_component: Ajouter une composante à %{product}
           add_product_price: Ajouter le prix d'achat de %{product}
           delete_association: Supprimer cette association (composante)
           edit_association: Modifier cette association
       product_overview:
-        add_buy_price: Ajouter un prix d'achat
-        close: fermer
         latest_transaction: Dernièrs mouvements de stock
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
         no_production: " Aucune production n'est enregistrée pour cette Article"
@@ -2222,6 +2224,7 @@ fr:
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article
+        close: Fermer
         import_articles: Importer des produits par fichier xls ou csv
         new_product_link: Ajouter un Article
         no_products: Vous n'avez pas d'articles.

@@ -27,9 +27,9 @@
 <% end %>
 
 <ul class="collapsible">
-  <li class="active">
-    <div class="collapsible-header relative"><i class="material-icons">splitscreen</i>
-      <%= operation.name %>
+  <li class="<%= 'active' if operation.operations_machines.any? %>">
+    <div class="collapsible-header relative bg-indigo-100 border !border-indigo-500"><i class="material-icons">splitscreen</i>
+      <%= operation.name %> (<%= operation.step %>)
       <% if user_has_role_admin? %>
          <% if operation.document.attached? %>
            <%= link_to preview_pdf_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-12 top-2 btn-floating btn-flat  btn-small float-right text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') do %>
@@ -56,3 +56,14 @@
     </div>
   </li>
 </ul>
+<div class="flex gap-1 h-10 mt-1 mb-4 text-white ">
+  <% if operation.first? %>
+    <%= link_to new_association_path(product_id: operation.product.id), remote: true, class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase modal-trigger flex-auto" do %>
+      <%= t('.add_consumable') %>
+    <% end %>
+  <% end %>
+  
+  <%= link_to new_product_operation_path(operation.product, step: operation.step + 1), remote: true, class: "bg-indigo-600 modal-trigger hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase modal-trigger flex-auto", "data-target": "modal-operation" do %>
+    <%= t('.add_operation')%>
+  <% end %>
+</div>
