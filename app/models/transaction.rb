@@ -28,9 +28,47 @@ class Transaction < ApplicationRecord
   validates :quantity, numericality: { other_than: 0.0 }
   validates :quantity, presence: true
   validates :transaction_type, presence: true, inclusion: { in: %w[in out] }
+  validate :system_lock_stock_postive_quantity
+  validate :system_lock_stock_orders_reservation
 
   store_attributes :meta_params do
     batch_sync_link Boolean, default: false
+  end
+
+  def current_company
+    @current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
+  def system_lock_stock_postive_quantity
+    return true unless new_record?
+    return true unless current_company.system_lock_stock_postive_quantity
+
+    warehouse_product = WarehousesProduct.find_by(warehouse: warehouse, product: product)
+    current_quantity = warehouse_product&.quantity || 0
+    new_quantity = current_quantity + quantity if transaction_type == 'in'
+    new_quantity = current_quantity - quantity if transaction_type == 'out'
+    if new_quantity.negative?
+      errors.add(:quantity, I18n.t('activerecord.errors.models.transaction.attributes.quantity.stock_quantity_negative', quantity_available: current_quantity))
+      return false
+    end
+    true
+  end
+
+  def system_lock_stock_orders_reservation
+    return true unless new_record?
+    return true unless current_company.system_lock_stock_orders_reservation
+    return true unless order
+
+    inbound_quantity = order.transactions.where(product: product, warehouse: warehouse, transaction_type: :in).sum(:quantity)
+    outbound_quantity = order.transactions.where(product: product, warehouse: warehouse, transaction_type: :out).sum(:quantity)
+    current_quantity = inbound_quantity - outbound_quantity
+    new_quantity = current_quantity + quantity if transaction_type == 'in'
+    new_quantity = current_quantity - quantity if transaction_type == 'out'
+    if new_quantity.negative?
+      errors.add(:quantity, I18n.t('activerecord.errors.models.transaction.attributes.quantity.stock_order_quantity_negative', quantity_available: current_quantity, order_name: order.customized_number))
+      return false
+    end
+    true
   end
 
   def self.filtred_params(params)

@@ -369,6 +369,11 @@ en:
           attributes:
             name:
               taken: Already exists
+        transaction:
+          attributes:
+            quantity:
+              stock_order_quantity_negative: 'Unauthorized! The Qty of this item available for this order will be negative. Currently in stock reserved for %{order_name} is: %{quantity_available}'
+              stock_quantity_negative: 'Unauthorized! The Qty of this item will be negative. Currently in stock at this location: %{quantity_available}'
         user:
           one: User
           other: Users
@@ -632,6 +637,8 @@ en:
         index: Smart Planner
       suppliers:
         index: Suppliers
+      system_locks:
+        index: Process Locks
       users:
         import_users: import users
         index: Users
@@ -967,6 +974,11 @@ en:
     service_worker:
       offline:
         no_internet_connection: No internet connection! Please check your device connectivity
+    system_locks:
+      index:
+        stock: WMS / Inventory
+        system_lock_stock_orders_reservation: Do not authorize outgoing movements reserved for another order
+        system_lock_stock_postive_quantity: Do not allow negative quantities in Stock
     transactions:
       create:
         alert: The selected item was not found. Please add it to the system first
@@ -1560,6 +1572,7 @@ en:
       configuration_nav:
         apps: Integrations / Apps
         company: Company Setup
+        system_locks: Process Locks
         user_roles: Roles and access control
         users: Users / Operators
       integrations_actions:

@@ -204,6 +204,7 @@ Rails.application.routes.draw do
       resources :product_categories
 
       resources :apps
+      resources :system_locks, only: %i[index update]
       resources :integrations do
         member do
           post :execute_action

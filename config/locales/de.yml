@@ -369,6 +369,11 @@ de:
           attributes:
             name:
               taken: Existiert bereits
+        transaction:
+          attributes:
+            quantity:
+              stock_order_quantity_negative: 'Unbefugt! Die für diese Bestellung verfügbare Menge dieses Artikels ist negativ. Derzeit auf Lager, reserviert für %{order_name}, ist: %{quantity_available}'
+              stock_quantity_negative: 'Unbefugt! Die Menge dieses Artikels ist negativ. Derzeit an diesem Standort auf Lager: %{quantity_available}'
         user:
           one: Benutzer
           other: Benutzern
@@ -632,6 +637,8 @@ de:
         index: Smart Planner
       suppliers:
         index: Lieferanten
+      system_locks:
+        index: Prozesssperren
       users:
         import_users: Benutzer importieren
         index: Benutzer
@@ -967,6 +974,11 @@ de:
     service_worker:
       offline:
         no_internet_connection: Bitte prüfen sie Ihre Internetverbindung
+    system_locks:
+      index:
+        stock: WMS / Inventar
+        system_lock_stock_orders_reservation: Autorisieren Sie keine ausgehenden Bewegungen, die für einen anderen Auftrag reserviert sind
+        system_lock_stock_postive_quantity: Erlauben Sie keine negativen Mengen auf Lager
     transactions:
       create:
         alert: Das ausgewählte Element wurde nicht gefunden. Bitte fügen Sie es zuerst dem System hinzu
@@ -1560,6 +1572,7 @@ de:
       configuration_nav:
         apps: Integrationen / Apps
         company: Konfiguration des Unternehmens
+        system_locks: Prozesssperren
         user_roles: Benutzerrollen und -verwaltung
         users: Benutzer / Maschinenbediener
       integrations_actions:

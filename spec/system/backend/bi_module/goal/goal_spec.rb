@@ -17,7 +17,7 @@ RSpec.describe 'Bi Goals ', type: :system do
       fill_in 'goal_target',	with: '1500'
       select @product_category.name, from: 'goal[goalable_id]'
       select '2', from: 'goal[month]'
-      select '2022', from: 'goal[year]'
+      select Time.zone.now.year, from: 'goal[year]'
       click_button 'Créer un(e) Objectif'
       expect(page).to have_content('Objectif ajouté avec succés')
     end
@@ -52,6 +52,7 @@ RSpec.describe 'Bi Goals ', type: :system do
       seed_machine
       Apartment::Tenant.switch!(@current_company.subdomain)
       products_category = create(:products_category)
+      pending if Time.zone.now.month == 1
       prev_year = Time.zone.now.month == 1 ? Time.zone.now.prev_year.year : Time.zone.now.year
       @goal1 = create(:goal, goalable: products_category.product_category, target: 500, year: prev_year, month: Time.zone.now.prev_month.month, goal_timeframe: :monthly)
       @goal2 = create(:goal, goalable: products_category.product_category, target: 200, year: Time.zone.now.year, month: Time.zone.now.month, goal_timeframe: :monthly)

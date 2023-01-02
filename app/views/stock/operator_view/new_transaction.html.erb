@@ -25,7 +25,7 @@
         </div>
         <div class="input-field my-0" >
           <p> <%= f.label :order %></p>
-          <%= f.collection_select :order_id, @orders, :id, :customized_number, {prompt: t('.select_order'), selected: @transaction.order_id }, class: 'select2 browser-default', id: 'scanner-order-select' %>
+          <%= f.collection_select :order_id, @orders, :id, :customized_number, {prompt: t('.select_order'), selected: @transaction.order_id }, class: 'select2 browser-default', id: 'scanner-order-select', required: true %>
         </div>
         <div class="input-field mt-6" >
           <%= f.label :quantity %>

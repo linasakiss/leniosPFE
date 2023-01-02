@@ -67,7 +67,7 @@
         <%= render 'backend/transactions/header', show_warehouse: true %>
 
         <% @receptions.each do |transaction| %>
-          <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
+          <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true %>
         <% end %>
       </table>
     </div>

@@ -6,7 +6,7 @@
       Uncomment this when working on roles CRUD
       <li class="<%= 'active' if controller_name == 'roles' %>"><%= link_to roles_path do %><i class="material-icons">manage_accounts</i><%= t('.user_roles') %> <%= render 'backend/users/pending_users_badge' %></a><% end %></li>
     <% end %>
-    
     <li class="<%= 'active' if controller_name == 'apps' || controller_name == 'integrations' %>"><%= link_to integrations_path do %><i class="material-icons">settings_applications</i><%= t('.apps') %></a><% end %></li>
+    <li class="<%= 'active' if (controller_name == 'system_locks' ) %>"><%= link_to system_locks_path do %> <%= icon 'lock' %> <%= t('.system_locks')%><% end %></li>
   <% end %>
 </ul>

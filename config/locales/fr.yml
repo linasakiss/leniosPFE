@@ -369,6 +369,11 @@ fr:
           attributes:
             name:
               taken: Existe déja
+        transaction:
+          attributes:
+            quantity:
+              stock_order_quantity_negative: 'Non autorisé! La Qté de cet article disponible pour cette commande sera negative. Actuellement en stock reservée pour %{order_name} est : %{quantity_available}'
+              stock_quantity_negative: 'Non autorisé! La Qté de cet article sera negative. Actuellement en stock dans cet endroit : %{quantity_available}'
         user:
           one: Utilisateur
           other: Utilisateurs
@@ -632,6 +637,8 @@ fr:
         index: Smart Planner
       suppliers:
         index: Fournisseurs
+      system_locks:
+        index: Verouillages Processus
       users:
         import_users: importer des utilisateurs
         index: Utilisateurs
@@ -967,6 +974,11 @@ fr:
     service_worker:
       offline:
         no_internet_connection: Pas de connection internet ! Veuillez vérifier la connectivité de votre appareil
+    system_locks:
+      index:
+        stock: WMS / Stock
+        system_lock_stock_orders_reservation: Ne pas autoriser les mouvements sortants reservés pour une autre commande
+        system_lock_stock_postive_quantity: Ne pas autoriser des quantitées negatives en Stock
     transactions:
       create:
         alert: L'article choisit n'a pas été trouvé. Veuillez tout d'abbord l'ajouter au systeme
@@ -1560,6 +1572,7 @@ fr:
       configuration_nav:
         apps: Intégartions / Apps
         company: Configuration de la société
+        system_locks: Verouillages Processus
         user_roles: Roles et contrôle d'accès
         users: Utilisateurs / Opérateurs
       integrations_actions:

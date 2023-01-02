@@ -369,6 +369,11 @@ pt:
           attributes:
             name:
               taken: Já existe
+        transaction:
+          attributes:
+            quantity:
+              stock_order_quantity_negative: 'Não autorizado! A quantidade deste item disponível para este pedido será negativa. Atualmente em estoque reservado para %{order_name} é: %{quantity_available}'
+              stock_quantity_negative: 'Não autorizado! A quantidade deste item será negativa. Atualmente em estoque neste local: %{quantity_available}'
         user:
           one: Do utilizador
           other: Usuários
@@ -632,6 +637,8 @@ pt:
         index: Planejador inteligente
       suppliers:
         index: Fornecedores
+      system_locks:
+        index: Bloqueios de processo
       users:
         import_users: importar usuários
         index: Usuários
@@ -967,6 +974,11 @@ pt:
     service_worker:
       offline:
         no_internet_connection: Sem conexão com a internet! Verifique a conectividade do seu dispositivo
+    system_locks:
+      index:
+        stock: WMS / Inventário
+        system_lock_stock_orders_reservation: Não autorize movimentos de saída reservados para outra ordem
+        system_lock_stock_postive_quantity: Não permitir quantidades negativas em Estoque
     transactions:
       create:
         alert: O item selecionado não foi encontrado. Por favor, adicione-o ao sistema primeiro
@@ -1560,6 +1572,7 @@ pt:
       configuration_nav:
         apps: Integrações / Aplicativos
         company: Configuração da empresa
+        system_locks: Bloqueios de processo
         user_roles: Funções e controle de acesso
         users: Usuários / Operadores
       integrations_actions:

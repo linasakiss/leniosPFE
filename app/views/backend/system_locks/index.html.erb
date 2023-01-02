@@ -1,0 +1,32 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.system_locks.index') %>
+<% end %>
+
+<% if @current_company.company_type.stock %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.stock') %></h4>  
+    </div>
+    <div class="panel-body">
+      <%= form_with model: @current_company, url: system_lock_path(@current_company), html: {id: 'company_settings_form'}, local: false do |f| %>
+        <div class="row">
+          <div class="col s1">
+            <%= component :switch, form: f, object: @current_company, field_key: :system_lock_stock_postive_quantity %>
+          </div>
+          <div class="col s11">
+            <%= icon('lock', 'vertical-mid-align') %> <%= t('.system_lock_stock_postive_quantity').html_safe %>  
+          </div>
+        </div>
+        <div class="row">
+          <div class="col s1">
+            <%= component :switch, form: f, object: @current_company, field_key: :system_lock_stock_orders_reservation %>
+          </div>
+          <div class="col s11">
+            <%= icon('lock', 'vertical-mid-align') %> <%= t('.system_lock_stock_orders_reservation').html_safe %>  
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

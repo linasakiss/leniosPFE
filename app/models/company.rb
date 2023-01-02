@@ -88,6 +88,10 @@ class Company < ApplicationRecord
     reports_production_global_waste Boolean, default: true
     reports_production_non_conformity_quantity Boolean, default: true
     reports_production_non_conformity_weight Boolean, default: true
+
+    # System Locks and validations
+    system_lock_stock_postive_quantity Boolean, default: false
+    system_lock_stock_orders_reservation Boolean, default: false
   end
 
   store_attributes :features do
