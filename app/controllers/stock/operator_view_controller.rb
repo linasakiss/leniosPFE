@@ -7,7 +7,7 @@ module Stock
     def new_transaction
       @transaction = Transaction.new
       @products = Product.select(:id, :code, :name)
-      @warehouses = Warehouse.select(:id, :name)
+      @warehouses = Warehouse.without_parent
       @orders = Order.where(step: %w[pending production stocked])
     end
 

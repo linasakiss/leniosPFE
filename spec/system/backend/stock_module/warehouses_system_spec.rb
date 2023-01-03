@@ -26,7 +26,7 @@ RSpec.describe 'Warehouses management', type: :system do
     fill_in 'warehouse[name]', with: 'My test warehouse 1'
     fill_in 'warehouse[description]', with: 'My test warehouse description 1'
 
-    click_button 'Créer Entrepot'
+    find('.submit-transction-form').click
 
     expect(page).to have_text('My test warehouse 1')
     expect(page).to have_text('My test warehouse description 1')
@@ -38,7 +38,7 @@ RSpec.describe 'Warehouses management', type: :system do
     fill_in 'warehouse[name]', with: 'My test warehouse 2'
     fill_in 'warehouse[description]', with: 'My test warehouse description 2'
 
-    click_button 'Créer Entrepot'
+    find('.submit-transction-form').click
 
     expect(page).to have_text('My test warehouse 2')
     expect(page).to have_text('My test warehouse description 2')
@@ -51,7 +51,7 @@ RSpec.describe 'Warehouses management', type: :system do
     fill_in 'warehouse[name]', with: 'modified name'
     fill_in 'warehouse[description]', with: 'modified description'
 
-    click_button 'Créer Entrepot'
+    find('.submit-transction-form').click
 
     expect(page).to have_text('modified name')
     expect(page).to have_text('modified description')

@@ -295,6 +295,7 @@ pt:
         description: Descrição
         name: Sobrenome
         note: Perceber
+        warehouse_areas: Zonas / Sub-Armazém
       waste:
         common: Matéria
         global: Produto / Máquina
@@ -1092,8 +1093,6 @@ pt:
         Edit_warehouse: Armazém atualizado
         Warehouses: Armazéns
         back: Retornar
-      form:
-        submit: Criar Armazém
       index:
         Warehouse_list: Lista de Armazéns
         action: Ações
@@ -1118,12 +1117,12 @@ pt:
         add_delivery_note: "+ Nota de entrega"
         add_inventory: "+ inventário"
         add_stock: Entrada em estoque
-        back: Retornar
         confirm: Tem certeza de que deseja excluir permanentemente este Armazém?
         delete_warehouse: Excluir este depósito
         last_transactions: Últimos movimentos de estoque
         link4: Lista de todas as transações
         panel_heading: Armazém / Loja
+        search: Pesquisar
         stock_exit: Fora de estoque
         transfer_stock: Transferir para outro estoque
         warehouse_text: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.

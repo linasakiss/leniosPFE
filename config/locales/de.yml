@@ -295,6 +295,7 @@ de:
         description: Beschreibung
         name: Bezeichnung
         note: Notiz
+        warehouse_areas: Zonen / Unterlager
       waste:
         common: Rohrmaterisl
         global: Produkt / Maschine
@@ -1092,8 +1093,6 @@ de:
         Edit_warehouse: Lager aktualisiert
         Warehouses: Lagerliste
         back: Zurück
-      form:
-        submit: Lager anlegen
       index:
         Warehouse_list: Liste der Lager
         action: Aktion
@@ -1118,12 +1117,12 @@ de:
         add_delivery_note: "+ Lieferschein"
         add_inventory: "+ Inventar"
         add_stock: Eingang ins Lager
-        back: Zurück
         confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
         delete_warehouse: Lager löschen
         last_transactions: Letzte Lagerbewegungen
         link4: Liste aller Transaktionen
         panel_heading: Lager / Geschäft
+        search: Forschen
         stock_exit: Ausverkauft
         transfer_stock: Umbuchung in ein anderes Lager
         warehouse_text: In diesem Lager wurde keine Bewegung erfasst. Beginnen Sie mit dem Hinzufügen eines Eintrags zum Lager.

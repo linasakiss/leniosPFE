@@ -12,6 +12,7 @@ module Backend
       @transaction = @warehouse.transactions.new
       @warehouses_products = @warehouse.warehouses_products.includes(:product).order(quantity: :desc).paginate(per_page: 100, page: params[:page])
       @transactions = @warehouse.transactions.ordred.limit(5)
+      @warehouses = @warehouse.warehouse_areas
     end
 
     # TODO: Move to stock module
@@ -54,7 +55,7 @@ module Backend
     end
 
     def warehouse_params
-      params.require(:warehouse).permit(:name, :description, :note)
+      params.require(:warehouse).permit(:name, :description, :note, warehouse_area_ids: [])
     end
   end
 end

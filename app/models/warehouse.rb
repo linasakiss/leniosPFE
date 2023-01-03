@@ -8,6 +8,10 @@ class Warehouse < ApplicationRecord
   has_many :products, through: :warehouses_products, dependent: :nullify
   has_many :automation_products, class_name: 'Product', foreign_key: :default_warehouse_id, dependent: :nullify
 
+  belongs_to :parent, class_name: 'Warehouse', optional: true
+  has_many :warehouse_areas, class_name: 'Warehouse', foreign_key: :parent_id, inverse_of: :parent, dependent: :nullify
+  accepts_nested_attributes_for :warehouse_areas, reject_if: :all_blank, allow_destroy: true
+
   validates :name, presence: true
 
   default_scope { where(deleted: false) }
@@ -30,6 +34,10 @@ class Warehouse < ApplicationRecord
       Warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity.abs, transaction_type: 1, date: Time.zone.now)
     end
     true
+  end
+
+  def self.without_parent
+    all.reject { |warehouse| warehouse.warehouse_areas.any? }
   end
 
   def validate_payload(product_params)

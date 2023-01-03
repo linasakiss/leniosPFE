@@ -31,10 +31,14 @@
         <%= f.text_field :note, class: 'autocomplete', id: 'autocomplete-input' %>
     </div>
 
+        <%= f.label :warehouse_areas %>
+      <%= f.collection_select :warehouse_area_ids, Warehouse.where.not(id: @warehouse.id).all, :id, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
+
+    <br>
     <br>
 
     <div class="actions">
-        <%= f.submit t('.submit'), class: 'btn' %>
+        <%= f.submit class: 'btn submit-transction-form' %>
     </div>
 
     <br>

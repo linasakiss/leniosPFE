@@ -295,6 +295,7 @@ en:
         description: Description
         name: Name
         note: Notice
+        warehouse_areas: Zones / Sub-Warehouse
       waste:
         common: Material
         global: Product / Machine
@@ -1092,8 +1093,6 @@ en:
         Edit_warehouse: Updated Warehouse
         Warehouses: Warehouses
         back: Return
-      form:
-        submit: Create Warehouse
       index:
         Warehouse_list: List of Warehouses
         action: Stock
@@ -1118,12 +1117,12 @@ en:
         add_delivery_note: "+ Delivery note"
         add_inventory: "+ inventory"
         add_stock: Entry in stock
-        back: Return
         confirm: Are you sure to permanently delete this Warehouse?
         delete_warehouse: Delete this Warehouse
         last_transactions: Last stock movements
         link4: List of all Movements
         panel_heading: Warehouse / Store
+        search: To research
         stock_exit: Out of stock
         transfer_stock: Transfer to another stock
         warehouse_text: No movement is recorded on this warehouse. Start by adding a Stock entry.

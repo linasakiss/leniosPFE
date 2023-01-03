@@ -5,7 +5,7 @@
     <div class="panel-body row is-flex">
         <br>
         <% if @warehouses.any? %>
-            <%= render @warehouses %>
+            <%= render partial: 'stock/warehouses/warehouse', collection: @warehouses %>
         <% else %>
             <div class="panel">
                 <div class="panel-body center-align">

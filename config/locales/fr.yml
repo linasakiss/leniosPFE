@@ -295,6 +295,7 @@ fr:
         description: Description
         name: Nom
         note: Notice
+        warehouse_areas: Zones / Sous-Entrepot
       waste:
         common: Matiére
         global: Déchet Produit / Machine
@@ -1092,8 +1093,6 @@ fr:
         Edit_warehouse: Mis A jour Entrepôt
         Warehouses: Entrepôts
         back: Retour
-      form:
-        submit: Créer Entrepot
       index:
         Warehouse_list: Liste des Entrepôts
         action: Action
@@ -1118,12 +1117,12 @@ fr:
         add_delivery_note: "+ Bon De Livraison"
         add_inventory: "+ inventaire"
         add_stock: Entrée en stock
-        back: Retour
         confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
         delete_warehouse: Supprimer cet Entrepot
         last_transactions: Dernièrs Mouvements de stock
         link4: Liste de toutes les Transactions
         panel_heading: Entrepôt / Magasin
+        search: Rechercher
         stock_exit: Sortie de stock
         transfer_stock: Transferer vers un autre stock
         warehouse_text: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
@@ -2269,7 +2268,7 @@ fr:
         back: Retour
         error: Nous on empecher de uploader votre fichier , veuillez réessayer en selectionnant a nouveau le fichier
         import: Importer
-        note: Importer les fichiers .xls ou .xlsx en mettant dans la 1 ere colonne la reference du produit et dans 2 eme colonne la designation du produit
+        note: Importer les fichiers .xls ou .xlsx en mettant dans la 1 ere colonne la reference du produit et dans 2 eme colonne la designation du produit et dans la troisieme le code a barre
         title: Importer des Produits Depuis un Fichier externe
     warehouses:
       overview:
