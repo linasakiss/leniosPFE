@@ -42,7 +42,7 @@
         <div> 
           <%= workorder.product.name %>
         </div>
-        <% workorder.product.final_product_associations.includes(:component).each do |association|%>
+        <% workorder.product.final_product_associations.order(created_at: :asc).includes(:component).each do |association|%>
           <div class="grid grid-cols-1">
             <div class="w-min inline-flex items-center bg-white dark:!bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
               <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center bg-red-500">

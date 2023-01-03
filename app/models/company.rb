@@ -85,6 +85,7 @@ class Company < ApplicationRecord
     reports_production_unit_weight Boolean, default: true
     reports_production_total_weight Boolean, default: true
     reports_production_labor_time Boolean, default: true
+    reports_production_consumed_articles Boolean, default: true
     reports_production_global_waste Boolean, default: true
     reports_production_non_conformity_quantity Boolean, default: true
     reports_production_non_conformity_weight Boolean, default: true

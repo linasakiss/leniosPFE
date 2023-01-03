@@ -43,6 +43,7 @@ pt:
         locale_lang: Linguagem
         name: Sobrenome
         phone_number: Número de telefone
+        reports_production_consumed_articles: Itens Consumidos
         reports_production_global_waste: Resíduos / Sucata Global
         reports_production_labor_time: Duração do Trabalho
         reports_production_non_conformity_quantity: Quantidade Não Conforme

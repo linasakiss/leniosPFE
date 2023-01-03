@@ -3,7 +3,7 @@
   <%= render 'backend/products/partials/operations_tree/product_operation_card', product: association.component, quantity: local_assigns[:quantity] %>
 </div>
 <ul>
-  <% association.component.final_product_associations.each do |sub_association| %>
+  <% association.component.final_product_associations.order(created_at: :asc).each do |sub_association| %>
     <li>
       <% sub_association.flat ? quantity = sub_association.proportion :  quantity = local_assigns[:quantity] * sub_association.proportion %>
       <%= render 'backend/products/partials/operations_tree/component_operation_card', association: sub_association, quantity: quantity %>

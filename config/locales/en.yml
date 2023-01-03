@@ -43,6 +43,7 @@ en:
         locale_lang: Language
         name: Name
         phone_number: Phone number
+        reports_production_consumed_articles: Consumed articles
         reports_production_global_waste: Global Waste
         reports_production_labor_time: Labor Time
         reports_production_non_conformity_quantity: Non-Conforming Quantity
@@ -176,7 +177,7 @@ en:
         sell_price: Sell Price
         source: Source
       product:
-        consumed_articles: Items Consumed
+        consumed_articles: Consumed articles
         default_warehouse: Default Warehouse (Automation)
         demand_line_items: Demand Line Items
         is_component: Raw material / component

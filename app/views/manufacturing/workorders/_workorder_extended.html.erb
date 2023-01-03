@@ -19,7 +19,7 @@
                   <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
                 <% end %>
               <% else %>
-                <% @workorder.product.final_product_associations.includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
+                <% @workorder.product.final_product_associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
                   <%= render 'workorder_component_inline', association: association, parent_workorder: @workorder %>
                 <% end %>
               

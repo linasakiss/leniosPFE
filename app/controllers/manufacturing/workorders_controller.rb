@@ -97,7 +97,7 @@ module Manufacturing
       @origin_path = params[:origin_path]
       @users = User.with_any_role(:production, :production_admin)
       @workorder.product.final_product_associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
-      @workorder.product.final_product_associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: 0, scrap_rate: 0, unit: association.unit, cost: 0) }
+      @workorder.product.final_product_associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
       # check this file
     end
 

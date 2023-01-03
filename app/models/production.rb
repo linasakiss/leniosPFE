@@ -6,6 +6,7 @@ class Production < ApplicationRecord
   WEIGHT_UNITS = %w[kg KG Kg kG].freeze
 
   store_attributes :ot_data do
+    variable_consumed_article_id Array, default: []
     good_parts_last_counter_value Integer, default: 0
     user_weight String, default: ''
   end
@@ -47,8 +48,8 @@ class Production < ApplicationRecord
 
   after_save :assign_workorder,
              :calculate_workorder_produced_quantity,
-             :enqueue_consumption_calculations,
              :calculate_weight,
+             :enqueue_consumption_calculations,
              :change_wo_estimated_finish_datetime,
              :calculate_quality_and_performance
 
@@ -136,10 +137,10 @@ class Production < ApplicationRecord
 
   def calculate_unit_weight_or_total_weight
     if saved_changes.include?(:total_weight)
-      update_column(:unit_weight, total_weight / quantity * 1000)
+      self.unit_weight = total_weight / quantity * 1000
       self.user_weight = 'total_weight'
     elsif saved_changes.include?(:unit_weight)
-      update_column(:total_weight, unit_weight * quantity / 1000)
+      self.total_weight = unit_weight * quantity / 1000
       self.user_weight = 'unit_weight'
     end
     save
@@ -254,33 +255,47 @@ class Production < ApplicationRecord
     return unless complete?
 
     # Check this, not sure if this logic will be valid for all customers
-    total_kg_proportion = product.final_product_associations.where(non_conformity_consumable: true, global_waste_consumable: true, unit: WEIGHT_UNITS).sum(:proportion)
-    product.final_product_associations.includes(:component).find_each do |association|
-      waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
+    total_non_conformity_consumed_quantity = 0
+    total_global_waste_quantity = 0
+    non_conformity_quantity = 0
+    total_consumed_quantity_not_variable_consumption = 0
+
+    product.final_product_associations.includes(:component).order(variable_consumption: :asc).each do |association|
       scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
       consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
         # When product non-conformity
-        if association.non_conformity_consumable == true && (saved_changes.include?(:defective_quantity) || saved_changes.include?(:defective_weight))
-          if saved_changes.include?(:defective_quantity)
-            new_quantity = defective_quantity.to_f - saved_changes[:defective_quantity][0].to_f
-            non_conformity_quantity = association.proportion.present? && new_quantity.present? ? (new_quantity * association.proportion) : 0
-          elsif saved_changes.include?(:defective_weight)
-            new_defective_weight = defective_weight.to_f - saved_changes[:defective_weight][0].to_f
-            non_conformity_quantity = calculate_consumed_quantity(association, total_kg_proportion, new_defective_weight)
+        if association.non_conformity_consumable == true && (saved_changes.include?(:defective_quantity) || saved_changes.include?(:defective_weight) || saved_changes.include?(:total_weight) || saved_changes.include?(:unit_weight) || saved_changes.include?(:quantity))
+          if defective_quantity > 0 && association.variable_consumption == false
+            non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_quantity * unit_weight)
+          elsif defective_quantity > 0 && association.variable_consumption == true
+            non_conformity_weight = defective_quantity * unit_weight / 1000
+            non_conformity_quantity = non_conformity_weight - total_non_conformity_consumed_quantity
+          elsif defective_weight > 0 && association.variable_consumption == false
+            non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_weight)
+          elsif defective_weight > 0 && association.variable_consumption == true
+            non_conformity_quantity = defective_weight - total_non_conformity_consumed_quantity
           end
+
           waste = wastes.find_or_create_by(product: association.component, waste_type: :non_conformity)
-          non_conformity_consumed_quantity = waste.quantity.to_f + non_conformity_quantity
-          waste&.update_column(:quantity, non_conformity_consumed_quantity)
+          non_conformity_quantity = 0 if non_conformity_quantity.to_f.negative?
+          total_non_conformity_consumed_quantity += non_conformity_quantity.to_f if association.variable_consumption == false
+          waste&.update_column(:quantity, non_conformity_quantity)
           waste.on_update_integartions_callbacks
         end
 
         # When product/machine global waste
-        if association.global_waste_consumable && saved_changes.include?(:global_waste)
-          new_global_weight = global_waste.to_i - saved_changes[:global_waste][0]
-          global_waste_quantity = calculate_consumed_quantity(association, total_kg_proportion, new_global_weight)
+        if association.global_waste_consumable == true && (saved_changes.include?(:global_waste) || saved_changes.include?(:total_weight) || saved_changes.include?(:unit_weight) || saved_changes.include?(:quantity))
+          if association.variable_consumption == false
+            global_waste_quantity = calculate_consumed_quantity(association, unit_weight, global_waste)
+            total_global_waste_quantity += global_waste_quantity
+          elsif association.variable_consumption == true
+            global_waste_quantity = global_waste - total_global_waste_quantity
+          elsif global_waste.zero?
+            global_waste_quantity = 0
+          end
+
           waste = wastes.find_or_create_by(product: association.component, waste_type: :global)
-          global_waste_consumed_quantity = waste.quantity.to_f + global_waste_quantity
-          waste&.update_column(:quantity, global_waste_consumed_quantity)
+          waste&.update_column(:quantity, global_waste_quantity)
           waste.on_update_integartions_callbacks
         end
 
@@ -297,18 +312,28 @@ class Production < ApplicationRecord
           unless workorder.consumed_article_id.include? association.component_id
             consumed_quantity = association.proportion
             consumed_article.attributes = { quantity: consumed_quantity, scrap_rate: (total_waste_quantity / consumed_quantity), unit: association.unit, cost: (consumed_quantity * price) }
+            consumed_article.save
             workorder.update(consumed_article_id: workorder.consumed_article_id + [association.component_id])
           end
 
         # When Association is variable consumption
         elsif association.variable_consumption
           # Notice! we are not adding here the consumed defective quantity
-          consumed_quantity = consumed_article.quantity || (association.proportion * quantity)
-          consumed_article.attributes = { quantity: consumed_quantity, scrap_rate: (total_waste_quantity / consumed_quantity), unit: association.unit, cost: (consumed_quantity * price) }
-        # When Association is standard
+          if consumed_article.quantity.present? && variable_consumed_article_id.exclude?(association.component.id)
+            consumed_quantity = consumed_article.quantity || (association.proportion * quantity)
+          elsif consumed_article.quantity.nil? || variable_consumed_article_id.include?(association.component.id)
+            update_column(:ot_data, { variable_consumed_article_id: variable_consumed_article_id + [association.component.id] }) if variable_consumed_article_id.exclude?(association.component.id)
+            consumed_quantity = total_weight - total_consumed_quantity_not_variable_consumption + total_waste_quantity + scrap_quantity
+            consumed_quantity = 0 if consumed_quantity.negative?
+          end
+          consumed_article.attributes = { quantity: consumed_quantity, scrap_rate: (total_waste_quantity / consumed_quantity) || 0, unit: association.unit, cost: (consumed_quantity * price) }
+          consumed_article.save
+
+          # When Association is standard
         else
-          consumed_quantity = calculate_consumed_quantity(association, total_kg_proportion, total_weight)
+          consumed_quantity = calculate_consumed_quantity(association, unit_weight, total_weight)
           total_consumed_quantity = consumed_quantity + total_waste_quantity + scrap_quantity
+          total_consumed_quantity_not_variable_consumption += consumed_quantity if association.non_conformity_consumable == true
           consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit, cost: (total_consumed_quantity * price) }
           consumed_article.save
         end
@@ -325,7 +350,7 @@ class Production < ApplicationRecord
     return unless current_company.connected_factory
 
     ot_energy = Timeseries::OtEnergy.new(current_company.subdomain)
-    energy_datapoints = ot_energy.where_consommation(self, machine_id: machine_id)&.group_by { |point| point['name'] } # if @current_company.connected_factory
+    energy_datapoints = ot_energy.where_consommation(self, machine_id: machine_id)&.group_by { |point| point['name'] }
     sorted_energy_datapoints = energy_datapoints&.each_with_object({}) do |object, hash|
       hash[object[0]] = object[1].map { |energy_datapoint| [Time.zone.parse(energy_datapoint['_time']).to_s, energy_datapoint['_value'], energy_datapoint['unit']] }.sort_by { |timestamp, _value| timestamp }
     end
@@ -354,11 +379,11 @@ class Production < ApplicationRecord
     end
   end
 
-  def calculate_consumed_quantity(association, total_kg_proportion, total_weight)
-    if WEIGHT_UNITS.include?(association.unit) && total_weight && association.non_conformity_consumable == true && association.global_waste_consumable == true
-      total_weight * association.proportion / total_kg_proportion
+  def calculate_consumed_quantity(association, proportion, total_weight)
+    if WEIGHT_UNITS.include?(association.unit) && total_weight.present? && proportion.present?
+      total_weight * association.proportion / (proportion / 1000)
     else
-      association.proportion.present? && quantity.present? ? quantity * association.proportion : 0
+      quantity * association.proportion
     end
   end
 
@@ -366,6 +391,10 @@ class Production < ApplicationRecord
     return unless complete?
 
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
+  end
+
+  def quantity_is_negative?(_quantity)
+    quantity = 0 if quality.negative?
   end
 
   def remove_related_transactions

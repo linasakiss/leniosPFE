@@ -32,7 +32,7 @@
                   </div>
                 <% end %>
               </td>
-              <td><%= formatted_number(consumed_article.quantity.round(5)) %></td>
+              <td><%= formatted_number(consumed_article.quantity&.round(5)) %></td>
               <td><%= formatted_number(consumed_article&.cost&.round(3) || 0) %></td>
               <td><%= consumed_article.unit %></td>
               <td><%= consumed_article.scrap_rate %> %</td>

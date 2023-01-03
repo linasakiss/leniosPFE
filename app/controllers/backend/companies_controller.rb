@@ -64,6 +64,7 @@ module Backend
         :reports_production_unit_weight,
         :reports_production_total_weight,
         :reports_production_labor_time,
+        :reports_production_consumed_articles,
         :reports_production_global_waste,
         :reports_production_non_conformity_quantity,
         :reports_production_non_conformity_weight,

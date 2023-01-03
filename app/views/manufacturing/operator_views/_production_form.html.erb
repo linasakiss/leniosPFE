@@ -99,7 +99,7 @@
           </li>
         <% end %>
         
-        <% if @production.consumed_articles.any? %>
+        <% if @current_company.reports_production_consumed_articles == true && @production.consumed_articles.any? %>
           <li class="<%= 'active' if @production.consumed_articles.any? %>">
             <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
             <div class="collapsible-body row pl-0 pr-0">

@@ -22,9 +22,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
       @component1 = create(:raw_material)
       @component2 = create(:raw_material)
       @component3 = create(:raw_material)
-      @association1 = seed_association(component_id: @component1.id, final_product_id: @product.id, proportion: 0.3, unit: 'kg', wastable: true)
-      @association2 = seed_association(component_id: @component2.id, final_product_id: @product.id, proportion: 0.12, unit: 'kg', global_waste_consumable: true, non_conformity_consumable: true, wastable: false)
-      @association3 = seed_association(component_id: @component3.id, final_product_id: @product.id, proportion: 0.7, unit: 'kg', global_waste_consumable: true, non_conformity_consumable: true, wastable: false)
+      @association1 = seed_association(component_id: @component1.id, final_product_id: @product.id, proportion: 0.3, unit: 'kg', global_waste_consumable: true, non_conformity_consumable: true, wastable: false, variable_consumption: true)
+      @association2 = seed_association(component_id: @component2.id, final_product_id: @product.id, proportion: 0.3, unit: 'kg', global_waste_consumable: true, non_conformity_consumable: true, wastable: false, variable_consumption: false)
+      @association3 = seed_association(component_id: @component3.id, final_product_id: @product.id, proportion: 0.1, unit: 'kg', global_waste_consumable: false, non_conformity_consumable: false, wastable: true, variable_consumption: false)
     end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -41,6 +41,7 @@ RSpec.describe 'Operator View', type: :system, js: true do
     fill_in 'duration_hours', with: '2'
     fill_in 'duration_minutes', with: '0'
     fill_in 'production[quantity]', with: '20'
+    fill_in 'production[consumed_articles_attributes][0][quantity]', with: '88'
 
     find('.create-prod').click
 
@@ -93,9 +94,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
     expect(page).to have_text('521,739 g')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(6.9)
-      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(1.7561)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(10.2439)
+      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(5.1)
+      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(6.9)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(2.3)
     end
   end
 
@@ -121,12 +122,12 @@ RSpec.describe 'Operator View', type: :system, js: true do
     expect(page).to have_text('430 g')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(0.81805)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(4.77195)
-      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(3.9)
+      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(1.69)
+      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(3.9)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(1.3)
     end
   end
-  # TO CHECK OTHER TIME
+
   it 'create a production with non_conformity_consumable_and_global_waste_consumable' do
     visit operator_view_path(@machine.id)
     find('.start-prod').click
@@ -139,22 +140,23 @@ RSpec.describe 'Operator View', type: :system, js: true do
     fill_in 'production[global_waste]', with: '9.3'
     fill_in 'production[defective_weight]', with: '7.6'
     fill_in 'production[wastes_attributes][0][quantity]', with: '3.5'
+    fill_in 'production[total_weight]', with: '700'
 
     find('.create-prod').click
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       # waste quantity for wastable
-      expect(Production.last.wastes.find_by(product_id: @component1.id, waste_type: 'common').quantity.round(5)).to eq(3.5)
+      expect(Production.last.wastes.find_by(product_id: @component3.id, waste_type: 'common').quantity.round(5)).to eq(3.5)
       # waste quantity for non_conformity_consumable
-      expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'non_conformity').quantity.round(5)).to eq(1.1122)
-      expect(Production.last.wastes.find_by(product_id: @component3.id, waste_type: 'non_conformity').quantity.round(5)).to eq(6.4878)
+      expect(Production.last.wastes.find_by(product_id: @component1.id, waste_type: 'non_conformity').quantity.round(5)).to eq(5.97143)
+      expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'non_conformity').quantity.round(5)).to eq(1.62857)
       # waste quantity for global_waste_consumable
-      expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'global').quantity.round(5)).to eq(1.31707)
-      expect(Production.last.wastes.find_by(product_id: @component3.id, waste_type: 'global').quantity.round(5)).to eq(7.68293)
+      expect(Production.last.wastes.find_by(product_id: @component1.id, waste_type: 'global').quantity.round(5)).to eq(7.30714)
+      expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'global').quantity.round(5)).to eq(1.99286)
 
-      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(153.5)
-      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(62.42927)
-      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(364.17073)
+      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(563.27857)
+      expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(153.62143)
+      expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(53.5)
     end
   end
 end

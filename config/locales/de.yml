@@ -43,6 +43,7 @@ de:
         locale_lang: Sprache
         name: Name
         phone_number: Telefonnummer
+        reports_production_consumed_articles: Verbrauchte Gegenstände
         reports_production_global_waste: Abfall / Globaler Schrott
         reports_production_labor_time: Arbeitszeit
         reports_production_non_conformity_quantity: Nicht konforme Menge
