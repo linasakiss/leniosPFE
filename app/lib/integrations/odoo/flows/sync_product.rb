@@ -16,7 +16,6 @@ module Integrations
           odoo_product = Integrations::Odoo::Models::Product.find(product) if product.is_a?(Integer)
           leanios_product = Product.find_or_initialize_by(reference: odoo_product&.id.to_s)
           leanios_product.name = odoo_product.name
-          leanios_product.code = odoo_product.barcode
           leanios_product.weight = odoo_product.weight
           leanios_product.quantity = odoo_product.qty_available
 
