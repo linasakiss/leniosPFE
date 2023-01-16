@@ -14,6 +14,7 @@ $reverse: false;
 	padding: 1em 0;
   margin: 0 auto;
   text-align: center;
+  white-space: nowrap;
   &::after {
     content: '';
     display: table;

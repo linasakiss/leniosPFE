@@ -7,7 +7,7 @@
           <div class="row">
             <div class="input-field col s12">
               <i class="material-icons prefix grey-text">date_range</i>
-              <%= f.text_field :end_datetime, value: l(@global_downtime.end_datetime || Time.zone.now, format: :short), class: 'datepicker', id: 'datetime' %>
+              <%= f.text_field :end_datetime, value: @global_downtime.end_datetime || Time.zone.now, id: 'datetime' %>
               <%= f.label :end_datetime, class: 'active' %>
             </div>
           </div>
@@ -46,3 +46,4 @@
       <% end %>
   </div>
 </div>
+

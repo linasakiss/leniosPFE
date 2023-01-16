@@ -23,7 +23,7 @@ module Stock
       old_product = Product.find(params[:product][:parent_product_id])
       product = Product.find params[:id]
       product.clone_associations(old_product)
-      redirect_to products_navigator_path(anchor: 'product-structures')
+      redirect_to products_navigator_path(anchor: 'product-structure')
     end
 
     def clone
@@ -31,7 +31,7 @@ module Stock
       @product = Product.new(product_params)
       if @product.save
         @product.clone_associations(old_product)
-        redirect_to products_navigator_path(id: @product.id, anchor: 'product-structures')
+        redirect_to products_navigator_path(id: @product.id, anchor: 'product-structure')
       else
         render :new_clone
       end

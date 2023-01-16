@@ -7,7 +7,7 @@ module Manufacturing
       @downtime = @machine.downtimes.new
       @origin_path = params[:origin_path]
       @downtime_issues = DowntimeIssue.all
-      @users = User.with_any_role(:production, :production_admin)
+      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
     end
 
     def new_global
@@ -45,7 +45,7 @@ module Manufacturing
     def edit
       @machine = @downtime.machine
       @downtime_issues = DowntimeIssue.all
-      @users = User.with_any_role(:production, :production_admin)
+      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
     end
 
     def update

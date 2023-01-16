@@ -93,7 +93,7 @@ module Backend
       image = params[:product][:picture]
       Utils::Images::Processing.resize(image, 1200, 1200)
       @product.update(picture_params)
-      redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product.id), notice: t('.notice'))
+      redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@product.id), notice: t('.notice'))
     end
 
     def estimation; end

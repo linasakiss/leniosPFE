@@ -10,12 +10,13 @@ module Manufacturing
     def edit_open_production
       @production.user = current_user
       @workorders = @machine.workorders
-      @users = User.production_operators
+      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
     end
 
     def update_open_production
       @production.update(production_params)
       @production.product_id = @production.workorder.product.id
+      @production.user = current_user
       @production.complete!
       @production.save
       redirect_to operator_view_path(@machine), notice: t('.success')
@@ -24,7 +25,7 @@ module Manufacturing
     def edit_open_downtime
       @downtime = Downtime.find(params[:downtime_id])
       @downtime.user = current_user
-      @users = User.production_operators
+      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
       @downtime_issues = DowntimeIssue.all
     end
 
@@ -50,7 +51,7 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(Production.new)
       @production = CustomPropertyDecorator.new(@production)
       @origin_path = params[:origin_path]
-      @users = User.with_any_role(:production, :production_admin)
+      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
       # @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
       @workorder.product.final_product_associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
       @workorder.product.final_product_associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }

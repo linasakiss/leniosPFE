@@ -29,9 +29,12 @@ module Manufacturing
     def new
       @production = CustomPropertyDecorator.new(Production.new)
       @production.order_id = params[:order_id] if params[:order_id]
+      @users = current_user.has_role?(:administrator) ?  User.production_operators : [current_user]
     end
 
-    def edit; end
+    def edit
+      @users = current_user.has_role?(:administrator) ?  User.production_operators : [current_user]
+    end
 
     def create
       @production = CustomPropertyDecorator.new(Production.new)

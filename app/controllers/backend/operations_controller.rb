@@ -21,7 +21,7 @@ module Backend
 
       respond_to do |format|
         if @operation.save
-          format.html { return redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product), notice: t('.notice')) }
+          format.html { return redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@product), notice: t('.notice')) }
         else
           format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
         end
@@ -32,7 +32,7 @@ module Backend
       @operation.attributes = operation_params
       respond_to do |format|
         if @operation.save
-          format.html { return redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@product), notice: t('.notice')) }
+          format.html { return redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@product), notice: t('.notice')) }
         else
           format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
         end

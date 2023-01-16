@@ -1,8 +1,10 @@
 $('#modal-downtimes .modal-content').html("<%= j render 'form' %>");
 
 $(".js-duration").intialize_js_duration();
+
 $(".select2").select2({
     dropdownParent: $('#modal-downtimes')
 });
-$('.datepicker').datepicker();
-MaterialDateTimePicker.create($('#datetime'));
+
+$('.datepicker').datepicker()
+MaterialDateTimePicker.create($('#datetime'))

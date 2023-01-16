@@ -25,7 +25,7 @@ module Backend
 
       respond_to do |format|
         if @association.save
-          format.html { return redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(@association.final_product), notice: t('.notice_product')) }
+          format.html { return redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@association.final_product), notice: t('.notice_product')) }
           format.json { render :show, status: :created, location: @association.final_product }
         else
           format.html { redirect_to products_navigator_path(@association.final_product), alert: t('.notice_product_alert') }
@@ -52,7 +52,7 @@ module Backend
       product = @association.final_product
       @association.destroy
       respond_to do |format|
-        format.html { redirect_to_back(anchor: '#product-structures', fallback_location: products_navigator_path(product), notice: t('.association_destroyed')) }
+        format.html { redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(product), notice: t('.association_destroyed')) }
         format.json { head :no_content }
       end
     end

@@ -24,6 +24,8 @@ RSpec.describe 'Products components management', type: :system, js: true do
     click_on 'commit'
 
     expect(page).to have_text('component-a-1')
+    wait_for_ajax
+    sleep(0.5)
     expect(page).to have_text('0.5')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
