@@ -251,7 +251,7 @@ class Production < ApplicationRecord
     end
   end
 
-  def calculate_and_save_consumed_articles(saved_changes)
+  def calculate_and_save_consumed_articles
     return unless complete?
 
     # Check this, not sure if this logic will be valid for all customers
@@ -264,7 +264,7 @@ class Production < ApplicationRecord
       scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
       consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
         # When product non-conformity
-        if association.non_conformity_consumable == true && (saved_changes.include?(:defective_quantity) || saved_changes.include?(:defective_weight) || saved_changes.include?(:total_weight) || saved_changes.include?(:unit_weight) || saved_changes.include?(:quantity))
+        if association.non_conformity_consumable == true && (unit_weight.present? || total_weight.present?)
           if defective_quantity > 0 && association.variable_consumption == false
             non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_quantity * unit_weight)
           elsif defective_quantity > 0 && association.variable_consumption == true
@@ -284,8 +284,8 @@ class Production < ApplicationRecord
         end
 
         # When product/machine global waste
-        if association.global_waste_consumable == true && (saved_changes.include?(:global_waste) || saved_changes.include?(:total_weight) || saved_changes.include?(:unit_weight) || saved_changes.include?(:quantity))
-          if association.variable_consumption == false
+        if association.global_waste_consumable == true
+          if association.variable_consumption == false && global_waste > 0 && (unit_weight.present? || total_weight.present?)
             global_waste_quantity = calculate_consumed_quantity(association, unit_weight, global_waste)
             total_global_waste_quantity += global_waste_quantity
           elsif association.variable_consumption == true
@@ -321,15 +321,20 @@ class Production < ApplicationRecord
           # Notice! we are not adding here the consumed defective quantity
           if consumed_article.quantity.present? && variable_consumed_article_id.exclude?(association.component.id)
             consumed_quantity = consumed_article.quantity || (association.proportion * quantity)
+          # When we don't know the exact proportion
           elsif consumed_article.quantity.nil? || variable_consumed_article_id.include?(association.component.id)
             update_column(:ot_data, { variable_consumed_article_id: variable_consumed_article_id + [association.component.id] }) if variable_consumed_article_id.exclude?(association.component.id)
-            consumed_quantity = total_weight - total_consumed_quantity_not_variable_consumption + total_waste_quantity + scrap_quantity
-            consumed_quantity = 0 if consumed_quantity.negative?
+            if total_weight.present?
+              consumed_quantity = total_weight - total_consumed_quantity_not_variable_consumption + total_waste_quantity + scrap_quantity
+              consumed_quantity = 0 if consumed_quantity.negative?
+            else
+              consumed_quantity = association.proportion * quantity + total_waste_quantity + scrap_quantity
+            end
           end
           consumed_article.attributes = { quantity: consumed_quantity, scrap_rate: (total_waste_quantity / consumed_quantity) || 0, unit: association.unit, cost: (consumed_quantity * price) }
           consumed_article.save
 
-          # When Association is standard
+        # When Association is standard
         else
           consumed_quantity = calculate_consumed_quantity(association, unit_weight, total_weight)
           total_consumed_quantity = consumed_quantity + total_waste_quantity + scrap_quantity
@@ -391,10 +396,6 @@ class Production < ApplicationRecord
     return unless complete?
 
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
-  end
-
-  def quantity_is_negative?(_quantity)
-    quantity = 0 if quality.negative?
   end
 
   def remove_related_transactions

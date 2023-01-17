@@ -9,7 +9,7 @@ module Productions
     def perform
       Apartment::Tenant.switch(@subdomain) do
         production = Production.find(@production_id)
-        production.calculate_and_save_consumed_articles(@saved_changes)
+        production.calculate_and_save_consumed_articles
       end
     end
 

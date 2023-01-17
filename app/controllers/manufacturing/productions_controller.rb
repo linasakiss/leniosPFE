@@ -52,6 +52,7 @@ module Manufacturing
     def update
       product = Product.find_by(name: params['product_name'])
       @production.product = product if product.present?
+      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
       if @production.update(production_params)
         redirect_to @production, notice: t('.notice')
       else
