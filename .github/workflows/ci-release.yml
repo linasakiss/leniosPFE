@@ -31,7 +31,7 @@ jobs:
          cd  helm_chart/leanios-core/
          changed=$(grep -q 'alpha' Chart.yaml  && echo "true" || echo "false");
          CHART_VERSION=$(grep -iPo "\d.\d.\d" Chart.yaml)
-         echo ::set-output name=changed::"$changed"
+         echo "changed=$changed" >> $GITHUB_OUTPUT
          echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
     - name: Push Helm Chart
       if: ${{ steps.helm_chart_updated.outputs.changed == 'true' }}
