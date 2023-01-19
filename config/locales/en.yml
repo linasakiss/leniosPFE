@@ -53,6 +53,7 @@ en:
         subdomain: Subdomain
       company_types:
         expenses: Spent
+        iot: IoT
         manufacturing: Productions
         name: Name
         ordering: Orders
@@ -801,7 +802,9 @@ en:
         to_portal: To the Portal
       index:
         bi: BUSINESS INTELLIGENCE
-        bi_center: Economic Intelligence Center
+        bi_center: Performance Analysis
+        iot: IoT (Coming soon)
+        iot_management: Data Acquisition
         manufacturing: PRODUCTION
         manufacturing_management: Production management
         orders: ORDERS

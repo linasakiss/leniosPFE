@@ -64,6 +64,18 @@
           </div>
         <% end %>
       </div>
+    <% else %>
+      <div class="col s12 m6 xl4 grayscale">
+        <div class="card bivision-border hoverable module-card video-bg-color">
+          <div class="card-image bivision-border">
+            <%= video_tag 'animations/supply_small.mp4',skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
+          </div>
+          <div class="flex justify-center items-center">
+            <span class="card-title"><%= t('.iot') %></span>
+          </div>
+          <p class="subtitle"><%= t('.iot_management')%></p>
+        </div>
+      </div>
     <% end %>
 
     <% if @current_company.company_type.portals && current_user.has_role?(:administrator) %>
@@ -95,8 +107,8 @@
           <div class="card-image bivision-border">
             <%= video_tag 'animations/bi_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
           </div>
-          <span class="card-title"><%= t('.bi') %></span>
-          <p class="subtitle"><%= t('.bi_center') %></p>
+          <span class="card-title"><%= t('.bi_center') %></span>
+          <p class="subtitle"><%= t('.bi') %></p>
         </div>
       <%end%>
     </div>

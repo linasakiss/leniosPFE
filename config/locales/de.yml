@@ -53,6 +53,7 @@ de:
         subdomain: Unterdomäne
       company_types:
         expenses: Ausgaben
+        iot: IoT
         manufacturing: Produktion
         name: Name
         ordering: Bestellungen
@@ -801,7 +802,9 @@ de:
         to_portal: Zum Portal
       index:
         bi: BUSINESS INTELLIGENCE
-        bi_center: Business Intelligence Center (bald)
+        bi_center: Leistungsanalyse
+        iot: IoT (bald verfügbar)
+        iot_management: Datenerfassung
         manufacturing: PRODUKTION
         manufacturing_management: Produktionssteuerung
         orders: BESTELLUNGEN

@@ -41,10 +41,10 @@
               <dd>Manufacturing</dd>
           </dl>
           <dl class="info-caption col s12 m6 l3">
-              <dt><% if @company_type.expenses == true then %>
+              <dt><% if @company_type.iot == true then %>
                   <%= icon('check')  %> <% else %> <%= icon('close') %>
                 <% end %></dt>
-              <dd>Expenses</dd>
+              <dd>IoT</dd>
           </dl>
           <dl class="info-caption col s12 m6 l3">
               <dt><% if @company_type.supply == true then %>

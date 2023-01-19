@@ -19,7 +19,7 @@
               <th><%=t('activerecord.attributes.company_types.name') %></th>
               <th><%=t('activerecord.attributes.company_types.ordering') %></th>
               <th><%=t('activerecord.attributes.company_types.manufacturing') %></th>
-              <th><%=t('activerecord.attributes.company_types.expenses') %></th>
+              <th><%=t('activerecord.attributes.company_types.iot') %></th>
               <th><%=t('activerecord.attributes.company_types.stock') %></th>
               <th><%=t('activerecord.attributes.company_types.supply') %></th>
               <th><%=t('activerecord.attributes.company_types.portals') %></th>
@@ -40,7 +40,7 @@
                       <% end %>
                   </td>
                   <td>
-                    <% if company_types.expenses == true then %>
+                    <% if company_types.iot == true then %>
                         <%=icon('check')  %> <% else %> <%= icon('close') %>
                       <% end %>
                   </td>

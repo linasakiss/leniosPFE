@@ -53,6 +53,7 @@ pt:
         subdomain: Subdomínio
       company_types:
         expenses: Gasto
+        iot: IoT
         manufacturing: Produções
         name: Sobrenome
         ordering: Encomendas
@@ -801,7 +802,9 @@ pt:
         to_portal: Para o Portal
       index:
         bi: INTELIGÊNCIA DE NEGÓCIOS
-        bi_center: Centro de Inteligência Econômica
+        bi_center: Análise de Desempenho
+        iot: IoT (em breve)
+        iot_management: aquisição de dados
         manufacturing: PRODUÇÃO
         manufacturing_management: Gerenciamento de Produção
         orders: Encomendas
