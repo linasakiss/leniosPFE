@@ -1261,7 +1261,12 @@ de:
       orders_per_user:
         exclude_description: Schließen Sie Benutzer aus dem Bericht aus
         excluded_resources: Ausgeschlossene Benutzer
-        orders_per_operator: Bestellungen von Benutzern
+        orders_per_operator: Bestellungen von Benutzern (Menge)
+        update: Bestätigen
+      orders_per_user_value:
+        exclude_description: Schließen Sie Benutzer aus dem Bericht aus
+        excluded_resources: Ausgeschlossene Benutzer
+        orders_per_operator: Bestellungen von Benutzern (Wert)
         update: Bestätigen
       productions_per_family:
         exclude_description: Artikelkategorien vom Bericht ausschließen

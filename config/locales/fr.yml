@@ -1259,9 +1259,14 @@ fr:
         planned: Planifiée (Production)
         produced: Produite
       orders_per_user:
-        exclude_description: Exclure des utilisateurs du rapport
-        excluded_resources: Utilisateurs exclus
-        orders_per_operator: Commandes par utilisateurs
+        exclude_description: Exclure des opérateurs du rapport
+        excluded_resources: opérateurs exclus
+        orders_per_operator: Commandes par opérateur (Quantité)
+        update: Valider
+      orders_per_user_value:
+        exclude_description: Exclure des opérateurs du rapport
+        excluded_resources: opérateurs exclus
+        orders_per_operator: Commandes par opérateur (Valeur)
         update: Valider
       productions_per_family:
         exclude_description: Exclure des familles d'articles  du rapport

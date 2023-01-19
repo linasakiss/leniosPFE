@@ -1261,7 +1261,12 @@ pt:
       orders_per_user:
         exclude_description: Excluir usuários do relatório
         excluded_resources: Usuários excluídos
-        orders_per_operator: Pedidos por usuários
+        orders_per_operator: Pedidos por usuários (Montante)
+        update: para validar
+      orders_per_user_value:
+        exclude_description: Excluir usuários do relatório
+        excluded_resources: Usuários excluídos
+        orders_per_operator: Pedidos por usuários (Valor)
         update: para validar
       productions_per_family:
         exclude_description: Excluir famílias de itens do relatório

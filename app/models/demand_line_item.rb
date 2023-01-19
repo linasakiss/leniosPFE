@@ -15,7 +15,7 @@ class DemandLineItem < ApplicationRecord
 
   enum status: { open: 0, closed: 1 }
 
-  after_commit :update_or_create_workorder, :update_sell_price, on: %i[create update]
+  after_commit :update_or_create_workorder, :update_sell_price, :update_line_item_total_sell_price, on: %i[create update]
 
   store_attributes :data do
     unit_sell_price Float, default: 0
@@ -77,6 +77,10 @@ class DemandLineItem < ApplicationRecord
 
   def update_sell_price
     price&.update_columns(product_id: product.id, amount: unit_sell_price) || Price.create(product: product, price_type: 1, amount: unit_sell_price, source: self)
+  end
+
+  def update_line_item_total_sell_price
+    update_column(:total_sell_price, unit_sell_price * quantity)
   end
 
   def self.records_grouped_by_calander_week(field = 'created_at')

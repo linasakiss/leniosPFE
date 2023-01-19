@@ -42,12 +42,12 @@ module Bi
       @chart = Product.includes(demand_line_items: :order).where(products: { is_final_product: true }).where(demand_line_items: { orders: { duedate: (params[:since])..(params[:till]) } }).map do |product|
         {
           name: product.name,
-          data: DemandLineItem.includes(:order).joins("LEFT OUTER JOIN users ON  users.id = orders.ordered_by_id AND orders.ordered_by_type = 'User'").where(product_id: product.id).filtred_params(params).group('CONCAT(users.firstname, users.lastname)').sum(:quantity),
+          data: DemandLineItem.includes(:order).joins("LEFT OUTER JOIN users ON  users.id = orders.ordered_by_id AND orders.ordered_by_type = 'User'").where(product_id: product.id).filtred_params(params).group('CONCAT(users.firstname, users.lastname)').sum(:total_sell_price),
           stack: 'stack 1'
         }
       end
 
-      render partial: 'orders_per_user'
+      render partial: 'orders_per_user_value'
     end
 
     def productions_per_user

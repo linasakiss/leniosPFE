@@ -1,4 +1,4 @@
-<div class="panel mt-1 lg:col-span-3" id="orders-per-user">
+<div class="panel mt-1" id="orders-per-user-panel">
   <div class="panel-heading">
     <h4><%= t('.orders_per_operator') %></h4>
 
@@ -20,7 +20,7 @@
     </div>
     
     
-    <%= column_chart @chart, library: { 
+    <%= column_chart @chart, id: 'orders-per-user',library: { 
       animation: { easing: 'easeOutQuart' },
       scales: {
         y: {

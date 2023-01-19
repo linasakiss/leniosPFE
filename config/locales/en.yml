@@ -1261,8 +1261,13 @@ en:
       orders_per_user:
         exclude_description: Exclude users from the report
         excluded_resources: Excluded users
-        orders_per_operator: Orders by users
+        orders_per_operator: Orders by users(Quantity)
         update: To validate
+      orders_per_user_value:
+        exclude_description: Exclude users from the report
+        excluded_resources: Excluded users
+        orders_per_operator: Orders by users (Value)
+        update: Valider
       productions_per_family:
         exclude_description: Exclude item families from the report
         excluded_resources: excluded families

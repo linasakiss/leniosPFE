@@ -8,8 +8,9 @@
 
 <%= render 'bi/pages/subnav', search_path: bi_ordering_overview_path, compare_feature: true %>
 
-<div class="grid grid-cols-1 lg:grid-cols-6 gap-2" id="fullScreenBoard">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-2" id="fullScreenBoard">
   <%= render_async bi_reports_orders_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
+  <%= render_async bi_reports_orders_per_user_value_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
 </div>
 
 
