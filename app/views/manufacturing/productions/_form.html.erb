@@ -22,12 +22,12 @@
     <div class="input-field col s6 m6">
       <i class="material-icons prefix">add_box</i>
       <%= f.label :quantity %>
-      <%= f.number_field :quantity, step: 0 %>
+      <%= f.number_field :quantity, step: :any %>
     </div>
     <% if @current_company.reports_production_total_weight == true %>
       <div class="input-field col s6 m6" style="margin-bottom: 0px;">
         <i class="material-icons prefix">monitor_weight</i>
-        <%= f.number_field :total_weight, step: 0.001, required: false %>
+        <%= f.number_field :total_weight, step: :any, required: false %>
         <%= f.label :total_weight_with_unit %>
       </div>
     <% end %>
