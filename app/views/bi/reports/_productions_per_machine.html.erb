@@ -1,4 +1,4 @@
-<div class="panel mt-1 lg:col-span-2">
+<div class="panel lg:col-span-2">
   <div class="panel-heading">
     <h4><%= t('.production_per_machine') %></h4>
 
@@ -6,7 +6,7 @@
       <%= link_to icon('settings'), 'javascript:void(0);', class: "btn-floating btn-small bg-amber-300 toggle-div", "data-target": 'report-machine-settings' %>
     </div>
   </div>
-  <div class="panel-body">
+  <div class="panel-body !pt-0">
     <div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 dark:bg-darkelement  hide" id="report-machine-settings">
       <%= t('.exclude_description') %>
       <br>
@@ -19,25 +19,17 @@
       <% end %>
     </div>
 
-    <%= column_chart @productions_per_machine, library: { animation: { easing: 'easeOutQuart' } }, height: "180px", zeros: true, id: 'productions-per-machine', download: { filename: chart_file_name } %>
-
     <table class="table-fixed">
-      <thead>
-        <tr>
-          <% @productions_per_machine.each do |machine_name, quantity| %>
-            <th class="overflow-x-clip"><%= machine_name %></th>
-          <% end %>
-          <th><b><%= t('.total') %></b></th>
-        </tr>
-      </thead>
       <tbody>
         <tr>
+          <td><b><%= formatted_number @productions_per_machine.values.sum %></b> <br><span class="text-xs"><%= t('.total') %><span></td>
           <% @productions_per_machine.each do |machine_name, quantity| %>
             <td><%= formatted_number quantity %></td>
           <% end %>
-          <td><b><%= formatted_number @productions_per_machine.values.sum %></b></td>
+        
         </tr>
       </tbody>
     </table>
+    <%= column_chart @productions_per_machine, library: { animation: { easing: 'easeOutQuart' } }, height: "180px", zeros: true, id: 'productions-per-machine', download: { filename: chart_file_name } %>
   </div>
 </div>

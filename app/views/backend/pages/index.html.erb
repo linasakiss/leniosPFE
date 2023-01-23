@@ -51,47 +51,49 @@
     </div>
   <% end %>
 
-  <% if @user_roles.include?(:administrator) || user_has_role_supply? %>
-    <% if @current_company.company_type.supply %>
-      <div class="col s12 m6 xl4">
-        <%= link_to board_purchase_orders_path do %>
-          <div class="card bivision-border hoverable module-card video-bg-color">
-            <div class="card-image bivision-border">
-              <%= video_tag 'animations/supply_small.mp4',skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
-            </div>
-            <span class="card-title"><%= t('.supply') %></span>
-            <p class="subtitle"><%= t('.supply_management')%></p>
-          </div>
-        <% end %>
-      </div>
-    <% else %>
-      <div class="col s12 m6 xl4 grayscale">
+  <% if @current_company.company_type.supply && user_has_role_supply? %>
+    <div class="col s12 m6 xl4">
+      <%= link_to board_purchase_orders_path do %>
         <div class="card bivision-border hoverable module-card video-bg-color">
           <div class="card-image bivision-border">
             <%= video_tag 'animations/supply_small.mp4',skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
           </div>
-            <span class="card-title"><%= t('.iot') %></span>
-          <p class="subtitle"><%= t('.iot_management')%></p>
+          <span class="card-title"><%= t('.supply') %></span>
+          <p class="subtitle"><%= t('.supply_management')%></p>
         </div>
-      </div>
-    <% end %>
-
-    <% if @current_company.company_type.portals && current_user.has_role?(:administrator) %>
-      <div class="col s12 m6 xl4">
-        <%= link_to portals_path do %>
-          <div class="card bivision-border hoverable module-card video-bg-color">
-            <div class="card-image bivision-border">
-              <%= video_tag 'animations/portals_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
-              
-            </div>
-            <span class="card-title"><%= t('.portals') %></span>
-            <p class="subtitle"><%= t('.portals_management') %></p>
-          </div>
-        <% end %>
-      </div>
-    <% end %>
+      <% end %>
+    </div>
   <% end %>
-  
+
+  <% if @current_company.company_type.iot && current_user.has_role?(:administrator) %>
+    <div class="col s12 m6 xl4 grayscale">
+      <div class="card bivision-border hoverable module-card video-bg-color">
+        <div class="card-image bivision-border">
+          <%= video_tag 'animations/supply_small.mp4', skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
+        </div>
+        <div class="flex justify-center items-center">
+          <span class="card-title"><%= t('.iot') %></span>
+        </div>
+        <p class="subtitle"><%= t('.iot_management')%></p>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @current_company.company_type.portals && current_user.has_role?(:administrator) %>
+    <div class="col s12 m6 xl4">
+      <%= link_to portals_path do %>
+        <div class="card bivision-border hoverable module-card video-bg-color">
+          <div class="card-image bivision-border">
+            <%= video_tag 'animations/portals_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
+            
+          </div>
+          <span class="card-title"><%= t('.portals') %></span>
+          <p class="subtitle"><%= t('.portals_management') %></p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
   <% if @current_company.company_type.customer? %>
     <div class="col s12 m6 xl8">
       <%= render 'foreign_portals' %>

@@ -1,12 +1,12 @@
-<div class="panel mt-1 lg:col-span-2">
+<div class="panel lg:col-span-2 !h-[40vh]">
   <div class="panel-heading">
     <h4><%= t('.production_per_family') %></h4>
-
+    <%= component :leanios_logo, class: 'absolute top-2 right-14' %>
     <div class="action-box print:hidden">
       <%= link_to icon('settings'),'javascript:void(0);', class: "btn-floating btn-small bg-amber-300 toggle-div", "data-target": 'report-product_category-settings' %>
     </div>
   </div>
-  <div class="panel-body">
+  <div class="panel-body !pt-0">
     <div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 dark:bg-darkelement hide" id="report-product_category-settings">
       <%= t('.exclude_description') %>
       <br>
@@ -18,26 +18,16 @@
         </div>
       <% end %>
     </div>
-
-    <%= column_chart @productions_per_family, library: { animation: { easing: 'easeOutQuart' } }, height: "180px", zeros: true, id: 'productions-per-family', download: { filename: chart_file_name } %>
-
-    <table class="table-fixed">
-      <thead>
-        <tr>
-          <% @productions_per_family.each do |product_category_name, quantity| %>
-            <th class="overflow-x-clip"><%= product_category_name %></th>
-          <% end %>
-          <th><b><%= t('.total') %></b></th>
-        </tr>
-      </thead>
+     <table class="table-fixed">
       <tbody>
         <tr>
+          <td><b><%= formatted_number @productions_per_family.values.sum %></b><br><span class="text-xs"><%= t('.total') %><span></td>
           <% @productions_per_family.each do |product_category_name, quantity| %>
             <td><%= formatted_number quantity %></td>
           <% end %>
-          <td><b><%= formatted_number @productions_per_family.values.sum %></b></td>
         </tr>
       </tbody>
     </table>
+    <%= column_chart @productions_per_family, library: { animation: { easing: 'easeOutQuart' } }, height: "21vh", zeros: true, id: 'productions-per-family', download: { filename: chart_file_name } %>
   </div>
 </div>

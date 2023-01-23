@@ -1,10 +1,11 @@
-<div class="panel lg:col-span-3">
+<div class="panel lg:col-span-4 !h-[40vh]">
   <div class="panel-heading">
     <h4><%= t('.title') %></h4>
+    <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
   </div>
   <div class="panel-body">
     <!--A refaire et améliorer -->
-    <%= line_chart @daily_productions , id: 'daily_productions_per_machine', height: '350px', download: { filename: chart_file_name } %>
+    <%= line_chart @daily_productions , id: 'daily_productions_per_machine', height: '30vh', download: { filename: chart_file_name }, legend: 'bottom' %>
     
   </div>
 </div>

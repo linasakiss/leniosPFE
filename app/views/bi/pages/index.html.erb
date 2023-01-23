@@ -14,14 +14,18 @@
 <% end %>
 
 
-<div class="grid grid-cols-1 lg:grid-cols-6 gap-2" id="fullScreenBoard">
+<div class="grid grid-cols-1 lg:grid-cols-6 gap-2">
   <% if @current_company.company_type.manufacturing %>
     <%= render_async bi_reports_ordered_produced_delivered_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
-    <%= render_async bi_reports_daily_production_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
-    <%= render_async bi_reports_daily_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
-    <%= render_async bi_reports_productions_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
-    <%= render_async bi_reports_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
-    <%= render_async bi_reports_productions_per_family_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-6 gap-2" id="fullScreenBoard">
+  <%= render_async bi_reports_daily_production_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+  <%= render_async bi_reports_productions_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+  <%= render_async bi_reports_daily_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+  <%#= render_async bi_reports_productions_per_machine_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+  <%= render_async bi_reports_productions_per_family_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-6 gap-2">
     <%= render_async bi_reports_topdowntime_path(params.permit(:since, :till)), event_name: "bi-report-loaded"  %>
   <% end %>
 </div>
