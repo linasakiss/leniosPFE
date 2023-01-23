@@ -5,7 +5,7 @@ class ConsumedArticle < ApplicationRecord
   # rubocop:disable Rails/UniqueValidationWithoutIndex
   validates :product_id, uniqueness: { scope: :production_id }
   # rubocop:enable Rails/UniqueValidationWithoutIndex
-  # validates :quantity, presence: true
+  # validates :quantity, presence: true # it is disabled for to assurate the logic of the unknown association proportion (variable_consumption) but is it still validates at the bottom
 
   after_commit :create_transactions, on: :create
   after_commit :update_transactions, on: :update
@@ -66,7 +66,7 @@ class ConsumedArticle < ApplicationRecord
 
     return unless production.user.company.production_auto_sync_raw_material_stock
 
-    transaction_quantity = quantity - transaction_quantity_created
+    transaction_quantity = quantity.to_f - transaction_quantity_created
     return if transaction_quantity.zero?
 
     target_warehouse_id = product.default_warehouse_id || production.user.company.production_auto_sync_raw_material_default_warehouse_id

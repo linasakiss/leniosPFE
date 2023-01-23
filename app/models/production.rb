@@ -262,7 +262,7 @@ class Production < ApplicationRecord
 
     product.final_product_associations.includes(:component).order(variable_consumption: :asc).each do |association|
       scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
-      consumed_articles.find_or_create_by(product: association.component).tap do |consumed_article|
+      consumed_articles.find_or_initialize_by(product: association.component).tap do |consumed_article|
         # When product non-conformity
         if association.non_conformity_consumable == true && (unit_weight.present? || total_weight.present?)
           if defective_quantity > 0 && association.variable_consumption == false
