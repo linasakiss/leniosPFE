@@ -34,9 +34,14 @@ module Oee
       planned_opening_time - @machine.downtimes.unplanned_affecting_availabilty.filtred_params(@filter_params).sum(:duration)
     end
 
+    def beginning_of_month?(date)
+      date.to_date.strftime('%Y-%m-%d') == ::Time.zone.now.at_beginning_of_month.strftime('%Y-%m-%d') # we need the to_date because of DateTime
+    end
+
     def total_opening_time(since, till)
-      if till.today?
+      if till.today? && beginning_of_month?(since)
         till = Time.zone.now
+        since = Time.zone.now.beginning_of_month
         time_diff = till - since
         time_diff_in_days = time_diff.to_f / 1.day
       else
