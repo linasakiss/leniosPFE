@@ -1,7 +1,7 @@
 inherit_from: .rubocop_todo.yml
 
 AllCops:
-  TargetRubyVersion: 2.5
+  TargetRubyVersion: 2.7.6
   TargetRailsVersion: 4.2
   Exclude:
     - db/schema.rb

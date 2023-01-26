@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby '2.7.5'
+ruby '2.7.6'
 
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?('/')
@@ -82,9 +82,9 @@ gem 'render_async'
 
 gem 'turbolinks', '~> 5'
 
-gem 'jbuilder', '~> 2.5'
+gem 'jbuilder', '~> 2.11', '>= 2.11.5'
 
-gem 'tailwindcss-rails', '~> 2.0.14'
+gem 'tailwindcss-rails', '~> 2.0.21'
 
 gem 'slack-notifier'
 
@@ -139,7 +139,7 @@ group :development do
   gem 'solargraph'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
-  gem 'web-console', ' >= 4.1.0'
+  gem 'web-console', ' >= 4.2.0'
 end
 
 group :test do

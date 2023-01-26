@@ -1,4 +1,4 @@
-FROM ruby:2.7.5-alpine
+FROM ruby:2.7.6-alpine
 
 ENV PORT 8080
 ENV RACK_ENV=production RAILS_ENV=production
