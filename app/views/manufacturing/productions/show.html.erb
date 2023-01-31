@@ -22,7 +22,7 @@
     <div class="row print:grid grid-rows-3 grid-flow-col gap-4">
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= @production.product&.name %></dt>
+          <dt><%= link_to @production.product&.name, production_path(@production)%></dt>
           <dd><%= t('activerecord.attributes.production.product') %></dd>
         </dl>
       </div>
@@ -40,7 +40,7 @@
       </div>
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= formatted_number(@production&.defective_quantity) %>(<%= formatted_number(@production.defective_weight) %>) </dt>
+          <dt><%= @production.defective_weight.to_f > 0 && @production.unit_weight.present? ? formatted_number((@production.defective_weight / @production.unit_weight * 1000).round) : formatted_number(@production&.defective_quantity) %>(<%= formatted_number(@production.defective_weight) %>) </dt>
           <dd><%= t('activerecord.attributes.production.defective_quantity') %> (<%= t('activerecord.attributes.production.defective_weight') %>)</dd>
         </dl>
       </div>

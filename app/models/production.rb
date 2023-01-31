@@ -146,6 +146,10 @@ class Production < ApplicationRecord
     save
   end
 
+  def global_waste_quantity
+    global_waste / unit_weight * 1000 if global_waste > 0 && unit_weight.present?
+  end
+
   def finished_at
     date
   end
@@ -202,7 +206,7 @@ class Production < ApplicationRecord
 
   def self.parse_duration_to_float(hh, mm)
     minutes_in_decimal = mm / 60.0
-    (hh + minutes_in_decimal).round(2)
+    (hh + minutes_in_decimal)
   end
 
   def human_readable_duration
@@ -467,15 +471,34 @@ class Production < ApplicationRecord
   def calculate_quality_and_performance
     return unless complete?
 
-    quality = if defective_weight.positive?
+    calculate_quality
+    calculate_performance
+  end
+
+  def calculate_quality
+    quality_formula = Formula.find_by(formula_type: 'Quality')&.formula
+    quality = if quality_formula
+
+                instance_eval(quality_formula)
+              elsif defective_weight.positive?
                 total_weight&.positive? ? (total_weight.to_f / (defective_weight + total_weight)) : 0
               else
                 total_quantity.zero? ? 0 : (quantity.to_f / total_quantity)
               end
 
-    operation_machine = find_operation_machine
-    performance = operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil
     update_column(:quality, (quality * 100).round(2))
+  end
+
+  def calculate_performance
+    operation_machine = find_operation_machine
+    performance_formula = Formula.find_by(formula_type: 'Performance')&.formula
+    if performance_formula
+      performance = operation_machine ? instance_eval(performance_formula) : nil
+    else
+      operation_machine = find_operation_machine
+      performance = operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil
+    end
+
     update_column(:performance, (performance * 100).round(2)) if performance
   end
 

@@ -28,7 +28,7 @@
 
 <ul class="collapsible">
   <li class="<%= 'active' if operation.operations_machines.any? %>">
-    <div class="collapsible-header relative bg-indigo-100 border !border-indigo-500"><i class="material-icons">splitscreen</i>
+    <div class="collapsible-header relative lg-indigo-100 border !border-indigo-500"><i class="material-icons">splitscreen</i>
       <%= operation.name %> (<%= operation.step %>)
       <% if user_has_role_admin? %>
          <% if operation.document.attached? %>
@@ -38,6 +38,9 @@
          <%end%>
           <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
             <i class="material-icons">edit</i>
+          <% end %>
+          <%= link_to product_operation_path(operation.product, operation), method: :delete, data: { confirm: t('.confirm_delete') },class: 'absolute right-20 top-2 btn-floating btn-flat  btn-small float-right accent-4 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
+            <i class="material-icons">delete</i>
           <% end %>
     <% end %>
     </div>

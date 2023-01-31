@@ -1,0 +1,47 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link 'Dashboard', admin_dashboard_path %>
+  <%= bc_link 'Companies', admin_companies_path %>
+  <%= bc_link @company.name, admin_company_path(@company) %>
+  <%= bc_link @company.name + ' Formulas'%>
+<% end %>
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Formulas list</h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_admin_company_formula_path(@company.id), class: "btn-floating" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th>Formula</th>
+              <th>Formula Type</th>
+              <th>Update</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @formulas.each do |formula| %>
+                <tr>
+                  <td><%= link_to formula.formula, admin_company_formula_path(@company, formula) %></td>
+                  <td><%= formula.formula_type %></td>
+                  <td>
+                    <div class="action-box print:hidden">
+                      <%= link_to icon('edit'), edit_admin_company_formula_path(@company, formula), class: "btn-floating" %>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="action-boxprint:hidden">
+                      <%= link_to icon('delete'), admin_company_formula_path(@company, formula), data: { confirm: 'Are you sure to delete formula' }, class: "btn-floating red accent-2" %>
+                    </div>
+                  </td>
+                </tr>
+                
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>
+
+<br>

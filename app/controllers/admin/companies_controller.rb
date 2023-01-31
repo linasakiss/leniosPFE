@@ -33,6 +33,7 @@ module Admin
         @productions = Production.group_by_month(:date).count
         @transactions = Transaction.group_by_month(:date).count
         @portals = Portal.group_by_month(:created_at).count
+        @formulas = Formula.all
       end
       Apartment::Tenant.switch('public') do
         @max_orders = Subscription.where(company_id: params[:id]).last&.subscription_type&.max_orders

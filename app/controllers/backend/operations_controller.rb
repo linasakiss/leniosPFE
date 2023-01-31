@@ -1,11 +1,11 @@
 module Backend
   class OperationsController < BackendController
-    before_action :set_product, only: %i[new create edit edit update]
-    before_action :set_operation, only: %i[edit update preview_pdf]
+    before_action :set_product, only: %i[new create edit edit update destroy]
+    before_action :set_operation, only: %i[edit update preview_pdf destroy]
 
     access_control do
       allow logged_in, only: %i[index preview_pdf]
-      allow :administrator, only: %i[new edit create update]
+      allow :administrator, only: %i[new edit create update destroy]
     end
 
     def new
@@ -36,6 +36,17 @@ module Backend
         else
           format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
         end
+      end
+    end
+
+    def destroy
+      if @operation.destroy
+        respond_to do |format|
+          format.html { return redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@product), notice: t('.notice')) }
+          format.json { head :no_content }
+        end
+      else
+        format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
       end
     end
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_01_19_101440) do
+ActiveRecord::Schema.define(version: 2023_01_24_152746) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -204,9 +204,6 @@ ActiveRecord::Schema.define(version: 2023_01_19_101440) do
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
   end
 
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
-  end
-
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -294,6 +291,13 @@ ActiveRecord::Schema.define(version: 2023_01_19_101440) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "formulas", force: :cascade do |t|
+    t.string "formula"
+    t.string "formula_type"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "goals", force: :cascade do |t|
@@ -563,9 +567,9 @@ ActiveRecord::Schema.define(version: 2023_01_19_101440) do
     t.float "consumed_electricity"
     t.float "defective_weight", default: 0.0
     t.float "global_waste", default: 0.0
+    t.jsonb "custom_properties", default: {}, null: false
     t.bigint "operation_id"
     t.float "total_duration", default: 0.0
-    t.jsonb "custom_properties", default: {}, null: false
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["operation_id"], name: "index_productions_on_operation_id"

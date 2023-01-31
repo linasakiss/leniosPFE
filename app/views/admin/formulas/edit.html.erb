@@ -1,0 +1,22 @@
+<% content_for :breadcrumb do %>
+	<%= bc_link 'Dashboard', admin_dashboard_path %>
+	<%= bc_link 'Brainview', admin_companies_path %>
+	<%= bc_link @company.name, admin_company_path(@company) %>
+	<%= bc_link 'Formulas', admin_company_formulas_path %>
+  <%= bc_link 'Edit '%>
+<% end %>
+
+<div class="row">
+	<br>
+	<div class="col s12 m6 offset-m3">
+		<div class="panel ">
+			<div class="panel-heading">
+				<h4>Formula Config</h4>
+			</div>
+			<div class="panel-body">
+				<%= render 'form', formula: @formula %>
+			</div>
+			<br>
+			<%= link_to 'Back', admin_company_formula_path %>
+	</div>
+</div>

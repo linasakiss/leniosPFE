@@ -781,6 +781,8 @@ pt:
     operations:
       create:
         notice: Operação adicionada com sucesso
+      destroy:
+        notice: A operação foi eliminada com sucesso
       form:
         instructions: Instruções
         machine: Máquina / Estação / Linha de Produção
@@ -791,7 +793,9 @@ pt:
       operation:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
+        confirm_delete: Tem a certeza que pretende eliminar esta operação?
         tooltip:
+          delete_operation: Eliminar a operação
           edit_operation: Editar operação
           view_attached_file: Mostrar documento
       update:

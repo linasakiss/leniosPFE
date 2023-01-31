@@ -781,6 +781,8 @@ de:
     operations:
       create:
         notice: Vorgang wurde erfolgreich erstellt.
+      destroy:
+        notice: Vorgang wurde erfolgreich gelöscht
       form:
         instructions: Anweisungen
         machine: Maschine / Arbeitstation / Produktionsline
@@ -791,7 +793,9 @@ de:
       operation:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Betrieb"
+        confirm_delete: Sind Sie sicher, dass Sie diesen Vorgang löschen wollen?
         tooltip:
+          delete_operation: Löschen der Operation
           edit_operation: Vorgang bearbeiten
           view_attached_file: Dokument anhängen
       update:

@@ -1,0 +1,26 @@
+<div class="panel">
+    <div class="panel-heading">
+        <h4>Formulas List</h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_admin_company_formula_path(@company.id), class: "btn-floating #{ 'pulse' unless @employees.any? }" %>
+        </div>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th>Formula</th>
+              <th>Formula Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @formulas.each do |formula| %>
+                <tr>
+                  <td><%= link_to formula.formula, admin_company_formula_path(@company, formula) %></td>
+                  <td><%= formula.formula_type %></td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    </div>
+</div>

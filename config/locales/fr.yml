@@ -781,6 +781,8 @@ fr:
     operations:
       create:
         notice: Opération a été ajoutée avec succés
+      destroy:
+        notice: Opération supprimée avec succés
       form:
         instructions: Instructions
         machine: Machine / Station / Ligne de production
@@ -791,7 +793,9 @@ fr:
       operation:
         add_consumable: "+ Consommable"
         add_operation: "+ Opération"
+        confirm_delete: Voulez-vous vraiment supprimer cette opération?
         tooltip:
+          delete_operation: Supprimer l'opération
           edit_operation: Modifier l'opération
           view_attached_file: Afficher le document
       update:
