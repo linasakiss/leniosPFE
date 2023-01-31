@@ -28,15 +28,16 @@
   <%= link_to icon('close'), bi_manufacturing_oee_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
 
-<div class="row mt-4 print:grid grid-cols-2 gap-x-5 gap-y-28 ">
+<div class="mt-4 print:grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2" id="fullScreenBoard">
+
   <% @machine_performances.each do |machine_name, performance| %>
-    <div class="col s12 m4 xl3 ">
+    <div class="h-[33vh]">
       <div class="panel">
         <div class="panel-heading center-align">
           <h4><%= machine_name %></h4>
         </div>
-        <div class="panel-body">
-          <%= column_chart({ "#{t('.performance')}": performance, "#{t('.quality')}": @machine_qualities[machine_name], "#{t('.availability')}": @machine_availabilities[machine_name] }, height: "250px", max: 100, colors: ['#1976d2'], download: { filename: chart_file_name }) %>
+        <div class="panel-body !p-1">
+          <%= column_chart({ "#{t('.performance')}": performance, "#{t('.quality')}": @machine_qualities[machine_name], "#{t('.availability')}": @machine_availabilities[machine_name] }, height: "18vh", max: 100, colors: ['#1976d2'], download: { filename: chart_file_name }) %>
           <br>
           <div class="pl-6 p-2 pt-0 ">
             <%= t('.oee') %>: <h2><%= @machine_oees[machine_name] %> %</h2>
@@ -49,4 +50,6 @@
     </div>
   <% end %>
 </div>
+
+<%= component :fullscreen_button, class: 'fixed' %>
 

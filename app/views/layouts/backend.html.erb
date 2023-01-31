@@ -54,10 +54,11 @@
           <div class="indeterminate"></div>
         </div>
 
-        <% if user_signed_in? && @current_company&.current_active_subscription&.unpaid? %>
+        <% if user_signed_in? && @current_company&.current_active_subscription&.unpaid? && user_has_role_admin? %>
           <div class="bg-orange-100 border-l-4 border-orange-500 text-orange-700 p-4 mb-2" role="alert">
             <p class="font-bold"><%= t('.payment_problem') %></p>
-            <p><%= t('.invoices_delayed') %></p>
+            <% remaining_days =  14 - (Time.zone.now.to_date - @current_company&.current_active_subscription.updated_at.to_date).to_i %>
+            <p><%= t('.invoices_delayed', remaining_days: remaining_days) %>  </p>
           </div>
         <% end %>
         

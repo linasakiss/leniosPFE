@@ -23,7 +23,7 @@
     <% end %>
     <% if @current_company.company_type.manufacturing %>
       <div class="snap-center">
-        <%= link_to bi_manufacturing_products_path(since: params[:since], till: params[:till]) do %>
+        <%= link_to bi_manufacturing_products_path(since: params[:since], till: params[:till], current: params[:current]) do %>
           <div class="relative flex-shrink-0 max-w-[95vw] overflow-hidden rounded-xl drop-shadow-lg">
             <img 
               src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1706&q=80" 

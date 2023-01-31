@@ -1287,7 +1287,7 @@ fr:
       productions_per_user:
         exclude_description: Exclure des Opérateurs ou des Equipes du rapport
         excluded_resources: Opérateurs ou Èquipes exclus
-        production_per_operator: Production par Équipe / Opérateur
+        production_per_operator: Production par Équipe
         total: Total
         update: Valider
       topdowntime:
@@ -1509,7 +1509,7 @@ fr:
             point_2: Ordonnacement et dispatching
             point_3: Pilotage à travers les terminaux/comptes opérateurs
             point_4: Collection des données et des rapports
-            title: Planifiez, organisez <br>et Pilotez   Suivez la Production <br>en temps réel
+            title: Planifiez, organisez <br>et Pilotez la Production <br>en temps réel
           process_stock:
             point_1: Multi-entrepôts
             point_2: Entrée / Sortie
@@ -1550,7 +1550,7 @@ fr:
         error_note: n'existe pas en tant qu'en-tête dans le fichier téléchargé, merci de vérifier l'orthographe.
   layouts:
     backend:
-      invoices_delayed: Vos factures sont en retard de paiement! Merci de prévenir le responsable.
+      invoices_delayed: Vos factures sont en retard de paiement! Merci de prévenir le responsable. le module  BI sera inaccessible dans %{remaining_days} jour(s)
       payment_problem: Problème de paiement
       tooltip_back: Revenir à la page précédente
     frontend:

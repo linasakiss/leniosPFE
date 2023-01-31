@@ -1550,7 +1550,7 @@ de:
         error_note: als Header in der hochgeladenen Datei nicht vorhanden ist, überprüfen Sie bitte die Rechtschreibung.
   layouts:
     backend:
-      invoices_delayed: Ihre Rechnungen sind überfällig! Bitte informieren Sie den Zahlungsmanager.
+      invoices_delayed: Ihre Rechnungen sind überfällig! Bitte informieren Sie den Zahlungsmanager. BI Modul wird in %{remaining_days} Tage gesperrt.
       payment_problem: Zahlungsproblem
       tooltip_back: Zurück
     frontend:

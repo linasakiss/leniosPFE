@@ -1,4 +1,4 @@
-<div class="panel lg:col-span-2 !h-[40vh]">
+<div class="panel !h-[40vh] !mb-0">
   <div class="panel-heading">
     <h4><%= t('.production_per_family') %></h4>
     <%= component :leanios_logo, class: 'absolute top-2 right-14' %>
@@ -28,6 +28,6 @@
         </tr>
       </tbody>
     </table>
-    <%= column_chart @productions_per_family, library: { animation: { easing: 'easeOutQuart' } }, height: "21vh", zeros: true, id: 'productions-per-family', download: { filename: chart_file_name } %>
+    <%= column_chart @productions_per_family, height: "21vh", zeros: true, id: 'productions-per-family', download: { filename: chart_file_name } %>
   </div>
 </div>

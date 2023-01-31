@@ -256,7 +256,7 @@ class Production < ApplicationRecord
   end
 
   def calculate_and_save_consumed_articles
-    return unless complete?
+    return unless complete? && product
 
     # Check this, not sure if this logic will be valid for all customers
     total_non_conformity_consumed_quantity = 0

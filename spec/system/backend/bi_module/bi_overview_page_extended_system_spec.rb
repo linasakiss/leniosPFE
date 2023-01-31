@@ -29,7 +29,7 @@ RSpec.describe 'BI overview page', type: :system, js: true do
     using_wait_time 5 do
       within '#production-per-user' do
         click_on 'settings', wait: 5
-        expect(page).to have_text('Production par Équipe / Opérateur')
+        expect(page).to have_text('Production par Équipe')
         expect(page).to have_text('50')
       end
       expect(page).to have_text('Production journalière')

@@ -1550,7 +1550,7 @@ pt:
         error_note: não existe como cabeçalho no arquivo enviado, verifique a ortografia.
   layouts:
     backend:
-      invoices_delayed: Suas contas estão atrasadas! Por favor, avise o gerente.
+      invoices_delayed: Suas contas estão atrasadas! Por favor, avise o gerente. Módulo BI será bloqueado dentro de %{remaining_days} dias
       payment_problem: Problema de pagamento
       tooltip_back: Volte para a página anterior
     frontend:
