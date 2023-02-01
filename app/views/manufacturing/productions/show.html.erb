@@ -22,7 +22,7 @@
     <div class="row print:grid grid-rows-3 grid-flow-col gap-4">
       <div class="col m6 s12">
         <dl class="info-caption">
-          <dt><%= link_to @production.product&.name, production_path(@production)%></dt>
+          <dt><%= link_to @production.product&.name, product_path(@production.product)%></dt>
           <dd><%= t('activerecord.attributes.production.product') %></dd>
         </dl>
       </div>
