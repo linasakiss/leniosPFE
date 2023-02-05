@@ -776,6 +776,9 @@ en:
           odoo: Do you use Odoo ERP?
       new:
         back: Return
+      show:
+        sync_finished_products_with_bom: Synchronize finished products with BOMs
+        sync_manufacturing_orders: Synchronise Workorders
       update:
         notice: Successfully updated integration
     operations:
@@ -1550,7 +1553,7 @@ en:
         error_note: does not exist as a header in the uploaded file, please check the spelling.
   layouts:
     backend:
-      invoices_delayed: Your bills are overdue! Please notify the manager.
+      invoices_delayed: Your bills are overdue! Please notify the manager. The BI module will be inaccessible in %{remaining_days} day(s)
       payment_problem: Payment problem
       tooltip_back: Go back to the previous page
     frontend:

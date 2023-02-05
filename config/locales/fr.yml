@@ -776,6 +776,9 @@ fr:
           odoo: Vous utilisez Odoo ERP?
       new:
         back: Retour
+      show:
+        sync_finished_products_with_bom: Synchroniser les produits finis avec les nomenclatures
+        sync_manufacturing_orders: Synchroniser les OFs
       update:
         notice: Intégration mise à jour avec succés
     operations:

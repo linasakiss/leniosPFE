@@ -776,6 +776,9 @@ de:
           odoo: Nutzen Sie Odoo ERP?
       new:
         back: Zurück
+      show:
+        sync_finished_products_with_bom: Fertigprodukte mit Stücklisten synchronisieren
+        sync_manufacturing_orders: Fertigungsaufträge synchronisieren
       update:
         notice: Intégration erfolgreich berabeitet
     operations:

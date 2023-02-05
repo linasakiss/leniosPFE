@@ -29,6 +29,11 @@ module Integrations
           end
         end
 
+        def self.all(filters = ['sale_ok', '=', true])
+          result = client.query_model_request(object_name, 'search_read', [filters], { fields: ATTRIBUTES })
+          result.map { |odoo_product| new(odoo_product) }
+        end
+
         def self.object_name
           'product.product'
         end

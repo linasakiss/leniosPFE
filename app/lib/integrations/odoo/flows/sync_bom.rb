@@ -18,6 +18,7 @@ module Integrations
 
           bom.bom_lines.each do |bom_line|
             odoo_component = Integrations::Odoo::Models::Product.find(bom_line.product_id[0])
+            next if odoo_component.nil?
             next if odoo_component.type == 'consu'
 
             leanios_component = SyncProduct.new(@company).call(bom_line.product_id[0])

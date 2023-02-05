@@ -40,6 +40,8 @@ class Odoo < Integration
     case action_name
     when 'sync_manufacturing_orders'
       Integrations::Odoo::Flows::SyncManufacturingOrders.new(Company.find_by(subdomain: Apartment::Tenant.current)).call
+    when 'sync_finished_products_with_bom'
+      Integrations::Odoo::Flows::SyncFinishedProductsWithBom.new(Company.find_by(subdomain: Apartment::Tenant.current)).call
     else
       false
     end

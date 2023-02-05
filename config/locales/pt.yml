@@ -776,6 +776,9 @@ pt:
           odoo: Você usa o ERP Odoo?
       new:
         back: Retornar
+      show:
+        sync_finished_products_with_bom: Sincronizar os produtos acabados com as listas técnicas
+        sync_manufacturing_orders: Sincronizar as ordens de produção
       update:
         notice: Integração atualizada com sucesso
     operations:

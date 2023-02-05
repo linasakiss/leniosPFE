@@ -1,11 +1,9 @@
 module Backend
   class IntegrationsController < BackendController
-    before_action :set_integration, only: %i[show edit update execute_action]
-    before_action :check_admin_permissions!, except: [:execute_action]
+    before_action :set_integration, only: %i[show edit update execute_action show]
+    before_action :check_admin_permissions!, except: %i[execute_action show]
 
     def index; end
-
-    def show; end
 
     def new
       @integration = Integration.new(type: params[:type])
@@ -38,6 +36,8 @@ module Backend
         end
       end
     end
+
+    def show; end
 
     def execute_action
       check_any_of_admin_permissions!
