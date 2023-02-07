@@ -59,6 +59,8 @@ class Odoo < Integration
     return unless object&.workorder&.order&.reference
 
     mo = Integrations::Odoo::Models::ManufacturingOrder.find(object.workorder.order.reference)
+    return if mo.state == 'done'
+
     leanios_wo_consumptions = object.workorder.consumed_articles_without_waste
     mo.move_raws.each do |move_raw|
       product_consumption = leanios_wo_consumptions.select { |consumption| consumption[0][2]&.to_i == move_raw.product_id[0] }&.first&.second

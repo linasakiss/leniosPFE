@@ -7,6 +7,8 @@ class ProductCategory < ApplicationRecord
 
   has_many :goals, as: :goalable, dependent: :destroy, inverse_of: :goalable
 
+  has_one_attached :picture
+
   accepts_nested_attributes_for :products, allow_destroy: true
 
   after_commit :add_color, on: :create

@@ -67,6 +67,10 @@ class Company < ApplicationRecord
     timezone String, default: 'Africa/Tunis'
     default_currency String, default: 'EUR'
 
+    # Working Day hours shifting
+    # Useful for BI : A customer's working day might not always finisih at 23:59
+    working_day_hours_shifting Float, default: 0.0
+
     # OEE related
     opening_days_per_week Integer, default: 7 # logic in Oee::Calculation to be done
     opening_hours_per_day Integer, default: 24

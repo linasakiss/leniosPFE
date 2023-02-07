@@ -22,6 +22,7 @@ gem 'action_service'
 gem 'ros-apartment', require: 'apartment'
 
 gem 'appsignal'
+
 gem 'awesome_print'
 
 gem 'aws-sdk-s3', require: false
