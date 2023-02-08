@@ -91,7 +91,7 @@ class Production < ApplicationRecord
     if params[:since] || params[:till]
       company = Company.find_by(subdomain: Apartment::Tenant.current)
 
-      result = result.where('productions.date >= ?', params[:since] - company.working_day_hours_shifting.hours) if params[:since]
+      result = result.where('productions.date >= ?', params[:since] + company.working_day_hours_shifting.hours) if params[:since]
 
       result = result.where('productions.date <= ?', params[:till] + company.working_day_hours_shifting.hours) if params[:till]
     end
