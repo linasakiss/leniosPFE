@@ -1,0 +1,19 @@
+<% case local_assigns[:format] %>
+<% when 'large', :large %>
+  <% value_text_size = 'text-5xl' %>
+  <% attribute_text_size = 'text-base' %>
+<% when 'small', :small %>
+  <% value_text_size = 'text-base' %>
+  <% attribute_text_size = 'text-xs' %>
+<% else %>
+  <% value_text_size = 'text-2xl' %>
+  <% attribute_text_size = 'text-sm' %>
+<% end %>
+
+
+<div class="text-center w-full my-2 <%= local_assigns[:class] %>">
+  <div class="<%= value_text_size&.html_safe %> font-medium">
+    <%= value %> <span class="<%= attribute_text_size %> text-gray-400"><%= local_assigns[:unit] %></span>
+  </div>
+  <div class="<%= attribute_text_size %> text-gray-400 mt-1"><%= attribute %></div>
+</div>

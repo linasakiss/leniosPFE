@@ -212,9 +212,10 @@ fr:
         machine: Machine / Ligne
         number: N° Lot
         order: Commande
-        performance: Taux de Performance
+        performance: Performance
         product: Article
-        quality: Taux de Qualité
+        productivity: Productivité
+        quality: Qualité
         quantity: Qté Conforme
         total_weight: poids total
         total_weight_with_unit: poids total (en kg)
@@ -1771,7 +1772,10 @@ fr:
         confirm_delete: Voulez-vous vraiment supprimer ce rapport définitivement?
         delete_production: Supprimer La Production
         edit_production: Modifier La Production
-        panel_heading: Rapport de Production N˚
+        machine_panel: Machine / Opérateur / Équipe
+        panel_heading: Rapport de Production
+        performances_panel: Performances
+        quantities_panel: Quantitée
       update:
         alert: Un problème est survenu, la production n'a pas été modifiée
         notice: La Production a été modifiée avec succès

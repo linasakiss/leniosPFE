@@ -14,107 +14,92 @@
   </div>
 <% end %>
 
+
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.panel_heading') %> : <%= @production.batch_number %></h4>
+    <h4><%= t('.panel_heading') %> </h4>
+    <div class="absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg">
+      BATCH # <%= @production.batch_number %>
+    </div>
   </div>
   <div class="panel-body">
-    <div class="row print:grid grid-rows-3 grid-flow-col gap-4">
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= link_to @production.product&.name, product_path(@production.product)%></dt>
-          <dd><%= t('activerecord.attributes.production.product') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= formatted_number @production.quantity %></dt>
-          <dd><%= t('activerecord.attributes.production.quantity') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%=  formatted_number(@production.total_weight&.round(3)) || 'N/A'%> kg (<%= formatted_number(@production.unit_weight&.round(3)) || 'N/A'%> g) </dt>
-          <dd><%= t('activerecord.attributes.production.total_weight') %>  (<%= t('activerecord.attributes.production.unit_weight') %>)</dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.defective_weight.to_f > 0 && @production.unit_weight.present? ? formatted_number((@production.defective_weight / @production.unit_weight * 1000).round) : formatted_number(@production&.defective_quantity) %>(<%= formatted_number(@production.defective_weight) %>) </dt>
-          <dd><%= t('activerecord.attributes.production.defective_quantity') %> (<%= t('activerecord.attributes.production.defective_weight') %>)</dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.human_readable_duration %></dt>
-          <dd><%= t('activerecord.attributes.production.duration') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.human_readable_labor_time %></dt>
-          <dd><%= t('activerecord.attributes.production.labor_time') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.translated_date %></dt>
-          <dd><%= t('activerecord.attributes.production.date') %></dd>
-        </dl>
-      </div>
-       <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.global_waste %></dt>
-          <dd><%= t('activerecord.attributes.production.global_waste') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.order&.customized_number || "N/A" %></dt>
-          <dd><%= t('activerecord.attributes.production.order') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.machine&.name %></dt>
-          <dd><%= t('activerecord.attributes.production.machine') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.user&.full_name %></dt>
-          <dd><%= t('activerecord.attributes.production.user') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.quality %> %</dt>
-          <dd><%= t('activerecord.attributes.production.quality') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @production.performance.presence || 'N/A' %> %</dt>
-          <dd><%= t('activerecord.attributes.production.performance') %></dd>
-        </dl>
-      </div>
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <% if @custom_properties.any? %>
-            <% @custom_properties.each do |custom_property| %>
+    <div class="row grid print:grid-rows-3 print:grid-flow-col grid-cols-1 md:grid-cols-3 gap-4">
+      
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: link_to(@production.product&.name, products_navigator_path(@production.product)) %>
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.date'), value: @production.translated_date %>
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.order'), value: @production.order&.customized_number || "N/A"  %>
+
+      <% if @custom_properties.any? %>
+        <% @custom_properties.each do |custom_property| %>
+          <div class="col m6 s12">
+            <dl class="info-caption">
               <% if @production.custom_properties.blank? || @production.custom_properties[custom_property.internal_name].blank? %>
                 <dt><%= 'N/A' %></dt>
               <% else %>
                 <dt><%= @production.custom_properties[custom_property.internal_name] %></dt>
               <% end %>
               <dd><%= custom_property.label %></dd>
-            <% end %>
-          <% end %>
-        </dl>
+            </dl>
+          </div>
+        <% end %>
+      <% end %>
+       
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.quantities_panel') %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="grid grid-cols-1 md:grid-cols-2 flex items-center">
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@production.quantity), format: :large %>
+      <div class="grid grid-rows-2">
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.total_weight'), value: formatted_number(@production.total_weight&.round(3)) || 'N/A', unit: 'kg' %>
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.unit_weight'), value: formatted_number(@production.unit_weight&.round(3)) || 'N/A', unit: 'g' %>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 my-2 bg-gray-100 jumbotron">
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.defective_quantity'), value: formatted_number(@production&.defective_quantity) || 'N/A', format: :small %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.defective_weight'), value: formatted_number(@production&.defective_weight) || 'N/A', format: :small, unit: 'kg' %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.global_waste'), value: formatted_number(@production&.global_waste) || 'N/A', format: :small %>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.machine_panel') %></h4>
+  </div>
+  <div class="panel-body grid grid-cols-2">
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.machine'), value: @production.machine&.name %>
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.machine'), value: @production.human_readable_duration %>
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.user'), value: @production.user.full_name %>
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.labor_time'), value: @production.human_readable_labor_time %>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.performances_panel') %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="grid grid-cols-1 lg:grid-cols-3">
+      <div class="px-12">
+        <%= component :gauge, value: @production.performance || 0, title: t('activerecord.attributes.production.performance'), icon: 'speed', thresholds: {bad: 85 } %>
+      </div>
+      <div class="px-12">
+        <%= component :gauge, value: @production.performance_incl_downtimes || 0, title: t('activerecord.attributes.production.productivity'), icon: 'auto_graph' %>
+      </div>
+      <div class="px-12">
+        <%= component :gauge, value: @production.quality || 0, title: t('activerecord.attributes.production.quality'), icon: 'search' %>
       </div>
     </div>
   </div>
 </div>
+
+
 
 <%= render 'manufacturing/machines/downtimes' %>
 

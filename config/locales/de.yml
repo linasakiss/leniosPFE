@@ -214,6 +214,7 @@ de:
         order: Bestellung
         performance: Leistung
         product: Artikel
+        productivity: Produktivität
         quality: Qualität
         quantity: Menge (konform)
         total_weight: Gesamtgewicht
@@ -1771,7 +1772,10 @@ de:
         confirm_delete: Möchten Sie diesen Bericht endgültig löschen?
         delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
+        machine_panel: Maschine / Bediener / Team
         panel_heading: Angaben zur Produktions-ID
+        performances_panel: Leistung
+        quantities_panel: Menge
       update:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
         notice: Die Produktion wurde erfolgreich geändert

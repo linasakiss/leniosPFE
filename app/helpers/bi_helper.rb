@@ -73,4 +73,12 @@ module BiHelper
   def chart_file_name
     "#{action_name} - #{l(params[:since], format: :default)} - #{l(params[:till], format: :default)}.png"
   end
+
+  def treshold_gradiant(value, tresholds = {})
+    return 'bg-gradient-to-r from-red-500 to-amber-500' if value.to_f <= (tresholds&.fetch(:bad) || 80.0)
+    return 'bg-gradient-to-r from-lime-300 to-green-500' if value.to_f >= (tresholds&.fetch(:good) || 98.0)
+    return 'bg-gradient-to-r from-yellow-400 to-lime-300' if value.to_f >= (tresholds&.fetch(:medium) || 80.0)
+
+    'bg-gradient-to-r from-cyan-400 to-blue-500'
+  end
 end

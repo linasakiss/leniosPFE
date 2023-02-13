@@ -214,6 +214,7 @@ pt:
         order: Encomendado
         performance: Taxa de desempenho
         product: Artigo
+        productivity: Produtividade
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
         total_weight: peso total
@@ -1771,7 +1772,10 @@ pt:
         confirm_delete: Tem certeza de que deseja excluir permanentemente este relatório?
         delete_production: Excluir produção
         edit_production: Modificar produção
+        machine_panel: Máquina / Operador / Equipe
         panel_heading: Nº do Relatório de Produção
+        performances_panel: Desempenho
+        quantities_panel: Quantidade
       update:
         alert: Ocorreu um problema, a produção não foi modificada
         notice: A produção foi alterada com sucesso

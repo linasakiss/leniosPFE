@@ -214,6 +214,7 @@ en:
         order: Ordered
         performance: Performance Rate
         product: Article
+        productivity: Productivity
         quality: Quality Rate
         quantity: Qty Compliant
         total_weight: total weight
@@ -1771,7 +1772,10 @@ en:
         confirm_delete: Are you sure you want to permanently delete this report?
         delete_production: Delete Production
         edit_production: Modify Production
+        machine_panel: Machine / Operator / Team
         panel_heading: Production Report No.
+        performances_panel: Performance
+        quantities_panel: Quantity
       update:
         alert: A problem has occurred, the production has not been modified
         notice: Production has been changed successfully

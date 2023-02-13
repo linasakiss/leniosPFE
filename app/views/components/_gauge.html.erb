@@ -1,0 +1,11 @@
+<div class="gauge shadow-inner <%= treshold_gradiant(local_assigns[:value], local_assigns[:thresholds]) %>" style="width: 100%; --rotation:<%= 180.0 * local_assigns[:value].to_f / 100 %>deg; --color:#5cb85c; --background:#f1f3f4;">
+  <div class="percentage dark:bg-darkelement"></div>
+  <div class="mask shadow-2xl dark:bg-darksecondary"></div>
+  <span class="value text-2xl xl:text-4xl font-medium"><%= local_assigns[:value] %><span class="text-base"> %</span></span>
+</div>
+
+<% if local_assigns[:title] %>
+  <h6 class="text-lg mt-2 text-center w-full mb-1 mt-1"> <%= local_assigns[:title] %></h6>
+<% end %>
+
+<%= icon(local_assigns[:icon], 'text-4xl font-light w-full text-center  w-full text-center mb-6') if local_assigns[:icon] %>

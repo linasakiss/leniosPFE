@@ -49,6 +49,7 @@ class Production < ApplicationRecord
   after_save :assign_workorder,
              :calculate_workorder_produced_quantity,
              :calculate_weight,
+             :caluclate_defective_quantity,
              :enqueue_consumption_calculations,
              :change_wo_estimated_finish_datetime,
              :calculate_quality_and_performance
@@ -72,6 +73,10 @@ class Production < ApplicationRecord
       op_new_quantity = 0 if op_new_quantity.negative?
       workorder.update(produced_operations: workorder.produced_operations.merge({ operation_id => op_new_quantity }))
     end
+  end
+
+  def downtimes
+    Downtime.includes(:workorders).where(user_id: user_id, workorders: { id: workorder_id }).where('DATE(end_datetime) >= ? AND DATE(end_datetime) <= ?', date.beginning_of_day, date.end_of_day).order(end_datetime: :desc)
   end
 
   def assign_workorder_to_next_machine
@@ -137,6 +142,12 @@ class Production < ApplicationRecord
     else
       user_weight == 'unit_weight' ? update_column(:total_weight, unit_weight.to_f * quantity / 1000) : update_column(:unit_weight, total_weight.to_f / quantity * 1000)
     end
+  end
+
+  def caluclate_defective_quantity
+    return unless defective_weight.to_f > 0 && unit_weight
+
+    update_column(:defective_quantity, (defective_weight / unit_weight * 1000).round)
   end
 
   def calculate_unit_weight_or_total_weight
@@ -273,15 +284,15 @@ class Production < ApplicationRecord
       consumed_articles.find_or_initialize_by(product: association.component).tap do |consumed_article|
         # When product non-conformity
         if association.non_conformity_consumable == true && (unit_weight.present? || total_weight.present?)
-          if defective_quantity > 0 && association.variable_consumption == false
+          if defective_weight > 0 && association.variable_consumption == false
+            non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_weight)
+          elsif defective_weight > 0 && association.variable_consumption == true
+            non_conformity_quantity = defective_weight - total_non_conformity_consumed_quantity
+          elsif defective_quantity > 0 && association.variable_consumption == false
             non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_quantity * unit_weight)
           elsif defective_quantity > 0 && association.variable_consumption == true
             non_conformity_weight = defective_quantity * unit_weight / 1000
             non_conformity_quantity = non_conformity_weight - total_non_conformity_consumed_quantity
-          elsif defective_weight > 0 && association.variable_consumption == false
-            non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_weight)
-          elsif defective_weight > 0 && association.variable_consumption == true
-            non_conformity_quantity = defective_weight - total_non_conformity_consumed_quantity
           end
 
           waste = wastes.find_or_create_by(product: association.component, waste_type: :non_conformity)
@@ -423,17 +434,15 @@ class Production < ApplicationRecord
     consumed_articles.destroy_all
   end
 
-  private
+  def performance_incl_downtimes
+    return 'N/A' unless productivity
 
-  # Deprecated | Moved to consumed_articles Model | This function needs to be removed after testing in prod
-  def create_raw_material_transactions
-    product.final_product_associations.includes(:component).find_each do |association|
-      target_warehouse_id = association.component.default_warehouse_id || user.company.production_auto_sync_raw_material_default_warehouse_id
-      waste_quantity = wastes.find_by(product: association.component, waste_type: :common)&.quantity || 0
-      transaction_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)
-      Transaction.create(transaction_type: :out, product: association.component, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now)
-    end
+    downtimes_duration_affecting_productivity = downtimes.where(planned: false).pluck(:duration).sum
+
+    productivity * duration / (duration + downtimes_duration_affecting_productivity)
   end
+
+  private
 
   def create_final_product_transactions
     target_warehouse_id = product.default_warehouse_id || user.company.production_auto_sync_final_products_default_warehouse_id
@@ -477,12 +486,25 @@ class Production < ApplicationRecord
 
     calculate_quality
     calculate_performance
+    calculate_productivity
+  end
+
+  def calculate_productivity
+    productivity_formula = Formula.find_by(formula_type: 'Productivity')&.formula
+    if productivity_formula
+      productivity = instance_eval(productivity_formula)
+    else
+      operation_machine = find_operation_machine
+      productivity = operation_machine ? quantity / (operation_machine.capacity * duration) : nil
+    end
+
+    update_column(:productivity, (productivity.to_f * 100).round(2)) if productivity
   end
 
   def calculate_quality
     quality_formula = Formula.find_by(formula_type: 'Quality')&.formula
-    quality = if quality_formula
 
+    quality = if quality_formula
                 instance_eval(quality_formula)
               elsif defective_weight.positive?
                 total_weight&.positive? ? (total_weight.to_f / (defective_weight + total_weight)) : 0
@@ -494,10 +516,9 @@ class Production < ApplicationRecord
   end
 
   def calculate_performance
-    operation_machine = find_operation_machine
     performance_formula = Formula.find_by(formula_type: 'Performance')&.formula
     if performance_formula
-      performance = operation_machine ? instance_eval(performance_formula) : nil
+      performance = instance_eval(performance_formula)
     else
       operation_machine = find_operation_machine
       performance = operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil
