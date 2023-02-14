@@ -129,7 +129,7 @@ class Workorder < ApplicationRecord
   end
 
   def on_update_integrations_callbacks
-    Integration.on_update_callbacks(self) if saved_changes.include?(:produced_quantity)
+    Integration.on_update_callbacks(self)
   end
 
   def reschedule_following_workorders
