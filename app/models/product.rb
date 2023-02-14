@@ -128,6 +128,13 @@ class Product < ApplicationRecord
     end
   end
 
+  def all_required_qty_component_ids_recursion(quantity = 1)
+    final_product_associations.map do |associ|
+      required_quantity = quantity * associ.proportion
+      associ.component.all_required_qty_component_ids_recursion(required_quantity) << { associ.component_id => required_quantity }
+    end
+  end
+
   def all_operations_recursion
     components.map do |component|
       component.all_operations_recursion << component.default_operation&.name

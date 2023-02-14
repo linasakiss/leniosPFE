@@ -434,7 +434,7 @@ class Production < ApplicationRecord
     consumed_articles.destroy_all
   end
 
-  def performance_incl_downtimes
+  def productivity_incl_downtimes
     return 'N/A' unless productivity
 
     downtimes_duration_affecting_productivity = downtimes.where(planned: false).pluck(:duration).sum
@@ -517,12 +517,12 @@ class Production < ApplicationRecord
 
   def calculate_performance
     performance_formula = Formula.find_by(formula_type: 'Performance')&.formula
-    if performance_formula
-      performance = instance_eval(performance_formula)
-    else
-      operation_machine = find_operation_machine
-      performance = operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil
-    end
+    operation_machine = find_operation_machine
+    performance = if performance_formula
+                    instance_eval(performance_formula)
+                  else
+                    operation_machine ? total_quantity / (operation_machine.capacity * duration) : nil
+                  end
 
     update_column(:performance, (performance * 100).round(2)) if performance
   end

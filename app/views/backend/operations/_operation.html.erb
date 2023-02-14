@@ -39,7 +39,7 @@
           <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
             <i class="material-icons">edit</i>
           <% end %>
-          <%= link_to product_operation_path(operation.product, operation), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
+          <%= link_to product_operation_path(operation.product, operation), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
             <i class="material-icons">delete</i>
           <% end %>
     <% end %>

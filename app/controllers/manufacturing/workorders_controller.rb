@@ -1,6 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
-    before_action :set_workorder, only: %i[schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
+    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
 
@@ -46,6 +46,11 @@ module Manufacturing
     def schedule_workorder
       @new_workorder = Workorder.new
       @allocated_product = AllocatedProduct.new
+    end
+
+    def auto_generate_subworkorders
+      AdvancedPlanning::WorkorderScheduler.generate_subworkorders(@workorder)
+      redirect_to_back(fallback_location: schedule_workorder_manufacturing_workorder_path(@workorder), notice: 'autogenrated_successfully')
     end
 
     def update
