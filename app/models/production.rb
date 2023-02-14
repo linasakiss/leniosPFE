@@ -442,8 +442,6 @@ class Production < ApplicationRecord
     productivity * duration / (duration + downtimes_duration_affecting_productivity)
   end
 
-  private
-
   def create_final_product_transactions
     target_warehouse_id = product.default_warehouse_id || user.company.production_auto_sync_final_products_default_warehouse_id
     Transaction.create(transaction_type: :in, product: product, quantity: quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id)
