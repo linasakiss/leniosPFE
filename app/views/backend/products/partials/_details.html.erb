@@ -1,5 +1,5 @@
 <div class="panel" id="details-panel">
-    <div class="panel-heading">
+    <div class="panel-heading ">
         <h4><%= @product.name %></h4>
         <div class="action-box">
             <%= link_to icon('edit'), edit_product_path(@product), class: "btn-floating" %>
@@ -7,93 +7,67 @@
     </div>
     <div class="panel-body pt-0">
         <div class="row scroll-x">
-            <div class="col s12 m12 xl6 offset-xl3">
+            <div class="col s12 m12 xl6 offset-xl3 mb-8"> 
                 <br>
                 <%= render 'backend/products/product_card', product: @product, without_component: true %>
             </div>
             <div class="col s6 m6">
-                <dl class="info-caption">
+                <dl class="m-auto w-fit">
                     <% @product.product_categories.each do |category| %>
                         <div class="chip white-text" style="background-color: <%= category.color %>">
-                            <%= category.name %>
+                            <%= category.name %> 
                         </div>
                     <% end %>
-                    <dt><%= 'N/A' unless @product.product_categories.any? %></dt>
-                    <dd><%=  t('activerecord.models.product_category') %></dd>
+                    <%= component :info_caption, attribute: t('activerecord.models.product_category'), value: (@product.product_categories.any? ? '' : 'N/A') %>
                 </dl>
             </div>
             <div class="col s6 m6">
-                <dl class="info-caption">
-                    <dt><%= @product.try(:weight).presence || 'N/A' %></dt>
-                    <dd><%=  t('activerecord.attributes.product.weight') %></dd>
-                </dl>
-            </div>
-            <div class="col s6 m4">
-                <dl class="info-caption">
-                    <dt><%= @product.reference.presence || 'N/A' %></dt>
-                    <dd><%=  t('.reference') %></dd>
-                </dl>
-            </div>
-            <div class="col s6 m4">
-                <dl class="info-caption">
-                    <dt><%= @product.customer_reference.presence || 'N/A' %></dt>
-                    <dd><%=  t('.customer_reference') %></dd>
-                </dl>
-            </div>
-            <div class="col s6 m4">
-                <dl class="info-caption">
-                    <dt><%= @product.code&.to_s || 'N/A' %></dt>
-                    <dd><%=  t('.code') %></dd>
-                </dl>
+                <%= component :info_caption, attribute: t('activerecord.attributes.product.weight'), value: @product.try(:weight) || 'N/A' %>
             </div>
         </div>
         <div class="row scroll-x">
-            <div class="col s4">
-                <dl class="info-caption">
-                    <dt><%= bool_to_icon(@product.is_component) %></dt>
-                    <dd><%=  t('activerecord.attributes.product.is_component') %></dd>
-                </dl>
+            <div class="col s6 m4">
+                <%= component :info_caption, attribute: t('.reference'), value: @product.reference || 'N/A' %>
             </div>
-            <div class="col s4">
-                <dl class="info-caption">
-                    <dt><%= bool_to_icon(@product.is_semi_finished) %></dt>
-                    <dd><%=  t('activerecord.attributes.product.is_semi_finished') %></dd>
-                </dl>
+            <div class="col s6 m4">
+                <%= component :info_caption, attribute: t('.customer_reference'), value: @product.customer_reference || 'N/A' %>
             </div>
-            <div class="col s4">
-                <dl class="info-caption">
-                    <dt><%= bool_to_icon(@product.is_final_product) %></dt>
-                    <dd><%=  t('activerecord.attributes.product.is_final_product') %></dd>
-                </dl>
+            <div class="col s6 m4">
+                <%= component :info_caption, attribute: t('.code'), value: (@product.code.presence || 'N/A') %>
+            </div>
+            <div class="col s6 m4">
+                <%= component :info_caption, attribute: t('activerecord.attributes.product.is_component'), value: bool_to_icon(@product.is_component) || 'N/A' %>
+            </div>
+            <div class="col s6 m4">
+                <%= component :info_caption, attribute: t('activerecord.attributes.product.is_semi_finished'), value: bool_to_icon(@product.is_semi_finished) || 'N/A' %>
+            </div>
+            <div class="col s6 m4">
+                <%= component :info_caption, attribute: t('activerecord.attributes.product.is_final_product'), value: bool_to_icon(@product.is_final_product) || 'N/A' %>
             </div>
         </div>
 
         <% if @product.prices.any? %>
             <div class="row">
                 <div class="col s4">
-                    <dl class="info-caption">
-                        <dt class="red-indicator"><%= @product.material_cost %> (<%= @product.buy_price || 0 %>) <%= @current_company.default_currency %></dt>
-                        <dd><%=  t('.material_cost') %></dd>
+                    <dl>
+                          <%= component :info_caption, attribute: t('.material_cost'), value:  "#{@product.material_cost }  (#{ @product.buy_price || 0 })", unit: @current_company.default_currency%>
                     </dl>
                 </div>
                 <div class="col s4">
-                    <dl class="info-caption">
-                        <dt class="green-indicator"><%= @product.sell_price %> <%= @current_company.default_currency %></dt>
-                        <dd><%=  t('.selling_price') %></dd>
+                    <dl>
+                        <%= component :info_caption, attribute: t('.selling_price'), value: "#{@product.sell_price }", unit: @current_company.default_currency %>
                     </dl>
                 </div>
                 <div class="col s4">
-                    <dl class="info-caption">
-                        <dt class="green-indicator"><%= @product.min_sell_price(Time.zone.now) %> <%= @current_company.default_currency %></dt>
-                        <dd><%=  t('.min_sell_price') %></dd>
+                    <dl>
+                        <%= component :info_caption, attribute: t('.min_sell_price') , value: "#{@product.min_sell_price(Time.zone.now) }", unit: @current_company.default_currency %>
                     </dl>
                 </div>
             </div>
             <div class="row center-align">
-            <dl class="info-caption">
-                <dt class="orange-indicator"><%= @product.tag_name %></dt>
-                <dd><%=  t('.wording') %></dd>
-            </dl>
+                <dl>
+                    <%= component :info_caption, attribute: t('.wording'), value: @product.tag_name %>
+                </dl>
             </div>
             <div class="row">
                 <div class="col s12 center-align">

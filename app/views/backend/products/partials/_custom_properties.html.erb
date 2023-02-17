@@ -2,14 +2,14 @@
   <div class="panel-heading">
       <h4><%= t('.custom_properties') %></h4>
   </div>
+  
   <div class="panel-body center-align">
     <div class="grid-grid-cols-1">
       <% if CustomProperty.where(related_model: 'Product').any? %>
 
         <% CustomProperty.where(related_model: 'Product').each do |custom_property| %>
-          <dl class="info-caption">
-              <dt><%= product.custom_properties[custom_property.internal_name] %> <%= 'N/A' if product.custom_properties[custom_property.internal_name].blank? %></dt>
-              <dd><%=  custom_property.label %></dd>
+          <dl>
+              <%= component :info_caption, attribute: custom_property.label, value: product.custom_properties[custom_property.internal_name]&.presence || 'N/A' %>
           </dl>
         <% end %>
       <% else %>
