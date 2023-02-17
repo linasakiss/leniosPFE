@@ -10,7 +10,7 @@
 <%= render 'navigation' %>
 
 <% if @current_company.company_type.manufacturing %>
-  <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded"  %>
+  <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till, :current).merge(goal_type: 'production_quantity')), event_name: "bi-report-loaded"  %>
 <% end %>
 
 <% if @current_company.company_type.manufacturing %>
