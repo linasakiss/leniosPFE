@@ -87,13 +87,13 @@
   <div class="panel-body">
     <div class="grid grid-cols-1 lg:grid-cols-3">
       <div class="px-12">
-        <%= component :gauge, value: @production.performance || 0, title: t('activerecord.attributes.production.performance'), icon: 'speed' %>
+        <%= component :gauge, value: @production.performance&.round(2) || 0, title: t('activerecord.attributes.production.performance'), icon: 'speed' %>
       </div>
       <div class="px-12">
         <%= component :gauge, value: @production.productivity_incl_downtimes || 0, title: t('activerecord.attributes.production.productivity'), icon: 'auto_graph' %>
       </div>
       <div class="px-12">
-        <%= component :gauge, value: @production.quality || 0, title: t('activerecord.attributes.production.quality'), icon: 'search' %>
+        <%= component :gauge, value: @production.quality&.round(2) || 0, title: t('activerecord.attributes.production.quality'), icon: 'search' %>
       </div>
     </div>
   </div>
