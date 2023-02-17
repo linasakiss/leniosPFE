@@ -433,6 +433,17 @@ en:
         total_quantity: Total Quantity
         total_sell_price: Total selling price
         warehouse_name: Name Warehouse
+      warehouse_products_pdf:
+        product_name: Product Name
+        product_reference: product reference
+        products_count: Number of Products
+        quantity: Quantity
+        warehouse_id: Warehouse ID
+        warehouse_name: Name Warehouse
+        warehouse_parent_name: Parent Warehouse Name
+        warehouses_count: Number of Warehouses
+        warehouses_list: List Of Warehouses
+        warehouses_overview: Overview Items Warehouses
   admin:
     adminusers:
       create:

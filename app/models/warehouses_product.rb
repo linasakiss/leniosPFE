@@ -1,9 +1,22 @@
 class WarehousesProduct < ApplicationRecord
+  include SpreadsheetArchitect
   belongs_to :warehouse
   belongs_to :product
 
   def safe_destroy(user)
     Transaction.create(transaction_type: 'out', product: product, quantity: quantity, warehouse: warehouse, user: user, date: Time.zone.now, note: I18n.t('model.warehouses_product.product_deleted_from_warehouse'))
     destroy
+  end
+
+  def spreadsheet_columns
+    ### Column format is: [Header, Cell Data / Method (if symbol) to Call on each Instance, (optional) Cell Type]
+    [
+      [I18n.t('activerecord.pdfs.warehouse_products_pdf.product_reference'), product.reference],
+      [I18n.t('activerecord.pdfs.warehouse_products_pdf.product_name'), product.name],
+      [I18n.t('activerecord.pdfs.warehouse_products_pdf.warehouse_id'), warehouse.id],
+      [I18n.t('activerecord.pdfs.warehouse_products_pdf.warehouse_name'), warehouse.name],
+      [I18n.t('activerecord.pdfs.warehouse_products_pdf.warehouse_parent_name'), warehouse.parent&.name],
+      [I18n.t('activerecord.pdfs.warehouse_products_pdf.quantity'), product.quantity]
+    ]
   end
 end

@@ -433,6 +433,17 @@ fr:
         total_quantity: Quantitée Totale
         total_sell_price: prix de vente Total
         warehouse_name: Nom Entrepôt
+      warehouse_products_pdf:
+        product_name: Désignation Article
+        product_reference: Référence Article
+        products_count: Nombre des Articles
+        quantity: Quantitée
+        warehouse_id: Entrepôt ID
+        warehouse_name: Nom Entrepôt
+        warehouse_parent_name: Nom Entrepôt Parent
+        warehouses_count: Nombre des Entrepôts
+        warehouses_list: Listes Entrepôts
+        warehouses_overview: Aperçu Articles Entrepôts
   admin:
     adminusers:
       create:

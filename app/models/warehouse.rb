@@ -1,5 +1,6 @@
 class Warehouse < ApplicationRecord
   include WithUUID
+  include SpreadsheetArchitect
 
   has_many :transactions, dependent: :destroy
   has_many :delivery_notes, dependent: :destroy

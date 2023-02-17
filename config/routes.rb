@@ -154,6 +154,8 @@ Rails.application.routes.draw do
 
     namespace :stock do
       get 'warehouses/overview', to: 'warehouses#overview'
+      get 'generate_warehouse_products_pdf', to: 'warehouses#generate_pdf'
+      get 'generate_warehouse_products_xlsx_csv', to: 'warehouses#generate_xlsx_csv'
       get 'operator_view', to: 'operator_view#index'
       get 'operator_view/new_transaction', to: 'operator_view#new_transaction'
       post 'operator_view/transactions', to: 'operator_view#create_transaction'

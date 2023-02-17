@@ -101,8 +101,8 @@ gem 'will_paginate-materialize'
 gem 'wicked_pdf'
 
 gem 'pdf-reader'
-
 gem 'prawn'
+gem 'spreadsheet_architect'
 
 gem 'prawn-table', '~> 0.1.0'
 

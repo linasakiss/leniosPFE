@@ -433,6 +433,17 @@ de:
         total_quantity: Gesamtmenge
         total_sell_price: Gesamtverkaufspreis
         warehouse_name: Lagername
+      warehouse_products_pdf:
+        product_name: Artikelbezeichnung
+        product_reference: Artikelreferenz
+        products_count: Anzahl der Artikel
+        quantity: Menge
+        warehouse_id: Lager-ID
+        warehouse_name: Namenslager
+        warehouse_parent_name: Übergeordneter Warehouse-Name
+        warehouses_count: Anzahl der Lager
+        warehouses_list: Listet Lager auf
+        warehouses_overview: Übersicht Artikel Lager
   admin:
     adminusers:
       create:

@@ -433,6 +433,17 @@ pt:
         total_quantity: Quantidade total
         total_sell_price: Preço total de venda
         warehouse_name: Nome do Armazém
+      warehouse_products_pdf:
+        product_name: Designação do artigo
+        product_reference: Referência do artigo
+        products_count: Número de Artigos
+        quantity: Quantidade
+        warehouse_id: ID do armazém
+        warehouse_name: Nome Armazém
+        warehouse_parent_name: Nome do Armazém Principal
+        warehouses_count: Número de armazéns
+        warehouses_list: Listas Armazéns
+        warehouses_overview: Visão geral Armazéns de itens
   admin:
     adminusers:
       create:
