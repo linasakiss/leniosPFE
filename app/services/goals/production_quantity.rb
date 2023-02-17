@@ -13,7 +13,7 @@ module Goals
     end
 
     def last_year_value
-      @last_year_value ||= Goal.where(year: @goal.year - 1, month: @goal.month, goalable_type: @goal.goalable_type, goalable_id: @goal.goalable_id).first&.current_achievement || Production.includes(:product).filtred_params(last_year(filter_params)).sum(:quantity)
+      @last_year_value ||= Goal.where(year: @goal.year - 1, month: @goal.month, goalable_type: @goal.goalable_type, goalable_id: @goal.goalable_id, goal_type: 'production_quantity').first&.current_achievement || Production.includes(:product).filtred_params(last_year(filter_params)).sum(:quantity)
     end
 
     def last_year_cumulative_value

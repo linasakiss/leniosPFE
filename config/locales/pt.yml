@@ -928,6 +928,7 @@ pt:
           product_characteristics: Características do artigo (Portal)
           value: valor
         custom_properties:
+          create_custom_property: Criar Propriedade Personalizada
           custom_properties: Os campos personalizados
         details:
           add_sell_purchase_price: Adicione um preço de compra ou um preço de venda a este item
@@ -1174,17 +1175,26 @@ pt:
       goal:
         confirm: Tem certeza de que deseja excluir este objetivo?
         last_year: Ano passado
-      history:
+      goal_type:
+        add_goal: Adicionar Meta
+        goals_history: História
+        no_goals: Nenhuma meta criada. Comece por adicionar um.
+      goal_types:
+        production_quantity: Quantidade produzida
+        warehouse_in_quantity: Quantidade Recebida
+      history_tabs:
+        production_quantity_history: Histórico quantitativo produzido
+        warehouse_in_quantity_history: História das quantidades recebidas
+      history_type:
         last_year: Ano passado
         monthly_goals: Metas por mês
         product_category: Família de artigos
-      index:
-        add_goal: Adicionar meta
-        goals_history: Histórico
-        no_goals: Nenhuma meta criada. Comece adicionando um.
       new:
         back: Retornar
         panel_heading: Adicionar uma meta
+      tabs_headers:
+        production_quantity_goals_bi_goals: Quantidade produzida
+        warehouse_in_quantity_goals_bi_goals: Quantidade Recebida
       update:
         notice: Objetivo atualizado com sucesso
     manufacturing:

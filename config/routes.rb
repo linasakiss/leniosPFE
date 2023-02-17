@@ -262,6 +262,8 @@ Rails.application.routes.draw do
         collection do
           get 'history'
           get 'cumulative_goal_rate'
+          get 'warehouse_in_quantity_goals'
+          get 'production_quantity_goals'
         end
       end
 

@@ -1,0 +1,65 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path %>
+  <%= bc_link t('backend.breadcrumb.goals.index'), bi_goals_path %>
+    <%= bc_link t('backend.breadcrumb.goals.history') %>
+<% end %>
+
+<%= render 'history_tabs' %>
+
+<% content_for :subnav do %>
+  <%= form_tag history_bi_goals_path, method: :get, id: 'filters-form'  do %>
+    <%= select_tag :selected_year, options_for_select(Goal.pluck(:year).uniq, params[:selected_year]) %>
+  <% end %>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.monthly_goals') %></h4>
+  </div>
+  <div class="panel-body overflow-x-auto">
+    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+				<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+					<tr>
+						<th scope="col" class="px-6 py-3">
+							<%= t('.product_category') %>
+						</th>
+            <% I18n.t("date.month_names").compact.each do |month| %>
+              <th scope="col" class="px-8 py-2">
+                <%= month %>
+              </th>
+            <% end %>
+					</tr>
+				</thead>
+				<tbody>
+          <% @monthly_goals.each do |product_category, goals| %>
+            <tr	class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
+              <th scope="row" class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap">
+                <%= product_category.name %>
+              </th>
+              <%  (1..12).each do |month| %>
+                <td class="py-2 text-center display-element-on-hover">
+                  <% monthly_goals = goals.where(month: month) %>
+                  <% unless monthly_goals.any? %>
+                    <%= link_to icon('add', 'tiny'), new_bi_goal_path(year: params[:selected_year] || Time.zone.now.year, month: month, goalable_id: product_category.id, goalable_type: product_category.class, goal_type: params[:goal_type]) %>
+                  <% end %>
+                  
+                  <% monthly_goals.each do |goal| %>
+                    <div class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-gray-600 bg-gray-200 w-full">
+                      <%= goal.current_achievement.percent_of(goal.target).round(2) %> %
+                    </div>
+                    <span class="text-xs">
+                      <%= "#{formatted_number goal.current_achievement} / #{formatted_number goal.target}"  %>
+                    </span>
+                    
+                    <p class="capitalize text-xs text-gray-500">( <span class="num-2"><%= formatted_number goal.last_year_value %></span> <%= t('.last_year') %> )</p>
+                    <%= link_to icon('edit', 'tiny'), edit_bi_goal_path(goal), class: 'hide' %>
+                  <% end %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+				</tbody>
+			</table>
+  </div>
+</div>

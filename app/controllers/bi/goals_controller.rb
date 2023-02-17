@@ -3,13 +3,14 @@ module Bi
     before_action :set_goal, only: %i[edit update destroy]
 
     def index
-      @goals = Goal.current.all
+      params[:goal_type] = 'production_quantity'
+      @goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year, goal_type: 'production_quantity').current.all
     end
 
     def history
       params[:selected_year] = Time.zone.now.year unless params[:selected_year]
       @monthly_goals = ProductCategory.all.each_with_object({}) do |product_category, hash|
-        current_year_goals = product_category.goals.where(goal_timeframe: :monthly, goal_type: :production_quantity, year: params[:selected_year])
+        current_year_goals = product_category.goals.where(goal_timeframe: :monthly, goal_type: params[:goal_type], year: params[:selected_year])
         next if current_year_goals.count.zero?
 
         hash[product_category] = current_year_goals
@@ -23,7 +24,7 @@ module Bi
     def create
       @goal = Goal.new(goal_params)
       if @goal.save
-        redirect_to bi_goals_path, notice: t('.notice')
+        redirect_to path_for(goal_params[:goal_type]), notice: t('.notice')
       else
         render :new
       end
@@ -33,24 +34,33 @@ module Bi
 
     def update
       if @goal.update(goal_params)
-        redirect_to bi_goals_path, notice: t('.notice')
+        redirect_to path_for(goal_params[:goal_type]), notice: t('.notice')
       else
         render :edit
       end
     end
 
+    def warehouse_in_quantity_goals
+      @goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year, goal_type: 'warehouse_in_quantity').current.all
+    end
+
+    def production_quantity_goals
+      @goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year, goal_type: 'production_quantity')
+    end
+
     def destroy
-      @goal.destroy
-      redirect_to bi_goals_path, notice: t('.notice')
+      goal_type = @goal.goal_type
+      return unless @goal.destroy
+
+      redirect_to path_for(goal_type), notice: t('.notice')
     end
 
     def cumulative_goal_rate
-      goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year)
+      goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year, goal_type: params[:goal_type])
       @cumulative_goals_target = goals.sum(:target)
       @cumulative_goals_achievement = goals.sum(:current_achievement)
       @last_year_achievement = 0
       @cumulative_goals_achievement_percentage = @cumulative_goals_achievement.percent_of(@cumulative_goals_target).round(2)
-
       goals.each do |goal|
         @last_year_achievement += goal.last_year_value
       end
@@ -68,6 +78,14 @@ module Bi
 
     def goal_params
       params.require(:goal).permit(:name, :target, :goalable_id, :goalable_type, :goal_timeframe, :goal_type, :year, :month)
+    end
+
+    def path_for(goal_type)
+      path_methods = {
+        'warehouse_in_quantity' => :warehouse_in_quantity_goals_bi_goals_path,
+        'production_quantity' => :bi_goals_path
+      }
+      send(path_methods[goal_type])
     end
   end
 end

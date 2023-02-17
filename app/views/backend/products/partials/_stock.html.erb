@@ -16,7 +16,7 @@
                 <dl class="info-caption">
                 <i class="material-icons small">home</i><br>
                 <dt><%= formatted_number warehouse_product.quantity %></dt>
-                <dd><%= warehouse_product.warehouse.name %></dd>
+                <dd><%= warehouse_product.warehouse&.name %></dd>
                 </dl>
             </div>
         <% end %>

@@ -928,6 +928,7 @@ de:
           product_characteristics: Artikeleigenschaften
           value: Wert
         custom_properties:
+          create_custom_property: Benutzerdefinierte Eigenschaft erstellen
           custom_properties: Personnaliserte Felder
         details:
           add_sell_purchase_price: Fügen Sie diesem Artikel einen Einkaufs- oder einen Verkaufspreis hinzu
@@ -1174,17 +1175,26 @@ de:
       goal:
         confirm: Sind Sie sicher?
         last_year: Letztes Jahr
-      history:
+      goal_type:
+        add_goal: Ziel hinzufügen
+        goals_history: Geschichte
+        no_goals: Es wurde kein Ziel erstellt. Beginnen Sie mit dem Hinzufügen eines Ziels.
+      goal_types:
+        production_quantity: Angenommene Menge
+        warehouse_in_quantity: Produzierte Mengen
+      history_tabs:
+        production_quantity_history: Historie der produzierten Menge
+        warehouse_in_quantity_history: erhaltene Menge Historie
+      history_type:
         last_year: Letztes Jahr
         monthly_goals: Monatliche Ziele
         product_category: Artikelkategorie
-      index:
-        add_goal: Ziel hinzufügen
-        goals_history: Verlauf
-        no_goals: Fügen Sie bitte erst Ziele hinzu.
       new:
         back: Zurück
         panel_heading: Ziel hinzufügen
+      tabs_headers:
+        production_quantity_goals_bi_goals: Produzierte Mengen
+        warehouse_in_quantity_goals_bi_goals: Empfangene Menge
       update:
         notice: Ziel wurde erfolgreich bearbeitet
     manufacturing:

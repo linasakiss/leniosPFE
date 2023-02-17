@@ -1,15 +1,17 @@
 class Goal < ApplicationRecord
   include Storext.model
   store :settings, coder: JSON
+  GOAL_TYPES = %w[production_quantity warehouse_in_quantity].freeze
 
   belongs_to :goalable, polymorphic: true
 
   after_commit :calculate_current_achievement, on: %i[create update]
 
-  enum goal_type: { production_quantity: 0 }
+  enum goal_type: { production_quantity: 0, warehouse_in_quantity: 1 }
   enum goal_timeframe: { daily: 0, weekly: 1, monthly: 2, yearly: 5 }
 
   validates :target, presence: true
+  validates :goal_type, presence: true, inclusion: { in: GOAL_TYPES }
 
   store_attributes :settings do
     compare_last_year Boolean, default: true
@@ -28,7 +30,12 @@ class Goal < ApplicationRecord
   end
 
   def current_cumulative_value
-    Production.where(product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, 1).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity)
+    case goal_type
+    when 'production_quantity'
+      Production.where(product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, 1).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity)
+    when 'warehouse_in_quantity'
+      Transaction.where(transaction_type: 0, product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?',  DateTime.new(year, 1).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity)
+    end
   end
 
   def last_year_value
@@ -61,12 +68,13 @@ class Goal < ApplicationRecord
     when :weekly
       # TO DO
     when :monthly
-      produced_quantity = Production.where(product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, month).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity)
+      current_achievement = Production.where(product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, month).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity) if goal_type == 'production_quantity'
+      current_achievement = Transaction.where(transaction_type: 0, product_id: goalable.products.pluck(:id)).where('date >= ? AND date <= ?', DateTime.new(year, month).beginning_of_month, DateTime.new(year, month).end_of_month).sum(:quantity) if goal_type == 'warehouse_in_quantity'
     when :yearly
       # TO DO
     else
       0
     end
-    update_column(:current_achievement, produced_quantity)
+    update_column(:current_achievement, current_achievement)
   end
 end

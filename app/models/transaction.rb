@@ -20,7 +20,9 @@ class Transaction < ApplicationRecord
 
   enum transaction_type: { in: 0, out: 1 }
 
-  after_commit :update_counts, on: [:create]
+  after_commit :calculate_goals_current_achievement, on: %i[create update destroy]
+  after_commit :update_counts, on: %i[create]
+
   before_update :update_counts_on_update
 
   before_destroy :reset_counts
@@ -37,6 +39,18 @@ class Transaction < ApplicationRecord
 
   def current_company
     @current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
+  def calculate_goals_current_achievement
+    dayly_goals = Goal.where(goal_timeframe: :daily).where(day: date&.day, month: date&.month, year: date&.year)
+    weekly_goals = Goal.where(goal_timeframe: :weekly).where(week: date&.strftime('%-V'), year: date&.year)
+    monthly_goals = Goal.where(goal_timeframe: :monthly).where(month: date&.month, year: date&.year)
+    yearly_goals = Goal.where(goal_timeframe: :yearly).where(year: date&.year)
+
+    dayly_goals.each(&:calculate_current_achievement)
+    weekly_goals.each(&:calculate_current_achievement)
+    monthly_goals.each(&:calculate_current_achievement)
+    yearly_goals.each(&:calculate_current_achievement)
   end
 
   def system_lock_stock_postive_quantity

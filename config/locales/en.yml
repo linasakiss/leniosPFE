@@ -928,6 +928,7 @@ en:
           product_characteristics: Product Characteristics (Portal)
           value: value
         custom_properties:
+          create_custom_property: Create Custom Property
           custom_properties: Custom fields
         details:
           add_sell_purchase_price: Add a buy price or a sell price to this item
@@ -1174,17 +1175,26 @@ en:
       goal:
         confirm: Are you sure you want to delete this objective?
         last_year: Last year
-      history:
+      goal_type:
+        add_goal: Add Goal
+        goals_history: History
+        no_goals: No goal created. Start by adding one.
+      goal_types:
+        production_quantity: Produced Quantity
+        warehouse_in_quantity: Received Quantity
+      history_tabs:
+        production_quantity_history: Produced Quantity History
+        warehouse_in_quantity_history: Received Quantity History
+      history_type:
         last_year: Last year
         monthly_goals: Goals per Month
         product_category: Article family
-      index:
-        add_goal: Add Goal
-        goals_history: Historical
-        no_goals: No Goal created. Start by adding one.
       new:
         back: Return
         panel_heading: Add a goal
+      tabs_headers:
+        production_quantity_goals_bi_goals: Produced Quantity
+        warehouse_in_quantity_goals_bi_goals: Received Quantity
       update:
         notice: Objective updated successfully
     manufacturing:
