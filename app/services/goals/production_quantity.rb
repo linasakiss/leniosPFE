@@ -5,19 +5,19 @@ module Goals
     end
 
     def current_value
-      @current_value ||= Production.includes(:product).filtred_params(filter_params).sum(:quantity)
+      @current_value ||= Production.filtred_params(filter_params).sum(:quantity)
     end
 
     def current_cumulative_value
-      @current_cumulative_value ||= Production.includes(:product).filtred_params(cumulative_filter_params).sum(:quantity)
+      @current_cumulative_value ||= Production.filtred_params(cumulative_filter_params).sum(:quantity)
     end
 
     def last_year_value
-      @last_year_value ||= Goal.where(year: @goal.year - 1, month: @goal.month, goalable_type: @goal.goalable_type, goalable_id: @goal.goalable_id, goal_type: 'production_quantity').first&.current_achievement || Production.includes(:product).filtred_params(last_year(filter_params)).sum(:quantity)
+      @last_year_value ||= Production.filtred_params(last_year(filter_params)).sum(:quantity)
     end
 
     def last_year_cumulative_value
-      @last_year_cumulative_value ||= Production.includes(:product).filtred_params(last_year(cumulative_filter_params)).sum(:quantity)
+      @last_year_cumulative_value ||= Production.filtred_params(last_year(cumulative_filter_params)).sum(:quantity)
     end
 
     private
