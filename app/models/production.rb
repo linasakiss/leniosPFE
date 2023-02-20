@@ -439,7 +439,7 @@ class Production < ApplicationRecord
 
     downtimes_duration_affecting_productivity = downtimes.where(planned: false).pluck(:duration).sum
 
-    productivity * duration / (duration + downtimes_duration_affecting_productivity).round(2)
+    (productivity * duration / (duration + downtimes_duration_affecting_productivity)).round(2)
   end
 
   def create_final_product_transactions
