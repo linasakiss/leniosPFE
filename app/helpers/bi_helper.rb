@@ -71,7 +71,7 @@ module BiHelper
   end
 
   def cummulative_monthly_goals_marker
-    Time.zone.now.yday / ((Time.zone.now.end_of_year - Time.zone.now.beginning_of_year) / 1.day) * 100
+    Time.zone.now.yday / ((Time.zone.now.end_of_month - Time.zone.now.beginning_of_year) / 1.day) * 100
   end
 
   def chart_file_name
