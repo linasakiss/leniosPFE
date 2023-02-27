@@ -1,5 +1,6 @@
 ---
 fr:
+  Dashboard: Dashboard
   activerecord:
     attributes:
       adminuser:
