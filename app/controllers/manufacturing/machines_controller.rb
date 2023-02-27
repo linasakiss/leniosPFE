@@ -6,8 +6,7 @@ module Manufacturing
       @machines = Machine.all.filtred_params(params).order(:sort)
     end
 
-    def dashboard
-    end
+    def dashboard; end
 
     def show
       @productions = @machine.productions.where('productions.date >= ? AND productions.date <= ?', date_since, date_till).paginate(page: params[:page], per_page: 50)
