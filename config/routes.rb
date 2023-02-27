@@ -350,6 +350,9 @@ Rails.application.routes.draw do
 
       resources :machines do
         resources :downtimes, except: %i[index show]
+        member do
+          get 'dashboard'
+        end
       end
 
       resources :operator_views, only: [:show], param: :machine_id do

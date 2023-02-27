@@ -1,9 +1,12 @@
 module Manufacturing
   class MachinesController < ManufacturingController
-    before_action :find_machine, only: %i[show edit update destroy]
+    before_action :find_machine, only: %i[show edit update destroy dashboard]
 
     def index
       @machines = Machine.all.filtred_params(params).order(:sort)
+    end
+
+    def dashboard
     end
 
     def show
