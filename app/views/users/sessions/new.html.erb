@@ -16,11 +16,20 @@
                   <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
                 </div>
 
-                <div class="field">
+                <div class="field relative">
                   <%= f.label :password %><br />
-                  <%= f.password_field :password, autocomplete: "off" %>
+                  <div class="password-field relative">
+                      <%= f.password_field :password, autocomplete: "off", id: "user_password" %>
+                        <span id="toggle-password" class="toggle-password absolute top-1/2 right-0 transform -translate-y-1/2">
+                          <%= image_tag("eye-off-line.svg", :alt => "Password_off", :id => "image-eye-hide") %>
+                          <%= image_tag("eye-line.svg", :alt => "Password_show", :id => "image-eye-show", :class => "hidden") %>
+
+                        </span>
+                      </div>
+                  </div>
                 </div>
 
+                
                 <% if devise_mapping.rememberable? -%>
                   <div class="field">
                     <p>
@@ -41,3 +50,17 @@
     </div>
   </div>
 </div>
+
+<script>
+
+let passwordInput = document.querySelector('#user_password');
+
+document.getElementById('toggle-password').addEventListener('click', () => {
+document.querySelector('#image-eye-hide').classList.toggle("hidden");
+document.querySelector('#image-eye-show').classList.toggle("hidden");
+const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+passwordInput.setAttribute('type', type);
+
+})
+
+</script>
