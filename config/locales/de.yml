@@ -614,6 +614,7 @@ de:
       inventory_items:
         new: Artikel hinzufügen
       machines:
+        dashboard: Dashboard
         edit: Bearbeiten
         edit_downtime: Ausfallzeit bearbeiten
         index: Stationen

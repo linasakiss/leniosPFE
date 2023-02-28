@@ -614,6 +614,7 @@ pt:
       inventory_items:
         new: Adicionar Item
       machines:
+        dashboard: Dashboard
         edit: Editar
         edit_downtime: Editar parada
         index: Estações
