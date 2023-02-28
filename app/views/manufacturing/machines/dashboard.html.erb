@@ -3,12 +3,12 @@
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.machines.index'), machines_path %>
     <%= bc_link @machine.name, machine_path %>
-    <%= bc_link t('Dashboard'), dashboard_machine_path %>
+    <%= bc_link t('backend.breadcrumb.machines.dashboard'), dashboard_machine_path %>
 <% end %>
 <div class="grid grid-cols-1 grid-rows-6 gap-2 h-[90vh]">
     <div class="panel overflow-auto h-full row-span-3   ">
         <div class="panel-body">
-            <% @machine.workorders.each do |workorder| %>
+            <% @machine_workorders.each do |workorder| %>
                 <% if workorder.status != 'production' %>
                     <div class="grid grid-cols-5 gap-2 my-6">
                         <div class="grid grid-cols-2 col-span-2">
@@ -83,25 +83,6 @@
                     <hr class="my-6">   
                 <% end %>
             <% end %>
-        </div>
-    </div>
-    <div class="grid grid-cols-2 gap-2 row-span-2">
-        <div class="panel h-full">
-            <div class="panel-body">
-                <%= "Hello" %>
-            </div>
-        </div>
-        <div class="panel h-full">
-            <div class="panel-body">
-                <%= "Hello" %>
-            </div>
-        </div>
-    </div>
-    <div class=" row-span-2">
-        <div class="panel h-full ">
-            <div class="panel-body ">
-                <%= "Hello" %>
-            </div>
         </div>
     </div>
 </div>
