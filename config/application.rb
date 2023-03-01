@@ -53,4 +53,5 @@ class Application < Rails::Application
     user_name: ENV['SMTP_SERVER_USER_NAME'],
     password: ENV['SMTP_SERVER_PASSWORD']
   }
+  config.action_view.annotate_rendered_view_with_filenames = true
 end
