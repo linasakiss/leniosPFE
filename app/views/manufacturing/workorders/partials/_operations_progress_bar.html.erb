@@ -38,9 +38,9 @@
 				</div>
 		<% end %>		
 	</div>
-	<div class="  content-center text-center grid grid-cols-2 my-auto -mx-8">
+	<div class="  content-center text-center grid grid-cols-2 my-auto gap-2 -mx-2 lg:-mx-4 md:-mx-4">
 		<% workorder.product.operations.reverse.each do |operation| %>
-			<div class=" text-[12px]">
+			<div class=" text-[12px] break-words">
 				<%= operation.name %>
 			</div>
 		<% end %>		

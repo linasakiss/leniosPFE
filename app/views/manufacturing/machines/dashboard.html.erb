@@ -6,32 +6,32 @@
     <%= bc_link t('backend.breadcrumb.machines.dashboard') %>
 <% end %>
 <div class="grid grid-cols-1 grid-rows-6 gap-2 h-[90vh]">
-    <div class="panel overflow-auto h-full row-span-3   ">
+    <div class="panel overflow-auto h-full row-span-3">
         <div class="panel-body">
             <% @machine_workorders.each do |workorder| %>
                 <% if workorder.status != 'production' %>
-                    <div class="grid grid-cols-3 lg:grid-cols-5 gap-1 ">
-                        <div class="grid grid-cols-2 col-span-2 justify-between">
-                                <h4 class="text-black-400 text-xl font-bold w-fit m-auto">
-                                    <%= workorder.product.name %>
-                                </h4>
-                                <p class="text-s text-center text-white rounded-lg py-1 px-1 w-full lg:w-2/3"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
-                                    <%= icon('shopping_cart', 'tiny lg:small sm:small md:small inline-block align-middle') %> <span class="inline-block w-28 wrap-text break-words "> <%= workorder.order.customized_number %> </span>
-                                </p>
+                    <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
+                        <div class=" grid col-span-1 grid-cols-1 grid-rows-2 md:col-span-2 md:grid-cols-2 lg:grid-cols-2 lg:col-span-2 lg:grid-rows-1 md:grid-rows-1">
+                            <h4 class="text-black-400 text-xl font-bold w-fit m-auto lg:m-auto md:m-auto md:col-span-1 col-span-1">
+                                <%= workorder.product.name %>
+                            </h4>
+                            <p class="text-s text-center text-white rounded-lg py-1 px-1 m-auto w-full md:w-2/3 lg:w-2/3 md:col-span-1 col-span-1"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
+                                <%= icon('shopping_cart', 'tiny lg:small sm:small md:small inline-block align-middle') %> <span class="lg:w-44 md:w-44 w-44 wrap-text break-words "> <%= workorder.order.customized_number %> </span>
+                            </p>
                         </div>
-                        <div class="grid grid-cols-2 col-span-2 "> 
-                            <div class="w-fit m-auto">
+                        <div class="grid md:col-span-1   md:grid-cols-1 lg:grid-cols-2 lg:col-span-2"> 
+                            <div class="w-fit m-auto ">
                                 <span class="text-sm font-bold">
                                 <span class="mini text-2xl dark:text-white mr-1"><%= formatted_number workorder.produced_quantity %></span> /
                                 <span  id="edit_workorder ml-1"> <%= formatted_number workorder.quantity %></span>
                             </div>
-                            <div class="w-fit m-auto">
+                            <div class="w-fit m-auto ">
                                 <% if workorder.machine && @current_company.manufacturing_operator_view_feature %>
                                         <%= workorder_status(workorder) %>
                                 <% end %>
                             </div>
                         </div>
-                        <div class="w-fit m-auto col-span-1">
+                        <div class="w-fit m-auto col-span-1 md:col-span-1">
                             <div class="text-center lg:text-left">
                                 <p class="text-l m-auto text-gray-700 dark:text-gray-400">
                                 <%= icon('person', 'small inline-block align-middle') %> <span class="inline-block"><%= "#{workorder&.user&.full_name}" %></span>  
@@ -87,7 +87,7 @@
                                 <% end %>
                             </div>
                         </div>
-                    <hr class="my-6">   
+                    <hr class="my-2">   
                 <% end %>
             <% end %>
         </div>
