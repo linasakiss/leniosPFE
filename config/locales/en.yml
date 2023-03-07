@@ -613,6 +613,7 @@ en:
       inventory_items:
         new: Add Item
       machines:
+        dashboard: Dashboard
         edit: Edit
         edit_downtime: Edit stop
         index: Stations
