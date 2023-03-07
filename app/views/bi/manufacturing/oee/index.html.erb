@@ -37,6 +37,11 @@
           <h4><%= machine_name %></h4>
         </div>
         <div class="panel-body !p-1">
+          <div class="grid grid-cols-8 md:grid-cols-6 overflow-hidden" style="font-size: 10px">
+            <h1 class=" my-auto mx-20 w-full col-span-4 md:col-span-2 md:w-full md:my-auto md:mx-14 sm:mx-32 lg:mx-16"> <%= performance %> %</h1>
+            <h1 class=" my-auto mx-0 w-full col-span-2 md:col-span-2 md:w-full md:mx-12 lg:mx-14"> <%= (@machine_qualities[machine_name]).round(2) %> %</h1>
+            <h1 class=" my-auto mx-8 w-full col-span-2 md:col-span-2 md:w-full md:mx-8 sm:mx-12 lg:mx-10"> <%= @machine_availabilities[machine_name]%> %</h1>
+          </div>
           <%= column_chart({ "#{t('.performance')}": performance, "#{t('.quality')}": @machine_qualities[machine_name], "#{t('.availability')}": @machine_availabilities[machine_name] }, height: "18vh", max: 100, colors: ['#1976d2'], download: { filename: chart_file_name }) %>
           <br>
           <div class="pl-6 p-2 pt-0 ">
