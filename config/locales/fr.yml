@@ -1182,10 +1182,10 @@ fr:
         no_goals: Aucun Objectif créé. Commencer par en  ajouter un.
       goal_types:
         production_quantity: Quantités Produites
-        warehouse_in_quantity: Quantité Réceptionnée
+        warehouse_in_quantity: Quantités Réceptionnées
       history_tabs:
         production_quantity_history: Historique des Quantités Produites
-        warehouse_in_quantity_history: Historique de Quantité Réceptionnée
+        warehouse_in_quantity_history: Historique des Quantités Réceptionnées
       history_type:
         last_year: L'année dernière
         monthly_goals: Objectifs par Mois
@@ -1195,7 +1195,7 @@ fr:
         panel_heading: Ajouter un objectif
       tabs_headers:
         production_quantity_goals_bi_goals: Quantités Produites
-        warehouse_in_quantity_goals_bi_goals: Quantité Réceptionnée
+        warehouse_in_quantity_goals_bi_goals: Quantités Réceptionnées
       update:
         notice: Objectif mis à jour avec succés
     manufacturing:
