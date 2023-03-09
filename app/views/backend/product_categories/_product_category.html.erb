@@ -1,5 +1,11 @@
-<tr style="border-left: 5px solid <%= product_category.color %>">
-  <td><%= product_category.name %></td>
+<tr style="border-left: 5px solid <%= product_category.color %>">update_picture
+  <td class = "m-auto">
+    <%= product_category.name %>
+    <% if product_category.picture.attached? %>
+      <div class="product-card-image h-28 w-50" style="background-image:url('<%= url_for product_category.picture %>')">
+      </div>
+    <% end %>
+  </td>
   <td><%= bool_to_icon(product_category.final_product) %></td>
   <td><%= bool_to_icon(product_category.raw_material) %></td>
   <td>

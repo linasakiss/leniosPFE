@@ -204,7 +204,11 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :product_categories
+      resources :product_categories do
+        member do
+          patch 'update_picture', constraints: { format: :js }
+        end
+      end
 
       resources :apps
       resources :system_locks, only: %i[index update]

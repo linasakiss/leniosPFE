@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_02_10_095718) do
+ActiveRecord::Schema.define(version: 2023_03_02_183442) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -203,9 +203,6 @@ ActiveRecord::Schema.define(version: 2023_02_10_095718) do
     t.index ["company_id"], name: "index_customers_on_company_id"
     t.index ["reference"], name: "index_customers_on_reference", unique: true
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
-  end
-
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|

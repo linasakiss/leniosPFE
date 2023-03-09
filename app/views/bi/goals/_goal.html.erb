@@ -3,18 +3,20 @@
     <h5 class="uppercase text-xs tracking-wider font-extrabold mt-0 mb-0"><%= goal.name %> </h5>
     <h1 class="capitalize text-lg mt-1 mb-0"><%= goal.goalable.name %></h1>
     <h5 class="capitalize text-lg mt-1 mb-0"></h1>
+    <% if goal.goalable&.picture&.attached?%>
+     <div class="product-card-image h-24 w-28 m-auto" style="background-image:url('<%= url_for goal.goalable.picture%>')">
+     </div>
+    <% end %> 
     <h3 class="uppercase text-lg racking-wider font-extrabold mt-0 mb-0"><%= goal.month %>/<%= goal.year %> </h3>
     <% if false %>
       <p class="capitalize text-xs text-gray-500"><%= goal.goal_type %></p>
       <p class="capitalize text-xs text-gray-500 mt-1"><%= goal.goalable_type %></p>
     <% end %>
-
     <% if goal.compare_last_year %>
       <p class="capitalize text-xs text-gray-500 mt-1">(<%= t('.last_year') %>)</p>
     <% end %>
-
   </td>
-  <td class="p-10">
+  <td class="p-4">
     <div class="flex justify-between">  
      
       <div> 
@@ -37,8 +39,8 @@
     <% end %>
   </td>
 
-  <td class="p-4">
-    <div class="flex justify-between">  
+  <td class="p-10">
+    <div class="flex justify-between">
       <div> 
         <h1 class="capitalize text-2xl mt-1 mb-4"><span class="num-9"><%= formatted_number goal.current_cumulative_value %></span>  <span class="text-lg tracking-widest font-extrabold"> / <span class="num-2"><%= formatted_number goal.cumulative_target %></span></span></h1>
       </div>

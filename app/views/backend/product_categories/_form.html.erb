@@ -14,10 +14,10 @@
         <%= f.label :name %>
         <%= f.text_field :name %>
     </div>
-    
-     
-      <%= f.label :products %>
-      <%= f.collection_select :product_ids, Product.all, :uuid, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
+
+
+    <%= f.label :products %>
+    <%= f.collection_select :product_ids, Product.all, :uuid, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
   
     <div class="row input-field">
       <div class="col s12 m6 offset-s2 offset-m2">
@@ -44,6 +44,16 @@
     <br>
     <div class="actions">
         <%= f.submit class: 'btn' %>
+    </div>
+    <div class="picture">
+    <div class="picture h-44 w-48 bg-center bg-cover" style="background-image: url('<%= url_for product_category.picture if product_category.picture.attached? %>')">
+        <div class="edit-picture file-field input-field">
+            <div class="btn-floating waves-effect waves-light">
+                <%= icon('add_a_photo', 'tiny white-text') %>
+                <%= f.file_field :picture, accept:'image/*', class: 'picture-field', id: 'input_picture_field' %>
+            </div>
+        </div>
+    </div>
     </div>
     <br>
 <% end %>
