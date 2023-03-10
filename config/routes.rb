@@ -405,6 +405,7 @@ Rails.application.routes.draw do
       resources :aps, as: 'aps', only: [:update] do
         collection do
           get 'board'
+          get 'mrp'
         end
         member do
           put 'set_workorder_to_waiting'

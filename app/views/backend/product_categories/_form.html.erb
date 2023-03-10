@@ -41,19 +41,15 @@
            </label>
         </div>
     </div>
+    <div class="picture mx-auto h-44 w-1/2 bg-center bg-cover" style="background-image: url('<%= url_for product_category.picture if product_category.picture.attached? %>')">
+    </div>
+    <br>
+     <%= f.file_field :picture, accept:'image/*'  %>
+    <br>
     <br>
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>
-    <div class="picture">
-    <div class="picture h-44 w-48 bg-center bg-cover" style="background-image: url('<%= url_for product_category.picture if product_category.picture.attached? %>')">
-        <div class="edit-picture file-field input-field">
-            <div class="btn-floating waves-effect waves-light">
-                <%= icon('add_a_photo', 'tiny white-text') %>
-                <%= f.file_field :picture, accept:'image/*', class: 'picture-field', id: 'input_picture_field' %>
-            </div>
-        </div>
-    </div>
-    </div>
+ 
     <br>
 <% end %>

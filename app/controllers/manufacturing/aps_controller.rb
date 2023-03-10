@@ -2,7 +2,7 @@ module Manufacturing
   class ApsController < ManufacturingController
     include ActionView::RecordIdentifier
 
-    before_action :set_workorder, except: %i[board machine_lane]
+    before_action :set_workorder, except: %i[board machine_lane mrp]
 
     def board
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
@@ -43,6 +43,12 @@ module Manufacturing
       @machine = Machine.includes(:workorders).find(params[:id])
 
       render partial: 'machine_lane'
+    end
+
+    def mrp
+      @workorders = Workorder.includes(:order).where(id: params[:workorder_ids]).order('orders.duedate ASC')
+      @workorders_mrp = @workorders.mrp
+      @global_mrp = @workorders.global_mrp
     end
 
     private

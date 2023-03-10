@@ -44,6 +44,28 @@ class Workorder < ApplicationRecord
     produced_operations Hash, default: {}
   end
 
+  def self.mrp
+    all.map do |wo|
+      merged_hash = {}
+      wo.product.all_required_qty_component_ids_recursion(wo.remaining).flatten.each do |hash|
+        merged_hash.merge!(hash)
+      end
+      { wo => merged_hash }
+    end
+  end
+
+  def self.global_mrp
+    global = {}
+    all.find_each do |wo|
+      merged_hash = {}
+      wo.product.all_required_qty_component_ids_recursion(wo.remaining).flatten.each do |hash|
+        merged_hash.merge!(hash) { |_key, oldval, newval| newval + oldval }
+      end
+      global.merge!(merged_hash) { |_key, oldval, newval| newval + oldval }
+    end
+    global
+  end
+
   def current_operation
     product.operations.find(current_operation_id) if current_operation_id
   end

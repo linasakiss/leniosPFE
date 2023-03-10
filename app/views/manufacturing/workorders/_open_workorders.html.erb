@@ -9,6 +9,9 @@
       <div class="panel-heading workorders-header">
         <h4><%= t('.final_product_workorders') %></h4>
         <small><%= t('.pending') %></small>
+        <div class="action-box">
+          <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @open_workorders.pluck(:id)), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": "MRP", "data-position": "top" %>
+        </div>
       </div>
       <%= render @open_workorders %>
       <% unless @open_workorders.any? %>

@@ -1,0 +1,35 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.workorders.board'), production_board_path %>
+  <%= bc_link 'MRP' %>
+<% end %>
+<div class="panel">
+  <div class="panel-heading">
+    <h4>MRP</h4>
+  </div>
+  <div class="panel-body">
+    <% @global_mrp.each do |component_id, quantity_required| %>
+      <% component = Product.find(component_id) %>
+      <div class="flex items-center gap-4 overflow-x-auto p-2">
+        <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+          <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(component&.quantity, quantity_required) %>"><%= formatted_number(component&.quantity.round(3)) %></span>
+          <span class="inline-flex px-2 truncate"><%= component&.name %></span>
+        </div>
+        <div class="inline-flex flex-col text-center mr-4">
+          <span class="text-xs mb-1 my-1"><%= t('manufacturing.workorders.workorder_components.thead.required_quantity') %> </span>
+          <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement !w-max px-2"><%= formatted_number(quantity_required.round(3)) %></span>
+        </div>
+        <div class="inline-flex gap-6">
+          <% remaining = component&.quantity %>
+          <% @workorders_mrp.each do |wo_mrp| %>
+            <% if wo_mrp&.first&.last&.keys&.include?(component_id) %>
+              <%= render 'mrp_workorder', remaining: remaining, required_quantity: wo_mrp&.first&.last[component_id],  workorder: wo_mrp.first&.first  %>
+              <% remaining -= wo_mrp&.first&.last[component_id] %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+      <hr>
+    <% end %>
+  </div>
+</div>
