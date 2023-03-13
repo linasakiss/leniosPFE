@@ -9,9 +9,13 @@ module Timeseries
       'ot_sensor'
     end
 
-    def where_production(production, params = {})
+    def where_production(production, _params = {})
+      where_data(production.date - production.duration.hours, production.date)
+    end
+
+    def where_data(since, till, params = {})
       query = "from(bucket: \"#{@company_subdomain}\")
-      |> range(start: #{(production.date - production.duration.hours).utc.iso8601}, stop: #{production.date.utc.iso8601})
+      |> range(start: #{since.utc.iso8601}, stop: #{till.utc.iso8601})
       |> filter(fn: (r) => r[\"_measurement\"] == \"#{name}\")
       "
       params.each do |key, value|

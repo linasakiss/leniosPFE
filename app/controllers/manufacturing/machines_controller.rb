@@ -13,6 +13,8 @@ module Manufacturing
     def show
       @productions = @machine.productions.where('productions.date >= ? AND productions.date <= ?', date_since, date_till).paginate(page: params[:page], per_page: 50)
       @downtimes = @machine.downtimes.where('end_datetime >= ? AND end_datetime <= ?', date_since, date_till).order(end_datetime: :desc).paginate(page: params[:page], per_page: 50)
+      ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
+      @sensors = ot_sensor.where_data(date_since, date_till, machine_id: @machine.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
     end
 
     def new
