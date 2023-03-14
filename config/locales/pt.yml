@@ -619,6 +619,7 @@ pt:
         index: Estações
       new: Adicionar
       oee: TRS
+      ooe: TRG
       orders:
         board: Painéis de controle
         edit: Editar
@@ -1215,6 +1216,13 @@ pt:
           oee: TRS
           performance: atuação
           quality: Qualidade
+      ooe:
+        index:
+          all_operators: Todos os Operadores
+          availability: Disponibilidade
+          ooe: TRG
+          performance: atuação
+          quality: Qualidade
       product_categories:
         index:
           all_machines: Todas as máquinas
@@ -1242,6 +1250,7 @@ pt:
         navigation:
           machines: Maquinário / Linhas
           oee: TRS
+          ooe: TRG
           product_categories: Categoria/Família de artigos
           products: Itens concluídos
           semi_finished: Semi acabado

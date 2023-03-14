@@ -619,6 +619,7 @@ en:
         index: Stations
       new: To add
       oee: OEE
+      ooe: OOE
       orders:
         board: Orders Board
         edit: Edit
@@ -1215,6 +1216,13 @@ en:
           oee: OEE
           performance: Performance
           quality: Quality
+      ooe:
+        index:
+          all_operators: All Operators
+          availability: Availablity
+          ooe: OOE
+          performance: Performance
+          quality: Quality
       product_categories:
         index:
           all_machines: All machines
@@ -1242,6 +1250,7 @@ en:
         navigation:
           machines: Machines / Lines / Worktation
           oee: OEE
+          ooe: OOE
           product_categories: Category/Family of articles
           products: Finished items
           semi_finished: Semi finished

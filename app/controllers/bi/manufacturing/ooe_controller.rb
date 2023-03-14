@@ -1,0 +1,24 @@
+module Bi
+  module Manufacturing
+    class OoeController < BiController
+      def index
+        @machines = Machine.order(name: :asc).all
+        @machine_performances = {}
+        @machine_qualities = {}
+        @machine_availabilities = {}
+        @machine_ooes = {}
+
+        @machines.each do |machine|
+          ooe = Ooe::Calculation.new(@current_company, machine, params)
+          @machine_performances[machine.name] = ooe.performance
+          @machine_qualities[machine.name] = ooe.quality
+          @machine_availabilities[machine.name] = ooe.availability
+          @machine_ooes[machine.name] = ooe.ooe
+          if @machine_ooes[machine.name] > 100
+            @machine_ooes[machine.name] = 100
+          end
+        end
+      end
+    end
+  end
+end

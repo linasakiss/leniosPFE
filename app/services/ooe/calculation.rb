@@ -1,0 +1,72 @@
+module Ooe
+  class Calculation
+    def initialize(current_company, machine, filter_params = {}, compare = false)
+      @current_company = current_company
+      @machine = machine
+      @filter_params = filter_params
+      @compare = compare
+    end
+
+    def performance
+      @performance ||= (productions_performance_quality_rates.map { |rate| rate[0].to_f * rate[1].to_f }.sum / available_time).round(2)
+    end
+
+    def quality
+      @quality ||= productions_total_quantity.zero? ? 0.0 : (productions_performance_quality_rates.map { |rate| rate[2].to_f * rate[3].to_f }.sum / productions_total_quantity)
+    end
+
+    def availability
+      @availability ||= ((available_time / operating_time) * 100).round(2)
+    end
+
+    def ooe
+      ((performance * quality * availability) / 10000).round(2)
+    end
+
+    private
+
+    def operating_time
+      @compare ? total_opening_time(@filter_params[:compared_since], @filter_params[:compared_till]) : total_opening_time(@filter_params[:since], @filter_params[:till])
+    end
+
+    def available_time
+      operating_time - @machine.downtimes.filtred_params(@filter_params).sum(:duration)
+    end
+
+    def beginning_of_month?(date)
+      date.to_date.strftime('%Y-%m-%d') == ::Time.zone.now.at_beginning_of_month.strftime('%Y-%m-%d') # we need the to_date because of DateTime
+    end
+
+    def total_opening_time(since, till)
+      if till.today? && beginning_of_month?(since)
+        till = Time.zone.now
+        since = Time.zone.now.beginning_of_month
+        time_diff = till - since
+        time_diff_in_days = time_diff.to_f / 1.day
+      else
+        time_diff_in_days = till - since
+      end
+
+      time_diff_in_hours = time_diff_in_days * @current_company.opening_hours_per_day
+      if @filter_params[:user_id].present?
+        shift_duration = (@current_company.opening_hours_per_day / @current_company.number_of_shifts_per_day).to_i
+        add_shift = (time_diff_in_days % 1).zero? ? 0 : shift_duration
+        (time_diff_in_days.to_i * shift_duration) + add_shift
+      else
+        time_diff_in_hours
+      end
+    end
+
+    def productions_performance_quality_rates
+      @productions_performance_quality_rates ||= @machine.productions.filtred_params(@filter_params).pluck(:performance, :duration, :quality, :quantity)
+    end
+
+    def productions_total_duration
+      @productions_total_duration ||= productions_performance_quality_rates.map { |rate| rate[1].to_f }.sum
+    end
+
+    def productions_total_quantity
+      @productions_total_quantity ||= productions_performance_quality_rates.map { |rate| rate[3].to_f }.sum
+    end
+  end
+end

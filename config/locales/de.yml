@@ -619,6 +619,7 @@ de:
         index: Stationen
       new: Hinzufügen
       oee: OEE
+      ooe: OOE
       orders:
         board: Bestellungen
         edit: Bearbeiten
@@ -1215,6 +1216,13 @@ de:
           oee: OEE
           performance: Leistung
           quality: Qualität
+      ooe:
+        index:
+          all_operators: Alle Maschinenbediener
+          availability: Verfügbarkeit
+          ooe: OOE
+          performance: Leistung
+          quality: Qualität
       product_categories:
         index:
           all_machines: Alle Maschinen / Anlagen
@@ -1242,6 +1250,7 @@ de:
         navigation:
           machines: Maschinen / Anlagen
           oee: OEE
+          ooe: OOE
           product_categories: Produktkategorien
           products: Produkte
           semi_finished: Halbfabrikate

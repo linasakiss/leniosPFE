@@ -619,6 +619,7 @@ fr:
         index: Stations
       new: Ajouter
       oee: TRS
+      ooe: TRG
       orders:
         board: Tableaux De Commandes
         edit: Modifier
@@ -1215,6 +1216,13 @@ fr:
           oee: TRS
           performance: Performance
           quality: Qualité
+      ooe:
+        index:
+          all_operators: Tous les Opérateurs
+          availability: Disponibilité
+          ooe: TRG
+          performance: Performance
+          quality: Qualité
       product_categories:
         index:
           all_machines: Toutes Les machines
@@ -1242,6 +1250,7 @@ fr:
         navigation:
           machines: Machines / Lignes
           oee: TRS
+          ooe: TRG
           product_categories: Catégorie/Famille d'articles
           products: Articles finis
           semi_finished: Semi finis
