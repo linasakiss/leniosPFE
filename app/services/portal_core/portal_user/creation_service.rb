@@ -16,6 +16,7 @@ module PortalCore
               @user.password = @invite_password
               @user.password_changed = false
               @user.add_role(:supply)
+              @user.language = 'fr'
               @user.pending = true if User.active.any? # !SECURITY! Set user as pending if the company has active users
               unless @user.save
                 add_error @user.errors.full_messages.join(', ')

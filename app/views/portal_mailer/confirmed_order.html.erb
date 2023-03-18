@@ -16,7 +16,7 @@
       </li>
       <% end %>
       <br>
-      <%= t('.due_date')%>: <%= l(Date.parse(@portal_order&.duedate), format: :short) if @portal_order&.duedate%>
+      <%= t('.due_date')%>: <%= I18n.l((@portal_order&.duedate), format: :short) if @portal_order&.duedate%>
   </ul>
   <br>
     <%= t('.portel_link') %>: 

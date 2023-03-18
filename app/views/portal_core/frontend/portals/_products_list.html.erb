@@ -5,11 +5,9 @@
     <% end %>
   </div>
   <div class="panel-body portal-products-list">
-    <div class="row">
+    <div class="grid grid-cols-1 md:grid-cols-2 ">
       <% @portal.portal_products_with_instances.each do |portal_product| %>
-        <div class="col s12 m6">
-          <%= render 'portal_core/frontend/portals/portal_product',  portal_product: portal_product %>
-        </div>
+          <%= render 'portal_core/frontend/portals/portal_product', portal_product: portal_product %>
       <% end %>
     </div>
   </div>

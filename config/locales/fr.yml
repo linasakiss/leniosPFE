@@ -141,7 +141,7 @@ fr:
         customer: Client
         delivery_geolocation: Localisation de livraison
         demand_line_items: Articles commandés
-        duedate: Délais de livraison
+        duedate: Délais
         note: Notice
         number: Numéro
         step: statut

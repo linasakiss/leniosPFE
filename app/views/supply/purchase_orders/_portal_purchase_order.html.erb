@@ -10,7 +10,7 @@
     </span>
     <% if portal_purchase_order.duedate %>
       <%= t('activerecord.attributes.order.duedate') %>:
-      <span class="badge white-text <%= duedate_to_color(portal_purchase_order.duedate) %>"><%= l(portal_purchase_order&.duedate, format: "%d %b") %></span>
+      <span class=" inline-block badge white-text <%= duedate_to_color(portal_purchase_order.duedate) %>"><%= l(portal_purchase_order&.duedate, format: "%d %b") %></span>
     <% end %>
   </div>
   <div class="card-action">

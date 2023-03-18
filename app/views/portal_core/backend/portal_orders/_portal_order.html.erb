@@ -4,7 +4,7 @@
     <span class="card-title activator"><%= portal_order.portal.supplier_customer.name %><i class="material-icons right">more_vert</i><span class="activator new badge light-blue white-text" data-badge-caption="<%= t('.items') %>" ><%= portal_order.portal_order_items.count %></span></span>
     <% if portal_order.duedate %>
       <%= t('activerecord.attributes.portal_order.duedate') %>: <br class="hide-on-med-and-up">
-      <span class="badge white-text <%= duedate_to_color(portal_order.duedate) %>"><i class="material-icons left">access_time</i><%= l(portal_order&.duedate, format: "%d %b") %></span>
+      <span class="inline-block py-2 badge white-text <%= duedate_to_color(portal_order.duedate) %>"><i class="material-icons left">access_time</i><%= l(portal_order&.duedate, format: "%d %b") %></span>
     <% end %>
   </div>
   <div class="card-action">

@@ -69,7 +69,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
       expect(page).to have_text('100')
       click_button 'commit'
     end
-    expect(page).to have_text('The Order was sent successfully')
+    expect(page).to have_text('La commande a été envoyée avec succès')
 
     # #Confirming the order
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
