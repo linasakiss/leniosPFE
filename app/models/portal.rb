@@ -10,9 +10,9 @@ class Portal < ApplicationRecord
 
   after_commit :create_supplier_for_customer, on: :create
 
-  def portal_products_with_instances
+  def portal_products_with_instances(params)
     result = []
-    pps = portal_products.order(id: :asc)
+    pps = portal_products.filtered_params(params).order(id: :asc)
     pps_uuids = pps.pluck(:product_uuid)
     Apartment::Tenant.switch(supplier.subdomain) do
       Product.where(uuid: pps_uuids).each_with_index do |product, _i|
@@ -54,8 +54,11 @@ class Portal < ApplicationRecord
     end
   end
 
+
+
   def self.filtred_params(params)
     result = current_scope || self
+
     if params
       customer_uuid = Customer.where('name iLIKE ?', "%#{params}%").pluck(:uuid)
       result.where(supplier_customer_id: customer_uuid)
@@ -63,4 +66,7 @@ class Portal < ApplicationRecord
       result
     end
   end
+
+
+
 end

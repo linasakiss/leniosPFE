@@ -118,5 +118,7 @@ module Manufacturing
     def production_custom_properties
       @custom_properties = CustomProperty.where(related_model: 'Production')
     end
+
+
   end
 end
