@@ -2,6 +2,12 @@
   .product-card{
     z-index: 0 !important;
     width: auto;
+    margin: 0 !important;
+
+
+    .card{
+      max-width: none !important;
+    }
 
     .card-image{
       height: 320px;
