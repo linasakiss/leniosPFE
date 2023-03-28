@@ -10,9 +10,9 @@ class Portal < ApplicationRecord
 
   after_commit :create_supplier_for_customer, on: :create
 
-  def portal_products_with_instances(params)
+  def portal_products_with_instances(params, subdomain = 'public')
     result = []
-    pps = portal_products.filtered_params(params).order(id: :asc)
+    pps = portal_products.filtered_params(params, subdomain).order(id: :asc)
     pps_uuids = pps.pluck(:product_uuid)
     Apartment::Tenant.switch(supplier.subdomain) do
       Product.where(uuid: pps_uuids).each_with_index do |product, _i|

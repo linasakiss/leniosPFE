@@ -5,14 +5,14 @@ class PortalProduct < ApplicationRecord
   validates :product_uuid, presence: true, uniqueness: { scope: :portal, message: :has_already_product }
   has_many :portal_order_items, dependent: :nullify
 
-  def self.filtered_params(params)
+  def self.filtered_params(params, subdomain = 'public')
     result = current_scope || self
     return result if params.nil?
-
     if params[:search].present?
-      result = result.where('product_uuid ILIKE :search', search: "%#{params[:search].strip}%")
+      Apartment::Tenant.switch!(subdomain) do
+        result = result.joins(:product).where("products.name  ILIKE :search OR products.reference ILIKE :search OR products.code ILIKE :search", search: "%#{params[:search].strip}%") if params[:search].present?
+      end
     end
-
     result
   end
 

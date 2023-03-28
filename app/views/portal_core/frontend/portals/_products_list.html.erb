@@ -15,7 +15,7 @@
 
   <div class="panel-body portal-products-list">
     <div class="grid grid-cols-1 md:grid-cols-2 ">
-      <% @portal.portal_products_with_instances(params).each do |portal_product| %>
+      <% @portal.portal_products_with_instances(params, @portal.supplier.subdomain).each do |portal_product| %>
           <%= render 'portal_core/frontend/portals/portal_product', portal_product: portal_product %>
       <% end %>
     </div>
