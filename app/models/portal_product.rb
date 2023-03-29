@@ -8,9 +8,10 @@ class PortalProduct < ApplicationRecord
   def self.filtered_params(params, subdomain = 'public')
     result = current_scope || self
     return result if params.nil?
+
     if params[:search].present?
       Apartment::Tenant.switch!(subdomain)
-      result = result.joins(:product).where("products.name  ILIKE :search OR products.reference ILIKE :search OR products.code ILIKE :search", search: "%#{params[:search].strip}%") if params[:search].present?
+      result = result.joins(:product).where('products.name  ILIKE :search OR products.reference ILIKE :search OR products.code ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
     end
     result
   end

@@ -54,8 +54,6 @@ class Portal < ApplicationRecord
     end
   end
 
-
-
   def self.filtred_params(params)
     result = current_scope || self
 
@@ -66,7 +64,4 @@ class Portal < ApplicationRecord
       result
     end
   end
-
-
-
 end
