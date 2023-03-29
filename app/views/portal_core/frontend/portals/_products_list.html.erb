@@ -12,12 +12,11 @@
     </div>
   </div>
 
-  <div class="row align center"><%= will_paginate @productions %></div>
 
   <div class="panel-body portal-products-list">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <% @portal.portal_products_with_instances(params, @portal.supplier.subdomain).each do |portal_product| %>
-          <%= render 'portal_core/frontend/portals/portal_product', portal_product: portal_product %>
+        <%= render 'portal_core/frontend/portals/portal_product', portal_product: portal_product %>
       <% end %>
     </div>
   </div>
