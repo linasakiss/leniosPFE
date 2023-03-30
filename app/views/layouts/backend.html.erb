@@ -26,7 +26,32 @@
           document.documentElement.classList.remove('dark')
       }
     </script>
+    
     <%= yield :head %>
+
+    <!-- Start Froged -->
+    <% if user_signed_in? && @current_company.subdomain == 'sarah' %>
+      <script>
+        window.frogedSettings = {
+          appId: "y9v5bp"
+        }
+      </script>
+      <script>
+        (function(){var a=document,b=window;if("function"!=typeof Froged){Froged=function(a,b,c){Froged.c(a,b,c)},Froged.q=[],Froged.c=function(a,b,c){Froged.q.push([a,b,c])},fg_data={hooks:{}};var c=function(){var b=a.createElement("script");b.type="text/javascript",b.async=!0,b.src="https://y9v5bp.sdk.froged.com";var c=a.getElementsByTagName("script")[0];c.parentNode.insertBefore(b,c)};"complete"===a.readyState?c():window.attachEvent?b.attachEvent("onload",c):b.addEventListener("load",c,!1)}})()
+        Froged('set', {
+          userId: '<%= current_user.uuid %>',
+          email : '<%= current_user.email %>',
+          firstname: '<%= current_user.firstname %>',
+          lastname: '<%= current_user.lastname %>',
+          account: {
+            accountId: '<%= @current_company.subdomain %>',
+            name: '<%= @current_company.name %>',
+          }
+        });
+      </script>
+    <% end %>
+    <!-- End Froged -->
+
   </head>
 
   <div class="bg-red-500 ">
