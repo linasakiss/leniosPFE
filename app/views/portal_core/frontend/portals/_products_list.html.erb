@@ -3,12 +3,27 @@
     <% Apartment::Tenant.switch(@portal.supplier.subdomain) do %>
       <%= image_tag portal_external_image(@portal, @portal.supplier.logo), width: '180px' if @portal.supplier.logo.attached? %>
     <% end %>
-  </div>
-  <div class="panel-body portal-products-list">
-    <div class="grid grid-cols-1 md:grid-cols-2 ">
-      <% @portal.portal_products_with_instances.each do |portal_product| %>
-          <%= render 'portal_core/frontend/portals/portal_product', portal_product: portal_product %>
+    <div class="lg:absolute top-6 right-4 max-w-xs">
+      <%= render 'partials/panel_search', path: portal_frontend_path,  method: :get do %>
+      <%= label_tag :search, "Search for a product:" %>
+      <%= text_field_tag :search %>
+      <%= submit_tag "Search" %>
       <% end %>
     </div>
   </div>
+
+  <div class="row align center"   >
+    <%=  will_paginate @portal_products%>
+  </div>
+
+  <div class="panel-body portal-products-list">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <% @portal_products.each do |portal_product| %>
+        <%= render  partial: 'portal_core/frontend/portals/portal_product', locals: { portal_product: portal_product } %>
+      <% end %>
+    </div>
+  </div>
+    <div class="row align center"   >
+    <%=  will_paginate @portal_products%>
+  </div>  
 </div>

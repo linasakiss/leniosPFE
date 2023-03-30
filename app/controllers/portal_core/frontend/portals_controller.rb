@@ -2,10 +2,12 @@ module PortalCore
   module Frontend
     class PortalsController < PortalFrontendController
       before_action :find_supplier_company, :find_portal, :permit_user_access
+      require 'will_paginate/array'
 
       def show
         invitation_accepted
         @portal_order = @portal.portal_orders.cart.last || @portal.portal_orders.new
+        @portal_products = @portal.portal_products_with_instances(params, @portal.supplier.subdomain).paginate(page: params[:page], per_page: 10)
       end
 
       private

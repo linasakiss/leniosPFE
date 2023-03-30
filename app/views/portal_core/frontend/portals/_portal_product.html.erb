@@ -4,6 +4,7 @@
       <div class="card-image" style="background-image:url('<%= portal_external_image(@portal, portal_product.product.picture) %>')">
       </div>
     <% end %>
+    
     <div class="card-content center-align">
       <span class="card-title">
         <%= portal_product.product.name %>
@@ -46,13 +47,6 @@
           <%= f.submit 'OK', class: "bg-blue-500 add-to-cart btn-floating #{'disabled' if action_name == 'preview'}" %>
         </div>
       <% end %>
-
     </div>
   </div>
 </div>
-
-<script>
-  $(document).ready(function(){
-    $('.materialboxed').materialbox();
-  })
-</script>
