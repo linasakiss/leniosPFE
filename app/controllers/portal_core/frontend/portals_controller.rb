@@ -6,7 +6,7 @@ module PortalCore
       def show
         invitation_accepted
         @portal_order = @portal.portal_orders.cart.last || @portal.portal_orders.new
-        @portal_products = @portal.portal_products_with_instances(params, @portal.supplier.subdomain).paginate(page: params[:page], per_page: 5 )
+        @portal_products = @portal.portal_products_with_instances(params, @portal.supplier.subdomain).paginate(page: params[:page], per_page: 5)
       end
 
       private
