@@ -20,7 +20,7 @@ RSpec.describe 'Company management', type: :system, js: true do
     fill_in 'company[email]', with: 'leanios@company.com'
     fill_in 'company[phone_number]', with: '123456789'
 
-    within '.actions' do
+    within "##{dom_id(@current_company)}" do
       click_button 'commit'
     end
 

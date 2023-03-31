@@ -8,14 +8,19 @@
     <br>
     <div class="col s12 m6 offset-m3">
     	<div class="panel ">
-            <div class="panel-heading">
-                <h4><%= t('.edit_company')%></h4>
-            </div>
-            <div class="panel-body">
-                  <%= render 'form' %>
-            </div>
+            <%= turbo_frame_tag @current_company do %>
+                <div class="panel-heading">
+                    <h4><%= t('.edit_company')%></h4>
+                </div>
+                <div class="panel-body">
+                    <%= render 'form' %>
+                    <div class="my-2">
+                        <%= link_to t('.back'), company_path(@current_company) %>
+                    </div>
+                </div>
+            <% end %>
         </div>
         <br>
-        <%= link_to t('.back'), company_path(@current_company) %>
+        
     </div>
 </div>

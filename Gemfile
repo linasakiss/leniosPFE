@@ -9,6 +9,8 @@ end
 
 gem 'active_model_serializers', '~> 0.10.13'
 
+gem 'babel-transpiler'
+
 gem 'influxdb-client'
 
 gem 'influxdb-client-apis'
@@ -49,8 +51,6 @@ gem 'puma', '>= 5.6.4'
 
 gem 'cssbundling-rails'
 
-gem 'uglifier', '>= 1.3.0'
-
 gem 'capybara'
 
 gem 'chartkick', '>= 3.2.0'
@@ -81,7 +81,9 @@ gem 'recaptcha'
 
 gem 'render_async'
 
-gem 'turbolinks', '~> 5'
+gem 'importmap-rails'
+
+gem 'turbo-rails'
 
 gem 'jbuilder', '~> 2.11', '>= 2.11.5'
 
@@ -160,3 +162,8 @@ group :test do
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
+
+# Use Redis for Action Cable
+gem 'redis', '~> 4.0'
+
+gem 'terser', '~> 1.1'

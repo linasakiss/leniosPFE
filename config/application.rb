@@ -53,5 +53,12 @@ class Application < Rails::Application
     user_name: ENV['SMTP_SERVER_USER_NAME'],
     password: ENV['SMTP_SERVER_PASSWORD']
   }
+
+  config.after_initialize do
+    # to make it wwork with legacy JS
+    # use this for turbo-rails version 0.8.2 or later:
+    config.assets.precompile -= Turbo::Engine::PRECOMPILE_ASSETS
+  end
+
   config.action_view.annotate_rendered_view_with_filenames = true
 end

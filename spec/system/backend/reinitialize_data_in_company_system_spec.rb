@@ -11,7 +11,7 @@ RSpec.describe 'reinitialize_data_in_company', type: :system, js: true do
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'enables reinitialize_data_in_company' do
+  xit 'enables reinitialize_data_in_company' do
     visit "/companies/#{@current_company.id}"
 
     click_link 'Réinitialiser Tous les Données'

@@ -10,7 +10,6 @@ module.exports = {
     './app/views/**/*.{erb,haml,html,slim}',
     './app/views/**/**/*.{erb,haml,html,slim}',
     './app/views/**/**/**/*.{erb,haml,html,slim}',
-    './node_modules/flowbite/**/*.js',
     './app/assets/stylesheets/*'
   ],
   theme: {

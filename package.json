@@ -1,6 +1,7 @@
 {
   "dependencies": {
-    "flowbite": "^1.5.3",
+    "@hotwired/turbo-rails": "^7.2.5",
+    "install": "^0.13.0",
     "sass": "^1.55.0"
   },
   "scripts": {

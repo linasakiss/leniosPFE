@@ -12,13 +12,13 @@
 
   <div class="input-field " >
     <i class="material-icons prefix">bookmark_border</i>
-    <%= f.label :nom %>
+    <%= f.label :nom, class: 'active' %>
     <%= f.text_field :name %>
   </div>
 
   <div class="input-field" >
     <i class="material-icons prefix">home</i>
-    <%= f.label :Description %>
+    <%= f.label :description, class: 'active'  %>
     <%= f.text_field :description, class: 'autocomplete', id: 'autocomplete-input' %>
   </div>
 
@@ -65,5 +65,7 @@
     <%= f.submit class: 'btn' %>
   </div>
 
-  <br>
+  <script>
+      M.AutoInit();
+  </script>
 <% end %>
