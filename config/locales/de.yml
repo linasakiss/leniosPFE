@@ -2319,7 +2319,6 @@ de:
         back: Zurück
         error: Wir konnten Ihre Datei leider nicht hochladen. Bitte versuchen Sie es noch einmal, indem Sie die Datei erneut auswählen.
         import: Importieren
-        note: Importieren Sie die Excel-Dateien, indem Sie in der ersten Spalte die Produktreferenz und in der zweiten Spalte die Produktbezeichnung eingeben
         title: Artikel aus einer externen Datei importieren
     warehouses:
       overview:

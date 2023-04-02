@@ -24,7 +24,14 @@ Rails.application.routes.draw do
         get 'who_are_we', to: 'pages#who_are_we'
         get 'cookies_consent', to: 'pages#cookies_consent'
         get 'impressum', to: 'pages#impressum'
-        resources :partner_requests, only: %i[new create]
+        resources :partner_requests, only: %i[new]
+      end
+    end
+
+    # usecsv importers
+    resources :usecsv_importers, only: %i[] do
+      collection do
+        post 'import_products'
       end
     end
   end
@@ -65,6 +72,14 @@ Rails.application.routes.draw do
 
     I18n.available_locales.each do |lcl|
       get "/#{lcl}", to: redirect('/')
+    end
+
+    scope module: :frontend do
+      resources :usecsv_importers, only: %i[] do
+        collection do
+          post 'import_products'
+        end
+      end
     end
 
     ## PORTAL

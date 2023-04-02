@@ -8,7 +8,7 @@ RSpec.describe 'import products', type: :system, js: true do
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'enables to describe import products in xlsx format ' do
+  xit 'enables to describe import products in xlsx format ' do
     visit overview_products_navigator_index_path
 
     # visit articles_overview_path

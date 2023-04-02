@@ -2319,7 +2319,6 @@ pt:
         back: Retornar
         error: Estamos impedindo que você carregue seu arquivo. Tente novamente selecionando o arquivo novamente
         import: Importar
-        note: Importe os arquivos .xls ou .xlsx colocando a referência do produto na 1ª coluna e a designação do produto na 2ª coluna
         title: Importar produtos de um arquivo externo
     warehouses:
       overview:

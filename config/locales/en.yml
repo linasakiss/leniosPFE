@@ -2319,7 +2319,6 @@ en:
         back: Return
         error: We are preventing you from uploading your file, please try again by selecting the file again
         import: Import
-        note: Import the .xls or .xlsx files by putting the product reference in the 1st column and the product designation in the 2nd column
         title: Import Products From an External File
     warehouses:
       overview:

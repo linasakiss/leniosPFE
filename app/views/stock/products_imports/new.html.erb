@@ -4,6 +4,8 @@
     <%= bc_link t('backend.breadcrumb.products.import_products') %>
 <% end %>
 
+<script src="https://unpkg.com/@usecsv/js/build/index.umd.js"></script>
+
 <div class="row">
   <br>
   <div class="col s12 m8 offset-m2">
@@ -12,10 +14,6 @@
         <h4> <%= t('.title') %> </h4>
       </div>
       <div class="panel-body">
-        <p class="text-center mb-8 p-4  rounded-xl bg-orange-100 dark:bg-darkelement dark:border dark:border-amber-600">
-          <%=t('.note') %>
-        </p>
-
         <%= form_with scope: :products_import, url: products_imports_path, class: 'my-4 text-center' do |f| %>
           <% if @products_import.errors.any? %>
             <%= pluralize(@products_import.errors.count, "error") %> <%= t('.error') %>
@@ -28,31 +26,48 @@
           
           <div class="col s12 m4 mb-1" >
             <label >
-            <%= f.check_box :is_component%>
+            <%= f.check_box :is_component,  id: 'is-component' %>
             <span> <b><%= f.label :is_component, t('activerecord.attributes.product.is_component') %></b></span>
             </label>
           </div>
 
           <div class="col s12 m4 mb-1">
               <label>
-                <%= f.check_box :is_semi_finished %>
+                <%= f.check_box :is_semi_finished,  id: 'is-semi-finished'  %>
                 <span> <b>  <%= f.label :is_semi_finished, t('activerecord.attributes.product.is_semi_finished') %></b></span>
             </label>
           </div>
           
           <div class="col s12 m4 mb-1">
             <label>
-                <%= f.check_box :is_final_product %>
+                <%= f.check_box :is_final_product, id: 'is-final-product' %>
                 <span> <b>  <%= f.label :is_final_product, t('activerecord.attributes.product.is_final_product') %></b></span>
             </label>
           </div>
-          <br>
-          <br>
-          <%= f.file_field :file, required: true, accept: ".xls,.xlsx" %>
-          <%= f.submit t('.import'), class: "btn mt-4" %>
+          <button type="button" id="import-products-button" class="btn mt-4" onclick="importData()">
+            <%= t('.import') %>
+          </button>
         <% end %>
       </div>
     </div>
     <%= link_to t('.back'), overview_products_navigator_index_path, class: 'dark:text-gray-300' %>
   </div>
 </div>
+<script>
+  function importData() {
+    var is_component = document.querySelector('#is-component').checked;
+    var is_semi_finished = document.querySelector('#is-semi-finished').checked;
+    var is_final_product = document.querySelector('#is-final-product').checked;
+    useCsvPlugin({
+      importerKey: "3ef04d6a-eeac-41ca-ad02-6f66685ec577",
+      user: { userId: "<%= current_user.uuid %>" },
+      metadata: { 
+        subdomain: "<%= @current_company.subdomain %>",
+        is_component: is_component,
+        is_semi_finished: is_semi_finished,
+        is_final_product: is_final_product
+      }
+      
+    });
+  }
+</script>
