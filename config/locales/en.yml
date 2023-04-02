@@ -574,6 +574,7 @@ en:
       update:
         notice: Settings have been saved successfully!
     breadcrumb:
+      add_sensor: add sensor
       app:
         edit: Edit
         index: List of apps
@@ -612,6 +613,7 @@ en:
         new: New
       inventory_items:
         new: Add Item
+      list_sensor: list sensors
       machines:
         dashboard: Dashboard
         edit: Edit
@@ -650,6 +652,7 @@ en:
         semi_finished: Semi-finished products
       purchase_orders:
         board: Supply orders
+      sensor: sensor
       smart_planner:
         index: Smart Planner
       suppliers:
@@ -998,6 +1001,26 @@ en:
         product_updated: the article has been updated successfully
       update_picture:
         notice: Item image has been successfully updated
+    sensors:
+      form:
+        add_sensor: add sensor
+      header:
+        machine_id: Machine ID
+        name: name
+        sensor_type: sensor type
+        status: status
+        type: type
+        uuid: uuid
+      index:
+        add_sensor: add sensor
+        machine_id: machine ID
+        panel_heading: panel_heading
+        view_details: view_details
+      search:
+        search: search
+      show:
+        confirm: confirm
+        sensor: sensor
     service_worker:
       offline:
         no_internet_connection: No internet connection! Please check your device connectivity

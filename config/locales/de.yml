@@ -574,6 +574,7 @@ de:
       update:
         notice: Die Parameter wurden erfolgreich gespeichert!
     breadcrumb:
+      add_sensor: Sensor hinzufügen
       app:
         edit: Bearbeiten
         index: Liste der Anwendungen
@@ -612,6 +613,7 @@ de:
         new: Neu
       inventory_items:
         new: Artikel hinzufügen
+      list_sensor: Listensensor
       machines:
         dashboard: Dashboard
         edit: Bearbeiten
@@ -650,6 +652,7 @@ de:
         semi_finished: Halbfabrikate
       purchase_orders:
         board: Beschaffungsauftrag
+      sensor: Sensor
       smart_planner:
         index: Smart Planner
       suppliers:
@@ -998,6 +1001,26 @@ de:
         product_updated: Der Artikel wurde erfolgreich aktualisiert
       update_picture:
         notice: Das Artikelbild wurde erfolgreich aktualisiert
+    sensors:
+      form:
+        add_sensor: Sensor hinzufügen
+      header:
+        machine_id: Maschinen ID
+        name: name
+        sensor_type: Sensorart
+        status: status
+        type: typ
+        uuid: uuid
+      index:
+        add_sensor: Sensor hinzufügen
+        machine_id: Maschinen ID
+        panel_heading: Panel-Überschrift
+        view_details: Einzelheiten anzeigen
+      search:
+        search: suchen
+      show:
+        confirm: bestätigen
+        sensor: sensor
     service_worker:
       offline:
         no_internet_connection: Bitte prüfen sie Ihre Internetverbindung

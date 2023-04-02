@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_03_02_183442) do
+ActiveRecord::Schema.define(version: 2023_03_19_090902) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -178,6 +178,12 @@ ActiveRecord::Schema.define(version: 2023_03_02_183442) do
     t.index ["production_id"], name: "index_consumed_articles_on_production_id"
   end
 
+  create_table "counters", force: :cascade do |t|
+    t.float "value"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "custom_properties", force: :cascade do |t|
     t.string "label"
     t.string "internal_name"
@@ -292,6 +298,12 @@ ActiveRecord::Schema.define(version: 2023_03_02_183442) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "energies", force: :cascade do |t|
+    t.float "consumption_energy"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "formulas", force: :cascade do |t|
@@ -632,6 +644,17 @@ ActiveRecord::Schema.define(version: 2023_03_02_183442) do
     t.jsonb "permitted_actions", default: "{}", null: false
     t.index ["name", "resource_type", "resource_id"], name: "index_roles_on_name_and_resource_type_and_resource_id"
     t.index ["resource_type", "resource_id"], name: "index_roles_on_resource_type_and_resource_id"
+  end
+
+  create_table "sensors", force: :cascade do |t|
+    t.string "name"
+    t.integer "machine_id"
+    t.string "uuid"
+    t.string "type"
+    t.string "sensor_type"
+    t.string "status"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "subscription_types", force: :cascade do |t|

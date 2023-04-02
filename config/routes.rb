@@ -255,6 +255,9 @@ Rails.application.routes.draw do
       end
 
       resources :associations, except: %i[index show]
+      resources :sensors
+      resources :energies
+      resources :counters
 
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end

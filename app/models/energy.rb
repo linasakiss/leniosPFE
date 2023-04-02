@@ -1,0 +1,2 @@
+class Energy < Sensor
+end

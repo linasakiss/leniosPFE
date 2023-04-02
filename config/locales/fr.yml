@@ -574,6 +574,7 @@ fr:
       update:
         notice: Les paramètres ont été sauvegardés avec succés!
     breadcrumb:
+      add_sensor: Ajouter capteur
       app:
         edit: Modifier
         index: Liste des applications
@@ -612,6 +613,7 @@ fr:
         new: Nouvelle
       inventory_items:
         new: Ajouter article
+      list_sensor: liste des capteurs
       machines:
         dashboard: Dashboard
         edit: Modifier
@@ -650,6 +652,7 @@ fr:
         semi_finished: Produits semi finis
       purchase_orders:
         board: Commandes d'approvisionnement
+      sensor: capteur
       smart_planner:
         index: Smart Planner
       suppliers:
@@ -998,6 +1001,26 @@ fr:
         product_updated: l'article a été mis a jour avec succès
       update_picture:
         notice: L'image de l'article a été actualisée avec succés
+    sensors:
+      form:
+        add_sensor: Ajouter capteur
+      header:
+        machine_id: macine id
+        name: nom
+        sensor_type: type de capteur
+        status: etat
+        type: type
+        uuid: uuid
+      index:
+        add_sensor: Ajouter capteur
+        machine_id: id de la machine
+        panel_heading: painel_heading
+        view_details: voir la details
+      search:
+        search: rechercher
+      show:
+        confirm: confirmer
+        sensor: capteur
     service_worker:
       offline:
         no_internet_connection: Pas de connection internet ! Veuillez vérifier la connectivité de votre appareil
