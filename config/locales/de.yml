@@ -208,6 +208,7 @@ de:
         defective_weight_kg: Gewicht nicht konform (in kg)
         duration: Laufzeit Maschine
         global_waste: Produkt / Maschinenabfall oder Schrott (in kg)
+        labor_productivity_rate: Arbeitsproduktivitätsrate
         labor_time: Arbeitszeit
         machine: Station / Kette
         number: Losnummer

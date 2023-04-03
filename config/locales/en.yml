@@ -208,6 +208,7 @@ en:
         defective_weight_kg: Non-conforming Weight (in kg)
         duration: Machine Duration
         global_waste: Product / Machine Waste or Scrap (in kg)
+        labor_productivity_rate: labor productivity rate
         labor_time: Labor Time
         machine: Machine / Line
         number: Prod. No.

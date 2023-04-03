@@ -208,6 +208,7 @@ pt:
         defective_weight_kg: Peso não conforme (em kg)
         duration: Duração da Máquina
         global_waste: Resíduos ou Sucata de Produto / Máquina (em kg)
+        labor_productivity_rate: Taxa de produtividade laboral
         labor_time: Duração do Trabalho
         machine: Máquina / Linha
         number: Lote N º.

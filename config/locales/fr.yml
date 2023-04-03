@@ -208,6 +208,7 @@ fr:
         defective_weight_kg: Poids Non Conforme (en kg)
         duration: Durée Machine
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
+        labor_productivity_rate: Taux de productivité de la MOD
         labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
         number: N° Lot
