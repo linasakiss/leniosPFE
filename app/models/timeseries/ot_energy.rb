@@ -9,11 +9,11 @@ module Timeseries
       'ot_energy'
     end
 
-    def where_consommation(production, params = {})
+    def where_consommation(date_since, date_till, params = {})
       query = "from(bucket: \"#{@company_subdomain}\")
-      |> range(start: #{(production.date - production.duration.hours).utc.iso8601}, stop: #{production.date.utc.iso8601})
-      |> filter(fn: (r) => r[\"_measurement\"] == \"#{name}\")
-      "
+               |> range(start: #{date_since.utc.iso8601}, stop: #{date_till.utc.iso8601})
+               |> filter(fn: (r) => r[\"_measurement\"] == \"#{name}\")"
+
       params.each do |key, value|
         query += "|> filter(fn: (r) => r[\"#{key}\"] == \"#{value}\")"
       end

@@ -603,6 +603,7 @@ de:
         index: Liste der Ursachen für Ausfallzeit
         new: Neu
       edit: Bearbeiten
+      energy: Energie
       goals:
         history: Verlauf
         index: Ziele
@@ -828,7 +829,7 @@ de:
       index:
         bi: BUSINESS INTELLIGENCE
         bi_center: Leistungsanalyse
-        iot: IoT (bald verfügbar)
+        iot: IoT
         iot_management: Datenerfassung
         manufacturing: PRODUKTION
         manufacturing_management: Produktionssteuerung
@@ -1007,21 +1008,21 @@ de:
         add_sensor: Sensor hinzufügen
       header:
         machine_id: Maschinen ID
-        name: name
+        name: Name
         sensor_type: Sensorart
-        status: status
-        type: typ
-        uuid: uuid
+        status: Status
+        type: Typ
+        uuid: Uuid
       index:
         add_sensor: Sensor hinzufügen
         machine_id: Maschinen ID
-        panel_heading: Panel-Überschrift
+        sensors: Sensoren
         view_details: Einzelheiten anzeigen
       search:
-        search: suchen
+        search: Suchen
       show:
-        confirm: bestätigen
-        sensor: sensor
+        confirm: Bestätigen
+        sensor: Sensor
     service_worker:
       offline:
         no_internet_connection: Bitte prüfen sie Ihre Internetverbindung
@@ -1272,6 +1273,7 @@ de:
           all_operators: Alle Maschinenbediener
       shared:
         navigation:
+          energy: Energie
           machines: Maschinen / Anlagen
           oee: OEE
           ooe: OOE

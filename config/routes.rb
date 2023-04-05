@@ -318,6 +318,11 @@ Rails.application.routes.draw do
         resources :product_categories, only: [:index]
         resources :oee, only: [:index]
         resources :ooe, only: [:index]
+        resources :energy do
+          collection do
+            get :general_counter_energy, controller: :energy
+          end
+        end
       end
     end
 

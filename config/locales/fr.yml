@@ -603,6 +603,7 @@ fr:
         index: Liste des types d'arrêt
         new: Nouveau
       edit: Modifier
+      energy: Energie
       goals:
         history: Historique
         index: Objectifs
@@ -828,7 +829,7 @@ fr:
       index:
         bi: BUSINESS INTELLIGENCE
         bi_center: Analyse des Performances
-        iot: IoT (Bientôt disponible)
+        iot: IoT
         iot_management: Acquisition des Données
         manufacturing: PRODUCTION
         manufacturing_management: Gestion de Production
@@ -1006,22 +1007,22 @@ fr:
       form:
         add_sensor: Ajouter capteur
       header:
-        machine_id: macine id
-        name: nom
-        sensor_type: type de capteur
-        status: etat
-        type: type
-        uuid: uuid
+        machine_id: Macine id
+        name: Nom
+        sensor_type: Type de capteur
+        status: Etat
+        type: Type
+        uuid: Uuid
       index:
         add_sensor: Ajouter capteur
-        machine_id: id de la machine
-        panel_heading: painel_heading
-        view_details: voir la details
+        machine_id: Id de la machine
+        sensors: Capteurs
+        view_details: Voir la details
       search:
-        search: rechercher
+        search: Rechercher
       show:
-        confirm: confirmer
-        sensor: capteur
+        confirm: Confirmer
+        sensor: Capteur
     service_worker:
       offline:
         no_internet_connection: Pas de connection internet ! Veuillez vérifier la connectivité de votre appareil
@@ -1272,6 +1273,7 @@ fr:
           all_operators: Tous les Opérateurs
       shared:
         navigation:
+          energy: Energie
           machines: Machines / Lignes
           oee: TRS
           ooe: TRG

@@ -603,6 +603,7 @@ pt:
         index: Lista de tipos de parada
         new: Novo
       edit: Editar
+      energy: Energia
       goals:
         history: Histórico
         index: Metas
@@ -828,7 +829,7 @@ pt:
       index:
         bi: INTELIGÊNCIA DE NEGÓCIOS
         bi_center: Análise de Desempenho
-        iot: IoT (em breve)
+        iot: IoT
         iot_management: aquisição de dados
         manufacturing: PRODUÇÃO
         manufacturing_management: Gerenciamento de Produção
@@ -1007,21 +1008,21 @@ pt:
         add_sensor: Adicionar sensor
       header:
         machine_id: ID da máquina
-        name: nome
-        sensor_type: tipo de sensor
-        status: status
-        type: tipo
-        uuid: uuid
+        name: Nome
+        sensor_type: Tipo de sensor
+        status: Status
+        type: Tipo
+        uuid: Uuid
       index:
         add_sensor: Adicionar sensor
         machine_id: ID da máquina
-        panel_heading: painel_heading
-        view_details: ver detalhes
+        sensors: Sensores
+        view_details: Ver detalhes
       search:
-        search: procurar
+        search: Procurar
       show:
-        confirm: confirme
-        sensor: sensor
+        confirm: Confirme
+        sensor: Sensor
     service_worker:
       offline:
         no_internet_connection: Sem conexão com a internet! Verifique a conectividade do seu dispositivo
@@ -1272,6 +1273,7 @@ pt:
           all_operators: Todos os Operadores
       shared:
         navigation:
+          energy: Energia
           machines: Maquinário / Linhas
           oee: TRS
           ooe: TRG

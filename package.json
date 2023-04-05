@@ -2,7 +2,7 @@
   "dependencies": {
     "@hotwired/turbo-rails": "^7.2.5",
     "install": "^0.13.0",
-    "sass": "^1.55.0"
+    "sass": "^1.60.0"
   },
   "scripts": {
     "build:css": "bin/build-css"

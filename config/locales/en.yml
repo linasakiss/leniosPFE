@@ -603,6 +603,7 @@ en:
         index: List of Downtime Issues
         new: New
       edit: Edit
+      energy: Energy
       goals:
         history: Historical
         index: Goals
@@ -828,7 +829,7 @@ en:
       index:
         bi: BUSINESS INTELLIGENCE
         bi_center: Performance Analysis
-        iot: IoT (Coming soon)
+        iot: IoT
         iot_management: Data Acquisition
         manufacturing: PRODUCTION
         manufacturing_management: Production management
@@ -1004,24 +1005,24 @@ en:
         notice: Item image has been successfully updated
     sensors:
       form:
-        add_sensor: add sensor
+        add_sensor: Add sensor
       header:
         machine_id: Machine ID
-        name: name
-        sensor_type: sensor type
-        status: status
-        type: type
-        uuid: uuid
+        name: Name
+        sensor_type: Sensor type
+        status: Status
+        type: Type
+        uuid: Uuid
       index:
-        add_sensor: add sensor
-        machine_id: machine ID
-        panel_heading: panel_heading
-        view_details: view_details
+        add_sensor: Add sensor
+        machine_id: Machine ID
+        sensors: Sensors
+        view_details: View_details
       search:
-        search: search
+        search: Search
       show:
-        confirm: confirm
-        sensor: sensor
+        confirm: Confirm
+        sensor: Sensor
     service_worker:
       offline:
         no_internet_connection: No internet connection! Please check your device connectivity
@@ -1272,6 +1273,7 @@ en:
           all_operators: All Operators
       shared:
         navigation:
+          energy: Energy
           machines: Machines / Lines / Worktation
           oee: OEE
           ooe: OOE
