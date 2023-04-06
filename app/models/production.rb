@@ -374,7 +374,7 @@ class Production < ApplicationRecord
     return unless current_company.connected_factory
 
     ot_energy = Timeseries::OtEnergy.new(current_company.subdomain)
-    energy_datapoints = ot_energy.where_consommation(self, machine_id: machine_id)&.group_by { |point| point['name'] }
+    energy_datapoints = ot_energy.where_consommation(date - duration.hours, date, machine_id: machine_id)&.group_by { |point| point['name'] }
     sorted_energy_datapoints = energy_datapoints&.each_with_object({}) do |object, hash|
       hash[object[0]] = object[1].map { |energy_datapoint| [Time.zone.parse(energy_datapoint['_time']).to_s, energy_datapoint['_value'], energy_datapoint['unit']] }.sort_by { |timestamp, _value| timestamp }
     end
