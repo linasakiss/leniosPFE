@@ -432,6 +432,7 @@ class Production < ApplicationRecord
     return unless saved_changes.include?(:product_id)
 
     consumed_articles.destroy_all
+    wastes.destroy_all
   end
 
   def productivity_incl_downtimes
