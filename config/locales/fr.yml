@@ -2176,9 +2176,6 @@ fr:
           notice: Un e-mail d'invitation a été envoyé avec succès!
     frontend:
       cart:
-        add_to_cart:
-          alert: Erreur! L'article est déja sur la liste
-          notice: L'article a été ajouté á la commande
         submit_order:
           duedate_alert: Délais de livraison doit être dans les délais authorisés
           notice: La commande a été envoyée avec succès

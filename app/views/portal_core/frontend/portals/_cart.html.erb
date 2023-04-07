@@ -1,12 +1,15 @@
 <div class="portal-cart panel">
   <div class="panel-heading valign-wrapper">
     <h4><%= t('.order_overview') %></h4>
+    <a class="btn-floating btn-small bg-none mt-4 absolute right-4" onclick="importData()">
+      <%= icon('upload') %>
+    </a>
   </div>
   <div class="panel-body">
-    <% if @portal_order.errors.any? %>
+    <% if portal_order.errors.any? %>
         <div id="error_explanation">
           <ul>
-            <% @portal_order.portal_order_items.each do |poi| %>
+            <% portal_order.portal_order_items.each do |poi| %>
               <% poi.errors.full_messages.each do |message| %>
                   <li><%= message %></li>
               <% end %>
@@ -14,21 +17,23 @@
           </ul>
         </div>
     <% end %>
-    <% if @portal_order.portal_order_items.any? %>
+    <% if portal_order.portal_order_items.any? %>
       <div class="row">
         <ul class="collection col s12">
-          <% @portal_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
-            <li class="collection-item"> <small class="quantity"><%= formatted_number poi.quantity %></small> <%= poi.product.name.capitalize %><div class="secondary-content"> <%= link_to icon('clear', 'tiny red-text'), portal_remove_order_item_path(@portal.supplier.subdomain, poi.id), method: :delete, remote: true %></div> </li>
+          <% portal_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
+            <% if poi.id %>
+              <li class="collection-item"> <small class="quantity"><%= formatted_number poi.quantity %></small> <%= poi.product.name.capitalize %><div class="secondary-content"> <%= link_to icon('clear', 'tiny red-text'), portal_remove_order_item_path(portal.supplier.subdomain, poi.id), method: :delete, remote: true %></div> </li>
+            <% end %>
           <% end %>
         </ul>
       </div>
-      <%= form_with scope: :portal_order, url: portal_submit_order_path(@portal.supplier.subdomain, @portal_order) do |f| %>
+      <%= form_with scope: :portal_order, url: portal_submit_order_path(portal.supplier.subdomain, portal_order) do |f| %>
         <div class="row">
           <div class="input-field col s10 offset-s1">
               <i class="material-icons prefix">timer</i>
 
               <%= f.label :duedate, class: 'active' %>
-              <%= f.text_field :duedate, value: (Date.today + @portal.minimum_delivery_days.days).strftime('%d %b, %Y'),  class: 'datepicker', required: true %>
+              <%= f.text_field :duedate, value: (Date.today + portal.minimum_delivery_days.days).strftime('%d %b, %Y'),  class: 'datepicker', required: true %>
           </div>
           <div class="input-field col s10 offset-s1">
               <i class="material-icons prefix">note</i>
@@ -56,7 +61,18 @@
   $(document).ready(function(){
     $('.datepicker').datepicker({
       disableWeekends: true,
-      minDate: new Date("<%= (Date.today + @portal.minimum_delivery_days.days) %>")
+      minDate: new Date("<%= (Date.today + portal.minimum_delivery_days.days) %>")
     })
   });
+
+  function importData() {
+    useCsvPlugin({
+      importerKey: "770ee03c-74c0-43ce-bcf7-3093d23923af",
+      user: { userId: "<%= local_assigns[:user_uuid] || current_user&.uuid %>" },
+      metadata: { 
+        subdomain: "<%= portal.customer.subdomain %>",
+        portal_uuid: "<%= portal.uuid %>",
+      }
+    });
+  }
 </script>

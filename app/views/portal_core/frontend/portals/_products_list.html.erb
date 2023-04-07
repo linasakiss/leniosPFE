@@ -4,7 +4,7 @@
       <%= image_tag portal_external_image(@portal, @portal.supplier.logo), width: '180px' if @portal.supplier.logo.attached? %>
     <% end %>
     <div class="lg:absolute top-6 right-4 max-w-xs">
-      <%= render 'partials/panel_search', path: portal_frontend_path,  method: :get do %>
+      <%= render 'partials/panel_search', path: portal_frontend_path(@portal.supplier.subdomain),  method: :get do %>
       <%= label_tag :search, "Search for a product:" %>
       <%= text_field_tag :search %>
       <%= submit_tag "Search" %>
@@ -13,7 +13,7 @@
   </div>
 
   <div class="row align center"   >
-    <%=  will_paginate @portal_products%>
+    <%=  will_paginate @portal_products %>
   </div>
 
   <div class="panel-body portal-products-list">

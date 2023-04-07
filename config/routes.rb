@@ -29,9 +29,12 @@ Rails.application.routes.draw do
     end
 
     # usecsv importers
-    resources :usecsv_importers, only: %i[] do
-      collection do
-        post 'import_products'
+    scope module: :frontend do
+      resources :usecsv_importers, only: %i[] do
+        collection do
+          post 'import_products'
+          post 'import_portal_order_items'
+        end
       end
     end
   end
@@ -72,14 +75,6 @@ Rails.application.routes.draw do
 
     I18n.available_locales.each do |lcl|
       get "/#{lcl}", to: redirect('/')
-    end
-
-    scope module: :frontend do
-      resources :usecsv_importers, only: %i[] do
-        collection do
-          post 'import_products'
-        end
-      end
     end
 
     ## PORTAL

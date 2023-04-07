@@ -2176,9 +2176,6 @@ de:
           notice: Ihre Einladungsmail wurde erfolgreich gesendet
     frontend:
       cart:
-        add_to_cart:
-          alert: Fehler! Die Bestellliste enthält diesen Artikel bereits
-          notice: Der Artikel wurde zur Bestellung hinzugefügt
         submit_order:
           duedate_alert: Die Lieferzeiten müssen innerhalb des autorisierten Zeitraumes liegen
           notice: Die Bestellung wurde erfolgreich gesendet

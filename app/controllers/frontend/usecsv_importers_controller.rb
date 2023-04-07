@@ -20,10 +20,33 @@ module Frontend
       render json: {}, status: :ok
     end
 
+    def import_portal_order_items
+      portal_security_check!
+      find_portal_order
+      Apartment::Tenant.switch! @portal.supplier.subdomain
+      portal_order_items_params['rows'].each do |item|
+        product = item['code'] ? Product.find_by(code: item['code']) : Product.find_by(reference: item['reference'])
+        portal_product = @portal.portal_products.find_by(product_uuid: product.uuid) if product
+        if portal_product
+          @portal_order.portal_order_items.new(product_uuid: product.uuid, portal_product_id: portal_product.id, quantity: item['quantity'])
+        else
+          @portal_order.errors.add(:base, "Product with code or reference: #{item['code'] || item['reference']} , is not available in this portal")
+        end
+      end
+      @portal_order.save
+      logger.info @portal_order
+      Turbo::StreamsChannel.broadcast_update_to('portal_order_item_import', target: 'cart', partial: 'portal_core/frontend/portals/cart', locals: { portal: @portal, portal_order: @portal_order, user_uuid: data.dig('user', 'userId') })
+      render json: {}, status: :ok
+    end
+
     private
 
     def products_params
       params.require(:usecsv_importer).permit(rows: %i[reference name code], user: {}, metadata: {})
+    end
+
+    def portal_order_items_params
+      params.require(:usecsv_importer).permit(rows: %i[reference code quantity], user: {}, metadata: {})
     end
 
     def data
@@ -41,6 +64,21 @@ module Frontend
       Apartment::Tenant.switch! current_company.subdomain
       user = User.find_by(uuid: data.dig('user', 'userId'))
       return head(:forbidden) unless user&.has_role?(:administrator)
+    end
+
+    def portal_security_check!
+      @portal = Portal.find_by(uuid: data.dig('metadata', 'portal_uuid'))
+      return head(:forbidden) unless @portal
+
+      portal_user = @portal.portal_users.find_by(user_uuid: data.dig('user', 'userId'))
+      return head(:forbidden) unless portal_user
+    end
+
+    def find_portal_order
+      return @portal_order = @portal.portal_orders.find_by(uuid: params[:portal_order_uuid]) if params[:portal_order_uuid]
+      return @portal_order = @portal.portal_orders.cart.last if @portal.portal_orders.cart.any?
+
+      @portal_order = @portal.portal_orders.new
     end
   end
 end

@@ -6,12 +6,7 @@ module PortalCore
       def add_to_cart
         @portal_product = @portal.portal_products.find(portal_order_item_params[:portal_product_id])
         @portal_order.portal_order_items.new(portal_order_item_params)
-        if @portal_order.save
-          flash[:alert] = nil
-          flash[:notice] = t('.notice')
-        else
-          flash[:alert] = t('.alert')
-        end
+        @portal_order.save
       end
 
       def remove_from_cart

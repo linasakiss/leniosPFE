@@ -3,8 +3,8 @@
   <%= render 'portal_core/frontend/portals/products_list' %>
 </div>
 <div id="portal-cart" class="col s12">
-  <div class="cart-placeholder">
-    <%= render 'portal_core/frontend/portals/cart' %>
+  <div class="cart-placeholder" id="cart">
+    <%= render 'portal_core/frontend/portals/cart', portal_order: @portal_order, portal: @portal %>
   </div>
 </div>
 

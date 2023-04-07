@@ -2176,9 +2176,6 @@ pt:
           notice: Um e-mail de convite foi enviado com sucesso!
     frontend:
       cart:
-        add_to_cart:
-          alert: Erro! O item já está na lista
-          notice: O item foi adicionado ao pedido
         submit_order:
           duedate_alert: Os prazos de entrega devem estar dentro dos prazos autorizados
           notice: O comando foi enviado com sucesso

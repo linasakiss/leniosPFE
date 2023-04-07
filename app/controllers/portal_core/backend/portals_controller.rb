@@ -22,7 +22,7 @@ module PortalCore
       end
 
       def show
-        @portal_products = @portal.portal_products
+        @portal_products = @portal.portal_products.paginate(page: params[:page], per_page: 10)
         @portal_users = @portal.portal_users
       end
 
@@ -40,6 +40,7 @@ module PortalCore
 
       def preview
         @portal_order = @portal.portal_orders.new
+        @portal_products = @portal.portal_products_with_instances(params, @portal.supplier.subdomain).paginate(page: params[:page], per_page: 10)
         render 'portal_core/frontend/portals/show'
       end
 

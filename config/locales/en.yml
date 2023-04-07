@@ -2176,9 +2176,6 @@ en:
           notice: An invitation email has been sent successfully!
     frontend:
       cart:
-        add_to_cart:
-          alert: Mistake! The item is already on the list
-          notice: The item has been added to the order
         submit_order:
           duedate_alert: Delivery times must be within the authorized deadlines
           notice: The Order was sent successfully
