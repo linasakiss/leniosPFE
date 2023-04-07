@@ -35,7 +35,7 @@ module Frontend
       end
       @portal_order.save
       logger.info @portal_order
-      Turbo::StreamsChannel.broadcast_update_to('portal_order_item_import', target: 'cart', partial: 'portal_core/frontend/portals/cart', locals: { portal: @portal, portal_order: @portal_order, user_uuid: data.dig('user', 'userId') })
+      # Turbo::StreamsChannel.broadcast_update_to('portal_order_item_import', target: 'cart', partial: 'portal_core/frontend/portals/cart', locals: { portal: @portal, portal_order: @portal_order, user_uuid: data.dig('user', 'userId') })
       render json: {}, status: :ok
     end
 
