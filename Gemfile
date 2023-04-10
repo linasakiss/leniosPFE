@@ -83,7 +83,7 @@ gem 'render_async'
 
 gem 'importmap-rails'
 
-gem 'turbo-rails', '~> 1.4.0'
+gem 'turbo-rails'
 
 gem 'jbuilder', '~> 2.11', '>= 2.11.5'
 
