@@ -102,4 +102,5 @@ environment:
   hubspot_form_id: 'changeme'
   influxdb_organization: 'changeme'
   influxdb_host: 'changeme'
-  INFLUXDB_ADMIN_TOKEN: 'changeme'
+  influxdb_admin_token: 'changeme'
+  redis_url: 'changeme'
