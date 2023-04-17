@@ -39,9 +39,11 @@ module Timeseries
       self.class.non_optional_fields.each do |field|
         errors.add("Point with uuid = #{data['uuid']} should have a", field) if data[field.to_sym].blank?
       end
-      return unless data[:timestamp]
+      if data[:timestamp] && !(data[:timestamp].is_a?(Integer) && data[:timestamp].to_s.length == 10)
+        errors.add(:timestamp, 'is not valid, it should be in UNIX format (precision: seconds). exp: 1653319231')
+      end
 
-      errors.add(:timestamp, 'is not valid, it should be in UNIX format (precision: seconds). exp: 1653319231') unless data[:timestamp].is_a?(Integer) && data[:timestamp].to_s.length == 10
+      errors.empty?
     end
 
     def formatted_data(data)
@@ -53,16 +55,24 @@ module Timeseries
       }
     end
 
+    def save_data(data, write_api)
+      return unless valid?(data)
+
+      write_api.write(data: formatted_data(data), bucket: @company_subdomain, org: @org) if errors.empty?
+    end
+
     def create(json_data)
       write_api = @client.create_write_api
-      if json_data['_json'].is_a?(Array)
+      if json_data.is_a?(Array)
+        json_data.each do |data|
+          save_data(data, write_api)
+        end
+      elsif json_data['_json'].is_a?(Array)
         json_data['_json'].each do |data|
-          valid?(data)
-          write_api.write(data: formatted_data(data), bucket: @company_subdomain, org: @org) if errors.empty?
+          save_data(data, write_api)
         end
       else
-        valid?(json_data)
-        write_api.write(data: formatted_data(json_data), bucket: @company_subdomain, org: @org) if errors.empty?
+        save_data(json_data, write_api)
       end
 
       errors.empty? ? true : false
@@ -84,7 +94,7 @@ module Timeseries
 
     def format_measurements(data)
       measurement_names.each_with_object({}) do |measurement_name, hash|
-        hash[measurement_name] = data[measurement_name.to_sym]
+        hash[measurement_name] = data[measurement_name.to_sym]&.to_f
       end
     end
 

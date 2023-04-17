@@ -118,6 +118,9 @@ gem 'oj'
 
 gem 'data_migrate', '~> 8.2.0'
 
+gem 'json'
+gem 'mqtt'
+
 group :development, :test do
   gem 'byebug', platform: :mri
   gem 'dotenv-rails'
