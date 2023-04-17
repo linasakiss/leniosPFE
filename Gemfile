@@ -117,7 +117,6 @@ gem 'faraday', '>= 0.7.4', '< 1.0'
 gem 'oj'
 
 gem 'data_migrate', '~> 8.2.0'
-
 gem 'json'
 gem 'mqtt'
 
