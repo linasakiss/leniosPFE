@@ -36,6 +36,8 @@ module Timeseries
     end
 
     def valid?(data)
+      return errors.add("Point with uuid = #{data['uuid']} should have a machine_id or a", 'sensor_id') if data[:machine_id].nil? && data[:sensor_id].nil?
+
       self.class.non_optional_fields.each do |field|
         errors.add("Point with uuid = #{data['uuid']} should have a", field) if data[field.to_sym].blank?
       end

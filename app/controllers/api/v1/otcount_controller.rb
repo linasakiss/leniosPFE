@@ -13,8 +13,8 @@ module Api
       private
 
       def point_params
-        array_params = params.permit(_json: %w[uuid product_id machine_id processed speed counter_type timestamp count])
-        array_params.empty? ? params.permit(:uuid, :product_id, :machine_id, :processed, :speed, :counter_type, :timestamp, :count) : array_params
+        array_params = params.permit(_json: %w[uuid product_id machine_id processed speed counter_type timestamp count sensor_id])
+        array_params.empty? ? params.permit(:uuid, :product_id, :machine_id, :processed, :speed, :counter_type, :timestamp, :count, :sensor_id) : array_params
       end
     end
   end

@@ -1,9 +1,9 @@
 module Timeseries
   class OtEnergy < InfluxModel
-    tags :uuid, :machine_id, :name, :unit
+    tags :uuid, :machine_id, :name, :unit, :sensor_id
 
     measurements :value
-    mondatory_attributes :uuid, :machine_id, :value, :name, :unit
+    mondatory_attributes :uuid, :value, :name, :unit
 
     def name
       'ot_energy'

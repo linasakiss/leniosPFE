@@ -1,9 +1,9 @@
 module Timeseries
   class OtSensor < InfluxModel
-    tags :uuid, :machine_id, :sensor_name
+    tags :uuid, :machine_id, :sensor_id, :sensor_name
 
     measurements :sensor_value
-    mondatory_attributes :uuid, :machine_id, :sensor_name, :sensor_value
+    mondatory_attributes :uuid, :sensor_name, :sensor_value
 
     def name
       'ot_sensor'
