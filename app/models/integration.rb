@@ -21,6 +21,12 @@ class Integration < ApplicationRecord
     end
   end
 
+  def self.on_destroy_callbacks(model_instance)
+    Integration.active.each do |integration|
+      Delayed::Job.enqueue(Integrations::OnDestroyCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id))
+    end
+  end
+
   def execute_view_action(_action_name)
     false
   end

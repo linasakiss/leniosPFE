@@ -25,7 +25,7 @@
   <div class="panel-body">
     <div class="row grid print:grid-rows-3 print:grid-flow-col grid-cols-1 md:grid-cols-3 gap-4">
       
-        <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: link_to(@production.product&.name, products_navigator_path(@production.product)) %>
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: @production.product ? link_to(@production.product&.name, products_navigator_path(@production.product)) : 'N/A'%>        
         <%= component :info_caption, attribute: t('activerecord.attributes.production.date'), value: @production.translated_date %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.order'), value: @production.order&.customized_number || "N/A"  %>
 

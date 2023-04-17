@@ -51,6 +51,14 @@ module Integrations
           client.create_model_request(object_name, params)
         end
 
+        def self.delete_where_ids(ids)
+          client.delete_model_request(object_name, ids)
+        end
+
+        def destroy
+          client.delete_model_request(self.class.object_name, id)
+        end
+
         def update(params = {})
           client.update_model_request(self.class.object_name, id, params)
         end

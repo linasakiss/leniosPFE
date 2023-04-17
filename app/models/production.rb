@@ -147,7 +147,7 @@ class Production < ApplicationRecord
   def caluclate_defective_quantity
     return unless defective_weight.to_f > 0 && unit_weight
 
-    update_column(:defective_quantity, (defective_weight / unit_weight * 1000).round)
+    update_column(:defective_quantity, (defective_weight.to_f / unit_weight * 1000).round)
   end
 
   def calculate_unit_weight_or_total_weight
@@ -162,7 +162,7 @@ class Production < ApplicationRecord
   end
 
   def global_waste_quantity
-    global_waste / unit_weight * 1000 if global_waste > 0 && unit_weight.present?
+    global_waste.to_f / unit_weight * 1000 if global_waste.to_f > 0 && unit_weight.present?
   end
 
   def finished_at
@@ -284,13 +284,13 @@ class Production < ApplicationRecord
       consumed_articles.find_or_initialize_by(product: association.component).tap do |consumed_article|
         # When product non-conformity
         if association.non_conformity_consumable == true && (unit_weight.present? || total_weight.present?)
-          if defective_weight > 0 && association.variable_consumption == false
-            non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_weight)
-          elsif defective_weight > 0 && association.variable_consumption == true
-            non_conformity_quantity = defective_weight - total_non_conformity_consumed_quantity
-          elsif defective_quantity > 0 && association.variable_consumption == false
+          if defective_weight.to_f > 0 && association.variable_consumption == false
+            non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_weight.to_f)
+          elsif defective_weight.to_f > 0 && association.variable_consumption == true
+            non_conformity_quantity = defective_weight.to_f - total_non_conformity_consumed_quantity
+          elsif defective_quantity.to_f > 0 && association.variable_consumption == false
             non_conformity_quantity = calculate_consumed_quantity(association, unit_weight, defective_quantity * unit_weight)
-          elsif defective_quantity > 0 && association.variable_consumption == true
+          elsif defective_quantity.to_f > 0 && association.variable_consumption == true
             non_conformity_weight = defective_quantity * unit_weight / 1000
             non_conformity_quantity = non_conformity_weight - total_non_conformity_consumed_quantity
           end
@@ -304,12 +304,12 @@ class Production < ApplicationRecord
 
         # When product/machine global waste
         if association.global_waste_consumable == true
-          if association.variable_consumption == false && global_waste > 0 && (unit_weight.present? || total_weight.present?)
+          if association.variable_consumption == false && global_waste.to_f > 0 && (unit_weight.present? || total_weight.present?)
             global_waste_quantity = calculate_consumed_quantity(association, unit_weight, global_waste)
             total_global_waste_quantity += global_waste_quantity
           elsif association.variable_consumption == true
-            global_waste_quantity = global_waste - total_global_waste_quantity
-          elsif global_waste.zero?
+            global_waste_quantity = global_waste.to_f - total_global_waste_quantity
+          elsif global_waste.to_f.zero?
             global_waste_quantity = 0
           end
 
@@ -432,6 +432,13 @@ class Production < ApplicationRecord
     return unless saved_changes.include?(:product_id)
 
     consumed_articles.destroy_all
+    Integration.active.present? ? on_waste_destroy_callbacks : wastes.destroy_all
+  end
+
+  def on_waste_destroy_callbacks
+    wastes.each do |waste|
+      Integration.on_destroy_callbacks(waste)
+    end
   end
 
   def productivity_incl_downtimes
@@ -504,8 +511,8 @@ class Production < ApplicationRecord
 
     quality = if quality_formula
                 instance_eval(quality_formula)
-              elsif defective_weight.positive?
-                total_weight&.positive? ? (total_weight.to_f / (defective_weight + total_weight)) : 0
+              elsif defective_weight.to_f.positive?
+                total_weight&.positive? ? (total_weight.to_f / (defective_weight.to_f + total_weight)) : 0
               else
                 total_quantity.zero? ? 0 : (quantity.to_f / total_quantity)
               end

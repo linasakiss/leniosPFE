@@ -32,6 +32,10 @@ module Integrations
         models.execute_kw(@db, uid, @password, object, 'create', [params])
       end
 
+      def delete_model_request(object, ids)
+        models.execute_kw(@db, uid, @password, object, 'unlink', [ids])
+      end
+
       def update_model_request(object, id, params = {})
         models.execute_kw(@db, uid, @password, object, 'write', [[id], params])
       end
