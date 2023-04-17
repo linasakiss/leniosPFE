@@ -89,6 +89,8 @@
 <%= render 'downtimes' %>
 
 <%= render 'manufacturing/productions/sensors' if @current_company.connected_factory %>
+<%= render 'manufacturing/productions/energy' if @current_company.connected_factory %>
+
 <script>
    $(document).ready(function(){
      $("#filters-form input").change(function(){
