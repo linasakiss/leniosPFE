@@ -6,7 +6,7 @@ module Bi
       end
 
       def general_counter_energy
-        @sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(params[:since], params[:till], 0)
+        @sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(params[:since], params[:till], machine_id: 0)
         render partial: 'general_counter_energy'
       end
     end

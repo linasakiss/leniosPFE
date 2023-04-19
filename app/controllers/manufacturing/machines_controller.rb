@@ -15,7 +15,7 @@ module Manufacturing
       @downtimes = @machine.downtimes.where('end_datetime >= ? AND end_datetime <= ?', date_since, date_till).order(end_datetime: :desc).paginate(page: params[:page], per_page: 50)
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
       @sensors = ot_sensor.where_data(date_since, date_till, machine_id: @machine.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
-      @sorted_energy_consumptions_datapoints = @machine.calculate_consumed_electricity(date_since, date_till)
+      @sorted_energy_consumptions_datapoints = @machine.calculate_consumed_electricity(date_since, date_till, machine_id: @machine.id)
     end
 
     def new
