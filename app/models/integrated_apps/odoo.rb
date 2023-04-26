@@ -114,6 +114,6 @@ class Odoo < Integration
 
   def update_lot(odoo_waste_id)
     odoo_waste = Integrations::Odoo::Models::Scrap.find(odoo_waste_id) if odoo_waste_id.is_a?(Integer)
-    odoo_waste.update(lot_id: odoo_waste.lot.id, location_id: odoo_waste.stock_move.location_id[0]) if odoo_waste&.lot&.id
+    odoo_waste.update(lot_id: odoo_waste.lot.id, location_id: odoo_waste.stock_move.location_id[0]) if odoo_waste&.lot&.id&.present? && odoo_waste&.stock_move&.location_id
   end
 end

@@ -6,8 +6,9 @@ module Integrations
         attr_accessor(*ATTRIBUTES)
 
         def lot
-          lot_id = stock_move.move_lines.first.lot_id
-          StockProductionLot.find(lot_id[0])
+          return if stock_move&.move_lines&.first&.lot_id.blank?
+
+          StockProductionLot.find(stock_move.move_lines.first.lot_id[0])
         end
 
         def stock_move
