@@ -229,6 +229,12 @@ fr:
         name: Nom
         quantity: Quantité
         reference: Référence
+      sensor:
+        choose_a_sensor_type: Choisir type de capteur
+        choose_a_type: Choisir un type
+        machine_id: Machine id
+        name: Nom
+        uuid: Uuid
       subscription:
         end_date: Date D'expiration
         start_date: Date d'activation
@@ -615,7 +621,7 @@ fr:
         new: Nouvelle
       inventory_items:
         new: Ajouter article
-      list_sensor: liste des capteurs
+      list_sensor: Liste des capteurs
       machines:
         dashboard: Dashboard
         edit: Modifier
@@ -1007,7 +1013,7 @@ fr:
       form:
         add_sensor: Ajouter capteur
       header:
-        machine_id: Macine id
+        machine_id: Machine id
         name: Nom
         sensor_type: Type de capteur
         status: Etat
@@ -1020,6 +1026,13 @@ fr:
         view_details: Voir la details
       search:
         search: Rechercher
+      sensor_charts:
+        counter:
+          title: Nombres des pièces
+        energy:
+          title: Consommation
+        sensor:
+          title: Capteurs
       show:
         confirm: Confirmer
         sensor: Capteur
@@ -1225,6 +1238,9 @@ fr:
       update:
         notice: Objectif mis à jour avec succés
     manufacturing:
+      energy:
+        index:
+          all_energies: Toutes les énergies
       machines:
         index:
           all_operators: Tous les Opérateurs

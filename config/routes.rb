@@ -316,6 +316,7 @@ Rails.application.routes.draw do
         resources :energy do
           collection do
             get :general_counter_energy, controller: :energy
+            get :sensor_energy, controller: :energy
           end
         end
       end

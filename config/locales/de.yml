@@ -229,6 +229,12 @@ de:
         name: Name
         quantity: Menge
         reference: Referenz
+      sensor:
+        choose_a_sensor_type: Wählen Sie einen Sensortyp aus
+        choose_a_type: Wählen Sie einen Typ
+        machine_id: Maschinen ID
+        name: Name
+        uuid: Uuid
       subscription:
         end_date: Ablaufdatum
         start_date: Aktivierungsdatum
@@ -1020,6 +1026,13 @@ de:
         view_details: Einzelheiten anzeigen
       search:
         search: Suchen
+      sensor_charts:
+        counter:
+          title: Stückzahl, Anzahl der Stücke
+        energy:
+          title: Verbrauch von Energie und Ressourcen
+        sensor:
+          title: Sensoren
       show:
         confirm: Bestätigen
         sensor: Sensor
@@ -1225,6 +1238,9 @@ de:
       update:
         notice: Ziel wurde erfolgreich bearbeitet
     manufacturing:
+      energy:
+        index:
+          all_energies: Alle Energien
       machines:
         index:
           all_operators: Alle Maschinenbediener

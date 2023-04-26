@@ -7,14 +7,18 @@
     <div class="p-20">
         <div class="panel">
             <div class="subnav valign-wrapper bivision-shadow z-20 print:absolute">
-                <%= render 'search', path: sensors_path %>
                     <div class="grid grid-cols-2 gap-4">
-                        <td><%= link_to icon('delete'), sensor_path(@sensor.id), method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %></td>
+                      <%= render 'partials/date_range_filters', search_path: sensor_path(@sensor.id) %>
                     </div>
                 </div>    
             </div> 
         <div>
 <% end %>
+
+<ul class="bi-nav z-depth-4 print:hidden">
+   <li><%= render 'search', path: sensors_path %></li>
+</ul>
+
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.sensor') %> : <span> <%= @sensor.name %></span></h4>
@@ -24,14 +28,15 @@
         <%= render 'header'%>
         <tbody>
             <tr>
-              <td><%=@sensor.name%></td>
-              <td><%= @sensor.machine_id%></td>
-              <td><%=@sensor.uuid%></td>
-              <td><%=@sensor.type%></td>
+              <td><%= @sensor.name %></td>
+              <td><%= @sensor.machine_id %></td>
+              <td><%= @sensor.uuid %></td>
+              <td><%= @sensor.type %></td>
               <td><%= @sensor.status %></td>
-              <td><%=@sensor.sensor_type%></td>
+              <td><%= @sensor.sensor_type %></td>
               <td style="display: -webkit-inline-box;">
                 <div class="action-box print:hidden">
+                  <%= link_to icon('delete'), sensor_path(@sensor.id), method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2" %>
                   <%= link_to icon('edit'), edit_sensor_path(@sensor), class: "btn-floating" %>
                 </div>
               </td>
@@ -40,3 +45,11 @@
       </table>
   </div>
 </div>
+
+<div class="panel" id='fullScreenBoard'>
+  <div>
+    <%= render "backend/sensors/sensor_charts/#{@sensor.type.downcase}" if @sensor.type %>
+  </div>
+</div> 
+
+<%= component :fullscreen_button, class: 'fixed' %>

@@ -6,7 +6,34 @@
 
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_energy_index_path %>
 
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:energy_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :energy_id) %>
+    <a class='dropdown-trigger btn' href='#' data-target='energies-dropdown'>
+    <% if params['energy_id'].present? %>
+      <%= Energy.find(params[:energy_id]).name %>
+    <% else %>
+      <%= t('.all_energies') %>
+    <% end %>
+  </a>
+
+  <ul id='energies-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_energies'), bi_manufacturing_energy_index_path(permitted_filter_params.except(:energy_id)) %></li>
+    <% Energy.where.not(sensor_type: 'general').each do |energy| %>
+      <li><%= link_to energy.name, bi_manufacturing_energy_index_path(permitted_filter_params.merge(energy_id: energy.id)) %></li>
+    <% end %>
+  </ul>
+
+  <!-- End Energies Filter -->
+  <%= link_to icon('close'), bi_manufacturing_energy_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+<div id='fullScreenBoard'>
   <div>
-    <%= render_async general_counter_energy_bi_manufacturing_energy_index_path(params.permit(:since, :till, :current)), event_name: "bi-manufacturing-loaded"%>
+    <%= render_async general_counter_energy_bi_manufacturing_energy_index_path(params.permit(:since, :till)), event_name: "bi-manufacturing-energy-loaded" %>
   </div>
+
+  <%= render 'energy_sensors'%>
+
+</div>
+<%= component :fullscreen_button, class: 'fixed' %>
 <%= content_for :render_async %>   

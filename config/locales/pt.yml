@@ -229,6 +229,12 @@ pt:
         name: Sobrenome
         quantity: Quantia
         reference: Referência
+      sensor:
+        choose_a_sensor_type: Escolha um tipo de sensor
+        choose_a_type: Escolha um tipo
+        machine_id: ID da máquina
+        name: Nome
+        uuid: Uuid
       subscription:
         end_date: Data de validade
         start_date: Data de ativação
@@ -615,7 +621,7 @@ pt:
         new: Novo
       inventory_items:
         new: Adicionar Item
-      list_sensor: lista de sensores
+      list_sensor: Lista de sensores
       machines:
         dashboard: Painel
         edit: Editar
@@ -1020,6 +1026,13 @@ pt:
         view_details: Ver detalhes
       search:
         search: Procurar
+      sensor_charts:
+        counter:
+          title: Número de peças
+        energy:
+          title: Consumo de energia e recursos
+        sensor:
+          title: Sensores
       show:
         confirm: Confirme
         sensor: Sensor
@@ -1225,6 +1238,9 @@ pt:
       update:
         notice: Objetivo atualizado com sucesso
     manufacturing:
+      energy:
+        index:
+          all_energies: Todas as energias
       machines:
         index:
           all_operators: Todos os Operadores

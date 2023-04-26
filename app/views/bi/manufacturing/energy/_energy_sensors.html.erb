@@ -1,0 +1,5 @@
+<div class="grid grid-cols-1  lg:grid-cols-3 gap-4">
+  <% @energy_sensors.each do |energy_sensor| %>
+    <%= render_async sensor_energy_bi_manufacturing_energy_index_path(params.permit(:since, :till).merge(sensor_id: energy_sensor.id)), event_name: "bi-manufacturing-loaded"%>
+  <% end %>
+</div>

@@ -43,7 +43,7 @@
                 <%= f.select(:type , Sensor::TYPES, selected: @sensor.type) %>
                 </div>
                  <div>
-                    <%= f.label  :choose_a_sensor_type%>
+                    <%= f.label  :choose_a_sensor_type %>
                     <%= f.select(:sensor_type ,Sensor::SENSOR_TYPES, selected: @sensor.sensor_type) %>
                 </div>
                 <div class="actions">
@@ -51,6 +51,6 @@
                 </div> 
                 <%= link_to "Cancel", new_sensor_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
             </div>
-        <div>    
+        </div>    
     </div>
 <% end %>

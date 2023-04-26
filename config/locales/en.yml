@@ -229,6 +229,12 @@ en:
         name: Name
         quantity: Amount
         reference: Reference
+      sensor:
+        choose_a_sensor_type: Choose a sensor type
+        choose_a_type: Choose a type
+        machine_id: Machine id
+        name: Name
+        uuid: Uuid
       subscription:
         end_date: Expiration date
         start_date: Activation date
@@ -615,7 +621,7 @@ en:
         new: New
       inventory_items:
         new: Add Item
-      list_sensor: list sensors
+      list_sensor: Sensors List
       machines:
         dashboard: Dashboard
         edit: Edit
@@ -1015,11 +1021,18 @@ en:
         uuid: Uuid
       index:
         add_sensor: Add sensor
-        machine_id: Machine ID
+        machine_id: Machine Id
         sensors: Sensors
         view_details: View_details
       search:
         search: Search
+      sensor_charts:
+        counter:
+          title: Number of pieces
+        energy:
+          title: Energy & Resources Consumption
+        sensor:
+          title: Sensors
       show:
         confirm: Confirm
         sensor: Sensor
@@ -1225,6 +1238,9 @@ en:
       update:
         notice: Objective updated successfully
     manufacturing:
+      energy:
+        index:
+          all_energies: All energies
       machines:
         index:
           all_operators: All Operators
