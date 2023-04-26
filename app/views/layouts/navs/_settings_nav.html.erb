@@ -1,6 +1,10 @@
 <ul>
-  <li class="<%= 'active' if (controller_name == 'product_categories' ) %>"><%= link_to product_categories_path do %> <%= icon 'category' %> <%= t('.product_categories')%><% end %></li>
-  <li class="<%= 'active' if (controller_name == 'downtime_issues' ) %>"><%= link_to downtime_issues_path do %> <%= icon 'trending_down' %> <%= t('.downtime_issues')%><% end %></li>
-  <li class="<%= 'active' if (controller_name == 'custom_properties' ) %>"><%= link_to custom_properties_path do %> <%= icon 'dashboard_customize' %> <%= t('.custom_properties')%><% end %></li>
-  <li class="<%= 'active' if (controller_name == 'automation_settings' ) %>"><%= link_to automation_settings_path do %> <%= icon 'all_inclusive' %> <%= t('.automation_settings')%><% end %></li>
+  <% if @current_company.company_type.manufacturing && user_has_role_production? %>
+    <li class="<%= 'active' if controller_name == 'product_categories' %>"><%= link_to product_categories_path do %> <%= icon 'category' %> <%= t('.product_categories')%><% end %></li>
+    <li class="<%= 'active' if controller_name == 'downtime_issues' %>"><%= link_to downtime_issues_path do %> <%= icon 'trending_down' %> <%= t('.downtime_issues')%><% end %></li>
+    <li class="<%= 'active' if controller_name == 'custom_properties' %>"><%= link_to custom_properties_path do %> <%= icon 'dashboard_customize' %> <%= t('.custom_properties')%><% end %></li>
+    <li class="<%= 'active' if controller_name == 'automation_settings' %>"><%= link_to automation_settings_path do %> <%= icon 'all_inclusive' %> <%= t('.automation_settings')%><% end %></li>
+  <% else %>
+      <li class="<%= 'active' if controller_name == 'custom_properties' %>"><%= link_to custom_properties_path do %> <%= icon 'dashboard_customize' %> <%= t('.custom_properties')%><% end %></li>
+  <% end %>
 </ul>
