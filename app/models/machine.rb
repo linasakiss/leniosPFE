@@ -58,7 +58,7 @@ class Machine < ApplicationRecord
           nil
         else
           diff = object[1][index][1] - object[1][index - 1][1]
-          if diff.positive?
+          if diff >= 0
             [energy_datapoint[0], diff, energy_datapoint[2]]
           else
             [energy_datapoint[0], object[1][index][1], energy_datapoint[2]]
