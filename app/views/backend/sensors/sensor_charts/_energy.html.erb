@@ -5,7 +5,7 @@
   
   <div class="panel-body center-align">
     <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
-      <span class="text-4xl"> <%= bi_compare(datapoints&.map { |_key, value| value }.sum.round(3)) %> </span>
+      <span class="text-4xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round(3)) %> </span>
       <%= datapoints[0][2] if datapoints[0]%>
       <br>
       <br>
