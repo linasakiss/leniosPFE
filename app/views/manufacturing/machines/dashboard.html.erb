@@ -1,4 +1,3 @@
-<%= turbo_include_tags %> 
 <%= content_for :container_fluid do %>use container fluid<% end %>
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
@@ -9,15 +8,87 @@
 <div class="grid grid-cols-1 grid-rows-6 gap-2 h-[90vh]">
     <div class="panel overflow-auto h-full row-span-3">
         <div class="panel-body">
-            <% if  @machine.productions.any? %>
-                <% @machine_workorders.each do |wo| %>
-                    <%= turbo_stream_from  "#{@current_company.subdomain}/workorder/#{wo.id}" %>
-                     <div id="workorder-<%= wo.id %>">
-                        <%= render 'workorder', workorder: wo %>
+            <% @machine_workorders.each do |workorder| %>
+                <% if workorder.status != 'production' %>
+                    <div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
+                        <div class=" grid col-span-1 grid-cols-1 grid-rows-2 md:col-span-2 md:grid-cols-2 lg:grid-cols-2 lg:col-span-2 lg:grid-rows-1 md:grid-rows-1">
+                            <h4 class="text-black-400 text-xl font-bold w-fit m-auto lg:m-auto md:m-auto md:col-span-1 col-span-1">
+                                <%= workorder.product.name %>
+                            </h4>
+                            <p class="text-s text-center text-white rounded-lg py-1 px-1 m-auto w-full md:w-2/3 lg:w-2/3 md:col-span-1 col-span-1"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
+                                <%= icon('shopping_cart', 'tiny lg:small sm:small md:small inline-block align-middle') %> <span class="lg:w-44 md:w-44 w-44 wrap-text break-words "> <%= workorder.order.customized_number %> </span>
+                            </p>
+                        </div>
+                        <div class="grid md:col-span-1   md:grid-cols-1 lg:grid-cols-2 lg:col-span-2"> 
+                            <div class="w-fit m-auto ">
+                                <span class="text-sm font-bold">
+                                <span class="mini text-2xl dark:text-white mr-1"><%= formatted_number workorder.produced_quantity %></span> /
+                                <span  id="edit_workorder ml-1"> <%= formatted_number workorder.quantity %></span>
+                            </div>
+                            <div class="w-fit m-auto "> 
+                                <% if workorder.machine && @current_company.manufacturing_operator_view_feature %>
+                                        <%= workorder_status(workorder) %>
+                                <% end %>
+                            </div>
+                        </div>
+                        <div class="w-fit m-auto col-span-1 md:col-span-1">
+                            <div class="text-center lg:text-left">
+                                <p class="text-l m-auto text-gray-700 dark:text-gray-400">
+                                <%= icon('person', 'small inline-block align-middle') %> <span class="inline-block"><%= "#{workorder&.user&.full_name}" %></span>  
+                                </p>
+                            </div>
+                        </div>
                     </div>
+                    <hr class="my-2">  
+                <% else %>
+                        <div class="grid md:grid-cols-6 lg:grid-cols-8 sm:grid-cols-5">
+                            <div class="grid grid-cols-2 col-span-2 lg:grid-cols-2 md:grid-cols-2 lg:col-span-2 md:col-span-2 sm:col-span-2">
+                                <% if workorder.product.picture.attached? %>
+                                    <div class="bg-contain bg-no-repeat w-full h-full bg-center mt-8 mr-2 lg:mt-0 md:mt-0" style="background-image:url('<%= product_picture(workorder.product) %>')"></div>
+                                <% end %> 
+                                <div>
+                                    <h4 class="text-black-400 text-3xl font-bold mb-8 mt-2 break-words">
+                                        <%= workorder.product.name %>
+                                    </h4>
+                                    <p class="text-l text-white rounded-lg text-center"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
+                                        <%= icon('shopping_cart', 'tiny inline-block align-middle lg:small  md:small ') %> <span class="p-2 wrap-text w-20 break-words"> <%= workorder.order.customized_number %> </span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="m-auto w-fit md:col-span-2 lg:col-span-2  sm:col-span-1">
+                                <span class="text-sm font-bold inline-block ">
+                                <span class="mini text-4xl dark:text-white mr-1" data-position="left"><%= formatted_number workorder.produced_quantity %></span> /
+                                <span  id=" ml-1"> <%= formatted_number workorder.quantity %></span>
+                                <% if workorder.machine && @current_company.manufacturing_operator_view_feature %>
+                                    <div class="m-auto w-fit mt-4">
+                                        <%= workorder_status(workorder) %>
+                                    </div>
+                                <% end %>
+                            </div>
+                            <div class="lg:col-span-4 md:col-span-2 sm:col-span-2">
+                                <div class="text-center lg:text-right md:text-right sm:text-right mb-12">
+                                    <p class="text-l m-auto text-gray-700 dark:text-gray-400">
+                                    <%= icon('person', 'small inline-block align-middle') %> <span class="inline-block"><%= "#{workorder&.user&.full_name}" %></span>  
+                                    </p>
+                                </div>
+                                <% if (workorder.product.operations.count <= 1) || workorder.completed? %>        
+                                        <div class="grid grid-cols-4">
+                                            <div class="overflow-hidden h-2 col-span-3 rounded  bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
+                                                <div style="width:<%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>                                        
+                                            </div>
+                                            <div class="w-12 h-12 bg-gray-400 rounded-full text-lg text-white flex items-center mx-auto -my-4 text-right ">
+                                                <span class="text-white text-center text-[14px] w-full font-bold"><%= (workorder.produced_quantity.percent_of(workorder.quantity)) %>%</span>
+                                            </div>              
+                                        </div>    
+                                <% else %>
+                                    <div class="col-span-4">
+                                        <%= render 'manufacturing/workorders/partials/operations_progress_bar', workorder:  workorder %>
+                                    </div>
+                                <% end %>
+                            </div>
+                        </div>
+                    <hr class="my-6">   
                 <% end %>
-            <% else %>
-                <h1 class="text-center text-xl my-44 "><%= t("No Details") %></h1>
             <% end %>
         </div>
     </div>
