@@ -1,0 +1,23 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.custom BI'), bi_custom_bi_dashboards_path %>
+  <%= bc_link @dashboard.name, bi_custom_bi_dashboard_path(@dashboard) %>
+  <%= bc_link t('backend.breadcrumb.custom_bi.dashboards.edit') %>
+<% end %>
+
+<div class="row">
+  <br>
+  <div class="col s12 m6 offset-m3">
+    <div class="panel">
+      <div class="panel-heading">
+        <h4><%=t('.edit_dashboard')%></h4>
+      </div>
+      <div class="panel-body !overflow-x-visible">
+        <%= render 'form' %>
+      </div>
+    </div>
+    <br>
+    <%= link_to t('.back'), :back %>
+  </div>
+</div>

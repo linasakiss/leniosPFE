@@ -1,0 +1,23 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+    <%= bc_link t('backend.breadcrumb.custom BI'), bi_custom_bi_dashboards_path %>
+    <%= bc_link @dashboard.name, bi_custom_bi_dashboard_path(@dashboard) %>
+<% end %>
+
+
+<% content_for :subnav do %>
+  <div>
+    <h4 class="hide-on-small-only" style="font-weight:600;color:grey;font-size:18px"><%= @dashboard.name %></h4>
+  </div>
+  <%= render  "partials/date_range_filters" %>
+  <%= render 'partials/subnav_link', path: new_bi_custom_bi_dashboard_panel_path(@dashboard) , text: t('.add_panel'), icon_key: 'add_circle'%>
+<% end %>
+
+  <div class="grid grid-cols-12 gap-4">
+    <% @dashboard.panels.order(created_at: :asc).each do |panel| %>
+      <%= render 'bi/custom_bi/panels/panel', panel: panel %>
+    <% end %>
+  </div>
+
+<%= content_for :render_async %>

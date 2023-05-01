@@ -1,11 +1,1 @@
-<div class="panel !h-[40vh] !mb-0">
-  <div class="panel-heading">
-    <h4><%= t('.title') %></h4>
-    <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
-  </div>
-  <div class="panel-body">
-    <!--A refaire et améliorer -->
-    <%= line_chart @daily_productions , id: 'daily_productions_per_machine', height: '30vh', download: { filename: chart_file_name }, legend: 'bottom' %>
-    
-  </div>
-</div>
+<%= line_chart @daily_productions , id: 'daily_productions_per_machine', height: '30vh', download: { filename: chart_file_name }, legend: 'bottom' %>

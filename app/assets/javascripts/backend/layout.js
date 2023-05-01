@@ -53,10 +53,14 @@ $(document).ready(function(){
   })
 
   // link toggle div
-  $('.toggle-div').click(function(){
-    var target_div = $(this).data("target")
-    $('#' + target_div).toggleClass('hide');
-  })
+  
+  document.querySelectorAll('.toggle-div').forEach(function(element) {
+    element.addEventListener('click', function() {
+      var targetDivId = this.getAttribute('data-target');
+      var targetDiv = document.getElementById(targetDivId);
+      targetDiv.classList.toggle('hide');
+    });
+  });
 
   // Automation Settings
 
@@ -160,6 +164,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Materialize select
   var elems = document.querySelectorAll('select');
   var instances = M.FormSelect.init(elems, {});
+
 });
 
 // Render Async Production board

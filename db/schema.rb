@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-
-ActiveRecord::Schema.define(version: 2023_03_19_090902) do
+ActiveRecord::Schema.define(version: 2023_03_23_094233) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -212,7 +211,10 @@ ActiveRecord::Schema.define(version: 2023_03_19_090902) do
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
   end
 
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
+  create_table "dashboards", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -447,6 +449,15 @@ ActiveRecord::Schema.define(version: 2023_03_19_090902) do
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
+  end
+
+  create_table "panels", force: :cascade do |t|
+    t.string "title"
+    t.string "css_class"
+    t.string "path"
+    t.integer "dashboard_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "partner_requests", force: :cascade do |t|

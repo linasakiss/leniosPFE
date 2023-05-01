@@ -1,0 +1,42 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.custom BI') %>
+<% end %>
+
+<%= render 'bi/custom_bi/shared/navigation' %>
+
+<div class="panel">
+  <div class="panel-heading">
+   <h4><%= t('.panel_heading') %> <span class="badge">total <%= @dashboards.count %></span></h4>
+  </div>
+  <div class="panel-body">
+    <table class="centered responsive-table highlight " >
+      <% if @dashboards.any? %>
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.products.name')%></th>
+            <th><%= t('bi.custom_bi.dashboards.index.edit') %></th>
+            <th><%= t('bi.custom_bi.dashboards.index.delete') %></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @dashboards.each do |dashboard| %>
+            <tr>
+              <td><%= link_to dashboard.name, bi_custom_bi_dashboard_path(dashboard) %> </td>
+              <td><%= link_to icon('edit'), edit_bi_custom_bi_dashboard_path(dashboard), class: "btn-floating" %></td> 
+              <td><%= link_to icon('delete'), bi_custom_bi_dashboard_path(dashboard) , method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %></td>       
+            </tr>
+          <% end %>
+        </tbody>
+
+      <% else %>
+        <div class="col s12 center-align">
+          <%= t('.no_dashboard_found') %>
+        </div>
+      <% end %>
+    </table>
+  </div>
+</div>
+

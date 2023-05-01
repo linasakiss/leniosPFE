@@ -1,35 +1,27 @@
-<div class="panel lg:col-span-2">
-  <div class="panel-heading">
-    <h4><%= t('.production_per_machine') %></h4>
-
-    <div class="action-box print:hidden">
-      <%= link_to icon('settings'), 'javascript:void(0);', class: "btn-floating btn-small bg-amber-300 toggle-div", "data-target": 'report-machine-settings' %>
-    </div>
-  </div>
-  <div class="panel-body !pt-0">
-    <div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 dark:bg-darkelement  hide" id="report-machine-settings">
-      <%= t('.exclude_description') %>
-      <br>
-      <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
-        <div class="field max-w-lg mx-auto">
-            <%= f.label :excluded_resources, t('.excluded_resources') %><br>
-            <%= f.collection_select :reports_excluded_machine_ids, Machine.all, :id, :name, {}, :multiple => 'true' %>
-            <%= f.submit t('.update'), class: 'btn' %><br>
-        </div>
-      <% end %>
-    </div>
-
-    <table class="table-fixed">
-      <tbody>
-        <tr>
-          <td><b><%= formatted_number @productions_per_machine.values.sum %></b> <br><span class="text-xs"><%= t('.total') %><span></td>
-          <% @productions_per_machine.each do |machine_name, quantity| %>
-            <td><%= formatted_number quantity %></td>
-          <% end %>
-        
-        </tr>
-      </tbody>
-    </table>
-    <%= column_chart @productions_per_machine, library: { animation: { easing: 'easeOutQuart' } }, height: "180px", zeros: true, id: 'productions-per-machine', download: { filename: chart_file_name } %>
-  </div>
+<div class="action-box print:hidden">
+  <%= link_to icon('settings'), 'javascript:void(0);', class: "btn-floating btn-small bg-amber-300 left-[94%] toggle-div", "data-target": 'report-machine-settings' %>
 </div>
+<div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 dark:bg-darkelement  hide" id="report-machine-settings">
+  <%= t('.exclude_description') %>
+  <br>
+  <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
+    <div class="field max-w-lg mx-auto">
+        <%= f.label :excluded_resources, t('.excluded_resources') %><br>
+        <%= f.collection_select :reports_excluded_machine_ids, Machine.all, :id, :name, {}, :multiple => 'true' %>
+        <%= f.submit t('.update'), class: 'btn' %><br>
+    </div>
+  <% end %>
+</div>
+
+<table class="table-fixed">
+  <tbody>
+    <tr>
+      <td><b><%= formatted_number @productions_per_machine.values.sum %></b> <br><span class="text-xs"><%= t('.total') %><span></td>
+      <% @productions_per_machine.each do |machine_name, quantity| %>
+        <td><%= formatted_number quantity %></td>
+      <% end %>
+    
+    </tr>
+  </tbody>
+</table>
+<%= column_chart @productions_per_machine, library: { animation: { easing: 'easeOutQuart' } }, height: "180px", zeros: true, id: 'productions-per-machine', download: { filename: chart_file_name } %>

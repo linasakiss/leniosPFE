@@ -262,6 +262,12 @@ Rails.application.routes.draw do
     namespace :bi do
       get '/', to: 'pages#index'
 
+      namespace :custom_bi do
+        resources :dashboards do
+          resources :panels
+        end
+      end
+
       namespace :reports do
         get 'ordered_produced_delivered'
         get 'orders_per_user'
@@ -273,14 +279,16 @@ Rails.application.routes.draw do
         get 'daily_production'
         get 'daily_productions_per_machine'
         get 'topdowntime'
+        get 'total'
+        get 'energy'
       end
 
       resources :goals, except: [:show] do
         collection do
           get 'history'
-          get 'cumulative_goal_rate'
           get 'warehouse_in_quantity_goals'
           get 'production_quantity_goals'
+          get 'cumulative_goal_rate'
         end
       end
 

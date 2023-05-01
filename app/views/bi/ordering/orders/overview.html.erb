@@ -9,9 +9,26 @@
 <%= render 'bi/pages/subnav', search_path: bi_ordering_overview_path, compare_feature: true %>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-2" id="fullScreenBoard">
-  <%= render_async bi_reports_orders_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
-  <%= render_async bi_reports_orders_per_user_value_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
+  <div class="panel mt-1" id="orders-per-user-panel">
+    <div class="panel-heading">
+      <h4><%= t('.orders_per_operator_quantite') %></h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_orders_per_user_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
+
+  <div class="panel mt-1" id="orders-per-user-value-panel">
+    <div class="panel-heading ">
+      <h4><%= t('.orders_per_operator_valeur') %></h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_orders_per_user_value_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
 </div>
 
-
 <%= content_for :render_async %>
+

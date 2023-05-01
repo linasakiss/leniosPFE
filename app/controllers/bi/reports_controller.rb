@@ -1,5 +1,25 @@
 module Bi
   class ReportsController < BiController
+    def energy
+      @sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(params[:since], params[:till], machine_id: 0)
+      render partial: 'energy'
+    end
+
+    def cumulative_goal_rate
+      goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year, goal_type: params[:goal_type])
+      @cumulative_goals_target = goals.sum(:target)
+      @cumulative_goals_achievement = goals.sum(:current_achievement)
+      @last_year_achievement = 0
+      @cumulative_goals_achievement_percentage = @cumulative_goals_achievement.percent_of(@cumulative_goals_target).round(2)
+      goals.each do |goal|
+        @last_year_achievement += goal.last_year_value
+      end
+
+      @last_year_cumulative_goals_achievement_percentage = (@cumulative_goals_achievement - @last_year_achievement).percent_of(@last_year_achievement).round(2)
+
+      render partial: 'cumulative_goal_rate'
+    end
+
     def ordered_produced_delivered
       @chart = [
         {
@@ -127,6 +147,26 @@ module Bi
       end
 
       render partial: 'topdowntime'
+    end
+
+    def total_bar
+      @machines = Machine.all
+      @machines_products_quantity = {}
+      @machines_products_duration = {}
+      @machines_products_labor_time = {}
+      @machines_productions_quantity = {}
+      @machine_downtimes = {}
+      @machines.each do |machine|
+        @machines_products_quantity[machine.name] = machine.productions.joins(:product).filtred_params(params).group('products.name').sum(:quantity)
+        @machines_productions_quantity[machine.name] = machine.productions.joins(:product).filtred_params(params).sum(:quantity)
+        @machines_products_duration[machine.name] = machine.productions.joins(:product).filtred_params(params).group('products.name').sum(:duration)
+        @machines_products_labor_time[machine.name] = machine.productions.joins(:product).filtred_params(params).group('products.name').sum(:labor_time)
+        @machine_downtimes[machine.name] = machine.downtimes.joins(:downtime_issue).filtred_params(params).group('downtime_issues.id').sum(:duration)
+      end
+      @machines_productions_quantity_percentage = hash_to_percentage(@machines_productions_quantity)
+      @downtime_issues_mapping = DowntimeIssue.all.each_with_object({}) { |downtime_issue, hsh| hsh[downtime_issue.id] = downtime_issue.safe_name }
+      @machines_mapping = Machine.all.each_with_object({}) { |machine, hsh| hsh[machine.name] = machine.id }
+      query_compared_period
     end
   end
 end

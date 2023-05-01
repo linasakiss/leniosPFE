@@ -1,0 +1,19 @@
+<div class=" panel <%= panel.css_class %>" >
+  <div class="panel-heading  ">
+    <h4><%= panel.title %></h4>
+    <%= component :leanios_logo, class: 'absolute top-1 right-14' %>
+        <div class="action-box  ">
+      <a class='dropdown-trigger cursor-pointer  ' href='#' data-target='<%= dom_id panel %>' >
+        <%= icon 'more_vert' %>
+      </a>
+      <ul id='<%= dom_id panel %>' class='dropdown-content'>
+        <li><%= link_to t('.edit'), edit_bi_custom_bi_dashboard_panel_path(@dashboard, panel), class: 'dropdown-button'%></li>
+        <li><%= link_to t('.delete'),  bi_custom_bi_dashboard_panel_path(@dashboard, panel) , method: :delete , data: { confirm: t('.confirm_delete') }%></li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel-body !pt-0">    
+    <%= render_async public_send(panel.path, params.permit(:since, :till, :current).merge(title: panel.title)), event_name: "bi-report-loaded"%>
+  </div>
+</div>
+  

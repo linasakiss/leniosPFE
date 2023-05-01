@@ -79,6 +79,8 @@ pt:
         note: Aviso ao cliente
         reference: Referência
         telephone: Telefone
+      dashboard:
+        name: Nome
       delivery_note:
         date: Encontro
         note: Perceber
@@ -592,6 +594,13 @@ pt:
       company:
         configuration: Configurando
         edit: Editar
+      custom_bi:
+        dashboards:
+          edit: Editar
+          new: Novo Painel
+        panels:
+          edit: Editar
+          new: Novo Painel
       custom_properties:
         edit: Editar
         index: Os campos personalizados
@@ -1198,6 +1207,53 @@ pt:
         final_product: Produto final
         raw_material: Matéria-prima
   bi:
+    custom_bi:
+      dashboards:
+        create:
+          notice: Painel adicionado com sucesso
+        destroy:
+          alert: Ocorreu um erro.
+          notice: O painel de controlo foi eliminado com sucesso
+        edit:
+          back: Retornar
+          edit_dashboard: Editar o Dashboard
+        index:
+          confirm_delete: Tem a certeza de que quer apagar este Painel de Controlo
+          delete: Deletar
+          edit: Editar
+          no_dashboard_found: Não foi encontrado nenhum Painel de instrumentos
+          panel_heading: Lista de Dashbords
+        new:
+          add_dashboard: adicionar painel
+          back: volte
+        show:
+          add_panel: Adicionar Painel
+        update:
+          alert: Ocorreu um erro.
+          notice: O painel foi atualizado com sucesso
+      panels:
+        create:
+          notice: painel adicionado com sucesso
+        destroy:
+          alert: Ocorreu um erro.
+          notice: O painel de controlo foi eliminado com sucesso
+        edit:
+          add_panel: Editar o painel
+          back: Retornar
+        form:
+          choose_panel: Escolha o painel
+          error: Erro
+          error_msg: proibiu este painel de ser salvo
+        new:
+          add_panel: adicionar um painel
+          back: volte
+        panel:
+          confirm_delete: Tem a certeza de que quer apagar este Painel de Controlo
+          delete: Deletar
+          edit: Editar
+        update:
+          alert: Ocorreu um erro.
+          notice: Panel actualizado com sucesso
     goals:
       create:
         notice: Objetivo adicionado com sucesso
@@ -1218,6 +1274,7 @@ pt:
       goal_type:
         add_goal: Adicionar Meta
         goals_history: História
+        monthly_goal_rate: Taxa mensal de realização dos objectivos
         no_goals: Nenhuma meta criada. Comece por adicionar um.
       goal_types:
         production_quantity: Quantidade produzida
@@ -1308,7 +1365,20 @@ pt:
           no_raw_material_categories: Você ainda não tem categorias marcadas como matéria-prima
           waste_rate: Taxa de desperdício
           wasted_quantity: Quantidade de Resíduos
+    ordering:
+      orders:
+        overview:
+          orders_per_operator_quantite: Encomendas por operador (Quantidade)
+          orders_per_operator_valeur: Encomendas por operadores (Valor)
     pages:
+      index:
+        daily_production: Produção diária
+        monthly_goal_rate: Taxa de realização da meta mensal
+        ordered_produced_delivered: Qtd. Encomendado / Planejado / Produzido / Entregue
+        production_per_family: Produção por família de itens
+        production_per_operator: Produção por Equipe / Operador
+        title: Produção diária por Linha/Máquina
+        topdowntime: Principais paradas
       navigation:
         custom:
           title: BI personalizado
@@ -1328,47 +1398,48 @@ pt:
         average_production: Produção média
         daily_production: Produção diária
         downtimes_title: Paradas (em H)
-      daily_productions_per_machine:
-        title: Produção diária por Linha/Máquina
       monthly_goal_rate:
         last_year: Ano passado
-        monthly_goal_rate: Taxa de realização da meta mensal
       ordered_produced_delivered:
         delivered: Libré
         ordered: ordenado
-        ordered_produced_delivered: Qtd. Encomendado / Planejado / Produzido / Entregue
         planned: Programado (Produção)
         produced: Produzido
       orders_per_user:
         exclude_description: Excluir usuários do relatório
         excluded_resources: Usuários excluídos
-        orders_per_operator: Pedidos por usuários (Montante)
         update: para validar
       orders_per_user_value:
         exclude_description: Excluir usuários do relatório
         excluded_resources: Usuários excluídos
-        orders_per_operator: Pedidos por usuários (Valor)
         update: para validar
+      paths:
+        bi_reports_daily_production_path: produção diária (gráfico de bolhas)
+        bi_reports_daily_productions_per_machine_path: produção diária por máquina (multi-linha)
+        bi_reports_energy_path: Consumo de Energia e Recursos
+        bi_reports_monthly_goal_rate_path: taxa alvo mensal (multi-linhas)
+        bi_reports_ordered_produced_delivered_path: Encomendado produzido entregue (histograma)
+        bi_reports_orders_per_user_path: controlo por utilizador (histograma)
+        bi_reports_orders_per_user_value_path: valor do pedido por utilizador
+        bi_reports_production_per_family_path: produção por família (histograma)
+        bi_reports_productions_per_machine_path: Produção por máquina (multi-linha)
+        bi_reports_productions_per_user_path: produção por utilizador (histograma)
+        bi_reports_topdowntime_path: tempo máximo de paragem (histograma)
       productions_per_family:
         exclude_description: Excluir famílias de itens do relatório
         excluded_resources: famílias excluídas
-        production_per_family: Produção por família de itens
         total: Total
         update: Para validar
       productions_per_machine:
         exclude_description: Excluir linhas ou máquinas do relatório
         excluded_resources: Linhas ou Máquinas Excluídas
-        production_per_machine: Produção por Linha/Máquina
         total: Total
         update: Para validar
       productions_per_user:
         exclude_description: Excluir operadores ou equipes do relatório
         excluded_resources: Operadores ou equipes excluídos
-        production_per_operator: Produção por Equipe / Operador
         total: Total
         update: Para validar
-      topdowntime:
-        topdowntime: Principais paradas
     shared:
       blank:
         no_data: Nenhum dado para o período ou filtros selecionados

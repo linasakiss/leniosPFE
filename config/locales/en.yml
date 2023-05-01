@@ -79,6 +79,8 @@ en:
         note: Customer notice
         reference: Reference
         telephone: telephone
+      dashboard:
+        name: Name
       delivery_note:
         date: Date
         note: Notice
@@ -592,6 +594,13 @@ en:
       company:
         configuration: Configuring
         edit: Edit
+      custom_bi:
+        dashboards:
+          edit: Edit
+          new: New Dashboard
+        panels:
+          edit: Edit
+          new: New Panel
       custom_properties:
         edit: Edit
         index: Custom fields
@@ -1198,6 +1207,53 @@ en:
         final_product: Finished Product
         raw_material: Raw material
   bi:
+    custom_bi:
+      dashboards:
+        create:
+          notice: Dashboard successfully added
+        destroy:
+          alert: An error has occurred.
+          notice: Dashboard has been successfully deleted
+        edit:
+          back: Return
+          edit_dashboard: Edit Dashboard
+        index:
+          confirm_delete: Are you sure you want to remove this Dashboard?
+          delete: Delete
+          edit: Edit
+          no_dashboard_found: No Dashboard found
+          panel_heading: List of Dashbords
+        new:
+          add_dashboard: add Dashboard
+          back: Return
+        show:
+          add_panel: Add Panel
+        update:
+          alert: An error has occurred.
+          notice: Dashboard has been successfully updated
+      panels:
+        create:
+          notice: panel successfully added
+        destroy:
+          alert: An error has occurred.
+          notice: Panel has been successfully deleted
+        edit:
+          add_panel: Edit Panel
+          back: back
+        form:
+          choose_panel: Choose a Panel
+          error: Error
+          error_msg: prohibited this panel from being saved
+        new:
+          add_panel: add a panel
+          back: Return
+        panel:
+          confirm_delete: Are you sure you want to remove this Panel?
+          delete: Delete
+          edit: Edit
+        update:
+          alert: An error has occurred.
+          notice: Panel has been successfully updated
     goals:
       create:
         notice: Objective successfully added
@@ -1218,6 +1274,7 @@ en:
       goal_type:
         add_goal: Add Goal
         goals_history: History
+        monthly_goal_rate: Monthly target achievement rate
         no_goals: No goal created. Start by adding one.
       goal_types:
         production_quantity: Produced Quantity
@@ -1308,7 +1365,20 @@ en:
           no_raw_material_categories: You don't have any categories marked as raw material yet
           waste_rate: Waste rate
           wasted_quantity: Qty Waste
+    ordering:
+      orders:
+        overview:
+          orders_per_operator_quantite: Orders by operator (Quantity)
+          orders_per_operator_valeur: Orders by operator (Value)
     pages:
+      index:
+        daily_production: Daily Production
+        monthly_goal_rate: Monthly target achievement rate
+        ordered_produced_delivered: Qty. Ordered / Planned / Produced / Delivered
+        production_per_family: Production by item family
+        production_per_operator: Production by Team / Operator
+        title: Daily production per Line / Machine
+        topdowntime: Main downtimes
       navigation:
         custom:
           title: Custom BI
@@ -1328,47 +1398,48 @@ en:
         average_production: Average Production
         daily_production: Daily Production
         downtimes_title: Downtimes (in H)
-      daily_productions_per_machine:
-        title: Daily production per Line / Machine
       monthly_goal_rate:
         last_year: Last year
-        monthly_goal_rate: Monthly target achievement rate
       ordered_produced_delivered:
         delivered: DeLivered
         ordered: Ordered
-        ordered_produced_delivered: Qty. Ordered / Planned / Produced / Delivered
         planned: Scheduled (Production)
         produced: Produced
       orders_per_user:
         exclude_description: Exclude users from the report
         excluded_resources: Excluded users
-        orders_per_operator: Orders by users(Quantity)
         update: To validate
       orders_per_user_value:
         exclude_description: Exclude users from the report
         excluded_resources: Excluded users
-        orders_per_operator: Orders by users (Value)
         update: Valider
+      paths:
+        bi_reports_daily_production_path: Daily production (bubble chart)
+        bi_reports_daily_productions_per_machine_path: Daily production by machine (multi lines)
+        bi_reports_energy_path: Energy & Resources Consumption
+        bi_reports_monthly_goal_rate_path: Monthly target rate (multi lines)
+        bi_reports_ordered_produced_delivered_path: Ordered produced delivered (histogram)
+        bi_reports_orders_per_user_path: Order by user (histogram)
+        bi_reports_orders_per_user_value_path: Order value by user
+        bi_reports_production_per_family_path: Production by family (histogram)
+        bi_reports_productions_per_machine_path: Productions by machine (multi lines)
+        bi_reports_productions_per_user_path: Production by user (histogram)
+        bi_reports_topdowntime_path: Top down time (histogram)
       productions_per_family:
         exclude_description: Exclude item families from the report
         excluded_resources: excluded families
-        production_per_family: Production by item family
         total: Total
         update: validate
       productions_per_machine:
         exclude_description: Exclude lines or machines from the report
         excluded_resources: Excluded Lines or Machines
-        production_per_machine: Production by Line / Machine
         total: Total
         update: validate
       productions_per_user:
         exclude_description: Exclude Operators or Teams from the report
         excluded_resources: Excluded Operators or Teams
-        production_per_operator: Production by Team / Operator
         total: Total
         update: validate
-      topdowntime:
-        topdowntime: Main downtimes
     shared:
       blank:
         no_data: No data for the selected period or filters

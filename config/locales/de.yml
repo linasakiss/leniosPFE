@@ -79,6 +79,8 @@ de:
         note: Notiz Kunde
         reference: Referenz
         telephone: Telefonnummer
+      dashboard:
+        name: Nom
       delivery_note:
         date: Datum
         note: Notiz
@@ -592,6 +594,13 @@ de:
       company:
         configuration: Konfiguration von
         edit: Bearbeiten
+      custom_bi:
+        dashboards:
+          edit: Ändern
+          new: Neu Dashboard
+        panels:
+          edit: Ändern
+          new: Neu Panel
       custom_properties:
         edit: Ändern
         index: Personalisiserte Felder
@@ -1198,6 +1207,53 @@ de:
         final_product: Fertiges Produkt
         raw_material: Rohmaterial
   bi:
+    custom_bi:
+      dashboards:
+        create:
+          notice: Dashboard erfolgreich hinzugefügt
+        destroy:
+          alert: Ein Problem ist aufgetreten
+          notice: Dashboard gelöscht
+        edit:
+          back: Rückmeldung
+          edit_dashboard: Das Dashboard bearbeiten
+        index:
+          confirm_delete: Möchten Sie dieses Dashboard wirklich entfernen ?
+          delete: Entfernen
+          edit: Bearbeiten
+          no_dashboard_found: Kein Dashboard gefunden
+          panel_heading: Liste der Dashbords
+        new:
+          add_dashboard: Dashboard erfolgreich hinzugefügt
+          back: Rückmeldung
+        show:
+          add_panel: Panel hinzufügen
+        update:
+          alert: Ein Problem ist aufgetreten
+          notice: Dashboard wird erfolgreich aktualisiert
+      panels:
+        create:
+          notice: Panel erfolgreich hinzugefügt
+        destroy:
+          alert: Ein Problem ist aufgetreten
+          notice: Ziel wurde erfolgreich bearbeitet
+        edit:
+          add_panel: das Panel bearbeiten
+          back: Zurück
+        form:
+          choose_panel: Panel auswählen
+          error: Problem
+          error_msg: die Speicherung dieses Panels untersagt
+        new:
+          add_panel: Fügen Sie eine Tafel hinzu
+          back: Rückmeldung
+        panel:
+          confirm_delete: Möchten Sie dieses Panel wirklich entfernen ?
+          delete: Entfernen
+          edit: Bearbeiten
+        update:
+          alert: Ein Problem ist aufgetreten
+          notice: Ziel wurde erfolgreich bearbeitet
     goals:
       create:
         notice: Ziel wurde erfolgreich hinzugefügt
@@ -1218,6 +1274,7 @@ de:
       goal_type:
         add_goal: Ziel hinzufügen
         goals_history: Geschichte
+        monthly_goal_rate: Monatliche Zielerreichungsquote
         no_goals: Es wurde kein Ziel erstellt. Beginnen Sie mit dem Hinzufügen eines Ziels.
       goal_types:
         production_quantity: Angenommene Menge
@@ -1308,7 +1365,20 @@ de:
           no_raw_material_categories: Sie haben noch keine Kategorien als Rohmaterial markiert
           waste_rate: Abfallrate
           wasted_quantity: Abfallmenge
+    ordering:
+      orders:
+        overview:
+          orders_per_operator_quantite: Aufträge nach Betreiber (Menge)
+          orders_per_operator_valeur: Bestellungen durch Operatoren (Wert)
     pages:
+      index:
+        daily_production: Tägliche Produktion
+        monthly_goal_rate: Monatliche Zielerreichungsquote
+        ordered_produced_delivered: Menge Bestellt / Geplant / Produziert / Geliefert
+        production_per_family: Produktion pro Kategorie
+        production_per_operator: Produktion pro Schicht / Operator
+        title: Tägliche Produktion per Linie / Maschine
+        topdowntime: Top Ausfallzeiten
       navigation:
         custom:
           title: Personalisiertes Dashboard
@@ -1328,47 +1398,48 @@ de:
         average_production: Durchschnittliche Produktion
         daily_production: Tägliche Produktion
         downtimes_title: Haltestellen (in H)
-      daily_productions_per_machine:
-        title: Tägliche Produktion per Linie / Maschine
       monthly_goal_rate:
         last_year: Letztes Jahr
-        monthly_goal_rate: Monatliche Zielerreichungsquote
       ordered_produced_delivered:
         delivered: Geliefert
         ordered: Bestellt
-        ordered_produced_delivered: Menge Bestellt / Geplant / Produziert / Geliefert
         planned: Geplant (Produktion)
         produced: Produziert
       orders_per_user:
         exclude_description: Schließen Sie Benutzer aus dem Bericht aus
         excluded_resources: Ausgeschlossene Benutzer
-        orders_per_operator: Bestellungen von Benutzern (Menge)
         update: Bestätigen
       orders_per_user_value:
         exclude_description: Schließen Sie Benutzer aus dem Bericht aus
         excluded_resources: Ausgeschlossene Benutzer
-        orders_per_operator: Bestellungen von Benutzern (Wert)
         update: Bestätigen
+      paths:
+        bi_reports_daily_production_path: Tägliche Produktion (Blasendiagramm)
+        bi_reports_daily_productions_per_machine_path: Tägliche Produktion an der Maschine (mehrere Linien)
+        bi_reports_energy_path: Verbrauch von Energie und Ressourcen
+        bi_reports_monthly_goal_rate_path: Monatlicher Zielsatz (mehrere Linien)
+        bi_reports_ordered_produced_delivered_path: Bestellt produziert geliefert (histogram)
+        bi_reports_orders_per_user_path: Reihenfolge nach Benutzer (Histogramm)
+        bi_reports_orders_per_user_value_path: Bestellwert nach Benutzer
+        bi_reports_production_per_family_path: Produktion nach Familien (Histogramm)
+        bi_reports_productions_per_machine_path: Maschinelle Produktionen (mehrere Linien)
+        bi_reports_productions_per_user_path: Produktion nach Nutzer (Histogramm)
+        bi_reports_topdowntime_path: maximale Ausfallzeit (Histogramm)
       productions_per_family:
         exclude_description: Artikelkategorien vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Artikelkategorien
-        production_per_family: Produktion pro Kategorie
         total: Total
         update: Bestätigen
       productions_per_machine:
         exclude_description: Linie od. Maschine vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Linien oder Maschine
-        production_per_machine: Produktion pro Linie / Maschine
         total: Total
         update: Bestätigen
       productions_per_user:
         exclude_description: Maschinenbediener oder Teams vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Maschinenbediener oder Teams
-        production_per_operator: Produktion pro Team / Maschinenbediener
         total: Total
         update: Bestätigen
-      topdowntime:
-        topdowntime: Top Ausfallzeiten
     shared:
       blank:
         no_data: Keine Daten für den ausgewählten Zeitraum verfügbar

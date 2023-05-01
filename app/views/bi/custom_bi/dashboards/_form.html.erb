@@ -1,0 +1,10 @@
+<%= form_for [:bi, :custom_bi, @dashboard] do |f| %>
+    <div class="input-field" >
+        <i class="material-icons prefix">dashboard_customize</i>
+        <%= f.label :name %>
+        <%= f.text_field :name, required: true %>
+    </div>
+ <div class="actions">
+        <%= f.submit class: 'btn' %>
+    </div>
+<% end %>

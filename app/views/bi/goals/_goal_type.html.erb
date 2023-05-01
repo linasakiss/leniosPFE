@@ -13,9 +13,18 @@
 
 <div class="p-2" id="fullScreenBoard">
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-    <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till).merge(goal_type: goal_type)), event_name: "bi-report-loaded", interval: 300000 %>
-    <%= render_async cumulative_goal_rate_bi_goals_path(params.permit(:since, :till).merge(goal_type: goal_type)), event_name: "bi-goal-loaded", interval: 300000  %>
+    <div class="panel">
+      <div class="panel-heading">
+        <td class="p-10">
+          <h4><%= t('.monthly_goal_rate') %></h4>
+          <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till).merge(goal_type: goal_type)), event_name: "bi-report-loaded", interval: 300000 %>
+        </td>
+      </div>
+    </div>
+
+    <%= render_async cumulative_goal_rate_bi_goals_path(params.permit(:since, :till).merge(goal_type: goal_type)), event_name: "bi-report-loaded", interval: 300000  %>
   </div>
+
   <div class="card goals-card rounded-xl shadow-lg p-2 pb-4 w-full overflow-x-auto">
     <table class="highlight responsive-table" id="products-list">
       <thead>
