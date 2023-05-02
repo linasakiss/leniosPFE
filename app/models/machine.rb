@@ -7,6 +7,8 @@ class Machine < ApplicationRecord
   store :settings, coder: JSON
 
   belongs_to :company, optional: true
+  belongs_to :area, optional: true
+
   has_many :workorders, -> { order(status: :desc, step: :asc, updated_at: :asc) }, dependent: :nullify, inverse_of: :machine
   has_many :productions, dependent: :nullify
   has_many :downtimes, dependent: :destroy

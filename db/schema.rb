@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_03_23_094233) do
+ActiveRecord::Schema.define(version: 2023_05_02_092838) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -93,6 +93,12 @@ ActiveRecord::Schema.define(version: 2023_03_23_094233) do
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_apps_on_user_id"
     t.index ["uuid"], name: "index_apps_on_uuid"
+  end
+
+  create_table "areas", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "associations", id: :serial, force: :cascade do |t|
@@ -393,6 +399,7 @@ ActiveRecord::Schema.define(version: 2023_03_23_094233) do
     t.string "reference"
     t.boolean "connected", default: false
     t.jsonb "settings", default: "{}", null: false
+    t.integer "area_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true

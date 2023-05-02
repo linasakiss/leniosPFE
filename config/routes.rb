@@ -387,6 +387,8 @@ Rails.application.routes.draw do
         end
       end
 
+      resources :areas
+
       resources :operator_views, only: [:show], param: :machine_id do
         member do
           put 'to_production/:workorder_id', to: 'operator_views#to_production', as: :to_production

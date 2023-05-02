@@ -588,6 +588,7 @@ pt:
         edit: Editar
         index: Lista de aplicativos
         new: Novo aplicativo
+      areas: Áreas
       batches:
         index: Lotes
       bi: BI
@@ -1738,7 +1739,7 @@ pt:
       integrations_actions:
         sync_workorders: Importar OFs
       manufacturing_nav:
-        machines: maquinaria
+        machines: Maquinaria / Áreas
         production_board: Tabela de Produção
         productions_list: Listas de produções
       ordering_nav:
@@ -1783,6 +1784,27 @@ pt:
         search: Pesquisar
       update:
         select_machine_to_start_production: Selecione uma máquina para iniciar a produção!
+    areas:
+      area:
+        confirmation_message: Tem a certeza de que pretende eliminar esta área?
+      create:
+        alert: Ocorreu um erro.
+        notice: Área criada com sucesso!
+      destroy:
+        alert: Ocorreu um erro.
+        notice: A Erea foi eliminada com êxito
+      edit:
+        back: Retornar
+        panel_heading: Erea editar
+      index:
+        add_area: Adicionar área
+        no_areas: nenhuma área encontrada
+      new:
+        back: Retornar
+        panel_heading: Adicionar área
+      update:
+        alert: Ocorreu um problema, a Era não foi modificada
+        notice: A Era foi modificada com sucesso
     downtimes:
       create:
         notice: Tempo de inatividade adicionado com sucesso
@@ -1839,6 +1861,9 @@ pt:
         panel_heading: Estação / Canal
         since: Desde
         till: Até
+      tabs_headers:
+        areas: Áreas
+        machines: Máquinas
       update:
         alert: Ocorreu um problema, a Estação/canal não foi modificada
         notice: A estação/canal foi alterado com sucesso

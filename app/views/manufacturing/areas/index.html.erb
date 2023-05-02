@@ -1,0 +1,31 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.areas') %>
+<% end %>
+
+<%= render 'manufacturing/machines/tabs_headers'%>
+
+<% content_for :subnav do %> 
+    <div class="grid grid-cols-4 lg:contents">
+        <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
+    
+        <div class="center-align grid grid-cols-3 gap-3">
+            <%= render 'partials/subnav_link', path: new_area_path, text: t('.add_area'), icon_key: 'add_circle_outline' %>
+        </div>
+    </div>
+    <% end %>
+
+    <div class="panel">
+    <div class="panel-body row is-flex">
+        <br>
+        <% if @areas.any? %>
+            <%= render partial: '/manufacturing/areas/area', collection: @areas %>
+        <% else %>
+            <div class="panel">
+                <div class="panel-body center-align">
+                    <%= t('.no_areas') %> <%= link_to t('.add_area'), new_area_path %>
+                </div>
+            </div>
+        <% end %>
+    </div>
+</div>

@@ -588,6 +588,7 @@ fr:
         edit: Modifier
         index: Liste des applications
         new: Nouvelle application
+      areas: Zones
       batches:
         index: Lots
       bi: BI
@@ -1738,7 +1739,7 @@ fr:
       integrations_actions:
         sync_workorders: Importer les OFs
       manufacturing_nav:
-        machines: Machines
+        machines: Machines / Zones
         production_board: Tableau de Production
         productions_list: Listes des productions
       ordering_nav:
@@ -1783,6 +1784,27 @@ fr:
         search: Rechercher
       update:
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
+    areas:
+      area:
+        confirmation_message: Êtes-vous sûr de vouloir supprimer cette zone ?
+      create:
+        alert: Une erreur est produite
+        notice: Zone a été ajouté avec succès
+      destroy:
+        alert: Une erreur est produite
+        notice: Erea a été supprimé avec succès
+      edit:
+        back: Retour
+        panel_heading: Modifier la Zone
+      index:
+        add_area: Ajouter une zone
+        no_areas: Aucune Zone trouvée
+      new:
+        back: Retour
+        panel_heading: Ajouter une zone
+      update:
+        alert: Un problème est survenu, la Zone n'a pas été modifiée
+        notice: La Zone a été modifiée avec succès
     downtimes:
       create:
         notice: Temps d'arrêt a été ajouté avec succès
@@ -1839,6 +1861,9 @@ fr:
         panel_heading: Station / Chaine
         since: Depuis
         till: Jusqu'à
+      tabs_headers:
+        areas: Zones
+        machines: Machines
       update:
         alert: Un problème est survenu, la Station / chaine n'a pas été modifiée
         notice: Station / chaine a été modifiée avec succès

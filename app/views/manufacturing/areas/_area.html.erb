@@ -1,0 +1,17 @@
+<div class="col s12 m6 warehouse-product">
+  <div class="flex flex-col items-center justify-center max-w-s px-4 mx-auto my-8 relative" id="<%= dom_id area %>">
+    <div class="flex flex-row absolute -top-8">
+      <%= link_to icon('edit'), edit_area_path(area), class: "btn-floating" %>
+      <%= link_to icon('delete'), area_path(area), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+    </div> 
+ 
+    <div class="w-full h-64 bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
+      <% area.machines.each do |machine| %>
+        <%= render 'manufacturing/areas/machine', machine: machine  %>
+      <% end %>
+    </div>
+    <div class="w-96 -mt-10 overflow-hidden bg-white rounded-lg shadow-lg md:w-72 dark:bg-gray-900 z-10">
+      <h3 class="py-4 mb-6 font-bold tracking-wide text-center text-gray-900 dark:text-white"><%= area.name %></h3>
+    </div>
+  </div>
+</div>

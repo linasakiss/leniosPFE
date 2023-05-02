@@ -588,6 +588,7 @@ de:
         edit: Bearbeiten
         index: Liste der Anwendungen
         new: Neue Anwendung
+      areas: Bereiche
       batches:
         index: Chargen
       bi: BI
@@ -1738,7 +1739,7 @@ de:
       integrations_actions:
         sync_workorders: Arbeit Aufträge synchronisieren
       manufacturing_nav:
-        machines: Maschinen
+        machines: Maschinen / Bereiche
         production_board: Produktionstabelle
         productions_list: Produktionslisten
       ordering_nav:
@@ -1783,6 +1784,27 @@ de:
         search: Suche
       update:
         select_machine_to_start_production: Maschine muss ausgewählt werden
+    areas:
+      area:
+        confirmation_message: Sind Sie sicher, dass Sie diesen Bereich löschen möchten?
+      create:
+        alert: Es ist ein Fehler aufgetreten.
+        notice: Bereich erfolgreich erstellt!
+      destroy:
+        alert: Es ist ein Fehler aufgetreten.
+        notice: Erea wurde erfolgreich gelöscht
+      edit:
+        back: Zurück
+        panel_heading: Erea bearbeiten
+      index:
+        add_area: Bereich hinzufügen
+        no_areas: kein Bereich gefunden
+      new:
+        back: Zurück
+        panel_heading: Bereich hinzufügen
+      update:
+        alert: Es ist ein Problem aufgetreten, die Erea wurde nicht geändert
+        notice: Ära wurde erfolgreich geändert
     downtimes:
       create:
         notice: Ausfallzeit wurde erfolgreich hinzugefügt
@@ -1839,6 +1861,9 @@ de:
         panel_heading: Station / Kette
         since: Schon seit
         till: Bis
+      tabs_headers:
+        areas: Bereiche
+        machines: Maschinen
       update:
         alert: Ein Problem ist aufgetreten, die Station / Kette wurde nicht geändert
         notice: Station / Kette wurde erfolgreich geändert

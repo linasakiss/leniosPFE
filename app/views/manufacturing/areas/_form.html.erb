@@ -1,0 +1,25 @@
+<%= form_for(@area) do |f| %>
+	<% if @area.errors.any? %>
+		<div id="error_explanation">
+			<h2><% number = @area.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %></h2>
+			<ul>
+				<% @area.errors.full_messages.each do |message| %>
+					<li><%= message %></li>
+				<% end %>
+			</ul>
+		</div>
+	<% end %>
+
+	<div class="input-field " >
+		<i class="material-icons prefix">bookmark_border</i>
+		<%= f.label :name%>
+		<%= f.text_field :name %>
+	
+		<%= f.label :machines %>
+		<%= f.collection_select :machine_ids, Machine.all, :id, :name, {}, :multiple => 'true',class: 'select2 browser-default' %></div>
+	
+	<div class="actions">
+		<%= f.submit class: 'btn' %>
+	</div>
+	<br>
+<% end %>
