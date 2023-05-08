@@ -123,6 +123,13 @@ module Bi
       render partial: 'daily_production'
     end
 
+    def daily_energy
+      sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(params[:since], params[:till], machine_id: 0)
+      @daily_energy_grouped = sorted_energy_consumptions_datapoints["general"].group_by { |data| DateTime.parse(data[0]).strftime("%Y-%m-%d")}.transform_values { |data| data.sum { |datum| datum[1] } }
+
+      render 'daily_energy'
+    end
+
     def daily_productions_per_machine
       @daily_productions = Machine.all.map do |machine|
         { name: machine.name,

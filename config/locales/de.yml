@@ -1399,6 +1399,9 @@ de:
         average_production: Durchschnittliche Produktion
         daily_production: Tägliche Produktion
         downtimes_title: Haltestellen (in H)
+      daily_energy:
+        average_energy: Durchschnittliche Energie
+        daily_energy: Tägliche Energie
       monthly_goal_rate:
         last_year: Letztes Jahr
       ordered_produced_delivered:
@@ -1416,6 +1419,7 @@ de:
         update: Bestätigen
       paths:
         bi_reports_daily_production_path: Tägliche Produktion (Blasendiagramm)
+        bi_reports_daily_energy_path: Tägliche Energie (Blasendiagramm)
         bi_reports_daily_productions_per_machine_path: Tägliche Produktion an der Maschine (mehrere Linien)
         bi_reports_energy_path: Verbrauch von Energie und Ressourcen
         bi_reports_monthly_goal_rate_path: Monatlicher Zielsatz (mehrere Linien)

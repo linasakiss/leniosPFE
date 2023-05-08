@@ -1,7 +1,7 @@
 <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
   <div class="flex items-center justify-center">
     <div>
-      <span class="text-4xl"> <%= formatted_number(@production&.consumed_electricity) || datapoints&.map { |_key, value| value }.sum.round(3) %> </span>
+      <span class="text-4xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round(3)) %> </span>
       <%= datapoints[0][2] if datapoints[0]%>
       <br>
       <br>

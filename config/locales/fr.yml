@@ -1399,6 +1399,9 @@ fr:
         average_production: Production Moyenne
         daily_production: Production journaliere
         downtimes_title: Arrêts (en H)
+      daily_energy:
+        average_energy: Energié Moyenne
+        daily_energy: Energié journaliere
       monthly_goal_rate:
         last_year: l'année dernière
       ordered_produced_delivered:
@@ -1416,6 +1419,7 @@ fr:
         update: Valider
       paths:
         bi_reports_daily_production_path: Production journaliére (Diagramme à bulles)
+        bi_reports_daily_energy_path: Energié journaliére (Diagramme à bulles)
         bi_reports_daily_productions_per_machine_path: Production journaliére  par machine (Multi lignes)
         bi_reports_energy_path: Consommation d'énergie et de ressources
         bi_reports_monthly_goal_rate_path: Taux d'objectif mensuel (multi lignes)
