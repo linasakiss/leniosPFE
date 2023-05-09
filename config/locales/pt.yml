@@ -1399,9 +1399,6 @@ pt:
         average_production: Produção média
         daily_production: Produção diária
         downtimes_title: Paradas (em H)
-      daily_energy:
-        average_energy: Energia média
-        daily_energy: Energia diária
       monthly_goal_rate:
         last_year: Ano passado
       ordered_produced_delivered:
@@ -1418,8 +1415,8 @@ pt:
         excluded_resources: Usuários excluídos
         update: para validar
       paths:
-        bi_reports_daily_production_path: produção diária (gráfico de bolhas)
         bi_reports_daily_energy_path: energia diária (gráfico de bolhas)
+        bi_reports_daily_production_path: produção diária (gráfico de bolhas)
         bi_reports_daily_productions_per_machine_path: produção diária por máquina (multi-linha)
         bi_reports_energy_path: Consumo de Energia e Recursos
         bi_reports_monthly_goal_rate_path: taxa alvo mensal (multi-linhas)

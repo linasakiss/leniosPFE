@@ -1398,10 +1398,7 @@ en:
       daily_production:
         average_production: Average Production
         daily_production: Daily Production
-      daily_energy:
-        average_energy: Average Energy
-        daily_energy: Daily Energy
-        downtimes_title: Downtimes (in H)
+        downtimes_title: downtimes (in H)
       monthly_goal_rate:
         last_year: Last year
       ordered_produced_delivered:
@@ -1418,8 +1415,8 @@ en:
         excluded_resources: Excluded users
         update: Valider
       paths:
-        bi_reports_daily_production_path: Daily production (bubble chart)
         bi_reports_daily_energy_path: Daily energy (bubble chart)
+        bi_reports_daily_production_path: Daily production (bubble chart)
         bi_reports_daily_productions_per_machine_path: Daily production by machine (multi lines)
         bi_reports_energy_path: Energy & Resources Consumption
         bi_reports_monthly_goal_rate_path: Monthly target rate (multi lines)
