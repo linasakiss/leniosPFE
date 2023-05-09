@@ -1,1 +1,4 @@
-<%= line_chart @daily_energy_grouped.values, xtitle: 'Date', ytitle: 'Energy Consumption', download: { filename: chart_file_name }, height: '24vh' %>
+<%= line_chart [
+  { name: "Daily Energy Consumption", data: @daily_energy_grouped.map { |data| [data[0], data[1]] } },
+  { name: "Daily Energy Average", data: @daily_energy_grouped.map { |data| [data[0], data[2]] } }
+], title: "Daily Energy Consumption", height: '250px', points: false, discrete: true %>
