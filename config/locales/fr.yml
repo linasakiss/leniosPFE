@@ -1395,14 +1395,13 @@ fr:
         since: Depuis
         till: Jusqu'au
     reports:
+      daily_energy:
+        daily_energy_average: Moyenne énergétique journalière
+        daily_energy_consumption: Consommation journalière d'énergie
       daily_production:
         average_production: Production Moyenne
         daily_production: Production journaliere
         downtimes_title: Arrêts (en H)
-      daily_energy:
-        daily_energy_average: Moyenne énergétique journalière
-        daily_energy_consumption: Consommation journalière d'énergie
-        daily_energy_consumption: Consommation journalière d'énergie
       monthly_goal_rate:
         last_year: l'année dernière
       ordered_produced_delivered:

@@ -1395,14 +1395,13 @@ pt:
         since: Desde
         till: Até
     reports:
+      daily_energy:
+        daily_energy_average: Energia diária média
+        daily_energy_consumption: Consumo diário de energia
       daily_production:
         average_production: Produção média
         daily_production: Produção diária
         downtimes_title: Paradas (em H)
-      daily_energy:
-        daily_energy_average: Energia diária média
-        daily_energy_consumption: Consumo diário de energia
-        daily_energy_consumption: Consumo diário de energia
       monthly_goal_rate:
         last_year: Ano passado
       ordered_produced_delivered:
