@@ -1399,6 +1399,10 @@ de:
         average_production: Durchschnittliche Produktion
         daily_production: Tägliche Produktion
         downtimes_title: Haltestellen (in H)
+      daily_energy:
+        daily_energy_average: Durchschnittliche Tagesenergie
+        daily_energy_consumption: Täglicher Energieverbrauch
+        daily_energy_consumption: Täglicher Energieverbrauch
       monthly_goal_rate:
         last_year: Letztes Jahr
       ordered_produced_delivered:

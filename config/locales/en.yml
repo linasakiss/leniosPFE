@@ -1399,6 +1399,10 @@ en:
         average_production: Average Production
         daily_production: Daily Production
         downtimes_title: downtimes (in H)
+      daily_energy:
+        daily_energy_average: Daily Energy Average
+        daily_energy_consumption: Daily Energy Consumption
+        daily_energy_consumption: Daily Energy Consumption
       monthly_goal_rate:
         last_year: Last year
       ordered_produced_delivered:
