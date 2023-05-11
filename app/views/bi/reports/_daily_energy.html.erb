@@ -1,4 +1,4 @@
 <%= line_chart [
   { name: t('.daily_energy_consumption'), data: @daily_energy_grouped.map { |data| [data[0], data[1]] } },
   { name: t('.daily_energy_average'), data: @daily_energy_grouped.map { |data| [data[0], data[2]] } }
-], title: t('.daily_energy_consumption'), height: '250px', points: false, discrete: true %>
+], title: t('.daily_energy_consumption'), id: "daily-energy-consumption-#{params[:machine_id]}", height: '250px', points: false, discrete: true %>
