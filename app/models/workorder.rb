@@ -44,6 +44,14 @@ class Workorder < ApplicationRecord
     produced_operations Hash, default: {}
   end
 
+  def current_company
+    Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
+  after_update_commit do
+    broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/workorder', target: "workorder-#{id}", locals: { workorder: self })
+  end
+
   def self.mrp
     all.map do |wo|
       merged_hash = {}

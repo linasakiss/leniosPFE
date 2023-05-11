@@ -443,7 +443,6 @@ ActiveRecord::Schema.define(version: 2023_05_02_092838) do
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.boolean "internal", default: false
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.integer "sort"
     t.string "reference"
     t.jsonb "data", default: {}, null: false
@@ -456,6 +455,7 @@ ActiveRecord::Schema.define(version: 2023_05_02_092838) do
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
+    t.index ["number"], name: "index_orders_on_number", unique: true
   end
 
   create_table "panels", force: :cascade do |t|
