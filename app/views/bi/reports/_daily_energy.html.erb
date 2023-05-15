@@ -1,5 +1,5 @@
 <% @daily_energy_grouped.each_with_index do |daily_energy, index| %>
   <%= line_chart [
-    { name: t('.daily_energy_consumption'), data: daily_energy.map { |data| [data[0], data[1]] } }
-  ], id: "daily-energy-consumption-#{params[:machine_id]}-#{index}", height: '250px', points: false, discrete: true %>
+    { name: daily_energy[0][0], data: daily_energy[0][1]}
+  ],title: t('.daily_energy_consumption'), id: "daily-energy-consumption-#{params[:machine_id]}-#{index}",download: { filename: chart_file_name }, height: '250px', points: true, discrete: true %>
 <% end %>
