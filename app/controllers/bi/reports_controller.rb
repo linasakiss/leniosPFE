@@ -125,7 +125,7 @@ module Bi
 
     def daily_energy
       sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(params[:since], params[:till], machine_id: 0)
-      daily_energy_consumption = sorted_energy_consumptions_datapoints.map do |k, v|
+      daily_energy_consumption = sorted_energy_consumptions_datapoints.map do |_k, v|
         v.group_by_day { |data| DateTime.parse(data[0]).strftime('%Y-%m-%d') }.transform_values { |data| data.sum { |datum| datum[1] } }
       end
 
