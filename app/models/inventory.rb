@@ -50,14 +50,12 @@ class Inventory < ApplicationRecord
     inventory_articles_ids = inventory_items.map(&:product_id)
     unused_warehouse_products = warehouse.warehouses_products.where.not(product_id: inventory_articles_ids)
     unused_warehouse_products.each do |warehouse_product|
-      next if warehouse_product.quantity.zero?
-
       transaction_type = warehouse_product.quantity.negative? ? 'in' : 'out'
       warehouse.transactions.create(
         product_id: warehouse_product.product_id,
         quantity: warehouse_product.quantity.abs,
         transaction_type: transaction_type,
-        user: user,
+        transactorable: user,
         note: number,
         date: date,
         inventory: self
