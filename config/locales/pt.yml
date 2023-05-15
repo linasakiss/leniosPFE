@@ -200,6 +200,7 @@ pt:
         products: Itens
         raw_material: Matéria-prima
       production:
+        average_consumed_electricity: consumo médio de eletricidade
         capacity: Capacidade (pcs/h)
         consommation_variables: Consumo
         created_at: Encontro
@@ -1297,6 +1298,9 @@ pt:
         notice: Objetivo atualizado com sucesso
     manufacturing:
       energy:
+        general_counter_energy:
+          title: Consumo de energia e recursos
+          title_consumed_electricity: Eletricidade consumida por produção
         index:
           all_energies: Todas as energias
       machines:

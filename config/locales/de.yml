@@ -200,6 +200,7 @@ de:
         products: Artikel
         raw_material: Rohmaterial
       production:
+        average_consumed_electricity: durchschnittlicher Stromverbrauch
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
         created_at: Datum
@@ -1297,6 +1298,9 @@ de:
         notice: Ziel wurde erfolgreich bearbeitet
     manufacturing:
       energy:
+        general_counter_energy:
+          title: Energie- und Ressourcenverbrauch
+          title_consumed_electricity: Stromverbrauch pro Produktion
         index:
           all_energies: Alle Energien
       machines:

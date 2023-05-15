@@ -11,7 +11,7 @@ class Machine < ApplicationRecord
 
   has_many :workorders, -> { order(status: :desc, step: :asc, updated_at: :asc) }, dependent: :nullify, inverse_of: :machine
   has_many :productions, dependent: :nullify
-  has_many :downtimes, dependent: :destroy
+  has_many :downtimes, dependent: :nullify
   has_many :operations_machines, dependent: :destroy
 
   validates :name, presence: true
