@@ -539,4 +539,12 @@ class Production < ApplicationRecord
   def total_quantity
     quantity.to_f + defective_quantity.to_f
   end
+
+  def calculate_consumed_electricity_per_productions(date_since, date_till)
+    result = Production.joins(:product).where('productions.date BETWEEN ? AND ?', date_since, date_till).where('products.is_final_product = ?', true)
+    sum_quantity = result.sum(:quantity)
+    sum_consumed_electricity = result.sum(:consumed_electricity)
+    average_consumed_electricity = (sum_consumed_electricity / sum_quantity).round(3)
+    { sum_quantity: sum_quantity, average_consumed_electricity: average_consumed_electricity }
+  end
 end

@@ -200,6 +200,7 @@ en:
         products: Items
         raw_material: Raw material
       production:
+        average_consumed_electricity: Consumed Electricity / Productions
         capacity: Capacity (pcs/h)
         consommation_variables: Consumption
         created_at: Date
@@ -1297,6 +1298,9 @@ en:
         notice: Objective updated successfully
     manufacturing:
       energy:
+        general_counter_energy:
+          title: Energy & Resources Consumption
+          title_consumed_electricity: Consumed Electricity Per Productions
         index:
           all_energies: All energies
       machines:

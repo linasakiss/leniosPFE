@@ -1,1 +1,34 @@
-<%= render 'backend/sensors/sensor_charts/energy', id: 'general-energy-consumption' %>
+<div class="grid grid-cols-3 gap-2 p-4">
+  <div class="panel col-span-1 ">
+    <div class="panel-heading">
+      <h4><%= t('.title_consumed_electricity') %> </h4>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div class="panel-body center-align">
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@sum_quantity), format: :large %> 
+      <br>
+      <br>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.average_consumed_electricity'), value: formatted_number(@average_consumed_electricity), format: :large %>
+    </div>
+  </div>
+
+  <div class="panel col-span-2">
+    <div class="panel-heading">
+      <h4><%= t('.title') %> </h4>
+    </div>
+    <div class="panel-body center-align">
+      <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
+        <span class="text-4xl"> <%= formatted_number(@production&.consumed_electricity) || datapoints&.map { |_key, value| value }.sum.round(3) %> </span>
+        <%= datapoints[0][2] if datapoints[0]%>
+        <br>
+        <br>
+        <%= area_chart datapoints, title: name.capitalize, height: '250px', points: false, discrete: true %>
+        <br>
+        <br>
+        <br>
+      <% end %>
+    </div>
+  </div>
+</div>
