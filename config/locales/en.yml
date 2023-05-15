@@ -1400,7 +1400,7 @@ en:
       daily_production:
         average_production: Average Production
         daily_production: Daily Production
-        downtimes_title: downtimes (in H)
+        downtimes_title: Downtimes (in H)
       monthly_goal_rate:
         last_year: Last year
       ordered_produced_delivered:
