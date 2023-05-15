@@ -1396,7 +1396,6 @@ fr:
         till: Jusqu'au
     reports:
       daily_energy:
-        daily_energy_average: Moyenne énergétique journalière
         daily_energy_consumption: Consommation journalière d'énergie
       daily_production:
         average_production: Production Moyenne

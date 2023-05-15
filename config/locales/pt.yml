@@ -1396,7 +1396,6 @@ pt:
         till: Até
     reports:
       daily_energy:
-        daily_energy_average: Energia diária média
         daily_energy_consumption: Consumo diário de energia
       daily_production:
         average_production: Produção média

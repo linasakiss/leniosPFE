@@ -1396,7 +1396,6 @@ de:
         till: Bis
     reports:
       daily_energy:
-        daily_energy_average: Durchschnittliche Tagesenergie
         daily_energy_consumption: Täglicher Energieverbrauch
       daily_production:
         average_production: Durchschnittliche Produktion
