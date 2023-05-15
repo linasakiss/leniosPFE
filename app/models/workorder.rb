@@ -33,6 +33,14 @@ class Workorder < ApplicationRecord
 
   after_commit :update_aps_callbacks, :on_update_integrations_callbacks, on: [:update]
 
+  def current_company
+    Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
+  after_update_commit do
+    broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/workorder', target: "workorder-#{id}", locals: { workorder: self })
+  end
+
   after_create :estimate_finish_datetime_creation_callback, :generate_color
   around_update :re_estimte_finish_datetimes
 
@@ -42,14 +50,6 @@ class Workorder < ApplicationRecord
     unit_price Float, default: nil
     current_operation_id Integer, default: nil
     produced_operations Hash, default: {}
-  end
-
-  def current_company
-    Company.find_by(subdomain: Apartment::Tenant.current)
-  end
-
-  after_update_commit do
-    broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/workorder', target: "workorder-#{id}", locals: { workorder: self })
   end
 
   def self.mrp

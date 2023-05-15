@@ -14,10 +14,12 @@
 		<i class="material-icons prefix">bookmark_border</i>
 		<%= f.label :name%>
 		<%= f.text_field :name %>
+
 	</div>
+  <div>
 		<%= f.label :machines %>
-		<%= f.collection_select :machine_ids, Machine.all, :id, :name, {}, :multiple => 'true',class: 'select2 browser-default' %></div>
-	
+		<%= f.collection_select :machine_ids, Machine.all, :id, :name, {}, :multiple => 'true',class: 'select2 browser-default' %>
+	</div>
 	<div class="actions">
 		<%= f.submit class: 'btn' %>
 	</div>

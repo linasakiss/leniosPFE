@@ -15,6 +15,8 @@ $(document).ready(function(){
 
   $(".dropdown-trigger").dropdown();
 
+  $(".dropdown-trigger-stock").dropdown();
+
   $('select').formSelect();
 
   $(".select2").select2();
