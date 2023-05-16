@@ -1399,6 +1399,8 @@ fr:
         since: Depuis
         till: Jusqu'au
     reports:
+      daily_energy:
+        daily_energy_consumption: Consommation journalière d'énergie
       daily_production:
         average_production: Production Moyenne
         daily_production: Production journaliere
@@ -1419,6 +1421,7 @@ fr:
         excluded_resources: opérateurs exclus
         update: Valider
       paths:
+        bi_reports_daily_energy_path: Energié journaliére (Diagramme à bulles)
         bi_reports_daily_production_path: Production journaliére (Diagramme à bulles)
         bi_reports_daily_productions_per_machine_path: Production journaliére  par machine (Multi lignes)
         bi_reports_energy_path: Consommation d'énergie et de ressources

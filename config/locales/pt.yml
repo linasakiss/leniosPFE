@@ -1399,6 +1399,8 @@ pt:
         since: Desde
         till: Até
     reports:
+      daily_energy:
+        daily_energy_consumption: Consumo diário de energia
       daily_production:
         average_production: Produção média
         daily_production: Produção diária
@@ -1419,6 +1421,7 @@ pt:
         excluded_resources: Usuários excluídos
         update: para validar
       paths:
+        bi_reports_daily_energy_path: energia diária (gráfico de bolhas)
         bi_reports_daily_production_path: produção diária (gráfico de bolhas)
         bi_reports_daily_productions_per_machine_path: produção diária por máquina (multi-linha)
         bi_reports_energy_path: Consumo de Energia e Recursos

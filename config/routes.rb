@@ -277,6 +277,7 @@ Rails.application.routes.draw do
         get 'productions_per_family'
         get 'monthly_goal_rate'
         get 'daily_production'
+        get 'daily_energy'
         get 'daily_productions_per_machine'
         get 'topdowntime'
         get 'total'
