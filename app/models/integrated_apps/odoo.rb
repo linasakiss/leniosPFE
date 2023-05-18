@@ -91,8 +91,9 @@ class Odoo < Integration
   end
 
   def on_waste_create_callbacks(waste)
-    odoo_waste_id = Integrations::Odoo::Models::Scrap.create(name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", date_done: waste.production.date.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0], product_id: waste.product.reference, scrap_qty: waste.quantity, state: 'done', scrap_location_id: scrap_location_id) if waste.production&.workorder&.reference && waste.product.reference && waste.quantity.positive?
-    odoo_waste_id.update(state: 'done')
+    odoo_waste_id = Integrations::Odoo::Models::Scrap.find_or_create_by(name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", date_done: waste.production.date.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference).uom_id[0], product_id: waste.product.reference, scrap_qty: waste.quantity, state: 'done', scrap_location_id: scrap_location_id) if waste.production&.workorder&.reference && waste.product.reference && waste.quantity.positive?
+    odoo_waste = Integrations::Odoo::Models::Scrap.find(odoo_waste_id) if odoo_waste_id.is_a?(Integer)
+    odoo_waste&.update(state: 'done')
     update_lot(odoo_waste_id)
   end
 
