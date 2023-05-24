@@ -1,0 +1,25 @@
+<div class="grid grid-cols-3 gap-2 p-4">
+  <div class="panel col-span-1 ">
+    <div class="panel-heading">
+      <h4><%= t('.ratio_consumed_electricity_per_productions') %> </h4>
+    </div>
+    <br>
+    <br>
+    <br>
+    <div class="panel-body center-align">
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@sum_quantity), format: :large %> 
+      <br>
+      <br>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.average_consumed_electricity'), value: formatted_number(@average_consumed_electricity), format: :large %>
+    </div>
+</div>
+
+  <div class="panel col-span-2">
+    <div class="panel-heading">
+      <h4><%= t('.daily_energy_consumption') %></h4>
+    </div>
+    <div class="panel-body center-align">
+      <%= render 'bi/reports/daily_energy'%>
+    </div>
+  </div>
+</div>
