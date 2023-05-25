@@ -610,7 +610,6 @@ fr:
       customers:
         import_customers: Importer Clients
         index: Clients
-      daily_energy: Energie journalière
       dashboard: Acceuil
       delivery_notes:
         edit: Modifier
@@ -1299,18 +1298,11 @@ fr:
         notice: Objectif mis à jour avec succés
     manufacturing:
       energy:
-        daily_energy_sensor:
-          daily_energy_sensor: Électricité journaliére consommée par capteur
-        daily_general_counter_energy:
-          daily_energy_consumption: Consommation journaliére d'énergie
-          ratio_consumed_electricity_per_productions: Ratio Électricité consommée par productions
         general_counter_energy:
           title: Consommation d'énergie et de ressources
-          title_consumed_electricity: Ratio Électricité consommée par productions
+          title_consumed_electricity: Électricité consommée par productions
         index:
           all_energies: Toutes les énergies
-        ratio_daily_consumed_electricity:
-          ratio_daily_consumed_electricity_per_productions: Ratio Électricité Journaliére Consommée Par Productions
       machines:
         index:
           all_operators: Tous les Opérateurs

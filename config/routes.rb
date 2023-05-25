@@ -326,11 +326,6 @@ Rails.application.routes.draw do
           collection do
             get :general_counter_energy, controller: :energy
             get :sensor_energy, controller: :energy
-            get :daily_general_counter_energy, controller: :energy
-            get :daily_energy_sensor, controller: :energy
-            get :ratio_daily_consumed_electricity, controller: :energy
-            get :daily_energy_consumption, controller: :energy
-            get :daily_sensor_energy
           end
         end
       end
@@ -420,7 +415,6 @@ Rails.application.routes.draw do
       resources :workorders, as: 'manufacturing_workorders' do
         member do
           patch 'duplicate'
-          get 'update_callbacks'
         end
 
         member do

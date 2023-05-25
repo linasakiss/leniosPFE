@@ -1,6 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
-    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy update_callbacks]
+    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
 
@@ -24,10 +24,6 @@ module Manufacturing
       @machine = Machine.find params[:id]
 
       render partial: 'machine'
-    end
-
-    def update_callbacks
-      @workorder.on_update_integrations_callbacks
     end
 
     def aps_board

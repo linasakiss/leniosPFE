@@ -27,22 +27,13 @@
   <%= link_to icon('close'), bi_manufacturing_energy_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
 
-<div class="panel mt-10">
-  <div class="hedding-panel pt-2">
-    <%= render 'partials/pages_toggle', paths: [bi_manufacturing_energy_index_path, daily_energy_consumption_bi_manufacturing_energy_index_path], icons: [ 'area_chart','insights'] %>
+<div id='fullScreenBoard'>
+  <div>
+    <%= render_async general_counter_energy_bi_manufacturing_energy_index_path(params.permit(:since, :till)), event_name: "bi-manufacturing-energy-loaded" %>
   </div>
-  <div class="body-panel">
-    <div id='fullScreenBoard'>
-        <div>
-          <%= render_async general_counter_energy_bi_manufacturing_energy_index_path(params.permit(:since, :till)), event_name: "bi-manufacturing-energy-loaded" %>
-        </div>
-        <div>
-          <%= render_async ratio_daily_consumed_electricity_bi_manufacturing_energy_index_path(params.permit(:since, :till)), event_name: "bi-manufacturing-energy-loaded" %>
-        </div>
-    </div>
-    <%= render 'energy_sensors'%>
-  </div>
-</div>
 
+  <%= render 'energy_sensors'%>
+
+</div>
 <%= component :fullscreen_button, class: 'fixed' %>
 <%= content_for :render_async %>   

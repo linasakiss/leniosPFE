@@ -610,7 +610,6 @@ de:
       customers:
         import_customers: Kunden importieren
         index: Kundschaft
-      daily_energy: ägliche Energie
       dashboard: Startseite
       delivery_notes:
         edit: Bearbeiten
@@ -1299,18 +1298,11 @@ de:
         notice: Ziel wurde erfolgreich bearbeitet
     manufacturing:
       energy:
-        daily_energy_sensor:
-          daily_energy_sensor: Täglicher Energiesensor
-        daily_general_counter_energy:
-          daily_energy_consumption: Täglicher Energieverbrauch
-          ratio_consumed_electricity_per_productions: Verhältnis Verbrauchter Strom pro Produktion
         general_counter_energy:
           title: Energie- und Ressourcenverbrauch
-          title_consumed_electricity: Verhältnis Stromverbrauch pro Produktion
+          title_consumed_electricity: Stromverbrauch pro Produktion
         index:
           all_energies: Alle Energien
-        ratio_daily_consumed_electricity:
-          ratio_daily_consumed_electricity_per_productions: Verhältnis Täglich Verbrauchter Strom Pro Produktion
       machines:
         index:
           all_operators: Alle Maschinenbediener

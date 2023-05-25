@@ -1,8 +1,0 @@
-<div class="panel m-4">
-  <div class="panel-heading">
-    <h4><%= t('.ratio_daily_consumed_electricity_per_productions') %></h4>
-  </div>
-  <div class="p-4 bg-white rounded-lg shadow">
-    <%= line_chart @average_daily_consumed_electricity, id: "daily-energy-consumption-chart", download: { filename: "chart_file_name" }, height: '250px', points: true, discrete: true %>
-  </div>
-</div>
