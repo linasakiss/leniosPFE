@@ -610,6 +610,7 @@ en:
       customers:
         import_customers: Import Customers
         index: Clients
+      daily_energy: Daily Energy
       dashboard: Home
       delivery_notes:
         edit: Edit
@@ -1298,11 +1299,18 @@ en:
         notice: Objective updated successfully
     manufacturing:
       energy:
+        daily_energy_sensor:
+          daily_energy_sensor: Daily energy sensor
+        daily_general_counter_energy:
+          daily_energy_consumption: Daily energy consumption
+          ratio_consumed_electricity_per_productions: Ratio Consumed electricity per productions
         general_counter_energy:
           title: Energy & Resources Consumption
-          title_consumed_electricity: Consumed Electricity Per Productions
+          title_consumed_electricity: Ratio Consumed Electricity Per Productions
         index:
           all_energies: All energies
+        ratio_daily_consumed_electricity:
+          ratio_daily_consumed_electricity_per_productions: Ratio Daily Consumed Electricity Per Productions
       machines:
         index:
           all_operators: All Operators
