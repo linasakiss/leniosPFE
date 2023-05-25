@@ -415,6 +415,7 @@ Rails.application.routes.draw do
       resources :workorders, as: 'manufacturing_workorders' do
         member do
           patch 'duplicate'
+          get 'update_callbacks'
         end
 
         member do

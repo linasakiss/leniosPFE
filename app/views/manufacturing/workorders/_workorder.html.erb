@@ -49,6 +49,7 @@
           <div class="text-xs text-gray-700 w-28 wrap-text dark:text-gray-400">
             <%= workorder.order.note %>
           </div>
+            <%= link_to icon('clear'), update_callbacks_manufacturing_workorder_path(workorder), :class => 'numerous-remove grey-text' %>
           
           <span class="font-semibold text-3xl text-gray-700 dark:text-gray-400 mr-4">
             <%= formatted_number workorder.remaining %> 
