@@ -96,6 +96,7 @@
               </div>
             </li>
           <% end %>
+
           <% if @current_company.reports_production_global_waste == true || @production.wastes.any? %>
             <li class="active">
               <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
@@ -171,6 +172,7 @@
             </div>
           </li>
         <% end %>
+        
         <% if @current_company.reports_production_non_conformity_quantity == true || @current_company.reports_production_non_conformity_weight == true %>
           <li class="active">
             <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity_or_weight') %></div>

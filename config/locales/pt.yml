@@ -610,6 +610,7 @@ pt:
       customers:
         import_customers: Importar clientes
         index: Clientes
+      daily_energy: Energia diária
       dashboard: Casa
       delivery_notes:
         edit: Editar
@@ -1298,11 +1299,18 @@ pt:
         notice: Objetivo atualizado com sucesso
     manufacturing:
       energy:
+        daily_energy_sensor:
+          daily_energy_sensor: Sensor de energia diária
+        daily_general_counter_energy:
+          daily_energy_consumption: Consumo diário de energia
+          ratio_consumed_electricity_per_productions: Razão eletricidade consumida por produções
         general_counter_energy:
           title: Consumo de energia e recursos
-          title_consumed_electricity: Eletricidade consumida por produção
+          title_consumed_electricity: Razão Eletricidade consumida por produção
         index:
           all_energies: Todas as energias
+        ratio_daily_consumed_electricity:
+          ratio_daily_consumed_electricity_per_productions: Razão Eletricidade Consumida Diariamente Por Produção
       machines:
         index:
           all_operators: Todos os Operadores
