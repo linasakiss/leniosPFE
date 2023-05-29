@@ -8,7 +8,7 @@
     <% end %>
   </div>
   <div class="card-action">
-    <%= link_to t('.reject'), '', class: 'waves-effect waves-light btn red accent-2 left' %>
+    <%= link_to t('.reject'), reject_portal_order_path(portal_order.portal.uuid, portal_order.uuid), method: :put, class: 'waves-effect waves-light btn red accent-2 left' %>
     <%= link_to t('.confirm'), confirm_portal_order_path(portal_order.portal.uuid, portal_order.uuid), method: :put, class: 'waves-effect waves-light btn light-green pulse right' %>
   </div>
   <div class="card-reveal">
@@ -19,6 +19,6 @@
       <% end %>
     </p>
     <hr>
-      <%= portal_order.note %>
+    <%= portal_order.note %>
   </div>
 </div>

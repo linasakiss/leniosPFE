@@ -14,6 +14,14 @@ class PortalMailer < ApplicationMailer
     mail to: @user.email, subject: t('.confirmed').to_s
   end
 
+  def rejected_order(portal_user_id, portal_order_id)
+    @portal_user = PortalUser.find(portal_user_id)
+    @portal = @portal_user.portal
+    @user = @portal_user.user
+    @portal_order = PortalOrder.find(portal_order_id)
+    mail to: @user.email, subject: t('.rejected').to_s
+  end
+
   def domain_changed(domain_was, domain)
     @domain_was = domain_was
     @domain = domain

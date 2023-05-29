@@ -2233,6 +2233,8 @@ en:
       orders:
         confirm:
           notice: The order has been successfully confirmed!
+        reject:
+          notice: The order has been rejected!
       portal_orders:
         portal_order:
           confirm: To confirm
@@ -2343,6 +2345,16 @@ en:
       portel_link: Portal link
       submit_purches: Submit Purchase Orders
       user_name: username
+    rejected_order:
+      cordially: Cordially
+      customer: Customer
+      dear: Dear
+      due_date: Due Date
+      has_been_rejected_by_company: has been rejected by the company
+      product_list: Product List
+      quantity: Quantity
+      rejected: Rejected order
+      your_order: Your order
   roles:
     administrator: Administrator
     finances: Finance

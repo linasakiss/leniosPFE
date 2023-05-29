@@ -105,6 +105,7 @@ Rails.application.routes.draw do
           resources :orders, only: [], param: :uuid do
             member do
               put 'confirm'
+              put :reject
             end
           end
           member do

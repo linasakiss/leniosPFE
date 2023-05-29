@@ -1,0 +1,29 @@
+<p>
+  <%= t('.dear') %> <%= t('.customer') %>,
+  <br><br>
+
+   <%= t('.your_order') %>:  <b><span style="font-size:16px;"><%= @portal_order.number%> </span></b>
+
+   <%= t('.has_been_rejected_by_company') %> <b><%= @portal.supplier.name %></b>
+
+  <br>
+  <ul>
+   <a><%= t('.product_list') %> </a>
+      <br><br>
+      <% @portal_order.portal_order_items_with_instances.each do |portal_item| %>
+      <li>
+        <%= portal_item.product.name %>, <%= t('.quantity') %> : <%= portal_item.quantity %>
+      </li>
+      <% end %>
+      <br>
+      <%= t('.due_date')%>: <%= I18n.l((@portal_order&.duedate), format: :short) if @portal_order&.duedate%>
+  </ul>
+  <br>
+
+  <p> <%= t('.cordially')%>, </p>
+
+  <p>Leanios</p>
+
+  <%= link_to 'https://www.leanios.com', 'www.leanios.com' %>
+  </p>
+</p>

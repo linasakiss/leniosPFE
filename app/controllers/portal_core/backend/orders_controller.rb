@@ -9,6 +9,12 @@ module PortalCore
         redirect_to board_orders_path, notice: t('.notice')
       end
 
+      def reject
+        @portal_order.reject!
+        @portal_order.send_rejection_email
+        redirect_to board_orders_path, notice: t('.notice')
+      end
+
       private
 
       def set_portal_order

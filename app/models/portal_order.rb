@@ -63,4 +63,14 @@ class PortalOrder < ApplicationRecord
       Delayed::Job.enqueue(Notify::ConfirmedPortalOrder.new(user.id, id))
     end
   end
+
+  def reject!
+    update(status: 5)
+  end
+
+  def send_rejection_email
+    portal.portal_users.where(status: 1).find_each do |user|
+      Delayed::Job.enqueue(Notify::RejectedPortalOrder.new(user.id, id))
+    end
+  end
 end

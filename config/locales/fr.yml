@@ -2233,6 +2233,8 @@ fr:
       orders:
         confirm:
           notice: La commande a été confirmée avec succès!
+        reject:
+          notice: La commande a été rejetée !
       portal_orders:
         portal_order:
           confirm: Confirmer
@@ -2343,6 +2345,16 @@ fr:
       portel_link: Lien du portail
       submit_purches: Soumettre des bons de commande
       user_name: Nom d'utilisateur
+    rejected_order:
+      cordially: Cordialement
+      customer: Client
+      dear: Cher
+      due_date: Date d'échéance
+      has_been_rejected_by_company: a été rejeté par l'entreprise
+      product_list: Liste des articles
+      quantity: quantité
+      rejected: Commande Rejeter
+      your_order: Votre commande
   roles:
     administrator: Administrateur
     finances: Finance

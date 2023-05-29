@@ -2225,7 +2225,7 @@ de:
     panel_search:
       search: Suchen
     searchable_nav:
-      choose_a: Wähle aus
+      choose_a: Wähle ausþp
     subnav_search:
       search: Suchen
   portal_core:
@@ -2233,6 +2233,8 @@ de:
       orders:
         confirm:
           notice: Die Bestellung wurde erfolgreich bestätigt.
+        reject:
+          notice: Der Auftrag ist abgelehnt worden.
       portal_orders:
         portal_order:
           confirm: Bestätigen
@@ -2343,6 +2345,16 @@ de:
       portel_link: Link zum Portal
       submit_purches: Bestellungen abschicken
       user_name: Benutzername
+    rejected_order:
+      cordially: Mit freundlichen Grüßen
+      customer: Kunde
+      dear: Lieber
+      due_date: Delais de livraison
+      has_been_rejected_by_company: wurde von der Firma abgelehnt
+      product_list: Liste der Artikel
+      quantity: Menge
+      rejected: Bestellung abgelehnt
+      your_order: Ihre Bestellung
   roles:
     administrator: Administrator
     finances: Finanzen
