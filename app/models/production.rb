@@ -8,7 +8,6 @@ class Production < ApplicationRecord
   store_attributes :ot_data do
     variable_consumed_article_id Array, default: []
     good_parts_last_counter_value Integer, default: 0
-    user_weight String, default: ''
   end
 
   enum status: { complete: 0, open: 1 }
@@ -42,12 +41,14 @@ class Production < ApplicationRecord
 
   scope :recent, -> { where('date >= ?', Time.zone.today.beginning_of_day) }
 
-  before_save :clean_up_production
+  before_save :clean_up_production,
+              :store_old_workorder_id
 
   after_create :check_date, :assign_number, :enqueue_company_automation_execution
 
   after_save :assign_workorder,
              :calculate_workorder_produced_quantity,
+             :update_old_workorder_produced_quantity,
              :calculate_weight,
              :caluclate_defective_quantity,
              :enqueue_consumption_calculations,
@@ -58,20 +59,38 @@ class Production < ApplicationRecord
 
   after_commit :enqueue_goals_calculations, on: %i[create update]
 
-  before_destroy :update_workorder_produced_quantity
+  before_destroy :update_workorder_produced_quantity_callback
 
   after_destroy :enqueue_goals_calculations
 
-  def update_workorder_produced_quantity
+  attr_accessor :old_workorder_id, :old_operation_id, :old_product_id, :old_quantity
+
+  def store_old_workorder_id
+    self.old_workorder_id = workorder_id_was
+    self.old_operation_id = operation_id_was
+    self.old_product_id = product_id_was
+    self.old_quantity = quantity_was
+  end
+
+  def update_workorder_produced_quantity_callback
+    update_workorder_produced_quantity(workorder_id, operation_id, product_id, quantity)
+  end
+
+  def update_old_workorder_produced_quantity
+    update_workorder_produced_quantity(old_workorder_id, old_operation_id, old_product_id, old_quantity) if workorder_id != old_workorder_id && old_workorder_id.present?
+  end
+
+  def update_workorder_produced_quantity(wo_id, op_id, pr_id, qty)
+    workorder = Workorder.find(wo_id)
     return unless workorder
 
-    if product
-      workorder.update(produced_quantity: workorder.produced_quantity - quantity)
+    if pr_id.present?
+      workorder.update(produced_quantity: workorder.produced_quantity - qty)
       workorder.complete? ? workorder.completed! : workorder.pending!
     else
-      op_new_quantity = workorder.produced_operations[operation_id].to_f - quantity
+      op_new_quantity = workorder.produced_operations[op_id].to_f - qty
       op_new_quantity = 0 if op_new_quantity.negative?
-      workorder.update(produced_operations: workorder.produced_operations.merge({ operation_id => op_new_quantity }))
+      workorder.update(produced_operations: workorder.produced_operations.merge({ op_id => op_new_quantity }))
     end
   end
 
@@ -140,7 +159,8 @@ class Production < ApplicationRecord
     if user_weight.blank?
       calculate_unit_weight_or_total_weight
     else
-      user_weight == 'unit_weight' ? update_column(:total_weight, unit_weight.to_f * quantity / 1000) : update_column(:unit_weight, total_weight.to_f / quantity * 1000)
+      update_column(:total_weight, unit_weight.to_f * quantity / 1000) if user_weight == 'unit_weight'
+      update_column(:unit_weight, total_weight.to_f / quantity * 1000) if user_weight == 'total_weight'
     end
   end
 
@@ -151,14 +171,15 @@ class Production < ApplicationRecord
   end
 
   def calculate_unit_weight_or_total_weight
-    if saved_changes.include?(:total_weight)
-      self.unit_weight = total_weight / quantity * 1000
-      self.user_weight = 'total_weight'
-    elsif saved_changes.include?(:unit_weight)
-      self.total_weight = unit_weight * quantity / 1000
-      self.user_weight = 'unit_weight'
+    if total_weight.present?
+      update_column(:unit_weight, total_weight / quantity * 1000)
+      update_column(:user_weight, 'total_weight')
+
+    elsif unit_weight.present?
+      update_column(:total_weight, unit_weight * quantity / 1000)
+      update_column(:user_weight, 'unit_weight')
+
     end
-    save
   end
 
   def global_waste_quantity

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_05_02_092838) do
+ActiveRecord::Schema.define(version: 2023_05_26_220201) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -606,6 +606,7 @@ ActiveRecord::Schema.define(version: 2023_05_02_092838) do
     t.float "total_duration", default: 0.0
     t.jsonb "custom_properties", default: {}, null: false
     t.float "productivity"
+    t.string "user_weight", default: ""
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["operation_id"], name: "index_productions_on_operation_id"

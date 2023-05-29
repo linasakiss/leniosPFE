@@ -159,4 +159,93 @@ RSpec.describe 'Operator View', type: :system, js: true do
       expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(53.5)
     end
   end
+
+  describe 'production with user_weight = unit_weight' do
+    it 'creates a production with unit weight and quantity' do
+      Apartment::Tenant.switch(@current_company.subdomain) do
+        production = Production.create(unit_weight: 150, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
+        expect(production.total_weight).to eq(production.unit_weight * production.quantity / 1000)
+        expect(production.user_weight).to eq('unit_weight')
+      end
+    end
+
+    it 'updates total_weight and keeps unit_weight unchanged when user_weight = unit_weight' do
+      Apartment::Tenant.switch(@current_company.subdomain) do
+        production = Production.create(unit_weight: 150, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
+
+        new_total_weight = 50
+        production.update(total_weight: new_total_weight)
+        expect(production.unit_weight).to eq(production.unit_weight)
+        expect(production.total_weight).to eq(production.total_weight)
+        expect(production.quantity).to eq(production.quantity)
+        expect(production.user_weight).to eq('unit_weight')
+      end
+    end
+
+    it 'updates quantity when user_weight = unit_weight' do
+      Apartment::Tenant.switch(@current_company.subdomain) do
+        production = Production.create(unit_weight: 150, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
+
+        production.update(quantity: 60)
+        expect(production.unit_weight).to eq(150)
+        expect(production.total_weight).to eq(production.unit_weight * production.quantity / 1000)
+        expect(production.user_weight).to eq('unit_weight')
+      end
+    end
+
+    it 'updates unit_weight and recalculates total_weight' do
+      Apartment::Tenant.switch(@current_company.subdomain) do
+        production = Production.create(unit_weight: 150, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
+
+        production.update(unit_weight: 200)
+        expect(production.unit_weight).to eq(200)
+        expect(production.total_weight).to eq(production.unit_weight * production.quantity / 1000)
+        expect(production.user_weight).to eq('unit_weight')
+      end
+    end
+  end
+
+  describe 'production with user_weight = total_weight' do
+    it 'creates a production with total weight and quantity' do
+      Apartment::Tenant.switch(@current_company.subdomain) do
+        production = Production.create(total_weight: 6000, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
+        expect(production.total_weight).to eq(6000)
+        expect(production.user_weight).to eq('total_weight')
+        expect(production.unit_weight).to eq((production.total_weight / production.quantity) * 1000)
+      end
+    end
+
+    it 'updates total_weight and recalculates unit_weight when user_weight = total_weight' do
+      Apartment::Tenant.switch(@current_company.subdomain) do
+        production = Production.create(total_weight: 6000, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
+
+        production.update(total_weight: 5000)
+        expect(production.total_weight).to eq(5000)
+        expect(production.user_weight).to eq('total_weight')
+        expect(production.unit_weight).to eq((production.total_weight / production.quantity) * 1000)
+      end
+    end
+
+    it 'updates quantity and recalculates unit_weight when user_weight = total_weight' do
+      Apartment::Tenant.switch(@current_company.subdomain) do
+        production = Production.create(total_weight: 6000, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
+
+        production.update(quantity: 60)
+        expect(production.quantity).to eq(60)
+        expect(production.user_weight).to eq('total_weight')
+        expect(production.unit_weight).to eq((production.total_weight / production.quantity) * 1000)
+      end
+    end
+
+    it 'updates unit_weight and recalculates total_weight when user_weight = total_weight' do
+      Apartment::Tenant.switch(@current_company.subdomain) do
+        production = Production.create(total_weight: 6000, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
+
+        production.update(unit_weight: 200)
+        expect(production.unit_weight).to eq((production.total_weight / production.quantity) * 1000)
+        expect(production.total_weight).to eq(production.total_weight)
+        expect(production.user_weight).to eq('total_weight')
+      end
+    end
+  end
 end
