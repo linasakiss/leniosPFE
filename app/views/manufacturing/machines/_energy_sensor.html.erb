@@ -1,0 +1,5 @@
+<% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
+    <span class="text-3xl"> <%= formatted_number(@production&.consumed_electricity) || datapoints&.map { |_key, value| value }.sum.round(3) %> </span>
+    <%= datapoints[0][2] if datapoints[0]%>
+    <%= area_chart datapoints, title: name.capitalize, height: '180px', points: false, discrete: false %>
+<% end %>

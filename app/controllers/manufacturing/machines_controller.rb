@@ -1,13 +1,44 @@
 module Manufacturing
   class MachinesController < ManufacturingController
-    before_action :find_machine, only: %i[show edit update destroy dashboard]
-
+    before_action :find_machine, only: %i[show edit update destroy dashboard kpi_last_production calculate_temp_humidity ratio_consumed_energy_per_quantity energy_sensor]
+    before_action :find_machine_workorders_and_last_production, only: %i[dashboard kpi_last_production ratio_consumed_energy_per_quantity energy_sensor]
+    before_action :find_sorted_energy_datapoints, only: %i[dashboard ratio_consumed_energy_per_quantity energy_sensor]
     def index
       @machines = Machine.all.filtred_params(params).order(:sort)
     end
 
-    def dashboard
+    def dashboard; end
+
+    def kpi_last_production
+      render partial: 'kpi'
+    end
+
+    def calculate_temp_humidity
+      render partial: 'sensors'
+    end
+
+    def ratio_consumed_energy_per_quantity
+      @sum_quantity = @last_production&.quantity
+      consumed_electricity = @sorted_energy_consumptions_datapoints&.map { |_name, datapoints| datapoints&.map { |_key, value| value }&.sum&.round(3) }&.first
+      @average_consumed_electricity = if consumed_electricity
+                                        consumed_electricity / @last_production&.quantity
+                                      else
+                                        0
+                                      end
+      render partial: 'ratio_consumed_energy_per_quantity'
+    end
+
+    def energy_sensor
+      render partial: 'energy_sensor'
+    end
+
+    def find_machine_workorders_and_last_production
       @machine_workorders = @machine.workorders
+      @last_production = @machine_workorders.where(status: 1).last.productions&.last
+    end
+
+    def find_sorted_energy_datapoints
+      @sorted_energy_consumptions_datapoints = @machine.calculate_consumed_electricity((@last_production.date - @last_production.duration.hours), @last_production.date, machine_id: @machine.id) if @last_production
     end
 
     def show

@@ -27,6 +27,8 @@ class Machine < ApplicationRecord
 
   store_attributes :settings do
     downtime_threshold Integer, default: 15
+    humidity Float, default: 0
+    temperature Float, default: 0
   end
 
   def downtime_threshold_in_hours

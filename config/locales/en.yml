@@ -1,5 +1,7 @@
 ---
 en:
+  Humidity: Humidity
+  Temperature: Temperature
   activerecord:
     attributes:
       adminuser:
@@ -1853,6 +1855,9 @@ en:
       create:
         alert: A problem has occurred, the Station / channel has not been created
         notice: Station / channel has been created successfully
+      dashboard:
+        Details: Details
+        Sensors: Sensors
       destroy:
         alert: An error has occurred.
         notice: Station / Channel has been successfully deleted

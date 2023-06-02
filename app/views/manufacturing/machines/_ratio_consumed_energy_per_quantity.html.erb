@@ -1,0 +1,5 @@
+<div class="panel-body center-align">
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@sum_quantity) || 0, format: :large %> 
+    <br>
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.average_consumed_electricity'), value: formatted_number(@average_consumed_electricity.round(2)), format: :large %>
+</div>

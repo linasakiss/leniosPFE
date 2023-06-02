@@ -26,6 +26,15 @@ module Api
         end
       end
 
+      def update
+        @machine = Machine.includes(workorders: :product).smart_find(params[:id])
+        if @machine.update(machine_params)
+          render json: @machine, status: :ok
+        else
+          render json: { errors: @machine.errors }, status: :unprocessable_entity
+        end
+      end
+
       private
 
       def machine_params
@@ -33,7 +42,9 @@ module Api
           :uuid,
           :reference,
           :name,
-          :description
+          :description,
+          :temperature,
+          :humidity
         )
       end
     end

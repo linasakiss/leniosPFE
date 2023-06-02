@@ -1,5 +1,7 @@
 ---
 fr:
+  Humidity: Humidity
+  Temperature: Temperature
   activerecord:
     attributes:
       adminuser:
@@ -1853,6 +1855,9 @@ fr:
       create:
         alert: Un problème est survenu, la Station / chaine n'a pas été crée
         notice: Station / chaine a été crée avec succès
+      dashboard:
+        Details: Details
+        Sensors: Sensors
       destroy:
         alert: Une erreur s'est produite.
         notice: Station / Chaine a été supprimer avec succès

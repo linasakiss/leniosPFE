@@ -1,5 +1,7 @@
 ---
 pt:
+  Humidity: Humidity
+  Temperature: Temperature
   activerecord:
     attributes:
       adminuser:
@@ -1853,6 +1855,9 @@ pt:
       create:
         alert: Ocorreu um problema, a Estação/canal não foi criada
         notice: A estação/canal foi criada com sucesso
+      dashboard:
+        Details: Details
+        Sensors: Sensors
       destroy:
         alert: Ocorreu um erro.
         notice: A estação/canal foi deletada com sucesso

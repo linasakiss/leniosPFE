@@ -1,0 +1,13 @@
+<div class="grid grid-cols-8 mr-8 ml-6">
+    <div class="col-span-2 mt-6">
+        <%= component :gauge, value: @last_production&.performance&.round(2) || 0, title: t('activerecord.attributes.production.performance'), icon: 'speed' %>
+    </div>
+    <div class="col-span-1 m-auto w-fit "> <i class="material-icons prefix text-5xl">double_arrow</i> </div>
+    <div class="col-span-2 mt-6">    
+        <%= component :gauge, value: @last_production&.productivity&.round(2) || 0, title: t('activerecord.attributes.production.productivity'), icon: 'auto_graph' %>
+    </div>
+    <div class="col-span-1 m-auto w-fit"> <i class="material-icons prefix text-5xl">double_arrow</i></div>
+    <div class="col-span-2 mt-6">    
+        <%= component :gauge, value: @last_production&.quality&.round(2) || 0, title: t('activerecord.attributes.production.quality'), icon: 'search' %>
+    </div>
+</div>

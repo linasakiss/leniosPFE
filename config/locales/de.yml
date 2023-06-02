@@ -1,5 +1,7 @@
 ---
 de:
+  Humidity: Humidity
+  Temperature: Temperature
   activerecord:
     attributes:
       adminuser:
@@ -1853,6 +1855,9 @@ de:
       create:
         alert: Ein Problem ist aufgetreten, die Station / Maschine wurde nicht erstellt
         notice: Die Station / Maschine wurde erfolgreich angelegt
+      dashboard:
+        Details: Details
+        Sensors: Sensors
       destroy:
         alert: Ein Fehler ist aufgetreten.
         notice: Anlage / Station wurde erfolgreich gelöscht
