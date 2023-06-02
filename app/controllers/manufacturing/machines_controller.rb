@@ -34,7 +34,7 @@ module Manufacturing
 
     def find_machine_workorders_and_last_production
       @machine_workorders = @machine.workorders
-      @last_production = @machine_workorders.where(status: 1).last.productions&.last
+      @last_production = @machine_workorders&.where(status: 1)&.last&.productions&.last
     end
 
     def find_sorted_energy_datapoints

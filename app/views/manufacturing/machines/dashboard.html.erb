@@ -46,7 +46,7 @@
             </div>
             <div class="panel-body center-align">
               <% if @sorted_energy_consumptions_datapoints.blank? %>
-                <h1 class="text-center text-xl my-44 "><%= t("No Details") %></h1>
+                <h1 class="text-center text-xl my-28"><%= t("No Details") %></h1>
                 <% else %>
                 <%= render_async energy_sensor_machine_path, interval: 2000 %>
                 <% end %>
