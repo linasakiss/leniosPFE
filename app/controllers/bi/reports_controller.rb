@@ -97,7 +97,8 @@ module Bi
     end
 
     def monthly_goal_rate
-      goals = Goal.where(goal_timeframe: :monthly, month: params[:since].month, year: params[:since].year, goal_type: params[:goal_type])
+      goal_type = params[:goal_type].nil? ? 'production_quantity' : params[:goal_type]
+      goals = Goal.where(goal_timeframe: :monthly, month: params[:since].month, year: params[:since].year, goal_type: goal_type)
       @goals_target = goals.sum(:target)
       @goals_achievement = goals.sum(:current_achievement)
       @last_year_achievement = 0

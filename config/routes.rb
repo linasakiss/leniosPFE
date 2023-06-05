@@ -283,7 +283,6 @@ Rails.application.routes.draw do
         get 'daily_energy_sensor'
         get 'daily_productions_per_machine'
         get 'topdowntime'
-        get 'total'
         get 'energy'
       end
 
