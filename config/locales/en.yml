@@ -1044,7 +1044,7 @@ en:
         counter:
           title: Number of pieces
         energy:
-          title: Energy & Resources Consumption
+          title: Energy Consumption
         sensor:
           title: Sensors
       show:
@@ -1302,17 +1302,17 @@ en:
     manufacturing:
       energy:
         daily_energy_sensor:
-          daily_energy_sensor: Daily energy sensor
+          daily_energy_sensor: Energy Consumption of
         daily_general_counter_energy:
           daily_energy_consumption: Daily energy consumption
           ratio_consumed_electricity_per_productions: Ratio Consumed electricity per productions
         general_counter_energy:
-          title: Energy & Resources Consumption
+          title: Factory electrical energy consumption
           title_consumed_electricity: Ratio Consumed Electricity Per Productions
         index:
           all_energies: All energies
         ratio_daily_consumed_electricity:
-          ratio_daily_consumed_electricity_per_productions: Ratio Daily Consumed Electricity Per Productions
+          ratio_daily_consumed_electricity_per_productions: Daily consumption ratio
       machines:
         index:
           all_operators: All Operators
@@ -1429,10 +1429,11 @@ en:
         excluded_resources: Excluded users
         update: Valider
       paths:
-        bi_reports_daily_energy_path: Daily energy (bubble chart)
-        bi_reports_daily_production_path: Daily production (bubble chart)
+        bi_reports_daily_energy_path: Daily energy
+        bi_reports_daily_energy_sensor_path: Energy consumption of machines
+        bi_reports_daily_production_path: Daily production
         bi_reports_daily_productions_per_machine_path: Daily production by machine (multi lines)
-        bi_reports_energy_path: Energy & Resources Consumption
+        bi_reports_energy_path: Factory electrical energy consumption
         bi_reports_monthly_goal_rate_path: Monthly target rate (multi lines)
         bi_reports_ordered_produced_delivered_path: Ordered produced delivered (histogram)
         bi_reports_orders_per_user_path: Order by user (histogram)
@@ -1440,6 +1441,7 @@ en:
         bi_reports_production_per_family_path: Production by family (histogram)
         bi_reports_productions_per_machine_path: Productions by machine (multi lines)
         bi_reports_productions_per_user_path: Production by user (histogram)
+        bi_reports_ratio_daily_consumed_electricity_path: Daily Energy Consumption Ratio
         bi_reports_topdowntime_path: Top down time (histogram)
       productions_per_family:
         exclude_description: Exclude item families from the report
@@ -1941,7 +1943,7 @@ en:
         back: To production details
         panel_heading: Edit Production
       energy:
-        title: Energy & Resources Consumption
+        title: Energy and resource consumption
       form:
         choose_unit: Choose unit
         custom_properties: Custom fields

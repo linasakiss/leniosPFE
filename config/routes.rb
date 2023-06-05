@@ -279,6 +279,8 @@ Rails.application.routes.draw do
         get 'monthly_goal_rate'
         get 'daily_production'
         get 'daily_energy'
+        get 'ratio_daily_consumed_electricity'
+        get 'daily_energy_sensor'
         get 'daily_productions_per_machine'
         get 'topdowntime'
         get 'total'

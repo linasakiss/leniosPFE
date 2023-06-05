@@ -1,7 +1,11 @@
 module Bi
   class ReportsController < BiController
+    def calculate_consumed_electricity(argument)
+      Machine.new.calculate_consumed_electricity(params[:since], params[:till], argument)
+    end
+
     def energy
-      @sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(params[:since], params[:till], machine_id: 0)
+      @sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
       render partial: 'energy'
     end
 
@@ -124,7 +128,14 @@ module Bi
     end
 
     def daily_energy
-      sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(params[:since], params[:till], machine_id: 0)
+      sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
+      productions = Production.new.produced_quantity_between(params[:since], params[:till])
+      @sum_quantity = productions.sum(:quantity)
+      sorted_energy_consumptions_datapoints&.each do |_name, datapoints|
+        @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
+      end
+      @average_consumed_electricity = @general_counter_consumed_electricity / @sum_quantity
+
       daily_energy_consumption = sorted_energy_consumptions_datapoints.map do |k, v|
         { k => v.group_by { |data| [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]] }.transform_values { |data_per_day| data_per_day.sum { |item| item[1] } }.map { |key, value| [key[0], value, key[1]] } }
       end
@@ -134,6 +145,39 @@ module Bi
       end
 
       render partial: 'daily_energy'
+    end
+
+    def ratio_daily_consumed_electricity
+      sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
+      @sum_quantity = Production.new.produced_quantity_between(params[:since], params[:till]).sum(:quantity)
+
+      @average_daily_consumed_electricity = {}
+
+      sorted_energy_consumptions_datapoints.each do |_k, v|
+        daily_data = v.group_by { |data| DateTime.parse(data[0]).strftime('%Y-%m-%d') }
+        daily_data.each do |date, consumption_data|
+          total_consumed_electricity = consumption_data.sum { |item| item[1] }
+          average_consumed_electricity = total_consumed_electricity / @sum_quantity.to_f
+          @average_daily_consumed_electricity[date] = average_consumed_electricity
+        end
+      end
+
+      render partial: 'ratio_daily_consumed_electricity'
+    end
+
+    def daily_energy_sensor
+      @daily_energy_data = Energy.where.not(sensor_type: 'general').map do |energy|
+        sorted_energy_consumptions_datapoints = calculate_consumed_electricity(sensor_id: energy.id)
+        daily_energy_consumption = sorted_energy_consumptions_datapoints.map do |k, v|
+          { k => v.group_by { |data| [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]] }.transform_values { |data_per_day| data_per_day.sum { |item| item[1] } }.map { |key, value| [key[0], value, key[1]] } }
+        end
+
+        @daily_energy_grouped = daily_energy_consumption.each_with_index.map do |energy_data, index|
+          energy_data.keys.map { |date| [date, daily_energy_consumption[index][date]] }
+        end
+      end
+
+      render partial: 'daily_energy_sensor'
     end
 
     def daily_productions_per_machine

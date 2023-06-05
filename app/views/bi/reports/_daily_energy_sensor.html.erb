@@ -1,0 +1,18 @@
+<% @daily_energy_data.each do |daily_energy_grouped| %>
+  <div class="panel mx-4">
+    <div class="panel-heading">
+      <h4><%= t('bi.manufacturing.energy.daily_energy_sensor.daily_energy_sensor')+ ' ' + daily_energy_grouped[0][0][0] if daily_energy_grouped%></h4>
+    </div>
+    <div class="panel-body">
+      <% daily_energy_grouped.each_with_index do |daily_energy, index| %>
+        <% sum_consumption = daily_energy[0][1].sum{|data| data[1]}  %>
+        <% unit = daily_energy[0][1][0][2] if daily_energy[0][1][0][2].present? %>
+
+        <%= line_chart [
+          { name: daily_energy[0][0], data: daily_energy[0][1]}
+        ],title: formatted_number(sum_consumption) + ' ' + unit&.to_s , id: "daily-energy-consumption-#{params[:machine_id]}-#{index}",download: { filename: chart_file_name }, height: '250px', points: true, discrete: true %>
+      <br>
+      <% end %>
+    </div>
+  </div>
+<% end %>

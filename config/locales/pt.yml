@@ -1044,7 +1044,7 @@ pt:
         counter:
           title: Número de peças
         energy:
-          title: Consumo de energia e recursos
+          title: Consumo de energia elétrica da fábrica
         sensor:
           title: Sensores
       show:
@@ -1302,17 +1302,17 @@ pt:
     manufacturing:
       energy:
         daily_energy_sensor:
-          daily_energy_sensor: Sensor de energia diária
+          daily_energy_sensor: Consumo de energia de
         daily_general_counter_energy:
           daily_energy_consumption: Consumo diário de energia
           ratio_consumed_electricity_per_productions: Razão eletricidade consumida por produções
         general_counter_energy:
-          title: Consumo de energia e recursos
+          title: Consumo de energia elétrica da fábrica
           title_consumed_electricity: Razão Eletricidade consumida por produção
         index:
           all_energies: Todas as energias
         ratio_daily_consumed_electricity:
-          ratio_daily_consumed_electricity_per_productions: Razão Eletricidade Consumida Diariamente Por Produção
+          ratio_daily_consumed_electricity_per_productions: Taxa de consumo diário
       machines:
         index:
           all_operators: Todos os Operadores
@@ -1429,10 +1429,11 @@ pt:
         excluded_resources: Usuários excluídos
         update: para validar
       paths:
-        bi_reports_daily_energy_path: energia diária (gráfico de bolhas)
-        bi_reports_daily_production_path: produção diária (gráfico de bolhas)
+        bi_reports_daily_energy_path: energia diária
+        bi_reports_daily_energy_sensor_path: Consumo de energia da máquina
+        bi_reports_daily_production_path: produção diária
         bi_reports_daily_productions_per_machine_path: produção diária por máquina (multi-linha)
-        bi_reports_energy_path: Consumo de Energia e Recursos
+        bi_reports_energy_path: Consumo de energia elétrica da fábrica
         bi_reports_monthly_goal_rate_path: taxa alvo mensal (multi-linhas)
         bi_reports_ordered_produced_delivered_path: Encomendado produzido entregue (histograma)
         bi_reports_orders_per_user_path: controlo por utilizador (histograma)
@@ -1440,6 +1441,7 @@ pt:
         bi_reports_production_per_family_path: produção por família (histograma)
         bi_reports_productions_per_machine_path: Produção por máquina (multi-linha)
         bi_reports_productions_per_user_path: produção por utilizador (histograma)
+        bi_reports_ratio_daily_consumed_electricity_path: Taxa diária de consumo de energia
         bi_reports_topdowntime_path: tempo máximo de paragem (histograma)
       productions_per_family:
         exclude_description: Excluir famílias de itens do relatório
@@ -1941,7 +1943,7 @@ pt:
         back: Para detalhes de produção
         panel_heading: Modificar saída
       energy:
-        title: Consumo
+        title: Consumo de energia e recursos
       form:
         choose_unit: Escolher unidade
         custom_properties: Os campos personalizados

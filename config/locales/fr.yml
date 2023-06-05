@@ -1044,7 +1044,7 @@ fr:
         counter:
           title: Nombres des pièces
         energy:
-          title: Consommation
+          title: Consommation d'énergie électrique de l'usine
         sensor:
           title: Capteurs
       show:
@@ -1302,17 +1302,17 @@ fr:
     manufacturing:
       energy:
         daily_energy_sensor:
-          daily_energy_sensor: Électricité journaliére consommée par capteur
+          daily_energy_sensor: Consommation d'énergie de
         daily_general_counter_energy:
           daily_energy_consumption: Consommation journaliére d'énergie
           ratio_consumed_electricity_per_productions: Ratio Électricité consommée par productions
         general_counter_energy:
-          title: Consommation d'énergie et de ressources
+          title: Consommation d'énergie électrique de l'usine
           title_consumed_electricity: Ratio Électricité consommée par productions
         index:
           all_energies: Toutes les énergies
         ratio_daily_consumed_electricity:
-          ratio_daily_consumed_electricity_per_productions: Ratio Électricité Journaliére Consommée Par Productions
+          ratio_daily_consumed_electricity_per_productions: Ratio de consommation journalière
       machines:
         index:
           all_operators: Tous les Opérateurs
@@ -1429,10 +1429,11 @@ fr:
         excluded_resources: opérateurs exclus
         update: Valider
       paths:
-        bi_reports_daily_energy_path: Energié journaliére (Diagramme à bulles)
-        bi_reports_daily_production_path: Production journaliére (Diagramme à bulles)
+        bi_reports_daily_energy_path: Energié journaliére
+        bi_reports_daily_energy_sensor_path: Consommation d'énergie des machines
+        bi_reports_daily_production_path: Production journaliére
         bi_reports_daily_productions_per_machine_path: Production journaliére  par machine (Multi lignes)
-        bi_reports_energy_path: Consommation d'énergie et de ressources
+        bi_reports_energy_path: Consommation d'énergie électrique de l'usine
         bi_reports_monthly_goal_rate_path: Taux d'objectif mensuel (multi lignes)
         bi_reports_ordered_produced_delivered_path: Commandée produite livrée (Histogramme)
         bi_reports_orders_per_user_path: Commande par utilisateur (Histogramme)
@@ -1440,6 +1441,7 @@ fr:
         bi_reports_production_per_family_path: Production par famille (histogramme)
         bi_reports_productions_per_machine_path: Productions par machine (Multi Lignes)
         bi_reports_productions_per_user_path: Production par utilisateur (Histogramme)
+        bi_reports_ratio_daily_consumed_electricity_path: Ratio de consommation d'énergie journalière
         bi_reports_topdowntime_path: Temps d'arrêt maximal (Histogramme)
       productions_per_family:
         exclude_description: Exclure des familles d'articles  du rapport
@@ -1941,7 +1943,7 @@ fr:
         back: Vers details de la production
         panel_heading: Modifier la production
       energy:
-        title: Consommation
+        title: Consommation d'énergie et de ressources
       form:
         choose_unit: Choisir l'unité
         custom_properties: Champs personnalisés
