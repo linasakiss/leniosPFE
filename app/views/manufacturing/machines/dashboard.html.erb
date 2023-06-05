@@ -8,8 +8,13 @@
 <% end %>
 <div class="grid grid-cols-3 grid-rows-1 gap-2 h-[30vh]">
     <div class="panel h-[30vh]">
-        <script type="module" src="https://unpkg.com/@splinetool/viewer@0.9.339/build/spline-viewer.js"></script>
-        <spline-viewer loading-anim url="https://prod.spline.design/Cqfv4Eqx4mx1OsiE/scene.splinecode"></spline-viewer>
+        <% if Apartment::Tenant.current == 'dummy' %>
+            <script type="module" src="https://unpkg.com/@splinetool/viewer@0.9.339/build/spline-viewer.js"></script>
+            <spline-viewer loading-anim url="https://prod.spline.design/Cqfv4Eqx4mx1OsiE/scene.splinecode"></spline-viewer>
+        <% else %>
+            <script type="module" src="https://unpkg.com/@splinetool/viewer@0.9.357/build/spline-viewer.js"></script>
+            <spline-viewer loading-anim url="https://prod.spline.design/QmCAzBQLildzLETr/scene.splinecode"></spline-viewer>
+        <% end %>
     </div>
     <div class="panel overflow-auto grid col-span-2 row-span-1 h-[30vh]">
         <div class="panel-body">
