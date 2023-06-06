@@ -5,7 +5,7 @@
     </div>
     <div class="panel-body">
       <% daily_energy_grouped.each_with_index do |daily_energy, index| %>
-        <% sum_consumption = daily_energy[0][1].sum{|data| data[1]}  %>
+        <% sum_consumption = daily_energy[0][1].sum{|data| data[1]}.round  %>
         <% unit = daily_energy[0][1][0][2] if daily_energy[0][1][0][2].present? %>
 
         <%= line_chart [

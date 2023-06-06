@@ -4,6 +4,6 @@ class OrderSerializer < ActiveModel::Serializer
   has_many :demand_line_items
 
   def customer_name
-    object.customer.name
+    object.customer&.name
   end
 end

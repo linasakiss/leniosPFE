@@ -42,9 +42,12 @@ de:
         default_currency: Wàhrung
         description: Beschreibung
         email: Kontaktemail
+        energy_data_unit: Dateneinheit für elektrische Energie
+        energy_meters_configuration: Einrichtung von Energiezählern
         locale_lang: Sprache
         name: Name
         phone_number: Telefonnummer
+        production_customization: Produktionsform Anpassen
         reports_production_consumed_articles: Verbrauchte Gegenstände
         reports_production_global_waste: Abfall / Globaler Schrott
         reports_production_labor_time: Arbeitszeit
@@ -202,7 +205,7 @@ de:
         products: Artikel
         raw_material: Rohmaterial
       production:
-        average_consumed_electricity: durchschnittlicher Stromverbrauch
+        average_consumed_electricity: "%{unit} / Stück"
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
         created_at: Datum
@@ -417,7 +420,6 @@ de:
       product: Artikel
       product_category: Artikel Kategorie
       production: Produktion
-      production_customization: Produktionsform Anpassen
       products: Waren
       subscription: Abonnement
       subscription_type: Abonnementtyp
@@ -1044,7 +1046,7 @@ de:
         counter:
           title: Stückzahl, Anzahl der Stücke
         energy:
-          title: Stromverbrauch im Werk
+          title: Energieverbrauch von
         sensor:
           title: Sensoren
       show:

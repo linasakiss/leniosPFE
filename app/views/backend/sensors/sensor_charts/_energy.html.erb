@@ -1,15 +1,14 @@
 <div class="panel">
-  <div class="panel-heading">
-    <h4><%= t('.title') %> </h4>
-  </div>
-  
-  <div class="panel-body center-align">
     <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
-      <span class="text-4xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round(3)) %> </span>
+    <div class="panel-heading">
+      <h4><%= t('.title') + ' ' + name%> </h4>
+    </div>
+    <div class="panel-body center-align">
+      <span class="text-4xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round) %> </span>
       <%= datapoints[0][2] if datapoints[0]%>
       <br>
       <br>
-      <%= area_chart datapoints, title: name.capitalize, height: '250px', points: false, discrete: true, id: local_assigns[:id] %>
+      <%= area_chart datapoints, height: '250px', points: false, discrete: true, id: local_assigns[:id] %>
     <br>
     <br>
     <br>

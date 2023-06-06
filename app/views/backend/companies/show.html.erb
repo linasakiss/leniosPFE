@@ -112,7 +112,7 @@
 <%= form_for(@current_company) do |f| %>
 	<div class="panel">
 		<div class="panel-heading">
-			<h4><%= t('activerecord.models.production_customization') %></h4>
+			<h4><%= t('activerecord.attributes.company.production_customization') %></h4>
 		</div>
 		<div class="panel-body">
 			<div class="row">
@@ -137,6 +137,7 @@
 					</label>
 				</div>
 				<br>
+				<div>
 					<label>
 						<%= f.check_box :reports_production_consumed_articles %>
 						<span><b><%= f.label :reports_production_consumed_articles %> </b></span>
@@ -162,10 +163,30 @@
 						<%= f.check_box :reports_production_non_conformity_weight %>
 						<span><b><%= f.label :reports_production_non_conformity_weight %> </b></span>
 					</label>
-				</div>
+				</div>	
 			</div>
+		</div>
+	</div>
+	<div class="panel">
+		<div class="panel-heading">
+			<h4><%= t('activerecord.attributes.company.energy_meters_configuration') %></h4>
+		</div>
+		<div class="panel-body">
+			<div class="row">
+				<% if @current_company.connected_factory %>
+					<div class="border border-gray-300 rounded p-4">
+						<div class="flex items-center">
+							<div class="relative ml-4">
+								<span><b><%= f.label :energy_data_unit %> </b></span>
+								<%= f.select :energy_data_unit, options_for_select(['kWh', 'Wh'], @current_company.energy_data_unit) %>
+							</div>
+						</div>
+					</div>
+				<% end %>
+				<br>
 			<div class="actions">
 				<%= f.submit t('.submit_text'), class: 'btn' %>
+			</div>
 			</div>
 		</div>
 	</div>

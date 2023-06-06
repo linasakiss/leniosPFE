@@ -42,9 +42,12 @@ en:
         default_currency: Currency
         description: Description
         email: Contact Email
+        energy_data_unit: Electrical energy data unit
+        energy_meters_configuration: Energy Meters Configuration
         locale_lang: Language
         name: Name
         phone_number: Phone number
+        production_customization: Production Form Customization
         reports_production_consumed_articles: Consumed articles
         reports_production_global_waste: Global Waste
         reports_production_labor_time: Labor Time
@@ -202,7 +205,7 @@ en:
         products: Items
         raw_material: Raw material
       production:
-        average_consumed_electricity: Consumed Electricity / Productions
+        average_consumed_electricity: "%{unit} / Piece"
         capacity: Capacity (pcs/h)
         consommation_variables: Consumption
         created_at: Date
@@ -417,7 +420,6 @@ en:
       product: Article
       product_category: Item category
       production: Production
-      production_customization: Production Form Customization
       products: Items
       subscription: Subscription
       subscription_type: Subscription type
@@ -1044,7 +1046,7 @@ en:
         counter:
           title: Number of pieces
         energy:
-          title: Energy Consumption
+          title: Energy Consumption of
         sensor:
           title: Sensors
       show:

@@ -42,9 +42,12 @@ pt:
         default_currency: Moeda padrão
         description: Descrição
         email: email de contato
+        energy_data_unit: Unidade de dados de energia elétrica
+        energy_meters_configuration: Configuração dos medidores de energia
         locale_lang: Linguagem
         name: Sobrenome
         phone_number: Número de telefone
+        production_customization: Customização do formulário de produção
         reports_production_consumed_articles: Itens Consumidos
         reports_production_global_waste: Resíduos / Sucata Global
         reports_production_labor_time: Duração do Trabalho
@@ -202,7 +205,7 @@ pt:
         products: Itens
         raw_material: Matéria-prima
       production:
-        average_consumed_electricity: consumo médio de eletricidade
+        average_consumed_electricity: "%{unit} / Pedaço"
         capacity: Capacidade (pcs/h)
         consommation_variables: Consumo
         created_at: Encontro
@@ -417,7 +420,6 @@ pt:
       product: Artigo
       product_category: Categoria do item
       production: Produção
-      production_customization: Customização do formulário de produção
       products: Itens
       subscription: Inscrição
       subscription_type: Tipo de assinatura
@@ -1044,7 +1046,7 @@ pt:
         counter:
           title: Número de peças
         energy:
-          title: Consumo de energia elétrica da fábrica
+          title: Consumo de energia de
         sensor:
           title: Sensores
       show:

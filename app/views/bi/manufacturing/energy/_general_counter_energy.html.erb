@@ -10,7 +10,7 @@
       <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@sum_quantity), format: :large %> 
       <br>
       <br>
-      <%= component :info_caption, attribute: t('activerecord.attributes.production.average_consumed_electricity'), value: formatted_number(@average_consumed_electricity), format: :large %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.average_consumed_electricity', unit: @current_company.energy_data_unit), value: formatted_number(@average_consumed_electricity.round(3)), format: :large %>
     </div>
   </div>
 
@@ -20,7 +20,7 @@
     </div>
     <div class="panel-body center-align">
       <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
-        <span class="text-4xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round(3)) %> </span>
+        <span class="text-4xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round) %> </span>
         <%= datapoints[0][2] if datapoints[0]%>
         <br>
         <br>
