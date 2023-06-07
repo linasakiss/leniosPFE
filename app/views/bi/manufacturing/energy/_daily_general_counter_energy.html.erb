@@ -10,7 +10,7 @@
       <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@sum_quantity), format: :large %> 
       <br>
       <br>
-      <%= component :info_caption, attribute: t('activerecord.attributes.production.average_consumed_electricity', unit: @current_company.energy_data_unit), value: formatted_number(@average_consumed_electricity).round(3), format: :large %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.average_consumed_electricity', unit: @current_company.energy_data_unit), value: formatted_number(@average_consumed_electricity.round(3)), format: :large %>
     </div>
 </div>
 

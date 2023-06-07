@@ -8,5 +8,6 @@
   "step": <%= @order.step.to_json %>,
   "note": <%= @order.note.to_json %>,
   "demand_line_items" : [],
+  "workorders": [],
   "custom_properties": <%= @order.custom_properties.to_json %>
 }

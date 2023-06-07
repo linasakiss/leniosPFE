@@ -81,7 +81,7 @@ class Production < ApplicationRecord
   end
 
   def update_workorder_produced_quantity(wo_id, op_id, pr_id, qty)
-    workorder = Workorder.find(wo_id)
+    workorder = Workorder.find_by(id: wo_id)
     return unless workorder
 
     if pr_id.present?
