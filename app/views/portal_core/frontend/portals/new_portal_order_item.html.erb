@@ -1,0 +1,38 @@
+<div class="portal-cart panel">
+  <div class="panel-heading valign-wrapper">
+    <h4><%= t('.order_overview') %></h4>
+    <a class="btn-floating btn-small bg-none mt-4 absolute right-4" onclick="importData()">
+      <%= icon('upload') %>
+    </a>
+  </div>
+
+  <%= turbo_frame_tag 'portal_product' do %>
+    <div style="text-align: center;">
+      <h2 style="font-size: 36px;">
+        <%= @portal_product.product.name %>
+      </h2>
+    </div>
+
+    <%= form_with(model: @portal_order_item, url: portal_table_add_to_cart_path(@portal.supplier.subdomain), local: false, data: { turbo_frame: "portal_product" }) do |f| %>
+      <%= f.hidden_field :product_uuid, value: @portal_product.product_uuid %>
+      <%= f.hidden_field :portal_product_id, value: @portal_product.id %>
+      <div class="input-field mr-9">
+        <i class="material-icons prefix ml-1">production_quantity_limits</i>
+        <%= f.label :quantity, class: 'active' %>
+        <%= f.number_field :quantity, min: @portal_product.min_quantity, max: @portal_product.max_quantity, required: true %>
+        <% if @portal_order_item.errors.has_key?(:quantity) %>
+          <span class="error">
+            <%= @portal_order_item.errors[:quantity].first %>
+          </span>
+        <% end %>
+      </div>
+      <div class="container">
+        <div class="row m-auto w-fit mb-2">
+          <div class="col text-center">
+            <%= f.submit 'Add to Cart', class: "btn btn-primary btn-sm" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

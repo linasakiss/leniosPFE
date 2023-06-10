@@ -1,0 +1,87 @@
+
+<% content_for :breadcrumb do %>
+  <%= bc_link(@portal.supplier.name + " Portal") %>
+<% end %>
+
+<div class="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3">
+  <div class="col-span-1 sm:col-span-2">
+    <div class="panel scroll-x">
+      <div class="panel-heading ">
+        <% Apartment::Tenant.switch(@portal.supplier.subdomain) do %>
+          <%= link_to portal_frontend_path do %>
+            <%= image_tag(portal_external_image(@portal, @portal.supplier.logo), width: '180px') if @portal.supplier.logo.attached? %>
+          <% end %>
+        <% end %>
+
+        <div class="lg:absolute top-6 right-4 max-w-xs">
+              <%= render 'partials/panel_search', path: portal_frontend_path(@portal.supplier.subdomain),  method: :get do %>
+              <%= label_tag :search, "Search for a product:" %>
+              <%= text_field_tag :search %>
+              <%= submit_tag "Search" %>
+              <% end %>
+        </div>
+
+      </div>
+      <div class="row align center" >
+        <% Apartment::Tenant.switch(@portal.supplier.subdomain) do %>
+          <%= render 'partials/pages_toggle', paths: [portal_frontend_path, portal_table_portals_path], icons: ['featured_video', 'format_list_bulleted'] %>
+        <% end %>
+
+
+
+      <div class="panel-body">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <div class="flex justify-center items-center text-lg font-medium text-gray-900">
+            <div class="truncate">
+              <strong><%= t('.product') %></strong>
+            </div>
+          </div>
+        </div>
+        <%= turbo_frame_tag 'portal_product' do %>
+            <div class="row align center"   >
+            <%=  will_paginate @portal_products %>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+            <% @portal_products.each do |portal_product| %>
+              <div class="bg-white rounded-lg overflow-hidden shadow-md">
+                <%= link_to portal_new_portal_order_item_path(id: portal_product.id), class: "card-link", "data-turbo-frame": "portal_product" do %>
+                  <div class="p-4">
+                    <div class="flex justify-between items-center">
+                      <div class="text-lg font-medium text-gray-900 truncate">
+                        <%= portal_product.product.name %>
+                      </div>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+                  <div class="row align center"   >
+              <%=  will_paginate @portal_products %>
+            </div>
+              </div>
+          <% end %>
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden sm:block">
+      <div class="cart-placeholder md:col-span-1" id="cart">
+        <%= turbo_stream_from "#{@portal.supplier.subdomain}/table_portals/portal_order/#{@portal_order.id}" %>
+        <div id="cart-portal-<%= @portal.id %>">
+          <%= render 'portal_core/frontend/portals/cart', portal_order: @portal_order, portal: @portal %>
+        </div>
+     </div>
+    </div>
+  </div>
+     <div class="fixed bottom-0 left-0 w-full sm:hidden">
+        <ul class="tabs bivision-shadow">
+          <li class="tab col s3"><a href="#test1"><%= icon('category', 'vertical-mid-align') %></a></li>
+          <li class="tab col s3"><a class="active" href="#test2"><%= icon('view_module', 'vertical-mid-align') %> <%= render 'portal_core/frontend/portals/products_list' %> </a></li>
+          <li class="tab col s3"><a href="#portal-cart" id="portal-order-items-badge-placeholder"> <%= render 'portal_core/frontend/cart/portal_order_items_badge' %></a></li>
+        </ul>
+      </div></div>
+</div>
+

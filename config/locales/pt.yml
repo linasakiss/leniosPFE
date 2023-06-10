@@ -2320,9 +2320,15 @@ pt:
           no_portal_orer_items: A lista está vazia. Adicionar itens ao pedido.
           order_overview: Itens a encomendar
           submit: Mandar
+        new_portal_order_item:
+          order_overview: Artigos a encomendar
         portal_product:
           no_details: Sem detalhes
           order: ordem
+        submit_order_portal:
+          notice: A encomenda foi enviada com sucesso
+        table_portals:
+          product: Produto
   portal_mailer:
     confirmed_order:
       confirmed: Confirmar pedido

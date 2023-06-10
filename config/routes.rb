@@ -86,6 +86,9 @@ Rails.application.routes.draw do
         get ':supplier_subdomain', to: 'portals#show', as: :frontend
         scope ':supplier_subdomain' do
           # get 'cart/:uuid', to: 'cart#show', as: :order_cart
+          get 'table_portals', to: 'portals#table_portals'
+          get 'new_portal_order_item/:id', to: 'portals#new_portal_order_item', as: :new_portal_order_item
+          post 'table_add_to_cart', to: 'portals#add_to_cart'
           post 'add_to_cart', to: 'cart#add_to_cart'
           delete 'remove_from_cart/:portal_order_item_id', to: 'cart#remove_from_cart', as: :remove_order_item
           post 'submit_order/:id', to: 'cart#submit_order', as: :submit_order

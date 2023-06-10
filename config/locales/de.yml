@@ -2320,9 +2320,15 @@ de:
           no_portal_orer_items: Die Liste ist leer. Artikel zur Bestellung hinzufügen.
           order_overview: Zu bestellende Artikel
           submit: Senden
+        new_portal_order_item:
+          order_overview: Zu bestellende Artikel
         portal_product:
           no_details: Keine Details
           order: Bestellen
+        submit_order_portal:
+          notice: Die Bestellung wurde erfolgreich gesendet
+        table_portals:
+          product: Produkt
   portal_mailer:
     confirmed_order:
       confirmed: Bestellbestätigung

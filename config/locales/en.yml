@@ -2320,9 +2320,15 @@ en:
           no_portal_orer_items: The list is empty. Add Items to Order.
           order_overview: Items to order
           submit: Send
+        new_portal_order_item:
+          order_overview: Items to order
         portal_product:
           no_details: No Details
           order: order
+        submit_order_portal:
+          notice: The Order was sent successfully
+        table_portals:
+          product: Product
   portal_mailer:
     confirmed_order:
       confirmed: Order Confirm

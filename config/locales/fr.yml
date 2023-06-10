@@ -2320,9 +2320,15 @@ fr:
           no_portal_orer_items: La liste est vide. Ajouter des Articles à la commande.
           order_overview: Articles à commander
           submit: Envoyer
+        new_portal_order_item:
+          order_overview: Articles à commander
         portal_product:
           no_details: Pas de Details
           order: commander
+        submit_order_portal:
+          notice: La commande a été envoyée avec succès
+        table_portals:
+          product: Produit
   portal_mailer:
     confirmed_order:
       confirmed: Commande Confirmer

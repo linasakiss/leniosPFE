@@ -6,10 +6,3 @@ $('#portal-order-items-badge-placeholder').html("<%= j render 'portal_core/front
 $(".reveal-<%= dom_id(@portal_product.product) %>").each(function( index ) {
   $(this).css('display', 'none');
 });
-
-<% if flash[:alert].present? %>
-M.toast({html: "<%= flash[:alert] %>"});
-<% else %>
-M.toast({html: "<%= flash[:notice] %>"});
-<% end %>
-

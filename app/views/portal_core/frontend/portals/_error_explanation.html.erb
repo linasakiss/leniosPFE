@@ -1,0 +1,9 @@
+<div id="error_explanation">
+          <ul>
+            <% @portal_order.portal_order_items.each do |poi| %>
+              <% poi.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+              <% end %>
+            <% end %>
+          </ul>
+ </div>

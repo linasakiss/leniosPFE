@@ -13,4 +13,17 @@
   <%= render 'portal_core/frontend/portals/mobile_view' %>
 </div>
 
+<script>
+   function importData() {
+      useCsvPlugin({
+        importerKey: "770ee03c-74c0-43ce-bcf7-3093d23923af",
+        user: { userId: "<%= local_assigns[:user_uuid] || current_user&.uuid %>" },
+        metadata: {
+          subdomain: "<%= @portal.customer.subdomain %>",
+          portal_uuid: "<%= @portal.uuid %>",
+        }
+      });
+    }
+</script>
+
 

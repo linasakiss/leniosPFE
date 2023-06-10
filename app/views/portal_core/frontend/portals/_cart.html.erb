@@ -5,8 +5,8 @@
       <%= icon('upload') %>
     </a>
   </div>
-  <div class="panel-body">
-    <% if portal_order.errors.any? %>
+  <div class="panel-body panel-body overflow-y-auto max-h-[78vh] ">
+
         <div id="error_explanation">
           <ul>
             <% portal_order.portal_order_items.each do |poi| %>
@@ -16,7 +16,7 @@
             <% end %>
           </ul>
         </div>
-    <% end %>
+
     <% if portal_order.portal_order_items.any? %>
       <div class="row">
         <ul class="collection col s12">
@@ -31,18 +31,15 @@
         <div class="row">
           <div class="input-field col s10 offset-s1">
               <i class="material-icons prefix">timer</i>
-
               <%= f.label :duedate, class: 'active' %>
               <%= f.text_field :duedate, value: (Date.today + portal.minimum_delivery_days.days).strftime('%d %b, %Y'),  class: 'datepicker', required: true %>
           </div>
           <div class="input-field col s10 offset-s1">
               <i class="material-icons prefix">note</i>
-
               <%= f.label :note, class: 'active' %>
               <%= f.text_area :note, class: 'materialize-textarea' %>
           </div>
         </div>
-
         <div class="row">
           <div class="col s12">
             <%= f.submit t('.submit'), class: 'waves-effect waves-light btn right' %>
@@ -56,7 +53,6 @@
     <% end %>
   </div>
 </div>
-
 <script type="text/javascript">
   $(document).ready(function(){
     $('.datepicker').datepicker({
@@ -64,15 +60,4 @@
       minDate: new Date("<%= (Date.today + portal.minimum_delivery_days.days) %>")
     })
   });
-
-  function importData() {
-    useCsvPlugin({
-      importerKey: "770ee03c-74c0-43ce-bcf7-3093d23923af",
-      user: { userId: "<%= local_assigns[:user_uuid] || current_user&.uuid %>" },
-      metadata: { 
-        subdomain: "<%= portal.customer.subdomain %>",
-        portal_uuid: "<%= portal.uuid %>",
-      }
-    });
-  }
-</script>
+  </script>

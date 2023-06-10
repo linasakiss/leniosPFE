@@ -3,6 +3,8 @@ module PortalCore
     class PortalsController < PortalBackendController
       before_action :set_portal, only: %i[show edit update preview]
 
+      require 'will_paginate/array'
+
       def index
         @portals = @current_company.portals.filtred_params(params[:search])
       end
