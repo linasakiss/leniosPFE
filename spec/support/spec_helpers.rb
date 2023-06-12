@@ -175,6 +175,12 @@ module SpecHelpers
     end
   end
 
+  def seed_sensor
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @sensor = create(:sensor)
+    end
+  end
+
   def seed_company_type_public
     @company_type = create(:company_type_public)
   end

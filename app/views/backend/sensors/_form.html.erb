@@ -28,15 +28,14 @@
                         <%= f.text_field :name%>
                     </div>
                     <div class="input-field" >
-                        <i class="material-icons prefix">precision_manufacturing</i>
-                        <%= f.label :machine_id %>
-                        <%= f.text_field :machine_id%>
-                    </div>
-                    <div class="input-field" >
                         <i class="material-icons prefix">fingerprint</i>
                         <%= f.label :uuid %>
                         <%= f.text_field :uuid, value: @sensor.uuid %>
                     </div>
+                </div>
+                <div id="machine_id"> 
+                    <%= f.label :machine_id %>
+                    <%= f.collection_select :machine_id, @machines, :id, :name, prompt: true %>
                 </div>
                 <div>
                 <%= f.label  :choose_a_type %>

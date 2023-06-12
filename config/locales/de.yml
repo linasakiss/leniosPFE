@@ -1040,8 +1040,6 @@ de:
         machine_id: Maschinen ID
         sensors: Sensoren
         view_details: Einzelheiten anzeigen
-      search:
-        search: Suchen
       sensor_charts:
         counter:
           title: Stückzahl, Anzahl der Stücke

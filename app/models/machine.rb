@@ -13,6 +13,7 @@ class Machine < ApplicationRecord
   has_many :productions, dependent: :nullify
   has_many :downtimes, dependent: :nullify
   has_many :operations_machines, dependent: :destroy
+  has_many :sensors, dependent: :nullify
 
   validates :name, presence: true
   validates :name, uniqueness: true

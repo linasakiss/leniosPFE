@@ -678,6 +678,7 @@ ActiveRecord::Schema.define(version: 2023_05_26_220201) do
     t.string "status"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.index ["machine_id"], name: "index_sensors_on_machine_id"
   end
 
   create_table "subscription_types", force: :cascade do |t|

@@ -1040,8 +1040,6 @@ en:
         machine_id: Machine Id
         sensors: Sensors
         view_details: View_details
-      search:
-        search: Search
       sensor_charts:
         counter:
           title: Number of pieces

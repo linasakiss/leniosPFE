@@ -1,9 +1,9 @@
 module Backend
   class SensorsController < BackendController
-    before_action :set_since_till_params
+    before_action :set_since_till_params, :set_machines
 
     def index
-      @sensors = Sensor.all
+      @sensors = Sensor.all.filtred_params(params)
     end
 
     def show
@@ -78,6 +78,10 @@ module Backend
 
     def date_since
       params[:since].present? ? DateTime.parse(params[:since].to_s).beginning_of_day : Time.zone.today.beginning_of_day
+    end
+
+    def set_machines
+      @machines = Machine.all
     end
   end
 end

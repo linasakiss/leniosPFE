@@ -1040,8 +1040,6 @@ fr:
         machine_id: Id de la machine
         sensors: Capteurs
         view_details: Voir la details
-      search:
-        search: Rechercher
       sensor_charts:
         counter:
           title: Nombres des pièces
