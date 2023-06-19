@@ -95,7 +95,7 @@ class Production < ApplicationRecord
   end
 
   def downtimes
-    Downtime.includes(:workorders).where(user_id: user_id, workorders: { id: workorder_id }).where('DATE(end_datetime) >= ? AND DATE(end_datetime) <= ?', date.beginning_of_day, date.end_of_day).order(end_datetime: :desc)
+    Downtime.includes(:workorders).where(user_id: user_id, machine_id: machine_id, workorders: { id: workorder_id }).where('DATE(end_datetime) >= ? AND DATE(end_datetime) <= ?', date.beginning_of_day, date.end_of_day).order(end_datetime: :desc)
   end
 
   def assign_workorder_to_next_machine
