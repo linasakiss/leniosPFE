@@ -1306,10 +1306,10 @@ fr:
           daily_energy_sensor: Consommation d'énergie de
         daily_general_counter_energy:
           daily_energy_consumption: Consommation journaliére d'énergie
-          ratio_consumed_electricity_per_productions: Ratio Électricité consommée par productions
+          ratio_consumed_electricity_per_productions: Ratio d'Electricité consommée par productions
         general_counter_energy:
           title: Consommation d'énergie électrique de l'usine
-          title_consumed_electricity: Ratio Électricité consommée par productions
+          title_consumed_electricity: Ratio d'Electricité consommée par productions
         index:
           all_energies: Toutes les énergies
         ratio_daily_consumed_electricity:

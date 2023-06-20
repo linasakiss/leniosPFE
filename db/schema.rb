@@ -452,10 +452,10 @@ ActiveRecord::Schema.define(version: 2023_05_26_220201) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
+    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
-    t.index ["number"], name: "index_orders_on_number", unique: true
   end
 
   create_table "panels", force: :cascade do |t|

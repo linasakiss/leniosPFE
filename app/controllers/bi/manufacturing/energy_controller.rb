@@ -19,10 +19,11 @@ module Bi
           @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
         end
         energy_formula = Formula.find_by(formula_type: 'Energy')&.formula
-        @reference = instance_eval(energy_formula)[:reference] || t('activerecord.attributes.production.piece')
+        @reference = energy_formula ? instance_eval(energy_formula)[:reference] : t('activerecord.attributes.production.piece')
 
+        @quantity_unit = energy_formula ? " (#{@reference})" : ''
         @sum_quantity = Production.new.produced_quantity_between(params[:since], params[:till]).sum(:quantity)
-        @average_consumed_electricity = @general_counter_consumed_electricity / @sum_quantity
+        @average_consumed_electricity = @general_counter_consumed_electricity.to_f / @sum_quantity
         @average_consumed_electricity *= instance_eval(energy_formula)[:ratio_coefficient] if energy_formula
 
         render partial: 'general_counter_energy'
@@ -40,7 +41,7 @@ module Bi
         @average_daily_consumed_electricity = {}
         energy_formula = Formula.find_by(formula_type: 'Energy')&.formula
 
-        sorted_energy_consumptions_datapoints.each do |_k, v|
+        sorted_energy_consumptions_datapoints&.each do |_k, v|
           daily_data = v.group_by { |data| DateTime.parse(data[0]).strftime('%Y-%m-%d') }
 
           daily_data.each do |date, consumption_data|
@@ -60,19 +61,19 @@ module Bi
         productions = Production.new.produced_quantity_between(params[:since], params[:till])
         @sum_quantity = productions.sum(:quantity)
         energy_formula = Formula.find_by(formula_type: 'Energy')&.formula
-        @reference = instance_eval(energy_formula)[:reference] || t('activerecord.attributes.production.piece')
+        @reference = energy_formula ? instance_eval(energy_formula)[:reference] : t('activerecord.attributes.production.piece')
 
         sorted_energy_consumptions_datapoints&.each do |_name, datapoints|
           @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
         end
-        @average_consumed_electricity = @general_counter_consumed_electricity / @sum_quantity
+        @average_consumed_electricity = @general_counter_consumed_electricity.to_f / @sum_quantity
         @average_consumed_electricity *= instance_eval(energy_formula)[:ratio_coefficient] if energy_formula
 
-        daily_energy_consumption = sorted_energy_consumptions_datapoints.map do |k, v|
+        daily_energy_consumption = sorted_energy_consumptions_datapoints&.map do |k, v|
           { k => v.group_by { |data| [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]] }.transform_values { |data_per_day| data_per_day.sum { |item| item[1] } }.map { |key, value| [key[0], value, key[1]] } }
         end
 
-        @daily_energy_grouped = daily_energy_consumption.each_with_index.map do |energy_data, index|
+        @daily_energy_grouped = daily_energy_consumption&.each_with_index&.map do |energy_data, index|
           energy_data.keys.map { |date| [date, daily_energy_consumption[index][date]] }
         end
 
@@ -81,11 +82,11 @@ module Bi
 
       def daily_energy_sensor
         sorted_energy_consumptions_datapoints = calculate_consumed_electricity(sensor_id: params[:sensor_id])
-        daily_energy_consumption = sorted_energy_consumptions_datapoints.map do |k, v|
+        daily_energy_consumption = sorted_energy_consumptions_datapoints&.map do |k, v|
           { k => v.group_by { |data| [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]] }.transform_values { |data_per_day| data_per_day.sum { |item| item[1] } }.map { |key, value| [key[0], value, key[1]] } }
         end
 
-        @daily_energy_grouped = daily_energy_consumption.each_with_index.map do |energy_data, index|
+        @daily_energy_grouped = daily_energy_consumption&.each_with_index&.map do |energy_data, index|
           energy_data.keys.map { |date| [date, daily_energy_consumption[index][date]] }
         end
 
