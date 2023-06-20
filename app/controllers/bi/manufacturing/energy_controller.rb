@@ -18,9 +18,12 @@ module Bi
         @sorted_energy_consumptions_datapoints&.each do |_name, datapoints|
           @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
         end
+        energy_formula = Formula.find_by(formula_type: 'Energy')&.formula
+        @reference = instance_eval(energy_formula)[:reference] || t('activerecord.attributes.production.piece')
 
         @sum_quantity = Production.new.produced_quantity_between(params[:since], params[:till]).sum(:quantity)
         @average_consumed_electricity = @general_counter_consumed_electricity / @sum_quantity
+        @average_consumed_electricity *= instance_eval(energy_formula)[:ratio_coefficient] if energy_formula
 
         render partial: 'general_counter_energy'
       end
@@ -35,6 +38,7 @@ module Bi
         @sum_quantity = Production.new.produced_quantity_between(params[:since], params[:till]).sum(:quantity)
 
         @average_daily_consumed_electricity = {}
+        energy_formula = Formula.find_by(formula_type: 'Energy')&.formula
 
         sorted_energy_consumptions_datapoints.each do |_k, v|
           daily_data = v.group_by { |data| DateTime.parse(data[0]).strftime('%Y-%m-%d') }
@@ -43,6 +47,7 @@ module Bi
             quantity = Production.new.produced_quantity_between(date.to_date.beginning_of_day, date.to_date.end_of_day).sum(:quantity)
             total_consumed_electricity = consumption_data.sum { |item| item[1] }
             average_consumed_electricity = total_consumed_electricity.zero? || quantity.zero? ? 0 : total_consumed_electricity / quantity
+            average_consumed_electricity *= instance_eval(energy_formula)[:ratio_coefficient] if energy_formula
             @average_daily_consumed_electricity[date] = average_consumed_electricity
           end
         end
@@ -54,10 +59,14 @@ module Bi
         sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
         productions = Production.new.produced_quantity_between(params[:since], params[:till])
         @sum_quantity = productions.sum(:quantity)
+        energy_formula = Formula.find_by(formula_type: 'Energy')&.formula
+        @reference = instance_eval(energy_formula)[:reference] || t('activerecord.attributes.production.piece')
+
         sorted_energy_consumptions_datapoints&.each do |_name, datapoints|
           @general_counter_consumed_electricity = datapoints&.map { |_key, value| value }&.sum&.round(3)
         end
         @average_consumed_electricity = @general_counter_consumed_electricity / @sum_quantity
+        @average_consumed_electricity *= instance_eval(energy_formula)[:ratio_coefficient] if energy_formula
 
         daily_energy_consumption = sorted_energy_consumptions_datapoints.map do |k, v|
           { k => v.group_by { |data| [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]] }.transform_values { |data_per_day| data_per_day.sum { |item| item[1] } }.map { |key, value| [key[0], value, key[1]] } }

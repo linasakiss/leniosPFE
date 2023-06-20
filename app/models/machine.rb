@@ -1,3 +1,5 @@
+require_relative 'timeseries/ot_energy'
+
 class Machine < ApplicationRecord
   include ActionView::Helpers::DateHelper
   include TenantUtils

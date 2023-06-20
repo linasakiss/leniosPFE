@@ -151,7 +151,7 @@ module Bi
     def ratio_daily_consumed_electricity
       sorted_energy_consumptions_datapoints = calculate_consumed_electricity(machine_id: 0)
       @sum_quantity = Production.new.produced_quantity_between(params[:since], params[:till]).sum(:quantity)
-
+      energy_formula = Formula.find_by(formula_type: 'Energy')&.formula
       @average_daily_consumed_electricity = {}
 
       sorted_energy_consumptions_datapoints.each do |_k, v|
@@ -159,6 +159,7 @@ module Bi
         daily_data.each do |date, consumption_data|
           total_consumed_electricity = consumption_data.sum { |item| item[1] }
           average_consumed_electricity = total_consumed_electricity / @sum_quantity.to_f
+          average_consumed_electricity *= instance_eval(energy_formula)[:ratio_coefficient] if energy_formula
           @average_daily_consumed_electricity[date] = average_consumed_electricity
         end
       end

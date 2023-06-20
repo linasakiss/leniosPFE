@@ -205,7 +205,7 @@ de:
         products: Artikel
         raw_material: Rohmaterial
       production:
-        average_consumed_electricity: "%{unit} / Stück"
+        average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
         created_at: Datum
@@ -222,6 +222,7 @@ de:
         number: Losnummer
         order: Bestellung
         performance: Leistung
+        piece: Stück
         product: Artikel
         productivity: Produktivität
         quality: Qualität

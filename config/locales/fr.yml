@@ -205,7 +205,7 @@ fr:
         products: Articles
         raw_material: Matière première
       production:
-        average_consumed_electricity: "%{unit} / Pièce"
+        average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Capacité (pcs/h)
         consommation_variables: Consommation
         created_at: Date
@@ -222,6 +222,7 @@ fr:
         number: N° Lot
         order: Commande
         performance: Performance
+        piece: Pièce
         product: Article
         productivity: Productivité
         quality: Qualité
@@ -1398,7 +1399,7 @@ fr:
         custom:
           title: BI personnalisé
         goals:
-          title: Objectifs
+          title: Planification & Objectifs
         inventory:
           title: BI Stock
         orders:
