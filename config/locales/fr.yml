@@ -1430,7 +1430,7 @@ fr:
         excluded_resources: opérateurs exclus
         update: Valider
       paths:
-        bi_reports_daily_energy_path: Energié journaliére
+        bi_reports_daily_energy_path: Energie journaliére
         bi_reports_daily_energy_sensor_path: Consommation d'énergie des machines
         bi_reports_daily_production_path: Production journaliére
         bi_reports_daily_productions_per_machine_path: Production journaliére  par machine (Multi lignes)
