@@ -1,0 +1,17 @@
+<% combined_comments = (@order.comments + @order.portal_order.comments).sort_by(&:created_at) %>
+
+<% combined_comments.each do |comment| %>
+  <% Apartment::Tenant.switch(comment.company.subdomain) do %>
+    <div class="card">
+      <div class="card-header">
+
+        <% if comment.user %>
+          <p><strong><%= comment.user.firstname %></strong></p>
+        <% end %>
+      </div>
+      <div class="card-body">
+        <p><%= comment.content %></p>
+      </div>
+    </div>
+  <% end %>
+<% end %>

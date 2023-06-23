@@ -2124,6 +2124,12 @@ fr:
       the_user: L’utilisateur
       to_join: pour rejoindre votre compte Leanios.
   ordering:
+    comments:
+      create:
+        alert: Le commentaire n'a pas été enregistré
+        notice: La commentaire a été créée avec succès
+      destroy:
+        notice: Le commentaire a été supprimé avec succès
     customers:
       create:
         alert: Un problèmee est survenu, le client n'a pas été crée
@@ -2190,6 +2196,7 @@ fr:
         add_delivery_note: Ajouter Un bon de livraison
         add_production: Ajouter une Production
         articles: Articles
+        comments: Commentaire
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
         delivered_products: Articles Livrés
         deliveries: Livraisons
@@ -2314,6 +2321,11 @@ fr:
         submit_order:
           duedate_alert: Délais de livraison doit être dans les délais authorisés
           notice: La commande a été envoyée avec succès
+      comments:
+        create:
+          notice: La commentaire a été créée avec succès
+        destroy:
+          notice: La commentaire est supprimée avec succés
       portals:
         cart:
           no_portal_orer_items: La liste est vide. Ajouter des Articles à la commande.
@@ -2522,6 +2534,8 @@ fr:
       draft_purchase_orders:
         draft: Brouillon
       portal_purchase_order:
+        No_comments_available: Pas de commentaires
+        comments: Commentaire
         ready: Prêt
         receive: Recevoir
         to_portal: Vers le Portail
@@ -2537,6 +2551,11 @@ fr:
         massage: Désolé, vous n'avez pas encore reçu d'invitation à utiliser un portail fournisseur.
         name: Nom du fournisseur
         panel_heading: Liste des portails (Fournisseurs)
+      show:
+        article: Article
+        qte: Quentité
+        receive: Recevoir
+        to_portal: Vers le Portail
       submitted_purchase_orders:
         submitted: Envoyée
     suppliers:

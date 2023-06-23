@@ -81,3 +81,4 @@ helm_chart/leanios-core/helm_vars/secrets.yaml.dec
 !/app/assets/builds/.keep
 
 /node_modules
+

@@ -2,6 +2,7 @@ class Supplier < ApplicationRecord
   include WithUUID
 
   belongs_to :company, optional: true
+
   validates :name, presence: true
 
   def self.filtred_params(params)

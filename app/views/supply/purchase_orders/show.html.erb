@@ -1,0 +1,50 @@
+<div class="card portal-order center-align">
+  <div class="card-content">
+    <small>
+      <small>
+        <b><%= icon('view_carousel', 'vertical-mid-align black-text') %> ID: </b><%= @portal_order.number.presence || 'N/A' %>
+      </small>
+    </small>
+
+    <span class="left">
+      <span class="left"><%= portal_order_status_icon @portal_order.status %></span>
+    </span>
+    <br>
+      <%= @portal_order.portal.supplier.name %>
+    <br>
+    <%= render 'portal_purchase_order_items_badge', portal_purchase_order: @portal_order %>
+    <br>
+
+    <% if @portal_order.duedate %>
+      <%= t('activerecord.attributes.order.duedate') %>:
+      <span class="inline-block px-2 py-1 rounded-lg text-sm white-text <%= duedate_to_color(@portal_order.duedate) %>">
+        <%= l(@portal_order&.duedate, format: "%d %b") %>
+      </span>
+    <% end %>
+
+    <%= link_to t('.receive'), receive_purchase_order_path(@portal_order.uuid), method: :put, class: 'waves-effect waves-light btn light-green right' if @portal_order.confirmed? %>
+    <%= link_to t('.to_portal'), @portal_order.portal.link, class: 'waves-effect waves-light btn right' if @portal_order.draft? || @portal_order.cart? %>
+
+    <table>
+      <thead>
+        <tr>
+          <th><%t('.article') %></th>
+          <th><%t('.qte') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @portal_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
+          <tr>
+            <td>
+              <%= poi.product.name.capitalize %> <span class="black-text"></span>
+            </td>
+            <td>
+              <span class="blue-text" style="float: right;"><%= formatted_number poi.quantity %></span>
+              <br>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

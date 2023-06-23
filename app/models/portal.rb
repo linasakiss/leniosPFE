@@ -5,6 +5,7 @@ class Portal < ApplicationRecord
   has_many :portal_products, dependent: :destroy
   has_many :portal_users, dependent: :destroy
   has_many :portal_orders, dependent: :nullify
+  has_many :comments, dependent: :destroy
 
   validates :supplier_customer_id, uniqueness: { scope: :supplier_id, message: :has_already_portal }
 

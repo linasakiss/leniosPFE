@@ -6,6 +6,7 @@
       <%= render 'partially_delivered' %>
     </div>
   <% end %>
+
   <% if order.partially_produced? %>
 
     <div class="left-align" style="position: absolute;left: 66px;top: 20px;">
@@ -19,9 +20,10 @@
     <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>
   <% end %>
   <p class="text-sm text-center text-gray-700 my-0 pt-2">
-    <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{order&.ordered_by&.full_name || order&.ordered_by&.name}" %></span>  
+    <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{order&.ordered_by&.full_name || order&.ordered_by&.name}" %></span>
   </p>
 </div>
+
 <div class="card-tabs" >
   <ul id="tabs-<%= order.id %>" class="tabs tabs-fixed-width">
     <li class="tab"><a class="active" href="#tab-<%= order.id %>-1"><%= icon('local_offer', 'vertical-mid-align') %> <%= t('.articles') %></a></li>
@@ -38,6 +40,7 @@
     <div class="row">
       <%= link_to icon('edit', 'left') + t('.edit_order'), edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
     </div>
+
     <table class="responsive-table centered">
       <%= render 'ordering/workorders/header' %>
       <tr>
@@ -174,6 +177,22 @@
       </li>
     </ul>
   </div>
+   <% if order.portal_order %>
+    <ul class="collapsible">
+      <li>
+        <div class="collapsible-header"><i class="material-icons">comment</i> <%= t('.comments') %></div>
+        <div class="collapsible-body">
+
+            <% if order.portal_order.comments.any? %>
+              <%= render 'ordering/comments/show', order: @order %>
+            <% else %>
+              <p>No comments available.</p>
+            <% end %>
+            <%= render 'ordering/comments/new', order: order %>
+        </div>
+      </li>
+    </ul>
+  <% end %>
 </div>
 
 <script type="text/javascript">

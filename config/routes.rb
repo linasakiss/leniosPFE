@@ -84,6 +84,7 @@ Rails.application.routes.draw do
     namespace :portal, module: :portal_core do
       scope module: :frontend do
         get ':supplier_subdomain', to: 'portals#show', as: :frontend
+        post 'create_comment', to: 'comments#create', as: :comments
         scope ':supplier_subdomain' do
           # get 'cart/:uuid', to: 'cart#show', as: :order_cart
           get 'table_portals', to: 'portals#table_portals'
@@ -341,12 +342,14 @@ Rails.application.routes.draw do
       end
     end
 
-    # Ordering : Orders Management
+    # Ordering: Orders Management
     scope module: :ordering do
       resources :customers
       resources :customers_imports, only: %i[new create]
       resources :orders_imports, only: %i[new create]
+
       resources :orders do
+        resources :comments
         member do
           put 'set_to_production'
           put 'set_to_pending'
@@ -354,6 +357,7 @@ Rails.application.routes.draw do
           put 'set_to_delivered'
           put 'set_to_archived'
         end
+
         collection do
           get 'board'
           get 'new_internal'
@@ -365,6 +369,7 @@ Rails.application.routes.draw do
     scope module: :supply do
       resources :suppliers
       resources :purchase_orders, only: [], param: :uuid do
+        get 'show'
         collection do
           get 'board'
           get 'set_foreign_portals'

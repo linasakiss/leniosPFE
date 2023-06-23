@@ -3,6 +3,8 @@ class Order < ApplicationRecord
   include RailsSortable::Model
   include Storext.model
 
+  has_many :comments, dependent: :destroy
+
   store :data, coder: JSON
 
   set_sortable :sort
