@@ -2522,6 +2522,7 @@ pt:
       draft_purchase_orders:
         draft: Desorganizado
       portal_purchase_order:
+        ready: pronto
         receive: Receber
         to_portal: Para o Portal
       portal_purchase_order_items_badge:

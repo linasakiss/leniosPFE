@@ -29,6 +29,7 @@ class Order < ApplicationRecord
   validates :reference, uniqueness: { allow_blank: true }
 
   after_commit :assign_number_and_status, on: :create
+  after_commit :update_portal_order, on: :update
 
   enum step: { 'pending' => 0, 'production' => 1, 'stocked' => 2, 'delivered' => 3, 'archived' => 4 }
 
@@ -38,6 +39,16 @@ class Order < ApplicationRecord
   store_attributes :data do
     user_geolocation String, default: ''
     delivery_geolocation String, default: ''
+  end
+
+  def update_portal_order
+    return unless portal_order
+
+    if step == 'stocked'
+      portal_order.update(stocked: true)
+    else
+      portal_order.update(stocked: false)
+    end
   end
 
   def user_geolocation_maps_link

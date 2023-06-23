@@ -131,6 +131,19 @@ ActiveRecord::Schema.define(version: 2023_05_26_220201) do
     t.index ["uuid"], name: "index_batches_on_uuid"
   end
 
+  create_table "comments", force: :cascade do |t|
+    t.uuid "uuid"
+    t.text "content"
+    t.integer "portal_user_id"
+    t.integer "portal_order_id"
+    t.integer "company_id"
+    t.integer "order_id"
+    t.integer "user_id"
+    t.boolean "read"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "companies", id: :serial, force: :cascade do |t|
     t.string "name"
     t.string "description"
@@ -445,7 +458,6 @@ ActiveRecord::Schema.define(version: 2023_05_26_220201) do
     t.boolean "internal", default: false
     t.integer "sort"
     t.string "reference"
-    t.jsonb "data", default: {}, null: false
     t.jsonb "custom_properties", default: {}, null: false
     t.string "ordered_by_type"
     t.bigint "ordered_by_id"
@@ -504,6 +516,7 @@ ActiveRecord::Schema.define(version: 2023_05_26_220201) do
     t.uuid "user_uuid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "data", default: {}, null: false
     t.index ["portal_id"], name: "index_portal_orders_on_portal_id"
     t.index ["status"], name: "index_portal_orders_on_status"
     t.index ["user_uuid"], name: "index_portal_orders_on_user_uuid"

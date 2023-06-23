@@ -2522,6 +2522,7 @@ en:
       draft_purchase_orders:
         draft: Darft
       portal_purchase_order:
+        ready: Ready
         receive: Receive
         to_portal: To the Portal
       portal_purchase_order_items_badge:

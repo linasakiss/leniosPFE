@@ -1,4 +1,9 @@
 <div class="card portal-order center-align">
+
+  <% if portal_purchase_order.data[:stocked] %>
+    <span class="badge bg-amber-500 !text-white"><%= t('.ready') %></span>
+  <% end %>
+
   <div class="card-content">
     <small><b><%= icon('view_carousel', 'vertical-mid-align black-text') %> ID: </b><%= portal_purchase_order.number.presence || 'N/A' %></small>
     <span class="left"><%= portal_order_status_icon portal_purchase_order.status %></span>

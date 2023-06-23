@@ -1,9 +1,15 @@
 class PortalOrder < ApplicationRecord
+  include Storext.model
+  store :data, coder: JSON
   belongs_to :portal
   belongs_to :order, optional: true, primary_key: :uuid, foreign_key: :supplier_order_uuid, inverse_of: :portal_order
   has_many :portal_order_items, dependent: :destroy
 
   enum status: { 'cart' => 0, 'draft' => 1, 'submitted' => 2, 'confirmed' => 3, 'received' => 4, 'rejected' => 5, 'archived' => 6 }
+
+  store_attributes :data do
+    stocked Boolean, default: false
+  end
 
   def portal_order_items_with_instances
     result = []

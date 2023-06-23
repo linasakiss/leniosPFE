@@ -2522,6 +2522,7 @@ de:
       draft_purchase_orders:
         draft: Entwurf
       portal_purchase_order:
+        ready: bereit
         receive: Erhalten
         to_portal: Zum Portal
       portal_purchase_order_items_badge:
