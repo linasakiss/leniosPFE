@@ -1,4 +1,7 @@
-<% portal_order.comments.each do |comment| %>
+  <% Apartment::Tenant.switch(portal_order.portal.supplier.subdomain) do %>
+    <% @comments = (Order.find_by(uuid: portal_order.supplier_order_uuid).comments + portal_order.comments).sort_by(&:created_at)%>
+  <% end %>
+<% @comments.each do |comment| %>
   <% Apartment::Tenant.switch(comment.company.subdomain) do %>
     <div class="card">
       <div class="card-header">

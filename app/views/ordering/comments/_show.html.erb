@@ -1,5 +1,4 @@
 <% combined_comments = (@order.comments + @order.portal_order.comments).sort_by(&:created_at) %>
-
 <% combined_comments.each do |comment| %>
   <% Apartment::Tenant.switch(comment.company.subdomain) do %>
     <div class="card">

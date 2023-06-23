@@ -183,7 +183,7 @@
         <div class="collapsible-header"><i class="material-icons">comment</i> <%= t('.comments') %></div>
         <div class="collapsible-body">
 
-            <% if order.portal_order.comments.any? %>
+            <% if order.portal_order.comments.any? || order.comments.any? %>
               <%= render 'ordering/comments/show', order: @order %>
             <% else %>
               <p>No comments available.</p>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_05_26_220201) do
+ActiveRecord::Schema.define(version: 2023_06_23_183229) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -132,16 +132,17 @@ ActiveRecord::Schema.define(version: 2023_05_26_220201) do
   end
 
   create_table "comments", force: :cascade do |t|
-    t.uuid "uuid"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.text "content"
     t.integer "portal_user_id"
     t.integer "portal_order_id"
-    t.integer "company_id"
     t.integer "order_id"
     t.integer "user_id"
     t.boolean "read"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "company_id"
+    t.index ["uuid"], name: "index_comments_on_uuid"
   end
 
   create_table "companies", id: :serial, force: :cascade do |t|

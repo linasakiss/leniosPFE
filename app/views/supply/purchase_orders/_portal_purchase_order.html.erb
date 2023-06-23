@@ -24,7 +24,10 @@
       <div class="collapsible-header">
       <i class="material-icons">comment</i> <%= t('.comments') %></div>
       <div class="collapsible-body">
-        <% if portal_purchase_order.comments.any? %>
+      <% Apartment::Tenant.switch(portal_purchase_order.portal.supplier.subdomain) do %>
+        <% @supplier_order = Order.find_by(uuid: portal_purchase_order.supplier_order_uuid)%>
+      <% end %>
+        <% if portal_purchase_order.comments.any? || @supplier_order %>
           <%= render 'portal_core/frontend/comments/show', portal_order: portal_purchase_order %>
         <% else %>
               <p> <%t('.No_comments_available')%> </p>

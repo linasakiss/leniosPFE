@@ -5,6 +5,7 @@ class CreateComments < ActiveRecord::Migration[6.1]
       t.text :content
       t.integer :portal_user_id
       t.integer :portal_order_id
+      t.integer :company_id
       t.integer :order_id
       t.integer :user_id
       t.boolean :read
