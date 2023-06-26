@@ -2124,12 +2124,6 @@ de:
       the_user: Der Benutzer
       to_join: um Ihrem Leanios-Konto beizutreten.
   ordering:
-    comments:
-      create:
-        alert: Kommentar nicht gespeichert
-        notice: Kommentareintrag wurde erfolgreich erstellt
-      destroy:
-        notice: Kommentar wurde erfolgreich gelöscht
     customers:
       create:
         alert: Ein Problem ist aufgetreten, der Kunde konnte nicht erstellt werden
@@ -2196,7 +2190,6 @@ de:
         add_delivery_note: Lieferschein hinzufügen
         add_production: Produktionsbericht hinzufügen
         articles: Artikel
-        comments: Kommentare
         delete_confirmation: Möchten Sie diese Bestellung wirklich löschen? Alle Produktions- und Lieferberichte werden gelöscht
         delivered_products: Gelieferte Artikel
         deliveries: Lieferungen
@@ -2321,11 +2314,6 @@ de:
         submit_order:
           duedate_alert: Die Lieferzeiten müssen innerhalb des autorisierten Zeitraumes liegen
           notice: Die Bestellung wurde erfolgreich gesendet
-      comments:
-        create:
-          notice: Kommentareintrag wurde erfolgreich erstellt
-        destroy:
-          notice: Der Kommentar wurde entfernt
       portals:
         cart:
           no_portal_orer_items: Die Liste ist leer. Artikel zur Bestellung hinzufügen.
@@ -2534,8 +2522,6 @@ de:
       draft_purchase_orders:
         draft: Entwurf
       portal_purchase_order:
-        No_comments_available: Keine Kommentare vorhanden
-        comments: Kommentar
         ready: bereit
         receive: Erhalten
         to_portal: Zum Portal
@@ -2551,11 +2537,6 @@ de:
         massage: Leider haben Sie noch keine Einladung zur Nutzung eines Lieferantenportals erhalten
         name: Name des Lieferanten
         panel_heading: Liste der Lieferantenportale
-      show:
-        article: Artikel
-        qte: Quantität
-        receive: Erhalten
-        to_portal: Zum Portal
       submitted_purchase_orders:
         submitted: Eingereicht
     suppliers:

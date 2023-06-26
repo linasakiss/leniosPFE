@@ -19,35 +19,12 @@
     <% end %>
   </div>
   <div class="card-action">
-  <ul class="collapsible">
-    <li>
-      <div class="collapsible-header">
-      <i class="material-icons">comment</i> <%= t('.comments') %></div>
-      <div class="collapsible-body">
-      <% Apartment::Tenant.switch(portal_purchase_order.portal.supplier.subdomain) do %>
-        <% @supplier_order = Order.find_by(uuid: portal_purchase_order.supplier_order_uuid)%>
-      <% end %>
-        <% if portal_purchase_order.comments.any? || @supplier_order %>
-          <%= render 'portal_core/frontend/comments/show', portal_order: portal_purchase_order %>
-        <% else %>
-              <p> <%t('.No_comments_available')%> </p>
-        <% end %>
-
-        <%= render 'portal_core/frontend/comments/new', order: portal_purchase_order %>
-       <!--  <%= link_to t('.clic ici'), purchase_order_show_path(portal_purchase_order.portal.supplier.uuid)%> -->
-
-
-      <% if @order && @order.portal_order? %>
-      <% end %>
-      </div>
-    </li>
-  </ul>
     <%= link_to t('.receive'), receive_purchase_order_path(portal_purchase_order.uuid), method: :put, class: 'waves-effect waves-light btn light-green right' if portal_purchase_order.confirmed? %>
     <%= link_to t('.to_portal'), portal_purchase_order.portal.link, class: 'waves-effect waves-light btn right' if portal_purchase_order.draft? || portal_purchase_order.cart? %>
   </div>
   <div class="card-reveal center-align">
     <span class="card-title"><i class="material-icons right">close</i></span>
-    <p class="mt-5">
+    <p class="mt-5"> 
       <br>
       <% portal_purchase_order.portal_order_items_with_instances.sort_by(&:id).each do |poi|  %>
         <%= poi.product.name.capitalize %> <span class="black-text">|</span><span class="blue-text" style="float: right;"> <%= formatted_number poi.quantity %></span><br>

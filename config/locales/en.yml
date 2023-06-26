@@ -2124,12 +2124,6 @@ en:
       the_user: The user
       to_join: to join your Leanios account.
   ordering:
-    comments:
-      create:
-        alert: Comment not saved
-        notice: Comment entry was successfully created
-      destroy:
-        notice: Comment entry was successfully deleted
     customers:
       create:
         alert: A problem has occurred, the customer has not been created
@@ -2196,7 +2190,6 @@ en:
         add_delivery_note: Add a delivery note
         add_production: Add Production
         articles: Items
-        comments: Comments
         delete_confirmation: Are you sure to delete this order? all production and delivery reports will be deleted
         delivered_products: Items Delivered
         deliveries: Deliveries
@@ -2321,11 +2314,6 @@ en:
         submit_order:
           duedate_alert: Delivery times must be within the authorized deadlines
           notice: The Order was sent successfully
-      comments:
-        create:
-          notice: Comment entry was successfully created
-        destroy:
-          notice: Comment has been removed
       portals:
         cart:
           no_portal_orer_items: The list is empty. Add Items to Order.
@@ -2534,8 +2522,6 @@ en:
       draft_purchase_orders:
         draft: Darft
       portal_purchase_order:
-        No_comments_available: No comments available
-        comments: Comment
         ready: Ready
         receive: Receive
         to_portal: To the Portal
@@ -2551,11 +2537,6 @@ en:
         massage: Sorry, you haven't yet received an invitation to use a supplier portal.
         name: Name of supplier
         panel_heading: List of portals (Providers)
-      show:
-        article: Article
-        qte: Quantity
-        receive: Receive
-        to_portal: To the Portal
       submitted_purchase_orders:
         submitted: Sent
     suppliers:

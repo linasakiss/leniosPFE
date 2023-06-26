@@ -35,7 +35,6 @@ module Ordering
       @productions = Production.where(workorder_id: @order.workorders.external.map(&:id)) unless @productions.any?
       @transactions = @order.transactions.ordred.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 1, products: { is_final_product: true })
       @receptions = @order.transactions.ordred.includes(:product, :user, :warehouse).where(transaction_type: 0, products: { is_component: true })
-      @comment = Comment.new(order_id: @order.id)
     end
 
     def new
@@ -116,10 +115,6 @@ module Ordering
     end
 
     private
-
-    def comment_params
-      params.require(:comment).permit(:content)
-    end
 
     def order_params
       params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, :delivery_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
