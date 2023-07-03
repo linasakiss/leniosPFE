@@ -16,8 +16,7 @@ class Downtime < ApplicationRecord
   scope :recent, -> { where('end_datetime >= ?', Time.zone.today.beginning_of_day) }
   scope :unplanned, -> { where(planned: false) }
   scope :planned, -> { where(planned: true) }
-  scope :unplanned_affecting_availabilty, -> { includes(:downtime_issue).where(planned: false, downtime_issues: { oee_type: :affecting_availability }) }
-  scope :unplanned_affecting_performance, -> { includes(:downtime_issue).where(planned: false, downtime_issues: { oee_type: :affecting_performance }) }
+  scope :unplanned_affecting_availabilty, -> { includes(:downtime_issue).where(planned: false, downtime_issues: { rate: 0..100 }) }
 
   after_create :associate_workorders
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_05_26_220201) do
+ActiveRecord::Schema.define(version: 2023_06_23_181544) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -276,6 +276,7 @@ ActiveRecord::Schema.define(version: 2023_05_26_220201) do
     t.datetime "updated_at", null: false
     t.string "slug"
     t.integer "oee_type", default: 0
+    t.float "rate"
   end
 
   create_table "downtimes", force: :cascade do |t|

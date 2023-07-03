@@ -1,31 +1,62 @@
 <%= form_for(@downtime_issue) do |f| %>
-    <% if @downtime_issue.errors.any? %>
-        <div id="error_explanation">
-            <h2><%= pluralize(@downtime_issue.errors.count, "error") %> prohibited this downtime_issue from being saved:</h2>
+  <% if @downtime_issue.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@downtime_issue.errors.count, "error") %> prohibited this downtime_issue from being saved:</h2>
 
-            <ul>
-                <% @downtime_issue.errors.full_messages.each do |message| %>
-                    <li><%= message %></li>
-                <% end %>
-            </ul>
-        </div>
-    <% end %>
+      <ul>
+        <% @downtime_issue.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 
-    <div class="input-field" >
-        <i class="material-icons prefix">category</i>
-        <%= f.label :name %>
-        <%= f.text_field :name, value: @downtime_issue&.safe_name %>
+  <div class="input-field">
+    <i class="material-icons prefix">category</i>
+    <%= f.label :name %>
+    <%= f.text_field :name, value: @downtime_issue&.safe_name %>
+  </div>
+  
+  <style>
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: linear-gradient(to right, purple 0%, red calc(var(--value) * 1%), green calc(var(--value) * 1%), #9999 100%);
+    }
+  </style>
+
+  <div class="input-field">
+    <div class="flex justify-between">
+      <label id="performanceRateLabel" class="block text-base font-medium text-gray-700"><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_performance') %>: <%= (100 - @downtime_issue.rate.to_i).to_s %></label>
+      <label for="rate" id="availabilityRateLabel" class="block text-base font-medium text-gray-700"><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_availability') %>: <%= @downtime_issue.rate.to_s %></label>
     </div>
-    <br>
-    <div class="input-field" >
-        <i class="material-icons prefix">timeline</i>
-        <%= f.label :oee_type, class: 'active' %>
-        <%= f.collection_select :oee_type, DowntimeIssue.oee_types.map {|oee_type| [t("activerecord.attributes.downtime_issue.oee_types.#{oee_type.first}"), oee_type.first]}, :last, :first %></td>
-    </div>
-    
-    <br>
-    <div class="actions">
-        <%= f.submit class: 'btn' %>
-    </div>
-    <br>
+
+    <input type="range" id="rate" name="downtime_issue[rate]" min="0" max="100" step="1" value="<%= @downtime_issue.rate %>" oninput="updateSliderValue()" style="--value: <%= @downtime_issue.rate %>;">
+  </div>
+
+  <div class="actions">
+    <%= f.submit class: "btn" %>
+  </div>
+  <br>
+  <%= link_to t('backend.downtime_issues.form.link'), downtime_issues_path %>
 <% end %>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    updateSliderValue();
+  });
+
+  function updateSliderValue() {
+    var slider = document.getElementById("rate");
+    var availabilityRateLabel = document.getElementById("availabilityRateLabel");
+    var performanceRateLabel = document.getElementById("performanceRateLabel");
+    var selectedValue = slider.value;
+
+    availabilityRateLabel.innerHTML = "<i class='material-icons mr-2'>access_time</i><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_availability') %>: " + selectedValue + "%";
+    performanceRateLabel.innerHTML = "<i class='material-icons mr-2'>speed</i><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_performance') %>: " + (100 - selectedValue) + "%";
+
+    slider.style.setProperty("--value", selectedValue);
+  }
+</script>
+
+
+
+

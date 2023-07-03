@@ -472,8 +472,7 @@ class Production < ApplicationRecord
   def productivity_incl_downtimes
     return 'N/A' unless productivity
 
-    downtimes_duration_affecting_productivity = downtimes.where(planned: false).pluck(:duration).sum
-
+    downtimes_duration_affecting_productivity = downtimes.unplanned_affecting_availabilty.sum { |downtime| downtime.duration * (100 - downtime.downtime_issue.rate) / 100 }
     (productivity * duration / (duration + downtimes_duration_affecting_productivity)).round(2)
   end
 

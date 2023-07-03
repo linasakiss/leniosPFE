@@ -31,7 +31,7 @@ module Oee
     end
 
     def available_time
-      planned_opening_time - @machine.downtimes.unplanned_affecting_availabilty.filtred_params(@filter_params).sum(:duration)
+      planned_opening_time - @machine.downtimes.unplanned_affecting_availabilty.filtred_params(@filter_params).sum { |downtime| downtime.duration * downtime.downtime_issue.rate / 100 }
     end
 
     def beginning_of_month?(date)

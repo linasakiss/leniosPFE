@@ -786,8 +786,9 @@ fr:
       downtime_issue:
         confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
       edit:
-        link: Retour
         panel_heading: Modifier de type d’arrêt
+      form:
+        link: Retour
       header:
         delete: Supprimer
         edit: Modifier
@@ -796,7 +797,6 @@ fr:
         no_downtime_issue_found: Aucun Type d’arrêt Trouvé
         panel_heading: Liste des Types d'arrêt
       new:
-        link: Retour
         panel_heading: Ajouter un Type d’arrêt
       update:
         updated: Le Type d'arrêt a été mis a jour
