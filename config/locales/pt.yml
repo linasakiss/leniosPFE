@@ -1223,6 +1223,9 @@ pt:
         edit:
           back: Retornar
           edit_dashboard: Editar o Dashboard
+        form:
+          error: Erro
+          error_msg: proibiu este painéis de ser salvo
         index:
           confirm_delete: Tem a certeza de que quer apagar este Painel de Controlo
           delete: Deletar

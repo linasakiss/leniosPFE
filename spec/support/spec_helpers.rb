@@ -260,4 +260,16 @@ module SpecHelpers
       @custom_property = create(:custom_property, related_model: model)
     end
   end
+
+  def seed_dashboard
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @dashboard = create(:dashboard)
+    end
+  end
+
+  def seed_panel
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @panel = create(:panel)
+    end
+  end
 end

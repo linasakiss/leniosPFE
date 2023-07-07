@@ -1223,6 +1223,9 @@ fr:
         edit:
           back: Retour
           edit_dashboard: Editer Dashboard
+        form:
+          error: Erreur
+          error_msg: a empêché l'enregistrement de ce dashboard
         index:
           confirm_delete: Êtes vous sûre de vouloir supprimer ce Dashboard?
           delete: Supprimer

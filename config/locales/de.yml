@@ -1223,6 +1223,9 @@ de:
         edit:
           back: Rückmeldung
           edit_dashboard: Das Dashboard bearbeiten
+        form:
+          error: Problem
+          error_msg: die Speicherung dieses dashboards untersagt
         index:
           confirm_delete: Möchten Sie dieses Dashboard wirklich entfernen ?
           delete: Entfernen

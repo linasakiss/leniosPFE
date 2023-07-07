@@ -1223,6 +1223,9 @@ en:
         edit:
           back: Return
           edit_dashboard: Edit Dashboard
+        form:
+          error: Error
+          error_msg: prohibited this dashboard from being saved
         index:
           confirm_delete: Are you sure you want to remove this Dashboard?
           delete: Delete
