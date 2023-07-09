@@ -8,7 +8,7 @@ class Transaction < ApplicationRecord
   store :meta_params, coder: JSON
   belongs_to :warehouse
   belongs_to :product
-  belongs_to :user, optional: true
+  belongs_to :user, optional: true # deprecated
   belongs_to :order, optional: true
   belongs_to :delivery_note, optional: true
   belongs_to :inventory, optional: true

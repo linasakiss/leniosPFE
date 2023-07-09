@@ -16,6 +16,11 @@
         <small><%= t('.in_production') %></small>
       </div>
       <div class="panel-body">
+        <div class="grid grid-cols-<%= @machine.current_operator_allocations.count %> text-center">
+          <% @machine.current_operator_allocations&.each do |allocation| %>
+            <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to, value: icon('person'), format: :small  %>
+          <% end %>
+        </div>
         <div class="row center-align">
           <%= render 'open_productions_and_downtimes' %>
         </div>

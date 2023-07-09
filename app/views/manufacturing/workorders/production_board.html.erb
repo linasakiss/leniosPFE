@@ -47,15 +47,16 @@
 
     <div id="fullScreenBoard">
       <% if Area.any? %>
-        <div class="col lg:contents">
+        <div class="col lg:contents !px-0">
           <% Area.all.each do |area| %>
           
-            <div class="flex flex-col items-center justify-center max-w-s px-4  my-8 relative" id="<%= dom_id area %>">
+            <div class="flex flex-col items-center justify-center max-w-s  my-8 relative" id="<%= dom_id area %>">
               <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
                 <div class="max-w  bg-white rounded-lg shadow-lg text-center  dark:bg-gray-900 z-10">
                   <h3 class="font-bold tracking-wide text-gray-900 dark:text-white text-lg py-4">
                     <%= area.name %>
                   </h3>
+                  <%= link_to icon('groups'), operator_allocations_path(shift_id: Shift.current&.id, area_id: area.id),class: 'btn-small btn-floating absolute top-8 right-8' %>
                 </div>
 
                 <% area.machines.each do |machine| %>
@@ -65,10 +66,13 @@
             </div>
           <%end %>
         </div>
-        <% else %>
-          <% @machines.each do |machine| %>
-            <%= render_async machine_production_board_path(machine), interval: 60000, event_name: "machine-loaded" %>
-          <% end %>
+        <% @machines.where(area_id: nil).each do |machine| %>
+          <%= render_async machine_production_board_path(machine), interval: 60000, event_name: "machine-loaded" %>
+        <% end %>
+      <% else %>
+        <% @machines.each do |machine| %>
+          <%= render_async machine_production_board_path(machine), interval: 60000, event_name: "machine-loaded" %>
+        <% end %>
       <% end %>
     </div>  
   </div>

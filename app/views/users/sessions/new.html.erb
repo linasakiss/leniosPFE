@@ -1,52 +1,48 @@
 <div class="row">
   <br>
-    <div class="col s12 m6 offset-m3">
-        <div class="panel">
-              <div class="panel-heading center-align">
-                <h4><%= t('devise.shared.links.sign_in') %></h4>
-              </div>
-            <div class="panel-body">
-              <div class="flex m-auto mb-6 w-full justify-center">
-                <%= image_tag company_logo(@current_company), style: 'max-height:90px; max-width: 80%;' %>
-              </div>
-
-              <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-                <div class="field">
-                  <%= f.label :email %><br />
-                  <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-                </div>
-
-                <div class="field relative">
-                  <%= f.label :password %><br />
-                  <div class="password-field relative">
-                      <%= f.password_field :password, autocomplete: "off", id: "user_password" %>
-                        <span id="toggle-password" class="toggle-password absolute top-1/2 right-0 transform -translate-y-1/2">
-                          <%= image_tag("eye-off-line.svg", :alt => "Password_off", :id => "image-eye-hide") %>
-                          <%= image_tag("eye-line.svg", :alt => "Password_show", :id => "image-eye-show", :class => "hidden") %>
-
-                        </span>
-                      </div>
-                  </div>
-                </div>
-
-                
-                <% if devise_mapping.rememberable? -%>
-                  <div class="field">
-                    <p>
-                    <%= f.check_box :remember_me %>
-                  <span> <%= f.label :remember_me %> </span>
-                  </p>
-                  </div>
-                <% end -%>
-
-                <div class="actions">
-                  <%= f.submit t('devise.sessions.signed_in'), class: 'btn' %>
-                </div>
-              <% end %>
-          </div>
-          <div class="panel-heading">
-          <%= render "users/shared/links" %>
+  <div class="col s12 m6 offset-m3">
+    <div class="panel">
+      <div class="panel-heading center-align">
+        <h4><%= t('devise.shared.links.sign_in') %></h4>
+      </div>
+      <div class="panel-body">
+        <div class="flex m-auto mb-6 w-full justify-center">
+          <%= image_tag company_logo(@current_company), style: 'max-height:90px; max-width: 80%;' %>
         </div>
+
+        <%= form_for(resource, as: resource_name, url: session_path(resource_name), data: { turbo: false }) do |f| %>
+          <div class="field">
+            <%= f.label :email %><br />
+            <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+          </div>
+
+          <div class="field relative">
+            <%= f.label :password %><br />
+            <div class="password-field relative">
+              <%= f.password_field :password, autocomplete: "off", id: "user_password" %>
+              <span id="toggle-password" class="toggle-password absolute top-1/2 right-0 transform -translate-y-1/2">
+                <%= image_tag("eye-off-line.svg", :alt => "Password_off", :id => "image-eye-hide") %>
+                <%= image_tag("eye-line.svg", :alt => "Password_show", :id => "image-eye-show", :class => "hidden") %>
+              </span>
+            </div>
+          </div>
+
+          
+          <% if devise_mapping.rememberable? -%>
+            <div class="field">
+              <p>
+                <%= f.check_box :remember_me %>
+                <span> <%= f.label :remember_me %> </span>
+              </p>
+            </div>
+          <% end -%>
+
+          <div class="actions">
+            <%= f.submit t('devise.sessions.new.sign_in'), class: 'btn' %>
+          </div>
+        <% end %>
+        <%= render "users/shared/links" %>
+      </div>
     </div>
   </div>
 </div>
@@ -56,11 +52,10 @@
 let passwordInput = document.querySelector('#user_password');
 
 document.getElementById('toggle-password').addEventListener('click', () => {
-document.querySelector('#image-eye-hide').classList.toggle("hidden");
-document.querySelector('#image-eye-show').classList.toggle("hidden");
-const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-passwordInput.setAttribute('type', type);
-
+  document.querySelector('#image-eye-hide').classList.toggle("hidden");
+  document.querySelector('#image-eye-show').classList.toggle("hidden");
+  const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+  passwordInput.setAttribute('type', type);
 })
 
 </script>

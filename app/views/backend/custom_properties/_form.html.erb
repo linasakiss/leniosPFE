@@ -11,13 +11,19 @@
 
   <div class="input-field">
     <%= f.label :related_model, class: 'active' %>
-    <%= f.select(:related_model , [nil, 'Order', 'Product', 'Production'], class: '', selected: @custom_property.related_model) %>
+    <%= f.select(:related_model , CustomProperty::RELATED_MODELS, class: '', selected: @custom_property.related_model) %>
   </div>
+
 
   <div class="input-field" >
     <i class="material-icons prefix">dashboard_customize</i>
     <%= f.label :label %>
     <%= f.text_field :label %>
+  </div>
+
+    <div class="input-field">
+    <%= f.label :field_type, class: 'active' %>
+    <%= f.select(:field_type , options_for_select(CustomProperty.field_types.map {|k, v| [k, k]}, selected: @custom_property.field_type), class: '') %>
   </div>
 
   <div class="grid drid-cols-1 px-6 mt-4">

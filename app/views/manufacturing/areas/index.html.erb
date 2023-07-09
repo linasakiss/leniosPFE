@@ -9,9 +9,9 @@
     <div class="grid grid-cols-4 lg:contents">
         <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
     
-        <div class="center-align grid grid-cols-3 gap-3">
-            <%= render 'partials/subnav_link', path: new_area_path, text: t('.add_area'), icon_key: 'add_circle_outline' %>
-        </div>
+        
+        <%= render 'partials/subnav_link', path: new_area_path, text: t('.add_area'), icon_key: 'add_circle_outline' %>
+
     </div>
     <% end %>
 

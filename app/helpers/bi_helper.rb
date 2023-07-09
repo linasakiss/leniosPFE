@@ -26,8 +26,8 @@ module BiHelper
   end
 
   def bi_compare(value, compared_value = nil, options = {})
-    return float_to_human_readable_duration(value) if compared_value.nil? && options[:duration]
-    return formatted_number(value) if compared_value.nil?
+    return float_to_human_readable_duration(value) if (compared_value.nil? || compared_value.zero?) && options[:duration]
+    return formatted_number(value) if compared_value.nil? || compared_value.zero?
 
     content_tag :div, class: 'compared-numbers' do
       concat options[:duration] ? float_to_human_readable_duration(value) : formatted_number(value)
@@ -52,7 +52,7 @@ module BiHelper
     color = change.positive? ? 'text-red-500' : 'text-green-500' if invert_colors
 
     content_tag :span, class: [color] do
-      concat " #{change}% "
+      concat "#{change} %"
     end
   end
 

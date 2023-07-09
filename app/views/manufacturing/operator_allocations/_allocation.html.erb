@@ -1,0 +1,14 @@
+<div class="grid grid-cols-3 lg:grid-cols-6 relative border-b-black">
+  <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.operator'), value: allocation&.operator&.full_name, format: :small %>
+  <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.function'), value: allocation&.function&.name, format: :small %>
+  <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.machine'), value: ( allocation&.machine&.name || 'X'), format: :small %>
+  <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.from'), value: l(allocation.from, format: :short), format: :small %>
+  <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.to'), value: l(allocation.to, format: :short), format: :small %>
+  <div class="grid grid-cols-2">
+    <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.absent'), value: bool_to_icon(allocation.absent), format: :small %>
+    <div>
+      <%= link_to icon('edit'), edit_operator_allocation_path(allocation, date: params[:date]), class: 'btn-floating btn-small' %>
+    </div>
+  </div>
+  <%= link_to icon('delete'), operator_allocation_path(allocation), method: :delete, class: 'btn-floating btn-small !bg-none !bg-red-500 absolute right-2 top-0' %>  
+</div>

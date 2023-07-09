@@ -11,6 +11,8 @@ class CustomProperty < ApplicationRecord
     boolean: 4
   }
 
+  RELATED_MODELS = [nil, 'Order', 'Product', 'Production', 'OperatorAllocation'].freeze
+
   def update_internal_name
     self.internal_name = label.downcase.parameterize(separator: '_')
   end

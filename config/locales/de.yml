@@ -112,6 +112,8 @@ de:
         oee_types:
           affecting_availability: Beeinflusst Verfügbarkeit
           affecting_performance: Beeinflusst Leistung
+      function:
+        name: Bezeichnung
       goal:
         action: Bearbeiten
         cumulated_ytd: Kumuliert
@@ -143,6 +145,19 @@ de:
         machine_id: Station/ Maschine / Linie
         recurring_setup_time: wiederkehrend?
         setup_time: Rüstzeit
+      operator:
+        full_name: Nachname Vorname
+        function: Funktion
+        function_id: Funktion
+        machine_ids: Maschinen / Stationen
+        number: Registrationsnummer
+      operator_allocation:
+        absent: Abwesend?
+        from: Von
+        function: Funktion
+        machine: Maschine / Station
+        operator: Operator
+        to: Zu
       order:
         beautiful_number: Nummer
         customer: Kunde
@@ -205,6 +220,7 @@ de:
         products: Artikel
         raw_material: Rohmaterial
       production:
+        allocated_time: Zugeteilte Zeit
         average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
@@ -244,6 +260,10 @@ de:
         machine_id: Maschinen ID
         name: Name
         uuid: Uuid
+      shift:
+        from: Von
+        name: Bezeichnung
+        to: Zu
       subscription:
         end_date: Ablaufdatum
         start_date: Aktivierungsdatum
@@ -269,6 +289,15 @@ de:
         name: Firmenname
         portal_url: Portal / Shop-Link
         telephone: Telefon
+      team:
+        area: Produktionsbetrieb/Bereich
+        id: Num.
+        name: Name
+        shift: Position / Verschiebung
+      team_resource:
+        function: Funktion
+        machine: Maschine / Station
+        number: Nummer
       transaction:
         created_at: Erstellt am
         inbound_quantity: Wareneingang / Empfang
@@ -411,10 +440,12 @@ de:
       demand_line_item: Artikel bestellt
       downtime: Ausfallzeit
       downtime_issue: Art der Ausfallzeit
+      function: Funktion
       goal: Ziel
       inventory:
         one: Inventar
         other: Inventaren
+      operator: Operator
       order: Bestellung
       portal: Portal
       portal_product: Artikel
@@ -422,9 +453,12 @@ de:
       product_category: Artikel Kategorie
       production: Produktion
       products: Waren
+      shift: Arbeit
       subscription: Abonnement
       subscription_type: Abonnementtyp
       supplier: Versorger
+      team: Besatzung
+      team_resource: Ressourcen
       transaction: Bewegung von Lagerbeständen
       user: Benutzer / Mitarbeiter
       warehouse: Lager
@@ -647,6 +681,10 @@ de:
       new: Hinzufügen
       oee: OEE
       ooe: OOE
+      operator_allocations:
+        index: Zulage für Besatzung/Betreiber
+      operators:
+        index: Betreiber
       orders:
         board: Bestellungen
         edit: Bearbeiten
@@ -678,12 +716,16 @@ de:
       purchase_orders:
         board: Beschaffungsauftrag
       sensor: Sensor
+      shifts:
+        index: Positionen / Schichten
       smart_planner:
         index: Smart Planner
       suppliers:
         index: Lieferanten
       system_locks:
         index: Prozesssperren
+      teams:
+        index: Mannschaften
       users:
         import_users: Benutzer importieren
         index: Benutzer
@@ -1763,6 +1805,7 @@ de:
         machines: Maschinen / Bereiche
         production_board: Produktionstabelle
         productions_list: Produktionslisten
+        shifts_teams_operators: Positionen / Operatoren / Teams
       ordering_nav:
         customers: Kundenliste
         ordering_board: Übersicht der Bestellungen
@@ -1853,6 +1896,12 @@ de:
         edit: Bearbeiten
       update:
         notice: Die Ausfallzeit wurde erfolgreich bearbeitet
+    functions:
+      form:
+        back: Rückmeldung
+      index:
+        confirm_delete: Bist du dir sicher?
+        new_function: Funktion/Rolle hinzufügen
     machine:
       panel_head: Client hinzufügen
       text2: Auf dieser Maschine wurde für den gewählten Zeitraum keine Produktion aufgezeichnet.
@@ -1891,6 +1940,10 @@ de:
       update:
         alert: Ein Problem ist aufgetreten, die Station / Kette wurde nicht geändert
         notice: Station / Kette wurde erfolgreich geändert
+    operator_allocations:
+      index:
+        allocate_operators: Teamzuteilung und Operatoren
+        new_allocation: Zulage hinzufügen
     operator_views:
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
@@ -1933,6 +1986,13 @@ de:
         success: Der Produktionsbericht wurde erfolgreich bearbeitet.
       update_production:
         success: Produktion erfolgreich bearbeitet
+    operators:
+      form:
+        back: Rückmeldung
+      index:
+        confirm_delete: Sind Sie sicher, dass Sie diesen Operator löschen möchten?
+        new_operator: Fügen Sie einen Operator hinzu
+        operators: Betreiber
     productions:
       consumed_articles:
         nothing_consumed: Kein Material verbraucht
@@ -1975,6 +2035,13 @@ de:
       wastes:
         no_wastes: Kein Abfall wurde für diese Produktion registriert.
         wastes: Abfall
+    shifts:
+      form:
+        back: Rückmeldung
+      index:
+        confirm_delete: Sind Sie sicher, dass Sie diese Schicht löschen möchten?
+        new_shift: Fügen Sie eine Position hinzu
+        shifts: Persönliche Arbeitsplätze
     smart_planner:
       index:
         finished_products: Fertigprodukte
@@ -1998,6 +2065,22 @@ de:
         unplanned_orders: Ungeplante Bestellungen
       show:
         components: Eingang
+    team_resources:
+      form:
+        back: Rückmeldung
+    teams:
+      edit:
+        edit_team: Team bearbeiten
+      form:
+        back: Rückmeldung
+      index:
+        confirm_delete: Bist du dir sicher ?
+        new_team: Team hinzufügen
+      new:
+        new_team: Team hinzufügen
+      show:
+        confirm_delete_resource: Sind Sie sicher, dass Sie diese Ressource löschen möchten?
+        new_resource: Fügen Sie eine Ressource hinzu
     workorders:
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.

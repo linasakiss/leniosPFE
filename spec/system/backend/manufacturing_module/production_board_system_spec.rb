@@ -158,6 +158,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       find("##{dom_id(Workorder.last)}").click
+      sleep(1)
     end
 
     click_on 'delete', wait: 3

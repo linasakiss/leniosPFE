@@ -2,6 +2,7 @@
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.productions.index') %>
 <% end %>
+
 <% content_for :subnav do %>
   <%= render 'partials/date_range_filters', search_path: productions_path %>
   <div class="print:hidden">

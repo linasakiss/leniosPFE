@@ -71,6 +71,15 @@ class Product < ApplicationRecord
     result
   end
 
+  def reserved_quantities_for_orders
+    inbound_ts_orders = transactions.inbound.where.not(order_id: nil).group(:order_id).sum(:quantity)
+    outboud_ts_orders = transactions.outbound.where.not(order_id: nil).group(:order_id).sum(:quantity)
+    inbound_ts_orders.map do |order_id, quantity|
+      reserved_qunatity = quantity - outboud_ts_orders.fetch(order_id, 0)
+      reserved_qunatity.positive? ? { Order.find(order_id) => reserved_qunatity } : nil
+    end.compact
+  end
+
   def min_sell_price(order_time)
     prices.where(price_type: 1)&.where('created_at < ?', order_time)&.order(:created_at)&.first&.min_sell_price || 0.0
   end

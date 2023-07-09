@@ -43,7 +43,7 @@ module Backend
     end
 
     def custom_property_params
-      params.require(:custom_property).permit(:label, :related_model, :required)
+      params.require(:custom_property).permit(:label, :related_model, :required, :field_type)
     end
   end
 end

@@ -20,6 +20,7 @@ module Bi
         @machines_productions_quantity_percentage = hash_to_percentage(@machines_productions_quantity)
         @downtime_issues_mapping = DowntimeIssue.all.each_with_object({}) { |downtime_issue, hsh| hsh[downtime_issue.id] = downtime_issue.safe_name }
         @machines_mapping = Machine.all.each_with_object({}) { |machine, hsh| hsh[machine.name] = machine.id }
+        @allocated_operators_duration = OperatorAllocation.where(absent: false).filtered_params(params).sum(:duration)
         query_compared_period
       end
 
@@ -49,6 +50,7 @@ module Bi
           @compared_machines_products_labor_time[machine.name] = machine.productions.joins(:product).filtred_params(compared_params).group('products.name').sum(:labor_time)
           @compared_machine_downtimes[machine.name] = machine.downtimes.joins(:downtime_issue).filtred_params(compared_params).group('downtime_issues.id').sum(:duration)
         end
+        @allocated_operators_duration = OperatorAllocation.where(absent: false).filtered_params(compared_params).sum(:duration)
       end
 
       def compared_params

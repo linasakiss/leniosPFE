@@ -25,9 +25,13 @@
         <%= t('activerecord.attributes.production.labor_productivity_rate') %>
         <br>
         <% if sum_all_hash_values(@machines_products_labor_time).to_f > 0 && sum_all_hash_values(@machines_products_quantity).to_f > 0 %>
-          <%= formatted_number(bi_compare(sum_all_hash_values(@machines_products_labor_time), sum_all_hash_values(@compared_machines_products_labor_time), duration: true, invert_colors: true).gsub(' ', '').to_f / bi_compare(sum_all_hash_values(@machines_products_quantity).round(0), sum_all_hash_values(@compared_machines_products_quantity)).gsub(' ', '').to_f)%>
+          <% labor_productivity_rate = (sum_all_hash_values(@machines_products_quantity) / sum_all_hash_values(@machines_products_labor_time)).round(3) %>
+          <% if @compared_machines_products_labor_time.present? %>
+            <% compared_labor_productivity_rate = sum_all_hash_values(@compared_machines_products_labor_time) > 0 ? (sum_all_hash_values(@compared_machines_products_quantity) / sum_all_hash_values(@compared_machines_products_labor_time)) : 0 %>
+          <% end %>
+          <%= bi_compare(labor_productivity_rate, compared_labor_productivity_rate.to_f, invert_colors: true) %>
         <% else %>
-        0
+            0
         <% end %>
     </div>
   </div>
@@ -39,6 +43,10 @@
       <%= t('activerecord.attributes.production.labor_time') %>
       <br>
       <%= bi_compare(sum_all_hash_values(@machines_products_labor_time).round(2), sum_all_hash_values(@compared_machines_products_labor_time)&.round(2), duration: true, invert_colors: true) %>
+      <br>
+      <%= t('activerecord.attributes.production.allocated_time') %>
+      <br>
+      <%= bi_compare(@allocated_operators_duration, sum_all_hash_values(@compared_machines_products_labor_time)&.round(2), duration: true, invert_colors: true) %>
     </div>
   </div>
   <div class="panel mb-1 print:w-1/2">

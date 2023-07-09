@@ -15,5 +15,5 @@
   <div class="<%= value_text_size&.html_safe %> font-medium">
     <%= value %> <span class="<%= attribute_text_size %> text-gray-400"><%= local_assigns[:unit] %></span>
   </div>
-  <div class="<%= attribute_text_size %> text-gray-400 mt-1"><%= attribute %></div>
+  <div class="<%= attribute_text_size %> text-gray-400 mt-1"><%= attribute.html_safe %></div>
 </div>

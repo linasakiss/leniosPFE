@@ -112,6 +112,8 @@ fr:
         oee_types:
           affecting_availability: Taux de disponibilté
           affecting_performance: Taux de performance
+      function:
+        name: Désignation
       goal:
         action: Action
         cumulated_ytd: Cumulé
@@ -143,6 +145,19 @@ fr:
         machine_id: Station/ Machine / Ligne
         recurring_setup_time: récurrent?
         setup_time: Temps réglage
+      operator:
+        full_name: Nom & Prénom
+        function: Fonction
+        function_id: Fonction
+        machine_ids: Machines / Stations
+        number: Matricule
+      operator_allocation:
+        absent: Absent?
+        from: De
+        function: Fonction
+        machine: Machine / Station
+        operator: Opérateur
+        to: à
       order:
         beautiful_number: Numéro
         customer: Client
@@ -205,6 +220,7 @@ fr:
         products: Articles
         raw_material: Matière première
       production:
+        allocated_time: Temps alloué
         average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Capacité (pcs/h)
         consommation_variables: Consommation
@@ -244,6 +260,10 @@ fr:
         machine_id: Machine id
         name: Nom
         uuid: Uuid
+      shift:
+        from: De
+        name: Désignation
+        to: à
       subscription:
         end_date: Date D'expiration
         start_date: Date d'activation
@@ -269,6 +289,15 @@ fr:
         name: Nom de la société
         portal_url: Lien du portail / shop
         telephone: téléphone
+      team:
+        area: Opération fabrication / Zone
+        id: Num.
+        name: Nom
+        shift: Poste / Shift
+      team_resource:
+        function: Fonction
+        machine: Machine / Station
+        number: Nombre
       transaction:
         created_at: crée le
         inbound_quantity: Entrée / Réception
@@ -411,10 +440,12 @@ fr:
       demand_line_item: Article commandé
       downtime: Temps d’arrêt
       downtime_issue: Type d’arrêt
+      function: Fonction
       goal: Objectif
       inventory:
         one: Inventaire
         other: Inventaires
+      operator: Opérateur
       order: Commande
       portal: Portail
       portal_product: Article
@@ -422,9 +453,12 @@ fr:
       product_category: Catégorie d'article
       production: Production
       products: Articles
+      shift: Poste
       subscription: Abonnement
       subscription_type: Type d'abonnement
       supplier: Fournisseur
+      team: Équipe
+      team_resource: Resource
       transaction: Mouvement de stock
       user: Utilisateur
       warehouse: Entrepot
@@ -647,6 +681,10 @@ fr:
       new: Ajouter
       oee: TRS
       ooe: TRG
+      operator_allocations:
+        index: Allocation d'équipe / opérateurs
+      operators:
+        index: Opérateurs
       orders:
         board: Tableaux De Commandes
         edit: Modifier
@@ -678,12 +716,16 @@ fr:
       purchase_orders:
         board: Commandes d'approvisionnement
       sensor: capteur
+      shifts:
+        index: Postes / Shifts
       smart_planner:
         index: Smart Planner
       suppliers:
         index: Fournisseurs
       system_locks:
         index: Verouillages Processus
+      teams:
+        index: Équipes
       users:
         import_users: importer des utilisateurs
         index: Utilisateurs
@@ -1763,6 +1805,7 @@ fr:
         machines: Machines / Zones
         production_board: Tableau de Production
         productions_list: Listes des productions
+        shifts_teams_operators: Postes / Opérateurs / Équipes
       ordering_nav:
         customers: Clients
         ordering_board: Tableau des Commandes
@@ -1853,6 +1896,12 @@ fr:
         edit: Modifier
       update:
         notice: le Temps d'arrêt a été modifié avec succès
+    functions:
+      form:
+        back: Retour
+      index:
+        confirm_delete: Are you sure ?
+        new_function: Ajouter Fonction / Role
     machine:
       panel_head: Ajouter un Client
       text2: " Aucune production n'est enregistrée sur cette machine pour la période selectonnée."
@@ -1891,6 +1940,10 @@ fr:
       update:
         alert: Un problème est survenu, la Station / chaine n'a pas été modifiée
         notice: Station / chaine a été modifiée avec succès
+    operator_allocations:
+      index:
+        allocate_operators: Allocation d'équipe & Opérateurs
+        new_allocation: Ajouter allocation
     operator_views:
       add_production:
         success: Rapport de Production a été ajouté avec succés
@@ -1933,6 +1986,13 @@ fr:
         success: La production a été mise à jour avec succés
       update_production:
         success: La production a été mise à jour avec succès!
+    operators:
+      form:
+        back: Retour
+      index:
+        confirm_delete: Etes-vous sure de vouloir supprimer cet Opérateur ?
+        new_operator: Ajouter un Opérateur
+        operators: Opérateurs
     productions:
       consumed_articles:
         nothing_consumed: Aucuns articles consommés
@@ -1965,7 +2025,7 @@ fr:
         confirm_delete: Voulez-vous vraiment supprimer ce rapport définitivement?
         delete_production: Supprimer La Production
         edit_production: Modifier La Production
-        machine_panel: Machine / Opérateur / Équipe
+        machine_panel: Équipe / temps opératoir
         panel_heading: Rapport de Production
         performances_panel: Performances
         quantities_panel: Quantitée
@@ -1975,6 +2035,13 @@ fr:
       wastes:
         no_wastes: Pas de déchets enregistrés pour cette production
         wastes: Déchets
+    shifts:
+      form:
+        back: Retour
+      index:
+        confirm_delete: Etes-vous sure de vouloir supprimer ce shift?
+        new_shift: Ajouter un Poste
+        shifts: Postes de travail
     smart_planner:
       index:
         finished_products: Produits finis
@@ -1998,6 +2065,22 @@ fr:
         unplanned_orders: Commandes non-planifiées
       show:
         components: Inputs
+    team_resources:
+      form:
+        back: Retour
+    teams:
+      edit:
+        edit_team: Modifier Équipe
+      form:
+        back: Retour
+      index:
+        confirm_delete: Êtes-vous sure ?
+        new_team: Ajouter Équipe
+      new:
+        new_team: Ajouter Équipe
+      show:
+        confirm_delete_resource: Êtes-vous sure de vouloir supprimer cette resource?
+        new_resource: Ajouter une resource
     workorders:
       add_production:
         success: Rapport de Production a été ajouté avec succés

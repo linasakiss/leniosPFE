@@ -402,7 +402,16 @@ Rails.application.routes.draw do
         end
       end
 
+      # Team / HR Management (Operators only)
+      resources :functions, except: %i[index]
       resources :areas
+      resources :shifts
+      resources :operators
+      resources :operator_allocations, except: %i[show]
+
+      resources :teams do
+        resources :team_resources
+      end
 
       resources :operator_views, only: [:show], param: :machine_id do
         member do

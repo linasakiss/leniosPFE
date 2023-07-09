@@ -1,0 +1,14 @@
+<div class="sm:w-full md:w-1/2">
+  <%= form_tag local_assigns[:path], method: :get , autocomplete: 'off', id: 'filters-form', class: 'mb-0' do %>
+    <div class="flex gap-4">
+      <div class="subnav-search input-field">
+        <i class="material-icons prefix">date_range</i>
+        <%= text_field_tag attribute_name, params.fetch(attribute_name,  Time.current.strftime("%F")), id: 'icon_prefix', class: "datepicker" %>
+        <label for="icon_prefix white-text" class="active"><%= t(".#{attribute_name}") %></label>
+        <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+      </div>
+      <%= yield %>
+    </div>
+    
+  <% end %>
+</div>

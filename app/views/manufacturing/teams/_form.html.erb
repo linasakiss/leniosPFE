@@ -1,0 +1,39 @@
+<%= form_with model: @team do |f| %>
+  <% if @team.errors.any? %>
+    <div id="error_explanation">
+      <h2><% number = @team.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %></h2>
+      <ul>
+        <% @team.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+    <% end %>
+
+    <div class="input-field " >
+      <i class="material-icons prefix">bookmark_border</i>
+      <%= f.label :name %>
+      <%= f.text_field :name %>
+    </div>
+
+    <div class="input-field " >
+      <i class="material-icons prefix">access_time</i>
+      <%= f.label :shift, class: 'active' %>
+      <%= f.collection_select :shift_id, Shift.all, :id, :name, prompt: true %>
+    </div>
+
+    <div class="input-field " >
+      <i class="material-icons prefix">view_module</i>
+      <%= f.label :area, class: 'active' %>
+      <%= f.collection_select :area_id, Area.all, :id, :name, prompt: true %>
+    </div>
+
+    <br>
+
+    <div class="actions">
+        <%= f.submit class: 'btn' %>
+        <%= link_to t('.back'), teams_path, class: 'ml-4' %>
+    </div>
+
+    <br>
+<% end %>

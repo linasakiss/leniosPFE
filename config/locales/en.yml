@@ -5,7 +5,7 @@ en:
   activerecord:
     attributes:
       adminuser:
-        created_at: Created the
+        created_at: Created at
         email: E-mail
         firstname: First name
         lastname: Last name
@@ -112,6 +112,8 @@ en:
         oee_types:
           affecting_availability: Availability rate
           affecting_performance: Performance rate
+      function:
+        name: Designation
       goal:
         action: Stock
         cumulated_ytd: Cumulative
@@ -143,6 +145,19 @@ en:
         machine_id: Station / Machine / Line
         recurring_setup_time: recurrent?
         setup_time: Setting time
+      operator:
+        full_name: Last name First Name
+        function: Function
+        function_id: Function
+        machine_ids: Machines / Stations
+        number: Registration number
+      operator_allocation:
+        absent: Absent?
+        from: Of
+        function: Function
+        machine: Machine / station
+        operator: Operator
+        to: To
       order:
         beautiful_number: Number
         customer: Customer
@@ -205,6 +220,7 @@ en:
         products: Items
         raw_material: Raw material
       production:
+        allocated_time: Allocated time
         average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Capacity (pcs/h)
         consommation_variables: Consumption
@@ -244,6 +260,10 @@ en:
         machine_id: Machine id
         name: Name
         uuid: Uuid
+      shift:
+        from: Of
+        name: Designation
+        to: To
       subscription:
         end_date: Expiration date
         start_date: Activation date
@@ -269,6 +289,15 @@ en:
         name: Company Name
         portal_url: Portal / shop link
         telephone: telephone
+      team:
+        area: Manufacturing operation / Area
+        id: Num.
+        name: Name
+        shift: Position / Shift
+      team_resource:
+        function: Function
+        machine: Machine / station
+        number: Number
       transaction:
         created_at: Created at
         inbound_quantity: Entrance / Reception
@@ -411,10 +440,12 @@ en:
       demand_line_item: Demand Line Iitem
       downtime: Downtime
       downtime_issue: Type of stop
+      function: Function
       goal: Objective
       inventory:
         one: Inventory Adjustment
         other: Inventory Adjustments
+      operator: Operator
       order: Order
       portal: Gate
       portal_product: Article
@@ -422,9 +453,12 @@ en:
       product_category: Item category
       production: Production
       products: Items
+      shift: Job
       subscription: Subscription
       subscription_type: Subscription type
       supplier: Vendor
+      team: Crew
+      team_resource: Resources
       transaction: Inventory movement
       user: User
       warehouse: Warehouse
@@ -647,6 +681,10 @@ en:
       new: To add
       oee: OEE
       ooe: OOE
+      operator_allocations:
+        index: Crew/Operators Allowance
+      operators:
+        index: Operators
       orders:
         board: Orders Board
         edit: Edit
@@ -678,12 +716,16 @@ en:
       purchase_orders:
         board: Supply orders
       sensor: sensor
+      shifts:
+        index: Positions / Shifts
       smart_planner:
         index: Smart Planner
       suppliers:
         index: Suppliers
       system_locks:
         index: Process Locks
+      teams:
+        index: Teams
       users:
         import_users: import users
         index: Users
@@ -1763,6 +1805,7 @@ en:
         machines: Machines / Areas
         production_board: Production Table
         productions_list: Lists of productions
+        shifts_teams_operators: Positions / Operators / Teams
       ordering_nav:
         customers: Clients
         ordering_board: Orders Table
@@ -1853,6 +1896,12 @@ en:
         edit: Edit
       update:
         notice: Downtime successfully changed
+    functions:
+      form:
+        back: Feedback
+      index:
+        confirm_delete: Are you sure?
+        new_function: Add Function / Role
     machine:
       panel_head: Add a Customer
       text2: " No production is recorded on this machine for the selected period."
@@ -1891,6 +1940,10 @@ en:
       update:
         alert: A problem has occurred, the Workstation / Machine has not been modified
         notice: Station / channel has been changed successfully
+    operator_allocations:
+      index:
+        allocate_operators: Team Allocation & Operators
+        new_allocation: Add allocation
     operator_views:
       add_production:
         success: Production report successfully added
@@ -1933,6 +1986,13 @@ en:
         success: Production has been successfully updated
       update_production:
         success: Production has been updated successfully!
+    operators:
+      form:
+        back: Feedback
+      index:
+        confirm_delete: Are you sure you want to delete this Operator?
+        new_operator: Add an Operator
+        operators: Operators
     productions:
       consumed_articles:
         nothing_consumed: No items consumed
@@ -1975,6 +2035,13 @@ en:
       wastes:
         no_wastes: No waste recorded for this production
         wastes: Waste
+    shifts:
+      form:
+        back: Feedback
+      index:
+        confirm_delete: Are you sure you want to delete this shift?
+        new_shift: Add a Shift
+        shifts: Shifts
     smart_planner:
       index:
         finished_products: Finished products
@@ -1998,6 +2065,22 @@ en:
         unplanned_orders: Unplanned orders
       show:
         components: Inputs
+    team_resources:
+      form:
+        back: Feedback
+    teams:
+      edit:
+        edit_team: Edit Team
+      form:
+        back: Feedback
+      index:
+        confirm_delete: Are you sure ?
+        new_team: Add Team
+      new:
+        new_team: Add Team
+      show:
+        confirm_delete_resource: Are you sure you want to delete this resource?
+        new_resource: Add a resource
     workorders:
       add_production:
         success: Production report successfully added

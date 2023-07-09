@@ -1,0 +1,21 @@
+<%= form_with model: @shift do |f| %>
+  <div class="grid grid-cols-3 gap-2">
+    <div class="input-field">
+      <%= f.label :name, class: 'active' %>
+      <%= f.text_field :name %>
+    </div>
+    <div class="input-field">
+      <%= f.label :from, class: 'active' %>
+      <%= f.time_field :from %>
+    </div>
+    <div class="input-field">
+      <%= f.label :to, class: 'active' %>
+      <%= f.time_field :to %>
+    </div>
+  </div>
+
+  <div class="actions">
+    <%= f.submit class: 'btn' %>
+    <%= link_to t('.back'), '', class: 'ml-4' %>
+  </div>
+<% end %>

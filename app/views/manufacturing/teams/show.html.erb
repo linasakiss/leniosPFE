@@ -1,0 +1,56 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.teams.index'), teams_path %>
+  <%= bc_link @team.name %>
+<% end %>
+
+<%= render 'manufacturing/shared/tabs_header' %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('activerecord.models.team') %> <%= @team.id %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="grid grid-cols-3 my-2 bg-gray-100 jumbotron">
+      <%= component :info_caption, attribute: t('activerecord.attributes.team.name'), value: @team.name %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.team.shift'), value: @team.shift&.name %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.team.area'), value: @team.area&.name %>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('activerecord.models.team_resource').pluralize %></h4>
+  </div>
+  <div class="panel-body">
+    <%= turbo_frame_tag "new_team_resource" do %>
+      <div class="w-full text-center mb-2">
+        <%= link_to t('.new_resource'), new_team_team_resource_path(@team), class: "btn btn-small text-white" %>
+      </div>
+      <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.team_resource.function') %></th>
+              <th><%= t('activerecord.attributes.team_resource.number') %></th>
+              <th><%= t('activerecord.attributes.team_resource.machine') %></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody class="sortable">
+            <% @team.team_resources.each do |resource| %>
+                <tr>
+                  <td><%= resource.function&.name %></td>
+                  <td><%= resource.number %></td>
+                  <td><%= resource.machine.name %></td>
+                  <td>
+                    <%= link_to icon('edit'), edit_team_team_resource_path(@team, resource), class: 'btn-floating btn-small' %>
+                    <%= link_to icon('delete'), team_team_resource_path(@team, resource), method: :delete, data: { confirm: t('.confirm_delete_resource') }, class: 'btn-floating  btn-small !bg-none !bg-red-400' %>
+                  </td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    <% end %>
+  </div>
+</div>

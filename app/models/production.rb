@@ -57,7 +57,7 @@ class Production < ApplicationRecord
 
   after_update :check_product_changed?, :run_important_update_callbacks
 
-  after_commit :enqueue_goals_calculations, on: %i[create update]
+  after_commit :enqueue_goals_calculations, :enqueue_labor_time_calculation, on: %i[create update]
 
   before_destroy :update_workorder_produced_quantity_callback
 
@@ -96,6 +96,10 @@ class Production < ApplicationRecord
 
   def downtimes
     Downtime.includes(:workorders).where(user_id: user_id, machine_id: machine_id, workorders: { id: workorder_id }).where('DATE(end_datetime) >= ? AND DATE(end_datetime) <= ?', date.beginning_of_day, date.end_of_day).order(end_datetime: :desc)
+  end
+
+  def operator_allocations
+    machine&.operator_allocations&.where(absent: false)&.where('operator_allocations.from <= ? AND operator_allocations.to >= ?', date, date)
   end
 
   def assign_workorder_to_next_machine
@@ -139,6 +143,33 @@ class Production < ApplicationRecord
 
   def name
     "#{operation&.product&.name || product&.name} - #{operation&.name}"
+  end
+
+  def enqueue_labor_time_calculation
+    return unless operator_allocations.any?
+
+    operator_allocation_labor_times = operator_allocations.map do |operator_allocation|
+      labor_time_of_an_operator_allocation(operator_allocation)
+    end.compact
+    update_column(:labor_time, operator_allocation_labor_times.sum)
+  end
+
+  # calculates the time spent on this production from the OperatorAllocation instance
+  def labor_time_of_an_operator_allocation(operator_allocation)
+    range1_start_time = operator_allocation.from
+    range1_end_time = operator_allocation.to
+    range2_start_time = started_at
+    range2_end_time = finished_at
+
+    # Find the latest start time and the earliest end time to get the intersection
+    intersection_start_time = [range1_start_time, range2_start_time].max
+    intersection_end_time = [range1_end_time, range2_end_time].min
+
+    # Calculate the duration of the intersection in seconds
+    intersection_duration_seconds = [0, intersection_end_time - intersection_start_time].max
+
+    # Convert the duration to hours
+    intersection_duration_seconds / 3600.0
   end
 
   def enqueue_consumption_calculations

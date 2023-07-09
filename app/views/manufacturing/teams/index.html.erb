@@ -1,0 +1,42 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.teams.index') %>
+<% end %>
+
+<%= render 'manufacturing/shared/tabs_header' %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('activerecord.models.team').pluralize %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="w-full text-center mb-2">
+      <%= link_to t('.new_team'), new_team_path, class: "btn btn-small text-white" %>
+    </div>
+    <table class="highlight responsive-table">
+      <thead>
+        <tr>
+          <th><%= t('activerecord.attributes.team.id') %></th>
+          <th><%= t('activerecord.attributes.team.name') %></th>
+          <th><%= t('activerecord.attributes.team.shift') %></th>
+          <th><%= t('activerecord.attributes.team.area') %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody class="sortable">
+        <% @teams.each do |team| %>
+            <tr>
+              <td><%= link_to team.id, team_path(team) %></td>
+              <td><%= link_to team.name, team_path(team) %></td>
+              <td><%= team.shift&.name %></td>
+              <td><%= team.area&.name %></td>
+              <td>
+                <%= link_to icon('edit'), edit_team_path(team), class: 'btn-floating btn-small' %>
+                <%= link_to icon('delete'), team_path(team), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating  btn-small !bg-none !bg-red-400' %>
+              </td>
+            </tr>
+          <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

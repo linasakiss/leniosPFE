@@ -1,0 +1,31 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%=  t('activerecord.models.function').pluralize %></h4>
+  </div>
+  <div class="panel-body">
+    <%= turbo_frame_tag "new_function" do %>
+      <div class="w-full text-center mb-2">
+        <%= link_to t('.new_function'), new_function_path, class: "btn btn-small text-white" %>
+      </div>
+      <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.function.name') %></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody class="sortable">
+            <% @functions&.each do |function| %>
+                <tr>
+                  <td><%= function.name %></td>
+                  <td class="center-align">
+                    <%= link_to icon('edit'), edit_function_path(function), class: 'btn-floating btn-small' %>
+                    <%= link_to icon('delete'), function_path(function), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating  btn-small !bg-none !bg-red-400' %>
+                  </td>
+                </tr>
+              <% end %>
+          </tbody>
+        </table>
+    <% end %>
+  </div>
+</div>

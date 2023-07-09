@@ -5,4 +5,12 @@ FactoryBot.define do
     f.name { Faker::Name.unique.first_name }
     f.description { Faker::Company.catch_phrase }
   end
+
+  factory :machine_with_area do |f|
+    f.uuid { SecureRandom.uuid }
+    f.reference { Faker::Invoice.creditor_reference }
+    f.name { Faker::Name.unique.first_name }
+    f.description { Faker::Company.catch_phrase }
+    f.area
+  end
 end

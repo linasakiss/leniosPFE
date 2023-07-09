@@ -1,0 +1,50 @@
+module Manufacturing
+  class OperatorsController < ManufacturingController
+    before_action :find_shift, only: %i[edit update destroy]
+
+    def index
+      @operators = Operator.all
+    end
+
+    def new
+      @operator = Operator.new
+    end
+
+    def edit; end
+
+    def create
+      @operator = Operator.new(shift_params)
+      if @operator.save
+        redirect_to operators_path
+      else
+        render :new
+      end
+    end
+
+    def update
+      if @operator.update(shift_params)
+        redirect_to operators_path
+      else
+        render :edit
+      end
+    end
+
+    def destroy
+      if @operator.destroy
+        redirect_to operators_path
+      else
+        render :index
+      end
+    end
+
+    private
+
+    def shift_params
+      params.require(:operator).permit(:full_name, :function_id, :number, machine_ids: [])
+    end
+
+    def find_shift
+      @operator = Operator.find(params[:id])
+    end
+  end
+end

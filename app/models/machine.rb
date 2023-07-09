@@ -17,6 +17,10 @@ class Machine < ApplicationRecord
   has_many :operations_machines, dependent: :destroy
   has_many :sensors, dependent: :nullify
 
+  has_many :machines_operators, dependent: :destroy
+  has_many :operators, through: :machines_operators, inverse_of: :machines
+  has_many :operator_allocations, dependent: :nullify
+
   validates :name, presence: true
   validates :name, uniqueness: true
   validates :reference, uniqueness: { allow_blank: true }
@@ -30,8 +34,13 @@ class Machine < ApplicationRecord
 
   store_attributes :settings do
     downtime_threshold Integer, default: 15
+    color String, default: ''
     humidity Float, default: 0
     temperature Float, default: 0
+  end
+
+  def current_operator_allocations
+    operator_allocations.where('operator_allocations.from <= ? AND operator_allocations.to > ?', Time.current, Time.current)
   end
 
   def downtime_threshold_in_hours

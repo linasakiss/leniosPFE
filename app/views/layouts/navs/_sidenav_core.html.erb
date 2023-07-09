@@ -103,7 +103,7 @@
     <% if @current_company.company_type.manufacturing && user_has_role_production? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
-          <li class="<%= 'active' if  controller.class.module_parent_name == 'Manufacturing' && %w(productions workorders machines).include?(controller_name) %>">
+          <li class="<%= 'active' if  controller.class.module_parent_name == 'Manufacturing' && %w(productions workorders machines shifts teams operators).include?(controller_name) %>">
             <a class="collapsible-header"><%= t('.production')%> <i class="material-icons">arrow_drop_down</i></span></a>
             <div class="collapsible-body">
               <%= render 'layouts/navs/manufacturing_nav' %>

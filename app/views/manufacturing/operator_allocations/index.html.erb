@@ -1,0 +1,37 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.workorders.board'), production_board_path %>
+    <%= bc_link t('backend.breadcrumb.operator_allocations.index') %>
+<% end %>
+
+<% content_for :subnav do %>
+  <%= render 'partials/date_filter', path: operator_allocations_path(area_id: params[:area_id], shift_id: params[:shift_id]), attribute_name: :date do %>
+    <%= select_tag :shift_id, options_from_collection_for_select(Shift.all, "id", "name", selected: @shift&.id), prompt: '' %>
+    <%= hidden_field_tag :area_id, params[:area_id] %>
+  <% end %>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4>
+      <%= t('.allocate_operators') %>
+      <%= content_tag :span, @area&.name, class: 'py-1 px-2 bg-blue-400 text-white right mr-4' if @area %>
+    </h4>
+  </div>
+  <div class="panel-body">
+    <%= render 'form', allocation: OperatorAllocation.new, title: t('.new_allocation'), jumbotron: false %>
+    <hr>
+
+    <% @operator_allocations&.each do |allocation| %>
+      <%= turbo_frame_tag allocation do %>
+        <%= render 'manufacturing/operator_allocations/allocation', allocation: allocation %>
+      <% end %>
+    <% end %>
+
+    <% @new_allocations.each do |allocation| %>
+      <%= render 'form', allocation: allocation %>
+    <% end %>
+    
+  </div>
+</div>
+

@@ -223,6 +223,9 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
+  end
+
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -326,6 +329,12 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "functions", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "goals", force: :cascade do |t|
     t.string "name"
     t.string "goalable_type"
@@ -407,6 +416,15 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
   end
 
+  create_table "machines_operators", force: :cascade do |t|
+    t.bigint "machine_id", null: false
+    t.bigint "operator_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["machine_id"], name: "index_machines_operators_on_machine_id"
+    t.index ["operator_id"], name: "index_machines_operators_on_operator_id"
+  end
+
   create_table "operations", force: :cascade do |t|
     t.string "name"
     t.integer "operation_type"
@@ -429,6 +447,33 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
     t.boolean "recurring_setup_time", default: false
     t.index ["machine_id"], name: "index_operations_machines_on_machine_id"
     t.index ["operation_id"], name: "index_operations_machines_on_operation_id"
+  end
+
+  create_table "operator_allocations", force: :cascade do |t|
+    t.bigint "operator_id", null: false
+    t.bigint "function_id", null: false
+    t.bigint "machine_id"
+    t.bigint "shift_id"
+    t.datetime "from"
+    t.datetime "to"
+    t.boolean "absent", default: false
+    t.float "duration"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["absent"], name: "index_operator_allocations_on_absent"
+    t.index ["function_id"], name: "index_operator_allocations_on_function_id"
+    t.index ["machine_id"], name: "index_operator_allocations_on_machine_id"
+    t.index ["operator_id"], name: "index_operator_allocations_on_operator_id"
+    t.index ["shift_id"], name: "index_operator_allocations_on_shift_id"
+  end
+
+  create_table "operators", force: :cascade do |t|
+    t.string "full_name"
+    t.string "number"
+    t.bigint "function_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["function_id"], name: "index_operators_on_function_id"
   end
 
   create_table "orders", force: :cascade do |t|
@@ -505,6 +550,7 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
     t.uuid "user_uuid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "data", default: {}, null: false
     t.index ["portal_id"], name: "index_portal_orders_on_portal_id"
     t.index ["status"], name: "index_portal_orders_on_status"
     t.index ["user_uuid"], name: "index_portal_orders_on_user_uuid"
@@ -682,6 +728,14 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
     t.index ["machine_id"], name: "index_sensors_on_machine_id"
   end
 
+  create_table "shifts", force: :cascade do |t|
+    t.string "name"
+    t.time "from"
+    t.time "to"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "subscription_types", force: :cascade do |t|
     t.string "name"
     t.integer "user_included", default: 0
@@ -727,6 +781,31 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
     t.integer "user_id"
     t.index ["company_id"], name: "index_table_company_users_on_company_id"
     t.index ["user_id"], name: "index_table_company_users_on_user_id"
+  end
+
+  create_table "team_resources", force: :cascade do |t|
+    t.bigint "function_id", null: false
+    t.integer "number"
+    t.bigint "machine_id", null: false
+    t.bigint "team_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["function_id"], name: "index_team_resources_on_function_id"
+    t.index ["machine_id"], name: "index_team_resources_on_machine_id"
+    t.index ["team_id"], name: "index_team_resources_on_team_id"
+  end
+
+  create_table "teams", force: :cascade do |t|
+    t.string "name"
+    t.boolean "archived", default: false
+    t.bigint "shift_id"
+    t.bigint "area_id"
+    t.datetime "valid_from"
+    t.datetime "valid_till"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["area_id"], name: "index_teams_on_area_id"
+    t.index ["shift_id"], name: "index_teams_on_shift_id"
   end
 
   create_table "transactions", id: :serial, force: :cascade do |t|
@@ -911,9 +990,16 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
   add_foreign_key "inventories", "warehouses"
   add_foreign_key "inventory_items", "inventories"
   add_foreign_key "inventory_items", "products"
+  add_foreign_key "machines_operators", "machines"
+  add_foreign_key "machines_operators", "operators"
   add_foreign_key "operations", "products"
   add_foreign_key "operations_machines", "machines"
   add_foreign_key "operations_machines", "operations"
+  add_foreign_key "operator_allocations", "functions"
+  add_foreign_key "operator_allocations", "machines"
+  add_foreign_key "operator_allocations", "operators"
+  add_foreign_key "operator_allocations", "shifts"
+  add_foreign_key "operators", "functions"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
   add_foreign_key "portal_order_items", "portal_orders"
@@ -933,6 +1019,11 @@ ActiveRecord::Schema.define(version: 2023_06_20_164536) do
   add_foreign_key "products", "warehouses", column: "default_warehouse_id"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
+  add_foreign_key "team_resources", "functions"
+  add_foreign_key "team_resources", "machines"
+  add_foreign_key "team_resources", "teams"
+  add_foreign_key "teams", "areas"
+  add_foreign_key "teams", "shifts"
   add_foreign_key "transactions", "inventories"
   add_foreign_key "transactions", "orders"
   add_foreign_key "transactions", "products"

@@ -33,7 +33,7 @@ class Company < ApplicationRecord
   has_many :delivery_notes, dependent: :destroy
   #####
 
-  # Subscriptions nad module management
+  # Subscriptions and modules management
   belongs_to :company_type
   has_many :subscriptions, dependent: :destroy
 
@@ -161,7 +161,7 @@ class Company < ApplicationRecord
   end
 
   def find_or_create_influx_bucket
-    return unless connected_factory && ENV['RAILS_ENV'] != 'development'
+    return unless connected_factory
 
     Timeseries::InfluxModel.new(subdomain).find_or_create_bucket
   end

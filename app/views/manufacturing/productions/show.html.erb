@@ -77,6 +77,14 @@
     <%= component :info_caption, attribute: t('activerecord.attributes.production.duration'), value: @production.human_readable_duration %>
     <%= component :info_caption, attribute: t('activerecord.attributes.production.user'), value: @production.user.full_name %>
     <%= component :info_caption, attribute: t('activerecord.attributes.production.labor_time'), value: @production.human_readable_labor_time %>
+    <div class="col-span-2 text-center">
+      <hr>
+      <div class="flex mt-1">
+        <% @production.operator_allocations&.each do |allocation| %>
+          <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to, value: icon('person'), format: :small %>
+        <% end %>
+      </div>
+    </div>
   </div>
 </div>
 
