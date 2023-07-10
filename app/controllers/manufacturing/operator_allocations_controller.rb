@@ -1,8 +1,10 @@
 module Manufacturing
   class OperatorAllocationsController < ManufacturingController
     before_action :find_operator_allocation, only: %i[edit update destroy]
+    before_action :decorate_operator_allocation, only: %i[update]
 
     def index
+      @custom_properties = CustomProperty.where(related_model: 'OperatorAllocation')
       @date = (params[:date]&.to_date || Time.current) + @current_company.working_day_hours_shifting.hours
       @operator_allocations = OperatorAllocation.where(shift_id: params[:shift_id], from: [@date.beginning_of_day..@date.end_of_day])
       params[:date] = @date
@@ -27,7 +29,10 @@ module Manufacturing
     end
 
     def create
-      @operator_allocation = OperatorAllocation.new(operator_allocation_params)
+      byebug
+      @operator_allocation = CustomPropertyDecorator.new(OperatorAllocation.new)
+      @operator_allocation.assign_attributes(operator_allocation_params)
+
       @operator_allocation.from = @operator_allocation.from_on_date(params[:operator_allocation][:date])
       @operator_allocation.to = @operator_allocation.to_on_date(params[:operator_allocation][:date])
       @operator_allocation.to = @operator_allocation.to + 1.day if (@operator_allocation.to - @operator_allocation.from).negative?
@@ -60,7 +65,15 @@ module Manufacturing
     end
 
     def operator_allocation_params
-      params.require(:operator_allocation).permit(:operator_id, :function_id, :machine_id, :shift_id, :from, :to, :absent)
+      params.require(:operator_allocation).permit(:operator_id, :function_id, :machine_id, :shift_id, :from, :to, :absent, *custom_properties)
+    end
+
+    def decorate_operator_allocation
+      @operator_allocation = CustomPropertyDecorator.new(@operator_allocation)
+    end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'OperatorAllocation').pluck(:internal_name)
     end
   end
 end
