@@ -29,7 +29,6 @@ module Manufacturing
     end
 
     def create
-      byebug
       @operator_allocation = CustomPropertyDecorator.new(OperatorAllocation.new)
       @operator_allocation.assign_attributes(operator_allocation_params)
 
