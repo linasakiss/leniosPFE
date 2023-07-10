@@ -39,12 +39,15 @@ jobs:
     - name: Run RuboCop
       run: bundle exec rubocop --parallel
     - uses: nanasess/setup-chromedriver@master
-    - uses: harmon758/postgresql-action@v1
-      with:
-        postgresql version: '11'
-        postgresql db: 'Leanios_test'
-        postgresql user: 'postgres'
-        postgresql password: 'postgres'
+    - name: PostgreSql
+      run: |
+        sudo apt update
+        sudo apt install postgresql-14 postgresql-contrib
+        sudo systemctl stop postgresql
+        sudo echo max_locks_per_transaction = 1024 | sudo tee -a /etc/postgresql/14/main/postgresql.conf
+        sudo systemctl start postgresql
+        sudo -u postgres psql -c 'SHOW max_locks_per_transaction;'
+        sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'postgres';"
     - name: Setup Datatbase
       run: |
         export RAILS_ENV=test
