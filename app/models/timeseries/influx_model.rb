@@ -101,10 +101,23 @@ module Timeseries
     end
 
     def where(params = {})
-      query = "from(bucket: \"#{@company_subdomain}\")
-      |> range(start: 0)
-      |> filter(fn: (r) => r[\"_measurement\"] == \"#{name}\")
-      "
+      if params[:since] && params[:till]
+        since = params[:since].iso8601
+        till = params[:till].iso8601
+
+        query = "from(bucket: \"#{@company_subdomain}\")
+          |> range(start: #{since}, stop: #{till})
+          |> filter(fn: (r) => r[\"_measurement\"] == \"#{name}\")
+          "
+        params.delete(:since)
+        params.delete(:till)
+      else
+        query = "from(bucket: \"#{@company_subdomain}\")
+          |> range(start: -1mo)
+          |> filter(fn: (r) => r[\"_measurement\"] == \"#{name}\")
+          "
+      end
+
       params.each do |key, value|
         query += "|> filter(fn: (r) => r[\"#{key}\"] == \"#{value}\")"
       end
