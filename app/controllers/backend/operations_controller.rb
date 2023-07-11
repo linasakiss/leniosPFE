@@ -17,7 +17,11 @@ module Backend
     def preview_pdf; end
 
     def create
-      @operation = @product.operations.new(operation_params)
+      @operation = @product.operations.new(operation_params.except(:operations_machines_attributes))
+      operation_params[:operations_machines_attributes]&.each do |_key, attributes|
+        operations_machine = CustomPropertyDecorator.new(@operation.operations_machines.new)
+        operations_machine.assign_attributes(attributes.except(:_destroy))
+      end
 
       respond_to do |format|
         if @operation.save
@@ -29,7 +33,23 @@ module Backend
     end
 
     def update
-      @operation.attributes = operation_params
+      @operation.attributes = operation_params.except(:operations_machines_attributes)
+      operation_params[:operations_machines_attributes]&.each do |key, attributes|
+        operations_machine = @operation.operations_machines.find_by(id: attributes[:id])
+        next unless operations_machine
+
+        operations_machine.destroy && next if operation_params[:operations_machines_attributes][key][:_destroy]&.to_s == '1'
+
+        operations_machine = CustomPropertyDecorator.new(operations_machine)
+        operations_machine.assign_attributes(attributes.except(:id, :_destroy))
+        next if operations_machine.save
+
+        respond_to do |format|
+          format.html { redirect_to products_navigator_path(@product), alert: operations_machine.errors.full_messages }
+        end
+        return false
+      end
+
       respond_to do |format|
         if @operation.save
           format.html { return redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@product), notice: t('.notice')) }
@@ -61,7 +81,11 @@ module Backend
     end
 
     def operation_params
-      params.require(:operation).permit(:name, :document, :operation_type, :step, operations_machines_attributes: %i[id machine_id quantity batch_size batch_duration setup_time recurring_setup_time _destroy])
+      params.require(:operation).permit(:name, :document, :operation_type, :step, operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy])
+    end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'OperationsMachine').pluck(:internal_name)
     end
   end
 end

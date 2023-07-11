@@ -1,5 +1,5 @@
 <div id="fields-for-operations-machines" class="numerous"> 
-  <%= operation_form.fields_for :operations_machines, OperationsMachine.new, :child_index => 'replace_this' do |mo_field| %>
+  <%= operation_form.fields_for :operations_machines, CustomPropertyDecorator.new(OperationsMachine.new), :child_index => 'replace_this' do |mo_field| %>
    <div class="row operation-machine-input jumbotron">
       <div class="input-field col s12 m3" >
         <%= mo_field.label :machine %>
@@ -17,6 +17,14 @@
         <%= mo_field.label :setup_time, class: 'active' %>
         <%= mo_field.number_field :setup_time, step: 0.001, min: 0 , required: true %>
       </div>
+
+      <% CustomProperty.where(related_model: 'OperationsMachine').each do |field| %>
+        <div class="input-field col s12 m2" >
+          <%= mo_field.label field.label, class:'active' %>
+          <%= custom_field_input(mo_field, field) %>
+        </div>
+      <% end %>
+
       <div class="col m1">
         <br>
         <label>
@@ -32,7 +40,7 @@
 </div>
 
 <div id="operations-machines">
-  <%= operation_form.fields_for :operations_machines, @operation.operations_machines.order(id: :asc) do |mo_field| %>
+  <%= operation_form.fields_for :operations_machines, @operation.operations_machines.order(id: :asc).map { |operations_machine| CustomPropertyDecorator.new(operations_machine) } do |mo_field| %>
     <div class="row operation-machine-input jumbotron">
       <div class="input-field col s12 m3">
         <%= mo_field.label :machine %>
@@ -50,6 +58,14 @@
         <%= mo_field.label :setup_time, class: 'active' %>
         <%= mo_field.number_field :setup_time, step: 0.001, min: 0 , required: true %>
       </div>
+
+      <% CustomProperty.where(related_model: 'OperationsMachine')&.each do |field| %>
+        <div class="input-field col s12 m2" >
+          <%= mo_field.label field.label, class:'active' %>
+          <%= custom_field_input(mo_field, field) %>
+        </div>
+      <% end %>
+
       <div class="col m1">
         <br>
         <label>

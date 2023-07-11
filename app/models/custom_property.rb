@@ -4,6 +4,8 @@ class CustomProperty < ApplicationRecord
 
   before_create :update_internal_name
 
+  RELATED_MODELS = [''] + %w[Order Product Production OperationsMachine].freeze
+
   enum field_type: {
     string: 0,
     integer: 1,

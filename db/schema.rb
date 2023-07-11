@@ -10,7 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+
 ActiveRecord::Schema.define(version: 2023_07_09_234625) do
+
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -445,6 +447,7 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.datetime "updated_at", null: false
     t.float "setup_time", default: 0.0
     t.boolean "recurring_setup_time", default: false
+    t.jsonb "custom_properties", default: {}, null: false
     t.index ["machine_id"], name: "index_operations_machines_on_machine_id"
     t.index ["operation_id"], name: "index_operations_machines_on_operation_id"
   end
