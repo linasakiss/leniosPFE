@@ -19,7 +19,7 @@
     </h4>
   </div>
   <div class="panel-body">
-    <%= render 'form', allocation: OperatorAllocation.new, title: t('.new_allocation'), jumbotron: false %>
+    <%= render 'form', allocation: OperatorAllocation.new(from: @shift.from, to: @shift.to), title: t('.new_allocation'), jumbotron: false %>
     <hr>
 
     <% @operator_allocations&.each do |allocation| %>

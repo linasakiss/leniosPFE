@@ -223,6 +223,9 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
+  end
+
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -270,12 +273,6 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.index ["uuid"], name: "index_demand_line_items_on_uuid"
   end
 
-  create_table "downtime_categories", force: :cascade do |t|
-    t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-  end
-
   create_table "downtime_issues", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -283,8 +280,6 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.string "slug"
     t.integer "oee_type", default: 0
     t.float "rate"
-    t.bigint "downtime_category_id"
-    t.index ["downtime_category_id"], name: "index_downtime_issues_on_downtime_category_id"
   end
 
   create_table "downtimes", force: :cascade do |t|
@@ -298,8 +293,6 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "status", default: 0
-    t.bigint "downtime_category_id"
-    t.index ["downtime_category_id"], name: "index_downtimes_on_downtime_category_id"
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
     t.index ["machine_id"], name: "index_downtimes_on_machine_id"
@@ -989,8 +982,6 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
   add_foreign_key "customers", "companies"
   add_foreign_key "demand_line_items", "orders"
   add_foreign_key "demand_line_items", "products"
-  add_foreign_key "downtime_issues", "downtime_categories"
-  add_foreign_key "downtimes", "downtime_categories"
   add_foreign_key "downtimes", "downtime_issues"
   add_foreign_key "downtimes", "machines"
   add_foreign_key "downtimes", "users"

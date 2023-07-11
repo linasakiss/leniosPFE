@@ -224,8 +224,8 @@ fr:
         average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Capacité (pcs/h)
         consommation_variables: Consommation
-        created_at: Date
-        date: Date
+        created_at: Date de creation
+        date: Date Fin
         defective_quantity: Qté. Non Conforme
         defective_quantity_or_weight: Qté. / Poids Non Conforme
         defective_weight: Poids Non Conforme

@@ -54,6 +54,7 @@ module Manufacturing
     end
 
     def destroy
+      @operator_allocation.destroy
       redirect_to operator_allocations_path(shift_id: @operator_allocation.shift_id, area_id: @operator_allocation.machine&.area_id)
     end
 

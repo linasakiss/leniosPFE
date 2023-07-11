@@ -1,12 +1,12 @@
-<div class="grid grid-cols-3 lg:grid-cols-8 relative border-b-black">
+<div class="grid grid-cols-3 lg:grid-cols-8 relative border-b-black pt-4">
+  <div>
+    <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.absent'), value: bool_to_icon(allocation.absent), format: :small %>
+  </div>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.operator'), value: allocation&.operator&.full_name, format: :small %>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.function'), value: allocation&.function&.name, format: :small %>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.machine'), value: ( allocation&.machine&.name || 'X'), format: :small %>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.from'), value: l(allocation.from, format: :short), format: :small %>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.to'), value: l(allocation.to, format: :short), format: :small %>
-  <div >
-    <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.absent'), value: bool_to_icon(allocation.absent), format: :small %>
-  </div>
   <div class="grid grid-cols-<%= @custom_properties&.count.to_i %>">
     <% if @custom_properties.any? %>
       <% @custom_properties.each do |custom_property| %>
@@ -15,8 +15,7 @@
     <% end %>
   </div>
   <div class="grid grid-cols-2">
-    <%= link_to icon('delete'), operator_allocation_path(allocation), method: :delete, class: 'btn-floating btn-small !bg-none !bg-red-500 absolute right-2 top-0' %>  
-
     <%= link_to icon('edit'), edit_operator_allocation_path(allocation, date: params[:date]), class: 'btn-floating btn-small' %>
+    <%= link_to icon('delete'), operator_allocation_path(allocation), method: :delete, data: { confirm: "Are you sure ?" }, class: 'btn-floating btn-small !bg-none !bg-red-500' %>
   </div>
 </div>

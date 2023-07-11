@@ -1,46 +1,47 @@
 <%= form_with model: allocation, class: "#{local_assigns.fetch(:jumbotron, true) ? 'jumbotron' : ''  } my-2" do |f| %>
   <%= local_assigns[:title] %>
-  <div class="grid grid-cols-3 lg:grid-cols-6 gap-2">
-    <div class="input-field text-center">
-      <%= f.collection_select :operator_id, Operator.all, :id, :full_name,{ prompt: true }, class: 'select2 browser-default', required: true %>
-    </div>
-    <div class="input-field text-center">
-      <%= f.collection_select :function_id, Function.all, :id, :name, {}, class: 'select2 browser-default' %>
-    </div>
-    <div class="input-field text-center">
-      <%= f.collection_select :machine_id, @area&.machines || Machine.all, :id, :name, {prompt: true}, class: 'select2 browser-default' %>
-    </div>
-    <div class="input-field">
-      <%= f.label :from, t('activerecord.attributes.operator_allocation.from'), class: "active" %>
-      <%= f.time_field :from %>
-    </div>
-    <div class="input-field">
-      <%= f.label :to, t('activerecord.attributes.operator_allocation.to'), class: "active" %>
-      <%= f.time_field :to %>
-    </div>
-    <div class="input-field text-center">
-  <div class="grid grid-cols-3 pt-2">
-    <label class="mt-4 pl-4">
+  <% custom_properties = CustomProperty.where(related_model: 'OperatorAllocation')  %>
+  <div class="flex">
+    <label class="w-28 inline pt-10">
       <%= f.check_box :absent %>
       <span><%= t('activerecord.attributes.operator_allocation.absent') %></span>
     </label>
-    <% CustomProperty.where(related_model: 'OperatorAllocation')&.each do |field| %>
-      <label class="mt-4 pl-4">
-        <%= f.check_box field.label %>
-        <span>
-          <%= f.label field.label %>
-        </span>
-      </label>
-    <% end %>
+
+    <div class="grid grid-cols-<%= 2 + custom_properties.count.to_i %> lg:grid-cols-<%= 5 + custom_properties.count.to_i %> gap-2 pt-3">
+      <div class="input-field text-center">
+        <%= f.collection_select :operator_id, Operator.all, :id, :full_name,{ prompt: true }, class: 'select2 browser-default', required: true %>
+      </div>
+      <div class="input-field text-center">
+        <%= f.collection_select :function_id, Function.all, :id, :name, {}, class: 'select2 browser-default' %>
+      </div>
+      <div class="input-field text-center">
+        <%= f.collection_select :machine_id, @area&.machines || Machine.all, :id, :name, {prompt: true}, class: 'select2 browser-default' %>
+      </div>
+      <div class="input-field">
+        <%= f.label :from, t('activerecord.attributes.operator_allocation.from'), class: "active" %>
+        <%= f.time_field :from %>
+      </div>
+      <div class="input-field">
+        <%= f.label :to, t('activerecord.attributes.operator_allocation.to'), class: "active" %>
+        <%= f.time_field :to %>
+      </div>
+      
+      <% custom_properties&.each do |field| %>
+        <div class="text-center pt-8">
+          <label class="pl-2">
+            <%= f.check_box field.label %>
+            <span>
+              <%= field.label %>
+            </span>
+          </label>
+        </div>
+      <% end %>
+    </div>
     <div class="text-right">
       <%= f.hidden_field :area_id, value: (allocation&.machine&.area_id || params[:area_id]) %>
       <%= f.hidden_field :shift_id, value: (@shift&.id || allocation&.shift&.id) %>
       <%= f.hidden_field :date, value: params[:date] %>
-      <%= f.submit 'OK', class: 'btn-small btn-floating' %>
-    </div>
-  </div>
-</div>
-
+      <%= f.submit 'OK', class: 'btn-small btn-floating mt-8' %>
     </div>
   </div>
 <% end %>
