@@ -12,8 +12,8 @@ module OT
       @machine = Machine.find(machine_id)
       raise 'machine_not_found' unless @machine
 
-      @last_production = Production.order(date: :asc).last
-      @last_downtime = Downtime.order(end_datetime: :asc).last
+      @last_production = Production.where(machine_id: machine_id).order(date: :asc).last
+      @last_downtime = Downtime.where(machine_id: machine_id).order(end_datetime: :asc).last
 
       @last_production_counter = @last_production&.good_parts_last_counter_value || 0
       @last_downtime_date = @last_downtime&.end_datetime || 0
@@ -63,7 +63,7 @@ module OT
       return unless counter_diff.positive?
 
       @last_production_date = Time.zone.parse(@data[1]['_time'])
-      @last_production_quantity = counter_diff
+      @last_production_counter = @data[1]['_value']
       @production_duration = time_diff
       speed_point = counter_diff / time_diff
       @last_production = Production.create(date: @last_production_date, quantity: counter_diff, duration: time_diff, machine_id: data[1]['machine_id'].to_i, status: :open, good_parts_last_counter_value: @last_production_counter)
@@ -99,10 +99,12 @@ module OT
             @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(point['_time']), machine_id: point['machine_id'], status: :open)
             @last_downtime_date = Time.zone.parse(point['_time'])
             @last_downtime_duration = time_diff
-            speed_point = 0
-            delete_point(point)
-            mark_processed(point, speed_point)
           end
+
+          speed_point = 0
+          delete_point(point)
+          mark_processed(point, speed_point)
+
           if counter_diff.positive? # Counter value has changed
             if time_diff >= @machine.downtime_threshold_in_hours # we haven't recive any point for a duration great that THREASHOLD
               # create downtime for a duration equal to time diff
