@@ -95,7 +95,8 @@ class Production < ApplicationRecord
   end
 
   def downtimes
-    Downtime.includes(:workorders).where(user_id: user_id, machine_id: machine_id, workorders: { id: workorder_id }).where('DATE(end_datetime) >= ? AND DATE(end_datetime) <= ?', date.beginning_of_day, date.end_of_day).order(end_datetime: :desc)
+    company = Company.find_by(subdomain: Apartment::Tenant.current)
+    Downtime.includes(:workorders).where(user_id: user_id, machine_id: machine_id, workorders: { id: workorder_id }).where('end_datetime >= ? AND end_datetime <= ?', date.beginning_of_day + company.working_day_hours_shifting.hours, date.end_of_day + company.working_day_hours_shifting.hours).order(end_datetime: :desc)
   end
 
   def operator_allocations

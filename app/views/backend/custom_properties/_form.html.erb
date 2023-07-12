@@ -11,7 +11,7 @@
 
   <div class="input-field">
     <%= f.label :related_model, class: 'active' %>
-    <%= f.select(:related_model ,CustomProperty::RELATED_MODELS , class: '', selected: @custom_property.related_model) %>
+    <%= f.select(:related_model ,CustomProperty::RELATED_MODELS , class: '', selected: @custom_property.related_model, prompt: true) %>
   </div>
 
 
