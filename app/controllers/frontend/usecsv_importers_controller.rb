@@ -15,7 +15,18 @@ module Frontend
         product
       end
 
-      result = Product.insert_all(products)
+      valid_products = []
+      invalid_products = []
+
+      products.each do |product|
+        if Product.new(product).valid?
+          valid_products << product
+        else
+          invalid_products << product
+        end
+      end
+
+      result = Product.insert_all(valid_products) if valid_products.present?
       logger.info result
       render json: {}, status: :ok
     end
