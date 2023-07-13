@@ -2497,9 +2497,6 @@ de:
         delete: Entfernen
       inventory:
         confirmation_message: Möchten Sie dieses Inventar wirklich entfernen?
-      inventory_items_form:
-        add_inventory_item: Fügen Sie einen Artikel hinzu
-        choose_product: Wählen Sie einen Artikel aus
       new:
         add_inventory: Fügen Sie Inventar zu %{warehouse} hinzu
         back: Zurück

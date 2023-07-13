@@ -27,14 +27,6 @@
     <br>
     <%= f.hidden_field :user_id, value: current_user.id %>
 
-    <br>
-
-    <div class="inventory_items-form">
-      <%= render 'inventory_items_form', inventory_form: f %>
-    </div>
-
-    <br><br>
-
     <div class="actions">
       <%= f.submit class: 'btn' %>
     </div>

@@ -21,37 +21,29 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
 
     # adding inventory
     inventory_number = find('#inventory_number').value
-    click_on 'Ajouter un Article'
-    find("select[name*='product_id']").select @product.name
-    find("input[name*='quantity']").fill_in(with: 250)
-
-    # adding inventory items
-    click_on 'Ajouter un Article'
-    all("select[name*='product_id']")[1].select @product_2.name
-    all("input[name*='quantity']")[1].fill_in(with: 20)
     # Saving inventory draft
     click_button 'Créer un(e) Inventaire'
 
     visit "/warehouses/#{@warehouse.id}"
     click_on inventory_number
 
-    expect(page).to have_text(@product.name)
-    expect(page).to have_text('250')
-    expect(page).to have_text(@product_2.name)
-    expect(page).to have_text('20')
-
     # adding another inventory item
     click_on 'add'
-    find("select[name*='product_id']").select @product_3.name
+    find("select[name*='product_id']").select @product.name
     find("input[name*='quantity']").fill_in(with: 500)
     click_on 'Créer un(e) Inventory item'
 
+    click_on 'add'
+    find("select[name*='product_id']").select @product_2.name
+    find("input[name*='quantity']").fill_in(with: 250)
+    click_on 'Créer un(e) Inventory item'
+
     expect(page).to have_text(@product.name)
-    expect(page).to have_text('250')
-    expect(page).to have_text(@product_2.name)
-    expect(page).to have_text('20')
-    expect(page).to have_text(@product_3.name)
     expect(page).to have_text('500')
+    expect(page).to have_text(@product_2.name)
+    expect(page).to have_text('250')
+
+    expect(page).to have_content("L'article a été ajouté à l'inventaire")
 
     # deleting inventory item
     click_on('delete', match: :first)
@@ -67,8 +59,6 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     visit "/warehouses/#{@warehouse.id}"
     expect(page).to have_text(@product_2.name)
     expect(page).to have_text('20')
-    expect(page).to have_text(@product_3.name)
-    expect(page).to have_text('500')
   end
 
   it 'Can add and confirm an inventory without sync stock' do
@@ -91,34 +81,25 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     click_on 'library_books'
 
     inventory_number = find('#inventory_number').value
-    click_on 'Ajouter un Article'
-    find("select[name*='product_id']").select @product.name
-    find("input[name*='quantity']").fill_in(with: 500)
-
-    click_on 'Ajouter un Article'
-    all("select[name*='product_id']")[1].select @product_2.name
-    all("input[name*='quantity']")[1].fill_in(with: 895)
 
     click_button 'Créer un(e) Inventaire'
     visit "/warehouses/#{@warehouse.id}"
     click_on inventory_number
 
-    expect(page).to have_text(@product.name)
-    expect(page).to have_text('500')
-    expect(page).to have_text(@product_2.name)
-    expect(page).to have_text('895')
     click_on 'add'
+    find("select[name*='product_id']").select @product.name
+    find("input[name*='quantity']").fill_in(with: 500)
+    click_on 'Créer un(e) Inventory item'
 
-    find("select[name*='product_id']").select @product_3.name
-    find("input[name*='quantity']").fill_in(with: 968)
+    click_on 'add'
+    find("select[name*='product_id']").select @product_2.name
+    find("input[name*='quantity']").fill_in(with: 895)
     click_on 'Créer un(e) Inventory item'
 
     expect(page).to have_text(@product.name)
     expect(page).to have_text('500')
     expect(page).to have_text(@product_2.name)
     expect(page).to have_text('895')
-    expect(page).to have_text(@product_3.name)
-    expect(page).to have_text('968')
 
     click_on('Confirmer Seulement')
 
@@ -126,7 +107,6 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     visit "/warehouses/#{@warehouse.id}"
     expect(page).to have_text(@product.name)
     expect(page).to have_text('500')
-    expect(page).to_not have_text(@product_3.name)
     expect(page).to_not have_text(@product_2.name)
     expect(page).to_not have_text('895')
   end

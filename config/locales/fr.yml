@@ -2497,9 +2497,6 @@ fr:
         delete: Supprimer
       inventory:
         confirmation_message: Êtes vous sûre de voiloir supprimer cet inventaire?
-      inventory_items_form:
-        add_inventory_item: Ajouter un Article
-        choose_product: Choisir l'article
       new:
         add_inventory: Ajouter un inventaire à %{warehouse}
         back: Retour
