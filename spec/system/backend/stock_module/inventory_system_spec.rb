@@ -22,7 +22,7 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     # adding inventory
     inventory_number = find('#inventory_number').value
     # Saving inventory draft
-    click_button 'Créer un(e) Inventaire'
+    click_button "Créer un(e) Ajustements d'inventaire"
 
     visit "/warehouses/#{@warehouse.id}"
     click_on inventory_number
@@ -82,7 +82,7 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
 
     inventory_number = find('#inventory_number').value
 
-    click_button 'Créer un(e) Inventaire'
+    click_button "Créer un(e) Ajustements d'inventaire"
     visit "/warehouses/#{@warehouse.id}"
     click_on inventory_number
 

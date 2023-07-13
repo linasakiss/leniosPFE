@@ -448,9 +448,7 @@ de:
       downtime_issue: Art der Ausfallzeit
       function: Funktion
       goal: Ziel
-      inventory:
-        one: Inventar
-        other: Inventaren
+      inventory: Bestandsanpassungen
       operator: Operator
       order: Bestellung
       portal: Portal

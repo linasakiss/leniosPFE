@@ -448,9 +448,7 @@ fr:
       downtime_issue: Type d’arrêt
       function: Fonction
       goal: Objectif
-      inventory:
-        one: Inventaire
-        other: Inventaires
+      inventory: Ajustements d'inventaire
       operator: Opérateur
       order: Commande
       portal: Portail

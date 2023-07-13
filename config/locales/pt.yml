@@ -448,9 +448,7 @@ pt:
       downtime_issue: Tipo de parada
       function: Função
       goal: Objetivo
-      inventory:
-        one: Inventário
-        other: Os inventários
+      inventory: Ajustamentos de inventário
       operator: Operador
       order: Encomendado
       portal: Portão

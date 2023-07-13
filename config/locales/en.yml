@@ -448,9 +448,7 @@ en:
       downtime_issue: Type of stop
       function: Function
       goal: Objective
-      inventory:
-        one: Inventory Adjustment
-        other: Inventory Adjustments
+      inventory: Inventory Adjustments
       operator: Operator
       order: Order
       portal: Gate
