@@ -1,7 +1,5 @@
 ---
 en:
-  Humidity: Humidity
-  Temperature: Temperature
   activerecord:
     attributes:
       adminuser:
@@ -1911,8 +1909,9 @@ en:
         alert: A problem has occurred, the Station / channel has not been created
         notice: Station / channel has been created successfully
       dashboard:
-        Details: Details
-        Sensors: Sensors
+        consumed_electricity: Consumed electricity
+        details: Details
+        sensors: Sensors
       destroy:
         alert: An error has occurred.
         notice: Station / Channel has been successfully deleted
@@ -2196,6 +2195,7 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
+  no_details: No details
   notify_user_mailer:
     pending_user:
       administrator: Administrator

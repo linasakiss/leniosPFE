@@ -1,6 +1,6 @@
 module Manufacturing
   class MachinesController < ManufacturingController
-    before_action :find_machine, only: %i[show edit update destroy dashboard kpi_last_production calculate_temp_humidity ratio_consumed_energy_per_quantity energy_sensor]
+    before_action :find_machine, only: %i[show edit update destroy dashboard kpi_last_production sensors_value ratio_consumed_energy_per_quantity energy_sensor]
     before_action :find_machine_workorders_and_last_production, only: %i[dashboard kpi_last_production ratio_consumed_energy_per_quantity energy_sensor]
     before_action :find_sorted_energy_datapoints, only: %i[dashboard ratio_consumed_energy_per_quantity energy_sensor]
     def index
@@ -13,7 +13,9 @@ module Manufacturing
       render partial: 'kpi'
     end
 
-    def calculate_temp_humidity
+    def sensors_value
+      ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
+      @sensors = ot_sensor.where_data(date_since, date_till, machine_id: @machine.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
       render partial: 'sensors'
     end
 

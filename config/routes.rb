@@ -396,7 +396,7 @@ Rails.application.routes.draw do
         member do
           get 'dashboard'
           get 'kpi_last_production'
-          get 'calculate_temp_humidity'
+          get 'sensors_value'
           get 'ratio_consumed_energy_per_quantity'
           get 'energy_sensor'
         end

@@ -1,7 +1,5 @@
 ---
 fr:
-  Humidity: Humidity
-  Temperature: Temperature
   activerecord:
     attributes:
       adminuser:
@@ -1911,8 +1909,9 @@ fr:
         alert: Un problème est survenu, la Station / chaine n'a pas été crée
         notice: Station / chaine a été crée avec succès
       dashboard:
-        Details: Details
-        Sensors: Sensors
+        consumed_electricity: Électricité consommée
+        details: Détails
+        sensors: Capteurs
       destroy:
         alert: Une erreur s'est produite.
         notice: Station / Chaine a été supprimer avec succès
@@ -2196,6 +2195,7 @@ fr:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepot
+  no_details: Pas de détails
   notify_user_mailer:
     pending_user:
       administrator: Administrateur

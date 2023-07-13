@@ -1,14 +1,9 @@
-<div class="panel-body grid grid-rows-2 gap-2 mx-8">
-    <div class="grid grid-cols-2">
-        <div class=" m-auto w-fit row-span-1 ">
-            <%= component :info_caption, attribute: t('Temperature'), value: @machine.temperature ,format: :large %> 
-        </div>
-        <i class="material-icons prefix text-3xl col-span-1 -mx-2 my-2 w-fit">dew_point</i>
+<div class="panel-body center-align grid grid-cols-2 gap-2">
+    <% @sensors&.each do |sensor, points| %>
+    <% last_value = points.last['_value'] %>
+    <div class="">
+        <%= component :info_caption, attribute: sensor , value: formatted_number(last_value) ,format: :large %> 
+        <br>
     </div>
-    <div class="grid grid-cols-2">
-        <div class=" m-auto w-fit row-span-1 ">
-            <%= component :info_caption, attribute: t('Humidity'), value: @machine.humidity ,format: :large %> 
-        </div>
-        <i class="material-icons prefix text-3xl col-span-1 -mx-2 my-2 w-fit">foggy</i>
-    </div>
+    <% end %>
 </div>

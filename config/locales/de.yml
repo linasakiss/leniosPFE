@@ -1,7 +1,5 @@
 ---
 de:
-  Humidity: Humidity
-  Temperature: Temperature
   activerecord:
     attributes:
       adminuser:
@@ -1911,8 +1909,9 @@ de:
         alert: Ein Problem ist aufgetreten, die Station / Maschine wurde nicht erstellt
         notice: Die Station / Maschine wurde erfolgreich angelegt
       dashboard:
-        Details: Details
-        Sensors: Sensors
+        consumed_electricity: Verbrauchter Strom
+        details: Einzelheiten
+        sensors: Sensoren
       destroy:
         alert: Ein Fehler ist aufgetreten.
         notice: Anlage / Station wurde erfolgreich gelöscht
@@ -2196,6 +2195,7 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
+  no_details: Keine Details
   notify_user_mailer:
     pending_user:
       administrator: Administrator

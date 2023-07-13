@@ -35,8 +35,6 @@ class Machine < ApplicationRecord
   store_attributes :settings do
     downtime_threshold Integer, default: 15
     color String, default: ''
-    humidity Float, default: 0
-    temperature Float, default: 0
   end
 
   def current_operator_allocations

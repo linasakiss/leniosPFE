@@ -1,7 +1,5 @@
 ---
 pt:
-  Humidity: Humidity
-  Temperature: Temperature
   activerecord:
     attributes:
       adminuser:
@@ -1911,8 +1909,9 @@ pt:
         alert: Ocorreu um problema, a Estação/canal não foi criada
         notice: A estação/canal foi criada com sucesso
       dashboard:
-        Details: Details
-        Sensors: Sensors
+        consumed_electricity: Eletricidade consumida
+        details: Detalhes
+        sensors: Sensores
       destroy:
         alert: Ocorreu um erro.
         notice: A estação/canal foi deletada com sucesso
@@ -2196,6 +2195,7 @@ pt:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
+  no_details: Sem detalhes
   notify_user_mailer:
     pending_user:
       administrator: Administrador
