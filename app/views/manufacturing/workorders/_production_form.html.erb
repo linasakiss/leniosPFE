@@ -14,7 +14,9 @@
           </div>
         </div>
       <% end %>
-      
+      <% @area = @workorder.machine.area %>
+      <% @reference = @area ?  @area : @current_company %>
+      <%= @reference.name %>
       <div class="row mb-0">
         <div class="input-field col s6 xl3 offset-xl3">
           <i class="material-icons prefix grey-text">date_range</i>
@@ -36,22 +38,23 @@
         </div>
       <% end %>
 
-      <%= component :duration_fields, object: @production %>
-
+      <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
       <div class="row mb-0">
-        <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-          <i class="material-icons prefix">add_box</i>
-          <%= f.number_field :quantity, step: 'any', required: true %>
-          <%= f.label :quantity %>
-        </div>
-        <% if @current_company.reports_production_total_weight == true %>
+        <% unless Formula.where(formula_type: 'Quantity').any? || (@area&.reports_production_total_weight == true && @workorder.product&.weight && CustomProperty.where(related_model: 'Production').any?) || @area&.attributes&.include?(:compteur_debut) && @area&.attributes&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1 %>
+          <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+            <i class="material-icons prefix">add_box</i>
+            <%= f.number_field :quantity, step: 'any'%>
+            <%= f.label :quantity %>
+          </div>
+        <% end %>
+        <% if @reference.reports_production_total_weight == true %>
           <div class="input-field col s4 m3" style="margin-bottom: 0px;">
             <i class="material-icons prefix">monitor_weight</i>
             <%= f.number_field :total_weight, step: 0.001, required: false %>
             <%= f.label :total_weight_with_unit %>
           </div>
         <% end %>
-        <% if @current_company.reports_production_unit_weight == true %>
+        <% if @reference.reports_production_unit_weight == true %>
           <div class="input-field col s4 m3" style="margin-bottom: 0px;">
             <i class="material-icons prefix">monitor_weight</i>
             <%= f.number_field :unit_weight, step: 0.001, required: false %>
@@ -74,7 +77,7 @@
       <%= hidden_field_tag :back_url, @origin_path&.presence %>
       
       <ul class="collapsible expandable">
-        <% if @current_company.reports_production_labor_time == true %>
+        <% if @reference.reports_production_labor_time == true %>
           <li class="active">
             <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time')  %></div>
             <div class="collapsible-body">
@@ -83,26 +86,34 @@
           </li>
         <% end %>
 
-          <% if @custom_properties.any? %>
-            <li class="active">
-              <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+        <% if  @custom_properties.any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
+          <li class="active">
+            <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
               <div class="collapsible-body p-4">
                 <% @custom_properties.each do |field| %>
-                  <div class="input-field">
-                    <%= f.label field.label %>
-                    <%= custom_field_input(f, field) %>
-                  </div>
-                <% end %>
+                  <% if @reference.settings[field.internal_name].present? %>
+                    <% if @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 %>
+                      <div class="input-field">
+                        <%= f.label field.label, class: 'active' %>
+                        <%= custom_field_input(f, field) %>
+                      </div>
+                    <% end %>
+                  <% else %>
+                    <div class="input-field">
+                      <%= f.label field.label %>
+                      <%= custom_field_input(f, field) %>
+                    </div>
+                  <% end %>
+                <% end%>
               </div>
-            </li>
+          </li>
           <% end %>
-
-          <% if @current_company.reports_production_global_waste == true || @production.wastes.any? %>
+          <% if @reference.reports_production_global_waste == true || @production.wastes.any? %>
             <li class="active">
               <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
               <div class="collapsible-body" >
                 <div class="row">
-                  <% if @current_company.reports_production_global_waste == true %>
+                  <% if @reference.reports_production_global_waste == true %>
                     <div class="input-field p-4" >
                       <i class="material-icons prefix">monitor_weight</i>
                       <%= f.number_field :global_waste, step: :any %>
@@ -144,7 +155,7 @@
             </li>
           <% end %>
         
-        <% if @current_company.reports_production_consumed_articles == true && @production.consumed_articles.any? %>
+        <% if @reference.reports_production_consumed_articles == true && @production.consumed_articles.any? %>
           <li class="<%= 'active' if @production.consumed_articles.any? %>">
             <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
             <div class="collapsible-body">
@@ -172,20 +183,20 @@
             </div>
           </li>
         <% end %>
-        
-        <% if @current_company.reports_production_non_conformity_quantity == true || @current_company.reports_production_non_conformity_weight == true %>
+
+        <% if @reference.reports_production_non_conformity_quantity == true || @reference.reports_production_non_conformity_weight == true %>
           <li class="active">
             <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity_or_weight') %></div>
             <div class="collapsible-body">
               <div class="grid grid-cols-2 gap-4">
-                <% if @current_company.reports_production_non_conformity_quantity == true %>
+                <% if @reference.reports_production_non_conformity_quantity == true %>
                   <div class="input-field" style="margin-bottom: 0px;">
                     <i class="material-icons prefix">delete_forever</i>
                     <%= f.number_field :defective_quantity, step: 0.1 %>
                     <%= f.label :defective_quantity, class: 'active' %>
                   </div>
                 <% end %>
-                <% if @current_company.reports_production_non_conformity_weight == true %>
+                <% if @reference.reports_production_non_conformity_weight == true %>
                   <div class="input-field" style="margin-bottom: 0px;">
                     <i class="material-icons prefix">monitor_weight</i>
                     <%= f.number_field :defective_weight, step: :any %>
@@ -208,9 +219,13 @@
 
 <script>
   $(document).ready(function(){
-    $('.collapsible.expandable').collapsible({accordion: false});
-    $('select').formSelect();
-    $('.datepicker').datepicker()
-    MaterialDateTimePicker.create($('#datetime'))
-  });
+  $('.collapsible.expandable').collapsible({accordion: false});
+  $('select').formSelect();
+  $('.datepicker').datepicker();
+  MaterialDateTimePicker.create($('#datetime'));
+
+  <% CustomProperty.where(related_model: 'Production',field_type: 5).each do |custom_property_date| %>
+    MaterialDateTimePicker.create($('#<%= custom_property_date.internal_name %>'));
+  <% end %>
+});
 </script>

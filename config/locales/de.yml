@@ -17,6 +17,9 @@ de:
         encrypted_password: Passwort
         name: Anwendungsname
         user: Benutzer
+      area:
+        machines: Maschinen
+        name: Name
       association:
         flat: Pauschal
         global_waste_consumable: Abfall / Globaler Schrott
@@ -241,6 +244,7 @@ de:
         productivity: Produktivität
         quality: Qualität
         quantity: Menge (konform)
+        quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
         total_weight: Gesamtgewicht
         total_weight_with_unit: Gesamtgewicht (in kg)
         unit_weight: Gewichtseinheit
@@ -416,6 +420,10 @@ de:
           attributes:
             name:
               taken: Existiert bereits
+        production:
+          invalid_duration: Ungültig, Dauer sollte größer als 0 sein
+          invalid_quantity: Ungültige Menge
+          quantity_validation: Die Menge kann nicht ohne Mengenformel zur Bank gebracht werden!
         transaction:
           attributes:
             quantity:
@@ -2028,7 +2036,6 @@ de:
         nothing_consumed: Kein Material verbraucht
         title: Verbrauchtes Material
       create:
-        alert: Ein Problem ist aufgetreten, die Produktion wurde nicht erstellt
         notice: Die Produktion wurde erfolgreich erstellt
       destroy:
         alert: Ein Fehler ist aufgetreten.

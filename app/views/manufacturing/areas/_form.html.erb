@@ -12,13 +12,68 @@
 
 	<div class="input-field ">
 		<i class="material-icons prefix">bookmark_border</i>
-		<%= f.label :name%>
+		<%= f.label :name, class: 'active' %>
 		<%= f.text_field :name %>
 
 	</div>
-  <div>
-		<%= f.label :machines %>
-		<%= f.collection_select :machine_ids, Machine.all, :id, :name, {}, :multiple => 'true',class: 'select2 browser-default' %>
+
+	<%= f.label :machines %>
+	<%= f.collection_select :machine_ids, Machine.all, :id, :name, {}, :multiple => 'true',class: 'select2 browser-default' %>
+
+	<div class="panel-body">
+		<div class="row">
+			<div>
+				<label>
+					<%= f.check_box :reports_production_unit_weight, checked: @area.reports_production_unit_weight %>
+					<span><b><%= f.label :reports_production_unit_weight %> </b></span>
+				</label> 
+			</div>
+			<br>
+			<div>
+				<label>
+					<%= f.check_box :reports_production_total_weight, checked: @area.reports_production_total_weight %>
+					<span><b><%= f.label :reports_production_total_weight %> </b></span>
+				</label> 
+			</div>
+			<br>
+			<div>
+				<label>
+					<%= f.check_box :reports_production_labor_time, checked: @area.reports_production_labor_time %>
+					<span><b><%= f.label :reports_production_labor_time %> </b></span>
+				</label> 
+			</div>
+			<br>
+			<div>
+				<label>
+					<%= f.check_box :reports_production_global_waste, checked: @area.reports_production_global_waste %>
+					<span><b><%= f.label :reports_production_global_waste %> </b></span>
+				</label> 
+			</div>
+			<br>
+			<div>
+				<label>
+					<%= f.check_box :reports_production_non_conformity_quantity, checked: @area.reports_production_non_conformity_quantity %>
+					<span><b><%= f.label :reports_production_non_conformity_quantity %> </b></span>
+				</label> 
+			</div>
+			<br>
+			<div>
+				<label>
+					<%= f.check_box :reports_production_non_conformity_weight, checked: @area.reports_production_non_conformity_weight %>
+					<span><b><%= f.label :reports_production_non_conformity_weight %> </b></span>
+				</label> 
+			</div>
+			<br>
+			<% CustomProperty.where(related_model: 'Production').each do |custom_property| %>
+				<div>
+					<label>
+						<%= f.check_box custom_property.internal_name.to_sym %>
+						<span><b><%= f.label custom_property.internal_name %> </b></span>
+					</label> 
+				</div>
+				<br>
+			<% end %>
+		</div>
 	</div>
 	<div class="actions">
 		<%= f.submit class: 'btn' %>

@@ -38,7 +38,7 @@
                     <%= f.collection_select :machine_id, @machines, :id, :name, prompt: true %>
                 </div>
                 <div>
-                <%= f.label  :choose_a_type %>
+                <%= f.label :choose_a_type %>
                 <%= f.select(:type , Sensor::TYPES, selected: @sensor.type) %>
                 </div>
                  <div>

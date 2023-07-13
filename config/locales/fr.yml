@@ -17,6 +17,9 @@ fr:
         encrypted_password: Password
         name: Nom de l'application
         user: Utilisateur
+      area:
+        machines: Machines
+        name: Nom
       association:
         flat: Forfaitaire
         global_waste_consumable: Déchet /Rebut global
@@ -159,7 +162,7 @@ fr:
       order:
         beautiful_number: Numéro
         customer: Client
-        delivery_geolocation: Localisation de livraison
+        delivery_geolocation: LocaQté Conformelisation de livraison
         demand_line_items: Articles commandés
         duedate: Délais
         note: Notice
@@ -241,6 +244,7 @@ fr:
         productivity: Productivité
         quality: Qualité
         quantity: Qté Conforme
+        quantity_validation: La quantité ne peut pas être une banque & sans formule de quantité !
         total_weight: poids total
         total_weight_with_unit: poids total (en kg)
         unit_weight: poids unitaire
@@ -416,6 +420,10 @@ fr:
           attributes:
             name:
               taken: Existe déja
+        production:
+          invalid_duration: Non valide , la durée doit être supérieure à 0
+          invalid_quantity: Quantité invalide.
+          quantity_validation: La quantité ne peut pas être une banque & sans formule de quantité !
         transaction:
           attributes:
             quantity:
@@ -2028,7 +2036,6 @@ fr:
         nothing_consumed: Aucuns articles consommés
         title: Matière première / Composante consommées
       create:
-        alert: Un problème est survenu, la production n'a pas été créée
         notice: Production a été crée avec succès
       destroy:
         alert: Une erreur s'est produite.

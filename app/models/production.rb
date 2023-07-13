@@ -31,8 +31,9 @@ class Production < ApplicationRecord
 
   has_paper_trail on: [:update]
 
-  validates :quantity, presence: true
-  validates :duration, numericality: { greater_than: 0 }
+  validate :quantity_validation
+  validate :duration_validation
+
   validates :number, uniqueness: true
   validates :user, presence: true, if: -> { complete? }
   validates :product, presence: true, if: -> { validate_product_presence? }
@@ -47,6 +48,7 @@ class Production < ApplicationRecord
   after_create :check_date, :assign_number, :enqueue_company_automation_execution
 
   after_save :assign_workorder,
+             :calculate_quantity,
              :calculate_workorder_produced_quantity,
              :update_old_workorder_produced_quantity,
              :calculate_weight,
@@ -62,7 +64,6 @@ class Production < ApplicationRecord
   before_destroy :update_workorder_produced_quantity_callback
 
   after_destroy :enqueue_goals_calculations
-
   attr_accessor :old_workorder_id, :old_operation_id, :old_product_id, :old_quantity
 
   def store_old_workorder_id
@@ -70,6 +71,20 @@ class Production < ApplicationRecord
     self.old_operation_id = operation_id_was
     self.old_product_id = product_id_was
     self.old_quantity = quantity_was
+  end
+
+  def quantity_validation
+    return true if Formula.find_by(formula_type: 'Quantity').present?
+    return true if quantity.present?
+
+    errors.add(:quantity, :invalid_quantity)
+  end
+
+  def duration_validation
+    return true if CustomProperty.where(field_type: 'datetime').any?
+    return true if duration.present? && duration > 0
+
+    errors.add(:duration, :invalid_duration)
   end
 
   def update_workorder_produced_quantity_callback
@@ -115,8 +130,7 @@ class Production < ApplicationRecord
 
     return result if params.nil?
 
-    result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
-
+    result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search OR orders.customized_number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
     if params[:since] || params[:till]
       company = Company.find_by(subdomain: Apartment::Tenant.current)
 
@@ -327,7 +341,8 @@ class Production < ApplicationRecord
     return unless complete? && product
 
     # Check this, not sure if this logic will be valid for all customers
-    total_non_conformity_consumed_quantity = 0
+    quantity =
+      total_non_conformity_consumed_quantity = 0
     total_global_waste_quantity = 0
     non_conformity_quantity = 0
     total_consumed_quantity_not_variable_consumption = 0
@@ -589,6 +604,12 @@ class Production < ApplicationRecord
                   end
 
     update_column(:performance, (performance * 100).round(2)) if performance
+  end
+
+  def calculate_quantity
+    quantity_formula = Formula.find_by(formula_type: 'Quantity')&.formula
+    quantity = quantity_formula.present? ? instance_eval(quantity_formula) : quantity
+    update_column(:quantity, quantity) if quantity
   end
 
   def find_operation_machine

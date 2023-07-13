@@ -7,6 +7,13 @@ module Manufacturing
       @machines = Machine.all.filtred_params(params).order(:sort)
     end
 
+    def area
+      @machine = Machine.find(params[:id])
+      @area = @machine.area
+
+      render json: @area
+    end
+
     def dashboard; end
 
     def kpi_last_production

@@ -89,6 +89,7 @@ module Manufacturing
 
     def set_machine
       @machine = Machine.find(params[:machine_id])
+      @area = @machine.area
     end
 
     def set_workorder

@@ -31,16 +31,15 @@
 
       <% if @custom_properties.any? %>
         <% @custom_properties.each do |custom_property| %>
+          <% if @production.machine.area.present? %>
+            <% if @production.custom_properties[custom_property.internal_name].present? %>
+            <%= component :info_caption, attribute: custom_property.label, value: @production.custom_properties[custom_property.internal_name] || "N/A"  %>
+            <% end %>
+          <% else %>
           <div class="col m6 s12">
-            <dl class="info-caption">
-              <% if @production.custom_properties.blank? || @production.custom_properties[custom_property.internal_name].blank? %>
-                <dt><%= 'N/A' %></dt>
-              <% else %>
-                <dt><%= @production.custom_properties[custom_property.internal_name] %></dt>
-              <% end %>
-              <dd><%= custom_property.label %></dd>
-            </dl>
+            <%= component :info_caption, attribute: custom_property.label, value: @production.custom_properties[custom_property.internal_name] || "N/A"  %>
           </div>
+          <% end %>
         <% end %>
       <% end %>
        

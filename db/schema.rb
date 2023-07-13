@@ -99,6 +99,7 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.jsonb "settings"
   end
 
   create_table "associations", id: :serial, force: :cascade do |t|

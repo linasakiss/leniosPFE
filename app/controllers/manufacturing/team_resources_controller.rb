@@ -31,7 +31,7 @@ module Manufacturing
 
     def destroy
       if @team_resource.destroy
-        redirect_to team_resources_path
+        redirect_to team_path(@team)
       else
         render :index
       end

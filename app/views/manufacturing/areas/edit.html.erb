@@ -1,8 +1,8 @@
 <% content_for :breadcrumb do %>
 	<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-	<%= bc_link t('backend.breadcrumb.areas.index'), areas_path %>
+	<%= bc_link t('backend.breadcrumb.areas'), areas_path %>
 	<%= bc_link @area.name %>
-	<%= bc_link t('backend.breadcrumb.areas.edit') %>
+	<%= bc_link t('backend.breadcrumb.edit') %>
 <% end %>
 
 <div class="row">
@@ -16,6 +16,6 @@
 				<%= render 'form', area: @area %>
 			</div>
 		</div>
-		<%= link_to t('.back'),  @area %>
+		<%= link_to t('.back'),  areas_path %>
 	</div>
 </div>

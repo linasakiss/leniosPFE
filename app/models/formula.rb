@@ -1,5 +1,5 @@
 class Formula < ApplicationRecord
-  FORMULA_TYPES = %w[Productivity Performance Quality Energy].freeze
+  FORMULA_TYPES = %w[Productivity Quantity Performance Quality Energy].freeze
 
   validates :formula_type, presence: true
   validates :formula, presence: true

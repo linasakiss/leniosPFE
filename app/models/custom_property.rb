@@ -1,14 +1,29 @@
 class CustomProperty < ApplicationRecord
   validates :label, :field_type, :related_model, presence: true
   validates :label, uniqueness: true
+  CUSTOM_PROPERTY_TYPES = [nil, 'integer', 'float', 'string', 'datetime', 'boolean'].freeze
+  RELATED_MODELS = [nil, 'Order', 'Product', 'Production', 'OperatorAllocation'].freeze
 
   before_create :update_internal_name
+  after_save :update_area_settings, if: :related_to_production?
+
+  def related_to_production?
+    related_model == 'Production'
+  end
+
+  def update_area_settings
+    Area.all.find_each do |area|
+      area.settings[internal_name] = true
+      area.save
+    end
+  end
 
   enum field_type: {
     string: 0,
     integer: 1,
     float: 3,
-    boolean: 4
+    boolean: 4,
+    datetime: 5
   }
 
   RELATED_MODELS = %w[Order Product Production OperationsMachine OperatorAllocation].freeze

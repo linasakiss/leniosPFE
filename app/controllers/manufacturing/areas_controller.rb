@@ -15,8 +15,10 @@ module Manufacturing
     def edit; end
 
     def create
-      @area = Area.new(area_params)
-      if @area.save
+      @area = Area.new
+      @area.add_accessors_for_content_attributes
+
+      if @area.update(area_params)
         redirect_to areas_path, notice: t('.notice')
       else
         render 'new', alert: t('.alert')
@@ -27,7 +29,6 @@ module Manufacturing
       if @area.update(area_params)
         respond_to do |format|
           format.html { redirect_to areas_path, notice: t('.notice') }
-          format.js { render 'update' }
         end
       else
         render 'edit', alert: t('.alert')
@@ -49,11 +50,22 @@ module Manufacturing
     end
 
     def area_params
-      params.require(:area).permit(:name, machine_ids: [])
+      params.require(:area).permit(
+        :name,
+        :reports_production_unit_weight,
+        :reports_production_total_weight,
+        :reports_production_labor_time,
+        :reports_production_consumed_articles,
+        :reports_production_global_waste,
+        :reports_production_non_conformity_quantity,
+        :reports_production_non_conformity_weight,
+        *custom_properties,
+        machine_ids: []
+      )
     end
 
-    def machine_params
-      params.require(:machine).permit(:id, :name, :description)
+    def custom_properties
+      CustomProperty.where(related_model: 'Production').pluck(:internal_name)
     end
   end
 end

@@ -44,7 +44,8 @@ module Api
           :note,
           :planned,
           :machine_id,
-          :user_id
+          :user_id,
+          :workorder_ids
         )
       end
     end

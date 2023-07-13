@@ -17,6 +17,9 @@ en:
         encrypted_password: Password
         name: App name
         user: User
+      area:
+        machines: Machines
+        name: Name
       association:
         flat: Flat
         global_waste_consumable: Global Waste
@@ -241,6 +244,7 @@ en:
         productivity: Productivity
         quality: Quality Rate
         quantity: Qty Compliant
+        quantity_validation: Quantity Validation
         total_weight: total weight
         total_weight_with_unit: total weight (in kg)
         unit_weight: unit weight
@@ -416,6 +420,10 @@ en:
           attributes:
             name:
               taken: Already exists
+        production:
+          invalid_duration: Invalid , Duration should be great than 0
+          invalid_quantity: Invalid Quantity
+          quantity_validation: Quantity cannot be a bank & without a quantity formula!
         transaction:
           attributes:
             quantity:
@@ -2028,7 +2036,6 @@ en:
         nothing_consumed: No items consumed
         title: Raw material / Component consumed
       create:
-        alert: A problem occurred, the production was not created
         notice: Production has been successfully created
       destroy:
         alert: An error has occurred.

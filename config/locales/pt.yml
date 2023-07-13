@@ -17,6 +17,9 @@ pt:
         encrypted_password: Senha
         name: Nome do aplicativo
         user: Do utilizador
+      area:
+        machines: Máquinas
+        name: Nome
       association:
         flat: Forfetária
         global_waste_consumable: Resíduos / Sucata Global
@@ -241,6 +244,7 @@ pt:
         productivity: Produtividade
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
+        quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
         total_weight: peso total
         total_weight_with_unit: peso total (em kg)
         unit_weight: peso unitário
@@ -416,6 +420,10 @@ pt:
           attributes:
             name:
               taken: Já existe
+        production:
+          invalid_duration: Inválido, a duração deve ser maior que 0
+          invalid_quantity: Quantidade inválida.
+          quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
         transaction:
           attributes:
             quantity:
@@ -2028,7 +2036,6 @@ pt:
         nothing_consumed: Nenhum item consumido
         title: Matéria-prima / Componente consumido
       create:
-        alert: Ocorreu um problema, a produção não foi criada
         notice: A produção foi criada com sucesso
       destroy:
         alert: Ocorreu um erro.

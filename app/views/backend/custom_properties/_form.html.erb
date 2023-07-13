@@ -21,9 +21,10 @@
     <%= f.text_field :label %>
   </div>
 
-    <div class="input-field">
+  <div class="input-field" >
+    <i class="material-icons prefix">local_offer</i>
     <%= f.label :field_type, class: 'active' %>
-    <%= f.select(:field_type , options_for_select(CustomProperty.field_types.map {|k, v| [k, k]}, selected: @custom_property.field_type), class: '') %>
+    <%= f.select(:field_type ,CustomProperty::CUSTOM_PROPERTY_TYPES , class: '', selected: @custom_property.field_type) %>
   </div>
 
   <div class="grid drid-cols-1 px-6 mt-4">

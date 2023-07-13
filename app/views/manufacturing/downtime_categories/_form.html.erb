@@ -19,7 +19,7 @@
   <div>
 <div>
   <%= f.label :downtime_issues %>
-  <%= f.collection_select :downtime_issue_ids, DowntimeIssue.where(downtime_category: [nil, @downtime_category.downtime_issue_ids]), :id, :name, {}, selected: @downtime_category.downtime_issue_ids, multiple: true, class: 'select2 browser-default' %>
+  <%= f.collection_select :downtime_issue_ids, DowntimeIssue.where(downtime_category: [nil, @downtime_category.downtime_issue_ids]), :id, :safe_name, {}, selected: @downtime_category.downtime_issue_ids, multiple: true, class: 'select2 browser-default' %>
 </div>
 	<div class="actions">
 		<%= f.submit class: 'btn' %>
