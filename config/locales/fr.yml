@@ -653,6 +653,8 @@ fr:
         edit: Modifier
         index: Bons de livraison
         new: créer un bon de Livraison
+      downtime_categories:
+        index: Catégories de temps d'arrêt
       downtime_issues:
         edit: Modifier
         index: Liste des types d'arrêt
@@ -838,6 +840,9 @@ fr:
         panel_heading: Liste des Types d'arrêt
       new:
         panel_heading: Ajouter un Type d’arrêt
+      tabs_headers:
+        downtime_categories: Catégories de temps d'arrêt
+        downtime_issues: Types d'arrêt
       update:
         updated: Le Type d'arrêt a été mis a jour
     integrations:
@@ -1810,7 +1815,7 @@ fr:
       settings_nav:
         automation_settings: Automatisation
         custom_properties: Champs personnalisés
-        downtime_issues: Types d'arrêt
+        downtime_issues: Types | Catégories d'arrêt
         product_categories: Catégories Des Articles
       sidenav_core:
         articles_overview: Articles
@@ -1867,13 +1872,38 @@ fr:
       update:
         alert: Un problème est survenu, la Zone n'a pas été modifiée
         notice: La Zone a été modifiée avec succès
+    downtime_categories:
+      create:
+        alert: Une erreur s'est produite Réessayez
+        notice: Catégorie d'arrêt créée avec succès
+      destroy:
+        alert: Une erreur est survenue.
+        notice: Catégorie d'arrêt a été supprimée avec succès
+      edit:
+        panel_heading: Modifier la catégorie de temps d'arrêt
+      form:
+        back: Retour
+      index:
+        add_new_downtime_category: Ajouter une nouvelle catégorie de temps d'arrêt
+        no_downtime_categories: Aucune catégorie de temps d'arrêt
+        panel_heading: Liste des catégories de temps d'arrêt
+      new:
+        panel_heading: Ajouter une nouvelle catégorie de temps d'arrêt
+      show:
+        confirm_delete: Voulez-vous vraiment supprimer cette catégorie de temps d'arrêt ?
+        delete_downtime_category: Supprimer cette catégorie de temps d'arrêt
+        downtime_issues: Catégories de temps d'arrêt
+        edit_downtime_category: Modifier cette catégorie de temps d'arrêt
+        no_downtime_issues: Aucun type d'arrêt pour cette catégorie de temps d'arrêt
+      update:
+        notice: La catégorie de temps d'arrêt a été mise à jour
     downtimes:
       create:
         notice: Temps d'arrêt a été ajouté avec succès
       create_global:
         notice: temps d'arrêt global créer
       destroy:
-        notice: le Temps d'arrêt a été modifié avec succès
+        notice: le Temps d'arrêt a été supprimé avec succès
       downtime:
         confirm_delete: Êtes vous sûre de vouloir supprimer ce temps d'arrêt ?
       edit:
@@ -1978,6 +2008,7 @@ fr:
         add_downtime: " Ajouter un arrêt"
         close: Fermer
         in_production: En Production
+        new: Ajouter
         pending: En Attente
       update_open_downtime:
         success: La production a été mise à jour avec succés
@@ -2089,6 +2120,7 @@ fr:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
       machine:
+        add_downtime: Temps d'arret
         no_workorders: Aucun Ordre de Fabrication n'est en attente
       open_workorders:
         final_product_workorders: OF Externes

@@ -1,0 +1,41 @@
+<% content_for :breadcrumb do %>
+	<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+	<%= bc_link t('backend.breadcrumb.downtime_categories.index') %>
+<% end %>
+<%= render 'backend/downtime_issues/tabs_headers' %>
+
+<% content_for :subnav do %> 
+	<div class="grid grid-cols-4 lg:contents">
+		<%= render 'partials/subnav_search', path: downtime_categories_path, class: 'col-span-2' %>
+		<%= render 'partials/subnav_link', path: new_downtime_category_path, text: t('.add_new_downtime_category'), icon_key: 'add_circle_outline' %>
+	</div>
+<% end %>
+
+<div class="panel">
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.panel_heading') %><span class="badge">total  <%= @downtime_categories.count %></span></h4>
+        <div class="action-box">
+            <%= link_to icon('add_circle_outline'), new_downtime_category_path, class: "btn-floating #{ 'pulse' unless DowntimeCategory.any? }" %>
+        </div>
+    </div>
+	<div class="panel-body">
+		<br>
+		<% if @downtime_categories.any? %>
+			<% @downtime_categories.each do |downtime_category| %>
+					<span class="inline-flex bg-gray-700 text-m text-white rounded-full h-10 px-6 justify-center items-center"><%= link_to downtime_category.name, downtime_category_path(downtime_category), style: "color: white;" %> </span>
+				
+				
+				  <br><br>
+
+			<% end %>
+		<% else %>
+			<div class="panel">
+				<div class="panel-body center-align">
+					<%= t('.no_downtime_categories') %> 
+					<%= link_to t('.add_new_downtime_category'), new_downtime_category_path %>
+				</div>
+			</div>
+		<% end %>
+	</div>
+</div>

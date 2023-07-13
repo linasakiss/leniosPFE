@@ -653,6 +653,8 @@ pt:
         edit: Editar
         index: Notas de entrega
         new: criar uma guia de entrega
+      downtime_categories:
+        index: Categorias de tempo de inatividade
       downtime_issues:
         edit: Editar
         index: Lista de tipos de parada
@@ -838,6 +840,9 @@ pt:
         panel_heading: Lista de tipos de parada
       new:
         panel_heading: Adicionar tipo de parada
+      tabs_headers:
+        downtime_categories: Categorias de tempo de inatividade
+        downtime_issues: Tipos de parada
       update:
         updated: O tipo de parada foi atualizado
     integrations:
@@ -1810,7 +1815,7 @@ pt:
       settings_nav:
         automation_settings: Automatizando
         custom_properties: Os campos personalizados
-        downtime_issues: Tipos de parada
+        downtime_issues: Tipos de parada | Categorias
         product_categories: Categorias de artigos
       sidenav_core:
         articles_overview: Itens
@@ -1867,6 +1872,31 @@ pt:
       update:
         alert: Ocorreu um problema, a Era não foi modificada
         notice: A Era foi modificada com sucesso
+    downtime_categories:
+      create:
+        alert: Ocorreu um erro Tente novamente
+        notice: Categoria de tempo de inatividade criada com sucesso
+      destroy:
+        alert: Ocorreu um erro.
+        notice: Categoria de tempo de inatividade destruída com sucesso
+      edit:
+        panel_heading: Editar categoria de tempo de inatividade
+      form:
+        back: Voltar
+      index:
+        add_new_downtime_category: Adicionar nova categoria de tempo de inatividade
+        no_downtime_categories: Sem categorias de tempo de inatividade
+        panel_heading: Lista de categorias de tempo de inatividade
+      new:
+        panel_heading: Adicionar categoria de tempo de inatividade
+      show:
+        confirm_delete: Tem certeza de que deseja remover esta categoria de inatividade?
+        delete_downtime_category: Excluir categoria de tempo de inatividade
+        downtime_issues: Categorias de tempo de inatividade
+        edit_downtime_category: Editar categoria de tempo de inatividade
+        no_downtime_issues: Sem problemas de tempo de inatividade para esta categoria de tempo de inatividade
+      update:
+        notice: A categoria de tempo de inatividade foi atualizada
     downtimes:
       create:
         notice: Tempo de inatividade adicionado com sucesso
@@ -1978,6 +2008,7 @@ pt:
         add_downtime: " Adicionar uma parada"
         close: Perto
         in_production: Em produção
+        new: Adicionar
         pending: Pendente
       update_open_downtime:
         success: A produção foi atualizada com sucesso
@@ -2089,6 +2120,7 @@ pt:
         alert: ocorreu um erro
         notice: A ordem de produção foi excluída com sucesso
       machine:
+        add_downtime: Intervalo
         no_workorders: Nenhuma Ordem de Produção está pendente
       open_workorders:
         final_product_workorders: OFs externas

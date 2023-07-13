@@ -653,6 +653,8 @@ de:
         edit: Bearbeiten
         index: Lieferscheine
         new: Erstellen Sie einen Lieferschein
+      downtime_categories:
+        index: Ausfallzeitkategorien
       downtime_issues:
         edit: Bearbeiten
         index: Liste der Ursachen für Ausfallzeit
@@ -838,6 +840,9 @@ de:
         panel_heading: Liste der Ursache für Ausfallzeit
       new:
         panel_heading: Ursache für Ausfallzeit bearbeiten
+      tabs_headers:
+        downtime_categories: Ausfallzeitkategorien
+        downtime_issues: Ursache für Ausfallzeit
       update:
         updated: Ursache für Ausfallzeit wurde bearbeitet
     integrations:
@@ -1810,7 +1815,7 @@ de:
       settings_nav:
         automation_settings: Automatisierung
         custom_properties: Personnalsierte Felder
-        downtime_issues: Ursache für Ausfallzeit
+        downtime_issues: Ursache für Ausfallzeit | Kategorien
         product_categories: Artikelkategorien
       sidenav_core:
         articles_overview: Artikeln
@@ -1867,6 +1872,31 @@ de:
       update:
         alert: Es ist ein Problem aufgetreten, die Erea wurde nicht geändert
         notice: Ära wurde erfolgreich geändert
+    downtime_categories:
+      create:
+        alert: Es ist ein Fehler aufgetreten. Versuchen Sie es erneut
+        notice: Ausfallzeitkategorie erfolgreich erstellt
+      destroy:
+        alert: Ein Fehler ist aufgetreten.
+        notice: Ausfallzeitkategorie erfolgreich zerstört
+      edit:
+        panel_heading: Ausfallzeitkategorie bearbeiten
+      form:
+        back: Zurück
+      index:
+        add_new_downtime_category: Neue Ausfallzeitkategorie hinzufügen
+        no_downtime_categories: Keine Ausfallzeitkategorien
+        panel_heading: Liste der Ausfallzeitkategorien
+      new:
+        panel_heading: Ausfallzeitkategorie hinzufügen
+      show:
+        confirm_delete: Sind Sie sicher, dass Sie diese Ausfallzeitkategorie entfernen möchten?
+        delete_downtime_category: Ausfallzeitkategorie löschen
+        downtime_issues: Ausfallzeitkategorien
+        edit_downtime_category: Ausfallzeitkategorie bearbeiten
+        no_downtime_issues: Keine Ausfallzeitprobleme für diese Ausfallzeitkategorie
+      update:
+        notice: Die Ausfallzeitkategorie wurde aktualisiert
     downtimes:
       create:
         notice: Ausfallzeit wurde erfolgreich hinzugefügt
@@ -1978,6 +2008,7 @@ de:
         add_downtime: " Ausfallzeit hinzufügen"
         close: Schließen
         in_production: In Produktion
+        new: Hinzufügen
         pending: Warteschlange
       update_open_downtime:
         success: Die Ausfallzeit wurde erfolgreich bearbeitet
@@ -2089,6 +2120,7 @@ de:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
       machine:
+        add_downtime: Pause
         no_workorders: Es steht kein Arbeitsauftrag aus
       open_workorders:
         final_product_workorders: Externe Arbeitsaufträge

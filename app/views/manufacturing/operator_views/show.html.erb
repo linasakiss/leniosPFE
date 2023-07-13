@@ -33,9 +33,18 @@
               <%= icon('block' ,'xlarge p-1 grey-text') %>
             <% end %>
           </div>
-        </div>
+        </div>  
         <div class="w-full center-align downtimes">
-          <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
+          <div>
+            <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
+          </div>
+          <br>
+            <% DowntimeCategory.all.each do |downtime_category| %>
+              <div>
+              <%= link_to icon('warning', 'vertical-mid-align') + t('.new') + ' '+ downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small orange accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
+              </div>
+              <br>
+            <% end %>
           <div class="production-dots mt-2">
             <% @machine.productions.complete.recent.order(date: :asc).each do |production| %>
               <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
@@ -45,7 +54,11 @@
           </div>
           <div class="downtime-dots mt-2">
             <% @machine.downtimes.complete.recent.each do |downtime| %>
-              <span class="dot tooltipped" data-position="bottom"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime&.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
+              <% if downtime.downtime_category %>
+                <span class="dot-orange tooltipped" data-position="bottom"  data-tooltip="<%= "#{downtime.downtime_category.name} | #{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
+              <% else %>
+                <span class="dot tooltipped" data-position="bottom"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime&.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
+              <% end %>
             <% end %>
           </div>
         </div>

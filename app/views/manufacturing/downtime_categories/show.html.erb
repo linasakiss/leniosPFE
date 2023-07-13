@@ -1,0 +1,36 @@
+<% content_for :breadcrumb do %>
+	<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+	<%= bc_link t('backend.breadcrumb.downtime_categories.index'), downtime_categories_path %>
+	<%= bc_link @downtime_category.name %>
+<% end %>
+<% content_for :subnav do %>
+
+ <div class="center-align print:hidden">
+ 
+    <%= render 'partials/subnav_link', path: edit_downtime_category_path(@downtime_category), text: t('.edit_downtime_category'), icon_key: 'edit' %>
+  </div>
+  <div>
+      <%= link_to icon('delete_forever', 'left') + t('.delete_downtime_category'),  @downtime_category, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
+  </div>
+
+<%end %>
+<div class="panel">
+	<div class="panel-heading">
+		<h4 ><%= @downtime_category.name %> <%= t('.downtime_issues')  %></h4>
+	</div>
+	<div class="panel-body">
+		<% if @downtime_category.downtime_issues.any? %>
+			<% @downtime_category.downtime_issues.each do |downtime_issue| %>
+				<%= render '/backend/downtime_issues/downtime_issue', downtime_issue: downtime_issue %>
+			<br>
+			<% end %>
+		<% else %>
+			<div class="row">
+				<div class="col s12 center-align">
+					<%= t('.no_downtime_issues') %>
+				</div>
+			</div>
+		<% end %>
+	</div>
+</div>
+<%= render 'manufacturing/machines/downtimes' %>

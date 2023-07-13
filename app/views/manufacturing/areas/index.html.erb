@@ -7,7 +7,7 @@
 
 <% content_for :subnav do %> 
     <div class="grid grid-cols-4 lg:contents">
-        <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
+        <%= render 'partials/subnav_search', path: areas_path, class: 'col-span-2' %>
     
         
         <%= render 'partials/subnav_link', path: new_area_path, text: t('.add_area'), icon_key: 'add_circle_outline' %>

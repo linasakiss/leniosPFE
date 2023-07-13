@@ -11,6 +11,8 @@
     </div>
 <% end %>
 
+<%= render 'backend/downtime_issues/tabs_headers' %>
+
 <div class="panel">
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %><span class="badge">total  <%= @downtime_issues.count %></span></h4>

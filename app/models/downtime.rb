@@ -4,7 +4,7 @@ class Downtime < ApplicationRecord
   belongs_to :downtime_issue, optional: true
   belongs_to :machine
   belongs_to :user, optional: true
-
+  belongs_to :downtime_category, optional: true
   has_many :downtimes_workorders, dependent: :destroy
   has_many :workorders, through: :downtimes_workorders, dependent: :destroy
 

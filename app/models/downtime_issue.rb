@@ -3,6 +3,7 @@ class DowntimeIssue < ApplicationRecord
   validates :name, uniqueness: { message: :exists_already }, unless: ->(downtime_issue) { downtime_issue.slug.present? }
 
   enum oee_type: { affecting_availability: 0, affecting_performance: 1 }
+  belongs_to :downtime_category, optional: true
   has_many :downtimes, dependent: :nullify
 
   def safe_name

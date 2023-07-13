@@ -1,0 +1,20 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.downtime_categories.index'), downtime_categories_path %>
+    <%= bc_link t('backend.breadcrumb.new') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4><%= t('.panel_heading') %></h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'form', downtime_category: @downtime_category %>
+            </div>
+        </div>
+        <br>
+    </div>
+</div>

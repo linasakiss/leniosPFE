@@ -1,18 +1,37 @@
-<div class="machine-div col s12 m12 l6" id="machine-<%= @machine.id %>">
-  <div class="drop-column machine bg-gray-50 dark:bg-darkelement dark:!border dark:!border-darkborder shadow-lg rounded-xl">
-    <div class="machine-header rounded-t-xl py-1 dark:!text-white">
-      <h5 class="dark:!text-white"><%= @machine.name %></h5>
-      
-      <%= link_to icon('trending_down'), new_machine_downtime_path(@machine, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>
-      <%= link_to icon('airplay'), operator_view_path(@machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view') if @current_company.manufacturing_operator_view_feature %>
-      <div class="downtime-dots">
-        <% @machine.downtimes.complete.recent.each do |downtime| %>
-          <span class="dot tooltipped" data-position="top"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
+<div class="machine-div col s12 m12 l6 overflow-visible" id="machine-<%= @machine.id %>">
+  <div class="drop-column machine bg-gray-50 dark:bg-darkelement dark:!border dark:!border-darkborder shadow-lg rounded-xl overflow-visible">
+    <div class="machine-header rounded-t-xl py-1 dark:!text-white overflow-visible">
+      <h5 class="dark:!text-white">
+        <%= @machine.name %>
+      </h5>
+      <div class="leanios-dropdown downtime" >
+        <% if DowntimeCategory.any? %>
+          <div class="btn-floating waves-effect waves-light red left" ><%=  icon('trending_down') %></div>
+            <div class="leanios-dropdown-content text-left w-auto">
+              <%= link_to t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn !bg-none red accent w-max modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
+              <% DowntimeCategory.all.each_with_index do |downtime_category, index| %>
+                <%= link_to downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn !bg-none orange w-max accent modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
+              <% end %>
+            </div>
+        <% else %>
+          <%= link_to icon('trending_down'), new_machine_downtime_path(@machine, origin_path: production_board_path), remote: true, class: 'btn-floating waves-effect waves-light red left tooltipped modal-trigger', "data-position": "top", "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-downtimes" %>
         <% end %>
-      </div>
+      </div> 
 
+      <%= link_to icon('airplay'), operator_view_path(@machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top", "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view') if @current_company.manufacturing_operator_view_feature %>
+      <div class="downtime-dots">
+        <div>
+          <% @machine.downtimes.complete.recent.each do |downtime| %>
+            <% if downtime.downtime_category %>
+              <span class="dot-orange tooltipped" data-tooltip="<%= "#{downtime.downtime_category.name} | #{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
+            <% else %>
+              <span class="dot tooltipped" data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
     </div>
-    <div class="workorders relative">
+    <div class="workorders relative overflow-visible">
       <%= render 'manufacturing/workorders/partials/open_records' %>
       <%= render @machine.workorders.includes(:product, :user, order: :customer) %>
       <% if @machine.workorders.blank? %>

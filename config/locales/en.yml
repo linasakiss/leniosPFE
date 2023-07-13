@@ -653,6 +653,8 @@ en:
         edit: Edit
         index: Delivery notes
         new: create a delivery note
+      downtime_categories:
+        index: Downtime Categories
       downtime_issues:
         edit: Edit
         index: List of Downtime Issues
@@ -838,6 +840,9 @@ en:
         panel_heading: List of Downtime Issues
       new:
         panel_heading: Add Downtime Issue
+      tabs_headers:
+        downtime_categories: Downtime Categories
+        downtime_issues: Downtime Issues
       update:
         updated: Downtime Issue has been updated
     integrations:
@@ -1810,7 +1815,7 @@ en:
       settings_nav:
         automation_settings: Automation
         custom_properties: Custom fields
-        downtime_issues: Downtime issues
+        downtime_issues: Downtime issues | Categories
         product_categories: Articles Categories
       sidenav_core:
         articles_overview: Items
@@ -1867,6 +1872,31 @@ en:
       update:
         alert: A problem has occurred, the Erea has not been modified
         notice: Era has been changed successfully
+    downtime_categories:
+      create:
+        alert: An Error Occurred Try Again
+        notice: Downtime Category created successfully
+      destroy:
+        alert: An error has occurred.
+        notice: Downtime Category successfully destroyed
+      edit:
+        panel_heading: Edit Downtime Category
+      form:
+        back: Back
+      index:
+        add_new_downtime_category: Add new Downtime Category
+        no_downtime_categories: No Downtime Categories
+        panel_heading: List of Downtime Categories
+      new:
+        panel_heading: Add Downtime Category
+      show:
+        confirm_delete: Are you sure you want to remove this downtime Category ?
+        delete_downtime_category: Delete Downtime Category
+        downtime_issues: Downtime Categories
+        edit_downtime_category: Edit Downtime Category
+        no_downtime_issues: No downtime Issues for this Dowtime Category
+      update:
+        notice: The Downtime Category has been updated
     downtimes:
       create:
         notice: Downtime successfully added
@@ -1978,6 +2008,7 @@ en:
         add_downtime: " Add a Downtime"
         close: Close
         in_production: In production
+        new: Add
         pending: Pending
       update_open_downtime:
         success: Production has been successfully updated
@@ -2089,6 +2120,7 @@ en:
         alert: An error has occurred
         notice: Production Order has been successfully deleted
       machine:
+        add_downtime: Downtime
         no_workorders: No Production Order is pending
       open_workorders:
         final_product_workorders: External MOs

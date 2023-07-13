@@ -405,6 +405,9 @@ Rails.application.routes.draw do
       # Team / HR Management (Operators only)
       resources :functions, except: %i[index]
       resources :areas
+      resources :downtime_categories do
+        resources :downtimes, except: %i[index show]
+      end
       resources :shifts
       resources :operators
       resources :operator_allocations, except: %i[show]

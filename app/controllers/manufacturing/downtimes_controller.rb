@@ -5,6 +5,7 @@ module Manufacturing
 
     def new
       @downtime = @machine.downtimes.new
+      @downtime_category = DowntimeCategory.find(params[:downtime_category_id]) if params[:downtime_category_id]
       @origin_path = params[:origin_path]
       @downtime_issues = DowntimeIssue.all
       @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
@@ -75,7 +76,7 @@ module Manufacturing
     end
 
     def downtime_params
-      params.require(:downtime).permit(:downtime_issue_id, :planned, :end_datetime, :user_id, :note).merge(
+      params.require(:downtime).permit(:downtime_category_id, :downtime_issue_id, :planned, :end_datetime, :user_id, :note).merge(
         duration: Downtime.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f)
       )
     end

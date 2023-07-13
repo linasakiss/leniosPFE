@@ -3,7 +3,7 @@ module Manufacturing
     before_action :find_area, only: %i[show edit update destroy]
 
     def index
-      @areas = Area.all # .filtred_params(params).order(:sort)
+      @areas = Area.all.filtred_params(params).order(:created_at)
     end
 
     def show; end
