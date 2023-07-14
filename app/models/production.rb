@@ -130,7 +130,7 @@ class Production < ApplicationRecord
 
     return result if params.nil?
 
-    result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search OR orders.customized_number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
+    result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
     if params[:since] || params[:till]
       company = Company.find_by(subdomain: Apartment::Tenant.current)
 
