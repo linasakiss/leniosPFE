@@ -140,6 +140,7 @@ en:
         description: Description
         downtime_threshold: Downtime Threshold (in Minutes)
         name: Designation
+        reference: Reference
       operations_machine:
         batch_duration: Duration (in H)
         batch_size: Qty

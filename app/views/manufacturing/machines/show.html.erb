@@ -41,17 +41,23 @@
     
   </div>
   <div class="panel-body">
+    <div class="col m6 s12">
+      <dl class="info-caption">
+        <dt><%= @machine.name %></dt>
+        <dd><%= t('activerecord.attributes.machine.name') %></dd>
+      </dl>
+    </div>
     <div class="row">
-      <div class="col m6 s12">
-        <dl class="info-caption">
-          <dt><%= @machine.name %></dt>
-          <dd><%= t('activerecord.attributes.machine.name') %></dd>
-        </dl>
-      </div>
       <div class="col s6 hide-on-small-only">
         <dl class="info-caption">
           <dt class="orange-indicator"><%= @machine.description %></dt>
           <dd><%= t('activerecord.attributes.machine.description') %></dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @machine.reference %></dt>
+          <dd><%= t('activerecord.attributes.machine.reference') %></dd>
         </dl>
       </div>
     </div>

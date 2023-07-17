@@ -21,13 +21,15 @@
           <thead>
             <tr>
               <th><%= t('activerecord.attributes.machine.name') %></th>
-              <th><%= t('activerecord.attributes.machine.name') %></th>
+              <th><%= t('activerecord.attributes.machine.reference') %></th>
+              <th><%= t('activerecord.attributes.machine.description') %></th>
             </tr>
           </thead>
           <tbody class="sortable">
             <% @machines.each_with_sortable_id do |machine, sortable_id| %>
                 <tr id="<%= sortable_id %>">
                   <td><%= link_to machine.name, machine %></td>
+                  <td><%= machine.reference %></td>
                   <td><%= machine.description %></td>
                 </tr>
               <% end %>

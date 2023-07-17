@@ -140,6 +140,7 @@ de:
         description: Beschreibung
         downtime_threshold: Stopp-Schwelle (in Minuten)
         name: Bezeichnung
+        reference: Referenz
       operations_machine:
         batch_duration: Dauer min.
         batch_size: Anzahl

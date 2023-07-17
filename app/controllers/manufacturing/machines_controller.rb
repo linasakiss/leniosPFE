@@ -100,6 +100,7 @@ module Manufacturing
 
     def machine_params
       params.require(:machine).permit(
+        :reference,
         :name,
         :description,
         :connected,

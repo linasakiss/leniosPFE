@@ -140,6 +140,7 @@ fr:
         description: Description
         downtime_threshold: Seuil des temps d'arrets (en Minutes)
         name: Désignation
+        reference: Référence
       operations_machine:
         batch_duration: Durée (en H)
         batch_size: Qté

@@ -140,6 +140,7 @@ pt:
         description: Descrição
         downtime_threshold: Limite de tempo de inatividade (em minutos)
         name: Designação
+        reference: Referência
       operations_machine:
         batch_duration: Duração (em H)
         batch_size: Quantidade
