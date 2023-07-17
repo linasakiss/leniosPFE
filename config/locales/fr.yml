@@ -633,7 +633,7 @@ fr:
         edit: Modifier
         index: Liste des applications
         new: Nouvelle application
-      areas: Zones
+      areas: Opérations de fabrication / Zones
       batches:
         index: Lots
       bi: BI
@@ -732,7 +732,7 @@ fr:
       system_locks:
         index: Verouillages Processus
       teams:
-        index: Équipes
+        index: Équipe modèle
       users:
         import_users: importer des utilisateurs
         index: Utilisateurs
@@ -1960,7 +1960,7 @@ fr:
         panel_heading: Modifier la station
       index:
         add_machine: Ajouter une machine
-        panel_heading: Liste des Stations / Chaines
+        panel_heading: Liste des Postes de Charge / Chaines
       new:
         back: Retour
         panel_heading: Ajouter une Station

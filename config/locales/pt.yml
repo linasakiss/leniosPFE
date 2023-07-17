@@ -633,7 +633,7 @@ pt:
         edit: Editar
         index: Lista de aplicativos
         new: Novo aplicativo
-      areas: Áreas
+      areas: Operações de fabrico / Áreas
       batches:
         index: Lotes
       bi: BI
@@ -732,7 +732,7 @@ pt:
       system_locks:
         index: Bloqueios de processo
       teams:
-        index: Equipes
+        index: Equipa modelo
       users:
         import_users: importar usuários
         index: Usuários

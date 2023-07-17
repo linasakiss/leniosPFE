@@ -633,7 +633,7 @@ de:
         edit: Bearbeiten
         index: Liste der Anwendungen
         new: Neue Anwendung
-      areas: Bereiche
+      areas: Fabrikationsvorgänge / Bereiche
       batches:
         index: Chargen
       bi: BI
@@ -732,7 +732,7 @@ de:
       system_locks:
         index: Prozesssperren
       teams:
-        index: Mannschaften
+        index: Modell-Team
       users:
         import_users: Benutzer importieren
         index: Benutzer

@@ -633,7 +633,7 @@ en:
         edit: Edit
         index: List of apps
         new: New app
-      areas: Areas
+      areas: Manufacturing operations / Areas
       batches:
         index: Batches
       bi: BI
@@ -732,7 +732,7 @@ en:
       system_locks:
         index: Process Locks
       teams:
-        index: Teams
+        index: Model Team
       users:
         import_users: import users
         index: Users
