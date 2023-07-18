@@ -4,7 +4,7 @@ module Backend
     before_action :check_user_permissions, except: %i[index show]
 
     def new
-      @user = User.new
+      @user = User.new(language: @current_company.locale_lang)
     end
 
     def create
