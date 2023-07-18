@@ -9,13 +9,11 @@
       <% @reference = @area ?  @area : @current_company %>
       <%= @area.name  if @area%>
       <ul class="collapsible expandable">
-        <% unless Formula.where(formula_type: 'Quantity').any? || (@area&.reports_production_total_weight == true && @workorder.product&.weight && CustomProperty.where(related_model: 'Production').any?) || @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1 %>
-          <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-            <i class="material-icons prefix">add_box</i>
-            <%= f.number_field :quantity, step: 'any', required: true %>
-            <%= f.label :quantity, class: 'active'%>
-          </div>
-        <% end %>
+        <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+          <i class="material-icons prefix">add_box</i>
+          <%= f.number_field :quantity, step: 'any', required: true %>
+          <%= f.label :quantity, class: 'active'%>
+        </div>
 
         <% if @reference.reports_production_total_weight == true %>
           <div class="input-field col s4 m3" style="margin-bottom: 0px;">
@@ -42,27 +40,33 @@
           </li>
         <% end %>
 
-        <% if @custom_properties.any? %>
-            <li class="active">
-              <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
-              <div class="collapsible-body ">
-                <% @custom_properties.each do |field| %>
-                 <% if @reference.settings[field.internal_name].present? %>
-                    <% if @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 %>
-                      <div class="input-field">
-                        <%= f.label field.label, class: 'active' %>
-                      <%= custom_field_input(f, field, @production.custom_properties[field.internal_name]) %>
-                      </div>
-                    <% end %>
-                  <% else %>
-                  <div class="input-field">
-                        <%= f.label field.label, class: 'active' %>
-                        <%= custom_field_input(f, field) %>
-                      </div>
-                  <% end %>
+        <% if @area && @custom_properties.any? {|field| @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 } || @custom_properties.present? && @reference == @current_company %>
+          <li class="active">
+            <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+              <div class="collapsible-body p-4">
+                <% if @area && @custom_properties.any? {|field| @area&.settings[field.internal_name] == true || @area&.settings[field.internal_name]&.to_s.to_i == 1 } %>
+                  <div class="grid grid-cols-3 gap-4">
+                    <% @custom_properties.each do |field| %>
+                      <% if @area.settings[field.internal_name].present? %>
+                        <% if @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 %>
+                          <div class="input-field">
+                            <%= f.label field.label, class: 'active' %>
+                            <%= custom_field_input(f, field) %>
+                          </div>
+                        <% end %>
+                      <% end %>
+                    <% end%>
+                  </div>
+                <% else %>                
+                  <% @custom_properties.each do |field| %>
+                    <div class="input-field">
+                      <%= f.label field.label %>
+                      <%= custom_field_input(f, field) %>
+                    </div>
+                  <% end%>
                 <% end %>
               </div>
-            </li>
+          </li>
         <% end %>
 
         <% if @reference.reports_production_global_waste == true || @production.wastes.any? %>

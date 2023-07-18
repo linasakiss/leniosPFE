@@ -20,6 +20,13 @@ en:
       area:
         machines: Machines
         name: Name
+        reports_production_consumed_articles: Consumed articles
+        reports_production_global_waste: Global Waste
+        reports_production_labor_time: Labor Time
+        reports_production_non_conformity_quantity: Non-Conforming Quantity
+        reports_production_non_conformity_weight: Non-Conforming Weight
+        reports_production_total_weight: Total Weight
+        reports_production_unit_weight: Unit Weight
       association:
         flat: Flat
         global_waste_consumable: Global Waste

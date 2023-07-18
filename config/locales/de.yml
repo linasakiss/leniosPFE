@@ -20,6 +20,13 @@ de:
       area:
         machines: Maschinen
         name: Name
+        reports_production_consumed_articles: Verbrauchte Gegenstände
+        reports_production_global_waste: Abfall / Globaler Schrott
+        reports_production_labor_time: Arbeitszeit
+        reports_production_non_conformity_quantity: Nicht konforme Menge
+        reports_production_non_conformity_weight: Nicht konformes Gewicht
+        reports_production_total_weight: Gesamtgewicht
+        reports_production_unit_weight: Gewichtseinheit
       association:
         flat: Pauschal
         global_waste_consumable: Abfall / Globaler Schrott

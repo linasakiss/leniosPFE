@@ -20,9 +20,16 @@ fr:
       area:
         machines: Machines
         name: Nom
+        reports_production_consumed_articles: Articles consommés
+        reports_production_global_waste: Déchet / Rebut global
+        reports_production_labor_time: Durée Main D'oeuvre
+        reports_production_non_conformity_quantity: Quantité non conforme
+        reports_production_non_conformity_weight: Poids non conforme
+        reports_production_total_weight: Poids Total
+        reports_production_unit_weight: Poids Unitaire
       association:
         flat: Forfaitaire
-        global_waste_consumable: Déchet /Rebut global
+        global_waste_consumable: Déchet / Rebut global
         non_conformity_consumable: consommable non conforme
         proportion: Qté ou proportion
         scrapable: Présence de Chute

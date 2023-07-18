@@ -20,6 +20,13 @@ pt:
       area:
         machines: Máquinas
         name: Nome
+        reports_production_consumed_articles: Itens Consumidos
+        reports_production_global_waste: Resíduos / Sucata Global
+        reports_production_labor_time: Duração do Trabalho
+        reports_production_non_conformity_quantity: Quantidade Não Conforme
+        reports_production_non_conformity_weight: Peso Não Conforme
+        reports_production_total_weight: Peso Total
+        reports_production_unit_weight: peso Unitário
       association:
         flat: Forfetária
         global_waste_consumable: Resíduos / Sucata Global
