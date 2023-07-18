@@ -1812,7 +1812,7 @@ fr:
       integrations_actions:
         sync_workorders: Importer les OFs
       manufacturing_nav:
-        machines: Machines / Zones
+        machines: Machines / Zones / Opérations
         production_board: Tableau de Production
         productions_list: Listes des productions
         shifts_teams_operators: Postes / Opérateurs / Équipes
@@ -1860,7 +1860,7 @@ fr:
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
     areas:
       area:
-        confirmation_message: Êtes-vous sûr de vouloir supprimer cette zone ?
+        confirmation_message: Êtes-vous sûr de vouloir supprimer cette Opération / Zone ?
       create:
         alert: Une erreur est produite
         notice: Zone a été ajouté avec succès
@@ -1869,13 +1869,13 @@ fr:
         notice: Erea a été supprimé avec succès
       edit:
         back: Retour
-        panel_heading: Modifier la Zone
+        panel_heading: Modifier Opération / Zone
       index:
-        add_area: Ajouter une zone
-        no_areas: Aucune Zone trouvée
+        add_area: Ajouter une Opération de fabrication / Zone
+        no_areas: Aucune Opération de fabrication / Zone trouvée
       new:
         back: Retour
-        panel_heading: Ajouter une zone
+        panel_heading: Ajouter une Opération de fabrication / Zone
       update:
         alert: Un problème est survenu, la Zone n'a pas été modifiée
         notice: La Zone a été modifiée avec succès
@@ -1971,7 +1971,7 @@ fr:
         since: Depuis
         till: Jusqu'à
       tabs_headers:
-        areas: Zones
+        areas: Opérations de fabrication / Zones
         machines: Machines
       update:
         alert: Un problème est survenu, la Station / chaine n'a pas été modifiée
