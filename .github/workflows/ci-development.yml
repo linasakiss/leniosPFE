@@ -39,6 +39,8 @@ jobs:
     - name: Run RuboCop
       run: bundle exec rubocop --parallel
     - uses: nanasess/setup-chromedriver@master
+    - name: i18n checks
+      run: bundle exec i18n-tasks health
     - name: PostgreSql
       run: |
         sudo apt update
