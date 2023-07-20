@@ -5,11 +5,12 @@
         <%= @machine.name %>
       </h5>
       <div class="leanios-dropdown downtime" >
-        <% if DowntimeCategory.any? %>
+        <% downtime_categories = @machine.area.present? ? @machine.area.downtime_categories : DowntimeCategory.all %>
+        <% if downtime_categories&.any? %>
           <div class="btn-floating waves-effect waves-light red left" ><%=  icon('trending_down') %></div>
             <div class="leanios-dropdown-content text-left w-auto">
               <%= link_to t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn !bg-none red accent w-max modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
-              <% DowntimeCategory.all.each_with_index do |downtime_category, index| %>
+              <% downtime_categories.all.each_with_index do |downtime_category, index| %>
                 <%= link_to downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn !bg-none orange w-max accent modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
               <% end %>
             </div>

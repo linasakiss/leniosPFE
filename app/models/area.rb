@@ -2,6 +2,9 @@ class Area < ApplicationRecord
   include Storext.model
   store :settings, coder: JSON
   has_many :machines, dependent: :nullify
+  has_many :area_downtime_categories, dependent: :nullify
+  has_many :downtime_categories, through: :area_downtime_categories
+
   after_initialize :add_accessors_for_content_attributes
 
   def custom_properties_for_production

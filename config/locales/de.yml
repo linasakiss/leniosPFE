@@ -1906,8 +1906,9 @@ de:
       show:
         confirm_delete: Sind Sie sicher, dass Sie diese Ausfallzeitkategorie entfernen möchten?
         delete_downtime_category: Ausfallzeitkategorie löschen
-        downtime_issues: Ausfallzeitkategorien
+        downtime_issues: Probleme mit Ausfallzeiten
         edit_downtime_category: Ausfallzeitkategorie bearbeiten
+        no_areas: Es ist kein Fertigungsbetrieb oder keine Fertigungszone ausgewählt
         no_downtime_issues: Keine Ausfallzeitprobleme für diese Ausfallzeitkategorie
       update:
         notice: Die Ausfallzeitkategorie wurde aktualisiert

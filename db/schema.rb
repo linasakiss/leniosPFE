@@ -10,6 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+
 ActiveRecord::Schema.define(version: 2023_07_19_213727) do
 
   # These are extensions that must be enabled in order to support this database
@@ -93,6 +94,15 @@ ActiveRecord::Schema.define(version: 2023_07_19_213727) do
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_apps_on_user_id"
     t.index ["uuid"], name: "index_apps_on_uuid"
+  end
+
+  create_table "area_downtime_categories", force: :cascade do |t|
+    t.bigint "area_id", null: false
+    t.bigint "downtime_category_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["area_id"], name: "index_area_downtime_categories_on_area_id"
+    t.index ["downtime_category_id"], name: "index_area_downtime_categories_on_downtime_category_id"
   end
 
   create_table "areas", force: :cascade do |t|
@@ -1005,6 +1015,8 @@ ActiveRecord::Schema.define(version: 2023_07_19_213727) do
   add_foreign_key "allocated_products", "products"
   add_foreign_key "allocated_products", "workorders"
   add_foreign_key "apps", "users"
+  add_foreign_key "area_downtime_categories", "areas"
+  add_foreign_key "area_downtime_categories", "downtime_categories"
   add_foreign_key "batches", "products"
   add_foreign_key "batches", "suppliers"
   add_foreign_key "companies", "company_types"

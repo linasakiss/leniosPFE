@@ -3,6 +3,8 @@ class DowntimeCategory < ApplicationRecord
 
   has_many :downtimes, dependent: :nullify
   has_many :downtime_issues, dependent: :nullify
+  has_many :area_downtime_categories, dependent: :nullify
+  has_many :areas, through: :area_downtime_categories
 
   def self.filtred_params(params)
     result = current_scope || self

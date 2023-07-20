@@ -1906,8 +1906,9 @@ fr:
       show:
         confirm_delete: Voulez-vous vraiment supprimer cette catégorie de temps d'arrêt ?
         delete_downtime_category: Supprimer cette catégorie de temps d'arrêt
-        downtime_issues: Catégories de temps d'arrêt
+        downtime_issues: Types d'arrêt
         edit_downtime_category: Modifier cette catégorie de temps d'arrêt
+        no_areas: Aucune Opération de Fabrication ou Zone est sélectionnée
         no_downtime_issues: Aucun type d'arrêt pour cette catégorie de temps d'arrêt
       update:
         notice: La catégorie de temps d'arrêt a été mise à jour
@@ -2068,7 +2069,7 @@ fr:
         confirm_delete: Voulez-vous vraiment supprimer ce rapport définitivement?
         delete_production: Supprimer La Production
         edit_production: Modifier La Production
-        machine_panel: Équipe / temps opératoir
+        machine_panel: Équipe / Temps Opératoire
         panel_heading: Rapport de Production
         performances_panel: Performances
         quantities_panel: Quantitée

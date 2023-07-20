@@ -1906,8 +1906,9 @@ en:
       show:
         confirm_delete: Are you sure you want to remove this downtime Category ?
         delete_downtime_category: Delete Downtime Category
-        downtime_issues: Downtime Categories
+        downtime_issues: Downtime Issues
         edit_downtime_category: Edit Downtime Category
+        no_areas: No Manufacturing Operation or Zone is selected
         no_downtime_issues: No downtime Issues for this Dowtime Category
       update:
         notice: The Downtime Category has been updated
