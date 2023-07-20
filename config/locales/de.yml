@@ -1986,7 +1986,7 @@ de:
     operator_allocations:
       index:
         allocate_operators: Teamzuteilung und Operatoren
-        new_allocation: Zulage hinzufügen
+        new_allocation: 'Zuordnung hinzufügen :'
     operator_views:
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.

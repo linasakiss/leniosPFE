@@ -6,4 +6,8 @@ class Operator < ApplicationRecord
   has_many :machines, through: :machines_operators, inverse_of: :operators
 
   accepts_nested_attributes_for :machines, allow_destroy: true
+
+  def display_name
+    "#{number} - #{full_name}"
+  end
 end

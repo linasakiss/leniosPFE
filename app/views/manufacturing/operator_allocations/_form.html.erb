@@ -1,4 +1,4 @@
-<%= form_with model: allocation, class: "#{local_assigns.fetch(:jumbotron, true) ? 'jumbotron' : ''  } my-2" do |f| %>
+<%= form_with model: allocation, class: "#{local_assigns.fetch(:jumbotron, true) ? 'jumbotron border-2 border-red-400' : ''  } my-2" do |f| %>
   <%= local_assigns[:title] %>
   <% custom_properties = CustomProperty.where(related_model: 'OperatorAllocation')  %>
   <div class="flex">
@@ -9,13 +9,13 @@
 
     <div class="grid grid-cols-<%= 2 + custom_properties.count.to_i %> lg:grid-cols-<%= 5 + custom_properties.count.to_i %> gap-2 pt-3">
       <div class="input-field text-center">
-        <%= f.collection_select :operator_id, Operator.all, :id, :full_name,{ prompt: true }, class: 'select2 browser-default', required: true %>
+        <%= f.collection_select :operator_id, Operator.all, :id, :display_name,{ prompt: true }, class: 'select2 browser-default', required: true %>
       </div>
       <div class="input-field text-center">
         <%= f.collection_select :function_id, Function.all, :id, :name, {}, class: 'select2 browser-default' %>
       </div>
       <div class="input-field text-center">
-        <%= f.collection_select :machine_id, @area&.machines || Machine.all, :id, :name, {prompt: true}, class: 'select2 browser-default' %>
+        <%= f.collection_select :machine_ids, @area&.machines || Machine.all, :id, :name, {prompt: true}, multiple: true, class: 'select2 browser-default' %>
       </div>
       <div class="input-field">
         <%= f.label :from, t('activerecord.attributes.operator_allocation.from'), class: "active" %>
@@ -27,18 +27,13 @@
       </div>
       
       <% custom_properties&.each do |field| %>
-        <div class="text-center pt-8">
-          <label class="pl-2">
-            <%= f.check_box field.label %>
-            <span>
-              <%= field.label %>
-            </span>
-          </label>
+        <div class="text-center pt-8 pl-2">
+          <%= custom_field_input(f, field) %>
         </div>
       <% end %>
     </div>
     <div class="text-right">
-      <%= f.hidden_field :area_id, value: (allocation&.machine&.area_id || params[:area_id]) %>
+      <%= f.hidden_field :area_id, value: (allocation&.machines&.first&.area_id || params[:area_id]) %>
       <%= f.hidden_field :shift_id, value: (@shift&.id || allocation&.shift&.id) %>
       <%= f.hidden_field :date, value: params[:date] %>
       <%= f.submit 'OK', class: 'btn-small btn-floating mt-8' %>

@@ -1986,7 +1986,7 @@ pt:
     operator_allocations:
       index:
         allocate_operators: Alocação de Equipe e Operadores
-        new_allocation: Adicionar mesada
+        new_allocation: 'Adicionar mesada :'
     operator_views:
       add_production:
         success: Relatório de produção adicionado com sucesso

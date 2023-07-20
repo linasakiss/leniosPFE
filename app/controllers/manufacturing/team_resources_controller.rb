@@ -40,7 +40,7 @@ module Manufacturing
     private
 
     def team_resource_params
-      params.require(:team_resource).permit(:machine_id, :function_id, :number)
+      params.require(:team_resource).permit(:function_id, :number, machine_ids: [])
     end
 
     def find_team_resource

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_07_09_234625) do
+ActiveRecord::Schema.define(version: 2023_07_19_213727) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -222,6 +222,9 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -476,6 +479,15 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.index ["machine_id"], name: "index_operator_allocations_on_machine_id"
     t.index ["operator_id"], name: "index_operator_allocations_on_operator_id"
     t.index ["shift_id"], name: "index_operator_allocations_on_shift_id"
+  end
+
+  create_table "operator_allocations_machines", force: :cascade do |t|
+    t.bigint "operator_allocation_id", null: false
+    t.bigint "machine_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["machine_id"], name: "index_operator_allocations_machines_on_machine_id"
+    t.index ["operator_allocation_id"], name: "index_operator_allocations_machines_on_operator_allocation_id"
   end
 
   create_table "operators", force: :cascade do |t|
@@ -806,6 +818,15 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
     t.index ["team_id"], name: "index_team_resources_on_team_id"
   end
 
+  create_table "team_resources_machines", force: :cascade do |t|
+    t.bigint "team_resource_id", null: false
+    t.bigint "machine_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["machine_id"], name: "index_team_resources_machines_on_machine_id"
+    t.index ["team_resource_id"], name: "index_team_resources_machines_on_team_resource_id"
+  end
+
   create_table "teams", force: :cascade do |t|
     t.string "name"
     t.boolean "archived", default: false
@@ -1012,6 +1033,8 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
   add_foreign_key "operator_allocations", "machines"
   add_foreign_key "operator_allocations", "operators"
   add_foreign_key "operator_allocations", "shifts"
+  add_foreign_key "operator_allocations_machines", "machines"
+  add_foreign_key "operator_allocations_machines", "operator_allocations"
   add_foreign_key "operators", "functions"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
@@ -1035,6 +1058,8 @@ ActiveRecord::Schema.define(version: 2023_07_09_234625) do
   add_foreign_key "team_resources", "functions"
   add_foreign_key "team_resources", "machines"
   add_foreign_key "team_resources", "teams"
+  add_foreign_key "team_resources_machines", "machines"
+  add_foreign_key "team_resources_machines", "team_resources"
   add_foreign_key "teams", "areas"
   add_foreign_key "teams", "shifts"
   add_foreign_key "transactions", "inventories"

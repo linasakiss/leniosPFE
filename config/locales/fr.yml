@@ -1986,7 +1986,7 @@ fr:
     operator_allocations:
       index:
         allocate_operators: Allocation d'équipe & Opérateurs
-        new_allocation: Ajouter allocation
+        new_allocation: 'Nouvelle allocation :'
     operator_views:
       add_production:
         success: Rapport de Production a été ajouté avec succés

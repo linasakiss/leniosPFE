@@ -19,7 +19,7 @@ module Manufacturing
       team&.team_resources&.each do |resource|
         created_allocations = @operator_allocations.where(function_id: resource.function_id, machine_id: resource.machine_id)
         Array.new([resource.number - created_allocations.count, 0].max) do |_i|
-          @new_allocations << OperatorAllocation.new(machine_id: resource.machine_id, shift_id: params[:shift_id], function_id: resource.function_id, from: @shift.current_from, to: @shift.current_to)
+          @new_allocations << OperatorAllocation.new(machine_ids: resource.machine_ids, shift_id: params[:shift_id], function_id: resource.function_id, from: @shift.current_from, to: @shift.current_to)
         end
       end
     end
@@ -36,7 +36,7 @@ module Manufacturing
       @operator_allocation.to = @operator_allocation.to_on_date(params[:operator_allocation][:date])
       @operator_allocation.to = @operator_allocation.to + 1.day if (@operator_allocation.to - @operator_allocation.from).negative?
       if @operator_allocation.save
-        redirect_to operator_allocations_path(shift_id: @operator_allocation.shift_id, area_id: (@operator_allocation.machine&.area_id || params[:operator_allocation][:area_id]), date: @operator_allocation.from)
+        redirect_to operator_allocations_path(shift_id: @operator_allocation.shift_id, area_id: (@operator_allocation.area_id || params[:operator_allocation][:area_id]), date: @operator_allocation.from)
       else
         render 'new'
       end
@@ -47,7 +47,7 @@ module Manufacturing
         @operator_allocation.from = @operator_allocation.from_on_date(params[:operator_allocation][:date])
         @operator_allocation.to = @operator_allocation.to_on_date(params[:operator_allocation][:date])
         @operator_allocation.save
-        redirect_to operator_allocations_path(shift_id: @operator_allocation.shift_id, area_id: (@operator_allocation&.machine&.area_id || params[:operator_allocation][:area_id]), date: params[:operator_allocation][:date])
+        redirect_to operator_allocations_path(shift_id: @operator_allocation.shift_id, area_id: (@operator_allocation.area_id || params[:operator_allocation][:area_id]), date: params[:operator_allocation][:date])
       else
         render 'edit'
       end
@@ -55,7 +55,7 @@ module Manufacturing
 
     def destroy
       @operator_allocation.destroy
-      redirect_to operator_allocations_path(shift_id: @operator_allocation.shift_id, area_id: @operator_allocation.machine&.area_id)
+      redirect_to operator_allocations_path(shift_id: @operator_allocation.shift_id, area_id: params[:area_id])
     end
 
     private
@@ -65,7 +65,7 @@ module Manufacturing
     end
 
     def operator_allocation_params
-      params.require(:operator_allocation).permit(:operator_id, :function_id, :machine_id, :shift_id, :from, :to, :absent, *custom_properties)
+      params.require(:operator_allocation).permit(:operator_id, :function_id, :shift_id, :from, :to, :absent, *custom_properties, machine_ids: [])
     end
 
     def decorate_operator_allocation

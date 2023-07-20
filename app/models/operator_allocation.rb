@@ -3,8 +3,10 @@ require 'tod/core_extensions'
 class OperatorAllocation < ApplicationRecord
   belongs_to :operator
   belongs_to :function
-  belongs_to :machine, optional: true
   belongs_to :shift, optional: true
+
+  has_many :operator_allocations_machines, dependent: :destroy
+  has_many :machines, through: :operator_allocations_machines
 
   validates :to, presence: true
   validates :from, presence: true
@@ -27,6 +29,10 @@ class OperatorAllocation < ApplicationRecord
     result = result.where('operator_allocations.to <= ?', params[:till] + company.working_day_hours_shifting.hours) if params[:till]
 
     result
+  end
+
+  def area_id
+    machines&.first&.area_id
   end
 
   def calculate_duration

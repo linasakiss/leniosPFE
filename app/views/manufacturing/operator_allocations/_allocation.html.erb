@@ -4,7 +4,7 @@
   </div>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.operator'), value: allocation&.operator&.full_name, format: :small %>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.function'), value: allocation&.function&.name, format: :small %>
-  <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.machine'), value: ( allocation&.machine&.name || 'X'), format: :small %>
+  <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.machine'), value: ( allocation&.machines&.map(&:name)&.join(' / ') || 'X'), format: :small %>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.from'), value: l(allocation.from, format: :short), format: :small %>
   <%= component :info_caption, attribute: t('activerecord.attributes.operator_allocation.to'), value: l(allocation.to, format: :short), format: :small %>
   <div class="grid grid-cols-<%= @custom_properties&.count.to_i %>">
@@ -15,7 +15,7 @@
     <% end %>
   </div>
   <div class="grid grid-cols-2">
-    <%= link_to icon('edit'), edit_operator_allocation_path(allocation, date: params[:date]), class: 'btn-floating btn-small' %>
-    <%= link_to icon('delete'), operator_allocation_path(allocation), method: :delete, data: { confirm: "Are you sure ?" }, class: 'btn-floating btn-small !bg-none !bg-red-500' %>
+    <%= link_to icon('edit'), edit_operator_allocation_path(allocation, date: params[:date], area_id: params[:area_id]), class: 'btn-floating btn-small' %>
+    <%= link_to icon('delete'), operator_allocation_path(allocation, area_id: params[:area_id]), method: :delete, data: { confirm: "Are you sure ?" }, class: 'btn-floating btn-small !bg-none !bg-red-500' %>
   </div>
 </div>

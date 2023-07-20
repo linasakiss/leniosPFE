@@ -40,7 +40,11 @@ module ApplicationHelper
   end
 
   def bool_to_icon(bool)
-    bool ? icon('check') : icon('close')
+    if bool.is_a?(TrueClass) || bool.is_a?(FalseClass)
+      bool ? icon('check') : icon('close')
+    else
+      bool == '1' ? icon('check') : icon('close')
+    end
   end
 
   def user_avatar(user)
