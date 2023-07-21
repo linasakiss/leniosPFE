@@ -46,6 +46,7 @@ de:
         supplier: Lieferant
       company:
         address: Adresse
+        allow_planned_downtime: Geplante Ausfallzeiten aus Ausfallzeitkategorien
         created_at: Erstellt am
         default_currency: Wàhrung
         description: Beschreibung
@@ -1897,6 +1898,7 @@ de:
         panel_heading: Ausfallzeitkategorie bearbeiten
       form:
         back: Zurück
+        planned: Palnifiziert?
       index:
         add_new_downtime_category: Neue Ausfallzeitkategorie hinzufügen
         no_downtime_categories: Keine Ausfallzeitkategorien

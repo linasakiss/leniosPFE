@@ -19,6 +19,7 @@ class Downtime < ApplicationRecord
   scope :unplanned_affecting_availabilty, -> { includes(:downtime_issue).where(planned: false, downtime_issues: { rate: 0..100 }) }
 
   after_create :associate_workorders
+  after_commit :update_planned, on: %i[create update]
 
   def started_at
     end_datetime - duration.hours
@@ -52,6 +53,13 @@ class Downtime < ApplicationRecord
     result = result.where(planned: params[:planned]) if params[:planned]
 
     result
+  end
+
+  def update_planned
+    current_company = Company.find_by(subdomain: Apartment::Tenant.current)
+    return unless current_company.allow_planned_downtime == false && downtime_category.present?
+
+    update_column(:planned, downtime_category.planned)
   end
 
   def associate_workorders

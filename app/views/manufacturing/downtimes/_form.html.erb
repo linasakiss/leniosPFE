@@ -34,14 +34,14 @@
         <%= f.hidden_field :downtime_category_id, value: params[:downtime_category_id] %>
 
         <br>
-
-        <div class="row">
-          <label>
-            <%= f.check_box :planned %>
-            <span> <b>  <%= f.label :planned, t('.planned_downtime') %> </b>   </span>
-          </label>
-        </div>
-
+        <% if @current_company.allow_planned_downtime == false %>
+          <div class="row">
+            <label>
+              <%= f.check_box :planned %>
+              <span> <b>  <%= f.label :planned, t('.planned_downtime') %> </b>   </span>
+            </label>
+          </div>
+        <% end %>
         <%= hidden_field_tag :back_url, @origin_path&.presence %>
         
         <div class="actions">

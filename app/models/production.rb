@@ -211,9 +211,11 @@ class Production < ApplicationRecord
   end
 
   def caluclate_defective_quantity
-    return unless defective_weight.to_f > 0 && unit_weight
-
-    update_column(:defective_quantity, (defective_weight.to_f / unit_weight * 1000).round)
+    if defective_weight.to_f > 0 && unit_weight
+      update_column(:defective_quantity, (defective_weight.to_f / unit_weight * 1000).round)
+    elsif defective_quantity.to_f > 0 && unit_weight.to_f > 0
+      update_column(:defective_weight, (defective_quantity.to_f * unit_weight / 1000).round)
+    end
   end
 
   def calculate_unit_weight_or_total_weight

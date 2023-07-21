@@ -46,6 +46,7 @@ fr:
         supplier: fournisseur
       company:
         address: Address
+        allow_planned_downtime: Temps d'Arrêt planifiés à partir de la  Catégories de Temps d'Arrêt
         created_at: Crée le
         default_currency: Devise par default
         description: Description
@@ -1897,6 +1898,7 @@ fr:
         panel_heading: Modifier la catégorie de temps d'arrêt
       form:
         back: Retour
+        planned: Planifiée ?
       index:
         add_new_downtime_category: Ajouter une nouvelle catégorie de temps d'arrêt
         no_downtime_categories: Aucune catégorie de temps d'arrêt

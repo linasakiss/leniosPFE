@@ -46,6 +46,7 @@ pt:
         supplier: fornecedor
       company:
         address: Endereço
+        allow_planned_downtime: Tempos de inatividade planejados das categorias de tempo de inatividade
         created_at: Criou o
         default_currency: Moeda padrão
         description: Descrição
@@ -1897,6 +1898,7 @@ pt:
         panel_heading: Editar categoria de tempo de inatividade
       form:
         back: Voltar
+        planned: Palnificação ?
       index:
         add_new_downtime_category: Adicionar nova categoria de tempo de inatividade
         no_downtime_categories: Sem categorias de tempo de inatividade

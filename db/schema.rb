@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-
-ActiveRecord::Schema.define(version: 2023_07_19_213727) do
+ActiveRecord::Schema.define(version: 2023_07_19_223834) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -234,9 +233,6 @@ ActiveRecord::Schema.define(version: 2023_07_19_213727) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
-  end
-
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -288,6 +284,7 @@ ActiveRecord::Schema.define(version: 2023_07_19_213727) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.boolean "planned", default: false
     t.index ["name"], name: "index_downtime_categories_on_name", unique: true
   end
 

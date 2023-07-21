@@ -14,7 +14,7 @@
           </div>
         </div>
       <% end %>
-      <% @area = @workorder.machine.area %>
+      <% @area = @workorder.machine&.area %>
       <% @reference = @area ?  @area : @current_company %>
       <%= @reference.name %>
       <div class="row mb-0">

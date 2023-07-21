@@ -46,6 +46,7 @@ en:
         supplier: vendor
       company:
         address: Address
+        allow_planned_downtime: Planned Downtimes from Downtime Categories
         created_at: Created the
         default_currency: Currency
         description: Description
@@ -1897,6 +1898,7 @@ en:
         panel_heading: Edit Downtime Category
       form:
         back: Back
+        planned: planned ?
       index:
         add_new_downtime_category: Add new Downtime Category
         no_downtime_categories: No Downtime Categories

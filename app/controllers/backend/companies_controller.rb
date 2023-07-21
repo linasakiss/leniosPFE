@@ -69,6 +69,7 @@ module Backend
         :reports_production_non_conformity_quantity,
         :reports_production_non_conformity_weight,
         :energy_data_unit,
+        :allow_planned_downtime,
         reports_excluded_user_ids: [],
         reports_excluded_machine_ids: [],
         reports_excluded_product_category_ids: []

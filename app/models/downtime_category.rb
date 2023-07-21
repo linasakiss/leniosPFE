@@ -3,6 +3,9 @@ class DowntimeCategory < ApplicationRecord
 
   has_many :downtimes, dependent: :nullify
   has_many :downtime_issues, dependent: :nullify
+  scope :unplanned, -> { where(planned: false) }
+  scope :planned, -> { where(planned: true) }
+
   has_many :area_downtime_categories, dependent: :nullify
   has_many :areas, through: :area_downtime_categories
 
