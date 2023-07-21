@@ -16,9 +16,15 @@
         <small><%= t('.in_production') %></small>
       </div>
       <div class="panel-body">
-        <div class="grid grid-cols-<%= @machine.current_operator_allocations.count %> text-center">
-          <% @machine.current_operator_allocations&.each do |allocation| %>
-            <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to, value: icon('person'), format: :small  %>
+        <div class="flex flex-wrap justify-center">
+          <% @machine.current_operator_allocations&.each_slice(6) do |allocations| %>
+            <div class="flex justify-between w-full">
+              <% allocations.each do |allocation| %>
+                <div class="w-1/6">
+                  <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to, value: icon('person'), format: :small  %>
+                </div>
+              <% end %>
+            </div>
           <% end %>
         </div>
         <div class="row center-align">
