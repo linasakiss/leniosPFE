@@ -20,7 +20,12 @@ module Ooe
     end
 
     def ooe
-      ((performance * quality * availability) / 10000).round(2)
+      ooe_formula = Formula.find_by(formula_type: 'Ooe')&.formula
+      if ooe_formula
+        instance_eval(ooe_formula)
+      else
+        ((performance * quality * availability) / 10000).round(2)
+      end
     end
 
     private
