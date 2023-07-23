@@ -17,7 +17,7 @@ module Manufacturing
       @shift = params[:shift_id].blank? ? Shift.current : Shift.find(params[:shift_id])
       team = Team.find_by(shift_id: params[:shift_id], area_id: params[:area_id])
       team&.team_resources&.each do |resource|
-        created_allocations = @operator_allocations.where(function_id: resource.function_id, machine_id: resource.machine_id)
+        created_allocations = @operator_allocations.joins(:operator_allocations_machines).where(function_id: resource.function_id, operator_allocations_machines: { machine_id: resource.machine_ids })
         Array.new([resource.number - created_allocations.count, 0].max) do |_i|
           @new_allocations << OperatorAllocation.new(machine_ids: resource.machine_ids, shift_id: params[:shift_id], function_id: resource.function_id, from: @shift.current_from, to: @shift.current_to)
         end
