@@ -74,7 +74,7 @@ class Odoo < Integration
       product_consumption = consumed_articles.select { |consumption| consumption[0][2]&.to_i == move_raw.product_id[0] }&.first&.second
       next if product_consumption.nil? || product_consumption&.zero? || (move_raw.quantity_done == product_consumption)
 
-      if move_raw.move_line_ids.count > 1
+      if move_raw.move_line_ids.count > 1 && move_raw.move_lines.sum(&:product_uom_qty) != 0
         rest = product_consumption
         move_raw.move_lines.each do |move_line|
           break if rest.zero? || rest.negative?
@@ -83,6 +83,8 @@ class Odoo < Integration
           move_line.update(qty_done: qty)
           rest -= qty
         end
+      elsif move_raw.move_lines.sum(&:product_uom_qty).zero?
+        move_raw.move_lines.first.update(qty_done: product_consumption)
       else
         move_raw.update(quantity_done: product_consumption)
       end

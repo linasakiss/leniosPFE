@@ -171,7 +171,7 @@ fr:
       order:
         beautiful_number: Numéro
         customer: Client
-        delivery_geolocation: LocaQté Conformelisation de livraison
+        delivery_geolocation: Localisation de livraison
         demand_line_items: Articles commandés
         duedate: Délais
         note: Notice
