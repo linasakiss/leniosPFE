@@ -83,7 +83,7 @@ class Odoo < Integration
           move_line.update(qty_done: qty)
           rest -= qty
         end
-      elsif move_raw.move_lines.sum(&:product_uom_qty).zero?
+      elsif move_raw.move_line_ids.count > 1 && move_raw.move_lines.sum(&:product_uom_qty).zero?
         move_raw.move_lines.first.update(qty_done: product_consumption)
       else
         move_raw.update(quantity_done: product_consumption)
