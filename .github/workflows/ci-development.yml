@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v2
       with:
         fetch-depth: 1
     - uses: ruby/setup-ruby@v1
@@ -38,7 +38,11 @@ jobs:
       run: bundle exec rake assets:precompile
     - name: Run RuboCop
       run: bundle exec rubocop --parallel
-    - uses: nanasess/setup-chromedriver@master
+    - uses: nanasess/setup-chromedriver@v2.0.0
+      with:
+        # TODO: Unpin when nanasess/setup-chromedriver#190 is fixed:
+        #       https://github.com/nanasess/setup-chromedriver/issues/190
+        chromedriver-version: '114.0.5735.90'
     - name: i18n checks
       run: bundle exec i18n-tasks health
     - name: PostgreSql
@@ -67,6 +71,7 @@ jobs:
         name: rspec-screenshots
         path: tmp/screenshots
     - name: Build Docker Image
+      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
       run: |
         export IMG_VERSION=`echo "$GITHUB_REF" | sed -e 's|refs/||g' -e 's|/|_|g' -e 's|heads_||g' -e 's|_merge||g'`
         make build
