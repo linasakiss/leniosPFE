@@ -17,11 +17,11 @@ module Integrations
         end
 
         def client
-          @client ||= Integrations::Odoo::Client.new(odoo_integration.url, odoo_integration.db, odoo_integration.username, odoo_integration.password, odoo_integration)
+          @client = Integrations::Odoo::Client.new(odoo_integration.url, odoo_integration.db, odoo_integration.username, odoo_integration.password, odoo_integration)
         end
 
         def self.client
-          @client ||= Integrations::Odoo::Client.new(odoo_integration.url, odoo_integration.db, odoo_integration.username, odoo_integration.password)
+          @client = Integrations::Odoo::Client.new(odoo_integration.url, odoo_integration.db, odoo_integration.username, odoo_integration.password)
         end
 
         def odoo_integration
