@@ -1,0 +1,35 @@
+<% content_for :breadcrumb do %>  
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.machines.index'), operators_path %>
+    <%= bc_link t('backend.breadcrumb.machines.import_machines') %>
+<% end %>
+
+<div class="row">
+  <br>
+  <div class="col s12 m8 offset-m2">
+    <div class="panel mb-4">
+      <div class="panel-heading">
+        <h4> <%= t('.title') %> </h4>
+      </div>
+      <div class="panel-body">
+        <%= form_with scope: :machines_import, url: machines_path, class: 'my-4 text-center' do |f| %>
+          <button type="button" id="import-opeators-button" class="btn mt-4" onclick="importData()">
+            <%= t('.import') %>
+          </button>
+        <% end %>
+      </div>
+    </div>
+    <%= link_to t('.back'), machines_path, class: 'dark:text-gray-300' %>
+  </div>
+</div>
+<script>
+  function importData() {
+    useCsvPlugin({
+      importerKey: "68ae3766-bb3c-47eb-bd67-a3e6217c7544",
+      user: { userId: "<%= current_user.uuid %>" },
+      metadata: { 
+        subdomain: "<%= @current_company.subdomain %>"
+      }
+    });
+  }
+</script>

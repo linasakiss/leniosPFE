@@ -692,6 +692,7 @@ en:
         dashboard: Dashboard
         edit: Edit
         edit_downtime: Edit stop
+        import_machines: Import
         index: Stations
       new: To add
       oee: OEE
@@ -699,6 +700,7 @@ en:
       operator_allocations:
         index: Crew/Operators Allowance
       operators:
+        import_operators: Import
         index: Operators
       orders:
         board: Orders Board
@@ -1970,6 +1972,7 @@ en:
         panel_heading: Edit station
       index:
         add_machine: Add machine
+        import_machines: Import Machines by xls or csv file
         panel_heading: List of Machines / Lines / Workstations
       new:
         back: Return
@@ -1986,6 +1989,11 @@ en:
       update:
         alert: A problem has occurred, the Workstation / Machine has not been modified
         notice: Station / channel has been changed successfully
+    machines_imports:
+      new:
+        back: Return
+        import: Import
+        title: Import Machines from External File
     operator_allocations:
       index:
         allocate_operators: Team Allocation & Operators
@@ -2038,8 +2046,14 @@ en:
         back: Feedback
       index:
         confirm_delete: Are you sure you want to delete this Operator?
+        import_operators: Import Operators from xls or csv file
         new_operator: Add an Operator
         operators: Operators
+    operators_imports:
+      new:
+        back: Return
+        import: Import
+        title: Import Operators from External File
     productions:
       consumed_articles:
         nothing_consumed: No items consumed

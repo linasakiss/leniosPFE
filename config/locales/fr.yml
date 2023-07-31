@@ -692,6 +692,7 @@ fr:
         dashboard: Dashboard
         edit: Modifier
         edit_downtime: Modifier l'arrêt
+        import_machines: Importer
         index: Stations
       new: Ajouter
       oee: TRS
@@ -699,6 +700,7 @@ fr:
       operator_allocations:
         index: Allocation d'équipe / opérateurs
       operators:
+        import_operators: Importer
         index: Opérateurs
       orders:
         board: Tableaux De Commandes
@@ -1970,6 +1972,7 @@ fr:
         panel_heading: Modifier la station
       index:
         add_machine: Ajouter une machine
+        import_machines: Importer des machines par fichier xls ou csv
         panel_heading: Liste des Postes de Charge / Chaines
       new:
         back: Retour
@@ -1986,6 +1989,11 @@ fr:
       update:
         alert: Un problème est survenu, la Station / chaine n'a pas été modifiée
         notice: Station / chaine a été modifiée avec succès
+    machines_imports:
+      new:
+        back: Retour
+        import: Importer
+        title: Importer des machines à partir d'un fichier externe
     operator_allocations:
       index:
         allocate_operators: Allocation d'équipe & Opérateurs
@@ -2038,8 +2046,14 @@ fr:
         back: Retour
       index:
         confirm_delete: Etes-vous sure de vouloir supprimer cet Opérateur ?
+        import_operators: Importer des opérateurs à partir d'un fichier xls ou csv
         new_operator: Ajouter un Opérateur
         operators: Opérateurs
+    operators_imports:
+      new:
+        back: Retour
+        import: Importer
+        title: Importer des opérateurs à partir d'un fichier externe
     productions:
       consumed_articles:
         nothing_consumed: Aucuns articles consommés

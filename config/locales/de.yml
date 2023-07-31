@@ -692,6 +692,7 @@ de:
         dashboard: Dashboard
         edit: Bearbeiten
         edit_downtime: Ausfallzeit bearbeiten
+        import_machines: Importieren
         index: Stationen
       new: Hinzufügen
       oee: OEE
@@ -699,6 +700,7 @@ de:
       operator_allocations:
         index: Zulage für Besatzung/Betreiber
       operators:
+        import_operators: Importieren
         index: Betreiber
       orders:
         board: Bestellungen
@@ -1970,6 +1972,7 @@ de:
         panel_heading: Station bearbeiten
       index:
         add_machine: Anlage hinzufügen
+        import_machines: Importieren Sie Maschinen per XLS- oder CSV-Datei
         panel_heading: Liste der Stationen / Maschinen
       new:
         back: Zurück
@@ -1986,6 +1989,11 @@ de:
       update:
         alert: Ein Problem ist aufgetreten, die Station / Kette wurde nicht geändert
         notice: Station / Kette wurde erfolgreich geändert
+    machines_imports:
+      new:
+        back: Zurückkehren
+        import: Importieren
+        title: Importieren Sie Maschinen aus einer externen Datei
     operator_allocations:
       index:
         allocate_operators: Teamzuteilung und Operatoren
@@ -2038,8 +2046,14 @@ de:
         back: Rückmeldung
       index:
         confirm_delete: Sind Sie sicher, dass Sie diesen Operator löschen möchten?
+        import_operators: Importieren Sie Operatoren aus einer XLS- oder CSV-Datei
         new_operator: Fügen Sie einen Operator hinzu
         operators: Betreiber
+    operators_imports:
+      new:
+        back: Zurückkehren
+        import: Importieren
+        title: Operatoren aus externer Datei importieren
     productions:
       consumed_articles:
         nothing_consumed: Kein Material verbraucht

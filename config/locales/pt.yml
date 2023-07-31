@@ -692,6 +692,7 @@ pt:
         dashboard: Painel
         edit: Editar
         edit_downtime: Editar parada
+        import_machines: Importar
         index: Estações
       new: Adicionar
       oee: TRS
@@ -699,6 +700,7 @@ pt:
       operator_allocations:
         index: Subsídio de tripulação/operadores
       operators:
+        import_operators: Importar
         index: operadores
       orders:
         board: Painéis de controle
@@ -1970,6 +1972,7 @@ pt:
         panel_heading: Editar estação
       index:
         add_machine: Adicionar máquina
+        import_machines: Importar máquinas por arquivo xls ou csv
         panel_heading: Lista de Estações / Canais
       new:
         back: Retornar
@@ -1986,6 +1989,11 @@ pt:
       update:
         alert: Ocorreu um problema, a Estação/canal não foi modificada
         notice: A estação/canal foi alterado com sucesso
+    machines_imports:
+      new:
+        back: Retornar
+        import: Importar
+        title: Importar Máquinas de Arquivo Externo
     operator_allocations:
       index:
         allocate_operators: Alocação de Equipe e Operadores
@@ -2038,8 +2046,14 @@ pt:
         back: Opinião
       index:
         confirm_delete: Tem certeza de que deseja excluir este Operador?
+        import_operators: Importar operadores de arquivo xls ou csv
         new_operator: Adicionar um Operador
         operators: operadores
+    operators_imports:
+      new:
+        back: Retornar
+        import: Importar
+        title: Importar Operadores de Arquivo Externo
     productions:
       consumed_articles:
         nothing_consumed: Nenhum item consumido

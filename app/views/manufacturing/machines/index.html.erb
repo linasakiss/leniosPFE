@@ -7,8 +7,9 @@
 <% content_for :subnav do %> 
     <%= render 'partials/subnav_search', path: machines_path %>
     
-    <div class="center-align">
+    <div class="center-align flex">
         <%= render 'partials/subnav_link', path: new_machine_path, text: t('.add_machine'), icon_key: 'add_circle_outline' %>
+        <%= link_to icon('upload'), new_machines_import_path, class: "btn-floating waves-effect waves-light btn ml-2 tooltipped", "data-position": "bottom", "data-tooltip": t('.import_machines') %>
     </div>
 <% end %>
 

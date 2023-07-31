@@ -1,0 +1,35 @@
+<% content_for :breadcrumb do %>  
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.operators.index'), operators_path %>
+    <%= bc_link t('backend.breadcrumb.operators.import_operators') %>
+<% end %>
+
+<div class="row">
+  <br>
+  <div class="col s12 m8 offset-m2">
+    <div class="panel mb-4">
+      <div class="panel-heading">
+        <h4> <%= t('.title') %> </h4>
+      </div>
+      <div class="panel-body">
+        <%= form_with scope: :operators_import, url: operators_path, class: 'my-4 text-center' do |f| %>
+          <button type="button" id="import-opeators-button" class="btn mt-4" onclick="importData()">
+            <%= t('.import') %>
+          </button>
+        <% end %>
+      </div>
+    </div>
+    <%= link_to t('.back'), operators_path, class: 'dark:text-gray-300' %>
+  </div>
+</div>
+<script>
+  function importData() {
+    useCsvPlugin({
+      importerKey: "5a3f2fdb-208a-486c-8cc7-55d2ba91f8b7",
+      user: { userId: "<%= current_user.uuid %>" },
+      metadata: { 
+        subdomain: "<%= @current_company.subdomain %>"
+      }
+    });
+  }
+</script>

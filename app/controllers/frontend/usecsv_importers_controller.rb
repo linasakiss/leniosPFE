@@ -50,6 +50,50 @@ module Frontend
       render json: {}, status: :ok
     end
 
+    def import_operators
+      operators = operators_params['rows'].map do |operator|
+        operator['created_at'] = Time.zone.now
+        operator['updated_at'] = Time.zone.now
+        operator
+      end
+      valid_operators = []
+      invalid_operators = []
+
+      operators.each do |operator|
+        if Operator.new(operator).valid?
+          valid_operators << operator
+        else
+          invalid_operators << operator
+        end
+      end
+
+      result = Operator.insert_all(valid_operators) if valid_operators.present?
+      logger.info result
+      render json: {}, status: :ok
+    end
+
+    def import_machines
+      machines = machines_params['rows'].map do |machine|
+        machine['created_at'] = Time.zone.now
+        machine['updated_at'] = Time.zone.now
+        machine
+      end
+
+      valid_machines = []
+      invalid_machines = []
+      machines.each do |machine|
+        if Machine.new(machine).valid?
+          valid_machines << machine
+        else
+          invalid_machines << machine
+        end
+      end
+
+      result = Machine.insert_all(valid_machines) if valid_machines.present?
+      logger.info result
+      render json: {}, status: :ok
+    end
+
     private
 
     def products_params
@@ -58,6 +102,14 @@ module Frontend
 
     def portal_order_items_params
       params.require(:usecsv_importer).permit(rows: %i[reference code quantity], user: {}, metadata: {})
+    end
+
+    def operators_params
+      params.require(:usecsv_importer).permit(rows: %i[number full_name], user: {}, metadata: {})
+    end
+
+    def machines_params
+      params.require(:usecsv_importer).permit(rows: %i[name description reference], user: {}, metadata: {})
     end
 
     def data
