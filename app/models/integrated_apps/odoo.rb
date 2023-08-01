@@ -98,7 +98,13 @@ class Odoo < Integration
     mo.update(qty_producing: workorder.produced_quantity) if workorder&.product&.reference && workorder&.order&.reference
     if workorder.consumed_articles_without_waste.blank?
       mo.move_raws.each do |move_raw|
-        move_raw.update(quantity_done: 0)
+        if move_raw.move_line_ids.count > 1
+          move_raw.move_lines.each do |move_line|
+            move_line.update(quantity_done: 0)
+          end
+        else
+          move_raw.update(quantity_done: 0)
+        end
       end
     else
       push_consumed_articles(workorder.consumed_articles_without_waste, mo)
@@ -111,7 +117,7 @@ class Odoo < Integration
   end
 
   def on_waste_update_callbacks(waste)
-    return unless waste&.production&.workorder&.reference && waste&.product&.reference
+    return unless waste&.production&.workorder&.reference && waste&.product&.reference && Integrations::Odoo::Models::Product.find(waste.product.reference&.to_i)
 
     odoo_waste = Integrations::Odoo::Models::Scrap.find_or_create_by(name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", production_id: waste.production.workorder.reference.to_i, product_id: waste.product.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference&.to_i).uom_id[0])
     odoo_waste.update(scrap_qty: waste.quantity, date_done: waste.production.date.strftime('%Y-%m-%d %H:%M:%S'), state: 'done', scrap_location_id: scrap_location_id)
