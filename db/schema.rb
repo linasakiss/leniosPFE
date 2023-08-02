@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_07_19_223834) do
+ActiveRecord::Schema.define(version: 2023_08_02_175825) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -819,12 +819,10 @@ ActiveRecord::Schema.define(version: 2023_07_19_223834) do
   create_table "team_resources", force: :cascade do |t|
     t.bigint "function_id", null: false
     t.integer "number"
-    t.bigint "machine_id", null: false
     t.bigint "team_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["function_id"], name: "index_team_resources_on_function_id"
-    t.index ["machine_id"], name: "index_team_resources_on_machine_id"
     t.index ["team_id"], name: "index_team_resources_on_team_id"
   end
 
@@ -1068,7 +1066,6 @@ ActiveRecord::Schema.define(version: 2023_07_19_223834) do
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "team_resources", "functions"
-  add_foreign_key "team_resources", "machines"
   add_foreign_key "team_resources", "teams"
   add_foreign_key "team_resources_machines", "machines"
   add_foreign_key "team_resources_machines", "team_resources"
