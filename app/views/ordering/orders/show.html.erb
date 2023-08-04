@@ -7,7 +7,7 @@
 <div class="container">
   <div class="panel">
     <div class="card center-align">
-      <%= render 'order_extended', order: @order %>
+      <%= render 'order_extended', order: @order if @order %>
     </div>
 
   </div>

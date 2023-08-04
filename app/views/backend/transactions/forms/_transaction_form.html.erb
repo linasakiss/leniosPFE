@@ -127,11 +127,11 @@
 
   <div class="actions">
     <% if transaction_type == 'in' %>
-      <%= button_tag icon('add_box', 'left') + 'Entrée en stock', class: 'btn' %>
+      <%= button_tag icon('add_box', 'left') + t('.entry_in_stock'), class: 'btn' %>
     <% elsif transaction_type == 'out' %>
-      <%= button_tag icon('indeterminate_check_box', 'left') + 'Sortie de stock', class: 'btn red accent-2' %>
+      <%= button_tag icon('indeterminate_check_box', 'left') + t('.out_of_stock'), class: 'btn red accent-2' %>
     <% elsif transaction_type == 'transfert' %>
-      <%= button_tag icon('swap_horiz', 'left') + 'transfert vers un autre stock', class: 'btn amber lighten-2' %>
+      <%= button_tag icon('swap_horiz', 'left') + t('.transfer_to_another_stock'), class: 'btn amber lighten-2' %>
     <% end %>
   </div>
 

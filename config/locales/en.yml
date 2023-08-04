@@ -1143,9 +1143,12 @@ en:
         transaction_form:
           choose_order: choose order
           date: Date
+          entry_in_stock: Entry in Stock
+          out_of_stock: Out of Stock
           quantity: quantities
           select_product: Choose item
           submit_btn: To confirm
+          transfer_to_another_stock: Transfer to Another Stock
           transfert_note: Internal transfer to
       index:
         all_transactions: All movements

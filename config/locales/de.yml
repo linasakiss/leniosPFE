@@ -1143,9 +1143,12 @@ de:
         transaction_form:
           choose_order: Bestellung wählen
           date: Datum
+          entry_in_stock: Eintrag im Lager
+          out_of_stock: Ausverkauft
           quantity: Menge
           select_product: Artikel auswählen
           submit_btn: Bestätigen
+          transfer_to_another_stock: In eine andere Aktie übertragen
           transfert_note: Interner Warentransfer an
       index:
         all_transactions: Alle Bewegungen

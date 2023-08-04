@@ -1143,9 +1143,12 @@ pt:
         transaction_form:
           choose_order: escolha o pedido
           date: Encontro
+          entry_in_stock: Entrada em Estoque
+          out_of_stock: Fora de estoque
           quantity: quantidades
           select_product: Escolher item
           submit_btn: Confirmar
+          transfer_to_another_stock: Transferência para outro estoque
           transfert_note: Transferência interna para
       index:
         all_transactions: Todos os movimentos
