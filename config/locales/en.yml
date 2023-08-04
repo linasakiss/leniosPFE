@@ -2638,6 +2638,7 @@ en:
         back: Return
         error: We are preventing you from uploading your file, please try again by selecting the file again
         import: Import
+        import_with_bom: Import With BOMs
         title: Import Products From an External File
     warehouses:
       overview:

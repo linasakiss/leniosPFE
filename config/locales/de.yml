@@ -2638,6 +2638,7 @@ de:
         back: Zurück
         error: Wir konnten Ihre Datei leider nicht hochladen. Bitte versuchen Sie es noch einmal, indem Sie die Datei erneut auswählen.
         import: Importieren
+        import_with_bom: Mit Stücklisten importieren
         title: Artikel aus einer externen Datei importieren
     warehouses:
       overview:

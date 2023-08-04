@@ -42,9 +42,22 @@
                 <span> <b>  <%= f.label :is_final_product, t('activerecord.attributes.product.is_final_product') %></b></span>
             </label>
           </div>
-          <button type="button" id="import-products-button" class="btn mt-4" onclick="importData()">
-            <%= t('.import') %>
-          </button>
+
+          <div class="row">
+            <div class="col s12 m6 offset-m3">
+              <button type="button" id="import-products-button" class="btn mt-4" onclick="importData()">
+                <%= t('.import') %>
+              </button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col s12 m6 offset-m3">
+              <label>
+                <input type="checkbox" id="import-with-bom">
+                <span><b><%= t('.import_with_bom') %></b></span>
+              </label>
+            </div>
+          </div>
         <% end %>
       </div>
     </div>
@@ -56,8 +69,11 @@
     var is_component = document.querySelector('#is-component').checked;
     var is_semi_finished = document.querySelector('#is-semi-finished').checked;
     var is_final_product = document.querySelector('#is-final-product').checked;
+    var import_with_bom = document.querySelector('#import-with-bom').checked;
+    var import_key = import_with_bom ? "9db383c3-1eb8-4539-8ace-48e5812a3b2a" : "3ef04d6a-eeac-41ca-ad02-6f66685ec577";
+
     useCsvPlugin({
-      importerKey: "3ef04d6a-eeac-41ca-ad02-6f66685ec577",
+      importerKey: import_key,
       user: { userId: "<%= current_user.uuid %>" },
       metadata: { 
         subdomain: "<%= @current_company.subdomain %>",

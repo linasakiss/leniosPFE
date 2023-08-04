@@ -72,6 +72,26 @@ module Frontend
       render json: {}, status: :ok
     end
 
+    def import_associations
+      associations_params['rows'].map do |product|
+        final_product = Product.find_or_initialize_by(reference: product['reference'])
+        final_product.name = product['name']
+        final_product.code = product['code']
+        final_product.is_final_product = true
+        final_product.save! if final_product.changed?
+
+        component = Product.find_or_initialize_by(reference: product['nomenclature_reference'])
+        component.name = product['nomenclature_name']
+        component.code = product['nomenclature_code']
+        component.save! if component.changed?
+        association = Association.find_or_initialize_by(final_product_id: final_product.id, component_id: component.id)
+        association.proportion = product['proportion'].to_f / product['total_proportion'] if product['total_proportion'].to_f.positive? && product['proportion'].to_f.positive?
+        association.unit = product['nomenclature_unit']
+        association.save! if association.changed?
+      end
+      render json: {}, status: :ok
+    end
+
     def import_machines
       machines = machines_params['rows'].map do |machine|
         machine['created_at'] = Time.zone.now
@@ -110,6 +130,10 @@ module Frontend
 
     def machines_params
       params.require(:usecsv_importer).permit(rows: %i[name description reference], user: {}, metadata: {})
+    end
+
+    def associations_params
+      params.require(:usecsv_importer).permit(rows: %i[name reference code proportion nomenclature_name nomenclature_reference nomenclature_code total_proportion nomenclature_unit], user: {}, metadata: {})
     end
 
     def data

@@ -36,6 +36,7 @@ Rails.application.routes.draw do
           post 'import_portal_order_items'
           post 'import_operators'
           post 'import_machines'
+          post 'import_assocaition'
         end
       end
     end
