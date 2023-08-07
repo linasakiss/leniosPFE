@@ -10,6 +10,14 @@ class Batch < ApplicationRecord
 
   scope :available, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).order(id: :asc) }
   scope :unavailable, -> { includes(:product, :supplier).where('batches.quantity <= ?', 0).order(id: :asc) }
+  store :details, coder: JSON
+
+  has_one_attached :qr_code
+
+  after_create :generate_qr
+  def generate_qr
+    GenerateQr.new(self).call
+  end
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

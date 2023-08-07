@@ -37,6 +37,7 @@ en:
         variable_consumption: Variable Consumption
         wastable: Presence Of Waste
       batch:
+        QR_code: QR code
         expiration_date: Expiration date
         locked_quantity: Qty Allocated
         number: Batch No.
@@ -636,6 +637,7 @@ en:
       update:
         notice: Settings have been saved successfully!
     breadcrumb:
+      add_packaging: Add Packaging
       add_sensor: add sensor
       app:
         edit: Edit
@@ -668,6 +670,7 @@ en:
         edit: Edit
         index: Delivery notes
         new: create a delivery note
+      details_packaging: Details Packaging
       downtime_categories:
         index: Downtime Categories
       downtime_issues:
@@ -907,6 +910,46 @@ en:
           view_attached_file: Show document
       update:
         notice: Operation updated successfully
+    packagings:
+      create:
+        notice: Packaging has been successfully added
+      destroy:
+        notice: Packaging successfully removed
+      destroy_properties:
+        product_updated: Packaging updated
+      form:
+        add_packaging: Add packaging
+        cancel: Back
+        choose_a_type: Choose a type
+        name: Name
+        quantity: Quantity
+      header:
+        delete: Delete
+        edit: Edit
+        name: Name
+        packaging_type: Type
+        quantity: Quantity
+      index:
+        confirmation_message: Are you sure ?
+        items: Items
+      packagings:
+        add_packaging: Add packaging
+        add_properties: Add Propreties
+        confirmation_message: Are you sure ?
+        details_packaging: Details Packaging
+        packaging_type: Type
+        product_packaging: Product Packaging
+        properties: Propreties
+        properties_placeholder: Example :number of pieces
+        quantity: Quantity
+        value: Value
+      show:
+        details_packaging: Details Packaging
+        name: Name
+        quantity: Quantity
+        type: Type
+      update:
+        notice: Packaging successfully updated
     pages:
       foreign_portals:
         supplier_portals: List of Portals (Providers)
@@ -2025,6 +2068,7 @@ en:
         this_product_has_no_components_defined: Product nomenclature not defined
         update_production: Update Production
       production_workorder:
+        add_packaging: Add packaging
         add_production: " Add production"
         back: return
         needed_material: Necessary items

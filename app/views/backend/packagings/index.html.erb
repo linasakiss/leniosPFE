@@ -1,0 +1,31 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
+  <%= bc_link t('backend.breadcrumb.details_packaging'), product_packagings_path %>
+<% end %>
+<div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.items') %> <span class="badge">total <%= @packagings.count %></span></h4>
+    </div>
+    <div class="panel-body">
+      <table class="responsive-table highlight absloute">
+          <%= render 'header'%>
+          <tbody id="alert-configurations-table-body">
+              <% @packagings.each do |packaging| %>
+              <tr>
+                  <td><%= link_to packaging.name, product_packaging_url(packaging.product, packaging) %></td>
+                  <td><%= packaging.quantity %></td>
+                  <td><%= packaging.packaging_type %></td>
+                  <td>
+                  <%= link_to icon('edit'), edit_product_packaging_path(packaging.product, packaging), class: "btn-floating blue accent-1" %>
+                  </td>
+                  <td>
+                  <%= link_to icon('delete'), product_packaging_path(packaging.product, packaging), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+                  </td>
+              </tr>
+              <% end %>
+          </tbody>
+      </table>
+    </div>
+</div>
+
+

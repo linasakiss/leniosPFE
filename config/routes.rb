@@ -242,6 +242,9 @@ Rails.application.routes.draw do
 
       resources :products do
         resources :prices
+        resources :packagings do
+          delete 'destroy_properties', on: :member
+        end
         member do
           get 'prices/buy/new', to: 'prices#new_buy'
           get 'price_history'
@@ -453,6 +456,7 @@ Rails.application.routes.draw do
           get 'new_production_modal', format: :js
           get 'schedule_workorder'
           post 'auto_generate_subworkorders'
+          patch 'add_packaging/:packaging_id', to: 'workorders#add_packaging', as: :add_packaging
         end
 
         collection do

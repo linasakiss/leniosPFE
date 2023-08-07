@@ -1,0 +1,25 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
+  <%= bc_link t('backend.breadcrumb.details_packaging'), product_packagings_path %>
+    <%= bc_link @packaging.name %>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading text-center">
+    <h4> <%= t('.details_packaging') %> : <span> <%= @packaging.name %>  </span> </h4>
+  </div>
+  <div class="panel-body m-8">
+    <div class="row">
+      <span class="text-xl"> <b> <%= t('.name') %> : </b> </span>
+      <%= @packaging.name %> 
+    </div>
+    <div class="row">
+      <span class="text-xl"> <b> <%= t('.quantity') %> : </b> </span>
+      <%= @packaging.quantity %>
+    </div>
+    <div class="row">
+      <span class="text-xl"> <b> <%= t('.type') %> : </b> </span>
+        <%= @packaging.packaging_type %>
+    </div>
+  </div>
+</div>

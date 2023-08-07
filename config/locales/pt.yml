@@ -37,6 +37,7 @@ pt:
         variable_consumption: Consumo Variável
         wastable: Presença de Resíduos
       batch:
+        QR_code: QR code
         expiration_date: Data de validade
         locked_quantity: Quantidade alocada
         number: Lote N º.
@@ -636,6 +637,7 @@ pt:
       update:
         notice: As configurações foram salvas com sucesso!
     breadcrumb:
+      add_packaging: Adicionar embalagem
       add_sensor: Adicionar sensor
       app:
         edit: Editar
@@ -668,6 +670,7 @@ pt:
         edit: Editar
         index: Notas de entrega
         new: criar uma guia de entrega
+      details_packaging: Detalhes da embalagem
       downtime_categories:
         index: Categorias de tempo de inatividade
       downtime_issues:
@@ -907,6 +910,46 @@ pt:
           view_attached_file: Mostrar documento
       update:
         notice: Operação atualizada com sucesso
+    packagings:
+      create:
+        notice: A embalagem foi adicionada com sucesso
+      destroy:
+        notice: Embalagem removida com sucesso
+      destroy_properties:
+        product_updated: Produto atualizado
+      form:
+        add_packaging: Adicionar embalagem
+        cancel: Voltar
+        choose_a_type: Escolher um tipo
+        name: Nome
+        quantity: Quantidade
+      header:
+        delete: Eliminar
+        edit: Editar
+        name: Nome
+        packaging_type: Tipo
+        quantity: Quantidade
+      index:
+        confirmation_message: Tem a certeza?
+        items: Artigos
+      packagings:
+        add_packaging: Adicionar embalagem
+        add_properties: Adicionar propriedades
+        confirmation_message: Tem a certeza?
+        details_packaging: detalhes da embalagem
+        packaging_type: Tipo
+        product_packaging: Embalagem do produto
+        properties: Propriedades
+        properties_placeholder: Exemplo :número de peças
+        quantity: Quantidade
+        value: Valor
+      show:
+        details_packaging: Detalhes da embalagem
+        name: Nome
+        quantity: Quantidade
+        type: Tipo
+      update:
+        notice: Embalagem actualizada com sucesso
     pages:
       foreign_portals:
         supplier_portals: Lista de Portais (Provedores)
@@ -2025,6 +2068,7 @@ pt:
         this_product_has_no_components_defined: Nomenclatura do produto não definida
         update_production: Atualizar Produção
       production_workorder:
+        add_packaging: Adicionar Embalagem
         add_production: " Adicionar produção"
         back: Retorna
         needed_material: Itens necessários

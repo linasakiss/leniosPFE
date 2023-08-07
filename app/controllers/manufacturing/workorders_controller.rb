@@ -177,6 +177,14 @@ module Manufacturing
       end
     end
 
+    def add_packaging
+      packaging = Packaging.find(params[:packaging_id])
+      workorder = Workorder.find(params[:id])
+      @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id)
+      @batch.update(number: @batch.number_from_id, details: { product_name: workorder.product.name, number: @batch.number_from_id, order_name: workorder.order.beautiful_number, quantity: packaging.quantity, production_date: Time.zone.now })
+      @batch.save
+    end
+
     private
 
     def set_workorder

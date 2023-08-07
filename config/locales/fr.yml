@@ -37,6 +37,7 @@ fr:
         variable_consumption: Consommation Variable
         wastable: Présence De Déchets
       batch:
+        QR_code: QR code
         expiration_date: Date d'expiration
         locked_quantity: Qté Allouée
         number: N du Lot
@@ -636,6 +637,7 @@ fr:
       update:
         notice: Les paramètres ont été sauvegardés avec succés!
     breadcrumb:
+      add_packaging: Ajouter Embalage
       add_sensor: Ajouter capteur
       app:
         edit: Modifier
@@ -668,6 +670,7 @@ fr:
         edit: Modifier
         index: Bons de livraison
         new: créer un bon de Livraison
+      details_packaging: Détails d'emballage
       downtime_categories:
         index: Catégories de temps d'arrêt
       downtime_issues:
@@ -907,6 +910,46 @@ fr:
           view_attached_file: Afficher le document
       update:
         notice: Opération mise à jour avec succés
+    packagings:
+      create:
+        notice: Conditionnement a été ajoutée avec succés
+      destroy:
+        notice: Conditionnement supprimée avec succés
+      destroy_properties:
+        product_updated: Conditionnement a été mis à jour avec succés
+      form:
+        add_packaging: Ajouter Conditionnement
+        cancel: Retour
+        choose_a_type: Choisir un type
+        name: Nom
+        quantity: Quantité
+      header:
+        delete: Supprimer
+        edit: Modifier
+        name: Nom
+        packaging_type: Type
+        quantity: Quantité
+      index:
+        confirmation_message: Êtes-vous sûr ?
+        items: Articles
+      packagings:
+        add_packaging: Ajouter Conditionnement
+        add_properties: Ajouter Propriétés
+        confirmation_message: Êtes-vous sûr ?
+        details_packaging: Détails de conditionnement
+        packaging_type: Type
+        product_packaging: Conditionnement de produit
+        properties: Propriétés
+        properties_placeholder: Exemple :nombre des pièces
+        quantity: Quantité
+        value: Valeur
+      show:
+        details_packaging: Détails de conditionnement
+        name: Nom
+        quantity: Quantité
+        type: Type
+      update:
+        notice: Conditionnement mise à jour avec succés
     pages:
       foreign_portals:
         supplier_portals: Liste des Portails (Fournisseurs)
@@ -2025,6 +2068,7 @@ fr:
         this_product_has_no_components_defined: Nomenclature du produit non définit
         update_production: Mettre à jour la Production
       production_workorder:
+        add_packaging: Ajouter Conditionnement
         add_production: " Ajouter une production"
         back: retour
         needed_material: Articles nécessaires

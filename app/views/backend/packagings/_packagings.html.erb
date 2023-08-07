@@ -1,0 +1,101 @@
+<div class="panel" id="packaging-panel">
+  <div class="panel-heading">
+    <h4><%= t('.product_packaging') %></h4>
+    <div class="action-box">
+      <%= link_to icon('list_alt'), product_packagings_path(product_id: product.id), class: "btn-floating bg-amber-400 accent-1" %>
+    </div>
+  </div>
+  <div class="panel-body center-align">
+    <div class="row">
+      <%= render 'partials/subnav_link', path: new_product_packaging_path(product_id: product.id), text: t('.add_packaging'), icon_key: 'add_circle' %>
+      <% product.packagings.order(:created_at).each do |packaging| %>
+        <div class="border">
+          <b><%= t('.details_packaging') %> : <%= packaging.name %> </p> </b>
+          <p>  <%= t('.quantity') %> : <%= packaging.quantity %></p>
+          <p>  <%= t('.packaging_type') %> : <%= packaging.packaging_type %></p>
+        </div>
+
+        <div class="properties">
+          <%= form_for [product, packaging] do |f| %>
+            <%= f.fields_for :properties do |p| %>
+              <% packaging.properties&.each do |k, v| %>
+                <div class="row valign-wrapper properties">
+                  <div class="col s8">
+                    <dl class="info-caption">
+                      <dt><span class="key-field"><%= v %></span><%= p.hidden_field k, value: v, class: 'value-field center-align' %></dt>
+                      <dd><%=  k %></dd>
+                    </dl>
+                  </div>
+                  <div class="col s2">
+                    <%= icon('edit', "small cyan-text edit-properties") %>
+                    <%= f.submit 'ok', class: 'btn-floating light-green hide submit-edit' %>
+                  </div>
+                  <div class="col s2">
+                    <%= link_to icon('delete'), destroy_properties_product_packaging_path(packaging.product, packaging, properties: k), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+                  </div>
+                </div>
+              <% end %>
+            <% end %>
+          <% end %>
+        </div>
+        <a class= "waves-effect waves-light btn add-properties-btn"data-packaging-id="<%= packaging.id %>"><%= t('.add_properties') %></a>
+        <div class="new-properties-<%= packaging.id %> hide">
+          <%= form_for [product, packaging] do |f| %>
+            <div class="container">
+              <div class="row">
+                <%= f.fields_for :properties do |p| %>
+                  <div class="properties-field">
+                    <div class="input-field col s6">
+                      <input placeholder="<%= t('.properties_placeholder') %>" class="packaging_property" type="text">
+                      <%= f.label :code, t('.properties'), class: 'active' %>
+                    </div>
+                    <div class="input-field col s6" class="value-field">
+                      <%= p.text_field :keyboard, class: 'value' %>
+                      <%= p.label t('.value') %>
+                    </div>
+                    <% packaging.properties&.each do |k, v| %>
+                      <%= p.hidden_field k, value: v %>
+                    <% end %>
+                  </div>
+                <% end %>
+              </div>
+              <%= f.submit t('.add_properties'), class: 'waves-effect waves-light btn' %>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.packaging_property').change(function(){
+    var key = $(this).val();
+    $(this).closest('.properties-field').find('.value').attr('name', 'packaging[properties][' + key + ']');
+  });
+
+    $(".add-properties-btn").click(function(){
+      var packagingId = $(this).data('packaging-id');
+      $(".new-properties-" + packagingId).removeClass('hide');
+      $(this).hide();
+    });
+
+    $(".properties").hover(
+      function() {
+        $(this).addClass("z-depth-3");
+      }, function() {
+        $(this).removeClass("z-depth-3");
+      }
+    );
+
+    $("i.edit-properties").click(function(){
+      $(this).closest(".properties").find(".value-field").attr('type', '');
+      $(this).closest(".properties").find(".key-field").hide();
+      $(this).hide();
+      $(this).closest(".properties").find(".submit-edit").removeClass('hide');
+    });
+  });
+</script>
+
+

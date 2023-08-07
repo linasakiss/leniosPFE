@@ -1,0 +1,47 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
+  <%= bc_link t('backend.breadcrumb.add_packaging'), new_product_packaging_path %>
+<% end %>
+<%= form_for [@packaging.product, @packaging] do |f| %>
+  <% if @packaging.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@packaging.errors.count, "error") %> prohibited this app from being saved:</h2>
+      <ul>
+        <% @packaging.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="flex justify-center">
+    <div class="panel text-center">
+        <div class="panel-heading">
+        <h4><%= t('.add_packaging') %></h4>
+        </div>
+        <div class="panel-body text-center">
+        <div class="center-align">
+            <div class=" h-30 w-96"> 
+                <div class="input-field" >
+                    <i class="material-icons prefix">inventory_2</i>
+                    <%= f.label t(".name") %>
+                    <%= f.text_field :name%>
+                </div>
+                <div class="input-field" >
+                    <i class="material-icons prefix">production_quantity_limits</i>
+                    <%= f.label t(".quantity") %>
+                    <%= f.text_field :quantity%>
+                </div>
+            </div>
+        </div>
+        <div>
+            <%= f.label t(".choose_a_type") %>
+            <%= f.select(:packaging_type , Packaging::PACKAGING_TYPE, selected: @packaging.packaging_type) %>
+        </div>
+        <div class="actions">
+            <%= f.submit class: 'btn submit-transction-form' %>
+        </div> 
+        <%= link_to t(".cancel"), products_navigator_path(@packaging.product), class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
+    </div>
+  </div>
+<% end %>
+

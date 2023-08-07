@@ -37,6 +37,7 @@ de:
         variable_consumption: Variabler Verbrauch
         wastable: Vermeidbarer Ausschuss
       batch:
+        QR_code: QR code
         expiration_date: Ablaufdatum
         locked_quantity: Zugeordnete Menge
         number: Chargennummer
@@ -636,6 +637,7 @@ de:
       update:
         notice: Die Parameter wurden erfolgreich gespeichert!
     breadcrumb:
+      add_packaging: Verpackung hinzufügen
       add_sensor: Sensor hinzufügen
       app:
         edit: Bearbeiten
@@ -668,6 +670,7 @@ de:
         edit: Bearbeiten
         index: Lieferscheine
         new: Erstellen Sie einen Lieferschein
+      details_packaging: Details Verpackung
       downtime_categories:
         index: Ausfallzeitkategorien
       downtime_issues:
@@ -907,6 +910,46 @@ de:
           view_attached_file: Dokument anhängen
       update:
         notice: Vorgang erfolgreich aktualisiert
+    packagings:
+      create:
+        notice: Die Verpackung wurde erfolgreich hinzugefügt
+      destroy:
+        notice: Verpackung erfolgreich entfernt
+      destroy_properties:
+        product_updated: Produkt aktualisiert
+      form:
+        add_packaging: Verpackung hinzufügen
+        cancel: Zurück
+        choose_a_type: Wählen Sie einen Typ
+        name: Name
+        quantity: Menge
+      header:
+        delete: Löschen
+        edit: bearbeiten
+        name: Name
+        packaging_type: Typ
+        quantity: Menge
+      index:
+        confirmation_message: Sind Sie sicher?
+        items: Artikel
+      packagings:
+        add_packaging: Verpackung hinzufügen
+        add_properties: Eigenschaften hinzufügen
+        confirmation_message: Sind Sie sicher?
+        details_packaging: Details Verpackung
+        packaging_type: Typ
+        product_packaging: Produktverpackung
+        properties: Eigenschaften
+        properties_placeholder: Beispiel :Anzahl der Räume
+        quantity: Menge
+        value: Wert
+      show:
+        details_packaging: Details Verpackung
+        name: Name
+        quantity: Menge
+        type: Typ
+      update:
+        notice: Verpackung erfolgreich aktualisiert
     pages:
       foreign_portals:
         supplier_portals: Liste der Portale (Lieferanten)
@@ -2025,6 +2068,7 @@ de:
         this_product_has_no_components_defined: Stückliste / struktur undefiniert
         update_production: Produkion bearbeiten
       production_workorder:
+        add_packaging: Verpackung hinzufügen
         add_production: " Produktionsbericht hinzufügen"
         back: zurück
         needed_material: Benötigtes Material

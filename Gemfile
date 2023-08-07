@@ -171,3 +171,7 @@ gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
 gem 'redis', '~> 4.0'
 
 gem 'terser', '~> 1.1'
+
+gem 'rqrcode', '~> 2.2'
+
+gem 'chunky_png', '~> 1.4'
