@@ -9,6 +9,5 @@ class CreatePackagings < ActiveRecord::Migration[6.1]
 
       t.timestamps
     end
-    add_column :packagings, :product_id, :integer
   end
 end

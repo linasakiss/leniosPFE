@@ -234,9 +234,6 @@ ActiveRecord::Schema.define(version: 2023_08_04_085711) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
-  end
-
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -539,13 +536,13 @@ ActiveRecord::Schema.define(version: 2023_08_04_085711) do
   end
 
   create_table "packagings", force: :cascade do |t|
+    t.integer "product_id"
     t.string "name"
     t.string "packaging_type"
     t.jsonb "properties"
     t.float "quantity"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "product_id"
   end
 
   create_table "panels", force: :cascade do |t|
