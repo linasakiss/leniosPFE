@@ -1,2 +1,2 @@
-$('#order-modal').html("<%= j render 'order_extended', order: @order %>");
+$('#order-modal').html("<%= j render 'order_extended', order: @order if @order %>");
 
