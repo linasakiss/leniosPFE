@@ -4,7 +4,7 @@ module Backend
 
     # DEPRECATED !!
     def index
-      @warehouses = Warehouse.all.filtred_params(params).order(id: :asc)
+      @warehouses = Warehouse.undeleted_warehouse.filtred_params(params).order(id: :asc)
     end
 
     # TODO: Move to stock module

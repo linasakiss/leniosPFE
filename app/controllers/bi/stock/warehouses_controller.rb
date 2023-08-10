@@ -4,7 +4,7 @@ module Bi
       include BiHelper
 
       def index
-        @warehouses = Warehouse.all
+        @warehouses = Warehouse.undeleted_warehouse
         @warehouses_products_inbound_quantity = {}
         @warehouses_products_outbound_quantity = {}
         @warehouses_transactions = {}

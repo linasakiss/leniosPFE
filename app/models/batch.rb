@@ -45,7 +45,7 @@ class Batch < ApplicationRecord
 
   def available_on_warehouses
     warehouses = []
-    Warehouse.find_each do |warehouse|
+    Warehouse.undeleted_warehouse.find_each do |warehouse|
       quantity_in = warehouse.transactions.inbound.where(batch: self).sum(:quantity)
       quantity_out = warehouse.transactions.outbound.where(batch: self).sum(:quantity)
       warehouse.available_batch_quantity = quantity_in - quantity_out

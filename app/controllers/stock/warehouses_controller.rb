@@ -1,7 +1,7 @@
 module Stock
   class WarehousesController < StockController
     def overview
-      @warehouses = Warehouse.where(parent_id: nil).filtred_params(params).order(id: :asc)
+      @warehouses = Warehouse.undeleted_warehouse.where(parent_id: nil).filtred_params(params).order(id: :asc)
     end
 
     def generate_xlsx_csv

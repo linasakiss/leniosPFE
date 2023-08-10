@@ -93,7 +93,7 @@ describe 'Warehouses', type: 'request' do
     let(:warehouse) { @warehouse }
 
     it 'deletes the warehouse from the database' do
-      expect { delete warehouse_path warehouse.id }.to change(Warehouse, :count).by(-1)
+      expect { delete warehouse_path warehouse.id }.to change(Warehouse.undeleted_warehouse, :count).by(-1)
       expect(response).to redirect_to warehouses_path
     end
   end

@@ -9,7 +9,7 @@ module Stock
       @products = Product.all
       @product = Product.find params[:id]
       @association = Association.new
-      @warehouses = Warehouse.all
+      @warehouses = Warehouse.undeleted_warehouse
       @production = @product.productions.new
     end
 

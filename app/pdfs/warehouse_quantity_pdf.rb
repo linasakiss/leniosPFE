@@ -6,7 +6,7 @@ class WarehouseQuantityPdf < Prawn::Document
     @current_date = Time.zone.now.strftime('%FT%R')
 
     @warehouses_products = WarehousesProduct.includes(:product, :warehouse).order(warehouse_id: :asc).all
-    @warehouses_names = Warehouse.all.pluck(:name)
+    @warehouses_names = Warehouse.undeleted_warehouse.pluck(:name)
 
     product_name = I18n.t('activerecord.pdfs.warehouse_products_pdf.product_name')
     quantity = I18n.t('activerecord.pdfs.warehouse_products_pdf.quantity')

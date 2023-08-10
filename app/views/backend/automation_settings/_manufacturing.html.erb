@@ -18,7 +18,7 @@
           <%= t('backend.automation_settings.settings.production_auto_sync_final_products_default_warehouse_id') %>
         </div>
         <div class="col s5">
-          <%= f.collection_select :production_auto_sync_final_products_default_warehouse_id, Warehouse.all, :id, :name %>
+          <%= f.collection_select :production_auto_sync_final_products_default_warehouse_id, Warehouse.undeleted_warehouse, :id, :name %>
         </div>
       </div>
     <% end %>
@@ -38,7 +38,7 @@
           <%= t('backend.automation_settings.settings.production_auto_sync_raw_material_default_warehouse_id') %>
         </div>
         <div class="col s5">
-          <%= f.collection_select :production_auto_sync_raw_material_default_warehouse_id, Warehouse.all, :id, :name %>
+          <%= f.collection_select :production_auto_sync_raw_material_default_warehouse_id, Warehouse.undeleted_warehouse, :id, :name %>
         </div>
       </div>
     <% end %>

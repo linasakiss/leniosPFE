@@ -29,7 +29,7 @@
     <div class="col s12 pl-2 pr-2">
       <dl class="info-caption p-4">
 
-          <%= best_in_place_if user_has_role_admin?, product, :default_warehouse_id, :as => :select, :collection => Warehouse.all.pluck(:id, :name), inner_class: 'browser-default' %>
+          <%= best_in_place_if user_has_role_admin?, product, :default_warehouse_id, :as => :select, :collection => Warehouse.undeleted_warehouse.pluck(:id, :name), inner_class: 'browser-default' %>
 
           <dd><%=  t('activerecord.attributes.product.default_warehouse') %></dd>
       </dl>
@@ -40,7 +40,7 @@
 <!-- Dropdown Structure -->
 
 <ul id='in-product-<%= product.id %>' class='dropdown-content'>
-  <% Warehouse.all.each do |warehouse| %>
+  <% Warehouse.undeleted_warehouse.each do |warehouse| %>
     <li>
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
@@ -53,7 +53,7 @@
 </ul>
 
 <ul id='out-product-<%= product.id %>' class='dropdown-content'>
-  <% Warehouse.all.each do |warehouse| %>
+  <% Warehouse.undeleted_warehouse.each do |warehouse| %>
     <li>
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,

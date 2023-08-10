@@ -6,7 +6,7 @@ module Backend
 
     def index
       @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
-      @warehouses = Warehouse.all
+      @warehouses = Warehouse.undeleted_warehouse
     end
 
     def show

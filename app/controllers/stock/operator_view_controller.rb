@@ -7,7 +7,7 @@ module Stock
     def new_transaction
       @transaction = Transaction.new
       @products = Product.select(:id, :code, :name)
-      @warehouses = Warehouse.without_parent
+      @warehouses = Warehouse.undeleted_warehouse.without_parent
       @orders = Order.where(step: %w[pending production stocked])
     end
 
@@ -22,7 +22,7 @@ module Stock
           redirect_to stock_operator_view_path, notice: t('.success')
         else
           @products = Product.select(:id, :code, :name)
-          @warehouses = Warehouse.select(:id, :name)
+          @warehouses = Warehouse.undeleted_warehouse.select(:id, :name)
           @orders = Order.where(step: %w[pending production stocked])
           params[:transaction_type] = @transaction.transaction_type
           render :new_transaction

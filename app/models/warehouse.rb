@@ -15,7 +15,7 @@ class Warehouse < ApplicationRecord
 
   validates :name, presence: true
 
-  default_scope { where(deleted: false) }
+  scope :undeleted_warehouse, -> { where(deleted: false) }
   scope :deleted_warehouse, -> { where(deleted: true) }
   attribute :available_batch_quantity, default: 0.0
 
@@ -25,14 +25,14 @@ class Warehouse < ApplicationRecord
   end
 
   def update_stock_quantity(product_params, current_app)
-    quantity = Warehouse.where(id: product_params[:warehouse_id]).last.products.find_by(id: product_params[:product_id]).quantity || 0
+    quantity = Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.products.find_by(id: product_params[:product_id]).quantity || 0
     diff_quantity = @new_quantity - quantity
     source_type = product_params.key?(:user_id) ? 'User' : 'App'
     transactorable_id = product_params.key?(:user_id) ? product_params[:user_id] : current_app.id # we need to change the 1 with the app id
     if diff_quantity.positive? # create a transaction in
-      Warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity, transaction_type: 0, date: Time.zone.now)
+      Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity, transaction_type: 0, date: Time.zone.now)
     elsif diff_quantity.negative? # create a transaction out
-      Warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity.abs, transaction_type: 1, date: Time.zone.now)
+      Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity.abs, transaction_type: 1, date: Time.zone.now)
     end
     true
   end
