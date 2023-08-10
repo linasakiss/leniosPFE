@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_08_04_085711) do
+ActiveRecord::Schema.define(version: 2023_08_09_092504) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -140,6 +140,23 @@ ActiveRecord::Schema.define(version: 2023_08_04_085711) do
     t.index ["product_id"], name: "index_batches_on_product_id"
     t.index ["supplier_id"], name: "index_batches_on_supplier_id"
     t.index ["uuid"], name: "index_batches_on_uuid"
+  end
+
+  create_table "comments", force: :cascade do |t|
+    t.text "body"
+    t.bigint "order_id"
+    t.bigint "portal_order_id"
+    t.bigint "company_id"
+    t.bigint "user_id"
+    t.bigint "portal_user_id"
+    t.boolean "read", default: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["company_id"], name: "index_comments_on_company_id"
+    t.index ["order_id"], name: "index_comments_on_order_id"
+    t.index ["portal_order_id"], name: "index_comments_on_portal_order_id"
+    t.index ["portal_user_id"], name: "index_comments_on_portal_user_id"
+    t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
   create_table "companies", id: :serial, force: :cascade do |t|
@@ -536,13 +553,14 @@ ActiveRecord::Schema.define(version: 2023_08_04_085711) do
   end
 
   create_table "packagings", force: :cascade do |t|
-    t.integer "product_id"
     t.string "name"
     t.string "packaging_type"
     t.jsonb "properties"
     t.float "quantity"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "product_id"
+    t.index ["product_id"], name: "index_packagings_on_product_id"
   end
 
   create_table "panels", force: :cascade do |t|
@@ -1056,6 +1074,7 @@ ActiveRecord::Schema.define(version: 2023_08_04_085711) do
   add_foreign_key "operators", "functions"
   add_foreign_key "orders", "companies"
   add_foreign_key "orders", "customers"
+  add_foreign_key "packagings", "products"
   add_foreign_key "portal_order_items", "portal_orders"
   add_foreign_key "portal_order_items", "portal_products"
   add_foreign_key "portal_orders", "portals"

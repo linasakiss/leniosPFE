@@ -8,7 +8,7 @@ module Oee
     end
 
     def performance
-      @performance ||= (productions_performance_quality_rates.map { |rate| rate[0].to_f * rate[1].to_f }.sum / available_time).round(2)
+      @performance ||= (productions_performance_quality_rates.map { |rate| rate[0].to_f * rate[1].to_f }.sum / performance_available_time).round(2)
     end
 
     def quality
@@ -32,6 +32,10 @@ module Oee
 
     def available_time
       planned_opening_time - @machine.downtimes.unplanned_affecting_availabilty.filtred_params(@filter_params).sum { |downtime| downtime.duration * (100 - downtime.downtime_issue.rate) / 100 }
+    end
+
+    def performance_available_time
+      planned_opening_time - @machine.downtimes.unplanned.filtred_params(@filter_params).sum(:duration)
     end
 
     def beginning_of_month?(date)
