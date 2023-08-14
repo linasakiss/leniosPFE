@@ -9,8 +9,8 @@ IMG := ${REGISTRY}/${NAMESPACE}/${NAME}
 IMG_VERSION ?= latest
 TIME_IMG_VERSION ?=  ${IMG_VERSION}-`date +'%Y-%m-%d-%H%M%S'`
 
-HELM_CHART_URL  ?= https://leanios.jfrog.io/artifactory/helm-charts/
-HELM_CHART_USER ?= leanios
+# HELM_CHART_URL  ?= https://leanios.jfrog.io/artifactory/helm-charts/
+# HELM_CHART_USER ?= leanios
 
 render_prod_stack:
 	@echo "Render Stack file";
@@ -39,15 +39,15 @@ rails_dev:
 	bin/dev
 
 # Build Helm Chart
-build_chart:
-	@echo "Building the Helm Chart ..."; \
-	helm package helm_chart/leanios-core/ --destination helm_chart/
+# build_chart:
+# 	@echo "Building the Helm Chart ..."; \
+# 	helm package helm_chart/leanios-core/ --destination helm_chart/
 
 # Push Helm Chart
-push_chart:
-	$(eval VERSION := $(shell helm show chart helm_chart/*/ | awk '$$1 == "version:"  {print $$2}'))
-	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}".tgz"))
-	@echo "chart: ${CHART_NAME}"; \
-	curl  -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
+# push_chart:
+# 	$(eval VERSION := $(shell helm show chart helm_chart/*/ | awk '$$1 == "version:"  {print $$2}'))
+# 	$(eval CHART_NAME := $(shell echo "leanios-core-"${VERSION}".tgz"))
+# 	@echo "chart: ${CHART_NAME}"; \
+# 	curl  -u${HELM_CHART_USER} -T helm_chart/${CHART_NAME} "${HELM_CHART_URL}/${CHART_NAME}"
 
-.PHONY: rails delayed_jobs render_prod_stack build push cleann build_chart push_chart
+.PHONY: rails delayed_jobs render_prod_stack build push cleann #build_chart push_chart

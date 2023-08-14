@@ -37,9 +37,18 @@ jobs:
       if: ${{ steps.helm_chart_updated.outputs.changed == 'true' }}
       run: |
         sed -i 's/-alpha.*//g' helm_chart/leanios-core/Chart.yaml
-        export HELM_CHART_USER=${{ secrets.HELM_CHART_USER }}
-        make build_chart
-        make push_chart
+    - name: Pushes to charts repository
+      if: ${{ steps.helm_chart_updated.outputs.changed == 'true' }}
+      uses: cpina/github-action-push-to-another-repository@main
+      env:
+        API_TOKEN_GITHUB: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
+      with:
+        source-directory: 'helm_chart'
+        destination-github-username: 'LeaniosTech'
+        destination-repository-name: 'charts'
+        user-email: 'github-actions@leanios.com'
+        target-branch: 'main'
+        target-directory: 'charts'
     - name: Prod K8s Deployment
       if: ${{ job.status == 'success' }}
       uses: benc-uk/workflow-dispatch@v1
