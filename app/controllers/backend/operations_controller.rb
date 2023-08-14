@@ -81,7 +81,7 @@ module Backend
     end
 
     def operation_params
-      params.require(:operation).permit(:name, :document, :operation_type, :step, operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy])
+      params.require(:operation).permit(:name, :document, :operation_type, :step, operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy, :reference])
     end
 
     def custom_properties
