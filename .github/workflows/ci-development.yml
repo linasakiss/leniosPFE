@@ -86,7 +86,7 @@ jobs:
     - name: Push Helm Chart
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
       run: |
-        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d(-alpha(.\d\d)?)?")
+        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d+.\d+.\d+(-alpha(.\d\d)?)?")
         echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
     - name: Pushes to charts repository
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}

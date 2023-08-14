@@ -30,7 +30,7 @@ jobs:
       run: |
          cd  helm_chart/leanios-core/
          changed=$(grep -q 'alpha' Chart.yaml  && echo "true" || echo "false");
-         CHART_VERSION=$(grep -iPo "\d.\d.\d" Chart.yaml)
+         CHART_VERSION=$(grep -iPo "\d+.\d+.\d+" Chart.yaml)
          echo "changed=$changed" >> $GITHUB_OUTPUT
          echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
     - name: Push Helm Chart
