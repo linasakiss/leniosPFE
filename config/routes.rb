@@ -263,6 +263,7 @@ Rails.application.routes.draw do
       resources :sensors
       resources :energies
       resources :counters
+      resources :batch_groups
 
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end

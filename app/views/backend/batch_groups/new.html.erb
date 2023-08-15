@@ -1,0 +1,15 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.batch_groups.index'), batch_groups_path %>
+    <%= bc_link t('backend.breadcrumb.batch_groups.add_batch_group')%>
+<% end %>
+<div class="panel">
+  <div class="panel-headding">
+    <div class=" text-center pt-4">
+      <h4> <b> <%= t('.add_batch_group') %> : </b> </h4>
+    </div>
+  </div>
+  <div class="body">
+    <%= render "form", batch_group: @batch_group %>
+  </div>
+</div>

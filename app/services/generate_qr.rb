@@ -1,3 +1,5 @@
+require 'rqrcode'
+
 class GenerateQr < ApplicationService
   attr_reader :batch
 
@@ -5,7 +7,6 @@ class GenerateQr < ApplicationService
     super()
     @batch = batch
   end
-  require 'rqrcode'
 
   def call
     qrcode = RQRCode::QRCode.new(@batch.details.to_s)

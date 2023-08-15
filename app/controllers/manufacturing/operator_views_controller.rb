@@ -5,7 +5,9 @@ module Manufacturing
     before_action :find_production, only: %i[edit_open_production update_open_production edit_production update_production]
     before_action :production_custom_properties, except: %i[edit_open_downtime update_open_downtime to_production to_pending]
 
-    def show; end
+    def show
+      @batch_group = BatchGroup.new
+    end
 
     def edit_open_production
       @production.user = current_user

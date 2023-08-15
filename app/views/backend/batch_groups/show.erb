@@ -1,0 +1,66 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.batch_groups.index'), batch_groups_path %>
+    <%= bc_link @batch_group.number %>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('activerecord.models.batch') %> <%= @batch_group.number %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div class="col m6 s12">
+        <dl class="info-caption">
+            <dt><%= @batch_group.product.name %></dt>
+            <dd><%= t('activerecord.attributes.batch.product') %></dd>
+          </dl>
+      </div>
+      <div class="col s6 hide-on-small-only">
+          <dl class="info-caption">
+            <dt class=""><%= formatted_number @batch_group.quantity %></dt>
+            <dd><%= t('activerecord.attributes.batch.quantity') %></dd>
+          </dl>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @batch_group&.supplier&.name || 'N/A' %></dt>
+            <dd><%= t('activerecord.attributes.batch.supplier') %></dd>
+          </dl>
+      </div>
+      <div class="col s6 hide-on-small-only">
+        <dl class="info-caption">
+          <dt class=""><%= formatted_number @batch_group.locked_quantity %></dt>
+          <dd><%= t('activerecord.attributes.batch.locked_quantity') %></dd>
+        </dl>
+      </div>
+    </div>
+     <div class="row">
+      <div class="col m6 s12">
+          <dl class="info-caption">
+            <dt><%= @batch_group&.production_date || 'N/A' %></dt>
+            <dd><%= t('activerecord.attributes.batch.production_date') %></dd>
+          </dl>
+      </div>
+      <div class="col s6 hide-on-small-only">
+        <dl class="info-caption">
+          <dt class=""><%= @batch_group&.expiration_date || 'N/A' %></dt>
+          <dd><%= t('activerecord.attributes.batch.expiration_date') %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" id="transactions-panel">
+  <div class="panel-heading">
+    <h4><%= t('.batch_group_transactions') %></h4>
+  </div>
+  <div class="panel-body">
+    <table class="highlight responsive-table">
+      <%= render 'backend/transactions/header' ,show_warehouse: true %>
+    </table>
+  </div>
+</div>

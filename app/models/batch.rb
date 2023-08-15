@@ -7,16 +7,20 @@ class Batch < ApplicationRecord
 
   belongs_to :product
   belongs_to :supplier, optional: true
+  belongs_to :batch_group, optional: true
 
   scope :available, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).order(id: :asc) }
   scope :unavailable, -> { includes(:product, :supplier).where('batches.quantity <= ?', 0).order(id: :asc) }
   store :details, coder: JSON
 
   has_one_attached :qr_code
+  has_one_attached :barcode
 
-  after_create :generate_qr
-  def generate_qr
-    GenerateQr.new(self).call
+  after_create :generate_qr_code_and_bar_code
+
+  def generate_qr_code_and_bar_code
+    GenerateQr.call(self)
+    GenerateBarcodeBatch.call(self)
   end
 
   def self.filtred_params(params)

@@ -37,7 +37,20 @@ pt:
         variable_consumption: Consumo Variável
         wastable: Presença de Resíduos
       batch:
-        QR_code: QR code
+        QR_code: Código QR
+        bar_code: Código de barras
+        expiration_date: Data de validade
+        locked_quantity: Quantidade alocada
+        number: Lote N º.
+        product: produtos
+        production_date: Data de produção
+        quantity: Quantidade
+        supplier: fornecedor
+      batch_group:
+        QR_code: Código QR
+        bar_code: Código de barras
+        delete: Eliminar
+        edit: Editor
         expiration_date: Data de validade
         locked_quantity: Quantidade alocada
         number: Lote N º.
@@ -636,6 +649,25 @@ pt:
         production_auto_sync_raw_material_stock: Remova automaticamente <b>matéria-prima/componentes</b> do estoque ao adicionar um relatório de produção
       update:
         notice: As configurações foram salvas com sucesso!
+    batch_groups:
+      create:
+        notice: Grupo de lotes criado com êxito!
+      destroy:
+        notice: Eliminação de grupo em lote com sucesso!
+      edit:
+        add_batch_group: Adicionar grupo de lotes
+      form:
+        batches: Lotes
+        date: Data
+        number: Número
+      index:
+        available_batch_group: Grupo de lotes disponíveis
+        confirmation_message: Tem a certeza?
+        unavailable_batch_group: Grupo de lotes indisponível
+      new:
+        add_batch_group: Adicionar grupo de lotes
+      show:
+        batch_group_transactions: Transacções de grupos de lotes
     breadcrumb:
       add_packaging: Adicionar embalagem
       add_sensor: Adicionar sensor
@@ -644,6 +676,9 @@ pt:
         index: Lista de aplicativos
         new: Novo aplicativo
       areas: Operações de fabrico / Áreas
+      batch_groups:
+        add_batch_group: Adicionar grupo de lotes
+        index: Grupo de lotes
       batches:
         index: Lotes
       bi: BI
@@ -1892,6 +1927,7 @@ pt:
         stock: Ações
         supply: Fornecer
       stock_nav:
+        batch_group: Grupo de lotes
         batches: Lista de Lotes
         delivery_notes: Formulário de entrega
         stock_management: Gestão de inventário
@@ -2068,7 +2104,10 @@ pt:
         this_product_has_no_components_defined: Nomenclatura do produto não definida
         update_production: Atualizar Produção
       production_workorder:
+        add_batch: Adicionar lote
+        add_batch_group: Adicionar grupo de lotes
         add_packaging: Adicionar Embalagem
+        add_packagings: Adicionar embalagens
         add_production: " Adicionar produção"
         back: Retorna
         needed_material: Itens necessários
@@ -2189,6 +2228,8 @@ pt:
         confirm_delete_resource: Tem certeza de que deseja excluir este recurso?
         new_resource: Adicionar um recurso
     workorders:
+      add_packaging:
+        notice: Lotes adicionados com sucesso
       add_production:
         success: Relatório de produção adicionado com sucesso
       create:

@@ -38,6 +38,19 @@ en:
         wastable: Presence Of Waste
       batch:
         QR_code: QR code
+        bar_code: Barcode
+        expiration_date: Expiration date
+        locked_quantity: Qty Allocated
+        number: Batch No.
+        product: Product
+        production_date: Production date
+        quantity: Qty
+        supplier: vendor
+      batch_group:
+        QR_code: QR code
+        bar_code: Barcode
+        delete: Delete
+        edit: Edit
         expiration_date: Expiration date
         locked_quantity: Qty Allocated
         number: Batch No.
@@ -636,6 +649,25 @@ en:
         production_auto_sync_raw_material_stock: Automatically remove <b>raw material / components</b> from stock when adding a production report
       update:
         notice: Settings have been saved successfully!
+    batch_groups:
+      create:
+        notice: Batch Group Created Successfully!
+      destroy:
+        notice: Batch Group Delete Successfully!
+      edit:
+        add_batch_group: Add Batch Group
+      form:
+        batches: Batches
+        date: Date
+        number: Number
+      index:
+        available_batch_group: Available Batch Group
+        confirmation_message: Are you sur ?
+        unavailable_batch_group: Unavailable Batch Group
+      new:
+        add_batch_group: Add Batch Group
+      show:
+        batch_group_transactions: Batch Group Transactions
     breadcrumb:
       add_packaging: Add Packaging
       add_sensor: add sensor
@@ -644,6 +676,9 @@ en:
         index: List of apps
         new: New app
       areas: Manufacturing operations / Areas
+      batch_groups:
+        add_batch_group: Add Batch Group
+        index: Batch Group
       batches:
         index: Batches
       bi: BI
@@ -1892,6 +1927,7 @@ en:
         stock: Stock
         supply: Supply
       stock_nav:
+        batch_group: Batch Group
         batches: List of Batches
         delivery_notes: Delivery Note
         stock_management: Inventory management
@@ -2068,7 +2104,10 @@ en:
         this_product_has_no_components_defined: Product nomenclature not defined
         update_production: Update Production
       production_workorder:
+        add_batch: Add Batch
+        add_batch_group: Add Batch Group
         add_packaging: Add packaging
+        add_packagings: Add Packagings
         add_production: " Add production"
         back: return
         needed_material: Necessary items
@@ -2189,6 +2228,8 @@ en:
         confirm_delete_resource: Are you sure you want to delete this resource?
         new_resource: Add a resource
     workorders:
+      add_packaging:
+        notice: Batch created successfully!
       add_production:
         success: Production report successfully added
       create:

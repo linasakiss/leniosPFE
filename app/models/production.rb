@@ -1,3 +1,4 @@
+require 'rqrcode'
 class Production < ApplicationRecord
   include WithUUID
   include Storext.model

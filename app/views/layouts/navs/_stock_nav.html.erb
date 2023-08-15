@@ -2,4 +2,5 @@
   <li class="<%= 'active' if controller_name == 'warehouses' %>"><%= link_to stock_warehouses_overview_path do %><i class="material-icons">home</i><%= t('.stock_management')%><% end %></li>
   <li class="<%= 'active' if controller_name == 'delivery_notes' %>"><%= link_to delivery_notes_path do %><i class="material-icons">local_shipping</i><%= t('.delivery_notes')%><% end %></li>
   <li class="<%= 'active' if controller_name == 'batches' %>"><%= link_to batches_path do %><i class="material-icons">pin</i><%= t('.batches')%><% end %></li>
+  <li class="<%= 'active' if controller_name == 'batch_groups' %>"><%= link_to batch_groups_path do %><i class="material-icons">more</i><%= t('.batch_group')%><% end %></li>
 </ul>

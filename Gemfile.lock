@@ -114,6 +114,7 @@ GEM
       babel-source (>= 4.0, < 6)
       execjs (~> 2.0)
     backport (1.2.0)
+    barby (0.6.8)
     bcrypt (3.1.18)
     benchmark (0.2.1)
     better_errors (2.9.1)
@@ -624,6 +625,7 @@ DEPENDENCIES
   awesome_print
   aws-sdk-s3
   babel-transpiler
+  barby (~> 0.6.8)
   best_in_place!
   better_errors
   binding_of_caller

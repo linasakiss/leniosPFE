@@ -37,7 +37,20 @@ de:
         variable_consumption: Variabler Verbrauch
         wastable: Vermeidbarer Ausschuss
       batch:
-        QR_code: QR code
+        QR_code: QR-Code
+        bar_code: Bar-Code
+        expiration_date: Ablaufdatum
+        locked_quantity: Zugeordnete Menge
+        number: Chargennummer
+        product: Artikel
+        production_date: Herstellungsdatum
+        quantity: Menge
+        supplier: Lieferant
+      batch_group:
+        QR_code: QR-Code
+        bar_code: Bar-Code
+        delete: Löschen
+        edit: Bearbeiten
         expiration_date: Ablaufdatum
         locked_quantity: Zugeordnete Menge
         number: Chargennummer
@@ -636,6 +649,25 @@ de:
         production_auto_sync_raw_material_stock: Die <b>Rohstoffe/Komponenten</b> automatisch dem Lager entnehmen bei Erstellung des Produktionsberichtes
       update:
         notice: Die Parameter wurden erfolgreich gespeichert!
+    batch_groups:
+      create:
+        notice: Batch-Gruppe erfolgreich erstellt!
+      destroy:
+        notice: Batch Group Delete Erfolgreich!
+      edit:
+        add_batch_group: Chargengruppe hinzufügen
+      form:
+        batches: Lose
+        date: Datum
+        number: Nummer
+      index:
+        available_batch_group: Verfügbare Chargengruppe
+        confirmation_message: Sind Sie sicher ?
+        unavailable_batch_group: Nicht verfügbare Chargengruppe
+      new:
+        add_batch_group: Chargengruppe hinzufügen
+      show:
+        batch_group_transactions: Batch-Gruppen-Transaktionen
     breadcrumb:
       add_packaging: Verpackung hinzufügen
       add_sensor: Sensor hinzufügen
@@ -644,6 +676,9 @@ de:
         index: Liste der Anwendungen
         new: Neue Anwendung
       areas: Fabrikationsvorgänge / Bereiche
+      batch_groups:
+        add_batch_group: Batch-Gruppe hinzufügen
+        index: Charge Gruppe
       batches:
         index: Chargen
       bi: BI
@@ -1892,6 +1927,7 @@ de:
         stock: Lager
         supply: Einkauf
       stock_nav:
+        batch_group: Chargengruppe
         batches: Liste der Chargen
         delivery_notes: Lieferschein
         stock_management: Lagerverwaltung
@@ -2068,7 +2104,10 @@ de:
         this_product_has_no_components_defined: Stückliste / struktur undefiniert
         update_production: Produkion bearbeiten
       production_workorder:
+        add_batch: Stapel hinzufügen
+        add_batch_group: Chargengruppe hinzufügen
         add_packaging: Verpackung hinzufügen
+        add_packagings: Verpackungen hinzufügen
         add_production: " Produktionsbericht hinzufügen"
         back: zurück
         needed_material: Benötigtes Material
@@ -2189,6 +2228,8 @@ de:
         confirm_delete_resource: Sind Sie sicher, dass Sie diese Ressource löschen möchten?
         new_resource: Fügen Sie eine Ressource hinzu
     workorders:
+      add_packaging:
+        notice: Lots wurde erfolgreich hinzugefügt
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       create:

@@ -29,42 +29,66 @@
       <%= l(workorder.planned_finish_datetime, format: :short) %>
     </div>
   </div>
-  <div class="row mb-2">
+  <div>
     <%= link_to icon('keyboard_backspace'), to_pending_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating btn-small waves-effect waves-light grey tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
     <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), remote: true, class: 'ml-1 btn btn-small light-green waves-effect waves-light modal-trigger add-production', 'data-target': 'production-modal' %>
     
     <!-- Modal Trigger -->
     <%= link_to icon('assignment'), "#modal1" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
+
     <% if false %>
-      <% workorder.product.packagings.each do |packaging|%>
-        <%= link_to icon('inventory_2'), add_packaging_manufacturing_workorder_path(workorder, packaging.id), method: :patch, class: 'btn-floating  bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name %>
-      <%end%>
+    <%= link_to icon('add'), "#modal2" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
     <%end%>
-    <!-- Modal Structure -->
-    <div id="modal1" class="modal"> 
-      <div class="modal-content">
-        <div> 
-          <%= workorder.product.name %>
-        </div>
-        <% workorder.product.final_product_associations.order(created_at: :asc).includes(:component).each do |association|%>
-          <div class="grid grid-cols-1">
-            <div class="w-min inline-flex items-center bg-white dark:!bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
-              <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center bg-red-500">
-                <%= formatted_number((association.proportion.to_f * workorder.remaining.to_f).round(3)) %> <%= association.unit %>
-              </span> 
-              <span class="inline-flex px-2 truncate"><%= association.component.name %></span> 
-            </div>
-          </div>
-        <% end %>
+  </div>
+  <!-- Modal Structure -->
+  <div id="modal1" class="modal"> 
+    <div class="modal-content">
+      <div> 
+        <%= workorder.product.name %>
       </div>
-      <div class="modal-footer">
-        <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
+      <% workorder.product.final_product_associations.order(created_at: :asc).includes(:component).each do |association|%>
+        <div class="grid grid-cols-1">
+          <div class="w-min inline-flex items-center bg-white dark:!bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+            <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center bg-red-500">
+              <%= formatted_number((association.proportion.to_f * workorder.remaining.to_f).round(3)) %> <%= association.unit %>
+            </span> 
+            <span class="inline-flex px-2 truncate"><%= association.component.name %></span> 
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
+    </div>
+  </div>
+  <% if workorder.product.default_operation&.document&.attached? %>
+    <%= link_to icon('picture_as_pdf'), preview_pdf_product_operation_path(workorder.product, workorder.product.default_operation), remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
+  <% end %>
+  <div id="modal2" class="modal"> 
+    <div class="panel">
+      <div class="panel-headding text-2xl pt-6">
+        <h4> <b> <%= t('.add_packagings') %> </b> </h4>
+      </div>
+      <div class="panel-body">
+        <div>
+          <span> <b> <%= t('.add_batch') %> : </b> </span> 
+          <div>
+            <% workorder.product.packagings.each do |packaging|%>
+              <%= link_to icon('inventory_2'), add_packaging_manufacturing_workorder_path(workorder, packaging.id), method: :patch, class: 'btn-floating  bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name %>
+            <%end%>
+          </div>
+        </div>
+        <div class="mt-6">
+          <div class=" text-center pt-4">
+            <h4> <b> <%= t('.add_batch_group') %> : </b> </h4>
+          </div>
+          <%= render 'backend/batch_groups/form', workorder: workorder %>
+        </div>
       </div>
     </div>
-    <% if workorder.product.default_operation&.document&.attached? %>
-      <%= link_to icon('picture_as_pdf'), preview_pdf_product_operation_path(workorder.product, workorder.product.default_operation), remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
-    <% end %>
-  </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
+    </div>
 </div>
 
 
