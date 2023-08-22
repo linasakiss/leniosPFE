@@ -1,10 +1,17 @@
 class BiController < BackendController
   layout 'backend'
 
+  before_action :check_if_module_blocked
   before_action :intitalize_compare_since_till_params
   before_action :set_since_till_params
 
   private
+
+  def check_if_module_blocked
+    return unless @current_company&.current_active_subscription&.unpaid? && @current_company&.current_active_subscription&.remaining_days_until_bi_blockage&.negative?
+
+    redirect_back(fallback_location: root_path, alert: 'Permission denied! Payment Problem')
+  end
 
   def set_since_till_params
     params[:till] = if params[:current]
