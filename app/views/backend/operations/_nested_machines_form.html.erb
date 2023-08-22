@@ -3,7 +3,7 @@
    <div class="row operation-machine-input jumbotron">
       <div class="input-field col s12 m3" >
         <%= mo_field.label :machine %>
-        <%= mo_field.collection_select :machine_id, Machine.all, :id, :name, { prompt: t('.choose_machine') }, { class: 'select2 browser-default', required: true  } %>
+        <%= mo_field.collection_select :machine_id, Machine.undeleted_machine, :id, :name, { prompt: t('.choose_machine') }, { class: 'select2 browser-default', required: true  } %>
       </div>
       <div class="input-field col s12 m2" >
         <%= mo_field.label :batch_size, class: 'active' %>
@@ -48,7 +48,7 @@
     <div class="row operation-machine-input jumbotron">
       <div class="input-field col s12 m3">
         <%= mo_field.label :machine %>
-        <%= mo_field.collection_select :machine_id, Machine.all, :id, :name, { prompt: t('.choose_machine') }, { class: 'select2 browser-default', required: true  } %>
+        <%= mo_field.collection_select :machine_id, Machine.undeleted_machine, :id, :name, { prompt: t('.choose_machine') }, { class: 'select2 browser-default', required: true  } %>
       </div>
       <div class="input-field col s12 m2">
         <%= mo_field.label :batch_size, class: 'active' %>

@@ -37,7 +37,7 @@
 
     <ul id='machines-dropdown' class='dropdown-content'>
       <li><%= link_to t('.all_machines'), bi_manufacturing_wastes_path(permitted_filter_params.except(:machine_id)) %></li>
-      <% Machine.all.each do |machine| %>
+      <% Machine.undeleted_machine.each do |machine| %>
         <li><%= link_to machine.name, bi_manufacturing_wastes_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
       <% end %>
     </ul>

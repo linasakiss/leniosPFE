@@ -5,7 +5,7 @@
       <br>
       <%= t('activerecord.attributes.production.quantity') %>
       <br>
-      <%= bi_compare(sum_all_hash_values(@machines_products_quantity).round(0), sum_all_hash_values(@compared_machines_products_quantity)&.round(0)) %>
+      <%= bi_compare(sum_all_hash_values(@machines_products_quantity).to_f.round(0), sum_all_hash_values(@compared_machines_products_quantity)&.round(0)) %>
     </div>
   </div>
   <div class="panel mb-1 print:w-1/2">
@@ -14,7 +14,7 @@
       <br>
       <%= t('activerecord.attributes.production.duration') %>
       <br>
-      <%= bi_compare(sum_all_hash_values(@machines_products_duration).round(2), sum_all_hash_values(@compared_machines_products_duration)&.round(2), duration: true) %>
+      <%= bi_compare(sum_all_hash_values(@machines_products_duration).to_f.round(2), sum_all_hash_values(@compared_machines_products_duration)&.round(2), duration: true) %>
     </div>
   </div>
 
@@ -42,7 +42,7 @@
       <br>
       <%= t('activerecord.attributes.production.labor_time') %>
       <br>
-      <%= bi_compare(sum_all_hash_values(@machines_products_labor_time).round(2), sum_all_hash_values(@compared_machines_products_labor_time)&.round(2), duration: true, invert_colors: true) %>
+      <%= bi_compare(sum_all_hash_values(@machines_products_labor_time).to_f.round(2), sum_all_hash_values(@compared_machines_products_labor_time)&.round(2), duration: true, invert_colors: true) %>
       <br>
       <%= t('activerecord.attributes.production.allocated_time') %>
       <br>
@@ -55,7 +55,7 @@
       <br>
       <%= t('activerecord.models.downtime') %>
       <br>
-      <%= bi_compare(sum_all_hash_values(@machine_downtimes).round(2), sum_all_hash_values(@compared_machine_downtimes)&.round(2), duration: true, invert_colors: true) %>
+      <%= bi_compare(sum_all_hash_values(@machine_downtimes).to_f.round(2), sum_all_hash_values(@compared_machine_downtimes)&.round(2), duration: true, invert_colors: true) %>
     </div>
   </div>
 </div>

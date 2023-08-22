@@ -484,7 +484,7 @@ en:
       subscription: Subscription
       subscription_type: Subscription type
       supplier: Vendor
-      team: Crew
+      team: Team
       team_resource: Resources
       transaction: Inventory movement
       user: User
@@ -736,7 +736,7 @@ en:
       oee: OEE
       ooe: OOE
       operator_allocations:
-        index: Crew/Operators Allowance
+        index: Team/Operators Allowance
       operators:
         import_operators: Import
         index: Operators

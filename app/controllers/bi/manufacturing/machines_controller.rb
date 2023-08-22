@@ -4,7 +4,7 @@ module Bi
       include BiHelper
 
       def index
-        @machines = Machine.all
+        @machines = Machine.undeleted_machine
         @machines_products_quantity = {}
         @machines_products_duration = {}
         @machines_products_labor_time = {}
@@ -19,7 +19,7 @@ module Bi
         end
         @machines_productions_quantity_percentage = hash_to_percentage(@machines_productions_quantity)
         @downtime_issues_mapping = DowntimeIssue.all.each_with_object({}) { |downtime_issue, hsh| hsh[downtime_issue.id] = downtime_issue.safe_name }
-        @machines_mapping = Machine.all.each_with_object({}) { |machine, hsh| hsh[machine.name] = machine.id }
+        @machines_mapping = Machine.undeleted_machine.each_with_object({}) { |machine, hsh| hsh[machine.name] = machine.id }
         @allocated_operators_duration = OperatorAllocation.where(absent: false).filtered_params(params).sum(:duration)
         query_compared_period
       end

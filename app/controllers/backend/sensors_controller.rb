@@ -81,7 +81,7 @@ module Backend
     end
 
     def set_machines
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
     end
   end
 end

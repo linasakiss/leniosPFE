@@ -21,7 +21,7 @@ module Manufacturing
     def create_global
       @global_downtime = Downtime.new(downtime_params.merge(machine_id: 1))
       if @global_downtime.valid?
-        Machine.all.each do |machine|
+        Machine.undeleted_machine.each do |machine|
           machine.downtimes.create(downtime_params)
         end
         redirect_to production_board_path, notice: t('.notice')

@@ -18,7 +18,7 @@
 	</div>
 
 	<%= f.label :machines %>
-	<%= f.collection_select :machine_ids, Machine.all, :id, :name, {}, :multiple => 'true',class: 'select2 browser-default' %>
+	<%= f.collection_select :machine_ids, Machine.undeleted_machine, :id, :name, {}, :multiple => 'true',class: 'select2 browser-default' %>
 
 	<div class="panel-body">
 		<div class="row">

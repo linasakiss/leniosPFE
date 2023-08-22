@@ -6,7 +6,7 @@ module SmartPlanner
         o = Order.create(duedate: (last.duedate + 1.day), internal: true, note: (last.duedate + 1.day).strftime('%F'))
         o.workorders.create(product: product, internal: true, machine: last.machine, quantity: last.quantity, step: last&.machine&.machine_next_available_step)
       else
-        machine = product&.default_operation&.operations_machines&.first&.machine || Machine.first
+        machine = product&.default_operation&.operations_machines&.first&.machine || Machine.undeleted_machine.first
         o = Order.create(duedate: Time.zone.now.end_of_day, internal: true, note: Time.zone.now.strftime('%F'))
         o.workorders.create(product: product, internal: true, machine: machine, quantity: 1, step: machine.machine_next_available_step)
       end

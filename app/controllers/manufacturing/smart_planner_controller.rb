@@ -6,7 +6,7 @@ module Manufacturing
 
     def index
       @producable_products = Product.finished.limit(50)
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
     end
 
     def overview
@@ -20,13 +20,13 @@ module Manufacturing
 
     def update_workorder
       @workorder = Workorder.find_by(uuid: params[:id])
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
 
       SmartPlanner::Workorder.update!(@workorder, workorder_params)
     end
 
     def add_workorder
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
       SmartPlanner::Workorder.add!(@product)
     end
 

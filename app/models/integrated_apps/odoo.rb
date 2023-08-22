@@ -125,7 +125,7 @@ class Odoo < Integration
   end
 
   def on_waste_destroy_callbacks(waste)
-    odoo_waste = Integrations::Odoo::Models::Scrap.find_by(name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", product_id: waste.product.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference.to_i).uom_id[0])
+    odoo_waste = Integrations::Odoo::Models::Scrap.find_by(name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", product_id: waste.product.reference.to_i)
     odoo_waste&.update(state: 'draft')
     odoo_waste&.destroy if odoo_waste&.reload&.state != 'done'
   end

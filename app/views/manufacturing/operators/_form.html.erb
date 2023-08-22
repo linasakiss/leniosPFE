@@ -17,7 +17,7 @@
 
     <div class="input-field">
        <%= f.label :machine_ids, class: 'active' %>
-       <%= f.collection_select :machine_ids, Machine.all, :id, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
+       <%= f.collection_select :machine_ids, Machine.undeleted_machine, :id, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
     </div>
 
     <div class="actions">

@@ -5,11 +5,11 @@ module Manufacturing
 
     def new
       @team_resource = @team.team_resources.new
-      @machines = @team.area ? @team.area.machines : Machine.all
+      @machines = @team.area ? @team.area.machines : Machine.undeleted_machine
     end
 
     def edit
-      @machines = @team.area ? @team.area.machines : Machine.all
+      @machines = @team.area ? @team.area.machines : Machine.undeleted_machine
     end
 
     def create

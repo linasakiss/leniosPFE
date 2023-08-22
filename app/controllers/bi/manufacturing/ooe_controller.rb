@@ -2,7 +2,7 @@ module Bi
   module Manufacturing
     class OoeController < BiController
       def index
-        @machines = Machine.order(name: :asc).all
+        @machines = Machine.undeleted_machine.order(name: :asc).all
         @machine_performances = {}
         @machine_qualities = {}
         @machine_availabilities = {}

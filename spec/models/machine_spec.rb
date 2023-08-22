@@ -15,7 +15,7 @@ RSpec.describe Machine, type: :model do
   end
   describe '.all' do
     include_context 'shared code'
-    subject { Machine.all }
+    subject { Machine.undeleted_machine.all }
 
     # comparing scope with array
     it { is_expected.to eq([machine2]) }

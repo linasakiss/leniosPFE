@@ -27,7 +27,7 @@ class Machine < ApplicationRecord
 
   set_sortable :sort, without_updating_timestamps: true
 
-  default_scope { where(deleted: false) }
+  scope :undeleted_machine, -> { where(deleted: false) }
   scope :with_both, -> { unscope(where: :deleted) }
   # negating the default_scope
   scope :deleted_machine, -> { with_both.where(deleted: true) }

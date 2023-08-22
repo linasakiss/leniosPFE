@@ -69,7 +69,7 @@
       <% end %>
         <div class="flex flex-col items-center justify-center max-w-s px-4  my-8 relative">
           <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
-            <% Machine.where(area_id: nil).each do |machine| %>
+            <% Machine.undeleted_machine.where(area_id: nil).each do |machine| %>
               <%= render_async machine_production_board_path(machine), interval: 60000, event_name: "machine-loaded" %>
             <% end %>
           </div>

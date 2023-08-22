@@ -83,7 +83,7 @@ module Bi
     end
 
     def productions_per_machine
-      @productions_per_machine = Machine.where.not(id: @current_company.reports_excluded_machine_ids.map(&:to_i)).each_with_object({}) do |machine, hash|
+      @productions_per_machine = Machine.undeleted_machine.where.not(id: @current_company.reports_excluded_machine_ids.map(&:to_i)).each_with_object({}) do |machine, hash|
         hash[machine.name] = machine.productions.filtred_params(params).sum(:quantity)
       end
 
@@ -185,7 +185,7 @@ module Bi
     end
 
     def daily_productions_per_machine
-      @daily_productions = Machine.all.map do |machine|
+      @daily_productions = Machine.undeleted_machine.map do |machine|
         { name: machine.name,
           data: machine.productions.joins(:product).where('products.is_final_product = ?', 'true').group_by_day(:date).filtred_params(params).sum(:quantity) }
       end
@@ -197,7 +197,7 @@ module Bi
       downtimes = Downtime.joins(:downtime_issue).filtred_params(params).group('downtime_issues.id').sum(:duration)
       sorted_downtimes = downtimes.sort_by { |_k, v| v }[0..9].reverse.to_h
 
-      @chart = Machine.all.map do |machine|
+      @chart = Machine.undeleted_machine.map do |machine|
         data = sorted_downtimes.map do |k, _v|
           [DowntimeIssue.find(k).safe_name, Downtime.filtred_params(params).where(machine_id: machine.id, downtime_issue_id: k).sum(:duration)]
         end
@@ -211,7 +211,7 @@ module Bi
     end
 
     def total_bar
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
       @machines_products_quantity = {}
       @machines_products_duration = {}
       @machines_products_labor_time = {}
@@ -226,7 +226,7 @@ module Bi
       end
       @machines_productions_quantity_percentage = hash_to_percentage(@machines_productions_quantity)
       @downtime_issues_mapping = DowntimeIssue.all.each_with_object({}) { |downtime_issue, hsh| hsh[downtime_issue.id] = downtime_issue.safe_name }
-      @machines_mapping = Machine.all.each_with_object({}) { |machine, hsh| hsh[machine.name] = machine.id }
+      @machines_mapping = Machine.undeleted_machine.each_with_object({}) { |machine, hsh| hsh[machine.name] = machine.id }
       query_compared_period
     end
 

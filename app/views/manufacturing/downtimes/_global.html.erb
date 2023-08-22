@@ -1,6 +1,6 @@
 <div class="container center-align">
   <h6> <%= t('.add_new_global_downtime') %></h6>
-  <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= Machine.all.map(&:name).join(', ') %> </b></small><br>
+  <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= Machine.undeleted_machine.map(&:name).join(', ') %> </b></small><br>
   <div class="row mt-3">
       <%= form_with model: @global_downtime,url: form_url, html: { method: :post }  do |f| %>
         <div class="col s12 l8 offset-l2">

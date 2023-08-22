@@ -7,7 +7,7 @@
   <%= form_with model: @current_company, url: update_settings_company_path(@current_company), local: true do |f| %>
     <div class="field max-w-lg mx-auto">
         <%= f.label :excluded_resources, t('.excluded_resources') %><br>
-        <%= f.collection_select :reports_excluded_machine_ids, Machine.all, :id, :name, {}, :multiple => 'true' %>
+        <%= f.collection_select :reports_excluded_machine_ids, Machine.undeleted_machine, :id, :name, {}, :multiple => 'true' %>
         <%= f.submit t('.update'), class: 'btn' %><br>
     </div>
   <% end %>

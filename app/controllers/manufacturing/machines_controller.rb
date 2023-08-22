@@ -4,11 +4,11 @@ module Manufacturing
     before_action :find_machine_workorders_and_last_production, only: %i[dashboard kpi_last_production ratio_consumed_energy_per_quantity energy_sensor]
     before_action :find_sorted_energy_datapoints, only: %i[dashboard ratio_consumed_energy_per_quantity energy_sensor]
     def index
-      @machines = Machine.all.filtred_params(params).order(:sort)
+      @machines = Machine.undeleted_machine.filtred_params(params).order(:sort)
     end
 
     def area
-      @machine = Machine.find(params[:id])
+      @machine = Machine.undeleted_machine.find(params[:id])
       @area = @machine.area
 
       render json: @area
@@ -95,12 +95,11 @@ module Manufacturing
     private
 
     def find_machine
-      @machine = Machine.find(params[:id])
+      @machine = Machine.undeleted_machine.find(params[:id])
     end
 
     def machine_params
       params.require(:machine).permit(
-        :reference,
         :name,
         :description,
         :connected,
