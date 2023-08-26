@@ -38,7 +38,7 @@ jobs:
       run: bundle exec rake assets:precompile
     - name: Run RuboCop
       run: bundle exec rubocop --parallel
-    - uses: nanasess/setup-chromedriver@v2.0.0
+    - uses: nanasess/setup-chromedriver@v2.2.0
       with:
         # TODO: Unpin when nanasess/setup-chromedriver#190 is fixed:
         #       https://github.com/nanasess/setup-chromedriver/issues/190

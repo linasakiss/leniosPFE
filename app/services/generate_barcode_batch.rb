@@ -20,7 +20,7 @@ class GenerateBarcodeBatch < ApplicationService
 
     IO.binwrite("tmp/#{image_name}.png", png.to_s)
 
-    bolb = ActiveStorage::Blob.create_after_upload!(
+    bolb = ActiveStorage::Blob.create_and_upload!(
       io: File.open("tmp/#{image_name}.png"),
       filename: image_name,
       content_type: 'png'

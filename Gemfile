@@ -162,7 +162,7 @@ group :test do
   gem 'rspec-retry'
   gem 'selenium-webdriver'
   gem 'simplecov', require: false
-  gem 'webdrivers', '~> 3.0'
+  gem 'webdrivers'
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

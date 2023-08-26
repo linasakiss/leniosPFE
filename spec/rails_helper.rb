@@ -40,8 +40,6 @@ end
 
 Webdrivers.cache_time = 0
 
-Webdrivers::Chromedriver.required_version = '114.0.5735.90'
-
 Capybara.register_driver :custom_selenium_chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
 

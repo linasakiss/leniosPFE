@@ -28,7 +28,7 @@ class GenerateQrBatchGroup < ApplicationService
 
     IO.binwrite("tmp/#{image_name}.png", png.to_s)
 
-    blob = ActiveStorage::Blob.create_after_upload!(
+    blob = ActiveStorage::Blob.create_and_upload!(
       io: File.open("tmp/#{image_name}.png"),
       filename: image_name,
       content_type: 'png'
