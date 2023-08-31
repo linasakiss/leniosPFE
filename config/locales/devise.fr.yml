@@ -84,6 +84,9 @@ fr:
     sessions:
       already_signed_out: Déconnecté(e).
       new:
+        email: E-mail
+        password: Mot de passe
+        resend_unlock_instructions: Renvoyer les instructions de déblocage
         sign_in: Se Connecter
       reset_password: Réinitialiser le mot de passe
       signed_in: Connecté(e).
@@ -97,6 +100,7 @@ fr:
         didnt_receive_unlock_instructions: Vous n'avez pas reçu l'email de déblocage ?
         forgot_password: Mot de passe oublié ?
         forgot_your_password: Mot de passe oublié ?
+        resend_unlock_instructions: Renvoyer les instructions de déblocage
         sign_in: Se connecter
         sign_in_with_provider: Connexion avec %{provider}
         sign_up: Inscription

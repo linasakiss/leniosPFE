@@ -1,16 +1,86 @@
-<h2>Resend unlock instructions</h2>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leanios - Digital Manufacturing made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <%= csrf_meta_tags %>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta property="og:image" content="<%= image_url('logo-square.png') %>"/>
+  <%= stylesheet_link_tag 'backend', media: 'all' %>
+  <%= javascript_importmap_tags  %>
+  <%= javascript_include_tag 'backend' %>
+  <%= stylesheet_link_tag 'tailwind', media: 'all' %>
+  <%= favicon_link_tag asset_path('favicon-32x32.png') %>
+  <link rel="manifest" href="<%= manifest_url(subdomain: @current_company.subdomain) %>" crossorigin="use-credentials">
+  <script>
+      // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+      if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+      } else {
+          document.documentElement.classList.remove('dark')
+      }
+    </script>
 
-<%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
-  <%= devise_error_messages! %>
+    <%= yield :head %>
+</head>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
+<nav class="bivision-shadow z-30 print:hidden" data-turbo="false">
+    <a href="#" data-target="slide-out" class="sidenav-trigger"><i class="material-icons">menu</i></a>
 
-  <div class="actions">
-    <%= f.submit "Resend unlock instructions" %>
-  </div>
-<% end %>
 
-<%= render "users/shared/links" %>
+    <a class="brand-logo" href="/"><%= image_tag 'Leanios-Small.png' %> Leanios</a>
+    <%= image_tag company_logo(@current_company), style: 'max-height:22px', class: 'absolute top-4 right-4' %>
+    <% if content_for? :breadcrumb %>
+      <div class="breadcrumb-wrapper hide-on-small-only">
+        <div class="center-align">
+          <%= yield :breadcrumb %>
+        </div>
+      </div>
+    <% end %>
+
+    <%= render 'layouts/navs/integrations_actions' %>
+    <ul class="side-menu-top-nav notifications z-30">
+      <li>
+        <a class="dropdown-trigger valign-wrapper" href="#!" data-target="dropdown-notifications">
+          <div class="icons-wrapper hide">
+            <%= icon('public') %> <% if false %> <span class="new badge pulse">4</span> <% end %> <i class="material-icons">arrow_drop_down</i>
+          </div>
+        </a>
+      </li>
+    </ul>
+</nav>
+
+<body class="flex items-center justify-center min-h-screen bg-gray-100">
+
+  <div class="col s12 m8 offset-m2">
+    <div class="panel">
+      <div class="panel-heading center-align">
+              <h4><%= t('devise.shared.links.resend_unlock_instructions') %></h4>
+      </div>
+      <div class="panel-body">
+         <div class="mb-4 text-center">
+                <%= image_tag company_logo(@current_company), width: '180px', class: 'mx-auto d-block mb-4' %>
+            </div>
+        <%= form_for(resource, as: resource_name, url: user_unlock_path(resource_name), html: { method: :post }) do |f| %>
+            <%= devise_error_messages! %>
+
+            <div class="mb-4">
+                <%= f.label :email, class: 'block'  %>
+                <%= f.email_field :email, autofocus: true, autocomplete: "email", class: 'w-full p-2 border rounded-md' %>
+            </div>
+
+            <div class="actions flex justify-center">
+              <div class="actions">
+                <%= f.submit t('devise.sessions.new.resend_unlock_instructions'), class: 'btn btn-info btn-block1' %>
+              </div>
+            </div>
+        <% end %>
+        <br>
+        <%= render "users/shared/links" %>
+      </div>
+    </div>
+</div>
+</body>
+</html>

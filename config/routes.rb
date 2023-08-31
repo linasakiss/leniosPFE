@@ -5,7 +5,8 @@ Rails.application.routes.draw do
   }
   devise_for :users, skip: [:registrations], controllers: {
     sessions: 'users/sessions',
-    passwords: 'users/passwords'
+    passwords: 'users/passwords',
+    unlocks: 'users/unlocks'
   }
 
   draw_async_views_routes

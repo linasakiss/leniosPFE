@@ -7,7 +7,7 @@
     <%= csrf_meta_tags %>
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Montserrat:700%7COpen+Sans:400,600" rel="stylesheet">
-    
+
 
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
     <%= favicon_link_tag asset_path('favicon-32x32.png') %>
@@ -106,19 +106,19 @@
             </div>
         </nav>
     <% end %>
-    
+
     <main id="main" class="main main-4 bivision-blue video-bg">
         <!-- Dropdown Trigger -->
         <a class='dropdown-trigger btn ml-4 lang-switch' href='#' data-target='dropdown1'><i class="material-icons right">expand_more</i><%= locale %></a>
 
         <!-- Dropdown Structure -->
-        
+
         <ul id='dropdown1' class='dropdown-content'>
             <% I18n.available_locales.each do |lcl| %>
                 <li><%= link_to lcl.upcase, { locale: lcl }, class: ('blue-text' if lcl == locale ) %></a></li>
             <% end %>
         </ul>
-        
+
 
         <% flash.each do |key, value| %>
             <div class="container flash">
@@ -170,7 +170,7 @@
                         </div>
                         <div class="footer__feature col-lg-3 col-md-6 text-center text-lg-left">
                             <h5 class="color--white"><%= t('.footer.bottom.contact_us.title') %></h5>
-                            <p> 
+                            <p>
                                 Leanios GmbH <br>
                                 <%= t('.munich_germany') %>
                             </p>
@@ -180,8 +180,8 @@
                 </div>
             </div>
         </footer>
-  
-    
+
+
     <script type="text/javascript">
         $(document).ready(function(){
              $('.dropdown-trigger').dropdown();

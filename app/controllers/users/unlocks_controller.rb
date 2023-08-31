@@ -2,6 +2,13 @@
 
 module Users
   class UnlocksController < Devise::UnlocksController
+    before_action :find_company
+
+    def find_company
+      subdomain = request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '')
+      @current_company = Company.find_by(subdomain: subdomain)
+    end
+
     # GET /resource/unlock/new
     # def new
     #   super

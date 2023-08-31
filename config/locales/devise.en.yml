@@ -84,6 +84,9 @@ en:
     sessions:
       already_signed_out: Signed out successfully.
       new:
+        email: E-mail
+        password: Password
+        resend_unlock_instructions: Resend unlock instructions
         sign_in: Log in
       reset_password: Réinitialiser le mot de passe
       signed_in: Signed in successfully.
@@ -97,6 +100,7 @@ en:
         didnt_receive_unlock_instructions: Vous n'avez pas reçu l'email de déblocage ?
         forgot_password: Mot de passe oublié ?
         forgot_your_password: Forgot your password?
+        resend_unlock_instructions: Resend unlock instructions
         sign_in: Log in
         sign_in_with_provider: Sign in with %{provider}
         sign_up: Sign up

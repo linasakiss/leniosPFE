@@ -12,12 +12,12 @@
 
         <%= form_for(resource, as: resource_name, url: session_path(resource_name), data: { turbo: false }) do |f| %>
           <div class="field">
-            <%= f.label :email %><br />
-            <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
+            <%= f.label :email , t('devise.sessions.new.email') %><br/>
+            <%= f.email_field :email, autofocus: true, autocomplete: "Email" %>
           </div>
 
           <div class="field relative">
-            <%= f.label :password %><br />
+            <%= f.label :password  ,t('devise.sessions.new.password')%><br/>
             <div class="password-field relative">
               <%= f.password_field :password, autocomplete: "off", id: "user_password" %>
               <span id="toggle-password" class="toggle-password absolute top-1/2 right-0 transform -translate-y-1/2">
@@ -27,7 +27,7 @@
             </div>
           </div>
 
-          
+
           <% if devise_mapping.rememberable? -%>
             <div class="field">
               <p>
@@ -36,9 +36,8 @@
               </p>
             </div>
           <% end -%>
-
-          <div class="actions">
-            <%= f.submit t('devise.sessions.new.sign_in'), class: 'btn' %>
+          <div class="actions flex justify-center">
+            <%= f.submit t('devise.sessions.new.sign_in'), class: 'btn btn-info btn-block1' %>
           </div>
         <% end %>
         <%= render "users/shared/links" %>

@@ -84,6 +84,9 @@ de:
     sessions:
       already_signed_out: Erfolgreich abgemeldet.
       new:
+        email: E-mail
+        password: Passwort
+        resend_unlock_instructions: Anweisungen zum Freischalten erneut senden
         sign_in: Anmelden
       reset_password: Passwort zurücksetzen
       signed_in: Erfolgreich angemeldet.
@@ -97,6 +100,7 @@ de:
         didnt_receive_unlock_instructions: Keine Anleitung zum Entsperren erhalten?
         forgot_password: Passwort vergessen?
         forgot_your_password: Passwort vergessen?
+        resend_unlock_instructions: Anweisungen zum Freischalten erneut senden
         sign_in: Anmelden
         sign_in_with_provider: Mit %{provider} anmelden
         sign_up: Registrieren

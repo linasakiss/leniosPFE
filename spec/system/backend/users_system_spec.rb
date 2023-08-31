@@ -92,8 +92,8 @@ RSpec.describe 'Users management', type: :system do
       click_button 'commit'
     end
 
-    fill_in 'Email', with: 'edited@example.com'
-    fill_in 'user_password', with: 'test1234'
+    fill_in 'user[email]', with: 'edited@example.com'
+    fill_in 'user[password]', with: 'test1234'
 
     within '.actions' do
       click_button 'commit'

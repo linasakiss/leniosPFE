@@ -31,10 +31,10 @@ class User < ApplicationRecord
 
   if ENV.fetch('DEVISE_LOCKABLE_ENABLED', 'false') == 'true'
     devise :database_authenticatable, :registerable,
-           :recoverable, :rememberable, :trackable, :validatable, :lockable
+           :recoverable, :rememberable, :trackable, :validatable
   else
     devise :database_authenticatable, :registerable,
-           :recoverable, :rememberable, :trackable, :validatable
+           :recoverable, :rememberable, :trackable, :validatable, :lockable
   end
 
   store_attributes :preferences do
