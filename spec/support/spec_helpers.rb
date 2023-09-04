@@ -7,12 +7,54 @@ module SpecHelpers
     seed_user
   end
 
-  def mock_influx_client
+  def mock_influx_client(params = {})
     client = double('influx_client')
     allow(InfluxDB2::Client).to receive(:new) { client }
     write_api = double('write_api')
     allow(client).to receive(:create_write_api) { write_api }
+    query_api = double('query_api')
+    allow(client).to receive(:create_query_api) { query_api }
+    allow(query_api).to receive(:query) { params }
     allow(write_api).to receive(:write) { true }
+    allow_any_instance_of(Timeseries::InfluxModel).to receive(:clean).and_return(params)
+    allow_any_instance_of(OT::ProcessOtCounter).to receive(:mark_processed) do |_instance, args|
+      mark_processed(args)
+    end
+    allow_any_instance_of(Timeseries::InfluxModel).to receive(:delete)
+    client_delete_mock = instance_double('InfluxDB2::Client')
+    allow(client_delete_mock).to receive(:create_delete_api) { client_delete_mock }
+    allow_any_instance_of(Timeseries::InfluxModel).to receive(:where) do |_instance, args|
+      if args[:counter_type] == 'good_parts'
+        find_influx_point(params, 'good_parts')
+      elsif args[:counter_type] == 'bad_parts'
+        find_influx_point(params, 'bad_parts')
+      else
+        params
+      end
+    end
+  end
+
+  def convert_influx_point_format(points)
+    result = []
+    points.each_with_index do |point, index|
+      result[index] = { "uuid": point[:uuid],
+                        "processed": 'false',
+                        "machine_id": point[:machine_id],
+                        "counter_type": point[:counter_type],
+                        "sensor_id": point[:sensor_id],
+                        "_time": Time.zone.at(point[:timestamp]),
+                        "_value": point[:count] }.to_json
+      result[index] = JSON.parse(result[index])
+    end
+    result
+  end
+
+  def find_influx_point(points, counter_type)
+    points.select { |point| point['counter_type'] == counter_type }
+  end
+
+  def mark_processed(point)
+    point['processed'] = true
   end
 
   def setup_admin_account
@@ -175,9 +217,16 @@ module SpecHelpers
     end
   end
 
-  def seed_sensor
+  def seed_sensors(params = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @sensor = create(:sensor)
+      @sensor = create(:sensor, params)
+      @sensor1 = create(:sensor, params)
+    end
+  end
+
+  def seed_sensor(params = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @sensor = create(:sensor, params)
     end
   end
 
@@ -210,9 +259,9 @@ module SpecHelpers
     end
   end
 
-  def seed_machine
+  def seed_machine(params = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @machine = create(:machine)
+      @machine = create(:machine, params)
     end
   end
 

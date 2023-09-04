@@ -794,6 +794,7 @@ ActiveRecord::Schema.define(version: 2023_08_30_163615) do
     t.string "status"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.jsonb "ot_data", default: {}, null: false
     t.index ["machine_id"], name: "index_sensors_on_machine_id"
   end
 
