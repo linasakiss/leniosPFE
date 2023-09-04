@@ -36,18 +36,15 @@ module Backend
       @operation.attributes = operation_params.except(:operations_machines_attributes)
       operation_params[:operations_machines_attributes]&.each do |key, attributes|
         operations_machine = @operation.operations_machines.find_by(id: attributes[:id])
-        next unless operations_machine
-
-        operations_machine.destroy && next if operation_params[:operations_machines_attributes][key][:_destroy]&.to_s == '1'
-
+        operations_machine ||= @operation.operations_machines.new
         operations_machine = CustomPropertyDecorator.new(operations_machine)
         operations_machine.assign_attributes(attributes.except(:id, :_destroy))
+        operations_machine.destroy && next if operation_params[:operations_machines_attributes][key][:_destroy]&.to_s == '1'
         next if operations_machine.save
 
         respond_to do |format|
-          format.html { redirect_to products_navigator_path(@product), alert: operations_machine.errors.full_messages }
+          format.html { return redirect_to products_navigator_path(@product), alert: operations_machine.errors.full_messages }
         end
-        return false
       end
 
       respond_to do |format|

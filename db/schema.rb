@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_08_14_143333) do
+ActiveRecord::Schema.define(version: 2023_08_30_163615) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -492,6 +492,7 @@ ActiveRecord::Schema.define(version: 2023_08_14_143333) do
     t.string "reference"
     t.index ["machine_id"], name: "index_operations_machines_on_machine_id"
     t.index ["operation_id"], name: "index_operations_machines_on_operation_id"
+    t.index ["reference"], name: "index_operations_machines_on_reference", unique: true, where: "((reference)::text <> ''::text)"
   end
 
   create_table "operator_allocations", force: :cascade do |t|

@@ -29,4 +29,15 @@ class OperationsMachine < ApplicationRecord
 
     ((quantity / batch_size).ceil * setup_time) + (unit_duration * quantity)
   end
+
+  def self.smart_find(identifier)
+    case identifier.to_s.downcase
+    when /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+      find_by(uuid: identifier.to_s.downcase)
+    when /^\d+/
+      find_by(id: identifier)
+    else
+      find_by(reference: identifier.to_s)
+    end
+  end
 end
