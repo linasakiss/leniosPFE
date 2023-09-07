@@ -39,20 +39,21 @@
           </thead>
           <tbody class="sortable">
             <% @team.team_resources.each do |resource| %>
-                <tr>
-                  <td><%= resource.function&.name %></td>
-                  <td><%= resource.number %></td>
-                  <td>
-                    <% resource.machines.each do |machine| %>
-                      <div class="chip bg-secondary white-text"><%= machine.name %></div>
-                    <% end %>
-                  </td>
-                  <td>
-                    <%= link_to icon('edit'), edit_team_team_resource_path(@team, resource), class: 'btn-floating btn-small' %>
-                    <%= link_to icon('delete'), team_team_resource_path(@team, resource), method: :delete, data: { confirm: t('.confirm_delete_resource') }, class: 'btn-floating  btn-small !bg-none !bg-red-400' %>
-                  </td>
-                </tr>
-              <% end %>
+              <%= next if resource.function %>
+              <tr>
+                <td><%= resource.function&.name %></td>
+                <td><%= resource.number %></td>
+                <td>
+                  <% resource.machines.each do |machine| %>
+                    <div class="chip bg-secondary white-text"><%= machine.name %></div>
+                  <% end %>
+                </td>
+                <td>
+                  <%= link_to icon('edit'), edit_team_team_resource_path(@team, resource), class: 'btn-floating btn-small' %>
+                  <%= link_to icon('delete'), team_team_resource_path(@team, resource), method: :delete, data: { confirm: t('.confirm_delete_resource') }, class: 'btn-floating  btn-small !bg-none !bg-red-400' %>
+                </td>
+              </tr>
+            <% end %>
           </tbody>
         </table>
     <% end %>

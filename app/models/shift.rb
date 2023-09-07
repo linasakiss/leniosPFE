@@ -40,4 +40,9 @@ class Shift < ApplicationRecord
   def to_on_date(date)
     Date.parse(date&.to_s).at tod_to
   end
+
+  def soft_delete
+    update(deleted: true)
+    update(name: "#{name} (function_deleted) ")
+  end
 end
