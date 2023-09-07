@@ -2394,7 +2394,7 @@ en:
     orders:
       board:
         add_order: Add a new order
-        delivered: Deivered
+        delivered: Delivered
         display_in_production_board: Show in production board?
         in_production: In production
         in_warehouses: In stock
