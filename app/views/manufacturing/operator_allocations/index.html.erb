@@ -6,7 +6,7 @@
 
 <% content_for :subnav do %>
   <%= render 'partials/date_filter', path: operator_allocations_path(area_id: params[:area_id], shift_id: params[:shift_id]), attribute_name: :date do %>
-    <%= select_tag :shift_id, options_from_collection_for_select(Shift.all, "id", "name", selected: @shift&.id), prompt: '' %>
+    <%= select_tag :shift_id, options_from_collection_for_select(Shift.undeleted_shift, "id", "name", selected: @shift&.id), prompt: '' %>
     <%= hidden_field_tag :area_id, params[:area_id] %>
   <% end %>
 <% end %>

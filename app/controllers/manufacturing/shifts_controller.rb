@@ -3,7 +3,7 @@ module Manufacturing
     before_action :find_shift, only: %i[edit update destroy]
 
     def index
-      @shifts = Shift.all
+      @shifts = Shift.undeleted_shift
       @functions = Function.undeleted_function
     end
 
@@ -31,7 +31,7 @@ module Manufacturing
     end
 
     def destroy
-      if @shift.destroy
+      if @shift.soft_delete
         redirect_to shifts_path
       else
         render :index

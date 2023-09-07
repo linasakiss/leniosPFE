@@ -19,7 +19,7 @@
     <div class="input-field " >
       <i class="material-icons prefix">access_time</i>
       <%= f.label :shift, class: 'active' %>
-      <%= f.collection_select :shift_id, Shift.all, :id, :name, prompt: true %>
+      <%= f.collection_select :shift_id, Shift.undeleted_shift, :id, :name, prompt: true %>
     </div>
 
     <div class="input-field " >

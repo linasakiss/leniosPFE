@@ -1,6 +1,9 @@
 require 'tod/core_extensions'
 
 class Shift < ApplicationRecord
+  scope :undeleted_shift, -> { where(deleted: false) }
+  scope :deleted_shift, -> { where(deleted: true) }
+
   def self.current
     all.find_each do |shift|
       tod_shift = Tod::Shift.new(
