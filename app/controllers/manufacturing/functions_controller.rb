@@ -26,7 +26,7 @@ module Manufacturing
     end
 
     def destroy
-      if @function.destroy
+      if @function.soft_delete
         redirect_to shifts_path
       else
         render :index

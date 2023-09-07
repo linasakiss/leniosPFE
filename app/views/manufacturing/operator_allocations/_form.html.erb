@@ -12,7 +12,7 @@
         <%= f.collection_select :operator_id, Operator.all, :id, :display_name,{ prompt: true }, class: 'select2 browser-default', required: true %>
       </div>
       <div class="input-field text-center">
-        <%= f.collection_select :function_id, Function.all, :id, :name, {}, class: 'select2 browser-default' %>
+        <%= f.collection_select :function_id, Function.undeleted_function, :id, :name, {}, class: 'select2 browser-default' %>
       </div>
       <div class="input-field text-center">
         <%= f.collection_select :machine_ids, @area&.machines || Machine.undeleted_machine, :id, :name, {prompt: true}, multiple: true, class: 'select2 browser-default' %>

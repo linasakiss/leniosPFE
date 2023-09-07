@@ -7,7 +7,7 @@
     
     <div class="input-field">
       <%= f.label :function_id, class: 'active' %>
-      <%= f.collection_select :function_id, Function.all, :id, :name,{ prompt: true }, class: 'select2 browser-default' %>
+      <%= f.collection_select :function_id, Function.undeleted_function, :id, :name,{ prompt: true }, class: 'select2 browser-default' %>
     </div>
 
     <div class="input-field">

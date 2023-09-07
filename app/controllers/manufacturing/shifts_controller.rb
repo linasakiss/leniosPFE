@@ -4,7 +4,7 @@ module Manufacturing
 
     def index
       @shifts = Shift.all
-      @functions = Function.all
+      @functions = Function.undeleted_function
     end
 
     def new
