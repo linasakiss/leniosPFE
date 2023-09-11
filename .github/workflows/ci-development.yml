@@ -88,18 +88,18 @@ jobs:
       run: |
         export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d(-alpha(.\d\d)?)?")
         echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
-        make push_chart
-    - name: Push Helm Chart
+    - name: Pushes to charts repository
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
-      uses: nkoppel/push-files-to-another-repository@v1.1.1
+      uses: cpina/github-action-push-to-another-repository@main
       env:
-        API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB }}
+        API_TOKEN_GITHUB: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
       with:
-        source-files: 'helm_chart/'
-        destination-username: 'LeaniosTech'
-        destination-repository: 'charts'
-        destination-directory: 'charts'
-        commit-email: 'github-actions@leanios.com'
+        source-directory: 'helm_chart'
+        destination-github-username: 'LeaniosTech'
+        destination-repository-name: 'charts'
+        user-email: 'github-actions@leanios.com'
+        target-branch: 'main'
+        target-directory: 'charts'
     - name: Stage K8s Deployment
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
       uses: benc-uk/workflow-dispatch@v1
