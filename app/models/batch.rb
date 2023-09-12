@@ -23,6 +23,23 @@ class Batch < ApplicationRecord
     GenerateBarcodeBatch.call(self)
   end
 
+  def label
+    current_company = Company.find_by(subdomain: Apartment::Tenant.current)
+
+    {
+      "text": {
+        "title": number,
+        "greet": product.name,
+        "company": "Powered by #{current_company.name}",
+        "qrCode": details.to_s,
+        "lines": [
+          { "label": 'OF origine', "value": details[:order_name] },
+          { "label": 'Production Date', "value": details[:production_date] }
+        ]
+      }
+    }
+  end
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 

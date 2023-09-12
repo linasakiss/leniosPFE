@@ -5,8 +5,16 @@
 <% end %>
 
 <div class="panel">
-  <div class="panel-heading">
+  <div class="panel-heading flex" >
     <h4><%= t('activerecord.models.batch') %> <%= @batch.number %></h4>
+    <% if Quermes.active.last %>
+      <div class="flex" style="margin-left: auto;">
+        <%= link_to execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch.label), method: :post, class: "block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white loading-trigger dark:!text-gray-200" do %>
+          <i class="material-icons prefix">printer</i>
+          <%= t('.print') %>
+        <% end %>
+      </div>
+    <% end %>
   </div>
   <div class="panel-body">
     <div class="row">

@@ -908,11 +908,16 @@ de:
         notice: Integration erfolgreich initialisiert
       edit:
         back: Zurück
+      execute_action:
+        alert: Fehler oder Aktion nicht gefunden
+        notice: Etikett erfolgreich gedruckt!
+        notice_sync: Erfolgreiche Synchronisation!
       integration:
         active: Aktivieren ?
         configure: Konfigurieren
         description:
           odoo: Integration und Synchronisation Ihre Odoo Daten mit Leanios
+          quermes: Integrieren und verbinden Sie Ihre Drucker mit Leanios.
         integrate: Integrieren
         title:
           odoo: Nutzen Sie Odoo ERP?
@@ -2632,6 +2637,7 @@ de:
         unavailable_batches: Chargenverlauf
       show:
         batch_transactions: Chargenrückverfolgung
+        print: Ticket ausdrucken
     inventories:
       confirm:
         alert: Ein Problem ist aufgetreten!

@@ -908,11 +908,16 @@ fr:
         notice: Intégration intialisée avec succés
       edit:
         back: Retour
+      execute_action:
+        alert: Erreur ou action introuvable
+        notice: Étiquette imprimée avec succès !
+        notice_sync: Synchronisation réussie !
       integration:
         active: Activer ?
         configure: Configurer
         description:
           odoo: Intégrer et synchrnoser vos données odoo avec Leanios.
+          quermes: Intégrer et connecter vos imprimantes avec Leanios.
         integrate: Intégrer
         title:
           odoo: Vous utilisez Odoo ERP?
@@ -2632,6 +2637,7 @@ fr:
         unavailable_batches: Historique des lots
       show:
         batch_transactions: Tracabilité et Mouvements du Lot
+        print: Imprimer Ticket
     inventories:
       confirm:
         alert: Un Problème est survenue!

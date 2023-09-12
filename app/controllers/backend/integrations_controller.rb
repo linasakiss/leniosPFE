@@ -41,10 +41,22 @@ module Backend
 
     def execute_action
       check_any_of_admin_permissions!
-      if @integration.execute_view_action(params[:view_action_name])
-        redirect_to_back(fallback_location: root_path, notice: 'Synchronisation sucess!')
+      case @integration.type
+
+      when 'Quermes'
+        success = @integration.execute_view_action(params[:view_action_name], params[:data])
+        success_message = t('.notice')
+      when 'Odoo'
+        success = @integration.execute_view_action(params[:view_action_name])
+        success_message = t('.notice_sync')
       else
-        redirect_to_back(fallback_location: root_path, alert: 'Error or action not found')
+        success = false
+      end
+
+      if success
+        redirect_to_back(fallback_location: root_path, notice: success_message)
+      else
+        redirect_to_back(fallback_location: root_path, alert: t('.alert'))
       end
     end
 

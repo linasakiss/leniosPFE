@@ -511,7 +511,7 @@ class Production < ApplicationRecord
     return unless saved_changes.include?(:product_id)
 
     consumed_articles.destroy_all
-    Integration.active.present? ? on_waste_destroy_callbacks : wastes.destroy_all
+    Odoo.active.present? ? on_waste_destroy_callbacks : wastes.destroy_all
   end
 
   def on_waste_destroy_callbacks

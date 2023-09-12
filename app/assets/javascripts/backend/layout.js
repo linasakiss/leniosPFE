@@ -74,11 +74,12 @@ $(document).ready(function(){
 
   // Integrations
 
-  $('#integration-activation-form').each(function() {
+  $('.integration-activation-form').each(function() {
     $(this).change(function(){
-      $('#integration-activation-form').submit();
+      $(this).submit();
     });
   });
+  
 
   $('.compare-fields-trigger').click(function(){
     $('.compare-fields').toggle();

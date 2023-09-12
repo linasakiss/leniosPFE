@@ -74,7 +74,7 @@
   <div class="panel-body grid grid-cols-2">
     <%= component :info_caption, attribute: t('activerecord.attributes.production.machine'), value: @production.machine&.name %>
     <%= component :info_caption, attribute: t('activerecord.attributes.production.duration'), value: @production.human_readable_duration %>
-    <%= component :info_caption, attribute: t('activerecord.attributes.production.user'), value: @production.user.full_name %>
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.user'), value: @production.user&.full_name %>
     <%= component :info_caption, attribute: t('activerecord.attributes.production.labor_time'), value: @production.human_readable_labor_time %>
     <div class="col-span-2 text-center">
       <hr>

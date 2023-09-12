@@ -17,7 +17,7 @@
       <% end %>
       <%= link_to icon('format_list_bulleted'), integration_url(integration), class: "btn-floating" if Odoo.active.any? %>
     </div>
-    <%= form_with model: integration, url: integration_path(integration), id: 'integration-activation-form', class: 'absolute right-2 top-4' do |f| %>
+    <%= form_with model: integration, url: integration_path(integration), class: 'integration-activation-form absolute right-2 top-4' do |f| %>
       <%= t('.active') %>
       <%= component :switch, form: f, object: integration, field_key: :status %>
     <% end %>
