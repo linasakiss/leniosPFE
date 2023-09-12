@@ -27,11 +27,11 @@ module OT
     end
 
     def good_parts_data
-      @ot_count_client.where(processed: 'false', machine_id: @machine_id, counter_type: 'good_parts').sort_by { |point| point['_time'] }
+      @good_parts_data ||= @ot_count_client.where(processed: 'false', machine_id: @machine_id, counter_type: 'good_parts').sort_by { |point| point['_time'] }
     end
 
     def bad_parts_data
-      @ot_count_client.where(processed: 'false', machine_id: @machine_id, counter_type: 'bad_parts').sort_by { |point| point['_time'] }
+      @bad_parts_data ||= @ot_count_client.where(processed: 'false', machine_id: @machine_id, counter_type: 'bad_parts').sort_by { |point| point['_time'] }
     end
 
     def delete_point(point)
@@ -67,49 +67,48 @@ module OT
     def process_points_without_older_records
       return if good_parts_data.length < 2 && bad_parts_data.length < 2
 
-      if good_parts_data.present? && bad_parts_data.empty?
-        counter_diff = good_parts_data[1]['_value'] - good_parts_data[0]['_value']
+      if @good_parts_data.present? && good_parts_data.length >= 2
+        counter_diff = @good_parts_data[1]['_value'] - @good_parts_data[0]['_value']
         if counter_diff.positive?
-          time_diff = (Time.zone.parse(good_parts_data[1]['_time']) - Time.zone.parse(good_parts_data[0]['_time'])) / 3600
-          @last_production_date = Time.zone.parse(good_parts_data[1]['_time'])
-          @last_production_counter = good_parts_data[1]['_value']
+          time_diff = (Time.zone.parse(@good_parts_data[1]['_time']) - Time.zone.parse(@good_parts_data[0]['_time'])) / 3600
+          @last_production_date = Time.zone.parse(@good_parts_data[1]['_time'])
+          @last_production_counter = @good_parts_data[1]['_value']
           @production_duration = time_diff
           speed_point = counter_diff / time_diff
-          @last_production = Production.create(date: @last_production_date, defective_quantity: 0, quantity: counter_diff, duration: time_diff, machine_id: good_parts_data[1]['machine_id'].to_i, status: :open, good_parts_last_counter_value: @last_production_counter)
+          @last_production = Production.create(date: @last_production_date, defective_quantity: 0, quantity: counter_diff, duration: time_diff, machine_id: @good_parts_data[1]['machine_id'].to_i, status: :open, good_parts_last_counter_value: @last_production_counter)
         else
-          @last_downtime_date = Time.zone.parse(good_parts_data[1]['_time'])
+          @last_downtime_date = Time.zone.parse(@good_parts_data[1]['_time'])
           @last_downtime_duration = time_diff
-          @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(good_parts_data[1]['_time']), machine_id: good_parts_data[1]['machine_id'], status: :open)
+          @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(@good_parts_data[1]['_time']), machine_id: @good_parts_data[1]['machine_id'], status: :open)
           speed_point = 0
         end
-        delete_point(good_parts_data[0])
-        mark_processed(good_parts_data[0], speed_point)
-        delete_point(good_parts_data[1])
-        mark_processed(good_parts_data[1], speed_point)
+        delete_point(@good_parts_data[0])
+        mark_processed(@good_parts_data[0], speed_point)
+        delete_point(@good_parts_data[1])
+        mark_processed(@good_parts_data[1], speed_point)
       else
-        bad_parts_counter = bad_parts_data[1]['_value'] - bad_parts_data[0]['_value']
+        bad_parts_counter = @bad_parts_data[1]['_value'] - @bad_parts_data[0]['_value']
         if bad_parts_counter.positive?
-          time_diff = (Time.zone.parse(bad_parts_data[1]['_time']) - Time.zone.parse(bad_parts_data[0]['_time'])) / 3600
-          @last_production_date = Time.zone.parse(bad_parts_data[1]['_time'])
-          @last_production_defective_quantity = bad_parts_data[1]['_value']
+          time_diff = (Time.zone.parse(@bad_parts_data[1]['_time']) - Time.zone.parse(@bad_parts_data[0]['_time'])) / 3600
+          @last_production_date = Time.zone.parse(@bad_parts_data[1]['_time'])
+          @last_production_defective_quantity = @bad_parts_data[1]['_value']
           @production_duration = time_diff
           speed_point = bad_parts_counter / time_diff
-          @last_production = Production.create(date: @last_production_date, quantity: 0, defective_quantity: bad_parts_counter, duration: time_diff, machine_id: bad_parts_data[1]['machine_id'].to_i, status: :open, bad_parts_last_counter_value: @last_production_defective_quantity)
-          bad_parts_data.each_with_index do |point, _i|
+          @last_production = Production.create(date: @last_production_date, quantity: 0, defective_quantity: bad_parts_counter, duration: time_diff, machine_id: @bad_parts_data[1]['machine_id'].to_i, status: :open, bad_parts_last_counter_value: @last_production_defective_quantity)
+          @bad_parts_data.each_with_index do |point, _i|
             sensor_id = point['sensor_id']
             sensor = @machine.sensors.find(sensor_id)
             sensor.update_columns(ot_data: sensor.ot_data.merge(sensor_value: @last_production_defective_quantity))
           end
         else
-          @last_downtime_date = Time.zone.parse(bad_parts_data[1]['_time'])
+          @last_downtime_date = Time.zone.parse(@bad_parts_data[1]['_time'])
           @last_downtime_duration = time_diff
-          @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(bad_parts_data[1]['_time']), machine_id: bad_parts_data[1]['machine_id'], status: :open)
+          @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(@bad_parts_data[1]['_time']), machine_id: @bad_parts_data[1]['machine_id'], status: :open)
           speed_point = 0
         end
-        delete_point(bad_parts_data[0])
-        mark_processed(bad_parts_data[0], speed_point)
-        delete_point(bad_parts_data[1])
-        mark_processed(bad_parts_data[1], speed_point)
+        delete_point(@bad_parts_data[0])
+        mark_processed(@bad_parts_data[0], speed_point)
+        mark_processed(@bad_parts_data[1], speed_point)
       end
     end
 
@@ -152,8 +151,8 @@ module OT
               speed_point = counter_diff / time_diff
               @last_production.update(date: @last_production_date, quantity: @last_production_quantity, duration: @production_duration, machine_id: point['machine_id'], good_parts_last_counter_value: @last_production_counter)
             end
-            delete_point(point)
             mark_processed(point, speed_point)
+            delete_point(point)
           end
         else # if last record is a downtime
           hourly_time_diff = (Time.zone.parse(point['_time']) - @last_downtime_date).to_f / 3600
@@ -162,15 +161,15 @@ module OT
             @last_downtime_date = Time.zone.parse(point['_time'])
             @last_downtime.update(duration: @last_downtime_duration, end_datetime: @last_downtime_date)
             speed_point = 0
-            delete_point(point)
             mark_processed(point, speed_point)
+            delete_point(point)
           end
           if counter_diff.positive?	# If a production started
             @last_production_date = Time.zone.parse(point['_time'])
             speed_point = counter_diff / hourly_time_diff
             @last_production = Production.create(date: @last_production_date, quantity: counter_diff, duration: hourly_time_diff, machine_id: point['machine_id'].to_i, status: :open, good_parts_last_counter_value: @last_production_counter)
-            delete_point(point)
             mark_processed(point, speed_point)
+            delete_point(point)
           end
         end
       end
@@ -184,8 +183,8 @@ module OT
         if bad_parts_counter.negative?
           sensor.update_columns(ot_data: sensor.ot_data.merge(sensor_value: 0))
           speed_point = 0
-          delete_point(point)
           mark_processed(point, speed_point)
+          delete_point(point)
         end
 
         if @last_production_date > @last_downtime_date # last record is a production
@@ -229,8 +228,8 @@ module OT
             sensor.update_columns(ot_data: sensor.ot_data.merge(sensor_value: point_value))
           end
         end
-        delete_point(point)
         mark_processed(point, speed_point)
+        delete_point(point)
       end
       'was proceed by process_points'
     end
