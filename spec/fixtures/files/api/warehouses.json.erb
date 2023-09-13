@@ -1,0 +1,19 @@
+[
+  {
+    "id":  <%= Warehouse.first.id.to_json %>,
+    "name": <%= Warehouse.first.name.to_json %>,
+    "description": <%= Warehouse.first.description.to_json %>,
+    "note": <%= Warehouse.first.note.to_json %>,
+
+    "code": <%= Warehouse.first.code.to_json %>
+  },
+   {
+    "id":  <%= Warehouse.last.id.to_json %>,
+    "name": <%= Warehouse.last.name.to_json %>,
+
+    "description": <%= Warehouse.last.description.to_json %>,
+    "note": <%= Warehouse.last.note.to_json %>,
+
+    "code": <%= Warehouse.last.code.to_json %>
+  }
+]

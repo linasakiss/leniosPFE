@@ -14,6 +14,74 @@ describe '/api/v1/warehouses', type: :request do
 
   let(:token) { @app.access_token }
 
+  context '#index' do
+    it 'renders warehouses list json' do
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      get api_v1_warehouses_url, headers: { "Authorization": "Basic #{token}" }
+      expect(JSON.parse(response.body)).to eq(api_json_fixture('warehouses'))
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
+  describe '#show' do
+    let(:warehouse_id) { @warehouse.id }
+    before { get api_v1_warehouse_url(warehouse_id), headers: { "Authorization": "Basic #{token}" } }
+
+    context 'when warehouse id exist' do
+      it 'returns warehouse json' do
+        expect(JSON.parse(response.body)).to eq(api_json_fixture('warehouse'))
+        expect(response).to have_http_status(:ok)
+      end
+    end
+
+    context 'when warehouse id does not exist' do
+      let(:warehouse_id) { 0 }
+
+      it 'returns status code 404' do
+        expect(response).to have_http_status(:not_found)
+        expect(response.body).to eq('{"error":"warehouse-not-found"}')
+      end
+    end
+  end
+
+  context 'create' do
+    let!(:warehouse) { OpenStruct.new(id: 3, name: 'Jus Fraise', description: '888', note: 'note') }
+
+    it 'creates warehouses in JSON format' do
+      post api_v1_warehouses_url, params: {
+        warehouse: {
+          "name": warehouse.name,
+          "description": warehouse.description,
+          "note": warehouse.note,
+          "code": warehouse.code
+        }
+      }, headers: { 'Authorization' => "Basic #{token}" }
+
+      expect(JSON.parse(response.body)).to eq(api_json_fixture('create_warehouse'))
+
+      expect(response).to have_http_status(:success)
+    end
+  end
+
+  context 'update' do
+    let!(:warehouse) { OpenStruct.new(id: 1, name: 'Jus Fraise', description: '888', note: 'note') }
+
+    it 'update warehouse in JSON format' do
+      patch api_v1_warehouse_url(@warehouse.id), params: {
+        warehouse: {
+          "name": warehouse.name,
+          "description": warehouse.description,
+          "note": warehouse.note,
+          "code": warehouse.code
+
+        }
+      }, headers: { 'Authorization' => "Basic #{token}" }
+
+      expect(JSON.parse(response.body)).to eq(api_json_fixture('create_warehouse'))
+      expect(response).to have_http_status(:success)
+    end
+  end
+
   context '#update product quantity using quantity' do
     it 'increase in quantity' do
       Apartment::Tenant.switch(@current_company.subdomain) do
