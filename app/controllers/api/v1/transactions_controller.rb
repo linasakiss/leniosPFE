@@ -27,6 +27,19 @@ module Api
         end
       end
 
+      def update
+        @transaction = Transaction.smart_find(params[:id])
+
+        if @transaction.nil?
+          error_info = { error: 'transaction-not-found' }
+          render json: error_info.to_json, status: :not_found
+        elsif @transaction.update(transaction_params)
+          render json: @transaction, status: :ok
+        else
+          render json: { errors: @transaction.errors.full_messages }, status: :unprocessable_entity
+        end
+      end
+
       def show
         identifier = params[:id] || params[:uuid]
         @transaction = Transaction.smart_find(identifier)

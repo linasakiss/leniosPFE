@@ -67,4 +67,27 @@ describe '/api/v1/transactions', type: :request do
       expect(response).to have_http_status(:success)
     end
   end
+
+  describe '#update' do
+    let(:transaction_now) { OpenStruct.new(id: 1, remaining_quantity: 130.0, quantity: 130.0, transaction_type: 'in', product_id: @product.id, date: DateTime.current.beginning_of_day, warehouse_id: @warehouse.id, note: 'trial', transactorable_type: 'User', transactorable_id: @user.id, uuid: '2eb1c8a6-7cb5-4764-9745-b61854b02e2e') }
+
+    it 'update transaction in Json ' do
+      patch api_v1_transaction_url(@transaction.id), params: {
+        transaction: {
+          "uuid": transaction_now.uuid,
+          "quantity": transaction_now.quantity,
+          "transaction_now_type": transaction_now.transaction_now_type,
+          "product_id": transaction_now.product_id,
+          "warehouse_id": transaction_now.warehouse_id,
+          "note": transaction_now.note,
+          "date": transaction_now.date,
+          "transactorable_type": transaction_now.transactorable_type,
+          "transactorable_id": transaction_now.transactorable_id
+        }
+      }, headers: { "Authorization": "Basic #{token}" }
+
+      expect(JSON.parse(response.body)).to eq(api_json_fixture('create_transaction'))
+      expect(response).to have_http_status(:success)
+    end
+  end
 end

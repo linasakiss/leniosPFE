@@ -504,7 +504,7 @@ Rails.application.routes.draw do
         end
         resources :customers
         resources :downtimes
-        resources :transactions, only: %i[index show create]
+        resources :transactions
         resources :warehouses, only: %i[index show create] do
           resources :transactions, only: [:show]
         end
