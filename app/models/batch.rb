@@ -31,10 +31,11 @@ class Batch < ApplicationRecord
         "title": number,
         "greet": product.name,
         "company": "Powered by #{current_company.name}",
-        "qrCode": details.to_s,
+        "qrCode": details.except(:order_name, :production_date, :quantity).to_s,
         "lines": [
           { "label": 'OF origine', "value": details[:order_name] },
-          { "label": 'Production Date', "value": details[:production_date] }
+          { "label": 'Production Date', "value": details[:production_date] },
+          { "label": 'Quantity', "value": details[:quantity] }
         ]
       }
     }

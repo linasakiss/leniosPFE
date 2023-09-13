@@ -181,10 +181,9 @@ module Manufacturing
       packaging = Packaging.find(params[:packaging_id])
       workorder = Workorder.find(params[:id])
       @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id)
-      # @batch.update(number: @batch.number_from_id, details: { product_name: workorder.product.name, number: @batch.number_from_id, order_name: workorder.order.customized_number, quantity: packaging.quantity, production_date: Time.zone.now.strftime('%Y-%m-%d %H:%M:%S') })
-      @batch.update(number: @batch.number_from_id, details: { product_name: workorder.product.name, number: @batch.number_from_id, order_name: workorder.order.customized_number, quantity: packaging.quantity })
+      @batch.update(number: @batch.number_from_id, details: { product_name: workorder.product.name, number: @batch.number_from_id, order_name: workorder.order.customized_number, quantity: packaging.quantity, production_date: Time.zone.now.strftime('%Y-%m-%d %H:%M:%S') })
       if @batch.save
-        redirect_to batches_path, notice: t('.notice')
+        redirect_to batch_path(@batch), notice: t('.notice')
       else
         render :new
       end
