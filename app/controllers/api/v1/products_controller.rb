@@ -1,14 +1,23 @@
 module Api
   module V1
     class ProductsController < ApiController
+      before_action :find_product, only: %i[show update]
+
       def index
         @products = Product.filtred_params(params).all
         render json: @products, status: :ok
       end
 
       def show
-        @product = Product.find params[:id]
         render json: @product, status: :ok
+      end
+
+      def update
+        if @product.update(product_params)
+          render json: @product, status: :ok
+        else
+          render json: { errors: @product.errors.full_messages }, status: :unprocessable_entity
+        end
       end
 
       def create
@@ -38,6 +47,10 @@ module Api
           :product_category_id,
           *custom_properties
         )
+      end
+
+      def find_product
+        @product = Product.find params[:id]
       end
 
       def custom_properties

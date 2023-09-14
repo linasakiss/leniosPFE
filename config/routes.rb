@@ -498,7 +498,7 @@ Rails.application.routes.draw do
         resources :productions do
           resources :consumed_articles
         end
-        resources :products, only: %i[index show create] do
+        resources :products do
           resources :boms
           resources :operations_machines
         end
