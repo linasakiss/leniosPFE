@@ -5,7 +5,7 @@ class Association < ApplicationRecord
 
   validates :component_id, uniqueness: { scope: :final_product_id }
   validates :proportion, presence: true
-  validates :proportion, numericality: { greater_than: 0 }
+  # validates :proportion, numericality: { greater_than: 0 }
   # validates :unit, inclusion: { in: DEFAULT_UNITS }
 
   after_commit :update_type, on: :create

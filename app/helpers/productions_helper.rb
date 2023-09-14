@@ -55,6 +55,6 @@ class Numeric
   def display_normal
     splitted_number = to_s.split('e-')
     added_value = splitted_number.first.split(/[,.]/).last.to_i.zero? ? 0 : splitted_number.first.split(/[,.]/).last.length
-    self <= 0.00008 ? format("%.#{splitted_number.last.to_i + added_value}f", self) : self
+    self <= 0.00008 && positive? ? format("%.#{splitted_number.last.to_i + added_value}f", self) : self
   end
 end
