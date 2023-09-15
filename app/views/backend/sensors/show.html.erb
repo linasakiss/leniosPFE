@@ -11,8 +11,8 @@
                     <div class="grid grid-cols-2 gap-4">
                       <%= render 'partials/date_range_filters', search_path: sensor_path(@sensor.id) %>
                     </div>
-                </div>    
-            </div> 
+                </div>
+            </div>
         <div>
 <% end %>
 
@@ -26,7 +26,7 @@
         <tbody>
             <tr>
               <td><%= @sensor.name %></td>
-              <td><%= @sensor.machine_id %></td>
+              <td><%= @sensor.machine.name %></td>
               <td><%= @sensor.uuid %></td>
               <td><%= @sensor.type %></td>
               <td><%= @sensor.status %></td>
@@ -47,6 +47,6 @@
   <div>
     <%= render "backend/sensors/sensor_charts/#{@sensor.type.downcase}" if @sensor.type %>
   </div>
-</div> 
+</div>
 
 <%= component :fullscreen_button, class: 'fixed' %>

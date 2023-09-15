@@ -1175,7 +1175,7 @@ pt:
       form:
         add_sensor: Adicionar sensor
       header:
-        machine_id: ID da máquina
+        machine: Máquina
         name: Nome
         sensor_type: Tipo de sensor
         status: Status

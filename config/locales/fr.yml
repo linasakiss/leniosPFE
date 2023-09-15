@@ -1175,7 +1175,7 @@ fr:
       form:
         add_sensor: Ajouter capteur
       header:
-        machine_id: Machine id
+        machine: Machine
         name: Nom
         sensor_type: Type de capteur
         status: Etat

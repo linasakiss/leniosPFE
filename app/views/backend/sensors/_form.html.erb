@@ -21,19 +21,15 @@
             </div>
             <div class="panel-body text-center">
             <div class="center-align">
-                <div class=" h-30 w-96"> 
+                <div class=" h-30 w-96">
                     <div class="input-field" >
                         <i class="material-icons prefix">sensors</i>
                         <%= f.label :name %>
                         <%= f.text_field :name%>
                     </div>
-                    <div class="input-field" >
-                        <i class="material-icons prefix">fingerprint</i>
-                        <%= f.label :uuid %>
-                        <%= f.text_field :uuid, value: @sensor.uuid %>
-                    </div>
+            
                 </div>
-                <div id="machine_id"> 
+                <div id="machine_id">
                     <%= f.label :machine_id %>
                     <%= f.collection_select :machine_id, @machines, :id, :name, prompt: true %>
                 </div>
@@ -47,9 +43,9 @@
                 </div>
                 <div class="actions">
                     <%= f.submit class: 'btn submit-transction-form' %>
-                </div> 
+                </div>
                 <%= link_to "Cancel", new_sensor_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
             </div>
-        </div>    
+        </div>
     </div>
 <% end %>
