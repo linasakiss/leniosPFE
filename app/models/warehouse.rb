@@ -25,14 +25,14 @@ class Warehouse < ApplicationRecord
   end
 
   def update_stock_quantity(product_params, current_app)
-    quantity = Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.products.find_by(id: product_params[:product_id]).quantity || 0
+    quantity = Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.products.find_by(id: product_params[:id]).quantity || 0
     diff_quantity = @new_quantity - quantity
     source_type = product_params.key?(:user_id) ? 'User' : 'App'
     transactorable_id = product_params.key?(:user_id) ? product_params[:user_id] : current_app.id # we need to change the 1 with the app id
     if diff_quantity.positive? # create a transaction in
-      Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity, transaction_type: 0, date: Time.zone.now)
+      Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:id], quantity: diff_quantity, transaction_type: 0, date: Time.zone.now)
     elsif diff_quantity.negative? # create a transaction out
-      Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:product_id], quantity: diff_quantity.abs, transaction_type: 1, date: Time.zone.now)
+      Warehouse.undeleted_warehouse.where(id: product_params[:warehouse_id]).last.transactions.create(transactorable_type: source_type, transactorable_id: transactorable_id, product_id: product_params[:id], quantity: diff_quantity.abs, transaction_type: 1, date: Time.zone.now)
     end
     true
   end
@@ -42,10 +42,8 @@ class Warehouse < ApplicationRecord
   end
 
   def validate_payload(product_params)
-    unless product_params.key?(:product_id)
-      errors.add(:base, 'product_id must be present')
-      return
-    end
+    return errors.add(:base, 'Product must be present') unless Product.find_by(id: product_params[:id])
+
     if product_params[:quantity].nil? && product_params[:total_weight].nil?
       errors.add(:base, 'the payload must contain quantity or total_weight')
     elsif product_params.key?(:piece_weight) && product_params.key?(:total_weight)

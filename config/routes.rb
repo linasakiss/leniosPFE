@@ -517,7 +517,8 @@ Rails.application.routes.draw do
             post 'close_workorder'
           end
         end
-        patch 'warehouses/:warehouse_id/update_product_quantity', to: 'warehouses#update_product_quantity', as: :update_product_quantity_warehouse
+        patch 'warehouses/:warehouse_id/update_product_quantity/:id', to: 'warehouses#update_product_quantity', as: :update_product_quantity_warehouse
+        patch 'warehouses/:warehouse_id/update_warehouses_product_quantity/:id', to: 'warehouses#update_warehouses_product_quantity', as: :update_warehouses_product_quantity_warehouse
         resources :suppliers
         # OT endpoints
         post 'ot/counter', to: 'otcount#create', as: :create_ot_counter_points

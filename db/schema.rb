@@ -982,9 +982,11 @@ ActiveRecord::Schema.define(version: 2023_09_07_135741) do
     t.boolean "deleted", default: false
     t.bigint "parent_id"
     t.string "code"
+    t.string "reference"
     t.index ["code"], name: "index_warehouses_on_code"
     t.index ["company_id"], name: "index_warehouses_on_company_id"
     t.index ["parent_id"], name: "index_warehouses_on_parent_id"
+    t.index ["reference"], name: "index_warehouses_on_reference"
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end
 

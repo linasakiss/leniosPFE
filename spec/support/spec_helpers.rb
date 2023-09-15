@@ -205,9 +205,9 @@ module SpecHelpers
     end
   end
 
-  def seed_transactions
+  def seed_transactions(options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @transaction = create(:transaction)
+      @transaction = create(:transaction, options)
     end
   end
 

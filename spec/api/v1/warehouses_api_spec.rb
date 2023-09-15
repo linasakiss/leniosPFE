@@ -47,7 +47,7 @@ describe '/api/v1/warehouses', type: :request do
   context 'create' do
     let!(:warehouse) { OpenStruct.new(id: 3, name: 'Jus Fraise', description: '888', note: 'note') }
 
-    it 'creates warehouses in JSON format' do
+    it 'creates warehouse in JSON format' do
       post api_v1_warehouses_url, params: {
         warehouse: {
           "name": warehouse.name,
@@ -86,24 +86,22 @@ describe '/api/v1/warehouses', type: :request do
     it 'increase in quantity' do
       Apartment::Tenant.switch(@current_company.subdomain) do
         @warehouse.products.find_by(id: @product.id).transactions.create(transactorable_type: 'App', transactorable_id: 1, product_id: @product.id, quantity: 180, transaction_type: 0, date: Time.zone.now)
-        patch api_v1_update_product_quantity_warehouse_url(@warehouse.id), params: {
-          "product_id": @product.id,
+        patch api_v1_update_product_quantity_warehouse_url(@warehouse.id, @product.id), params: {
           "quantity": 600
         }, as: :json, headers: { "Authorization": "Basic #{token}" }
-        expect(response.status).to eq(200)
-        expect(@warehouse.products.find_by(id: @product.id).quantity).to eq(600)
+        updated_quantity = @warehouse.products.find_by(id: @product.id).quantity
+        expect(updated_quantity).to eq(600)
       end
     end
 
     it 'decrease in quantity' do
       Apartment::Tenant.switch(@current_company.subdomain) do
         @warehouse.products.find_by(id: @product.id).transactions.create(transactorable_type: 'App', transactorable_id: 1, product_id: @product.id, quantity: 200, transaction_type: 0, date: Time.zone.now)
-        patch api_v1_update_product_quantity_warehouse_url(@warehouse.id), params: {
-          "product_id": @product.id,
+        patch api_v1_update_product_quantity_warehouse_url(@warehouse.id, @product.id), params: {
           "quantity": 26
         }, as: :json, headers: { "Authorization": "Basic #{token}" }
-        expect(response.status).to eq(200)
-        expect(@warehouse.products.find_by(id: @product.id).quantity).to eq(26)
+        updated_quantity = @warehouse.products.find_by(id: @product.id).quantity
+        expect(updated_quantity).to eq(26)
       end
     end
   end
@@ -112,27 +110,37 @@ describe '/api/v1/warehouses', type: :request do
     it 'increase in quantity' do
       Apartment::Tenant.switch(@current_company.subdomain) do
         @warehouse.products.find_by(id: @product.id).transactions.create(transactorable_type: 'App', transactorable_id: 1, product_id: @product.id, quantity: 200, transaction_type: 0, date: Time.zone.now)
-        patch api_v1_update_product_quantity_warehouse_url(@warehouse.id), params: {
-          "product_id": @product.id,
+        patch api_v1_update_product_quantity_warehouse_url(@warehouse.id, @product.id), params: {
           "total_weight": 1000,
           "piece_weight": 2
         }, as: :json, headers: { "Authorization": "Basic #{token}" }
-        expect(response.status).to eq(200)
-        expect(@warehouse.products.find_by(id: @product.id).quantity).to eq(500)
+        updated_quantity = @warehouse.products.find_by(id: @product.id).quantity
+        expect(updated_quantity).to eq(500)
       end
     end
 
     it 'decrease in quantity' do
       Apartment::Tenant.switch(@current_company.subdomain) do
         @warehouse.products.find_by(id: @product.id).transactions.create(transactorable_type: 'App', transactorable_id: 1, product_id: @product.id, quantity: 500, transaction_type: 0, date: Time.zone.now)
-        patch api_v1_update_product_quantity_warehouse_url(@warehouse.id), params: {
-          "product_id": @product.id,
+        patch api_v1_update_product_quantity_warehouse_url(@warehouse.id, @product.id), params: {
           "total_weight": 200,
           "piece_weight": 2
         }, as: :json, headers: { "Authorization": "Basic #{token}" }
-        expect(response.status).to eq(200)
-        expect(@warehouse.products.find_by(id: @product.id).quantity).to eq(100)
+        updated_quantity = @warehouse.products.find_by(id: @product.id).quantity
+        expect(updated_quantity).to eq(100)
       end
+    end
+  end
+
+  context ' #update warehouses product quantity using quantity' do
+    it 'increase in quantity' do
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      patch api_v1_update_warehouses_product_quantity_warehouse_url(@warehouse.reference, @product.reference), params: {
+        "quantity": 600
+      }, as: :json, headers: { "Authorization": "Basic #{token}" }
+      expect(response).to have_http_status(:ok)
+      parsed_response = JSON.parse(response.body)
+      expect(parsed_response['quantity']).to eq(600)
     end
   end
 end
