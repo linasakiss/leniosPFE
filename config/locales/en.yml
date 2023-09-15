@@ -21,7 +21,7 @@ en:
         machines: Machines
         name: Name
         reports_production_consumed_articles: Consumed articles
-        reports_production_global_waste: Global Waste
+        reports_production_global_waste: Design / Global / Machine waste
         reports_production_labor_time: Labor Time
         reports_production_non_conformity_quantity: Non-Conforming Quantity
         reports_production_non_conformity_weight: Non-Conforming Weight
@@ -29,7 +29,7 @@ en:
         reports_production_unit_weight: Unit Weight
       association:
         flat: Flat
-        global_waste_consumable: Global Waste
+        global_waste_consumable: Design / Global / Machine waste
         non_conformity_consumable: Non Conformity Consumable
         proportion: Proportion
         scrapable: Presence of Fall
@@ -72,7 +72,7 @@ en:
         phone_number: Phone number
         production_customization: Production Form Customization
         reports_production_consumed_articles: Consumed articles
-        reports_production_global_waste: Global Waste
+        reports_production_global_waste: Design / Global / Machine waste
         reports_production_labor_time: Labor Time
         reports_production_non_conformity_quantity: Non-Conforming Quantity
         reports_production_non_conformity_weight: Non-Conforming Weight
@@ -232,7 +232,7 @@ en:
         is_semi_finished: Semi finished product
         name: Name
         product_category: Item category
-        quantity: Amount
+        quantity: Quantity
         reference: Reference
         transactions: Inventory movement
         type: Type
@@ -277,7 +277,7 @@ en:
       products:
         Type: Type
         name: Name
-        quantity: Amount
+        quantity: Quantity
         reference: Reference
       sensor:
         choose_a_sensor_type: Choose a sensor type
@@ -792,7 +792,7 @@ en:
         stock_management: Inventory management
       workorders:
         aps_board: Planning board
-        board: Production Table
+        board: Production Board
     companies:
       edit:
         back: Return
@@ -1164,7 +1164,7 @@ en:
           information: Information
           productions: Productions
           stock: Inventory Movements
-          structure: Nomenclature
+          structure: BoM / Process planning
       product_picture:
         add_product_picture: Add an image to the article
       update:
@@ -1226,8 +1226,8 @@ en:
         transaction_form:
           choose_order: choose order
           date: Date
-          entry_in_stock: Entry in Stock
-          out_of_stock: Out of Stock
+          entry_in_stock: Inbound Movement
+          out_of_stock: Outbound Movement
           quantity: quantities
           select_product: Choose item
           submit_btn: To confirm
@@ -1821,7 +1821,7 @@ en:
             point_2: Finished and semi-finished products
             point_3: Ingredients, Components and Raw Material
             point_4: Specifications and Features
-            title: Define the nomenclature <br> and the operations of your Products
+            title: Define the BoM / Process planning <br> and the operations of your Products
           process_production:
             point_1: Import (ERP)/creation of Manufacturing orders
             point_2: Scheduling and dispatching
@@ -1909,7 +1909,7 @@ en:
         sync_workorders: Import MOs
       manufacturing_nav:
         machines: Machines / Areas
-        production_board: Production Table
+        production_board: Production Board
         productions_list: Lists of productions
         shifts_teams_operators: Positions / Operators / Teams
       ordering_nav:
@@ -1921,7 +1921,7 @@ en:
         downtime_issues: Downtime issues | Categories
         product_categories: Articles Categories
       sidenav_core:
-        articles_overview: Items
+        articles_overview: Products / Items
         board: Home
         configuration: Administration and Configuration
         logout: Logout
@@ -2106,7 +2106,7 @@ en:
         choose_unit: choose unit
         close: Close
         custom_properties: Custom fields
-        this_product_has_no_components_defined: Product nomenclature not defined
+        this_product_has_no_components_defined: Product BoM Process / planning not defined
         update_production: Update Production
       production_workorder:
         add_batch: Add Batch
@@ -2474,7 +2474,7 @@ en:
     panel_search:
       search: Search
     searchable_nav:
-      choose_a: Choose One
+      choose_a: Choose one item
     subnav_search:
       search: Search
   portal_core:
@@ -2617,7 +2617,7 @@ en:
     orders_admin: Admin Orders
     production: Production
     production_admin: Production admin
-    read_only: Consultation (Only)
+    read_only: Read only
     stock: Stock
     stock_admin: Admin Inventory
     supply: Supply
@@ -2742,8 +2742,8 @@ en:
         on_the_spot_edit_warehouse_note_tooltip: Click to add a note...
         tooltip:
           add_delivery_note: Add a delivery note
-          add_inbound_transaction: Add a stock entry
-          add_outbound_transaction: Add a stock issue
+          add_inbound_transaction: Inbound Movement
+          add_outbound_transaction: Outbound Movement
       warehouses_panel:
         add_warehouse: add warehouse
         no_warehouses: The list is empty, start with
