@@ -154,7 +154,7 @@ RSpec.describe 'Operator View', type: :system, js: true do
       expect(Production.last.wastes.find_by(product_id: @component1.id, waste_type: 'global').quantity.round(5)).to eq(7.30714)
       expect(Production.last.wastes.find_by(product_id: @component2.id, waste_type: 'global').quantity.round(5)).to eq(1.99286)
 
-      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(563.27857)
+      expect(ConsumedArticle.find_by(product_id: @component1.id).quantity.round(5)).to eq(576.55714)
       expect(ConsumedArticle.find_by(product_id: @component2.id).quantity.round(5)).to eq(153.62143)
       expect(ConsumedArticle.find_by(product_id: @component3.id).quantity.round(5)).to eq(53.5)
     end
