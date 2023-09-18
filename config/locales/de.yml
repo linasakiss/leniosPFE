@@ -2464,6 +2464,7 @@ de:
         title: Befehle aus einer externen Datei importieren
     workorders:
       nested_form:
+        add_article: Artikel hinzufügen
         choose_article: Artikel Auswählen
   partials:
     date_range_filters:

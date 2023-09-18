@@ -28,7 +28,7 @@
             <%= workorder_field.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_article') }, class: 'browser-default select2' %>
           </div>
           <div class="col s4" >
-            <%= workorder_field.label :quantite %>
+            <%= workorder_field.label :quantity %>
             <%= workorder_field.number_field :quantity %>
             <% if @order.internal %>
               <%= workorder_field.hidden_field :internal, value: true %>
@@ -43,7 +43,7 @@
 
 </div>
 
- <%= link_to icon('add', 'left') + 'Ajouter article', '#', class: 'btn-flat', :id => 'add-to-workorders' %>
+ <%= link_to icon('add', 'left') + t('.add_article'), '#', class: 'btn-flat', :id => 'add-to-workorders' %>
 
  <br><br>
 

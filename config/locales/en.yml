@@ -122,7 +122,7 @@ en:
       demand_line_items:
         unit_sell_price: Unit Price
       downtime:
-        downtime_issue: Type of stop
+        downtime_issue: Downtime Issue
         duration: Duration
         end_datetime: End Date/Time
         machine: Line / Machine
@@ -273,7 +273,7 @@ en:
         unit_weight: unit weight
         unit_weight_with_unit: unit weight (in g)
         user: Operator
-        wastes: Waste
+        wastes: Design / Global / Machine waste
       products:
         Type: Type
         name: Name
@@ -468,7 +468,7 @@ en:
       delivery_note: Delivery Note
       demand_line_item: Demand Line Iitem
       downtime: Downtime
-      downtime_issue: Type of stop
+      downtime_issue: Downtime Issue
       function: Function
       goal: Objective
       inventory: Inventory Adjustments
@@ -2018,12 +2018,12 @@ en:
       form:
         add_new_downtime: Add downtime
         choose_collaborator: Choose operator
-        choose_downtime_issue: Choose the type of stop
+        choose_downtime_issue: Choose The Downtime Issue
         planned_downtime: Planned shutdown?
       global:
         add_new_global_downtime: Add Global Downtime
         choose_collaborator: choose an Operator
-        choose_downtime_issue: choose the type of stop
+        choose_downtime_issue: choose The Downtime Issue
         planned_downtime: Planned shutdown?
       header:
         destroy: Delete
@@ -2090,7 +2090,7 @@ en:
         success: Production report successfully added
       open_downtime_form:
         choose_collaborator: Choose Operator / Team
-        choose_downtime_issue: Choose the type of stop
+        choose_downtime_issue: Choose the Downtime Issue
         planned_downtime: Planned shutdown?
       open_production_form:
         choose_operator: Choose the operator / Team
@@ -2464,6 +2464,7 @@ en:
         title: Import Orders from an external File
     workorders:
       nested_form:
+        add_article: Add Item
         choose_article: Choose item
   partials:
     date_range_filters:

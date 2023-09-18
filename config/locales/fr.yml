@@ -2464,6 +2464,7 @@ fr:
         title: Importer des commandes depuis un fichier externe
     workorders:
       nested_form:
+        add_article: Ajouter article
         choose_article: Choisir l'article
   partials:
     date_range_filters:

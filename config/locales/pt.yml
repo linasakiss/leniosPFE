@@ -2464,6 +2464,7 @@ pt:
         title: Importação de comandos a partir de um ficheiro externo
     workorders:
       nested_form:
+        add_article: Adicionar iten
         choose_article: Escolher item
   partials:
     date_range_filters:
