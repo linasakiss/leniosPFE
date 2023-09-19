@@ -43,6 +43,6 @@ class Shift < ApplicationRecord
 
   def soft_delete
     update(deleted: true)
-    update(name: "#{name} (function_deleted) ")
+    update(name: "#{name} (#{I18n.t('activerecord.attributes.shift.shift_deleted')})")
   end
 end

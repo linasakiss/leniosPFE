@@ -7,6 +7,14 @@ class Operator < ApplicationRecord
 
   accepts_nested_attributes_for :machines, allow_destroy: true
 
+  scope :undeleted_operator, -> { where(deleted: false) }
+  scope :deleted_operator, -> { where(deleted: true) }
+
+  def soft_delete
+    update(deleted: true)
+    update(full_name: "#{full_name} (#{I18n.t('activerecord.attributes.operator.operator_deleted')})")
+  end
+
   def display_name
     "#{number} - #{full_name}"
   end

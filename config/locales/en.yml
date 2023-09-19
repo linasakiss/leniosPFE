@@ -136,6 +136,7 @@ en:
           affecting_availability: Availability rate
           affecting_performance: Performance rate
       function:
+        function_deleted: Function deleted
         name: Designation
       goal:
         action: Stock
@@ -175,6 +176,7 @@ en:
         function_id: Function
         machine_ids: Machines / Stations
         number: Registration number
+        operator_deleted: Operator deleted
       operator_allocation:
         absent: Absent?
         from: Of
@@ -288,6 +290,7 @@ en:
       shift:
         from: Of
         name: Designation
+        shift_deleted: Shift deleted
         to: To
       subscription:
         end_date: Expiration date
@@ -2032,7 +2035,7 @@ en:
         notice: Downtime successfully changed
     functions:
       form:
-        back: Feedback
+        back: Back
       index:
         confirm_delete: Are you sure?
         new_function: Add Function / Role
@@ -2134,7 +2137,7 @@ en:
         success: Production has been updated successfully!
     operators:
       form:
-        back: Feedback
+        back: Back
       index:
         confirm_delete: Are you sure you want to delete this Operator?
         import_operators: Import Operators from xls or csv file
@@ -2188,7 +2191,7 @@ en:
         wastes: Waste
     shifts:
       form:
-        back: Feedback
+        back: Back
       index:
         confirm_delete: Are you sure you want to delete this shift?
         new_shift: Add a Shift
@@ -2218,12 +2221,12 @@ en:
         components: Inputs
     team_resources:
       form:
-        back: Feedback
+        back: Back
     teams:
       edit:
         edit_team: Edit Team
       form:
-        back: Feedback
+        back: Back
       index:
         confirm_delete: Are you sure ?
         new_team: Add Team

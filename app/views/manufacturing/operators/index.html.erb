@@ -7,10 +7,12 @@
 
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.operators') %></h4>
+  <h4><%= t('.operators') %></h4>
+  <div class="action-box"> 
+    <%= link_to icon('upload'), new_operators_import_path, class: "btn-floating waves-effect waves-light btn tooltipped", "data-position": "bottom", "data-tooltip": t('.import_operators') %>
+  </div>   
   </div>
   <div class="panel-body">
-    <div style="right: 80px; position: absolute;"><%= link_to icon('upload'), new_operators_import_path, class: "btn-floating waves-effect waves-light btn ml-2 tooltipped", "data-position": "bottom", "data-tooltip": t('.import_operators') %></div>
     <%= turbo_frame_tag "new_operator" do %>
       <div class="w-full text-center mb-2">
         <%= link_to t('.new_operator'), new_operator_path, class: "btn btn-small text-white" %>

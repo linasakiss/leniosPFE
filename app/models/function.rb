@@ -4,6 +4,6 @@ class Function < ApplicationRecord
 
   def soft_delete
     update(deleted: true)
-    update(name: "#{name} (function_deleted) ")
+    update(name: "#{name} (#{I18n.t('activerecord.attributes.function.function_deleted')})")
   end
 end

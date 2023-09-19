@@ -9,7 +9,7 @@
 
     <div class="grid grid-cols-<%= 2 + custom_properties.count.to_i %> lg:grid-cols-<%= 5 + custom_properties.count.to_i %> gap-2 pt-3">
       <div class="input-field text-center">
-        <%= f.collection_select :operator_id, Operator.all, :id, :display_name,{ prompt: true }, class: 'select2 browser-default', required: true %>
+        <%= f.collection_select :operator_id, Operator.undeleted_operator, :id, :display_name,{ prompt: true }, class: 'select2 browser-default', required: true %>
       </div>
       <div class="input-field text-center">
         <%= f.collection_select :function_id, Function.undeleted_function, :id, :name, {}, class: 'select2 browser-default' %>

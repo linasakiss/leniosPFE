@@ -39,7 +39,6 @@
           </thead>
           <tbody class="sortable">
             <% @team.team_resources.each do |resource| %>
-              <%= next if resource.function %>
               <tr>
                 <td><%= resource.function&.name %></td>
                 <td><%= resource.number %></td>

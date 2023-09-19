@@ -136,6 +136,7 @@ fr:
           affecting_availability: Taux de disponibilté
           affecting_performance: Taux de performance
       function:
+        function_deleted: Fonction supprimé
         name: Désignation
       goal:
         action: Action
@@ -175,6 +176,7 @@ fr:
         function_id: Fonction
         machine_ids: Machines / Stations
         number: Matricule
+        operator_deleted: Opérateur supprimé
       operator_allocation:
         absent: Absent?
         from: De
@@ -288,6 +290,7 @@ fr:
       shift:
         from: De
         name: Désignation
+        shift_deleted: Poste supprimé
         to: à
       subscription:
         end_date: Date D'expiration

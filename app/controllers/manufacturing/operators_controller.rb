@@ -3,7 +3,7 @@ module Manufacturing
     before_action :find_shift, only: %i[edit update destroy]
 
     def index
-      @operators = Operator.all
+      @operators = Operator.undeleted_operator
     end
 
     def new
@@ -30,7 +30,7 @@ module Manufacturing
     end
 
     def destroy
-      if @operator.destroy
+      if @operator.soft_delete
         redirect_to operators_path
       else
         render :index

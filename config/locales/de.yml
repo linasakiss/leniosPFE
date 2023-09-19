@@ -136,6 +136,7 @@ de:
           affecting_availability: Beeinflusst Verfügbarkeit
           affecting_performance: Beeinflusst Leistung
       function:
+        function_deleted: Funktion gelöscht
         name: Bezeichnung
       goal:
         action: Bearbeiten
@@ -175,6 +176,7 @@ de:
         function_id: Funktion
         machine_ids: Maschinen / Stationen
         number: Registrationsnummer
+        operator_deleted: Betreiber gelöscht
       operator_allocation:
         absent: Abwesend?
         from: Von
@@ -288,6 +290,7 @@ de:
       shift:
         from: Von
         name: Bezeichnung
+        shift_deleted: Positionen gelöscht
         to: Zu
       subscription:
         end_date: Ablaufdatum

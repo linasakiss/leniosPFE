@@ -136,6 +136,7 @@ pt:
           affecting_availability: Taxa de disponibilidade
           affecting_performance: Taxa de desempenho
       function:
+        function_deleted: Função eliminada
         name: Designação
       goal:
         action: Ações
@@ -175,6 +176,7 @@ pt:
         function_id: Função
         machine_ids: Máquinas / Estações
         number: Número de registro
+        operator_deleted: Operador excluído
       operator_allocation:
         absent: Absent?
         from: De
@@ -288,6 +290,7 @@ pt:
       shift:
         from: De
         name: Designação
+        shift_deleted: Cargo eliminado
         to: Para
       subscription:
         end_date: Data de validade

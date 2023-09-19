@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_09_07_135741) do
+ActiveRecord::Schema.define(version: 2023_09_15_134040) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -530,6 +530,7 @@ ActiveRecord::Schema.define(version: 2023_09_07_135741) do
     t.bigint "function_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.boolean "deleted", default: false
     t.index ["function_id"], name: "index_operators_on_function_id"
   end
 
@@ -555,8 +556,8 @@ ActiveRecord::Schema.define(version: 2023_09_07_135741) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
+    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end
