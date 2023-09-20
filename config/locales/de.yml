@@ -810,7 +810,9 @@ de:
       show:
         Reset_All_Data: Alle Daten zurücksetzen
         company_info: Unternehmensinformationen
+        company_not_connected: Unternehmen Nicht Verbunden
         confirm_reinitializing: Neuinitialisierung bestätigen ?
+        customized_titles: Benutzerdefinierter Titel
         no_subscription: Es ist kein Abonnement aktiv.
         submit_text: Bestätigen
       update:

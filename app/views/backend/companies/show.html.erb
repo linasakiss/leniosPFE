@@ -189,12 +189,38 @@
 							</div>
 						</div>
 					</div>
-				<% end %>
-				<br>
-			<div class="actions">
+					<div class="actions">
 				<%= f.submit t('.submit_text'), class: 'btn' %>
 			</div>
 			</div>
-		</div>
+				<% else %>
+				<span> <%= t('.company_not_connected') %> </span>
+				<%end%>
+				<br>
+			</div>
 	</div>
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.customized_titles') %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="grid grid-cols-3 gap-4">
+      <% @current_company.customized_titles.keys.each do |title| %>
+        <div class="border border-gray-300 rounded p-4">
+          <div class="flex items-center">
+            <div class="relative ml-4">
+              <span><b><%= f.label title %> </b></span>
+              <%= f.text_field title.to_sym %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <br>
+    <div class="actions flex justify-center">
+      <%= f.submit t('.submit_text'), class: 'btn' %>
+    </div>
+  </div>
+</div>
+
 <% end %>

@@ -810,7 +810,9 @@ pt:
       show:
         Reset_All_Data: Redefinir todos os dados
         company_info: Informações da Empresa
+        company_not_connected: Empresa Não Ligada
         confirm_reinitializing: Tem certeza?
+        customized_titles: Título personalizado
         no_subscription: Nenhuma assinatura está ativa.
         submit_text: Validar
       update:

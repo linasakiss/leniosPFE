@@ -4,41 +4,40 @@
 <% end %>
 
 <% content_for :subnav do %> 
-    <div class="grid grid-cols-4 lg:contents">
+    <div class="grid grid-cols-1 lg:grid-cols-4 lg:contents">
         <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
-    
-        <div class="center-align grid grid-cols-3 gap-3">
+        
+        <div class="center-align grid grid-cols-3 gap-3 ">
             <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
             <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
             <div class="print:hidden">
-              <%= render 'partials/subnav_link', path: '#', text: 'Export', icon_key: 'filter_list', class_name: 'filter-icon' %>
+                <%= render 'partials/subnav_link', path: '#', text: 'Export', icon_key: 'filter_list', class_name: 'filter-icon' %>
             </div>
-
         </div>
-    </div>
-    
+    </div>   
 <% end %>
-    <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
-          <!-- Order Type Filter -->
-      <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :xlsx) do %>
-      <div class='btn' href='#' >
-          Export XLSX   
-      </div>
-      <%end%>
 
-      <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :csv) do %>
-      <div class='btn' href='#' >
-          Export CSV   
-      </div>
-      <%end%>
+<div class="row filters <%= 'hide' if params.keys.count < 3 %>">
+        <!-- Order Type Filter -->
+    <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :xlsx) do %>
+    <div class='btn' href='#' >
+        Export XLSX   
+    </div>
+    <%end%>
 
-      <%= link_to stock_generate_warehouse_products_pdf_path do %>
-      <div class='btn' href='#' >
-          Export PDF   
-      </div>
-      <%end%>
-      <a class="btn-floating waves-effect waves-light red accent-2" href="/stock/warehouses/overview"><i class="material-icons">close</i></a>
-    </div> 
+    <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :csv) do %>
+    <div class='btn' href='#' >
+        Export CSV   
+    </div>
+    <%end%>
+
+    <%= link_to stock_generate_warehouse_products_pdf_path do %>
+    <div class='btn' href='#' >
+        Export PDF   
+    </div>
+    <%end%>
+    <a class="btn-floating waves-effect waves-light red accent-2" href="/stock/warehouses/overview"><i class="material-icons">close</i></a>
+</div> 
 
 <%= render 'warehouses_panel' %>
 

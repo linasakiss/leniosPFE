@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_09_15_134040) do
+ActiveRecord::Schema.define(version: 2023_09_19_100807) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -180,6 +180,7 @@ ActiveRecord::Schema.define(version: 2023_09_15_134040) do
     t.jsonb "settings", default: "{}", null: false
     t.jsonb "features", default: "{}", null: false
     t.boolean "connected_factory", default: false
+    t.jsonb "customized_titles"
     t.index ["company_type_id"], name: "index_companies_on_company_type_id"
     t.index ["uuid"], name: "index_companies_on_uuid", unique: true
   end

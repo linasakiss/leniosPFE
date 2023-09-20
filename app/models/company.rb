@@ -3,6 +3,8 @@ class Company < ApplicationRecord
   include Storext.model
   store :settings, coder: JSON
   store :features, coder: JSON
+  store :customized_titles, coder: JSON
+
   store_accessor :features
 
   EXCLUDED_SUBDOMAINS = %w[admin www administrator admins owner insights inception docs documentation api].freeze
@@ -108,6 +110,21 @@ class Company < ApplicationRecord
   store_attributes :features do
     manufacturing_operator_view_feature Boolean, default: false
     manufacturing_smart_planner_feature Boolean, default: false
+  end
+
+  store_attributes :customized_titles do
+    orders_title String, default: ''
+    production_title String, default: ''
+    inventory_title String, default: ''
+    goals_title String, default: ''
+    custom_title String, default: ''
+    monthly_goal_rate String, default: ''
+    ordered_produced_delivered String, default: ''
+    daily_production String, default: ''
+    production_per_operator String, default: ''
+    production_per_family String, default: ''
+    topdowntime String, default: ''
+    title String, default: ''
   end
 
   def current_active_subscription

@@ -68,12 +68,17 @@ module Backend
         :reports_production_global_waste,
         :reports_production_non_conformity_quantity,
         :reports_production_non_conformity_weight,
+        *customized_titles,
         :energy_data_unit,
         :allow_planned_downtime,
         reports_excluded_user_ids: [],
         reports_excluded_machine_ids: [],
         reports_excluded_product_category_ids: []
       )
+    end
+
+    def customized_titles
+      @current_company.customized_titles.keys
     end
   end
 end

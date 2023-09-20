@@ -13,7 +13,7 @@
             <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
               <div>
                 <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                  <%= t('.orders.title') %>
+                  <%= @current_company.orders_title.blank? ? t('.orders.title') : @current_company.orders_title %>
                 </h2>
               </div>
             </div>
@@ -34,7 +34,7 @@
             <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
               <div>
                 <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                  <%= t('.production.title') %>
+                  <%= @current_company.production_title.blank? ? t('.production.title') : @current_company.production_title %>
                 </h2>
               </div>
             </div>
@@ -55,7 +55,7 @@
             <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
               <div>
                 <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                  <%= t('.inventory.title') %>
+                  <%= @current_company.inventory_title.blank? ? t('.inventory.title') : @current_company.inventory_title %>
                 </h2>
               </div>
             </div>
@@ -76,7 +76,7 @@
             <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
               <div>
                 <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                  <%= t('.goals.title') %>
+                  <%= @current_company.goals_title.blank? ? t('.goals.title') : @current_company.goals_title%>
                 </h2>
               </div>
             </div>
@@ -96,7 +96,7 @@
           <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
             <div>
               <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= t('.custom.title') %>
+                <%= @current_company.custom_title.blank? ? t('.custom.title') : @current_company.custom_title%>
               </h2>
             </div>
           </div>

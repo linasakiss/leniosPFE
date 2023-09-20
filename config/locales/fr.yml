@@ -810,7 +810,9 @@ fr:
       show:
         Reset_All_Data: Réinitialiser Tous les Données
         company_info: Information de la société
+        company_not_connected: Entreprise Non Connectée
         confirm_reinitializing: Êtes vous sure?
+        customized_titles: Titres personnalisé
         no_subscription: Aucun Abonnement n'est actif.
         submit_text: Valider
       update:
