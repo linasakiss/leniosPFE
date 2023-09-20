@@ -1,6 +1,8 @@
 module Api
   module V1
     class OrdersController < ApiController
+      before_action :decorate_order, only: %i[show update]
+
       def index
         @orders = Order.external.includes(:customer).filtred_params(params).all
         render json: @orders, status: :ok
@@ -16,11 +18,23 @@ module Api
         end
       end
 
+      def update
+        @order = Order.find(params[:id])
+        @order = CustomPropertyDecorator.new(@order)
+        if @order.update(order_params)
+          render json: @order.serialized, status: :ok
+        else
+          render json: { errors: @order.errors.full_messages }, status: :unprocessable_entity
+        end
+      end
+
       def create
-        @order = Order.new(order_params)
+        @order = CustomPropertyDecorator.new(Order.new)
+        @order.assign_attributes(order_params)
         if @order.save
           @order.update(ordered_by: @current_app)
-          render json: @order, status: :ok
+          render json: @order.serialized, status: :ok
+
         else
           render json: { errors: @order.errors }, status: :unprocessable_entity
         end
@@ -29,7 +43,7 @@ module Api
       private
 
       def order_params
-        params.require(:order).permit(
+        params.permit(
           :number,
           :uuid,
           :reference,
@@ -37,8 +51,9 @@ module Api
           :customer_id,
           :step,
           :note,
-          *custom_properties,
           :user_id,
+          :internal,
+          *custom_properties,
           demand_line_items_attributes: %i[
             product_id
             product_uuid
@@ -50,6 +65,10 @@ module Api
 
       def custom_properties
         CustomProperty.where(related_model: 'Order').pluck(:internal_name)
+      end
+
+      def decorate_order
+        @order = CustomPropertyDecorator.new(@order)
       end
     end
   end

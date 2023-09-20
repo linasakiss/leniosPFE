@@ -4,6 +4,10 @@ class CustomPropertyDecorator < SimpleDelegator
     init_custom_accessors
   end
 
+  def serialized
+    "#{__getobj__.class}Serializer".constantize.new(self).as_json
+  end
+
   protected
 
   def init_custom_accessors

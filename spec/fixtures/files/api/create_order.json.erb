@@ -9,5 +9,5 @@
   "note": <%= order_3.note.to_json %>,
   "demand_line_items" : [],
   "workorders":[],
-  "custom_properties": {}
+  "custom_properties": <%= order_3.custom_properties.to_json %>
 }

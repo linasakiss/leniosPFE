@@ -1,0 +1,13 @@
+{
+  "number": <%= order_3.number.to_json %>,
+  "uuid": <%= order_3.uuid.to_json %>,
+  "reference": <%= order_3.reference.to_json %>,
+  "duedate": <%= order_3.duedate.to_json %>,
+  "customer_id": <%= order_3.customer_id.to_json %>,
+  "customer_name": <%= order_3.customer_name.to_json %>,
+  "step": <%= order_3.step.to_json %>,
+  "note": <%= order_3.note.to_json %>,
+  "demand_line_items" : [],
+  "workorders":[],
+  "custom_properties": <%= (@order.custom_properties.merge(order_3.custom_properties)).to_json %>
+}

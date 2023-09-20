@@ -310,9 +310,9 @@ module SpecHelpers
     end
   end
 
-  def seed_custom_properties(model)
+  def seed_custom_properties(model, options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @custom_property = create(:custom_property, related_model: model)
+      @custom_property = create(:custom_property, { related_model: model }.merge(options))
     end
   end
 

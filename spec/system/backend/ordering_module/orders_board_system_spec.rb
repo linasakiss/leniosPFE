@@ -229,7 +229,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     select @customer.name, from: 'order[customer_id]'
     fill_in 'order[duedate]', with: Time.zone.now + 7.days
     fill_in 'order[note]', with: 'note'
-    fill_in 'order[test]', with: 'successful'
+    fill_in "order[#{@custom_property.label}]", with: 'successful'
     select @product.name, from: 'order[demand_line_items_attributes][0][product_id]'
     fill_in 'order[demand_line_items_attributes][0][quantity]', with: '30'
 
@@ -238,8 +238,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     end
 
     click_on(class: 'extend-order-1')
-
-    expect(page).to have_content('test')
+    expect(page).to have_content(@custom_property.label)
     expect(page).to have_content('successful')
   end
 
