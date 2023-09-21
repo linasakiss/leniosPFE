@@ -10,8 +10,9 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
 
     2.times { @products << seed_product }
     2.times { @customers << seed_customer }
+    seed_order_user
 
-    Capybara.app_host =  "http://#{@current_company.subdomain}.lvh.me"
+    Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
   it 'enables me to create orders' do
@@ -19,6 +20,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
 
     # First Order
     select @customers[0].name, from: 'order[customer_id]'
+    select @order_user.full_name, from: 'order[ordered_by_id]'
     fill_in 'order[duedate]', with: (Time.zone.now + 2.days)
     select @products[0].name, from: 'order[demand_line_items_attributes][0][product_id]'
     fill_in 'order[demand_line_items_attributes][0][quantity]', with: 34
@@ -50,6 +52,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     visit new_order_path
 
     select @customers[1].name, from: 'order[customer_id]'
+    select @order_user.full_name, from: 'order[ordered_by_id]'
     fill_in 'order[duedate]', with: (Time.zone.now + 10.days)
     select @products[1].name, from: 'order[demand_line_items_attributes][0][product_id]'
     fill_in 'order[demand_line_items_attributes][0][quantity]', with: 123
@@ -227,6 +230,8 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
 
     visit 'orders/new'
     select @customer.name, from: 'order[customer_id]'
+    select @order_user.full_name, from: 'order[ordered_by_id]'
+
     fill_in 'order[duedate]', with: Time.zone.now + 7.days
     fill_in 'order[note]', with: 'note'
     fill_in "order[#{@custom_property.label}]", with: 'successful'
@@ -240,6 +245,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     click_on(class: 'extend-order-1')
     expect(page).to have_content(@custom_property.label)
     expect(page).to have_content('successful')
+    expect(page).to have_text(@order_user.full_name)
   end
 
   it 'display order with custom_property labe and internal_name' do

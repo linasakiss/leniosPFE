@@ -113,6 +113,12 @@ module SpecHelpers
     end
   end
 
+  def seed_order_user
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @order_user = create(:order_user)
+    end
+  end
+
   def seed_pending_user
     Apartment::Tenant.switch(@current_company.subdomain) do
       @user = create(:pending_user)

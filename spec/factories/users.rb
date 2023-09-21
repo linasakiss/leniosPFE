@@ -31,6 +31,17 @@ FactoryBot.define do
     after(:create) { |user| user.add_role(:production) }
   end
 
+  factory :order_user, class: 'User' do |f|
+    f.firstname  { Faker::Name.first_name }
+    f.lastname   { Faker::Name.last_name }
+    f.email      { Faker::Internet.email }
+    f.password   { @pass = Faker::Internet.password }
+    f.password_confirmation { @pass }
+    f.language { 'fr' }
+
+    after(:create) { |user| user.add_role(:order) }
+  end
+
   factory :user_invalid, class: 'User' do |f|
     f.firstname  { Faker::Name.first_name }
     f.lastname   { Faker::Name.last_name }

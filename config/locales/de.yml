@@ -2415,6 +2415,7 @@ de:
         back: Zurück
         edit_order: Bestellung ändern
       form:
+        choose_collaborator: Wählen Sie einen Mitarbeiter
         choose_customer: Wählen Sie einen Kunden
         custom_properties: Benutzerdefinierte Felder
       index:

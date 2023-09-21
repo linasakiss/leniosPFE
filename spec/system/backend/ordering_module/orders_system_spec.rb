@@ -5,6 +5,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
+    seed_order_user
     @customers = []
     @products = []
     @orders = []
@@ -39,6 +40,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     click_on 'edit'
 
     select @customers[1].name, from: 'order[customer_id]'
+    select @order_user.full_name, from: 'order[ordered_by_id]'
     fill_in 'order[duedate]', with: (Time.zone.now + 2.days)
     fill_in 'order[note]', with: note
 
@@ -52,6 +54,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     visit order_path(order)
 
     expect(page).to have_text(@customers[1].name)
+    expect(page).to have_text(@order_user.full_name)
     expect(page).to have_text(order.beautiful_number)
     expect(page).to have_text(note)
 

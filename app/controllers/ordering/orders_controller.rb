@@ -41,6 +41,7 @@ module Ordering
       @order = CustomPropertyDecorator.new(Order.new)
       @workorders = @order.workorders.new
       @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
+      @users = User.order_operators
     end
 
     def new_internal
@@ -53,15 +54,14 @@ module Ordering
       @order = CustomPropertyDecorator.new(Order.new)
       @order.assign_attributes(order_params)
       if @order.save
-        @order.update(ordered_by: current_user)
+        @order.update(ordered_by: current_user) unless current_user.has_role?(:administrator)
         if @order.internal
           redirect_to production_board_path, notice: t('.internal_create_notice')
         else
           redirect_to board_orders_path, notice: t('users.sessions.order_notice3')
         end
       else
-        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true) unless @order.internal
-        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true) if @order.internal
+        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
         render :new, alert: t('users.sessions.order_alert')
       end
     end
@@ -70,6 +70,7 @@ module Ordering
       @order.copy_clean_workorders_in_demand_line_items!
       @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
       @workorders = @order.clean_workorders
+      @users = User.order_operators
     end
 
     def update
@@ -117,7 +118,7 @@ module Ordering
     private
 
     def order_params
-      params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, :delivery_geolocation, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
+      params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, :delivery_geolocation, :ordered_by_id, :ordered_by_type, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])
     end
 
     def decorate_order
