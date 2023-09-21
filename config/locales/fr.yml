@@ -138,6 +138,7 @@ fr:
       function:
         function_deleted: Fonction supprimé
         name: Désignation
+        refrence: Référence
       goal:
         action: Action
         cumulated_ytd: Cumulé

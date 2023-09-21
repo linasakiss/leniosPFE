@@ -138,6 +138,7 @@ en:
       function:
         function_deleted: Function deleted
         name: Designation
+        refrence: Refrence
       goal:
         action: Stock
         cumulated_ytd: Cumulative

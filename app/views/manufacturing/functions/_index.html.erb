@@ -11,6 +11,8 @@
           <thead>
             <tr>
               <th><%= t('activerecord.attributes.function.name') %></th>
+              <th><%= t('activerecord.attributes.function.refrence') %></th>
+
               <th></th>
             </tr>
           </thead>
@@ -18,6 +20,7 @@
             <% @functions&.each do |function| %>
                 <tr>
                   <td><%= function.name %></td>
+                  <td><%= function.reference %></td>
                   <td class="center-align">
                     <%= link_to icon('edit'), edit_function_path(function), class: 'btn-floating btn-small' %>
                     <%= link_to icon('delete'), function_path(function), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating  btn-small !bg-none !bg-red-400' %>

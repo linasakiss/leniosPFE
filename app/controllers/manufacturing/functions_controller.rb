@@ -36,7 +36,7 @@ module Manufacturing
     private
 
     def function_params
-      params.require(:function).permit(:name)
+      params.require(:function).permit(:name, :reference)
     end
 
     def find_function

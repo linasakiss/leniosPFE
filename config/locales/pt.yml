@@ -138,6 +138,7 @@ pt:
       function:
         function_deleted: Função eliminada
         name: Designação
+        refrence: Referência
       goal:
         action: Ações
         cumulated_ytd: Cumulativo

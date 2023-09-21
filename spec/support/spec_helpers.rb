@@ -327,4 +327,16 @@ module SpecHelpers
       @panel = create(:panel)
     end
   end
+
+  def seed_function
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @function = create(:function)
+    end
+  end
+
+  def seed_operator
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @operator = create(:operator)
+    end
+  end
 end
