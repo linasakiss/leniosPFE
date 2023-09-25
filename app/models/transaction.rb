@@ -231,6 +231,8 @@ class Transaction < ApplicationRecord
       find_by(uuid: identifier.to_s.downcase)
     when /^\d+/
       find_by(id: identifier)
+    else
+      find_by(reference: identifier.to_s)
     end
   end
 end

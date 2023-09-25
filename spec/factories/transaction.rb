@@ -6,6 +6,7 @@ FactoryBot.define do
     f.product { FactoryBot.create(:product) }
     f.warehouse { FactoryBot.create(:warehouse) }
     f.transaction_type { :in }
+    f.reference { Faker::Invoice.creditor_reference }
     f.note { Faker::Company.catch_phrase }
     f.date { Time.zone.now }
     f.uuid { SecureRandom.uuid }
@@ -23,6 +24,7 @@ FactoryBot.define do
     f.transactorable_type { 'User' }
     f.transactorable_id { FactoryBot.create(:user).id }
     f.product { FactoryBot.create(:product) }
+    f.reference { Faker::Invoice.creditor_reference }
     f.warehouse { FactoryBot.create(:warehouse) }
     f.transaction_type { :in }
   end
@@ -31,6 +33,7 @@ FactoryBot.define do
     f.quantity { Faker::Number.digit }
     f.transactorable_type { 'User' }
     f.transactorable_id { FactoryBot.create(:user).id }
+    f.reference { Faker::Invoice.creditor_reference }
     f.product { FactoryBot.create(:product) }
     f.warehouse { FactoryBot.create(:warehouse) }
     f.transaction_type { :out }

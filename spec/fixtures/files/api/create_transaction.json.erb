@@ -3,13 +3,14 @@
     "id": <%= transaction_now.id.to_json %>, 
     "uuid":  <%= transaction_now.uuid.to_json %>,
     "quantity": <%= transaction_now.quantity.to_json %>,
+    "reference": <%= transaction_now.reference.to_json %>,
     "remaining_quantity":  <%= transaction_now.remaining_quantity.to_json %>,
     "transaction_type": <%= transaction_now.transaction_type.to_json %>,
-    "product_id": <%= transaction_now.product_id.to_json %>,
+    "product_ref": <%= @product.reference.to_json %>,
     "batch_id": <%= transaction_now.batch_id.to_json %>,
-    "warehouse_id": <%= transaction_now.warehouse_id.to_json %>,
+    "warehouse_ref": <%= @warehouse.reference.to_json %>,
     "note": <%= transaction_now.note.to_json %>,
     "date": <%= transaction_now.date.to_json %>,
-    "transactorable_type": <%= transaction_now.transactorable_type.to_json %>,
-    "transactorable_id": <%= transaction_now.transactorable_id.to_json %>
+    "transactorable_id": <%= @app.id.to_json %>,
+    "transactorable_type": <%= @app.class.name.to_json %>
 }

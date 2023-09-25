@@ -43,7 +43,7 @@ module Api
           association.save! if association.changed?
         end
         if @final_product.save
-          render json: @final_product, status: :ok
+          render json: @final_product.final_product_associations, status: :ok
         else
           render json: { errors: @final_product.errors }, status: :unprocessable_entity
         end

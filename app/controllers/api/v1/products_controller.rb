@@ -50,7 +50,7 @@ module Api
       end
 
       def find_product
-        @product = Product.find params[:id]
+        @product = Product.smart_find params[:id]
       end
 
       def custom_properties

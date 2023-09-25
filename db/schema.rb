@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_09_19_100807) do
+ActiveRecord::Schema.define(version: 2023_09_22_161413) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -377,8 +377,8 @@ ActiveRecord::Schema.define(version: 2023_09_19_100807) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "reference"
     t.boolean "deleted", default: false
+    t.string "reference"
     t.index ["reference"], name: "index_functions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
   end
 
@@ -723,9 +723,9 @@ ActiveRecord::Schema.define(version: 2023_09_19_100807) do
     t.float "consumed_electricity"
     t.float "defective_weight", default: 0.0
     t.float "global_waste", default: 0.0
+    t.jsonb "custom_properties", default: {}, null: false
     t.bigint "operation_id"
     t.float "total_duration", default: 0.0
-    t.jsonb "custom_properties", default: {}, null: false
     t.float "productivity"
     t.string "user_weight", default: ""
     t.index ["company_id"], name: "index_productions_on_company_id"
@@ -912,9 +912,11 @@ ActiveRecord::Schema.define(version: 2023_09_19_100807) do
     t.jsonb "meta_params", default: "{}", null: false
     t.string "transactorable_type"
     t.bigint "transactorable_id"
+    t.string "reference"
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
+    t.index ["reference"], name: "index_transactions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
     t.index ["transactionable_type", "transactionable_id"], name: "index_transactionable_type_and_transactionable_id"
     t.index ["transactorable_type", "transactorable_id"], name: "index_transactions_on_transactorable_type_and_transactorable_id"
     t.index ["uuid"], name: "index_transactions_on_uuid", unique: true

@@ -19,7 +19,7 @@ module Api
       end
 
       def update
-        @order = Order.find(params[:id])
+        @order = Order.smart_find(params[:id])
         @order = CustomPropertyDecorator.new(@order)
         if @order.update(order_params)
           render json: @order.serialized, status: :ok
