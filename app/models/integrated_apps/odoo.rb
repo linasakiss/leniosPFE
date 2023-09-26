@@ -100,7 +100,7 @@ class Odoo < Integration
       mo.move_raws.each do |move_raw|
         if move_raw.move_line_ids.count > 1
           move_raw.move_lines.each do |move_line|
-            move_line.update(quantity_done: 0)
+            move_line.update(qty_done: 0)
           end
         else
           move_raw.update(quantity_done: 0)
