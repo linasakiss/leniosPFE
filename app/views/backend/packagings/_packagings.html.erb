@@ -2,7 +2,7 @@
   <div class="panel-heading">
     <h4><%= t('.product_packaging') %></h4>
     <div class="action-box">
-      <%= link_to icon('list_alt'), product_packagings_path(product_id: product.id), class: "btn-floating bg-amber-400 accent-1" %>
+      <%= link_to icon('list_alt'), product_packagings_path(product_id: product.id), class: "btn-floating bg-amber-400 accent-1", id: "list-packaging" %>
     </div>
   </div>
   <div class="panel-body center-align">
@@ -38,7 +38,7 @@
             <% end %>
           <% end %>
         </div>
-        <a class= "waves-effect waves-light btn add-properties-btn"data-packaging-id="<%= packaging.id %>"><%= t('.add_properties') %></a>
+        <button class= "waves-effect waves-light btn add-properties-btn"data-packaging-id="<%= packaging.id %>"><%= t('.add_properties') %></button>
         <div class="new-properties-<%= packaging.id %> hide">
           <%= form_for [product, packaging] do |f| %>
             <div class="container">
@@ -46,7 +46,7 @@
                 <%= f.fields_for :properties do |p| %>
                   <div class="properties-field">
                     <div class="input-field col s6">
-                      <input placeholder="<%= t('.properties_placeholder') %>" class="packaging_property" type="text">
+                      <input placeholder="<%= t('.properties_placeholder') %>" class="packaging_property" type="text" id= "properties-key">
                       <%= f.label :code, t('.properties'), class: 'active' %>
                     </div>
                     <div class="input-field col s6" class="value-field">

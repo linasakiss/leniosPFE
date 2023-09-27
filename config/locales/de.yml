@@ -194,6 +194,9 @@ de:
         note: Notiz
         number: Anzahl
         step: Status
+      packaging:
+        name: Name
+        quantity: Menge
       portal:
         customer: Kunde
         id: Identifikation
@@ -2645,7 +2648,6 @@ de:
         unavailable_batches: Chargenverlauf
       show:
         batch_transactions: Chargenrückverfolgung
-        print: Ticket ausdrucken
     inventories:
       confirm:
         alert: Ein Problem ist aufgetreten!
@@ -2707,8 +2709,10 @@ de:
         transaction_in: " Anlasser"
         transaction_out: " Ausgang"
       new_transaction:
+        select_batch: Charge auswählen
         select_order: Wählen Sie Auftrag / OT
         select_product: Wählen Sie Artikel
+        select_supplier: Lieferant auswählen
         select_warehouse: Wählen Sie Lager / Bereich
         transaction_in: " Anlasser"
         transaction_out: " Ausgang"

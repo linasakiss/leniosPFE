@@ -1,12 +1,13 @@
 <div style="width: 100%;" id="reader" class="mx-auto <%= local_assigns[:class] %>">
   
 </div>
-<div class="btn-floating btn-small !bg-none bg-gray-500 fixed left-3 top-[4px] absolute" role="button" id="toggle-flash-light"><%= icon('flash_on') %></div>
-<div class="btn-floating btn-small !bg-none bg-gray-500 fixed right-3 top-[4px] absolute" role="button" id="refresh-page" onclick="reload_document()"><%= icon('refresh') %></div>
+<div class="btn-floating btn-small !bg-none bg-gray-500 fixed left-3 top-[4px] absolute hidden" role="button" id="toggle-flash-light"><%= icon('flash_on') %></div>
+<div class="btn-floating btn-small !bg-none bg-gray-500 fixed right-3 top-[4px] absolute hidden" role="button" id="refresh-page" onclick="reload_document()"><%= icon('refresh') %></div>
 
 
 <% if local_assigns[:preload] %>
   <script>
+
     const html5QrCode = new Html5Qrcode("reader", { formatsToSupport: [ Html5QrcodeSupportedFormats.EAN_13,  Html5QrcodeSupportedFormats.QR_CODE] });
     const config =  { 
       fps: 5, 
@@ -19,6 +20,12 @@
 
     // Toggle Flash Light for scanning 
     document.addEventListener("DOMContentLoaded", () => {
+      // field for PDAs with laser scanners
+      var smart_scan_field = document.getElementById("smart-scanner");
+
+      // camera buttons: flash and reload buttons
+      var flash_btn = document.getElementById('toggle-flash-light');
+      var reload_btn = document.getElementById('refresh-page');
 
       //Test browser support
       const SUPPORTS_MEDIA_DEVICES = 'mediaDevices' in navigator;
@@ -30,6 +37,8 @@
           const cameras = devices.filter((device) => device.kind === 'videoinput');
 
           if (cameras.length === 0) {
+            smart_scan_field.classList.remove("hidden");
+            smart_scan_field.querySelector('input').focus();
             throw 'No camera found on this device.';
           }
           const camera = cameras[cameras.length - 1];
@@ -41,6 +50,8 @@
               facingMode: ['user', 'environment']
             }
           }).then(stream => {
+            // Display camera buttons
+            flash_btn.classList.remove("hidden");
             const track = stream.getVideoTracks()[0];
 
             //Create image capture object and get camera capabilities
@@ -61,13 +72,16 @@
                 advanced: [{torch: flashState}]
               });
             });
-          });
+          }).catch(function (error) {
+            smart_scan_field.classList.remove("hidden");
+            smart_scan_field.querySelector('input').focus();
+          });;
         });
+      } else {
+        smart_scan_field.classList.remove("hidden");
+        smart_scan_field.querySelector('input').focus();
       }
     });
-
-
-
   </script>
 
 <% end %>

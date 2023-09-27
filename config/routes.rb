@@ -178,6 +178,8 @@ Rails.application.routes.draw do
       get 'operator_view/new_transaction', to: 'operator_view#new_transaction'
       post 'operator_view/transactions', to: 'operator_view#create_transaction'
       get 'find_by_code', to: 'operator_view#find_by_code'
+      get 'find_batch_by_number', to: 'operator_view#find_batch_by_number'
+      get 'smart_scan', to: 'operator_view#smart_scan'
     end
 
     # Backend : Stock managament

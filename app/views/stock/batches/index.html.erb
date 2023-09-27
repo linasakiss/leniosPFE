@@ -23,8 +23,6 @@
               <th><%= t('activerecord.attributes.batch.number') %></th>
               <th><%= t('activerecord.attributes.batch.product') %></th>
               <th><%= t('activerecord.attributes.batch.quantity') %></th>
-              <th><%= t('activerecord.attributes.batch.QR_code') %></th>
-              <th><%= t('activerecord.attributes.batch.bar_code') %></th>
             </tr>
           </thead>
           <tbody>
@@ -33,12 +31,6 @@
                   <td><%= link_to batch.number, batch %></td>
                   <td><%= batch.product.name %></td>
                   <td><%= formatted_number batch.quantity %></td>
-                  <td>
-                    <%= image_tag(batch.qr_code) if batch.qr_code.attached? %>
-                  </td>
-                  <td>
-                    <%= image_tag(batch.barcode) if batch.barcode.attached? %>
-                  </td>
                 </tr>
               <% end %>
           </tbody>
@@ -56,8 +48,6 @@
               <th><%= t('activerecord.attributes.batch.number') %></th>
               <th><%= t('activerecord.attributes.batch.product') %></th>
               <th><%= t('activerecord.attributes.batch.quantity') %></th>
-              <th><%= t('activerecord.attributes.batch.QR_code') %></th>
-              <th><%= t('activerecord.attributes.batch.bar_code') %></th>
             </tr>
           </thead>
           <tbody>
@@ -66,12 +56,6 @@
                   <td><%= link_to batch.number, batch %></td>
                   <td><%= batch.product.name %></td>
                   <td><%= formatted_number batch.quantity %></td>
-                  <td>
-                    <%= image_tag(batch.qr_code) if batch.qr_code.attached? %>
-                  </td>
-                  <td>
-                    <%= image_tag(batch.barcode) if batch.barcode.attached? %>
-                  </td>
                 </tr>
               <% end %>
           </tbody>

@@ -3,9 +3,10 @@ require 'rqrcode'
 class GenerateQrBatchGroup < ApplicationService
   attr_reader :batch_group
 
-  def initialize(batch_group)
+  def initialize(batch_group, subdomain)
     super()
     @batch_group = batch_group
+    @subdomain = subdomain
   end
 
   def call
@@ -26,14 +27,9 @@ class GenerateQrBatchGroup < ApplicationService
 
     image_name = SecureRandom.hex
 
-    IO.binwrite("tmp/#{image_name}.png", png.to_s)
-
-    blob = ActiveStorage::Blob.create_and_upload!(
-      io: File.open("tmp/#{image_name}.png"),
-      filename: image_name,
-      content_type: 'png'
-    )
-
-    @batch_group.qr_code.attach(blob)
+    file_path = "tmp/#{image_name}.png"
+    IO.binwrite(file_path, png.to_s)
+    @batch_group.qr_code.attach(io: File.open(file_path), filename: image_name.to_s)
+    File.delete(file_path) if File.exist?(file_path)
   end
 end

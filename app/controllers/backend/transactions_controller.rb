@@ -74,7 +74,7 @@ module Backend
     private
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, :transactorable_type, :batch_id, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
+      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, :transactorable_type, :batch_id)
     end
 
     def find_transaction

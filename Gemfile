@@ -51,7 +51,7 @@ gem 'puma', '>= 5.6.4'
 
 gem 'cssbundling-rails'
 
-gem 'capybara'
+gem 'capybara', '>= 3.39.0'
 
 gem 'chartkick', '>= 3.2.0'
 
@@ -80,6 +80,8 @@ gem 'rails_sortable'
 gem 'recaptcha'
 
 gem 'render_async'
+
+gem 'gs1'
 
 gem 'importmap-rails'
 

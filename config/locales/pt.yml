@@ -194,6 +194,9 @@ pt:
         note: Perceber
         number: Número
         step: status
+      packaging:
+        name: Nome
+        quantity: Quantidade
       portal:
         customer: Cliente
         id: EU IRIA
@@ -2645,7 +2648,6 @@ pt:
         unavailable_batches: Histórico de lotes
       show:
         batch_transactions: Rastreabilidade e Movimentos do Lote
-        print: Imprimir ingresso
     inventories:
       confirm:
         alert: Ocorreu um problema!
@@ -2707,8 +2709,10 @@ pt:
         transaction_in: " Iniciante"
         transaction_out: " Saída"
       new_transaction:
+        select_batch: Selecionar lote
         select_order: Escolha Pedido / OT
         select_product: Escolha o item
+        select_supplier: Selecionar fornecedor
         select_warehouse: Escolha Armazém / área
         transaction_in: " Iniciante"
         transaction_out: " Saída"

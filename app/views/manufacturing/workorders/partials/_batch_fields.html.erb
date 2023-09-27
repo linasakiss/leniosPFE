@@ -38,7 +38,7 @@
         <%= f.hidden_field :workorder_id, value: parent_workorder.id %>
         <%= f.hidden_field :product_id, value: association.component.id %>
         <div class="col-span-2">
-          <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch'), selected: Batch.available.where(product_id: association.component.id).first }, class: 'select2 browser-default w-full' %>
+          <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch'), selected: Batch.available.where(product_id: association.component.id).first }, class: 'select2 browser-default w-full', id: 'batch_allocated_product' %>
         </div>
         <div>
           <%= f.number_field :quantity, value: association.unallocated_component_quantity(parent_workorder), step: 'any' %>

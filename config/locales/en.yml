@@ -194,6 +194,9 @@ en:
         note: Notice
         number: Number
         step: status
+      packaging:
+        name: Name
+        quantity: Quantity
       portal:
         customer: Customer
         id: ID
@@ -2645,7 +2648,6 @@ en:
         unavailable_batches: Batch history
       show:
         batch_transactions: Batch Traceability and Movements
-        print: Print Ticket
     inventories:
       confirm:
         alert: A Problem Occurred!
@@ -2704,14 +2706,16 @@ en:
         success: Movement was successfully added.
       index:
         no_transactions_created: No movement created
-        transaction_in: " Starter"
-        transaction_out: " Exit"
+        transaction_in: " IN"
+        transaction_out: " OUT"
       new_transaction:
+        select_batch: Select batch
         select_order: Choose Order / OT
         select_product: Choose Item
+        select_supplier: Select Supplier
         select_warehouse: Choose Warehouse / area
-        transaction_in: " Starter"
-        transaction_out: " Exit"
+        transaction_in: " IN"
+        transaction_out: " OUT"
     products:
       clone_select_form:
         choose_article: Choose an item

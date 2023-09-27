@@ -20,6 +20,7 @@ class Transaction < ApplicationRecord
 
   enum transaction_type: { in: 0, out: 1 }
 
+  after_commit :generate_batch_codes, on: %i[create update]
   after_commit :calculate_goals_current_achievement, on: %i[create update destroy]
   after_commit :update_counts, on: %i[create]
 
@@ -39,6 +40,12 @@ class Transaction < ApplicationRecord
 
   def current_company
     @current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
+  def generate_batch_codes
+    return unless batch
+
+    batch.save_qr_details_and_generate_codes
   end
 
   def calculate_goals_current_achievement

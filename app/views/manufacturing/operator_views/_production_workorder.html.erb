@@ -36,7 +36,9 @@
     <!-- Modal Trigger -->
     <%= link_to icon('assignment'), "#modal1" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
 
-    <%= link_to icon('add'), "#modal2" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
+    <% if @current_company.tracaebility_feature %>
+      <%= link_to icon('add'), "#modal2" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
+    <%end%>
   </div>
   <!-- Modal Structure -->
   <div id="modal1" class="modal"> 
@@ -72,7 +74,7 @@
           <span> <b> <%= t('.add_batch') %> : </b> </span> 
           <div>
             <% workorder.product.packagings.each do |packaging|%>
-              <%= link_to icon('inventory_2'), add_packaging_manufacturing_workorder_path(workorder, packaging.id), method: :patch, class: 'btn-floating  bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name %>
+              <%= link_to icon('inventory_2'), add_packaging_manufacturing_workorder_path(workorder, packaging.id), method: :patch, class: 'btn-floating  bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name, id: "packaging-#{packaging.id}" %>
             <%end%>
           </div>
         </div>

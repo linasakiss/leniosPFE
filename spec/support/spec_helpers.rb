@@ -334,6 +334,24 @@ module SpecHelpers
     end
   end
 
+  def seed_packaging(params = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @packaging = create(:packaging, params)
+    end
+  end
+
+  def seed_workorder(params = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @workorder = create(:workorder, params)
+    end
+  end
+
+  def seed_batch
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @batch = create(:batch)
+    end
+  end
+
   def seed_function
     Apartment::Tenant.switch(@current_company.subdomain) do
       @function = create(:function)

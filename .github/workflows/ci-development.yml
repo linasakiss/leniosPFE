@@ -61,6 +61,19 @@ jobs:
         bundle exec rake db:schema:load
         bundle exec rake db:migrate
         bundle exec rake parallel:create
+    - name: Install minimagic
+      run: |
+        sudo apt install ruby-mini-magick
+    - name: Install ImageMagick
+      run: sudo apt-get install imagemagick
+    - name: Verify ImageMagick
+      run: convert --version
+    - name: Install Microsoft Core Fonts
+      run: |
+        sudo apt-get update
+        echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+        sudo apt-get install -y ttf-mscorefonts-installer
+        sudo fc-cache -f -v
     - name: Run tests
       run: |
         RAILS_ENV=test bundle exec rake parallel:spec

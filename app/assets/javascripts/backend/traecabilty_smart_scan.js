@@ -1,0 +1,70 @@
+
+// Smart scan QR and BArcode
+
+document.addEventListener("DOMContentLoaded", function() {
+  // Get a reference to the input field by its ID
+  var smartScanField = document.getElementById("smart-scan-field");
+
+  // Add an onchange event listener
+  smartScanField.addEventListener("change", function() {
+    // Your onchange event handler code goes here
+    var newValue = smartScanField.value;
+
+    fetch("/stock/smart_scan.json?value=" + newValue)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+      // Parse the response based on its content type
+      const contentType = response.headers.get("content-type");
+      if (contentType && contentType.includes("application/json")) {
+        return response.json(); // Parse JSON response
+      } else {
+        return response.text(); // Parse other response types as text
+      }
+    })
+    .then(data => {
+
+      // insert data into fields
+      if (data.product_code){
+        select_field_value('scanner-product-select', data.product_code);
+      }
+      if (data.expiration_date){
+        set_field_value('expiration-date', data.expiration_date);
+      }
+      if (data.production_date){
+        set_field_value('production-date', data.production_date);
+      }
+      if (data.foreign_number){
+        set_field_value('foreign-number', data.foreign_number);
+      }
+      if (data.quantity){
+        select_field_value('transaction-qty', data.quantity);
+      }
+    })
+    .catch(error => {
+      // Handle any errors that occurred during processing data
+      alert("decoding error in JS:", error);
+    });
+  });
+});
+
+// use this for select inputs
+function select_field_value(field_id, value) {
+  var field = $("#" + field_id);
+  var optionToSelect = field.find('option:contains("' + value + '")');
+  
+  if (optionToSelect.val()){
+    field.val(optionToSelect.val());
+    field.trigger('change');
+    field.parent().addClass('valid');
+  }
+}
+
+// use this for text inputs
+function set_field_value(field_id, value){
+  var field = document.getElementById(field_id);
+  field.value = value;
+  field.parentElement.querySelector("label").classList.add('active');
+  field.classList.add('valid');
+}

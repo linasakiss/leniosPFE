@@ -9,6 +9,7 @@ module Stock
       @products = Product.select(:id, :code, :name)
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       @orders = Order.where(step: %w[pending production stocked])
+      @batches = Batch.available
     end
 
     def create_transaction
@@ -19,7 +20,11 @@ module Stock
       Transaction.transaction do
         if @transaction.save
           update_destination_warehouse if params[:destination_warehouse_id]
-          redirect_to stock_operator_view_path, notice: t('.success')
+          if @current_company.tracaebility_feature
+            redirect_to batch_path(@transaction.batch), notice: t('.success')
+          else
+            redirect_to stock_operator_view_path, notice: t('.success')
+          end
         else
           @products = Product.select(:id, :code, :name)
           @warehouses = Warehouse.undeleted_warehouse.select(:id, :name)
@@ -38,10 +43,26 @@ module Stock
       end
     end
 
+    def find_batch_by_number
+      @batch = Batch.find_by(number: params[:number])
+
+      respond_to do |format|
+        format.json { render json: @batch }
+      end
+    end
+
+    def smart_scan
+      res = SmartScanService.new(params[:value]).call
+
+      respond_to do |format|
+        format.json { render json: res.to_json, status: :ok }
+      end
+    end
+
     private
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :warehouse_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
+      params.require(:transaction).permit(:product_id, :warehouse_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :batch_id, batch_attributes: %i[id number supplier_id expiration_date production_date product_id foreign_number])
     end
   end
 end

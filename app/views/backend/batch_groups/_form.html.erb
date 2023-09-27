@@ -28,8 +28,8 @@
         <% product_id = @batch_group.product_id  ? @batch_group.product_id : workorder.product.id %>
           <%= f.hidden_field :product_id, value: product_id %>
           <%= f.label t('.batches') %>
-          <div id="packaging_id"> 
-            <%= f.collection_select :batch_ids, Batch.where(batch_group_id: [nil, @batch_group.id]) , :id, :name, {}, prompt: true, multiple: 'true', class: 'select2 browser-default w-48', id: 'batch-select' %>
+          <div id="batch-select"> 
+            <%= f.collection_select :batch_ids, Batch.where(batch_group_id: [nil, @batch_group.id]) , :id, :name, {}, prompt: true, multiple: 'true', class: 'select2 browser-default w-48' %>
           </div>
         </div>
         <div class="input-field col s6 xl3 actions">

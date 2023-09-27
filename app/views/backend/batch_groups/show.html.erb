@@ -7,8 +7,34 @@
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('activerecord.models.batch') %> <%= @batch_group.number %></h4>
+    <div class="action-box">
+      <%= link_to icon('settings_overscan'), stock_operator_view_path, class: 'btn-floating'%>
+      <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch_group.label),method: :post, class: 'btn-floating'%>
+    </div>
   </div>
   <div class="panel-body">
+    <div class="row">
+      <div class="col m6 s12">
+        <dl>
+          <div class="flex flex-col items-center">
+            <% if @batch_group.qr_code.attached? %>
+              <%= image_tag(@batch_group.qr_code) %>
+            <% end %>
+            <span><%= t('activerecord.attributes.batch.QR_code') %></span>
+          </div>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl>
+          <div class="flex flex-col items-center">
+            <% if @batch_group.barcode.attached? %>
+              <%= image_tag(@batch_group.barcode) %>
+            <% end %>
+            <span><%= t('activerecord.attributes.batch.bar_code') %></span>
+          </div>
+        </dl>
+      </div>
+    </div>
     <div class="row">
       <div class="col m6 s12">
         <dl class="info-caption">
@@ -18,7 +44,7 @@
       </div>
       <div class="col s6 hide-on-small-only">
           <dl class="info-caption">
-            <dt class=""><%= formatted_number @batch_group.quantity %></dt>
+            <dt><%= formatted_number @batch_group.quantity %></dt>
             <dd><%= t('activerecord.attributes.batch.quantity') %></dd>
           </dl>
       </div>

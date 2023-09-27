@@ -5,25 +5,51 @@
 <% end %>
 
 <div class="panel">
-  <div class="panel-heading flex" >
+  <div class="panel-heading" >
     <h4><%= t('activerecord.models.batch') %> <%= @batch.number %></h4>
     <% if Quermes.active.last %>
-      <div class="flex" style="margin-left: auto;">
-        <%= link_to icon('printer', 'left') + t('.print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch.label),method: :post, class: 'waves-effect waves-light btn'%>
+      <div class="action-box">
+        <%= link_to icon('settings_overscan'), stock_operator_view_path, class: 'btn-floating'%>
+        <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch.label),method: :post, class: 'btn-floating'%>
       </div>
     <% end %>
   </div>
   <div class="panel-body">
     <div class="row">
       <div class="col m6 s12">
-        <dl class="info-caption">
-            <dt><%= @batch.product.name %></dt>
-            <dd><%= t('activerecord.attributes.batch.product') %></dd>
+        <div class="flex flex-col items-center">
+          <dl class="info-caption">
+            <dt>
+              <% if @batch.qr_code.attached? %>
+                <%= image_tag url_for(@batch.qr_code), width: '160' %>
+              <% end %>
+            </dt>
+            <dd><%= t('activerecord.attributes.batch.QR_code') %></dd>
           </dl>
+        </div>
+      </div>
+      <div class="col m6 s12">
+        <div class="info-caption pt-6">
+          <dt>
+            <% if @batch.barcode.attached? %>
+              <%= image_tag url_for(@batch.barcode) %>
+              <br>
+            <% end %>
+          </dt>
+          <dd><%= t('activerecord.attributes.batch.bar_code') %></dd>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @batch.product.name %></dt>
+          <dd><%= t('activerecord.attributes.batch.product') %></dd>
+        </dl>
       </div>
       <div class="col s6 hide-on-small-only">
           <dl class="info-caption">
-            <dt class=""><%= formatted_number @batch.quantity %></dt>
+            <dt><%= formatted_number @batch.quantity %></dt>
             <dd><%= t('activerecord.attributes.batch.quantity') %></dd>
           </dl>
       </div>

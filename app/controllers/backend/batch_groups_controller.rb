@@ -43,7 +43,7 @@ module Backend
 
     def update
       if @batch_group.update(batch_group_params)
-        redirect_to batch_group_path
+        redirect_to batch_groups_path
       else
         render :edit, status: :unprocessable_entity
       end

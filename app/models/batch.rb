@@ -1,4 +1,6 @@
 class Batch < ApplicationRecord
+  include BatchBarcodeHelper
+
   validates :number, uniqueness: true
   validates :number, presence: true
 
@@ -9,18 +11,30 @@ class Batch < ApplicationRecord
   belongs_to :supplier, optional: true
   belongs_to :batch_group, optional: true
 
-  scope :available, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).order(id: :asc) }
-  scope :unavailable, -> { includes(:product, :supplier).where('batches.quantity <= ?', 0).order(id: :asc) }
+  scope :available, -> { includes(:product, :supplier).where('batches.quantity > ?', 0).order(id: :desc) }
+  scope :unavailable, -> { includes(:product, :supplier).where('batches.quantity <= ?', 0).order(id: :desc) }
   store :details, coder: JSON
 
   has_one_attached :qr_code
   has_one_attached :barcode
+  after_commit :save_qr_details_and_generate_codes, on: :create
 
-  after_create :generate_qr_code_and_bar_code
+  def save_qr_details_and_generate_codes
+    details = {}
+    details['product_name'] = product.name
+    details['product_code'] = product.code if product.code
+    details['lot_number'] = number
+    details['supplier'] = supplier.name if supplier
+    details['expiration_date'] = expiration_date.strftime('%Y%m%d') if expiration_date
+    details['production_date'] = production_date.strftime('%Y%m%d') if production_date
+    update_column(:details, details)
+    generate_qr_code_and_bar_code
+  end
 
   def generate_qr_code_and_bar_code
-    GenerateQr.call(self)
-    GenerateBarcodeBatch.call(self)
+    GenerateQr.new(self, Apartment::Tenant.current).call
+    update_column(:code, gs1_ean_128_code)
+    GenerateBarcodeBatch.new(self, Apartment::Tenant.current).call
   end
 
   def label
@@ -59,6 +73,10 @@ class Batch < ApplicationRecord
 
   def number_from_id
     (id || self.class.last&.id&.next || 1).to_s.rjust(7, '0')
+  end
+
+  def self.number_from_id
+    (last&.id&.next || 1).to_s.rjust(7, '0')
   end
 
   def name

@@ -194,6 +194,9 @@ fr:
         note: Notice
         number: Numéro
         step: statut
+      packaging:
+        name: Nom
+        quantity: Quantité
       portal:
         customer: Client
         id: ID
@@ -2645,7 +2648,6 @@ fr:
         unavailable_batches: Historique des lots
       show:
         batch_transactions: Tracabilité et Mouvements du Lot
-        print: Imprimer Ticket
     inventories:
       confirm:
         alert: Un Problème est survenue!
@@ -2707,8 +2709,10 @@ fr:
         transaction_in: " Entrée"
         transaction_out: " Sortie"
       new_transaction:
+        select_batch: Sélectionne un lot
         select_order: Choisir Commande / OT
         select_product: Choisir Article
+        select_supplier: Sélectionner un fournisseur
         select_warehouse: Chosir Entrepot / zone
         transaction_in: " Entrée"
         transaction_out: " Sortie"

@@ -110,6 +110,7 @@ class Company < ApplicationRecord
   store_attributes :features do
     manufacturing_operator_view_feature Boolean, default: false
     manufacturing_smart_planner_feature Boolean, default: false
+    tracaebility_feature Boolean, default: false
   end
 
   store_attributes :customized_titles do

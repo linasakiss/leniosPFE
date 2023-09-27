@@ -72,6 +72,10 @@ class Product < ApplicationRecord
     result
   end
 
+  def display_name
+    "#{name} (#{code})"
+  end
+
   def reserved_quantities_for_orders
     inbound_ts_orders = transactions.inbound.where.not(order_id: nil).group(:order_id).sum(:quantity)
     outboud_ts_orders = transactions.outbound.where.not(order_id: nil).group(:order_id).sum(:quantity)

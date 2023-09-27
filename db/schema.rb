@@ -140,6 +140,7 @@ ActiveRecord::Schema.define(version: 2023_09_22_161413) do
     t.bigint "batch_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "code"
     t.index ["batch_id"], name: "index_batch_groups_on_batch_id"
     t.index ["packaging_id"], name: "index_batch_groups_on_packaging_id"
     t.index ["product_id"], name: "index_batch_groups_on_product_id"
@@ -158,7 +159,10 @@ ActiveRecord::Schema.define(version: 2023_09_22_161413) do
     t.bigint "product_id"
     t.jsonb "details"
     t.bigint "batch_group_id"
+    t.string "code"
+    t.string "foreign_number"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
+    t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
     t.index ["product_id"], name: "index_batches_on_product_id"
     t.index ["supplier_id"], name: "index_batches_on_supplier_id"
@@ -256,6 +260,9 @@ ActiveRecord::Schema.define(version: 2023_09_22_161413) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -559,8 +566,8 @@ ActiveRecord::Schema.define(version: 2023_09_22_161413) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["number"], name: "index_orders_on_number", unique: true
+    t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end
@@ -723,9 +730,9 @@ ActiveRecord::Schema.define(version: 2023_09_22_161413) do
     t.float "consumed_electricity"
     t.float "defective_weight", default: 0.0
     t.float "global_waste", default: 0.0
-    t.jsonb "custom_properties", default: {}, null: false
     t.bigint "operation_id"
     t.float "total_duration", default: 0.0
+    t.jsonb "custom_properties", default: {}, null: false
     t.float "productivity"
     t.string "user_weight", default: ""
     t.index ["company_id"], name: "index_productions_on_company_id"
