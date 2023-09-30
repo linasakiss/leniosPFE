@@ -22,7 +22,7 @@
   <% if current_user.has_role?(:administrator) && action_name != 'new_internal'%>
     <%= f.hidden_field :ordered_by_type, value: 'User' %>
     <i class="material-icons prefix">person</i>
-    <%= f.collection_select :ordered_by_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: @order.ordered_by_id},class: 'select2 browser-default', required: true %>
+    <%= f.collection_select :ordered_by_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: @order.ordered_by_id},class: 'select2 browser-default' %>
   <% end %>
 
   <div class="input-field" >

@@ -52,6 +52,8 @@ module Ordering
 
     def create
       @order = CustomPropertyDecorator.new(Order.new)
+      @users = User.order_operators
+
       @order.assign_attributes(order_params)
       if @order.save
         @order.update(ordered_by: current_user) unless current_user.has_role?(:administrator)

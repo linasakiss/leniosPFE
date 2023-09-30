@@ -255,4 +255,61 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       expect(page).to have_text('30 sept')
     end
   end
+  it 'enable me to close external workorder' do
+    Apartment::Tenant.switch! @current_company.subdomain
+
+    workorder = @order.workorders.first
+    new_quantity = workorder.quantity - 1
+    workorder.update(produced_quantity: new_quantity, machine_id: @machine)
+
+    visit production_board_path
+
+    within '.workorders-cards' do
+      click_on workorder.product.name
+    end
+
+    sleep(0.5)
+    click_on 'check'
+
+    expect(page).to have_text(formatted_number(workorder.quantity))
+    expect(page).to have_text(1)
+    expect(page).to have_text(workorder.product.name)
+    Apartment::Tenant.switch! @current_company.subdomain
+
+    workorder.reload
+
+    expect(workorder.produced_quantity).to eq(new_quantity)
+    expect(workorder.quantity).to eq(new_quantity + 1)
+    expect(workorder.status).to eq('completed')
+    expect(workorder.machine_id).to eq(nil)
+  end
+
+  it 'enable me to close internal workorder' do
+    Apartment::Tenant.switch! @current_company.subdomain
+
+    workorder = @order.workorders.first
+    new_quantity = workorder.quantity - 10
+    workorder.update(produced_quantity: new_quantity, machine_id: @machine, internal: true)
+
+    visit production_board_path
+
+    within '.internal-workorders-cards' do
+      click_on workorder.product.name
+    end
+
+    sleep(0.5)
+    click_on 'check'
+
+    expect(page).to have_text(formatted_number(workorder.quantity))
+    expect(page).to have_text(1)
+    expect(page).to have_text(workorder.product.name)
+    Apartment::Tenant.switch! @current_company.subdomain
+
+    workorder.reload
+
+    expect(workorder.produced_quantity).to eq(new_quantity)
+    expect(workorder.quantity).to eq(new_quantity + 10)
+    expect(workorder.status).to eq('completed')
+    expect(workorder.machine_id).to eq(nil)
+  end
 end

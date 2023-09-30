@@ -1,6 +1,6 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
-    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy]
+    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder]
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
 
@@ -9,13 +9,13 @@ module Manufacturing
 
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
       workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(machine_id: nil)
-      @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.reject(&:complete?)
-      @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
+      @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.where.not(status: 4)
+      @open_internal_workorders = workorders.order('orders.duedate').internal.where.not(status: 4)
       @closed_workorders = workorders
                            .where(machine: nil)
                            .where('workorders.updated_at  >= ?', 2.weeks.ago)
                            .order(updated_at: :desc)
-                           .reject(&:open?).first(15)
+                           .where(status: 4).first(15)
       @machines = Machine.undeleted_machine.order(:sort).all
       @users = User.with_any_role(:production, :production_admin)
     end
@@ -185,6 +185,12 @@ module Manufacturing
       else
         render :new
       end
+    end
+
+    def close_workorder
+      return unless @workorder.update(status: 4, machine_id: nil)
+
+      redirect_to production_board_path
     end
 
     private
