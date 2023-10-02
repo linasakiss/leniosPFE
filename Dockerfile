@@ -16,7 +16,8 @@ RUN addgroup -g 1000 rails && \
     chown -R rails /usr/local/bundle && \
     apk update && \
     apk add linux-headers build-base tzdata curl nodejs yarn postgresql-dev git grep && \
-    apk add --no-cache imagemagick
+    apk add --no-cache imagemagick && \
+    apk add ttf-freefont
 
 USER rails
 
