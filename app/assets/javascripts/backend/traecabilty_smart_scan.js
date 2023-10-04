@@ -38,9 +38,14 @@ document.addEventListener("DOMContentLoaded", function() {
       if (data.foreign_number){
         set_field_value('foreign-number', data.foreign_number);
       }
-      if (data.quantity){
-        select_field_value('transaction-qty', data.quantity);
+      if (data.lot){
+        select_field_value('batches-select2', data.lot);
       }
+      if (data.quantity){
+        set_field_value('transaction-qty', data.quantity);
+      }
+      document.getElementById('scanner-warehouse-select').scrollIntoView({ behavior: 'smooth' });
+
     })
     .catch(error => {
       // Handle any errors that occurred during processing data

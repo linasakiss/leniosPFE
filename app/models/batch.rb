@@ -23,7 +23,8 @@ class Batch < ApplicationRecord
     details = {}
     details['product_name'] = product.name
     details['product_code'] = product.code if product.code
-    details['lot_number'] = number
+    details['lot'] = number
+    details['qty'] = quantity
     details['supplier'] = supplier.name if supplier
     details['expiration_date'] = expiration_date.strftime('%Y%m%d') if expiration_date
     details['production_date'] = production_date.strftime('%Y%m%d') if production_date

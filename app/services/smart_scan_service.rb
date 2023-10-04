@@ -22,6 +22,8 @@ class SmartScanService
   end
 
   def json?
+    return false unless @value.include?('{') && @value.include?('}')
+
     parsed_json
     true
   rescue JSON::ParserError
@@ -37,9 +39,6 @@ class SmartScanService
   end
 
   def decode_json
-    Rails.logger.debug '----JSON'
-    Rails.logger.debug parsed_json
-    Rails.logger.debug '----JSON'
     {
       product_code: parsed_json['code'] || parsed_json['product_code'] || parsed_json['gtin'],
       expiration_date: parsed_json['expiration_date'] ? Date.parse(parsed_json['expiration_date']) : '',
@@ -49,9 +48,6 @@ class SmartScanService
   end
 
   def decode_gs1
-    Rails.logger.debug '----GS1'
-    Rails.logger.debug parsed_gs1
-    Rails.logger.debug '----GS1'
     {
       product_code: parsed_gs1.gtin&.data&.sub(/\A0+/, ''),
       expiration_date: parsed_gs1.expiration_date&.data ? Date.parse(parsed_gs1.expiration_date&.data) : ''

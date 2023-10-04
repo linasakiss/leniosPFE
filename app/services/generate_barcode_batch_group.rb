@@ -14,7 +14,7 @@ class GenerateBarcodeBatchGroup < ApplicationService
   end
 
   def call
-    barcode = Barby::Code128B.new(batch_group.code)
+    barcode = Barby::Code128B.new(@batch_group.code.delete('(').delete(')').delete(' '))
 
     png = Barby::PngOutputter.new(barcode).to_png
 
@@ -23,14 +23,6 @@ class GenerateBarcodeBatchGroup < ApplicationService
     IO.binwrite(file_path, png.to_s)
 
     image = MiniMagick::Image.open(file_path)
-
-    # Resize text size
-    image.combine_options do |convert|
-      convert.fill 'black'
-      convert.gravity 'South'
-      convert.pointsize 11 # Adjust the font size as needed
-      convert.draw "text 0,1 '#{batch_group.code}'"
-    end
 
     final_image_path = "tmp/#{image_name}_with_text.png"
 

@@ -15,24 +15,27 @@
   <div class="panel-body">
     <div class="row">
       <div class="col m6 s12">
-        <dl>
-          <div class="flex flex-col items-center">
-            <% if @batch_group.qr_code.attached? %>
-              <%= image_tag(@batch_group.qr_code) %>
-            <% end %>
-            <span><%= t('activerecord.attributes.batch.QR_code') %></span>
-          </div>
-        </dl>
+        <div class="flex flex-col items-center">
+          <dl class="info-caption">
+            <dt>
+              <% if @batch_group.qr_code.attached? %>
+                <%= image_tag url_for(@batch_group.qr_code), width: '200' %>
+              <% end %>
+            </dt>
+            <dd><%= t('activerecord.attributes.batch.QR_code') %></dd>
+          </dl>
+        </div>
       </div>
       <div class="col m6 s12">
-        <dl>
+        <div class="info-caption pt-6">
+          <dt>
           <div class="flex flex-col items-center">
             <% if @batch_group.barcode.attached? %>
-              <%= image_tag(@batch_group.barcode) %>
+              <%= image_tag url_for(@batch_group.barcode) %>
             <% end %>
-            <span><%= t('activerecord.attributes.batch.bar_code') %></span>
-          </div>
-        </dl>
+          </dt>
+          <dd><%= t('activerecord.attributes.batch.bar_code') %></dd>
+        </div>
       </div>
     </div>
     <div class="row">
