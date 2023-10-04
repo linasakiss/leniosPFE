@@ -14,7 +14,7 @@ class GenerateBarcodeBatch < ApplicationService
   end
 
   def call
-    barcode = Barby::Code128A.new(batch.code.delete('(').delete(')').delete(' '))
+    barcode = Barby::Code128B.new(batch.code.delete('(').delete(')').delete(' '))
 
     png = Barby::PngOutputter.new(barcode).to_png
 
@@ -29,7 +29,7 @@ class GenerateBarcodeBatch < ApplicationService
       convert.fill 'black'
       convert.gravity 'South'
       convert.pointsize 11 # Adjust the font size as needed
-      convert.draw "text 0,-3 '#{batch.code}'"
+      convert.draw "text 0,1 '#{batch.code}'"
     end
 
     final_image_path = "tmp/#{image_name}_with_text.png"
