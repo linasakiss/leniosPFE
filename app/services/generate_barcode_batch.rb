@@ -26,10 +26,11 @@ class GenerateBarcodeBatch < ApplicationService
 
     # Resize text size
     image.combine_options do |convert|
+      convert.font '/usr/share/fonts/truetype/freefont/FreeMono.ttf'
       convert.fill 'black'
       convert.gravity 'South'
       convert.pointsize 11 # Adjust the font size as needed
-      convert.draw "text 0,1 '#{batch.code}'"
+      convert.draw "text 0,-3 '#{batch.code}'"
     end
 
     final_image_path = "tmp/#{image_name}_with_text.png"

@@ -41,9 +41,6 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(Production.new)
       @production.assign_attributes(production_params)
       if @production.save
-        if @production.workorder
-          @production.workorder.complete? ? @production.workorder.completed! : @production.workorder.pending!
-        end
         redirect_to productions_path, notice: t('.notice')
       else
         render :new

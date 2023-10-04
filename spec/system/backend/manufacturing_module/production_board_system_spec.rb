@@ -260,7 +260,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     workorder = @order.workorders.first
     new_quantity = workorder.quantity - 1
-    workorder.update(produced_quantity: new_quantity, machine_id: @machine)
+    seed_production(product_id: workorder.product.id, workorder_id: workorder.id, quantity: new_quantity)
 
     visit production_board_path
 
@@ -289,7 +289,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     workorder = @order.workorders.first
     new_quantity = workorder.quantity - 10
-    workorder.update(produced_quantity: new_quantity, machine_id: @machine, internal: true)
+    workorder.update(internal: true)
+    seed_production(product_id: workorder.product.id, workorder_id: workorder.id, quantity: new_quantity)
 
     visit production_board_path
 

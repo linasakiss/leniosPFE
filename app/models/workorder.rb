@@ -31,7 +31,7 @@ class Workorder < ApplicationRecord
 
   before_save :assign_current_operation
 
-  after_commit :update_aps_callbacks, :on_update_integrations_callbacks, on: [:update]
+  after_commit :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
 
   def current_company
     Company.find_by(subdomain: Apartment::Tenant.current)
@@ -310,5 +310,11 @@ class Workorder < ApplicationRecord
 
   def quantity_rounded
     quantity.round(0)
+  end
+
+  def check_status
+    completed_produced_quantity = productions.complete.sum(:quantity)
+    update_column(:status, 4) if completed_produced_quantity > quantity
+    update_column(:produced_quantity, completed_produced_quantity) if completed_produced_quantity != produced_quantity
   end
 end

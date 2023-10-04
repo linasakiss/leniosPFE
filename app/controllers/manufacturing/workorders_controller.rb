@@ -9,8 +9,8 @@ module Manufacturing
 
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
       workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(machine_id: nil)
-      @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.where.not(status: 4)
-      @open_internal_workorders = workorders.order('orders.duedate').internal.where.not(status: 4)
+      @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.where.not(status: 4).where(status: 0)
+      @open_internal_workorders = workorders.order('orders.duedate').internal.where.not(status: 4).where(status: 0)
       @closed_workorders = workorders
                            .where(machine: nil)
                            .where('workorders.updated_at  >= ?', 2.weeks.ago)
@@ -84,8 +84,6 @@ module Manufacturing
       production = CustomPropertyDecorator.new(Production.new)
       production.assign_attributes(production_params)
       if production.save
-        production.workorder.complete? ? production.workorder.completed! : production.workorder.pending!
-
         return redirect_to params[:back_url], notice: t('.success') if params[:back_url].present?
 
         redirect_to production_board_path, notice: t('.success')

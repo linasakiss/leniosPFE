@@ -102,8 +102,10 @@ class Production < ApplicationRecord
     return unless workorder
 
     if pr_id.present?
-      workorder.update(produced_quantity: workorder.produced_quantity - qty)
-      workorder.complete? ? workorder.completed! : workorder.pending!
+      new_produced_quantity = workorder.produced_quantity - qty
+      workorder.update(produced_quantity: new_produced_quantity)
+      workorder.update(status: 4, machine_id: nil) if new_produced_quantity >= workorder.quantity
+      workorder.update(machine_id: machine_id, status: 0) if workorder.status == 'completed' && new_produced_quantity < workorder.quantity
     else
       op_new_quantity = workorder.produced_operations[op_id].to_f - qty
       op_new_quantity = 0 if op_new_quantity.negative?
@@ -332,13 +334,13 @@ class Production < ApplicationRecord
     return unless workorder
 
     if product_id
-      total_produced_quantity = workorder.productions.where(product_id: product_id).sum(:quantity)
+      total_produced_quantity = workorder.productions.complete.where(product_id: product_id).sum(:quantity)
       if total_produced_quantity >= workorder.quantity
-        workorder.update(machine: nil, produced_quantity: total_produced_quantity, produced_operations: workorder.produced_operations.merge({ operation_id => total_produced_quantity }))
+        workorder.update(machine: nil, status: 4, produced_quantity: total_produced_quantity, produced_operations: workorder.produced_operations.merge({ operation_id => total_produced_quantity }))
       else
         workorder.update(produced_quantity: total_produced_quantity, produced_operations: workorder.produced_operations.merge({ operation_id => total_produced_quantity }))
+        workorder.update(machine_id: machine_id, status: 0) if workorder.status == 'completed'
       end
-      workorder.completed! if workorder.complete?
     else
       total_produced_quantity = workorder.productions.where(operation_id: operation_id).sum(:quantity)
       workorder.update(produced_operations: workorder.produced_operations.merge({ operation_id => total_produced_quantity }))
