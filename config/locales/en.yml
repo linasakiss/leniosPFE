@@ -254,8 +254,8 @@ en:
         average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Capacity (pcs/h)
         consommation_variables: Consumption
-        created_at: Date
-        date: Date
+        created_at: Beginning Date
+        date: End Date
         defective_quantity: Qty. Non-Conforming
         defective_quantity_or_weight: Qty. / Weight Non-Conforming
         defective_weight: Non-conforming Weight
@@ -1126,8 +1126,8 @@ en:
           selling_price: Last Selling price
           wording: Tags
         stock:
-          in_stock: Entry in stock
-          out_stock: Out of stock
+          in_stock: Inbound Movement
+          out_stock: Outbound Movement
           stock_management: Inventory management
           total_quantity: Total quantity
         structure:
@@ -1235,7 +1235,7 @@ en:
         transaction_form:
           choose_order: choose order
           date: Date
-          entry_in_stock: Inbound Movement
+          entry_in_stock: Inbund Movement
           out_of_stock: Outbound Movement
           quantity: quantities
           select_product: Choose item
@@ -1352,14 +1352,14 @@ en:
       show:
         add_delivery_note: "+ Delivery note"
         add_inventory: "+ inventory"
-        add_stock: Entry in stock
+        add_stock: Inbound Movement
         confirm: Are you sure to permanently delete this Warehouse?
         delete_warehouse: Delete this Warehouse
         last_transactions: Last stock movements
         link4: List of all Movements
         panel_heading: Warehouse / Store
         search: To research
-        stock_exit: Out of stock
+        stock_exit: Outbound Movement
         transfer_stock: Transfer to another stock
         warehouse_text: No movement is recorded on this warehouse. Start by adding a Stock entry.
       update:
@@ -2485,7 +2485,7 @@ en:
     panel_search:
       search: Search
     searchable_nav:
-      choose_a: Choose one item
+      choose_a: Choose An Item
     subnav_search:
       search: Search
   portal_core:
