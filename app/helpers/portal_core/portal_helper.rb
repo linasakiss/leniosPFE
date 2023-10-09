@@ -1,7 +1,7 @@
 module PortalCore
   module PortalHelper
     def portal_link(portal)
-      portal_frontend_url(supplier_subdomain: portal.supplier.subdomain, subdomain: portal.customer.subdomain)
+      portal_frontend_url(supplier_subdomain: portal.supplier.subdomain, subdomain: portal.customer.subdomain) if portal.supplier&.subdomain && portal.customer&.subdomain
     end
 
     def portal_external_image(portal, img)
