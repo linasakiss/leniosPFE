@@ -2347,10 +2347,12 @@ pt:
       workorder_extended:
         close: Perto
         confirm: Tem certeza de excluir a ordem de produção?
+        consumed_articles: Artigos Consumidos
         duplicate: Duplicado
         duplicate_description: Para poder atribuir esta Ordem de Fabricação a vários Operadores/Máquinas. Por favor, defina a Quantidade, para gerar uma nova ordem de serviço para este Item.
         duplicate_workorder: Ordem de Serviço Duplicada
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
+        nothing_consumed: Nada consumido
         required_components: Matéria-prima / componentes necessários
         total_quantity: Quantidade total
       workorder_inline:
@@ -2450,9 +2452,11 @@ pt:
         no_downtimes: Nenhum tempo de inatividade já foi feito para este pedido.
         no_item_order: Nenhum item pedido
         no_productions: Nenhuma produção já foi feita para este pedido.
+        no_workorders: Nenhuma ordem de fabricação para este pedido.
         ordered_products: Itens Encomendas
         productions: Produções
         receptions: Recepções
+        workorders: Ordens de Fabricação
       orders_with_portal:
         portal: Portão
         waiting: Pendente

@@ -68,6 +68,7 @@ module Backend
         :reports_production_global_waste,
         :reports_production_non_conformity_quantity,
         :reports_production_non_conformity_weight,
+        :display_internal_orders,
         *customized_titles,
         :energy_data_unit,
         :allow_planned_downtime,

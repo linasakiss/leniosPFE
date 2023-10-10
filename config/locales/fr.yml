@@ -2347,10 +2347,12 @@ fr:
       workorder_extended:
         close: Fermer
         confirm: Ete vous sur de supprimer L'ordre de fabrication ?
+        consumed_articles: Articles consommés
         duplicate: Dupliquer
         duplicate_description: Afin de pouvoir attribuer cet Order de fabrication à plusieur Opérateurs/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.
         duplicate_workorder: Dupliquer le Bon de travail
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
+        nothing_consumed: Rien de consommé
         required_components: Matiére première / composantes requise
         total_quantity: Quantité totale
       workorder_inline:
@@ -2450,9 +2452,11 @@ fr:
         no_downtimes: Aucune downtimes n'a été deja faite pour cette commande.
         no_item_order: Aucun Article commandé
         no_productions: Aucune Productions n'a été deja faite pour cette commande.
+        no_workorders: Aucune Ordre de Fabriation pour cette commande.
         ordered_products: Articles commandés
         productions: Productions
         receptions: Réceptions
+        workorders: Ordres de Fabriation
       orders_with_portal:
         portal: Portail
         waiting: En Attente

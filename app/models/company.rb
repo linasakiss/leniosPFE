@@ -102,6 +102,9 @@ class Company < ApplicationRecord
     # Energy
     energy_data_unit String, default: 'Wh'
 
+    # Orders
+    display_internal_orders Boolean, default: false
+
     # System Locks and validations
     system_lock_stock_postive_quantity Boolean, default: false
     system_lock_stock_orders_reservation Boolean, default: false

@@ -2347,10 +2347,12 @@ en:
       workorder_extended:
         close: Close
         confirm: Are you sure to delete the production order?
+        consumed_articles: Consumed Articles
         duplicate: Duplicate
         duplicate_description: In order to be able to assign this Manufacturing Order to several Operators/Machines. Please define the Quantity, to generate a new work order for this Item.
         duplicate_workorder: Duplicate Work Order
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
+        nothing_consumed: Nothing Consumed
         required_components: Raw material / components required
         total_quantity: Total quantity
       workorder_inline:
@@ -2450,9 +2452,11 @@ en:
         no_downtimes: No downtimes have already been made for this order.
         no_item_order: No Item ordered
         no_productions: No Productions have already been made for this order.
+        no_workorders: No Manufacturing Orders for this order.
         ordered_products: Items ordered
         productions: Productions
         receptions: Receptions
+        workorders: Manufacturing Orders
       orders_with_portal:
         portal: Portals
         waiting: Pending

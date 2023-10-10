@@ -7,25 +7,25 @@ module Ordering
     before_action :decorate_order, only: %i[show edit update]
 
     async_action :pending_orders do
-      @pending_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc, duedate: :asc).where(step: 'pending')
+      @pending_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc, duedate: :asc).where(step: 'pending')
     end
 
     async_action :production_orders do
-      @production_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'production')
+      @production_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'production')
     end
 
     async_action :delivered_orders do
-      @delivered_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'delivered')
+      @delivered_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'delivered')
     end
 
     def index
       @customers = Customer.all
-      @orders = Order.external.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
+      @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
       @customer = Customer.find(params['customer']) if params['customer'].present?
     end
 
     def board
-      @stock_orders = Order.external.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'stocked')
+      @stock_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'stocked')
     end
 
     def show
@@ -125,6 +125,10 @@ module Ordering
 
     def decorate_order
       @order = CustomPropertyDecorator.new(@order)
+    end
+
+    def orders
+      @current_company.display_internal_orders == true ? Order : Order.external
     end
 
     def custom_properties

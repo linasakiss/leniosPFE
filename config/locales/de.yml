@@ -2347,10 +2347,12 @@ de:
       workorder_extended:
         close: Schließen
         confirm: Sind Sie sicher, dass Sie den Produktionsauftrag löschen wollen?
+        consumed_articles: Verbrauchte Artikel
         duplicate: Duplizieren
         duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu erstellen.
         duplicate_workorder: Arbeitsauftrag duplizieren
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
+        nothing_consumed: Nichts verbraucht
         required_components: Rohmaterial / Komponenten erforderlich
         total_quantity: Gesamtmenge
       workorder_inline:
@@ -2450,9 +2452,11 @@ de:
         no_downtimes: Für diesen Auftrag wurden noch keine Ausfallzeiten vorgenommen.
         no_item_order: Kein Artikel bestellt
         no_productions: Zu dieser Bestellung liegt bislang kein Produktionsbericht vor.
+        no_workorders: Für diesen Auftrag gibt es keinen Fertigungsauftrag.
         ordered_products: Artikel bestellt
         productions: Produktionen
         receptions: Empfänge
+        workorders: Fertigungsaufträge
       orders_with_portal:
         portal: Portal
         waiting: Ausstehend
