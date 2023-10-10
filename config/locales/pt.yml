@@ -800,6 +800,9 @@ pt:
       workorders:
         aps_board: Placa de planejamento
         board: Tabela de Produção
+        deleted_workorder: Ordem de produção excluída
+        deleted_workorders: Ordens de produção excluídas
+        workorders_history: histórico de ordens de serviço
     companies:
       edit:
         back: Retornar
@@ -2270,6 +2273,22 @@ pt:
           create: distribuir
           select_batch: Escolher Lote
           update: Editar
+        deleted_items:
+          destroyed_at: Destroyed at
+          event: Eventos
+          user: Usuário
+          view_history: Visualizar Histórico
+          workorder_name: Nome da produção
+        history:
+          created: Erstellt
+          date: Data
+          destroyed: Destroyed
+          from: From
+          status: Status
+          to: To
+          total_quantity: Quantidade total
+          updated: Atualizado
+          user: User
         open_downtime_edit_form:
           choose_collaborator: Escolha Operador/Equipe
           choose_downtime_issue: Escolha o tipo de parada
@@ -2291,6 +2310,7 @@ pt:
         add_note: Adicionar uma nota de produção
         aps_board: Linha do tempo
         close: Perto
+        deleted_workorder: Orden de produção excluída
         done: Finalizado
         in_production: Em produção
         note: Perceber

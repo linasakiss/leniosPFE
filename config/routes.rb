@@ -460,6 +460,7 @@ Rails.application.routes.draw do
         member do
           get 'new_production_modal', format: :js
           get 'schedule_workorder'
+          get 'history_workorder'
           post 'auto_generate_subworkorders'
           patch 'add_packaging/:packaging_id', to: 'workorders#add_packaging', as: :add_packaging
         end
@@ -487,6 +488,8 @@ Rails.application.routes.draw do
 
       get 'production/board/machine/:id', to: 'workorders#machine', as: :machine_production_board
       get 'production/board', to: 'workorders#production_board'
+      get 'deleted_workorders', to: 'workorders#deleted_workorders', as: :deleted_workorders
+      get 'deleted_workorder', to: 'workorders#deleted_workorder', as: :deleted_workorder
       get 'production_details/board', to: 'aps#production_board_details'
       put 'add_production', to: 'workorders#add_production'
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'

@@ -800,6 +800,9 @@ de:
       workorders:
         aps_board: Planungstabelle
         board: Produktionstabelle
+        deleted_workorder: Herstellungsauftrag Gelöscht
+        deleted_workorders: Herstellungsauftrag Gelöscht
+        workorders_history: Geschichte der Arbeitsaufträge
     companies:
       edit:
         back: Zurück
@@ -2270,6 +2273,22 @@ de:
           create: Zuweisen
           select_batch: Los/Charge Auswählen
           update: Ändern
+        deleted_items:
+          destroyed_at: zerstört am
+          event: Veranstaltung
+          user: Benutzer
+          view_history: Verlauf anzeigen
+          workorder_name: Name des Arbeitsauftrags
+        history:
+          created: Erstellt
+          date: Datum
+          destroyed: Zerstört
+          from: Von
+          status: Status
+          to: bis
+          total_quantity: Gesamtmenge
+          updated: Aktualisiert
+          user: Benutzer
         open_downtime_edit_form:
           choose_collaborator: Team / Maschienenbediener auswählen
           choose_downtime_issue: Ausfallzeit Typ auswählen
@@ -2291,6 +2310,7 @@ de:
         add_note: Produktionshinweis hinzufügen
         aps_board: Timeline
         close: Schließen
+        deleted_workorder: Herstellungsauftrag Gelöscht
         done: Beendet
         in_production: In Produktion
         note: Hinweis

@@ -4,6 +4,8 @@ class Workorder < ApplicationRecord
 
   store :data, coder: JSON
 
+  has_paper_trail
+
   belongs_to :company, optional: true
   belongs_to :order, optional: true
   belongs_to :product

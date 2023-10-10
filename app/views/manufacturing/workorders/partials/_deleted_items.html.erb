@@ -1,0 +1,30 @@
+
+<div class= "panel">
+<div class="panel-body">
+  <div class="modal-content">
+    <div class="container center-align">
+
+    <table>
+        <thead>
+          <tr>
+            <th><%= t('.workorder_name') %></th>
+            <th><%= t('.destroyed_at') %></th>
+            <th><%= t('.event') %></th>
+             <th><%= t('.user') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% deleted_workorders.each do |workorder| %>
+            <tr>
+              <td><%= workorder.reify&.product.name %></td>
+              <td><%= workorder.created_at.strftime('%d/%m/%Y') %></td>
+              <td><%= workorder.event %></td>
+              <td><%= workorder.whodunnit %></td>
+           <td><%= link_to t('.view_history'), deleted_workorder_path(workorder.id, version_id: workorder.id),  class: 'btn history-link' %></td>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div>

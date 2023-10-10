@@ -262,9 +262,6 @@ ActiveRecord::Schema.define(version: 2023_09_22_161413) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
-  end
-
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -384,8 +381,8 @@ ActiveRecord::Schema.define(version: 2023_09_22_161413) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.boolean "deleted", default: false
     t.string "reference"
+    t.boolean "deleted", default: false
     t.index ["reference"], name: "index_functions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
   end
 

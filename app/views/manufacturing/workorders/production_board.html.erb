@@ -5,7 +5,10 @@
 
 
 <% content_for :subnav do %>
+
   <div class="center-align flex gap-2">
+      <%= render 'partials/subnav_link', path: deleted_workorders_path, text: t('.deleted_workorder'), icon_key: 'delete'%>
+
     <% if @current_company.manufacturing_smart_planner_feature %>
       <%= render 'partials/subnav_link', path: smart_planner_index_path, text: t('.smart_planner'), icon_key: 'fiber_smart_record' %>
     <% end %>
@@ -21,7 +24,7 @@
   </div>
 <% end %>
 
-  
+
 
 <%= content_for :container_fluid do %>use container fluid<% end %>
 
@@ -29,7 +32,7 @@
   <%= render 'open_workorders' %>
 
   <div id="machines-board" class="machines col m5 l7 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
-    <h5 class="header border-b border-gray-200 dark:border-gray-500 bg-gray-200 dark:bg-darkelement dark:text-gray-200 0 py-5"> 
+    <h5 class="header border-b border-gray-200 dark:border-gray-500 bg-gray-200 dark:bg-darkelement dark:text-gray-200 0 py-5">
       <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
       <small>( <%= l(Time.zone.now, format: :short) %> )</small>
       <div class="action-btn-left ">
@@ -37,19 +40,19 @@
         <%= component :fullscreen_button, class: 'absolute left-12  -top-1' %>
       </div>
 
-      
+
 
       <div class="action-btn-right">
         <%= link_to icon('trending_down'), new_global_path(@machines, origin_path: production_board_path), remote: true, id: 'add-gloabal-downtime', class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-global_downtimes" %>
       </div>
-    
+
     </h5>
 
     <div id="fullScreenBoard">
       <% if Area.any? %>
         <div class="col lg:contents !px-0">
           <% Area.all.each do |area| %>
-          
+
             <div class="flex flex-col items-center justify-center max-w-s  my-8 relative" id="<%= dom_id area %>">
               <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
                 <div class="max-w  bg-white rounded-lg shadow-lg text-center  dark:bg-gray-900 z-10">
@@ -74,7 +77,7 @@
             <% end %>
           </div>
         </div>
-    </div>  
+    </div>
   </div>
 
   <div class="panel done col s12 m3 l2 center-align full-height-scrollable-column">
@@ -145,7 +148,7 @@
           <%= f.submit t('.update_notice'), class: 'btn' %><br>
       </div>
     <% end %>
-    
+
   </div>
   <div class="modal-footer">
     <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>

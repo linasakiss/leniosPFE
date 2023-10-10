@@ -1,8 +1,29 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
+    before_action :set_paper_trail_whodunnit
     before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder]
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
+
+    def user_for_paper_trail
+      current_user.email
+    end
+
+    def deleted_workorders
+      @deleted_workorders = PaperTrail::Version.where(item_type: 'Workorder', event: 'destroy')
+      @workorders = @deleted_workorders.map(&:reify)
+    end
+
+    def history_workorder
+      @workorder = Workorder.find(params[:id])
+      @versions = @workorder.versions.reverse
+    end
+
+    def deleted_workorder
+      version = PaperTrail::Version.find(params[:version_id])
+      @workorder = version.reify
+      @versions = @workorder.versions
+    end
 
     def production_board
       return redirect_to operator_page_path if current_user.has_role? :production

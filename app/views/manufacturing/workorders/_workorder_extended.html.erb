@@ -8,13 +8,19 @@
       <br>
       <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
     </div>
+
     <div class="modal-body">
       <% if user_has_role_production_admin? && controller_name != 'orders'%>
         <% if @workorder.internal %>
           <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 absolute top-4 left-4" %>
         <%end%>
-        <%= link_to icon('check'), close_workorder_manufacturing_workorder_path(@workorder) , method: :patch, class: "btn-floating blue accent-2 absolute top-4 right-4" %>
+
+        <div class="flex justify-end">
+          <%= link_to icon('history'), history_workorder_manufacturing_workorder_path(@workorder), class: "btn-floating blue accent-2 absolute top-4 right-15" %>
+          <%= link_to icon('check'), close_workorder_manufacturing_workorder_path(@workorder) , method: :patch, class: "btn-floating blue accent-2 absolute top-4 right-4" %>
+        </div>
       <%end%>
+
       <ul class="collapsible">
         <li class="active">
           <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
@@ -28,7 +34,7 @@
                 <% @workorder.product.final_product_associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
                   <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
                 <% end %>
-              
+
               <% end %>
             </div>
           </div>
@@ -61,13 +67,13 @@
             <tr>
               <th><%= t('activerecord.attributes.consumed_article.product') %></th>
               <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
-            
+
             </tr>
           </thead>
           <tbody>
-            <% @workorder.consumed_articles_with_waste.each do |consumed_article| %>
+            <% @workorder.consumed_articles_without_waste.each do |consumed_article| %>
                 <td><%= consumed_article[0][1] %></td>
-                <td><%= consumed_article[1].round(5)%></td>               
+                <td><%= consumed_article[1].round(5)%></td>
               </tr>
             <% end %>
           </tbody>

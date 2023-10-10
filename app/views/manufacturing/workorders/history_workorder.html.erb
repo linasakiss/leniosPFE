@@ -1,0 +1,8 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.workorders.board'), production_board_path %>
+    <%= bc_link t('backend.breadcrumb.workorders.workorders_history'), history_workorder_manufacturing_workorder_path %>
+    <%= bc_link @workorder.order.note if @workorder.order %>
+<% end %>
+
+<%= render 'manufacturing/workorders/partials/history' , workorder: @workorder, versions: @versions %>
