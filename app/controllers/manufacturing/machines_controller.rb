@@ -1,5 +1,6 @@
 module Manufacturing
   class MachinesController < ManufacturingController
+    before_action :parse_date_params, only: [:show]
     before_action :find_machine, only: %i[show edit update destroy dashboard kpi_last_production sensors_value ratio_consumed_energy_per_quantity energy_sensor]
     before_action :find_machine_workorders_and_last_production, only: %i[dashboard kpi_last_production ratio_consumed_energy_per_quantity energy_sensor]
     before_action :find_sorted_energy_datapoints, only: %i[dashboard ratio_consumed_energy_per_quantity energy_sensor]
@@ -22,7 +23,7 @@ module Manufacturing
 
     def sensors_value
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
-      @sensors = ot_sensor.where_data(date_since, date_till, machine_id: @machine.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
+      @sensors = ot_sensor.where_data(params[:since], params[:till], machine_id: @machine.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
       render partial: 'sensors'
     end
 
@@ -51,11 +52,11 @@ module Manufacturing
     end
 
     def show
-      @productions = @machine.productions.where('productions.date >= ? AND productions.date <= ?', date_since, date_till).paginate(page: params[:page], per_page: 50)
-      @downtimes = @machine.downtimes.where('end_datetime >= ? AND end_datetime <= ?', date_since, date_till).order(end_datetime: :desc).paginate(page: params[:page], per_page: 50)
+      @productions = @machine.productions.filtred_params(params).paginate(page: params[:page], per_page: 50)
+      @downtimes = @machine.downtimes.filtred_params(params).order(end_datetime: :desc).paginate(page: params[:page], per_page: 50)
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
-      @sensors = ot_sensor.where_data(date_since, date_till, machine_id: @machine.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
-      @sorted_energy_consumptions_datapoints = @machine.calculate_consumed_electricity(date_since, date_till, machine_id: @machine.id)
+      @sensors = ot_sensor.where_data(params[:since], params[:till], machine_id: @machine.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
+      @sorted_energy_consumptions_datapoints = @machine.calculate_consumed_electricity(params[:since], params[:till], machine_id: @machine.id)
     end
 
     def new
@@ -107,12 +108,21 @@ module Manufacturing
       )
     end
 
-    def date_till
-      params[:till].present? ? DateTime.parse(params[:till]).end_of_day : Date.today.end_of_day
+    def parse_date_params
+      params[:till] = if params[:current]
+                        Time.zone.today.end_of_day
+                      else
+                        params[:till].present? ? parse_till_params(:till) : Time.zone.today.end_of_day
+                      end
+      params[:since] = params[:since].present? ? parse_since_params(:since) : Time.zone.today.beginning_of_day
     end
 
-    def date_since
-      params[:since].present? ? DateTime.parse(params[:since]).beginning_of_day : Date.today.beginning_of_day
+    def parse_since_params(key)
+      params[key] = Time.zone.parse(params[key]).beginning_of_day
+    end
+
+    def parse_till_params(key)
+      params[key] = Time.zone.parse(params[key]).end_of_day
     end
   end
 end

@@ -28,10 +28,10 @@ class BiController < BackendController
   end
 
   def parse_since_params(key)
-    params[key] = DateTime.parse(params[key]).beginning_of_day
+    params[key] = Time.zone.parse(params[key]).beginning_of_day
   end
 
   def parse_till_params(key)
-    params[key] = DateTime.parse(params[key]).end_of_day
+    params[key] = Time.zone.parse(params[key]).end_of_day
   end
 end

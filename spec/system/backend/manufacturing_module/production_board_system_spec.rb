@@ -65,8 +65,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     visit production_board_path
     # to improve the manual launch of the machine in the future
     within find('.machines') do
-      find('a.activator').click
-      find('a.btn-small.light-green.modal-trigger').click
+      find('#stop-suspend-production').click
+      find('.btn-small.light-green.modal-trigger').click
     end
     fill_in 'duration_hours', with: 1, visible: true
     fill_in 'duration_minutes', with: 30

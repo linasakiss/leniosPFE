@@ -37,9 +37,9 @@ class Downtime < ApplicationRecord
     if params[:since] || params[:till]
       company = Company.find_by(subdomain: Apartment::Tenant.current)
 
-      result = result.where('end_datetime >= ?', params[:since] + company.working_day_hours_shifting.hours) if params[:since]
+      result = result.where('end_datetime > ?', params[:since] + company.working_day_hours_shifting.hours) if params[:since]
 
-      result = result.where('end_datetime <= ?', params[:till] + company.working_day_hours_shifting.hours) if params[:till]
+      result = result.where('end_datetime <= ?', params[:till] + 0.000000001.seconds + company.working_day_hours_shifting.hours) if params[:till]
     end
 
     result = result.where(user_id: params[:user_id]) if params[:user_id]

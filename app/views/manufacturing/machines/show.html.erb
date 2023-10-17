@@ -9,20 +9,19 @@
     <%= form_tag machine_path, method: :get , autocomplete: 'off', id: 'filters-form', class: 'row mb-0' do %>
       <div class="subnav-search input-field col s6">
         <i class="material-icons prefix">date_range</i>
-        <%= text_field_tag :since, params[:since] || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
+        <%= text_field_tag :since, params[:since].strftime('%F') || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
         <label for="icon_prefix white-text"><%= t('.since') %></label>
         <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
       </div>
       <div class="subnav-search input-field col s6">
         <i class="material-icons prefix">date_range</i>
-        <%= text_field_tag :till, params[:till] || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
+        <%= text_field_tag :till, params[:till].strftime('%F') || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
         <label for="icon_prefix white-text"><%= t('.till') %></label>
         <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
       </div>
     <% end %>
   </div>
 <% end %>
-
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.panel_heading') %></h4>

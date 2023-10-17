@@ -43,7 +43,7 @@ module Api
         if @workorder.nil?
           error_info = { error: 'workorder-not-found' }
           render json: error_info.to_json, status: :not_found
-        elsif @workorder.update(quantity: @workorder.produced_quantity, status: 4, machine_id: nil)
+        elsif @workorder.update_columns(quantity: @workorder.produced_quantity, status: 4, machine_id: nil)
           render json: true, status: :ok
         else
           render json: { errors: @workorder.errors }, status: :unprocessable_entity

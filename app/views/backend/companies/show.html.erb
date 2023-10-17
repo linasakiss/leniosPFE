@@ -186,8 +186,8 @@
 			<h4><%= t('activerecord.attributes.company.energy_meters_configuration') %></h4>
 		</div>
 		<div class="panel-body">
-			<div class="row">
-				<% if @current_company.connected_factory %>
+			<% if @current_company.connected_factory %>
+				<div class="row">
 					<div class="border border-gray-300 rounded p-4">
 						<div class="flex items-center">
 							<div class="relative ml-4">
@@ -197,14 +197,13 @@
 						</div>
 					</div>
 					<div class="actions">
-				<%= f.submit t('.submit_text'), class: 'btn' %>
-			</div>
-			</div>
-				<% else %>
+						<%= f.submit t('.submit_text'), class: 'btn' %>
+					</div>
+				</div>
+			<% else %>
 				<span> <%= t('.company_not_connected') %> </span>
-				<%end%>
 				<br>
-			</div>
+			<%end%>
 		</div>
 	</div>
 	<div class="panel">

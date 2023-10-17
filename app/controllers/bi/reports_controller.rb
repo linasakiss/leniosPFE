@@ -20,9 +20,7 @@ module Bi
       goals.each do |goal|
         @last_year_achievement += goal.last_year_value
       end
-
       @last_year_cumulative_goals_achievement_percentage = (@cumulative_goals_achievement - @last_year_achievement).percent_of(@last_year_achievement).round(2)
-
       render partial: 'cumulative_goal_rate'
     end
 
@@ -53,7 +51,7 @@ module Bi
     end
 
     def orders_per_user
-      @chart = Product.includes(demand_line_items: :order).where(products: { is_final_product: true }).where(demand_line_items: { orders: { duedate: (params[:since])..(params[:till]) } }).map do |product|
+      @chart = Product.includes(demand_line_items: :order).where(products: { is_final_product: true }).where(demand_line_items: { orders: { duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours) } }).map do |product|
         {
           name: product.name,
           data: DemandLineItem.includes(:order).joins("LEFT OUTER JOIN users ON  users.id = orders.ordered_by_id AND orders.ordered_by_type = 'User'").where(product_id: product.id).filtred_params(params).group('CONCAT(users.firstname, users.lastname)').sum(:quantity),
@@ -65,7 +63,7 @@ module Bi
     end
 
     def orders_per_user_value
-      @chart = Product.includes(demand_line_items: :order).where(products: { is_final_product: true }).where(demand_line_items: { orders: { duedate: (params[:since])..(params[:till]) } }).map do |product|
+      @chart = Product.includes(demand_line_items: :order).where(products: { is_final_product: true }).where(demand_line_items: { orders: { duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours) } }).map do |product|
         {
           name: product.name,
           data: DemandLineItem.includes(:order).joins("LEFT OUTER JOIN users ON  users.id = orders.ordered_by_id AND orders.ordered_by_type = 'User'").where(product_id: product.id).filtred_params(params).group('CONCAT(users.firstname, users.lastname)').sum(:total_sell_price),

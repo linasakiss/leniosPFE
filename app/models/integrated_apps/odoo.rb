@@ -70,6 +70,8 @@ class Odoo < Integration
   end
 
   def push_consumed_articles(consumed_articles, manufacturing_order)
+    return if Integrations::Odoo::Models::ManufacturingOrder.find(manufacturing_order.id).state == 'done'
+
     manufacturing_order.move_raws.each do |move_raw|
       product_consumption = consumed_articles.select { |consumption| consumption[0][2]&.to_i == move_raw.product_id[0] }&.first&.second
       next if product_consumption.nil? || product_consumption&.zero? || (move_raw.quantity_done == product_consumption)
@@ -98,6 +100,8 @@ class Odoo < Integration
     mo.update(qty_producing: workorder.produced_quantity) if workorder&.product&.reference && workorder&.order&.reference
     if workorder.consumed_articles_without_waste.blank?
       mo.move_raws.each do |move_raw|
+        return true if Integrations::Odoo::Models::ManufacturingOrder.find(workorder.order.reference).state == 'done'
+
         if move_raw.move_line_ids.count > 1
           move_raw.move_lines.each do |move_line|
             move_line.update(qty_done: 0)

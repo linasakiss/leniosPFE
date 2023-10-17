@@ -64,7 +64,7 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
     find('select[name="downtime[downtime_issue_id]"').select(@downtime_issue.name)
     select @user.full_name, from: 'downtime[user_id]'
     wait_for_ajax
-    fill_in 'downtime[end_datetime]', with: Time.zone.today
+    fill_in 'downtime[end_datetime]', with: Time.zone.now
     fill_in 'downtime[note]', with: 'some edited text'
     fill_in 'duration_hours', with: 2
     fill_in 'duration_minutes', with: 4

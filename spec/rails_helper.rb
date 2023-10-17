@@ -45,11 +45,13 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
 
   [
     'headless', # Comment this line out, to display the browser
-    'window-size=1380x1990',
+    'window-size=1920x1080',
     'disable-gpu' # https://developers.google.com/web/updates/2017/04/headless-chrome
   ].each { |arg| options.add_argument(arg) }
 
-  Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+  driver = Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+  driver.browser.manage.window.maximize
+  driver
 end
 
 Capybara.default_max_wait_time = 20

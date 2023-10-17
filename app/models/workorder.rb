@@ -316,7 +316,7 @@ class Workorder < ApplicationRecord
 
   def check_status
     completed_produced_quantity = productions.complete.sum(:quantity)
-    update_column(:status, 4) if completed_produced_quantity > quantity
+    update_column(:status, 4) if completed_produced_quantity >= quantity
     update_column(:produced_quantity, completed_produced_quantity) if completed_produced_quantity != produced_quantity
   end
 end
