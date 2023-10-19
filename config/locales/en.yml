@@ -708,6 +708,7 @@ en:
         index: Clients
       daily_energy: Daily Energy
       dashboard: Home
+      deleted_productions: Deleted productions
       delivery_notes:
         edit: Edit
         index: Delivery notes
@@ -2177,6 +2178,7 @@ en:
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
       index:
         add_production: Add Production
+        deleted_productions: Deleted Productions
         panel_heading: List of Productions
       new:
         back: Return
@@ -2276,17 +2278,17 @@ en:
         deleted_items:
           destroyed_at: Destroyed At
           event: Event
+          name: Name / Number
           user: User
           view_history: View History
-          workorder_name: Workorder Name
         history:
           created: Created
           date: Date
           destroyed: destroyed
           from: From
+          history: History
           status: Status
           to: To
-          total_quantity: Total Quantity
           updated: Updated
           user: User
         open_downtime_edit_form:

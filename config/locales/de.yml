@@ -708,6 +708,7 @@ de:
         index: Kundschaft
       daily_energy: ägliche Energie
       dashboard: Startseite
+      deleted_productions: gelöschte Produktionen
       delivery_notes:
         edit: Bearbeiten
         index: Lieferscheine
@@ -2177,6 +2178,7 @@ de:
         this_product_has_no_components_defined: Die Rohmaterialien oder -bestandteile dieses Produktes wurden nicht definiert.
       index:
         add_production: Produktion hinzufügen
+        deleted_productions: Gelöschte Produktionen
         panel_heading: Liste der Produktionen
       new:
         back: Zurück
@@ -2276,17 +2278,17 @@ de:
         deleted_items:
           destroyed_at: zerstört am
           event: Veranstaltung
+          name: Name/Nummer
           user: Benutzer
           view_history: Verlauf anzeigen
-          workorder_name: Name des Arbeitsauftrags
         history:
           created: Erstellt
           date: Datum
           destroyed: Zerstört
           from: Von
+          history: Geschichte
           status: Status
           to: bis
-          total_quantity: Gesamtmenge
           updated: Aktualisiert
           user: Benutzer
         open_downtime_edit_form:

@@ -708,6 +708,7 @@ pt:
         index: Clientes
       daily_energy: Energia diária
       dashboard: Casa
+      deleted_productions: Produções excluídas
       delivery_notes:
         edit: Editar
         index: Notas de entrega
@@ -2177,6 +2178,7 @@ pt:
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
       index:
         add_production: Adicionar produção
+        deleted_productions: Dupressão da produção
         panel_heading: Lista de Produções
       new:
         back: Retornar
@@ -2276,17 +2278,17 @@ pt:
         deleted_items:
           destroyed_at: Destroyed at
           event: Eventos
+          name: Nome / Número
           user: Usuário
           view_history: Visualizar Histórico
-          workorder_name: Nome da produção
         history:
           created: Erstellt
           date: Data
           destroyed: Destroyed
           from: From
+          history: histórico
           status: Status
           to: To
-          total_quantity: Quantidade total
           updated: Atualizado
           user: User
         open_downtime_edit_form:

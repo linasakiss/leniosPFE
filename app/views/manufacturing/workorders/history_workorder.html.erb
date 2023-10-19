@@ -5,4 +5,4 @@
     <%= bc_link @workorder.order.note if @workorder.order %>
 <% end %>
 
-<%= render 'manufacturing/workorders/partials/history' , workorder: @workorder, versions: @versions %>
+<%= render 'manufacturing/workorders/partials/history' , item: @workorder, versions: @versions %>

@@ -179,7 +179,7 @@ class Workorder < ApplicationRecord
   end
 
   def name
-    "#{product.name} | #{order.customized_number} "
+    "#{product.name} | #{order&.customized_number} "
   end
 
   def find_product_id

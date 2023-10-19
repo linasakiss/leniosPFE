@@ -1,0 +1,8 @@
+<% content_for :breadcrumb do %>
+ <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.productions.index'), productions_path %>
+    <%= bc_link t('backend.breadcrumb.deleted_productions')%>
+
+<% end %>
+
+<%= render  "manufacturing/workorders/partials/deleted_items", deleted_items: @deleted_productions, path: :deleted_item_productions_path %>

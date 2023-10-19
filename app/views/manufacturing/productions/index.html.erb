@@ -8,6 +8,9 @@
   <div class="print:hidden">
     <%= render 'partials/subnav_link', path: new_production_path , text: t('.add_production'), icon_key: 'add_circle'%>
   </div>
+   <div class="print:hidden">
+    <%= render 'partials/subnav_link', path: deleted_items_productions_path , text: t('.deleted_productions'), icon_key: 'delete'%>
+  </div>
 <% end %>
 
 <div class="panel">
@@ -42,6 +45,9 @@
                   </div>
                   <div class="action-box print:hidden" style="margin-left: 10px;">
                   <%= link_to icon('visibility'), production_path(production), class: "btn-floating" %>
+                  </div>
+                  <div class="action-box print:hidden" style="margin-left: 10px;">
+                    <%= link_to icon('history'), history_production_production_path(production), class: "btn-floating" %>
                   </div>
               </td>
             </tr>

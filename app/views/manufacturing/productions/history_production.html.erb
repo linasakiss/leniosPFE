@@ -1,0 +1,7 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link 'Dashboard', root_path %>
+  <%= bc_link 'Productions', productions_path %>
+  <%= bc_link @production.batch_number %>
+<% end %>
+
+<%= render 'manufacturing/workorders/partials/history' , item: @production, versions: @versions %>

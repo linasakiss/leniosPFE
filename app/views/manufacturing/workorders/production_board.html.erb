@@ -7,7 +7,7 @@
 <% content_for :subnav do %>
 
   <div class="center-align flex gap-2">
-      <%= render 'partials/subnav_link', path: deleted_workorders_path, text: t('.deleted_workorder'), icon_key: 'delete'%>
+      <%= render 'partials/subnav_link', path: deleted_items_manufacturing_workorders_path, text: t('.deleted_workorder'), icon_key: 'delete'%>
 
     <% if @current_company.manufacturing_smart_planner_feature %>
       <%= render 'partials/subnav_link', path: smart_planner_index_path, text: t('.smart_planner'), icon_key: 'fiber_smart_record' %>

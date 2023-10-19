@@ -2,9 +2,7 @@
   <div class="panel-heading">
     <div class="container center-align">
       <div class="modal-header">
-        <h4><%= workorder.product&.name %></h4>
-        <%= t('.total_quantity') %>
-        <h3 class="center-align"><%= formatted_number(workorder.quantity) %></h3>
+          <h4> <%= t('.history')%> </h4>
       </div>
     </div>
   </div>
@@ -34,7 +32,7 @@
                     <%= t('.destroyed') %>
                   <% end %>
                 </td>
-                <% model = version.reify.present? ? version.reify : @workorder %>
+                <% model = version.reify.present? ? version.reify : item %>
                 <% jsonb_attributes = model.class.columns_hash.select { |_, column| column.type == :jsonb }.keys %>
 
                 <td class="divide-y">

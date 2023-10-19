@@ -31,7 +31,7 @@ class Production < ApplicationRecord
   accepts_nested_attributes_for :wastes
   accepts_nested_attributes_for :consumed_articles
 
-  has_paper_trail on: [:update]
+  has_paper_trail
 
   validate :quantity_validation
   validate :duration_validation

@@ -15,6 +15,22 @@ module Manufacturing
         end
     end
 
+    def deleted_productions
+      @deleted_productions = PaperTrail::Version.where(item_type: 'Production', event: 'destroy')
+      @productions = @deleted_productions.map(&:reify)
+    end
+
+    def deleted_production
+      version = PaperTrail::Version.find(params[:version_id])
+      @production = version.reify
+      @versions = @production.versions
+    end
+
+    def history_production
+      @production = Production.find(params[:id])
+      @versions = @production.versions.reverse
+    end
+
     def show
       @downtimes = @production.downtimes.paginate(page: params[:page], per_page: 100)
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)

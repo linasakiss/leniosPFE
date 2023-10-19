@@ -449,7 +449,16 @@ Rails.application.routes.draw do
       get 'new_global', to: 'downtimes#new_global'
       post 'add_global_downtime', to: 'downtimes#create_global'
 
-      resources :productions
+      resources :productions do
+        member do
+          get 'history_production'
+        end
+
+        collection do
+          get 'deleted_productions', to: 'productions#deleted_productions', as: 'deleted_items'
+          get 'deleted_production', to: 'productions#deleted_production', as: 'deleted_item'
+        end
+      end
 
       resources :workorders, as: 'manufacturing_workorders' do
         member do
@@ -472,6 +481,8 @@ Rails.application.routes.draw do
           patch 'update_open_downtime/:downtime_id', to: 'workorders#update_open_downtime', as: :update_open_downtime
           get 'edit_production/:production_id', to: 'workorders#edit_production', as: :edit_production
           patch 'update_production/:production_id', to: 'workorders#update_production', as: :update_production
+          get 'deleted_workorders', to: 'workorders#deleted_workorders', as: :deleted_items
+          get 'deleted_workorder', to: 'workorders#deleted_workorder', as: :deleted_item
         end
       end
 
@@ -488,8 +499,6 @@ Rails.application.routes.draw do
 
       get 'production/board/machine/:id', to: 'workorders#machine', as: :machine_production_board
       get 'production/board', to: 'workorders#production_board'
-      get 'deleted_workorders', to: 'workorders#deleted_workorders', as: :deleted_workorders
-      get 'deleted_workorder', to: 'workorders#deleted_workorder', as: :deleted_workorder
       get 'production_details/board', to: 'aps#production_board_details'
       put 'add_production', to: 'workorders#add_production'
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'

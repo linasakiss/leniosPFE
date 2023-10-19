@@ -708,6 +708,7 @@ fr:
         index: Clients
       daily_energy: Energie journalière
       dashboard: Acceuil
+      deleted_productions: Productions Supprimées
       delivery_notes:
         edit: Modifier
         index: Bons de livraison
@@ -2177,6 +2178,7 @@ fr:
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       index:
         add_production: Ajouter une Production
+        deleted_productions: Productions Supprimées
         panel_heading: Liste des Productions
       new:
         back: Retour
@@ -2276,17 +2278,17 @@ fr:
         deleted_items:
           destroyed_at: Supprimer à
           event: Événement
+          name: Nom / Numero
           user: Utilisateur
           view_history: Voir Historique
-          workorder_name: Nom de production
         history:
           created: Créée
           date: Date
           destroyed: Supprimé
           from: De
+          history: historique
           status: Etat
           to: À
-          total_quantity: Quantité totale
           updated: Mise à jour
           user: Utilisateur
         open_downtime_edit_form:
