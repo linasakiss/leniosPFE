@@ -468,6 +468,7 @@ fr:
           other: "%{count} erreurs, veuillez verifier les cases suivantes"
     models:
       app: Application
+      area: Zone
       batch: Lot
       company: Société
       company_type: type de la société
@@ -589,6 +590,7 @@ fr:
     subscriptions:
       new:
         add_subscription: Ajouter Abonnement
+  auto_generate_subworkorders: Générer automatiquement des ordres partiels
   backend:
     apps:
       create:
@@ -738,8 +740,10 @@ fr:
         dashboard: Dashboard
         edit: Modifier
         edit_downtime: Modifier l'arrêt
+        edit_panel: Modifier panel
         import_machines: Importer
         index: Stations
+        new_panel: Ajouter panel
       new: Ajouter
       oee: TRS
       ooe: TRG
@@ -807,7 +811,7 @@ fr:
     companies:
       edit:
         back: Retour
-        edit_company: Modifier la configuration de la sociétée
+        edit_company: Modifier la configuration de la société
       form:
         company_details: Details de l'entreprise
       logo:
@@ -1989,6 +1993,31 @@ fr:
       update:
         alert: Un problème est survenu, la Zone n'a pas été modifiée
         notice: La Zone a été modifiée avec succès
+    dashboard_panels:
+      create:
+        alert: Problème de création
+        notice: Panel créé avec succès
+      destroy:
+        alert: Problème de suppression
+        notice: Panel supprimé avec succès
+      edit:
+        back: retour
+        edit_panel: Modifier
+      form:
+        choose_panel: Choisir le panel
+        error: Error
+        error_msg: Error msg
+        title: Titre
+      new:
+        add_panel: Ajouter panel
+        back: retour
+      panel:
+        confirm_delete: Voulez-vous vraiment supprimer ce Panel ?
+        delete: Supprimé
+        edit: Modifié
+      update:
+        alert: Problème de modification
+        notice: Panel modifié avec succès
     downtime_categories:
       create:
         alert: Une erreur s'est produite Réessayez
@@ -2058,9 +2087,7 @@ fr:
         alert: Un problème est survenu, la Station / chaine n'a pas été crée
         notice: Station / chaine a été crée avec succès
       dashboard:
-        consumed_electricity: Électricité consommée
-        details: Détails
-        sensors: Capteurs
+        add_panel: Ajouter un panel
       destroy:
         alert: Une erreur s'est produite.
         notice: Station / Chaine a été supprimer avec succès
@@ -2077,6 +2104,18 @@ fr:
       new:
         back: Retour
         panel_heading: Ajouter une Station
+      partials:
+        energy_sensor:
+          no_details: Pas de détails
+        workorder_panel:
+          no_details: Pas de détails
+      paths:
+        panel_energy_sensor_machine_path: Capteur d'énergie
+        panel_kpi_machine_path: Indicateur clé de performance
+        panel_machine_shape_machine_path: Forme 3D du machine
+        panel_ratio_consumed_energy_per_quantity_machine_path: Énergie consommée par quantité produite
+        panel_sensor_value_machine_path: Valeurs des capteurs
+        panel_workorder_panel_machine_path: Ordres de production
       show:
         confirm_delete: Etes vous Sure de supprimer cette station / chaine?
         last_productions: Dernières Productions
@@ -2158,6 +2197,13 @@ fr:
         back: Retour
         import: Importer
         title: Importer des opérateurs à partir d'un fichier externe
+    partials:
+      energy_diagram: Diagramme Energitique
+      kpis: Gauges des indicateurs de performance
+      machine_shape: Forme 3D
+      ratio: Ratio Energitique
+      sensors_values: Valeurs des capteurs
+      workorders: Panel des Workorders
     productions:
       consumed_articles:
         nothing_consumed: Aucuns articles consommés
@@ -2383,7 +2429,6 @@ fr:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepot
-  no_details: Pas de détails
   notify_user_mailer:
     pending_user:
       administrator: Administrateur
@@ -2478,7 +2523,7 @@ fr:
         ordered_products: Articles commandés
         productions: Productions
         receptions: Réceptions
-        workorders: Ordres de Fabriation
+        workorders: Ordres de Fabrication
       orders_with_portal:
         portal: Portail
         waiting: En Attente

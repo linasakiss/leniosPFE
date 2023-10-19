@@ -16,6 +16,7 @@ class Machine < ApplicationRecord
   has_many :downtimes, dependent: :nullify
   has_many :operations_machines, dependent: :destroy
   has_many :sensors, dependent: :nullify
+  has_many :dashboard_panels, dependent: :destroy
 
   has_many :machines_operators, dependent: :destroy
   has_many :operators, through: :machines_operators, inverse_of: :machines
@@ -31,10 +32,20 @@ class Machine < ApplicationRecord
   scope :with_both, -> { unscope(where: :deleted) }
   # negating the default_scope
   scope :deleted_machine, -> { with_both.where(deleted: true) }
+  after_create :set_default_panels
 
   store_attributes :settings do
     downtime_threshold Integer, default: 15
     color String, default: ''
+  end
+
+  def set_default_panels
+    dashboard_panels.create(title: I18n.t('manufacturing.partials.machine_shape'), css_class: 'col-span-3', path: 'panel_machine_shape_machine_path')
+    dashboard_panels.create(title: I18n.t('manufacturing.partials.workorders'), css_class: 'col-span-9', path: 'panel_workorder_panel_machine_path')
+    dashboard_panels.create(title: I18n.t('manufacturing.partials.kpis'), css_class: 'col-span-12', path: 'panel_kpi_machine_path')
+    dashboard_panels.create(title: I18n.t('manufacturing.partials.ratio'), css_class: 'col-span-3', path: 'panel_ratio_consumed_energy_per_quantity_machine_path')
+    dashboard_panels.create(title: I18n.t('manufacturing.partials.energy_diagram'), css_class: 'col-span-6', path: 'panel_energy_sensor_machine_path')
+    dashboard_panels.create(title: I18n.t('manufacturing.partials.sensors_values'), css_class: 'col-span-3', path: 'panel_sensor_value_machine_path')
   end
 
   def current_operator_allocations

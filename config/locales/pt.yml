@@ -468,6 +468,7 @@ pt:
           other: Erros %{count}, marque as seguintes caixas
     models:
       app: Inscrição
+      area: Zona
       batch: Lote
       company: Companhia
       company_type: Tipo de Empresa
@@ -589,6 +590,7 @@ pt:
     subscriptions:
       new:
         add_subscription: Adicionar assinatura
+  auto_generate_subworkorders: Geração automática de ordens de trabalho parciais
   backend:
     apps:
       create:
@@ -738,8 +740,10 @@ pt:
         dashboard: Painel
         edit: Editar
         edit_downtime: Editar parada
+        edit_panel: Editar painel
         import_machines: Importar
         index: Estações
+        new_panel: Novo painel
       new: Adicionar
       oee: TRS
       ooe: TRG
@@ -1989,6 +1993,31 @@ pt:
       update:
         alert: Ocorreu um problema, a Era não foi modificada
         notice: A Era foi modificada com sucesso
+    dashboard_panels:
+      create:
+        alert: Não foi possível criar
+        notice: Painel criado com sucesso
+      destroy:
+        alert: Incapaz de destruir
+        notice: Painel foi destruído
+      edit:
+        back: Voltar
+        edit_panel: Editar painel
+      form:
+        choose_panel: Escolha o painel
+        error: Error
+        error_msg: Error msg
+        title: Título
+      new:
+        add_panel: Adicionar painel
+        back: Voltar
+      panel:
+        confirm_delete: Tem certeza de que deseja remover este painel?
+        delete: Excluir
+        edit: Editar
+      update:
+        alert: Não foi possível atualizar
+        notice: Painel atualizado com sucesso
     downtime_categories:
       create:
         alert: Ocorreu um erro Tente novamente
@@ -2058,9 +2087,7 @@ pt:
         alert: Ocorreu um problema, a Estação/canal não foi criada
         notice: A estação/canal foi criada com sucesso
       dashboard:
-        consumed_electricity: Eletricidade consumida
-        details: Detalhes
-        sensors: Sensores
+        add_panel: Adicionar painel
       destroy:
         alert: Ocorreu um erro.
         notice: A estação/canal foi deletada com sucesso
@@ -2077,6 +2104,18 @@ pt:
       new:
         back: Retornar
         panel_heading: Adicionar estação
+      partials:
+        energy_sensor:
+          no_details: Sem pormenores
+        workorder_panel:
+          no_details: Sem pormenores
+      paths:
+        panel_energy_sensor_machine_path: Diagrama do sensor de energia
+        panel_kpi_machine_path: medidores de KPIs
+        panel_machine_shape_machine_path: 3D modelo de máquina
+        panel_ratio_consumed_energy_per_quantity_machine_path: Proporção de energia consumida por quantidade
+        panel_sensor_value_machine_path: Valores dos sensores
+        panel_workorder_panel_machine_path: Painel de ordens de produção
       show:
         confirm_delete: Tem certeza de excluir esta estação/canal?
         last_productions: Últimas produções
@@ -2158,6 +2197,13 @@ pt:
         back: Retornar
         import: Importar
         title: Importar Operadores de Arquivo Externo
+    partials:
+      energy_diagram: Diagrama energético
+      kpis: Medidores dos indicadores de desempenho
+      machine_shape: Forma 3D
+      ratio: Figura-chave enérgica
+      sensors_values: Valores do sensor
+      workorders: Painel de ordens de trabalho
     productions:
       consumed_articles:
         nothing_consumed: Nenhum item consumido
@@ -2383,7 +2429,6 @@ pt:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
-  no_details: Sem detalhes
   notify_user_mailer:
     pending_user:
       administrator: Administrador

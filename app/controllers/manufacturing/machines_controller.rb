@@ -1,30 +1,21 @@
 module Manufacturing
   class MachinesController < ManufacturingController
-    before_action :parse_date_params, only: [:show]
-    before_action :find_machine, only: %i[show edit update destroy dashboard kpi_last_production sensors_value ratio_consumed_energy_per_quantity energy_sensor]
-    before_action :find_machine_workorders_and_last_production, only: %i[dashboard kpi_last_production ratio_consumed_energy_per_quantity energy_sensor]
-    before_action :find_sorted_energy_datapoints, only: %i[dashboard ratio_consumed_energy_per_quantity energy_sensor]
+    before_action :parse_date_params, only: %i[show sensors_value]
+    before_action :find_machine, only: %i[show edit update destroy dashboard sensors_value machine_shape energy_sensor find_machine_workorders_and_last_production find_sorted_energy_datapoints workorder_panel kpi_last_production ratio_consumed_energy_per_quantity]
+    before_action :find_machine_workorders_and_last_production, only: %i[kpi_last_production ratio_consumed_energy_per_quantity energy_sensor]
+    before_action :find_sorted_energy_datapoints, only: %i[ratio_consumed_energy_per_quantity energy_sensor]
     def index
       @machines = Machine.undeleted_machine.filtred_params(params).order(:sort)
     end
 
-    def area
-      @machine = Machine.undeleted_machine.find(params[:id])
-      @area = @machine.area
-
-      render json: @area
-    end
-
-    def dashboard; end
-
     def kpi_last_production
-      render partial: 'kpi'
+      render partial: 'manufacturing/machines/partials/kpi'
     end
 
     def sensors_value
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
       @sensors = ot_sensor.where_data(params[:since], params[:till], machine_id: @machine.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
-      render partial: 'sensors'
+      render partial: 'manufacturing/machines/partials/sensors'
     end
 
     def ratio_consumed_energy_per_quantity
@@ -35,11 +26,11 @@ module Manufacturing
                                       else
                                         0
                                       end
-      render partial: 'ratio_consumed_energy_per_quantity'
+      render partial: 'manufacturing/machines/partials/ratio_consumed_energy_per_quantity'
     end
 
     def energy_sensor
-      render partial: 'energy_sensor'
+      render partial: 'manufacturing/machines/partials/energy_sensor'
     end
 
     def find_machine_workorders_and_last_production
@@ -47,9 +38,27 @@ module Manufacturing
       @last_production = @machine_workorders&.where(status: 1)&.last&.productions&.last
     end
 
-    def find_sorted_energy_datapoints
-      @sorted_energy_consumptions_datapoints = @machine.calculate_consumed_electricity((@last_production.date - @last_production.duration.hours), @last_production.date, machine_id: @machine.id) if @last_production
+    def machine_shape
+      render partial: 'manufacturing/machines/partials/machine_shape'
     end
+
+    def workorder_panel
+      @machine_workorders = @machine.workorders
+      render partial: 'manufacturing/machines/partials/workorder_panel'
+    end
+
+    def find_sorted_energy_datapoints
+      @sorted_energy_consumptions_datapoints = Machine.find(params[:machine_id]).calculate_consumed_electricity((@last_production.date - @last_production.duration.hours), @last_production.date, machine_id: @machine.id) if @last_production
+    end
+
+    def area
+      @machine = Machine.undeleted_machine.find(params[:id])
+      @area = @machine.area
+
+      render json: @area
+    end
+
+    def dashboard; end
 
     def show
       @productions = @machine.productions.filtred_params(params).paginate(page: params[:page], per_page: 50)

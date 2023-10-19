@@ -468,6 +468,7 @@ en:
           other: "%{count} errors, please check the following boxes"
     models:
       app: Application
+      area: Zone
       batch: Batch
       company: Company
       company_type: type of company
@@ -589,6 +590,7 @@ en:
     subscriptions:
       new:
         add_subscription: Add Subscription
+  auto_generate_subworkorders: Auto generate subworkorders
   backend:
     apps:
       create:
@@ -738,8 +740,10 @@ en:
         dashboard: Dashboard
         edit: Edit
         edit_downtime: Edit stop
+        edit_panel: Edit panel
         import_machines: Import
         index: Stations
+        new_panel: New panel
       new: To add
       oee: OEE
       ooe: OOE
@@ -1989,6 +1993,31 @@ en:
       update:
         alert: A problem has occurred, the Erea has not been modified
         notice: Era has been changed successfully
+    dashboard_panels:
+      create:
+        alert: Unable to create
+        notice: Panel created successfully
+      destroy:
+        alert: Unable to destroy
+        notice: Panel was destroyed
+      edit:
+        back: Back
+        edit_panel: Edit panel
+      form:
+        choose_panel: Choose panel
+        error: Error
+        error_msg: Error msg
+        title: Title
+      new:
+        add_panel: Add panel
+        back: Back
+      panel:
+        confirm_delete: Are you sure you want to delete this Panel ?
+        delete: Delete
+        edit: Edit
+      update:
+        alert: Unable to update
+        notice: Panel updated successfully
     downtime_categories:
       create:
         alert: An Error Occurred Try Again
@@ -2058,9 +2087,7 @@ en:
         alert: A problem has occurred, the Station / channel has not been created
         notice: Station / channel has been created successfully
       dashboard:
-        consumed_electricity: Consumed electricity
-        details: Details
-        sensors: Sensors
+        add_panel: Add panel
       destroy:
         alert: An error has occurred.
         notice: Station / Channel has been successfully deleted
@@ -2077,6 +2104,18 @@ en:
       new:
         back: Return
         panel_heading: Add Station
+      partials:
+        energy_sensor:
+          no_details: No details
+        workorder_panel:
+          no_details: No details
+      paths:
+        panel_energy_sensor_machine_path: Energy Sensor diagram
+        panel_kpi_machine_path: KPIs gauges
+        panel_machine_shape_machine_path: 3D machine model
+        panel_ratio_consumed_energy_per_quantity_machine_path: Ratio consumed energy per quantity
+        panel_sensor_value_machine_path: Sensors values
+        panel_workorder_panel_machine_path: Workorders Panel
       show:
         confirm_delete: Are you sure to delete this Machine / Workstation?
         last_productions: List of Productions
@@ -2158,6 +2197,13 @@ en:
         back: Return
         import: Import
         title: Import Operators from External File
+    partials:
+      energy_diagram: Energy diagram
+      kpis: KPIs gauges
+      machine_shape: Machine shape
+      ratio: Energy ratio
+      sensors_values: Sensors values
+      workorders: Workorders panel
     productions:
       consumed_articles:
         nothing_consumed: No items consumed
@@ -2383,7 +2429,6 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
-  no_details: No details
   notify_user_mailer:
     pending_user:
       administrator: Administrator

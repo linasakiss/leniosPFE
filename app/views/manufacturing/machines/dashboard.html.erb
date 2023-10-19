@@ -3,63 +3,24 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.machines.index'), machines_path %>
-    <%= bc_link @machine.name, machine_path %>
+    <%= bc_link @machine.name, machine_path(@machine) %>
     <%= bc_link t('backend.breadcrumb.machines.dashboard') %>
 <% end %>
-<div class="grid grid-rows-3 md:h-[90vh] lg:h-[90vh]">
-    <div class=" row-span-1 grid md:grid-cols-3 lg:grid-cols-3 gap-2">
-        <div class="panel col-span-1 lg:col-span-1 md:col-span-1 sm:col-span-1">
-            <% if Apartment::Tenant.current == 'dummy' %>
-                <script type="module" src="https://unpkg.com/@splinetool/viewer@0.9.339/build/spline-viewer.js"></script>
-                <spline-viewer loading-anim url="https://prod.spline.design/Cqfv4Eqx4mx1OsiE/scene.splinecode"></spline-viewer>
-            <% else %>
-                <script type="module" src="https://unpkg.com/@splinetool/viewer@0.9.357/build/spline-viewer.js"></script>
-                <spline-viewer loading-anim url="https://prod.spline.design/QmCAzBQLildzLETr/scene.splinecode"></spline-viewer>
-            <% end %>
-        </div>
-        <div class="panel overflow-auto grid sm:col-span-2 md:col-span-2 lg:col-span-2">
-            <div class="panel-body">
-                <% if  @machine.productions.any? %>
-                    <% @machine_workorders.each do |wo| %>
-                        <%= turbo_stream_from  "#{@current_company.subdomain}/workorder/#{wo.id}" %>
-                        <div id="workorder-<%= wo.id %>">
-                            <%= render 'workorder', workorder: wo %>
-                        </div>
-                    <% end %>
-                <% else %>
-                    <h1 class="text-center text-xl my-44 "><%= t("no_details") %></h1>
-                <% end %>
-            </div>
-        </div>
-    </div>
-    <div class="panel row-span-1 flex items-center justify-center w-full">
-        <%= render_async kpi_last_production_machine_path, interval: 60000, container_class: 'w-full'%>
-    </div>
-    <div class="grid md:grid-cols-1 lg:grid-cols-8 gap-1  row-span-1">
-        <div class="panel grid lg:col-span-2 md:col-span-1">
-            <div class="panel-heading">
-                <h4><%= t('.details') %> </h4>
-            </div>
-            <%= render_async ratio_consumed_energy_per_quantity_machine_path, interval: 60000 %>
-        </div>
-        <div class="panel grid  lg:col-span-4 md:col-span-3">
-                <div class="panel-heading">
-                    <h4><%= t('.consumed_electricity') %> </h4>
-                </div>
-                <div class="panel-body center-align">
-                <% if @sorted_energy_consumptions_datapoints.blank? %>
-                    <h1 class="text-center text-xl center-align"><%= t("no_details") %></h1>
-                    <% else %>
-                    <%= render_async energy_sensor_machine_path, interval: 60000 %>
-                    <% end %>
-                </div>
-        </div> 
-        <div class="panel grid lg:col-span-2 md:col-span-2">
-            <div class="panel-heading">
-                <h4><%= t('.sensors') %> </h4>
-            </div>
-            <%= render_async sensors_value_machine_path, interval: 60000 %>
-        </div>
-    </div>
-</div>
+<% content_for :subnav do %>
+  <div>
+    <h4 class="hide-on-small-only" style="font-weight:600;color:grey;font-size:18px"><%= @machine.name %></h4>
+  </div>
+  <% if User.find(current_user.id).has_role?(:administrator) %>
+    <%= render 'partials/subnav_link', path: new_machine_dashboard_panel_path(@machine) , text: t('.add_panel'), icon_key: 'add_circle'%>
+  <% end %>
+<% end %>
+<script type="module" src="https://unpkg.com/@splinetool/viewer@0.9.339/build/spline-viewer.js"></script>
+<div id='fullScreenBoard'>
+  <div class="grid grid-cols-12 gap-2">
+    <% @machine.dashboard_panels&.order(:created_at)&.each do |panel| %>
+      <%= render 'manufacturing/dashboard_panels/panel', panel: panel %>
+    <% end %>
+  </div>
+</div> 
 <%= content_for :render_async %>
+<%= component :fullscreen_button, class: 'fixed' %>

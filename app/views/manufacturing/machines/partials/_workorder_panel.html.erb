@@ -1,0 +1,14 @@
+<div class="grid grid-rows-1 h-44">
+    <div class=" overflow-auto grid sm:col-span-2 md:col-span-2 lg:col-span-2">
+        <% if  @machine.productions.any? %>
+            <% @machine_workorders.each do |wo| %>
+                <%= turbo_stream_from  "#{@current_company.subdomain}/workorder/#{wo.id}" %>
+                <div id="workorder-<%= wo.id %>">
+                    <%= render 'manufacturing/machines/partials/workorder', workorder: wo %>
+                </div>
+            <% end %>
+        <% else %>
+            <h1 class="text-center text-xl my-44 "><%= t('.no_details') %></h1>
+        <% end %>
+    </div>    
+</div>

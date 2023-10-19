@@ -1,0 +1,23 @@
+<% content_for :breadcrumb do %>
+ <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.machines.index'), machines_path %>
+    <%= bc_link @machine.name, machine_path(@machine) %>
+    <%= bc_link t('backend.breadcrumb.machines.dashboard'), dashboard_machine_path(@machine) %>
+    <%= bc_link t('backend.breadcrumb.machines.new_panel') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel">
+            <div class="panel-heading">
+                <h4><%=t('.add_panel')%></h4>
+            </div>
+            <div class="panel-body !overflow-x-visible">
+                <%= render 'form' %>
+            </div>
+        </div>
+        <br>
+        <%= link_to t('.back'), :back %>
+    </div>
+</div>

@@ -468,6 +468,7 @@ de:
           other: "%{count} Fehler, bitte kreuzen Sie die folgenden Kästchen an."
     models:
       app: Applikation
+      area: Bereich
       batch: Charge
       company: Unternehmen
       company_type: Art des Unternehmens
@@ -589,6 +590,7 @@ de:
     subscriptions:
       new:
         add_subscription: Abonnement hinzufügen
+  auto_generate_subworkorders: Automatische Generierung von Unteraufträgen
   backend:
     apps:
       create:
@@ -738,8 +740,10 @@ de:
         dashboard: Dashboard
         edit: Bearbeiten
         edit_downtime: Ausfallzeit bearbeiten
+        edit_panel: Feld bearbeiten
         import_machines: Importieren
         index: Stationen
+        new_panel: Neues Feld
       new: Hinzufügen
       oee: OEE
       ooe: OOE
@@ -1989,6 +1993,31 @@ de:
       update:
         alert: Es ist ein Problem aufgetreten, die Erea wurde nicht geändert
         notice: Ära wurde erfolgreich geändert
+    dashboard_panels:
+      create:
+        alert: Konnte nicht erstellt werden
+        notice: Panel erfolgreich erstellt
+      destroy:
+        alert: Zerstörung fehlgeschlagen
+        notice: Panel erfolgreich gelöscht
+      edit:
+        back: 2urück
+        edit_panel: Bearbeiten
+      form:
+        choose_panel: Panel auswählen
+        error: Error
+        error_msg: Error msg
+        title: Titel
+      new:
+        add_panel: Panel hinzufügen
+        back: Zurück
+      panel:
+        confirm_delete: Sind Sie sicher, dass Sie diese panel entfernen möchten?
+        delete: Löschen
+        edit: Bearbeiten
+      update:
+        alert: Aktualisierung fehlgeschlagen
+        notice: Panel erfolgreich aktualisiert
     downtime_categories:
       create:
         alert: Es ist ein Fehler aufgetreten. Versuchen Sie es erneut
@@ -2058,9 +2087,7 @@ de:
         alert: Ein Problem ist aufgetreten, die Station / Maschine wurde nicht erstellt
         notice: Die Station / Maschine wurde erfolgreich angelegt
       dashboard:
-        consumed_electricity: Verbrauchter Strom
-        details: Einzelheiten
-        sensors: Sensoren
+        add_panel: Panel hinzufügen
       destroy:
         alert: Ein Fehler ist aufgetreten.
         notice: Anlage / Station wurde erfolgreich gelöscht
@@ -2077,6 +2104,18 @@ de:
       new:
         back: Zurück
         panel_heading: Station hinzufügen
+      partials:
+        energy_sensor:
+          no_details: Keine Details
+        workorder_panel:
+          no_details: Keine Details
+      paths:
+        panel_energy_sensor_machine_path: Diagramm des Energiesensors
+        panel_kpi_machine_path: KPIs-Messgeräte
+        panel_machine_shape_machine_path: 3D-Maschinenmodell
+        panel_ratio_consumed_energy_per_quantity_machine_path: Verhältnis der verbrauchten Energie pro Menge
+        panel_sensor_value_machine_path: Sensorwerte
+        panel_workorder_panel_machine_path: Arbeitsaufträge-Panel
       show:
         confirm_delete: Möchten Sie diese Station / Kette wirklich löschen?
         last_productions: Neueste Produktionen
@@ -2158,6 +2197,13 @@ de:
         back: Zurückkehren
         import: Importieren
         title: Operatoren aus externer Datei importieren
+    partials:
+      energy_diagram: Energie-Diagramm
+      kpis: Gauges der Leistungsindikatoren
+      machine_shape: 3D-Form
+      ratio: Energiewirtschaftliches Verhältnis
+      sensors_values: Werte der Sensoren
+      workorders: Arbeitsaufträge Panel
     productions:
       consumed_articles:
         nothing_consumed: Kein Material verbraucht
@@ -2383,7 +2429,6 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
-  no_details: Keine Details
   notify_user_mailer:
     pending_user:
       administrator: Administrator

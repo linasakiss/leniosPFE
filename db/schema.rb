@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_09_22_161413) do
+ActiveRecord::Schema.define(version: 2023_10_11_095647) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -254,6 +254,15 @@ ActiveRecord::Schema.define(version: 2023_09_22_161413) do
     t.index ["company_id"], name: "index_customers_on_company_id"
     t.index ["reference"], name: "index_customers_on_reference", unique: true
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
+  end
+
+  create_table "dashboard_panels", force: :cascade do |t|
+    t.string "title"
+    t.string "css_class"
+    t.string "path"
+    t.integer "machine_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "dashboards", force: :cascade do |t|

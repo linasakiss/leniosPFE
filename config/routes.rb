@@ -403,12 +403,15 @@ Rails.application.routes.draw do
 
       resources :machines do
         resources :downtimes, except: %i[index show]
+        resources :dashboard_panels
         member do
           get 'dashboard'
-          get 'kpi_last_production'
-          get 'sensors_value'
-          get 'ratio_consumed_energy_per_quantity'
-          get 'energy_sensor'
+          get 'kpi_last_production', to: 'machines#kpi_last_production', as: :panel_kpi
+          get 'sensors_value', to: 'machines#sensors_value', as: :panel_sensor_value
+          get 'ratio_consumed_energy_per_quantity', to: 'machines#ratio_consumed_energy_per_quantity', as: :panel_ratio_consumed_energy_per_quantity
+          get 'energy_sensor', to: 'machines#energy_sensor', as: :panel_energy_sensor
+          get 'machine_shape', to: 'machines#machine_shape', as: :panel_machine_shape
+          get 'workorder_panel', to: 'machines#workorder_panel', as: :panel_workorder_panel
         end
       end
 
