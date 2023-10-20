@@ -7,7 +7,7 @@ module Api
       end
 
       def show
-        @workorder = Workorder.find_by(id: params[:id])
+        @workorder = Workorder.find_by(reference: params[:id])
         if @workorder.nil?
           error_info = { error: 'workorder-not-found' }
           render json: error_info.to_json, status: :not_found
@@ -29,8 +29,7 @@ module Api
       end
 
       def update
-        order = Order.find(workorder_params[:order_id])
-        @workorder = order.workorders.find(params[:id])
+        Workorder.find_by(reference: params[:id])
         if @workorder.update(workorder_params)
           render json: @workorder, status: :ok
         else

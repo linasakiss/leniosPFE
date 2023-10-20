@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_10_11_095647) do
+ActiveRecord::Schema.define(version: 2023_10_18_165914) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -1028,8 +1028,10 @@ ActiveRecord::Schema.define(version: 2023_10_11_095647) do
     t.datetime "updated_at", null: false
     t.float "scrap_quantity"
     t.integer "waste_type", default: 0
+    t.string "reference"
     t.index ["product_id"], name: "index_wastes_on_product_id"
     t.index ["production_id"], name: "index_wastes_on_production_id"
+    t.index ["reference"], name: "index_wastes_on_reference", unique: true, where: "(reference IS NOT NULL)"
   end
 
   create_table "workorders", force: :cascade do |t|

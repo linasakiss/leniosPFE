@@ -4,6 +4,7 @@ class Waste < ApplicationRecord
   has_one :machine, through: :production
 
   validates :unit, inclusion: { in: DEFAULT_UNITS }
+  validates :reference, uniqueness: { allow_blank: true }
 
   after_initialize :init
 

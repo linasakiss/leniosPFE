@@ -15,6 +15,8 @@ module Integrations
         @uid ||= @integration&.uid || ::Odoo.last.uid
       end
 
+      attr_reader :url, :db
+
       def authenticate
         common = XMLRPC::Client.new2("#{@url}/xmlrpc/2/common")
         common.call('authenticate', @db, @username, @password, {})
