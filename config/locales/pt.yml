@@ -476,6 +476,7 @@ pt:
       delivery_note: Formulário de entrega
       demand_line_item: Iten de linha de demanda
       downtime: Intervalo
+      downtime_category: Categoria de tempo de inatividade
       downtime_issue: Tipo de parada
       function: Função
       goal: Objetivo
@@ -2029,6 +2030,8 @@ pt:
         panel_heading: Editar categoria de tempo de inatividade
       form:
         back: Voltar
+        downtime_issues: Problemas de inatividade
+        name: Nome
         planned: Palnificação ?
       index:
         add_new_downtime_category: Adicionar nova categoria de tempo de inatividade

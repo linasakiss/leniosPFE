@@ -12,12 +12,12 @@
 
 	<div class="input-field " >
 		<i class="material-icons prefix">bookmark_border</i>
-		<%= f.label :name%>
+		<%= f.label :name, t('.name') %>
 		<%= f.text_field :name %>
 
 	</div>
 	<div>
-		<%= f.label :downtime_issues %>
+		<%= f.label :downtime_issues, t('.downtime_issues') %>
 		<%= f.collection_select :downtime_issue_ids, DowntimeIssue.where(downtime_category_id: [nil, @downtime_category.id]), :id, :safe_name, { selected: @downtime_category.downtime_issues.pluck(:id) }, multiple: true, class: 'select2 browser-default' %>
 	</div>
 

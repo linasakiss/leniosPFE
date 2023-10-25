@@ -476,6 +476,7 @@ en:
       delivery_note: Delivery Note
       demand_line_item: Demand Line Iitem
       downtime: Downtime
+      downtime_category: Catégorie de temps d'arrêt
       downtime_issue: Downtime Issue
       function: Function
       goal: Objective
@@ -2029,6 +2030,8 @@ en:
         panel_heading: Edit Downtime Category
       form:
         back: Back
+        downtime_issues: Downtime issues
+        name: Name
         planned: planned ?
       index:
         add_new_downtime_category: Add new Downtime Category

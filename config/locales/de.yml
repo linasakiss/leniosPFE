@@ -476,6 +476,7 @@ de:
       delivery_note: Lieferschein
       demand_line_item: Artikel bestellt
       downtime: Ausfallzeit
+      downtime_category: Kategorie der Auszeit
       downtime_issue: Art der Ausfallzeit
       function: Funktion
       goal: Ziel
@@ -2029,6 +2030,8 @@ de:
         panel_heading: Ausfallzeitkategorie bearbeiten
       form:
         back: Zurück
+        downtime_issues: Probleme mit Ausfallzeiten
+        name: Name
         planned: Palnifiziert?
       index:
         add_new_downtime_category: Neue Ausfallzeitkategorie hinzufügen

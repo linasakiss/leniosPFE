@@ -476,6 +476,7 @@ fr:
       delivery_note: Bon de Livraison
       demand_line_item: Article commandé
       downtime: Temps d’arrêt
+      downtime_category: Catégorie de temps d'arrêt
       downtime_issue: Type d’arrêt
       function: Fonction
       goal: Objectif
@@ -2029,6 +2030,8 @@ fr:
         panel_heading: Modifier la catégorie de temps d'arrêt
       form:
         back: Retour
+        downtime_issues: Types d'arrêt
+        name: Nom
         planned: Planifiée ?
       index:
         add_new_downtime_category: Ajouter une nouvelle catégorie de temps d'arrêt
