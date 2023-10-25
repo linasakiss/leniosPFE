@@ -135,7 +135,7 @@ class Odoo < Integration
   end
 
   def on_waste_destroy_callbacks(waste)
-    return if Integrations::Odoo::Models::ManufacturingOrder.find(waste.production.workorder.reference.to_i)&.state == 'done'
+    return if Integrations::Odoo::Models::ManufacturingOrder.find(waste.production.workorder&.reference.to_i)&.state == 'done'
 
     odoo_waste = Integrations::Odoo::Models::Scrap.find_by(leanios_name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", product_id: waste.product.reference.to_i)
     odoo_waste&.update(state: 'draft')

@@ -421,10 +421,10 @@ class Production < ApplicationRecord
           elsif consumed_article.quantity.nil? || variable_consumed_article_id.include?(association.component.id)
             update_column(:ot_data, { variable_consumed_article_id: variable_consumed_article_id + [association.component.id] }) if variable_consumed_article_id.exclude?(association.component.id)
             if total_weight.present?
-              consumed_quantity = total_weight - total_consumed_quantity_not_variable_consumption + total_waste_quantity + scrap_quantity
+              consumed_quantity = total_weight - total_consumed_quantity_not_variable_consumption
               consumed_quantity = 0 if consumed_quantity.negative?
             else
-              consumed_quantity = association.proportion * quantity + total_waste_quantity + scrap_quantity
+              consumed_quantity = association.proportion * quantity
             end
           end
 

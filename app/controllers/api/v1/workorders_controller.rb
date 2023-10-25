@@ -29,7 +29,7 @@ module Api
       end
 
       def update
-        Workorder.find_by(reference: params[:id])
+        @workorder = Workorder.find_by(reference: params[:id])
         if @workorder.update(workorder_params)
           render json: @workorder, status: :ok
         else
