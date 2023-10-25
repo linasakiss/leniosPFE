@@ -54,6 +54,7 @@ class Company < ApplicationRecord
   after_destroy :remove_tenant
   after_save :update_dns_records, if: :subdomain_changed?
   after_save :find_or_create_influx_bucket
+  after_save :create_mqtt_username
 
   store_attributes :settings do
     # Automation
@@ -188,6 +189,12 @@ class Company < ApplicationRecord
     return unless connected_factory
 
     Timeseries::InfluxModel.new(subdomain).find_or_create_bucket
+  end
+
+  def create_mqtt_username
+    return unless connected_factory
+
+    Integrations::Emqx::Client.new(ENV.fetch('MQTT_USERNAME'), ENV.fetch('MQTT_PASSWORD')).create_username({ "username": subdomain, "password": "#{subdomain} + @2022" })
   end
 
   private
