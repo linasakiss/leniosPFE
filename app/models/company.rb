@@ -4,6 +4,7 @@ class Company < ApplicationRecord
   store :settings, coder: JSON
   store :features, coder: JSON
   store :customized_titles, coder: JSON
+  store :production_waste_titles, coder: JSON
 
   store_accessor :features
 
