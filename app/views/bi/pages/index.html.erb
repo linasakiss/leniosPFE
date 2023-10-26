@@ -13,7 +13,7 @@
   <div class="panel lg:col-span-2">
     <div class="panel-heading">
       <td class="p-10">
-        <h4><%= @current_company.monthly_goal_rate.blank? ? t('.monthly_goal_rate') : @current_company.monthly_goal_rate %></h4>
+        <h4><%= render '/backend/companies/customized_title' , key: :monthly_goal_rate, text: t('.monthly_goal_rate') %></h4>
         <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till, :current).merge(goal_type: 'production_quantity')), event_name: "bi-report-loaded"  %>
       </td>
     </div>
@@ -24,7 +24,7 @@
   <div class="grid grid-cols-1 lg:grid-cols-6 gap-2 mt-4 ">
     <div class="lg:col-span-6 panel">
       <div class="panel-heading">
-        <h4><%= @current_company.ordered_produced_delivered.blank? ? t('.ordered_produced_delivered') : @current_company.ordered_produced_delivered %></h4>
+        <h4><%= render '/backend/companies/customized_title' , key: :ordered_produced_delivered, text: t('.ordered_produced_delivered') %></h4>
       </div>
       <div class="panel-body">
         <%= render_async bi_reports_ordered_produced_delivered_path(params.permit(:since, :till, :current)) , event_name: "bi-report-loaded"%>
@@ -36,7 +36,7 @@
 
     <div class="lg:col-span-4 panel !h-[59vh] !mb-0">
       <div class="panel-heading">
-        <h4><%= @current_company.daily_production.blank? ? t('.daily_production') : @current_company.daily_production %></h4>
+        <h4><%= render '/backend/companies/customized_title' , key: :daily_production, text: t('.daily_production') %></h4>
         <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
       </div>
       <div class="panel-body overflow-y-auto">
@@ -46,8 +46,8 @@
 
     <div class="panel lg:col-span-2 !h-[59vh] !mb-0" id="production-per-user">
         <div class="panel-heading">
-        <h4><%= @current_company.production_per_operator.blank? ? t('.production_per_operator') : @current_company.production_per_operator %></h4>
-        <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+          <h4><%= render '/backend/companies/customized_title' , key: :production_per_operator, text: t('.production_per_operator') %></h4>
+          <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
       </div>
       <div class="panel-body !pt-0">
         <%= render_async bi_reports_productions_per_user_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 30000, container_class: 'lg:col-span-2' %>
@@ -56,7 +56,7 @@
 
     <div class="panel !h-[40vh] !mb-0 lg:col-span-4">
       <div class="panel-heading">
-        <h4><%= @current_company.title.blank? ? t('.title') : @current_company.title %></h4>
+        <h4><%= render '/backend/companies/customized_title' , key: :title, text: t('.title')  %></h4>
         <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
       </div>
       <div class="panel-body">
@@ -68,7 +68,7 @@
 
     <div class="panel lg:col-span-2 !h-[40vh] !mb-0">
       <div class="panel-heading">
-        <h4><%= @current_company.production_per_family.blank? ? t('.production_per_family') : @current_company.production_per_family %></h4>
+        <h4><%= render '/backend/companies/customized_title' , key: :production_per_family, text: t('.production_per_family')  %></h4>
         <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
       </div>
       <div class="panel-body !pt-0">
@@ -80,11 +80,11 @@
   <div class="grid grid-cols-1 lg:grid-cols-6 gap-2">
     <div class="panel mt-4 lg:col-span-6">
       <div class="panel-heading">
-        <h4><%= @current_company.topdowntime.blank? ? t('.topdowntime') : @current_company.topdowntime %></h4>
+        <h4><%= render '/backend/companies/customized_title' , key: :topdowntime, text: t('.topdowntime') %></h4>
       </div>
       <div class="panel-body">
         <%= render_async bi_reports_topdowntime_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded"  %>
-      </div>  
+      </div>
     </div>
   </div>
 <% end %>

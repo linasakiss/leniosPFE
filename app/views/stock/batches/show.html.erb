@@ -29,15 +29,16 @@
         </div>
       </div>
       <div class="col m6 s12">
-        <div class="info-caption pt-6">
-          <dt>
-            <div class="flex flex-col items-center">
+        <div class="flex flex-col items-center">
+          <dl class="info-caption">
+            <dt>
               <% if @batch.barcode.attached? %>
                 <%= image_tag url_for(@batch.barcode) %>
+                <br>
               <% end %>
-            </div>
+            </dt>
             <dd><%= t('activerecord.attributes.batch.bar_code') %></dd>
-          </dt>
+          </dl>
         </div>
       </div>
     </div>

@@ -195,6 +195,8 @@ Rails.application.routes.draw do
         member do
           patch 'update_logo', constraints: { format: :js }
           patch 'update_settings'
+          patch 'customized_title'
+          get 'costum_update_title'
           get 'reinitialize'
         end
       end

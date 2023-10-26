@@ -1,0 +1,14 @@
+<%= turbo_frame_tag @key do %>
+  <%= form_with model: @current_company, url: customized_title_company_path(@current_company), local: true do |f| %>
+    <div class="flex">
+      <div class="w-1/2">
+        <%= f.text_field @key, class: 'w-full' %>
+      </div>
+      <div class="w-1/2">
+			  <div class="actions flex mr-0">
+          <%= f.submit t('.submit_text'), class: 'btn' %>
+				</div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

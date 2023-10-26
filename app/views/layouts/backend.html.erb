@@ -31,7 +31,7 @@
     <%= yield :head %>
 
     <!-- Start Froged -->
-    <% if user_signed_in? && @current_company.subdomain == 'sarah' %>
+    <% if user_signed_in? && (@current_company.subdomain == 'sarah' || @current_company.subdomain == 'benplast') %>
       <script>
         window.frogedSettings = {
           appId: "y9v5bp"

@@ -9,14 +9,14 @@
       <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
     </div>
 
-    <div class="modal-body">
+    <div class="modal-body mt-6">
       <% if user_has_role_production_admin? && controller_name != 'orders'%>
         <% if @workorder.internal %>
           <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 absolute top-4 left-4" %>
         <%end%>
 
         <div class="flex justify-end">
-          <%= link_to icon('history'), history_workorder_manufacturing_workorder_path(@workorder), class: "btn-floating blue accent-2 absolute top-4 right-15" %>
+          <%= link_to icon('history'), history_workorder_manufacturing_workorder_path(@workorder), class: "btn-floating blue accent-2 absolute top-4 right-15 mr-1" %>
           <%= link_to icon('check'), close_workorder_manufacturing_workorder_path(@workorder) , method: :patch, class: "btn-floating blue accent-2 absolute top-4 right-4" %>
         </div>
       <%end%>
@@ -52,41 +52,43 @@
           </div>
         </li>
       </ul>
-    </div>
-  </div>
-</div>
-<div class="p-16">
-  <div class="panel">
-    <div class="panel-heading">
-      <h4><%= t('.consumed_articles') %></h4>
-    </div>
-    <div class="panel-body">
-      <% if @workorder.consumed_articles_with_waste.any? %>
-        <table class="highlight responsive-table">
-          <thead>
-            <tr>
-              <th><%= t('activerecord.attributes.consumed_article.product') %></th>
-              <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
 
-            </tr>
-          </thead>
-          <tbody>
-            <% @workorder.consumed_articles_without_waste.each do |consumed_article| %>
-                <td><%= consumed_article[0][1] %></td>
-                <td><%= consumed_article[1].round(5)%></td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-      <% else %>
-        <%= t('.nothing_consumed') %>
-      <% end %>
+      <div class="panel mt-10">
+        <div class="panel-heading">
+          <h4><%= t('.consumed_articles') %></h4>
+        </div>
+        <div class="panel-body">
+          <% if @workorder.consumed_articles_with_waste.any? %>
+            <table class="highlight responsive-table">
+              <thead>
+                <tr>
+                  <th><%= t('activerecord.attributes.consumed_article.product') %></th>
+                  <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
+
+                </tr>
+              </thead>
+              <tbody>
+                <% @workorder.consumed_articles_without_waste.each do |consumed_article| %>
+                    <td><%= consumed_article[0][1] %></td>
+                    <td><%= consumed_article[1].round(5)%></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          <% else %>
+            <%= t('.nothing_consumed') %>
+          <% end %>
+        </div>
+      </div>
     </div>
   </div>
 </div>
-<div class="modal-footer">
+<% if controller_name =='workorders' %>
+  <div class="modal-footer">
     <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
-</div>
+  </div>
+<% end %>
+
 <script>
 $(document).ready(function(){
   $('.tooltipped').tooltip();

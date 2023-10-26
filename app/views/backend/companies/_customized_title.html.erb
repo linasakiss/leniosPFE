@@ -1,0 +1,12 @@
+<%= turbo_frame_tag key do %>
+  <div class="group relative">
+    <% value = @current_company.public_send(key).blank? ? t(".#{key}") : @current_company.public_send(key) %>
+    <% link ||= nil %>
+    <%= link.nil? ? value : link_to(value, link, data: { turbo: false }) %>
+    <span class="opacity-0 group-hover:opacity-100 transition duration-300">
+      <%= link_to costum_update_title_company_path(@current_company, key: key), class: 'btn-floating btn-small bg-amber-300 absolute ml-2 -mt-1' do %>
+        <%= icon('edit') %>
+      <% end %>
+    </span>
+  </div>
+<% end %>

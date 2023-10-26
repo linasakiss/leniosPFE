@@ -810,6 +810,10 @@ de:
         deleted_workorders: Herstellungsauftrag Gelöscht
         workorders_history: Geschichte der Arbeitsaufträge
     companies:
+      costum_update_title:
+        submit_text: Validieren
+      customized_title:
+        notice: Titel erfolgreich aktualisiert
       edit:
         back: Zurück
         edit_company: Ändern Sie die Konfiguration des Unternehmens
@@ -825,7 +829,7 @@ de:
         company_info: Unternehmensinformationen
         company_not_connected: Unternehmen Nicht Verbunden
         confirm_reinitializing: Neuinitialisierung bestätigen ?
-        customized_titles: Benutzerdefinierter Titel
+        customized_titles: Kundenspezifische Titel
         no_subscription: Es ist kein Abonnement aktiv.
         submit_text: Bestätigen
       update:

@@ -132,6 +132,12 @@ class Company < ApplicationRecord
     title String, default: ''
   end
 
+  store_attributes :production_waste_titles do
+    defective_quantity String, default: ''
+    defective_weight_kg String, default: ''
+    global_waste String, default: ''
+  end
+
   def current_active_subscription
     subscriptions.where('start_date <= ? AND end_date >= ?', Time.zone.now, Time.zone.now).last
   end

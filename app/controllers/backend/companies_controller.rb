@@ -2,7 +2,7 @@ module Backend
   class CompaniesController < BackendController
     access_control do
       allow logged_in, only: %i[show]
-      allow :administrator, only: %i[new edit update update_settings update_logo reinitialize]
+      allow :administrator, only: %i[new edit update update_settings update_logo reinitialize costum_update_title customized_title]
     end
 
     def show
@@ -45,6 +45,16 @@ module Backend
       redirect_to root_path, notice: t('.Reinitializing_data_is_done_successfully')
     end
 
+    def costum_update_title
+      @current_company = Company.find(params[:id])
+      @key = params[:key]
+    end
+
+    def customized_title
+      @current_company.update(company_params)
+      redirect_to request.referer, notice: t('.notice')
+    end
+
     private
 
     def logo_params
@@ -69,9 +79,10 @@ module Backend
         :reports_production_non_conformity_quantity,
         :reports_production_non_conformity_weight,
         :display_internal_orders,
-        *customized_titles,
         :energy_data_unit,
         :allow_planned_downtime,
+        *customized_titles,
+        *production_waste_titles,
         reports_excluded_user_ids: [],
         reports_excluded_machine_ids: [],
         reports_excluded_product_category_ids: []
@@ -80,6 +91,10 @@ module Backend
 
     def customized_titles
       @current_company.customized_titles.keys
+    end
+
+    def production_waste_titles
+      @current_company.production_waste_titles.keys
     end
   end
 end

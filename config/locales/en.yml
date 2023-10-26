@@ -810,6 +810,10 @@ en:
         deleted_workorders: Deleted workorders
         workorders_history: Workorders History
     companies:
+      costum_update_title:
+        submit_text: Validate
+      customized_title:
+        notice: Title updated successfully
       edit:
         back: Return
         edit_company: Edit company configuration
@@ -825,7 +829,7 @@ en:
         company_info: Company Information
         company_not_connected: Company Not Connected
         confirm_reinitializing: Are you sure?
-        customized_titles: Customized Titles
+        customized_titles: Customized titles
         no_subscription: No Subscription is active.
         submit_text: Validate
       update:

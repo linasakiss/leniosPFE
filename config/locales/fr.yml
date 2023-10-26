@@ -810,6 +810,10 @@ fr:
         deleted_workorders: Ordres de Fabrication Supprimées
         workorders_history: Historique
     companies:
+      costum_update_title:
+        submit_text: Valider
+      customized_title:
+        notice: Titre mis à jour avec succès
       edit:
         back: Retour
         edit_company: Modifier la configuration de la société
@@ -825,7 +829,7 @@ fr:
         company_info: Information de la société
         company_not_connected: Entreprise Non Connectée
         confirm_reinitializing: Êtes vous sure?
-        customized_titles: Titres personnalisé
+        customized_titles: Titres Personnalisés
         no_subscription: Aucun Abonnement n'est actif.
         submit_text: Valider
       update:

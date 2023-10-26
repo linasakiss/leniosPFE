@@ -78,7 +78,9 @@
                   <div class="input-field p-4" >
                     <i class="material-icons prefix">monitor_weight</i>
                     <%= f.number_field :global_waste, step: :any %>
-                    <%= f.label :global_waste, class: 'active' %>
+                      <% if @current_company.global_waste.present? %>
+                        <%= f.label @current_company.global_waste.humanize, class: 'active' %>
+                      <% end %>                
                   </div>
                 <% end %>
                 <% if @production.wastes.any? %>
@@ -156,14 +158,14 @@
                 <div class="input-field" style="margin-bottom: 0px;">
                   <i class="material-icons prefix">delete_forever</i>
                   <%= f.number_field :defective_quantity, step: 0.1 %>
-                  <%= f.label :defective_quantity, class: 'active' %>
+                  <%= f.label @current_company.defective_quantity, class: 'active' %>
                 </div>
               <% end %>
               <% if @reference.reports_production_non_conformity_weight == true %>
                 <div class="input-field" style="margin-bottom: 0px;">
                   <i class="material-icons prefix">monitor_weight</i>
                   <%= f.number_field :defective_weight, step: :any %>
-                  <%= f.label :defective_weight_kg, class: 'active' %>
+                  <%= f.label @current_company.defective_weight_kg, class: 'active' %>
                 </div>
               <% end %>
             </div>

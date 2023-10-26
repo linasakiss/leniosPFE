@@ -4,7 +4,6 @@
     <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @workorder&.machine&.name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @workorder&.user&.full_name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @workorder&.product&.name %> </b></small><br>
-
     <%= form_for @production, url: form_url, html: { method: :put } do |f| %>
       <% if @workorder&.product.operations.any? %>
         <div class="container row mt-2">
@@ -29,7 +28,6 @@
           <%= f.label :number, class: 'active' %>
         </div>
       </div>
-      
       <% unless @workorder&.user %>
         <div class="container">
           <br>
@@ -37,7 +35,6 @@
           <br>
         </div>
       <% end %>
-
       <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
       <div class="row mb-0">
         <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %>
@@ -62,7 +59,7 @@
           </div>
         <% end %>
       </div>
-      
+
 
       <%= f.hidden_field :product_id, value: @workorder&.product&.id  %>
       <%= f.hidden_field :workorder_id, value: @workorder&.id %>
@@ -75,7 +72,7 @@
       <%= f.hidden_field :order_id, value: @workorder&.order&.id %>
       <br>
       <%= hidden_field_tag :back_url, @origin_path&.presence %>
-      
+
       <ul class="collapsible expandable">
         <% if @reference.reports_production_labor_time == true %>
           <li class="active">
@@ -102,7 +99,7 @@
                       <% end %>
                     <% end%>
                   </div>
-                <% else %>                
+                <% else %>
                   <% @custom_properties.each do |field| %>
                     <div class="input-field">
                       <%= f.label field.label %>
@@ -122,7 +119,9 @@
                     <div class="input-field p-4" >
                       <i class="material-icons prefix">monitor_weight</i>
                       <%= f.number_field :global_waste, step: :any %>
-                      <%= f.label :global_waste, class: 'active' %>
+                      <% if @current_company.global_waste.present? %>
+                        <%= f.label @current_company.global_waste.humanize, class: 'active' %>
+                      <% end %> 
                     </div>
                   <% end %>
                   <% if @production.wastes.any? %>
@@ -139,7 +138,7 @@
                             <%= waste_fields.number_field :quantity, step: 0.0001 %>
                           </div>
                         <% end %>
-                        
+
                         <% if waste_fields.object.scrapable %>
                           <div class="flex-auto p-2 left-align">
                             <%= waste_fields.label :scrap_quantity %>
@@ -159,7 +158,7 @@
               </div>
             </li>
           <% end %>
-        
+
         <% if @reference.reports_production_consumed_articles == true && @production.consumed_articles.any? %>
           <li class="<%= 'active' if @production.consumed_articles.any? %>">
             <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>

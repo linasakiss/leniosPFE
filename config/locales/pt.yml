@@ -810,6 +810,10 @@ pt:
         deleted_workorders: Ordens de produção excluídas
         workorders_history: histórico de ordens de serviço
     companies:
+      costum_update_title:
+        submit_text: Validar
+      customized_title:
+        notice: Título atualizado com sucesso
       edit:
         back: Retornar
         edit_company: Modificar a configuração da empresa
@@ -825,7 +829,7 @@ pt:
         company_info: Informações da Empresa
         company_not_connected: Empresa Não Ligada
         confirm_reinitializing: Tem certeza?
-        customized_titles: Título personalizado
+        customized_titles: Títulos Personalizados
         no_subscription: Nenhuma assinatura está ativa.
         submit_text: Validar
       update:

@@ -1,11 +1,15 @@
 require 'tod/core_extensions'
 
 class Shift < ApplicationRecord
+  validates :name, presence: true
+  validates :from, presence: true
+  validates :to, presence: true
+
   scope :undeleted_shift, -> { where(deleted: false) }
   scope :deleted_shift, -> { where(deleted: true) }
 
   def self.current
-    all.find_each do |shift|
+    undeleted_shift.find_each do |shift|
       tod_shift = Tod::Shift.new(
         shift.tod_from,
         shift.tod_to
