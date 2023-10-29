@@ -47,7 +47,7 @@ module Integrations
         end
 
         def self.where_ids(id)
-          result = client.query_model_request(object_name, 'search_read', [['id', '=', id]], { fields: attributes, limit: 100, 'context': { 'lang': odoo_integration.language } })
+          result = client.query_model_request(object_name, 'search_read', [['id', 'in', id]], { fields: attributes, limit: 100, 'context': { 'lang': odoo_integration.language } })
           result.map { |instance| new(instance) }
         end
 
