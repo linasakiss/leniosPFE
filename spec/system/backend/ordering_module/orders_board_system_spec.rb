@@ -38,7 +38,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       Apartment::Tenant.switch!(@current_company.subdomain)
       expect(Order.last.customer.name).to eq(@customers[0].name)
       expect(Order.last.customer.name).not_to eq(@customers[1].name)
-      expect(Order.last.number).not_to eq('0001')
+      expect(Order.last.beautiful_number).to eq('0001')
       expect(page).to have_text(I18n.l(Time.zone.now + 2.days, format: '%d %b').upcase)
     end
 
@@ -71,7 +71,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       within '.pending-cards' do
         Apartment::Tenant.switch!(@current_company.subdomain)
         expect(Order.last.customer.name).to eq(@customers[1].name)
-        expect(page).to have_text('0002')
+        expect(Order.last.beautiful_number).to eq('0002')
         expect(page).to have_text(I18n.l(Time.zone.now + 10.days, format: '%d %b').upcase)
       end
     end
