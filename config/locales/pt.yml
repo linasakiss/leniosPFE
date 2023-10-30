@@ -274,6 +274,7 @@ pt:
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
         quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
+        total_qty: Quantidade total
         total_weight: peso total
         total_weight_with_unit: peso total (em kg)
         unit_weight: peso unitário
@@ -286,8 +287,11 @@ pt:
         quantity: Quantia
         reference: Referência
       sensor:
+        all_parts_count: Último valor de todas as peças
+        bad_parts_count: Valor das últimas peças ruins
         choose_a_sensor_type: Escolha um tipo de sensor
         choose_a_type: Escolha um tipo
+        good_parts_count: Último valor das peças boas
         machine_id: ID da máquina
         name: Nome
         uuid: Uuid
@@ -1209,8 +1213,6 @@ pt:
         sensors: Sensores
         view_details: Ver detalhes
       sensor_charts:
-        counter:
-          title: Número de peças
         energy:
           title: Consumo de energia de
         sensor:

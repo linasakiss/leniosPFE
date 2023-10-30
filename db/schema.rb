@@ -742,6 +742,7 @@ ActiveRecord::Schema.define(version: 2023_10_23_113154) do
     t.jsonb "custom_properties", default: {}, null: false
     t.float "productivity"
     t.string "user_weight", default: ""
+    t.float "total_qty", default: 0.0
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["operation_id"], name: "index_productions_on_operation_id"

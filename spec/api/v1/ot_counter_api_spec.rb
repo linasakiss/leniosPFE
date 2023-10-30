@@ -170,7 +170,22 @@ describe '/api/v1/ot_counter', type: :request do
       expect(response.status).to eq(200)
       expect(JSON.parse(response.body)).to eq(true)
     end
+  end
+end
+describe '/api/v1/ot_counter', type: :request do
+  include SpecHelpers
+  include ApiHelpers
 
+  before do
+    setup_account
+    seed_app
+    seed_machine
+    seed_sensor(machine: @machine)
+    host! "http://#{@current_company.subdomain}.lvh.me"
+  end
+
+  let(:token) { @app.access_token }
+  context '#Create2.0  ' do
     # if last production nill && last downtime nill {good_parts}
 
     it 'Creates a new production with quantity equals to the sensor difference value (good_parts)' do
@@ -242,8 +257,45 @@ describe '/api/v1/ot_counter', type: :request do
       expect(ot_count_client.data.last['processed']).to eq(true)
     end
 
+    it 'Creates a new production with quantity equals to the sensor difference value (all_parts)' do
+      mock_influx_client
+
+      params = [
+        {
+          "uuid": 'd4oslalmx8as6p5w3q6',
+          "counter_type": 'all_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor.id,
+          "count": 0,
+          "timestamp": 1665402378
+        },
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'all_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor.id,
+          "count": 5,
+          "timestamp": 1665402578
+        }
+      ]
+      mock_influx_client(convert_influx_point_format(params))
+      post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+      ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
+      ot_count_client.call if @machine.connected == true
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      duration = (params[1][:timestamp] - params[0][:timestamp]).to_f / 3600
+      expect(Production.last.total_qty).to eq(5)
+      expect(Production.last.quantity).to eq(5)
+      expect(Production.last.all_parts_last_counter_value).to eq(5)
+      expect(Production.count).to eq(1)
+      expect(Production.last.duration).to eq(duration)
+      expect(ot_count_client.data.first['processed']).to eq(true)
+      expect(ot_count_client.data.last['processed']).to eq(true)
+    end
+
     # if last record if a production case good_parts
-    it 'adds the new count value to the old one (good_parts)' do
+    it 'Adds the new count value to the old one (good_parts)' do
+      seed_sensors(good_parts_count: 5, machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
       Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5)
       params = [
@@ -287,8 +339,8 @@ describe '/api/v1/ot_counter', type: :request do
 
     # if last record if a production case bad_parts
 
-    it 'adds the new count value to the old one bad_parts (same sensor id)' do
-      seed_sensors(sensor_value: 5, machine_id: @machine.id)
+    it 'Adds the new count value to the old one bad_parts (same sensor id)' do
+      seed_sensors(bad_parts_count: 5, machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
       last_production = Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5)
@@ -326,17 +378,17 @@ describe '/api/v1/ot_counter', type: :request do
       duration = (params[2][:timestamp] - production_timestamp) / 3600 + last_production.duration
       last_production = Production.last
       expect(last_production.defective_quantity).to eq(28)
-      expect(@sensor.reload.sensor_value).to eq(28)
+      expect(@sensor.reload.bad_parts_count).to eq(28)
       expect(Production.last.duration).to eq(duration)
       expect(ot_count_client.data[0]['processed']).to eq(true)
       expect(ot_count_client.data[1]['processed']).to eq(true)
       expect(ot_count_client.data[2]['processed']).to eq(true)
     end
 
-    it 'adds the new count value to the old one bad_parts (different sensor ids)' do
+    it 'Adds the new count value to the old one bad_parts (different sensor ids)' do
       seed_sensors(machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
-      @sensor.update(sensor_value: 5)
+      @sensor.update(bad_parts_count: 5)
       Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5)
       params = [
         {
@@ -380,28 +432,203 @@ describe '/api/v1/ot_counter', type: :request do
       Apartment::Tenant.switch!(@current_company.subdomain)
       last_production = Production.last
       expect(last_production.defective_quantity).to eq(52)
-      expect(@sensor1.reload.sensor_value).to eq(26)
-      expect(@sensor.reload.sensor_value).to eq(26)
+      expect(@sensor1.reload.bad_parts_count).to eq(26)
+      expect(@sensor.reload.bad_parts_count).to eq(26)
       expect(ot_count_client.data[0]['processed']).to eq(true)
       expect(ot_count_client.data[1]['processed']).to eq(true)
       expect(ot_count_client.data[2]['processed']).to eq(true)
       expect(ot_count_client.data[3]['processed']).to eq(true)
     end
 
-    # Sending data after the treshhold exceeded
-    it 'Creates a new production and a downtime when the treshold is exceeded' do
-      seed_machine(downtime_threshold: 1)
+    it 'Adds the new count value to the old one all_parts' do
+      seed_sensors(bad_parts_count: 5, machine_id: @machine.id, all_parts_count: 5)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5)
+      params = [
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'all_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 23,
+          "timestamp": 1665402878
+        },
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'all_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 25,
+          "timestamp": 1665402978
+        },
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'all_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 28,
+          "timestamp": 1665402988
+        }
+      ]
+
+      mock_influx_client(convert_influx_point_format(params))
+      post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+      ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
+      ot_count_client.call if @machine.connected == true
+      expect(@sensor1.reload.all_parts_count).to eq(28)
+      expect(Production.last.total_qty).to eq(28)
+      expect(ot_count_client.data[0]['processed']).to eq(true)
+      expect(ot_count_client.data[1]['processed']).to eq(true)
+      expect(ot_count_client.data[2]['processed']).to eq(true)
+    end
+
+    it 'Adds good_parts value to all_parts' do
+      seed_sensors(machine_id: @machine.id, all_parts_count: 5, good_parts_count: 0)
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      production_timestamp = 1665402778
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5, good_parts_last_counter_value: 0)
+      params = [
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'all_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 50,
+          "timestamp": 1665402878
+        },
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 25,
+          "timestamp": 1665402978
+        }
+      ]
+
+      mock_influx_client(convert_influx_point_format(params))
+      post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+      ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
+      ot_count_client.call if @machine.connected == true
+      last_production = Production.last
+      expect(last_production.total_qty).to eq(50)
+      expect(last_production.quantity).to eq(25)
+      expect(@sensor1.reload.all_parts_count).to eq(50)
+      expect(ot_count_client.data[0]['processed']).to eq(true)
+      expect(ot_count_client.data[1]['processed']).to eq(true)
+    end
+
+    it 'Adds bad_parts value to all_parts' do
+      seed_sensors(bad_parts_count: 0, machine_id: @machine.id, all_parts_count: 5)
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      production_timestamp = 1665402778
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, defective_quantity: 0, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5, good_parts_last_counter_value: 0)
+      params = [
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'all_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 50,
+          "timestamp": 1665402878
+        },
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'bad_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 30,
+          "timestamp": 1665402978
+        }
+      ]
+
+      mock_influx_client(convert_influx_point_format(params))
+      post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+      ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
+      ot_count_client.call if @machine.connected == true
+      last_production = Production.last
+      expect(last_production.total_qty).to eq(50)
+      expect(last_production.all_parts_last_counter_value).to eq(50)
+      expect(last_production.quantity).to eq(20)
+      expect(last_production.bad_parts_last_counter_value).to eq(30)
+      expect(last_production.defective_quantity).to eq(30)
+      expect(@sensor1.reload.bad_parts_count).to eq(30)
+      expect(@sensor1.reload.all_parts_count).to eq(50)
+      expect(ot_count_client.data[0]['processed']).to eq(true)
+      expect(ot_count_client.data[1]['processed']).to eq(true)
+    end
+
+    it 'Updates the all_parts to equal good and bad parts' do
+      seed_sensors(bad_parts_count: 40, machine_id: @machine.id, good_parts_count: 20)
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      production_timestamp = 1665402778
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 20, defective_quantity: 40, total_qty: 60, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 20, bad_parts_last_counter_value: 40)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
           "counter_type": 'good_parts',
           "machine_id": @machine.id,
-          "sensor_id": @sensor.id,
+          "sensor_id": @sensor1.id,
+          "count": 50,
+          "timestamp": 1665402878
+        },
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'bad_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 80,
+          "timestamp": 1665402978
+        }
+      ]
+
+      mock_influx_client(convert_influx_point_format(params))
+      post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+      ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
+      ot_count_client.call if @machine.connected == true
+      last_production = Production.last
+      expect(last_production.total_qty).to eq(130)
+      expect(last_production.quantity).to eq(50)
+      expect(last_production.good_parts_last_counter_value).to eq(50)
+      expect(last_production.bad_parts_last_counter_value).to eq(80)
+      expect(last_production.defective_quantity).to eq(80)
+      expect(@sensor1.reload.bad_parts_count).to eq(80)
+      expect(ot_count_client.data[0]['processed']).to eq(true)
+      expect(ot_count_client.data[1]['processed']).to eq(true)
+    end
+
+    # Sending data after the treshhold exceeded
+    it 'Creates a new production and a downtime when the treshold is exceeded' do
+      seed_machine(downtime_threshold: 1)
+      seed_sensors(machine_id: @machine.id, good_parts_count: 23)
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      production_timestamp = 1665402778
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 23, total_qty: 23, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 23, all_parts_last_counter_value: 23)
+      params = [
+        {
+          "uuid": 'ma2el6a8h6d7q3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
           "count": 23,
           "timestamp": 1665402878
+        },
+        {
+          "uuid": 'ma2el6a8hgdfgdfg6d7q3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 23,
+          "timestamp": 1665403278
+        },
+        {
+          "uuid": 'ma2el6a8dfgdfgfdgdfggdfgh6d7q3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 23,
+          "timestamp": 1665403578
         }
       ]
 
@@ -410,17 +637,20 @@ describe '/api/v1/ot_counter', type: :request do
       ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
       ot_count_client.call if @machine.connected == true
       Apartment::Tenant.switch!(@current_company.subdomain)
-      duration = (params[0][:timestamp] - production_timestamp).to_f / 3600
-      expect(Production.last.quantity).to eq(18)
+      duration = (params[2][:timestamp] - production_timestamp).to_f / 3600
+      expect(Production.last.quantity).to eq(23)
+      expect(Production.last.total_qty).to eq(23)
       expect(Downtime.count).to eq(1)
       expect(Downtime.last.duration).to eq(duration)
       expect(ot_count_client.data[0]['processed']).to eq(true)
+      expect(ot_count_client.data[1]['processed']).to eq(true)
+      expect(ot_count_client.data[2]['processed']).to eq(true)
     end
 
     it 'Testing with different sensor ids many times' do
       seed_sensors(machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
-      @sensor.update(sensor_value: 5)
+      @sensor.update(bad_parts_count: 5)
       Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5)
       params = [
         {
@@ -464,8 +694,8 @@ describe '/api/v1/ot_counter', type: :request do
       Apartment::Tenant.switch!(@current_company.subdomain)
       last_production = Production.last
       expect(last_production.defective_quantity).to eq(51)
-      expect(@sensor1.reload.sensor_value).to eq(25)
-      expect(@sensor.reload.sensor_value).to eq(26)
+      expect(@sensor1.reload.bad_parts_count).to eq(25)
+      expect(@sensor.reload.bad_parts_count).to eq(26)
       expect(ot_count_client.data[0]['processed']).to eq(true)
       expect(ot_count_client.data[1]['processed']).to eq(true)
       expect(ot_count_client.data[2]['processed']).to eq(true)

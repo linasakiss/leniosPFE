@@ -1,5 +1,11 @@
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.title') %> </h4>
+    <% if @sensor.sensor_type == 'bad_parts' %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.sensor.bad_parts_count'), value: formatted_number(@sensor.bad_parts_count), format: :large %>
+    <% elsif @sensor.sensor_type == 'all' %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.sensor.all_parts_count'), value: formatted_number(@sensor.all_parts_count), format: :large %>
+    <% else %>  
+      <%= component :info_caption, attribute: t('activerecord.attributes.sensor.good_parts_count'), value: formatted_number(@sensor.good_parts_count), format: :large %>
+    <% end %>
   </div>
 </div>

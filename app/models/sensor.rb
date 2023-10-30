@@ -10,7 +10,9 @@ class Sensor < ApplicationRecord
   validates :machine_id, presence: true, numericality: { only_integer: true }
 
   store_attributes :ot_data do
-    sensor_value Float, default: 0
+    bad_parts_count Float, default: 0
+    all_parts_count Float, default: 0
+    good_parts_count Float, default: 0
   end
 
   def self.filtred_params(params)

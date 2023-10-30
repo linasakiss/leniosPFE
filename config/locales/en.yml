@@ -274,6 +274,7 @@ en:
         quality: Quality Rate
         quantity: Qty Compliant
         quantity_validation: Quantity Validation
+        total_qty: Total Qty
         total_weight: total weight
         total_weight_with_unit: total weight (in kg)
         unit_weight: unit weight
@@ -286,8 +287,11 @@ en:
         quantity: Quantity
         reference: Reference
       sensor:
+        all_parts_count: Last All Parts Value
+        bad_parts_count: Last Bad Parts Value
         choose_a_sensor_type: Choose a sensor type
         choose_a_type: Choose a type
+        good_parts_count: Last Good Parts Value
         machine_id: Machine id
         name: Name
         uuid: Uuid
@@ -1209,8 +1213,6 @@ en:
         sensors: Sensors
         view_details: View_details
       sensor_charts:
-        counter:
-          title: Number of pieces
         energy:
           title: Energy Consumption of
         sensor:

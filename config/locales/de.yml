@@ -274,6 +274,7 @@ de:
         quality: Qualität
         quantity: Menge (konform)
         quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
+        total_qty: Menge (Gesamt)
         total_weight: Gesamtgewicht
         total_weight_with_unit: Gesamtgewicht (in kg)
         unit_weight: Gewichtseinheit
@@ -286,8 +287,11 @@ de:
         quantity: Menge
         reference: Referenz
       sensor:
+        all_parts_count: Letzter Wert aller Teile
+        bad_parts_count: Letzter Wert von Schlechtteilen
         choose_a_sensor_type: Wählen Sie einen Sensortyp aus
         choose_a_type: Wählen Sie einen Typ
+        good_parts_count: Letzter Wert guter Teile
         machine_id: Maschinen ID
         name: Name
         uuid: Uuid
@@ -1209,8 +1213,6 @@ de:
         sensors: Sensoren
         view_details: Einzelheiten anzeigen
       sensor_charts:
-        counter:
-          title: Stückzahl, Anzahl der Stücke
         energy:
           title: Energieverbrauch von
         sensor:

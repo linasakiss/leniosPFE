@@ -52,8 +52,9 @@
     <h4><%= t('.quantities_panel') %></h4>
   </div>
   <div class="panel-body">
-    <div class="grid grid-cols-1 md:grid-cols-2 flex items-center">
+    <div class="grid grid-cols-1 md:grid-cols-3 flex items-center">
       <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@production.quantity), format: :large %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.total_qty'), value: formatted_number(@production.total_qty), format: :large %>
       <div class="grid grid-rows-2">
         <%= component :info_caption, attribute: t('activerecord.attributes.production.total_weight'), value: formatted_number(@production.total_weight&.round(3)) || 'N/A', unit: 'kg' %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.unit_weight'), value: formatted_number(@production.unit_weight&.round(3)) || 'N/A', unit: 'g' %>
