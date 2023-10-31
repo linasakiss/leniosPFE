@@ -116,7 +116,7 @@ class Odoo < Integration
   end
 
   def on_waste_create_callbacks(waste)
-    return if Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference&.to_i)&.state == 'done'
+    return if waste.production&.workorder && Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference&.to_i)&.state == 'done'
 
     odoo_waste = Integrations::Odoo::Models::Scrap.find_or_create_by(name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", leanios_name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", date_done: waste.production.date.strftime('%Y-%m-%d %H:%M:%S'), production_id: waste.production.workorder.reference.to_i, product_uom_id: Integrations::Odoo::Models::Product.find(waste.product.reference.to_i).uom_id[0], product_id: waste.product.reference.to_i, scrap_qty: waste.quantity, state: 'draft', scrap_location_id: scrap_location_id) if waste.production&.workorder&.reference && waste.product.reference && waste.quantity.positive? && Integrations::Odoo::Models::Product.find(waste.product.reference.to_i)
     return if odoo_waste.blank?
@@ -135,7 +135,7 @@ class Odoo < Integration
   end
 
   def on_waste_destroy_callbacks(waste)
-    return if Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference&.to_i)&.state == 'done'
+    return if waste.production&.workorder && Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference&.to_i)&.state == 'done'
 
     odoo_waste = Integrations::Odoo::Models::Scrap.find_by(leanios_name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", product_id: waste.product.reference.to_i)
     odoo_waste&.update(state: 'draft')
