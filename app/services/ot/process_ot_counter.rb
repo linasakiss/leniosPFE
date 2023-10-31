@@ -153,7 +153,14 @@ module OT
       data.each do |point, _i|
         point_value = point['_value']
         sensor_id = point['sensor_id']
-        sensor = @machine.sensors.find(sensor_id)
+        begin
+          sensor = @machine.sensors.find(sensor_id)
+        rescue ActiveRecord::RecordNotFound => e
+          Rails.logger.debug "Rescued: #{e.inspect}"
+          delete_point(point)
+          mark_processed(point, 0)
+          next
+        end
         if point['counter_type'] == 'good_parts' # Good parts process
           good_parts_count = sensor.good_parts_count
           counter_diff = point_value - good_parts_count
