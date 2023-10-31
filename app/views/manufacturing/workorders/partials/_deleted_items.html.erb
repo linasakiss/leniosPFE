@@ -16,7 +16,7 @@
         <tbody>
           <% deleted_items.each do |item| %>
             <tr>
-              <td><%= item.reify&.number || item.reify&.uuid %></td>
+              <td><%= item.reify&.name || item.reify&.number %></td>
               <td><%= item.created_at.strftime('%d/%m/%Y') %></td>
               <td><%= item.event %></td>
               <td><%= item.whodunnit %></td>

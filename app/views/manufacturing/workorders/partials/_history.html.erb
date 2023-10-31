@@ -34,31 +34,31 @@
                 </td>
                 <% model = version.reify.present? ? version.reify : item %>
                 <% jsonb_attributes = model.class.columns_hash.select { |_, column| column.type == :jsonb }.keys %>
-
                 <td class="divide-y">
-                  <% if version.object_changes.present? %>
-                    <% changes = JSON.parse(version.object_changes) %>
-                    <% changes.except('updated_at').each do |attribute, values| %>
+              <% if version.object_changes.present? %>
+                <% changes = JSON.parse(version.object_changes) %>
+                <% changes.except('updated_at').each do |attribute, values| %>
+                  <% value_0, value_1 = JSON.parse(values[0]), JSON.parse(values[1]) if values[0].present? && values[1].present? %>
+                  <strong><%= attribute %>:</strong>
                       <% if jsonb_attributes.include?(attribute) && values[0] %>
-                        <% parsed_json_b_value = JSON.parse(values[0]) %>
-                        <% data = parsed_json_b_value.empty? ? parsed_json_b_value : JSON.parse(parsed_json_b_value) %>
-                        <% data.each do |attr, val| %>
-                          <% if val[1].present? %>
-                            <strong><%= attribute + " : " + attr %>:</strong> <%= val %><br>
-                          <% end %>
-                        <% end %>
-                      <% else %>
-                        <strong><%= attribute %>:</strong> <%= values[0] %><br>
-                      <% end %>
+                    <% if value_0.present? %>
+                      <%= value_0 %><br>
                     <% end %>
+                  <% else %>
+                    <%= values[0] %><br>
                   <% end %>
+                <% end %>
+              <% end %>
                 </td>
                 <td class="divide-y">
                   <% if version.object_changes.present? %>
                     <% changes = JSON.parse(version.object_changes) %>
                     <% changes.except('updated_at').each do |attribute, values| %>
                       <% if jsonb_attributes.include?(attribute) && values[1] %>
-                        <% JSON.parse(JSON.parse(values[1])).each do |attr, val| %>
+                      <% value_1 = values[1].is_a?(String) ? JSON.parse(values[1]) :  JSON.parse(JSON.parse(values[1])) %>
+                      <% value_1 = value_1.is_a?(String) ? JSON.parse(value_1) :  value_1 %>
+
+                        <% value_1.each do |attr, val| %>
                           <% if val[1].present? %>
                             <strong><%= attribute + " : " + attr %>:</strong> <%= val %><br>
                           <% end %>
