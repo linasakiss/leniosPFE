@@ -185,7 +185,7 @@ ActiveRecord::Schema.define(version: 2023_10_23_113154) do
     t.jsonb "features", default: "{}", null: false
     t.boolean "connected_factory", default: false
     t.jsonb "customized_titles"
-    t.jsonb "production_waste_titles"
+    t.jsonb "production_waste_titles", default: "{}", null: false
     t.index ["company_type_id"], name: "index_companies_on_company_type_id"
     t.index ["uuid"], name: "index_companies_on_uuid", unique: true
   end
@@ -270,6 +270,9 @@ ActiveRecord::Schema.define(version: 2023_10_23_113154) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -391,8 +394,8 @@ ActiveRecord::Schema.define(version: 2023_10_23_113154) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "reference"
     t.boolean "deleted", default: false
+    t.string "reference"
     t.index ["reference"], name: "index_functions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
   end
 

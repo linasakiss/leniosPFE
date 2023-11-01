@@ -46,6 +46,9 @@ Rails.application.routes.draw do
   ## Admin Panel
 
   namespace :admin do
+    authenticated :adminuser do
+      mount DelayedJobWeb, at: '/delayed_job', anchor: false, via: %i[get post]
+    end
     get 'dashboard', to: 'pages#index'
     get '/', to: 'pages#index'
     resources :company_types
