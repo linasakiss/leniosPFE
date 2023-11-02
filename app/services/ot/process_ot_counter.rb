@@ -252,7 +252,6 @@ module OT
             speed_point = 0
             delete_point(point)
             mark_processed(point, speed_point)
-            delete_point(point)
           end
           if @last_production_date > @last_downtime_date # last record is a production
             time_diff = (Time.zone.parse(point['_time']) - @last_production_date).to_f / 3600
@@ -310,9 +309,9 @@ module OT
               speed_point = bad_parts_counter / hourly_time_diff
               @last_production = Production.create(date: @last_production_date, duration: hourly_time_diff, machine_id: point['machine_id'], bad_parts_last_counter_value: point_value, defective_quantity: bad_parts_counter, total_qty: bad_parts_counter, status: :open, quantity: 0)
               sensor.update_columns(ot_data: sensor.ot_data.merge(bad_parts_count: point_value))
-              delete_point(point)
-              mark_processed(point, speed_point)
             end
+            delete_point(point)
+            mark_processed(point, speed_point)
           end
 
         else # All parts process
@@ -323,7 +322,6 @@ module OT
             sensor.update_columns(ot_data: sensor.ot_data.merge(all_parts_count: 0))
             delete_point(point)
             mark_processed(point, speed_point)
-            delete_point(point)
           end
           if @last_production_date > @last_downtime_date # last record is a production
             time_diff = (Time.zone.parse(point['_time']) - @last_production_date).to_f / 3600
