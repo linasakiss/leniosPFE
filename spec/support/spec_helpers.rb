@@ -363,4 +363,10 @@ module SpecHelpers
       @operator = create(:operator)
     end
   end
+
+  def seed_company
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @company = create(:company)
+    end
+  end
 end

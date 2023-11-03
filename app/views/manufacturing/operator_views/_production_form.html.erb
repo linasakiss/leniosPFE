@@ -78,9 +78,11 @@
                   <div class="input-field p-4" >
                     <i class="material-icons prefix">monitor_weight</i>
                     <%= f.number_field :global_waste, step: :any %>
-                      <% if @current_company.global_waste.present? %>
-                        <%= f.label @current_company.global_waste.humanize, class: 'active' %>
-                      <% end %>                
+                    <% if @current_company.global_waste.blank? %>
+                      <%= f.label t('.global_waste'), class: 'active' %>
+                    <% else %>
+                      <%= f.label @current_company.global_waste.humanize, class: 'active' %>
+                    <% end %>                
                   </div>
                 <% end %>
                 <% if @production.wastes.any? %>
@@ -158,15 +160,21 @@
                 <div class="input-field" style="margin-bottom: 0px;">
                   <i class="material-icons prefix">delete_forever</i>
                   <%= f.number_field :defective_quantity, step: 0.1 %>
-                  <%= f.label @current_company.defective_quantity, class: 'active' %>
-                </div>
+                  <% if @current_company.defective_quantity.blank? %>
+                    <%= f.label t('.defective_quantity'), class: 'active' %>
+                  <% else %>
+                    <%= f.label @current_company.defective_quantity, class: 'active' %>
+                  <% end %>                </div>
               <% end %>
               <% if @reference.reports_production_non_conformity_weight == true %>
                 <div class="input-field" style="margin-bottom: 0px;">
                   <i class="material-icons prefix">monitor_weight</i>
                   <%= f.number_field :defective_weight, step: :any %>
-                  <%= f.label @current_company.defective_weight_kg, class: 'active' %>
-                </div>
+                  <% if @current_company.defective_weight_kg.blank? %>
+                    <%= f.label t('.defective_weight_kg'), class: 'active' %>
+                  <% else %>
+                    <%= f.label @current_company.defective_weight_kg, class: 'active' %>
+                  <% end %>                </div>
               <% end %>
             </div>
           </li>

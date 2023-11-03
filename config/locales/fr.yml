@@ -251,6 +251,7 @@ fr:
         raw_material: Matière première
       production:
         allocated_time: Temps alloué
+        area: Zone
         average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Capacité (pcs/h)
         consommation_variables: Consommation
@@ -1990,7 +1991,7 @@ fr:
         notice: Erea a été supprimé avec succès
       edit:
         back: Retour
-        panel_heading: Modifier Opération / Zone
+        edit_area: Modifier Opération / Zone
       index:
         add_area: Ajouter une Opération de fabrication / Zone
         no_areas: Aucune Opération de fabrication / Zone trouvée
@@ -2167,6 +2168,9 @@ fr:
         choose_unit: choisir l'unité
         close: Fermer
         custom_properties: Champs personnalisés
+        defective_quantity: Qté. Non Conforme
+        defective_weight_kg: Poids Non Conforme (en kg)
+        global_waste: Déchets ou Rebut Produit / Machine (en kg)
         this_product_has_no_components_defined: Nomenclature du produit non définit
         update_production: Mettre à jour la Production
       production_workorder:
@@ -2385,6 +2389,9 @@ fr:
         choose_unit: Choisir unité
         close: Fermer
         custom_properties: Champs personnalisés
+        defective_quantity: Qté. Non Conforme
+        defective_weight_kg: Poids Non Conforme (en kg)
+        global_waste: Déchets ou Rebut Produit / Machine (en kg)
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       schedule_workorder:
         aps_board: Timeline
@@ -2565,7 +2572,7 @@ fr:
     panel_search:
       search: Rechercher
     searchable_nav:
-      choose_a: Choisissez Un
+      choose_a: Choisissez Un Article
     subnav_search:
       search: Rechercher
   portal_core:
@@ -2751,6 +2758,7 @@ fr:
         title: Liste des Inventaires
       show:
         advanced_functions: Fonctions Avancées
+        close: Fermer
         confirm_and_sync: Confirmer et synchroniser le stock
         confirm_only: Confirmer Seulement
         confirmation_message: Les Quantitées des articles de cet entrepot sera synchroniser avec les quantitées de cet inventaire. Les Articles non présents sur cette liste seront remis à zero Confirmer ?

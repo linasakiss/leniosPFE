@@ -3,8 +3,8 @@
     <li class="w-full">
       <%= link_to  t('.machines'), machines_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white #{'!bg-gray-100 dark:!bg-gray-800' if controller_name == 'machines' }" %>
     </li>
-    <li class="w-full">
-      <%= link_to  t('.areas'), areas_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white #{' !bg-gray-100 dark:!bg-gray-800' if controller_name == 'areas' }" %>
+    <li class="w-full inline-block p-4 bg-white text-gray-900 ">
+      <%= render '/backend/companies/customized_title' , key: :areas, text: t('.areas'), link: areas_path, class:"rounded-l-lg focus:outline-non dark:bg-darkelement dark:text-white #{' !bg-gray-100 dark:!bg-gray-800' if controller_name == 'areas' }" %>
     </li>
   </ul>
 </div>

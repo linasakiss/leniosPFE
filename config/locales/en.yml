@@ -251,6 +251,7 @@ en:
         raw_material: Raw material
       production:
         allocated_time: Allocated time
+        area: Area
         average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Capacity (pcs/h)
         consommation_variables: Consumption
@@ -1990,7 +1991,7 @@ en:
         notice: Erea has been successfully deleted
       edit:
         back: Back
-        panel_heading: Edit Area
+        edit_area: Edit Area
       index:
         add_area: Add Area
         no_areas: No Area Found
@@ -2167,6 +2168,9 @@ en:
         choose_unit: choose unit
         close: Close
         custom_properties: Custom fields
+        defective_quantity: Qty Non-Conforming
+        defective_weight_kg: Non-conforming Weight (in kg)
+        global_waste: Product / Machine Waste or Scrap (in kg)
         this_product_has_no_components_defined: Product BoM Process / planning not defined
         update_production: Update Production
       production_workorder:
@@ -2385,6 +2389,9 @@ en:
         choose_unit: Choose unit
         close: Close
         custom_properties: Custom fields
+        defective_quantity: Qty Non-Conforming
+        defective_weight_kg: Non-conforming Weight (in kg)
+        global_waste: Product / Machine Waste or Scrap (in kg)
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
       schedule_workorder:
         aps_board: timeline
@@ -2751,6 +2758,7 @@ en:
         title: List of Inventory adjustments
       show:
         advanced_functions: Advanced Features
+        close: Close
         confirm_and_sync: Confirm and synchronize stock
         confirm_only: Confirm Only
         confirmation_message: The Quantities of the items in this warehouse will be synchronized with the quantities in this inventory. Items not present on this list will be reset Confirm?

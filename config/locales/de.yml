@@ -251,6 +251,7 @@ de:
         raw_material: Rohmaterial
       production:
         allocated_time: Zugeteilte Zeit
+        area: Area
         average_consumed_electricity: "%{unit} / %{reference}"
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
@@ -1990,7 +1991,7 @@ de:
         notice: Erea wurde erfolgreich gelöscht
       edit:
         back: Zurück
-        panel_heading: Erea bearbeiten
+        edit_area: Erea bearbeiten
       index:
         add_area: Bereich hinzufügen
         no_areas: kein Bereich gefunden
@@ -2167,6 +2168,9 @@ de:
         choose_unit: Einheit auswählen
         close: Fermer
         custom_properties: Benutzerdefinierte Felder
+        defective_quantity: Menge / Gewicht (nicht konform)
+        defective_weight_kg: Gewicht nicht konform (in kg)
+        global_waste: Produkt / Maschinenabfall oder Schrott (in kg)
         this_product_has_no_components_defined: Stückliste / struktur undefiniert
         update_production: Produkion bearbeiten
       production_workorder:
@@ -2385,6 +2389,9 @@ de:
         choose_unit: Einheit wählen
         close: Schließen
         custom_properties: Benutzerdefinierte Felder
+        defective_quantity: Menge / Gewicht (nicht konform)
+        defective_weight_kg: Gewicht nicht konform (in kg)
+        global_waste: Produkt / Maschinenabfall oder Schrott (in kg)
         this_product_has_no_components_defined: Das Rohmaterial oder die Komponenten für dieses Produkt sind nicht definiert.
       schedule_workorder:
         aps_board: Timeline
@@ -2565,7 +2572,7 @@ de:
     panel_search:
       search: Suchen
     searchable_nav:
-      choose_a: Wähle ausþp
+      choose_a: Wählen Sie einen Artikel
     subnav_search:
       search: Suchen
   portal_core:
@@ -2751,6 +2758,7 @@ de:
         title: Liste der Lagerbestände
       show:
         advanced_functions: Mehr Funktionen
+        close: Schließen
         confirm_and_sync: Bestand bestätigen und synchronisieren
         confirm_only: Nur bestätigen
         confirmation_message: Die Mengen der Artikel in diesem Lager werden mit den Mengen dieses Inventars synchronisiert. Nicht in dieser Liste enthaltene Elemente werden zurückgesetzt. Bestätigen?

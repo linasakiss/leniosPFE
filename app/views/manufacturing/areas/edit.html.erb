@@ -10,7 +10,7 @@
 	<div class="col s12 m6 offset-m3">
 		<div class="panel">
 			<div class="panel-heading">
-				<h4 ><%= t('.panel_heading') %></h4>
+				<h4 ><%= render '/backend/companies/customized_title' , key: :edit_area, text: t('.edit_area') %></h4>
 			</div>
 			<div class="panel-body">
 				<%= render 'form', area: @area %>

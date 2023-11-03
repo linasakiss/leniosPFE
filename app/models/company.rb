@@ -131,6 +131,8 @@ class Company < ApplicationRecord
     production_per_family String, default: ''
     topdowntime String, default: ''
     title String, default: ''
+    areas String, default: ''
+    edit_area String, default: ''
   end
 
   store_attributes :production_waste_titles do
