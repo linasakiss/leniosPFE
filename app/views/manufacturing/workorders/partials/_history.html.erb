@@ -2,7 +2,7 @@
   <div class="panel-heading">
     <div class="container center-align">
       <div class="modal-header">
-          <h4> <%= t('.history')%> </h4>
+        <h4><%= t('.history') %></h4>
       </div>
     </div>
   </div>
@@ -12,52 +12,53 @@
         <table class="w-full border-collapse border border-gray-500">
           <thead>
             <tr>
-              <th><%= t('.date') %></th>
-              <th><%= t('.status') %></th>
-              <th><%= t('.from') %></th>
-              <th><%= t('.to') %></th>
-              <th><%= t('.user') %></th>
+              <th class="p-3 text-left"><%= t('.date') %></th>
+              <th class="p-3 text-left"><%= t('.status') %></th>
+              <th class="p-3 text-left"><%= t('.from') %></th>
+              <th class="p-3 text-left"><%= t('.to') %></th>
+              <th class="p-3 text-left"><%= t('.user') %></th>
             </tr>
           </thead>
           <tbody>
             <% versions.each do |version| %>
-              <tr>
-                <td><%= version.created_at.strftime("%d/%m/%Y %H:%M") %></td>
-                <td>
+              <tr class="hover:bg-gray-100">
+                <td class="p-3"><%= version.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+                <td class="p-3">
                   <% if version.event == 'create' %>
-                    <%= t('.created') %>
+                  <strong>  <span class="bg-green-500 text-white p-3 rounded-full  "><%= t('.created') %></span> </strong>
                   <% elsif version.event == 'update' %>
-                    <%= t('.updated') %>
+                   <strong>  <span class="bg-blue-500 text-white p-3 rounded-full"><%= t('.updated') %></span> </strong>
                   <% elsif version.event == 'destroy' %>
-                    <%= t('.destroyed') %>
+                   <strong>  <span class="bg-red-500 text-white p-3 rounded-full"><%= t('.destroyed') %></span> </strong>
                   <% end %>
                 </td>
                 <% model = version.reify.present? ? version.reify : item %>
                 <% jsonb_attributes = model.class.columns_hash.select { |_, column| column.type == :jsonb }.keys %>
-                <td class="divide-y">
-              <% if version.object_changes.present? %>
-                <% changes = JSON.parse(version.object_changes) %>
-                <% changes.except('updated_at').each do |attribute, values| %>
-                  <% value_0, value_1 = JSON.parse(values[0]), JSON.parse(values[1]) if values[0].present? && values[1].present? %>
-                  <strong><%= attribute %>:</strong>
+                <td class="p-3 divide-y">
+                  <% if version.object_changes.present? %>
+                    <% changes = JSON.parse(version.object_changes) %>
+                    <% changes.except('updated_at').each do |attribute, values| %>
                       <% if jsonb_attributes.include?(attribute) && values[0] %>
-                    <% if value_0.present? %>
-                      <%= value_0 %><br>
+                        <% value_0 = values[0].is_a?(String) ? JSON.parse(values[0]) : JSON.parse(JSON.parse(values[0])) %>
+                        <% value_0 = value_0.is_a?(String) ? JSON.parse(value_0) :  value_0 %>
+                        <% value_0.each do |attr, val| %>
+                          <% if val[0].present? %>
+                            <strong><%= attribute + " : " + attr %>:</strong> <%= val %><br>
+                          <% end %>
+                        <% end %>
+                      <% else %>
+                        <strong><%= attribute %>:</strong> <%= values[0] %><br>
+                      <% end %>
                     <% end %>
-                  <% else %>
-                    <%= values[0] %><br>
                   <% end %>
-                <% end %>
-              <% end %>
                 </td>
-                <td class="divide-y">
+                <td class="p-3 divide-y">
                   <% if version.object_changes.present? %>
                     <% changes = JSON.parse(version.object_changes) %>
                     <% changes.except('updated_at').each do |attribute, values| %>
                       <% if jsonb_attributes.include?(attribute) && values[1] %>
                       <% value_1 = values[1].is_a?(String) ? JSON.parse(values[1]) :  JSON.parse(JSON.parse(values[1])) %>
                       <% value_1 = value_1.is_a?(String) ? JSON.parse(value_1) :  value_1 %>
-
                         <% value_1.each do |attr, val| %>
                           <% if val[1].present? %>
                             <strong><%= attribute + " : " + attr %>:</strong> <%= val %><br>
@@ -69,7 +70,7 @@
                     <% end %>
                   <% end %>
                 </td>
-                <td>
+                <td class="p-3">
                   <%= version.event == 'create' && model.class == Workorder ? model.order&.ordered_by&.email : version.whodunnit %>
                 </td>
               </tr>
