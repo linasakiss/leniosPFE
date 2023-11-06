@@ -651,6 +651,8 @@ de:
         variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials während der Deklaration manuell einzugeben.
         wasteable_description: Ankreuzen wenn dieses Verbrauchsmaterial während der Produktion zu vermeidbarem Abfall oder Ausschuss führen kann
         wastes: Abfall, Verschnitt und Schrott
+      history_association:
+        association_history: Verlauf Produktzuordnung
       update:
         alert_association_unlogical: 'Hinweis: diese Zuordnung ist nicht logisch.'
         association_updated: Produktzuordnung wurde aktualisiert
@@ -691,6 +693,8 @@ de:
         index: Liste der Anwendungen
         new: Neue Anwendung
       areas: Fabrikationsvorgänge / Bereiche
+      association:
+        history: Verlauf
       batch_groups:
         add_batch_group: Batch-Gruppe hinzufügen
         index: Charge Gruppe
@@ -811,6 +815,7 @@ de:
       workorders:
         aps_board: Planungstabelle
         board: Produktionstabelle
+        deleted_associations: gelöschte Komponente
         deleted_workorder: Herstellungsauftrag Gelöscht
         deleted_workorders: Herstellungsauftrag Gelöscht
         workorders_history: Geschichte der Arbeitsaufträge
@@ -1163,6 +1168,7 @@ de:
         structure:
           add_component: Fügen Sie eine Komponente hinzu
           clone: Duplizieren
+          deleted_associations: gelöschte Komponente
           product_fix_cost: Fixkosten des Produktes (Rohmaterial)
           title: Struktur / Zusammensetzung
           tooltip:
@@ -2242,6 +2248,7 @@ de:
         confirm_delete: Möchten Sie diesen Bericht endgültig löschen?
         delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
+        history: Verlauf
         machine_panel: Maschine / Bediener / Team
         panel_heading: Angaben zur Produktions-ID
         performances_panel: Leistung

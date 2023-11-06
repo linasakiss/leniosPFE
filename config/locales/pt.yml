@@ -651,6 +651,8 @@ pt:
         variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente durante as declarações.
         wasteable_description: Verifique se este consumível pode apresentar desperdícios ou sucatas evitáveis durante a produção
         wastes: Resíduos, aparas e sucata
+      history_association:
+        association_history: Histórico da associação
       update:
         alert_association_unlogical: Alerta não associação lógica
         association_updated: A associação foi atualizada
@@ -691,6 +693,8 @@ pt:
         index: Lista de aplicativos
         new: Novo aplicativo
       areas: Operações de fabrico / Áreas
+      association:
+        history: Histórico
       batch_groups:
         add_batch_group: Adicionar grupo de lotes
         index: Grupo de lotes
@@ -811,6 +815,7 @@ pt:
       workorders:
         aps_board: Placa de planejamento
         board: Tabela de Produção
+        deleted_associations: Componente excluído
         deleted_workorder: Ordem de produção excluída
         deleted_workorders: Ordens de produção excluídas
         workorders_history: histórico de ordens de serviço
@@ -1163,6 +1168,7 @@ pt:
         structure:
           add_component: Adicionar um componente
           clone: Clone
+          deleted_associations: Componente excluído
           product_fix_cost: Custo fixo do produto (matéria-prima)
           title: Estrutura / composição
           tooltip:
@@ -2242,6 +2248,7 @@ pt:
         confirm_delete: Tem certeza de que deseja excluir permanentemente este relatório?
         delete_production: Excluir produção
         edit_production: Modificar produção
+        history: Histórico
         machine_panel: Máquina / Operador / Equipe
         panel_heading: Nº do Relatório de Produção
         performances_panel: Desempenho

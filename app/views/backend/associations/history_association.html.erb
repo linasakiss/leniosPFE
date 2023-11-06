@@ -1,0 +1,9 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link 'Dashboard', root_path %>
+  <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
+  <%= bc_link @product.name , products_navigator_path(@product.id)  %>
+  <%= bc_link t('.association_history')  %>
+
+<% end %>
+
+<%= render 'manufacturing/workorders/partials/history' , item: @association, versions: @versions %>

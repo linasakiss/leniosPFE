@@ -16,7 +16,13 @@
           <i class="material-icons">edit</i>
         <% end %>
       <% end %>
+      <% if user_has_role_admin? %>
+        <%= link_to history_association_association_path(association, product_id: @product.id), class: 'btn-floating btn-small ' , style: 'top:-20px' do %>
+          <i class="material-icons">history</i>
+        <% end %>
+      <% end %>
     </div>
+
     <div class="card-content center-align">
       <h3 class="p-2">
         <p>
@@ -34,7 +40,7 @@
     </div>
     <div class="card-action center-align">
       x
-      <span class="flow-text"><%= association.proportion.display_normal %> 
+      <span class="flow-text"><%= association.proportion.display_normal %>
         <div class="small-note" style="display: -webkit-inline-box;">
           <%= association.unit %>
         </div>

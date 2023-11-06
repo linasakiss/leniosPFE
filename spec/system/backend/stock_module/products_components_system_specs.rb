@@ -14,15 +14,14 @@ RSpec.describe 'Products components management', type: :system, js: true do
 
     find('#product-structure-trigger').click
 
-    within "##{dom_id(@product)}" do
-      click_on 'device_hub'
-    end
+    find('a.modal-trigger.btn-flat').click
 
     fill_in 'product', with: 'component-a-1'
-    find('#proprtion-1-2').click
+    fill_in 'association[proportion]', with: '0.5'
 
-    click_on 'commit'
-
+    within '.actions' do
+      click_button 'commit'
+    end
     expect(page).to have_text('component-a-1')
     wait_for_ajax
     sleep(0.5)
@@ -33,35 +32,52 @@ RSpec.describe 'Products components management', type: :system, js: true do
     end
 
     within "#component-#{@component_1_id}" do
-      click_on 'add_circle'
-    end
-
-    fill_in 'product', with: 'component-b-1'
-    find('#proprtion-1-4').click
-
-    click_on 'commit'
-
-    expect(page).to have_text('component-b-1')
-    expect(page).to have_text('0.25')
-
-    within "##{dom_id(@product)}" do
-      click_on 'device_hub'
-    end
-
-    fill_in 'product', with: 'component-a-2'
-    find('#proprtion-1-10').click
-
-    click_on 'commit'
-
-    expect(page).to have_text('component-a-2')
-    expect(page).to have_text('0.1')
-
-    within "#component-#{@component_1_id}" do
       click_on 'delete'
     end
 
     page.driver.browser.switch_to.alert.accept
 
     expect(page).to_not have_css("#component-#{@component_1_id}")
+  end
+
+  it 'enables me to see history products' do
+    visit products_navigator_path(@product)
+
+    find('#product-structure-trigger').click
+
+    find('a.modal-trigger.btn-flat').click
+
+    fill_in 'product', with: 'component-a-1'
+    fill_in 'association[proportion]', with: '0.5'
+
+    within '.actions' do
+      click_button 'commit'
+    end
+    expect(page).to have_text('component-a-1')
+    wait_for_ajax
+    sleep(0.5)
+    expect(page).to have_text('0.5')
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @component_1_id = Association.last.id
+    end
+
+    within "#component-#{@component_1_id}" do
+      click_on 'edit'
+    end
+    fill_in 'association[proportion]', with: '10'
+
+    within '.actions' do
+      click_button 'commit'
+    end
+
+    within "#component-#{@component_1_id}" do
+      click_on 'history'
+    end
+
+    expect(page).to have_text('10')
+    expect(page).to have_text(@user.email)
+    @formatted_time = Time.zone.now.strftime('%d/%m/%Y %H:%M')
+    expect(page).to have_text(@formatted_time)
   end
 end

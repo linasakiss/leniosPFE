@@ -651,6 +651,8 @@ fr:
         variable_consumption_description: Côcher si la consommation de cette matière ou consommable est variable. Si cette case est coché l'opérateur de la production sera demander à insérer la consommation de cette matière manuellement lors des declarations.
         wasteable_description: Côcher si ce consommable peut présenter des dechets ou rebuts évitable lors de la production
         wastes: Dechets, Chutes et rebuts
+      history_association:
+        association_history: Historique de l'association
       update:
         alert_association_unlogical: Alert association non logique
         association_updated: L'association a été mis a jour
@@ -691,6 +693,8 @@ fr:
         index: Liste des applications
         new: Nouvelle application
       areas: Opérations de fabrication / Zones
+      association:
+        history: Historique
       batch_groups:
         add_batch_group: Ajouter Groupe des Lots
         index: Groupe de lots
@@ -792,7 +796,7 @@ fr:
       shifts:
         index: Postes / Shifts
       smart_planner:
-        index: Smart Planner
+        index: Planificateur Intelligent
       suppliers:
         index: Fournisseurs
       system_locks:
@@ -811,6 +815,7 @@ fr:
       workorders:
         aps_board: Tableau de planification
         board: Tableau de Production
+        deleted_associations: Composant Supprimé
         deleted_workorder: Ordre de Fabrication Supprimée
         deleted_workorders: Ordres de Fabrication Supprimées
         workorders_history: Historique
@@ -1163,6 +1168,7 @@ fr:
         structure:
           add_component: Ajouter une composante
           clone: Cloner
+          deleted_associations: Composant Supprimé
           product_fix_cost: Cout fix du produit (Matiere premiere)
           title: Structure / Composition
           tooltip:
@@ -2242,6 +2248,7 @@ fr:
         confirm_delete: Voulez-vous vraiment supprimer ce rapport définitivement?
         delete_production: Supprimer La Production
         edit_production: Modifier La Production
+        history: Historique
         machine_panel: Équipe / Temps Opératoire
         panel_heading: Rapport de Production
         performances_panel: Performances
@@ -2362,14 +2369,14 @@ fr:
           update_production: Modifier production
       production_board:
         add_note: Ajouter une notice de production
-        aps_board: Timeline
+        aps_board: Chronologie
         close: Fermer
         deleted_workorder: Ordre de Fabrication Supprimée
         done: Terminé
         in_production: En Production
         note: Notice
         production_notice: Notice de production
-        smart_planner: Smart Planner
+        smart_planner: Planificateur Intelligent
         stock_preview: Aperçu sur les stocks
         tooltip:
           add_downtime: Ajouter un arrêt
@@ -2387,7 +2394,7 @@ fr:
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       schedule_workorder:
-        aps_board: Timeline
+        aps_board: Chronologie
       update:
         notice: O.F Ordonnancé avec succés!
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!

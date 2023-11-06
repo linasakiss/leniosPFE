@@ -1,13 +1,35 @@
 module Backend
   class AssociationsController < BackendController
     before_action :set_association, only: %i[edit update destroy]
+    before_action :set_paper_trail_whodunnit
+    before_action :set_product, only: %i[deleted_associations history_association new]
 
     access_control do
-      allow :administrator, only: %i[new edit create update destroy]
+      allow :administrator, only: %i[new edit create update destroy history_association deleted_associations deleted_association]
+    end
+
+    def user_for_paper_trail
+      current_user.email
+    end
+
+    def deleted_associations
+      product_id = params[:product_id].to_i
+      @deleted_associations = PaperTrail::Version.where(item_type: 'Association', event: 'destroy').select { |v| v.reify.final_product_id == product_id }
+      @associations = @deleted_associations.map(&:reify)
+    end
+
+    def history_association
+      @association = Association.find(params[:id])
+      @versions = @association.versions.reverse
+    end
+
+    def deleted_association
+      version = PaperTrail::Version.find(params[:version_id])
+      @association = version.reify
+      @versions = @association.versions
     end
 
     def new
-      @product = Product.find(params[:product_id]) if params[:product_id]
       @association = @product.final_product_associations.new
     end
 
@@ -58,6 +80,10 @@ module Backend
     end
 
     private
+
+    def set_product
+      @product = Product.find(params[:product_id])
+    end
 
     def set_association
       @association = Association.find(params[:id])

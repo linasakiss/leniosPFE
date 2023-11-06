@@ -267,7 +267,15 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :associations, except: %i[index show]
+      resources :associations, except: %i[index show] do
+        member do
+          get 'history_association'
+        end
+        collection do
+          get ':product_id/deleted_associations', to: 'associations#deleted_associations', as: 'deleted_items'
+          get 'deleted_association', to: 'associations#deleted_association', as: 'deleted_item'
+        end
+      end
       resources :sensors
       resources :energies
       resources :counters

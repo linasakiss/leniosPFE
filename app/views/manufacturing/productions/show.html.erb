@@ -7,6 +7,9 @@
   <div class="center-align print:hidden">
     <%= render 'partials/subnav_link', path: edit_production_path(@production), text: t('.edit_production'), icon_key: 'edit' %>
   </div>
+  <div class="center-align print:hidden">
+    <%= render 'partials/subnav_link', path: history_production_production_path(@production), text: t('.history'), icon_key: 'history' %>
+  </div>
   <div>
     <% if user_has_role_production_admin? %>
       <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
@@ -24,7 +27,7 @@
   </div>
   <div class="panel-body">
     <div class="row grid print:grid-rows-3 print:grid-flow-col grid-cols-1 md:grid-cols-3 gap-4">
-      
+
         <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: @production.product ? link_to(@production.product&.name, products_navigator_path(@production.product)) : 'N/A'%>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.date'), value: @production.translated_date %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.order'), value: @production.order&.customized_number ? link_to(@production.order&.customized_number, order_path(@production.order)) : "N/A"  %>
@@ -42,7 +45,7 @@
           <% end %>
         <% end %>
       <% end %>
-       
+
     </div>
   </div>
 </div>

@@ -3,6 +3,8 @@ class Association < ApplicationRecord
   belongs_to :final_product, class_name: 'Product', inverse_of: 'final_product_associations'
   has_many :allocated_products, dependent: :destroy
 
+  has_paper_trail
+
   validates :component_id, uniqueness: { scope: :final_product_id }
   validates :proportion, presence: true
   # validates :proportion, numericality: { greater_than: 0 }

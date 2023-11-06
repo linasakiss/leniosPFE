@@ -651,6 +651,8 @@ en:
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked, the production operator will be asked to insert the consumption of this material manually during the declarations.
         wasteable_description: Check if this consumable can present avoidable waste or scrap during production
         wastes: Waste, offcuts and scrap
+      history_association:
+        association_history: Association history
       update:
         alert_association_unlogical: Alert not logical association
         association_updated: The association has been updated
@@ -691,6 +693,8 @@ en:
         index: List of apps
         new: New app
       areas: Manufacturing operations / Areas
+      association:
+        history: History
       batch_groups:
         add_batch_group: Add Batch Group
         index: Batch Group
@@ -811,6 +815,7 @@ en:
       workorders:
         aps_board: Planning board
         board: Production Board
+        deleted_associations: Deleted component
         deleted_workorder: Deleted workorder
         deleted_workorders: Deleted workorders
         workorders_history: Workorders History
@@ -1163,6 +1168,7 @@ en:
         structure:
           add_component: Add a component
           clone: Clone
+          deleted_associations: Deleted component
           product_fix_cost: Fixed cost of the product (Raw material)
           title: Structure / composition
           tooltip:
@@ -2242,6 +2248,7 @@ en:
         confirm_delete: Are you sure you want to permanently delete this report?
         delete_production: Delete Production
         edit_production: Modify Production
+        history: History
         machine_panel: Machine / Operator / Team
         panel_heading: Production Report No.
         performances_panel: Performance

@@ -16,11 +16,23 @@
         <tbody>
           <% deleted_items.each do |item| %>
             <tr>
-              <td><%= item.reify&.name || item.reify&.number %></td>
+              <td>
+                <% if obj == :name %>
+                  <% value = item.reify.name %>
+                <% elsif obj.present? && item.reify.respond_to?(obj) %>
+                  <% value = item.reify.send(obj).name %>
+                <% end %>
+                <%= value %>
+              </td>
+<<<<<<< HEAD
+              <td><%= item.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+=======
+
               <td><%= item.created_at.strftime('%d/%m/%Y') %></td>
+>>>>>>> beeae3e860e68f4719152782ed84f435767c0434
               <td><%= item.event %></td>
               <td><%= item.whodunnit %></td>
-           <td><%= link_to t('.view_history'), send(path, item.id, version_id: item.id),  class: 'btn history-link' %></td>
+              <td><%= link_to t('.view_history'), send(path, item.id, version_id: item.id ),  class: 'btn history-link' %></td>
           <% end %>
         </tbody>
       </table>
