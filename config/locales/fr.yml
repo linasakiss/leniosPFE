@@ -782,6 +782,7 @@ fr:
       products:
         add_price: Ajouter un Prix
         choose_product: Choisir un Article
+        deleted_product: Produit supprimé
         edit: Modifier
         import_products: Importer
         index: Articles
@@ -1125,9 +1126,11 @@ fr:
       header:
         action: Action de stock
         delete: Supprimer
+        history: Historique
       index:
         add_product: Ajouter un Article
         all: Tous
+        deleted_products: Produits supprimés
         filters: Filtres
         final_product: Produit fini
         import_articles: Importer des produits par fichier xls ou csv
@@ -2345,7 +2348,7 @@ fr:
           date: Date
           destroyed: Supprimé
           from: De
-          history: historique
+          history: Historique
           status: Etat
           to: À
           updated: Mise à jour
@@ -2817,6 +2820,7 @@ fr:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article
         close: Fermer
+        deleted_products: Produits supprimés
         import_articles: Importer des produits par fichier xls ou csv
         new_product_link: Ajouter un Article
         no_products: Vous n'avez pas d'articles.

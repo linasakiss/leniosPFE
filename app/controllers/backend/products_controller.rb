@@ -1,5 +1,6 @@
 module Backend
   class ProductsController < BackendController
+    before_action :set_paper_trail_whodunnit
     before_action :check_admin_permissions!, only: %i[edit update destroy destroy_characteristic]
     before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture estimation]
     before_action :decorate_product, only: %i[show edit update]
@@ -13,6 +14,26 @@ module Backend
       @pure_product = Product.find(params[:id])
       @association = Association.new
       @production = @product.productions.new
+    end
+
+    def user_for_paper_trail
+      current_user.email
+    end
+
+    def deleted_products
+      @deleted_products = PaperTrail::Version.where(item_type: 'Product', event: 'destroy')
+      @products = @deleted_products.map(&:reify)
+    end
+
+    def deleted_product
+      version = PaperTrail::Version.find(params[:version_id])
+      @product = version.reify
+      @versions = @product.versions
+    end
+
+    def history_product
+      @product = Product.find(params[:id])
+      @versions = @product.versions.reverse
     end
 
     def new

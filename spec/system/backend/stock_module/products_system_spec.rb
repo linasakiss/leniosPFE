@@ -46,8 +46,23 @@ RSpec.describe 'Products management', type: :system do
 
   it 'enables me to delete products' do
     visit products_path
-    click_on 'delete'
+    click_link "delete_button_#{@product.id}"
 
     expect(page).to_not have_text(@product.name)
+  end
+
+  it 'enables me to see history products' do
+    visit "/products/#{@product.id}"
+    click_on 'edit'
+    fill_in 'product[name]', with: 'Modified Article'
+    check 'product[is_component]'
+    click_button 'Modifier ce(tte) Article'
+
+    visit products_path
+    click_link "history_button_#{@product.id}"
+    expect(page).to have_text('Modified Article')
+    expect(page).to have_text(@user.email)
+    @formatted_time = Time.zone.now.strftime('%d/%m/%Y %H:%M')
+    expect(page).to have_text(@formatted_time)
   end
 end

@@ -3,13 +3,14 @@ class Product < ApplicationRecord
 
   attr_accessor :order_time
 
+  has_paper_trail
+
   attribute :max_producable_quantity, default: 0
   attribute :max_producable_quantity_planned, default: 0
   attribute :max_producable_quantity_stock, default: 0
   attribute :unavailable_to_produce, default: false
   attribute :cached_total_demand_quantity, default: 0
   attribute :cached_planned_quantity
-
   attribute :temporary_reserved_quantity, default: 0
 
   default_scope { order('is_final_product DESC NULLS LAST, name ASC') }

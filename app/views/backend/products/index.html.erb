@@ -7,8 +7,9 @@
     <%= render 'partials/subnav_search', path: products_path %>
     <%= render 'partials/pages_toggle', paths: [overview_products_navigator_index_path, products_path], icons: ['featured_video', 'format_list_bulleted'] %>
 
-    <div class="grid grid-cols-2">
+    <div class="grid grid-cols-3">
         <%= render 'partials/subnav_link', path: new_product_path, text: t('.add_product'), icon_key: 'add' %>
+        <%= render  'partials/subnav_link', path: deleted_products_product_path(@products), text: t('.deleted_products'), icon_key: 'delete' %>
         <%= link_to icon('upload'), new_products_import_path, class: "btn-floating waves-effect waves-light btn ml-2 tooltipped", "data-position": "bottom", "data-tooltip": t('.import_articles') %>
     </div>
 <% end %>
@@ -45,7 +46,7 @@
     </div>
     <div class="panel-heading">
         <h4><%= t('.panel_heading') %><span class="badge">total  <%= @products.count %></span></h4>
- 
+
         <div class="action-box">
             <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless Product.any? }" %>
         </div>

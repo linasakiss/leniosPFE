@@ -782,6 +782,7 @@ en:
       products:
         add_price: Add Price
         choose_product: Choose an Item
+        deleted_product: Deleted product
         edit: Edit
         import_products: Import
         index: Items
@@ -1125,9 +1126,11 @@ en:
       header:
         action: Inventory actions
         delete: Delete
+        history: History
       index:
         add_product: Add Item
         all: All
+        deleted_products: Deleted products
         filters: Filters
         final_product: Finished product
         import_articles: Import products by xls or csv file
@@ -2817,6 +2820,7 @@ en:
         add_product: Add Item
         choose_a_product: Please Select Item
         close: Close
+        deleted_products: Deleted products
         import_articles: Import products by xls or csv file
         new_product_link: Add Item
         no_products: You have no articles.

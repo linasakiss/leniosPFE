@@ -254,6 +254,9 @@ Rails.application.routes.draw do
           delete 'destroy_properties', on: :member
         end
         member do
+          get 'history_product'
+          get 'deleted_products', to: 'products#deleted_products', as: :deleted_products
+          get 'deleted_product', to: 'products#deleted_product', as: :deleted_product
           get 'prices/buy/new', to: 'prices#new_buy'
           get 'price_history'
           delete 'destroy_characteristic'

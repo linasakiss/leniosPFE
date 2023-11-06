@@ -782,6 +782,7 @@ pt:
       products:
         add_price: Adicionar preço
         choose_product: Escolha um item
+        deleted_product: Produto excluído
         edit: Editar
         import_products: Importar
         index: Itens
@@ -1125,9 +1126,11 @@ pt:
       header:
         action: ação de ações
         delete: Deletar
+        history: Histórico
       index:
         add_product: Adicionar Item
         all: Tudo
+        deleted_products: Produtos descontinuados
         filters: Filtros
         final_product: Produto final
         import_articles: Importar produtos por arquivo xls ou csv
@@ -2817,6 +2820,7 @@ pt:
         add_product: Adicionar Item
         choose_a_product: Selecione o item
         close: Perto
+        deleted_products: Produtos descontinuados
         import_articles: Importar produtos por arquivo xls ou csv
         new_product_link: Adicionar Item
         no_products: Você não tem artigos.
