@@ -818,7 +818,19 @@ fr:
       costum_update_title:
         submit_text: Valider
       customized_title:
+        custom_title: BI personnalisé
+        daily_production: Production journaliere
+        goals_title: Planification & Objectifs
+        inventory_title: BI Stock
+        monthly_goal_rate: Taux de réalisation des objectifs mensuels
         notice: Titre mis à jour avec succès
+        ordered_produced_delivered: Quantite. Commandé / Planifié / Produit / Livré
+        orders_title: Commandes / Ventes
+        production_per_family: Production par famille d'objets
+        production_per_operator: Production par équipe / opérateur
+        production_title: BI Production
+        title: Production journaliere par Ligne / machine
+        topdowntime: Principaux temps d'arrêt
       edit:
         back: Retour
         edit_company: Modifier la configuration de la société
@@ -1563,25 +1575,6 @@ fr:
           orders_per_operator_quantite: Commandes par opérateur (Quantité)
           orders_per_operator_valeur: Commandes par opérateur (Valeur)
     pages:
-      index:
-        daily_production: Production journaliere
-        monthly_goal_rate: Taux de réalisation des objectifs mensuels
-        ordered_produced_delivered: Quantite. Commandé / Planifié / Produit / Livré
-        production_per_family: Production par famille d'objets
-        production_per_operator: Production par équipe / opérateur
-        title: Production journaliere par Ligne / machine
-        topdowntime: Principaux temps d'arrêt
-      navigation:
-        custom:
-          title: BI personnalisé
-        goals:
-          title: Planification & Objectifs
-        inventory:
-          title: BI Stock
-        orders:
-          title: Commandes / Ventes
-        production:
-          title: BI Production
       subnav:
         since: Depuis
         till: Jusqu'au

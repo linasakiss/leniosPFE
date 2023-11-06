@@ -818,7 +818,19 @@ en:
       costum_update_title:
         submit_text: Validate
       customized_title:
+        custom_title: Custom BI
+        daily_production: Daily Production
+        goals_title: Goals
+        inventory_title: BI Stock
+        monthly_goal_rate: Monthly target achievement rate
         notice: Title updated successfully
+        ordered_produced_delivered: Qty. Ordered / Planned / Produced / Delivered
+        orders_title: Orders / Sales
+        production_per_family: Production by item family
+        production_per_operator: Production by Team / Operator
+        production_title: BI Production
+        title: Daily production per Line / Machine
+        topdowntime: Main downtimes
       edit:
         back: Return
         edit_company: Edit company configuration
@@ -1563,25 +1575,6 @@ en:
           orders_per_operator_quantite: Orders by operator (Quantity)
           orders_per_operator_valeur: Orders by operator (Value)
     pages:
-      index:
-        daily_production: Daily Production
-        monthly_goal_rate: Monthly target achievement rate
-        ordered_produced_delivered: Qty. Ordered / Planned / Produced / Delivered
-        production_per_family: Production by item family
-        production_per_operator: Production by Team / Operator
-        title: Daily production per Line / Machine
-        topdowntime: Main downtimes
-      navigation:
-        custom:
-          title: Custom BI
-        goals:
-          title: Goals
-        inventory:
-          title: BI Stock
-        orders:
-          title: Orders / Sales
-        production:
-          title: BI Production
       subnav:
         since: Since
         till: Until

@@ -164,7 +164,8 @@
                     <%= f.label t('.defective_quantity'), class: 'active' %>
                   <% else %>
                     <%= f.label @current_company.defective_quantity, class: 'active' %>
-                  <% end %>                </div>
+                  <% end %>
+                </div>
               <% end %>
               <% if @reference.reports_production_non_conformity_weight == true %>
                 <div class="input-field" style="margin-bottom: 0px;">
@@ -174,7 +175,8 @@
                     <%= f.label t('.defective_weight_kg'), class: 'active' %>
                   <% else %>
                     <%= f.label @current_company.defective_weight_kg, class: 'active' %>
-                  <% end %>                </div>
+                  <% end %>
+                </div>
               <% end %>
             </div>
           </li>

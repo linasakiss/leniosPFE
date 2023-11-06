@@ -818,7 +818,19 @@ pt:
       costum_update_title:
         submit_text: Validar
       customized_title:
+        custom_title: BI personalizado
+        daily_production: Produção diária
+        goals_title: Metas
+        inventory_title: Estoque BI
+        monthly_goal_rate: Taxa de realização da meta mensal
         notice: Título atualizado com sucesso
+        ordered_produced_delivered: Qtd. Encomendado / Planejado / Produzido / Entregue
+        orders_title: Pedidos / Vendas
+        production_per_family: Produção por família de itens
+        production_per_operator: Produção por Equipe / Operador
+        production_title: Produção de BI
+        title: Produção diária por Linha/Máquina
+        topdowntime: Principais paradas
       edit:
         back: Retornar
         edit_company: Modificar a configuração da empresa
@@ -1563,25 +1575,6 @@ pt:
           orders_per_operator_quantite: Encomendas por operador (Quantidade)
           orders_per_operator_valeur: Encomendas por operadores (Valor)
     pages:
-      index:
-        daily_production: Produção diária
-        monthly_goal_rate: Taxa de realização da meta mensal
-        ordered_produced_delivered: Qtd. Encomendado / Planejado / Produzido / Entregue
-        production_per_family: Produção por família de itens
-        production_per_operator: Produção por Equipe / Operador
-        title: Produção diária por Linha/Máquina
-        topdowntime: Principais paradas
-      navigation:
-        custom:
-          title: BI personalizado
-        goals:
-          title: Metas
-        inventory:
-          title: Estoque BI
-        orders:
-          title: Pedidos / Vendas
-        production:
-          title: Produção de BI
       subnav:
         since: Desde
         till: Até

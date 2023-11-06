@@ -12,7 +12,7 @@
           <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
             <div>
               <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= render '/backend/companies/customized_title' , key: :orders_title, text: t('.orders.title'), link: bi_ordering_overview_path(since: params[:since], till: params[:till]) %>
+                <%= render '/backend/companies/customized_title' , key: :orders_title, link: bi_ordering_overview_path(since: params[:since], till: params[:till]) %>
               </h2>
             </div>
           </div>
@@ -31,7 +31,7 @@
           <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
             <div>
               <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= render '/backend/companies/customized_title' , key: :production_title, text: t('.production.title'), link: bi_manufacturing_products_path(since: params[:since], till: params[:till], current: params[:current]) %>
+                <%= render '/backend/companies/customized_title' , key: :production_title, link: bi_manufacturing_products_path(since: params[:since], till: params[:till], current: params[:current]) %>
               </h2>
             </div>
           </div>
@@ -50,7 +50,7 @@
           <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
             <div>
               <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= render '/backend/companies/customized_title' , key: :inventory_title, text: t('.inventory.title'), link: bi_stock_warehouses_path(since: params[:since], till: params[:till]) %>
+                <%= render '/backend/companies/customized_title' , key: :inventory_title, link: bi_stock_warehouses_path(since: params[:since], till: params[:till]) %>
               </h2>
             </div>
           </div>
@@ -69,7 +69,7 @@
           <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
             <div>
               <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-                <%= render '/backend/companies/customized_title' , key: :goals_title, text: t('.goals.title'), link: bi_goals_path(since: params[:since], till: params[:till]) %>
+                <%= render '/backend/companies/customized_title' , key: :goals_title, link: bi_goals_path(since: params[:since], till: params[:till]) %>
               </h2>
             </div>
           </div>
@@ -87,7 +87,7 @@
         <div class="relative w-[768px] p-4 md:p-6 flex flex-col justify-between items-start">
           <div>
             <h2 class="w-full text-2xl font-semibold tracking-tight text-white">
-              <%= render '/backend/companies/customized_title' , key: :custom_title, text: t('.custom.title'), link: bi_custom_bi_dashboards_path %>
+              <%= render '/backend/companies/customized_title' , key: :custom_title, link: bi_custom_bi_dashboards_path %>
             </h2>
           </div>
         </div>

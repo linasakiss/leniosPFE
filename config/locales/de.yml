@@ -818,7 +818,19 @@ de:
       costum_update_title:
         submit_text: Validieren
       customized_title:
+        custom_title: Personalisiertes Dashboard
+        daily_production: Tägliche Produktion
+        goals_title: Ziele
+        inventory_title: BI Bestände
+        monthly_goal_rate: Monatliche Zielerreichungsquote
         notice: Titel erfolgreich aktualisiert
+        ordered_produced_delivered: Menge Bestellt / Geplant / Produziert / Geliefert
+        orders_title: Bestellungen / Verkäufe
+        production_per_family: Produktion pro Kategorie
+        production_per_operator: Produktion pro Schicht / Operator
+        production_title: BI Produktion
+        title: Tägliche Produktion per Linie / Maschine
+        topdowntime: Top Ausfallzeiten
       edit:
         back: Zurück
         edit_company: Ändern Sie die Konfiguration des Unternehmens
@@ -1563,25 +1575,6 @@ de:
           orders_per_operator_quantite: Aufträge nach Betreiber (Menge)
           orders_per_operator_valeur: Bestellungen durch Operatoren (Wert)
     pages:
-      index:
-        daily_production: Tägliche Produktion
-        monthly_goal_rate: Monatliche Zielerreichungsquote
-        ordered_produced_delivered: Menge Bestellt / Geplant / Produziert / Geliefert
-        production_per_family: Produktion pro Kategorie
-        production_per_operator: Produktion pro Schicht / Operator
-        title: Tägliche Produktion per Linie / Maschine
-        topdowntime: Top Ausfallzeiten
-      navigation:
-        custom:
-          title: Personalisiertes Dashboard
-        goals:
-          title: Ziele
-        inventory:
-          title: BI Bestände
-        orders:
-          title: Bestellungen / Verkäufe
-        production:
-          title: BI Produktion
       subnav:
         since: Von
         till: Bis
