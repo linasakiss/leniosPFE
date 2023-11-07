@@ -529,6 +529,7 @@ Rails.application.routes.draw do
     namespace :api do
       namespace :v1 do
         get 'ping', to: 'base#ping'
+        post 'register_make_webhook', to: 'base#register_make_webhook'
         resources :productions do
           resources :consumed_articles
         end

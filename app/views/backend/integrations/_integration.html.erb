@@ -1,8 +1,8 @@
 <% integration = Integration.find_by(type: integration_name) %>
-<div class="p-6 max-w-sm bg-white rounded-xl border border-gray-200 shadow-md dark:bg-darkelement dark:border-darkborder relative">
+<div class="p-6 bg-white rounded-xl border border-gray-200 shadow-md dark:bg-darkelement dark:border-darkborder relative">
   <%= integration_status_badge(integration&.status) %>
   <div class="p-1 my-2">
-    <%= image_tag "backend/integrations/#{integration_name.downcase}.png", width: '200' %>
+    <%= image_tag "backend/integrations/#{integration_name.downcase}.png", width: '180' %>
   </div>
   
   <a href="#">

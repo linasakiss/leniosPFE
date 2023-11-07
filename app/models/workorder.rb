@@ -33,6 +33,7 @@ class Workorder < ApplicationRecord
 
   before_save :assign_current_operation
 
+  after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
 
   def current_company
@@ -162,6 +163,10 @@ class Workorder < ApplicationRecord
 
   def on_update_integrations_callbacks
     Integration.on_update_callbacks(self)
+  end
+
+  def on_create_integrations_callbacks
+    Integration.on_create_callbacks(self)
   end
 
   def reschedule_following_workorders

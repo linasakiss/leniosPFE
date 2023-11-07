@@ -10,20 +10,20 @@ class Integration < ApplicationRecord
   scope :active, -> { where(status: :active) }
 
   def self.on_update_callbacks(model_instance)
-    Odoo.active.each do |integration|
-      Delayed::Job.enqueue(Integrations::OnUpdateCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id))
+    Integration.active.each do |integration|
+      Delayed::Job.enqueue(Integrations::OnUpdateCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id)) unless integration.instance_of?(::Quermes)
     end
   end
 
   def self.on_create_callbacks(model_instance)
-    Odoo.active.each do |integration|
-      Delayed::Job.enqueue(Integrations::OnCreateCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id))
+    Integration.active.each do |integration|
+      Delayed::Job.enqueue(Integrations::OnCreateCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id)) unless integration.instance_of?(::Quermes)
     end
   end
 
   def self.on_destroy_callbacks(model_instance)
-    Odoo.active.each do |integration|
-      Delayed::Job.enqueue(Integrations::OnDestroyCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id))
+    Integration.active.each do |integration|
+      Delayed::Job.enqueue(Integrations::OnDestroyCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id)) unless integration.instance_of?(::Quermes)
     end
   end
 

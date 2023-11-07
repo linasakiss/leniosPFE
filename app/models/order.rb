@@ -28,8 +28,8 @@ class Order < ApplicationRecord
   validates :number, uniqueness: true
   validates :reference, uniqueness: { allow_blank: true }
 
-  after_commit :assign_number_and_status, on: :create
-  after_commit :update_portal_order, on: :update
+  after_commit :assign_number_and_status, :on_create_integrations_callbacks, on: :create
+  after_commit :update_portal_order, :on_update_integrations_callbacks, on: :update
 
   enum step: { 'pending' => 0, 'production' => 1, 'stocked' => 2, 'delivered' => 3, 'archived' => 4 }
 
@@ -57,6 +57,14 @@ class Order < ApplicationRecord
 
   def delivery_geolocation_maps_link
     "http://www.google.com/maps/place/#{delivery_geolocation}"
+  end
+
+  def on_update_integrations_callbacks
+    Integration.on_update_callbacks(self)
+  end
+
+  def on_create_integrations_callbacks
+    Integration.on_create_callbacks(self)
   end
 
   def self.filtred_params(params)

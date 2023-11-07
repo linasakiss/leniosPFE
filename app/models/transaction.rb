@@ -22,7 +22,8 @@ class Transaction < ApplicationRecord
 
   after_commit :generate_batch_codes, on: %i[create update]
   after_commit :calculate_goals_current_achievement, on: %i[create update destroy]
-  after_commit :update_counts, on: %i[create]
+  after_commit :update_counts, :on_create_integrations_callbacks, on: %i[create]
+  after_commit :on_update_integrations_callbacks, on: %i[update]
 
   before_update :update_counts_on_update
 
@@ -40,6 +41,14 @@ class Transaction < ApplicationRecord
 
   def current_company
     @current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
+  def on_update_integrations_callbacks
+    Integration.on_update_callbacks(self)
+  end
+
+  def on_create_integrations_callbacks
+    Integration.on_create_callbacks(self)
   end
 
   def generate_batch_codes

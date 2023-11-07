@@ -423,6 +423,10 @@ pt:
           attributes:
             name:
               exists_already: Já existe
+        make:
+          attributes:
+            username:
+              not_valid: é inválido, crie um aplicativo privado no Leanios e adicione uma api_key e uma senha válidas.
         odoo:
           attributes:
             password:
@@ -961,6 +965,7 @@ pt:
         active: Permitir ?
         configure: Configurar
         description:
+          make: Automatize seus processos e integre qualquer aplicação com o Make.
           odoo: Integre e sincronize seus dados Odoo com Leanios.
           quermes: Integre e conecte suas impressoras com Leanios.
         integrate: Integrar

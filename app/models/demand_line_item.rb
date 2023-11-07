@@ -16,9 +16,14 @@ class DemandLineItem < ApplicationRecord
   enum status: { open: 0, closed: 1 }
 
   after_commit :update_or_create_workorder, :update_sell_price, :update_line_item_total_sell_price, on: %i[create update]
+  after_commit :on_update_integrations_callbacks, on: :update
 
   store_attributes :data do
     unit_sell_price Float, default: 0
+  end
+
+  def on_update_integrations_callbacks
+    Integration.on_update_callbacks(order) if order
   end
 
   def self.filtred_params(params)

@@ -8,6 +8,7 @@
   "product_name": <%= production_2.product_name.to_json %>,
   "product_ref": <%= production_2.product_ref.to_json %>,
   "machine_id": <%= production_2.machine_id.to_json %>,
+  "machine_ref": <%= @production.machine&.reference&.to_json %>,
   "quantity": <%= production_2.quantity.to_json %>,
   "total_weight": <%= production_2.total_weight.to_json %>,
   "unit_weight": <%= production_2.unit_weight.to_json %>,
@@ -17,7 +18,9 @@
   "duration": <%= production_2.duration.to_json %>,
   "labor_time": <%= production_2.labor_time.to_json %>,
   "order_id": <%= production_2.order_id.to_json %>,
+  "order_ref": <%= @production.order&.reference.to_json %>,
   "workorder_id": <%= production_2.workorder_id.to_json %>,
+  "workorder_ref": <%= @production.workorder&.reference.to_json %>,
   "consumed_articles": [],
   "custom_properties": {}
 }

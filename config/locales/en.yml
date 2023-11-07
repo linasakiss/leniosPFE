@@ -423,6 +423,10 @@ en:
           attributes:
             name:
               exists_already: Already exists
+        make:
+          attributes:
+            username:
+              not_valid: App credentials are not valid, create a custom app in Leanios and add a valid api_key and password.
         odoo:
           attributes:
             password:
@@ -961,6 +965,7 @@ en:
         active: Enable ?
         configure: Configure
         description:
+          make: Automate your processes and integrate any application with Make.
           odoo: Integrate and sync your odoo data with Leanios.
           quermes: Integrate and connect your printers with Leanios.
         integrate: Integrate

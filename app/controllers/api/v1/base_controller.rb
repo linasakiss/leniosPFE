@@ -4,6 +4,29 @@ module Api
       def ping
         render json: { 'status': 'ok' }, status: :ok
       end
+
+      def register_make_webhook
+        make = Make.active.first
+        if make&.update(make_params)
+          render json: { 'status': 'ok' }, status: :ok
+        else
+          render json: { 'error': "Make integration Not active in Leanios. \n #{make&.errors&.full_messages}" }, status: :unprocessable_entity
+        end
+      end
+
+      private
+
+      def make_params
+        params.require(:base).permit(
+          :production_created_updated_web_hook_url,
+          :transaction_created_web_hook_url,
+          :transaction_updated_web_hook_url,
+          :workorder_created_web_hook_url,
+          :workorder_updated_web_hook_url,
+          :order_created_web_hook_url,
+          :order_updated_web_hook_url
+        )
+      end
     end
   end
 end
