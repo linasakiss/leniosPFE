@@ -343,7 +343,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(bad_parts_count: 5, machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      last_production = Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -375,8 +375,8 @@ describe '/api/v1/ot_counter', type: :request do
       post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
       ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
       ot_count_client.call if @machine.connected == true
-      duration = (params[2][:timestamp] - production_timestamp) / 3600 + last_production.duration
       last_production = Production.last
+      duration = (params[2][:timestamp] - production_timestamp) / 3600 + last_production.duration
       expect(last_production.defective_quantity).to eq(28)
       expect(@sensor.reload.bad_parts_count).to eq(28)
       expect(Production.last.duration).to eq(duration)

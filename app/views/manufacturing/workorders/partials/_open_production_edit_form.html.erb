@@ -27,9 +27,15 @@
           <%= f.label :number, class: 'active' %>
         </div>
         <br>
-        <div class="input-field w-fit mx-auto">
-          <%= f.label :quantity, class: 'active' %>
-          <%= f.number_field :quantity, class: '!text-2xl' %>
+        <div class="grid grid-cols-2">
+          <div class="input-field w-fit mx-auto">
+            <%= f.label :quantity, class: 'active' %>
+            <%= f.number_field :quantity, class: '!text-2xl' %>
+          </div>
+          <div class="input-field w-fit mx-auto">
+            <%= f.label :defective_quantity, class: 'active' %>
+            <%= f.number_field :defective_quantity, class: '!text-2xl' %>
+          </div>
         </div>
         <div class="input-field">
           <%= f.collection_select :workorder_id, @workorders, :id, :name, { prompt: t('.choose_workrorder') }, { class: 'select2 browser-default', required: true  } %>
