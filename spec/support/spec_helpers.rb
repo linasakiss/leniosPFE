@@ -271,6 +271,19 @@ module SpecHelpers
     end
   end
 
+  def seed_area(params = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @area = create(:area, params)
+    end
+  end
+
+  def seed_areas
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @area1 = create(:area)
+      @area2 = create(:area)
+    end
+  end
+
   def seed_machine_with_area
     Apartment::Tenant.switch(@current_company.subdomain) do
       @machine = create(:area)

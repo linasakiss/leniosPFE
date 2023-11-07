@@ -22,7 +22,7 @@
       <%= f.collection_select :shift_id, Shift.undeleted_shift, :id, :name, prompt: true %>
     </div>
 
-    <div class="input-field " >
+    <div class="input-field", id="team_area_id" >
       <i class="material-icons prefix">view_module</i>
       <%= f.label :area, class: 'active' %>
       <%= f.collection_select :area_id, Area.all, :id, :name, prompt: true %>

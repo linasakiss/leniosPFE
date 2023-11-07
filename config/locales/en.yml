@@ -1995,7 +1995,7 @@ en:
         notice: Area created successfully!
       destroy:
         alert: An error has occurred.
-        notice: Erea has been successfully deleted
+        notice: Area has been successfully deleted
       edit:
         back: Back
         edit_area: Edit Area
@@ -2006,8 +2006,8 @@ en:
         back: Back
         panel_heading: Add new Area
       update:
-        alert: A problem has occurred, the Erea has not been modified
-        notice: Era has been changed successfully
+        alert: A problem has occurred, the Area has not been modified
+        notice: Area has been changed successfully
     dashboard_panels:
       create:
         alert: Unable to create
