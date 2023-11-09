@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
 	<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-	<%= bc_link t('backend.breadcrumb.areas'), areas_path %>
+	<%= bc_link @current_company.areas.blank? ? t('backend.breadcrumb.areas') : @current_company.areas, areas_path %>
 	<%= bc_link @area.name %>
 	<%= bc_link t('backend.breadcrumb.edit') %>
 <% end %>
@@ -10,7 +10,7 @@
 	<div class="col s12 m6 offset-m3">
 		<div class="panel">
 			<div class="panel-heading">
-				<h4 ><%= render '/backend/companies/customized_title' , key: :edit_area, text: t('.edit_area') %></h4>
+			  <%= @current_company.areas.blank? ? t('.edit_area') : @current_company.areas %>
 			</div>
 			<div class="panel-body">
 				<%= render 'form', area: @area %>

@@ -1,6 +1,6 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link t('backend.breadcrumb.areas') %>
+    <%= bc_link @current_company.areas.blank? ? t('backend.breadcrumb.areas') : @current_company.areas %>
 <% end %>
 
 <%= render 'manufacturing/machines/tabs_headers'%>

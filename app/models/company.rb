@@ -131,14 +131,13 @@ class Company < ApplicationRecord
     production_per_family String, default: ''
     topdowntime String, default: ''
     title String, default: ''
-    areas String, default: ''
-    edit_area String, default: ''
   end
 
   store_attributes :production_waste_titles do
     defective_quantity String, default: ''
     defective_weight_kg String, default: ''
     global_waste String, default: ''
+    areas String, default: ''
   end
 
   def current_active_subscription

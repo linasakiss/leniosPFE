@@ -19,7 +19,9 @@ module Supply
       end
     end
 
-    def show; end
+    def show
+      @transaction = Transaction.joins(batch: :supplier).where(suppliers: { id: @supplier.id })
+    end
 
     def edit; end
 

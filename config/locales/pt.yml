@@ -324,8 +324,12 @@ pt:
         contact_name: Nome de contato
         email: E-mail
         name: nome da empresa
+        number: Número
         portal_url: Link do portal/loja
+        product: Produtos
+        quantity: Quantidade
         telephone: Telefone
+        warehouse_id: Armazém
       team:
         area: Operação/área fabril
         id: Num.
@@ -2904,9 +2908,11 @@ pt:
       new:
         back: Retornar
       show:
+        all_warehouses: Todos os entrepostos
         confirm_delete: Tem certeza de que deseja excluir este provedor?
         delete_supplier: Excluir fornecedor
         panel_heading: Informação do fornecedor
+        supplier_transaction: Transação de fornecedor
       update:
         alert: Ocorreu um problema, o fornecedor não foi modificado
         notice: Fornecedor alterado com sucesso

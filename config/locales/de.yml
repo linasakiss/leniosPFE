@@ -324,8 +324,12 @@ de:
         contact_name: Name des Kontakts
         email: E-Mail
         name: Firmenname
+        number: Nummer
         portal_url: Portal / Shop-Link
+        product: Produkt
+        quantity: Menge
         telephone: Telefon
+        warehouse_id: Lagerhaus
       team:
         area: Produktionsbetrieb/Bereich
         id: Num.
@@ -2904,9 +2908,11 @@ de:
       new:
         back: Zurück
       show:
+        all_warehouses: Alle Lagerhäuser
         confirm_delete: Sind Sie sicher, dass Sie diesen Lieferanten löschen möchten?
         delete_supplier: Lieferanten löschen
         panel_heading: Lieferanteninformationen
+        supplier_transaction: Lieferanten-Transaktion
       update:
         alert: Ein Problem ist aufgetreten, der Lieferant wurde nicht geändert
         notice: Der Lieferant wurde erfolgreich gewechselt

@@ -324,8 +324,12 @@ fr:
         contact_name: Nom du contact
         email: E-mail
         name: Nom de la société
+        number: Numéro
         portal_url: Lien du portail / shop
+        product: Produit
+        quantity: Quantité
         telephone: téléphone
+        warehouse_id: Entrepôt
       team:
         area: Opération fabrication / Zone
         id: Num.
@@ -2904,9 +2908,11 @@ fr:
       new:
         back: Retour
       show:
+        all_warehouses: Tous les entrepôts
         confirm_delete: Êtes vous sûre de supprimer ce Fournisseur?
         delete_supplier: Supprimer Fournisseur
         panel_heading: Information Fournisseur
+        supplier_transaction: Transaction fournisseur
       update:
         alert: Un problèmee est survenu, le fournisseur n'a pas été modifié
         notice: Fournisseur a été modifié avec succès

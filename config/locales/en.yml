@@ -324,8 +324,12 @@ en:
         contact_name: Contact Name
         email: E-mail
         name: Company Name
+        number: Number
         portal_url: Portal / shop link
+        product: Product
+        quantity: Quantity
         telephone: telephone
+        warehouse_id: Warehouse
       team:
         area: Manufacturing operation / Area
         id: Num.
@@ -2904,9 +2908,11 @@ en:
       new:
         back: Return
       show:
+        all_warehouses: All warehouses
         confirm_delete: Are you sure you want to delete this Provider?
         delete_supplier: Delete Supplier
         panel_heading: Supplier Information
+        supplier_transaction: Supplier transaction
       update:
         alert: A problem has occurred, the supplier has not been modified
         notice: Supplier changed successfully

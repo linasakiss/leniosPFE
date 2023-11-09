@@ -12,51 +12,132 @@
 <% end %>
 
 <div class="panel">
-    <div class="panel-heading">
-        <h4><%= t('.panel_heading') %></h4>
-        <div class="action-box">
-          <%= link_to icon('delete'), @supplier, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>
+  <div class="panel-heading">
+    <h4><%= t('.panel_heading') %></h4>
+    <div class="action-box">
+      <%= link_to icon('delete'), @supplier, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2" %>
+    </div>
+    <div class="action-box">
+      <%= link_to icon('edit'), edit_supplier_path(@supplier), class: "btn-floating" %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+        <div class="col m6 s12">
+            <dl class="info-caption">
+                <dt><%= @supplier.name %></dt>
+                <dd><%= t('activerecord.attributes.supplier.name') %></dd>
+            </dl>
         </div>
-        <div class="action-box">
-          <%= link_to icon('edit'), edit_supplier_path(@supplier), class: "btn-floating" %>
+        <div class="col m6 s12">
+            <dl class="info-caption">
+                <dt><%= @supplier.contact_name %></dt>
+                <dd><%= t('activerecord.attributes.supplier.contact_name') %></dd>
+            </dl>
         </div>
     </div>
-    <div class="panel-body">
-        <div class="row">
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @supplier.name %></dt>
-                    <dd><%= t('activerecord.attributes.supplier.name') %></dd>
-                </dl>
-            </div>
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @supplier.contact_name %></dt>
-                    <dd><%= t('activerecord.attributes.supplier.contact_name') %></dd>
-                </dl>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @supplier.email %></dt>
-                    <dd><%= t('activerecord.attributes.supplier.email') %></dd>
-                </dl>
-            </div>
-            <div class="col m6 s12">
-                <dl class="info-caption">
-                    <dt><%= @supplier.telephone %></dt>
-                    <dd><%= t('activerecord.attributes.supplier.telephone') %></dd>
-                </dl>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col m12 s12">
-                <dl class="info-caption">
-                    <dt><%= link_to @supplier.portal_url, @supplier.portal_url %></dt>
-                    <dd><%= t('activerecord.attributes.supplier.portal_url') %></dd>
-                </dl>
-            </div>
-        </div>
+    <div class="row">
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @supplier.email %></dt>
+          <dd><%= t('activerecord.attributes.supplier.email') %></dd>
+        </dl>
+      </div>
+      <div class="col m6 s12">
+        <dl class="info-caption">
+          <dt><%= @supplier.telephone %></dt>
+          <dd><%= t('activerecord.attributes.supplier.telephone') %></dd>
+        </dl>
+      </div>
     </div>
+    <div class="row">
+      <div class="col m12 s12">
+        <dl class="info-caption">
+          <dt><%= link_to @supplier.portal_url, @supplier.portal_url %></dt>
+          <dd><%= t('activerecord.attributes.supplier.portal_url') %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
 </div>
+<br>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.supplier_transaction') %></h4>
+    <div class="action-box">
+      <%= link_to icon('filter_list', 'left'), '#', class: 'waves-effect waves-light filter-icon btn-floating', id:'filterButton' %>
+    </div>
+  </div>
+  <div class="row filters center hide" id="filterRow">
+      <!-- Product Type Filter -->
+
+    <% permitted_filter_params = params.permit(:warehouse_id) %>
+    <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+      <% if params['warehouse_id'].present? %>
+        <%= Warehouse.find(params[:warehouse_id]).name %>
+      <% else %>
+        <%= t('.all_warehouses') %>
+      <% end %>
+    </a>
+      <!-- Dropdown Structure for Product Type -->
+    <ul id='dropdown1' class='dropdown-content'>
+      <% Warehouse.all.each do |warehouse| %>
+        <li><%= link_to warehouse.name, supplier_path(permitted_filter_params.merge(warehouse_id: warehouse.id)) %></li>
+      <% end %>    
+    </ul>
+  </div>
+  <div class="panel-body">
+    <table class="highlight responsive-table">
+      <thead>
+        <tr>
+          <th><%= t('activerecord.attributes.supplier.number') %></th>
+          <th><%= t('activerecord.attributes.supplier.warehouse_id') %></th>
+          <th><%= t('activerecord.attributes.supplier.product') %></th>
+          <th><%= t('activerecord.attributes.supplier.quantity') %></th>
+        </tr>
+      </thead>
+      <tbody id="transactionTableBody">
+        <% @transaction.each do |transaction| %>
+          <tr>
+            <td><%= link_to transaction.batch.number, batch_path(transaction.batch.id) %></td>
+            <td><%= link_to transaction.warehouse.name, warehouse_path(transaction.warehouse.id) %></td>
+            <td><%= transaction.product.name %></td>
+            <td><%= formatted_number transaction.quantity %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function filterTransactionsByWarehouse(warehouseName) {
+    var rows = document.querySelectorAll("#transactionTableBody tr");
+
+    for (var i = 0; i < rows.length; i++) {
+      var warehouseCell = rows[i].querySelector("td:nth-child(2)");
+      if (warehouseCell) {
+        var transactionWarehouseName = warehouseCell.textContent.trim();
+        if (transactionWarehouseName === warehouseName) {
+          rows[i].style.display = "";
+        } else {
+          rows[i].style.display = "none";
+        }
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var filterLinks = document.querySelectorAll(".dropdown-content a");
+
+    filterLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var warehouseName = this.textContent.trim();
+        filterTransactionsByWarehouse(warehouseName);
+      });
+    });
+  });
+
+</script>
