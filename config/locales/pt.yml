@@ -380,6 +380,7 @@ pt:
         unconfirmed_email: E-mail não confirmado
         unlock_token: Soltar chave
         updated_at: Data atualizada
+        user_deleted: Utilizador eliminado
       warehouse:
         description: Descrição
         name: Sobrenome

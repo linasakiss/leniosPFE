@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_11_06_101135) do
+ActiveRecord::Schema.define(version: 2023_11_09_093559) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -969,6 +969,7 @@ ActiveRecord::Schema.define(version: 2023_11_06_101135) do
     t.hstore "terms_accepted"
     t.bigint "company_id"
     t.jsonb "preferences", default: {}, null: false
+    t.boolean "deleted", default: false
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true

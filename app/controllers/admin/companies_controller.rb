@@ -24,7 +24,7 @@ module Admin
 
     def show
       @subscriptions = Subscription.where(company_id: params[:id])
-      @employees = User.all
+      @employees = User.undeleted_user
     end
 
     def usage_limits

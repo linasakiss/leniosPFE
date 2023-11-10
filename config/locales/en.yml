@@ -380,6 +380,7 @@ en:
         unconfirmed_email: Unconfirmed email
         unlock_token: Unlock token
         updated_at: Updated at
+        user_deleted: User deleted
       warehouse:
         description: Description
         name: Name

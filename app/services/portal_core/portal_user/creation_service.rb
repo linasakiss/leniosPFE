@@ -10,14 +10,14 @@ module PortalCore
       def call
         ActiveRecord::Base.transaction do
           Apartment::Tenant.switch(@portal.customer.subdomain) do
-            @user = User.find_or_initialize_by(@portal_user_params)
+            @user = User.undeleted_user.find_or_initialize_by(@portal_user_params)
             if @user.id.blank?
               @invite_password = Generator::Password.random
               @user.password = @invite_password
               @user.password_changed = false
               @user.add_role(:supply)
               @user.language = 'fr'
-              @user.pending = true if User.active.any? # !SECURITY! Set user as pending if the company has active users
+              @user.pending = true if User.undeleted_user.active.any? # !SECURITY! Set user as pending if the company has active users
               unless @user.save
                 add_error @user.errors.full_messages.join(', ')
                 return self

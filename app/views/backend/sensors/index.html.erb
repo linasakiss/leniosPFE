@@ -2,16 +2,14 @@
   <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
   <%= bc_link t('backend.breadcrumb.list_sensor'), sensors_path %>
 <% end %>
-<div class="p-10">
-  <div class="panel">
-    <div class="subnav valign-wrapper bivision-shadow z-20 print:absolute">
-      <div>
-        <%= render 'partials/panel_search', path: sensors_path %>
-      </div>
-      <%= render 'partials/subnav_link', path: new_sensor_path , text: t('.add_sensor'), icon_key: 'add_circle'%>
-    </div>
+
+<% content_for :subnav do %>
+  <div>
+    <%= render 'partials/panel_search', path: sensors_path %>
   </div>
-</div>
+  <%= render 'partials/subnav_link', path: new_sensor_path , text: t('.add_sensor'), icon_key: 'add_circle'%>
+<% end %>
+
 <div class="panel">
     <div class="panel-heading">
       <h4><%= t('.sensors') %> <span class="badge">total <%= @sensors.count %></span></h4>

@@ -2,7 +2,7 @@
   <div class="panel-heading  ">
     <h4><%= panel.title %></h4>
     <%= component :leanios_logo, class: 'absolute top-1 right-14' %>
-    <% if User.find(current_user.id).has_role?(:administrator) %>
+    <% if User.undeleted_user.find(current_user.id).has_role?(:administrator) %>
       <div class="action-box  ">
         <a class='dropdown-trigger cursor-pointer  ' href='#' data-target='<%= dom_id panel %>' >
           <%= icon 'more_vert' %>

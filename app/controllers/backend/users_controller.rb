@@ -8,7 +8,7 @@ module Backend
     end
 
     def create
-      @user = User.new(user_params)
+      @user = User.undeleted_user.new(user_params)
       if @user.save
         redirect_to @user, notice: t('.user_created')
       else
@@ -49,7 +49,7 @@ module Backend
     def edit; end
 
     def destroy
-      @user.destroy
+      @user.soft_delete
       respond_to do |format|
         format.html { redirect_to users_url, notice: t('.user_destroyed') }
         format.json { head :no_content }
@@ -57,8 +57,8 @@ module Backend
     end
 
     def index
-      @users = User.active.filtred_params(params).order('created_at DESC')
-      @pending_users = User.pending.filtred_params(params).order('created_at DESC')
+      @users = User.undeleted_user.active.filtred_params(params).order('created_at DESC')
+      @pending_users = User.undeleted_user.pending.filtred_params(params).order('created_at DESC')
     end
 
     def show; end

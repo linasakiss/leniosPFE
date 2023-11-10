@@ -149,7 +149,7 @@ module Frontend
       return head(:forbidden) unless current_company
 
       Apartment::Tenant.switch! current_company.subdomain
-      user = User.find_by(uuid: data.dig('user', 'userId'))
+      user = User.undeleted_user.find_by(uuid: data.dig('user', 'userId'))
       return head(:forbidden) unless user&.has_role?(:administrator)
     end
 

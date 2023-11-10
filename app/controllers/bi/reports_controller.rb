@@ -75,7 +75,7 @@ module Bi
     end
 
     def productions_per_user
-      @productions_per_user = User.produced_quantity_per_user(@current_company, params)
+      @productions_per_user = User.undeleted_user.produced_quantity_per_user(@current_company, params)
 
       render partial: 'productions_per_user'
     end

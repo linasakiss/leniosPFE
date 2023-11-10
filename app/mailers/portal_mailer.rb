@@ -26,7 +26,7 @@ class PortalMailer < ApplicationMailer
     @domain_was = domain_was
     @domain = domain
     @company = Company.find_by(subdomain: domain)
-    @users = Apartment::Tenant.switch(domain) { User&.all }
+    @users = Apartment::Tenant.switch(domain) { User&.undeleted_user }
     @users.each do |user|
       mail to: user.email, subject: "The domain #{@domain_was} was changes" if user&.email
     end

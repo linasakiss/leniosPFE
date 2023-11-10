@@ -63,7 +63,7 @@ describe 'Adminusers', type: 'request' do
       it 'creates the record in the database' do
         post admin_company_users_path(company.id), params: { user: attributes_for(:user) }
         Apartment::Tenant.switch(company.subdomain) do
-          expect(User.count).to eq(1)
+          expect(User.undeleted_user.count).to eq(1)
         end
       end
 
@@ -79,7 +79,7 @@ describe 'Adminusers', type: 'request' do
       it 'does not creates the record in the database' do
         post admin_company_users_path(company.id), params: { user: attributes_for(:user, email: nil) }
         Apartment::Tenant.switch(company.subdomain) do
-          expect(User.count).to eq(0)
+          expect(User.undeleted_user.count).to eq(0)
         end
       end
     end
@@ -96,7 +96,7 @@ describe 'Adminusers', type: 'request' do
 
     it 'deletes the user from the company' do
       delete admin_company_user_path(company.id, @user.id)
-      expect(User.count).to eq(0)
+      expect(User.undeleted_user.count).to eq(0)
     end
   end
 
@@ -112,14 +112,14 @@ describe 'Adminusers', type: 'request' do
       it 'updates the user in the company' do
         patch admin_company_user_path(company.id, @user.id), params: { user: attributes_for(:user, email: 'emailtest@gmail.com') }
         Apartment::Tenant.switch(company.subdomain) do
-          expect(User.first.reload.email).to eq 'emailtest@gmail.com'
+          expect(User.undeleted_user.first.reload.email).to eq 'emailtest@gmail.com'
         end
       end
 
       it 'redirects to company user show' do
         patch admin_company_user_path(company.id, @user.id), params: { user: attributes_for(:user, email: 'emailtest@gmail.com') }
         Apartment::Tenant.switch(company.subdomain) do
-          expect(response).to redirect_to admin_company_user_path(company.id, User.last.id)
+          expect(response).to redirect_to admin_company_user_path(company.id, User.undeleted_user.last.id)
         end
       end
     end

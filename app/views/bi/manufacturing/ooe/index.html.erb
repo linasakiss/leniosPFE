@@ -11,14 +11,14 @@
   <!-- Users Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
     <% if params['user_id'].present? %>
-      <%= User.find(params[:user_id]).full_name %>
+      <%= User.undeleted_user.find(params[:user_id]).full_name %>
     <% else %>
       <%= t('.all_operators') %>
     <% end %>
   </a>
   <ul id='users-dropdown' class='dropdown-content'>
     <li><%= link_to t('.all_operators'), bi_manufacturing_ooe_index_path(permitted_filter_params.except(:user_id)) %></li>
-    <% User.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+    <% User.undeleted_user.with_any_role(:production, :production_admin, :administrator).each do |user| %>
       <li><%= link_to user.full_name, bi_manufacturing_ooe_index_path(permitted_filter_params.merge(user_id: user.id)), class: 'dropdown-button' %></li>
     <% end %>
   </ul>

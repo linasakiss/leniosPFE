@@ -380,6 +380,7 @@ de:
         unconfirmed_email: Unbestätigte Email-Adresse
         unlock_token: Entsperrungs-Token
         updated_at: Aktualisiert am
+        user_deleted: Benutzer gelöscht
       warehouse:
         description: Beschreibung
         name: Bezeichnung

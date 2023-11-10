@@ -2,6 +2,9 @@ class User < ApplicationRecord
   include WithUUID
   include Storext.model
 
+  scope :undeleted_user, -> { where(deleted: false) }
+  scope :deleted_user, -> { where(deleted: true) }
+
   store :preferences, coder: JSON
 
   rolify
@@ -61,7 +64,7 @@ class User < ApplicationRecord
   end
 
   def assign_default_role
-    if User.all.count == 1 || User.active.count.zero?
+    if User.count == 1 || User.active.count.zero?
       add_role(:administrator)
     else
       add_role(:supply) if company.company_type.customer?
@@ -112,5 +115,14 @@ class User < ApplicationRecord
     administrators.each do |administrator|
       Delayed::Job.enqueue(Notify::PendingUserJob.new(id, administrator.id))
     end
+  end
+
+  def active_for_authentication?
+    super && !deleted
+  end
+
+  def soft_delete
+    update(deleted: true)
+    update(firstname: "#{firstname} (#{I18n.t('activerecord.attributes.user.user_deleted')})")
   end
 end

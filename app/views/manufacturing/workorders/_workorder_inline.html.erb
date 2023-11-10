@@ -20,7 +20,7 @@
             <%= form.collection_select(:machine_id, Machine.undeleted_machine, :id, :name, {prompt: t('.choose_machine'), selected: workorder.machine_id}, {class: 'browser-default w-100 select2'}) %>
           </div>
           <div class="my-1 <%= 'border-b-4 border-purple-500' if workorder.user_id %>">
-            <%= form.collection_select(:user_id, User.with_any_role(:production, :production_admin), :id, :full_name, {prompt: t('.choose_operator'), selected: workorder.user_id}, {class: 'browser-default w-100 select2'}) %>
+            <%= form.collection_select(:user_id, User.undeleted_user.with_any_role(:production, :production_admin), :id, :full_name, {prompt: t('.choose_operator'), selected: workorder.user_id}, {class: 'browser-default w-100 select2'}) %>
             <%= form.submit class: 'w-1 h-1' %>
           </div>
         </div>

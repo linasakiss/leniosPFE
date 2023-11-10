@@ -380,6 +380,7 @@ fr:
         unconfirmed_email: Email non confirmé
         unlock_token: Clé de déverrouillage
         updated_at: Date de mise à jour
+        user_deleted: Utilisateur supprimé
       warehouse:
         description: Description
         name: Nom

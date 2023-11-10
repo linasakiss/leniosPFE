@@ -6,7 +6,7 @@ class PortalUser < ApplicationRecord
 
   def user
     Apartment::Tenant.switch(portal.customer.subdomain) do
-      return User.find_by(uuid: user_uuid)
+      return User.undeleted_user.find_by(uuid: user_uuid)
     end
   end
 

@@ -9,7 +9,7 @@ module Manufacturing
       workorders = Workorder.includes({ order: :customer }, :user, :product).where(machine_id: nil)
       @open_workorders = workorders.where(orders: { step: displayed_steps }, parent_uuid: nil).order('orders.duedate').reject(&:complete?)
       @machines = Machine.undeleted_machine.includes(workorders: [{ order: :customer }, :user, :product]).order(:sort).all
-      @users = User.with_any_role(:production, :production_admin)
+      @users = User.undeleted_user.with_any_role(:production, :production_admin)
     end
 
     def update

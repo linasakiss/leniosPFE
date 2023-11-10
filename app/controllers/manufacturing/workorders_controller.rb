@@ -38,7 +38,7 @@ module Manufacturing
                            .order(updated_at: :desc)
                            .where(status: 4).first(15)
       @machines = Machine.undeleted_machine.order(:sort).all
-      @users = User.with_any_role(:production, :production_admin)
+      @users = User.undeleted_user.with_any_role(:production, :production_admin)
     end
 
     def machine
@@ -52,7 +52,7 @@ module Manufacturing
       @open_workorders = workorders.order('orders.duedate').external.reject(&:complete?)
       @open_internal_workorders = workorders.order('orders.duedate').internal.reject(&:complete?)
       @machines = Machine.undeleted_machine.includes({ workorders: %i[user order product productions] }).order(updated_at: :desc).all
-      @users = User.with_any_role(:production, :production_admin)
+      @users = User.undeleted_user.with_any_role(:production, :production_admin)
     end
 
     def new
@@ -120,7 +120,7 @@ module Manufacturing
       @production.user = current_user
       @custom_properties = CustomProperty.where(related_model: 'Production')
       @origin_path = params[:origin_path]
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @workorder.product.final_product_associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
       @workorder.product.final_product_associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
       # check this file
@@ -155,7 +155,7 @@ module Manufacturing
       @production = Production.find(params[:production_id])
       @production.user = current_user
       @workorders = @production.machine.workorders
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
     end
 
     def update_open_production
@@ -170,7 +170,7 @@ module Manufacturing
     def edit_open_downtime
       @downtime = Downtime.find(params[:downtime_id])
       @downtime.user = current_user
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @downtime_issues = DowntimeIssue.all
     end
 
@@ -185,7 +185,7 @@ module Manufacturing
     def edit_production
       @machine = @production.machine
       @workorder = @production.workorder
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
     end
 
     def update_production

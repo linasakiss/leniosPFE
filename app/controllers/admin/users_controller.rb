@@ -64,7 +64,7 @@ module Admin
     end
 
     def find_employee
-      @user = User.find(params[:id])
+      @user = User.undeleted_user.find(params[:id])
     end
 
     def find_company

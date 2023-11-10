@@ -29,7 +29,7 @@ class BackendController < ApplicationController
   end
 
   def current_user
-    devise_current_user || User.first
+    devise_current_user || User.undeleted_user.first
   end
 
   def user_roles

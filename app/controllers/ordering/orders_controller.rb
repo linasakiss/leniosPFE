@@ -41,7 +41,7 @@ module Ordering
       @order = CustomPropertyDecorator.new(Order.new)
       @workorders = @order.workorders.new
       @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
-      @users = User.order_operators
+      @users = User.undeleted_user.order_operators
     end
 
     def new_internal
@@ -52,7 +52,7 @@ module Ordering
 
     def create
       @order = CustomPropertyDecorator.new(Order.new)
-      @users = User.order_operators
+      @users = User.undeleted_user.order_operators
 
       @order.assign_attributes(order_params)
       if @order.save
@@ -72,7 +72,7 @@ module Ordering
       @order.copy_clean_workorders_in_demand_line_items!
       @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
       @workorders = @order.clean_workorders
-      @users = User.order_operators
+      @users = User.undeleted_user.order_operators
     end
 
     def update

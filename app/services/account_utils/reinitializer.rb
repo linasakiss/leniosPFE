@@ -27,7 +27,7 @@ module AccountUtils
     private
 
     def destroy_users
-      @users = User.without_role(:administrator)
+      @users = User.undeleted_user.without_role(:administrator)
       @users.delete_all
     end
 

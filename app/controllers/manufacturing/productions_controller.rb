@@ -45,15 +45,15 @@ module Manufacturing
     def new
       @production = CustomPropertyDecorator.new(Production.new)
       @production.order_id = params[:order_id] if params[:order_id]
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
     end
 
     def edit
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
     end
 
     def create
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @production = CustomPropertyDecorator.new(Production.new)
       @production.assign_attributes(production_params)
       if @production.save
@@ -66,7 +66,7 @@ module Manufacturing
     def update
       product = Product.find_by(name: params['product_name'])
       @production.product = product if product.present?
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       if @production.update(production_params)
         redirect_to @production, notice: t('.notice')
       else

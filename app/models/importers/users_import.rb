@@ -38,7 +38,7 @@ module Importers
         row = Hash[[@header, spreadsheet.row(i)].transpose]
         next if row['email'].nil?
 
-        user = User.find_by(email: row['email']) || User.new
+        user = User.undeleted_user.find_by(email: row['email']) || User.undeleted_user.new
         user.attributes = row.to_hash
         user.password = 'password' if user.password.blank?
         user.password_confirmation = 'password' if user.password_confirmation.blank?

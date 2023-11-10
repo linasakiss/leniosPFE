@@ -8,14 +8,14 @@ module Manufacturing
       @downtime_category = DowntimeCategory.find(params[:downtime_category_id]) if params[:downtime_category_id]
       @origin_path = params[:origin_path]
       @downtime_issues = DowntimeIssue.all
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
     end
 
     def new_global
       @global_downtime = Downtime.new
       @origin_path = params[:origin_path]
       @downtime_issues = DowntimeIssue.all
-      @users = User.with_any_role(:production, :production_admin)
+      @users = User.undeleted_user.with_any_role(:production, :production_admin)
     end
 
     def create_global
@@ -46,7 +46,7 @@ module Manufacturing
     def edit
       @machine = @downtime.machine
       @downtime_issues = DowntimeIssue.all
-      @users = current_user.has_role?(:administrator) ? User.production_operators : [current_user]
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
     end
 
     def update
