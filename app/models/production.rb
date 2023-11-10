@@ -12,6 +12,7 @@ class Production < ApplicationRecord
     bad_parts_last_counter_value Integer, default: 0
     all_parts_last_counter_value Integer, default: 0
     good_parts_initial_value Integer, default: 0
+    shift_id Integer, default: nil
   end
 
   enum status: { complete: 0, open: 1 }
