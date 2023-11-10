@@ -35,6 +35,7 @@ class Workorder < ApplicationRecord
 
   after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
+  before_destroy :on_destroy_integrations_callbacks
 
   def current_company
     Company.find_by(subdomain: Apartment::Tenant.current)
@@ -323,5 +324,9 @@ class Workorder < ApplicationRecord
     completed_produced_quantity = productions.complete.sum(:quantity)
     update_column(:status, 4) if completed_produced_quantity >= quantity
     update_column(:produced_quantity, completed_produced_quantity) if completed_produced_quantity != produced_quantity
+  end
+
+  def on_destroy_integrations_callbacks
+    Integration.on_destroy_callbacks(self)
   end
 end

@@ -152,7 +152,7 @@ module OT
           mark_processed(point, 0)
           next
         end
-        if @last_production&.shift_id == Shift.current.id # if we are working in the same shift
+        if @last_production&.shift_id.present? && @last_production.shift_id == Shift.current&.id # if we are working in the same shift
           if point['counter_type'] == 'good_parts' # Good parts process
             good_parts_count = sensor.good_parts_count
             counter_diff = point_value - good_parts_count

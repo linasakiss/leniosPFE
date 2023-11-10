@@ -27,7 +27,7 @@ class Transaction < ApplicationRecord
 
   before_update :update_counts_on_update
 
-  before_destroy :reset_counts
+  before_destroy :reset_counts, :on_destroy_integrations_callbacks
 
   validates :quantity, numericality: { other_than: 0.0 }
   validates :quantity, presence: true
@@ -250,5 +250,9 @@ class Transaction < ApplicationRecord
     else
       find_by(reference: identifier.to_s)
     end
+  end
+
+  def on_destroy_integrations_callbacks
+    Integration.on_destroy_callbacks(self)
   end
 end

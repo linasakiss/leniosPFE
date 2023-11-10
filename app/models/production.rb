@@ -66,7 +66,7 @@ class Production < ApplicationRecord
 
   after_commit :enqueue_goals_calculations, :enqueue_labor_time_calculation, on: %i[create update]
 
-  before_destroy :update_workorder_produced_quantity_callback
+  before_destroy :update_workorder_produced_quantity_callback, :on_destroy_integrations_callbacks
 
   after_destroy :enqueue_goals_calculations
   attr_accessor :old_workorder_id, :old_operation_id, :old_product_id, :old_quantity
@@ -633,5 +633,9 @@ class Production < ApplicationRecord
 
   def produced_quantity_between(date_since, date_till)
     Production.joins(:product).where('productions.date BETWEEN ? AND ?', date_since, date_till).where('products.is_final_product = ?', true)
+  end
+
+  def on_destroy_integrations_callbacks
+    Integration.on_destroy_callbacks(self)
   end
 end

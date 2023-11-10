@@ -30,6 +30,7 @@ class Order < ApplicationRecord
 
   after_commit :assign_number_and_status, :on_create_integrations_callbacks, on: :create
   after_commit :update_portal_order, :on_update_integrations_callbacks, on: :update
+  before_destroy :on_destroy_integrations_callbacks
 
   enum step: { 'pending' => 0, 'production' => 1, 'stocked' => 2, 'delivered' => 3, 'archived' => 4 }
 
@@ -65,6 +66,10 @@ class Order < ApplicationRecord
 
   def on_create_integrations_callbacks
     Integration.on_create_callbacks(self)
+  end
+
+  def on_destroy_integrations_callbacks
+    Integration.on_destroy_callbacks(self)
   end
 
   def self.filtred_params(params)
