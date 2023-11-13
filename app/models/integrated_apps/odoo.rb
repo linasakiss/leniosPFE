@@ -115,6 +115,8 @@ class Odoo < Integration
     end
   end
 
+  def on_workorder_create_callbacks(workorder); end
+
   def on_waste_create_callbacks(waste)
     return if waste.production&.workorder && Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference&.to_i)&.state == 'done'
 
