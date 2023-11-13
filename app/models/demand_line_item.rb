@@ -23,6 +23,8 @@ class DemandLineItem < ApplicationRecord
   end
 
   def on_update_integrations_callbacks
+    return unless Make.active.any?
+
     Integration.on_update_callbacks(order) if order
   end
 

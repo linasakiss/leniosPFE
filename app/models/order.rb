@@ -61,14 +61,20 @@ class Order < ApplicationRecord
   end
 
   def on_update_integrations_callbacks
+    return unless Make.active.any?
+
     Integration.on_update_callbacks(self)
   end
 
   def on_create_integrations_callbacks
+    return unless Make.active.any?
+
     Integration.on_create_callbacks(self)
   end
 
   def on_destroy_integrations_callbacks
+    return unless Make.active.any?
+
     Integration.on_destroy_callbacks(self)
   end
 
