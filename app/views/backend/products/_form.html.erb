@@ -90,6 +90,11 @@
         <%= f.label :weight %>
         <%= f.number_field :weight, step: 0.0001, min: 0 %>
     </div>
+    <div class="input-field" >
+        <i class="material-icons prefix">schedule</i>
+        <%= f.label t('.expiration_date') %>
+        <%= f.number_field :expiration_date %>
+    </div>
     <br>
     <div class="actions">
       <%= f.submit class: 'btn' %>

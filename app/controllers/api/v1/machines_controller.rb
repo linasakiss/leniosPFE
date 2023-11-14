@@ -44,7 +44,10 @@ module Api
           :name,
           :description,
           :temperature,
-          :humidity
+          :humidity,
+          :product_name,
+          :user_name,
+          :expiration_date
         )
       end
     end

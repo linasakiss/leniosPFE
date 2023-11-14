@@ -4,5 +4,8 @@
     "reference": <%= machine_2.reference.to_json %>,
     "name": <%= machine_2.name.to_json %>,
     "description": <%= machine_2.description.to_json %>,
+    "product_name": <%= @machine.productions.first&.product&.name.to_json %>,
+    "user_name": <%= @machine.workorders.first&.user&.firstname.to_json %>,
+    "expiration_date": <%= (Time.zone.now.beginning_of_day + @machine.productions.last&.product&.expiration_date.to_i.month).strftime('%Y-%m-%d').to_json %>,
     "workorders" : []
 }

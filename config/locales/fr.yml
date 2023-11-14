@@ -284,6 +284,7 @@ fr:
         wastes: Déchets
       products:
         Type: Type
+        expiration_date: Date d'expiration
         name: Nom
         quantity: Quantité
         reference: Référence
@@ -1132,6 +1133,7 @@ fr:
         code: Code-barres / QR-Code
         custom_properties: Champs personnalisés
         customer_reference: Référence client
+        expiration_date: Date d'expiration ( en mois )
         reference: Référence de l'article
       header:
         action: Action de stock

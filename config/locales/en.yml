@@ -284,6 +284,7 @@ en:
         wastes: Design / Global / Machine waste
       products:
         Type: Type
+        expiration_date: Expiration date
         name: Name
         quantity: Quantity
         reference: Reference
@@ -1132,6 +1133,7 @@ en:
         code: Barcode / QR-Code
         custom_properties: Custom fields
         customer_reference: Client reference
+        expiration_date: Expiration date ( in month )
         reference: Item reference
       header:
         action: Inventory actions

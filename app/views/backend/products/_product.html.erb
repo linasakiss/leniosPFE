@@ -9,6 +9,7 @@
     <%= t('activerecord.attributes.product.is_semi_finished') if product.is_semi_finished %>
   </td>
   <td><%= formatted_number product.quantity %></td>
+  <td class="text-center"><%= product.expiration_date || 'N/A'%></td>
   <td>
     <a class='dropdown-trigger btn light-green' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons'>add_box</i></a>
     <a class='dropdown-trigger btn red accent-2' href='#' data-target='out-product-<%= product.id %>'><i class='material-icons'>indeterminate_check_box</i></a>

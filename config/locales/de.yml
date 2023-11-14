@@ -284,6 +284,7 @@ de:
         wastes: Abfall
       products:
         Type: Typ
+        expiration_date: Verfallsdatum
         name: Name
         quantity: Menge
         reference: Referenz
@@ -1132,6 +1133,7 @@ de:
         code: Barcode / QR-Code
         custom_properties: Personnaliserte Felder
         customer_reference: Kundenreferenz
+        expiration_date: Verfallsdatum ( in Monat )
         reference: Artikelreferenz
       header:
         action: Lagerbewegung

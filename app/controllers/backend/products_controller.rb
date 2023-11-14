@@ -126,7 +126,7 @@ module Backend
     end
 
     def product_params
-      params.require(:product).permit(:name, :quantity, :weight, :is_component, :tag_name, :is_semi_finished, :is_final_product, :reference, :customer_reference, :default_warehouse_id, :product_category, :code, *custom_properties, custom_fields: {}, product_category_ids: [])
+      params.require(:product).permit(:name, :quantity, :weight, :expiration_date, :is_component, :tag_name, :is_semi_finished, :is_final_product, :reference, :customer_reference, :default_warehouse_id, :product_category, :code, *custom_properties, custom_fields: {}, product_category_ids: [])
     end
 
     def picture_params
