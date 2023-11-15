@@ -1,16 +1,14 @@
 module Integrations
   class OnDestroyCallbacksJob
-    def initialize(subdomain, integration_id, model_name, model_id)
+    def initialize(subdomain, integration_id, instance)
       @subdomain = subdomain
-      @integration_id = integration_id
-      @model = model_name.constantize.find(model_id)
+      @integration = Integration.find(integration_id)
+      @instance = serialize_instance instance
     end
 
     def perform
       Apartment::Tenant.switch(@subdomain) do
-        integration = Integration.find(@integration_id)
-        integration.on_destroy_callbacks(@model)
-        @model.destroy
+        @integration.on_destroy_callbacks(@instance)
       end
     end
 
@@ -19,7 +17,15 @@ module Integrations
     end
 
     def queue_name
-      'INTEGRATIONS'
+      "INTEGRATIONS::#{@integration.class.name}::#{@instance['class']}"
+    end
+
+    def serialize_instance(instance)
+      Object.const_get("#{instance.class.name}Serializer").respond_to?(:as_json) ? ActiveModelSerializers::SerializableResource.new(instance, { serializer: Object.const_get("#{instance.class.name}Serializer") }).as_json : instance.attributes
+      {
+        'class' => instance.class.name,
+        'attributes' => ActiveModelSerializers::SerializableResource.new(instance, { serializer: Object.const_get("#{instance.class.name}Serializer") }).as_json
+      }
     end
 
     def enqueue(job)

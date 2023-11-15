@@ -68,7 +68,6 @@ class Production < ApplicationRecord
 
   before_destroy :update_workorder_produced_quantity_callback, :on_destroy_integrations_callbacks
 
-  after_destroy :enqueue_goals_calculations
   attr_accessor :old_workorder_id, :old_operation_id, :old_product_id, :old_quantity
 
   def store_old_workorder_id
@@ -523,7 +522,7 @@ class Production < ApplicationRecord
 
   def on_waste_destroy_callbacks
     wastes.each do |waste|
-      Integration.on_destroy_callbacks(waste)
+      Odoo.active.on_destroy_callbacks(waste)
     end
   end
 

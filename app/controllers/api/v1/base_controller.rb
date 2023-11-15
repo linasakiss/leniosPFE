@@ -24,7 +24,11 @@ module Api
           :workorder_created_web_hook_url,
           :workorder_updated_web_hook_url,
           :order_created_web_hook_url,
-          :order_updated_web_hook_url
+          :order_updated_web_hook_url,
+          :production_destroyed_web_hook_url,
+          :transaction_destroyed_web_hook_url,
+          :workorder_destroyed_web_hook_url,
+          :order_destroyed_web_hook_url
         )
       end
     end

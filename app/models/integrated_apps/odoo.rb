@@ -56,7 +56,7 @@ class Odoo < Integration
   end
 
   def on_destroy_callbacks(object)
-    public_send("on_#{object.class.to_s.downcase}_destroy_callbacks", object)
+    public_send("on_#{object['class'].downcase}_destroy_callbacks", object)
   end
 
   def on_production_create_callbacks(object)
@@ -117,6 +117,8 @@ class Odoo < Integration
 
   def on_workorder_create_callbacks(workorder); end
 
+  def on_production_destroy_callbacks(workorder); end
+
   def on_waste_create_callbacks(waste)
     return if waste.production&.workorder && Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference&.to_i)&.state == 'done'
 
@@ -137,11 +139,13 @@ class Odoo < Integration
   end
 
   def on_waste_destroy_callbacks(waste)
-    return if waste.production&.workorder && Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference&.to_i)&.state == 'done'
+    # To refactor we can't delete a done Scrap in Odoo
 
-    odoo_waste = Integrations::Odoo::Models::Scrap.find_by(leanios_name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", product_id: waste.product.reference.to_i)
-    odoo_waste&.update(state: 'draft')
-    odoo_waste&.destroy if odoo_waste&.reload&.state != 'done'
+    # return if waste.production&.workorder && Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference&.to_i)&.state == 'done'
+
+    # odoo_waste = Integrations::Odoo::Models::Scrap.find_by(leanios_name: "SP/#{waste.waste_type}/#{waste.production.batch_number}", product_id: waste.product.reference.to_i)
+    # odoo_waste&.update(state: 'draft')
+    # odoo_waste&.destroy if odoo_waste&.reload&.state != 'done'
   end
 
   def scrap_location_id

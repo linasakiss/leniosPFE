@@ -23,7 +23,7 @@ class Integration < ApplicationRecord
 
   def self.on_destroy_callbacks(model_instance)
     Integration.active.each do |integration|
-      Delayed::Job.enqueue(Integrations::OnDestroyCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id)) unless integration.instance_of?(::Quermes)
+      Delayed::Job.enqueue(Integrations::OnDestroyCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance)) unless integration.instance_of?(::Quermes)
     end
   end
 

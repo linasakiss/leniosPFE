@@ -11,9 +11,13 @@ class Make < Integration
     transaction_created_web_hook_url String, default: ''
     transaction_updated_web_hook_url String, default: ''
     workorder_created_web_hook_url String, default: ''
-    workorder_updatedt_web_hook_url String, default: ''
+    workorder_updated_web_hook_url String, default: ''
     order_created_web_hook_url String, default: ''
     order_updated_web_hook_url String, default: ''
+    production_destroyed_web_hook_url String, default: ''
+    transaction_destroyed_web_hook_url String, default: ''
+    workorder_destroyed_web_hook_url String, default: ''
+    order_destroyed_web_hook_url String, default: ''
   end
 
   def validate_app
@@ -29,7 +33,7 @@ class Make < Integration
   end
 
   def on_destroy_callbacks(object)
-    public_send("on_#{object.class.to_s.downcase}_destroy_callbacks", object)
+    public_send("on_#{object['class'].downcase}_destroy_callbacks", object['attributes'])
   end
 
   def on_create_callbacks(object)
@@ -41,7 +45,7 @@ class Make < Integration
   end
 
   def on_production_destroy_callbacks(object)
-    Faraday.post(production_created_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).as_json) if production_created_updated_web_hook_url.present?
+    Faraday.post(production_created_updated_web_hook_url, object) if production_created_updated_web_hook_url.present?
   end
 
   def on_workorder_create_callbacks(object)
@@ -53,7 +57,7 @@ class Make < Integration
   end
 
   def on_workorder_destroy_callbacks(object)
-    Faraday.post(workorder_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WorkorderSerializer }).as_json) if workorder_updated_web_hook_url.present?
+    Faraday.post(workorder_updated_web_hook_url, object) if workorder_updated_web_hook_url.present?
   end
 
   def on_transaction_create_callbacks(object)
@@ -65,7 +69,7 @@ class Make < Integration
   end
 
   def on_transaction_destroy_callbacks(object)
-    Faraday.post(transaction_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: TransactionSerializer }).as_json) if transaction_updated_web_hook_url.present?
+    Faraday.post(transaction_updated_web_hook_url, object) if transaction_updated_web_hook_url.present?
   end
 
   def on_order_create_callbacks(object)
@@ -77,6 +81,12 @@ class Make < Integration
   end
 
   def on_order_destroy_callbacks(object)
-    Faraday.post(order_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: OrderSerializer }).as_json) if order_updated_web_hook_url.present?
+    Faraday.post(order_updated_web_hook_url, object) if order_updated_web_hook_url.present?
   end
+
+  def on_waste_create_callbacks(object); end
+
+  def on_waste_update_callbacks(object); end
+
+  def on_waste_destroy_callbacks(object); end
 end
