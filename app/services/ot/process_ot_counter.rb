@@ -295,14 +295,19 @@ module OT
                 @last_downtime_duration = @last_downtime.duration + hourly_time_diff
                 @last_downtime_date = Time.zone.parse(point['_time'])
                 @last_downtime.update(duration: @last_downtime_duration, end_datetime: @last_downtime_date)
-              elsif bad_parts_counter.positive?	# If a production started
+                speed_point = 0
+                delete_point(point)
+                mark_processed(point, speed_point)
+              end
+
+              if bad_parts_counter.positive?	# If a production started
                 @last_production_date = Time.zone.parse(point['_time'])
                 speed_point = bad_parts_counter / hourly_time_diff
                 @last_production = Production.create(date: @last_production_date, duration: hourly_time_diff, machine_id: point['machine_id'], bad_parts_last_counter_value: point_value, defective_quantity: bad_parts_counter, total_qty: bad_parts_counter, status: :open, quantity: 0)
                 sensor.update_column(:ot_data, sensor.ot_data.merge(bad_parts_count: point_value))
+                delete_point(point)
+                mark_processed(point, speed_point)
               end
-              delete_point(point)
-              mark_processed(point, speed_point)
             end
 
           else # All parts process
