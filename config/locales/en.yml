@@ -170,6 +170,7 @@ en:
         batch_size: Qty
         machine_id: Station / Machine / Line
         recurring_setup_time: recurrent?
+        reference: Référence
         setup_time: Setting time
       operator:
         full_name: Last name First Name
@@ -992,6 +993,7 @@ en:
       form:
         instructions: Instructions
         machine: Machine / Station / Production line
+        name: Name
         upload_file: Download Instructions as PDF file
       nested_machines_form:
         add_machine: Add Station

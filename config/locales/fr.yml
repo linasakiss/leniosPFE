@@ -105,7 +105,7 @@ fr:
         email: E-mail
         name: Nom de la société
         note: Notice client
-        reference: Reference
+        reference: Référence
         telephone: téléphone
       dashboard:
         name: Nom
@@ -170,6 +170,7 @@ fr:
         batch_size: Qté
         machine_id: Station/ Machine / Ligne
         recurring_setup_time: récurrent?
+        reference: Référence
         setup_time: Temps réglage
       operator:
         full_name: Nom & Prénom
@@ -191,7 +192,7 @@ fr:
         delivery_geolocation: Localisation de livraison
         demand_line_items: Articles commandés
         duedate: Délais
-        note: Notice
+        note: Avis
         number: Numéro
         step: statut
       packaging:
@@ -210,7 +211,7 @@ fr:
         supplier_customer_id: Client
       portal_order:
         duedate: Delais de Livraison
-        note: Notice
+        note: Avis
       portal_order_item:
         product_uuid: Article
       portal_product:
@@ -385,7 +386,7 @@ fr:
       warehouse:
         description: Description
         name: Nom
-        note: Notice
+        note: Avis
         warehouse_areas: Zones / Sous-Entrepot
       waste:
         common: Matiére
@@ -410,7 +411,7 @@ fr:
       model:
         product:
           reference:
-            already_existing: Un produit avec la meme reference existe deja.
+            already_existing: Un produit avec la meme référence existe deja.
       models:
         allocated_product:
           attributes:
@@ -460,7 +461,7 @@ fr:
         product:
           attributes:
             reference:
-              already_existing: Un produit avec la meme reference existe deja.
+              already_existing: Un produit avec la meme référence existe deja.
         product_category:
           attributes:
             name:
@@ -926,7 +927,7 @@ fr:
         delete_delivery_note: Supprimer Bon de Livraison
         download: 'Télécharger '
         edit_delivery_note: Modifier Bon de Livraison
-        notice: Notice
+        notice: Avis
         warehouse_shop: " Entrepot / Magazin"
       update:
         updated: Le bon de livraison a été mis à jour avec succès.
@@ -992,6 +993,7 @@ fr:
       form:
         instructions: Instructions
         machine: Machine / Station / Ligne de production
+        name: Nom
         upload_file: Télecharger les Instructions comme fichier PDF
       nested_machines_form:
         add_machine: Ajouter Station
@@ -2002,7 +2004,7 @@ fr:
         notice: Zone a été ajouté avec succès
       destroy:
         alert: Une erreur est produite
-        notice: Erea a été supprimé avec succès
+        notice: Zone a été supprimé avec succès
       edit:
         back: Retour
         edit_area: Modifier Opération / Zone
@@ -2390,14 +2392,14 @@ fr:
         deleted_workorder: Ordre de Fabrication Supprimée
         done: Terminé
         in_production: En Production
-        note: Notice
-        production_notice: Notice de production
-        smart_planner: Planificateur Intelligent
+        note: Note
+        production_notice: Avis de production
+        smart_planner: Smart Planner
         stock_preview: Aperçu sur les stocks
         tooltip:
           add_downtime: Ajouter un arrêt
           operator_view: Vers la vue Opérateur/Machine
-        update_notice: Modifier Notice
+        update_notice: Modifier Note
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
@@ -2481,7 +2483,7 @@ fr:
         notice: Client a été cré avec succès
       destroy:
         alert: Une erreur s'est produite.
-        notice: Le client a été supprimer avec succès
+        notice: Client a été supprimer avec succès
       edit:
         back: Retour
       index:
@@ -2571,7 +2573,7 @@ fr:
       new:
         back: Retour
         error: Erreur
-        expected_behaviour: Les nouveaux clients vont etre créer automatiquement en utilisant la reference dans le fichier en cas de leurs absences dans leanios.
+        expected_behaviour: Les nouveaux clients vont etre créer automatiquement en utilisant la référence dans le fichier en cas de leurs absences dans leanios.
         import: Importer
         note_html: Importer les fichiers .csv ou .xls ou .xlsx en mettant dans les en-têtes  <b> Order_Ref </b>, <b> Customer_Ref </b>,<b> Customer_Description </b> and <b> Delivery_Date au format(dd/mm/yyyy)</b>
         title: Importer des commandes depuis un fichier externe

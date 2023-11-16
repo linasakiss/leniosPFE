@@ -170,6 +170,7 @@ de:
         batch_size: Anzahl
         machine_id: Station/ Maschine / Linie
         recurring_setup_time: wiederkehrend?
+        reference: Referenz
         setup_time: Rüstzeit
       operator:
         full_name: Nachname Vorname
@@ -992,6 +993,7 @@ de:
       form:
         instructions: Anweisungen
         machine: Maschine / Arbeitstation / Produktionsline
+        name: Name
         upload_file: Anweisungen als PDF hochladen
       nested_machines_form:
         add_machine: Andere Arbeitstation
