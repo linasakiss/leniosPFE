@@ -57,7 +57,7 @@
                 </div>
                 <% if (workorder.product.operations.count <= 1) || workorder.completed? %>        
                         <div class="grid grid-cols-4">
-                            <div class="overflow-hidden h-2 col-span-3 rounded  bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
+                            <div class="overflow-hidden h-2 col-span-3 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
                                 <div style="width:<%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>                                        
                             </div>
                             <div class="w-12 h-12 bg-gray-400 rounded-full text-lg text-white flex items-center mx-auto -my-4 text-right ">
