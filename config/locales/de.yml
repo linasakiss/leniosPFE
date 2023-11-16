@@ -2352,6 +2352,7 @@ de:
         deleted_items:
           destroyed_at: zerstört am
           event: Veranstaltung
+          history: Geschichte
           name: Name/Nummer
           user: Benutzer
           view_history: Verlauf anzeigen

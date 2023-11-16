@@ -2352,6 +2352,7 @@ en:
         deleted_items:
           destroyed_at: Destroyed At
           event: Event
+          history: History
           name: Name / Number
           user: User
           view_history: View History

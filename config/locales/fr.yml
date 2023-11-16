@@ -2352,6 +2352,7 @@ fr:
         deleted_items:
           destroyed_at: Supprimer à
           event: Événement
+          history: Historique
           name: Nom / Numero
           user: Utilisateur
           view_history: Voir Historique
