@@ -313,6 +313,7 @@ Rails.application.routes.draw do
         get 'daily_productions_per_machine'
         get 'topdowntime'
         get 'energy'
+        get 'daily_orders_value'
       end
 
       resources :goals, except: [:show] do

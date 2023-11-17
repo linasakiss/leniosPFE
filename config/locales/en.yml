@@ -1597,6 +1597,7 @@ en:
         overview:
           orders_per_operator_quantite: Orders by operator (Quantity)
           orders_per_operator_valeur: Orders by operator (Value)
+          total_orders_value_per_day: Daily orders (Value)
     pages:
       subnav:
         since: Since

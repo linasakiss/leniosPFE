@@ -2,6 +2,13 @@ module Bi
   class ReportsController < BiController
     before_action :find_formula, only: %i[daily_energy ratio_daily_consumed_electricity]
 
+    def daily_orders_value
+      demand_line_item_by_day = DemandLineItem.includes(:order).where({ orders: { duedate: (params[:since] + @current_company.working_day_hours_shifting.hours)..(params[:till] + @current_company.working_day_hours_shifting.hours) } }).group_by { |demand_line_item| demand_line_item.order.duedate.to_date }
+      @data = demand_line_item_by_day.map { |date, demand_line_items| [date, demand_line_items.sum(&:total_sell_price)] }
+
+      render partial: 'daily_orders_value'
+    end
+
     def calculate_consumed_electricity(argument)
       Machine.new.calculate_consumed_electricity(params[:since], params[:till], argument)
     end

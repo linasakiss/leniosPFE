@@ -1597,6 +1597,7 @@ pt:
         overview:
           orders_per_operator_quantite: Encomendas por operador (Quantidade)
           orders_per_operator_valeur: Encomendas por operadores (Valor)
+          total_orders_value_per_day: Encomendas diárias (Valor)
     pages:
       subnav:
         since: Desde

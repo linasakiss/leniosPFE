@@ -28,6 +28,16 @@
       <%= render_async bi_reports_orders_per_user_value_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
     </div>
   </div>
+
+  <div class="panel col-span-2" id="orders-per-user-value-panel">
+    <div class="panel-heading ">
+      <h4><%= t('.total_orders_value_per_day') %></h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+    <div class="panel-body !pt-0">
+      <%= render_async bi_reports_daily_orders_value_path(params.permit(:since, :till)), event_name: "bi-report-loaded" %>
+    </div>
+  </div>
 </div>
 
 <%= content_for :render_async %>
