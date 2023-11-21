@@ -5,10 +5,10 @@ class ConsumedArticle < ApplicationRecord
   validates :product_id, uniqueness: { scope: :production_id }
   # validates :quantity, presence: true # it is disabled for to assurate the logic of the unknown association proportion (variable_consumption) but is it still validates at the bottom
 
-  after_commit :create_transactions, on: :create
-  after_commit :update_transactions, on: :update
+  after_commit :create_transactions, :on_create_integrations_callbacks, on: :create
+  after_commit :update_transactions, :on_update_integrations_callbacks, on: :update
 
-  before_destroy :check_product_before_destroy_production
+  before_destroy :check_product_before_destroy_production, :on_destroy_integrations_callbacks
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -36,6 +36,24 @@ class ConsumedArticle < ApplicationRecord
         end
       end
     end
+  end
+
+  def on_update_integrations_callbacks
+    return unless Make.active.any?
+
+    Integration.on_update_callbacks(self)
+  end
+
+  def on_create_integrations_callbacks
+    return unless Make.active.any?
+
+    Integration.on_create_callbacks(self)
+  end
+
+  def on_destroy_integrations_callbacks
+    return unless Make.active.any?
+
+    Integration.on_destroy_callbacks(self)
   end
 
   def create_transactions

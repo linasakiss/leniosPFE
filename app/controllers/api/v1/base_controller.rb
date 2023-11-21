@@ -28,7 +28,10 @@ module Api
           :production_destroyed_web_hook_url,
           :transaction_destroyed_web_hook_url,
           :workorder_destroyed_web_hook_url,
-          :order_destroyed_web_hook_url
+          :order_destroyed_web_hook_url,
+          :consumed_article_created_web_hook_url,
+          :consumed_article_updated_web_hook_url,
+          :consumed_article_destroyed_web_hook_url
         )
       end
     end

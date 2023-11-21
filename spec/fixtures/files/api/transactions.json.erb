@@ -1,6 +1,6 @@
 [
   {
-    "id": <%= @transaction.id.to_json %>, 
+    "id": <%= @transaction.id.to_json %>,
     "uuid":  <%= @transaction.uuid.to_json %>,
     "quantity": <%= @transaction.quantity.to_json %>,
     "reference": <%= @transaction.reference.to_json %>,
@@ -9,6 +9,7 @@
     "product_ref": <%= @transaction.product.reference.to_json %>,
     "batch_id": <%= @transaction.batch_id.to_json %>,
     "warehouse_ref": <%= @transaction.warehouse.reference.to_json %>,
+    "warehouse_name": <%= @transaction.warehouse.name.to_json %>,
     "note": <%= @transaction.note.to_json %>,
     "date": <%= @transaction.date.to_json %>,
     "transactorable_type": <%= @transaction.transactorable_type.to_json %>,

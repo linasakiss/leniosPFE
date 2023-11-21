@@ -29,19 +29,19 @@ class WorkorderSerializer < ActiveModel::Serializer
   end
 
   def conforming_consumed_article
-    return unless instance_options[:template].to_sym == :show
+    return unless instance_options[:template]&.to_sym == :show
 
     object.consumed_articles_without_waste
   end
 
   def wastes
-    return unless instance_options[:template].to_sym == :show
+    return unless instance_options[:template]&.to_sym == :show
 
     object.productions.map(&:wastes).flatten
   end
 
   def operating_time
-    return unless instance_options[:template].to_sym == :show
+    return unless instance_options[:template]&.to_sym == :show
 
     object.productions.map do |production|
       [user_name: production.user.full_name, duration: production.duration, machine: production.machine.id, labor_time: production.labor_time]
@@ -49,7 +49,7 @@ class WorkorderSerializer < ActiveModel::Serializer
   end
 
   def downtimes
-    return unless instance_options[:template].to_sym == :show
+    return unless instance_options[:template]&.to_sym == :show
 
     object.productions.map(&:downtimes).flatten
   end

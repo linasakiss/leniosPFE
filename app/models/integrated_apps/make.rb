@@ -18,6 +18,9 @@ class Make < Integration
     transaction_destroyed_web_hook_url String, default: ''
     workorder_destroyed_web_hook_url String, default: ''
     order_destroyed_web_hook_url String, default: ''
+    consumed_article_created_web_hook_url String, default: ''
+    consumed_article_updated_web_hook_url String, default: ''
+    consumed_article_destroyed_web_hook_url String, default: ''
   end
 
   def validate_app
@@ -29,15 +32,15 @@ class Make < Integration
   end
 
   def on_update_callbacks(object)
-    public_send("on_#{object.class.to_s.downcase}_update_callbacks", object)
+    public_send("on_#{object.class.name.underscore}_update_callbacks", object)
   end
 
   def on_destroy_callbacks(object)
-    public_send("on_#{object['class'].downcase}_destroy_callbacks", object['attributes'])
+    public_send("on_#{object['class'].underscore}_destroy_callbacks", object['attributes'])
   end
 
   def on_create_callbacks(object)
-    public_send("on_#{object.class.to_s.downcase}_create_callbacks", object)
+    public_send("on_#{object.class.name.underscore}_create_callbacks", object)
   end
 
   def on_production_create_callbacks(object)
@@ -45,7 +48,7 @@ class Make < Integration
   end
 
   def on_production_destroy_callbacks(object)
-    Faraday.post(production_created_updated_web_hook_url, object) if production_created_updated_web_hook_url.present?
+    Faraday.post(production_destroyed_web_hook_url, object) if production_destroyed_web_hook_url.present?
   end
 
   def on_workorder_create_callbacks(object)
@@ -57,7 +60,7 @@ class Make < Integration
   end
 
   def on_workorder_destroy_callbacks(object)
-    Faraday.post(workorder_updated_web_hook_url, object) if workorder_updated_web_hook_url.present?
+    Faraday.post(workorder_destroyed_web_hook_url, object) if workorder_updated_web_hook_url.present?
   end
 
   def on_transaction_create_callbacks(object)
@@ -81,7 +84,19 @@ class Make < Integration
   end
 
   def on_order_destroy_callbacks(object)
-    Faraday.post(order_updated_web_hook_url, object) if order_updated_web_hook_url.present?
+    Faraday.post(order_destroyed_web_hook_url, object) if order_destroyed_web_hook_url.present?
+  end
+
+  def on_consumed_article_create_callbacks(object)
+    Faraday.post(consumed_article_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ConsumedArticleSerializer }).as_json) if consumed_article_created_web_hook_url.present?
+  end
+
+  def on_consumed_article_update_callbacks(object)
+    Faraday.post(consumed_article_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ConsumedArticleSerializer }).as_json) if consumed_article_updated_web_hook_url.present?
+  end
+
+  def on_consumed_article_destroy_callbacks(object)
+    Faraday.post(consumed_article_destroyed_web_hook_url, object) if consumed_article_updated_web_hook_url.present?
   end
 
   def on_waste_create_callbacks(object); end
