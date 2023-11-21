@@ -388,7 +388,7 @@ module OT
         else # if the shift changed
           @shift_id = Shift.current&.id
           @last_downtime_date = Time.zone.parse(point['_time'])
-          hourly_time_diff = (@last_downtime_date - Shift.current&.from).to_f / 3600
+          hourly_time_diff = (@last_downtime_date - Time.zone.parse(Shift.current&.from&.strftime('%H:%M:%S'))).to_f / 3600
           @machine.sensors.update_all(ot_data: { 'bad_parts_count' => 0.0, 'all_parts_count' => 0.0, 'good_parts_count' => 0.0 })
           if point['counter_type'] == 'good_parts' # case the first point belongs to the good parts
             good_parts_count = sensor.reload.good_parts_count
