@@ -270,7 +270,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     sleep(0.5)
     click_on 'check'
-
+    accept_alert
     expect(page).to have_text(formatted_number(workorder.quantity))
     expect(page).to have_text(1)
     expect(page).to have_text(workorder.product.name)
@@ -300,6 +300,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     sleep(0.5)
     click_on 'check'
+    accept_alert
 
     expect(page).to have_text(formatted_number(workorder.quantity))
     expect(page).to have_text(1)

@@ -44,6 +44,7 @@ class Production < ApplicationRecord
   validates :product, presence: true, if: -> { validate_product_presence? }
   validates_associated :wastes
   validates_associated :consumed_articles
+  validate :forumla_validation
 
   scope :recent, -> { where('date >= ?', Time.zone.today.beginning_of_day) }
 
@@ -267,7 +268,7 @@ class Production < ApplicationRecord
   end
 
   def assign_workorder
-    return if workorder&.product_id == product_id
+    return if workorder&.product_id == product_id && workorder&.order_id == order_id
 
     wo = order&.workorders&.where(product: product)&.first
     return if wo.blank?
@@ -638,5 +639,10 @@ class Production < ApplicationRecord
     return unless Make.active.any?
 
     Integration.on_destroy_callbacks(self)
+  end
+
+  def forumla_validation
+    validation_formula = Formula.find_by(formula_type: 'Validation')&.formula
+    instance_eval(validation_formula) if validation_formula
   end
 end

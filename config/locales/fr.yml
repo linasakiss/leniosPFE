@@ -2450,6 +2450,7 @@ fr:
       workorder_extended:
         close: Fermer
         confirm: Ete vous sur de supprimer L'ordre de fabrication ?
+        confirm_close_workorder: Êtes-vous sûr de Fermer L'ordre de Fabrication ?
         consumed_articles: Articles consommés
         duplicate: Dupliquer
         duplicate_description: Afin de pouvoir attribuer cet Order de fabrication à plusieur Opérateurs/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.

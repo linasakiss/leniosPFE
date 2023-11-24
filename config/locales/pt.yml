@@ -2450,6 +2450,7 @@ pt:
       workorder_extended:
         close: Perto
         confirm: Tem certeza de excluir a ordem de produção?
+        confirm_close_workorder: Tem certeza de que deseja fechar esta ordem de serviço?
         consumed_articles: Artigos Consumidos
         duplicate: Duplicado
         duplicate_description: Para poder atribuir esta Ordem de Fabricação a vários Operadores/Máquinas. Por favor, defina a Quantidade, para gerar uma nova ordem de serviço para este Item.

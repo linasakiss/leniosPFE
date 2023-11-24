@@ -2450,6 +2450,7 @@ en:
       workorder_extended:
         close: Close
         confirm: Are you sure to delete the production order?
+        confirm_close_workorder: Are you sure to Close this Workorder?
         consumed_articles: Consumed Articles
         duplicate: Duplicate
         duplicate_description: In order to be able to assign this Manufacturing Order to several Operators/Machines. Please define the Quantity, to generate a new work order for this Item.

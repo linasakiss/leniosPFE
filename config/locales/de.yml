@@ -2450,6 +2450,7 @@ de:
       workorder_extended:
         close: Schließen
         confirm: Sind Sie sicher, dass Sie den Produktionsauftrag löschen wollen?
+        confirm_close_workorder: Möchten Sie diesen Arbeitsauftrag wirklich schließen?
         consumed_articles: Verbrauchte Artikel
         duplicate: Duplizieren
         duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu erstellen.
