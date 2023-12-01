@@ -1,5 +1,5 @@
 class ProductionSerializer < ActiveModel::Serializer
-  attributes :uuid, :number, :workorder_id, :workorder_ref, :order_id, :order_ref, :user_id, :username, :end_date, :product_id, :product_name, :product_ref, :machine_id, :machine_ref, :quantity, :duration, :total_weight, :unit_weight, :defective_quantity, :performance, :quality, :labor_time, :custom_properties
+  attributes :id, :uuid, :number, :workorder_id, :workorder_ref, :order_id, :order_ref, :user_id, :username, :end_date, :product_id, :product_name, :product_ref, :machine_id, :machine_ref, :quantity, :duration, :total_weight, :unit_weight, :defective_quantity, :performance, :quality, :labor_time, :custom_properties, :reference, :warehouse_name, :warehouse_ref
 
   has_many :consumed_articles
 
@@ -29,5 +29,18 @@ class ProductionSerializer < ActiveModel::Serializer
 
   def username
     object.user&.full_name
+  end
+
+  def warehouse_ref
+    warehouse&.reference
+  end
+
+  def warehouse_name
+    warehouse&.name
+  end
+
+  def warehouse
+    company = Company.find_by(subdomain: Apartment::Tenant.current)
+    Warehouse.find_by(id: company.production_auto_sync_raw_material_default_warehouse_id)
   end
 end

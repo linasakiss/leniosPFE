@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_11_10_133209) do
+ActiveRecord::Schema.define(version: 2023_11_24_155812) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -219,6 +219,7 @@ ActiveRecord::Schema.define(version: 2023_11_10_133209) do
     t.bigint "product_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "reference"
     t.index ["product_id", "production_id"], name: "index_consumed_articles_on_product_id_and_production_id", unique: true
     t.index ["product_id"], name: "index_consumed_articles_on_product_id"
     t.index ["production_id"], name: "index_consumed_articles_on_production_id"
@@ -270,9 +271,6 @@ ActiveRecord::Schema.define(version: 2023_11_10_133209) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-  end
-
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -746,6 +744,7 @@ ActiveRecord::Schema.define(version: 2023_11_10_133209) do
     t.float "productivity"
     t.string "user_weight", default: ""
     t.float "total_qty", default: 0.0
+    t.string "reference"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["operation_id"], name: "index_productions_on_operation_id"

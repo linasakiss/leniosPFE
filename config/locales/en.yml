@@ -387,6 +387,7 @@ en:
         description: Description
         name: Name
         note: Notice
+        reference: Reference
         warehouse_areas: Zones / Sub-Warehouse
       waste:
         common: Material

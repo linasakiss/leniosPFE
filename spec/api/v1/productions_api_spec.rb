@@ -45,52 +45,50 @@ describe '/api/v1/productions', type: :request do
   end
 
   context '#create' do
-    let!(:production_2) { OpenStruct.new(uuid: '96abb305-3a32-4eb9-b703-662071810be6', number: '0000002', user_id: @user.id, username: @user.full_name, quality: 100.0, end_date: DateTime.current.beginning_of_day, product_id: @product.id, product_name: @product.name, product_ref: @product.reference, machine_id: @machine.id, quantity: 2.5, defective_quantity: 0.0, duration: 2.0, labor_time: 0.0, order_id: 1, workorder_id: 11) }
+    let!(:production_2) { OpenStruct.new(id: 2, uuid: '96abb305-3a32-4eb9-b703-662071810be6', number: '0000002', user_id: @user.id, username: @user.full_name, quality: 100.0, end_date: DateTime.current.beginning_of_day, product_id: @product.id, product_name: @product.name, product_ref: @product.reference, machine_id: @machine.id, quantity: 2.5, defective_quantity: 0.0, duration: 2.0, labor_time: 0.0, order_id: 1, workorder_id: 11, reference: 'ref1') }
     it 'create production json' do
       post api_v1_productions_url, params: {
-        production: {
-          "uuid": production_2.uuid,
-          "number": production_2.number,
-          "user_id": production_2.user_id,
-          "date": production_2.end_date,
-          "product_id": production_2.product_id,
-          "product_name": production_2.product_name,
-          "product_ref": production_2.product_ref,
-          "machine_id": production_2.machine_id,
-          "quantity": production_2.quantity,
-          "defective_quantity": production_2.defective_quantity,
-          "duration": production_2.duration,
-          "labor_time": production_2.labor_time,
-          "order_id": production_2.order_id,
-          "workorder_id": production_2.workorder_id,
-          "consumed_articles": []
-        }
+        "uuid": production_2.uuid,
+        "number": production_2.number,
+        "user_id": production_2.user_id,
+        "date": production_2.end_date,
+        "product_id": production_2.product_id,
+        "product_name": production_2.product_name,
+        "product_ref": production_2.product_ref,
+        "machine_id": production_2.machine_id,
+        "reference": production_2.reference,
+        "quantity": production_2.quantity,
+        "defective_quantity": production_2.defective_quantity,
+        "duration": production_2.duration,
+        "labor_time": production_2.labor_time,
+        "order_id": production_2.order_id,
+        "workorder_id": production_2.workorder_id,
+        "consumed_articles": []
       }, headers: { "Authorization": "Basic #{token}" }
       expect(JSON.parse(response.body)).to eq(api_json_fixture('create_production'))
     end
   end
 
   context '#update' do
-    let!(:production_2) { OpenStruct.new(uuid: '96abb305-3a32-4eb9-b703-662071810be6', number: '0000002', user_id: @user.id, username: @user.full_name, quality: 100.0, end_date: DateTime.current.beginning_of_day, product_id: @product.id, product_name: @product.name, product_ref: @product.reference, machine_id: @machine.id, quantity: 2.5, defective_quantity: 0.0, duration: 2.0, labor_time: 0.0, order_id: 1, workorder_id: 11) }
+    let!(:production_2) { OpenStruct.new(id: 1, uuid: '96abb305-3a32-4eb9-b703-662071810be6', number: '0000002', user_id: @user.id, username: @user.full_name, quality: 100.0, end_date: DateTime.current.beginning_of_day, product_id: @product.id, product_name: @product.name, product_ref: @product.reference, machine_id: @machine.id, quantity: 2.5, defective_quantity: 0.0, duration: 2.0, labor_time: 0.0, order_id: 1, workorder_id: 11, reference: 'ref12') }
     it 'update production json' do
       put api_v1_production_url(@production.id), params: {
-        production: {
-          "uuid": production_2.uuid,
-          "number": production_2.number,
-          "user_id": production_2.user_id,
-          "date": production_2.end_date,
-          "product_id": production_2.product_id,
-          "product_name": production_2.product_name,
-          "product_ref": production_2.product_ref,
-          "machine_id": production_2.machine_id,
-          "quantity": production_2.quantity,
-          "defective_quantity": production_2.defective_quantity,
-          "duration": production_2.duration,
-          "labor_time": production_2.labor_time,
-          "order_id": production_2.order_id,
-          "workorder_id": production_2.workorder_id,
-          "consumed_articles": []
-        }
+        "uuid": production_2.uuid,
+        "number": production_2.number,
+        "user_id": production_2.user_id,
+        "date": production_2.end_date,
+        "product_id": production_2.product_id,
+        "product_name": production_2.product_name,
+        "reference": production_2.reference,
+        "product_ref": production_2.product_ref,
+        "machine_id": production_2.machine_id,
+        "quantity": production_2.quantity,
+        "defective_quantity": production_2.defective_quantity,
+        "duration": production_2.duration,
+        "labor_time": production_2.labor_time,
+        "order_id": production_2.order_id,
+        "workorder_id": production_2.workorder_id,
+        "consumed_articles": []
       }, headers: { "Authorization": "Basic #{token}" }
       expect(JSON.parse(response.body)).to eq(api_json_fixture('create_production'))
     end

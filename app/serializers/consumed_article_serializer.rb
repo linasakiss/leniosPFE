@@ -1,5 +1,5 @@
 class ConsumedArticleSerializer < ActiveModel::Serializer
-  attributes :id, :item_id, :item_name, :item_ref, :quantity, :unit, :scrap_rate, :warehouse_ref, :warehouse_name
+  attributes :id, :item_id, :item_name, :item_ref, :quantity, :unit, :scrap_rate, :reference, :warehouse_ref, :warehouse_name
 
   def item_id
     object.product_id

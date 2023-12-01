@@ -1,7 +1,9 @@
 [
   {
     "uuid": <%= @production.uuid.to_json %>,
+    "id": <%= @production.id.to_json %>,
     "number": <%= @production.number.to_json %>,
+    "reference": <%= @production.reference.to_json %>,
     "user_id": <%= @production.user_id.to_json %>,
     "username": <%= @production.user&.full_name.to_json %>,
     "product_id": <%= @production.product_id.to_json %>,
@@ -9,6 +11,8 @@
     "product_ref": <%= @production.product.reference.to_json %>,
     "machine_id": <%= @production.machine_id.to_json %>,
     "machine_ref": <%= @production.machine&.reference&.to_json %>,
+    "warehouse_ref": <%= nil.to_json %>,
+    "warehouse_name": <%= nil.to_json %>,
     "quantity": <%= @production.quantity.to_json %>,
     "total_weight": <%= @production.total_weight.to_json %>,
     "unit_weight": <%= @production.unit_weight.to_json %>,

@@ -1,5 +1,7 @@
 {
   "uuid": <%= production_2.uuid.to_json %>,
+  "id": <%= production_2.id.to_json %>,
+  "reference": <%= production_2.reference.to_json %>,
   "number": <%= production_2.number.to_json %>,
   "user_id": <%= production_2.user_id.to_json %>,
   "username": <%= production_2.username.to_json %>,
@@ -21,6 +23,8 @@
   "order_ref": <%= @production.order&.reference.to_json %>,
   "workorder_id": <%= production_2.workorder_id.to_json %>,
   "workorder_ref": <%= @production.workorder&.reference.to_json %>,
+  "warehouse_ref": <%= nil.to_json %>,
+  "warehouse_name": <%= nil.to_json %>,
   "consumed_articles": [],
   "custom_properties": {}
 }

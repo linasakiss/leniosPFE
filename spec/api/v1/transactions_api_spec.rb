@@ -51,13 +51,11 @@ describe '/api/v1/transactions', type: :request do
 
     it 'creates transaction in Json format' do
       post api_v1_transactions_url, params: {
-        transaction: {
-          "quantity": transaction_now.quantity,
-          "transaction_type": transaction_now.transaction_type,
-          "note": transaction_now.note,
-          "reference": transaction_now.reference,
-          "date": transaction_now.date
-        },
+        "quantity": transaction_now.quantity,
+        "transaction_type": transaction_now.transaction_type,
+        "note": transaction_now.note,
+        "reference": transaction_now.reference,
+        "date": transaction_now.date,
         "product_ref": @product.reference,
         "warehouse_ref": @warehouse.reference
       }, headers: { "Authorization": "Basic #{token}" }
@@ -72,16 +70,14 @@ describe '/api/v1/transactions', type: :request do
 
     it 'update transaction in Json ' do
       patch api_v1_transaction_url(@transaction.id), params: {
-        transaction: {
-          "uuid": transaction_now.uuid,
-          "quantity": transaction_now.quantity,
-          "transaction_now_type": transaction_now.transaction_now_type,
-          "product_id": transaction_now.product_id,
-          "warehouse_id": transaction_now.warehouse_id,
-          "reference": transaction_now.reference,
-          "note": transaction_now.note,
-          "date": transaction_now.date
-        }
+        "uuid": transaction_now.uuid,
+        "quantity": transaction_now.quantity,
+        "transaction_type": transaction_now.transaction_type, # Corrected from transaction_now_type
+        "product_id": transaction_now.product_id,
+        "warehouse_id": transaction_now.warehouse_id,
+        "reference": transaction_now.reference,
+        "note": transaction_now.note,
+        "date": transaction_now.date
       }, headers: { "Authorization": "Basic #{token}" }
 
       expect(JSON.parse(response.body)).to eq(api_json_fixture('create_transaction'))

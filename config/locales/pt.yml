@@ -387,6 +387,7 @@ pt:
         description: Descrição
         name: Sobrenome
         note: Perceber
+        reference: Referência
         warehouse_areas: Zonas / Sub-Armazém
       waste:
         common: Matéria

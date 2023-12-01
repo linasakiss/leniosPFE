@@ -37,11 +37,13 @@ module Api
       private
 
       def production_params
-        params.require(:production).permit(
+        params.permit(
+          :id,
           :uuid,
           :number,
           :user_id,
           :date,
+          :reference,
           :product_id,
           :machine_id,
           :quantity,

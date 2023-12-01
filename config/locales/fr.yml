@@ -387,6 +387,7 @@ fr:
         description: Description
         name: Nom
         note: Avis
+        reference: Reference
         warehouse_areas: Zones / Sous-Entrepot
       waste:
         common: Matiére

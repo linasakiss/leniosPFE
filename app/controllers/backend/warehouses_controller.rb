@@ -55,7 +55,7 @@ module Backend
     end
 
     def warehouse_params
-      params.require(:warehouse).permit(:name, :description, :note, warehouse_area_ids: [])
+      params.require(:warehouse).permit(:name, :description, :note, :reference, warehouse_area_ids: [])
     end
   end
 end

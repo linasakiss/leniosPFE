@@ -387,6 +387,7 @@ de:
         description: Beschreibung
         name: Bezeichnung
         note: Notiz
+        reference: Referenz
         warehouse_areas: Zonen / Unterlager
       waste:
         common: Rohrmaterisl

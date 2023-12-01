@@ -31,6 +31,13 @@
         <%= f.text_field :note, class: 'autocomplete', id: 'autocomplete-input' %>
     </div>
 
+      <div class="input-field" >
+        <i class="material-icons prefix">note</i>
+
+        <%= f.label :reference %>
+        <%= f.text_field :reference, class: 'autocomplete', id: 'autocomplete-input' %>
+    </div>
+
         <%= f.label :warehouse_areas %>
       <%= f.collection_select :warehouse_area_ids, Warehouse.undeleted_warehouse.where.not(id: @warehouse.id).all, :id, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
 

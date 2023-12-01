@@ -105,6 +105,7 @@ module Manufacturing
         :number,
         *custom_properties,
         :total_weight,
+        :reference,
         :unit_weight,
         :defective_weight,
         :global_waste,

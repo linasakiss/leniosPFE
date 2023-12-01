@@ -60,7 +60,7 @@ module Api
       private
 
       def transaction_params
-        params.require(:transaction).permit(
+        params.permit(
           :uuid, :transaction_type,
           :product_id, :quantity,
           :warehouse_id,
