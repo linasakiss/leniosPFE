@@ -418,10 +418,10 @@ class Production < ApplicationRecord
         # When Association is variable consumption
         elsif association.variable_consumption
           # Notice! we are not adding here the consumed defective quantity
-          if consumed_article.quantity.present? && variable_consumed_article_id.exclude?(association.component.id)
+          if consumed_article.quantity.present? && variable_consumed_article_id.present? && variable_consumed_article_id.exclude?(association.component.id)
             consumed_quantity = consumed_article.quantity || (association.proportion * quantity)
           # When we don't know the exact proportion
-          elsif consumed_article.quantity.nil? || variable_consumed_article_id.include?(association.component.id)
+          else
             update_column(:ot_data, { variable_consumed_article_id: variable_consumed_article_id + [association.component.id] }) if variable_consumed_article_id.exclude?(association.component.id)
             if total_weight.present?
               consumed_quantity = total_weight - total_consumed_quantity_not_variable_consumption
