@@ -996,7 +996,7 @@ en:
         instructions: Instructions
         machine: Machine / Station / Production line
         name: Name
-        upload_file: Download Instructions as PDF file
+        upload_file: Upload Instructions as PDF file
       nested_machines_form:
         add_machine: Add Station
         choose_machine: Choose machine

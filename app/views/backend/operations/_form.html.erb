@@ -5,14 +5,15 @@
       <%= f.label t('.name'), class: 'active' %>
       <%= f.text_field :name, required: true %>
     </div> 
-    <div class="file-field input-field" >
-      <div class="btn">
-          <span><%= t('.instructions') %></span>
-          <%= f.file_field :document, accept:'.pdf' %>
+    <div class="file-field input-field">
+      <div class="btn ">
+        <span><%= t('.instructions') %></span>
+        <%= f.file_field :document, accept:'.pdf' %>
       </div>
       <div class="file-path-wrapper">
         <input class="file-path validate" type="text" placeholder="<%= t('.upload_file') %>">  </div>
       </div>
+    </div>
   </div>
   <ul class="collapsible">
     <li class="active">

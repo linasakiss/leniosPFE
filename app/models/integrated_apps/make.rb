@@ -72,7 +72,7 @@ class Make < Integration
   end
 
   def on_transaction_destroy_callbacks(object)
-    Faraday.post(transaction_destroyed_web_hook_url, object) if transaction_updated_web_hook_url.present?
+    Faraday.post(transaction_destroyed_web_hook_url, object) if transaction_destroyed_web_hook_url.present?
   end
 
   def on_order_create_callbacks(object)

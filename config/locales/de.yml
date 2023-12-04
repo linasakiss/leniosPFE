@@ -257,7 +257,7 @@ de:
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
         created_at: Datum
-        date: Datum
+        date: EndDatum
         defective_quantity: Menge / Gewicht (nicht konform)
         defective_quantity_or_weight: Nicht konformität
         defective_weight: Gewicht nicht konform
@@ -996,7 +996,7 @@ de:
         instructions: Anweisungen
         machine: Maschine / Arbeitstation / Produktionsline
         name: Name
-        upload_file: Anweisungen als PDF hochladen
+        upload_file: Hochladen als PDF hochladen
       nested_machines_form:
         add_machine: Andere Arbeitstation
         choose_machine: Maschine auswählen

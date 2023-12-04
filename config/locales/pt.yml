@@ -996,7 +996,7 @@ pt:
         instructions: Instruções
         machine: Máquina / Estação / Linha de Produção
         name: Nome
-        upload_file: Baixar instruções como arquivo PDF
+        upload_file: Carregar instruções como arquivo PDF
       nested_machines_form:
         add_machine: Adicionar estação
         choose_machine: Escolher máquina
