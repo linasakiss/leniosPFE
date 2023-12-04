@@ -18,15 +18,15 @@ module Backend
       @associations = @deleted_associations.map(&:reify)
     end
 
-    def history_association
-      @association = Association.find(params[:id])
-      @versions = @association.versions.reverse
-    end
-
     def deleted_association
       version = PaperTrail::Version.find(params[:version_id])
       @association = version.reify
       @versions = @association.versions
+    end
+
+    def history_association
+      @association = Association.find(params[:id])
+      @versions = @association.versions.reverse
     end
 
     def new

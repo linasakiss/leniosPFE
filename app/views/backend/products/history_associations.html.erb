@@ -1,0 +1,31 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.products.index'), products_path %>
+    <%= bc_link @product.name , products_navigator_path(@product.id)  %>
+    <%= bc_link t('backend.breadcrumb.products.history_associations') %>
+<% end %>
+
+<div class= "panel">
+  <div class="panel-body">
+    <div class="modal-content">
+      <div class="container center-align">
+      <table>
+          <thead>
+            <tr>
+              <th><%= t('.name') %></th>
+              <th><%= t('.history') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @product.final_product_associations.each do |association| %>
+              <tr>
+                <td><%= link_to association.component.name , products_navigator_path(association.component) %></td>               
+                <td>
+                  <%= link_to icon('history'), history_association_association_path(association, product_id: @product.id), class: "btn-floating", id: "history_button_#{@product.id}" %>
+                </td>          
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>

@@ -796,6 +796,7 @@ en:
         choose_product: Choose an Item
         deleted_product: Deleted product
         edit: Edit
+        history_associations: Component history
         import_products: Import
         index: Items
         navigator: Items
@@ -1142,6 +1143,9 @@ en:
         action: Inventory actions
         delete: Delete
         history: History
+      history_associations:
+        history: History
+        name: Name
       index:
         add_product: Add Item
         all: All
@@ -1187,6 +1191,7 @@ en:
           add_component: Add a component
           clone: Clone
           deleted_associations: Deleted component
+          history_associations: Component history
           product_fix_cost: Fixed cost of the product (Raw material)
           title: Structure / composition
           tooltip:
@@ -1391,6 +1396,9 @@ en:
       new:
         add_warehouse: add warehouse
         back: Return
+      product_header:
+        action: Action
+        delete: Delete
       products:
         add_article: Add item to
         close: close

@@ -12,7 +12,10 @@
                 <%= link_to icon('zoom_out'), 'javascript:void(0)', class: 'zoom-out btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_out')  %>
             </div>
             <div>
+              <% if user_has_role_admin? %>
+                <%= link_to t('.history_associations'), history_associations_product_path(@product.id), class: 'waves-effect waves-light btn', id: "history_component-#{@product.id}" %>
                 <%= link_to t('.deleted_associations'), deleted_items_associations_path(product_id: @product.id), class: 'waves-effect waves-light btn', icon_key: 'delete' %>
+              <% end %>
             </div>
         </div>
         <div class="row scroll-x">
@@ -20,29 +23,27 @@
         </div>
         <% if user_has_role_admin? %>
             <div class="row center-align">
-                <%= link_to t('.add_component'), new_association_path(product_id: @product.id), remote: true, class: "modal-trigger btn-flat" %>
+              <%= link_to t('.add_component'), new_association_path(product_id: @product.id), remote: true, class: "modal-trigger btn-flat" %>
             </div>
         <% end %>
         <% if @product.components.any? %>
-            <hr>
-            <div class="result center-align">
-
-                <dl class="info-caption">
-                    <% if @product.components_total_price.is_a? String %>
-                        <%= component :alert do %>
-                            <%= component :tooltip, message: t('.tooltip.define_component_prices') %>
-                            <%= @product.components_total_price %>
-                        <% end %>
-                    <% else %>
-                        <dt class="orange-indicator">
-                            <%= @product.components_total_price %>
-                        </dt>
-                    <% end %>
-                    <dd><%= t('.product_fix_cost') %></dd>
-                </dl>
-            </div>
-            <br>
-
+          <hr>
+          <div class="result center-align">
+              <dl class="info-caption">
+                  <% if @product.components_total_price.is_a? String %>
+                      <%= component :alert do %>
+                          <%= component :tooltip, message: t('.tooltip.define_component_prices') %>
+                          <%= @product.components_total_price %>
+                      <% end %>
+                  <% else %>
+                      <dt class="orange-indicator">
+                          <%= @product.components_total_price %>
+                      </dt>
+                  <% end %>
+                  <dd><%= t('.product_fix_cost') %></dd>
+              </dl>
+          </div>
+          <br>
         <% end %>
     </div>
 </div>

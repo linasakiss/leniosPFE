@@ -2,7 +2,7 @@ module Backend
   class ProductsController < BackendController
     before_action :set_paper_trail_whodunnit
     before_action :check_admin_permissions!, only: %i[edit update destroy destroy_characteristic]
-    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture estimation]
+    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture estimation history_associations]
     before_action :decorate_product, only: %i[show edit update]
 
     def index
@@ -118,6 +118,8 @@ module Backend
     end
 
     def estimation; end
+
+    def history_associations; end
 
     private
 

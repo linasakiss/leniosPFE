@@ -796,6 +796,7 @@ de:
         choose_product: Wählen Sie einen Artikel
         deleted_product: gelöschtes Produkt
         edit: Bearbeiten
+        history_associations: Geschichte der Komponente
         import_products: Importieren
         index: Artikel
         navigator: Artikel
@@ -1142,6 +1143,9 @@ de:
         action: Lagerbewegung
         delete: Entfernen
         history: Geschichte
+      history_associations:
+        history: Geschichte
+        name: Name
       index:
         add_product: Artikel hinzufügen
         all: Alle
@@ -1187,6 +1191,7 @@ de:
           add_component: Fügen Sie eine Komponente hinzu
           clone: Duplizieren
           deleted_associations: gelöschte Komponente
+          history_associations: Geschichte der Komponente
           product_fix_cost: Fixkosten des Produktes (Rohmaterial)
           title: Struktur / Zusammensetzung
           tooltip:
@@ -1391,6 +1396,9 @@ de:
       new:
         add_warehouse: Lager hinzufügen
         back: Zurück
+      product_header:
+        action: Aktion
+        delete: Entfernen
       products:
         add_article: Artikel hinzufügen zu
         close: Schließen

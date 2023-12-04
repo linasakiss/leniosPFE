@@ -16,11 +16,6 @@
           <i class="material-icons">edit</i>
         <% end %>
       <% end %>
-      <% if user_has_role_admin? %>
-        <%= link_to history_association_association_path(association, product_id: @product.id), class: 'btn-floating btn-small ' , style: 'top:-20px' do %>
-          <i class="material-icons">history</i>
-        <% end %>
-      <% end %>
     </div>
 
     <div class="card-content center-align">

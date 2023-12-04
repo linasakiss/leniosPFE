@@ -796,6 +796,7 @@ pt:
         choose_product: Escolha um item
         deleted_product: Produto excluído
         edit: Editar
+        history_associations: Histórico dos componentes
         import_products: Importar
         index: Itens
         navigator: Itens
@@ -1142,6 +1143,9 @@ pt:
         action: ação de ações
         delete: Deletar
         history: Histórico
+      history_associations:
+        history: Histórico
+        name: Nome
       index:
         add_product: Adicionar Item
         all: Tudo
@@ -1187,6 +1191,7 @@ pt:
           add_component: Adicionar um componente
           clone: Clone
           deleted_associations: Componente excluído
+          history_associations: Histórico dos componentes
           product_fix_cost: Custo fixo do produto (matéria-prima)
           title: Estrutura / composição
           tooltip:
@@ -1391,6 +1396,9 @@ pt:
       new:
         add_warehouse: adicionar armazém
         back: Retornar
+      product_header:
+        action: Ações
+        delete: Excluir
       products:
         add_article: Adicionar item a
         close: perto

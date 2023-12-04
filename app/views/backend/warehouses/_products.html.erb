@@ -16,7 +16,7 @@
         <%= will_paginate @warehouses_products %>
       </div>
       <table class="highlight responsive-table">
-        <%= render 'backend/products/header' %>
+        <%= render 'product_header' %>
         <tbody>
           <%= render @warehouses_products.order(quantity: :desc) %>
         </tbody>

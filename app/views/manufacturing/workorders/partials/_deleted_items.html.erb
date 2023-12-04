@@ -1,38 +1,37 @@
-
 <div class= "panel">
-<div class="panel-body">
-  <div class="modal-content">
-    <div class="container center-align">
+  <div class="panel-body">
+    <div class="modal-content">
+      <div class="container center-align">
 
-    <table>
-        <thead>
-          <tr>
-            <th><%= t('.name') %></th>
-            <th><%= t('.destroyed_at') %></th>
-            <th><%= t('.event') %></th>
-            <th><%= t('.user') %></th>
-            <th><%= t('.history') %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% deleted_items.each do |item| %>
+      <table>
+          <thead>
             <tr>
-              <td>
-                <% if obj == :name %>
-                  <% value = item.reify.name %>
-                <% elsif obj.present? && item.reify.respond_to?(obj) %>
-                  <% value = item.reify.send(obj).name %>
-                <% end %>
-                <%= value %>
-              </td>
-              <td><%= item.created_at.strftime("%d/%m/%Y %H:%M") %></td>
-              <td><%= item.event %></td>
-              <td><%= item.whodunnit %></td>
-              <td><%= link_to t('.view_history'), send(path, item.id, version_id: item.id ),  class: 'btn history-link' %></td>
-          <% end %>
-        </tbody>
-      </table>
+              <th><%= t('.name') %></th>
+              <th><%= t('.destroyed_at') %></th>
+              <th><%= t('.event') %></th>
+              <th><%= t('.user') %></th>
+              <th><%= t('.history') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% deleted_items.each do |item| %>
+              <tr>
+                <td>
+                  <% if obj == :name %>
+                    <% value = item.reify.name %>
+                  <% elsif obj.present? && item.reify.respond_to?(obj) %>
+                    <% value = item.reify.send(obj).name %>
+                  <% end %>
+                  <%= value %>
+                </td>
+                <td><%= item.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+                <td><%= item.event %></td>
+                <td><%= item.whodunnit %></td>
+                <td><%= link_to t('.view_history'), send(path, item.id, version_id: item.id ),  class: 'btn history-link' %></td>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
-</div>
 </div>

@@ -796,6 +796,7 @@ fr:
         choose_product: Choisir un Article
         deleted_product: Produit supprimé
         edit: Modifier
+        history_associations: Historique des composants
         import_products: Importer
         index: Articles
         navigator: Articles
@@ -1142,6 +1143,9 @@ fr:
         action: Action de stock
         delete: Supprimer
         history: Historique
+      history_associations:
+        history: Historique
+        name: Nom
       index:
         add_product: Ajouter un Article
         all: Tous
@@ -1187,6 +1191,7 @@ fr:
           add_component: Ajouter une composante
           clone: Cloner
           deleted_associations: Composant Supprimé
+          history_associations: Historique des composants
           product_fix_cost: Cout fix du produit (Matiere premiere)
           title: Structure / Composition
           tooltip:
@@ -1391,6 +1396,9 @@ fr:
       new:
         add_warehouse: ajouter un entrepôt
         back: Retour
+      product_header:
+        action: Action
+        delete: Supprimer
       products:
         add_article: 'Ajouter un article à '
         close: fermer

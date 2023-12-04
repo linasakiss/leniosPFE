@@ -53,6 +53,7 @@ RSpec.describe 'Products components management', type: :system, js: true do
     within '.actions' do
       click_button 'commit'
     end
+
     expect(page).to have_text('component-a-1')
     wait_for_ajax
     sleep(0.5)
@@ -71,11 +72,11 @@ RSpec.describe 'Products components management', type: :system, js: true do
       click_button 'commit'
     end
 
-    within "#component-#{@component_1_id}" do
-      click_on 'history'
-    end
+    find("#history_component-#{@product.id}").click
+    find("#history_button_#{@component_1_id}").click
 
     expect(page).to have_text('10')
+    expect(page).to have_text('0.5')
     expect(page).to have_text(@user.email)
     @formatted_time = Time.zone.now.strftime('%d/%m/%Y %H:%M')
     expect(page).to have_text(@formatted_time)

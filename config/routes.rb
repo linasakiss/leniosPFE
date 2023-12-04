@@ -262,6 +262,7 @@ Rails.application.routes.draw do
           delete 'destroy_characteristic'
           patch 'update_picture', constraints: { format: :js }
           get 'estimation'
+          get 'history_associations'
         end
         resources :operations, except: %i[index show] do
           member do
