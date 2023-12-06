@@ -17,7 +17,7 @@ module Integrations
     end
 
     def queue_name
-      "INTEGRATIONS::#{@integration.class.name}::#{@instance['class']}"
+      'INTEGRATIONS'
     end
 
     def serialize_instance(instance)
