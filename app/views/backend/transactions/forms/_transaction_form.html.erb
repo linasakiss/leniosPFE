@@ -25,7 +25,7 @@
       <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>
         <% if transaction_type == 'in' || @transaction.transaction_type == 'in' %>
           <div class="row mb-0">
-            <div class="col s6"> 
+            <div class="col s6">
               <div class="input-field" >
                 <i class="material-icons prefix">pin</i>
                 <%= batch_fields.label :number, class: 'active' %>
@@ -53,6 +53,7 @@
                 <%= batch_fields.text_field :production_date, class: 'datepicker' %>
               </div>
             </div>
+            <%= batch_fields.hidden_field :product_id, value: @transaction.product_id %>
           </div>
         <% else %>
           <div id="batch-select">
@@ -115,7 +116,7 @@
           <%= f.label :numero_de_commande %>
           <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] || @transaction.order_id }, class: 'select2 browser-default' %>
         <% end %>
-       
+
       <% end %>
       <%= f.hidden_field :transactorable_id,  value: current_user.id %>
       <%= f.hidden_field :transactorable_type, value: "User" %>
