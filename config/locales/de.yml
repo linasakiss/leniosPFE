@@ -2867,6 +2867,7 @@ de:
     warehouses:
       overview:
         add_warehouse: Lager hinzufügen
+        export: Exportieren
         operator_view: Terminalbetreiber
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Hier Klicken um eine Notiz hinzufügen ...

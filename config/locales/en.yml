@@ -485,7 +485,7 @@ en:
           other: "%{count} errors, please check the following boxes"
     models:
       app: Application
-      area: Zone
+      area: Area
       batch: Batch
       company: Company
       company_type: type of company
@@ -493,14 +493,14 @@ en:
       delivery_note: Delivery Note
       demand_line_item: Demand Line Iitem
       downtime: Downtime
-      downtime_category: Catégorie de temps d'arrêt
+      downtime_category: Downtime Category
       downtime_issue: Downtime Issue
       function: Function
       goal: Objective
       inventory: Inventory Adjustments
       operator: Operator
       order: Order
-      portal: Gate
+      portal: A Customer Portal
       portal_product: Article
       product: Article
       product_category: Item category
@@ -509,7 +509,7 @@ en:
       shift: Job
       subscription: Subscription
       subscription_type: Subscription type
-      supplier: Vendor
+      supplier: Supplier
       team: Team
       team_resource: Resources
       transaction: Inventory movement
@@ -2139,7 +2139,7 @@ en:
         panel_heading: List of Machines / Lines / Workstations
       new:
         back: Return
-        panel_heading: Add Station
+        panel_heading: Add Machine
       partials:
         energy_sensor:
           no_details: No details
@@ -2632,7 +2632,7 @@ en:
             show_production_status: Display the exact progress of order productions
             show_stock: The customer can see the quantities available in my warehouses.
         index:
-          add_portails: Add Portals
+          add_portails: Add A Customer Portal
           no_portals: The list is empty. Add a Customer Portal
           panel_heading: List of Customer Portals
         new:
@@ -2867,6 +2867,7 @@ en:
     warehouses:
       overview:
         add_warehouse: add warehouse
+        export: Export
         operator_view: Terminal Operator
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Click to add a note...

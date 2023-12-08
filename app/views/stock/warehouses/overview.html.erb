@@ -11,7 +11,7 @@
             <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
             <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
             <div class="print:hidden">
-                <%= render 'partials/subnav_link', path: '#', text: 'Export', icon_key: 'filter_list', class_name: 'filter-icon' %>
+                <%= render 'partials/subnav_link', path: '#', text: t('.export'), icon_key: 'filter_list', class_name: 'filter-icon' %>
             </div>
         </div>
     </div>   
@@ -21,19 +21,19 @@
         <!-- Order Type Filter -->
     <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :xlsx) do %>
     <div class='btn' href='#' >
-        Export XLSX   
+        <%=t('.export')%> XLSX 
     </div>
     <%end%>
 
     <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :csv) do %>
     <div class='btn' href='#' >
-        Export CSV   
+        <%=t('.export')%> CSV   
     </div>
     <%end%>
 
     <%= link_to stock_generate_warehouse_products_pdf_path do %>
     <div class='btn' href='#' >
-        Export PDF   
+        <%=t('.export')%> PDF   
     </div>
     <%end%>
     <a class="btn-floating waves-effect waves-light red accent-2" href="/stock/warehouses/overview"><i class="material-icons">close</i></a>

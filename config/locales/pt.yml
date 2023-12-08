@@ -2867,6 +2867,7 @@ pt:
     warehouses:
       overview:
         add_warehouse: adicionar armazém
+        export: Exportação
         operator_view: Operador de Terminal
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Clique para adicionar uma nota...

@@ -1975,7 +1975,7 @@ fr:
         articles_overview: Articles
         board: Acceuil
         configuration: Administarion et Configuration
-        logout: Se déconnerter
+        logout: Se déconnecter
         orders: Commandes
         portals: Portails Client
         production: Production
@@ -1988,8 +1988,8 @@ fr:
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock
       supply_nav:
-        purchase_orders: Commandes d'appro
-        suppliers: Fournisseus
+        purchase_orders: Commandes d'approvisonnement
+        suppliers: Fournisseurs
   manufacturing:
     aps:
       machine_workorder:
@@ -2867,6 +2867,7 @@ fr:
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt
+        export: Exporter
         operator_view: Terminal Operateur
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Clickez pour ajouter une note ...
