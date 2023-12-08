@@ -353,6 +353,30 @@ module SpecHelpers
     end
   end
 
+  def seed_function
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @function = create(:function)
+    end
+  end
+
+  def seed_team(option = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @team = create(:team, option)
+    end
+  end
+
+  def seed_team_resource
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @team_resource = create(:team_resource)
+    end
+  end
+
+  def seed_operator_allocation
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @operator_allocation = create(:operator_allocation)
+    end
+  end
+
   def seed_packaging(params = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
       @packaging = create(:packaging, params)
@@ -368,12 +392,6 @@ module SpecHelpers
   def seed_batch
     Apartment::Tenant.switch(@current_company.subdomain) do
       @batch = create(:batch)
-    end
-  end
-
-  def seed_function
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      @function = create(:function)
     end
   end
 

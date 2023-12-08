@@ -9,7 +9,7 @@
   <div class="panel-heading">
     <h4><%= t('.shifts') %></h4>
   </div>
-  <div class="panel-body">
+  <div class="panel-body" id="shifts-part">
     <%= turbo_frame_tag "new_shift" do %>
       <div class="w-full text-center mb-2">
         <%= link_to t('.new_shift'), new_shift_path, class: "btn btn-small text-white" %>
@@ -23,7 +23,7 @@
               <th></th>
             </tr>
           </thead>
-          <tbody class="sortable">
+          <tbody class="sortable" id="shifts-content">
             <% @shifts.each do |shift| %>
                 <tr>
                   <td><%= shift.name %></td>
@@ -31,7 +31,7 @@
                   <td><%= shift.to&.strftime('%H : %M') %></td>
                   <td>
                     <%= link_to icon('edit'), edit_shift_path(shift), class: 'btn-floating btn-small' %>
-                    <%= link_to icon('delete'), shift_path(shift), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating  btn-small !bg-none !bg-red-400' %>
+                    <%= link_to icon('delete'), shift_path(shift), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating btn-small !bg-none !bg-red-400', id: dom_id(shift) %>
                   </td>
                 </tr>
               <% end %>

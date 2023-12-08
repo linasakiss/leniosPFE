@@ -32,7 +32,7 @@
               <td><%= team.area&.name %></td>
               <td>
                 <%= link_to icon('edit'), edit_team_path(team), class: 'btn-floating btn-small' %>
-                <%= link_to icon('delete'), team_path(team), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating  btn-small !bg-none !bg-red-400' %>
+                <%= link_to icon('delete'), team_path(team), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating  btn-small !bg-none !bg-red-400',id:'delete-btn' %>
               </td>
             </tr>
           <% end %>

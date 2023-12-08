@@ -16,12 +16,11 @@
       <%= f.text_field :name %>
     </div>
 
-    <div class="input-field " >
+    <div class="input-field " id="shift-select" >
       <i class="material-icons prefix">access_time</i>
       <%= f.label :shift, class: 'active' %>
       <%= f.collection_select :shift_id, Shift.undeleted_shift, :id, :name, prompt: true %>
     </div>
-
     <div class="input-field", id="team_area_id" >
       <i class="material-icons prefix">view_module</i>
       <%= f.label :area, class: 'active' %>

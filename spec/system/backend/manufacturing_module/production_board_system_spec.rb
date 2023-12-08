@@ -9,6 +9,11 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     seed_product
     seed_customer
     seed_machine
+    seed_area
+    seed_function
+    seed_operator
+    seed_shift
+    seed_operator_allocation
     seed_order(@customer)
     Apartment::Tenant.switch(@current_company.subdomain) do
       @order.workorders.create(product: @product, quantity: 1298, user_id: @user.id)
@@ -151,9 +156,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[note]', with: 'note'
     find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
-
     click_button 'commit'
-
     find('.internal')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
@@ -162,7 +165,6 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     click_on 'delete', wait: 3
-
     accept_alert
 
     within '.internal-workorders-cards' do
@@ -255,6 +257,39 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       expect(page).to have_text('30 sept')
     end
   end
+
+  it 'enables me to add an allocation' do
+    visit operator_allocations_path(@shift.id, @area.id)
+
+    check 'absent-check', allow_label_click: true
+
+    find('#operator-select').select(@operator.full_name)
+    find('#function-select').select(@function.name)
+    fill_in 'operator_allocation[from]', with: Time.zone.now
+    fill_in 'operator_allocation[to]', with: (Time.zone.now + 6.hours)
+
+    click_button 'commit'
+
+    expect(page).to have_content(@operator.full_name)
+    expect(page).to have_content(@function.name)
+  end
+
+  it 'enables me to edit an allocation' do
+    visit edit_operator_allocation_path(@operator_allocation, @area.id, date: Time.zone.now)
+
+    check 'absent-check', allow_label_click: true
+
+    find('#operator-select').select(@operator.full_name)
+    find('#function-select').select(@function.name)
+    fill_in 'operator_allocation[from]', with: Time.zone.now + 1.hour
+    fill_in 'operator_allocation[to]', with: Time.zone.now + 5.hours
+
+    click_button 'commit'
+
+    expect(page).to have_content(@operator.full_name)
+    expect(page).to have_content(@function.name)
+  end
+
   it 'enable me to close external workorder' do
     Apartment::Tenant.switch! @current_company.subdomain
 
