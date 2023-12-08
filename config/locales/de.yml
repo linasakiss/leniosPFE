@@ -98,6 +98,12 @@ de:
         field_type: Data Typ
         label: Label
         related_model: Objekt
+        related_models:
+          operations_machine: Betriebsmaschine
+          operator_allocation: Betreiberzuweisung
+          order: Bestellung
+          product: Produkt
+          production: Produktion
         required: Pflichtfeld ?
       customer:
         contact_name: Kontaktname
@@ -234,6 +240,7 @@ de:
         consumed_articles: Verbrauchte Gegenstände
         default_warehouse: Standardlager (Automatisierung)
         demand_line_items: Bedarfseinzelposten
+        expiration_date: Verfallsdatum (in Monat)
         is_component: Rohmaterial / Komponente
         is_final_product: Fertigerzeugnis
         is_semi_finished: Halbfabrikat
@@ -1172,7 +1179,7 @@ de:
           create_custom_property: Benutzerdefinierte Eigenschaft erstellen
           custom_properties: Personnaliserte Felder
         details:
-          add_sell_purchase_price: Fügen Sie diesem Artikel einen Einkaufs- oder einen Verkaufspreis hinzu
+          add_sell_purchase_price: Hinzufügen eines Kauf- oder Verkaufspreises
           code: Barcode / QR-Code
           customer_reference: Kundenreferenz
           material_cost: Gesamtkosten materialkosten (Kaufpreis)
@@ -2761,7 +2768,7 @@ de:
     batches:
       index:
         available_batches: Verfügbare Chargen
-        unavailable_batches: Chargenverlauf
+        unavailable_batches: nicht verfügbare Chargen
       show:
         batch_transactions: Chargenrückverfolgung
     inventories:

@@ -11,7 +11,7 @@
 
   <div class="input-field">
     <%= f.label :related_model, class: 'active' %>
-    <%= f.select(:related_model ,CustomProperty::RELATED_MODELS , class: '', selected: @custom_property.related_model, prompt: true) %>
+    <%= f.select(:related_model, CustomProperty::RELATED_MODELS.map { |model| [I18n.t("activerecord.attributes.custom_property.related_models.#{model.downcase}")] }, class: '', selected: @custom_property.related_model, prompt: true) %>
   </div>
 
 

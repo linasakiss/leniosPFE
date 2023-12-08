@@ -26,7 +26,7 @@ class CustomProperty < ApplicationRecord
     datetime: 5
   }
 
-  RELATED_MODELS = %w[Order Product Production OperationsMachine OperatorAllocation].freeze
+  RELATED_MODELS = %w[Order Product Production Operations_Machine Operator_Allocation].freeze
 
   def update_internal_name
     self.internal_name = label.downcase.parameterize(separator: '_')

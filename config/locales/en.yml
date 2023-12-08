@@ -98,6 +98,12 @@ en:
         field_type: Type
         label: Designation
         related_model: Related object
+        related_models:
+          operations_machine: Operations machine
+          operator_allocation: Operator allocation
+          order: Order
+          product: Product
+          production: Production
         required: Required Field?
       customer:
         contact_name: Contact Name
@@ -234,6 +240,7 @@ en:
         consumed_articles: Consumed articles
         default_warehouse: Default Warehouse (Automation)
         demand_line_items: Demand Line Items
+        expiration_date: Expiration date (in month)
         is_component: Raw material / component
         is_final_product: Finished product
         is_semi_finished: Semi finished product
@@ -1172,7 +1179,7 @@ en:
           create_custom_property: Create Custom Property
           custom_properties: Custom fields
         details:
-          add_sell_purchase_price: Add a buy price or a sell price to this item
+          add_sell_purchase_price: Add a buy price or a sell price
           code: Bar code / QR code
           customer_reference: Client reference
           material_cost: Total Material Cost (Purchase Price)
@@ -2761,7 +2768,7 @@ en:
     batches:
       index:
         available_batches: Available Batches
-        unavailable_batches: Batch history
+        unavailable_batches: Unavailable Batches
       show:
         batch_transactions: Batch Traceability and Movements
     inventories:

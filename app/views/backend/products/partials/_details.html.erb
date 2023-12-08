@@ -12,7 +12,7 @@
                 <br>
                 <%= render 'backend/products/product_card', product: @product, without_component: true %>
             </div>
-            <div class="col s6 m6">
+            <div class="col s6 m4">
                 <dl class="m-auto w-fit">
                     <% @product.product_categories.each do |category| %>
                         <div class="chip white-text" style="background-color: <%= category.color %>">
@@ -22,8 +22,11 @@
                     <%= component :info_caption, attribute: t('activerecord.models.product_category'), value: (@product.product_categories.any? ? '' : 'N/A') %>
                 </dl>
             </div>
-            <div class="col s6 m6">
-                <%= component :info_caption, attribute: t('activerecord.attributes.product.weight'), value: @product.try(:weight) || 'N/A' %>
+            <div class="col s6 m4" >
+              <%= component :info_caption, attribute: t('activerecord.attributes.product.expiration_date'), value: @product.expiration_date || 'N/A' %>
+            </div>
+            <div class="col s6 m4">
+              <%= component :info_caption, attribute: t('activerecord.attributes.product.weight'), value: @product.try(:weight) || 'N/A' %>
             </div>
         </div>
         <div class="row scroll-x">

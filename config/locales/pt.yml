@@ -98,6 +98,12 @@ pt:
         field_type: Gentil
         label: Designação
         related_model: Objeto relacionado
+        related_models:
+          operations_machine: Máquina de operações
+          operator_allocation: Atribuição do operador
+          order: Encomendado
+          product: produtos
+          production: Produção
         required: Campo obrigatório?
       customer:
         contact_name: Nome de contato
@@ -234,6 +240,7 @@ pt:
         consumed_articles: Itens consumidos
         default_warehouse: Armazém Padrão (Automação)
         demand_line_items: Itens de linha de demanda
+        expiration_date: Data de expiração (em meses)
         is_component: Matéria-prima / componente
         is_final_product: Produto final
         is_semi_finished: Produtos semi-acabados
@@ -1172,7 +1179,7 @@ pt:
           create_custom_property: Criar Propriedade Personalizada
           custom_properties: Os campos personalizados
         details:
-          add_sell_purchase_price: Adicione um preço de compra ou um preço de venda a este item
+          add_sell_purchase_price: Adicione um preço de compra ou um preço de venda
           code: Código de barras/código QR
           customer_reference: Referência do cliente
           material_cost: Custo Total de Materiais (Preço de Compra)
@@ -2761,7 +2768,7 @@ pt:
     batches:
       index:
         available_batches: Lotes disponíveis
-        unavailable_batches: Histórico de lotes
+        unavailable_batches: Lotes não disponíveis
       show:
         batch_transactions: Rastreabilidade e Movimentos do Lote
     inventories:

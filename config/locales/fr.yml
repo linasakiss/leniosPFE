@@ -98,6 +98,12 @@ fr:
         field_type: Type
         label: Designation
         related_model: Objet relié
+        related_models:
+          operations_machine: Machine opératoire
+          operator_allocation: Allocation d'opérateur
+          order: Commande
+          product: Produit
+          production: Production
         required: Champ Obligatoire?
       customer:
         contact_name: Nom du contact
@@ -234,6 +240,7 @@ fr:
         consumed_articles: Articles consommés
         default_warehouse: Entrepôt par défaut (Automatisation)
         demand_line_items: Eléments de campagne de demande
+        expiration_date: Date d'expiration (en mois)
         is_component: Matiere première / composante
         is_final_product: Produit fini
         is_semi_finished: Produit semi fini
@@ -1038,7 +1045,7 @@ fr:
         confirmation_message: Êtes-vous sûr ?
         details_packaging: Détails de conditionnement
         packaging_type: Type
-        product_packaging: Conditionnement de produit
+        product_packaging: Conditionnement du produit
         properties: Propriétés
         properties_placeholder: Exemple :nombre des pièces
         quantity: Quantité
@@ -1172,7 +1179,7 @@ fr:
           create_custom_property: Créer un champ personalisé
           custom_properties: Champs personnalisés
         details:
-          add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente a cet article
+          add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente
           code: Bar-code / QR-code
           customer_reference: Référence client
           material_cost: Coût total des matières (Prix d'achat)
@@ -2761,7 +2768,7 @@ fr:
     batches:
       index:
         available_batches: Lots disponible
-        unavailable_batches: Historique des lots
+        unavailable_batches: Lots indisponible
       show:
         batch_transactions: Tracabilité et Mouvements du Lot
     inventories:
@@ -2893,7 +2900,7 @@ fr:
       draft_purchase_orders:
         draft: Brouillon
       portal_purchase_order:
-        ready: Prêt
+        ready: Prête
         receive: Recevoir
         to_portal: Vers le Portail
       portal_purchase_order_items_badge:
