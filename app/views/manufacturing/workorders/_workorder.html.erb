@@ -11,7 +11,7 @@
               <%= workorder_status(workorder) %>
             </div>
           <% end %>
-          <% if workorder.estimated_finish_datetime && workorder.estimated_finish_datetime > workorder.duedate && !workorder.completed? %>
+          <% if workorder.estimated_finish_datetime && workorder.estimated_finish_datetime > workorder&.duedate && !workorder.completed? %>
             <div class="p-1.5 px-4 pulse uppercase bg-red-500 text-white font-bold">
               <%= t('.delayed') %>
             </div>

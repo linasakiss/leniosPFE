@@ -44,7 +44,7 @@ module Ordering
     private
 
     def customer_params
-      params.require(:customer).permit(:name, :contact_name, :telephone, :email, :note)
+      params.require(:customer).permit(:name, :contact_name, :telephone, :email, :note, :reference)
     end
 
     def set_customer

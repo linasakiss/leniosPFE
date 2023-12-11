@@ -49,7 +49,7 @@
 <div style="left: <%= aps_workorder_position(workorder) %>%; width: <%= aps_workorder_width(workorder) %>%" class="aps-machine-workorder mt-2 break-words bg-white rounded-lg ml-0 mb-1 xl:mb-0 pt-0 shadow-lg absolute h-36 overflow-hidden hover:bg-gray-100 hover:shadow-2xl <%= 'border-blue-400' if workorder.internal %> " id="<%= dom_id(workorder) %>">
   <div class="w-full text-center text-sm text-black p-1 h-16 flex items-center  w-full leading-tight overflow-auto">
     <div class="p-1 bg-white text-black rounded-xl" style="background: linear-gradient(180deg, #<%= workorder.order.color %> 50%, #<%= workorder.color %> 100%);" >
-      <%= workorder.name %> 
+      <%= workorder.beautiful_name %> 
     </div>
     <hr>
   </div>
@@ -71,7 +71,7 @@
 <div id="<%= dom_id(workorder).camelcase %>" class="modal">
   <div class="modal-content">
     <div class="grid grid-cols-1 text-center mb-2">
-      <%= workorder.name %>
+      <%= workorder.beautiful_name %>
       <b> <%= t('.estimated_time') %> : </b> <%= float_to_duration workorder.estimated_remaining_duration %>
     </div>
     <%= form_with model: workorder, url: ap_path(workorder), html: { method: :put } do |f| %>

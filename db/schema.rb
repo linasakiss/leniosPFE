@@ -574,8 +574,8 @@ ActiveRecord::Schema.define(version: 2023_11_24_155812) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
+t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
   end
@@ -1065,6 +1065,7 @@ ActiveRecord::Schema.define(version: 2023_11_24_155812) do
     t.jsonb "consumed_article_id", default: [], null: false
     t.string "name"
     t.string "reference"
+    t.datetime "duedate"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"

@@ -2,9 +2,10 @@ FactoryBot.define do
   factory :workorder do |f|
     association :order
     association :product
-    f.quantity { Faker::Number.digit }
+    f.quantity { Faker::Number.positive.round }
     f.number { Faker::Number.digit }
     f.status { 0 }
+    f.reference { Faker::Invoice.creditor_reference }
     association :user
     association :machine
     f.internal { Faker::Boolean.boolean }

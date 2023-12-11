@@ -17,10 +17,29 @@ module Api
       end
 
       def create
-        order = Order.new(internal: true, duedate: params[:duedate], note: workorder_params[:name], reference: params[:order_ref], number: workorder_params[:number])
-        return unless order.save
+        product = Product.find_by(reference: workorder_params[:product_ref]) if workorder_params[:product_ref]
 
-        @workorder = order.workorders.build(product_id: workorder_params[:product_id], order_id: order.id, quantity: workorder_params[:quantity])
+        if params[:order].present? && order_params[:order_ref].present?
+          order = Order.find_or_initialize_by(reference: order_params[:order_ref])
+          customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
+
+          order.duedate = order_params[:duedate] if order_params[:duedate]
+          order.quantity = order_params[:quantity] if order_params[:quantity]
+          order.number = order_params[:number] if order_params[:number]
+          order.note = order_params[:note] if order_params[:note]
+          order.internal = order_params[:internal] unless order_params[:internal].nil?
+          order_params[:internal] == false && customer.present? ? order.customer = customer : order.internal = true
+          order.save! if order.changed?
+
+          return render json: { errors: order.errors }, status: :unprocessable_entity unless order.valid?
+
+          @workorder = order.workorders.build(workorder_params.except(:product_ref))
+
+        else
+          @workorder = Workorder.new(workorder_params.except(:product_ref))
+        end
+        @workorder.product_id = product.id if product.present?
+
         if @workorder.save
           render json: @workorder, status: :ok
         else
@@ -29,8 +48,30 @@ module Api
       end
 
       def update
-        @workorder = Workorder.find_by(reference: params[:id])
-        if @workorder.update(workorder_params)
+        product = Product.find_by(reference: workorder_params[:product_ref]) if workorder_params[:product_ref]
+
+        if params[:order].present? && order_params[:order_ref].present?
+          order = Order.find_by(reference: order_params[:order_ref])
+          customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
+
+          order.duedate = order_params[:duedate] if order_params[:duedate]
+          order.quantity = order_params[:quantity] if order_params[:quantity]
+          order.number = order_params[:number] if order_params[:number]
+          order.note = order_params[:note] if order_params[:note]
+          order.internal = order_params[:internal] unless order_params[:internal].nil?
+          order.customer = customer if order_params[:internal] == false || order.internal == false && customer.present?
+          order.save! if order.changed?
+
+          return render json: { errors: order.errors }, status: :unprocessable_entity unless order.valid?
+
+          @workorder = order.workorders.find_by(reference: params[:id])
+        else
+          @workorder = Workorder.find_by(reference: params[:id])
+        end
+        return render json: { error: 'Workorder-not-found' }, status: :unprocessable_entity unless @workorder
+
+        @workorder.product_id = product.id if product.present? && @workorder.product_id != product.id
+        if @workorder.update(workorder_params.except(:product_ref))
           render json: @workorder, status: :ok
         else
           render json: { errors: @workorder.errors }, status: :unprocessable_entity
@@ -64,17 +105,25 @@ module Api
 
       def workorder_params
         params.require(:workorder).permit(
-          :product_id,
-          :product_name,
           :product_ref,
           :quantity,
           :name,
-          :order_id,
+          :status,
+          :reference,
+          :number,
+          :duedate
+        )
+      end
+
+      def order_params
+        params.require(:order).permit(
+          :step,
           :order_ref,
           :duedate,
           :number,
-          :status,
-          :reference
+          :note,
+          :internal,
+          :customer_ref
         )
       end
     end

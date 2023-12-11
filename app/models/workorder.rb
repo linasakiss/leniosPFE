@@ -18,8 +18,6 @@ class Workorder < ApplicationRecord
   has_many :downtimes_workorders, dependent: :destroy
   has_many :allocated_products, dependent: :destroy
 
-  delegate :duedate, to: :order
-
   validates :quantity, presence: true
   validates :quantity, numericality: { greater_than: 0.0 }
 
@@ -35,6 +33,7 @@ class Workorder < ApplicationRecord
 
   after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
+  after_commit :update_duedate_workorder, on: %i[create]
   before_destroy :on_destroy_integrations_callbacks
 
   def current_company
@@ -184,7 +183,7 @@ class Workorder < ApplicationRecord
     machine.re_estimte_workorders_finish_datetimes!
   end
 
-  def name
+  def beautiful_name
     "#{product.name} | #{order&.customized_number} "
   end
 
@@ -320,15 +319,21 @@ class Workorder < ApplicationRecord
     quantity.round(0)
   end
 
-  def on_destroy_integrations_callbacks
-    return unless Make.active.any?
-
-    Integration.on_destroy_callbacks(self)
-  end
-
   def check_status
     completed_produced_quantity = productions.complete.sum(:quantity)
     update_column(:status, 4) if completed_produced_quantity >= quantity
     update_column(:produced_quantity, completed_produced_quantity) if completed_produced_quantity != produced_quantity
+  end
+
+  def update_duedate_workorder
+    return unless order
+
+    update_column(:duedate, order.duedate)
+  end
+
+  def on_destroy_integrations_callbacks
+    return unless Make.active.any?
+
+    Integration.on_destroy_callbacks(self)
   end
 end

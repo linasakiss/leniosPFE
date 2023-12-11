@@ -21,7 +21,10 @@ module Api
       def update
         @order = Order.smart_find(params[:id])
         @order = CustomPropertyDecorator.new(@order)
-        if @order.update(order_params)
+        customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
+
+        @order.customer = customer if order_params[:internal] == false || @order.internal == false && customer.present?
+        if @order.update(order_params.except(:customer_ref))
           render json: @order.serialized, status: :ok
         else
           render json: { errors: @order.errors.full_messages }, status: :unprocessable_entity
@@ -30,7 +33,10 @@ module Api
 
       def create
         @order = CustomPropertyDecorator.new(Order.new)
-        @order.assign_attributes(order_params)
+        customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
+
+        @order.assign_attributes(order_params.except(:customer_ref))
+        order_params[:internal] == false || @order.internal == false && customer.present? ? @order.customer = customer : @order.internal = true
         if @order.save
           @order.update(ordered_by: @current_app)
           render json: @order.serialized, status: :ok
@@ -48,7 +54,7 @@ module Api
           :uuid,
           :reference,
           :duedate,
-          :customer_id,
+          :customer_ref,
           :step,
           :note,
           :user_id,

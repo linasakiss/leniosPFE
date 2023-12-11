@@ -4,8 +4,8 @@
             <h4 class="text-black-400 text-xl font-bold w-fit m-auto lg:m-auto md:m-auto md:col-span-1 col-span-1">
                 <%= workorder.product.name %>
             </h4>
-            <p class="text-s text-center text-white rounded-lg py-1 px-1 m-auto w-full md:w-2/3 lg:w-2/3 md:col-span-1 col-span-1"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
-                <%= icon('shopping_cart', 'tiny lg:small sm:small md:small inline-block align-middle') %> <span class="lg:w-44 md:w-44 w-44 wrap-text break-words "> <%= workorder.order.customized_number %> </span>
+            <p class="text-s text-center text-white rounded-lg py-1 px-1 m-auto w-full md:w-2/3 lg:w-2/3 md:col-span-1 col-span-1"  style="background: linear-gradient(180deg, #<%= workorder.order&.color %> 0%, #<%= workorder.color %> 100%);">
+                <%= icon('shopping_cart', 'tiny lg:small sm:small md:small inline-block align-middle') %> <span class="lg:w-44 md:w-44 w-44 wrap-text break-words "> <%= workorder.order&.customized_number %> </span>
             </p>
         </div>
         <div class="grid md:col-span-1   md:grid-cols-1 lg:grid-cols-2 lg:col-span-2"> 
@@ -39,8 +39,8 @@
                     <h4 class="text-black-400 text-3xl font-bold mb-8 mt-2 break-words">
                         <%= workorder.product.name %>
                     </h4>
-                    <p class="text-l text-white rounded-lg text-center"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
-                        <%= icon('shopping_cart', 'tiny inline-block align-middle lg:small  md:small ') %> <span class="p-2 wrap-text w-20 break-words"> <%= workorder.order.customized_number %> </span>
+                    <p class="text-l text-white rounded-lg text-center"  style="background: linear-gradient(180deg, #<%= workorder.order&.color %> 0%, #<%= workorder.color %> 100%);">
+                        <%= icon('shopping_cart', 'tiny inline-block align-middle lg:small  md:small ') %> <span class="p-2 wrap-text w-20 break-words"> <%= workorder.order&.customized_number %> </span>
                     </p>
                 </div>
             </div>

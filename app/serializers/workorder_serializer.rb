@@ -1,5 +1,5 @@
 class WorkorderSerializer < ActiveModel::Serializer
-  attributes :id, :product_id, :product_name, :product_ref, :number, :user_id, :product_id, :machine_id, :quantity, :status, :planned_finish_datetime, :produced_quantity, :name, :order_id, :order_ref, :duedate, :conforming_consumed_article, :operating_time
+  attributes :id, :product_name, :product_ref, :number, :user_id, :machine_ref, :quantity, :status, :planned_finish_datetime, :produced_quantity, :name, :order_ref, :duedate, :reference, :conforming_consumed_article, :operating_time
 
   has_many :wastes, serializer: WasteSerializer
   has_many :downtimes, serializer: DowntimeSerializer
@@ -13,19 +13,19 @@ class WorkorderSerializer < ActiveModel::Serializer
   end
 
   def name
-    object.order.note
+    object.name || object.order&.note
   end
 
   def order_ref
-    object.order.reference
+    object.order&.reference
+  end
+
+  def machine_ref
+    object.machine&.reference
   end
 
   def order_number
-    object.order.number
-  end
-
-  def duedate
-    object.order.duedate
+    object.order&.number
   end
 
   def conforming_consumed_article

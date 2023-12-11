@@ -29,7 +29,7 @@ class Order < ApplicationRecord
   validates :reference, uniqueness: { allow_blank: true }
 
   after_commit :assign_number_and_status, :on_create_integrations_callbacks, on: :create
-  after_commit :update_portal_order, :on_update_integrations_callbacks, on: :update
+  after_commit :update_portal_order, :on_update_integrations_callbacks, :update_duedate_workorder, on: :update
   before_destroy :on_destroy_integrations_callbacks
 
   enum step: { 'pending' => 0, 'production' => 1, 'stocked' => 2, 'delivered' => 3, 'archived' => 4 }
@@ -164,5 +164,11 @@ class Order < ApplicationRecord
 
   def rake_command?
     ENV['_']&.include? 'rake'
+  end
+
+  def update_duedate_workorder
+    return unless workorders
+
+    workorders.update_all(duedate: duedate)
   end
 end

@@ -3,7 +3,7 @@
   "uuid": <%= @order.uuid.to_json %>,
   "reference": <%= @order.reference.to_json %>,
   "duedate": <%= @order.duedate.to_json %>,
-  "customer_id": <%= @order.customer_id.to_json %>,
+  "customer_ref": <%= @order.customer.reference.to_json %>,
   "customer_name": <%= @order.customer.name.to_json %>,
   "step": <%= @order.step.to_json %>,
   "note": <%= @order.note.to_json %>,

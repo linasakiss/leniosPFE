@@ -1,5 +1,5 @@
 <div class="inline-flex flex-col text-center w-52 shadow-lg p-2 rounded-xl dark:bg-darkelement">
-  <span class="text-xs mb-1 my-1"><%= workorder.name %> </span>
+  <span class="text-xs mb-1 my-1"><%= workorder.beautiful_name %> </span>
   <span class="text-center text-white text-sm p-1 w-fit rounded mx-auto px-6 <%= required_quantity_to_color(remaining, required_quantity) %>"><%= formatted_number(required_quantity) %></span>
   <span class="text-xs mb-1 my-1"><%= l(workorder.order.duedate.to_date, format: :short) %> </span>
 </div>
