@@ -77,12 +77,18 @@ jobs:
     - name: Run tests
       run: |
         RAILS_ENV=test bundle exec rake parallel:spec
-    - name: Upload rspec screenshots
-      if: ${{ job.status != 'success' }}
-      uses: actions/upload-artifact@master
+    - name: Upload rspec coverage
+      if: ${{ job.status == 'success' }}
+      uses: actions/upload-artifact@v3
       with:
-        name: rspec-screenshots
-        path: tmp/screenshots
+        name: rspec-coverage
+        path: coverage
+        retention-days: 7
+    - name: add artifact links to pull request and related issues step
+      if: ${{ job.status == 'success' }}
+      uses: beni69/artifact-link@v1
+      with:
+        token: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
     - name: Build Docker Image
       if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
       run: |
