@@ -11,7 +11,7 @@
               <%= workorder_status(workorder) %>
             </div>
           <% end %>
-          <%= duedate = workorder&.duedate ? workorder&.duedate : workorder&.order&.duedate %>
+          <% duedate = workorder&.duedate || workorder&.order&.duedate  %>
           <% if workorder.estimated_finish_datetime && duedate && workorder.estimated_finish_datetime > duedate && !workorder.completed? %>
 
             <div class="p-1.5 px-4 pulse uppercase bg-red-500 text-white font-bold">
