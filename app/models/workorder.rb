@@ -283,9 +283,11 @@ class Workorder < ApplicationRecord
     machine.re_estimte_workorders_finish_datetimes!
   end
 
-  def self.records_grouped_by_calander_week(field = 'created_at')
+  def self.records_grouped_by_calander_week(_field = 'created_at')
     all.includes(:order).order('orders.duedate ASC, workorders.step ASC').each_with_object({}) do |workorder, hash|
-      week_number = workorder.send(field).strftime('%U').to_i.zero? ? 52 : workorder.send(field).strftime('%U').to_i
+      duedate = workorder&.duedate || workorder&.order&.duedate
+
+      week_number = duedate.strftime('%U').to_i.zero? ? 52 : duedate.strftime('%U').to_i
       hash[week_number] = [] unless hash[week_number]
       hash[week_number] << workorder
     end

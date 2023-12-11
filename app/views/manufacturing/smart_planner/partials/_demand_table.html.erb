@@ -9,7 +9,8 @@
               <i class="material-icons right activator mt-5 mr-4 ml-0">more_vert</i>
             </div>
             <div class="col-span-2 border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50 dark:bg-darkelement" onchange="submit_form('<%= dom_id(workorder) %>')">
-              <%= form.text_field :duedate, value: workorder.duedate.strftime("%d-%m"), class: 'datepicker', disabled: !workorder.internal %>
+              <% duedate = workorder&.duedate || workorder&.order&.duedate  %>
+              <%= form.text_field :duedate, value: duedate.strftime("%d-%m"), class: 'datepicker', disabled: !workorder.internal %>
             </div>
             <div class="col-span-2 border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50 dark:bg-darkelement" onchange="submit_form('<%= dom_id(workorder) %>')">
               <%= form.number_field :quantity, value: workorder.quantity.to_i, class: 'submit-on-change', disabled: !workorder.internal %>

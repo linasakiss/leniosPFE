@@ -25,7 +25,7 @@
           <span class="text-xs mb-1 -mt-1"><%= t('.week') %> </span><span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkprimary"><%= week_number %></span>
         </div>
         <div class="text-xs p-0">
-          <%= "#{Date.commercial(workorders.first.duedate.year, week_number, 1)} -> #{Date.commercial(workorders.first.duedate.year, week_number, 7)}".html_safe %>
+          <%= "#{Date.commercial(workorders.first.duedate&.year || workorders.first.order.duedate.year, week_number, 1)} -> #{Date.commercial(workorders.first.duedate&.year || workorders.first.order.duedate.year, week_number, 7)}".html_safe %>
         </div>
         <div>
           <span class="p-1.5 rounded-lg bg-indigo-500 white-text"><%= formatted_number workorders.map(&:quantity).sum %></span>
@@ -39,8 +39,9 @@
                 <i class="material-icons right activator mt-5 mr-4 ml-0">more_vert</i>
                 <%= form.collection_select(:machine_id, @machines, :id, :name, {prompt: true, selected: workorder.machine_id}, {class: 'browser-default mt-3 w-100'}) %>
               </div>
+              <% duedate = workorder&.duedate || workorder&.order&.duedate  %>
               <div class="border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50 dark:bg-darksecondary" onchange="submit_form('<%= dom_id(workorder) %>')">
-                <%= form.text_field :duedate, value: workorder.duedate.strftime("%F"), class: 'datepicker', disabled: !workorder.internal %>
+                <%= form.text_field :duedate, value: duedate.strftime("%F"), class: 'datepicker', disabled: !workorder.internal %>
               </div>
               <div class="border-transparent px-3 align-middle border-l-0 border-r-0 border-b-0 text-xs p-0 bg-gray-50 dark:bg-darksecondary" onchange="submit_form('<%= dom_id(workorder) %>')">
                 <%= form.number_field :quantity, value: workorder.quantity.to_i, class: 'submit-on-change', disabled: !workorder.internal %>
