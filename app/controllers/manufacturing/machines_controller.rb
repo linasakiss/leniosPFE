@@ -112,6 +112,7 @@ module Manufacturing
       params.require(:machine).permit(
         :name,
         :description,
+        :reference,
         :connected,
         :downtime_threshold
       )

@@ -15,6 +15,7 @@ RSpec.describe 'Machine management', type: :system, js: true do
 
     fill_in 'machine[name]', with: 'machine_car'
     fill_in 'machine[description]', with: 'machine_car_description'
+    fill_in 'machine[reference]', with: 'MA01'
 
     within '.actions' do
       click_button 'commit'
@@ -22,6 +23,7 @@ RSpec.describe 'Machine management', type: :system, js: true do
 
     expect(page).to have_text('machine_car')
     expect(page).to have_text('machine_car_description')
+    expect(page).to have_text('MA01')
   end
 
   it 'enables me to search machines' do

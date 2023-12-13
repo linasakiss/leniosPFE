@@ -1,32 +1,46 @@
 <%= form_for [@machine, @panel] do |f|  %>
- <% if @panel.errors.any? %>
-        <div id="error_explanation">
-            <h2><%= pluralize(@panel.errors.count, t('.error')) %> <%= t('.error_msg') %> </h2>
-            <ul>
-              <% @panel.errors.full_messages.each do |message| %>
-                  <li><%= message %></li>
-              <% end %>
-            </ul>
-        </div>
-    <% end %>
-    <div class="input-field" >
-        <i class="material-icons prefix">bookmark_border</i>
-        <%= f.label t('.title') %>
-        <%= f.text_field :title%>
+  <% if @panel.errors.any? %>
+    <div id="error_explanation">
+        <h2><%= pluralize(@panel.errors.count, t('.error')) %> <%= t('.error_msg') %> </h2>
+        <ul>
+          <% @panel.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
     </div>
-    <div class="input-field" >
-        <i class="material-icons prefix">palette</i>
-        <%= f.label :css_class %>
-        <%= f.text_field :css_class%>
-    </div>
+  <% end %>
 
-    <div class="input-field" >
+  <div class="input-field" >
+    <i class="material-icons prefix">bookmark_border</i>
+    <%= f.label t('.title') %>
+    <%= f.text_field :title%>
+  </div>
+
+  <div class="input-field ">
+    <i class="material-icons prefix">palette</i>
+    <%= f.label t('.length') %> <br>
+    <div id="column-selector" class="grid grid-cols-12 gap-2 m-auto w-fit mt-8">
+      <%= render 'form_cubes' %>
+      <%= f.hidden_field :css_class, id: "selected-columns" %>
+    </div>
+  </div>
+  
+  <div class="input-field">
+    <i class="material-icons prefix">dashboard</i>
+    <%= f.label t('.type') %><br><br>
+    <div class="mt-2">
       <%= f.collection_select :path, DashboardPanel.machine_panel_paths, :to_s, lambda { |path| t("manufacturing.machines.paths.#{path}")  }, { prompt: t('.choose_panel') }, { class: 'select2 browser-default' } %>
     </div>
+  </div>
 
-      <%= f.hidden_field :machine_id, value: @machine.id %>
+  <%= f.hidden_field :machine_id, value: @machine.id %>
 
-    <div class="actions">
-        <%= f.submit class: 'btn' %>
+  <div class="mt-8 grid grid-cols-7">
+    <div class="actions flex">
+      <%= link_to t('.back'), :back, class: 'btn'%>
     </div>
+    <div class="actions flex col-span-5 m-auto w-fit flex">
+      <%= f.submit class: 'btn' %>
+    </div>
+  </div>
 <% end %>

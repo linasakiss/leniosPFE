@@ -2042,16 +2042,17 @@ fr:
         alert: Problème de suppression
         notice: Panel supprimé avec succès
       edit:
-        back: retour
         edit_panel: Modifier
       form:
+        back: Retour
         choose_panel: Choisir le panel
         error: Error
         error_msg: Error msg
+        length: Choisir la largeur du panel
         title: Titre
+        type: Choisir le type du panel
       new:
         add_panel: Ajouter panel
-        back: retour
       panel:
         confirm_delete: Voulez-vous vraiment supprimer ce Panel ?
         delete: Supprimé

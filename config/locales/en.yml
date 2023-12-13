@@ -2042,16 +2042,17 @@ en:
         alert: Unable to destroy
         notice: Panel was destroyed
       edit:
-        back: Back
         edit_panel: Edit panel
       form:
+        back: Back
         choose_panel: Choose panel
         error: Error
         error_msg: Error msg
+        length: Select panel width
         title: Title
+        type: Choose panel type
       new:
         add_panel: Add panel
-        back: Back
       panel:
         confirm_delete: Are you sure you want to delete this Panel ?
         delete: Delete

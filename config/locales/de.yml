@@ -2042,16 +2042,17 @@ de:
         alert: Zerstörung fehlgeschlagen
         notice: Panel erfolgreich gelöscht
       edit:
-        back: 2urück
         edit_panel: Bearbeiten
       form:
+        back: Zurück
         choose_panel: Panel auswählen
         error: Error
         error_msg: Error msg
+        length: Wählen Sie die Breite des Panels
         title: Titel
+        type: Panel-Typ auswählen
       new:
         add_panel: Panel hinzufügen
-        back: Zurück
       panel:
         confirm_delete: Sind Sie sicher, dass Sie diese panel entfernen möchten?
         delete: Löschen

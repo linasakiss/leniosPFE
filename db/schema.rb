@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_11_24_155812) do
+ActiveRecord::Schema.define(version: 2023_12_05_090326) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -474,7 +474,7 @@ ActiveRecord::Schema.define(version: 2023_11_24_155812) do
     t.integer "area_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
-    t.index ["reference"], name: "index_machines_on_reference", unique: true
+    t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "(reference IS NOT NULL)"
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
   end
 

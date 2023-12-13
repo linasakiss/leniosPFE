@@ -2042,16 +2042,17 @@ pt:
         alert: Incapaz de destruir
         notice: Painel foi destruído
       edit:
-        back: Voltar
         edit_panel: Editar painel
       form:
+        back: Voltar
         choose_panel: Escolha o painel
         error: Error
         error_msg: Error msg
+        length: Selecionar a largura do painel
         title: Título
+        type: Selecionar o tipo de painel
       new:
         add_panel: Adicionar painel
-        back: Voltar
       panel:
         confirm_delete: Tem certeza de que deseja remover este painel?
         delete: Excluir
