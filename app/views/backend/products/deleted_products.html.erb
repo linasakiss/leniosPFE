@@ -5,4 +5,5 @@
 
 <% end %>
 
-<%= render  "manufacturing/workorders/partials/deleted_items", deleted_items: @deleted_products, path: :deleted_product_product_path %>
+<%= render  "manufacturing/workorders/partials/deleted_items", obj: :name , deleted_items: @deleted_products, path: :deleted_product_product_path %>
+
