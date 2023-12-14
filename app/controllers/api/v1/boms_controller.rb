@@ -50,9 +50,8 @@ module Api
       end
 
       def update
-        new_final_product = Product.smart_find(params[:final_product_ref]) if params[:final_product_ref]
-        new_component = Product.smart_find(reference: params[:component_ref]) if params[:component_ref]
-
+        new_final_product = Product.smart_find(params[:product_id]) if params[:product_id]
+        new_component = Product.smart_find(params[:id]) if params[:id]
         @bom.final_product_id = new_final_product.id if new_final_product
         @bom.component_id = new_component.id if new_component
         if bom_params[:proportion_coefficient] && bom_params[:total_proportion] || bom_params[:proportion]
@@ -68,7 +67,7 @@ module Api
         @bom.global_waste_consumable = bom_params[:global_waste_consumable] if bom_params[:global_waste_consumable]
 
         if @bom.save
-          render json: { message: 'BoM updated successfully' }, status: :ok
+          render json: @bom, status: :ok
         else
           render json: { errors: @bom.errors }, status: :unprocessable_entity
         end
@@ -96,7 +95,7 @@ module Api
       end
 
       def bom_params
-        product_params.permit(
+        params.permit(
           :component_ref,
           :final_product_ref,
           :proportion,

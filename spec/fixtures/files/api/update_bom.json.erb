@@ -1,0 +1,14 @@
+{
+    "component_name":  <%= @component.name.to_json %>,
+    "component_ref":  <%= @component.reference.to_json %>,
+    "final_product_ref": <%= @product.reference.to_json %>,
+    "final_product_name": <%= @product.name.to_json %>,
+    "proportion": <%= 0.8 %>,
+    "wastable":  <%= @association.wastable.to_json %>,
+    "variable_consumption":  <%= @association.variable_consumption.to_json %>,
+    "scrapable":  <%= @association.scrapable.to_json %>,
+    "flat":  <%= @association.flat.to_json %>,
+    "unit":  <%= @association.unit.to_json %>,
+    "non_conformity_consumable":  <%= @association.non_conformity_consumable.to_json %>,
+    "global_waste_consumable":  <%= @association.global_waste_consumable.to_json %>
+}

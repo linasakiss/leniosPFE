@@ -1,5 +1,5 @@
 class AssociationSerializer < ActiveModel::Serializer
-  attributes :proportion, :unit, :component_name, :component_ref, :final_product_name, :final_product_ref
+  attributes :proportion, :unit, :component_name, :component_ref, :final_product_name, :final_product_ref, :wastable, :variable_consumption, :scrapable, :flat, :non_conformity_consumable, :global_waste_consumable
 
   def component_name
     object.component.name

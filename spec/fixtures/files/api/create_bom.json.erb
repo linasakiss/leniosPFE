@@ -1,0 +1,44 @@
+[
+    {
+        "proportion": <%= bom1.proportion.to_json %>,
+        "unit":  <%= bom1.unit.to_json %>,
+        "component_name":  <%= bom1.name.to_json %>,
+        "component_ref":  <%= bom1.reference.to_json %>,
+        "final_product_ref": <%= @product.reference.to_json %>,
+        "final_product_name": <%= @product.name.to_json %>,
+        "global_waste_consumable": <%= bom1.global_waste_consumable.to_json %>,
+        "non_conformity_consumable": <%= bom1.non_conformity_consumable.to_json %>,
+        "flat": <%= bom1.flat.to_json %>,
+        "scrapable": <%= bom1.scrapable.to_json %>,
+        "variable_consumption": <%= bom1.variable_consumption.to_json %>,
+        "wastable": <%= bom1.wastable.to_json %>
+    },
+    {
+        "proportion": <%= bom2.proportion.to_json %>,
+        "unit":  <%= bom2.unit.to_json %>,
+        "component_name":  <%= bom2.name.to_json %>,
+        "component_ref":  <%= bom2.reference.to_json %>,
+        "final_product_ref": <%= @product.reference.to_json %>,
+        "final_product_name": <%= @product.name.to_json %>,
+        "global_waste_consumable": <%= bom2.global_waste_consumable.to_json %>,
+        "non_conformity_consumable": <%= bom2.non_conformity_consumable.to_json %>,
+        "flat": <%= bom2.flat.to_json %>,
+        "scrapable": <%= bom2.scrapable.to_json %>,
+        "variable_consumption": <%= bom2.variable_consumption.to_json %>,
+        "wastable": <%= bom2.wastable.to_json %>
+    },
+    {
+        "proportion": <%= bom3.proportion.to_json %>,
+        "unit":  <%= bom3.unit.to_json %>,
+        "component_name":  <%= bom3.name.to_json %>,
+        "component_ref":  <%= bom3.reference.to_json %>,
+        "final_product_ref": <%= @product.reference.to_json %>,
+        "final_product_name": <%= @product.name.to_json %>,
+        "global_waste_consumable": <%= bom3.global_waste_consumable.to_json %>,
+        "non_conformity_consumable": <%= bom3.non_conformity_consumable.to_json %>,
+        "flat": <%= bom3.flat.to_json %>,
+        "scrapable": <%= bom3.scrapable.to_json %>,
+        "wastable": <%= bom3.wastable.to_json %>,
+        "variable_consumption": <%= bom3.variable_consumption.to_json %>
+    }
+]
