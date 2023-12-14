@@ -5,6 +5,8 @@ RSpec.describe 'Company management', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
+    seed_adminuser
+    sign_in @adminuser
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -27,5 +29,21 @@ RSpec.describe 'Company management', type: :system, js: true do
     expect(page).to have_text('companyEdited')
     expect(page).to have_text('newDescription')
     expect(page).to have_text('turken 123')
+  end
+
+  it 'Deny access when locked' do
+    visit "/admin/companies/#{@current_company.id}"
+
+    click_link 'edit'
+
+    check 'company_locked', allow_label_click: true
+
+    click_button 'commit'
+
+    visit root_path
+
+    expect(page).to have_text('Attention !')
+    expect(page).to have_text("Contactez-nous pour obtenir de l'aide afin de récupérer votre compte.")
+    expect(page).to have_text('Votre compte est actuellement bloqué.')
   end
 end

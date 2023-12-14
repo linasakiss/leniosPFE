@@ -68,6 +68,7 @@ en:
         energy_data_unit: Electrical energy data unit
         energy_meters_configuration: Energy Meters Configuration
         locale_lang: Language
+        locked: Locked
         name: Name
         phone_number: Phone number
         production_customization: Production Form Customization
@@ -1076,6 +1077,10 @@ en:
         stock_management: Inventory management
         supply: Supply
         supply_management: Supply and supplier management
+      locked:
+        attention: Attention !
+        contact: Contact us for assistance in recovering your account.
+        locked: Your account is currently locked.
       operator_page:
         no_workorders_assigned: No manufacturing orders yet.
       pending_user:

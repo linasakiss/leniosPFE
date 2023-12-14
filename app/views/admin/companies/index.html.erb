@@ -21,6 +21,7 @@
               <th><%= t('activerecord.attributes.company.subdomain')%></th>
               <th><%= t('activerecord.attributes.company.locale_lang')%></th>
               <th><%= t('activerecord.attributes.company.created_at')%></th>
+              <th><%= t('activerecord.attributes.company.locked') %></th>
             </tr>
           </thead>
           <tbody>
@@ -31,6 +32,7 @@
                   <td><%= company.subdomain %></td>
                   <td><%= company.locale_lang %></td>
                   <td><%= company.created_at %></td>
+                  <td><%= company.locked %></td>
                 </tr>
               <% end %>
           </tbody>

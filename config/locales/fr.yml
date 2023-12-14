@@ -68,6 +68,7 @@ fr:
         energy_data_unit: Unité de données énergétiques électriques
         energy_meters_configuration: Configuration des Compteurs d'Energie
         locale_lang: Langue
+        locked: verrouillé
         name: Nom
         phone_number: Numero de Telephone
         production_customization: Personnalisation Du Formulaire De Production
@@ -1076,6 +1077,10 @@ fr:
         stock_management: Gestion de stock
         supply: Approvisionnement
         supply_management: Gestion des appros et des fournisseurs
+      locked:
+        attention: Attention !
+        contact: Contactez-nous pour obtenir de l'aide afin de récupérer votre compte.
+        locked: Votre compte est actuellement bloqué.
       operator_page:
         no_workorders_assigned: Aucun ordre de Fabrication pour l'instant.
       pending_user:

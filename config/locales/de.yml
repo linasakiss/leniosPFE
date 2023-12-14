@@ -68,6 +68,7 @@ de:
         energy_data_unit: Dateneinheit für elektrische Energie
         energy_meters_configuration: Einrichtung von Energiezählern
         locale_lang: Sprache
+        locked: gesperrt
         name: Name
         phone_number: Telefonnummer
         production_customization: Produktionsform Anpassen
@@ -1076,6 +1077,10 @@ de:
         stock_management: Lagerverwaltung
         supply: EINKAUF
         supply_management: Einkauf und Lieferantenverwaltung
+      locked:
+        attention: Achtung !
+        contact: Kontaktieren Sie uns für Unterstützung bei der Wiederherstellung Ihres Kontos.
+        locked: Ihr Konto ist derzeit gesperrt.
       operator_page:
         no_workorders_assigned: Noch keine Fertigungsaufträge.
       pending_user:

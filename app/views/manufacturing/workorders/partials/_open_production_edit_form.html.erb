@@ -38,7 +38,7 @@
           </div>
         </div>
         <div class="input-field">
-          <%= f.collection_select :workorder_id, @workorders, :id, :name, { prompt: t('.choose_workrorder') }, { class: 'select2 browser-default', required: true  } %>
+          <%= f.collection_select :workorder_id, @workorders, :id, :beautiful_name, { prompt: t('.choose_workrorder') }, { class: 'select2 browser-default', required: true  } %>
         </div>
 
         <div class="input-field mt-10">

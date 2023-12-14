@@ -1,11 +1,9 @@
 class Make < Integration
   validate :validate_app
-
   store_attributes :connection_paramaters do
     username String, default: 'Create a leanios custom app and add api_key here'
     password String, default: 'Create a leanios custom app and add password here'
   end
-
   store_attributes :hidden_fields do
     production_created_updated_web_hook_url String, default: ''
     transaction_created_web_hook_url String, default: ''
@@ -22,7 +20,6 @@ class Make < Integration
     consumed_article_updated_web_hook_url String, default: ''
     consumed_article_destroyed_web_hook_url String, default: ''
   end
-
   def validate_app
     app = App.find_by(api_key: username)
     return true if app&.encrypted_password == password
@@ -60,7 +57,7 @@ class Make < Integration
   end
 
   def on_workorder_destroy_callbacks(object)
-    Faraday.post(workorder_destroyed_web_hook_url, object) if workorder_updated_web_hook_url.present?
+    Faraday.post(workorder_destroyed_web_hook_url, object) if workorder_destroyed_web_hook_url.present?
   end
 
   def on_transaction_create_callbacks(object)
@@ -96,12 +93,10 @@ class Make < Integration
   end
 
   def on_consumed_article_destroy_callbacks(object)
-    Faraday.post(consumed_article_destroyed_web_hook_url, object) if consumed_article_updated_web_hook_url.present?
+    Faraday.post(consumed_article_destroyed_web_hook_url, object) if consumed_article_destroyed_web_hook_url.present?
   end
 
   def on_waste_create_callbacks(object); end
-
   def on_waste_update_callbacks(object); end
-
   def on_waste_destroy_callbacks(object); end
 end

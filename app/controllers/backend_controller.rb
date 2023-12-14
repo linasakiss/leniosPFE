@@ -9,6 +9,7 @@ class BackendController < ApplicationController
   before_action :authenticate_user!, except: %i[service_worker manifest], unless: -> { @current_company.subdomain == 'vr' }
   before_action :set_locale
   before_action :user_roles
+  before_action :redirect_locked_company
   before_action :redirect_pending_users, except: %i[update_password notify_admins service_worker manifest]
 
   access_control do
@@ -34,5 +35,9 @@ class BackendController < ApplicationController
 
   def user_roles
     @user_roles ||= current_user.roles.pluck(:name)
+  end
+
+  def redirect_locked_company
+    return render 'backend/pages/locked' if @current_company.locked?
   end
 end

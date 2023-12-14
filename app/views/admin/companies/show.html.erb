@@ -71,6 +71,10 @@
               <dt><%= @company.company_type.try(:name) %></dt>
               <dd>Company type</dd>
           </dl>
+          <dl class="info-caption">
+            <dt><%= @company.locked %></dt>
+            <dd>Locked</dd>
+          </dl>
         </div>
 
         <div class="row center-align">

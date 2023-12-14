@@ -68,6 +68,7 @@ pt:
         energy_data_unit: Unidade de dados de energia elétrica
         energy_meters_configuration: Configuração dos medidores de energia
         locale_lang: Linguagem
+        locked: bloqueado
         name: Sobrenome
         phone_number: Número de telefone
         production_customization: Customização do formulário de produção
@@ -1076,6 +1077,10 @@ pt:
         stock_management: Gestão de inventário
         supply: Fornecer
         supply_management: Gestão de suprimentos e fornecedores
+      locked:
+        attention: Atenção !
+        contact: Contacte-nos para obter assistência na recuperação da sua conta.
+        locked: A sua conta está atualmente bloqueada.
       operator_page:
         no_workorders_assigned: Ainda não há ordens de produção.
       pending_user:

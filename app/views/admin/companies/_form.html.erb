@@ -100,11 +100,16 @@
       </li>
     </ul>
     <br>
-    
+
+    <div class="m-auto w-fit">
+      <label>
+        <%= f.check_box :locked %>
+        <span> <b>  <%= f.label :locked %> </b>   </span> 
+      </label>
+    </div>
+
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>
-
     <br>
-
 <% end %>
