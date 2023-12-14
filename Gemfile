@@ -94,6 +94,9 @@ gem 'tailwindcss-rails', '~> 2.0.21'
 gem 'slack-notifier'
 
 gem 'storext'
+
+gem 'stimulus-rails'
+
 gem 'watir', '~> 6.1'
 
 gem 'xmlrpc'
