@@ -46,6 +46,25 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(Production.new)
       @production.order_id = params[:order_id] if params[:order_id]
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+
+      return unless params[:product_id]
+
+      product = Product.find(params[:product_id])
+      @production.product = product
+      @production.wastes = product.final_product_associations.where('wastable = true OR scrapable = true').map do |association|
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
+      end
+    end
+
+    def new_production_product
+      @production = CustomPropertyDecorator.new(Production.new)
+      product = Product.find(params[:product_id])
+      @production.wastes = product.final_product_associations.where('wastable = true OR scrapable = true').map do |association|
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
+      end
+      respond_to do |format|
+        format.turbo_stream
+      end
     end
 
     def edit

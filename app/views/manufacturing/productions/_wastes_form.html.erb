@@ -1,0 +1,15 @@
+<%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
+  <div class="col s4 left-align">
+      <%= waste_fields.label :product %>
+      <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
+      <%= waste_fields.hidden_field :product_id %>
+  </div>
+      <div class="col s4  left-align">
+        <%= waste_fields.label :quantity %>
+        <%= waste_fields.number_field :quantity, step: :any %>
+      </div>
+  <div class="col s4  left-align">
+    <%= waste_fields.label :unit %>
+    <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('manufacturing.productions.form.choose_unit')} )%>
+  </div>
+<% end %>

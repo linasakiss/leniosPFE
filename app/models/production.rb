@@ -85,6 +85,11 @@ class Production < ApplicationRecord
     errors.add(:quantity, :invalid_quantity)
   end
 
+  def orders
+    orders = Order.includes(:demand_line_items).where(demand_line_items: { product_id: product_id }).where.not(step: 4)
+    orders.any? ? orders.uniq : Order.where.not(step: 4)
+  end
+
   def duration_validation
     return true if CustomProperty.where(field_type: 'datetime').any?
     return true if duration.present? && duration > 0

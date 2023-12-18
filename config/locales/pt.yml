@@ -246,6 +246,7 @@ pt:
         is_final_product: Produto final
         is_semi_finished: Produtos semi-acabados
         name: Sobrenome
+        new: "+ Adicionar produto"
         product_category: Categoria do item
         quantity: Quantia
         reference: Referência

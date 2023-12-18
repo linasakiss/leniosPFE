@@ -165,8 +165,7 @@ textarea.materialize-textarea {
       input[type=search]:not(.browser-default),
       textarea.materialize-textarea {
         border-bottom: 1px solid $error-color;
-        padding-left: 4rem;
-        width: calc(100% - 4rem);
+        width: 100%;
       }
 
       i{

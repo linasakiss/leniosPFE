@@ -10,6 +10,7 @@
     <meta property="og:image" content="<%= image_url('logo-square.png') %>"/>
 
     <%= stylesheet_link_tag 'backend', media: 'all' %>
+
     <%= javascript_importmap_tags  %>
   
     <%= javascript_include_tag 'backend' %>
@@ -102,7 +103,9 @@
         <% end %>
 
         <%= yield %>
-  
+        <div data-controller="example">
+      <!-- Your HTML content goes here -->
+    </div>
       </div>
     </div>
 

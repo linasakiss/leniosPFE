@@ -69,6 +69,8 @@ gem 'roo', '~> 2.7.1'
 
 gem 'groupdate'
 
+gem 'importmap-rails'
+
 gem 'jquery-rails'
 
 gem 'jquery-ui-rails'
@@ -81,9 +83,9 @@ gem 'recaptcha'
 
 gem 'render_async'
 
-gem 'gs1'
+gem 'requestjs-rails'
 
-gem 'importmap-rails'
+gem 'gs1'
 
 gem 'turbo-rails'
 
@@ -146,7 +148,7 @@ group :development do
   gem 'easy_translate'
   gem 'guard-rspec', require: false
   gem 'heavens_door'
-  gem 'i18n-debug'
+  # gem 'i18n-debug'
   gem 'listen', '~> 3.0.5'
   gem 'pry'
   gem 'rb-readline'

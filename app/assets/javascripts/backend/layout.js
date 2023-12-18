@@ -21,6 +21,11 @@ $(document).ready(function(){
 
   $(".select2").select2();
 
+  $(".select2").on('select2:select', function () {
+    let event = new Event('change', { bubbles: true }) // fire a native event
+    this.dispatchEvent(event);
+  });
+
   $('.datepicker').datepicker();
 
   $('.loading-trigger').click(function(){

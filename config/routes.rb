@@ -249,6 +249,10 @@ Rails.application.routes.draw do
       resources :custom_properties
 
       resources :products do
+        collection do
+          get 'new_inplace'
+          post 'inplace_create'
+        end
         resources :prices
         resources :packagings do
           delete 'destroy_properties', on: :member
@@ -476,6 +480,7 @@ Rails.application.routes.draw do
         end
 
         collection do
+          get 'new_production_product/:product_id', to: 'productions#new_production_product'
           get 'deleted_productions', to: 'productions#deleted_productions', as: 'deleted_items'
           get 'deleted_production', to: 'productions#deleted_production', as: 'deleted_item'
         end

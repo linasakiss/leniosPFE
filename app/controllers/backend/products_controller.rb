@@ -10,6 +10,23 @@ module Backend
       @warehouses = Warehouse.undeleted_warehouse
     end
 
+    def new_inplace
+      @turbo_frame = params[:turbo_frame]
+      @redirect_path = params[:redirect_path]
+      @product = Product.new
+    end
+
+    def inplace_create
+      @product = Product.new(product_params)
+      @turbo_frame = params[:turbo_frame]
+      @redirect_path = params[:redirect_path]
+      if @product.save
+        redirect_to params[:redirect_path]
+      else
+        render :new_inplace
+      end
+    end
+
     def show
       @pure_product = Product.find(params[:id])
       @association = Association.new

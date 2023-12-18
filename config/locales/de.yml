@@ -246,6 +246,7 @@ de:
         is_final_product: Fertigerzeugnis
         is_semi_finished: Halbfabrikat
         name: Name
+        new: "+ Produkt hinzufügen"
         product_category: Kategorie des Artikels
         quantity: Menge
         reference: Referenz
