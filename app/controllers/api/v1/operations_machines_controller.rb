@@ -18,10 +18,10 @@ module Api
         operation =  @product.operations.create(name: operation_params[:operation_name], step: operation_params[:step], operation_type: 0)
         return render json: { errors: operation.errors }, status: :unprocessable_entity unless operation.valid?
 
-        operation_machine = operation.operations_machines.build(operations_machine_params)
-        if operation_params[:machine_ref]
-          machine = Machine.smart_find(operation_params[:machine_ref])
-          return render_not_found("Machine with reference [#{operation_params[:machine_ref]}]") if machine.blank?
+        operation_machine = operation.operations_machines.build(operations_machine_params.except(:machine_ref))
+        if operations_machine_params[:machine_ref]
+          machine = Machine.smart_find(operations_machine_params[:machine_ref])
+          return render_not_found("Machine with reference [#{operations_machine_params[:machine_ref]}]") if machine.blank?
 
           operation_machine.machine_id = machine.id
         end
@@ -42,9 +42,9 @@ module Api
           operation.name = operation_params[:operation_name] if operation_params[:operation_name]
           operation.step = operation_params[:step] if operation_params[:step]
           operation.save!
-          if operation_params[:machine_ref]
-            machine = Machine.smart_find(operation_params[:machine_ref])
-            return render_not_found("Machine with reference [#{operation_params[:machine_ref]}]") if machine.nil?
+          if operations_machine_params[:machine_ref]
+            machine = Machine.smart_find(operations_machine_params[:machine_ref])
+            return render_not_found("Machine with reference [#{operations_machine_params[:machine_ref]}]") if machine.nil?
 
             operations_machine.machine_id = machine.id
           end
@@ -65,6 +65,7 @@ module Api
           :setup_time,
           :recurring_setup_time,
           :reference,
+          :machine_ref,
           :product_id
         )
       end

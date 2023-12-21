@@ -5,7 +5,7 @@ RSpec.describe 'Productions management', type: :system do
 
   before do
     setup_account_and_sign_in
-    seed_operation_machine
+    seed_operation_machines
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 

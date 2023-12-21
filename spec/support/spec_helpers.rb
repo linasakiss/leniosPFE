@@ -138,12 +138,6 @@ module SpecHelpers
     end
   end
 
-  def seed_operation_machine
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      @operation_machine = create(:operations_machine)
-    end
-  end
-
   def seed_operation_machines(options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
       @operation_machine = create(:operations_machine, options)
