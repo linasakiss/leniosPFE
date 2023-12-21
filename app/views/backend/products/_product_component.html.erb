@@ -4,7 +4,7 @@
     <div class="card-image" style="max-height: 220px;">
       <%= render 'backend/products/product_picture', product: association.component %>
       <% if user_has_role_admin? %>
-        <%= link_to association_path(association), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab red text-accent-3 tooltipped', style: 'left: 30px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.delete_association') do %>
+        <%= link_to association_path(association), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab red text-accent-3 tooltipped', style: 'left: 30px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.delete_association'), id: 'delete' do %>
           <i class="material-icons">delete</i>
         <% end %>
       <% end %>

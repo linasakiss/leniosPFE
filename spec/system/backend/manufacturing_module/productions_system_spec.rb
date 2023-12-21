@@ -34,4 +34,24 @@ RSpec.describe 'Productions management', type: :system do
     expect(page).to have_text('93.75 %') # Quality Rate
     expect(page).to have_text('64.0 %') # Performance Rate
   end
+
+  it 'enables me to view deleted productions' do
+    seed_production(product: @operation_machine.operation.product, machine: @operation_machine.machine, defective_quantity: 100, quantity: 50, user_weight: 10)
+
+    visit production_path(@production)
+
+    click_on 'delete'
+
+    visit '/productions/deleted_productions'
+
+    expect(page).to have_text(@operation_machine.operation.product.name)
+    expect(page).to have_text('destroy')
+
+    click_on 'history'
+    expect(page).to have_text(@production.defective_quantity)
+    expect(page).to have_text(@production.quantity)
+    expect(page).to have_text(@production.user_weight)
+    expect(page).to have_text(@operation_machine.machine.id)
+    expect(page).to have_text('Supprimé')
+  end
 end
