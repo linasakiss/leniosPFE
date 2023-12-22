@@ -11,7 +11,7 @@ jobs:
     if: github.actor == 'wshihadeh' || github.actor == 'belkhiriaa' || github.actor == 'worldroot'|| github.actor == 'Rached-Akrouti'
 
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v2
       with:
         fetch-depth: 1
     - name: Build Docker Image
