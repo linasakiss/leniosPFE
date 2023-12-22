@@ -285,6 +285,7 @@ de:
         quality: Qualität
         quantity: Menge (konform)
         quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
+        shift: Schicht
         total_qty: Menge (Gesamt)
         total_weight: Gesamtgewicht
         total_weight_with_unit: Gesamtgewicht (in kg)
@@ -310,7 +311,7 @@ de:
       shift:
         from: Von
         name: Bezeichnung
-        shift_deleted: Positionen gelöscht
+        shift_deleted: Schicht gelöscht
         to: Zu
       subscription:
         end_date: Ablaufdatum
@@ -345,7 +346,7 @@ de:
         area: Produktionsbetrieb/Bereich
         id: Num.
         name: Name
-        shift: Position / Verschiebung
+        shift: Schicht / Verschiebung
       team_resource:
         function: Funktion
         machine: Maschine / Station
@@ -515,7 +516,7 @@ de:
       product_category: Artikel Kategorie
       production: Produktion
       products: Waren
-      shift: Arbeit
+      shift: Schicht
       subscription: Abonnement
       subscription_type: Abonnementtyp
       supplier: Versorger
@@ -1975,7 +1976,7 @@ de:
         machines: Maschinen / Bereiche
         production_board: Produktionstabelle
         productions_list: Produktionslisten
-        shifts_teams_operators: Positionen / Operatoren / Teams
+        shifts_teams_operators: Schicht / Operatoren / Teams
       ordering_nav:
         customers: Kundenliste
         ordering_board: Übersicht der Bestellungen
@@ -2305,8 +2306,8 @@ de:
         back: Rückmeldung
       index:
         confirm_delete: Sind Sie sicher, dass Sie diese Schicht löschen möchten?
-        new_shift: Fügen Sie eine Position hinzu
-        shifts: Persönliche Arbeitsplätze
+        new_shift: Fügen Sie eine Schicht hinzu
+        shifts: Persönliche Schicht
     smart_planner:
       index:
         finished_products: Fertigprodukte

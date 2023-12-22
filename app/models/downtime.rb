@@ -1,5 +1,12 @@
 class Downtime < ApplicationRecord
   enum status: { complete: 0, open: 1 }
+  include Storext.model
+
+  store :ot_data, coder: JSON
+
+  store_attributes :ot_data do
+    shift_id Integer, default: nil
+  end
 
   belongs_to :downtime_issue, optional: true
   belongs_to :machine

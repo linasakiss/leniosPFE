@@ -285,6 +285,7 @@ fr:
         quality: Qualité
         quantity: Qté Conforme
         quantity_validation: La quantité ne peut pas être une banque & sans formule de quantité !
+        shift: Poste de travail
         total_qty: Qté totale
         total_weight: poids total
         total_weight_with_unit: poids total (en kg)

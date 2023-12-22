@@ -285,6 +285,7 @@ pt:
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
         quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
+        shift: Camada
         total_qty: Quantidade total
         total_weight: peso total
         total_weight_with_unit: peso total (em kg)

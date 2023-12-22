@@ -285,6 +285,7 @@ en:
         quality: Quality Rate
         quantity: Qty Compliant
         quantity_validation: Quantity Validation
+        shift: Shift
         total_qty: Total Qty
         total_weight: total weight
         total_weight_with_unit: total weight (in kg)

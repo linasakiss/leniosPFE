@@ -75,19 +75,26 @@
   <div class="panel-heading">
     <h4><%= t('.machine_panel') %></h4>
   </div>
-  <div class="panel-body grid grid-cols-2">
-    <%= component :info_caption, attribute: t('activerecord.attributes.production.machine'), value: @production.machine&.name %>
-    <%= component :info_caption, attribute: t('activerecord.attributes.production.duration'), value: @production.human_readable_duration %>
-    <%= component :info_caption, attribute: t('activerecord.attributes.production.user'), value: @production.user&.full_name %>
-    <%= component :info_caption, attribute: t('activerecord.attributes.production.labor_time'), value: @production.human_readable_labor_time %>
-    <div class="col-span-2 text-center">
-      <hr>
-      <div class="flex mt-1">
-        <% @production.operator_allocations&.each do |allocation| %>
-          <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to, value: icon('person'), format: :small %>
-        <% end %>
-      </div>
+  <div class="panel-body">
+    <div class="grid grid-cols-3">
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.machine'), value: @production.machine&.name %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.shift'), value: @production.shift_id ? Shift.find(@production.shift_id)&.name : '-' %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.user'), value: @production.user&.full_name %>
     </div>
+    <div class="grid grid-cols-2">
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.duration'), value: @production.human_readable_duration %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.labor_time'), value: @production.human_readable_labor_time %>
+    </div>
+    <% if @production.operator_allocations.any? %>
+      <div class="text-center">
+        <hr>
+        <div class="flex mt-1">
+          <% @production.operator_allocations&.each do |allocation| %>
+            <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to, value: icon('person'), format: :small %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
   </div>
 </div>
 
