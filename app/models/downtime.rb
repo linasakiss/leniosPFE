@@ -6,6 +6,7 @@ class Downtime < ApplicationRecord
 
   store_attributes :ot_data do
     shift_id Integer, default: nil
+    test_field String, default: ''
   end
 
   belongs_to :downtime_issue, optional: true

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_12_05_090326) do
+ActiveRecord::Schema.define(version: 2023_12_22_113150) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -354,6 +354,7 @@ ActiveRecord::Schema.define(version: 2023_12_05_090326) do
     t.datetime "updated_at", null: false
     t.integer "status", default: 0
     t.bigint "downtime_category_id"
+    t.jsonb "ot_data", default: {}, null: false
     t.index ["downtime_category_id"], name: "index_downtimes_on_downtime_category_id"
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
