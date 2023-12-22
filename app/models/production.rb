@@ -305,6 +305,10 @@ class Production < ApplicationRecord
     (id || self.class.last&.id&.next || 1).to_s.rjust(7, '0')
   end
 
+  def self.number_from_id
+    (last&.id&.next || 1).to_s.rjust(7, '0')
+  end
+
   def self.parse_duration_to_float(hh, mm)
     minutes_in_decimal = mm / 60.0
     (hh + minutes_in_decimal)
