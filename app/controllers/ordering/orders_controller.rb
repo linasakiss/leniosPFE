@@ -6,15 +6,15 @@ module Ordering
 
     before_action :decorate_order, only: %i[show edit update]
 
-    async_action :pending_orders do
+    def pending_orders
       @pending_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc, duedate: :asc).where(step: 'pending')
     end
 
-    async_action :production_orders do
+    def production_orders
       @production_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'production')
     end
 
-    async_action :delivered_orders do
+    def delivered_orders
       @delivered_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'delivered')
     end
 

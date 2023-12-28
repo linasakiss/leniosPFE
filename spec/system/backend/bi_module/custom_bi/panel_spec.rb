@@ -31,8 +31,9 @@ RSpec.describe 'Panel form', type: :system, js: true do
     expect(page).to have_content('Panel 1')
   end
 
+  let(:panel) { seed_panel }
+
   it 'edit the panel', js: true do
-    panel = seed_panel
     visit edit_bi_custom_bi_dashboard_panel_path(panel.dashboard, panel)
     fill_in 'panel_title', with: 'Panel 2'
     fill_in 'panel[css_class]', with: 'col-span-12'

@@ -12,10 +12,14 @@
   </div>
   <div id="test1" class="col s12">
     <br>
-    <%= async_view async_ordering_orders_pending_orders_path, after_success: "initialize_drag_and_drop()" %>
+    <%= turbo_frame_tag "pending_orders_portal", src: pending_orders_orders_path, loading: :lazy do %>
+      Loading...
+    <% end %>
+
   </div>
   <div id="test2" class="col s12">
     <br>
     <%= render partial: 'portal_core/backend/portal_orders/portal_order', collection: @current_company.portal_orders.submitted.includes({portal: :supplier_customer}).order(updated_at: :desc) %>
+
   </div>
 </div>

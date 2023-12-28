@@ -1,1 +1,5 @@
-<%= render @delivered_orders %>
+<%= turbo_frame_tag 'delivered_orders_frame' do %>
+    <div class="sortable sortable-delivered drop-column" >
+        <%= render @delivered_orders %>
+    </div>
+<% end %>

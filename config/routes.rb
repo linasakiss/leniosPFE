@@ -389,6 +389,9 @@ Rails.application.routes.draw do
         collection do
           get 'board'
           get 'new_internal'
+          get 'production_orders'
+          get 'delivered_orders'
+          get 'pending_orders'
         end
       end
     end

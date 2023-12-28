@@ -31,7 +31,9 @@
       <div class="col m3 s12 center-align">
         <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %></h5>
         <div class="production-cards orders-cards ">
-          <%= async_view async_ordering_orders_production_orders_path, after_success: "initialize_drag_and_drop()", css_class: "sortable sortable-production drop-column" %>
+          <%= turbo_frame_tag "production_orders_frame", src: production_orders_orders_path, loading: :lazy do %>
+            Loading...
+          <% end %>
         </div>
       </div>
       <div class="col m3 s12 center-align">
@@ -43,7 +45,9 @@
       <div class="col m3 s12 center-align">
         <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">local_shipping</i> <%= t('.delivered')%></h5>
         <div class="delivered-cards orders-cards">
-          <%= async_view async_ordering_orders_delivered_orders_path, after_success: "initialize_drag_and_drop()", css_class: "sortable sortable-delivered drop-column" %>
+          <%= turbo_frame_tag "delivered_orders_frame", src: delivered_orders_orders_path, loading: :lazy do %>
+            Loading...
+          <% end %>
         </div>
       </div>
     </div>

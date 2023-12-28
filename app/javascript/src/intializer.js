@@ -7,9 +7,11 @@ document.addEventListener("turbo:frame-render", function (e) {
   });
   $('.collapsible').collapsible({accordion: false});
   $('.datepicker').datepicker();
+  initialize_drag_and_drop();
 })
 
 document.addEventListener("turbo:load", function() {
   $(".select2").select2();
   $('select').formSelect();
+  initialize_drag_and_drop();
 });

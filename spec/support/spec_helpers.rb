@@ -290,6 +290,12 @@ module SpecHelpers
     end
   end
 
+  def seed_dashboard_panel(params = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @dashboard_panel = create(:dashboard_panel, params)
+    end
+  end
+
   def seed_machines
     Apartment::Tenant.switch(@current_company.subdomain) do
       @machine = create(:machine)

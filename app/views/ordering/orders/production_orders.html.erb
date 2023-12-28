@@ -1,1 +1,5 @@
-<%= render @production_orders %>
+<%= turbo_frame_tag 'production_orders_frame' do %>
+    <div class="sortable sortable-production drop-column" >
+        <%= render @production_orders %>
+    </div>
+<% end %>

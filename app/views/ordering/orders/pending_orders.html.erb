@@ -1,3 +1,5 @@
-<div class="pending-cards orders-cards drop-column sortable sortable-pending">
-  <%= render @pending_orders %>
-</div>
+<%= turbo_frame_tag "pending_orders_portal" do %>
+  <div class="pending-cards orders-cards drop-column sortable sortable-pending">
+    <%= render @pending_orders %>
+  </div>
+<% end %>

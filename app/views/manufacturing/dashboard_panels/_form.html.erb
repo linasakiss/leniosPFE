@@ -36,11 +36,12 @@
   <%= f.hidden_field :machine_id, value: @machine.id %>
 
   <div class="mt-8 grid grid-cols-7">
-    <div class="actions flex">
-      <%= link_to t('.back'), :back, class: 'btn'%>
-    </div>
+    
     <div class="actions flex col-span-5 m-auto w-fit flex">
       <%= f.submit class: 'btn' %>
+    </div>
+    <div class="actions flex ml-4">
+      <%= link_to t('.back'), :back, class: 'btn-flat' %>
     </div>
   </div>
 <% end %>
