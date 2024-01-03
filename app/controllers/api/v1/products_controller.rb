@@ -50,7 +50,11 @@ module Api
       end
 
       def find_product
-        @product = Product.smart_find params[:id]
+        @product = Product.find_by(reference: params[:id])
+        return unless @product.nil?
+
+        error_info = { error: 'Product-not-found' }
+        render json: error_info.to_json, status: :not_found
       end
 
       def custom_properties

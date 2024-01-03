@@ -23,7 +23,7 @@ describe '/api/v1/products', type: :request do
 
   context '#show' do
     it 'renders product json' do
-      get api_v1_product_url(@product.id), headers: { "Authorization": "Basic #{token}" }
+      get api_v1_product_url(@product.reference), headers: { "Authorization": "Basic #{token}" }
 
       expect(JSON.parse(response.body)).to eq(api_json_fixture('product'))
     end
@@ -54,7 +54,7 @@ describe '/api/v1/products', type: :request do
   context '#update' do
     let!(:product_2) { OpenStruct.new(id: 1, name: 'test', quantity: 0.0, is_component: false, is_final_product: true, uuid: '0527b94a-337e-4c78-801f-8ba7e6589931', tag_name: nil, reference: '', code: '', weight: nil, is_semi_finished: false, product_category_id: nil) }
     it 'update product json' do
-      patch api_v1_product_url(@product.id), params: {
+      patch api_v1_product_url(@product.reference), params: {
         product: {
           "name": product_2.name,
           "quantity": product_2.quantity,
