@@ -2552,9 +2552,18 @@ pt:
         custom_properties: Os campos personalizados
       index:
         add_order: Adicionar um novo pedido
+        all: Todos
+        archived: Arquivado
+        client: Cliente
+        delivered: Entregue
+        filter: Filtros
         import_orders: Import orders
         no_orders: Nenhum comando encontrado. Adicione comandos primeiro.
         orders_list: Lista de Comandos
+        pending: Pendente
+        production: Em produção
+        steps: Etapa
+        stocked: Em estoque
       line_items_form:
         add_item: Adicionar Item
         choose_product: Escolha o produto

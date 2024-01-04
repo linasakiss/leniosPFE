@@ -60,11 +60,11 @@ RSpec.describe 'Warehouses management', type: :system do
   it 'enables me to delete warehouses', js: true do
     visit "/warehouses/#{@warehouse.id}"
 
-    click_on 'Supprimer cet Entrepot'
+    click_on 'Supprimer Cet Entrepôt'
     page.driver.browser.switch_to.alert.accept
 
     expect(page).to_not have_text(@warehouse.name)
     expect(page).to_not have_text(@warehouse.description)
-    expect(page).to have_text('Entrepot détruit avec succès')
+    expect(page).to have_text('Entrepôt détruit avec succès')
   end
 end

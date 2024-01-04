@@ -2552,9 +2552,18 @@ de:
         custom_properties: Benutzerdefinierte Felder
       index:
         add_order: Neue Bestellung hinzufügen
+        all: Alle
+        archived: Archiviert
+        client: Klient
+        delivered: Geliefert
+        filter: filtert
         import_orders: Import orders
         no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.
         orders_list: Liste der Bestellungen
+        pending: Ausstehend
+        production: In Produktion
+        steps: Schritt
+        stocked: Auf Lager
       line_items_form:
         add_item: Artikel Hinzufügen
         choose_product: Produkt auswählen

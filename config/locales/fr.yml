@@ -121,7 +121,7 @@ fr:
         note: Notice
         number: Numéro
         order: Commande
-        warehouse: Entrepot / Magasin
+        warehouse: Entrepôts / Magasin
       demand_line_item:
         product: Produit
         quantity: Qté
@@ -363,7 +363,7 @@ fr:
         transactionable: Source
         transactorable: Utilisateur
         type: Type
-        warehouse: Entrepot / Zone
+        warehouse: Entrepôt / Zone
       user:
         confirmation_sent_at: Date d'envoi de la confirmation
         confirmation_token: Clé de confirmation du mot de passe
@@ -397,8 +397,8 @@ fr:
         description: Description
         name: Nom
         note: Avis
-        reference: Reference
-        warehouse_areas: Zones / Sous-Entrepot
+        reference: Référence
+        warehouse_areas: Zones / Sous-Entrepôts
       waste:
         common: Matiére
         global: Déchet Produit / Machine
@@ -524,7 +524,7 @@ fr:
       team_resource: Resource
       transaction: Mouvement de stock
       user: Utilisateur
-      warehouse: Entrepot
+      warehouse: Entrepôt
       workorder: O.F
     pdfs:
       delivery_note_pdf:
@@ -822,7 +822,7 @@ fr:
       smart_planner:
         index: Planificateur Intelligent
       suppliers:
-        index: Fournisseurs
+        index: Les Fournisseurs
       system_locks:
         index: Verouillages Processus
       teams:
@@ -833,7 +833,7 @@ fr:
       warehouses:
         edit: Modifier
         index: Entrepôts
-        new: Nouveaux Entrepôt
+        new: Nouveau Entrepôt
         new_inventory: Ajouter inventaire
         stock_management: Gestion de stock
       workorders:
@@ -917,9 +917,9 @@ fr:
         edit_delivery_note: Modifier Bon de Livraison
       form:
         Notice: Note
-        Warehouse: Entrepot
+        Warehouse: Entrepôt
         choose_order: Choisissez une commande
-        choose_warehouse: Choisissez un Entrepot
+        choose_warehouse: Choisissez un Entrepôt
         delivery_date: Date de Livraison
         delivery_note_submit: Créer Un Bon de Livraison
         number: Numero
@@ -940,7 +940,7 @@ fr:
         download: 'Télécharger '
         edit_delivery_note: Modifier Bon de Livraison
         notice: Avis
-        warehouse_shop: " Entrepot / Magazin"
+        warehouse_shop: " Entrepôt / Magazin"
       update:
         updated: Le bon de livraison a été mis à jour avec succès.
     downtime_issues:
@@ -1117,13 +1117,13 @@ fr:
         delete: Supprimer
         edit: Modifier
       index:
-        add_product_category: Ajouter une Catégorie d'Article
-        no_product_category_found: Aucune Catégorie d'article Trouvée
-        panel_heading: Liste des Catégories d'articles
-        product_navigator: Navigateur des articles
+        add_product_category: Ajouter une catégorie d'article
+        no_product_category_found: Aucune catégorie d'article trouvée
+        panel_heading: Liste des catégories d'articles
+        product_navigator: Navigateur d'articles
       new:
         link: Retour
-        panel_heading: Ajouter une Catégorie d'article
+        panel_heading: Ajouter une catégorie d'article
       product_category:
         confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
       update:
@@ -1132,7 +1132,7 @@ fr:
       create:
         created: l'article a été créé avec succès
       create_warehouse_product:
-        product_added: l'article a été ajouté a l'entrepot
+        product_added: l'article a été ajouté a l'entrepôt
         product_alert: Erreur Produit Non Ajouté
       destroy:
         product_destroyed: l'article a été détruit avec succès
@@ -1238,7 +1238,7 @@ fr:
           edit_association: Modifier cette association
       product_overview:
         latest_transaction: Dernièrs mouvements de stock
-        no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
+        no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepôt. Commencer par ajouter une entrée en Stock.
         no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
         production_list: Liste de toutes les Productions
@@ -1393,9 +1393,9 @@ fr:
     warehouses:
       create:
         alert: Une Erreur a eu lieu Ressayer
-        warehouse_created: Entrepot créé avec succès
+        warehouse_created: Entrepôt créé avec succès
       destroy:
-        warehouse_destroyed: Entrepot détruit avec succès
+        warehouse_destroyed: Entrepôt détruit avec succès
       edit:
         Edit_warehouse: Mis A jour Entrepôt
         Warehouses: Entrepôts
@@ -1403,12 +1403,12 @@ fr:
       index:
         Warehouse_list: Liste des Entrepôts
         action: Action
-        add_warehouse: ajouter un entrepôt
+        add_warehouse: Ajouter un entrepôt
         confirm: confirmer
         description: Description
         name: Nom
       new:
-        add_warehouse: ajouter un entrepôt
+        add_warehouse: Ajouter un entrepôt
         back: Retour
       product_header:
         action: Action
@@ -1427,15 +1427,15 @@ fr:
         add_delivery_note: "+ Bon De Livraison"
         add_inventory: "+ inventaire"
         add_stock: Entrée en stock
-        confirm: Etes vous Sure de supprimer definitivement cet Entrepot?
-        delete_warehouse: Supprimer cet Entrepot
+        confirm: Etes vous sure de supprimer definitivement cet entrepôt?
+        delete_warehouse: Supprimer Cet Entrepôt
         last_transactions: Dernièrs Mouvements de stock
         link4: Liste de toutes les Transactions
         panel_heading: Entrepôt / Magasin
         search: Rechercher
         stock_exit: Sortie de stock
         transfer_stock: Transferer vers un autre stock
-        warehouse_text: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
+        warehouse_text: Aucun mouvement n'est enregistree sur cet entrepôt. Commencer par ajouter une entrée en Stock.
       update:
         alert: Une Erreur a eu lieu Ressayer
     warehouses_products:
@@ -1984,7 +1984,7 @@ fr:
         automation_settings: Automatisation
         custom_properties: Champs personnalisés
         downtime_issues: Types | Catégories d'arrêt
-        product_categories: Catégories Des Articles
+        product_categories: Catégories d'articles
       sidenav_core:
         articles_overview: Articles
         board: Acceuil
@@ -2364,9 +2364,9 @@ fr:
         final_product_workorders: OF Externes
         internal_workorders: OF Internes
         new_internal_workorder: Ajouter une commande interne
-        new_order: Ajouter une commande
+        new_order: Ajouter une commande externe
         no_internal_workorders: Aucun OF interne n'est en attente
-        no_workorders: Aucun Ordre de Fabrication n'est en attente
+        no_workorders: Aucun OF exxterne n'est en attente
         pending: En Attente
         search: Rechercher
       partials:
@@ -2380,7 +2380,7 @@ fr:
           destroyed_at: Supprimer à
           event: Événement
           history: Historique
-          name: Nom / Numero
+          name: Nom / Numéro
           user: Utilisateur
           view_history: Voir Historique
         history:
@@ -2411,7 +2411,7 @@ fr:
           this_product_has_no_components_defined: Ce produit n'a aucune composante / matière configurer en nomenclature
           update_production: Modifier production
       production_board:
-        add_note: Ajouter une notice de production
+        add_note: Ajouter un avis de production
         aps_board: Chronologie
         close: Fermer
         deleted_workorder: Ordre de Fabrication Supprimée
@@ -2424,7 +2424,7 @@ fr:
         tooltip:
           add_downtime: Ajouter un arrêt
           operator_view: Vers la vue Opérateur/Machine
-        update_notice: Modifier Note
+        update_notice: Modifier Avis
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
@@ -2488,7 +2488,7 @@ fr:
         choose_operator: Choisir Opérateur
   model:
     warehouses_product:
-      product_deleted_from_warehouse: Article supprimé de cet entrepot
+      product_deleted_from_warehouse: Article supprimé de cet entrepôt
   notify_user_mailer:
     pending_user:
       administrator: Administrateur
@@ -2552,9 +2552,18 @@ fr:
         custom_properties: Champs personnalisés
       index:
         add_order: Ajouter une nouvelle commande
+        all: Tous
+        archived: Archivé
+        client: Client
+        delivered: Livré
+        filter: Filtres
         import_orders: Importer des commandes
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.
         orders_list: Liste des Commandes
+        pending: En attente
+        production: En production
+        steps: Étape
+        stocked: En stock
       line_items_form:
         add_item: Ajouter Article
         choose_product: Choisir produit
@@ -2845,9 +2854,9 @@ fr:
         select_order: Choisir Commande / OT
         select_product: Choisir Article
         select_supplier: Sélectionner un fournisseur
-        select_warehouse: Chosir Entrepot / zone
-        transaction_in: " Entrée"
-        transaction_out: " Sortie"
+        select_warehouse: Chosir Entrepôt / Zone
+        transaction_in: " Entrée "
+        transaction_out: " Sortie "
     products:
       clone_select_form:
         choose_article: Choisir un article
@@ -2885,7 +2894,7 @@ fr:
         export: Exporter
         operator_view: Terminal Operateur
       warehouse:
-        on_the_spot_edit_warehouse_note_tooltip: Clickez pour ajouter une note ...
+        on_the_spot_edit_warehouse_note_tooltip: Cliquez pour ajouter une note ...
         tooltip:
           add_delivery_note: Ajouter un bon de livraison
           add_inbound_transaction: Ajouter une entrée en stock
@@ -2937,7 +2946,7 @@ fr:
       index:
         add_supplier: Ajouter Fournisseur
         no_suppliers: La liste est vide. Commencer par ajouter un fournisseur
-        panel_heading: Liste des Fournisseurs
+        panel_heading: Liste Des Fournisseurs
       new:
         back: Retour
       show:

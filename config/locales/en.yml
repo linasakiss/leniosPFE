@@ -113,7 +113,7 @@ en:
         name: Company Name
         note: Customer notice
         reference: Reference
-        telephone: telephone
+        telephone: Phone Number
       dashboard:
         name: Name
       delivery_note:
@@ -340,7 +340,7 @@ en:
         portal_url: Portal / shop link
         product: Product
         quantity: Quantity
-        telephone: telephone
+        telephone: Phone Number
         warehouse_id: Warehouse
       team:
         area: Manufacturing operation / Area
@@ -398,7 +398,7 @@ en:
         name: Name
         note: Notice
         reference: Reference
-        warehouse_areas: Zones / Sub-Warehouse
+        warehouse_areas: Zones / Sub-Warehouses
       waste:
         common: Material
         global: Product / Machine
@@ -766,7 +766,7 @@ en:
         index: Integrations
         new: New
       inventory_items:
-        new: Add Item
+        new: Add An Item
       list_sensor: Sensors List
       machines:
         dashboard: Dashboard
@@ -835,7 +835,7 @@ en:
         index: Warehouses
         new: New Warehouse
         new_inventory: Add inventory adjustment
-        stock_management: Inventory management
+        stock_management: Inventory Management
       workorders:
         aps_board: Planning board
         board: Production Board
@@ -921,14 +921,14 @@ en:
         choose_order: Choose Order
         choose_warehouse: Chooss Warehouse
         delivery_date: Delivery date
-        delivery_note_submit: Create a Delivery Note
+        delivery_note_submit: Create a delivery note
         number: Number
       index:
         add_delivery_note: Add a Delivery Note
         first_message: " No delivery note found. First add the delivery notes."
         panel_heading: List of Delivery Notes
       nested_form:
-        add_product: Add Item
+        add_product: Add An Item
         choose_product: Choose an Item
       new:
         add_delivery_note: Add a delivery note
@@ -1117,13 +1117,13 @@ en:
         delete: Delete
         edit: Edit
       index:
-        add_product_category: Add an Item Category
+        add_product_category: Add An Item Category
         no_product_category_found: No Item Category Found
         panel_heading: List of Item Categories
         product_navigator: Item Browser
       new:
         link: Return
-        panel_heading: Add an Item Category
+        panel_heading: Add An Item Category
       product_category:
         confirmation_message: Are you sure you want to delete this Category?
       update:
@@ -1161,7 +1161,7 @@ en:
         history: History
         name: Name
       index:
-        add_product: Add Item
+        add_product: Add An Item
         all: All
         deleted_products: Deleted products
         filters: Filters
@@ -1173,7 +1173,7 @@ en:
         type_of_article: Item type
       new:
         link: return
-        panel_heading: Add Item
+        panel_heading: Add An Item
       partials:
         characteristics:
           add_product_characteristic: Add A Product Characteristic
@@ -1304,12 +1304,12 @@ en:
           add_stock: Add Stock Movement to
           close: Close
         transaction_form:
-          choose_order: choose order
+          choose_order: choose an order
           date: Date
-          entry_in_stock: Inbund Movement
+          entry_in_stock: Inbound Movement
           out_of_stock: Outbound Movement
           quantity: quantities
-          select_product: Choose item
+          select_product: Choose an item
           submit_btn: To confirm
           transfer_to_another_stock: Transfer to Another Stock
           transfert_note: Internal transfer to
@@ -1397,24 +1397,24 @@ en:
       destroy:
         warehouse_destroyed: Warehouse successfully destroyed
       edit:
-        Edit_warehouse: Updated Warehouse
+        Edit_warehouse: Update Warehouse
         Warehouses: Warehouses
         back: Return
       index:
         Warehouse_list: List of Warehouses
         action: Stock
-        add_warehouse: add warehouse
+        add_warehouse: Add Warehouse
         confirm: to confirm
         description: Description
         name: Name
       new:
-        add_warehouse: add warehouse
+        add_warehouse: Add Warehouse
         back: Return
       product_header:
         action: Action
         delete: Delete
       products:
-        add_article: Add item to
+        add_article: Add an item to
         close: close
         is_component: Raw material
         is_final: Finished product
@@ -1728,7 +1728,7 @@ en:
         legal_notice_2: The European Commission provides an online dispute resolution (ODR) platform https://ec.europa.eu/consumers/odr/ You will find our e-mail address at the top of the legal notice.
         legal_notice_3: We are not prepared or obliged to participate in dispute settlement procedures before a consumer arbitration body.
         notice: Warning
-        phone: Telephone
+        phone: Phone number
         policy_1: Settlement of consumer disputes
         policy_2: Universal Conciliation Body
         represented_by: Represented by
@@ -1984,7 +1984,7 @@ en:
         automation_settings: Automation
         custom_properties: Custom fields
         downtime_issues: Downtime issues | Categories
-        product_categories: Articles Categories
+        product_categories: Items Categories
       sidenav_core:
         articles_overview: Products / Items
         board: Home
@@ -2014,7 +2014,7 @@ en:
         put_waiting: Hold
       pending_workorder:
         choose_collaborator: Choose Operator / Team
-        choose_machine: ChoirMachine
+        choose_machine: Choose Machine
         start: Start
       pending_workorders:
         search: Search
@@ -2110,13 +2110,13 @@ en:
         panel_heading: Edit Downtime
       form:
         add_new_downtime: Add downtime
-        choose_collaborator: Choose operator
+        choose_collaborator: Choose an operator
         choose_downtime_issue: Choose The Downtime Issue
         planned_downtime: Planned shutdown?
       global:
         add_new_global_downtime: Add Global Downtime
-        choose_collaborator: choose an Operator
-        choose_downtime_issue: choose The Downtime Issue
+        choose_collaborator: Choose an operator
+        choose_downtime_issue: Choose The Downtime Issue
         planned_downtime: Planned shutdown?
       header:
         destroy: Delete
@@ -2130,7 +2130,7 @@ en:
         confirm_delete: Are you sure?
         new_function: Add Function / Role
     machine:
-      panel_head: Add a Customer
+      panel_head: Add A Customer
       text2: " No production is recorded on this machine for the selected period."
       text30: Edit Customer Information
     machines:
@@ -2364,9 +2364,9 @@ en:
         final_product_workorders: External MOs
         internal_workorders: Internal MOs
         new_internal_workorder: Add an internal Order
-        new_order: Add an order
+        new_order: Add an external order
         no_internal_workorders: No internal OF is pending
-        no_workorders: No Production Order is pending
+        no_workorders: No external OF is pending
         pending: Pending
         search: Search
       partials:
@@ -2450,7 +2450,7 @@ en:
       workorder:
         add_production: Add production
         choose_collaborator: Choose an employee
-        choose_machine: Choose a machine
+        choose_machine: Choose machine
         deadline: Duedate
         delayed: Delayed
         launch: Start
@@ -2485,7 +2485,7 @@ en:
         total_quantity: Total quantity
       workorder_inline:
         choose_machine: Choose Machine
-        choose_operator: Choose Operator
+        choose_operator: Choose An Operator
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
@@ -2532,7 +2532,7 @@ en:
         back: return
         error: mistake
         import: Import
-        note_html: Import .csv or .xls or .xlsx files by putting in the headers <b>name</b> , <b>contact_name</b> , <b>email</b> and <b>telephone</b>
+        note_html: Import .csv or .xls or .xlsx files by putting in the headers <b>name</b> , <b>contact_name</b> , <b>email</b> and <b>Phone Number</b>
         title: Import Customers from an External File
     orders:
       board:
@@ -2547,16 +2547,25 @@ en:
         back: Go to order details
         edit_order: Edit order
       form:
-        choose_collaborator: Choose a Collaborator
-        choose_customer: Choose a Customer
+        choose_collaborator: Choose Collaborator
+        choose_customer: Choose Customer
         custom_properties: Custom Properties
       index:
         add_order: Add a new order
+        all: All
+        archived: Archived
+        client: Client
+        delivered: Delivered
+        filter: Filters
         import_orders: Import orders
         no_orders: No order found. Add a new order first.
         orders_list: List of Orders
+        pending: Pending
+        production: In Production
+        steps: Step
+        stocked: In Stock
       line_items_form:
-        add_item: Add Item
+        add_item: Add An Item
         choose_product: Choose product
       new:
         add_order: Add a new order
@@ -2605,8 +2614,8 @@ en:
         title: Import Orders from an external File
     workorders:
       nested_form:
-        add_article: Add Item
-        choose_article: Choose item
+        add_article: Add An Item
+        choose_article: Choose an item
   partials:
     date_range_filters:
       since: From
@@ -2678,7 +2687,7 @@ en:
         destroy:
           notice: The article has been removed from the portal
         form:
-          add_to_portal: Add item to portal
+          add_to_portal: Add an item to portal
           choose_product: Choose item
           note_placeholder: 'Price: 40 €'
       users:
@@ -2799,7 +2808,7 @@ en:
         back: Return
       panel:
         no_inventories: This warehouse has no inventories yet
-        title: List of Inventory adjustments
+        title: List of Inventory Adjustments
       show:
         advanced_functions: Advanced Features
         close: Close
@@ -2831,7 +2840,7 @@ en:
       inventory_item:
         confirmation_message: Are you sure you want to delete the item from this inventory?
       new:
-        add_inventory_item: 'Add Item to this Inventory Adjustment: %{inventory_number}'
+        add_inventory_item: 'Add an item to this Inventory Adjustment: %{inventory_number}'
         back: Return
     operator_view:
       create_transaction:
@@ -2858,16 +2867,16 @@ en:
           new_clone: Clone to a new item
           new_clone_select: Clone from an existing item
       overview:
-        add_product: Add Item
+        add_product: Add An Item
         choose_a_product: Please Select Item
         close: Close
         deleted_products: Deleted products
         import_articles: Import products by xls or csv file
-        new_product_link: Add Item
+        new_product_link: Add An Item
         no_products: You have no articles.
       show:
         add_buy_price: Add purchase price
-        add_product: Add Item
+        add_product: Add An Item
         close: Close
     products_imports:
       create:

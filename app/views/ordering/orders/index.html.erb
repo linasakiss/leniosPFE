@@ -7,7 +7,7 @@
 
     <%= render 'partials/subnav_search', path: orders_path %>
     <div class="print:hidden">
-      <%= render 'partials/subnav_link', path: '#', text: 'Filters', icon_key: 'filter_list', class_name: 'filter-icon' %>
+      <%= render 'partials/subnav_link', path: '#', text: t('.filter'), icon_key: 'filter_list', class_name: 'filter-icon' %>
     </div>
     <div class="center-align print:hidden">
       <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add_circle_outline' %>
@@ -19,16 +19,16 @@
       <!-- Order Type Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
     <% if params['step'].present? %>
-      <%= params[:step] %>
+      <%= t(".#{params[:step]}")%>
     <% else %>
-      Étape
+     <%=t('.steps')%> 
     <% end %>
   </a>
 
   <ul id='dropdown1' class='dropdown-content'>
-    <li><a href="/orders?customer=<%= params['customer']%>">All</a></li>
-    <% %w[pending production stocked delivered archived].each do |step| %>
-      <li><a href="/orders?customer=<%= params['customer']%>&step=<%= step%>"><%= step %></a></li>
+    <li><a href="/orders?customer=<%= params['customer']%>"><%=t('.all')%></a></li>
+    <% Order.steps.keys.each do |step| %>
+      <li><a href="/orders?customer=<%= params['customer']%>&step=<%= step%>"><%= t(".#{step}") %></a></li>
     <% end %>
   </ul>
 
@@ -36,12 +36,12 @@
     <% if params['customer'].present? %>
       <%= @customer.name %>
     <% else %>
-      client
+      <%=t('.client')%> 
     <% end %>
   </a>
 
   <ul id='dropdown2' class='dropdown-content'>
-    <li><a href="/orders?step=<%= params['step']%>">All</a></li>
+    <li><a href="/orders?step=<%= params['step']%>"><%=t('.all')%></a></li>
     <% @customers.each do |customer| %>
       <li><a href="/orders?step=<%= params['step']%>&customer=<%= customer.id%>"><%= customer.name %></a></li>
     <% end %>
