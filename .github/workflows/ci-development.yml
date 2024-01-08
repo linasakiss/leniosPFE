@@ -77,13 +77,20 @@ jobs:
     - name: Run tests
       run: |
         RAILS_ENV=test bundle exec rake parallel:spec
+    - name: Upload rspec screenshots
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: rspec-screenshots
+        path: tmp/screenshots
+        retention-days: 2
     - name: Upload rspec coverage
       if: ${{ job.status == 'success' }}
       uses: actions/upload-artifact@v3
       with:
         name: rspec-coverage
         path: coverage
-        retention-days: 7
+        retention-days: 2
     - name: add artifact links to pull request and related issues step
       if: ${{ job.status == 'success' }}
       uses: beni69/artifact-link@v1

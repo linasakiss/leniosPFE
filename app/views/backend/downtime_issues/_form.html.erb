@@ -25,8 +25,8 @@
 
   <div class="input-field">
     <div class="flex justify-between">
-      <label id="performanceRateLabel" class="block text-base font-medium text-gray-700"><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_performance') %>: <%= (100 - @downtime_issue.rate.to_i).to_s %></label>
       <label for="rate" id="availabilityRateLabel" class="block text-base font-medium text-gray-700"><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_availability') %>: <%= @downtime_issue.rate.to_s %></label>
+      <label id="performanceRateLabel" class="block text-base font-medium text-gray-700"><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_performance') %>: <%= (100 - @downtime_issue.rate.to_i).to_s %></label>
     </div>
 
     <input type="range" id="rate" name="downtime_issue[rate]" min="0" max="100" step="1" value="<%= @downtime_issue.rate %>" oninput="updateSliderValue()" style="--value: <%= @downtime_issue.rate %>;">

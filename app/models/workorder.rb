@@ -41,7 +41,7 @@ class Workorder < ApplicationRecord
   end
 
   after_update_commit do
-    broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/partials/workorder', target: "workorder-#{id}", locals: { workorder: self })
+    broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/partials/workorder', target: "workorder-#{id}", locals: { workorder: self, last_produced_quantity: attribute_before_last_save(:produced_quantity) })
   end
 
   after_create :estimate_finish_datetime_creation_callback, :generate_color

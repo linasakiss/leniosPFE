@@ -142,6 +142,7 @@ de:
         oee_types:
           affecting_availability: Beeinflusst Verfügbarkeit
           affecting_performance: Beeinflusst Leistung
+        rate: Rate
       function:
         function_deleted: Funktion gelöscht
         name: Bezeichnung

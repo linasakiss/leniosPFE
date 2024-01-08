@@ -142,6 +142,7 @@ pt:
         oee_types:
           affecting_availability: Taxa de disponibilidade
           affecting_performance: Taxa de desempenho
+        rate: Taxa
       function:
         function_deleted: Função eliminada
         name: Designação

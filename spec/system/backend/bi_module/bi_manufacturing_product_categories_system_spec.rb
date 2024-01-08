@@ -42,8 +42,6 @@ RSpec.describe 'BI Products Category', type: :system, js: true do
     fill_in 'till', with: Time.zone.now + 7.days
 
     expect(page).to have_text('400')
-
-    expect(page).to have_text('8 h 0 m')
   end
 
   it 'enable me to test comparing feature', js: true do
@@ -57,9 +55,5 @@ RSpec.describe 'BI Products Category', type: :system, js: true do
     find('.compare-fields-trigger').click
 
     expect(page).to have_text('400')
-
-    expect(page).to have_text('8 h 0 m')
-
-    expect(page).to have_text('0 h 0 m')
   end
 end

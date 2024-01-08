@@ -142,6 +142,7 @@ fr:
         oee_types:
           affecting_availability: Taux de disponibilté
           affecting_performance: Taux de performance
+        rate: Taux
       function:
         function_deleted: Fonction supprimé
         name: Désignation

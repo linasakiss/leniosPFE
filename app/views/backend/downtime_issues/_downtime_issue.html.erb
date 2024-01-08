@@ -1,6 +1,6 @@
 <tr id="<%= dom_id downtime_issue %>">
   <td><%= downtime_issue&.safe_name %></td>
-  <td><%= t("activerecord.attributes.downtime_issue.oee_types.#{downtime_issue.oee_type}") %></td>
+  <td><%= downtime_issue&.rate || 50 %></td>
   <td>
     <%= link_to icon('edit'), edit_downtime_issue_path(downtime_issue), class: "btn-floating blue accent-1" %>
   </td>

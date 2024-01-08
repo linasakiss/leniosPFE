@@ -60,8 +60,6 @@
                   <tr>
                     <th><%= t('activerecord.attributes.production.product') %></th>
                     <th><%= t('activerecord.attributes.production.quantity') %></th>
-                    <th><%= t('activerecord.attributes.production.duration') %></th>
-                    <th><%= t('activerecord.attributes.production.labor_time') %></th>
                     <th><%= t('activerecord.attributes.production.defective_quantity') %> </th>
                     <th><%= t('activerecord.attributes.production.defective_weight') %> </th>
                   </tr>
@@ -71,17 +69,15 @@
                   <tr>
                     <td><strong>Total</strong></td>
                     <td><strong><%= bi_compare(product_quantities.values.sum.round,@compared_categories_products_quantity[category]&.values&.sum&.round(0)) %></strong></td>
-                    <td><strong><%= bi_compare(@categories_products_duration[category].values.sum.round(2),@compared_categories_products_duration[category]&.values&.sum&.round(2), duration: true) %></strong></td>
-                    <td><strong><%= bi_compare(@categories_products_labor_time[category].values.sum.round(2), @compared_categories_products_labor_time[category]&.values&.sum&.round(2), duration: true, invert_colors: true) %></strong></td>
                     <td><strong><%= bi_compare(@categories_products_defective_quantity[category].values.sum.round, @compared_categories_products_defective_quantity[category]&.values&.sum&.round(2), defective_quantity: true ) %></strong></td>
+                    <td><strong><%= bi_compare(@categories_products_defective_weight[category].values.sum.round, @compared_categories_products_defective_weight[category]&.values&.sum&.round(2), defective_weight: true ) %></strong></td>
                   </tr>
                   <% product_quantities.each do |product, quantity| %>
                     <tr>
                       <td> <%=  product %></td>
                       <td><%= bi_compare(quantity.round, @compared_categories_products_quantity.dig(category, product)&.round) %></td> 
-                      <td><%= bi_compare(@categories_products_duration[category][product].round(2), @compared_categories_products_duration.dig(category, product)&.round(2), duration: true) %></td>
-                      <td><%= bi_compare(@categories_products_labor_time[category][product].round(2), @compared_categories_products_labor_time.dig(category, product)&.round(2), duration: true, invert_colors: true)%></td> 
                       <td><%= bi_compare(@categories_products_defective_quantity[category][product].round, @compared_categories_products_defective_quantity.dig(category, product)&.round, defective_quantity: true)%></td> 
+                      <td><%= bi_compare(@categories_products_defective_weight[category][product].round, @compared_categories_products_defective_weight&.dig(category, product)&.round, defective_weight: true )%></td> 
                     </tr>
                   <% end %>
                 </tbody>

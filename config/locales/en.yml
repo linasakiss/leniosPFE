@@ -142,6 +142,7 @@ en:
         oee_types:
           affecting_availability: Availability rate
           affecting_performance: Performance rate
+        rate: Rate
       function:
         function_deleted: Function deleted
         name: Designation

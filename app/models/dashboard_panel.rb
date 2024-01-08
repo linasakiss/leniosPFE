@@ -12,4 +12,13 @@ class DashboardPanel < ApplicationRecord
   def self.machine_panel_paths
     Rails.application.routes.url_helpers.methods.grep(/_path\z/).select { |path| path.to_s.start_with?('panel_') }.map(&:to_s)
   end
+
+  def interval
+    case path
+    when 'panel_workorder_panel_machine_path', 'panel_machine_shape_machine_path'
+      nil
+    else
+      60000
+    end
+  end
 end
