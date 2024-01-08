@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_12_22_113150) do
+ActiveRecord::Schema.define(version: 2024_01_03_100401) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -254,7 +254,7 @@ ActiveRecord::Schema.define(version: 2023_12_22_113150) do
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
     t.string "reference"
     t.index ["company_id"], name: "index_customers_on_company_id"
-    t.index ["reference"], name: "index_customers_on_reference", unique: true
+    t.index ["reference"], name: "index_customers_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
     t.index ["uuid"], name: "index_customers_on_uuid", unique: true
   end
 
@@ -271,9 +271,6 @@ ActiveRecord::Schema.define(version: 2023_12_22_113150) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-  end
-
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -396,8 +393,8 @@ ActiveRecord::Schema.define(version: 2023_12_22_113150) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.boolean "deleted", default: false
     t.string "reference"
+    t.boolean "deleted", default: false
     t.index ["reference"], name: "index_functions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
   end
 
@@ -478,7 +475,7 @@ ActiveRecord::Schema.define(version: 2023_12_22_113150) do
     t.integer "area_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
-    t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "(reference IS NOT NULL)"
+    t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
     t.index ["uuid"], name: "index_machines_on_uuid", unique: true
   end
 

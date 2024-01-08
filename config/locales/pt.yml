@@ -142,7 +142,7 @@ pt:
         oee_types:
           affecting_availability: Taxa de disponibilidade
           affecting_performance: Taxa de desempenho
-        rate: Taxa
+        rate: Afetar a disponibilidade com a taxa
       function:
         function_deleted: Função eliminada
         name: Designação
@@ -287,6 +287,7 @@ pt:
         quantity: Em conformidade com a quantidade
         quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
         shift: Camada
+        start_date: Data de início
         total_qty: Quantidade total
         total_weight: peso total
         total_weight_with_unit: peso total (em kg)

@@ -142,7 +142,7 @@ en:
         oee_types:
           affecting_availability: Availability rate
           affecting_performance: Performance rate
-        rate: Rate
+        rate: Affecte availability with rate
       function:
         function_deleted: Function deleted
         name: Designation
@@ -287,6 +287,7 @@ en:
         quantity: Qty Compliant
         quantity_validation: Quantity Validation
         shift: Shift
+        start_date: Start Date
         total_qty: Total Qty
         total_weight: total weight
         total_weight_with_unit: total weight (in kg)

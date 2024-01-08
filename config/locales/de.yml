@@ -142,7 +142,7 @@ de:
         oee_types:
           affecting_availability: Beeinflusst Verfügbarkeit
           affecting_performance: Beeinflusst Leistung
-        rate: Rate
+        rate: Beeinflusste Verfügbarkeit mit Tarif
       function:
         function_deleted: Funktion gelöscht
         name: Bezeichnung
@@ -287,6 +287,7 @@ de:
         quantity: Menge (konform)
         quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
         shift: Schicht
+        start_date: Datum Beginn
         total_qty: Menge (Gesamt)
         total_weight: Gesamtgewicht
         total_weight_with_unit: Gesamtgewicht (in kg)

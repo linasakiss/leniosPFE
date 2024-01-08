@@ -7,7 +7,17 @@ module Manufacturing
       @downtime = @machine.downtimes.new
       @downtime_category = DowntimeCategory.find(params[:downtime_category_id]) if params[:downtime_category_id]
       @origin_path = params[:origin_path]
-      @downtime_issues = DowntimeIssue.all
+      @downtime_issues = if DowntimeCategory.any?
+                           if params[:downtime_category_id].present?
+                             DowntimeIssue.where(downtime_category_id: params[:downtime_category_id])
+                           elsif @downtime.downtime_category&.present?
+                             @downtime.downtime_category.downtime_issues
+                           else
+                             DowntimeIssue.where(downtime_category_id: nil)
+                           end
+                         else
+                           DowntimeIssue.all
+                         end
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
     end
 
@@ -45,7 +55,18 @@ module Manufacturing
 
     def edit
       @machine = @downtime.machine
-      @downtime_issues = DowntimeIssue.all
+      @downtime_category = @downtime.downtime_category
+      @downtime_issues = if DowntimeCategory.any?
+                           if params[:downtime_category_id].present?
+                             DowntimeIssue.where(downtime_category_id: params[:downtime_category_id])
+                           elsif @downtime.downtime_category&.present?
+                             @downtime.downtime_category.downtime_issues
+                           else
+                             DowntimeIssue.where(downtime_category_id: nil)
+                           end
+                         else
+                           DowntimeIssue.all
+                         end
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
     end
 

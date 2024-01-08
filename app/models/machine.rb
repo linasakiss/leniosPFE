@@ -49,7 +49,9 @@ class Machine < ApplicationRecord
   end
 
   def current_operator_allocations
-    operator_allocations.where('operator_allocations.from <= ? AND operator_allocations.to > ?', Time.current, Time.current)
+    OperatorAllocation.joins(:operator_allocations_machines)
+                      .where(operator_allocations_machines: { machine_id: id })
+                      .distinct.where('operator_allocations.from <= ? AND operator_allocations.to > ?', Time.current, Time.current)
   end
 
   def downtime_threshold_in_hours

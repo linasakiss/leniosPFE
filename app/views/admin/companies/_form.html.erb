@@ -101,11 +101,19 @@
     </ul>
     <br>
 
-    <div class="m-auto w-fit">
-      <label>
-        <%= f.check_box :locked %>
-        <span> <b>  <%= f.label :locked %> </b>   </span> 
-      </label>
+    <div class="row center-align mt-6">
+      <div class="col s6">
+        <label>
+          <%= f.check_box :locked %>
+          <span> <b>  <%= f.label :locked %> </b>   </span> 
+        </label>
+      </div>
+      <div class="col s6">
+        <label>
+          <%= f.check_box :display_internal_orders %>
+          <span><b><%= f.label :display_internal_orders %> </b></span>
+        </label>
+      </div>
     </div>
 
     <div class="actions">

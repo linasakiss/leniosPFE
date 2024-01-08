@@ -142,7 +142,7 @@ fr:
         oee_types:
           affecting_availability: Taux de disponibilté
           affecting_performance: Taux de performance
-        rate: Taux
+        rate: Affecter la disponibilité au taux
       function:
         function_deleted: Fonction supprimé
         name: Désignation
@@ -287,6 +287,7 @@ fr:
         quantity: Qté Conforme
         quantity_validation: La quantité ne peut pas être une banque & sans formule de quantité !
         shift: Poste de travail
+        start_date: Date Début
         total_qty: Qté totale
         total_weight: poids total
         total_weight_with_unit: poids total (en kg)

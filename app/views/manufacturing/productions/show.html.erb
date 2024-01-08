@@ -26,10 +26,26 @@
     </div>
   </div>
   <div class="panel-body">
-    <div class="row grid print:grid-rows-3 print:grid-flow-col grid-cols-1 md:grid-cols-3 gap-4">
+     <div class="flex m-4 p-8">
+      <div class="flex-none center-align">
+        <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto">
+          <%= icon('play_arrow') %>
+        </div>
+        <p class="text-xl mt-2"><%= l(@production.started_at, format: :short) %></p>
+      </div>
+      <div class="center-align grow border-b-2 h-fit pb-1 text-xl">
+        <p><%= @production.human_readable_duration %></p>
+      </div>
+      <div class="flex-none center-align">
+        <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto">
+          <%= icon('stop') %>
+        </div>
+        <p class="text-xl mt-2"><%= l(@production.finished_at, format: :short) %></p>
+      </div>
+    </div>
+    <div class="row grid print:grid-rows-2 print:grid-flow-col grid-cols-1 md:grid-cols-2 gap-4">
 
         <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: @production.product ? link_to(@production.product&.name, products_navigator_path(@production.product)) : 'N/A'%>
-        <%= component :info_caption, attribute: t('activerecord.attributes.production.date'), value: @production.translated_date %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.order'), value: @production.order&.customized_number ? link_to(@production.order&.customized_number, order_path(@production.order)) : "N/A"  %>
 
       <% if @custom_properties.any? %>
