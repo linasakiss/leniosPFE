@@ -109,13 +109,16 @@ jobs:
         echo "TIME_IMG_VERSION=${TIME_IMG_VERSION}" >> $GITHUB_ENV
         echo  ${{ secrets.DOCKER_PASSWORD }} | docker login -u ${{ secrets.DOCKER_USER_NAME }}  --password-stdin
         make push
-    - name: Push Helm Chart
-      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
+    - name: Helm Chart changed
+      id: helm_chart_updated
       run: |
-        export CHART_VERSION=$(make build_chart | grep helm_chart | grep -iPo "\d.\d.\d(-alpha(.\d\d)?)?")
-        echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
+         cd  helm_chart/leanios-core/
+         changed=$(grep -q 'alpha' Chart.yaml  && echo "true" || echo "false");
+         CHART_VERSION=$(grep -iPo "\d+.\d+.\d+(-alpha(.\d\d)?)?" Chart.yaml)
+         echo "changed=$changed" >> $GITHUB_OUTPUT
+         echo "CHART_VERSION=${CHART_VERSION}" >> $GITHUB_ENV
     - name: Pushes to charts repository
-      if: ${{ job.status == 'success' && (github.ref == 'refs/heads/main') }}
+      if: ${{ steps.helm_chart_updated.outputs.changed == 'true'  && (github.ref == 'refs/heads/main') }}
       uses: cpina/github-action-push-to-another-repository@main
       env:
         API_TOKEN_GITHUB: ${{ secrets.LEANIOSCI_ACCESS_TOKEN }}
