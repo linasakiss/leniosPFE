@@ -19,7 +19,9 @@ module Api
       end
 
       def create
-        @consumed_article = ConsumedArticle.new(consumed_article_params)
+        product = Product.find_by(reference: consumed_article_params[:product_ref]) if consumed_article_params[:product_ref]
+        @consumed_article = ConsumedArticle.new(consumed_article_params.except(:product_ref))
+        @consumed_article.product_id = product.id
         if @consumed_article.save
           render json: @consumed_article, status: :ok
         else
@@ -28,7 +30,9 @@ module Api
       end
 
       def update
-        if @consumed_article.update(consumed_article_params)
+        product = Product.find_by(reference: consumed_article_params[:product_ref])
+        @consumed_article.product_id = product.id
+        if @consumed_article.update(consumed_article_params.except(:product_ref))
           render json: @consumed_article, status: :ok
         else
           render json: { errors: @consumed_article.errors }, status: :unprocessable_entity
@@ -42,7 +46,7 @@ module Api
       end
 
       def consumed_article_params
-        params.require(:consumed_article).permit(:production_id, :quantity, :cost, :scrap_rate, :unit, :product_id, :reference)
+        params.require(:consumed_article).permit(:production_id, :quantity, :cost, :scrap_rate, :unit, :product_id, :reference, :warehouse_ref, :warehouse_name, :product_ref)
       end
     end
   end

@@ -313,6 +313,12 @@ module SpecHelpers
     end
   end
 
+  def seed_consumed_article(options = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @consumed_article = create(:consumed_article, options)
+    end
+  end
+
   def seed_app
     Apartment::Tenant.switch(@current_company.subdomain) do
       @app = create(:app)

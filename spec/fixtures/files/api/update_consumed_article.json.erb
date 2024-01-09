@@ -1,0 +1,13 @@
+{
+    "id": <%= consumed_article.id.to_json %>,
+    "product_id": <%= @product.id.to_json %>,
+    "product_name": <%= @product.name.to_json %>,
+    "product_ref": <%= @product.reference.to_json %>,
+    "quantity": <%= consumed_article.quantity.to_json %>,
+    "unit": <%= consumed_article.unit.to_json %>,
+    "scrap_rate": <%= consumed_article.scrap_rate.to_json %>,
+    "reference": <%= consumed_article.reference.to_json %>,
+    "warehouse_ref": <%= nil.to_json %>,
+    "warehouse_name": <%= nil.to_json %>
+
+}

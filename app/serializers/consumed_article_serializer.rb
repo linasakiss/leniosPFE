@@ -1,26 +1,24 @@
 class ConsumedArticleSerializer < ActiveModel::Serializer
-  attributes :id, :item_id, :item_name, :item_ref, :quantity, :unit, :scrap_rate, :reference, :warehouse_ref, :warehouse_name
+  attributes :id, :product_id, :product_name, :product_ref, :quantity, :unit, :scrap_rate, :reference, :warehouse_ref, :warehouse_name
 
-  def item_id
-    object.product_id
-  end
-
-  def item_name
+  def product_name
     object.product.name
   end
 
-  def item_ref
+  def product_ref
     object.product.reference
   end
 
   def warehouse_ref
-    warehouse.reference
+    warehouse&.reference
   end
 
-  delegate :name, to: :warehouse, prefix: true
+  def warehouse_name
+    warehouse&.name
+  end
 
   def warehouse
     company = Company.find_by(subdomain: Apartment::Tenant.current)
-    Warehouse.find(company.production_auto_sync_raw_material_default_warehouse_id)
+    Warehouse.find_by(id: company.production_auto_sync_raw_material_default_warehouse_id)
   end
 end
