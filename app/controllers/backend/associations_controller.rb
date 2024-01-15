@@ -14,8 +14,7 @@ module Backend
 
     def deleted_associations
       product_id = params[:product_id].to_i
-      bom_id = params[:bom_id].to_i
-      @deleted_associations = PaperTrail::Version.where(item_type: 'Association', event: 'destroy').select { |v| v.reify.final_product_id == product_id && v.reify.bom_id == bom_id }
+      @deleted_associations = PaperTrail::Version.where(item_type: 'Association', event: 'destroy').select { |v| v.reify.final_product_id == product_id }
       @associations = @deleted_associations.map(&:reify)
     end
 
@@ -31,13 +30,11 @@ module Backend
     end
 
     def new
-      @bom = Bom.find(params[:bom_id]) if params[:bom_id]
-      @association = Association.new
+      @association = @product.final_product_associations.new
     end
 
     def edit
       @product = @association.component
-      @bom = @association.bom
     end
 
     def create
@@ -46,11 +43,11 @@ module Backend
       component = Product.find_or_create_by!(name: params[:product].strip)
       @association = Association.new(association_params)
       @association.component = component
-      return redirect_to products_navigator_path(association_params[:final_product_id], bom_id: @association.bom.id, anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
+      return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
 
       respond_to do |format|
         if @association.save
-          format.html { redirect_to products_navigator_path(params[:association][:parent_product_id], bom_id: params[:association][:parent_bom_id]), notice: t('.notice_product') }
+          format.html { return redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@association.final_product), notice: t('.notice_product')) }
           format.json { render :show, status: :created, location: @association.final_product }
         else
           format.html { redirect_to products_navigator_path(@association.final_product), alert: t('.notice_product_alert') }
@@ -60,11 +57,11 @@ module Backend
     end
 
     def update
-      return redirect_to products_navigator_path(association_params[:final_product_id]), alert: t('.alert_association_unlogical') if @association.unlogic_association?
+      return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
 
       respond_to do |format|
         if @association.update(association_params)
-          format.html { redirect_to products_navigator_path(@association.final_product, bom_id: @association.bom.id), notice: t('.association_updated') }
+          format.html { redirect_to products_navigator_path(@association.final_product, anchor: 'product-structure'), notice: t('.association_updated') }
           format.json { render :show, status: :ok, location: @association.final_product }
         else
           format.html { render :edit }
@@ -74,9 +71,10 @@ module Backend
     end
 
     def destroy
+      product = @association.final_product
       @association.destroy
       respond_to do |format|
-        format.html { redirect_to products_navigator_path(params[:parent_product_id], bom_id: params[:parent_bom_id]) }
+        format.html { redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(product), notice: t('.association_destroyed')) }
         format.json { head :no_content }
       end
     end
@@ -92,7 +90,7 @@ module Backend
     end
 
     def association_params
-      params.require(:association).permit(:component_id, :final_product_id, :bom_id, :proportion, :unit, :wastable, :variable_consumption, :scrapable, :flat, :non_conformity_consumable, :global_waste_consumable)
+      params.require(:association).permit(:component_id, :final_product_id, :proportion, :unit, :wastable, :variable_consumption, :scrapable, :flat, :non_conformity_consumable, :global_waste_consumable)
     end
   end
 end

@@ -13,7 +13,7 @@ module Integrations
         def sync_product_to_leanios(product)
           Apartment::Tenant.switch!(@company.subdomain)
 
-          odoo_product = Integrations::Odoo::Models::Product.all.find(product).first if product.is_a?(Integer)
+          odoo_product = Integrations::Odoo::Models::Product.find(product) if product.is_a?(Integer)
           leanios_product = Product.find_or_initialize_by(reference: odoo_product&.id.to_s)
           leanios_product.name = odoo_product.product_tmpl_id[1]
           leanios_product.weight = odoo_product.weight

@@ -15,15 +15,10 @@ module Api
       end
 
       def create
-        if operation_params[:bom_ref]
-          bom = Bom.find_by(reference: operation_params[:bom_ref])
-          return render_not_found("BoM with reference [#{operation_params[:bom_ref]}]") if bom.blank?
-
-        end
-        operation = @product.operations.create(name: operation_params[:operation_name], step: operation_params[:step], operation_type: 0, bom_id: bom.id)
+        operation =  @product.operations.create(name: operation_params[:operation_name], step: operation_params[:step], operation_type: 0)
         return render json: { errors: operation.errors }, status: :unprocessable_entity unless operation.valid?
 
-        operation_machine = operation.operations_machines.build(operations_machine_params.except(:machine_ref, :bom_ref))
+        operation_machine = operation.operations_machines.build(operations_machine_params.except(:machine_ref))
         if operations_machine_params[:machine_ref]
           machine = Machine.smart_find(operations_machine_params[:machine_ref])
           return render_not_found("Machine with reference [#{operations_machine_params[:machine_ref]}]") if machine.blank?
@@ -79,8 +74,7 @@ module Api
         params.permit(
           :machine_ref,
           :step,
-          :operation_name,
-          :bom_ref
+          :operation_name
         )
       end
 

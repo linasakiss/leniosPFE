@@ -12,7 +12,6 @@ require 'support/devise_spec_helpers'
 require 'support/spec_helpers'
 require 'support/api_helpers'
 require 'support/wait_for_ajax'
-
 # Add additional requires below this line. Rails is not loaded until this point!
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
@@ -54,6 +53,7 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
   driver.browser.manage.window.maximize
   driver
 end
+
 Capybara.default_max_wait_time = 20
 Capybara.server = :puma
 Capybara.configure do |config|

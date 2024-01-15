@@ -1,4 +1,4 @@
-<%= form_for @bom, url: clone_product_bom_path(@product, params[:id]) , html: { autocomplete: "off" } do |f| %>
+<%= form_for @product, url: clone_products_navigator_path , html: { autocomplete: "off" } do |f| %>
   <% if @product.errors.any? %>
     <div id="error_explanation">
       <ul>
@@ -8,11 +8,8 @@
       </ul>
     </div>
   <% end %>
-<br>
-    <%= f.label :product %>
-    <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.choose_article') }, class: ' browser-default' %>
- 
- <div class="input-field mt-10">
+
+  <div class="input-field mt-10">
     <i class="material-icons prefix">bookmark_border</i>
     <%= f.label :name %>
     <%= f.text_field :name %>

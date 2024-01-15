@@ -5,22 +5,20 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
+    @user.add_role(:production_admin)
+    seed_product
+    seed_customer
+    seed_machine
+    seed_area
+    seed_function
+    seed_operator
+    seed_shift
+    seed_operator_allocation
+    seed_order(@customer)
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @user.add_role(:production_admin)
-      seed_product
-      seed_bom(product: @product)
-      seed_customer
-      seed_machine
-      seed_area
-      seed_function
-      seed_operator
-      seed_shift
-      seed_operator_allocation
-      seed_order(@customer)
       @order.workorders.create(product: @product, quantity: 1298, user_id: @user.id)
       @order.workorders.create(product: @product, quantity: 2020, user_id: @user.id, machine_id: @machine.id)
     end
-
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -40,34 +38,22 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     find('#product-structure-trigger').click
 
-    find('#new_bom').click
-    fill_in 'bom[name]', with: 'Bom 1'
-    click_button 'commit'
-
     within "##{dom_id(@product)}" do
       click_on '+ Opération'
     end
 
     fill_in 'operation[name]', with: 'operation 1'
-    find('#add-to-operations-machines').click
-    find('#operation_machine_id').select @machine.name
-    find('#batch_size').fill_in(with: '1000')
-    find('#batch_duration').fill_in(with: '1')
-
     click_on 'Créer un(e) Operation'
 
     # adding product + component
-    collapsible = find('.collapsible-header')
-    scroll_to(collapsible)
+
+    find('#product-structure-trigger').click
 
     within "##{dom_id(@product)}" do
       find('.add-component').click
     end
 
     fill_in 'product', with: 'component-a-1'
-
-    actions_element = find('.actions')
-    scroll_to(actions_element)
     find('#proprtion-1-2').click
     find('label[for="association_wastable"]').click
 
@@ -82,19 +68,11 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     visit production_board_path
-    sleep(1)
-    visit production_board_path
-
     # to improve the manual launch of the machine in the future
     within find('.machines') do
       find('#stop-suspend-production').click
-      find('#add-suspend-production').click
+      find('.btn-small.light-green.modal-trigger').click
     end
-
-    sleep(1)
-
-    select 'Bom 1', from: 'production_bom_id'
-    sleep(0.5)
     fill_in 'duration_hours', with: 1, visible: true
     fill_in 'duration_minutes', with: 30
     fill_in 'production[quantity]', with: 10.00
@@ -102,11 +80,15 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     click_on 'Ajouter Production'
 
+    expect(page).to have_text('Rapport de Production a été ajouté avec succés')
+
     # Go to productions index
+
     visit productions_path
 
-    Apartment::Tenant.switch!(@current_company.subdomain)
-    click_on Production.last.batch_number
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      click_on Production.last.batch_number
+    end
 
     expect(page).to have_text('1 h 30 m')
     expect(page).to have_text('10')

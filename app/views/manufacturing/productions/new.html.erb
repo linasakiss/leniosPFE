@@ -12,7 +12,7 @@
                 <h4><%= t('.panel_heading') %></h4>
             </div>
             <div class="panel-body">
-                  <%= render 'form', production: @production, url: new_production_path %>
+                  <%= render 'form', production: @production %>
             </div>
         </div>
         <%= link_to t('.back'), productions_path %>

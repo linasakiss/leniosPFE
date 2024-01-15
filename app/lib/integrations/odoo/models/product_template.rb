@@ -21,17 +21,8 @@ module Integrations
           end
         end
 
-        def self.archived(filters = ['active', '=', false])
-          result = client.query_model_request(object_name, 'search_read', [filters], { fields: ATTRIBUTES })
-          result.map { |instance| new(instance) }
-        end
-
         def self.object_name
           'product.template'
-        end
-
-        def boms
-          Integrations::Odoo::Models::Bom.all.select { |bom| bom.product_tmpl_id[0] == id }
         end
       end
     end

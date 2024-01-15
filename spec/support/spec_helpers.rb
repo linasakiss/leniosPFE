@@ -412,10 +412,4 @@ module SpecHelpers
       @company = create(:company)
     end
   end
-
-  def seed_bom(params = {})
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      @bom = create(:bom, params)
-    end
-  end
 end

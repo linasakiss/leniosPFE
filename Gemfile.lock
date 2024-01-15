@@ -109,9 +109,6 @@ GEM
       descendants_tracker (~> 0.0.4)
       ice_nine (~> 0.11.0)
       thread_safe (~> 0.3, >= 0.3.1)
-    axlsx_styler (1.1.0)
-      activesupport (>= 3.1)
-      caxlsx (>= 2.0.2)
     babel-source (5.8.35)
     babel-transpiler (0.7.0)
       babel-source (>= 4.0, < 6)
@@ -646,7 +643,6 @@ DEPENDENCIES
   async_view!
   awesome_print
   aws-sdk-s3
-  axlsx_styler
   babel-transpiler
   barby (~> 0.6.8)
   best_in_place!

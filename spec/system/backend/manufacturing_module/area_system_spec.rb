@@ -90,7 +90,7 @@ RSpec.describe 'Area Management', type: :system, js: true do
     end
     visit operator_view_path(@machine.id)
 
-    find('#add_production').click
+    find('.add-production').click
 
     expect(page).to have_text(@machine.name)
     expect(page).to have_text(@area.name)
@@ -121,7 +121,7 @@ RSpec.describe 'Area Management', type: :system, js: true do
 
     visit operator_view_path(@machine.id)
 
-    find('#add_production').click
+    find('.add-production').click
 
     expect(page).to have_text(@machine.name)
     expect(page).to have_text(@area.name)

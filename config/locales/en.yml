@@ -58,8 +58,6 @@ en:
         production_date: Production date
         quantity: Qty
         supplier: vendor
-      bom:
-        bom_deleted: BoM deleted
       company:
         address: Address
         allow_planned_downtime: Planned Downtimes from Downtime Categories
@@ -266,7 +264,6 @@ en:
         allocated_time: Allocated time
         area: Area
         average_consumed_electricity: "%{unit} / %{reference}"
-        bom: BoM
         capacity: Capacity (pcs/h)
         consommation_variables: Consumption
         created_at: Beginning Date
@@ -654,6 +651,8 @@ en:
         alert_product: No component selected
         notice_product: Association created successfully.
         notice_product_alert: Whoops. There was a problem. To try again.
+      destroy:
+        association_destroyed: The association was successfully destroyed
       edit_form:
         association_type: type of consumption
         change_association: Change the association for
@@ -667,11 +666,9 @@ en:
         wastes: Waste, offcuts and scrap
       form:
         association_type: type of consumption
-        back: Back
         define_premiere: Define the Raw Material for
         flat_description: Tick if the consumption of this material or consumable is fixed. A fixed and non-proportional consumption, the qty or the proportion for this component will be consumed only once per OF.
         global_waste_consumable_description: Check if this consumable may have scrap or scrap that is inevitable during production
-        new_bom: New Bom
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
         scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
         submit_text: Add Raw Material
@@ -712,40 +709,6 @@ en:
         add_batch_group: Add Batch Group
       show:
         batch_group_transactions: Batch Group Transactions
-    boms:
-      bom:
-        add_component: Add Component
-        clone: Clone
-        confirm_delete: Are you sure you want to delete this Bill Of Material ?
-        delete_bom: Delete BoM
-        deleted_associations: Deleted BoMs
-        edit_bom: Edit Bill Of Material
-        history_associations: Associations History
-        product_fix_cost: Product Fix Cost
-        title: Structure / Composition
-        tooltip:
-          define_component_prices: 'Set Component Purchase Prices by pressing: $'
-        zoom_in: Zoom in
-        zoom_out: Zoom out
-      clone_form:
-        choose_article: Choose article
-      clone_select_form:
-        choose_article: Choose article
-        choose_bom: Choose bom
-        clone: Clone
-      create:
-        association_updated: Association updated successfully.
-      destroy:
-        bom_destroyed: The Bill Of Material was successfully destroyed
-      form:
-        back: Back
-      new_clone:
-        link: Back
-        tabs:
-          new_clone: Clone from other Bom
-          new_clone_select: Clone to other Product
-      update:
-        bom_updated: the Bill Of Material has been updated successfully
     breadcrumb:
       add_packaging: Add Packaging
       add_sensor: add sensor
@@ -1037,10 +1000,11 @@ en:
       update:
         notice: Successfully updated integration
     operations:
+      create:
+        notice: Operation added successfully
       destroy:
         notice: Operation has been successfully deleted
       form:
-        back: Back
         instructions: Instructions
         machine: Machine / Station / Production line
         name: Name
@@ -1242,6 +1206,8 @@ en:
         structure:
           add_component: Add a component
           clone: Clone
+          deleted_associations: Deleted component
+          history_associations: Component history
           product_fix_cost: Fixed cost of the product (Raw material)
           title: Structure / composition
           tooltip:
@@ -1274,7 +1240,6 @@ en:
           edit_association: Edit this association
       product_overview:
         latest_transaction: Last Inventory movements
-        new_bom: Create new Bom
         no_movement_warehouse: No movement is recorded on this warehouse. Start by adding a Stock entry.
         no_production: " No production is recorded for this Item"
         panel_heading: Latest Productions
@@ -2895,6 +2860,14 @@ en:
         transaction_in: " IN"
         transaction_out: " OUT"
     products:
+      clone_select_form:
+        choose_article: Choose an item
+        clone: Clone this article
+      new_clone:
+        link: return
+        tabs:
+          new_clone: Clone to a new item
+          new_clone_select: Clone from an existing item
       overview:
         add_product: Add An Item
         choose_a_product: Please Select Item

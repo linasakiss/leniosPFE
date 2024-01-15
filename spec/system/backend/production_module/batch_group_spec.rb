@@ -28,8 +28,7 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
     select_element.select(@batch.name)
 
     click_on 'commit'
-    expect(page).to have_content(@product.name)
-    expect(page).to have_content(batch_2.quantity)
+    expect(page).to have_content('Groupe de lots créé avec succès!')
 
     click_on 'edit'
 

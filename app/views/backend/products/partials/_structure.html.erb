@@ -5,10 +5,19 @@
         </h4>
     </div>
     <div class="panel-body align-center">
-        <%= link_to icon('content_copy'), new_clone_product_bom_path(@product, 1), class: 'btn-floating tooltipped waves-effect waves-light deep-purple darken-2', 'data-position': 'centre', "data-tooltip": t('.clone')  %>
-        <%= link_to icon('zoom_in'), 'javascript:void(0)', class: 'zoom btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_in')  %>
-        <%= link_to icon('zoom_out'), 'javascript:void(0)', class: 'zoom-out btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_out')  %>
-        
+        <div class="panel-body" style="display: flex; justify-content: space-between;">
+            <div>
+                <%= link_to icon('content_copy'), new_clone_products_navigator_path, class: 'btn-floating tooltipped waves-effect waves-light deep-purple darken-2', 'data-position': 'centre', "data-tooltip": t('.clone')  %>
+                <%= link_to icon('zoom_in'), 'javascript:void(0)', class: 'zoom btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_in')  %>
+                <%= link_to icon('zoom_out'), 'javascript:void(0)', class: 'zoom-out btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_out')  %>
+            </div>
+            <div>
+              <% if user_has_role_admin? %>
+                <%= link_to t('.history_associations'), history_associations_product_path(@product.id), class: 'waves-effect waves-light btn', id: "history_component-#{@product.id}" %>
+                <%= link_to t('.deleted_associations'), deleted_items_associations_path(product_id: @product.id), class: 'waves-effect waves-light btn', icon_key: 'delete' %>
+              <% end %>
+            </div>
+        </div>
         <div class="row scroll-x">
             <%= render 'backend/products/product_tree', quantity: 50 %>
         </div>

@@ -19,8 +19,7 @@ RSpec.describe 'Products management', type: :system do
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  # to change with bom clone
-  xit 'enables me to clone products_select' do
+  it 'enables me to clone products_select' do
     visit "/articles/#{@product_2.id}"
     click_on 'content_copy'
     select @product.name, from: 'product[parent_product_id]'

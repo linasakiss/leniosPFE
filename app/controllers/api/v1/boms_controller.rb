@@ -12,38 +12,36 @@ module Api
       def create
         @final_product.assign_attributes(product_params)
         @final_product.save! if @final_product.changed?
-        bom = @final_product.boms.find_or_initialize_by(reference: bom_params[:bom_ref])
-        bom.name = bom_params[:bom_name]
-        params[:bom][:associations].each do |association|
-          component = Product.find_or_initialize_by(reference: association[:reference])
 
-          component.name = association[:name] if association[:name]
-          component.quantity = association[:quantity] if association[:quantity]
-          component.tag_name = association[:tag_name] if association[:tag_name]
-          component.is_component = association[:is_component] if association[:is_component]
-          component.is_final_product = association[:is_final_product] if association[:is_final_product]
-          component.reference = association[:reference] if association[:reference]
-          component.customer_reference = association[:customer_reference] if association[:customer_reference]
-          component.code = association[:code] if association[:code]
-          component.custom_fields = association[:custom_fields] if association[:custom_fields]
-          component.is_semi_finished = association[:is_semi_finished] if association[:is_semi_finished]
-          component.weight = association[:weight] if association[:weight]
+        params[:boms].each do |bom|
+          component = Product.find_or_initialize_by(reference: bom[:reference])
+
+          component.name = bom[:name] if bom[:name]
+          component.quantity = bom[:quantity] if bom[:quantity]
+          component.tag_name = bom[:tag_name] if bom[:tag_name]
+          component.is_component = bom[:is_component] if bom[:is_component]
+          component.is_final_product = bom[:is_final_product] if bom[:is_final_product]
+          component.reference = bom[:reference] if bom[:reference]
+          component.customer_reference = bom[:customer_reference] if bom[:customer_reference]
+          component.code = bom[:code] if bom[:code]
+          component.custom_fields = bom[:custom_fields] if bom[:custom_fields]
+          component.is_semi_finished = bom[:is_semi_finished] if bom[:is_semi_finished]
+          component.weight = bom[:weight] if bom[:weight]
           component.save! if component.changed?
 
-          new_association = bom.associations.find_or_initialize_by(final_product_id: @final_product.id, component_id: component.id)
+          association = Association.find_or_initialize_by(final_product_id: @final_product.id, component_id: component.id)
 
-          proportion = association[:proportion] || association[:total_proportion] / association[:proportion_coefficient]
-          new_association.proportion = proportion
-          new_association.unit = association[:unit] if association[:unit]
-          new_association.wastable = association[:wastable] if association[:wastable]
-          new_association.variable_consumption = association[:variable_consumption] if association[:variable_consumption]
-          new_association.scrapable = association[:scrapable] if association[:scrapable]
-          new_association.flat = association[:flat] if association[:flat]
-          new_association.non_conformity_consumable = association[:non_conformity_consumable] if association[:non_conformity_consumable]
-          new_association.global_waste_consumable = association[:global_waste_consumable] if association[:global_waste_consumable]
-          new_association.save! if new_association.changed?
+          proportion = bom[:proportion] || bom[:total_proportion] / bom[:proportion_coefficient]
+          association.proportion = proportion
+          association.unit = bom[:unit] if bom[:unit]
+          association.wastable = bom[:wastable] if bom[:wastable]
+          association.variable_consumption = bom[:variable_consumption] if bom[:variable_consumption]
+          association.scrapable = bom[:scrapable] if bom[:scrapable]
+          association.flat = bom[:flat] if bom[:flat]
+          association.non_conformity_consumable = bom[:non_conformity_consumable] if bom[:non_conformity_consumable]
+          association.global_waste_consumable = bom[:global_waste_consumable] if bom[:global_waste_consumable]
+          association.save! if association.changed?
         end
-
         if @final_product.save
           render json: @final_product.final_product_associations, status: :ok
         else
@@ -56,17 +54,17 @@ module Api
         new_component = Product.smart_find(params[:id]) if params[:id]
         @bom.final_product_id = new_final_product.id if new_final_product
         @bom.component_id = new_component.id if new_component
-        if association_params[:proportion_coefficient] && association_params[:total_proportion] || association_params[:proportion]
-          proportion = association_params[:proportion] || association_params[:total_proportion] / association_params[:proportion_coefficient]
+        if bom_params[:proportion_coefficient] && bom_params[:total_proportion] || bom_params[:proportion]
+          proportion = bom_params[:proportion] || bom_params[:total_proportion] / bom_params[:proportion_coefficient]
           @bom.proportion = proportion
         end
-        @bom.unit = association_params[:unit] if association_params[:unit]
-        @bom.wastable = association_params[:wastable] if association_params[:wastable]
-        @bom.variable_consumption = association_params[:variable_consumption] if association_params[:variable_consumption]
-        @bom.scrapable = association_params[:scrapable] if association_params[:scrapable]
-        @bom.flat = association_params[:flat] if association_params[:flat]
-        @bom.non_conformity_consumable = association_params[:non_conformity_consumable] if association_params[:non_conformity_consumable]
-        @bom.global_waste_consumable = association_params[:global_waste_consumable] if association_params[:global_waste_consumable]
+        @bom.unit = bom_params[:unit] if bom_params[:unit]
+        @bom.wastable = bom_params[:wastable] if bom_params[:wastable]
+        @bom.variable_consumption = bom_params[:variable_consumption] if bom_params[:variable_consumption]
+        @bom.scrapable = bom_params[:scrapable] if bom_params[:scrapable]
+        @bom.flat = bom_params[:flat] if bom_params[:flat]
+        @bom.non_conformity_consumable = bom_params[:non_conformity_consumable] if bom_params[:non_conformity_consumable]
+        @bom.global_waste_consumable = bom_params[:global_waste_consumable] if bom_params[:global_waste_consumable]
 
         if @bom.save
           render json: @bom, status: :ok
@@ -96,7 +94,7 @@ module Api
         )
       end
 
-      def association_params
+      def bom_params
         params.permit(
           :component_ref,
           :final_product_ref,
@@ -109,10 +107,6 @@ module Api
           :non_conformity_consumable,
           :global_waste_consumable
         )
-      end
-
-      def bom_params
-        params.require(:bom).permit(:bom_ref, :bom_name)
       end
 
       def set_final_product

@@ -3,7 +3,7 @@
     <li class="tree-li">
       <%= render 'backend/products/product_card', product: @product %>
       <ul class="tree-ul">
-        <% @bom.associations.order(created_at: :asc).each do |association| %>
+        <% @product.final_product_associations.order(created_at: :asc).each do |association| %>
           <li class="tree-li">
             <%= render 'backend/products/product_component', association: association %>
           </li>
@@ -12,5 +12,3 @@
     </li>
   </ul>
 </div>
-
-

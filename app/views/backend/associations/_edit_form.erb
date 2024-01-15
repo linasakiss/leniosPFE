@@ -1,6 +1,6 @@
 <h6> <%= t('.change_association')%> </h6><b><%=  "#{@association.final_product.name} <-> #{product.name} " %></b><br><br>
 
-<%= form_for [@product, @association], html: { autocomplete: "off" } do |f| %>
+<%= form_for @association, html: { autocomplete: "off" } do |f| %>
   <% if @association.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(@association.errors.count, "error") %> prohibited this association from being saved:</h2>
@@ -81,7 +81,7 @@
   <br>
   <div class="row">
     <div class="input-field col s7" >
-      <%= f.label :proportion, id: 'proportion-label', class: 'active' %>
+      <%= f.label :proportion, id: 'proportion-label' %>
       <%= f.number_field :proportion, value:  @association.proportion , id: 'proportion', step: :any, min: 0 , required: true %>
     </div>
 

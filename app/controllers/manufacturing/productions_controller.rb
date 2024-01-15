@@ -46,25 +46,12 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(Production.new)
       @production.order_id = params[:order_id] if params[:order_id]
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
-      @boms = []
 
-      if params[:product_id]
-        product = Product.find(params[:product_id])
-        @production.product = product
-        @boms = product.boms
+      return unless params[:product_id]
 
-      end
-
-      return unless params[:bom_id]
-
-      bom = Bom.find(params[:bom_id])
-      product = bom.product
-
+      product = Product.find(params[:product_id])
       @production.product = product
-      @production.bom = bom
-      @boms = product.boms
-
-      @production.wastes = bom.associations.where('wastable = true OR scrapable = true').map do |association|
+      @production.wastes = product.final_product_associations.where('wastable = true OR scrapable = true').map do |association|
         Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
       end
     end
@@ -81,28 +68,11 @@ module Manufacturing
     end
 
     def edit
-      @boms = @production.product.boms
-
-      if params[:product_id]
-        product = Product.find(params[:product_id])
-        @production.product = product
-        @boms = product.boms
-      end
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
-
-      return unless params[:bom_id]
-
-      bom = Bom.find(params[:bom_id])
-      product = bom.product
-
-      @production.product = product
-      @production.bom = bom
-      @boms = product.boms
     end
 
     def create
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
-      @boms = []
       @production = CustomPropertyDecorator.new(Production.new)
       @production.assign_attributes(production_params)
       if @production.save
@@ -114,8 +84,6 @@ module Manufacturing
 
     def update
       product = Product.find_by(name: params['product_name'])
-      @boms = @production.product.boms
-
       @production.product = product if product.present?
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       if @production.update(production_params)
@@ -160,7 +128,6 @@ module Manufacturing
         :unit_weight,
         :defective_weight,
         :global_waste,
-        :bom_id,
         wastes_attributes: %i[id product_id quantity unit scrap_quantiy waste_type],
         consumed_articles_attributes: %i[id product_id quantity unit]
       ).merge(

@@ -4,7 +4,7 @@
     <div class="card-image" style="max-height: 220px;">
       <%= render 'backend/products/product_picture', product: association.component %>
       <% if user_has_role_admin? %>
-        <%= link_to product_association_path(@product, association, parent_product_id: @product, parent_bom_id: @bom), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab red text-accent-3 tooltipped', style: 'left: 30px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.delete_association'), id: "deleted-#{association.component.id}",'data-turbo-frame': "new" do %>
+        <%= link_to association_path(association), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab red text-accent-3 tooltipped', style: 'left: 30px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.delete_association'), id: 'delete' do %>
           <i class="material-icons">delete</i>
         <% end %>
       <% end %>
@@ -12,7 +12,7 @@
         <i class="material-icons">attach_money</i>
       <% end %>
       <% if user_has_role_admin? %>
-        <%= link_to edit_product_association_path(@product, association), class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab center teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_association') do %>
+        <%= link_to edit_association_path(association), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab center teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_association') do %>
           <i class="material-icons">edit</i>
         <% end %>
       <% end %>
@@ -46,11 +46,11 @@
     <% unless local_assigns[:without_component] %>
       <div class="grid grid-cols-<%= association.component.operations.any? ? '1 ' : '2 ' %> gap-2 h-10 my-6 text-white ">
         <% unless association.component.operations.any?  %>
-          <%= link_to new_product_association_path(association.component.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase" do %>
+          <%= link_to new_association_path(product_id: association.component.id), remote: true, class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase modal-trigger" do %>
             <%= t('.add_consumable')%>
           <% end %>
         <% end %>
-        <%=  link_to new_product_bom_operation_path(association.component, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0), class: "bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase" do %>
+        <%=  link_to new_product_operation_path(association.component, step: 0), remote: true, class: "bg-indigo-600 modal-trigger hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase modal-trigger", "data-target": "modal-operation" do %>
           <%= t('.add_operation')%>
         <% end %>
       </div>
@@ -59,7 +59,7 @@
   <div class="product-operations">
     <% if association.component.operations.any? %>
       <% if association.component.operations.any? %>
-        <% association.component.operations.where(bom_id: @bom.id).order(step: :asc).each do |operation| %>
+        <% association.component.operations.order(step: :asc).each do |operation| %>
           <%= render 'backend/operations/operation', operation: operation %>
         <% end %>
       <% end %>
@@ -67,11 +67,9 @@
   </div>
 </div>
 <ul class="tree-ul">
-  <% association.component&.boms&.includes(:associations)&.order(created_at: :asc)&.each do |bom| %>
-    <% bom.associations.each do |sub_association| %>
-      <li class="tree-li">
-        <%= render 'backend/products/product_component', association: sub_association %>
-      </li>
-    <% end %>
+  <% association.component.final_product_associations.order(created_at: :asc).each do |sub_association| %>
+    <li class="tree-li">
+      <%= render 'backend/products/product_component', association: sub_association %>
+    </li>
   <% end %>
 </ul>

@@ -49,8 +49,9 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     find(id: 'tab-transactions').click
     click_on 'add_box'
-    click_on @warehouse.name.to_s
-
+    within "#in-product-#{@product.id}" do
+      click_on @warehouse.name.to_s
+    end
     within '#modal-transaction' do
       fill_in 'transaction[quantity]', with: '150'
       fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
@@ -90,6 +91,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     button = find('#add-characteristic-btn', visible: false)
     execute_script('arguments[0].scrollIntoView(true)', button)
     click_button "Ajouter une Caractéristique de l'article", visible: false
+    expect(page).to have_text("l'article a été mis a jour avec succès")
     expect(page).to have_text('Property1')
     expect(page).to have_text('random_value')
 
@@ -110,25 +112,19 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     click_on @product.name
 
     click_on 'Nomenclature'
+
     find('#product-structure-trigger').click
-    click_on 'Créer une nouvelle nomenclature'
-    fill_in 'bom[name]', with: 'Bom 1'
-    fill_in 'bom[reference]', with: 'MD95'
-    click_on 'commit'
+
     within "##{dom_id(@product)}" do
       find('.add-component').click
     end
 
     fill_in 'product', with: 'component-a-1'
-
-    actions_element = find('.actions')
-    scroll_to(actions_element)
-
     find(id: 'proprtion-1-2').click
 
     click_on 'Ajouter Matiere Premiere'
-    expect(page).to have_text('component-a-1')
 
+    expect(page).to have_text('component-a-1')
     expect(page).to have_text('0.5')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
@@ -138,10 +134,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     within "#component-#{@component_1_id}" do
       find('.add-component').click
     end
-    click_on 'Nouvelle Nomenclature'
-    fill_in 'bom[name]', with: 'component-a-1 B 1'
-    fill_in 'bom[reference]', with: 'CA11B'
-    find('#submit_bom').click
+
     fill_in 'product', with: 'component-b-1'
     find('#proprtion-1-4').click
 
@@ -150,6 +143,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     Apartment::Tenant.switch(@current_company.subdomain) do
       @component_b_1_id = Association.last.id
     end
+
     component = find("#component-#{@component_b_1_id}")
 
     scroll_to(component, align: :top)
@@ -162,12 +156,12 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     fill_in 'product', with: 'component-a-2'
-    fill_in 'association[proportion]', with: 2
+    find('#proprtion-1-10').click
 
     click_on 'Ajouter Matiere Premiere'
 
     expect(page).to have_text('component-a-2')
-    expect(page).to have_text('2')
+    expect(page).to have_text('0.1')
 
     within "#component-#{@component_1_id}" do
       click_on 'delete'

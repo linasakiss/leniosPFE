@@ -8,7 +8,6 @@ describe '/api/v1/productions', type: :request do
     setup_account
     seed_app
     seed_product
-    seed_bom(product: @product)
     seed_operation(product: @product)
     seed_operation_machines(operation: @operation)
     seed_machines
@@ -62,7 +61,6 @@ describe '/api/v1/productions', type: :request do
           "machine_ref": operation_machine_1.machine_ref
         },
         "operation_name": @operation.name,
-        "bom_ref": @bom.reference,
         "step": @operation.step
       }, headers: { "Authorization": "Basic #{token}" }
 

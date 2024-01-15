@@ -11,24 +11,23 @@
   </div>
   <% if user_has_role_admin? %>
     <% unless local_assigns[:without_component] %>
-      <div class="grid grid-cols-<%= @bom.operations&.where(product_id: product.id)&.any?  ? '1 ' : '2 ' %> gap-2 h-10 my-6 text-white ">
-        <% unless @bom.operations&.where(product_id: product.id)&.any? %>
-          <%= link_to new_product_association_path(product.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase" do %>
+      <div class="grid grid-cols-<%= product.operations.any? ? '1 ' : '2 ' %> gap-2 h-10 my-6 text-white ">
+        <% unless product.operations.any?  %>
+          <%= link_to new_association_path(product_id: product.id), remote: true, class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase modal-trigger" do %>
             <%= t('.add_consumable')%>
           <% end %>
         <% end %>
-        <%=  link_to new_product_bom_operation_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase" do %>
+        <%=  link_to new_product_operation_path(product, step: 0), remote: true, class: "bg-indigo-600 modal-trigger hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase modal-trigger", "data-target": "modal-operation" do %>
           <%= t('.add_operation')%>
         <% end %>
       </div>
     <% end %>
   <% end %>
  
-  <% unless local_assigns[:without_component] %>.
-
+  <% unless local_assigns[:without_component] %>
     <div class="product-operations">
-      <% if @bom.operations&.any? %>
-        <%@bom.operations.where(product_id: product.id).order(step: :asc).each do |operation| %>
+      <% if product.operations.any? %>
+        <% product.operations.order(step: :asc).each do |operation| %>
           <%= render 'backend/operations/operation', operation: operation %>
         <% end %>
       <% end %>
