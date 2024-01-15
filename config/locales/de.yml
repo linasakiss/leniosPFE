@@ -58,6 +58,8 @@ de:
         production_date: Herstellungsdatum
         quantity: Menge
         supplier: Lieferant
+      bom:
+        bom_deleted: Nomenklatur Entfällt
       company:
         address: Adresse
         allow_planned_downtime: Geplante Ausfallzeiten aus Ausfallzeitkategorien
@@ -264,6 +266,7 @@ de:
         allocated_time: Zugeteilte Zeit
         area: Area
         average_consumed_electricity: "%{unit} / %{reference}"
+        bom: Nomenklatur
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
         created_at: Datum
@@ -651,8 +654,6 @@ de:
         alert_product: Keine Komponente ausgewählt
         notice_product: Verbindung erfolgreich erstellt.
         notice_product_alert: Oops. Es gab ein Problem. Versuchen Sie es noch einmal.
-      destroy:
-        association_destroyed: Produktzuordnung erfolgreich gelöscht
       edit_form:
         association_type: Art des Konsums
         change_association: Ändern Sie die Produktzuordnung
@@ -666,9 +667,11 @@ de:
         wastes: Abfall, Verschnitt und Schrott
       form:
         association_type: Art des Konsums
+        back: Zurück
         define_premiere: Definieren Sie den Rohstoff für
         flat_description: Ankreuzen wenn der Verbrauch dieses Materials oder Verbrauchsmaterials festgelegt ist. Bei einem fixen und nicht proportionalen Verbrauch wird die Menge bzw. der Anteil für diese Komponente nur einmal pro OF verbraucht.
         global_waste_consumable_description: Prüfen Sie, ob dieses Material verbraucht werden muss, wenn der Gesamtabfall/Schrott deklariert wird
+        new_bom: Neue Bom
         non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
         submit_text: Rohstoff hinzufügen
@@ -709,6 +712,40 @@ de:
         add_batch_group: Chargengruppe hinzufügen
       show:
         batch_group_transactions: Batch-Gruppen-Transaktionen
+    boms:
+      bom:
+        add_component: Komponente hinzufügen
+        clone: Klon
+        confirm_delete: Sind Sie sicher, dass Sie diese Stückliste löschen möchten ?
+        delete_bom: Stückliste löschen
+        deleted_associations: Gelöschte Nomenklaturen
+        edit_bom: Stückliste bearbeiten
+        history_associations: Geschichte Vereinigungen
+        product_fix_cost: Produktreparaturkosten
+        title: Struktur / Zusammensetzung
+        tooltip:
+          define_component_prices: 'Legen Sie die Kaufpreise für Komponenten fest, indem Sie auf Folgendes drücken: $'
+        zoom_in: Hineinzoomen
+        zoom_out: Rauszoomen
+      clone_form:
+        choose_article: Artikel auswählen
+      clone_select_form:
+        choose_article: Artikel auswählen
+        choose_bom: Wählen Sie „Bom“.
+        clone: Klon
+      create:
+        association_updated: Zuordnung erfolgreich aktualisiert.
+      destroy:
+        bom_destroyed: Die Materialliste wurde erfolgreich zerstört
+      form:
+        back: Zurück
+      new_clone:
+        link: Zurück
+        tabs:
+          new_clone: Von anderen Bom klonen
+          new_clone_select: Auf anderes Produkt klonen
+      update:
+        bom_updated: Die Stückliste wurde erfolgreich aktualisiert
     breadcrumb:
       add_packaging: Verpackung hinzufügen
       add_sensor: Sensor hinzufügen
@@ -1000,11 +1037,10 @@ de:
       update:
         notice: Intégration erfolgreich berabeitet
     operations:
-      create:
-        notice: Vorgang wurde erfolgreich erstellt.
       destroy:
         notice: Vorgang wurde erfolgreich gelöscht
       form:
+        back: Zurück
         instructions: Anweisungen
         machine: Maschine / Arbeitstation / Produktionsline
         name: Name
@@ -1206,8 +1242,6 @@ de:
         structure:
           add_component: Fügen Sie eine Komponente hinzu
           clone: Duplizieren
-          deleted_associations: gelöschte Komponente
-          history_associations: Geschichte der Komponente
           product_fix_cost: Fixkosten des Produktes (Rohmaterial)
           title: Struktur / Zusammensetzung
           tooltip:
@@ -1240,6 +1274,7 @@ de:
           edit_association: Aktualisieren Sie die Produktzuordnung.
       product_overview:
         latest_transaction: Letzte Transaktionen
+        new_bom: Neue Stückliste erstellen
         no_movement_warehouse: In diesem Lager wird keine Bewegung aufgezeichnet. Beginnen Sie mit dem Hinzufügen eines Eintrags im Lager.
         no_production: Zu diesem Artikel ist keine Produktion erfasst
         panel_heading: Neueste Produktionen
@@ -2860,14 +2895,6 @@ de:
         transaction_in: " Anlasser"
         transaction_out: " Ausgang"
     products:
-      clone_select_form:
-        choose_article: Artikel wählen
-        clone: Duplizieren Sie diesen Artikel
-      new_clone:
-        link: Zurück
-        tabs:
-          new_clone: Artikel duplizieren
-          new_clone_select: Artikel duplizieren
       overview:
         add_product: Artikel hinzufügen
         choose_a_product: Bitte wählen Sie einen Artikel aus

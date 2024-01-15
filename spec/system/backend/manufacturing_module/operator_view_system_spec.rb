@@ -10,6 +10,7 @@ RSpec.describe 'Operator View', type: :system, js: true do
     @current_company.save
     seed_downtime_issue
     seed_final_product
+    seed_bom(product: @product)
     seed_customer
     seed_machine
     seed_order(@customer)
@@ -25,6 +26,7 @@ RSpec.describe 'Operator View', type: :system, js: true do
       @association1 = seed_association(component_id: @component1.id, final_product_id: @product.id, proportion: 0.3, unit: 'kg', global_waste_consumable: true, non_conformity_consumable: true, wastable: false, variable_consumption: true)
       @association2 = seed_association(component_id: @component2.id, final_product_id: @product.id, proportion: 0.3, unit: 'kg', global_waste_consumable: true, non_conformity_consumable: true, wastable: false, variable_consumption: false)
       @association3 = seed_association(component_id: @component3.id, final_product_id: @product.id, proportion: 0.1, unit: 'kg', global_waste_consumable: false, non_conformity_consumable: false, wastable: true, variable_consumption: false)
+      @bom.associations << [@association1, @association2, @association3]
     end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -34,7 +36,8 @@ RSpec.describe 'Operator View', type: :system, js: true do
 
     find('.start-prod').click
 
-    find('.add-production').click
+    find('#add_production').click
+    select @bom.name, from: 'production_bom_id'
 
     fill_in 'production[date]', with: Time.zone.now
     fill_in 'production_number', with: '0002'
@@ -78,8 +81,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
 
     find('.start-prod').click
 
-    find('.add-production').click
+    find('#add_production').click
 
+    select @bom.name, from: 'production_bom_id'
     fill_in 'production[date]', with: Time.zone.now
     fill_in 'production_number', with: '0003'
     fill_in 'duration_hours', with: '1'
@@ -105,8 +109,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
 
     find('.start-prod').click
 
-    find('.add-production').click
+    find('#add_production').click
 
+    select @bom.name, from: 'production_bom_id'
     fill_in 'production[date]', with: Time.zone.now
     fill_in 'production_number', with: '0004'
     fill_in 'duration_hours', with: '0'
@@ -131,7 +136,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
   it 'create a production with non_conformity_consumable_and_global_waste_consumable' do
     visit operator_view_path(@machine.id)
     find('.start-prod').click
-    find('.add-production').click
+    find('#add_production').click
+
+    select @bom.name, from: 'production_bom_id'
     fill_in 'production[date]', with: Time.zone.now
     fill_in 'production_number', with: '0005'
     fill_in 'duration_hours', with: '0'
@@ -141,8 +148,9 @@ RSpec.describe 'Operator View', type: :system, js: true do
     fill_in 'production[defective_weight]', with: '7.6'
     fill_in 'production[wastes_attributes][0][quantity]', with: '3.5'
     fill_in 'production[total_weight]', with: '700'
-
     find('.create-prod').click
+
+    sleep(0.5)
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       # waste quantity for wastable

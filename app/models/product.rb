@@ -35,6 +35,7 @@ class Product < ApplicationRecord
   has_many :consumed_articles, dependent: :restrict_with_error
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
   has_many :productions, dependent: :restrict_with_error
+  has_many :boms, dependent: :destroy
 
   belongs_to :foreign_portal, class_name: 'Portal', optional: true
   belongs_to :default_warehouse, class_name: 'Warehouse', optional: true
@@ -144,7 +145,7 @@ class Product < ApplicationRecord
   end
 
   def all_required_qty_component_ids_recursion(quantity = 1)
-    final_product_associations.map do |associ|
+    bom.first&.associations&.map do |associ|
       required_quantity = quantity * associ.proportion
       associ.component.all_required_qty_component_ids_recursion(required_quantity) << { associ.component_id => required_quantity }
     end
@@ -168,7 +169,7 @@ class Product < ApplicationRecord
   def components_total_price
     total = 0
     begin
-      final_product_associations.each do |association|
+      boms.first.associations.each do |association|
         total += association.component.try(:buy_price) * association.proportion
       end
       total.round(3)
@@ -187,17 +188,26 @@ class Product < ApplicationRecord
     self.quantity = warehouses_products.sum(:quantity)
   end
 
-  def clone_associations(old_product)
-    old_product.final_product_associations.each do |association|
-      final_product_associations.create(association.attributes.except('id', 'created_at', 'updated_at', 'final_product_id'))
+  # clone a bom to existing product
+  def clone_bom(old_product, old_bom, bom_name = nil, bom_reference = nil)
+    bom_name ||= old_bom.name
+    new_bom = old_product.boms.create(name: bom_name, reference: bom_reference)
+    old_bom.associations.each do |association|
+      new_bom.associations.create!(association.attributes.except('id', 'created_at', 'updated_at', 'final_product_id', 'bom_id').merge(final_product_id: old_product.id))
     end
-    old_product.operations.each do |operation|
-      operations.create!(operation.attributes.except('id', 'updated_at', 'product_id', 'created_at')).tap do |op|
+    old_bom.operations.each do |operation|
+      new_bom.operations.create!(operation.attributes.except('id', 'updated_at', 'product_id', 'created_at').merge(product_id: old_product.id)).tap do |op|
         operation.operations_machines.each do |operationmachine|
-          op.operations_machines.create!(operationmachine.attributes.except('id', 'created_at', 'updated_at', 'operation_id'))
+          op.operations_machines.create!(operationmachine.attributes.except('id', 'created_at', 'updated_at', 'operation_id', 'bom_id'))
         end
       end
     end
+  end
+
+  def odoo_product
+    p = Integrations::Odoo::Models::Product.all.find { |pr| pr.id == reference.to_i } if reference.present?
+    p = Integrations::Odoo::Models::Product.archived.find { |pr| pr.id == reference.to_i } if p.blank?
+    p
   end
 
   def self.smart_find(identifier)

@@ -24,6 +24,7 @@ class Production < ApplicationRecord
   belongs_to :order, optional: true
   belongs_to :machine
   belongs_to :workorder, optional: true
+  belongs_to :bom, optional: true
 
   before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
 
@@ -369,8 +370,14 @@ class Production < ApplicationRecord
     total_global_waste_quantity = 0
     non_conformity_quantity = 0
     total_consumed_quantity_not_variable_consumption = 0
-
-    product.final_product_associations.includes(:component).order(variable_consumption: :asc).each do |association|
+    associations = if bom.present?
+                     bom.associations
+                   elsif workorder&.bom&.present?
+                     workorder.bom.associations
+                   else
+                     product.final_product_associations
+                   end
+    associations.includes(:component).order(variable_consumption: :asc).each do |association|
       scrap_quantity = wastes.find_by(product: association.component)&.scrap_quantity || 0
       consumed_articles.find_or_initialize_by(product: association.component).tap do |consumed_article|
         # When product non-conformity
@@ -452,9 +459,9 @@ class Production < ApplicationRecord
       end
     end
 
-    save_consumed_electricity
+    # save_consumed_electricity
 
-    Integration.on_create_callbacks(self)
+    # Integration.on_create_callbacks(self)
   end
 
   def calculate_consumed_electricity
@@ -513,7 +520,7 @@ class Production < ApplicationRecord
   end
 
   def remove_related_transactions
-    delete_raw_material_transactions if product && warehouse_transactions.where(transaction_type: :out, product_id: product.final_product_associations.map(&:component_id)).count > 0
+    delete_raw_material_transactions if product && warehouse_transactions.where(transaction_type: :out, product_id: bom&.associations&.map(&:component_id)).count > 0
     delete_final_product_transactions if product && warehouse_transactions.where(transaction_type: :in, product: product).count > 0
   end
 
@@ -524,7 +531,7 @@ class Production < ApplicationRecord
   end
 
   def check_product_changed?
-    return unless saved_changes.include?(:product_id)
+    return unless saved_changes.include?(:product_id) || saved_changes.include?(:bom_id)
 
     consumed_articles.destroy_all
     Odoo.active.present? ? on_waste_destroy_callbacks : wastes.destroy_all
@@ -534,6 +541,7 @@ class Production < ApplicationRecord
     wastes.each do |waste|
       Odoo.active.on_destroy_callbacks(waste)
     end
+    wastes.destroy_all
   end
 
   def productivity_incl_downtimes
@@ -554,7 +562,7 @@ class Production < ApplicationRecord
 
   # Move this function to consumed_articles
   def delete_raw_material_transactions
-    product.final_product_associations.includes(:component).find_each do |association|
+    bom&.associations.includes(:component).find_each do |association|
       warehouse_transactions.where(product: association.component)&.each(&:destroy)
     end
   end
@@ -572,7 +580,7 @@ class Production < ApplicationRecord
 
     Transaction.transaction do
       warehouse_transactions.where(transaction_type: :out).find_each do |transaction|
-        association = product.final_product_associations.find_by(component_id: transaction.product_id)
+        association = bom&.associations&.find_by(component_id: transaction.product_id)
         waste_quantity = wastes.find_by(product: association.component)&.quantity || 0
         transaction_quantity = (quantity * association.proportion) + waste_quantity + (defective_quantity * association.proportion)
         transaction.update(quantity: transaction_quantity)

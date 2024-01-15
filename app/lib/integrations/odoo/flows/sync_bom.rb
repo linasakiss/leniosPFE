@@ -12,20 +12,26 @@ module Integrations
 
         def sync_bom_to_leanios(leanios_product, odoo_product)
           Apartment::Tenant.switch!(@company.subdomain)
+          return if leanios_product.nil? || odoo_product.nil?
+
           # Change the following line when multi BOM in Leanios is available
-          bom = Integrations::Odoo::Models::Bom.where_product_template(odoo_product.product_template.id).first
-          return unless bom
+          boms = odoo_product&.product_template&.boms
+          boms.each do |bom|
+            next unless bom
 
-          bom.bom_lines.each do |bom_line|
-            odoo_component = Integrations::Odoo::Models::Product.find(bom_line.product_id[0])
-            next if odoo_component.nil?
-            next if odoo_component.type == 'consu'
+            bom.bom_lines.each do |bom_line|
+              odoo_component = Integrations::Odoo::Models::Product.all.find(bom_line.product_id[0]).first
+              next if odoo_component.nil? || odoo_component.type == 'consu'
 
-            leanios_component = SyncProduct.new(@company).call(bom_line.product_id[0])
-            association = Association.find_or_initialize_by(final_product_id: leanios_product.id, component_id: leanios_component.id)
-            association.proportion = bom_line.product_qty / bom.product_qty
-            association.unit = odoo_component.uom_id[1]
-            association.save! if association.changed?
+              leanios_bom = leanios_product.boms.find_or_create_by(reference: bom.id)
+              leanios_bom.update(name: bom.code)
+              leanios_component = SyncProduct.new(@company).call(bom_line.product_id[0])
+
+              association = leanios_bom.associations.find_or_initialize_by(final_product_id: leanios_product.id, component_id: leanios_component.id)
+              association.proportion = bom_line.product_qty / bom.product_qty
+              association.unit = odoo_component.uom_id[1]
+              association.save! if association.changed?
+            end
           end
         end
       end

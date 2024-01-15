@@ -121,9 +121,16 @@ module Manufacturing
       @custom_properties = CustomProperty.where(related_model: 'Production')
       @origin_path = params[:origin_path]
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
-      @workorder.product.final_product_associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
-      @workorder.product.final_product_associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
-      # check this file
+      return unless params[:bom_id]
+
+      bom = Bom.find(params[:bom_id])
+      product = bom.product
+      @production.product = product
+      @production.bom = bom
+      @production.user = @user
+      @boms = product.boms
+      bom.associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
+      bom.associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }      # check this file
     end
 
     def set_workorder_to_waiting
@@ -149,6 +156,13 @@ module Manufacturing
 
     def show
       @new_workorder = Workorder.new
+      @associations = if @workorder.bom
+                        @workorder.bom.associations
+                      elsif @workorder.product&.boms&.any?
+                        @workorder.product.boms.first.associations
+                      else
+                        []
+                      end
     end
 
     def edit_open_production
@@ -236,6 +250,7 @@ module Manufacturing
         :number,
         *custom_properties,
         :date,
+        :bom_id,
         :total_weight,
         :unit_weight,
         :defective_weight,

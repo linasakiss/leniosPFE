@@ -69,33 +69,39 @@
 </div>
 
 <script type="text/javascript">
-  $(document).ready(function(){
-    $('.packaging_property').change(function(){
-    var key = $(this).val();
-    $(this).closest('.properties-field').find('.value').attr('name', 'packaging[properties][' + key + ']');
+document.addEventListener("turbo:load", function() {
+  document.querySelector('.packaging_property').addEventListener('input', function() {
+    var key = this.value;
+    this.closest('.properties-field').querySelector('.value').name = 'packaging[properties][' + key + ']';
   });
 
-    $(".add-properties-btn").click(function(){
-      var packagingId = $(this).data('packaging-id');
-      $(".new-properties-" + packagingId).removeClass('hide');
-      $(this).hide();
-    });
-
-    $(".properties").hover(
-      function() {
-        $(this).addClass("z-depth-3");
-      }, function() {
-        $(this).removeClass("z-depth-3");
-      }
-    );
-
-    $("i.edit-properties").click(function(){
-      $(this).closest(".properties").find(".value-field").attr('type', '');
-      $(this).closest(".properties").find(".key-field").hide();
-      $(this).hide();
-      $(this).closest(".properties").find(".submit-edit").removeClass('hide');
+  document.querySelectorAll(".add-properties-btn").forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var packagingId = this.getAttribute('data-packaging-id');
+      document.querySelector(".new-properties-" + packagingId).classList.remove('hide');
+      this.style.display = 'none';
     });
   });
+
+  document.querySelectorAll(".properties").forEach(function(prop) {
+    prop.addEventListener('mouseover', function() {
+      this.classList.add('z-depth-3');
+    });
+
+    prop.addEventListener('mouseout', function() {
+      this.classList.remove('z-depth-3');
+    });
+  });
+
+  document.querySelectorAll("i.edit-properties").forEach(function(editIcon) {
+    editIcon.addEventListener('click', function() {
+      var properties = this.closest(".properties");
+      properties.querySelector(".value-field").type = '';
+      properties.querySelector(".key-field").style.display = 'none';
+      this.style.display = 'none';
+      properties.querySelector(".submit-edit").classList.remove('hide');
+    });
+  });
+});
+
 </script>
-
-

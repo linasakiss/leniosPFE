@@ -1,10 +1,18 @@
 require 'rails_helper'
-RSpec.describe 'Products management', type: :system do
+RSpec.describe 'Products management', type: :system, js: true do
   include SpecHelpers
 
   before do
     setup_account_and_sign_in
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
     seed_product
+    seed_bom(product: @product)
+    @component = create(:raw_material)
+    @component1 = create(:raw_material)
+    @association = seed_association(bom: @bom, component_id: @component.id, final_product_id: @product.id)
+    @association1 = seed_association(bom: @bom, component_id: @component1.id, final_product_id: @product.id)
+
     seed_product_category
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -13,7 +21,6 @@ RSpec.describe 'Products management', type: :system do
     visit '/products'
     click_on 'add_circle_outline'
     fill_in 'product[name]', with: 'Mon Article'
-    check 'product[is_component]'
 
     click_button 'Créer un(e) Article'
 
@@ -22,7 +29,6 @@ RSpec.describe 'Products management', type: :system do
     visit '/products'
     click_on 'add_circle_outline'
     fill_in 'product[name]', with: 'Mon Article2'
-    check 'product[is_final_product]'
 
     click_button 'Créer un(e) Article'
 
@@ -33,7 +39,7 @@ RSpec.describe 'Products management', type: :system do
     visit "/products/#{@product.id}"
     click_on 'edit'
     fill_in 'product[name]', with: 'Modified Article'
-    check 'product[is_component]'
+    fill_in 'product[weight]', with: '0.75'
 
     click_button 'Modifier ce(tte) Article'
 
@@ -43,6 +49,7 @@ RSpec.describe 'Products management', type: :system do
   it 'enables me to delete products' do
     visit products_path
     click_link "delete_button_#{@product.id}"
+    accept_alert
     expect(page).to_not have_text(@product.name)
   end
 
@@ -50,7 +57,6 @@ RSpec.describe 'Products management', type: :system do
     visit "/products/#{@product.id}"
     click_on 'edit'
     fill_in 'product[name]', with: 'Modified Article'
-    check 'product[is_component]'
     click_button 'Modifier ce(tte) Article'
 
     visit products_path
@@ -64,15 +70,14 @@ RSpec.describe 'Products management', type: :system do
 
   it 'enables me to view deleted associations' do
     Apartment::Tenant.switch!(@current_company.subdomain)
-    @component = create(:raw_material)
-    @association = seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 10, wastable: true, variable_consumption: false, unit: 'pcs')
     visit "/products/#{@product.id}"
 
     click_on 'Nomenclature'
-    click_on 'delete'
 
-    visit "/associations/#{@association.id}/deleted_associations"
+    find("#deleted-#{@association.component.id}").click
+    accept_alert
 
+    click_on 'Nomenclatures Supprimées'
     expect(page).to have_text(@product.name)
 
     click_on 'history'

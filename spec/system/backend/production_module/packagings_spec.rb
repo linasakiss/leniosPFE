@@ -38,13 +38,16 @@ RSpec.describe ' Product Packaging management ', type: :system, js: true do
     seed_packaging
     visit product_path(@packaging)
 
+    properties_element = find('.properties')
+    scroll_to(properties_element)
+
     click_button 'Ajouter Propriétés'
-    find('#properties-key').set('nombre des pièces')
-    fill_in 'packaging_properties_keyboard', with: '30'
+    find('#properties-key').fill_in(with: 'packaging material type')
+    fill_in 'packaging_properties_keyboard', with: 'plastic'
 
     click_on 'commit'
-    expect(page).to have_content('nombre des pièces')
-    expect(page).to have_content('30')
+    expect(page).to have_content('packaging material type')
+    expect(page).to have_content('plastic')
   end
 
   it 'Edit packaging' do

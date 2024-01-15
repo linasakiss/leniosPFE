@@ -162,6 +162,22 @@ class Order < ApplicationRecord
     end
   end
 
+  def odoo_workorder
+    Integrations::Odoo::Models::ManufacturingOrder.find reference if reference
+  end
+
+  def consumed_articles_with_waste
+    ConsumedArticle.includes(:product).where(production_id: production_ids).group('products.id', 'products.name', 'products.reference').sum(:quantity)
+  end
+
+  def consumed_articles_without_waste
+    ConsumedArticle.includes(:product).where(production_id: production_ids).group('products.id', 'products.name', 'products.reference').sum(:quantity).map do |k, v|
+      waste_qty = Waste.where(production_id: production_ids, product_id: k[0]).sum(:quantity)
+      diff = v - waste_qty
+      [k, diff]
+    end
+  end
+
   def rake_command?
     ENV['_']&.include? 'rake'
   end

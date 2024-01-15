@@ -7,11 +7,80 @@ document.addEventListener("turbo:frame-render", function (e) {
   });
   $('.collapsible').collapsible({accordion: false});
   $('.datepicker').datepicker();
+ 
+
+  $('.tooltipped').tooltip();
+  jQuery(".best_in_place").best_in_place();
+  $('.dropdown-trigger-stock').dropdown({
+    container: $('#test3')
+  });
+  $('.tabs').tabs();
+
+
   initialize_drag_and_drop();
+
+$('.collapsible').collapsible();
+
+  Numerous.init({
+    'operations-machines' : {
+      'add' : function(form){
+        $('.select2').select2({
+          dropdownParent: $('#modal-operation-body')
+        });
+      },
+      'remove' : function(form){
+        $('.numerous-remove-field').remove();
+      }
+    }
+  });
+
+
+  $( ".num-remove" ).on( "click", function(e) {
+    $(this).closest(".operation-machine-input").find('.destroy_operation_machine').prop('checked', true);
+    $(this).closest(".operation-machine-input").hide();
+    e.preventDefault();
+  });
+
+
 })
 
 document.addEventListener("turbo:load", function() {
   $(".select2").select2();
   $('select').formSelect();
-  initialize_drag_and_drop();
+
+  $('.tooltipped').tooltip();
+  jQuery(".best_in_place").best_in_place();
+  $('.dropdown-trigger-stock').dropdown({
+    container: $('#test3')
+  });
+
+  $('.tabs').tabs();
 });
+
+$('#property').change(function(){
+  var key = $(this).val();
+  $(this).closest('.characteristic-field').find('.value').attr('name', 'product[custom_fields][' + key + ']');
+});
+
+$("#add-characteristic-btn").click(function(){
+  $(".new-characteristic").removeClass('hide');
+  $("#add-characteristic-btn").hide();
+});
+
+$( ".chracteristic" ).hover(
+  function() {
+      $( this ).addClass( "z-depth-3" );
+  }, function() {
+      $( this ).removeClass( "z-depth-3" );
+  }
+);
+
+$("i.edit-chracteristic").click(function(){
+  $( this ).closest(".chracteristic").find(".value-field").attr('type', '');
+  $( this ).closest(".chracteristic").find(".key-field").hide();
+  $( this ).hide();
+  $( this ).closest(".chracteristic").find(".submit-edit").removeClass('hide');
+});
+
+initialize_drag_and_drop();
+

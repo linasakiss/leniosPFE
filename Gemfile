@@ -13,6 +13,8 @@ gem 'babel-transpiler'
 
 gem 'influxdb-client'
 
+gem 'axlsx_styler'
+
 gem 'influxdb-client-apis'
 
 gem 'acl9', '~> 3.2', '>= 3.2.0'

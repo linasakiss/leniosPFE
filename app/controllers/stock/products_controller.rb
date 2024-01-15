@@ -11,30 +11,7 @@ module Stock
       @association = Association.new
       @warehouses = Warehouse.undeleted_warehouse
       @production = @product.productions.new
-    end
-
-    def new_clone
-      @products = Product.all
-      @old_product = Product.find params[:id]
-      @product = Product.new(name: "clone - #{@old_product.name}")
-    end
-
-    def clone_select
-      old_product = Product.find(params[:product][:parent_product_id])
-      product = Product.find params[:id]
-      product.clone_associations(old_product)
-      redirect_to products_navigator_path(anchor: 'product-structure')
-    end
-
-    def clone
-      old_product = Product.find params[:id]
-      @product = Product.new(product_params)
-      if @product.save
-        @product.clone_associations(old_product)
-        redirect_to products_navigator_path(id: @product.id, anchor: 'product-structure')
-      else
-        render :new_clone
-      end
+      @bom = Bom.find(params[:bom_id]) if params[:bom_id].present?
     end
 
     private

@@ -48,6 +48,8 @@ module Api
       end
 
       def update
+        @workorder = Workorder.find_by(reference: params[:id])
+
         product = Product.find_by(reference: workorder_params[:product_ref]) if workorder_params[:product_ref]
 
         if params[:order].present? && order_params[:order_ref].present?

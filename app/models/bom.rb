@@ -1,0 +1,27 @@
+class Bom < ApplicationRecord
+  has_many :associations, dependent: :destroy
+  belongs_to :product
+  has_many :operations, -> { order 'step asc' }, dependent: :destroy, inverse_of: :bom
+
+  validates :name, presence: true
+  scope :undeleted_bom, -> { where(deleted: false) }
+  scope :deleted_bom, -> { where(deleted: true) }
+  def clone_bom(old_bom)
+    old_bom.associations.each do |association|
+      associations.create(association.except('id', 'created_at', 'updated_at', 'final_product_id', 'bom_id'))
+    end
+
+    old_bom.operations.each do |operation|
+      operations.create!(operation.attributes.except('id', 'updated_at', 'product_id', 'created_at', 'bom_id')).tap do |op|
+        operation.operations_machines.each do |operationmachine|
+          op.operations_machines.create!(operationmachine.attributes.except('id', 'created_at', 'updated_at', 'operation_id'))
+        end
+      end
+    end
+  end
+
+  def soft_delete
+    update(deleted: true)
+    update(name: "#{name} (#{I18n.t('activerecord.attributes.bom.bom_deleted')})")
+  end
+end
