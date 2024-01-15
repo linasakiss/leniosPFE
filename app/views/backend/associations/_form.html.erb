@@ -28,7 +28,7 @@
 					<% if action_name == 'new' %>
 						<div class="input-field col s4 m3" >
 								<%= f.label :Article %>
-								<%= text_field_tag :product ,nil, class: 'autocomplete', id: 'autocomplete-input', required: true %>
+								<%= text_field_tag :product ,nil, class: 'products-autocomplete', id: 'autocomplete-input', required: true %>
 						</div>
 					<% end %>
 					<% if @product.boms.undeleted_bom&.count == 1 %>
@@ -163,7 +163,6 @@
 			for (const product of products) {
 				obj[product.name] = null;
 			}
-
 			$('.products-autocomplete').autocomplete({
 				data: obj,
 			});

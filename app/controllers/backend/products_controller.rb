@@ -6,8 +6,11 @@ module Backend
     before_action :decorate_product, only: %i[show edit update]
 
     def index
-      @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500)
       @warehouses = Warehouse.undeleted_warehouse
+      respond_to do |format|
+        format.html { @products = Product.filtred_params(params).order(quantity: :desc).paginate(page: params[:page], per_page: 500) }
+        format.json { @products = Product.all }
+      end
     end
 
     def new_inplace
