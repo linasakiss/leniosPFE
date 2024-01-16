@@ -9,15 +9,15 @@
             </ul>
         </div>
     <% end %>
-
+    
     <div class="input-field">
       <p> <%= f.label :company %></p>
-        <%= f.collection_select :company_id, @companies, :id, :name  %>
+      <%= f.collection_select :company_id, @companies, :id, :name, { prompt: 'Select a company' }, { class: 'select2 browser-default', id: 'company-select' } %>
     </div>
 
-    <div class="input-field">
+    <div class="input-field" >
       <p> <%= f.label :subscription_type %></p>
-        <%= f.collection_select :subscription_type_id, @subscription_types, :id, :name  %>
+        <%= f.collection_select :subscription_type_id, @subscription_types, :id, :name, { prompt: 'Select Subscription type' }, { class: 'select2 browser-default', id: 'subscription_types-select' } %>
     </div>
 
     <div class="input-field">
@@ -42,11 +42,11 @@
 
    <div class="input-field">
       <p> <%= f.label :status %></p>
-        <%= f.collection_select :state, Subscription.states.map{ |a| [a.first,a.first] },  :first, :second %>
+        <%= f.collection_select :state, Subscription.states.map{ |a| [a.first,a.first] },  :first, :second,  { prompt: 'Select State' }, { class: 'select2 browser-default', id: 'states-select' } %>
     </div>
 
   <br>
-  <div class="actions">
+  <div class="actions center-align ">
     <%= f.submit class: 'btn' %>
   </div>
   <br>

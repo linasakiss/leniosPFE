@@ -12,10 +12,11 @@
                 <h4><%=t('.add_subscription') %></h4>
             </div>
             <div class="panel-body">
-                  <%= render 'form', subscription_type: @subscription %>
+                    <%= render 'form', subscription_type: @subscription %>
+                <div class="text-center mt-3">
+                    <%= link_to 'Back', new_admin_subscription_path, class: 'btn btn-secondary' %>
+                </div>
             </div>
         </div>
-        <br>
-        <%= link_to 'Back', new_admin_subscription_path %>
     </div>
 </div>

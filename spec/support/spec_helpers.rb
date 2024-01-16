@@ -331,6 +331,10 @@ module SpecHelpers
     end
   end
 
+  def seed_subscription
+    @subscription = create(:subscription)
+  end
+
   def formatted_number(number)
     number_with_delimiter(number, delimiter: ' ').concat(' ').gsub(',0 ', '')
   end
