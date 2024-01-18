@@ -31,7 +31,10 @@ module Api
           :order_destroyed_web_hook_url,
           :consumed_article_created_web_hook_url,
           :consumed_article_updated_web_hook_url,
-          :consumed_article_destroyed_web_hook_url
+          :consumed_article_destroyed_web_hook_url,
+          :association_created_web_hook_url,
+          :association_updated_web_hook_url,
+          :association_destroyed_web_hook_url
         )
       end
     end

@@ -6,6 +6,10 @@ class Association < ApplicationRecord
   has_paper_trail
 
   validates :component_id, uniqueness: { scope: :final_product_id }
+
+  after_commit :on_create_integrations_callbacks, on: [:create]
+  after_commit :on_update_integrations_callbacks, on: [:update]
+
   validates :proportion, presence: true
   # validates :proportion, numericality: { greater_than: 0 }
   # validates :unit, inclusion: { in: DEFAULT_UNITS }
@@ -29,6 +33,18 @@ class Association < ApplicationRecord
   def update_type
     component.update(is_component: true)
     final_product.update(is_semi_finished: true, is_component: false) unless final_product.is_final_product
+  end
+
+  def on_update_integrations_callbacks
+    return unless Make.active.any?
+
+    Integration.on_update_callbacks(self)
+  end
+
+  def on_create_integrations_callbacks
+    return unless Make.active.any?
+
+    Integration.on_create_callbacks(self)
   end
 
   def check_and_update_type

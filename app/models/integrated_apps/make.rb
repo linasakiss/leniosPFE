@@ -19,6 +19,9 @@ class Make < Integration
     consumed_article_created_web_hook_url String, default: ''
     consumed_article_updated_web_hook_url String, default: ''
     consumed_article_destroyed_web_hook_url String, default: ''
+    association_created_web_hook_url String, default: ''
+    association_updated_web_hook_url String, default: ''
+    association_destroyed_web_hook_url String, default: ''
   end
   def validate_app
     app = App.find_by(api_key: username)
@@ -94,6 +97,18 @@ class Make < Integration
 
   def on_consumed_article_destroy_callbacks(object)
     Faraday.post(consumed_article_destroyed_web_hook_url, object) if consumed_article_destroyed_web_hook_url.present?
+  end
+
+  def on_association_create_callbacks(object)
+    Faraday.post(association_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: AssociationSerializer }).as_json) if association_created_web_hook_url.present?
+  end
+
+  def on_association_update_callbacks(object)
+    Faraday.post(association_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: AssociationSerializer }).as_json) if association_updated_web_hook_url.present?
+  end
+
+  def on_association_destroy_callbacks(object)
+    Faraday.post(association_destroyed_web_hook_url, object) if association_destroyed_web_hook_url.present?
   end
 
   def on_waste_create_callbacks(object); end

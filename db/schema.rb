@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_01_03_100401) do
+ActiveRecord::Schema.define(version: 2024_01_18_091454) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -124,6 +124,7 @@ ActiveRecord::Schema.define(version: 2024_01_03_100401) do
     t.boolean "flat"
     t.boolean "non_conformity_consumable", default: false
     t.boolean "global_waste_consumable"
+    t.string "reference"
   end
 
   create_table "batch_groups", force: :cascade do |t|
@@ -777,6 +778,7 @@ ActiveRecord::Schema.define(version: 2024_01_03_100401) do
     t.float "weight"
     t.jsonb "custom_properties", default: {}, null: false
     t.integer "expiration_date"
+    t.string "unit"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
