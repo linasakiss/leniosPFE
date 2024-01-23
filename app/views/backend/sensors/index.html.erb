@@ -10,6 +10,8 @@
   <%= render 'partials/subnav_link', path: new_sensor_path , text: t('.add_sensor'), icon_key: 'add_circle'%>
 <% end %>
 
+<%= render 'backend/sensors/sensors_tabs' %>
+
 <div class="panel">
     <div class="panel-heading">
       <h4><%= t('.sensors') %> <span class="badge">total <%= @sensors.count %></span></h4>

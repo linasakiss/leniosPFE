@@ -711,6 +711,7 @@ pt:
         batch_group_transactions: Transacções de grupos de lotes
     breadcrumb:
       add_packaging: Adicionar embalagem
+      add_printer: Adicionar impressora
       add_sensor: Adicionar sensor
       app:
         edit: Editar
@@ -769,6 +770,8 @@ pt:
         new: Novo
       inventory_items:
         new: Adicionar Item
+      list_printer: Impressora de listas
+      list_printers: Impressora de listas
       list_sensor: Lista de sensores
       machines:
         dashboard: Painel
@@ -1105,6 +1108,16 @@ pt:
         define_sell_price: Definir um novo preço de venda
       new_buy:
         add_buy_price: Adicionar um preço de compra
+    printers:
+      form:
+        add_printer: Adicionar impressora
+      index:
+        add_printer: Adicionar impressora
+        confirm: Confirmar
+        delete: Eliminar
+        edit_printer: Editar impressora
+        printers: Impressoras
+        related_to: Relacionado a
     product_categories:
       create:
         notice: A categoria do item foi criada com sucesso
@@ -1275,6 +1288,9 @@ pt:
           title: Consumo de energia de
         sensor:
           title: Sensores
+      sensors_tabs:
+        printers: Impressoras
+        sensors: Sensores
       show:
         confirm: Confirme
         sensor: Sensor

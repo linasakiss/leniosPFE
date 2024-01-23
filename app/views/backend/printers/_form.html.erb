@@ -1,0 +1,72 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.list_printer'), printers_path %>
+  <%= bc_link t('backend.breadcrumb.add_printer'), new_printer_path %>
+<% end %>
+
+<%= form_for [@printer] do |f| %>
+  <% if @printer.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@printer.errors.count, "error") %> prohibited this app from being saved:</h2>
+      <ul>
+        <% @printer.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="flex justify-center">
+    <div class="panel text-center">
+      <div class="panel-heading">
+        <h4><%= t('.add_printer') %></h4>
+      </div>
+      <div class="panel-body text-center">
+        <div class="center-align">
+          <div class=" h-30 w-96">
+            <div class="input-field" >
+              <i class="material-icons prefix">print</i>
+              <%= f.label :name %>
+              <%= f.text_field :name%>
+            </div>
+            <div class="flex">
+              <div class="input-field h-30 w-96">
+                <%= f.label :printed_by_type, class: 'active' %>
+                <%= f.select :printed_by_type, options_for_select(["Machine", "Warehouse"]), {prompt: true}, id: "choice-select" %>
+              </div>
+            </div>
+            <div>
+              <div id="machine_id", style="display: none;">
+                <%= f.label :machine_id %>
+                <%= f.collection_select :printed_by_id, Machine.all, :id, :name, prompt: true %>
+              </div>
+              <div id="warehouse_id", style="display: none;">
+                <%= f.label :warehouse_id %>
+                <%= f.collection_select :printed_by_id, Warehouse.all, :id, :name, prompt: true %>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <%= f.submit class: 'btn submit-transction-form' %>
+          </div>
+            <%= link_to "Cancel", new_printer_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
+        </div>
+      </div>
+    </div>
+<% end %>
+
+<script>
+    $(document).ready(function() {
+    $("#choice-select").change(function() {
+
+      var selectedValue = $(this).val();
+
+      if (selectedValue == "Machine") {
+        $("#machine_id").show();
+        $("#warehouse_id").hide();
+      } else if (selectedValue == "Warehouse") {
+        $("#machine_id").hide();
+        $("#warehouse_id").show();
+      }
+    });
+  });
+  </script>

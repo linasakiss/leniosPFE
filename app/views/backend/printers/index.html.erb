@@ -1,0 +1,43 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.list_printers'), printers_path %>
+<% end %>
+
+<% content_for :subnav do %>
+  <div>
+    <%= render 'partials/panel_search', path: printers_path %>
+  </div>
+  <%= render 'partials/subnav_link', path: new_printer_path , text: t('.add_printer'), icon_key: 'add_circle'%>
+<% end %>
+
+<%= render 'backend/sensors/sensors_tabs' %>
+
+<div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.printers') %> <span class="badge">total <%= @printers.count %></span></h4>
+    </div>
+    <div class="panel-body" id="printers-board">
+      <div class="row">
+        <% @printers.each do |printer| %>
+          <div class="col s12 m6 l4">
+            <div class="card">
+              <div class="card-content relative">
+                <div class="absolute right-1 top-1">
+                  <%= icon('print') %>
+                </div>
+                <span class="card-title text-blue-500"><%= printer.name %></span>
+                <p><%= t('.related_to') %>: <%= printer.printed_by.name %></p>
+              </div>
+              <div class="card-action">
+                <%= link_to t('.edit_printer'), edit_printer_path(printer) %>
+                <%= link_to t('.delete'), printer_path(printer.id), method: :delete, data: { confirm: t('.confirm') } %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+</div>  
+<a class="btn-floating waves-effect waves-light fixed bottom-3 right-4" href="#printers-board">
+  <%= icon('arrow_downward') %>
+</a>

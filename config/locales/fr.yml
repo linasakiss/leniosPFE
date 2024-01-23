@@ -711,6 +711,7 @@ fr:
         batch_group_transactions: Transactions groupées par lots
     breadcrumb:
       add_packaging: Ajouter Embalage
+      add_printer: Ajouter une imprimante
       add_sensor: Ajouter capteur
       app:
         edit: Modifier
@@ -769,6 +770,8 @@ fr:
         new: Nouvelle
       inventory_items:
         new: Ajouter article
+      list_printer: Liste des imprimantes
+      list_printers: Liste des imprimantes
       list_sensor: Liste des capteurs
       machines:
         dashboard: Dashboard
@@ -1105,6 +1108,16 @@ fr:
         define_sell_price: Définissez un nouveaux prix de vente
       new_buy:
         add_buy_price: Ajouter un Prix d'achat
+    printers:
+      form:
+        add_printer: Ajouter une imprimante
+      index:
+        add_printer: Ajouter une imprimante
+        confirm: Confirmer
+        delete: Supprimer
+        edit_printer: Modifier
+        printers: Imprimantes
+        related_to: Liée à
     product_categories:
       create:
         notice: La Catégorie d'article a été créé avec succès
@@ -1275,6 +1288,9 @@ fr:
           title: Consommation d'énergie de
         sensor:
           title: Capteurs
+      sensors_tabs:
+        printers: Imprimantes
+        sensors: Capteurs
       show:
         confirm: Confirmer
         sensor: Capteur

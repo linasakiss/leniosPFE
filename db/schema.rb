@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_01_18_091454) do
+ActiveRecord::Schema.define(version: 2024_01_22_133750) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -703,6 +703,17 @@ ActiveRecord::Schema.define(version: 2024_01_18_091454) do
     t.jsonb "data", default: "{}", null: false
     t.index ["product_id"], name: "index_prices_on_product_id"
     t.index ["source_type", "source_id"], name: "index_prices_on_source_type_and_source_id"
+  end
+
+  create_table "printers", force: :cascade do |t|
+    t.string "name"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "printed_by_type"
+    t.bigint "printed_by_id"
+    t.index ["printed_by_type", "printed_by_id"], name: "index_printers_on_printed_by"
+    t.index ["uuid"], name: "index_printers_on_uuid"
   end
 
   create_table "product_categories", force: :cascade do |t|

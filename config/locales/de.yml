@@ -711,6 +711,7 @@ de:
         batch_group_transactions: Batch-Gruppen-Transaktionen
     breadcrumb:
       add_packaging: Verpackung hinzufügen
+      add_printer: Drucker hinzufügen
       add_sensor: Sensor hinzufügen
       app:
         edit: Bearbeiten
@@ -769,6 +770,8 @@ de:
         new: Neu
       inventory_items:
         new: Artikel hinzufügen
+      list_printer: Drucker auflisten
+      list_printers: Drucker auflisten
       list_sensor: Listensensor
       machines:
         dashboard: Dashboard
@@ -1105,6 +1108,16 @@ de:
         define_sell_price: Neuen Verkaufspreis festlegen
       new_buy:
         add_buy_price: Einkaufspreis hinzufügen
+    printers:
+      form:
+        add_printer: Drucker hinzufügen
+      index:
+        add_printer: Drucker hinzufügen
+        confirm: Bestätigen Sie
+        delete: Löschen
+        edit_printer: Drucker bearbeiten
+        printers: Drucker
+        related_to: Verwandt mit
     product_categories:
       create:
         notice: Die Artikelkategorie wurde erfolgreich erstellt
@@ -1275,6 +1288,9 @@ de:
           title: Energieverbrauch von
         sensor:
           title: Sensoren
+      sensors_tabs:
+        printers: Drucker
+        sensors: Sensoren
       show:
         confirm: Bestätigen
         sensor: Sensor

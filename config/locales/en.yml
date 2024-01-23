@@ -711,6 +711,7 @@ en:
         batch_group_transactions: Batch Group Transactions
     breadcrumb:
       add_packaging: Add Packaging
+      add_printer: Add printer
       add_sensor: add sensor
       app:
         edit: Edit
@@ -769,6 +770,8 @@ en:
         new: New
       inventory_items:
         new: Add An Item
+      list_printer: List printer
+      list_printers: List printers
       list_sensor: Sensors List
       machines:
         dashboard: Dashboard
@@ -1105,6 +1108,16 @@ en:
         define_sell_price: Set a new selling price
       new_buy:
         add_buy_price: Add a Purchase Price
+    printers:
+      form:
+        add_printer: Add printer
+      index:
+        add_printer: Add printer
+        confirm: Confirm
+        delete: Delete
+        edit_printer: Edit printer
+        printers: Printers
+        related_to: Related to
     product_categories:
       create:
         notice: Item Category has been created successfully
@@ -1275,6 +1288,9 @@ en:
           title: Energy Consumption of
         sensor:
           title: Sensors
+      sensors_tabs:
+        printers: Printers
+        sensors: Sensors
       show:
         confirm: Confirm
         sensor: Sensor

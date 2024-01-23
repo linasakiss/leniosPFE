@@ -285,6 +285,7 @@ Rails.application.routes.draw do
         end
       end
       resources :sensors
+      resources :printers
       resources :energies
       resources :counters
       resources :batch_groups
