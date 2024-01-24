@@ -573,10 +573,10 @@ ActiveRecord::Schema.define(version: 2024_01_22_133750) do
     t.jsonb "custom_properties", default: {}, null: false
     t.string "ordered_by_type"
     t.bigint "ordered_by_id"
+    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
@@ -789,7 +789,6 @@ ActiveRecord::Schema.define(version: 2024_01_22_133750) do
     t.float "weight"
     t.jsonb "custom_properties", default: {}, null: false
     t.integer "expiration_date"
-    t.string "unit"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
@@ -808,6 +807,14 @@ ActiveRecord::Schema.define(version: 2024_01_22_133750) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["uuid"], name: "index_products_categories_on_uuid"
+  end
+
+  create_table "quality_defects", force: :cascade do |t|
+    t.string "name"
+    t.string "quality_defect_type"
+    t.string "color"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "roles", force: :cascade do |t|

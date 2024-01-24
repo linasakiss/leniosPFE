@@ -1,0 +1,40 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.quality_defects.index') %>
+<% end %>
+
+<% content_for :subnav do %>
+  <%= render 'partials/subnav_search', path: quality_defects_path %>
+
+  <div class="center-align">
+    <%= render 'partials/subnav_link', path: new_quality_defect_path, text: t('.add_quality_defect'), icon_key: 'add_circle_outline' %>
+  </div>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+        <h4><%= t('.panel_heading') %><span class="badge">total  <%= @quality_defects.count %></span></h4>
+    </div>
+    <div class="panel-body">
+      <% if @quality_defects.any? %>
+        <table class="highlight centered responsive-table">
+          <%= render 'header' %>
+          <tbody>
+            <div class="row align center">
+                <%= will_paginate @quality_defects %>
+            </div>
+            <%= render @quality_defects %>
+          </tbody>
+        </table>
+        <br>
+        <br>
+         <div class="row align center" > <%= will_paginate @quality_defects %>  </div>
+      <% else %>
+        <div class="col s12 center-align">
+          <%= t('.no_quality_defect_found') %>
+        </div>
+      <% end %>
+  </div>
+</div>
+
+<br>

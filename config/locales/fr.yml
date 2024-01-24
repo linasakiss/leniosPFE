@@ -301,6 +301,13 @@ fr:
         name: Nom
         quantity: Quantité
         reference: Référence
+      quality_defect:
+        quality_defect_types:
+          conformity: Conformité / Non conformité
+          value: valeur
+      quality_defects:
+        name: Nom
+        quality_defect_type: Type
       sensor:
         all_parts_count: Dernière valeur de toutes les pièces
         bad_parts_count: Valeur des dernières pièces défectueuses
@@ -821,6 +828,10 @@ fr:
         semi_finished: Produits semi finis
       purchase_orders:
         board: Commandes d'approvisionnement
+      quality_defects:
+        edit: Modifier
+        index: Défauts de qualité
+        new: Nouveau défaut de qualité
       sensor: capteur
       shifts:
         index: Postes / Shifts
@@ -1268,6 +1279,30 @@ fr:
         product_updated: l'article a été mis a jour avec succès
       update_picture:
         notice: L'image de l'article a été actualisée avec succés
+    quality_defects:
+      create:
+        notice: Défauts de qualité a été crée avec succès
+      destroy:
+        alert: Une Erreur a eu lieu
+        notice: Défauts de qualité supprimée avec succés
+      edit:
+        panel_heading: Modifier défaut de qualité
+      form:
+        choose_color: Choisir la couleur
+      header:
+        delete: Supprimer
+        edit: Modifier
+      index:
+        add_quality_defect: Ajouter défaut de qualité
+        no_quality_defect_found: Aucun défaut de qualité trouvé
+        panel_heading: Liste des défauts de qualité
+      new:
+        panel_heading: Ajouter défaut de qualité
+      quality_defect:
+        confirmation_message: Etes vous sure de supprimer definitivement cet défaut de qualité?
+      update:
+        alert: Une Erreur a eu lieu
+        notice: Le défaut de qualité a été mis à jour avec success!
     sensors:
       form:
         add_sensor: Ajouter capteur
@@ -2003,6 +2038,7 @@ fr:
         custom_properties: Champs personnalisés
         downtime_issues: Types | Catégories d'arrêt
         product_categories: Catégories d'articles
+        quality_defects: Défauts de qualité
       sidenav_core:
         articles_overview: Articles
         board: Acceuil

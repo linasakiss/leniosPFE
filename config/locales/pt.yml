@@ -301,6 +301,13 @@ pt:
         name: Sobrenome
         quantity: Quantia
         reference: Referência
+      quality_defect:
+        quality_defect_types:
+          conformity: Conformidade / Não conformidade
+          value: Valor
+      quality_defects:
+        name: Nome
+        quality_defect_type: Gentil
       sensor:
         all_parts_count: Último valor de todas as peças
         bad_parts_count: Valor das últimas peças ruins
@@ -821,6 +828,10 @@ pt:
         semi_finished: Produtos semi-acabados
       purchase_orders:
         board: Encomendas de fornecimento
+      quality_defects:
+        edit: Editar
+        index: Defeitos de qualidade
+        new: Novo defeito de qualidade
       sensor: sensor
       shifts:
         index: Cargos / Turnos
@@ -1268,6 +1279,30 @@ pt:
         product_updated: O artigo foi atualizado com sucesso
       update_picture:
         notice: A imagem do item foi atualizada com sucesso
+    quality_defects:
+      create:
+        notice: Defeitos de qualidade criada com sucesso!
+      destroy:
+        alert: ocorreu um erro
+        notice: Defeitos de qualidade excluída com sucesso!
+      edit:
+        panel_heading: Editar defeitos de qualidade
+      form:
+        choose_color: Escolher a cor
+      header:
+        delete: Excluir
+        edit: Editar
+      index:
+        add_quality_defect: Adicionar defeito de qualidade
+        no_quality_defect_found: Não foi encontrado qualquer defeito de qualidade
+        panel_heading: Lista de defeitos de qualidade
+      new:
+        panel_heading: Adicionar Defeitos de qualidade
+      quality_defect:
+        confirmation_message: Tem certeza de que deseja remover este defeitos de qualidade?
+      update:
+        alert: ocorreu um erro
+        notice: Defeitos de qualidade atualizado com sucesso!
     sensors:
       form:
         add_sensor: Adicionar sensor
@@ -2003,6 +2038,7 @@ pt:
         custom_properties: Os campos personalizados
         downtime_issues: Tipos de parada | Categorias
         product_categories: Categorias de artigos
+        quality_defects: Defeitos de qualidade
       sidenav_core:
         articles_overview: Itens
         board: Casa

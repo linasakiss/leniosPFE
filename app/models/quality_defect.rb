@@ -1,0 +1,15 @@
+class QualityDefect < ApplicationRecord
+  validates :name, presence: true
+  validates :quality_defect_type, presence: true
+  validates :color, presence: true
+
+  enum quality_defect_types: { value: 0, conformity: 1 }
+
+  def self.filtred_params(params)
+    return (current_scope || self) if params.nil?
+
+    result = current_scope || self
+    result = result.where('name ILIKE :search ', search: "%#{params[:search].strip}%") if params[:search].present?
+    result
+  end
+end

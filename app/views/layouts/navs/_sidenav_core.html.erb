@@ -129,7 +129,7 @@
     <% if user_has_role_admin? %>
       <li class="no-padding">
         <ul class="collapsible collapsible-accordion">
-          <li class="<%= 'active' if ( controller_name == 'product_categories' || controller_name == 'automation_settings' || controller_name == 'downtime_issues' || controller_name == 'custom_properties' ) %>">
+          <li class="<%= 'active' if ( controller_name == 'product_categories' || controller_name == 'automation_settings' || controller_name == 'downtime_issues' || controller_name == 'custom_properties' || controller_name == 'quality_defects') %>">
             <a class="collapsible-header"><%= t('.settings')%> <i class="material-icons">arrow_drop_down</i></span></a>
             <div class="collapsible-body">
               <%= render 'layouts/navs/settings_nav' %>

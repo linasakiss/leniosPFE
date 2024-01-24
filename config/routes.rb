@@ -244,7 +244,7 @@ Rails.application.routes.draw do
           put :deactivate
         end
       end
-
+      resources :quality_defects
       resources :downtime_issues
       resources :custom_properties
 

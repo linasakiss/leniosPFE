@@ -301,6 +301,13 @@ en:
         name: Name
         quantity: Quantity
         reference: Reference
+      quality_defect:
+        quality_defect_types:
+          conformity: Conform / Non conform
+          value: Value
+      quality_defects:
+        name: Name
+        quality_defect_type: Type
       sensor:
         all_parts_count: Last All Parts Value
         bad_parts_count: Last Bad Parts Value
@@ -821,6 +828,10 @@ en:
         semi_finished: Semi-finished products
       purchase_orders:
         board: Supply orders
+      quality_defects:
+        edit: Edit
+        index: Quality defects
+        new: New quality defect
       sensor: sensor
       shifts:
         index: Positions / Shifts
@@ -1268,6 +1279,30 @@ en:
         product_updated: the article has been updated successfully
       update_picture:
         notice: Item image has been successfully updated
+    quality_defects:
+      create:
+        notice: Quality defect created successfully!
+      destroy:
+        alert: An error has occurred
+        notice: Quality defect successfully destroyed!
+      edit:
+        panel_heading: Edit quality defect
+      form:
+        choose_color: Choose color
+      header:
+        delete: Delete
+        edit: Edit
+      index:
+        add_quality_defect: Add quality defect
+        no_quality_defect_found: No quality defect found
+        panel_heading: List of quality defects
+      new:
+        panel_heading: Add quality defect
+      quality_defect:
+        confirmation_message: Are you sure you want to delete this quality defect?
+      update:
+        alert: An error has occurred
+        notice: Quality defect has been updated successfully!
     sensors:
       form:
         add_sensor: Add sensor
@@ -2003,6 +2038,7 @@ en:
         custom_properties: Custom fields
         downtime_issues: Downtime issues | Categories
         product_categories: Items Categories
+        quality_defects: Quality defects
       sidenav_core:
         articles_overview: Products / Items
         board: Home

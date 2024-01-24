@@ -4,6 +4,7 @@
     <li class="<%= 'active' if controller_name == 'downtime_issues' %>"><%= link_to downtime_issues_path do %> <%= icon 'trending_down' %> <%= t('.downtime_issues')%><% end %></li>
     <li class="<%= 'active' if controller_name == 'custom_properties' %>"><%= link_to custom_properties_path do %> <%= icon 'dashboard_customize' %> <%= t('.custom_properties')%><% end %></li>
     <li class="<%= 'active' if controller_name == 'automation_settings' %>"><%= link_to automation_settings_path do %> <%= icon 'all_inclusive' %> <%= t('.automation_settings')%><% end %></li>
+    <li class="<%= 'active' if controller_name == 'quality_defects' %>"><%= link_to quality_defects_path do %> <%= icon 'donut_small' %> <%= t('.quality_defects')%><% end %></li>
   <% else %>
       <li class="<%= 'active' if controller_name == 'custom_properties' %>"><%= link_to custom_properties_path do %> <%= icon 'dashboard_customize' %> <%= t('.custom_properties')%><% end %></li>
   <% end %>
