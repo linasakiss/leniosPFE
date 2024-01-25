@@ -1129,6 +1129,7 @@ en:
         edit_printer: Edit printer
         printers: Printers
         related_to: Related to
+        uuid: Uuid
     product_categories:
       create:
         notice: Item Category has been created successfully

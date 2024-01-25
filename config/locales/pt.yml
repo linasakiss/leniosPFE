@@ -1129,6 +1129,7 @@ pt:
         edit_printer: Editar impressora
         printers: Impressoras
         related_to: Relacionado a
+        uuid: Uuid
     product_categories:
       create:
         notice: A categoria do item foi criada com sucesso

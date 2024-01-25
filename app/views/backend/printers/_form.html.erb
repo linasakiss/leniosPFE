@@ -3,7 +3,6 @@
   <%= bc_link t('backend.breadcrumb.list_printer'), printers_path %>
   <%= bc_link t('backend.breadcrumb.add_printer'), new_printer_path %>
 <% end %>
-
 <%= form_for [@printer] do |f| %>
   <% if @printer.errors.any? %>
     <div id="error_explanation">
@@ -35,13 +34,13 @@
               </div>
             </div>
             <div>
-              <div id="machine_id", style="display: none;">
+              <div id="machine_id" style="display: none;">
                 <%= f.label :machine_id %>
-                <%= f.collection_select :printed_by_id, Machine.all, :id, :name, prompt: true %>
+                <%= f.collection_select :printed_by_id, Machine.undeleted_machine, :id, :name, prompt: true %>
               </div>
-              <div id="warehouse_id", style="display: none;">
+              <div id="warehouse_id" style="display: none;">
                 <%= f.label :warehouse_id %>
-                <%= f.collection_select :printed_by_id, Warehouse.all, :id, :name, prompt: true %>
+                <%= f.collection_select :printed_by_id, Warehouse.all, :id, :name, prompt: true, disabled: true %>
               </div>
             </div>
           </div>
@@ -55,18 +54,22 @@
 <% end %>
 
 <script>
-    $(document).ready(function() {
+  $(document).ready(function() {
     $("#choice-select").change(function() {
-
       var selectedValue = $(this).val();
-
       if (selectedValue == "Machine") {
         $("#machine_id").show();
         $("#warehouse_id").hide();
+        // Enable the machine collection_select and disable the warehouse collection_select
+        $("#machine_id select").prop("disabled", false);
+        $("#warehouse_id select").prop("disabled", true);
       } else if (selectedValue == "Warehouse") {
         $("#machine_id").hide();
         $("#warehouse_id").show();
+        // Enable the warehouse collection_select and disable the machine collection_select
+        $("#machine_id select").prop("disabled", true);
+        $("#warehouse_id select").prop("disabled", false);
       }
     });
   });
-  </script>
+</script>

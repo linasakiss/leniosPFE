@@ -1129,6 +1129,7 @@ de:
         edit_printer: Drucker bearbeiten
         printers: Drucker
         related_to: Verwandt mit
+        uuid: Uuid
     product_categories:
       create:
         notice: Die Artikelkategorie wurde erfolgreich erstellt

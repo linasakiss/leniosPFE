@@ -1129,6 +1129,7 @@ fr:
         edit_printer: Modifier
         printers: Imprimantes
         related_to: Liée à
+        uuid: Uuid
     product_categories:
       create:
         notice: La Catégorie d'article a été créé avec succès
