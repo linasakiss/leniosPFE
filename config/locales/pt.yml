@@ -2414,6 +2414,7 @@ pt:
         notice: A ordem de produção foi excluída com sucesso
       machine:
         add_downtime: Intervalo
+        add_production: Adicionar produção
         no_workorders: Nenhuma Ordem de Produção está pendente
       open_workorders:
         final_product_workorders: OFs externas

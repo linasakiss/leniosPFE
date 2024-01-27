@@ -2,6 +2,7 @@ module Manufacturing
   class DowntimesController < ManufacturingController
     before_action :find_machine, only: %i[new create]
     before_action :find_downtime, only: %i[edit update destroy]
+    before_action :all_downtimes
 
     def new
       @downtime = @machine.downtimes.new
@@ -94,6 +95,10 @@ module Manufacturing
 
     def find_machine
       @machine = Machine.find(params[:machine_id])
+    end
+
+    def all_downtimes
+      @downtimes_categories = DowntimeCategory.all
     end
 
     def downtime_params

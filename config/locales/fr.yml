@@ -2414,6 +2414,7 @@ fr:
         notice: L'Ordre de fabrication a été supprimer avec succès
       machine:
         add_downtime: Temps d'arret
+        add_production: Ajouter une production
         no_workorders: Aucun Ordre de Fabrication n'est en attente
       open_workorders:
         final_product_workorders: OF Externes

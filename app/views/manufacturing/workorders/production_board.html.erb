@@ -1,14 +1,12 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link t('backend.breadcrumb.workorders.board') %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.workorders.board') %>
 <% end %>
 
 
 <% content_for :subnav do %>
-
   <div class="center-align flex gap-2">
-      <%= render 'partials/subnav_link', path: deleted_items_manufacturing_workorders_path, text: t('.deleted_workorder'), icon_key: 'delete'%>
-
+    <%= render 'partials/subnav_link', path: deleted_items_manufacturing_workorders_path, text: t('.deleted_workorder'), icon_key: 'delete'%>
     <% if @current_company.manufacturing_smart_planner_feature %>
       <%= render 'partials/subnav_link', path: smart_planner_index_path, text: t('.smart_planner'), icon_key: 'fiber_smart_record' %>
     <% end %>
@@ -26,7 +24,7 @@
 
 
 
-<%= content_for :container_fluid do %>use container fluid<% end %>
+<%= content_for :container_fluid do %> use container fluid <% end %>
 
 <div class="row">
   <%= render 'open_workorders' %>
@@ -39,44 +37,41 @@
         <%= link_to icon('home'), stock_warehouses_overview_path, remote: true, class: 'btn-floating blue tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
         <%= component :fullscreen_button, class: 'absolute left-12  -top-1' %>
       </div>
-
-
-
       <div class="action-btn-right">
         <%= link_to icon('trending_down'), new_global_path(@machines, origin_path: production_board_path), remote: true, id: 'add-gloabal-downtime', class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-global_downtimes" %>
       </div>
-
     </h5>
 
     <div id="fullScreenBoard">
-      <% if Area.any? %>
-        <div class="col lg:contents !px-0">
-          <% Area.all.each do |area| %>
+      <%= turbo_frame_tag 'new_production_form' do %>
+        <% if Area.any? %>
+          <div class="col lg:contents !px-0">
+            <% Area.all.each do |area| %>
+              <div class="flex flex-col items-center justify-center max-w-s  my-8 relative" id="<%= dom_id area %>">
+                <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
+                  <div class="max-w  bg-white rounded-lg shadow-lg text-center  dark:bg-gray-900 z-10">
+                    <h3 class="font-bold tracking-wide text-gray-900 dark:text-white text-lg py-4">
+                      <%= area.name %>
+                    </h3>
+                    <%= link_to icon('groups'), operator_allocations_path(shift_id: Shift.current&.id, area_id: area.id),class: 'btn-small btn-floating absolute top-8 right-8' %>
+                  </div>
 
-            <div class="flex flex-col items-center justify-center max-w-s  my-8 relative" id="<%= dom_id area %>">
-              <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
-                <div class="max-w  bg-white rounded-lg shadow-lg text-center  dark:bg-gray-900 z-10">
-                  <h3 class="font-bold tracking-wide text-gray-900 dark:text-white text-lg py-4">
-                    <%= area.name %>
-                  </h3>
-                  <%= link_to icon('groups'), operator_allocations_path(shift_id: Shift.current&.id, area_id: area.id),class: 'btn-small btn-floating absolute top-8 right-8' %>
+                  <% area.machines.each do |machine| %>
+                    <%= turbo_frame_tag "machine_workorders", src: machine_production_board_path(machine), loading: :lazy %>
+                  <% end %>
                 </div>
-
-                <% area.machines.each do |machine| %>
-                  <%= render_async machine_production_board_path(machine), interval: 60000, event_name: "machine-loaded" %>
-                <% end %>
               </div>
-            </div>
-          <%end %>
-        </div>
-      <% end %>
-        <div class="flex flex-col items-center justify-center max-w-s px-4  my-8 relative">
-          <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
-            <% Machine.undeleted_machine.where(area_id: nil).order(:sort).each do |machine| %>
-              <%= render_async machine_production_board_path(machine), interval: 60000, event_name: "machine-loaded" %>
-            <% end %>
+            <%end %>
           </div>
+        <% end %>
+      <% end %>
+      <div class="flex flex-col items-center justify-center max-w-s px-4  my-8 relative">
+        <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
+          <% Machine.undeleted_machine.where(area_id: nil).order(:sort).each do |machine| %>
+            <%= turbo_frame_tag "machine_workorders", src: machine_production_board_path(machine), loading: :lazy %>
+          <% end %>
         </div>
+      </div>
     </div>
   </div>
 
@@ -170,6 +165,3 @@
 <div id="production-modal" class="modal remote-modal">
     <%= render 'shared/modal_loading' %>
 </div>
-
-
-<%= content_for :render_async %>

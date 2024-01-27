@@ -2414,6 +2414,7 @@ de:
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
       machine:
         add_downtime: Pause
+        add_production: Produktion hinzufügen
         no_workorders: Es steht kein Arbeitsauftrag aus
       open_workorders:
         final_product_workorders: Externe Arbeitsaufträge

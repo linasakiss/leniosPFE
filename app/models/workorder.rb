@@ -34,6 +34,7 @@ class Workorder < ApplicationRecord
   after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
   after_commit :update_duedate_workorder, on: %i[create]
+  after_update_commit :update_remaining_quantity
   before_destroy :on_destroy_integrations_callbacks
 
   def current_company
@@ -41,6 +42,14 @@ class Workorder < ApplicationRecord
   end
 
   after_update_commit do
+    broadcast_update_to("#{current_company.subdomain}/workorder/#{id}/production_board", partial: 'manufacturing/workorders/workorder', target: "production_workorder-#{id}", locals: {
+                          workorder: self,
+                          current_company: current_company,
+                          users: User.undeleted_user.with_any_role(:production, :production_admin),
+                          machines: Machine.undeleted_machine.order(:sort).all,
+                          last_remaining_quantity: attribute_before_last_save(:data)['remaining_quantity'],
+                          last_produced_quantity: attribute_before_last_save(:produced_quantity)
+                        })
     broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/partials/workorder', target: "workorder-#{id}", locals: { workorder: self, last_produced_quantity: attribute_before_last_save(:produced_quantity) })
   end
 
@@ -53,6 +62,11 @@ class Workorder < ApplicationRecord
     unit_price Float, default: nil
     current_operation_id Integer, default: nil
     produced_operations Hash, default: {}
+    remaining_quantity Float, default: 0
+  end
+
+  def update_remaining_quantity
+    update_column(:data, data.merge(remaining_quantity: remaining))
   end
 
   def self.mrp

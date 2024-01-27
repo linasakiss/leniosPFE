@@ -6,7 +6,7 @@
     <div class="flex flex-wrap">
       <div class="relative pt-1 w-full">
         <div class="flex mb-2 items-center justify-between">
-          <% if workorder.machine && @current_company.manufacturing_operator_view_feature %>
+          <% if workorder.machine && current_company.manufacturing_operator_view_feature %>
             <div>
               <%= workorder_status(workorder) %>
             </div>
@@ -18,14 +18,23 @@
               <%= t('.delayed') %>
             </div>
           <% end %>
-          <div class="text-right">
+          <div class="text-right"
+            data-target="countup-production-small.countProd"
+            data-target="countup-production-small.countedId" >
             <span class="text-sm font-semibold inline-block text-gray-400">
-              <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= formatted_number workorder.produced_quantity %></span> |
-              <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%=  best_in_place_if workorder.internal && user_has_role_production_admin?, workorder, :quantity, as: :input, url: manufacturing_workorder_path(workorder), display_with: lambda { |v| formatted_number(v) }  %></span>
+              <span id="prod-qty-<%= dom_id(workorder) %>"
+                data-controller="countup-production-small"
+                data-count-prod="<%= workorder.produced_quantity %>"
+                data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_quantity %>" 
+                data-count-id="<%= "prod-qty-#{dom_id(workorder)}" %>"
+                class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>">
+                <%= formatted_number workorder.produced_quantity %>
+              </span> |
+              <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%=  best_in_place_if workorder.internal, workorder, :quantity, as: :input, url: manufacturing_workorder_path(workorder), display_with: lambda { |v| formatted_number(v) }  %></span>
             </span>
           </div>
         </div>
-        <% if (workorder.product.operations.count <= 1) || workorder.completed? %>
+        <% if (workorder.product.operations&.count <= 1) || workorder.completed? %>
           <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
             <div style="width:<%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>
           </div>
@@ -52,8 +61,16 @@
             <%= workorder.order.note %>
           </div>
           
-          <span class="font-semibold text-3xl text-gray-700 dark:text-gray-400 mr-4">
-            <%= formatted_number workorder.remaining %> 
+          <span class="font-semibold text-3xl text-gray-700 dark:text-gray-400 mr-4"
+            data-target="countup-production.countRemaining"
+            data-target="countup-production.countId">
+            <span id="remaining-qty-<%= dom_id(workorder) %>"
+              data-controller="countup-production"
+              data-count-remaining="<%= workorder.remaining %>"
+              data-count-last-remaining="<%= local_assigns[:last_remaining_quantity] ? last_remaining_quantity : workorder.remaining %>" 
+              data-count-id="<%= "remaining-qty-#{dom_id(workorder)}" %>">
+              <%= formatted_number workorder.remaining %> 
+            </span>
           </span>
           <%= formatted_number workorder.planned_quantity %>
           <div class="my-1 text-xs text-gray-600 dark:text-gray-400">
@@ -95,7 +112,8 @@
   <div class="card-reveal left-align !overflow-visible relative">    
     <% if workorder.machine.blank? %>
       <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put, class: 'relative mt-16'}) do |f| %>
-
+          <% @users ||= users %>
+          <% @machines ||= machines %>
           <div class="input-field w-100">
             <i class="material-icons prefix">person</i>
             <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: workorder.user_id } %>
@@ -117,5 +135,3 @@
     <span class="card-title !mt-12"><i class="material-icons">close</i></span>
   </div>
 </div>
-
-

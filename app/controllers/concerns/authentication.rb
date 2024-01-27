@@ -3,6 +3,7 @@ module Authentication
 
   included do
     helper_method :find_company
+    helper_method :current_company
     helper_method :wrap_database_management_module
     helper_method :set_locale
   end
@@ -11,6 +12,10 @@ module Authentication
     subdomain = request.subdomain.gsub(ENV.fetch('EXCLUDED_SUBDOMAIN', ''), '')
     # @current_company = Company.find_by(subdomain: 'delice')
     @current_company = Company.includes(:subscriptions).find_by(subdomain: subdomain)
+  end
+
+  def current_company
+    find_company
   end
 
   def set_locale
