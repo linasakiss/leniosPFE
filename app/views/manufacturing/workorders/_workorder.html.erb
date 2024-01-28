@@ -57,10 +57,11 @@
           <% if workorder.current_operation_id && !workorder.completed? && workorder.product&.operations&.count > 1 %>
              <div class="text-xs text-white bg-sky-400 w-fit mb-2 font-bold p-1 inline mr-2"><%= workorder.current_operation&.name %></div><%= formatted_number workorder.produced_operations.fetch(workorder.current_operation_id.to_s, 0) %> <span class="text-sm"> / <%= formatted_number workorder.quantity %></span>
           <% end %>
-          <div class="text-xs text-gray-700 w-28 wrap-text dark:text-gray-400">
-            <%= workorder.order.note unless workorder.inernal %>
-          </div>
-          
+          <% unless workorder.internal %>
+            <div class="text-xs text-gray-700 w-28 wrap-text dark:text-gray-400">
+              <%= workorder.order.note %>
+            </div>
+          <% end %>
           <span class="font-semibold text-3xl text-gray-700 dark:text-gray-400 mr-4"
             data-target="countup-production.countRemaining"
             data-target="countup-production.countId">
@@ -73,9 +74,11 @@
             </span>
           </span>
           <%= formatted_number workorder.planned_quantity %>
-          <div class="my-1 text-xs text-gray-600 dark:text-gray-400">
-            <%= icon('home', 'tiny inline-block align-middle') %> <span class="text-base"><%= formatted_number(workorder&.product&.quantity) %></span>
-          </div>
+          <% if current_company.company_type.stock %>
+            <div class="my-1 text-xs text-gray-600 dark:text-gray-400">
+              <%= icon('home', 'tiny inline-block align-middle') %> <span class="text-base"><%= formatted_number(workorder&.product&.quantity) %></span>
+            </div>
+          <% end %>
         </div>
 
       <% end %>
