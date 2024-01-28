@@ -6,6 +6,7 @@ document.addEventListener("turbo:frame-render", function (e) {
     this.dispatchEvent(event);
   });
   $('.collapsible').collapsible({accordion: false});
+  $('.tooltipped').tooltip();
   $('.datepicker').datepicker();
   initialize_drag_and_drop();
 })
@@ -13,5 +14,6 @@ document.addEventListener("turbo:frame-render", function (e) {
 document.addEventListener("turbo:load", function() {
   $(".select2").select2();
   $('select').formSelect();
+  $('.tooltipped').tooltip();
   initialize_drag_and_drop();
 });
