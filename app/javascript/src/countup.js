@@ -20,7 +20,7 @@ var CountUp = /** @class */ (function () {
             startVal: 0,
             decimalPlaces: 0,
             duration: 2,
-            useEasing: true,
+            useEasing: false,
             useGrouping: true,
             useIndianSeparators: false,
             smartEasingThreshold: 999,
