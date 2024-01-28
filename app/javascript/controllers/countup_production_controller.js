@@ -9,7 +9,7 @@ export default class extends Controller {
 
       const options = {
         startVal: countLastRemaining,
-        duration: 60,
+        duration: 65,
       }
       var demo = new CountUp(countId, parseFloat(countRemaining), options);
       if (!demo.error) {
