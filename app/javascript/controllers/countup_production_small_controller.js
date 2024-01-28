@@ -9,7 +9,7 @@ export default class extends Controller {
         console.log(this.element.dataset)
       const options = {
         startVal: parseFloat(countLastProd),
-        duration: 10,
+        duration: 60,
       }
       var demo = new CountUp(countId, parseFloat(countProd), options);
       if (!demo.error) {
