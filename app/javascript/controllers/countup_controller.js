@@ -11,7 +11,7 @@ export default class extends Controller {
 
       const options = {
         startVal: parseFloat(countupLastProducedQuantity),
-        duration: 60,
+        duration: 65,
       }
       var demo = new CountUp(countupId, parseFloat(countupProducedquantity), options);
       if (!demo.error) {
