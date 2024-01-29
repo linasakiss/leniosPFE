@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_01_22_133750) do
+ActiveRecord::Schema.define(version: 2024_01_29_105900) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -789,13 +789,14 @@ ActiveRecord::Schema.define(version: 2024_01_22_133750) do
     t.float "weight"
     t.jsonb "custom_properties", default: {}, null: false
     t.integer "expiration_date"
+    t.string "unit"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
     t.index ["customer_reference"], name: "index_products_on_customer_reference"
     t.index ["default_warehouse_id"], name: "index_products_on_default_warehouse_id"
     t.index ["product_category_id"], name: "index_products_on_product_category_id"
-    t.index ["reference"], name: "index_products_on_reference"
+    t.index ["reference"], name: "index_products_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
     t.index ["uuid"], name: "index_products_on_uuid", unique: true
   end
 

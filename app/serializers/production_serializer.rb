@@ -8,7 +8,7 @@ class ProductionSerializer < ActiveModel::Serializer
   end
 
   def product_name
-    object.product.name
+    object.product&.name
   end
 
   def product_ref
