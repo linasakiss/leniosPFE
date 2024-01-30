@@ -61,6 +61,16 @@ module OT
     def call
       return 'No new points found' if data.nil?
 
+      data.each do |point, _i|
+        sensor_id = point['sensor_id']
+        begin
+        rescue ActiveRecord::RecordNotFound => e
+          Rails.logger.debug "Sensor with ID #{sensor_id} not found: #{e.message}"
+          delete_point(point)
+          mark_processed(point, 0)
+          next
+        end
+      end
       if @last_production.nil? && @last_downtime.nil?
         process_points_without_older_records
       else
@@ -144,15 +154,8 @@ module OT
       data.each do |point, _i|
         point_value = point['_value']
         sensor_id = point['sensor_id']
-        begin
-          sensor = @machine.sensors.find(sensor_id)
-        rescue ActiveRecord::RecordNotFound => e
-          Rails.logger.debug "Rescued: #{e.inspect}"
-          delete_point(point)
-          mark_processed(point, 0)
-          next
-        end
-        if @last_production.shift_id == @shift_id || @last_downtime&.shift_id == @shift_id # if we are working in the same shift
+        sensor = @machine.sensors.find(sensor_id)
+        if @last_production.shift_id == @shift_id || @last_downtime&.shift_id == @shift_id || @last_production.shift_id.zero? || @last_downtime&.shift_id&.zero? # if we are working in the same shift
           if point['counter_type'] == 'good_parts' # Good parts process
             good_parts_count = sensor.good_parts_count
             counter_diff = point_value - good_parts_count
@@ -303,7 +306,7 @@ module OT
               if bad_parts_counter.positive?	# If a production started
                 @last_production_date = Time.zone.parse(point['_time'])
                 speed_point = bad_parts_counter / hourly_time_diff
-                @last_production = Production.create!(number: Production.number_from_id, date: @last_production_date, duration: hourly_time_diff, machine_id: point['machine_id'], bad_parts_last_counter_value: point_value, defective_quantity: bad_parts_counter, total_qty: bad_parts_counter, status: :open, quantity: 0, shift_id: @shift_id)
+                @last_production = Production.create!(number: Production.number_from_id, date: @last_production_date, duration: 0.001, machine_id: point['machine_id'], bad_parts_last_counter_value: point_value, defective_quantity: bad_parts_counter, total_qty: bad_parts_counter, status: :open, quantity: 0, shift_id: @shift_id)
                 sensor.update_column(:ot_data, sensor.ot_data.merge(bad_parts_count: point_value))
                 delete_point(point)
                 mark_processed(point, speed_point)
@@ -385,10 +388,11 @@ module OT
               end
             end
           end
-        else # if the shift changed
-          @shift_id = Shift.current&.id
+        else # if the shift changed or we have no shifts
+          @shift_id = Shift.current&.id || 0
           @last_downtime_date = Time.zone.parse(point['_time'])
-          hourly_time_diff = (@last_downtime_date - Time.zone.parse(Shift.current&.from&.strftime('%H:%M:%S'))).to_f / 3600
+          point_time = Shift.count.positive? ? Time.zone.parse(Shift.current&.from&.strftime('%H:%M:%S')) : Time.zone.now
+          hourly_time_diff = (@last_downtime_date - point_time).to_f / 3600
           @machine.sensors.update_all(ot_data: { 'bad_parts_count' => 0.0, 'all_parts_count' => 0.0, 'good_parts_count' => 0.0 })
           if point['counter_type'] == 'good_parts' # case the first point belongs to the good parts
             good_parts_count = sensor.reload.good_parts_count
