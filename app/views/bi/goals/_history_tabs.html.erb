@@ -1,10 +1,10 @@
 <div class="p-3">
   <ul class="text-sm font-medium text-center text-gray-500 rounded-none divide-x divide-gray-200 shadow flex dark:divide-gray-700 dark:text-gray-400">
     <li class="w-full">
-      <%= link_to  t('.production_quantity_history'), history_bi_goals_path(goal_type: 'production_quantity'), class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white #{' !bg-gray-100 dark:!bg-gray-700' if params[:goal_type] == 'production_quantity' }" %>
+      <%= link_to  t('.production_quantity_history'), history_bi_goals_path(goal_type: 'production_quantity', selected_year: params[:selected_year]), class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white #{' !bg-gray-100 dark:!bg-gray-700' if params[:goal_type] == 'production_quantity' }" %>
     </li>
     <li class="w-full">
-      <%= link_to  t('.warehouse_in_quantity_history'), history_bi_goals_path(goal_type: 'warehouse_in_quantity'), class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white #{'!bg-gray-100 dark:!bg-gray-700' if params[:goal_type] == 'warehouse_in_quantity' }" %>
+      <%= link_to  t('.warehouse_in_quantity_history'), history_bi_goals_path(goal_type: 'warehouse_in_quantity', selected_year: params[:selected_year]), class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white #{'!bg-gray-100 dark:!bg-gray-700' if params[:goal_type] == 'warehouse_in_quantity' }" %>
     </li>
   </ul>
 </div>

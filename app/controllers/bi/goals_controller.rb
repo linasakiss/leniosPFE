@@ -9,6 +9,7 @@ module Bi
 
     def history
       params[:selected_year] = Time.zone.now.year unless params[:selected_year]
+      params[:goal_type] = 'production_quantity' unless params[:goal_type]
       @monthly_goals = ProductCategory.all.each_with_object({}) do |product_category, hash|
         current_year_goals = product_category.goals.where(goal_timeframe: :monthly, goal_type: params[:goal_type], year: params[:selected_year])
         next if current_year_goals.count.zero?
