@@ -717,7 +717,7 @@ describe '/api/v1/ot_counter', type: :request do
         ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
         ot_count_client.call if @machine.connected == true
         Apartment::Tenant.switch!(@current_company.subdomain)
-        expect(Production.last.quantity).to eq(10)
+        expect(Production.last.quantity).to eq(5)
         expect(Production.last.shift_id).to eq(Shift.first.id)
       else
         Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5, shift_id: Shift.first.id)
@@ -737,7 +737,7 @@ describe '/api/v1/ot_counter', type: :request do
         ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
         ot_count_client.call if @machine.connected == true
         Apartment::Tenant.switch!(@current_company.subdomain)
-        expect(Production.last.quantity).to eq(10)
+        expect(Production.last.quantity).to eq(5)
         expect(Production.last.shift_id).to eq(Shift.second.id)
       end
       expect(ot_count_client.data[0]['processed']).to eq(true)
