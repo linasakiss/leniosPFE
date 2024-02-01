@@ -346,7 +346,7 @@ class Production < ApplicationRecord
     return unless workorder
 
     if product_id
-      total_produced_quantity = workorder.productions.complete.where(product_id: product_id).sum(:quantity)
+      total_produced_quantity = workorder.productions.where(product_id: product_id).sum(:quantity)
       if total_produced_quantity >= workorder.quantity
         workorder.update(machine: nil, status: 4, produced_quantity: total_produced_quantity, produced_operations: workorder.produced_operations.merge({ operation_id => total_produced_quantity }))
       else

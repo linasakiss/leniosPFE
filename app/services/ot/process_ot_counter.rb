@@ -172,7 +172,7 @@ module OT
         mark_processed(point, speed_point)
       end
 
-      if @last_production_date > @last_downtime_date # last record is a production
+      if @last_production_date >= @last_downtime_date # last record is a production
         time_diff = (Time.zone.parse(point['_time']) - @last_production_date).to_f / 3600
         if counter_diff.zero? # counter didnt change
           if time_diff >= @machine.downtime_threshold_in_hours # treshhold exceeded
@@ -281,7 +281,7 @@ module OT
               delete_point(point)
               mark_processed(point, speed_point)
             end
-            if @last_production_date > @last_downtime_date # last record is a production
+            if @last_production_date >= @last_downtime_date # last record is a production
               time_diff = (Time.zone.parse(point['_time']) - @last_production_date).to_f / 3600
               if bad_parts_counter.zero?
                 if time_diff >= @machine.downtime_threshold_in_hours # treshhold exceeded
@@ -368,7 +368,7 @@ module OT
               delete_point(point)
               mark_processed(point, speed_point)
             end
-            if @last_production_date > @last_downtime_date # last record is a production
+            if @last_production_date >= @last_downtime_date # last record is a production
               time_diff = (Time.zone.parse(point['_time']) - @last_production_date).to_f / 3600
               if counter_diff.zero? # Counter didn't change
                 if time_diff >= @machine.downtime_threshold_in_hours # treshhold exceeded
@@ -448,17 +448,17 @@ module OT
           end
         else # if the shift changed or we have no shifts
           @shift_id = Shift.current&.id || 0
-          @point_datetime = Time.zone.parse(point['_time'])
+          @last_downtime_date = Time.zone.parse(point['_time'])
           shift_starting_time = Shift.count.positive? ? Time.zone.parse(Shift.current&.from&.strftime('%H:%M:%S')) : Time.zone.now
-          hourly_time_diff = (@point_datetime - shift_starting_time).to_f / 3600
+          hourly_time_diff = (@last_downtime_date - shift_starting_time).to_f / 3600
           if point['counter_type'] == 'good_parts' # case the first point belongs to the good parts
             good_parts_count = sensor.reload.good_parts_count
             counter_diff = point_value - good_parts_count
             if counter_diff.zero? && hourly_time_diff >= @machine.downtime_threshold_in_hours
-              @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: @point_datetime, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
+              @last_downtime_date = Downtime.create(duration: hourly_time_diff, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
             elsif counter_diff.positive?
               if hourly_time_diff >= @machine.downtime_threshold_in_hours
-                @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: @point_datetime, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
+                @last_downtime_date = Downtime.create(duration: hourly_time_diff, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
               end
               if @machine.workorders.count == 1
                 workorder = Workorder.where(machine_id: @machine)[0]
@@ -475,10 +475,10 @@ module OT
             bad_parts_count = sensor.reload.bad_parts_count
             bad_parts_counter = point_value - bad_parts_count
             if bad_parts_counter.zero? && hourly_time_diff >= @machine.downtime_threshold_in_hours
-              @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: @point_datetime, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
+              @last_downtime_date = Downtime.create(duration: hourly_time_diff, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
             elsif bad_parts_counter.positive?
               if hourly_time_diff >= @machine.downtime_threshold_in_hours
-                @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: @point_datetime, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
+                @last_downtime_date = Downtime.create(duration: hourly_time_diff, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
               end
               if @machine.workorders.count == 1
                 workorder = Workorder.where(machine_id: @machine)[0]
@@ -496,10 +496,10 @@ module OT
             counter_diff = point['_value'] - all_parts_count
 
             if counter_diff.zero? && hourly_time_diff >= @machine.downtime_threshold_in_hours
-              @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: @point_datetime, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
+              @last_downtime_date = Downtime.create(duration: hourly_time_diff, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
             elsif counter_diff.positive?
               if hourly_time_diff >= @machine.downtime_threshold_in_hours
-                @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: @point_datetime, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
+                @last_downtime_date = Downtime.create(duration: hourly_time_diff, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
               end
               if @machine.workorders.count == 1
                 workorder = Workorder.where(machine_id: @machine)[0]
