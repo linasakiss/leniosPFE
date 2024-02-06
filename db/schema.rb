@@ -125,6 +125,7 @@ ActiveRecord::Schema.define(version: 2024_01_29_105900) do
     t.boolean "non_conformity_consumable", default: false
     t.boolean "global_waste_consumable"
     t.string "reference"
+    t.float "sequence"
   end
 
   create_table "batch_groups", force: :cascade do |t|

@@ -13,6 +13,7 @@ class Association < ApplicationRecord
   validates :proportion, presence: true
   # validates :proportion, numericality: { greater_than: 0 }
   # validates :unit, inclusion: { in: DEFAULT_UNITS }
+  before_create :increment_sequence
 
   after_commit :update_type, on: :create
 
@@ -62,5 +63,10 @@ class Association < ApplicationRecord
 
   def component_quantity_needed(quantity)
     proportion * quantity
+  end
+
+  def increment_sequence
+    last_sequence = final_product.final_product_associations&.pluck(:sequence)&.max
+    self.sequence = (last_sequence.to_i + 5).to_i
   end
 end

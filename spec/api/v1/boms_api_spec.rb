@@ -15,9 +15,9 @@ describe '/api/v1/boms', type: :request do
   let(:token) { @app.access_token }
 
   describe '#create' do
-    let!(:bom1) { OpenStruct.new(id: 1, name: 'milk', reference: 'm1', proportion: 0.6, unit: 'L', code: 'milk 1.0.2.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
-    let!(:bom2) { OpenStruct.new(id: 2, name: 'egg', reference: 'e1', proportion: 5.0, unit: 'pcs', code: 'egg 1.89.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
-    let!(:bom3) { OpenStruct.new(id: 3, name: 'flour', reference: 'f1', proportion: 0.8, unit: 'KG', code: 'flour 0.1.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom1) { OpenStruct.new(id: 1, name: 'milk', sequence: 5, reference: 'm1', proportion: 0.6, unit: 'L', code: 'milk 1.0.2.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom2) { OpenStruct.new(id: 2, name: 'egg', sequence: 10, reference: 'e1', proportion: 5.0, unit: 'pcs', code: 'egg 1.89.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom3) { OpenStruct.new(id: 3, name: 'flour', sequence: 15, reference: 'f1', proportion: 0.8, unit: 'KG', code: 'flour 0.1.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
 
     it 'Creates a BoM' do
       bom_params = [
@@ -32,7 +32,8 @@ describe '/api/v1/boms', type: :request do
           "non_conformity_consumable": bom1.non_conformity_consumable,
           "scrapable": bom1.scrapable,
           "variable_consumption": bom1.variable_consumption,
-          "wastable": bom1.wastable
+          "wastable": bom1.wastable,
+          "sequence": bom1.sequence
         },
         {
           "name": bom2.name,
@@ -45,7 +46,8 @@ describe '/api/v1/boms', type: :request do
           "non_conformity_consumable": bom2.non_conformity_consumable,
           "scrapable": bom2.scrapable,
           "variable_consumption": bom2.variable_consumption,
-          "wastable": bom2.wastable
+          "wastable": bom2.wastable,
+          "sequence": bom2.sequence
         },
         {
           "name": bom3.name,
@@ -58,7 +60,8 @@ describe '/api/v1/boms', type: :request do
           "non_conformity_consumable": bom3.non_conformity_consumable,
           "scrapable": bom3.scrapable,
           "variable_consumption": bom3.variable_consumption,
-          "wastable": bom3.wastable
+          "wastable": bom3.wastable,
+          "sequence": bom3.sequence
         }
       ]
 

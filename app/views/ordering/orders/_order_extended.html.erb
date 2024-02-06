@@ -19,7 +19,7 @@
     <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>
   <% end %>
   <p class="text-sm text-center text-gray-700 my-0 pt-2">
-    <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{order&.ordered_by&.full_name || order&.ordered_by&.name}" %></span>  
+    <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{order&.ordered_by&.full_name || order&.ordered_by&.name}" %></span>
   </p>
 </div>
 <div class="card-tabs" >
