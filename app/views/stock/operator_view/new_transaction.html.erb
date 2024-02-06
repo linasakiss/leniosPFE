@@ -19,69 +19,71 @@
           <%= f.label :smart_scan %>
           <%= f.text_field :smart_scan, autofocus: true, id: 'smart-scan-field' %>
         </div>
-        <div class="input-field my-0" >
-          <p> <%= f.label :product %></p>
-          <%= f.collection_select :product_id, @products, :id, :display_name, {prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default', id: 'scanner-product-select', required: true %>
-        </div>
-        <% if @current_company.tracaebility_feature %>
-          <br>
-          <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>
-            <% if params[:transaction_type] == 'in' || params[:transaction_type] == 'in' %>
-              <div class="row mb-0">
-                <div class="col s12"> 
-                  <div class="input-field" >
-                    <i class="material-icons prefix">pin</i>
-                    <%= batch_fields.label :number, class: 'active' %>
-                    <%= batch_fields.text_field :number, value: batch_fields.object&.number || batch_fields.object.number_from_id %>
-                  </div>
-                </div>
-                <div class="col s6"> 
-                  <div class="input-field" >
-                    <%= batch_fields.label :ext_lot, class: 'active' %>
-                    <%= batch_fields.text_field :foreign_number, id: 'foreign-number' %>
-                  </div>
-                </div>
-                <div class="col s6">
-                  <div class="input-field" >
-                    <%= batch_fields.collection_select :supplier_id, Supplier.all, :id, :name, {prompt: t('.select_supplier'), selected: batch_fields.object&.supplier_id }, class: 'select2 browser-default w-full' %>
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col s12 m6">
-                  <div class="input-field" >
-                    <i class="material-icons prefix">date_range</i>
-                    <%= batch_fields.label :expiration_date,nil ,class: 'active' %>
-                    <%= batch_fields.text_field :expiration_date, class: 'datepicker', id: 'expiration-date' %>
-                  </div>
-                </div>
-                <div class="col s12 m6">
-                  <div class="input-field" >
-                    <i class="material-icons prefix">date_range</i>
-                    <%= batch_fields.label :production_date,nil, class: 'active' %>
-                    <%= batch_fields.text_field :production_date, class: 'datepicker', id: 'production-date' %>
-                  </div>
-                </div>
-              </div>
-            <% else %>
-              <div id="batch-select">
-                <div class="input-field my-0" >
-                  <p> <%= f.label :lot %></p>
-                  <%= collection_select :transaction, :batch_id, @batches, :id, :name, { prompt: t('.select_batch')}, class: 'select2 browser-default w-full', id: 'batches-select2' %>
-                </div>
-              </div>
-            <% end %>
-          <% end %>
-        <% else %>
+        <%= turbo_frame_tag 'new_transaction_fields', data: { controller: 'navigate' } do %>
           <div class="input-field my-0" >
-            <p> <%= f.label :order %></p>
-            <%= f.collection_select :order_id, @orders, :id, :customized_number, {prompt: t('.select_order'), selected: @transaction.order_id }, class: 'select2 browser-default', id: 'scanner-order-select', required: true %>
-          </div>    
-        <% end %>
-        <div class="input-field my-0" >
-          <p> <%= f.label :warehouse %></p>
+            <p> <%= f.label :product %></p>
+            <%= f.collection_select :product_id, @products, :id, :display_name, { prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default', id: 'scanner-product-select', required: true, data: { action: 'change->navigate#to', url: stock_operator_view_new_transaction_path, param_key: 'product_id' } %>
+          </div>
+          <% if @current_company.tracaebility_feature %>
+            <br>
+            <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>
+              <% if params[:transaction_type] == 'in' || params[:transaction_type] == 'in' %>
+                <div class="row mb-0">
+                  <div class="col s12"> 
+                    <div class="input-field" >
+                      <i class="material-icons prefix">pin</i>
+                      <%= batch_fields.label :number, class: 'active' %>
+                      <%= batch_fields.text_field :number, value: batch_fields.object&.number || batch_fields.object.number_from_id %>
+                    </div>
+                  </div>
+                  <div class="col s6"> 
+                    <div class="input-field" >
+                      <%= batch_fields.label :ext_lot, class: 'active' %>
+                      <%= batch_fields.text_field :foreign_number, id: 'foreign-number' %>
+                    </div>
+                  </div>
+                  <div class="col s6">
+                    <div class="input-field" >
+                      <%= batch_fields.collection_select :supplier_id, Supplier.all, :id, :name, {prompt: t('.select_supplier'), selected: batch_fields.object&.supplier_id }, class: 'select2 browser-default w-full' %>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col s12 m6">
+                    <div class="input-field" >
+                      <i class="material-icons prefix">date_range</i>
+                      <%= batch_fields.label :expiration_date,nil ,class: 'active' %>
+                      <%= batch_fields.text_field :expiration_date, class: 'datepicker', id: 'expiration-date' %>
+                    </div>
+                  </div>
+                  <div class="col s12 m6">
+                    <div class="input-field" >
+                      <i class="material-icons prefix">date_range</i>
+                      <%= batch_fields.label :production_date,nil, class: 'active' %>
+                      <%= batch_fields.text_field :production_date, class: 'datepicker', id: 'production-date' %>
+                    </div>
+                  </div>
+                </div>
+              <% else %>
+                <div id="batch-select">
+                  <div class="input-field my-0" >
+                    <p> <%= f.label :lot %></p>
+                  <%= collection_select :transaction, :batch_id, @batches, :id, :name, { prompt: t('.select_batch')}, class: 'select2 browser-default w-full', id: 'batches-select2' %>
+                  </div>
+                </div>
+              <% end %>
+            <% end %>
+          <% else %>
+            <div class="input-field my-0" >
+              <p> <%= f.label :order %></p>
+              <%= f.collection_select :order_id, @orders, :id, :customized_number, {prompt: t('.select_order'), selected: @transaction.order_id }, class: 'select2 browser-default', id: 'scanner-order-select', required: true %>
+            </div>    
+          <% end %>
+          <div class="input-field my-0" >
+            <p> <%= f.label :warehouse %></p>
           <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse'), selected: @transaction.warehouse_id ||  @warehouses.first }, class: 'select2 browser-default', id: 'scanner-warehouse-select', required: true  %>
-        </div>
+          </div>
+        <% end %>
         <div class="input-field mt-6" >
           <%= f.label :quantity %>
           <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true %>

@@ -10,6 +10,13 @@ module Stock
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       @orders = Order.where(step: %w[pending production stocked])
       @batches = Batch.available
+      return unless params[:product_id]
+
+      product = Product.find(params[:product_id])
+      @transaction.product = product
+
+      @batches = product.batches.available
+      @warehouses = product.warehouses.undeleted_warehouse.without_parent
     end
 
     def create_transaction
