@@ -2409,6 +2409,8 @@ de:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       create:
         notice: Der Arbeitsauftrag wurde erfolgreich erstellt.
+      create_internal_order:
+        internal_create_notice: Bestellung erfolgreich erstellt!
       destroy:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
@@ -2416,6 +2418,9 @@ de:
         add_downtime: Pause
         add_production: Produktion hinzufügen
         no_workorders: Es steht kein Arbeitsauftrag aus
+      new_internal:
+        add_internal_order: Interne Ordnung hinzufügen
+        back: Zurück
       open_workorders:
         final_product_workorders: Externe Arbeitsaufträge
         internal_workorders: Interne Arbeitsaufträge

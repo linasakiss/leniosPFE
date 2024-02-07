@@ -2409,6 +2409,8 @@ en:
         success: Production report successfully added
       create:
         notice: M.O Created successfully!
+      create_internal_order:
+        internal_create_notice: Pedido criado com sucesso!
       destroy:
         alert: An error has occurred
         notice: Production Order has been successfully deleted
@@ -2416,6 +2418,9 @@ en:
         add_downtime: Downtime
         add_production: Add production
         no_workorders: No Production Order is pending
+      new_internal:
+        add_internal_order: Adicionar ordem interna
+        back: Back
       open_workorders:
         final_product_workorders: External MOs
         internal_workorders: Internal MOs

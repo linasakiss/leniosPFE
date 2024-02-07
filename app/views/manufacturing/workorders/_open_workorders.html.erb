@@ -27,14 +27,14 @@
       <h4><%= t('.internal_workorders') %></h4>
       <small class="ml-3"><%= t('.pending') %></small>
       <div class="action-box">
-        <%= link_to icon('add_circle_outline'), new_internal_orders_path, class: "btn-floating" %>
+        <%= link_to icon('add_circle_outline'), new_internal_manufacturing_workorders_path, class: "btn-floating" %>
       </div>
     </div>
     <%= render @open_internal_workorders %>
     <% unless @open_internal_workorders.any? %>
       <p class="text-holder">
         <%= t('.no_internal_workorders') %><br>
-        <b><%= link_to t('.new_internal_workorder'), new_internal_orders_path %> </b>
+        <b><%= link_to t('.new_internal_workorder'), new_internal_manufacturing_workorders_path %> </b>
       </p>
     <% end %>
   </div>

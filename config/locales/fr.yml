@@ -2409,6 +2409,8 @@ fr:
         success: Rapport de Production a été ajouté avec succés
       create:
         notice: O.F Créé avec succés!
+      create_internal_order:
+        internal_create_notice: Commande interne a été ajouté avec succèss
       destroy:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
@@ -2416,6 +2418,9 @@ fr:
         add_downtime: Temps d'arret
         add_production: Ajouter une production
         no_workorders: Aucun Ordre de Fabrication n'est en attente
+      new_internal:
+        add_internal_order: Ajouter un ordre interne
+        back: Retour
       open_workorders:
         final_product_workorders: OF Externes
         internal_workorders: OF Internes

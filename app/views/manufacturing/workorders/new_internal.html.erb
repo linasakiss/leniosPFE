@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.orders.index'), orders_path %>
+    <%= bc_link t('backend.breadcrumb.orders.new_internal') %>
+<% end %>
+
+<div class="row">
+    <br>
+    <div class="col s12 m6 offset-m3">
+    	<div class="panel ">
+            <div class="panel-heading">
+                <h4><%= t('.add_internal_order') %></h4>
+            </div>
+            <div class="panel-body">
+                  <%= render 'ordering/orders/form', internal: true %>  
+            </div>
+        </div>
+        <br>
+        <%= link_to t('.back'), production_board_path %>
+    </div>
+</div>

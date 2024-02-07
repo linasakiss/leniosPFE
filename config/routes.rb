@@ -513,6 +513,8 @@ Rails.application.routes.draw do
           patch 'update_production/:production_id', to: 'workorders#update_production', as: :update_production
           get 'deleted_workorders', to: 'workorders#deleted_workorders', as: :deleted_items
           get 'deleted_workorder', to: 'workorders#deleted_workorder', as: :deleted_item
+          get 'new_internal'
+          post 'create_internal_order'
         end
       end
 

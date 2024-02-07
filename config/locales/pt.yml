@@ -2409,6 +2409,8 @@ pt:
         success: Relatório de produção adicionado com sucesso
       create:
         notice: O.F Criado com sucesso!
+      create_internal_order:
+        internal_create_notice: Internal create notice
       destroy:
         alert: ocorreu um erro
         notice: A ordem de produção foi excluída com sucesso
@@ -2416,6 +2418,9 @@ pt:
         add_downtime: Intervalo
         add_production: Adicionar produção
         no_workorders: Nenhuma Ordem de Produção está pendente
+      new_internal:
+        add_internal_order: Add internal order
+        back: Retornar
       open_workorders:
         final_product_workorders: OFs externas
         internal_workorders: OFs internas

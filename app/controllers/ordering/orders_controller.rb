@@ -48,6 +48,7 @@ module Ordering
       @order = CustomPropertyDecorator.new(Order.new(internal: true))
       @workorders = @order.workorders.new(internal: true)
       @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
+      @path = new_internal_orders_path
     end
 
     def create
