@@ -134,7 +134,7 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
         html5QrCode.stop();
       } else { 
         html5QrCode.pause();
-        if(confirm(decodedText + " : Not Found in Leanios!")){
+        if(confirm(decodedText)){
           window.location.reload();  
         } else {
           window.location.reload();  
@@ -152,7 +152,7 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
         html5QrCode.stop();
       } else { 
         html5QrCode.pause();
-        if(confirm(decodedText + " : Batch Not Found in Leanios!")){
+        if(confirm(decodedText)){
           window.location.reload();  
         } else {
           window.location.reload();  

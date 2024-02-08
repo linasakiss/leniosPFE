@@ -9,7 +9,9 @@
     <h4><%= t('activerecord.models.batch') %> <%= @batch_group.number %></h4>
     <div class="action-box">
       <%= link_to icon('settings_overscan'), stock_operator_view_path, class: 'btn-floating'%>
-      <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch_group.label),method: :post, class: 'btn-floating'%>
+      <% if Quermes.active.last %>
+        <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch_group.label),method: :post, class: 'btn-floating'%>
+      <%end%>
     </div>
   </div>
   <div class="panel-body">
