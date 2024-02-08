@@ -559,6 +559,7 @@ Rails.application.routes.draw do
           resources :workorders
         end
         resources :machines
+        resources :sensors
         resources :workorders do
           member do
             post 'close_workorder'

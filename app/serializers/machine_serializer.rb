@@ -2,6 +2,7 @@ class MachineSerializer < ActiveModel::Serializer
   attributes :id, :uuid, :reference, :name, :description, :product_name, :user_name, :expiration_date
 
   has_many :workorders
+  has_many :sensors
 
   def product_name
     object.productions.first&.product&.name

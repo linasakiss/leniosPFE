@@ -42,7 +42,7 @@ module Manufacturing
     end
 
     def machine
-      @machine = Machine.find params[:id]
+      @machine = Machine.includes(workorders: %i[product order]).find(params[:id])
 
       render partial: 'machine'
     end

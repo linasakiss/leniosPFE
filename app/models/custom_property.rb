@@ -1,8 +1,9 @@
 class CustomProperty < ApplicationRecord
   validates :label, :field_type, :related_model, presence: true
   validates :label, uniqueness: true
+
   CUSTOM_PROPERTY_TYPES = [nil, 'integer', 'float', 'string', 'datetime', 'boolean'].freeze
-  RELATED_MODELS = [nil, 'Order', 'Product', 'Production', 'OperatorAllocation'].freeze
+  RELATED_MODELS = %w[Order Product Production Operations_Machine Operator_Allocation].freeze
 
   before_create :update_internal_name
   after_save :update_area_settings, if: :related_to_production?
@@ -25,8 +26,6 @@ class CustomProperty < ApplicationRecord
     boolean: 4,
     datetime: 5
   }
-
-  RELATED_MODELS = %w[Order Product Production Operations_Machine Operator_Allocation].freeze
 
   def update_internal_name
     self.internal_name = label.downcase.parameterize(separator: '_')

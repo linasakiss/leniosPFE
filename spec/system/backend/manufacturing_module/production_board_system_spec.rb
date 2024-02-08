@@ -34,6 +34,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
   end
 
   it 'enables me to add production without a workorder' do
+    seed_machine
     visit production_board_path
     click_link 'Ajouter une production'
 

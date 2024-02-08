@@ -8,6 +8,16 @@ module Api
         else
           render json: { errors: ot_count.errors.full_messages }, status: :unprocessable_entity
         end
+
+        machine = point_params.fetch(:machine_id, nil)
+        if machine
+          Delayed::Job.enqueue(OTCounterJob.new(@current_company.subdomain, machine))
+        else
+          machine_ids = point_params['_json']&.map { |point| point.fetch(:machine_id, nil) }&.compact&.uniq
+          machine_ids&.each do |machine_id|
+            Delayed::Job.enqueue(OTCounterJob.new(@current_company.subdomain, machine_id))
+          end
+        end
       end
 
       private

@@ -5,7 +5,7 @@ class WorkorderSerializer < ActiveModel::Serializer
   has_many :downtimes, serializer: DowntimeSerializer
 
   def product_name
-    object.product.name
+    object.product&.name
   end
 
   def product_ref
@@ -44,7 +44,7 @@ class WorkorderSerializer < ActiveModel::Serializer
     return unless instance_options[:template]&.to_sym == :show
 
     object.productions.map do |production|
-      [user_name: production.user.full_name, duration: production.duration, machine: production.machine.id, labor_time: production.labor_time]
+      [user_name: production.user&.full_name, duration: production.duration, machine: production.machine.id, labor_time: production.labor_time]
     end.flatten
   end
 

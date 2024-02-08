@@ -269,7 +269,7 @@ module OT
           mark_processed(point, 0)
         end
         sensor = @machine.sensors.find(sensor_id)
-        if @last_production.shift_id == @shift_id || @last_downtime&.shift_id == @shift_id || @last_production.shift_id.zero? || @last_downtime&.shift_id&.zero? # if we are working in the same shift
+        if @last_production.shift_id == @shift_id || @last_downtime&.shift_id == @shift_id || @last_production.shift_id&.zero? || @last_downtime&.shift_id&.zero? # if we are working in the same shift
           if point['counter_type'] == 'good_parts' # Good parts process
             process_good_parts(sensor, point_value, point)
           elsif point['counter_type'] == 'bad_parts' # Bad parts process
