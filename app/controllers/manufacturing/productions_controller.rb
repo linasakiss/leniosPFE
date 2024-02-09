@@ -76,7 +76,11 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(Production.new)
       @production.assign_attributes(production_params)
       if @production.save
-        redirect_to productions_path, notice: t('.notice')
+        if params[:redirect_to_board] == 'true'
+          redirect_to production_board_path, notice: t('.notice')
+        else
+          redirect_to productions_path, notice: t('.notice')
+        end
       else
         render :new
       end

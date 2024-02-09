@@ -47,6 +47,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     click_on id: 'submit-production'
 
+    visit '/productions'
+
     expect(page).to have_text(@product.name)
     expect(page).to have_text('1 500')
     expect(page).to have_text('2 h 30 m')

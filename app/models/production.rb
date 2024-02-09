@@ -69,6 +69,18 @@ class Production < ApplicationRecord
 
   before_destroy :update_workorder_produced_quantity_callback, :on_destroy_integrations_callbacks
 
+  def current_company
+    Company.find_by(subdomain: Apartment::Tenant.current)
+  end
+
+  after_update_commit do
+    broadcast_update_to("#{current_company.subdomain}/productions/#{id}", partial: 'manufacturing/machines/partials/production_details', target: "prod-#{id}", locals: {
+                          last_production: self,
+                          last_produced_quantity: attribute_before_last_save(:quantity),
+                          last_defective_quantity: attribute_before_last_save(:defective_quantity)
+                        })
+  end
+
   attr_accessor :old_workorder_id, :old_operation_id, :old_product_id, :old_quantity
 
   def store_old_workorder_id

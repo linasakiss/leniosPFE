@@ -1,0 +1,12 @@
+<%if @last_production.nil? %>
+    <div class="text-center mt-5 text-2xl">    
+        <%= t('.no_details') %>
+    </div> 
+<% else %>
+    <%= turbo_stream_from  "#{@current_company.subdomain}/productions/#{@last_production.id}" %>
+    <div id="prod-<%= @last_production.id %>">
+        <div class="grid grid-rows-2">    
+        <%= render 'manufacturing/machines/partials/production_details', last_production: @last_production%>
+        </div>
+    </div> 
+<% end %>

@@ -28,7 +28,6 @@
 
 <div class="row">
   <%= render 'open_workorders' %>
-
   <div id="machines-board" class="machines col m5 l7 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
     <h5 class="header border-b border-gray-200 dark:border-gray-500 bg-gray-200 dark:bg-darkelement dark:text-gray-200 0 py-5">
       <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
@@ -41,15 +40,14 @@
         <%= link_to icon('trending_down'), new_global_path(@machines, origin_path: production_board_path), remote: true, id: 'add-gloabal-downtime', class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-global_downtimes" %>
       </div>
     </h5>
-
     <div id="fullScreenBoard">
-      <%= turbo_frame_tag 'new_production_form' do %>
+      <%= turbo_frame_tag "machines-turbo-frame" do %>
         <% if Area.any? %>
           <div class="col lg:contents !px-0">
             <% Area.all.each do |area| %>
               <div class="flex flex-col items-center justify-center max-w-s  my-8 relative" id="<%= dom_id area %>">
                 <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
-                  <div class="max-w  bg-white rounded-lg shadow-lg text-center  dark:bg-gray-900 z-10">
+                  <div class="max-w  bg-white rounded-lg shadow-lg text-center  dark:bg-gray-900 z-10">   
                     <h3 class="font-bold tracking-wide text-gray-900 dark:text-white text-lg py-4">
                       <%= area.name %>
                     </h3>
@@ -57,24 +55,23 @@
                   </div>
 
                   <% area.machines.each do |machine| %>
-                    <%= turbo_frame_tag "machine_workorders", src: machine_production_board_path(machine), loading: :lazy %>
+                    <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine), loading: :lazy %>
                   <% end %>
                 </div>
               </div>
             <%end %>
           </div>
         <% end %>
-      <% end %>
-      <div class="flex flex-col items-center justify-center max-w-s px-4  my-8 relative">
-        <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
-          <% Machine.undeleted_machine.where(area_id: nil).order(:sort).each do |machine| %>
-            <%= turbo_frame_tag "machine_workorders", src: machine_production_board_path(machine), loading: :lazy %>
-          <% end %>
+        <div class="flex flex-col items-center justify-center max-w-s px-4  my-8 relative">
+          <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
+            <% Machine.undeleted_machine.where(area_id: nil).order(:sort).each do |machine| %>
+              <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine), loading: :lazy %>
+            <% end %>
+          </div>
         </div>
-      </div>
+      <% end %>
     </div>
   </div>
-
   <div class="panel done col s12 m3 l2 center-align full-height-scrollable-column">
     <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> <%= t('.done') %></h5>
     <div class="drop-column">

@@ -438,6 +438,7 @@ Rails.application.routes.draw do
           get 'energy_sensor', to: 'machines#energy_sensor', as: :panel_energy_sensor
           get 'machine_shape', to: 'machines#machine_shape', as: :panel_machine_shape
           get 'workorder_panel', to: 'machines#workorder_panel', as: :panel_workorder_panel
+          get 'quantity_control', to: 'machines#quantity_control', as: :panel_quantity_control
         end
       end
 

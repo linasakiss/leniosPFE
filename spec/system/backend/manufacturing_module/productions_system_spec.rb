@@ -54,4 +54,18 @@ RSpec.describe 'Productions management', type: :system do
     expect(page).to have_text(@operation_machine.machine.id)
     expect(page).to have_text('Supprimé')
   end
+
+  it 'enables me to view add product from production form' do
+    visit new_production_path
+
+    click_on 'add_product'
+
+    fill_in 'product[name]', with: 'prod1'
+
+    click_on 'OK'
+
+    visit '/products'
+
+    expect(page).to have_text('prod1')
+  end
 end

@@ -2213,12 +2213,15 @@ fr:
       partials:
         energy_sensor:
           no_details: Pas de détails
+        quantity_control:
+          no_details: No details
         workorder_panel:
           no_details: Pas de détails
       paths:
         panel_energy_sensor_machine_path: Capteur d'énergie
         panel_kpi_machine_path: Indicateur clé de performance
         panel_machine_shape_machine_path: Forme 3D du machine
+        panel_quantity_control_machine_path: Contrôle des quantités
         panel_ratio_consumed_energy_per_quantity_machine_path: Énergie consommée par quantité produite
         panel_sensor_value_machine_path: Valeurs des capteurs
         panel_workorder_panel_machine_path: Ordres de production

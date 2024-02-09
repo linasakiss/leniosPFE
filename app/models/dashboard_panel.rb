@@ -15,7 +15,7 @@ class DashboardPanel < ApplicationRecord
 
   def interval
     case path
-    when 'panel_workorder_panel_machine_path', 'panel_machine_shape_machine_path'
+    when 'panel_workorder_panel_machine_path', 'panel_machine_shape_machine_path', 'panel_quantity_control_machine_path'
       nil
     else
       60000

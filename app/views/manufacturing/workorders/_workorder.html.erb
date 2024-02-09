@@ -22,7 +22,7 @@
             data-target="countup-production-small.countedId" >
             <span class="text-sm font-semibold inline-block text-gray-400">
               <span id="prod-qty-<%= dom_id(workorder) %>"
-                data-controller="countup-production-small"
+                data-controller="countup"
                 data-count-prod="<%= workorder.produced_quantity %>"
                 data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_quantity %>" 
                 data-count-id="<%= "prod-qty-#{dom_id(workorder)}" %>"
@@ -65,7 +65,7 @@
             data-target="countup-production.countRemaining"
             data-target="countup-production.countId">
             <span id="remaining-qty-<%= dom_id(workorder) %>"
-              data-controller="countup-production"
+              data-controller="countup"
               data-count-remaining="<%= workorder.remaining %>"
               data-count-last-remaining="<%= local_assigns[:last_remaining_quantity] ? last_remaining_quantity : workorder.remaining %>" 
               data-count-id="<%= "remaining-qty-#{dom_id(workorder)}" %>">

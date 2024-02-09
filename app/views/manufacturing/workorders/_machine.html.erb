@@ -1,4 +1,4 @@
-<%= turbo_frame_tag 'machine_workorders' do %>
+<%= turbo_frame_tag "machine_workorders-'#{@machine.id}'" do %>
   <div class="machine-div col s12 m12 l6 overflow-visible" id="machine-<%= @machine.id %>">
     <div class="drop-column machine bg-gray-50 dark:bg-darkelement dark:!border dark:!border-darkborder shadow-lg rounded-xl overflow-visible">
       <div class="machine-header rounded-t-xl py-1 dark:!text-white overflow-visible">
@@ -42,15 +42,15 @@
           </div>
         <% end %>
         <% if @machine.workorders.blank? %>
-          <div class="mt-4">  
-            <%= render 'partials/subnav_link', path: new_production_path, text: t('.add_production'), icon_key: 'add_circle_outline' %>
-          </div>
-          <br><br>
-          <div class="center-align">
-            <%= icon('block', 'large grey-text') %>
-            <br>
-            <%= t('.no_workorders') %>
-          </div>
+          <div class="mt-4">
+              <%= link_to t('.add_production'), new_production_path(board_source: 'true', machine_id: @machine), class: "btn btn-small text-white",data: { turbo_frame: "machines-turbo-frame" }  %>
+              <br><br>
+              <div class="center-align">
+                <%= icon('block', 'large grey-text') %>
+                <br>
+                <%= t('.no_workorders') %>
+              </div>
+          <div>
         <% end %>
       </div>
     </div>

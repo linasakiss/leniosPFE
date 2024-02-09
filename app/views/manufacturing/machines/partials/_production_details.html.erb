@@ -1,0 +1,31 @@
+<div class="center-align row-span-1 mb-2">
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.number'), value: last_production.number || 0, format: :large %> 
+</div>
+<div class="grid grid-cols-4 mt-4">
+    <div class="center-align col-span-2">
+        <div data-target="countup.dashboardProducedQuantity" 
+            data-target="countup.qtyUp">
+            <span id="dashboardProducedQty-<%= dom_id(last_production) %>"
+                data-controller="countup" 
+                data-countup-dashboard-produced-quantity="<%= last_production.quantity %>" 
+                data-countup-dashboard-last-produced-quantity="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : last_production.quantity %>" 
+                data-countup-qty-up="<%= "dashboardProducedQty-#{dom_id(last_production)}" %>" 
+                class="text-3xl text-white">
+            </span>
+        </div>
+        <%= t('activerecord.attributes.production.quantity') %> 
+    </div>
+    <div class="center-align col-span-2">
+        <div data-target="countup.dashboardDefectiveQuantity" 
+            data-target="countup.defectiveQtyUp">
+            <span id="dashboardDefectiveQty-<%= dom_id(last_production) %>"
+                data-controller="countup" 
+                data-countup-dashboard-defective-quantity="<%= last_production.defective_quantity %>" 
+                data-countup-dashboard-last-defective-quantity="<%= local_assigns[:last_defective_quantity] ? last_defective_quantity : last_production.defective_quantity %>" 
+                data-countup-defective-qty-up="<%= "dashboardDefectiveQty-#{dom_id(last_production)}" %>" 
+                class="text-3xl">
+            </span>
+        </div>
+        <%= t('activerecord.attributes.production.defective_quantity') %>     
+    </div>
+</div> 
