@@ -38,6 +38,7 @@ class Machine < ApplicationRecord
   store_attributes :settings do
     downtime_threshold Integer, default: 15
     color String, default: ''
+    ot_counter_job_enqued Boolean, default: false
   end
 
   def set_default_panels

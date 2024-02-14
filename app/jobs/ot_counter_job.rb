@@ -6,6 +6,8 @@ class OTCounterJob
 
   def perform
     OT::ProcessOtCounter.new(@subdomain, @machine_id).call
+  ensure
+    Machine.find(@machine_id).update(ot_counter_job_enqued: false)
   end
 
   def max_attempts

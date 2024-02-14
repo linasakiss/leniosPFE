@@ -9,13 +9,26 @@ module Api
           render json: { errors: ot_count.errors.full_messages }, status: :unprocessable_entity
         end
 
-        machine = point_params.fetch(:machine_id, nil)
-        if machine
-          Delayed::Job.enqueue(OTCounterJob.new(@current_company.subdomain, machine))
+        machine_param_id = point_params.fetch(:machine_id, nil)
+        if machine_param_id
+          machine = Machine.find(machine_param_id)
+          return render json: { errors: "Machine ID not found in leanios: machine_id = #{machine_id}" }, status: :unprocessable_entity unless machine
+
+          unless machine.ot_counter_job_enqued
+            machine.update(ot_counter_job_enqued: true)
+            Delayed::Job.enqueue(OTCounterJob.new(@current_company.subdomain, machine_param_id))
+          end
+
         else
           machine_ids = point_params['_json']&.map { |point| point.fetch(:machine_id, nil) }&.compact&.uniq
           machine_ids&.each do |machine_id|
-            Delayed::Job.enqueue(OTCounterJob.new(@current_company.subdomain, machine_id))
+            machine = Machine.find(machine_id)
+            return render json: { errors: "Machine ID not found in leanios: machine_id = #{machine_id}" }, status: :unprocessable_entity unless machine
+
+            unless machine.ot_counter_job_enqued
+              machine.update(ot_counter_job_enqued: true)
+              Delayed::Job.enqueue(OTCounterJob.new(@current_company.subdomain, machine_id))
+            end
           end
         end
       end
