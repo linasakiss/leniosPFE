@@ -3,7 +3,7 @@ module Backend
     before_action :set_since_till_params, :set_machines
 
     def index
-      @sensors = Sensor.all.filtred_params(params)
+      @sensors = Sensor.all.filtred_params(params).order(:id)
     end
 
     def show
@@ -11,11 +11,12 @@ module Backend
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
       @sensors = ot_sensor.where_data(date_since, date_till, sensor_id: @sensor.id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(date_since, date_till, sensor_id: @sensor.id)
+      @flows = ot_sensor.where_data(date_since, date_till, sensor_id: @sensor.id) if @current_company.connected_factory
     end
 
     def new
-      @sensor = Sensor.new
-      @sensor.uuid = SecureRandom.uuid
+      @type = params[:type]
+      @sensor = Sensor.new(type: @type)
     end
 
     def create
@@ -38,10 +39,12 @@ module Backend
 
     def edit
       @sensor = Sensor.find(params[:id])
+      @type = params[:type] || @sensor.type
     end
 
     def update
       @sensor = Sensor.find(params[:id])
+      @type = params[:type] || @sensor.type
       if @sensor.update(sensor_params)
         redirect_to sensor_path
       else
@@ -49,11 +52,22 @@ module Backend
       end
     end
 
-    def sensor_params
-      params.require(:sensor).permit(:name, :machine_id, :uuid, :type, :sensor_type, :status)
-    end
-
     private
+
+    def sensor_params
+      type = params.dig(:sensor, :type) || params.dig(:flow, :type) || params.dig(:counter, :type) || params.dig(:energy, :type)
+      case type
+      when 'Counter'
+        params.require(:counter).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status)
+      when 'Flow'
+        params.require(:flow).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :conversion_coefficient, :counter_sensor_id)
+      when 'Energy'
+        params.require(:energy).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :unit)
+      else
+        # Default permitted attributes for the parent class
+        params.require(:sensor).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :unit)
+      end
+    end
 
     def set_since_till_params
       params[:till] = if params[:current]

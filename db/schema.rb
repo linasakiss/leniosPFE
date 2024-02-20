@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_01_29_105900) do
+ActiveRecord::Schema.define(version: 2024_02_19_191224) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -837,14 +837,16 @@ ActiveRecord::Schema.define(version: 2024_01_29_105900) do
   create_table "sensors", force: :cascade do |t|
     t.string "name"
     t.integer "machine_id"
-    t.string "uuid"
+    t.string "reference"
     t.string "type"
     t.string "sensor_type"
     t.string "status"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "ot_data", default: {}, null: false
+    t.jsonb "configs", default: "{}", null: false
     t.index ["machine_id"], name: "index_sensors_on_machine_id"
+    t.index ["reference"], name: "index_sensors_on_reference"
   end
 
   create_table "shifts", force: :cascade do |t|

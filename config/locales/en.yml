@@ -1310,10 +1310,10 @@ en:
       header:
         machine: Machine
         name: Name
+        reference: Tagname / reference
         sensor_type: Sensor type
         status: Status
         type: Type
-        uuid: Uuid
       index:
         add_sensor: Add sensor
         machine_id: Machine Id

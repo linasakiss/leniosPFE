@@ -13,6 +13,8 @@ module Timeseries
       @token = ENV.fetch('INFLUXDB_ADMIN_TOKEN')
       validate_client_db_params
       @client = InfluxDB2::Client.new(@host, @token,
+                                      bucket: @company_subdomain,
+                                      org: @org,
                                       precision: InfluxDB2::WritePrecision::SECOND, use_ssl: false)
     end
 
@@ -53,7 +55,7 @@ module Timeseries
         name: name,
         tags: { processed: 'false', speed: '0' }.merge(format_tags(data)),
         fields: format_measurements(data),
-        time: data[:timestamp] || Time.zone.now.to_i
+        time: data[:timestamp] || data[:t] || Time.zone.now.to_i
       }
     end
 
@@ -125,19 +127,19 @@ module Timeseries
     end
 
     def delete(uuid)
-      client_delete = InfluxDB2::Client.new(
-        @host,
-        @token,
-        bucket: @company_subdomain,
-        org: @org,
-        precision: InfluxDB2::WritePrecision::SECOND,
-        use_ssl: false
-      )
-
-      client_delete.create_delete_api.delete(
+      @client.create_delete_api.delete(
         DateTime.rfc3339('2022-02-03T04:05:06+07:00'),
         DateTime.rfc3339('2200-03-03T04:05:06+07:00'), # Hi Future! we are Amine & Rached from the past (year 2022) this message is for the people in 2199. Please update the time range to exceed 2200 in order to make this code working for the coming years
-        predicate: "\"uuid\" = \"#{uuid}\""
+        predicate: "\"_measurement\"=\"#{name}\" AND \"uuid\" = \"#{uuid}\""
+      )
+    end
+
+    # new method for delete without uuid and using the standard opc-ua payload values: [:id, :v, :t]
+    def delete_point(point)
+      @client.create_delete_api.delete(
+        DateTime.rfc3339('2022-02-03T04:05:06+07:00'),
+        DateTime.rfc3339('2200-03-03T04:05:06+07:00'), # Hi Future! we are Amine & Rached from the past (year 2022) this message is for the people in 2199. Please update the time range to exceed 2200 in order to make this code working for the coming years
+        predicate: "\"_measurement\"=\"#{name}\"  AND \"t\" = \"#{point['t']}\" AND \"id\" = \"#{point['id']}\""
       )
     end
 

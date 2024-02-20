@@ -1310,10 +1310,10 @@ fr:
       header:
         machine: Machine
         name: Nom
+        reference: Tagname / reference
         sensor_type: Type de capteur
         status: Etat
         type: Type
-        uuid: Uuid
       index:
         add_sensor: Ajouter capteur
         machine_id: Id de la machine

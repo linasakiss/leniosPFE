@@ -1,0 +1,13 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4>Data </h4>
+  </div>
+  <div class="panel-body center-align">
+    <div class="grid grid-cols-2">
+
+      <%= component :info_caption, attribute: 'Last Value', value: @sensor.last_value %>
+      <%= component :info_caption, attribute: 'Totalizer Counter', value: @sensor.total_count %>
+    </div>
+    
+  </div>
+</div>

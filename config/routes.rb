@@ -578,6 +578,7 @@ Rails.application.routes.draw do
         # OT endpoints
         post 'ot/counter', to: 'otcount#create', as: :create_ot_counter_points
         post 'ot/sensor', to: 'otsensor#create', as: :create_ot_sensor_points
+        post 'ot/flow', to: 'otflow#create', as: :create_ot_flow_points
         get 'ot/counter', to: 'otcount#create'
         get 'ot/sensor', to: 'otsensor#create'
         post 'ot/energy', to: 'otenergy#create', as: :create_ot_energy_points

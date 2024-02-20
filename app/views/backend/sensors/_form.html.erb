@@ -3,7 +3,7 @@
   <%= bc_link t('backend.breadcrumb.list_sensor'), sensors_path %>
   <%= bc_link t('backend.breadcrumb.add_sensor'), new_sensor_path %>
 <% end %>
-<%= form_for [@sensor] do |f| %>
+<%= form_with(model: @sensor, url: path) do |f| %>
     <% if @sensor.errors.any? %>
         <div id="error_explanation">
             <h2><%= pluralize(@sensor.errors.count, "error") %> prohibited this app from being saved:</h2>
@@ -27,20 +27,61 @@
                         <%= f.label :name %>
                         <%= f.text_field :name%>
                     </div>
+                    <div class="input-field" >
+                        <i class="material-icons prefix">sensors</i>
+                        <%= f.label :reference %>
+                        <%= f.text_field :reference %>
+                    </div>
             
                 </div>
                 <div id="machine_id">
                     <%= f.label :machine_id %>
                     <%= f.collection_select :machine_id, @machines, :id, :name, prompt: true %>
                 </div>
-                <div>
-                <%= f.label :choose_a_type %>
-                <%= f.select(:type , Sensor::TYPES, selected: @sensor.type) %>
-                </div>
-                 <div>
-                    <%= f.label  :choose_a_sensor_type %>
-                    <%= f.select(:sensor_type ,Sensor::SENSOR_TYPES, selected: @sensor.sensor_type) %>
-                </div>
+                
+                <%= turbo_frame_tag 'sensor_fields', data: { controller: 'navigate' } do %>
+                    <div>
+                        <%= f.label :choose_a_type %>
+                        <%= f.select(:type , Sensor::TYPES, { selected: @type || @sensor.type }, { data: { action: 'change->navigate#to', url: new_sensor_path, param_key: 'type' } })  %>
+                    </div>
+
+                    <% case @type %>
+                    <% when 'Flow' %>
+                        <div id="machine_id">
+                            <%= f.label :counter_sensor_id %>
+                            <%= f.collection_select :counter_sensor_id, Counter.all, :id, :name, prompt: true %>
+                        </div>
+                        <div class="input-field mt-6" >
+                            <i class="material-icons prefix">calculate</i>
+                            <%= f.label :conversion_coefficient, class: 'active' %>
+                            <%= f.number_field :conversion_coefficient, step: :any %>
+                        </div>
+                    <% when 'Counter' %>
+                        <div>
+                            <%= f.label  :choose_a_sensor_type %>
+                            <%= f.select(:sensor_type ,Counter::SENSOR_TYPES, selected: @sensor.sensor_type) %>
+                        </div>
+                    <% when 'Energy' %>
+                        <div>
+                            <%= f.label  :choose_a_sensor_type %>
+                            <%= f.select(:sensor_type ,Energy::SENSOR_TYPES, selected: @sensor.sensor_type) %>
+                        </div>
+                        <div class="input-field mt-6" >
+                            <i class="material-icons prefix">reorder</i>
+                            <%= f.label :unit, class: 'active' %>
+                            <%= f.text_field :unit %>
+                        </div>
+                    <% else %>
+                        <div class="input-field mt-6" >
+                            <i class="material-icons prefix">reorder</i>
+                            <%= f.label :unit, class: 'active' %>
+                            <%= f.text_field :unit %>
+                        </div>
+                        
+                    <% end %>
+
+                
+                <% end %>
                 <div class="actions">
                     <%= f.submit class: 'btn submit-transction-form' %>
                 </div>
