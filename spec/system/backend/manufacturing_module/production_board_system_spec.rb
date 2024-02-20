@@ -91,6 +91,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     visit production_board_path
+    sign_in @user
     # to improve the manual launch of the machine in the future
     within find('.machines') do
       find('#stop-suspend-production').click
