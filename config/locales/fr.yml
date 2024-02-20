@@ -2611,6 +2611,7 @@ fr:
         back: Vers les details de la commande
         edit_order: Modifier la commande
       form:
+        add_customer: Ajouter un client
         choose_collaborator: Choisissez un Collaborateur
         choose_customer: Choisir un Client
         custom_properties: Champs personnalisés

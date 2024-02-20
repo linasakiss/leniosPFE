@@ -72,4 +72,18 @@ RSpec.describe 'Orders Management', type: :system, js: true do
 
     expect(page).to_not have_text(order.beautiful_number)
   end
+
+  it 'enables me to add customer from orders form' do
+    visit new_order_path
+
+    click_on 'add_customer'
+
+    fill_in 'customer[name]', with: 'company1'
+
+    click_on 'OK'
+
+    visit '/customers'
+
+    expect(page).to have_text('company1')
+  end
 end

@@ -2611,6 +2611,7 @@ en:
         back: Go to order details
         edit_order: Edit order
       form:
+        add_customer: Add a customer
         choose_collaborator: Choose Collaborator
         choose_customer: Choose Customer
         custom_properties: Custom Properties

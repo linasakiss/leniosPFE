@@ -2611,6 +2611,7 @@ de:
         back: Zurück
         edit_order: Bestellung ändern
       form:
+        add_customer: Kunde hinzufügen
         choose_collaborator: Wählen Sie einen Mitarbeiter
         choose_customer: Wählen Sie einen Kunden
         custom_properties: Benutzerdefinierte Felder

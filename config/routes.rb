@@ -376,7 +376,12 @@ Rails.application.routes.draw do
 
     # Ordering : Orders Management
     scope module: :ordering do
-      resources :customers
+      resources :customers do
+        collection do
+          get 'new_inplace'
+          post 'inplace_create'
+        end
+      end
       resources :customers_imports, only: %i[new create]
       resources :orders_imports, only: %i[new create]
       resources :orders do

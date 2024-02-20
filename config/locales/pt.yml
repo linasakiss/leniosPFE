@@ -2611,6 +2611,7 @@ pt:
         back: Ir para detalhes do pedido
         edit_order: Editar pedido
       form:
+        add_customer: Adicionar um cliente
         choose_collaborator: Escolha um colaborador
         choose_customer: Escolha um cliente
         custom_properties: Os campos personalizados

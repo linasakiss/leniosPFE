@@ -10,6 +10,23 @@ module Ordering
       @customer = Customer.new
     end
 
+    def new_inplace
+      @turbo_frame = params[:turbo_frame]
+      @redirect_path = params[:redirect_path]
+      @customer = Customer.new
+    end
+
+    def inplace_create
+      @customer = Customer.new(customer_params)
+      @turbo_frame = params[:turbo_frame]
+      @redirect_path = params[:redirect_path]
+      if @customer.save
+        redirect_to params[:redirect_path]
+      else
+        render :new_inplace
+      end
+    end
+
     def create
       @customer = Customer.new(customer_params)
       if @customer.save
