@@ -14,6 +14,7 @@ module Stock
 
     def show
       @batch = Batch.find params[:id]
+      @url = Printer.find(@batch.printer_id)&.url if @batch.printer_id
     end
   end
 end

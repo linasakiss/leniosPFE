@@ -8,6 +8,7 @@ class Batch < ApplicationRecord
   has_many :allocated_products, dependent: :destroy
 
   belongs_to :product
+  belongs_to :printer, optional: true
   belongs_to :supplier, optional: true
   belongs_to :batch_group, optional: true
 

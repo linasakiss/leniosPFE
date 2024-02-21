@@ -1,6 +1,7 @@
 class Printer < ApplicationRecord
   belongs_to :printed_by, polymorphic: true
   validates :name, presence: true
+  validates :url, presence: true
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

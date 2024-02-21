@@ -22,6 +22,7 @@ module Stock
     def create_transaction
       @transaction = current_user.transactions.new(transaction_params)
       @transaction.batch.product = @transaction.product if @transaction.batch
+      @transaction.batch.printer_id = @transaction.warehouse.printers.first.id if @transaction.warehouse.printers&.any?
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
 
       Transaction.transaction do

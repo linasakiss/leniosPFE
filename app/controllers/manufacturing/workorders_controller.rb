@@ -222,9 +222,11 @@ module Manufacturing
 
     def add_packaging
       packaging = Packaging.find(params[:packaging_id])
-      @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id, number: Batch.number_from_id)
+      machine = Machine.find(params[:machine_id])
+      printer = machine&.printers&.first
+      @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id, number: Batch.number_from_id, printer_id: printer&.id)
       if @batch.save
-        redirect_to batches_path, notice: t('.notice')
+        redirect_to batch_path(@batch), notice: t('.notice')
       else
         render :new
       end

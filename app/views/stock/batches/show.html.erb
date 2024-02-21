@@ -7,12 +7,14 @@
 <div class="panel">
   <div class="panel-heading" >
     <h4><%= t('activerecord.models.batch') %> <%= @batch.number %></h4>
-      <div class="action-box">
+    <div class="action-box">
       <% if Quermes.active.last %>
         <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch.label),method: :post, class: 'btn-floating'%>
+      <% else %>
+        <%= link_to icon('print'), @url , method: :post, class: 'btn-floating' %>
       <% end %>
       <%= link_to icon('settings_overscan'), stock_operator_view_path, class: 'btn-floating'%>
-      </div>
+    </div>
   </div>
   <div class="panel-body">
     <div class="row">

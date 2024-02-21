@@ -40,7 +40,7 @@ module Backend
     end
 
     def printer_params
-      params.require(:printer).permit(:name, :uuid, :printed_by_id, :printed_by_type)
+      params.require(:printer).permit(:name, :url, :uuid, :printed_by_id, :printed_by_type)
     end
   end
 end

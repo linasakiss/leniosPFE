@@ -163,6 +163,7 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.bigint "batch_group_id"
     t.string "code"
     t.string "foreign_number"
+    t.string "printer_id"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -398,8 +399,8 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.boolean "deleted", default: false
     t.string "reference"
+    t.boolean "deleted", default: false
     t.index ["reference"], name: "index_functions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
   end
 
@@ -716,6 +717,7 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "printed_by_type"
     t.bigint "printed_by_id"
+    t.string "url"
     t.index ["printed_by_type", "printed_by_id"], name: "index_printers_on_printed_by"
     t.index ["uuid"], name: "index_printers_on_uuid"
   end
