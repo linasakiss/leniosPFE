@@ -9,7 +9,7 @@ module Timeseries
       'ot_flow'
     end
 
-    def where_production(production, _params = {})
+    def where_production(production)
       where_data(production.date - production.duration.hours, production.date)
     end
 

@@ -52,7 +52,7 @@ module OT
     end
 
     def delete_point(point)
-      Rails.logger.debug @ot_flow_client.delete_point(point)
+      @ot_flow_client.delete_point(point)
     end
 
     def mark_processed(point)

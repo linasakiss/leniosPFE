@@ -54,7 +54,7 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
   driver
 end
 
-Capybara.default_max_wait_time = 10
+Capybara.default_max_wait_time = 5
 Capybara.server = :puma
 Capybara.configure do |config|
   config.server_port = 9887 + ENV['TEST_ENV_NUMBER'].to_i

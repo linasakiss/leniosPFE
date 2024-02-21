@@ -36,6 +36,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
   it 'enables me to add production without a workorder' do
     seed_machine
     visit production_board_path
+    sign_in @user
     click_link 'Ajouter une production'
 
     fill_in 'production[quantity]', with: 1500
@@ -133,6 +134,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
 
     click_button 'commit'
+    sign_in @user
 
     expect(page).to have_text('Commande interne a été ajouté avec succèss')
 
@@ -154,7 +156,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[workorders_attributes][0][quantity]', with: '500000'
 
     click_button 'commit'
-    sleep(1)
+    sign_in @user
 
     within '.internal-workorders-cards' do
       # find('#edit_workorder').click
@@ -181,12 +183,13 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
     click_button 'commit'
+
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    sign_in @user
+    @user.add_role(:administrator)
     find('.internal')
 
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      find("##{dom_id(Workorder.last)}").click
-      sleep(1)
-    end
+    find("##{dom_id(Workorder.last)}").click
 
     click_on 'delete', wait: 3
     accept_alert
@@ -201,7 +204,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   it 'prevent users to delete product that has a workorder' do
     visit products_path
-
+    sign_in @user
+    Apartment::Tenant.switch! @current_company.subdomain
+    @user.add_role(:administrator)
     click_on 'delete', wait: 3
     accept_alert
 
@@ -216,7 +221,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     visit products_path
-
+    sign_in @user
+    Apartment::Tenant.switch! @current_company.subdomain
+    @user.add_role(:administrator)
     click_on 'delete', wait: 3
     accept_alert
 
@@ -229,7 +236,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       @order.workorders.destroy_all
     end
     seed_production(product_id: @product.id)
-
+    sign_in @user
+    Apartment::Tenant.switch! @current_company.subdomain
+    @user.add_role(:administrator)
     click_on 'delete', wait: 3
     accept_alert
 
@@ -242,7 +251,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       DemandLineItem.new(product_id: @product.id, quantity: 215, order_id: @order.id).save
       @order.workorders.destroy_all
     end
-
+    sign_in @user
+    Apartment::Tenant.switch! @current_company.subdomain
+    @user.add_role(:administrator)
     click_on 'delete', wait: 3
     accept_alert
 
@@ -259,6 +270,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     fill_in 'order[workorders_attributes][0][quantity]', with: '5000'
 
     click_button 'commit'
+    sign_in @user
 
     within '.internal-workorders-cards' do
       click_on @product.name
@@ -272,7 +284,7 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     end
 
     click_button 'commit'
-
+    sign_in @user
     within '#pending-workorders' do
       expect(page).to have_text('3 000')
       expect(page).to have_text('2 000')

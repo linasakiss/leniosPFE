@@ -29,6 +29,8 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       click_on 'commit'
     end
 
+    sign_in @user
+
     # Expectations by first order
     expect(page).to have_text('Commande a été ajoutée avec succès')
 
@@ -51,6 +53,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     # Second Order
 
     visit new_order_path
+    sign_in @user
 
     select @customers[1].name, from: 'order[customer_id]'
     select @order_user.full_name, from: 'order[ordered_by_id]'
@@ -61,19 +64,19 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     within '.actions' do
       click_on 'commit'
     end
+    sign_in @user
 
     # Expectations by second Order
     expect(page).to have_text('Commande a été ajoutée avec succès')
 
     visit board_orders_path
-    wait_for_ajax
-    using_wait_time 5 do
-      within '.pending-cards' do
-        Apartment::Tenant.switch!(@current_company.subdomain)
-        expect(Order.last.customer.name).to eq(@customers[1].name)
-        expect(Order.last.beautiful_number).to eq('0002')
-        expect(page).to have_text(I18n.l(Time.zone.now + 10.days, format: '%d %b').upcase)
-      end
+    sign_in @user
+
+    within '.pending-cards' do
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      expect(Order.last.customer.name).to eq(@customers[1].name)
+      expect(Order.last.beautiful_number).to eq('0002')
+      expect(page).to have_text(I18n.l(Time.zone.now + 10.days, format: '%d %b').upcase)
     end
 
     Apartment::Tenant.switch(@current_company.subdomain) do

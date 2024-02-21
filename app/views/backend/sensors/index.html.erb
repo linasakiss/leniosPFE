@@ -34,7 +34,7 @@
                 <% end %>
               </div>
                 <span class="card-title"><%=link_to sensor.name, sensor_url(sensor)%></span>
-                <p><%= t('.machine_id') %>: <%= sensor.machine_id %> | <%= sensor.machine.name %> </p>
+                <p><%= t('.machine_id') %>: <%= sensor.machine_id %> | <%= sensor.machine&.name %> </p>
               </div>
               <div class="card-action">
                 <%= link_to t('.view_details'), sensor_path(sensor) %> 

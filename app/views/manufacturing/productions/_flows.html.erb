@@ -1,0 +1,12 @@
+<% if @flow_points&.any? %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4>Flow </h4>
+    </div>
+    
+    <div class="panel-body center-align">
+      <%= area_chart @flow_points.map { |point| [Time.zone.parse(point['_time']).to_s, point['_value']]}.sort_by{ |timestamp, value| timestamp}, title: "Flow", height: '250px', points: false, discrete: false, min: @flow_points&.map {|point| point['_value']}&.min&.floor, max: @flow_points&.map {|point| point['_value']}&.max&.ceil %>
+    </div>
+  </div>
+<% end %>
+

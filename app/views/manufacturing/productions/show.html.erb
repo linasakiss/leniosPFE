@@ -143,8 +143,9 @@
 
 <%= render 'consumed_articles' %>
 <%= render 'wastes' %>
+<%= render 'flows' %>
 <%= render 'sensors' if @current_company.connected_factory %>
-<%= render 'energy' if @current_company.connected_factory %>
+<%= render 'energy' if @current_company.connected_factory && @sorted_energy_consumptions_datapoints&.any? %>
 
 <% if false %>
   <!-- Revoir code apres ajout des productions -->

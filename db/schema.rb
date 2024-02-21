@@ -399,8 +399,8 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "reference"
     t.boolean "deleted", default: false
+    t.string "reference"
     t.index ["reference"], name: "index_functions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
   end
 
