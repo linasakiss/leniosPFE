@@ -35,7 +35,7 @@
               <td><%= I18n.l(production.started_at, format: :short) %></td>
               <td><%= production.translated_date %></td>
               <td><%= formatted_number production.quantity %></td>
-              <td><%= production.total_weight.round(4) %></td>
+              <td><%= production.total_weight&.round(4) %></td>
               <td><%= production.human_readable_duration %></td>
               <td><%= production.user&.full_name %></td>
               <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
