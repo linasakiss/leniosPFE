@@ -54,7 +54,7 @@
                     <%= link_to icon('groups'), operator_allocations_path(shift_id: Shift.current&.id, area_id: area.id),class: 'btn-small btn-floating absolute top-8 right-8' %>
                   </div>
 
-                  <% area.machines.each do |machine| %>
+                  <% area.machines.order(:sort).each do |machine| %>
                     <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine), loading: :lazy %>
                   <% end %>
                 </div>

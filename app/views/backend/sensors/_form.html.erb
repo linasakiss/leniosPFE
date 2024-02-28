@@ -56,6 +56,11 @@
                             <%= f.label :conversion_coefficient, class: 'active' %>
                             <%= f.number_field :conversion_coefficient, step: :any %>
                         </div>
+                        <div class="input-field mt-6" >
+                            <i class="material-icons prefix">calculate</i>
+                            <%= f.label :downtime_deadband, class: 'active' %>
+                            <%= f.number_field :downtime_deadband, step: :any %>
+                        </div>
                     <% when 'Counter' %>
                         <div>
                             <%= f.label  :choose_a_sensor_type %>

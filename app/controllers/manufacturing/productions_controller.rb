@@ -37,7 +37,7 @@ module Manufacturing
       @sensors = ot_sensor.where_production(@production, machine_id: @production.machine_id)&.group_by { |point| point['sensor_name'] } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
       ot_flow = Timeseries::OtFlow.new(@current_company.subdomain)
-      @flow_points = ot_flow.where_production(@production) if @current_company.connected_factory
+      @flow_points = ot_flow.where_production(@production, id: @machine.flow_sensor&.reference) if @current_company.connected_factory
     end
 
     def user_for_paper_trail

@@ -56,6 +56,10 @@ class Machine < ApplicationRecord
                       .distinct.where('operator_allocations.from <= ? AND operator_allocations.to > ?', Time.current, Time.current)
   end
 
+  def flow_sensor
+    sensors.where(type: 'Flow')&.first
+  end
+
   def downtime_threshold_in_hours
     (downtime_threshold.to_f / 60)
   end

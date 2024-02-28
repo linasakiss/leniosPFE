@@ -61,7 +61,7 @@ module Backend
       when 'Counter'
         params.require(:counter).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status)
       when 'Flow'
-        params.require(:flow).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :conversion_coefficient, :counter_sensor_id)
+        params.require(:flow).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :conversion_coefficient, :counter_sensor_id, :downtime_deadband)
       when 'Energy'
         params.require(:energy).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :unit)
       else

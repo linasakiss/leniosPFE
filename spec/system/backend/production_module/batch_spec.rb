@@ -13,6 +13,9 @@ RSpec.describe 'Batch management ', type: :system, js: true do
 
   it 'Add batch' do
     visit production_board_path(@workorder)
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
     click_on 'airplay'
     click_on 'play_arrow'
     click_on 'add'

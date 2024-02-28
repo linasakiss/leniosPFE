@@ -9,6 +9,7 @@ class Flow < Sensor
 
   store_attributes :configs do
     conversion_coefficient Float, default: 1
+    downtime_deadband Float, default: 0
     counter_sensor_id Integer, default: nil
   end
 end

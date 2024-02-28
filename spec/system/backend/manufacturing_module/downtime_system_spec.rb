@@ -16,6 +16,8 @@ RSpec.describe 'Downtime issue management', type: :system, js: true do
 
   it 'enables me to create forgery downtime' do
     visit production_board_path
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
     within find('.machine-header', match: :first) do
       click_on 'trending_down'
     end
