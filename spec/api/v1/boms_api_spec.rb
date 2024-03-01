@@ -15,9 +15,9 @@ describe '/api/v1/boms', type: :request do
   let(:token) { @app.access_token }
 
   describe '#create' do
-    let!(:bom1) { OpenStruct.new(id: 1, name: 'milk', sequence: 5, reference: 'm1', proportion: 0.6, unit: 'L', code: 'milk 1.0.2.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
-    let!(:bom2) { OpenStruct.new(id: 2, name: 'egg', sequence: 10, reference: 'e1', proportion: 5.0, unit: 'pcs', code: 'egg 1.89.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
-    let!(:bom3) { OpenStruct.new(id: 3, name: 'flour', sequence: 15, reference: 'f1', proportion: 0.8, unit: 'KG', code: 'flour 0.1.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom1) { OpenStruct.new(id: 1, name: 'milk', sequence: nil, reference: 'm1', proportion: 0.6, unit: 'L', code: 'milk 1.0.2.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom2) { OpenStruct.new(id: 2, name: 'egg', sequence: nil, reference: 'e1', proportion: 5.0, unit: 'pcs', code: 'egg 1.89.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom3) { OpenStruct.new(id: 3, name: 'flour', sequence: nil, reference: 'f1', proportion: 0.8, unit: 'KG', code: 'flour 0.1.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
 
     it 'Creates a BoM' do
       bom_params = [

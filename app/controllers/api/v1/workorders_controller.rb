@@ -19,8 +19,8 @@ module Api
       def create
         product = Product.find_by(reference: workorder_params[:product_ref]) if workorder_params[:product_ref]
 
-        if params[:order].present? && order_params[:order_ref].present?
-          order = Order.find_or_initialize_by(reference: order_params[:order_ref])
+        if params[:order].present? && order_params[:reference].present?
+          order = Order.find_or_initialize_by(reference: order_params[:reference])
           customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
 
           order.duedate = order_params[:duedate] if order_params[:duedate]
@@ -50,8 +50,8 @@ module Api
       def update
         product = Product.find_by(reference: workorder_params[:product_ref]) if workorder_params[:product_ref]
 
-        if params[:order].present? && order_params[:order_ref].present?
-          order = Order.find_by(reference: order_params[:order_ref])
+        if params[:order].present? && order_params[:reference].present?
+          order = Order.find_or_create_by(reference: order_params[:reference])
           customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
 
           order.duedate = order_params[:duedate] if order_params[:duedate]
@@ -118,7 +118,7 @@ module Api
       def order_params
         params.require(:order).permit(
           :step,
-          :order_ref,
+          :reference,
           :duedate,
           :number,
           :note,

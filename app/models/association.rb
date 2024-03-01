@@ -13,7 +13,6 @@ class Association < ApplicationRecord
   validates :proportion, presence: true
   # validates :proportion, numericality: { greater_than: 0 }
   # validates :unit, inclusion: { in: DEFAULT_UNITS }
-  before_create :increment_sequence
 
   after_commit :update_type, on: :create
 

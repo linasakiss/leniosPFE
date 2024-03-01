@@ -55,7 +55,7 @@ describe '/api/v1/workorders', type: :request do
             "duedate": order_2.duedate,
             "number": order_2.number,
             "customer_ref": order_2.customer_ref,
-            "order_ref": order_2.order_ref,
+            "reference": order_2.order_ref,
             "internal": order_2.internal,
             "note": order_2.note
           }, workorder: {
