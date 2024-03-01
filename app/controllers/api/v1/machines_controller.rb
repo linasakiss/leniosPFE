@@ -27,7 +27,7 @@ module Api
       end
 
       def update
-        @machine = Machine.undeleted_machine.includes(workorders: :product).smart_find(params[:id])
+        @machine = Machine.undeleted_machine.includes(workorders: :product).find_by(reference: params[:id])
         if @machine.update(machine_params)
           render json: @machine, status: :ok
         else
