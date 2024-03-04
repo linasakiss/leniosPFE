@@ -1,6 +1,8 @@
 module Api
   module V1
     class WorkordersController < ApiController
+      before_action :set_workorder, only: %i[show update close_workorder destroy]
+      before_action :set_product, only: %i[create update]
       def index
         @workorders = Workorder.all.limit(100)
         render json: @workorders, status: :ok
@@ -17,8 +19,6 @@ module Api
       end
 
       def create
-        product = Product.find_by(reference: workorder_params[:product_ref]) if workorder_params[:product_ref]
-
         if params[:order].present? && order_params[:reference].present?
           order = Order.find_or_initialize_by(reference: order_params[:reference])
           customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
@@ -38,7 +38,7 @@ module Api
         else
           @workorder = Workorder.new(workorder_params.except(:product_ref))
         end
-        @workorder.product_id = product.id if product.present?
+        @workorder.product_id = @product.id if @product.present?
 
         if @workorder.save
           render json: @workorder, status: :ok
@@ -48,8 +48,6 @@ module Api
       end
 
       def update
-        product = Product.find_by(reference: workorder_params[:product_ref]) if workorder_params[:product_ref]
-
         if params[:order].present? && order_params[:reference].present?
           order = Order.find_or_create_by(reference: order_params[:reference])
           customer = Customer.find_by(reference: order_params[:customer_ref]) if order_params[:customer_ref]
@@ -64,13 +62,10 @@ module Api
 
           return render json: { errors: order.errors }, status: :unprocessable_entity unless order.valid?
 
-          @workorder = order.workorders.find_by(reference: params[:id])
-        else
-          @workorder = Workorder.find_by(reference: params[:id])
         end
         return render json: { error: 'Workorder-not-found' }, status: :unprocessable_entity unless @workorder
 
-        @workorder.product_id = product.id if product.present? && @workorder.product_id != product.id
+        @workorder.product_id = @product.id if @product.present? && @workorder.product_id != @product.id
         if @workorder.update(workorder_params.except(:product_ref))
           render json: @workorder, status: :ok
         else
@@ -79,7 +74,6 @@ module Api
       end
 
       def close_workorder
-        @workorder = Workorder.find_by(reference: params[:id])
         if @workorder.nil?
           error_info = { error: 'workorder-not-found' }
           render json: error_info.to_json, status: :not_found
@@ -125,6 +119,18 @@ module Api
           :internal,
           :customer_ref
         )
+      end
+
+      def set_workorder
+        @workorder = Workorder.find_by(reference: params[:id])
+        render json: { error: 'workorder-not-found' }, status: :not_found unless @workorder
+      end
+
+      def set_product
+        return unless workorder_params[:product_ref]
+
+        @product = Product.find_by(reference: workorder_params[:product_ref])
+        render json: { error: 'product-not-found' }, status: :not_found unless @product
       end
     end
   end

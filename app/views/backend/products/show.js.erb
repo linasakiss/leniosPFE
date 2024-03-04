@@ -1,13 +1,11 @@
+history.pushState(null, "seite 2", "<%= @product.id %>");
 $('#loading-bar').addClass('hide');
 $("#js-browsable-content").html("<%= j render 'product_overview' %>");
 $('span.breadcrumb').html("<%= @product.name %>");
-$('.tabs').tabs();
-$('.tooltipped').tooltip();
 jQuery(".best_in_place").best_in_place();
 $('.dropdown-trigger-stock').dropdown({
   container: $('#test3')
 });
-history.pushState(null, "seite 2", "<%= @product.id %>");
 
 var zoom = 1;
 
@@ -21,4 +19,5 @@ $('.zoom-out').on('click', function(){
     $('.zoom-target').css('transform', 'scale(' + zoom + ') translateY(-' + zoom * 150 + 'px)');
 });
 
-
+$('.tabs').tabs();
+$('.tooltipped').tooltip();

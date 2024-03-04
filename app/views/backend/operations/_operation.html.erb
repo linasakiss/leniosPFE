@@ -3,7 +3,7 @@
     <%= icon('settings', 'left') %>
     <strong><%= operation&.name %></strong>
     <% if user_has_role_admin? %>
-      <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+      <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
         <i class="material-icons">edit</i>
       <% end %>
     <% end %>
@@ -26,20 +26,20 @@
   <% end %>
 <% end %>
 
+
 <ul class="collapsible">
   <li class="<%= 'active' if operation.operations_machines.any? %>">
     <div class="collapsible-header relative lg-indigo-100 border !border-indigo-500"><i class="material-icons">splitscreen</i>
       <%= operation.name %> (<%= operation.step %>)
       <% if user_has_role_admin? %>
          <% if operation.document.attached? %>
-           <%= link_to preview_pdf_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-12 top-2 btn-floating btn-flat  btn-small float-right text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') do %>
-              <i class="material-icons">picture_as_pdf</i>
-            <%end%>
+
+           <%= link_to icon('picture_as_pdf'), preview_pdf_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'absolute right-24 top-4 float-right !bg-none bg-white !text-blue-800  modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
          <%end%>
-          <%= link_to edit_product_operation_path(operation.product, operation), remote: true, class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+          <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
             <i class="material-icons">edit</i>
           <% end %>
-          <%= link_to product_operation_path(operation.product, operation), method: :delete, data: { confirm: t('.confirm_delete') }, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
+          <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
             <i class="material-icons">delete</i>
           <% end %>
     <% end %>
@@ -61,12 +61,11 @@
 </ul>
 <div class="flex gap-1 h-10 mt-1 mb-4 text-white ">
   <% if operation.first? %>
-    <%= link_to new_association_path(product_id: operation.product.id), remote: true, class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase modal-trigger flex-auto" do %>
+    <%= link_to new_product_association_path(product.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase flex-auto" do %>
       <%= t('.add_consumable') %>
     <% end %>
   <% end %>
-  
-  <%= link_to new_product_operation_path(operation.product, step: operation.step + 1), remote: true, class: "bg-indigo-600 modal-trigger hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase modal-trigger flex-auto", "data-target": "modal-operation" do %>
+  <%= link_to new_product_bom_operation_path(operation.product, @bom, step: operation.step + 1, parent_product_id: @product.id, parent_bom_id: @bom.id), class: "bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase flex-auto" do %>
     <%= t('.add_operation')%>
   <% end %>
 </div>

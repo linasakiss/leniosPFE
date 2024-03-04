@@ -54,9 +54,27 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(@production)
       @origin_path = params[:origin_path]
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
-      # @workorder.product.final_product_associations.where(wastable: true).each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0) }
-      @workorder.product.final_product_associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
-      @workorder.product.final_product_associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
+      @user = User.undeleted_user.find(params[:user_id]) if params[:user_id]
+      @production.user = @user
+
+      @boms = @workorder.product&.boms&.active_bom
+      @selected_bom = if @boms&.active_bom&.count&. > 1
+                        @workorder.product&.default_bom
+                      else
+                        @boms.active_bom&.first
+                      end
+      @production.bom = @selected_bom if @production.bom.nil?
+
+      return unless params[:bom_id]
+
+      bom = Bom.find(params[:bom_id])
+      product = bom.product
+      @production.product = product
+      @production.bom = bom
+      @production.user = @user
+      @boms = product.boms
+      bom.associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
+      bom.associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
     end
 
     def add_production
@@ -116,6 +134,7 @@ module Manufacturing
         :defective_weight,
         :global_waste,
         :date,
+        :bom_id,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
         consumed_articles_attributes: %i[id product_id quantity unit]
       )

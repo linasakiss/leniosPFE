@@ -1,6 +1,7 @@
 <div class="row center-align">
   <%= form_with url: estimation_product_path(@product), method: :get do |form| %>
     <div class="col s8 input-field">
+      <%= form.hidden_field :bom_id, value: @bom&.id %>
       <%= form.label :quantity %>
       <%= form.text_field :quantity, value: params[:quantity] %>
     </div>

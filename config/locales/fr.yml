@@ -58,6 +58,12 @@ fr:
         production_date: Date de production
         quantity: Qté
         supplier: fournisseur
+      bom:
+        bom_deleted: Nomenclature Supprimée
+        status:
+          acitve: Active
+          active_default: Nomenclature par défaut
+          draft: Brouillon
       company:
         address: Address
         allow_planned_downtime: Temps d'Arrêt planifiés à partir de la  Catégories de Temps d'Arrêt
@@ -264,6 +270,7 @@ fr:
         allocated_time: Temps alloué
         area: Zone
         average_consumed_electricity: "%{unit} / %{reference}"
+        bom: Nomenclature
         capacity: Capacité (pcs/h)
         consommation_variables: Consommation
         created_at: Date de creation
@@ -658,8 +665,6 @@ fr:
         alert_product: Pas de composante sélectionné
         notice_product: Association crée avec succès.
         notice_product_alert: Oups. Il y a eu un problème. Essayer encore.
-      destroy:
-        association_destroyed: L'association a été detruite avec succès
       edit_form:
         association_type: Type de la consommation
         change_association: Modifier l'association pour
@@ -673,9 +678,11 @@ fr:
         wastes: Dechets, Chutes et rebuts
       form:
         association_type: Type de la consommation
+        back: Retour
         define_premiere: Definisser la Matiere Premiere pour
         flat_description: Côcher si la consommation de cette matière ou consommable est forfaitaire. Une consommation forfaitaire et non proportionnelle, la qté ou la proportion pour cette composante sera consommé une seule fois par OF.
         global_waste_consumable_description: Cocher si cette matière doit être consommée si les déchets /rebuts globaux sont déclarés
+        new_bom: Nouvelle Nomenclature
         non_conformity_consumable_description: Côcher si cette matière doit être consommée si le produit "%{product}" est déclaré non-conforme
         scrapable_description: Côcher si ce consommable peut présenter des chutes ou rebuts inévitable lors de la production
         submit_text: Ajouter Matiere Premiere
@@ -716,6 +723,40 @@ fr:
         add_batch_group: Ajouter un groupe de lots
       show:
         batch_group_transactions: Transactions groupées par lots
+    boms:
+      bom:
+        activate: Activer Nomenclature
+        clone: Cloner
+        confirm_delete: Êtes-vous sûr de vouloir supprimer cette nomenclature ?
+        delete_bom: Supprimer Nomenclature
+        deleted_associations: Matières premières Supprimées
+        edit_bom: Modifier Nomenclature
+        history_associations: Historique des Associations
+        product_fix_cost: Coût de réparation du produit
+        set_default: Mettre Nomenclature par Défault
+        set_to_draft: Passer au Brouillon
+        title: Structure/Composition
+        tooltip:
+          define_component_prices: Définissez les prix d'achat des composants en appuyant sur : $
+        zoom_in: Agrandir
+        zoom_out: Dézoomer
+      clone_form:
+        choose_article: Choisir un article
+      clone_select_form:
+        choose_article: Choisir un article
+        choose_bom: Choisissez une nomenclature
+        clone: Cloner
+      destroy:
+        bom_destroyed: La nomenclature a été supprimée avec succès
+      form:
+        back: Retour
+      new_clone:
+        link: Retour
+        tabs:
+          new_clone: Cloner d'un autre Bom
+          new_clone_select: Cloner vers un autre produit
+      update:
+        bom_updated: La nomenclature a été modifiée avec succès
     breadcrumb:
       add_packaging: Ajouter Embalage
       add_printer: Ajouter une imprimante
@@ -1014,11 +1055,10 @@ fr:
       update:
         notice: Intégration mise à jour avec succés
     operations:
-      create:
-        notice: Opération a été ajoutée avec succés
       destroy:
         notice: Opération supprimée avec succés
       form:
+        back: Retour
         instructions: Instructions
         machine: Machine / Station / Ligne de production
         name: Nom
@@ -1231,8 +1271,6 @@ fr:
         structure:
           add_component: Ajouter une composante
           clone: Cloner
-          deleted_associations: Composant Supprimé
-          history_associations: Historique des composants
           product_fix_cost: Cout fix du produit (Matiere premiere)
           title: Structure / Composition
           tooltip:
@@ -1265,7 +1303,8 @@ fr:
           edit_association: Modifier cette association
       product_overview:
         latest_transaction: Dernièrs mouvements de stock
-        no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepôt. Commencer par ajouter une entrée en Stock.
+        new_bom: Créer une nouvelle nomenclature
+        no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
         no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
         production_list: Liste de toutes les Productions
@@ -2923,14 +2962,6 @@ fr:
         transaction_in: " Entrée "
         transaction_out: " Sortie "
     products:
-      clone_select_form:
-        choose_article: Choisir un article
-        clone: Cloner cet article
-      new_clone:
-        link: retour
-        tabs:
-          new_clone: Cloner vers un article
-          new_clone_select: Cloner à partir d'un article
       overview:
         add_product: Ajouter un Article
         choose_a_product: Veuillez Choisir Un Article

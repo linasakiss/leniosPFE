@@ -11,8 +11,8 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       @component = create(:raw_material)
-
-      @association = seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 10, wastable: true, variable_consumption: false, unit: 'pcs')
+      seed_bom
+      @bom.associations << seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 10, wastable: true, variable_consumption: false, unit: 'pcs')
     end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -27,7 +27,7 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
     sleep(1)
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, quantity: 100, duration: 2.0)
+      Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, bom_id: @bom.id, quantity: 100, duration: 2.0)
     end
 
     visit warehouse_path(@warehouse.id)
@@ -40,7 +40,7 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
     @current_company.update(production_auto_sync_final_products_stock: true, production_auto_sync_final_products_default_warehouse_id: @warehouse.id)
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, quantity: 100, duration: 2.0)
+      Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, bom_id: @bom.id, quantity: 100, duration: 2.0)
 
       Production.last.update(quantity: 90)
     end

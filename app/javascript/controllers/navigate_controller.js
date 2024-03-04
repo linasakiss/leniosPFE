@@ -9,7 +9,6 @@ export default class extends Controller {
     e.preventDefault(); 
 
     let { url, paramKey } = e.target.dataset;
-
     if (paramKey) {
       let param_value = e.target.selectedOptions[0].value
       url = url + `?${paramKey}=${param_value}`;

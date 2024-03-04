@@ -58,6 +58,12 @@ pt:
         production_date: Data de produção
         quantity: Quantidade
         supplier: fornecedor
+      bom:
+        bom_deleted: BoM eliminado
+        status:
+          acitve: Ativa
+          active_default: Nomenclatura Padrão
+          draft: Rascunho
       company:
         address: Endereço
         allow_planned_downtime: Tempos de inatividade planejados das categorias de tempo de inatividade
@@ -264,6 +270,7 @@ pt:
         allocated_time: tempo alocado
         area: Área
         average_consumed_electricity: "%{unit} / %{reference}"
+        bom: Nomenclatura
         capacity: Capacidade (pcs/h)
         consommation_variables: Consumo
         created_at: Encontro
@@ -658,8 +665,6 @@ pt:
         alert_product: Nenhum componente selecionado
         notice_product: Associação criada com sucesso.
         notice_product_alert: Opa. Havia um problema. Tentar novamente.
-      destroy:
-        association_destroyed: A associação foi destruída com sucesso
       edit_form:
         association_type: tipo de consumo
         change_association: Altere a associação para
@@ -673,9 +678,11 @@ pt:
         wastes: Resíduos, aparas e sucata
       form:
         association_type: tipo de consumo
+        back: Retornar
         define_premiere: Defina a matéria-prima para
         flat_description: Marque se o consumo deste material ou consumível é fixo. Consumo fixo e não proporcional, a quantidade ou proporção deste componente será consumida apenas uma vez por OF.
         global_waste_consumable_description: Verifique se este material deve ser consumido se o resíduo/sucata geral for declarado
+        new_bom: Nova Bom
         non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
         submit_text: Adicionar Matéria Prima
@@ -716,6 +723,40 @@ pt:
         add_batch_group: Adicionar grupo de lotes
       show:
         batch_group_transactions: Transacções de grupos de lotes
+    boms:
+      bom:
+        activate: ativa
+        clone: Clone
+        confirm_delete: Tem a certeza de que pretende eliminar esta lista de materiais?
+        delete_bom: Eliminar a lista de peças
+        deleted_associations: Nomenclaturas Suprimidas
+        edit_bom: Editar lista de materiais
+        history_associations: Associações de História
+        product_fix_cost: Custo de correção do produto
+        set_default: Bom padrão
+        set_to_draft: mudar para rascunho
+        title: Estrutura/Composição
+        tooltip:
+          define_component_prices: 'Defina os preços de compra dos componentes pressionando: $'
+        zoom_in: Mais Zoom
+        zoom_out: Reduzir o zoom
+      clone_form:
+        choose_article: Escolha o artigo
+      clone_select_form:
+        choose_article: Escolha o artigo
+        choose_bom: Escolha bom
+        clone: Clone
+      destroy:
+        bom_destroyed: A lista de materiais foi destruída com sucesso
+      form:
+        back: Voltar
+      new_clone:
+        link: Voltar
+        tabs:
+          new_clone: Clone de outro Bom
+          new_clone_select: Clonar para outro produto
+      update:
+        bom_updated: a lista de materiais foi actualizada com êxito
     breadcrumb:
       add_packaging: Adicionar embalagem
       add_printer: Adicionar impressora
@@ -1014,11 +1055,10 @@ pt:
       update:
         notice: Integração atualizada com sucesso
     operations:
-      create:
-        notice: Operação adicionada com sucesso
       destroy:
         notice: A operação foi eliminada com sucesso
       form:
+        back: Retornar
         instructions: Instruções
         machine: Máquina / Estação / Linha de Produção
         name: Nome
@@ -1231,8 +1271,6 @@ pt:
         structure:
           add_component: Adicionar um componente
           clone: Clone
-          deleted_associations: Componente excluído
-          history_associations: Histórico dos componentes
           product_fix_cost: Custo fixo do produto (matéria-prima)
           title: Estrutura / composição
           tooltip:
@@ -1265,6 +1303,7 @@ pt:
           edit_association: Modificar esta associação
       product_overview:
         latest_transaction: Últimos movimentos de estoque
+        new_bom: Criar novo Bom
         no_movement_warehouse: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
         no_production: " Nenhuma produção é registrada para este item"
         panel_heading: Últimas produções
@@ -2923,14 +2962,6 @@ pt:
         transaction_in: " Iniciante"
         transaction_out: " Saída"
     products:
-      clone_select_form:
-        choose_article: Escolha um item
-        clone: Clonar este artigo
-      new_clone:
-        link: Retorna
-        tabs:
-          new_clone: Clonar para um artigo
-          new_clone_select: Clonar de um artigo
       overview:
         add_product: Adicionar Item
         choose_a_product: Selecione o item

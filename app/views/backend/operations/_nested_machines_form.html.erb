@@ -2,16 +2,16 @@
   <%= operation_form.fields_for :operations_machines, CustomPropertyDecorator.new(OperationsMachine.new), :child_index => 'replace_this' do |mo_field| %>
    <div class="row operation-machine-input jumbotron">
       <div class="input-field col s12 m3" >
-        <%= mo_field.label :machine %>
-        <%= mo_field.collection_select :machine_id, Machine.undeleted_machine, :id, :name, { prompt: t('.choose_machine') }, { class: 'select2 browser-default', required: true  } %>
+        <%= mo_field.label :machine, class: 'active' %>
+        <%= mo_field.collection_select :machine_id, Machine.undeleted_machine, :id, :name, { prompt: t('.choose_machine') }, { class: 'select-2 browser-default', required: true, id: 'operation_machine_id' } %>
       </div>
       <div class="input-field col s12 m2" >
         <%= mo_field.label :batch_size, class: 'active' %>
-        <%= mo_field.number_field :batch_size, step: 0.1, min: 0 , required: true %>
+        <%= mo_field.number_field :batch_size, step: 0.1, min: 0 , required: true, id: 'batch_size' %>
       </div>
       <div class="input-field col s12 m2" >
         <%= mo_field.label :batch_duration, class: 'active' %>
-        <%= mo_field.number_field :batch_duration, step: 0.001, min: 0 , required: true %>
+        <%= mo_field.number_field :batch_duration, step: 0.001, min: 0 , required: true, id: 'batch_duration' %>
       </div>
        <div class="input-field col s12 m2" >
         <%= mo_field.label :reference, class: 'active' %>
@@ -19,7 +19,7 @@
       </div>
       <div class="input-field col s12 m2" >
         <%= mo_field.label :setup_time, class: 'active' %>
-        <%= mo_field.number_field :setup_time, step: 0.001, min: 0 , required: true %>
+        <%= mo_field.number_field :setup_time, step: 0.001, min: 0 , required: true, id: 'setup_time' %>
       </div>
 
       <% CustomProperty.where(related_model: 'OperationsMachine').each do |field| %>

@@ -47,6 +47,7 @@
 
         <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: @production.product ? link_to(@production.product&.name, products_navigator_path(@production.product)) : 'N/A'%>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.order'), value: @production.order&.customized_number ? link_to(@production.order&.customized_number, order_path(@production.order)) : "N/A"  %>
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: @production.bom ? @production.bom&.name : 'N/A' %>
 
       <% if @custom_properties.any? %>
         <% @custom_properties.each do |custom_property| %>

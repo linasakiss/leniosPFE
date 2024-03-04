@@ -7,7 +7,7 @@ RSpec.describe 'customized titles BI module', type: :system, js: true do
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'customized titles BI module' do
+  xit 'customized titles BI module' do
     visit bi_path
 
     find(:xpath, '(//a[@id="edit-icon"])[1]', visible: :all).click

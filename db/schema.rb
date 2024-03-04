@@ -124,8 +124,10 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.boolean "flat"
     t.boolean "non_conformity_consumable", default: false
     t.boolean "global_waste_consumable"
+    t.bigint "bom_id"
     t.string "reference"
     t.float "sequence"
+    t.index ["bom_id"], name: "index_associations_on_bom_id"
   end
 
   create_table "batch_groups", force: :cascade do |t|
@@ -170,6 +172,18 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.index ["product_id"], name: "index_batches_on_product_id"
     t.index ["supplier_id"], name: "index_batches_on_supplier_id"
     t.index ["uuid"], name: "index_batches_on_uuid"
+  end
+
+  create_table "boms", force: :cascade do |t|
+    t.string "name"
+    t.string "reference"
+    t.boolean "deleted", default: false
+    t.integer "status", default: 0
+    t.bigint "product_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["product_id"], name: "index_boms_on_product_id"
+    t.index ["reference"], name: "index_boms_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
   end
 
   create_table "companies", id: :serial, force: :cascade do |t|
@@ -274,9 +288,6 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-  end
-
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -399,8 +410,8 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.boolean "deleted", default: false
     t.string "reference"
+    t.boolean "deleted", default: false
     t.index ["reference"], name: "index_functions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
   end
 
@@ -501,6 +512,8 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.bigint "product_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "bom_id"
+    t.index ["bom_id"], name: "index_operations_on_bom_id"
     t.index ["product_id"], name: "index_operations_on_product_id"
   end
 
@@ -764,6 +777,9 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.string "user_weight", default: ""
     t.float "total_qty", default: 0.0
     t.string "reference"
+    t.bigint "bom_id"
+    t.string "bom_reference"
+    t.index ["bom_id"], name: "index_productions_on_bom_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["operation_id"], name: "index_productions_on_operation_id"
@@ -1096,6 +1112,9 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.string "name"
     t.string "reference"
     t.datetime "duedate"
+    t.string "bom_reference"
+    t.bigint "bom_id"
+    t.index ["bom_id"], name: "index_workorders_on_bom_id"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"
@@ -1114,9 +1133,11 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
   add_foreign_key "apps", "users"
   add_foreign_key "area_downtime_categories", "areas"
   add_foreign_key "area_downtime_categories", "downtime_categories"
+  add_foreign_key "associations", "boms"
   add_foreign_key "batches", "batch_groups"
   add_foreign_key "batches", "products"
   add_foreign_key "batches", "suppliers"
+  add_foreign_key "boms", "products"
   add_foreign_key "companies", "company_types"
   add_foreign_key "consumed_articles", "productions"
   add_foreign_key "consumed_articles", "products"
@@ -1136,6 +1157,7 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
   add_foreign_key "inventory_items", "products"
   add_foreign_key "machines_operators", "machines"
   add_foreign_key "machines_operators", "operators"
+  add_foreign_key "operations", "boms"
   add_foreign_key "operations", "products"
   add_foreign_key "operations_machines", "machines"
   add_foreign_key "operations_machines", "operations"
@@ -1156,6 +1178,7 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
   add_foreign_key "portal_products", "portals"
   add_foreign_key "portal_users", "portals"
   add_foreign_key "prices", "products"
+  add_foreign_key "productions", "boms"
   add_foreign_key "productions", "companies"
   add_foreign_key "productions", "machines"
   add_foreign_key "productions", "operations"
@@ -1181,6 +1204,7 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
   add_foreign_key "warehouses_products", "warehouses"
   add_foreign_key "wastes", "productions"
   add_foreign_key "wastes", "products"
+  add_foreign_key "workorders", "boms"
   add_foreign_key "workorders", "companies"
   add_foreign_key "workorders", "machines"
   add_foreign_key "workorders", "orders"

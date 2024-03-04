@@ -43,7 +43,7 @@
         <% end %>
         <% if @machine.workorders.blank? %>
           <div class="mt-4">
-              <%= link_to t('.add_production'), new_production_path(board_source: 'true', machine_id: @machine), class: "btn btn-small text-white",data: { turbo_frame: "machines-turbo-frame" }  %>
+              <%= link_to t('.add_production'), new_production_path(board_source: 'true', machine_id: @machine), class: "btn btn-small text-white",data: { turbo_frame: "new_production_form" }  %>
               <br><br>
               <div class="center-align">
                 <%= icon('block', 'large grey-text') %>

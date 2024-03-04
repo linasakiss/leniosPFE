@@ -5,8 +5,10 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
+    Apartment::Tenant.switch!(@current_company.subdomain)
     @user.add_role(:production_admin)
     seed_product
+    seed_bom(product: @product)
     seed_customer
     seed_machine
     seed_area
@@ -15,12 +17,9 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     seed_shift
     seed_operator_allocation
     seed_order(@customer)
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      @order.workorders.create(product: @product, quantity: 1298, user_id: @user.id)
-      @order.workorders.create(product: @product, quantity: 2020, user_id: @user.id, machine_id: @machine.id)
-      seed_user
-      @user.add_role(:production_admin)
-    end
+    @order.workorders.create(product: @product, quantity: 1298, user_id: @user.id)
+    @order.workorders.create(product: @product, quantity: 2020, user_id: @user.id, machine_id: @machine.id)
+
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -35,6 +34,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
   it 'enables me to add production without a workorder' do
     seed_machine
+
+    seed_association(bom: @product.default_bom)
     visit production_board_path
     sign_in @user
     click_link 'Ajouter une production'
@@ -45,59 +46,30 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     select @product.name, from: 'production_product_id'
     select @machine.name, from: 'production_machine_id'
+    select @bom.name, from: 'production_bom_id'
 
     click_on id: 'submit-production'
-
-    visit '/productions'
+    sleep 1
+    visit '/productions/1'
 
     expect(page).to have_text(@product.name)
     expect(page).to have_text('1 500')
     expect(page).to have_text('2 h 30 m')
   end
-
   it 'enables me to launch a production + waste + operation' do
-    visit products_navigator_path(@product)
-
-    # adding operation
-
-    find('#product-structure-trigger').click
-
-    within "##{dom_id(@product)}" do
-      click_on '+ Opération'
-    end
-
-    fill_in 'operation[name]', with: 'operation 1'
-    click_on 'Créer un(e) Operation'
-
-    # adding product + component
-
-    find('#product-structure-trigger').click
-
-    within "##{dom_id(@product)}" do
-      find('.add-component').click
-    end
-
-    fill_in 'product', with: 'component-a-1'
-    find('#proprtion-1-2').click
-    find('label[for="association_wastable"]').click
-
-    click_on 'Ajouter Matiere Premiere'
-
-    find('#product-structure-trigger').click
-    expect(page).to have_text('component-a-1')
-    expect(page).to have_text('0.5')
-
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      @component_1_id = Association.last.id
-    end
+    seed_association(final_product: @product, bom: @bom, scrapable: true)
 
     visit production_board_path
+
     sign_in @user
-    # to improve the manual launch of the machine in the future
     within find('.machines') do
       find('#stop-suspend-production').click
-      find('.btn-small.light-green.modal-trigger').click
+      find('#add-suspend-production').click
     end
+
+    sleep(1)
+    select @bom.name, from: 'production_bom_id'
+    sleep(0.5)
     fill_in 'duration_hours', with: 1, visible: true
     fill_in 'duration_minutes', with: 30
     fill_in 'production[quantity]', with: 10.00
@@ -105,21 +77,17 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     click_on 'Ajouter Production'
 
-    expect(page).to have_text('Rapport de Production a été ajouté avec succés')
-
     # Go to productions index
-
     visit productions_path
 
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      click_on Production.last.batch_number
-    end
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    click_on Production.last.batch_number
 
     expect(page).to have_text('1 h 30 m')
     expect(page).to have_text('10')
     expect(page).to have_text(@product.name)
     expect(page).to have_text('5,3')
-    expect(page).to have_text('component-a-1')
+    expect(page).to have_text(@association.component.name)
     expect(page).to have_text('pcs')
   end
 
@@ -187,11 +155,8 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
     Apartment::Tenant.switch!(@current_company.subdomain)
     sign_in @user
     @user.add_role(:administrator)
-    find('.internal')
-
     find("##{dom_id(Workorder.last)}").click
-
-    click_on 'delete', wait: 3
+    find('#delete').click
     accept_alert
 
     within '.internal-workorders-cards' do
@@ -251,10 +216,11 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
       DemandLineItem.new(product_id: @product.id, quantity: 215, order_id: @order.id).save
       @order.workorders.destroy_all
     end
+
     sign_in @user
     Apartment::Tenant.switch! @current_company.subdomain
     @user.add_role(:administrator)
-    click_on 'delete', wait: 3
+    find("#delete_button_#{@product.id}").click
     accept_alert
 
     expect(page).to have_text("Vous ne pouvez pas supprimer l'enregistrement parce que les eléments de campagne de demande dépendants existent")

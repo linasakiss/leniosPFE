@@ -12,7 +12,7 @@
     <div class="modal-body">
      <% if user_has_role_production_admin? && controller_name != 'orders'%>
         <% if @workorder.internal %>
-          <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 absolute top-4 left-4" %>
+          <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 absolute top-4 left-4", id: "delete" %>
         <%end%>
           <div class="flex justify-end action-box space-x-4">
         <%= link_to icon('history'), history_workorder_manufacturing_workorder_path(@workorder), class: "btn-floating blue" %>
@@ -25,12 +25,12 @@
           <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
           <div class="collapsible-body">
             <div class="p-0" id="planning-panel">
-              <% if @workorder.product.final_product_associations.count.zero? %>
+              <% if @associations&.count&.zero? %>
                 <%= component :alert do %>
                   <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
                 <% end %>
-              <% else %>
-                <% @workorder.product.final_product_associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
+              <% elsif @associations&.any? %>
+                <% @associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
                   <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
                 <% end %>
 

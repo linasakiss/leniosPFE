@@ -1,4 +1,4 @@
-<%= turbo_frame_tag "machines-turbo-frame" do %>
+<%= turbo_frame_tag "new_production_form" do %>
   <%= form_for @production do |f| %>
     <% if @production.errors.any? %>
       <div id="error_explanation center-align">
@@ -11,7 +11,7 @@
       </div>
     <% end %>
 
-    <%= turbo_frame_tag 'new_production_fields' do %>
+    <%= turbo_frame_tag 'new_production_field' do %>
       <div class="input-field">
         <i class="material-icons prefix">confirmation_number</i>
         <%= f.text_field :number,  value: @production.number || @production.number_from_id %>
@@ -41,11 +41,6 @@
           </div>
         <% end %>
       </div>  
-      <div class="input-field">
-          <i class="material-icons prefix">timer</i>
-          <%= f.label :date %>
-          <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
-      </div>
       
       <% if params[:board_source] == 'true' %>
         <%= hidden_field_tag :redirect_to_board, 'true' %>
@@ -55,13 +50,29 @@
 
 
       <div data-controller="production">
-        <div class="input-field">
-          <%= turbo_frame_tag f do %>
-            <p> <%= f.label :product %></p>
-            <%= link_to t('activerecord.attributes.product.new'),new_inplace_products_path(turbo_frame: f, redirect_path: params[:board_source] == 'true' ? production_board_path : productions_path ), class: 'text-xs right test_click', id:'add_product' %>
-            <%= f.collection_select :product_id, Product.all, :id, :name, {prompt: true}, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: new_production_url, param_key: 'product_id' } %>
-          <% end %>
-        </div>
+        
+      <% end %>
+    </div>  
+    <div class="input-field">
+        <i class="material-icons prefix">timer</i>
+        <%= f.label :date %>
+        <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
+    </div>
+
+    <%= turbo_frame_tag 'new_production_fields', data: { controller: 'navigate' } do %>
+
+      <div class="input-field">
+      <%= turbo_frame_tag f do %>
+
+        <p> <%= f.label :product %></p>
+        <%= link_to t('activerecord.attributes.product.new'),new_inplace_products_path(turbo_frame: f, redirect_path: params[:board_source] == 'true' ? production_board_path : productions_path ), class: 'text-xs right test_click', id:'add_product' %>
+
+        <%= f.collection_select :product_id, Product.all, :id, :name, {prompt: true}, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'product_id' }, selected: @product %>
+      <% end %>
+      </div>
+      <div class="input-field <%= 'hide ' if @boms&.count == 1 %>">
+        <p> <%= f.label :bom %></p>
+        <%= f.collection_select :bom_id, @boms, :id, :name, { prompt: true, selected: @production.bom&.id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'bom_id' } %>
       </div>
       <div class="input-field">
         <p> <%= f.label :order %></p>
@@ -122,7 +133,7 @@
                     <%= f.label :global_waste, class: 'active' %>
                   </div>
                 <% end %>
-                <div id="test">
+                <div>
                   <% if @production.wastes.any? %>
                     <%= render partial: 'wastes_form', locals: { f: f, production: @production } %>
                   <% else %>
@@ -206,4 +217,3 @@
     });
   </script>
 <% end %>
-

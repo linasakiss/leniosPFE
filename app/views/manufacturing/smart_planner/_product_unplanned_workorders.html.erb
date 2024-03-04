@@ -27,7 +27,8 @@
       <% @product.unplanned_pending_workroders.each do |workorder| %>
         <tr>
           <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
-            <%= render 'backend/products/operation_durations', product: workorder.product, quantity: workorder.remaining, inline: true, color: workorder.order.color %>
+            <% bom = workorder.bom || workorder.product&.default_bom %>
+            <%= render 'backend/products/operation_durations', bom: bom, quantity: workorder.remaining, inline: true, color: workorder.order.color %>
           </td>
           <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
             <div class="<%= duedate_to_color(workorder.order.duedate) %> px-2 py-1 ml-1 inline-block rounded"><%= l(workorder.order.duedate, format: '%d %b') %> </div>

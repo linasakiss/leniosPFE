@@ -1,15 +1,15 @@
-<% if product.operations.any? %>
-  <% if local_assigns[:machine] && product.default_operation.find_operation_machine(local_assigns[:machine]).present? %>
-    <%= content_tag :span, float_to_human_readable_duration(product.default_operation.find_operation_machine(local_assigns[:machine])&.estimated_duration(quantity)),class: "text-xs p-1 w-20 my-1 rounded-lg tooltipped inline-block", "data-position": 'top', "data-tooltip": local_assigns[:machine].name, style: "background-color:##{local_assigns[:color]};color: black;" %>    
+<% if bom&.operations.any? %>
+  <% if local_assigns[:machine] && bom.default_operation.find_operation_machine(local_assigns[:machine]).present? %>
+    <%= content_tag :span, float_to_human_readable_duration(bom.default_operation.find_operation_machine(local_assigns[:machine])&.estimated_duration(quantity)),class: "text-xs p-1 w-20 my-1 rounded-lg tooltipped inline-block", "data-position": 'top', "data-tooltip": local_assigns[:machine].name, style: "background-color:##{local_assigns[:color]};color: black;" %>    
   <% else %>
     <div class="operation-durations overflow-visible">
-      <% product.default_operation&.operations_machines&.each do |operation_machine| %>
+      <% bom.default_operation&.operations_machines&.each do |operation_machine| %>
         <%= content_tag :span, float_to_human_readable_duration(operation_machine.estimated_duration(quantity)),class: "text-xs p-1 w-20 my-1 text-center rounded-lg tooltipped inline-block", "data-position": 'top', "data-tooltip": operation_machine.machine.name, style: "background-color:##{local_assigns[:color]};color: black;" %>
         <% unless local_assigns[:inline] %>
           <br>
         <% end %>
       <% end %>
-      <span class="text-xs leading-3"><%= product.default_operation.name %></span>
+      <span class="text-xs leading-3"><%= bom.default_operation&.name %></span>
     </div>
   <% end %>
 <% end %>

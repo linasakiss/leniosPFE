@@ -10,7 +10,8 @@
       </div>
     </div>
     <div class="text-center">
-      <%= render 'backend/products/operation_durations', product: workorder.product, quantity: workorder.remaining, inline: true, color: workorder.order.color, machine: workorder.machine %>
+      <% bom = workorder.bom || workorder.product&.default_bom %>
+      <%= render 'backend/products/operation_durations', bom: bom, quantity: workorder.remaining, inline: true, color: workorder.order.color, machine: workorder.machine %>
     </div>
     <div>
       <%= form_with(model: workorder, url: manufacturing_workorder_path(workorder), method: :patch, local: false, id: dom_id(workorder)) do |form| %>

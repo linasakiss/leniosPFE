@@ -17,7 +17,7 @@
         <td><%= formatted_number(association.proportion * @workorder.quantity) %></td>
         <td><%= formatted_number association.component.quantity %></td>
         <td><%= component_remaining_quantity = association.proportion.to_f * @workorder.remaining.to_f %></td>
-        <td><%= render 'backend/products/operation_durations', product: association.component, quantity: component_remaining_quantity %></td>
+        <td><%= render 'backend/products/operation_durations', bom: association.component&.default_bom, quantity: component_remaining_quantity %></td>
         <td>
           <% if association.component.is_semi_finished %>
             <%= component :edit_me do %>

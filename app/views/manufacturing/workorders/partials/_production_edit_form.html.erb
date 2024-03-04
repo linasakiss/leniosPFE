@@ -4,6 +4,8 @@
     <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @production&.machine&.name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @production&.user&.full_name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @production.name  %> </b></small><br>
+    <small><%= t('activerecord.attributes.production.bom') %> : <b> <%= @production&.bom&.name %> </b></small><br>
+
     <small><%= t('activerecord.attributes.production.quantity') %> : <b> <%= formatted_number @production&.quantity %> </b></small><br>
     <div class="flex m-4 p-8">
       <div class="flex-none center-align">

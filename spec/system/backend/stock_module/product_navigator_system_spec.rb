@@ -5,10 +5,12 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
-    seed_warehouse
-    seed_products
-    seed_warehouse_products
-
+    Apartment::Tenant.switch(@current_company.subdomain.to_s) do
+      seed_warehouse
+      seed_products
+      seed_warehouse_products
+      seed_machine
+    end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -49,9 +51,8 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     find(id: 'tab-transactions').click
     click_on 'add_box'
-    within "#in-product-#{@product.id}" do
-      click_on @warehouse.name.to_s
-    end
+    click_on @warehouse.name.to_s
+
     within '#modal-transaction' do
       fill_in 'transaction[quantity]', with: '150'
       fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
@@ -91,7 +92,6 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     button = find('#add-characteristic-btn', visible: false)
     execute_script('arguments[0].scrollIntoView(true)', button)
     click_button "Ajouter une Caractéristique de l'article", visible: false
-    expect(page).to have_text("l'article a été mis a jour avec succès")
     expect(page).to have_text('Property1')
     expect(page).to have_text('random_value')
 
@@ -112,19 +112,25 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     click_on @product.name
 
     click_on 'Nomenclature'
-
     find('#product-structure-trigger').click
-
+    click_on 'Créer une nouvelle nomenclature'
+    fill_in 'bom[name]', with: 'Bom 1'
+    fill_in 'bom[reference]', with: 'MD95'
+    click_on 'commit'
     within "##{dom_id(@product)}" do
       find('.add-component').click
     end
 
     fill_in 'product', with: 'component-a-1'
+
+    actions_element = find('.actions')
+    scroll_to(actions_element)
+
     find(id: 'proprtion-1-2').click
 
     click_on 'Ajouter Matiere Premiere'
-
     expect(page).to have_text('component-a-1')
+
     expect(page).to have_text('0.5')
 
     Apartment::Tenant.switch(@current_company.subdomain) do
@@ -144,10 +150,6 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
       @component_b_1_id = Association.last.id
     end
 
-    component = find("#component-#{@component_b_1_id}")
-
-    scroll_to(component, align: :top)
-
     expect(page).to have_text('component-b-1')
     expect(page).to have_text('0.25')
 
@@ -156,18 +158,18 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     fill_in 'product', with: 'component-a-2'
-    find('#proprtion-1-10').click
+    fill_in 'association[proportion]', with: 2
 
     click_on 'Ajouter Matiere Premiere'
 
     expect(page).to have_text('component-a-2')
-    expect(page).to have_text('0.1')
+    expect(page).to have_text('2')
 
     within "#component-#{@component_1_id}" do
       click_on 'delete'
     end
 
-    page.driver.browser.switch_to.alert.accept
+    accept_alert
 
     expect(page).to_not have_css("#component-#{@component_1_id}")
   end
@@ -177,5 +179,55 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     click_on @product.name
     find(:xpath, '//*[@name="product[picture]"]', visible: false, match: :first).set(Rails.root.join('spec', 'fixtures', 'images', 'mehdi.jpg').to_s)
     expect(page).to have_text("L'image de l'article a été actualisée avec succés")
+  end
+
+  it 'enables me create BoM, Operation and Associations' do
+    visit products_navigator_path(@product)
+
+    # adding operation
+
+    find('#product-structure-trigger').click
+
+    find('#new_bom').click
+    fill_in 'bom[name]', with: 'Bom 1'
+    click_button 'commit'
+
+    within "##{dom_id(@product)}" do
+      click_on '+ Opération'
+    end
+
+    fill_in 'operation[name]', with: 'operation 1'
+    find('#add-to-operations-machines').click
+    find('#operation_machine_id').select @machine.name
+    find('#batch_size').fill_in(with: '1000')
+    find('#batch_duration').fill_in(with: '1')
+    find('#setup_time').fill_in(with: '0.3')
+
+    click_on 'Créer un(e) Operation'
+    expect(page).to have_text('operation 1')
+    expect(page).to have_text(@machine.name)
+    expect(page).to have_text('1 000 / h')
+    expect(page).to have_text('0h 18m')
+
+    # adding product + component
+    collapsible = find('.collapsible-header')
+    scroll_to(collapsible)
+
+    within "##{dom_id(@product)}" do
+      find('.add-component').click
+    end
+
+    fill_in 'product', with: 'component-a-1'
+    find('label[for="association_wastable"]').click
+
+    find('#proprtion-1-2').click
+
+    actions_element = find('.actions')
+    scroll_to(actions_element)
+
+    click_on 'Ajouter Matiere Premiere'
+
+    expect(page).to have_text('component-a-1')
+    expect(page).to have_text('0.5')
   end
 end

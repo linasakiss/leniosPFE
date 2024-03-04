@@ -24,7 +24,8 @@
           <h4><%= @workorder.product.name %> </h4>
         </div>
         <div class="text-center">
-          <%= render 'backend/products/operation_durations', product: @workorder.product, quantity: @workorder.remaining, inline: true, color: @workorder.order.color, machine: @workorder.machine %>
+            <% bom = @workorder.bom || @workorder.product&.default_bom %>
+          <%= render 'backend/products/operation_durations', bom: bom, quantity: @workorder.remaining, inline: true, color: @workorder.order.color, machine: @workorder.machine %>
         </div>
         <div class="my-3">
           <p class="text-sm text-center text-gray-700 dark:text-gray-400 my-0 p-1">

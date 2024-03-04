@@ -20,56 +20,62 @@ describe '/api/v1/boms', type: :request do
     let!(:bom3) { OpenStruct.new(id: 3, name: 'flour', sequence: nil, reference: 'f1', proportion: 0.8, unit: 'KG', code: 'flour 0.1.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
 
     it 'Creates a BoM' do
-      bom_params = [
-        {
-          "name": bom1.name,
-          "code": bom1.code,
-          "reference": bom1.reference,
-          "unit": bom1.unit,
-          "proportion": bom1.proportion,
-          "flat": bom1.flat,
-          "global_waste_consumable": bom1.global_waste_consumable,
-          "non_conformity_consumable": bom1.non_conformity_consumable,
-          "scrapable": bom1.scrapable,
-          "variable_consumption": bom1.variable_consumption,
-          "wastable": bom1.wastable,
-          "sequence": bom1.sequence
-        },
-        {
-          "name": bom2.name,
-          "code": bom2.code,
-          "reference": bom2.reference,
-          "unit": bom2.unit,
-          "proportion": bom2.proportion,
-          "flat": bom2.flat,
-          "global_waste_consumable": bom2.global_waste_consumable,
-          "non_conformity_consumable": bom2.non_conformity_consumable,
-          "scrapable": bom2.scrapable,
-          "variable_consumption": bom2.variable_consumption,
-          "wastable": bom2.wastable,
-          "sequence": bom2.sequence
-        },
-        {
-          "name": bom3.name,
-          "code": bom3.code,
-          "reference": bom3.reference,
-          "unit": bom3.unit,
-          "proportion": bom3.proportion,
-          "flat": bom3.flat,
-          "global_waste_consumable": bom3.global_waste_consumable,
-          "non_conformity_consumable": bom3.non_conformity_consumable,
-          "scrapable": bom3.scrapable,
-          "variable_consumption": bom3.variable_consumption,
-          "wastable": bom3.wastable,
-          "sequence": bom3.sequence
-        }
-      ]
+      bom_params = {
+        "bom_name": 'BoM 1',
+        "bom_ref": 'RBM1',
+        "associations":
+
+        [
+          {
+            "name": bom1.name,
+            "code": bom1.code,
+            "reference": bom1.reference,
+            "unit": bom1.unit,
+            "proportion": bom1.proportion,
+            "flat": bom1.flat,
+            "global_waste_consumable": bom1.global_waste_consumable,
+            "non_conformity_consumable": bom1.non_conformity_consumable,
+            "scrapable": bom1.scrapable,
+            "variable_consumption": bom1.variable_consumption,
+            "wastable": bom1.wastable,
+            "sequence": bom1.sequence
+          },
+          {
+            "name": bom2.name,
+            "code": bom2.code,
+            "reference": bom2.reference,
+            "unit": bom2.unit,
+            "proportion": bom2.proportion,
+            "flat": bom2.flat,
+            "global_waste_consumable": bom2.global_waste_consumable,
+            "non_conformity_consumable": bom2.non_conformity_consumable,
+            "scrapable": bom2.scrapable,
+            "variable_consumption": bom2.variable_consumption,
+            "wastable": bom2.wastable,
+            "sequence": bom2.sequence
+          },
+          {
+            "name": bom3.name,
+            "code": bom3.code,
+            "reference": bom3.reference,
+            "unit": bom3.unit,
+            "proportion": bom3.proportion,
+            "flat": bom3.flat,
+            "global_waste_consumable": bom3.global_waste_consumable,
+            "non_conformity_consumable": bom3.non_conformity_consumable,
+            "scrapable": bom3.scrapable,
+            "variable_consumption": bom3.variable_consumption,
+            "wastable": bom3.wastable,
+            "sequence": bom3.sequence
+          }
+        ]
+      }
 
       post api_v1_product_boms_url(product_reference: @product.reference, product_id: @product.id), params: {
         tag_name: 'chocolat cake',
         code: 'chocolat 8.0',
         weight: 500,
-        boms: bom_params
+        bom: bom_params
       }, headers: { "Authorization": "Basic #{token}" }
 
       expect(response).to have_http_status(:ok)

@@ -12,6 +12,7 @@ require 'support/devise_spec_helpers'
 require 'support/spec_helpers'
 require 'support/api_helpers'
 require 'support/wait_for_ajax'
+
 # Add additional requires below this line. Rails is not loaded until this point!
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
@@ -45,17 +46,17 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
 
   [
     'headless', # Comment this line out, to display the browser
-    'window-size=1920x1080',
+    'window-size=1380x1990',
     'disable-gpu' # https://developers.google.com/web/updates/2017/04/headless-chrome
   ].each { |arg| options.add_argument(arg) }
 
   driver = Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
-  driver.browser.manage.window.maximize
   driver
 end
 
 Capybara.default_max_wait_time = 5
 Capybara.server = :puma
+Capybara.javascript_driver = :selenium
 Capybara.configure do |config|
   config.server_port = 9887 + ENV['TEST_ENV_NUMBER'].to_i
 end

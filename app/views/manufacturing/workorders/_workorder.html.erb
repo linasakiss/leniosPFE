@@ -11,7 +11,7 @@
               <%= workorder_status(workorder) %>
             </div>
           <% end %>
-          <% duedate = workorder&.duedate || workorder&.order&.duedate  %>
+          <% duedate = workorder&.duedate || workorder&.order&.duedate %>
           <% if workorder.estimated_finish_datetime && duedate && workorder.estimated_finish_datetime > duedate && !workorder.completed? %>
             <div class="p-1.5 px-4 pulse uppercase bg-red-500 text-white font-bold">
               <%= t('.delayed') %>
@@ -33,8 +33,8 @@
             </span>
           </div>
         </div>
-        <% if (workorder.product.operations&.count <= 1) || workorder.completed? %>
-          <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
+        <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.count.to_f <= 1) || workorder.completed? %>        
+          <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>-200">
             <div style="width:<%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>
           </div>
         <% else %>
@@ -58,7 +58,7 @@
           <% end %>
           <% unless workorder.internal %>
             <div class="text-xs text-gray-700 w-28 wrap-text dark:text-gray-400">
-              <%= workorder.order.note %>
+              <%= workorder.order&.note %>
             </div>
           <% end %>
           <span class="font-semibold text-3xl text-gray-700 dark:text-gray-400 mr-4"
@@ -90,7 +90,7 @@
       <p class="text-xs text-center my-0 text-white rounded-lg py-1 px-2"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
         <%= icon('shopping_cart', 'tiny inline-block align-middle') %> <span class="inline-block w-28 wrap-text"> <%= workorder.order.customized_number %> </span>
       </p>
-      <% if workorder.estimated_finish_datetime &&  %>
+      <% if workorder.estimated_finish_datetime %>
         <p class="text-sm text-center text-gray-700 dark:text-gray-400 my-0">
           <%= icon('access_time', 'tiny inline-block align-middle') %> <%= l(workorder.estimated_finish_datetime, format: :short) %> 
         </p>
@@ -130,7 +130,7 @@
     <% else %>
       <div class="w-full mt-12">
         <p class="center-align mt-0 grey-text"><%= t('.stop_this_production') %></p>
-        <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), remote: true, class: 'btn-small light-green modal-trigger', 'data-target': 'production-modal' %> 
+        <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), class: 'btn-small light-green', id: "add-suspend-production", data: {turbo_frame: 'new_production_form'} %> 
         <%= link_to t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
       </div>
     <% end %>

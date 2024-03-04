@@ -1,11 +1,13 @@
 class Association < ApplicationRecord
   belongs_to :component, class_name: 'Product', inverse_of: 'component_associations'
   belongs_to :final_product, class_name: 'Product', inverse_of: 'final_product_associations'
+  belongs_to :bom
+
   has_many :allocated_products, dependent: :destroy
 
   has_paper_trail
 
-  validates :component_id, uniqueness: { scope: :final_product_id }
+  validates :component_id, uniqueness: { scope: :bom_id }
 
   after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :on_update_integrations_callbacks, on: [:update]

@@ -145,15 +145,6 @@ Rails.application.routes.draw do
         collection do
           get 'overview'
         end
-
-        member do
-          get 'new_clone'
-          post 'clone'
-        end
-        member do
-          get 'new_clone_select'
-          post 'clone_select'
-        end
       end
 
       resources :warehouse, only: [] do
@@ -249,6 +240,26 @@ Rails.application.routes.draw do
       resources :custom_properties
 
       resources :products do
+        resources :associations, except: %i[index show]
+
+        resources :boms do
+          member do
+            get 'new_clone'
+            post 'clone'
+
+            get 'new_clone_select'
+            post 'clone_select'
+
+            get 'activate'
+            get 'set_default'
+            get 'set_to_draft'
+          end
+          resources :operations, except: %i[index show] do
+            member do
+              get 'preview_pdf'
+            end
+          end
+        end
         collection do
           get 'new_inplace'
           post 'inplace_create'
@@ -266,12 +277,8 @@ Rails.application.routes.draw do
           delete 'destroy_characteristic'
           patch 'update_picture', constraints: { format: :js }
           get 'estimation'
+
           get 'history_associations'
-        end
-        resources :operations, except: %i[index show] do
-          member do
-            get 'preview_pdf'
-          end
         end
       end
 
@@ -280,7 +287,7 @@ Rails.application.routes.draw do
           get 'history_association'
         end
         collection do
-          get ':product_id/deleted_associations', to: 'associations#deleted_associations', as: 'deleted_items'
+          get ':product_id/:bom_id/deleted_associations', to: 'associations#deleted_associations', as: 'deleted_items'
           get 'deleted_association', to: 'associations#deleted_association', as: 'deleted_item'
         end
       end

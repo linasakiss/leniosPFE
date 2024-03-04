@@ -49,7 +49,7 @@
                 <span id="produced-qty-<%= dom_id(workorder) %>" class="mini text-4xl dark:text-white" data-controller="countup" data-countup-producedQuantity="<%= workorder.produced_quantity %>" data-countup-last-produced-quantity="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity :  workorder.produced_quantity %>" data-countup-id="<%= "produced-qty-#{dom_id(workorder)}" %>"><%= formatted_number workorder.produced_quantity %></span>/
                 <span > <%= formatted_number workorder.quantity %></span> 
             </div>
-            <% if (workorder.product.operations.count <= 1) || workorder.completed? %>        
+            <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.count.to_f <= 1) || workorder.completed? %>        
                     <div class="grid grid-cols-4 m-auto w-full">
                         <div class="overflow-hidden h-2 col-span-3 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
                             <div style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>                                        

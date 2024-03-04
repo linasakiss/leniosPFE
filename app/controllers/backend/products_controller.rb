@@ -137,7 +137,9 @@ module Backend
       redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@product.id), notice: t('.notice'))
     end
 
-    def estimation; end
+    def estimation
+      @bom = Bom.find(params[:bom_id]) if params[:bom_id]
+    end
 
     def history_associations; end
 

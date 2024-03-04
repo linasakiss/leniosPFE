@@ -249,5 +249,26 @@
     @apply dark:hue-rotate-180 dark:invert;
   }
 
+  /*BoM status */
+  .status {
+    float: right; 
+    padding: 5px;
+    color: #fff;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+  
+  .status.draft {
+    background-color: #585857; /* Yellow */
+  }
+  
+  .status.active_default {
+    background-color: #007bff; /* Blue */
+  }
+  
+  .status.active {
+    background-color: #28a745; /* Green */
+  }
+
 }
 
