@@ -122,7 +122,7 @@ RSpec.describe 'Operator View', type: :system, js: true do
     fill_in 'production[unit_weight]', with: '430'
 
     find('.create-prod').click
-
+    sleep 1
     visit production_path(1)
 
     expect(page).to have_text('5,59 kg')
