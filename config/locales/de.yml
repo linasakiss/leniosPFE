@@ -698,6 +698,8 @@ de:
       manufacturing:
         title: Produktion
       settings:
+        add_default_warehouse_batch_transaction: Standardlager für Stapeltransaktionen
+        add_default_warehouse_batch_transaction_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
         production_auto_sync_final_products_default_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
         production_auto_sync_final_products_stock: Die <b>Fertigprodukte</b> automatisch zum Lager hinzufügen bei der Erstellung des Produktionsberichtes
         production_auto_sync_raw_material_default_warehouse_id: Wählen Sie das Lager, von denen die Rohstoffe/Komponenten abgezogen werden sollen.

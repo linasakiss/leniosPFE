@@ -42,5 +42,25 @@
         </div>
       </div>
     <% end %>
+    <br>
+    <%= component :interactive_jumbotron_panel, active: @current_company.add_default_warehouse_batch_transaction  do %>
+      <div class="row">
+        <div class="col s9">
+          <%= t('backend.automation_settings.settings.add_default_warehouse_batch_transaction').html_safe %>
+        </div>
+        <div class="col s3">
+          <%= component :switch, form: f, object: @current_company, field_key: :add_default_warehouse_batch_transaction %>
+        </div>
+      </div>
+    
+      <div class="row <%= 'hide' unless @current_company.add_default_warehouse_batch_transaction %> mb-0">
+        <div class="col s7 mt-1">
+          <%= t('backend.automation_settings.settings.add_default_warehouse_batch_transaction_warehouse_id') %>
+        </div>
+        <div class="col s5">
+          <%= f.collection_select :add_default_warehouse_batch_transaction_warehouse_id, Warehouse.undeleted_warehouse, :id, :name %>
+        </div>
+      </div>
+    <% end %>
   </div>
 </div>

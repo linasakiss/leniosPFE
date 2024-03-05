@@ -698,6 +698,8 @@ pt:
       manufacturing:
         title: Produção
       settings:
+        add_default_warehouse_batch_transaction: Depósito predefinido para transacções em lote
+        add_default_warehouse_batch_transaction_warehouse_id: Escolha o armazém padrão onde os itens produzidos serão adicionados
         production_auto_sync_final_products_default_warehouse_id: Escolha o armazém padrão onde os itens produzidos serão adicionados
         production_auto_sync_final_products_stock: Adicione automaticamente <b>itens acabados</b> ao estoque ao adicionar um relatório de produção
         production_auto_sync_raw_material_default_warehouse_id: Escolha o armazém padrão onde serão deduzidos os componentes/matérias-primas

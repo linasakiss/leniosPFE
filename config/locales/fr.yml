@@ -698,6 +698,8 @@ fr:
       manufacturing:
         title: Production
       settings:
+        add_default_warehouse_batch_transaction: Entrepôt par défaut pour les transactions par lots
+        add_default_warehouse_batch_transaction_warehouse_id: Choisir L'entrepôt par default ou les articles produits seront ajouter
         production_auto_sync_final_products_default_warehouse_id: Choisir L'entrepôt par default ou les articles produits seront ajouter
         production_auto_sync_final_products_stock: Ajouter automatiquement les <b>articles finis</b> au stock lors de l'ajout d'un rapport de production
         production_auto_sync_raw_material_default_warehouse_id: Choisir L'entrepôt par default ou les composantes / matière première seront déduites

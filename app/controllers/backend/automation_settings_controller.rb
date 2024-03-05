@@ -16,7 +16,9 @@ module Backend
         :production_auto_sync_final_products_default_warehouse_id,
         :production_auto_sync_raw_material_default_warehouse_id,
         :production_auto_sync_raw_material_stock,
-        :production_display_pending_orders_in_production_board
+        :production_display_pending_orders_in_production_board,
+        :add_default_warehouse_batch_transaction,
+        :add_default_warehouse_batch_transaction_warehouse_id
       )
     end
   end
