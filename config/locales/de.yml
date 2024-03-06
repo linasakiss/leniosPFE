@@ -285,6 +285,7 @@ de:
         labor_time: Arbeitszeit
         machine: Station / Kette
         number: Losnummer
+        operation: Betrieb
         order: Bestellung
         performance: Leistung
         piece: Stück

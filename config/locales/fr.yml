@@ -285,6 +285,7 @@ fr:
         labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
         number: N° Lot
+        operation: Opération
         order: Commande
         performance: Performance
         piece: Pièce

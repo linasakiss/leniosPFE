@@ -285,6 +285,7 @@ en:
         labor_time: Labor Time
         machine: Machine / Line
         number: Prod. No.
+        operation: Operation
         order: Ordered
         performance: Performance Rate
         piece: Piece
