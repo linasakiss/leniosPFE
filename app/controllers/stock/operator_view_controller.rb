@@ -20,8 +20,16 @@ module Stock
     end
 
     def create_transaction
-      @transaction = current_user.transactions.new(transaction_params)
-      @transaction.batch.product = @transaction.product if @transaction.batch
+      batch = Batch.find_by(number: transaction_params.dig('batch_attributes', 'number'))
+      if batch
+        transaction_params.delete('batch_attributes')
+        @transaction = current_user.transactions.new(transaction_params)
+        @transaction.batch = batch
+      else
+        @transaction = current_user.transactions.new(transaction_params)
+        @transaction.batch.product = @transaction.product if @transaction.batch
+      end
+
       @transaction.batch.printer_id = @transaction.warehouse.printers.first.id if @transaction.warehouse.printers&.any?
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
 

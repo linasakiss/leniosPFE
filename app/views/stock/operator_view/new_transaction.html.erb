@@ -22,15 +22,15 @@
         <%= turbo_frame_tag 'new_transaction_fields', data: { controller: 'navigate' } do %>
           <div class="input-field my-0" >
             <p> <%= f.label :product %></p>
-            <%= f.collection_select :product_id, @products, :id, :display_name, { prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default', id: 'scanner-product-select', required: true, data: { action: 'change->navigate#to', url: stock_operator_view_new_transaction_path, param_key: 'product_id' } %>
+            <%= f.collection_select :product_id, @products, :id, :display_name, { prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default', id: 'scanner-product-select', required: true, data: { action: 'change->navigate#to', url: stock_operator_view_new_transaction_path(transaction_type: params[:transaction_type]), param_key: 'product_id' } %>
           </div>
           <% if @current_company.tracaebility_feature %>
             <br>
             <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>
-              <% if params[:transaction_type] == 'in' || params[:transaction_type] == 'in' %>
+              <% if params[:transaction_type] == 'in' %>
                 <div class="row mb-0">
-                  <div class="col s12"> 
-                    <div class="input-field" >
+                  <div class="col s12">
+                    <div class="input-field" id="new_batch_number">
                       <i class="material-icons prefix">pin</i>
                       <%= batch_fields.label :number, class: 'active' %>
                       <%= batch_fields.text_field :number, value: batch_fields.object&.number || batch_fields.object.number_from_id %>
@@ -98,8 +98,28 @@
             <%= f.submit t('.transaction_out'), class: 'btn btn-large right rounded-full !bg-none !bg-red-600 text-white' %>
           <% end %>
         </div>
+        <div class="dark:text-gray-300 ">
+          <%= link_to t('.back'), stock_operator_view_path%>
+        </div>
       <% end %>
     </div>
   </div>
 </div>
 
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const smartScannerField = document.getElementById('smart-scan-field');
+    const newBatchNumberField = document.getElementById('new_batch_number').querySelector('input');
+
+    smartScannerField.addEventListener('input', function(event) {
+      const scannedData = event.target.value;
+      try {
+        const parsedData = JSON.parse(scannedData);
+        const lotNumber = parsedData.lot;
+        newBatchNumberField.value = lotNumber;
+      } catch (error) {
+        console.error('Error parsing scanned data:', error);
+      }
+    });
+  });
+</script>

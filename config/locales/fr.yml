@@ -2957,6 +2957,7 @@ fr:
         transaction_in: " Entrée"
         transaction_out: " Sortie"
       new_transaction:
+        back: Retour
         select_batch: Sélectionne un lot
         select_order: Choisir Commande / OT
         select_product: Choisir Article

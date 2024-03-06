@@ -2957,6 +2957,7 @@ pt:
         transaction_in: " Iniciante"
         transaction_out: " Saída"
       new_transaction:
+        back: Voltar
         select_batch: Selecionar lote
         select_order: Escolha Pedido / OT
         select_product: Escolha o item

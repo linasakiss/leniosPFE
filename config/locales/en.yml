@@ -2957,6 +2957,7 @@ en:
         transaction_in: " IN"
         transaction_out: " OUT"
       new_transaction:
+        back: Back
         select_batch: Select batch
         select_order: Choose Order / OT
         select_product: Choose Item

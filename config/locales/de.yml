@@ -2957,6 +2957,7 @@ de:
         transaction_in: " Anlasser"
         transaction_out: " Ausgang"
       new_transaction:
+        back: Zurück
         select_batch: Charge auswählen
         select_order: Wählen Sie Auftrag / OT
         select_product: Wählen Sie Artikel
