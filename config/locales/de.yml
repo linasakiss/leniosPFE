@@ -2371,6 +2371,7 @@ de:
         back: Zu den Details der Produktion
         panel_heading: Ändern Sie die Produktion
       energy:
+        consumed_electricity: Insgesamt verbrauchte Elektrizität
         title: Vollendung von Energie und Ressourcen
       form:
         choose_unit: Einheit wählen

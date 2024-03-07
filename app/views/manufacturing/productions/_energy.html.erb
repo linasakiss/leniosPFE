@@ -4,9 +4,11 @@
   </div>
   
   <div class="panel-body center-align">
+    <%= component :info_caption, attribute: t('.consumed_electricity'), value: @sorted_energy_consumptions_datapoints ? @production.consumed_electricity : "N/A"  %>
+    <br><br>
     <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
-      <span class="text-4xl"> <%= formatted_number(@production&.consumed_electricity) || datapoints&.map { |_key, value| value }.sum.round(3) %> </span>
-      <%= datapoints[0][2] if datapoints[0]%>
+      <span class="text-2xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round(3)) %> </span>
+      <%= datapoints[0][2] if datapoints[0] %>
       <br>
       <br>
       <%= area_chart datapoints, title: name.capitalize, height: '250px', points: false, discrete: true %>

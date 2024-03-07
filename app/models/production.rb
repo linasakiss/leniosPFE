@@ -512,9 +512,11 @@ class Production < ApplicationRecord
     current_company = Company.find_by(subdomain: Apartment::Tenant.current)
     return unless current_company.connected_factory
 
+    consumed_electricity ||= 0
     calculate_consumed_electricity&.each do |_name, datapoints|
-      update_column(:consumed_electricity, datapoints.map { |_key, value| value }.sum.round(3))
+      consumed_electricity += datapoints.map { |_key, value| value }.sum.round(3)
     end
+    update_column(:consumed_electricity, consumed_electricity)
   end
 
   def calculate_consumed_quantity(association, proportion, total_weight)

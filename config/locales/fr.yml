@@ -2371,6 +2371,7 @@ fr:
         back: Vers details de la production
         panel_heading: Modifier la production
       energy:
+        consumed_electricity: Total de l'électricité consommée
         title: Consommation d'énergie et de ressources
       form:
         choose_unit: Choisir l'unité

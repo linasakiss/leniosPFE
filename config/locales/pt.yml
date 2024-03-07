@@ -2371,6 +2371,7 @@ pt:
         back: Para detalhes de produção
         panel_heading: Modificar saída
       energy:
+        consumed_electricity: Total de eletricidade consumida
         title: Consumo de energia e recursos
       form:
         choose_unit: Escolher unidade

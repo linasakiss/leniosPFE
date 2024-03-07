@@ -2371,6 +2371,7 @@ en:
         back: To production details
         panel_heading: Edit Production
       energy:
+        consumed_electricity: Total Consumed Electricity
         title: Energy and resource consumption
       form:
         choose_unit: Choose unit
