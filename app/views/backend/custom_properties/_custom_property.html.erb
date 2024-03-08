@@ -1,10 +1,10 @@
 <tr id="<%= dom_id custom_property %>">
-  <td><%= custom_property&.related_model %></td>
+  <td><%= custom_property&.related_model.underscore.gsub('_', ' ') %></td>
   <td><%= custom_property.label %></td>
   <td><%= custom_property.field_type %></td>
   <td><%= bool_to_icon custom_property.required %></td>
   <td>
     <%= link_to icon('edit'), edit_custom_property_path(custom_property), class: "btn-floating blue accent-1" %>
     <%= link_to icon('delete'), custom_property, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
-  </td>    
+  </td>
 </tr>

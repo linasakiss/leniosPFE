@@ -106,7 +106,7 @@ de:
         label: Label
         related_model: Objekt
         related_models:
-          operations_machine: Betriebsmaschine
+          operationsmachine: Betriebsmaschine
           operator_allocation: Betreiberzuweisung
           order: Bestellung
           product: Produkt

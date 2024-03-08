@@ -106,7 +106,7 @@ fr:
         label: Designation
         related_model: Objet relié
         related_models:
-          operations_machine: Machine opératoire
+          operationsmachine: Máquina de operações
           operator_allocation: Allocation d'opérateur
           order: Commande
           product: Produit

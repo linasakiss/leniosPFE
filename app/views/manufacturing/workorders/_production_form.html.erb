@@ -5,7 +5,7 @@
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @workorder&.user&.full_name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @workorder&.product&.name %> </b></small><br>
     <%= form_for @production, url: form_url, html: { method: :put } do |f| %>
-    
+
       <% @area = @workorder.machine&.area %>
       <% @reference = @area ?  @area : @current_company %>
       <small><%= t('activerecord.attributes.production.area') %> : <b> <%= @reference.name %> </b></small><br>
@@ -99,7 +99,6 @@
                         <% if @area.settings[field.internal_name].present? %>
                           <% if @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 %>
                             <div class="input-field">
-                              <%= f.label field.label, class: 'active' %>
                               <%= custom_field_input(f, field) %>
                             </div>
                           <% end %>
@@ -109,7 +108,6 @@
                   <% else %>
                     <% @custom_properties.each do |field| %>
                       <div class="input-field">
-                        <%= f.label field.label %>
                         <%= custom_field_input(f, field) %>
                       </div>
                     <% end%>

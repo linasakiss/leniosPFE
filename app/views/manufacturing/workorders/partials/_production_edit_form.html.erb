@@ -24,11 +24,11 @@
         <p class="mt-2"><%= l(@production.finished_at, format: :short) %></p>
       </div>
     </div>
-    
+
     <%= form_for @production, url: form_url, html: { method: :patch } do |f| %>
       <% @reference = @production&.machine&.area ?  @production.machine.area : @current_company %>
       <%= @area.name  if @area%>
-      
+
       <div class="input-field w-1/2 mx-auto" style="margin-bottom: 0px;">
         <i class="material-icons prefix">add_box</i>
         <%= f.number_field :quantity, step: 'any', required: true %>
@@ -65,7 +65,6 @@
                 <% if @reference.settings[field.internal_name] %>
                   <% if @reference.settings[field.internal_name].to_i == 1%>
                     <div class="input-field">
-                      <%= f.label field.label %>
                       <%= custom_field_input(f, field) %>
                     </div>
                   <% end %>
@@ -103,7 +102,7 @@
                         <%= waste_fields.label :quantity %>
                         <%= waste_fields.number_field :quantity, step: :any%>
                       </div>
-                      
+
                       <% if waste_fields.object.scrapable %>
                         <div class="flex-auto p-2 left-align">
                           <%= waste_fields.label :scrap_quantity %>
@@ -123,7 +122,7 @@
             <div>
           </li>
         <% end %>
-          
+
         <% if @reference.reports_production_consumed_articles == true && @production.consumed_articles.any? %>
           <li class="<%= 'active' if @production.consumed_articles.any? %>">
             <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>

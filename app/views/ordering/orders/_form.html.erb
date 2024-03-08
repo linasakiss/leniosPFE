@@ -53,8 +53,9 @@
         <div class="collapsible-body p-4">
           <% CustomProperty.where(related_model: 'Order').each do |field| %>
             <div class="input-field">
-              <%= f.label field.label %>
+              <span>
               <%= custom_field_input(f, field) %>
+              </span>
             </div>
           <% end %>
         </div>
@@ -92,15 +93,15 @@
   function getLocation() {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(showPosition);
-    } else { 
+    } else {
       x.value = "Geolocation is not supported by this browser.";
     }
     console.log('field loaded')
   }
 
   function showPosition(position) {
-    x.value =  position.coords.latitude + 
-    "," + position.coords.longitude 
+    x.value =  position.coords.latitude +
+    "," + position.coords.longitude
   }
 
   window.onload = getLocation();

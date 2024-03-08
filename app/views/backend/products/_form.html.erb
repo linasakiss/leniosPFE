@@ -50,7 +50,6 @@
           <div class="collapsible-body p-4">
             <% CustomProperty.where(related_model: 'Product').each do |field| %>
               <div class="input-field">
-                <%= f.label field.label %>
                 <%= custom_field_input(f, field) %>
               </div>
             <% end %>
@@ -76,11 +75,11 @@
             <i class="material-icons prefix">apps</i>
 
             <%= f.label :code, t('.code') %>
-            <%= f.text_field :code %> 
+            <%= f.text_field :code %>
 
             <% if false # QR CODE SCANNER %>
               <a class="btn-floating btn-small waves-effect waves-light btn modal-trigger absolute right-2" href="#qrcode-scanner-modal"><%= icon('camera_alt') %></a>
-            <% end %>             
+            <% end %>
           </div>
         </div>
       </li>

@@ -106,7 +106,7 @@ pt:
         label: Designação
         related_model: Objeto relacionado
         related_models:
-          operations_machine: Máquina de operações
+          operationsmachine: Máquina de operações
           operator_allocation: Atribuição do operador
           order: Encomendado
           product: produtos

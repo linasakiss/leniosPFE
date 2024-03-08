@@ -50,17 +50,15 @@
                       <% if @area.settings[field.internal_name].present? %>
                         <% if @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 %>
                           <div class="input-field">
-                            <%= f.label field.label, class: 'active' %>
                             <%= custom_field_input(f, field) %>
                           </div>
                         <% end %>
                       <% end %>
                     <% end%>
                   </div>
-                <% else %>                
+                <% else %>
                   <% @custom_properties.each do |field| %>
                     <div class="input-field">
-                      <%= f.label field.label %>
                       <%= custom_field_input(f, field) %>
                     </div>
                   <% end%>
@@ -82,7 +80,7 @@
                       <%= f.label t('.global_waste'), class: 'active' %>
                     <% else %>
                       <%= f.label @current_company.global_waste.humanize, class: 'active' %>
-                    <% end %>                
+                    <% end %>
                   </div>
                 <% end %>
                 <% if @production.wastes.any? %>
@@ -103,7 +101,7 @@
                           <%= waste_fields.number_field :quantity, step: :any %>
                         </div>
                       <% end %>
-                      
+
                       <% if waste_fields.object.scrapable %>
                         <div class="flex-auto p-2 left-align">
                           <%= waste_fields.label :scrap_quantity %>
@@ -123,7 +121,7 @@
             </div>
           </li>
         <% end %>
-        
+
         <% if @reference.reports_production_consumed_articles == true && @production.consumed_articles.any? %>
           <li class="<%= 'active' if @production.consumed_articles.any? %>">
             <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
