@@ -27,9 +27,14 @@ module Backend
     def create
       @transaction = @warehouse.transactions.new(transaction_params)
       @transaction.transactorable = @transactorable
-      @transaction.batch.product = @transaction.product if @transaction.batch
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
+
+      if @transaction.transaction_type == 'in'
+        @transaction.batch.product = @transaction.product if @transaction.batch
+      else
+        @transaction.batch_id = params[:transaction][:batch_id]
+      end
 
       Transaction.transaction do
         if @transaction.save

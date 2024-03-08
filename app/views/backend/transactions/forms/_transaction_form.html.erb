@@ -57,8 +57,8 @@
           </div>
         <% else %>
           <div id="batch-select">
-            <div class="input-field px-8" >
-              <%= collection_select :transaction, :batch_id, @batches, :id, :name, { prompt: t('.select_batch'), selected: @batches.first }, class: 'select2 browser-default w-full', id: 'batches-select2' %>
+            <div class="input-field px-8">
+              <%= collection_select :transaction, :batch_id, @batches, :id, :name, { prompt: t('.select_batch') }, class: 'select2 browser-default w-full', id: 'batches-select2' %>
             </div>
           </div>
         <% end %>
