@@ -25,7 +25,8 @@ module Api
 
           order.duedate = order_params[:duedate] if order_params[:duedate]
           order.quantity = order_params[:quantity] if order_params[:quantity]
-          order.number = order_params[:number] if order_params[:number]
+          order.number = order_params[:number] || Order.maximum(:number).to_i + 1
+
           order.note = order_params[:note] if order_params[:note]
           order.internal = order_params[:internal] unless order_params[:internal].nil?
           order_params[:internal] == false && customer.present? ? order.customer = customer : order.internal = true

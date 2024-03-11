@@ -23,7 +23,8 @@ module Integrations
               order.note = mo.name
               order.workorders.any? ? order.workorders.last.update(product: leanios_product, quantity: mo.product_qty, internal: true) : order.workorders.build(product: leanios_product, quantity: mo.product_qty, internal: true)
               order.save if order.changed?
-              order.workorders.update(reference: mo.id, bom_reference: mo.bom_id[0])
+              bom_id = Bom.find_by(reference: mo.bom_id[0])&.id
+              order.workorders.update(reference: mo.id, bom_reference: mo.bom_id[0], bom_id: bom_id)
             end
           end
         end

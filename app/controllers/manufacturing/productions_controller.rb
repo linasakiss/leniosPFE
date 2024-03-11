@@ -76,9 +76,13 @@ module Manufacturing
         @production.product = product
         @production.bom = bom
 
-        @production.wastes = bom.associations.where('wastable = true OR scrapable = true').map do |association|
-          Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
-        end
+      end
+      bom ||= @production.product&.default_bom
+
+      return unless bom
+
+      @production.wastes = bom&.associations&.where('wastable = true OR scrapable = true')&.map do |association|
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
       end
 
       return if product.blank?
