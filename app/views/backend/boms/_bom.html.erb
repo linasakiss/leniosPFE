@@ -18,46 +18,43 @@
 
 		<div class="row scroll-x">
 			<%= render 'backend/products/product_tree', quantity: 50, bom: @bom %>
-		</div>  
+		</div>
 
-			<% if user_has_role_admin? %>
-				<%= hidden_field_tag :origin, :association %>
-				<div class="row center-align">
-					<%if @bom.status == "draft" %>
-						<%= link_to t('.activate'), activate_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-teal-500 hover:bg-teal-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" } %>
-					<% else %>
-					<div >
+		<% if user_has_role_admin? %>
+			<%= hidden_field_tag :origin, :association %>
+			<div class="row center-align">
+				<%if @bom.status == "draft" %>
+					<%= link_to t('.activate'), activate_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-teal-500 hover:bg-teal-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}"}, id: "activate_bom" %>
+				<% else %>
+				<div >
 
-						<%= link_to t('.set_default'), set_default_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-cyan-500 hover:bg-cyan-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" } unless @bom.status == 'active_default' %>
-				</div>
-				<br>
-					<div >
+					<%= link_to t('.set_default'), set_default_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-cyan-500 hover:bg-cyan-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" }, id: "set_default_boms" unless @bom.status == 'active_default' %>
+			</div>
+			<br>
+				<div >
 
-						<%= link_to t('.set_to_draft'), set_to_draft_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-gray-500 hover:bg-gray-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" }  %>
-				</div>
-					<% end %>
-				</div>
-			<% end %>
-			<% if bom.product.components.any? %>
-				<div class="result center-align">
-					<dl class="info-caption">
-						<% if bom.product.components_total_price.is_a? String %>
-							<%= component :alert do %>
-								<%= component :tooltip, message: t('.tooltip.define_component_prices') %>
-								<%= bom.product.components_total_price %>
-							<% end %>
-						<% else %>
-							<dt class="orange-indicator">
-								<%= bom.product.components_total_price %>
-							</dt>
+					<%= link_to t('.set_to_draft'), set_to_draft_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-gray-500 hover:bg-gray-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" }, id: "set_draft_boms"  %>
+			</div>
+				<% end %>
+			</div>
+		<% end %>
+		<% if bom.product.components.any? %>
+			<div class="result center-align">
+				<dl class="info-caption">
+					<% if bom.product.components_total_price.is_a? String %>
+						<%= component :alert do %>
+							<%= component :tooltip, message: t('.tooltip.define_component_prices') %>
+							<%= bom.product.components_total_price %>
 						<% end %>
-						<dd><%= t('.product_fix_cost') %></dd>
-					</dl>
-				</div>
-				<br>
-			<% end %>
-			
-
+					<% else %>
+						<dt class="orange-indicator">
+							<%= bom.product.components_total_price %>
+						</dt>
+					<% end %>
+					<dd><%= t('.product_fix_cost') %></dd>
+				</dl>
+			</div>
+			<br>
+		<% end %>
 	</div>
-	
 </div>
