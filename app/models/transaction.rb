@@ -20,7 +20,7 @@ class Transaction < ApplicationRecord
 
   enum transaction_type: { in: 0, out: 1 }
 
-  after_commit :generate_batch_codes, on: %i[create update]
+  after_commit :generate_batch_codes, :calculate_quantity, on: %i[create update]
   after_commit :calculate_goals_current_achievement, on: %i[create update destroy]
   after_commit :update_counts, :on_create_integrations_callbacks, on: %i[create]
   after_commit :on_update_integrations_callbacks, on: %i[update]
@@ -260,5 +260,11 @@ class Transaction < ApplicationRecord
     return unless Make.active.any?
 
     Integration.on_destroy_callbacks(self)
+  end
+
+  def calculate_quantity
+    quantity_formula = Formula.find_by(formula_type: 'Transaction_Quantity')&.formula
+    new_quantity = quantity_formula.present? ? instance_eval(quantity_formula) : quantity
+    update_column(:quantity, new_quantity) if new_quantity
   end
 end
