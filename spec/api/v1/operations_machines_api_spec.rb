@@ -49,7 +49,7 @@ describe '/api/v1/productions', type: :request do
   end
 
   context '#create' do
-    let!(:operation_machine_1) { OpenStruct.new(id: 2, name: 'Cutting', reference: 'REF123', machine_ref: @machine.reference, operation_id: 2, product_id: @product.id, batch_size: 200.0, batch_duration: 1.0, setup_time: 0.0, recurring_setup_time: true) }
+    let!(:operation_machine_1) { OpenStruct.new(id: 2, name: 'Cutting', machine_id: 1, reference: nil, machine_name: @machine.name, machine_ref: @machine.reference, operation_id: 2, product_id: @product.id, batch_size: 1000.0, capacity: 1000.0, batch_duration: 1.0, setup_time: 0.0, recurring_setup_time: false) }
 
     it 'create operations machine in Json format' do
       post api_v1_product_operations_machines_url(@product.reference), params: {
@@ -57,6 +57,7 @@ describe '/api/v1/productions', type: :request do
           "reference": operation_machine_1.reference,
           "batch_size": operation_machine_1.batch_size,
           "batch_duration": operation_machine_1.batch_duration,
+          "capacity": operation_machine_1.capacity,
           "recurring_setup_time": operation_machine_1.recurring_setup_time,
           "setup_time": operation_machine_1.setup_time,
           "machine_ref": operation_machine_1.machine_ref
@@ -73,14 +74,16 @@ describe '/api/v1/productions', type: :request do
 
   context '#update' do
     let(:operation_machine_id) { @operation_machine.id }
-    let!(:operation_machine_2) { OpenStruct.new(id: 1, name: 'Cutting_2', reference: 'REF100', machine_id: 1, operation_id: 1, product_id: @product.id, batch_size: 300.0, batch_duration: 1.0, setup_time: 0.0, recurring_setup_time: true) }
+
+    let!(:operation_machine_2) { OpenStruct.new(id: 2, name: 'Cutting_2', reference: 'REF100', operation_id: 1, product_id: @product.id, batch_size: 300.0, capacity: 300.0, batch_duration: 1.0, setup_time: 0.0, recurring_setup_time: true) }
 
     it 'update operations machine json' do
       Apartment::Tenant.switch!(@current_company.subdomain)
-
+      @machine2 = Machine.find 2
       patch api_v1_product_operations_machine_url(@product.reference, operation_machine_id), params: {
         operations_machine: {
           "reference": operation_machine_2.reference,
+          "machine_ref": @machine2.reference,
           "batch_size": operation_machine_2.batch_size,
           "batch_duration": operation_machine_2.batch_duration,
           "recurring_setup_time": operation_machine_2.recurring_setup_time,

@@ -13,7 +13,7 @@
     <div class="card operation-machine p-1 mt-0">
       <table class="striped">
         <tbody>
-          <% operation.operations_machines.includes(:machine).each do |operation_machine| %>
+          <% operation.operations_machines.order(id: :asc).includes(:machine).each do |operation_machine| %>
             <tr>
               <td><%= operation_machine.machine.name %></td>
               <td><%= formatted_number operation_machine.capacity %> / h</td>
@@ -47,7 +47,7 @@
     <div class="collapsible-body">
       <table class="striped">
         <tbody>
-          <% operation.operations_machines.includes(:machine).each do |operation_machine| %>
+          <% operation.operations_machines.order(id: :asc).includes(:machine).each do |operation_machine| %>
             <tr>
               <td><%= operation_machine.machine&.name || 'Machine_Deleted' %></td>
               <td><%= formatted_number operation_machine.capacity %> / h</td>

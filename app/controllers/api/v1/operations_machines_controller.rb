@@ -47,14 +47,15 @@ module Api
           operation.name = operation_params[:operation_name] if operation_params[:operation_name]
           operation.step = operation_params[:step] if operation_params[:step]
           operation.save!
-          if operations_machine_params[:machine_ref]
-            machine = Machine.smart_find(operations_machine_params[:machine_ref])
-            return render_not_found("Machine with reference [#{operations_machine_params[:machine_ref]}]") if machine.nil?
-
-            operations_machine.machine_id = machine.id
-          end
         end
-        if params[:operations_machine].present? ? operations_machine.update(operations_machine_params) : operations_machine.save
+
+        if operations_machine_params[:machine_ref]
+          machine = Machine.smart_find(operations_machine_params[:machine_ref])
+          return render_not_found("Machine with reference [#{operations_machine_params[:machine_ref]}]") if machine.nil?
+
+          operations_machine.machine_id = machine.id
+        end
+        if params[:operations_machine].present? ? operations_machine.update(operations_machine_params.except(:machine_ref)) : operations_machine.save
           render json: operations_machine, status: :ok
         else
           render json: { errors: operations_machine.errors }, status: :unprocessable_entity
@@ -77,7 +78,6 @@ module Api
 
       def operation_params
         params.permit(
-          :machine_ref,
           :step,
           :operation_name,
           :bom_ref

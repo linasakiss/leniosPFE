@@ -36,7 +36,9 @@ module Api
           :association_updated_web_hook_url,
           :association_destroyed_web_hook_url,
           :bom_updated_web_hook_url,
-          :bom_created_web_hook_url
+          :bom_created_web_hook_url,
+          :operation_created_web_hook_url,
+          :operation_updated_web_hook_url
         )
       end
     end

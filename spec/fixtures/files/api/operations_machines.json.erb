@@ -3,9 +3,10 @@
     "id": <%= @operation.id.to_json %>,
     "name": <%= @operation.name.to_json %> ,
     "operation_type": <%= @operation.operation_type.to_json %> ,
+    "final_product_ref": <%= @operation.product.reference.to_json %> ,
     "product_id": <%= @operation.product_id.to_json %> ,
     "step": <%= @operation.step.to_json %>,
-    "operations_machines" : 
+    "operations_machines" :
       [
         {
           "id": <%= @operation_machine.id.to_json %>,
@@ -13,6 +14,8 @@
           "default": <%= @operation_machine.default.to_json %> ,
           "operation_id": <%= @operation_machine.operation_id.to_json %> ,
           "machine_id": <%= @operation_machine.machine_id.to_json %> ,
+          "capacity": <%= @operation_machine.capacity.to_json %> ,
+          "machine_name": <%= @operation_machine.machine.name.to_json %> ,
           "recurring_setup_time": <%= @operation_machine.recurring_setup_time.to_json %> ,
           "reference": <%= @operation_machine.reference.to_json %> ,
           "setup_time": <%= @operation_machine.setup_time.to_json %> ,

@@ -10,6 +10,9 @@ class Operation < ApplicationRecord
 
   after_commit :reorder_operations, on: %i[create update]
 
+  after_commit :on_create_integrations_callbacks, on: [:create]
+  after_commit :on_update_integrations_callbacks, on: [:update]
+
   enum operation_type: { associative: 0, dissociative: 1 }
 
   def find_operation_machine(machine = nil)
@@ -46,5 +49,17 @@ class Operation < ApplicationRecord
 
   def last?
     step.zero?
+  end
+
+  def on_update_integrations_callbacks
+    return unless Make.active.any? || Serverless.active.exists?
+
+    Integration.on_update_callbacks(self)
+  end
+
+  def on_create_integrations_callbacks
+    return unless Make.active.any? || Serverless.active.exists?
+
+    Integration.on_create_callbacks(self)
   end
 end

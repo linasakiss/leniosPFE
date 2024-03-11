@@ -1,9 +1,11 @@
 {
-  "id": <%= operation_machine_2.id.to_json %>,
+  "id": <%= @operation_machine.id.to_json %>,
   "batch_size": <%= operation_machine_2.batch_size.to_json %> ,
   "default": <%= operation_machine_2.default.to_json %> ,
   "operation_id": <%= operation_machine_2.operation_id.to_json %> ,
-  "machine_id": <%= operation_machine_2.machine_id.to_json %> ,
+  "machine_id": <%= @machine2.id.to_json %> ,
+  "capacity": <%= operation_machine_2.capacity.to_json %> ,
+  "machine_name": <%= @machine2.name.to_json %> ,
   "recurring_setup_time": <%= operation_machine_2.recurring_setup_time.to_json %> ,
   "reference": <%= operation_machine_2.reference.to_json %> ,
   "setup_time": <%= operation_machine_2.setup_time.to_json %> ,

@@ -25,6 +25,8 @@ class Make < Integration
     association_destroyed_web_hook_url String, default: ''
     bom_created_web_hook_url String, default: ''
     bom_updated_web_hook_url String, default: ''
+    operation_created_web_hook_url String, default: ''
+    operation_updated_web_hook_url String, default: ''
   end
 
   def validate_app
@@ -121,6 +123,14 @@ class Make < Integration
 
   def on_bom_update_callbacks(object)
     Faraday.post(bom_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: BomSerializer }).to_json) if bom_updated_web_hook_url.present?
+  end
+
+  def on_operation_create_callbacks(object)
+    Faraday.post(operation_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: OperationSerializer }).as_json) if operation_created_web_hook_url.present?
+  end
+
+  def on_operation_update_callbacks(object)
+    Faraday.post(operation_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: OperationSerializer }).to_json) if operation_updated_web_hook_url.present?
   end
 
   def on_waste_create_callbacks(object); end
