@@ -2954,9 +2954,11 @@ de:
       create_transaction:
         success: Bewegung wurde erfolgreich hinzugefügt.
       index:
+        all_Users: Alle Benutzer
         no_transactions_created: Keine Bewegung erstellt
         transaction_in: " Anlasser"
         transaction_out: " Ausgang"
+        user_transaction: Benutzer-Transaktion
       new_transaction:
         back: Zurück
         select_batch: Charge auswählen

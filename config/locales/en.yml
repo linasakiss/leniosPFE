@@ -2954,9 +2954,11 @@ en:
       create_transaction:
         success: Movement was successfully added.
       index:
+        all_Users: All users
         no_transactions_created: No movement created
         transaction_in: " IN"
         transaction_out: " OUT"
+        user_transaction: User transaction
       new_transaction:
         back: Back
         select_batch: Select batch

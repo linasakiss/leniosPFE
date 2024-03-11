@@ -2954,9 +2954,11 @@ fr:
       create_transaction:
         success: Le Mouvement a été ajouté avec succés.
       index:
+        all_Users: Tous les utilisateurs
         no_transactions_created: Aucun mouvement créé
         transaction_in: " Entrée"
         transaction_out: " Sortie"
+        user_transaction: Transaction de l'utilisateur
       new_transaction:
         back: Retour
         select_batch: Sélectionne un lot

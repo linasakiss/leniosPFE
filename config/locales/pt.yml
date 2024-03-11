@@ -2954,9 +2954,11 @@ pt:
       create_transaction:
         success: O movimento foi adicionado com sucesso.
       index:
+        all_Users: Todos os utilizadores
         no_transactions_created: Nenhum movimento criado
         transaction_in: " Iniciante"
         transaction_out: " Saída"
+        user_transaction: Transação do utilizador
       new_transaction:
         back: Voltar
         select_batch: Selecionar lote

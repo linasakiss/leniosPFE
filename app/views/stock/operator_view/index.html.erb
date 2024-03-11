@@ -1,13 +1,33 @@
 <div class="h-[85vh] panel">
-  <div class="h-1/2 overflow-y-auto bg-gray-50 dark:bg-darkelement">
+  <div class="panel-heading">
+    <h4><%= t('.user_transaction') %></h4>
+    <div class="action-box">
+      <%= link_to icon('filter_list', 'left'), '#', class: 'waves-effect waves-light filter-icon btn-floating', id:'filterButton' %>
+    </div>
+  </div>
+  <div class="row filters center hide" id="filterRow">
+    <% permitted_filter_params = params.permit(:user_id) %>
+    <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
+      <% if params['user_id'].present? %>
+        <%= User.undeleted_user.find(params[:user_id]).firstname %>
+      <% else %>
+        <%= t('.all_Users') %>
+      <% end %>
+    </a>
+    <ul id='dropdown1' class='dropdown-content'>
+      <% User.undeleted_user.each do |user| %>
+        <li><a href="#" class="dropdown-item" data-user-id="<%= user.id %>"><%= user.firstname %></a></li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="panel-body h-1/2 overflow-y-auto bg-gray-50 dark:bg-darkelement">
     <table class="w-full">
       <% if @transactions.any? %>
          <% @transactions.each do |transaction| %>
-          <tr>
+          <tr data-user-id="<%= transaction.user.id %>">
             <td class="text-left w-1/3">
               <%= transaction_type_icon(transaction.transaction_type) %> <%= formatted_number transaction.quantity %>
               <br>
-
               <span class="text-xs italic text-gray-400"><%= transaction.order&.reference || transaction.order&.customized_number %></span>
             </td>
             <td><%= transaction.product.name %></td>
@@ -17,12 +37,9 @@
       <% else %>
         <div class="h-full flex items-center justify-center gap-12">
           <%= icon('block', 'large') %>
-        
           <%= t('.no_transactions_created') %>
         </div>
-        
       <% end %>
-     
     </table>
   </div>
   <div class="h-1/2 flex items-center justify-center gap-12">
@@ -30,3 +47,35 @@
      <%= link_to icon('do_not_disturb_on', 'vertical-mid-align')  +  t('.transaction_out'), stock_operator_view_new_transaction_path(transaction_type: 'out'), class: 'btn btn-large rounded-full !bg-none  bg-red-600 text-white' %>
   </div>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var filterLinks = document.querySelectorAll(".dropdown-content a");
+    filterLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        var userId = this.dataset.userId; // Assuming you have set the user ID as a data attribute
+        var userName = this.textContent.trim();
+        updateAllUsersButton(userName);
+        filterTransactionsByUser(userId);
+      });
+    });
+  });
+
+  function updateAllUsersButton(userName) {
+    var allUsersButton = document.querySelector(".dropdown-trigger.btn");
+    allUsersButton.textContent = userName;
+  }
+
+  function filterTransactionsByUser(userId) {
+    var transactions = document.querySelectorAll(".panel-body table tr");
+    transactions.forEach(function (transaction) {
+      var transactionUserId = transaction.dataset.userId; // Assuming you have set the user ID for each transaction
+      if (userId === "all" || transactionUserId === userId) {
+        transaction.style.display = "table-row";
+      } else {
+        transaction.style.display = "none";
+      }
+    });
+  }
+</script>
