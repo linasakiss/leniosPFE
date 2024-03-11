@@ -3,6 +3,9 @@ class Bom < ApplicationRecord
   belongs_to :product
   has_many :operations, -> { order 'step asc' }, dependent: :destroy, inverse_of: :bom
 
+  after_commit :on_create_integrations_callbacks, on: [:create]
+  after_commit :on_update_integrations_callbacks, on: [:update]
+
   validates :name, presence: true
   scope :undeleted_bom, -> { where(deleted: false) }
   scope :deleted_bom, -> { where(deleted: true) }
@@ -23,6 +26,18 @@ class Bom < ApplicationRecord
         end
       end
     end
+  end
+
+  def on_update_integrations_callbacks
+    return unless Make.active.exists? || Serverless.active.exists? || !draft?
+
+    Integration.on_update_callbacks(self)
+  end
+
+  def on_create_integrations_callbacks
+    return unless Make.active.any?
+
+    Integration.on_create_callbacks(self)
   end
 
   def soft_delete

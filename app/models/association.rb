@@ -38,7 +38,7 @@ class Association < ApplicationRecord
   end
 
   def on_update_integrations_callbacks
-    return unless Make.active.any?
+    return unless (Make.active.exists? || Serverless.active.exists?) && !bom.draft?
 
     Integration.on_update_callbacks(self)
   end

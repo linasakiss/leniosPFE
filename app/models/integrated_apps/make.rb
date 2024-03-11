@@ -4,6 +4,7 @@ class Make < Integration
     username String, default: 'Create a leanios custom app and add api_key here'
     password String, default: 'Create a leanios custom app and add password here'
   end
+
   store_attributes :hidden_fields do
     production_created_updated_web_hook_url String, default: ''
     transaction_created_web_hook_url String, default: ''
@@ -22,7 +23,10 @@ class Make < Integration
     association_created_web_hook_url String, default: ''
     association_updated_web_hook_url String, default: ''
     association_destroyed_web_hook_url String, default: ''
+    bom_created_web_hook_url String, default: ''
+    bom_updated_web_hook_url String, default: ''
   end
+
   def validate_app
     app = App.find_by(api_key: username)
     return true if app&.encrypted_password == password
@@ -109,6 +113,14 @@ class Make < Integration
 
   def on_association_destroy_callbacks(object)
     Faraday.post(association_destroyed_web_hook_url, object) if association_destroyed_web_hook_url.present?
+  end
+
+  def on_bom_create_callbacks(object)
+    Faraday.post(bom_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: BomSerializer }).as_json) if bom_created_web_hook_url.present?
+  end
+
+  def on_bom_update_callbacks(object)
+    Faraday.post(bom_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: BomSerializer }).to_json) if bom_updated_web_hook_url.present?
   end
 
   def on_waste_create_callbacks(object); end

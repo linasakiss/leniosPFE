@@ -15,9 +15,9 @@ describe '/api/v1/boms', type: :request do
   let(:token) { @app.access_token }
 
   describe '#create' do
-    let!(:bom1) { OpenStruct.new(id: 1, name: 'milk', sequence: nil, reference: 'm1', proportion: 0.6, unit: 'L', code: 'milk 1.0.2.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
-    let!(:bom2) { OpenStruct.new(id: 2, name: 'egg', sequence: nil, reference: 'e1', proportion: 5.0, unit: 'pcs', code: 'egg 1.89.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
-    let!(:bom3) { OpenStruct.new(id: 3, name: 'flour', sequence: nil, reference: 'f1', proportion: 0.8, unit: 'KG', code: 'flour 0.1.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom1) { OpenStruct.new(id: 1, name: 'milk', sequence: nil, reference: 'm1', proportion: 0.6, unit: 'L', required_quantity: '{"m1":0.6,"e1":5.0,"f1":0.8}', code: 'milk 1.0.2.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom2) { OpenStruct.new(id: 2, name: 'egg', sequence: nil, reference: 'e1', proportion: 5.0, unit: 'pcs', required_quantity: '{"m1":0.6,"e1":5.0,"f1":0.8}', code: 'egg 1.89.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
+    let!(:bom3) { OpenStruct.new(id: 3, name: 'flour', sequence: nil, reference: 'f1', proportion: 0.8, unit: 'KG', required_quantity: '{"m1":0.6,"e1":5.0,"f1":0.8}', code: 'flour 0.1.0', flat: false, wastable: true, global_waste_consumable: false, non_conformity_consumable: false, scrapable: false, variable_consumption: false) }
 
     it 'Creates a BoM' do
       bom_params = {
@@ -91,10 +91,8 @@ describe '/api/v1/boms', type: :request do
       @component = create(:raw_material)
       @association = seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 10, wastable: true, variable_consumption: false, unit: 'pcs')
 
-      patch api_v1_product_bom_url(@product.reference, @component.reference), params: {
-        "proportion": 0.8
-      }, headers: { "Authorization": "Basic #{token}" }
-
+      patch api_v1_product_bom_url(@product.reference, @component.reference), params: { "proportion": 0.8 }, headers: { "Authorization": "Basic #{token}" }
+      @required_quantity = @association.final_product.all_required_qty_component_references_recursion(@association.bom, 1).to_json
       expect(JSON.parse(response.body)).to eq(api_json_fixture('update_bom'))
       expect(response).to have_http_status(:ok)
     end
@@ -106,7 +104,7 @@ describe '/api/v1/boms', type: :request do
       @component = create(:raw_material)
       @association = seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 10, wastable: true, variable_consumption: false, unit: 'pcs')
       get api_v1_product_bom_url(@product.id, @component.reference), headers: { "Authorization": "Basic #{token}" }
-
+      @required_quantity = @product.all_required_qty_component_references_recursion(@association.bom, 1).to_json
       expect(JSON.parse(response.body)).to eq(api_json_fixture('bom'))
       expect(response).to have_http_status(:ok)
     end
@@ -118,7 +116,7 @@ describe '/api/v1/boms', type: :request do
       @component = create(:raw_material)
       @association = seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 10, wastable: true, variable_consumption: false, unit: 'pcs')
       get api_v1_product_boms_url(@product.id), headers: { "Authorization": "Basic #{token}" }
-
+      @required_quantity = @product.all_required_qty_component_references_recursion(@association.bom, 1).to_json
       expect(JSON.parse(response.body)).to eq(api_json_fixture('boms'))
       expect(response).to have_http_status(:ok)
     end

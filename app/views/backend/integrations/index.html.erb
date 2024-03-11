@@ -11,9 +11,9 @@
 
 <%= render 'backend/integrations/apps_integrations_tabs' %>
 
-<div class="grid grid-cols-3 gap-2 p-2">
-  <% ['Odoo', 'Quermes', 'Make'].each do |integration_name| %>
+<div class="grid grid-cols-4 gap-2 p-2">
+  <% ['Odoo', 'Quermes', 'Make', 'Serverless'].each do |integration_name| %>
     <%= render 'integration', integration_name: integration_name  %>
   <% end %>
-  
+
 </div>
