@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_02_19_191224) do
+ActiveRecord::Schema.define(version: 2024_03_12_104510) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -127,6 +127,7 @@ ActiveRecord::Schema.define(version: 2024_02_19_191224) do
     t.bigint "bom_id"
     t.string "reference"
     t.float "sequence"
+    t.float "tolerance", default: 0.0
     t.index ["bom_id"], name: "index_associations_on_bom_id"
   end
 

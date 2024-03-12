@@ -86,15 +86,20 @@
     
     <br>
     <div class="row">
-      <div class="input-field col s7" >
+      <div class="input-field col s5" >
         <%= f.label :proportion, id: 'proportion-label', class: 'active' %>
         <%= f.number_field :proportion, value:  @association.proportion , id: 'proportion', step: :any, min: 0 , required: true %>
       </div>
 
-      <div class="input-field col s5" >
+      <div class="input-field col s3" >
         <%= f.label :unit, class: 'active' %>
         <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s)%>
       </div>
+
+      <div class="input-field col s4">
+				<%= f.label :tolerance, class: 'active' %>
+				<%= f.number_field :tolerance, value: f.object.tolerance || 0 %>
+			</div>
     </div>
     <div class="row">
       <div id="proprtion-1-2" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.5)">1/2</div>
