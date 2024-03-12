@@ -112,7 +112,8 @@ module Manufacturing
         end
       else
         @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
-        render :new, alert: t('users.sessions.order_alert')
+        @path = create_internal_order_manufacturing_workorders_path
+        render :new_internal
       end
     end
 

@@ -22,7 +22,7 @@
     <%= f.hidden_field :internal, value: true %>
   <% end %>
 
-  <% if current_user.has_role?(:administrator) && action_name != 'new_internal'%>
+  <% if current_user.has_role?(:administrator) && action_name != 'new_internal' && controller_name == 'orders'%>
     <%= f.hidden_field :ordered_by_type, value: 'User' %>
     <i class="material-icons prefix">person</i>
     <%= f.collection_select :ordered_by_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: @order.ordered_by_id},class: 'select2 browser-default' %>
@@ -72,7 +72,7 @@
 
   <div class="workorders-form">
 
-  <% if action_name == 'new_internal' %>
+  <% if action_name == 'new_internal' || action_name == 'create_internal_order' %>
     <%= render 'ordering/workorders/nested_form', order_form: f %>
   <% else %>
     <%= render 'line_items_form', order_form: f %>
