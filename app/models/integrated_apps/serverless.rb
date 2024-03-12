@@ -34,4 +34,32 @@ class Serverless < Integration
   def on_operation_update_callbacks(object)
     Faraday.post(operation_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: OperationSerializer }).to_json, headers) if operation_updated_web_hook_url.present?
   end
+
+  def on_production_create_callbacks(object); end
+
+  def on_production_destroy_callbacks(object); end
+
+  def on_workorder_create_callbacks(object); end
+
+  def on_workorder_update_callbacks(object); end
+
+  def on_workorder_destroy_callbacks(object); end
+
+  def on_transaction_create_callbacks(object); end
+
+  def on_transaction_update_callbacks(object); end
+
+  def on_transaction_destroy_callbacks(object); end
+
+  def on_order_create_callbacks(object); end
+
+  def on_order_update_callbacks(object); end
+
+  def on_order_destroy_callbacks(object); end
+
+  def on_consumed_article_create_callbacks(object); end
+
+  def on_consumed_article_update_callbacks(object); end
+
+  def on_consumed_article_destroy_callbacks(object); end
 end

@@ -39,19 +39,19 @@ class ConsumedArticle < ApplicationRecord
   end
 
   def on_update_integrations_callbacks
-    return unless Make.active.any?
+    return unless Make.active.exists? || Serverless.active.exists?
 
     Integration.on_update_callbacks(self)
   end
 
   def on_create_integrations_callbacks
-    return unless Make.active.any?
+    return unless Make.active.exists? || Serverless.active.exists?
 
     Integration.on_create_callbacks(self)
   end
 
   def on_destroy_integrations_callbacks
-    return unless Make.active.any?
+    return unless Make.active.exists? || Serverless.active.exists?
 
     Integration.on_destroy_callbacks(self)
   end

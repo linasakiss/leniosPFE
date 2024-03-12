@@ -360,7 +360,7 @@ class Workorder < ApplicationRecord
   end
 
   def on_destroy_integrations_callbacks
-    return unless Make.active.any?
+    return unless Make.active.exists? || Serverless.active.exists?
 
     Integration.on_destroy_callbacks(self)
   end
