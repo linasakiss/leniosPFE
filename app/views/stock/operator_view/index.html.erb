@@ -24,7 +24,7 @@
     <table class="w-full">
       <% if @transactions.any? %>
          <% @transactions.each do |transaction| %>
-          <tr data-user-id="<%= transaction.user.id %>">
+          <tr data-user-id="<%= transaction.user&.id %>">
             <td class="text-left w-1/3">
               <%= transaction_type_icon(transaction.transaction_type) %> <%= formatted_number transaction.quantity %>
               <br>
