@@ -1,0 +1,44 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.list_scales'), scales_path %>
+<% end %>
+
+<% content_for :subnav do %>
+  <div>
+    <%= render 'partials/panel_search', path: scales_path %>
+  </div>
+  <%= render 'partials/subnav_link', path: new_scale_path , text: t('.add_scale'), icon_key: 'add_circle'%>
+<% end %>
+
+<%= render 'backend/sensors/sensors_tabs' %>
+
+<div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.scales') %> <span class="badge">total <%= @scales.count %></span></h4>
+    </div>
+    <div class="panel-body" id="scales-board">
+      <div class="row">
+        <% @scales.each do |scale| %>
+          <div class="col s12 m6 l4">
+            <div class="card">
+              <div class="card-content relative">
+                <div class="absolute right-1 top-2">
+                  <%= icon('scale') %>
+                </div>
+                <span class="card-title text-blue-500"><%= scale.name %></span>
+                <p><b><%= t('.machine') %>:</b> <%= scale.machine.name %></p>
+                <p><b><%= t('.url') %>:</b> <%= scale.url %></p>
+              </div>
+              <div class="card-action">
+                <%= link_to t('.edit_scale'), edit_scale_path(scale) %>
+                <%= link_to t('.delete'), scale_path(scale.id), method: :delete, data: { confirm: t('.confirm') } %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+</div>  
+<a class="btn-floating waves-effect waves-light fixed bottom-3 right-4" href="#scales-board">
+  <%= icon('arrow_downward') %>
+</a>

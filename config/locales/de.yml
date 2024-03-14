@@ -763,6 +763,7 @@ de:
     breadcrumb:
       add_packaging: Verpackung hinzufügen
       add_printer: Drucker hinzufügen
+      add_scale: Skala hinzufügen
       add_sensor: Sensor hinzufügen
       app:
         edit: Bearbeiten
@@ -823,6 +824,8 @@ de:
         new: Artikel hinzufügen
       list_printer: Drucker auflisten
       list_printers: Drucker auflisten
+      list_scale: Skala auflisten
+      list_scales: Skalen auflisten
       list_sensor: Listensensor
       machines:
         dashboard: Dashboard
@@ -1346,6 +1349,17 @@ de:
       update:
         alert: Es ist ein Fehler aufgetreten
         notice: Der Qualitätsmangel wurde erfolgreich aktualisiert!
+    scales:
+      form:
+        add_scale: Skala hinzufügen
+      index:
+        add_scale: Skala hinzufügen
+        confirm: Bestätigen
+        delete: Löschen
+        edit_scale: Skala bearbeiten
+        machine: Maschine
+        scales: Skalen
+        url: Url
     sensors:
       form:
         add_sensor: Sensor hinzufügen
@@ -1368,6 +1382,7 @@ de:
           title: Sensoren
       sensors_tabs:
         printers: Drucker
+        scales: Skalen
         sensors: Sensoren
       show:
         confirm: Bestätigen

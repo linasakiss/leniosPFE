@@ -1,0 +1,47 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.list_scale'), scales_path %>
+  <%= bc_link t('backend.breadcrumb.add_scale'), new_scale_path %>
+<% end %>
+<%= form_for [@scale] do |f| %>
+  <% if @scale.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@scale.errors.count, "error") %> prohibited this app from being saved:</h2>
+      <ul>
+        <% @scale.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="flex justify-center">
+    <div class="panel text-center">
+      <div class="panel-heading">
+        <h4><%= t('.add_scale') %></h4>
+      </div>
+      <div class="panel-body text-center">
+        <div class="center-align">
+          <div class=" h-30 w-96">
+            <div class="input-field" >
+              <i class="material-icons prefix">scale</i>
+              <%= f.label :name %>
+              <%= f.text_field :name%>
+            </div>
+            <div class="input-field" >
+              <i class="material-icons prefix">link</i>
+              <%= f.label :url %>
+              <%= f.text_field :url%>
+            </div>
+            <div id="machine_id">
+              <%= f.label :machine_id %>
+              <%= f.collection_select :machine_id, @machines, :id, :name, prompt: true %>
+            </div> 
+          </div>
+          <div class="actions">
+            <%= f.submit class: 'btn submit-transction-form' %>
+          </div>
+            <%= link_to "Cancel", new_scale_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
+        </div>
+      </div>
+    </div>
+<% end %>

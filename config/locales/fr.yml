@@ -763,6 +763,7 @@ fr:
     breadcrumb:
       add_packaging: Ajouter Embalage
       add_printer: Ajouter une imprimante
+      add_scale: Ajouter une balance
       add_sensor: Ajouter capteur
       app:
         edit: Modifier
@@ -823,6 +824,8 @@ fr:
         new: Ajouter article
       list_printer: Liste des imprimantes
       list_printers: Liste des imprimantes
+      list_scale: Liste des balances
+      list_scales: Liste des balances
       list_sensor: Liste des capteurs
       machines:
         dashboard: Dashboard
@@ -1346,6 +1349,17 @@ fr:
       update:
         alert: Une Erreur a eu lieu
         notice: Le défaut de qualité a été mis à jour avec success!
+    scales:
+      form:
+        add_scale: Ajouter une balance
+      index:
+        add_scale: Ajouter une balance
+        confirm: Confirmer
+        delete: Supprimer
+        edit_scale: Modifier une balance
+        machine: Machine
+        scales: Balences
+        url: Url
     sensors:
       form:
         add_sensor: Ajouter capteur
@@ -1368,6 +1382,7 @@ fr:
           title: Capteurs
       sensors_tabs:
         printers: Imprimantes
+        scales: Balences
         sensors: Capteurs
       show:
         confirm: Confirmer

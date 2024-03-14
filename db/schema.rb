@@ -853,6 +853,15 @@ ActiveRecord::Schema.define(version: 2024_03_12_104510) do
     t.index ["resource_type", "resource_id"], name: "index_roles_on_resource_type_and_resource_id"
   end
 
+  create_table "scales", force: :cascade do |t|
+    t.string "name"
+    t.string "url"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.bigint "machine_id"
+    t.index ["machine_id"], name: "index_scales_on_machine_id"
+  end
+
   create_table "sensors", force: :cascade do |t|
     t.string "name"
     t.integer "machine_id"

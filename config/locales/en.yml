@@ -763,6 +763,7 @@ en:
     breadcrumb:
       add_packaging: Add Packaging
       add_printer: Add printer
+      add_scale: Add scale
       add_sensor: add sensor
       app:
         edit: Edit
@@ -823,6 +824,8 @@ en:
         new: Add An Item
       list_printer: List printer
       list_printers: List printers
+      list_scale: List scale
+      list_scales: List scales
       list_sensor: Sensors List
       machines:
         dashboard: Dashboard
@@ -1346,6 +1349,17 @@ en:
       update:
         alert: An error has occurred
         notice: Quality defect has been updated successfully!
+    scales:
+      form:
+        add_scale: Add scale
+      index:
+        add_scale: Add scale
+        confirm: Confirm
+        delete: Delete
+        edit_scale: Edit scale
+        machine: Machine
+        scales: Scales
+        url: Url
     sensors:
       form:
         add_sensor: Add sensor
@@ -1368,6 +1382,7 @@ en:
           title: Sensors
       sensors_tabs:
         printers: Printers
+        scales: Scales
         sensors: Sensors
       show:
         confirm: Confirm

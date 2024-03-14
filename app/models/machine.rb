@@ -16,6 +16,7 @@ class Machine < ApplicationRecord
   has_many :downtimes, dependent: :nullify
   has_many :operations_machines, dependent: :destroy
   has_many :sensors, dependent: :nullify
+  has_many :scales, dependent: :nullify
   has_many :dashboard_panels, dependent: :destroy
   has_many :printers, as: :printed_by, dependent: :nullify, inverse_of: :printed_by
 
