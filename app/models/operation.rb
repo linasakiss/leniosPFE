@@ -38,13 +38,13 @@ class Operation < ApplicationRecord
   def reorder_operations
     return unless saved_changes.include?(:step)
 
-    product.operations.where('step >= ?', step).where.not(id: id).find_each do |operation|
+    bom.operations.where('step >= ?', step).where.not(id: id).find_each do |operation|
       operation.update_column(:step, step + 1)
     end
   end
 
   def first?
-    product.operations.maximum(:step) == step
+    bom.operations.maximum(:step) == step
   end
 
   def last?
