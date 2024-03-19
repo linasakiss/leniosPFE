@@ -18,7 +18,8 @@
           <% @production.consumed_articles.each do |consumed_article| %>
             <tr>
               <td>
-                <%= consumed_article.product.try(:name) %>
+                <%= link_to consumed_article.product.try(:name), products_navigator_path(consumed_article.product) %>
+
                 <% @production.warehouse_transactions.where(product: consumed_article.product).each do |transaction| %>
                   <br>
                   <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
@@ -36,6 +37,9 @@
               <td><%= formatted_number(consumed_article&.cost&.round(3) || 0) %></td>
               <td><%= consumed_article.unit %></td>
               <td><%= consumed_article.scrap_rate %> %</td>
+              <% consumed_article.product.productions.each do |cons_pro| %>
+                <td><%= link_to icon('visibility'), production_path(cons_pro), class: "btn-floating" %></td>
+              <% end %>
             </tr>
           <% end %>
         </tbody>
