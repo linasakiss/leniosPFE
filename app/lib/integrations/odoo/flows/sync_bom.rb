@@ -16,8 +16,9 @@ module Integrations
 
           boms = odoo_product&.product_template&.boms
           boms&.each_with_index do |bom, _index|
-            leanios_bom = leanios_product.boms.undeleted_bom.find_or_create_by(reference: bom.id)
-
+            leanios_bom = leanios_product.boms.find_or_create_by(reference: bom.id)
+            leanios_bom.name = bom.code
+            leanios_bom.save! if leanios_bom.changed?
             status = if leanios_bom.status == 'active_default'
                        2
                      elsif bom.active
@@ -26,7 +27,7 @@ module Integrations
                        0
                      end
 
-            leanios_bom.update_columns(name: bom.code, status: status, reference: bom.id)
+            leanios_bom.update_columns(status: status, deleted: false)
 
             bom.bom_lines.each do |bom_line|
               odoo_component = Integrations::Odoo::Models::Product.find(bom_line.product_id[0])
