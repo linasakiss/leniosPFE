@@ -4,7 +4,7 @@
   </div>
   
   <div class="panel-body center-align">
-    <%= component :info_caption, attribute: t('.consumed_electricity'), value: @sorted_energy_consumptions_datapoints ? @production&.consumed_electricity || @machine.productions.filtred_params(params).sum(:consumed_electricity)  : "N/A"  %>
+    <%= component :info_caption, attribute: t('.consumed_electricity'), value: @sorted_energy_consumptions_datapoints ? @production&.consumed_electricity || @machine&.productions&.filtred_params(params)&.sum(:consumed_electricity) : "N/A"  %>
     <br><br>
     <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
       <span class="text-2xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round(3)) %> </span>
