@@ -987,6 +987,7 @@ ActiveRecord::Schema.define(version: 2024_03_12_104510) do
     t.string "transactorable_type"
     t.bigint "transactorable_id"
     t.string "reference"
+    t.jsonb "custom_properties", default: {}, null: false
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"

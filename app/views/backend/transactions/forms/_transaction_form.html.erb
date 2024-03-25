@@ -83,6 +83,7 @@
     </div>
   <% end %>
 
+
   <div class="input-field" >
     <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
     <%= f.label :quantity, t('.quantity') %>
@@ -118,11 +119,28 @@
         <% end %>
 
       <% end %>
+
       <%= f.hidden_field :transactorable_id,  value: current_user.id %>
       <%= f.hidden_field :transactorable_type, value: "User" %>
 
     </p>
+
+    <% if CustomProperty.where(related_model: 'Transaction').any? %>
+      <ul class="collapsible">
+        <li class="active">
+          <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+          <div class="collapsible-body p-4">
+            <% CustomProperty.where(related_model: 'Transaction').each do |field| %>
+              <div class="input-field">
+                <%= custom_field_input(f, field) %>
+              </div>
+            <% end %>
+          </div>
+        </li>
+      </ul>
+  <% end %>
   </div>
+
 
   <br>
 
@@ -143,4 +161,14 @@
       <%= f.submit t('.submit_btn'), class: 'btn' %>
     </div>
   <% end %>
+    <script type="text/javascript">
+    $(document).ready(function(){
+      $('.collapsible').collapsible({accordion: false});
+      $('.datepicker').datepicker();
+      MaterialDateTimePicker.create($('#datetime'));
+      <% CustomProperty.where(related_model: 'Transaction',field_type: 5).each do |custom_property_date| %>
+        MaterialDateTimePicker.create($('#<%= custom_property_date.internal_name %>'));
+      <% end %>
+    });
+  </script>
 <% end %>

@@ -106,11 +106,13 @@ en:
         label: Designation
         related_model: Related object
         related_models:
+          operations_machine: Operations machine
           operationsmachine: Operations machine
           operator_allocation: Operator allocation
           order: Order
           product: Product
           production: Production
+          transaction: Transaction
         required: Required Field?
       customer:
         contact_name: Contact Name
@@ -1416,6 +1418,7 @@ en:
           close: Close
         transaction_form:
           choose_order: choose an order
+          custom_properties: Custom properties
           date: Date
           entry_in_stock: Inbound Movement
           out_of_stock: Outbound Movement

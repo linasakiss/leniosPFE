@@ -11,11 +11,19 @@
     <% if show_warehouse %>
       <td> <%= transaction.warehouse.try(:name) %> </td>
     <% end %>
+    <% CustomProperty.where(related_model: 'Transaction').each do |custom_property| %>
+    <% if transaction.custom_properties.blank? || transaction.custom_properties[custom_property.internal_name].blank? %>
+      <td><%= 'N/A' %></td>
+    <% else %>
+      <td><%= transaction.custom_properties[custom_property.internal_name] %></td>
+    <% end %>
+    <% end %>
     <td>
       <% if transaction.warehouse %>
         <%= link_to icon('edit'), edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating print:hidden" %>
         <%= link_to icon('delete'), warehouse_transaction_path(transaction.warehouse, transaction) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 print:hidden" %>
       <% end %>
     </td>
+
   </tr>
 <% end %>

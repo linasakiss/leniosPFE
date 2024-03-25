@@ -11,5 +11,8 @@
     <% if show_warehouse %>
       <th> <%= t('activerecord.models.warehouse')%></th>
     <% end %>
+    <% CustomProperty.where(related_model: 'Transaction').each do |custom_property| %>
+    <th><%=  custom_property.label.capitalize %></th>
+    <% end %>
   </tr>
 </thead>

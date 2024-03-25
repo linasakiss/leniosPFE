@@ -106,11 +106,13 @@ de:
         label: Label
         related_model: Objekt
         related_models:
+          operations_machine: Operations machine
           operationsmachine: Betriebsmaschine
           operator_allocation: Betreiberzuweisung
           order: Bestellung
           product: Produkt
           production: Produktion
+          transaction: Transaction
         required: Pflichtfeld ?
       customer:
         contact_name: Kontaktname
@@ -1416,6 +1418,7 @@ de:
           close: Schließen
         transaction_form:
           choose_order: Bestellung wählen
+          custom_properties: Custom properties
           date: Datum
           entry_in_stock: Eintrag im Lager
           out_of_stock: Ausverkauft

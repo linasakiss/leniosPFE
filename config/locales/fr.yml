@@ -106,11 +106,13 @@ fr:
         label: Designation
         related_model: Objet relié
         related_models:
+          operations_machine: Operations machine
           operationsmachine: Máquina de operações
           operator_allocation: Allocation d'opérateur
           order: Commande
           product: Produit
           production: Production
+          transaction: Transaction
         required: Champ Obligatoire?
       customer:
         contact_name: Nom du contact
@@ -1416,6 +1418,7 @@ fr:
           close: Fermer
         transaction_form:
           choose_order: choisir la commande
+          custom_properties: Custom properties
           date: Date
           entry_in_stock: Entrée en stock
           out_of_stock: Sortie de stock

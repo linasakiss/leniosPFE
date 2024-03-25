@@ -6,6 +6,8 @@ module Backend
     before_action :set_transaction, only: %i[edit update destroy]
     before_action :set_transaction_data, only: %i[new_in_place edit]
     before_action :find_transactorable, only: %i[new create]
+    # before_action :transaction_custom_properties, only: %i[new create show edit update]
+    before_action :decorate_transaction, only: %i[show edit update]
 
     def index
       @transactions = @warehouse.transactions.includes(:product, :user, :warehouse, :delivery_note, order: [:customer]).ordred.filtred_params(params).paginate(page: params[:page], per_page: 100)
@@ -14,18 +16,19 @@ module Backend
     def show; end
 
     def new
-      @transaction = @warehouse.transactions.new
+      @transaction = CustomPropertyDecorator.new(@warehouse.transactions.new)
       @batches = Batch.available
     end
 
     def new_in_place
-      @transaction = Transaction.new
+      @transaction = CustomPropertyDecorator.new(Transaction.new)
       @batches = Batch.available
       @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
     end
 
     def create
-      @transaction = @warehouse.transactions.new(transaction_params)
+      @transaction = CustomPropertyDecorator.new(@warehouse.transactions.new)
+      @transaction.assign_attributes(transaction_params)
       @transaction.transactorable = @transactorable
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
@@ -78,9 +81,21 @@ module Backend
 
     private
 
-    def transaction_params
-      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, :transactorable_type, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
+    def decorate_transaction
+      @transaction = CustomPropertyDecorator.new(@transaction)
     end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'Transaction').pluck(:internal_name)
+    end
+
+    def transaction_params
+      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
+    end
+
+    # def transaction_custom_properties
+    #   CustomProperty.where(related_model: 'Transaction')
+    # end
 
     def find_transaction
       @transaction = Transaction.find(params[:id])

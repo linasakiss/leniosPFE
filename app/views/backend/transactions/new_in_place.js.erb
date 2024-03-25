@@ -1,10 +1,10 @@
-$('#modal-transaction').html("<%= j render 'backend/transactions/forms/modal_form', transaction_type: @transaction_type, product: @product, order_id: @order_id %>");  
+$('#modal-transaction').html("<%= j render 'backend/transactions/forms/modal_form', transaction_type: @transaction_type, product: @product, order_id: @order_id %>");
 $(".select2").select2({
   dropdownParent: $('#modal-transaction')
 });
 
 $('select').formSelect();
-MaterialDateTimePicker.create($('#datetime')); 
+MaterialDateTimePicker.create($('#datetime'));
 $('.collapsible').collapsible();
 
 <%# BATCH  %>

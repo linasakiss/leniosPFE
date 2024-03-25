@@ -13,5 +13,6 @@
     "note": <%= transaction_now.note.to_json %>,
     "date": <%= transaction_now.date.to_json %>,
     "transactorable_id": <%= @app.id.to_json %>,
-    "transactorable_type": <%= @app.class.name.to_json %>
+    "transactorable_type": <%= @app.class.name.to_json %>,
+    "custom_properties": <%= transaction_now.custom_properties.to_json %>
 }

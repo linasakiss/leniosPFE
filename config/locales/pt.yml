@@ -106,11 +106,13 @@ pt:
         label: Designação
         related_model: Objeto relacionado
         related_models:
+          operations_machine: Operations machine
           operationsmachine: Máquina de operações
           operator_allocation: Atribuição do operador
           order: Encomendado
           product: produtos
           production: Produção
+          transaction: Transaction
         required: Campo obrigatório?
       customer:
         contact_name: Nome de contato
@@ -1416,6 +1418,7 @@ pt:
           close: Perto
         transaction_form:
           choose_order: escolha o pedido
+          custom_properties: Custom properties
           date: Encontro
           entry_in_stock: Entrada em Estoque
           out_of_stock: Fora de estoque
