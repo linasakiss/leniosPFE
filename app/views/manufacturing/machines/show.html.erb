@@ -93,6 +93,7 @@
 
 <%= render 'downtimes' %>
 
+<%= render 'manufacturing/productions/flows' if @current_company.connected_factory %>
 <%= render 'manufacturing/productions/sensors' if @current_company.connected_factory %>
 <%= render 'manufacturing/productions/energy' if @current_company.connected_factory %>
 
