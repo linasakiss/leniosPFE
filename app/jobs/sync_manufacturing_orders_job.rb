@@ -1,6 +1,4 @@
 class SyncManufacturingOrdersJob
-  queue_as :default
-
   def initialize(subdomain)
     @subdomain = subdomain
     @company = Company.find_by(subdomain: @subdomain)
