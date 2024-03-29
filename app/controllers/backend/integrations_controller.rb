@@ -44,19 +44,13 @@ module Backend
       case @integration.type
 
       when 'Quermes'
-        success = @integration.execute_view_action(params[:view_action_name], params[:data])
-        success_message = t('.notice')
+        if @integration.execute_view_action(params[:view_action_name], params[:data])
+          redirect_to_back(fallback_location: root_path, notice: t('.notice_print'))
+        else
+          redirect_to_back(fallback_location: root_path, alert: t('.alert'))
+        end
       when 'Odoo'
-        success = @integration.execute_view_action(params[:view_action_name])
-        success_message = t('.notice_sync')
-      else
-        success = false
-      end
-
-      if success
-        redirect_to_back(fallback_location: root_path, notice: success_message)
-      else
-        redirect_to_back(fallback_location: root_path, alert: t('.alert'))
+        @integration.execute_view_action(params[:view_action_name])
       end
     end
 

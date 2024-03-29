@@ -1043,7 +1043,8 @@ de:
         back: Zurück
       execute_action:
         alert: Fehler oder Aktion nicht gefunden
-        notice: Etikett erfolgreich gedruckt!
+        notice: Erfolg!
+        notice_print: Etikett erfolgreich gedruckt!
         notice_sync: Erfolgreiche Synchronisation!
       integration:
         active: Aktivieren ?

@@ -1043,7 +1043,8 @@ pt:
         back: Retornar
       execute_action:
         alert: Erro ou ação não encontrada
-        notice: Etiqueta impressa com sucesso!
+        notice: Sucesso!
+        notice_print: Etiqueta impressa com sucesso!
         notice_sync: Sucesso na sincronização!
       integration:
         active: Permitir ?

@@ -58,10 +58,12 @@ module Manufacturing
       @production.user = @user
 
       @boms = @workorder.product&.boms&.active_bom
-      @selected_bom = if @boms&.active_bom&.count&. > 1
-                        @workorder.product&.default_bom
-                      else
+      @selected_bom = if @workorder.bom
+                        @workorder.bom
+                      elsif @boms&.active_bom&.count&. == 1
                         @boms.active_bom&.first
+                      else
+                        @workorder.product&.default_bom
                       end
       @production.bom = @selected_bom if @production.bom.nil?
 

@@ -1043,7 +1043,8 @@ en:
         back: Return
       execute_action:
         alert: Error or action not found
-        notice: Label printed Successfully!
+        notice: Success!
+        notice_print: Label printed Successfully!
         notice_sync: Synchronization success!
       integration:
         active: Enable ?

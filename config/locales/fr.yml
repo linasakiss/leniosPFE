@@ -1043,7 +1043,8 @@ fr:
         back: Retour
       execute_action:
         alert: Erreur ou action introuvable
-        notice: Étiquette imprimée avec succès !
+        notice: Succés!
+        notice_print: Étiquette imprimée avec succès !
         notice_sync: Synchronisation réussie !
       integration:
         active: Activer ?
