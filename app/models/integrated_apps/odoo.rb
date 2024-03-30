@@ -39,9 +39,9 @@ class Odoo < Integration
   def execute_view_action(action_name)
     case action_name
     when 'sync_manufacturing_orders'
-      Delayed::Job.enqueue(SyncManufacturingOrdersJob.new(Apartment::Tenant.current))
+      Integrations::Odoo::Flows::SyncManufacturingOrders.new(Company.find_by(subdomain: Apartment::Tenant.current)).call
     when 'sync_finished_products_with_bom'
-      Delayed::Job.enqueue(SyncFinishedProductsWithBomJob.new(Apartment::Tenant.current))
+      Integrations::Odoo::Flows::SyncFinishedProductsWithBom.new(Company.find_by(subdomain: Apartment::Tenant.current)).call
     else
       false
     end

@@ -10,6 +10,7 @@ document.addEventListener("turbo:frame-render", function (e) {
   $('.tooltipped').tooltip();
   $('.datepicker').datepicker();
   MaterialDateTimePicker.create($('#datetime-production'));
+  MaterialDateTimePicker.create($('#datetime'));
  
 
   $('.tooltipped').tooltip();
@@ -61,6 +62,7 @@ document.addEventListener("turbo:load", function() {
 
   $('.datepicker').datepicker();
   MaterialDateTimePicker.create($('#datetime-production'));
+  MaterialDateTimePicker.create($('#datetime'));
 
   $('#property').change(function(){
     var key = $(this).val();
