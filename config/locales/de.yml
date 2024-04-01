@@ -732,11 +732,6 @@ de:
       bom:
         activate: aktiv
         clone: Klon
-        confirm_delete: Sind Sie sicher, dass Sie diese Stückliste löschen möchten ?
-        delete_bom: Stückliste löschen
-        deleted_associations: Gelöschte Nomenklaturen
-        edit_bom: Stückliste bearbeiten
-        history_associations: Geschichte Vereinigungen
         product_fix_cost: Produktreparaturkosten
         set_default: Standardstückliste
         set_to_draft: Zum Entwurf wechseln
@@ -1311,6 +1306,11 @@ de:
           delete_association: Diese Produktzuordnung löschen (Komponente)
           edit_association: Aktualisieren Sie die Produktzuordnung.
       product_overview:
+        confirm_delete: Sind Sie sicher, dass Sie diese Stückliste löschen möchten ?
+        delete: Stückliste löschen
+        deleted_associations: Gelöschte Nomenklaturen
+        edit: Stückliste bearbeiten
+        history_associations: Geschichte Vereinigungen
         latest_transaction: Letzte Transaktionen
         new_bom: Neue Stückliste erstellen
         no_movement_warehouse: In diesem Lager wird keine Bewegung aufgezeichnet. Beginnen Sie mit dem Hinzufügen eines Eintrags im Lager.

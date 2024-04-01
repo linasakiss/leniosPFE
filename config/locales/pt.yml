@@ -732,11 +732,6 @@ pt:
       bom:
         activate: ativa
         clone: Clone
-        confirm_delete: Tem a certeza de que pretende eliminar esta lista de materiais?
-        delete_bom: Eliminar a lista de peças
-        deleted_associations: Nomenclaturas Suprimidas
-        edit_bom: Editar lista de materiais
-        history_associations: Associações de História
         product_fix_cost: Custo de correção do produto
         set_default: Bom padrão
         set_to_draft: mudar para rascunho
@@ -1311,6 +1306,11 @@ pt:
           delete_association: Excluir esta associação (componente)
           edit_association: Modificar esta associação
       product_overview:
+        confirm_delete: Tem a certeza de que pretende eliminar esta lista de materiais?
+        delete: Eliminar a lista de peças
+        deleted_associations: Nomenclaturas Suprimidas
+        edit: Editar lista de materiais
+        history_associations: Associações de História
         latest_transaction: Últimos movimentos de estoque
         new_bom: Criar novo Bom
         no_movement_warehouse: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.

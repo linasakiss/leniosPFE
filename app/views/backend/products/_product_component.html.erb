@@ -4,8 +4,8 @@
     <div class="card-image" style="max-height: 220px;">
       <%= render 'backend/products/product_picture', product: association.component %>
       <% if user_has_role_admin? %>
-        <%= link_to product_association_path(@product, association, parent_product_id: @product, parent_bom_id: @bom), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab red text-accent-3 tooltipped', style: 'left: 30px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.delete_association'), id: "deleted-#{association.component.id}",'data-turbo-frame': "new" do %>
-          <i class="material-icons">delete</i>
+      <%= link_to product_association_path(@product, association, parent_product_id: @product, parent_bom_id: @bom), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab red text-accent-3 tooltipped', style: 'left: 30px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.delete_association'), id: "deleted-#{association.component.id}",'data-turbo-frame': "new" do%>
+               <i class="material-icons">delete</i>
         <% end %>
       <% end %>
       <%= link_to prices_buy_new_product_path(product_id: association.component), remote: true, class: 'btn-floating btn-small halfway-fab amber accent-3 tooltipped', style: 'left: 8px;bottom:-82px', "data-position": "top", "data-tooltip": t('.tooltip.add_product_price', product: association.component.name) do %>

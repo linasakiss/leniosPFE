@@ -13,7 +13,7 @@
     <% unless local_assigns[:without_component] %>
       <div class="grid grid-cols-<%= @bom.operations&.where(product_id: product.id)&.any?  ? '1 ' : '2 ' %> gap-2 h-10 my-6 text-white ">
         <% unless @bom.operations&.where(product_id: product.id)&.any? %>
-          <%= link_to new_product_association_path(product.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase" do %>
+          <%= link_to new_product_association_path(product.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase modal-trigger" do %>
             <%= t('.add_consumable')%>
           <% end %>
         <% end %>

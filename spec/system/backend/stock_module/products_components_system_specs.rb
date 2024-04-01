@@ -14,7 +14,7 @@ RSpec.describe 'Products components management', type: :system, js: true do
 
     find('#product-structure-trigger').click
 
-    find('a.modal-trigger.btn-flat').click
+    find('a.modal-trigger').click
 
     fill_in 'product', with: 'component-a-1'
     fill_in 'association[proportion]', with: '0.5'
@@ -45,7 +45,7 @@ RSpec.describe 'Products components management', type: :system, js: true do
 
     find('#product-structure-trigger').click
 
-    find('a.modal-trigger.btn-flat').click
+    find('a.modal-trigger').click
 
     fill_in 'product', with: 'component-a-1'
     fill_in 'association[proportion]', with: '0.5'
@@ -71,8 +71,8 @@ RSpec.describe 'Products components management', type: :system, js: true do
     within '.actions' do
       click_button 'commit'
     end
-
-    find("#history_component-#{@product.id}").click
+    click_on 'more_vert'
+    click_on 'Historique des Associations'
     find("#history_button_#{@component_1_id}").click
 
     expect(page).to have_text('10')

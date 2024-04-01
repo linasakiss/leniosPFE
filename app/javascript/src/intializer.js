@@ -45,6 +45,7 @@ $('.collapsible').collapsible();
     e.preventDefault();
   });
 
+  $('.dropdown-trigger').dropdown();
 
 })
 
@@ -92,4 +93,5 @@ document.addEventListener("turbo:load", function() {
     initialize_drag_and_drop();
 
     $('.tooltipped').tooltip();
+    $('.dropdown-trigger').dropdown();
 });

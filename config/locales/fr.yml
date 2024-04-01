@@ -732,11 +732,6 @@ fr:
       bom:
         activate: Activer Nomenclature
         clone: Cloner
-        confirm_delete: Êtes-vous sûr de vouloir supprimer cette nomenclature ?
-        delete_bom: Supprimer Nomenclature
-        deleted_associations: Matières premières Supprimées
-        edit_bom: Modifier Nomenclature
-        history_associations: Historique des Associations
         product_fix_cost: Coût de réparation du produit
         set_default: Mettre Nomenclature par Défault
         set_to_draft: Passer au Brouillon
@@ -1311,6 +1306,11 @@ fr:
           delete_association: Supprimer cette association (composante)
           edit_association: Modifier cette association
       product_overview:
+        confirm_delete: Êtes-vous sûr de vouloir supprimer cette nomenclature ?
+        delete: Supprimer Nomenclature
+        deleted_associations: Matières premières Supprimées
+        edit: Modifier Nomenclature
+        history_associations: Historique des Associations
         latest_transaction: Dernièrs mouvements de stock
         new_bom: Créer une nouvelle nomenclature
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.

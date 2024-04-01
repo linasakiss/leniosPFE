@@ -732,11 +732,6 @@ en:
       bom:
         activate: Activate BoM
         clone: Clone
-        confirm_delete: Are you sure you want to delete this Bill Of Material ?
-        delete_bom: Delete BoM
-        deleted_associations: Deleted BoMs
-        edit_bom: Edit Bill Of Material
-        history_associations: Associations History
         product_fix_cost: Product Fix Cost
         set_default: Set Default BoM
         set_to_draft: Set to Draft
@@ -1311,6 +1306,11 @@ en:
           delete_association: Delete this association (component)
           edit_association: Edit this association
       product_overview:
+        confirm_delete: Are you sure you want to delete this Bill Of Material ?
+        delete: Delete BoM
+        deleted_associations: Deleted BoMs
+        edit: Edit Bill Of Material
+        history_associations: Associations History
         latest_transaction: Last Inventory movements
         new_bom: Create new Bom
         no_movement_warehouse: No movement is recorded on this warehouse. Start by adding a Stock entry.

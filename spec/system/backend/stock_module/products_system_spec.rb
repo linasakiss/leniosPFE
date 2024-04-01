@@ -77,6 +77,7 @@ RSpec.describe 'Products management', type: :system, js: true do
     find("#deleted-#{@association.component.id}").click
     accept_alert
 
+    click_on 'more_vert'
     click_on 'Matières premières Supprimées'
     expect(page).to have_text(@product.name)
 
