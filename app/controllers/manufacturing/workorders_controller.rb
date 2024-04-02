@@ -165,7 +165,8 @@ module Manufacturing
         @boms = product.boms
       end
       bom ||= selected_bom
-      retun unless bom
+      return unless bom
+
       bom.associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
       bom.associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }      # check this file
     end
@@ -262,6 +263,7 @@ module Manufacturing
     def close_workorder
       return unless @workorder.update(status: 4, machine_id: nil)
 
+      @workorder.close_workorder_integrations_callbacks
       redirect_to production_board_path
     end
 

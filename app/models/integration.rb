@@ -27,6 +27,12 @@ class Integration < ApplicationRecord
     end
   end
 
+  def self.on_close_workorder_update_callbacks(model_instance)
+    Make.active.each do |integration|
+      Delayed::Job.enqueue(Integrations::OnCloseWorkorderCallbacksJob.new(Apartment::Tenant.current, integration.id, model_instance.class.name, model_instance.id)) unless integration.instance_of?(::Quermes)
+    end
+  end
+
   def execute_view_action(_action_name)
     false
   end

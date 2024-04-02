@@ -27,6 +27,7 @@ class Make < Integration
     bom_updated_web_hook_url String, default: ''
     operation_created_web_hook_url String, default: ''
     operation_updated_web_hook_url String, default: ''
+    close_workorder_web_hook_url String, default: ''
   end
 
   def validate_app
@@ -44,6 +45,10 @@ class Make < Integration
   def on_destroy_callbacks(object)
     public_send("on_#{object['class'].underscore}_destroy_callbacks", object['attributes'])
   end
+
+  # def on_close_workorder_callbacks(object)
+  #   public_send("on_#{object.class.name.underscore}_on_close_workorder_update_callbacks", object)
+  # end
 
   def on_create_callbacks(object)
     public_send("on_#{object.class.name.underscore}_create_callbacks", object)
@@ -131,6 +136,10 @@ class Make < Integration
 
   def on_operation_update_callbacks(object)
     Faraday.post(operation_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: OperationSerializer }).to_json) if operation_updated_web_hook_url.present?
+  end
+
+  def on_close_workorder_callbacks(object)
+    Faraday.post(close_workorder_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WorkorderSerializer }).as_json) if close_workorder_web_hook_url.present?
   end
 
   def on_waste_create_callbacks(object); end

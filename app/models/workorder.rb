@@ -31,7 +31,6 @@ class Workorder < ApplicationRecord
   enum status: { 'pending' => 0, 'production' => 1, 'stopping' => 2, 'paused' => 3, 'completed' => 4 }
 
   before_save :assign_current_operation
-
   after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :update_bom_id, :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
   after_commit :update_duedate_workorder, on: %i[create]
@@ -363,5 +362,11 @@ class Workorder < ApplicationRecord
     return unless Make.active.exists? || Serverless.active.exists?
 
     Integration.on_destroy_callbacks(self)
+  end
+
+  def close_workorder_integrations_callbacks
+    return unless Make.active.exists?
+
+    Make.on_close_workorder_update_callbacks(self)
   end
 end
