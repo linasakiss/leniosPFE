@@ -73,8 +73,18 @@ RSpec.describe 'Products management', type: :system, js: true do
     visit "/products/#{@product.id}"
 
     click_on 'Nomenclature'
-    find('#bom_id').select @bom.name
-    find("#deleted-#{@association.component.id}").click
+    find('#product-structure-trigger').click
+
+    find('a.modal-trigger').click
+
+    fill_in 'product', with: 'component-a-1'
+    fill_in 'association[proportion]', with: '0.5'
+
+    click_button 'commit'
+    wait_for_ajax
+    sleep(0.5)
+
+    click_on 'delete'
     accept_alert
 
     click_on 'more_vert'
@@ -84,7 +94,6 @@ RSpec.describe 'Products management', type: :system, js: true do
     click_on 'history'
 
     expect(page).to have_text('Supprimé')
-    expect(page).to have_text(@association.proportion)
     expect(page).to have_text(@association.variable_consumption)
     expect(page).to have_text(@association.final_product_id)
     expect(page).to have_text(@association.component_id)

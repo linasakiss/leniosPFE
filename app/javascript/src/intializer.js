@@ -83,8 +83,11 @@ document.addEventListener("turbo:load", function() {
     }
   );
 
+
+  $('.dropdown-trigger').dropdown();
+
   $("i.edit-chracteristic").click(function(){
-    $( this ).closest(".chracteristic").find(".value-field").attr('type', '');
+      $( this ).closest(".chracteristic").find(".value-field").attr('type', '');
     $( this ).closest(".chracteristic").find(".key-field").hide();
     $( this ).hide();
     $( this ).closest(".chracteristic").find(".submit-edit").removeClass('hide');
