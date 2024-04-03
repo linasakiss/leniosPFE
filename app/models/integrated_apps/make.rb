@@ -39,11 +39,13 @@ class Make < Integration
   end
 
   def on_update_callbacks(object)
-    public_send("on_#{object.class.name.underscore}_update_callbacks", object)
+    method_name = "on_#{object.class.name.underscore}_update_callbacks"
+    public_send(method_name, object) if respond_to?(method_name)
   end
 
   def on_destroy_callbacks(object)
-    public_send("on_#{object['class'].underscore}_destroy_callbacks", object['attributes'])
+    method_name = "on_#{object['class'].underscore}_destroy_callbacks"
+    public_send(method_name, object['attributes']) if respond_to?(method_name)
   end
 
   # def on_close_workorder_callbacks(object)
@@ -51,7 +53,8 @@ class Make < Integration
   # end
 
   def on_create_callbacks(object)
-    public_send("on_#{object.class.name.underscore}_create_callbacks", object)
+    method_name = "on_#{object.class.name.underscore}_create_callbacks"
+    public_send(method_name, object) if respond_to?(method_name)
   end
 
   def on_production_create_callbacks(object)

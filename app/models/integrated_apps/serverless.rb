@@ -8,11 +8,18 @@ class Serverless < Integration
   end
 
   def on_update_callbacks(object)
-    public_send("on_#{object.class.to_s.downcase}_update_callbacks", object)
+    method_name = "on_#{object.class.to_s.downcase}_update_callbacks"
+    public_send(method_name, object) if respond_to?(method_name)
   end
 
   def on_create_callbacks(object)
-    public_send("on_#{object.class.to_s.downcase}_create_callbacks", object)
+    method_name = "on_#{object.class.to_s.downcase}_create_callbacks"
+    public_send(method_name, object) if respond_to?(method_name)
+  end
+
+  def on_destroy_callbacks(object)
+    method_name = "on_#{object['class'].underscore}_destroy_callbacks"
+    public_send(method_name, object['attributes']) if respond_to?(method_name)
   end
 
   def on_destroy_callbacks(object); end
