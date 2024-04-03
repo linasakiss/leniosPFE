@@ -17,11 +17,6 @@ class Serverless < Integration
     public_send(method_name, object) if respond_to?(method_name)
   end
 
-  def on_destroy_callbacks(object)
-    method_name = "on_#{object['class'].underscore}_destroy_callbacks"
-    public_send(method_name, object['attributes']) if respond_to?(method_name)
-  end
-
   def on_destroy_callbacks(object); end
 
   def headers
