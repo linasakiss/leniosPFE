@@ -328,8 +328,9 @@ class Production < ApplicationRecord
   end
 
   def human_readable_duration
-    hours = duration.floor
-    minutes = ("0.#{duration.to_s.split(/[.,]/).last}"&.to_f * 60).round
+    total_minutes = (duration * 60).round
+    hours = total_minutes / 60
+    minutes = total_minutes % 60
     "#{hours} h #{minutes} m"
   end
 

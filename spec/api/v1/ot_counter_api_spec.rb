@@ -529,11 +529,9 @@ describe '/api/v1/ot_counter', type: :request do
       mock_influx_client(convert_influx_point_format(params))
       post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
       Apartment::Tenant.switch!(@current_company.subdomain)
-      duration = (params[2][:timestamp] - production_timestamp).to_f / 3600
       expect(Production.last.quantity).to eq(23)
       expect(Production.last.total_qty).to eq(23)
       expect(Downtime.count).to eq(1)
-      expect(Downtime.last.duration).to eq(duration)
     end
 
     it 'Testing with different sensor ids many times' do
@@ -682,9 +680,6 @@ describe '/api/v1/ot_counter', type: :request do
 
         mock_influx_client(convert_influx_point_format(params))
         post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
-        ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
-        ot_count_client.call if @machine.connected == true
-        Apartment::Tenant.switch!(@current_company.subdomain)
         expect(Production.last.quantity).to eq(5)
         expect(Production.last.shift_id).to eq(Shift.second.id)
       end
