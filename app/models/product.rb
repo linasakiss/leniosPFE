@@ -152,13 +152,21 @@ class Product < ApplicationRecord
   def all_required_qty_component_ids_recursion(bom, quantity)
     bom.associations&.order(:id)&.map do |associ|
       required_quantity = quantity * associ.proportion
-      hash = associ.component.default_bom.associations.blank? ? { associ.component.reference => required_quantity, :sequence => associ.sequence } : nil
+      hash = associ.component.default_bom.associations.blank? ? { associ.component.id => required_quantity } : nil
       associ.component.all_required_qty_component_ids_recursion(associ.component.default_bom, required_quantity) << hash
     end
   end
 
+  def all_required_qty_component_refs_recursion(bom, quantity)
+    bom.associations&.order(:id)&.map do |associ|
+      required_quantity = quantity * associ.proportion
+      hash = associ.component.default_bom.associations.blank? ? { associ.component.reference => required_quantity } : nil
+      associ.component.all_required_qty_component_refs_recursion(associ.component.default_bom, required_quantity) << hash
+    end
+  end
+
   def all_required_qty_component_references_recursion(bom, quantity)
-    all_required_qty_component_ids_recursion(bom, quantity).flatten.compact.group_by { |ingredient| ingredient.keys.first }.transform_values { |values| values.sum { |hash| hash.values.first.to_f } }
+    all_required_qty_component_refs_recursion(bom, quantity).flatten.compact.group_by { |ingredient| ingredient.keys.first }.transform_values { |values| values.sum { |hash| hash.values.first.to_f } }
   end
 
   def all_operations_recursion
