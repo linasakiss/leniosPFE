@@ -4,6 +4,7 @@
     "id": <%= @production.id.to_json %>,
     "number": <%= @production.number.to_json %>,
     "reference": <%= @production.reference.to_json %>,
+    "produced_quantity": <%= @production.workorder&.produced_quantity.to_json %>,
     "user_id": <%= @production.user_id.to_json %>,
     "username": <%= @production.user&.full_name.to_json %>,
     "product_id": <%= @production.product_id.to_json %>,

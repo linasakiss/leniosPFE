@@ -48,17 +48,13 @@ class Make < Integration
     public_send(method_name, object['attributes']) if respond_to?(method_name)
   end
 
-  # def on_close_workorder_callbacks(object)
-  #   public_send("on_#{object.class.name.underscore}_on_close_workorder_update_callbacks", object)
-  # end
-
   def on_create_callbacks(object)
     method_name = "on_#{object.class.name.underscore}_create_callbacks"
     public_send(method_name, object) if respond_to?(method_name)
   end
 
   def on_production_create_callbacks(object)
-    Faraday.post(production_created_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).as_json) if production_created_updated_web_hook_url.present?
+    Faraday.post(production_created_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json) if production_created_updated_web_hook_url.present?
   end
 
   def on_production_destroy_callbacks(object)

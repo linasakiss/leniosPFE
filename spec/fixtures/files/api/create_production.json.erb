@@ -7,6 +7,7 @@
   "username": <%= production_2.username.to_json %>,
   "end_date": <%= production_2.end_date.to_json %>,
   "product_id": <%= production_2.product_id.to_json %>,
+  "produced_quantity": <%= @production.workorder&.produced_quantity.to_json %>,
   "product_name": <%= production_2.product_name.to_json %>,
   "product_ref": <%= production_2.product_ref.to_json %>,
   "machine_id": <%= production_2.machine_id.to_json %>,
