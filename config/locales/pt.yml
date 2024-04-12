@@ -2412,6 +2412,7 @@ pt:
         edit_production: Modificar produção
         history: Histórico
         machine_panel: Máquina / Operador / Equipe
+        operations_panel: Operações
         panel_heading: Nº do Relatório de Produção
         performances_panel: Desempenho
         quantities_panel: Quantidade

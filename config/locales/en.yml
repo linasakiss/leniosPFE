@@ -2412,6 +2412,7 @@ en:
         edit_production: Modify Production
         history: History
         machine_panel: Machine / Operator / Team
+        operations_panel: Operations
         panel_heading: Production Report No.
         performances_panel: Performance
         quantities_panel: Quantity

@@ -7,7 +7,7 @@
     <div class="panel-body center-align">
       <% @flow_points.each do |sensor, flow_points|%>
         
-        <% if flow_points.any? %>
+        <% if flow_points&.any? %>
           <%= sensor.reference %>
           <%= area_chart flow_points.map { |point| [Time.zone.parse(point['_time']).to_s, point['_value']]}.sort_by{ |timestamp, value| timestamp}, title: "Flow", height: '250px', points: false, discrete: false, min: flow_points&.map {|point| point['_value']}&.min&.floor, max: flow_points&.map {|point| point['_value']}&.max&.ceil %>
         <% end %>

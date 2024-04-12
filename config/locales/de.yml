@@ -2412,6 +2412,7 @@ de:
         edit_production: Produktion bearbeiten
         history: Verlauf
         machine_panel: Maschine / Bediener / Team
+        operations_panel: Operationen
         panel_heading: Angaben zur Produktions-ID
         performances_panel: Leistung
         quantities_panel: Menge

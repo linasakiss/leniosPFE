@@ -37,6 +37,7 @@ module Manufacturing
       sensor_references = @production.machine.sensors.pluck(:reference)
       @sensors = ot_sensor.where_production(@production, id: sensor_references)&.group_by { |point| point['id'] } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
+      @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
 
       return unless @current_company.connected_factory
 
