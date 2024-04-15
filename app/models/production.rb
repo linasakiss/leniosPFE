@@ -264,6 +264,15 @@ class Production < ApplicationRecord
     global_waste.to_f / unit_weight * 1000 if global_waste.to_f > 0 && unit_weight.present?
   end
 
+  def consumed_articles_without_waste
+    consumed_articles.includes(:product).group('products.id', 'products.name', 'products.reference').sum(:quantity).map do |k, v|
+      waste_qty = wastes.where(product_id: k[0]).sum(:quantity)
+      diff = v - waste_qty
+      diff = diff.negative? ? 0 : diff
+      [k[2], diff]
+    end
+  end
+
   def finished_at
     date
   end
