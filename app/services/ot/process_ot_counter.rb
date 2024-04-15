@@ -548,9 +548,9 @@ module OT
 
     def shift_change(point, point_value, counter_type, sensor)
       @shift_id = Shift.current&.id || 0
-      last_point_date = Time.zone.parse(point['_time'])
-      shift_starting_time = Shift.count.positive? ? Time.zone.parse(Shift.current&.from&.strftime('%H:%M:%S')) : Time.zone.now
-      hourly_time_diff = last_point_date > shift_starting_time ? (last_point_date - shift_starting_time).to_f / 3600 : (shift_starting_time - last_point_date).to_f / 3600
+      last_point_date = Time.zone.parse(point['_time']).strftime('%H:%M:%S')
+      shift_starting_time = Shift.current.from.strftime('%H:%M:%S')
+      hourly_time_diff = ((Time.zone.parse(last_point_date) - Time.zone.parse(shift_starting_time)).to_f / 3600).abs
       case counter_type
       when 'good_parts' # shift changed and we have a good parts process
         good_parts_count = sensor.reload.good_parts_count
