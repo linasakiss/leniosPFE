@@ -6,7 +6,8 @@ class Make < Integration
   end
 
   store_attributes :hidden_fields do
-    production_created_updated_web_hook_url String, default: ''
+    production_created_web_hook_url String, default: ''
+    production_updated_web_hook_url String, default: ''
     transaction_created_web_hook_url String, default: ''
     transaction_updated_web_hook_url String, default: ''
     workorder_created_web_hook_url String, default: ''
@@ -54,7 +55,11 @@ class Make < Integration
   end
 
   def on_production_create_callbacks(object)
-    Faraday.post(production_created_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json) if production_created_updated_web_hook_url.present?
+    Faraday.post(production_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).as_json) if production_created_web_hook_url.present?
+  end
+
+  def on_production_update_callbacks(object)
+    Faraday.post(production_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).as_json) if production_updated_web_hook_url.present?
   end
 
   def on_production_destroy_callbacks(object)

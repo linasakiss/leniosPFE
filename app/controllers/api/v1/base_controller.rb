@@ -18,7 +18,8 @@ module Api
 
       def make_params
         params.require(:base).permit(
-          :production_created_updated_web_hook_url,
+          :production_created_web_hook_url,
+          :production_updated_web_hook_url,
           :transaction_created_web_hook_url,
           :transaction_updated_web_hook_url,
           :workorder_created_web_hook_url,

@@ -4,6 +4,8 @@ class Serverless < Integration
     association_updated_web_hook_url String, default: ''
     operation_created_web_hook_url String, default: ''
     operation_updated_web_hook_url String, default: ''
+    production_created_web_hook_url String, default: ''
+    production_updated_web_hook_url String, default: ''
     authorization String, default: ''
   end
 
@@ -39,11 +41,17 @@ class Serverless < Integration
     Faraday.post(operation_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: OperationSerializer }).to_json, headers) if operation_updated_web_hook_url.present?
   end
 
+  def on_production_create_callbacks(object)
+    Faraday.post(production_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if production_created_web_hook_url.present?
+  end
+
+  def on_production_updated_callbacks(object)
+    Faraday.post(production_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if production_updated_web_hook_url.present?
+  end
+
   def on_bom_create_callbacks(object); end
 
   def on_association_create_callbacks(object); end
-
-  def on_production_create_callbacks(object); end
 
   def on_production_destroy_callbacks(object); end
 
