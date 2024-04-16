@@ -13,6 +13,7 @@
     "machine_id": <%= @production.machine_id.to_json %>,
     "machine_ref": <%= @production.machine&.reference&.to_json %>,
     "warehouse_ref": <%= nil.to_json %>,
+    "consumed_articles_without_waste": <%= @production.consumed_articles_without_waste.to_json.to_json %>,
     "warehouse_name": <%= nil.to_json %>,
     "quantity": <%= @production.quantity.to_json %>,
     "total_weight": <%= @production.total_weight.to_json %>,

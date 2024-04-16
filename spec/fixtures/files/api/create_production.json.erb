@@ -12,6 +12,7 @@
   "product_ref": <%= production_2.product_ref.to_json %>,
   "machine_id": <%= production_2.machine_id.to_json %>,
   "machine_ref": <%= @production.machine&.reference&.to_json %>,
+  "consumed_articles_without_waste": <%= @production.consumed_articles_without_waste.to_json.to_json %>,
   "quantity": <%= production_2.quantity.to_json %>,
   "total_weight": <%= production_2.total_weight.to_json %>,
   "unit_weight": <%= production_2.unit_weight.to_json %>,
