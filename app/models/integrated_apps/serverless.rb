@@ -45,7 +45,7 @@ class Serverless < Integration
     Faraday.post(production_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if production_created_web_hook_url.present?
   end
 
-  def on_production_updated_callbacks(object)
+  def on_production_update_callbacks(object)
     Faraday.post(production_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if production_updated_web_hook_url.present?
   end
 

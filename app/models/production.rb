@@ -213,7 +213,7 @@ class Production < ApplicationRecord
   end
 
   def enqueue_consumption_calculations
-    Delayed::Job.enqueue(Productions::ConsumptionsCalculationsJob.new(Apartment::Tenant.current, id, saved_changes))
+    Delayed::Job.enqueue(Productions::ConsumptionsCalculationsJob.new(Apartment::Tenant.current, id, previously_new_record?))
   end
 
   def enqueue_company_automation_execution
@@ -482,8 +482,6 @@ class Production < ApplicationRecord
     end
 
     save_consumed_electricity
-
-    Integration.on_create_callbacks(self)
   end
 
   def calculate_consumed_electricity

@@ -72,6 +72,10 @@ class Odoo < Integration
     push_consumed_articles(leanios_wo_consumptions, mo)
   end
 
+  def on_production_update_callbacks(object)
+    on_production_create_callbacks(object)
+  end
+
   def push_consumed_articles(consumed_articles, manufacturing_order)
     return if Integrations::Odoo::Models::ManufacturingOrder.find(manufacturing_order.id).state == 'done'
 
