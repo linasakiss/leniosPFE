@@ -21,7 +21,7 @@ RSpec.describe 'Panel form', type: :system, js: true do
   it 'creates a panel with valid inputs' do
     visit new_bi_custom_bi_dashboard_panel_path(@dashboard)
     fill_in 'panel_title', with: 'Panel 1'
-    fill_in 'panel[css_class]', with: 'col-span-6'
+    select 'Longueur du panneau: 3', from: 'panel[css_class]'
     select 'Commande par utilisateur (Histogramme)', from: 'panel[path]'
 
     click_button 'commit'
@@ -36,7 +36,7 @@ RSpec.describe 'Panel form', type: :system, js: true do
   it 'edit the panel', js: true do
     visit edit_bi_custom_bi_dashboard_panel_path(panel.dashboard, panel)
     fill_in 'panel_title', with: 'Panel 2'
-    fill_in 'panel[css_class]', with: 'col-span-12'
+    select 'Longueur du panneau: 3', from: 'panel[css_class]'
     select 'Production journaliére', from: 'panel[path]'
     click_button 'commit'
 

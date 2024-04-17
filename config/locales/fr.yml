@@ -1596,9 +1596,11 @@ fr:
           add_panel: Editer Panel
           back: Retour
         form:
+          choose_length: Choisir la longueur du panneau
           choose_panel: Choisir le Panel
           error: Erreur
           error_msg: a empêché l'enregistrement de ce Panel
+          panel_length: Longueur du panneau
         new:
           add_panel: Ajouter un panel
           back: Retour

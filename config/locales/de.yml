@@ -1596,9 +1596,11 @@ de:
           add_panel: das Panel bearbeiten
           back: Zurück
         form:
+          choose_length: Paneellänge wählen
           choose_panel: Panel auswählen
           error: Problem
           error_msg: die Speicherung dieses Panels untersagt
+          panel_length: Plattenlänge
         new:
           add_panel: Fügen Sie eine Tafel hinzu
           back: Rückmeldung

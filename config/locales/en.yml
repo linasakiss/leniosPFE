@@ -1596,9 +1596,11 @@ en:
           add_panel: Edit Panel
           back: back
         form:
+          choose_length: Choose Panel length
           choose_panel: Choose a Panel
           error: Error
           error_msg: prohibited this panel from being saved
+          panel_length: Panel Length
         new:
           add_panel: add a panel
           back: Return

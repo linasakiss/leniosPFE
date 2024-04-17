@@ -11,7 +11,7 @@
   <%= turbo_frame_tag f do %>
     <% unless @order.internal %>
         <i class="material-icons prefix">contacts</i>
-        <%= link_to t('.add_customer'),new_inplace_customers_path(turbo_frame: f, redirect_path: board_orders_path), class: 'text-xs right test_click', id:'add_customer' %>
+        <%= link_to t('.add_customer'),new_inplace_customers_path(turbo_frame: f, redirect_path: new_order_path), class: 'text-xs right test_click', id:'add_customer' %>
       <div class="input-field" >
           <%= f.collection_select(:customer_id, Customer.all, :id, :name, { prompt: t('.choose_customer') }, class: 'select2 browser-default') %>
       </div>
