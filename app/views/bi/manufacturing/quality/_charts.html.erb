@@ -1,0 +1,26 @@
+<div class="col s12 m6">
+    <div class="panel mt-1">
+      <div class="row">
+        <div class="col s12 print:hidden">
+          <ul class="tabs">
+            <li class="tab col s6"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
+            <li class="tab col s6"><a class="active" href="#bars-chart"><%= icon('insert_chart', 'vertical-mid-align grey-text') %></a></li>
+            <% if false %>
+              <li class="tab col s2"><a class="active" href="#multiline-chart"><%= icon('show_chart', 'vertical-mid-align grey-text') %></a></li>
+            <% end %>
+          </ul>
+        </div>
+        <div id="donut-chart" class="col s12">
+          <div class="panel-body">
+            <%= pie_chart @product_quantities_percentage, donut: true,suffix: "%",round: 3, messages: {empty: t('.no_data')}, title: t('.article_quantities_percentage'), download: { filename: chart_file_name } %>
+          </div>
+        </div>
+        <div id="bars-chart" class="col s12">
+          <div class="panel-body">
+            <%= column_chart @product_quantities, donut: true, messages: {empty: t('.no_data').html_safe}, title: t('.article_quantities'), download: { filename: chart_file_name } %>
+          </div>
+        </div>      
+      </div>
+    </div>
+  </div>
+</div>

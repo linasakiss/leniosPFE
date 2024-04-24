@@ -269,6 +269,8 @@ fr:
         products: Articles
         raw_material: Matière première
       production:
+        Notice: Notice
+        Operator: Operateur
         allocated_time: Temps alloué
         area: Zone
         average_consumed_electricity: "%{unit} / %{reference}"
@@ -311,6 +313,10 @@ fr:
         name: Nom
         quantity: Quantité
         reference: Référence
+      quality:
+        Notice: Notice
+        Operator: Operateur
+        duration: Durée
       quality_defect:
         quality_defect_types:
           conformity: Conformité / Non conformité
@@ -872,6 +878,7 @@ fr:
         semi_finished: Produits semi finis
       purchase_orders:
         board: Commandes d'approvisionnement
+      quality: Qualité
       quality_defects:
         edit: Modifier
         index: Défauts de qualité
@@ -1683,15 +1690,15 @@ fr:
           quality: Qualité
       ooe:
         index:
-          all_operators: Tous les Opérateurs
+          all_operators: Tous les opérateurs
           availability: Disponibilité
           ooe: TRG
           performance: Performance
           quality: Qualité
       product_categories:
         index:
-          all_machines: Toutes Les machines
-          all_operators: Tous les opérateurs
+          all_machines: Toutes les Machines
+          all_operators: Tous les Opérateurs
           categories_link: Vers la gestion des catégories
           no_final_product_categories: Vous n'avez pas encore ajouter des categories (produits finis).
           products_categories_percentage: Qté des articles conforme produits par catégorie (en %)
@@ -1711,6 +1718,17 @@ fr:
         semi_finished:
           all_machines: Toutes les Machines
           all_operators: Tous les Opérateurs
+      quality:
+        charts:
+          article_quantities: Qté des articles produits (en Pcs)
+          article_quantities_percentage: Qté des articles produits (en %)
+          no_data: No data
+        criteria:
+          close: Fermer
+        index:
+          criteria: Critére
+          nothing: Pas de Donnée
+          performance: Performance
       shared:
         navigation:
           energy: Energie
@@ -1719,6 +1737,7 @@ fr:
           ooe: TRG
           product_categories: Catégorie/Famille d'articles
           products: Articles finis
+          quality: Qualité
           semi_finished: Semi finis
           since: Du
           till: Jusqu'au

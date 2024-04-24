@@ -1,0 +1,46 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path %>
+  <%= bc_link t('backend.breadcrumb.quality') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_quality_index_path %>
+
+<div class="panel mt-6 mb-2 print:w-1/2">
+  <div class="panel-body center-align">
+    <strong>Total of Controlled Products</strong>
+    <br>
+    <%= t('.nothing') %>
+    <br>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-0 mt-6 print:flex space-x-4">
+  <div class="panel mt-6 h-full">
+    <div class="panel-heading center-align">
+      <h4>Critéres Qualités</h4>
+      <div class="row">
+        <div class="col s12">
+          <ul class="tabs">
+            <li class="tab col s6">
+              <a class="active" href="#criteria-section"><%= t('.criteria') %></a>
+            </li>
+            <li class="tab col s6">
+              <a class="active" href="#performance-section"><%= t('.performance') %></a>
+            </li>
+          </ul>
+         <div class="panel-body pt-0 scroll-y h-96 print:h-max">
+                          <%= render 'bi/shared/blank' %>
+                
+       </div>
+     </div>
+</div>
+
+    </div>
+    <%= render 'bi/manufacturing/quality/criteria' %>
+  </div>
+  
+  <div class="panel mt-6 h-full">
+    <%= render 'bi/manufacturing/quality/charts' %>
+  </div>
+</div>

@@ -269,6 +269,8 @@ en:
         products: Items
         raw_material: Raw material
       production:
+        Notice: Notice
+        Operator: Operator
         allocated_time: Allocated time
         area: Area
         average_consumed_electricity: "%{unit} / %{reference}"
@@ -311,6 +313,10 @@ en:
         name: Name
         quantity: Quantity
         reference: Reference
+      quality:
+        Notice: Notice
+        Operator: Operator
+        duration: Duration
       quality_defect:
         quality_defect_types:
           conformity: Conform / Non conform
@@ -872,6 +878,7 @@ en:
         semi_finished: Semi-finished products
       purchase_orders:
         board: Supply orders
+      quality: Quality
       quality_defects:
         edit: Edit
         index: Quality defects
@@ -1711,6 +1718,17 @@ en:
         semi_finished:
           all_machines: All Machines
           all_operators: All Operators
+      quality:
+        charts:
+          article_quantities: Article quantities
+          article_quantities_percentage: Article quantities percentage
+          no_data: No data
+        criteria:
+          close: Close
+        index:
+          criteria: Criteria
+          nothing: No data yet
+          performance: Performance
       shared:
         navigation:
           energy: Energy
@@ -1719,6 +1737,7 @@ en:
           ooe: OOE
           product_categories: Category/Family of articles
           products: Finished items
+          quality: Quality
           semi_finished: Semi finished
           since: From
           till: Until

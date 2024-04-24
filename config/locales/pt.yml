@@ -269,6 +269,8 @@ pt:
         products: Itens
         raw_material: Matéria-prima
       production:
+        Notice: Aviso
+        Operator: Operador
         allocated_time: tempo alocado
         area: Área
         average_consumed_electricity: "%{unit} / %{reference}"
@@ -311,6 +313,10 @@ pt:
         name: Sobrenome
         quantity: Quantia
         reference: Referência
+      quality:
+        Notice: Notice
+        Operator: Operador
+        duration: Duração
       quality_defect:
         quality_defect_types:
           conformity: Conformidade / Não conformidade
@@ -872,6 +878,7 @@ pt:
         semi_finished: Produtos semi-acabados
       purchase_orders:
         board: Encomendas de fornecimento
+      quality: Qualidad
       quality_defects:
         edit: Editar
         index: Defeitos de qualidade
@@ -1711,6 +1718,17 @@ pt:
         semi_finished:
           all_machines: Todas as máquinas
           all_operators: Todos os Operadores
+      quality:
+        charts:
+          article_quantities: Qtd de itens produzidos (em Pcs)
+          article_quantities_percentage: Qtd de itens produzidos (em %)
+          no_data: Não há dados disponíveis para a duração selecionada
+        criteria:
+          close: Perto
+        index:
+          criteria: Critério
+          nothing: Sem Dados
+          performance: atuação
       shared:
         navigation:
           energy: Energia
@@ -1719,6 +1737,7 @@ pt:
           ooe: TRG
           product_categories: Categoria/Família de artigos
           products: Itens concluídos
+          quality: Qualidade
           semi_finished: Semi acabado
           since: A partir de
           till: Até
