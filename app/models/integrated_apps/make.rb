@@ -29,6 +29,9 @@ class Make < Integration
     operation_created_web_hook_url String, default: ''
     operation_updated_web_hook_url String, default: ''
     close_workorder_web_hook_url String, default: ''
+    waste_created_web_hook_url String, default: ''
+    waste_updated_web_hook_url String, default: ''
+    waste_destroyed_web_hook_url String, default: ''
   end
 
   def validate_app
@@ -146,7 +149,15 @@ class Make < Integration
     Faraday.post(close_workorder_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WorkorderSerializer }).as_json) if close_workorder_web_hook_url.present?
   end
 
-  def on_waste_create_callbacks(object); end
-  def on_waste_update_callbacks(object); end
-  def on_waste_destroy_callbacks(object); end
+  def on_waste_create_callbacks(object)
+    Faraday.post(waste_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WasteSerializer }).to_json) if waste_created_web_hook_url.present?
+  end
+
+  def on_waste_update_callbacks(object)
+    Faraday.post(waste_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WasteSerializer }).to_json) if waste_updated_web_hook_url.present?
+  end
+
+  def on_waste_destroyed_callbacks(object)
+    Faraday.post(waste_destroyed_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WasteSerializer }).to_json) if waste_destroyed_web_hook_url.present?
+  end
 end

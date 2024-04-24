@@ -11,8 +11,8 @@ class Waste < ApplicationRecord
   attribute :wastable, default: false
   attribute :scrapable, default: false
 
-  after_commit :on_update_integartions_callbacks, on: [:update]
-  after_commit :on_create_integartions_callbacks, on: [:create]
+  after_commit :on_update_integrations_callbacks, on: [:update]
+  after_commit :on_create_integrations_callbacks, on: [:create]
 
   enum waste_type: { common: 0, non_conformity: 1, global: 2 }
 
@@ -32,11 +32,15 @@ class Waste < ApplicationRecord
     result
   end
 
-  def on_create_integartions_callbacks
+  def on_create_integrations_callbacks
+    return unless Make.active.any? || Serverless.active.exists?
+
     Integration.on_create_callbacks(self)
   end
 
-  def on_update_integartions_callbacks
+  def on_update_integrations_callbacks
+    return unless Make.active.any? || Serverless.active.exists?
+
     Integration.on_update_callbacks(self)
   end
 

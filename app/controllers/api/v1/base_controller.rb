@@ -40,7 +40,10 @@ module Api
           :bom_created_web_hook_url,
           :operation_created_web_hook_url,
           :operation_updated_web_hook_url,
-          :close_workorder_web_hook_url
+          :close_workorder_web_hook_url,
+          :waste_created_web_hook_url,
+          :waste_updated_web_hook_url,
+          :waste_destroyed_web_hook_url
         )
       end
     end

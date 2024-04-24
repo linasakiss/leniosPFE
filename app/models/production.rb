@@ -419,7 +419,7 @@ class Production < ApplicationRecord
           non_conformity_quantity = 0 if non_conformity_quantity.to_f.negative?
           total_non_conformity_consumed_quantity += non_conformity_quantity.to_f if association.variable_consumption == false
           waste&.update_column(:quantity, non_conformity_quantity)
-          waste.on_update_integartions_callbacks
+          waste.on_update_integrations_callbacks
         end
 
         # When product/machine global waste
@@ -435,7 +435,7 @@ class Production < ApplicationRecord
 
           waste = wastes.find_or_create_by(product: association.component, waste_type: :global)
           waste&.update_column(:quantity, global_waste_quantity)
-          waste.on_update_integartions_callbacks
+          waste.on_update_integrations_callbacks
         end
 
         # Common Material Waste
