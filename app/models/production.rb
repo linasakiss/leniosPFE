@@ -158,7 +158,8 @@ class Production < ApplicationRecord
     result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
     if params[:since] || params[:till]
       company = Company.find_by(subdomain: Apartment::Tenant.current)
-
+      params[:since] = params[:since].to_datetime if params[:since]
+      params[:till] = params[:till].to_datetime if params[:till]
       result = result.where('productions.date > ?', params[:since] + company.working_day_hours_shifting.hours) if params[:since]
 
       result = result.where('productions.date <= ?', params[:till] + 0.000000001.seconds + company.working_day_hours_shifting.hours) if params[:till]

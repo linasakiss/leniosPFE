@@ -193,7 +193,7 @@
     <%= f.hidden_field :test_field, value: @production.id %>
     <div class="actions">
       <%= link_to "Back", :back %>
-      <%= f.submit class: 'btn', id: 'submit-production' %>
+      <%= f.submit class: 'btn', id: 'submit-production', data: { turbo: false } %>
     </div>
     <br>
 
