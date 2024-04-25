@@ -12,7 +12,7 @@ Make sure that the follwing requirements are installed on your system and postgr
 
 * Postgres -v >= 10
 
-### Genrate a master key for rail credentials
+### Generate a master key for rail credentials
 
 Copy the content of `credentials.example.yml` and paste it into the crendentials.yml.enc file. To do so run the following command:
 
