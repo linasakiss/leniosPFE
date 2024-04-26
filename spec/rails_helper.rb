@@ -107,7 +107,7 @@ RSpec.configure do |config|
   end
 
   config.before(:each, type: :system, js: true) do
-    DatabaseCleaner.strategy = :deletion
+    DatabaseCleaner.strategy = :truncation
     driven_by :custom_selenium_chrome_headless
   end
 

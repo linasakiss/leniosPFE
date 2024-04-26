@@ -38,11 +38,11 @@ jobs:
       run: bundle exec rake assets:precompile
     - name: Run RuboCop
       run: bundle exec rubocop --parallel
-    - uses: nanasess/setup-chromedriver@v2.2.0
-      with:
-        # TODO: Unpin when nanasess/setup-chromedriver#190 is fixed:
-        #       https://github.com/nanasess/setup-chromedriver/issues/190
-        chromedriver-version: '114.0.5735.90'
+    - uses: nanasess/setup-chromedriver@v2.2.2
+      # with:
+      # TODO: Unpin when nanasess/setup-chromedriver#190 is fixed:
+      #       https://github.com/nanasess/setup-chromedriver/issues/190
+      #  chromedriver-version: '114.0.5735.90'
     - name: i18n checks
       run: bundle exec i18n-tasks health
     - name: PostgreSql

@@ -277,9 +277,7 @@ module OT
       if counter_diff.negative?
         handle_negative_counter(sensor, point, :good)
       else
-        if @last_downtime.nil?
-          @last_downtime_date = Time.zone.at(0)
-        end
+        @last_downtime_date = @last_downtime ? @last_downtime.end_datetime : Time.zone.at(0)
         handle_production_good_parts(sensor, point, point_value, counter_diff)
       end
     end
@@ -305,7 +303,20 @@ module OT
       if time_diff >= @machine.downtime_threshold_in_hours
         @last_downtime_date = Time.zone.parse(point['_time']) - 1.second
         @last_downtime_duration = time_diff
-        create_downtime_and_production(sensor, point, time_diff)
+        @last_downtime = Downtime.create(duration: @last_downtime_duration, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
+
+        # create a production of quantity = counter_diff date = point[date]
+        @last_production_date = Time.zone.parse(point['_time'])
+        if @machine.workorders.count == 1
+          workorder = @last_production.workorder_id ? Workorder.find(@last_production.workorder_id) : Workorder.where(machine_id: @machine)[0]
+          @last_production = Production.create!(workorder_id: workorder.id, product_id: workorder.product_id, number: Production.number_from_id, date: @last_production_date, quantity: counter_diff, defective_quantity: 0, duration: 0.001, machine_id: point['machine_id'].to_i, status: :open, good_parts_last_counter_value: point['_value'], total_qty: counter_diff, shift_id: @shift_id)
+          workorder.update(status: 'production')
+        else
+          @last_production = Production.create!(number: Production.number_from_id, date: @last_production_date, quantity: counter_diff, defective_quantity: 0, duration: 0.001, machine_id: point['machine_id'].to_i, status: :open, good_parts_last_counter_value: point['_value'], total_qty: counter_diff, shift_id: @shift_id)
+        end
+        sensor.update_column(:ot_data, sensor.ot_data.merge(good_parts_count: point_value))
+        speed_point = 0
+        delete_point_and_mark_processed(point, speed_point)
       else
         update_existing_production(sensor, point, point_value, counter_diff, time_diff)
       end
@@ -372,9 +383,7 @@ module OT
       if bad_parts_counter.negative?
         handle_negative_counter(sensor, point, :bad)
       elsif @last_production_date >= @last_downtime_date # last record is a production
-        if @last_downtime.nil?
-          @last_downtime_date = Time.zone.at(0)
-        end
+        @last_downtime_date = @last_downtime ? @last_downtime.end_datetime : Time.zone.at(0)
         handle_production_based_on_last_record_bad_parts(sensor, point, point_value, bad_parts_counter)
       else # last record is a downtime
         handle_downtime_update(sensor, point, point_value, bad_parts_counter)
@@ -386,7 +395,7 @@ module OT
 
       if bad_parts_counter.zero?
         handle_production_with_zero_bad_parts(bad_parts_counter, point, time_diff)
-      elsif bad_parts_counter.positive?
+      else
         handle_production_with_positive_bad_parts(sensor, point, point_value, bad_parts_counter, time_diff)
       end
     end
@@ -397,7 +406,22 @@ module OT
 
     def handle_production_with_positive_bad_parts(sensor, point, point_value, bad_parts_counter, time_diff)
       if time_diff >= @machine.downtime_threshold_in_hours
-        create_downtime_and_production(sensor, point, time_diff)
+        @last_downtime_date = Time.zone.parse(point['_time']) - 1.second
+        @last_downtime_duration = time_diff
+        @last_downtime = Downtime.create(duration: @last_downtime_duration, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @shift_id)
+        @last_production_date = Time.zone.parse(point['_time'])
+
+        # create a production
+        if @machine.workorders.count == 1
+          workorder = Workorder.where(machine_id: @machine)[0]
+          @last_production = Production.create!(workorder_id: workorder.id, product_id: workorder.product_id, number: Production.number_from_id, date: @last_production_date, total_qty: bad_parts_counter, duration: 0.001, machine_id: point['machine_id'].to_i, bad_parts_last_counter_value: point_value, status: :open, quantity: 0, defective_quantity: bad_parts_counter, shift_id: @shift_id)
+          workorder.update(status: 'production')
+        else
+          @last_production = Production.create!(number: Production.number_from_id, date: @last_production_date, total_qty: bad_parts_counter, duration: 0.001, machine_id: point['machine_id'].to_i, bad_parts_last_counter_value: point_value, status: :open, quantity: 0, defective_quantity: bad_parts_counter, shift_id: @shift_id)
+        end
+        sensor.update_column(:ot_data, sensor.ot_data.merge(bad_parts_count: point_value))
+        speed_point = 0
+        delete_point_and_mark_processed(point, speed_point)
       else
         update_existing_production_for_bad_parts(sensor, point, point_value, bad_parts_counter, time_diff)
       end
@@ -461,9 +485,7 @@ module OT
       if all_parts_counter_diff.negative?
         handle_negative_counter(sensor, point, :all)
       elsif @last_production_date >= @last_downtime_date
-        if @last_downtime.nil?
-          @last_downtime_date = Time.zone.at(0)
-        end
+        @last_downtime_date = @last_downtime ? @last_downtime.end_datetime : Time.zone.at(0)
         handle_production_based_on_last_record_all_parts(sensor, point, point_value, all_parts_counter_diff)
       else
         handle_downtime_update(sensor, point, point_value, all_parts_counter_diff)
@@ -482,7 +504,7 @@ module OT
 
     def handle_production_with_positive_all_parts(sensor, point, _point_value, all_parts_counter_diff, time_diff)
       if time_diff >= @machine.downtime_threshold_in_hours
-        create_downtime_and_production(sensor, point, time_diff, all_parts_counter_diff)
+        create_downtime_and_production_all_parts(sensor, point, time_diff)
       else
         update_existing_production_for_all_parts(sensor, point, all_parts_counter_diff, time_diff)
       end
@@ -584,11 +606,24 @@ module OT
 
     # *** commun functions *** #
 
-    def create_downtime_and_production(sensor, point, time_diff)
-      @last_downtime_date = Time.zone.parse(point['_time']) - 1.second
-      @last_downtime_duration = time_diff
-      create_downtime(@last_downtime_date, @last_downtime_duration, point['machine_id'])
-      create_production(sensor, point, 0, 0, 0)
+    def global_downtime_process(point)
+      @last_downtime_date = Time.zone.parse(point['_time'])
+      downtime_category = DowntimeCategory.create(
+        name: "GLD:'#{@machine.name}'",
+        created_at: @machine.downtimes.open.first.created_at,
+        updated_at: @last_downtime_date
+      )
+      area = Area.where(machines: @machine)
+      dt_category = DowntimeIssue.all || nil
+      downtime_category.areas << area
+      downtime_category.downtime_issues << dt_category
+      @user = User.undeleted_user.with_any_role(:production, :production_admin, :administrator).first
+      @machine.downtimes.open.each do |mdt|
+        mdt.update(user: @user)
+        mdt.update(downtime_issue: DowntimeIssue.first)
+        mdt.update(status: :complete)
+        mdt.save!
+      end
     end
 
     def check_counter_diff_zero(point, time_diff)
@@ -610,8 +645,7 @@ module OT
         @last_downtime_date = Time.zone.parse(point['_time'])
         @last_downtime.update(duration: @last_downtime_duration, end_datetime: @last_downtime_date, shift_id: @shift_id)
         speed_point = 0
-        delete_point(point)
-        mark_processed(point, speed_point)
+        delete_point_and_mark_processed(point, speed_point)
       end
       speed_point = 0
       delete_point_and_mark_processed(point, speed_point)
@@ -641,6 +675,10 @@ module OT
 
       @last_production_date = Time.zone.parse(point['_time'])
       speed_point = counter_diff / hourly_time_diff
+      total_shifts = Shift.undeleted_shift.present? ? Shift.undeleted_shift.count : 1
+      if @machine.downtimes.open.any? && @machine.downtimes.open.count > total_shifts
+        global_downtime_process(point)
+      end
       if @machine.workorders.count == 1
         workorder = Workorder.where(machine_id: @machine)[0]
         @last_production = Production.create!(workorder_id: workorder.id, product_id: workorder.product_id, number: Production.number_from_id, date: @last_production_date, quantity: counter_diff, defective_quantity: 0, duration: 0.001, machine_id: point['machine_id'].to_i, status: :open, good_parts_last_counter_value: point['_value'], total_qty: counter_diff, shift_id: @shift_id)
@@ -651,12 +689,6 @@ module OT
       sensor.update_column(:ot_data, sensor.ot_data.merge(good_parts_count: point_value))
       delete_point(point)
       mark_processed(point, speed_point)
-    end
-
-    def handle_production_with_no_change(sensor, point, point_value, time_diff)
-      @last_production_date = Time.zone.parse(point['_time'])
-      @production_duration += time_diff
-      create_production(sensor, point, point_value, 0, 0.333)
     end
 
     def delete_point_and_mark_processed(point, speed_point)
