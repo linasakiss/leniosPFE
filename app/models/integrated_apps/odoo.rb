@@ -70,6 +70,10 @@ class Odoo < Integration
 
     leanios_wo_consumptions = object.workorder.consumed_articles_without_waste
     push_consumed_articles(leanios_wo_consumptions, mo)
+
+    consumed_electricity = object.workorder.productions.sum(:consumed_electricity).to_f
+    electricity_move_raw = mo.move_raws.select { |mv_r| mv_r if mv_r.product_uom[1] == 'KW' } if consumed_electricity
+    electricity_move_raw&.first&.update(quantity_done: consumed_electricity)
   end
 
   def on_production_update_callbacks(object)
@@ -103,6 +107,10 @@ class Odoo < Integration
   def on_workorder_update_callbacks(workorder)
     mo = Integrations::Odoo::Models::ManufacturingOrder.find(workorder.order.reference)
     return if mo.state == 'done'
+
+    consumed_electricity = workorder.productions.sum(:consumed_electricity).to_f
+    electricity_move_raw = mo.move_raws.select { |mv_r| mv_r if mv_r.product_uom[1] == 'KW' } if consumed_electricity
+    electricity_move_raw&.first&.update(quantity_done: consumed_electricity)
 
     mo.update(qty_producing: workorder.produced_quantity) if workorder&.product&.reference && workorder&.order&.reference
     if workorder.consumed_articles_without_waste.blank?
