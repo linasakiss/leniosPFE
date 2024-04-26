@@ -6,6 +6,7 @@ class Batch < ApplicationRecord
 
   has_many :transactions, dependent: :nullify
   has_many :allocated_products, dependent: :destroy
+  has_many :productions, dependent: :destroy
 
   belongs_to :product
   belongs_to :printer, optional: true

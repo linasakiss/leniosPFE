@@ -43,6 +43,7 @@ fr:
         locked_quantity: Qté Allouée
         number: N du Lot
         product: Produit
+        production: Nom de la production
         production_date: Date de production
         quantity: Qté
         supplier: fournisseur
@@ -2329,6 +2330,8 @@ fr:
         allocate_operators: Allocation d'équipe & Opérateurs
         new_allocation: 'Nouvelle allocation :'
     operator_views:
+      add_packaging:
+        notice: Lots a été ajouté avec succés
       add_production:
         success: Rapport de Production a été ajouté avec succés
       open_downtime_form:
@@ -2355,10 +2358,7 @@ fr:
         this_product_has_no_components_defined: Nomenclature du produit non définit
         update_production: Mettre à jour la Production
       production_workorder:
-        add_batch: Ajouter un lot
-        add_batch_group: Ajouter un groupe de lots
         add_packaging: Ajouter Conditionnement
-        add_packagings: Ajouter des Conditionnements
         add_production: " Ajouter une production"
         back: retour
         needed_material: Articles nécessaires
@@ -2490,8 +2490,12 @@ fr:
         confirm_delete_resource: Êtes-vous sure de vouloir supprimer cette resource?
         new_resource: Ajouter une resource
     workorders:
-      add_packaging:
-        notice: Lots a été ajouté avec succés
+      add_batches:
+        add_batch: Ajouter un lot
+        add_batch_group: Ajouter un groupe de lots
+        add_packaging: Ajouter emballage
+        add_packagings: Ajouter des emballages
+        back: Retour
       add_production:
         success: Rapport de Production a été ajouté avec succés
       create:

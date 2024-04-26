@@ -43,6 +43,7 @@ de:
         locked_quantity: Zugeordnete Menge
         number: Chargennummer
         product: Artikel
+        production: Name der Produktion
         production_date: Herstellungsdatum
         quantity: Menge
         supplier: Lieferant
@@ -2329,6 +2330,8 @@ de:
         allocate_operators: Teamzuteilung und Operatoren
         new_allocation: 'Zuordnung hinzufügen :'
     operator_views:
+      add_packaging:
+        notice: Lots wurde erfolgreich hinzugefügt
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       open_downtime_form:
@@ -2355,10 +2358,7 @@ de:
         this_product_has_no_components_defined: Stückliste / struktur undefiniert
         update_production: Produkion bearbeiten
       production_workorder:
-        add_batch: Stapel hinzufügen
-        add_batch_group: Chargengruppe hinzufügen
         add_packaging: Verpackung hinzufügen
-        add_packagings: Verpackungen hinzufügen
         add_production: " Produktionsbericht hinzufügen"
         back: zurück
         needed_material: Benötigtes Material
@@ -2490,8 +2490,12 @@ de:
         confirm_delete_resource: Sind Sie sicher, dass Sie diese Ressource löschen möchten?
         new_resource: Fügen Sie eine Ressource hinzu
     workorders:
-      add_packaging:
-        notice: Lots wurde erfolgreich hinzugefügt
+      add_batches:
+        add_batch: Charge hinzufügen
+        add_batch_group: Chargengruppe hinzufügen
+        add_packaging: Verpackung hinzufügen
+        add_packagings: Verpackung hinzufügen
+        back: Zurück
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       create:

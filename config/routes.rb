@@ -490,6 +490,7 @@ Rails.application.routes.draw do
           patch 'update_open_downtime/:downtime_id', to: 'operator_views#update_open_downtime', as: :update_open_downtime
           get 'edit_production/:production_id', to: 'operator_views#edit_production', as: :edit_production
           patch 'update_production/:production_id', to: 'operator_views#update_production', as: :update_production
+          patch 'add_packaging', to: 'operator_views#add_packaging', as: :add_packaging
         end
       end
 
@@ -514,6 +515,7 @@ Rails.application.routes.draw do
         member do
           patch 'duplicate'
           patch 'close_workorder'
+          get 'add_batches'
         end
 
         member do
@@ -521,7 +523,6 @@ Rails.application.routes.draw do
           get 'schedule_workorder'
           get 'history_workorder'
           post 'auto_generate_subworkorders'
-          patch 'add_packaging/:packaging_id', to: 'workorders#add_packaging', as: :add_packaging
         end
 
         collection do

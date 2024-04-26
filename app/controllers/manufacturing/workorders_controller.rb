@@ -1,7 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder]
+    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder add_batches]
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
 
@@ -17,6 +17,14 @@ module Manufacturing
     def history_workorder
       @workorder = Workorder.find(params[:id])
       @versions = @workorder.versions.reverse
+    end
+
+    def add_batches
+      @machine = Machine.includes(workorders: %i[product order]).find(params[:machine_id])
+      @batch_group = BatchGroup.new
+      return unless params[:production_ids]
+
+      @production_ids = params[:production_ids]
     end
 
     def deleted_workorder
@@ -245,18 +253,6 @@ module Manufacturing
         redirect_to production_board_path, notice: t('.success')
       else
         redirect_to production_board_path, alert: @production.errors.full_messages
-      end
-    end
-
-    def add_packaging
-      packaging = Packaging.find(params[:packaging_id])
-      machine = Machine.find(params[:machine_id])
-      printer = machine&.printers&.first
-      @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id, number: Batch.number_from_id, printer_id: printer&.id)
-      if @batch.save
-        redirect_to batch_path(@batch), notice: t('.notice')
-      else
-        render :new
       end
     end
 

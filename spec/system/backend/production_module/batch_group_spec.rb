@@ -5,7 +5,6 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
-    Apartment::Tenant.switch! @current_company.subdomain
     seed_batch
     seed_product
     seed_supplier
@@ -15,8 +14,8 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
   end
 
   it 'Add Batches Group' do
-    batch_2 = Batch.create(number: '0000002', quantity: 24, product_id: @product.id, supplier: @supplier)
-
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
     visit production_board_path(@workorder)
     click_on 'airplay'
 
@@ -29,12 +28,12 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
 
     click_on 'commit'
     expect(page).to have_content(@product.name)
-    expect(page).to have_content(batch_2.quantity)
+    expect(page).to have_content(@batch.quantity.to_i)
 
     click_on 'edit'
 
     select_element = find('#batch-select')
-    select_element.select(batch_2.name)
+    select_element.select(@batch.name)
     click_on 'commit'
 
     # Batch 1

@@ -43,6 +43,7 @@ pt:
         locked_quantity: Quantidade alocada
         number: Lote N º.
         product: produtos
+        production: Nome da produção
         production_date: Data de produção
         quantity: Quantidade
         supplier: fornecedor
@@ -2329,6 +2330,8 @@ pt:
         allocate_operators: Alocação de Equipe e Operadores
         new_allocation: 'Adicionar mesada :'
     operator_views:
+      add_packaging:
+        notice: Lotes adicionados com sucesso
       add_production:
         success: Relatório de produção adicionado com sucesso
       open_downtime_form:
@@ -2355,10 +2358,7 @@ pt:
         this_product_has_no_components_defined: Nomenclatura do produto não definida
         update_production: Atualizar Produção
       production_workorder:
-        add_batch: Adicionar lote
-        add_batch_group: Adicionar grupo de lotes
         add_packaging: Adicionar Embalagem
-        add_packagings: Adicionar embalagens
         add_production: " Adicionar produção"
         back: Retorna
         needed_material: Itens necessários
@@ -2490,8 +2490,12 @@ pt:
         confirm_delete_resource: Tem certeza de que deseja excluir este recurso?
         new_resource: Adicionar um recurso
     workorders:
-      add_packaging:
-        notice: Lotes adicionados com sucesso
+      add_batches:
+        add_batch: Adicionar lote
+        add_batch_group: Adicionar grupo de lotes
+        add_packaging: Adicionar embalagen
+        add_packagings: Adicionar embalagens
+        back: Voltar
       add_production:
         success: Relatório de produção adicionado com sucesso
       create:

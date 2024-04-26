@@ -25,6 +25,7 @@ class Production < ApplicationRecord
   belongs_to :machine
   belongs_to :workorder, optional: true
   belongs_to :bom, optional: true
+  belongs_to :batch, optional: true
 
   before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
 

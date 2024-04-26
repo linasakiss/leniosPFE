@@ -37,7 +37,7 @@
     <%= link_to icon('assignment'), "#modal1" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
 
     <% if @current_company.tracaebility_feature %>
-      <%= link_to icon('add'), "#modal2" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
+      <%= link_to icon('add'), add_batches_manufacturing_workorder_path(workorder, machine_id: workorder.machine) , class: 'btn-floating tooltipped ', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
     <%end%>
   </div>
   <!-- Modal Structure -->
@@ -72,32 +72,4 @@
   <% if workorder.product.default_operation&.document&.attached? %>
     <%= link_to icon('picture_as_pdf'), preview_pdf_product_bom_operation_path(workorder.product, workorder.bom || workorder.product&.default_bom, workorder.product.default_operation), remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') if workorder.bom || workorder.product&.default_bom %>
   <% end %>
-  <div id="modal2" class="modal"> 
-    <div class="panel">
-      <div class="panel-headding text-2xl pt-6">
-        <h4> <b> <%= t('.add_packagings') %> </b> </h4>
-      </div>
-      <div class="panel-body">
-        <div>
-          <span> <b> <%= t('.add_batch') %> : </b> </span> 
-          <div>
-            <% workorder.product.packagings.each do |packaging|%>
-              <%= link_to icon('inventory_2'), add_packaging_manufacturing_workorder_path(workorder, packaging.id, machine_id: @machine.id), method: :patch, class: 'btn-floating  bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name, id: "packaging-#{packaging.id}" %>
-            <%end%>
-          </div>
-        </div>
-        <div class="mt-6">
-          <div class=" text-center pt-4">
-            <h4> <b> <%= t('.add_batch_group') %> : </b> </h4>
-          </div>
-          <%= render 'backend/batch_groups/form', workorder: workorder %>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
-    </div>
-  </div>
 </div>
-
-

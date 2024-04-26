@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_03_12_104510) do
+ActiveRecord::Schema.define(version: 2024_04_16_115204) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -780,6 +780,8 @@ ActiveRecord::Schema.define(version: 2024_03_12_104510) do
     t.string "reference"
     t.bigint "bom_id"
     t.string "bom_reference"
+    t.bigint "batch_id"
+    t.index ["batch_id"], name: "index_productions_on_batch_id"
     t.index ["bom_id"], name: "index_productions_on_bom_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
@@ -1189,6 +1191,7 @@ ActiveRecord::Schema.define(version: 2024_03_12_104510) do
   add_foreign_key "portal_products", "portals"
   add_foreign_key "portal_users", "portals"
   add_foreign_key "prices", "products"
+  add_foreign_key "productions", "batches"
   add_foreign_key "productions", "boms"
   add_foreign_key "productions", "companies"
   add_foreign_key "productions", "machines"

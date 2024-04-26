@@ -9,6 +9,20 @@ module Manufacturing
       @batch_group = BatchGroup.new
     end
 
+    def add_packaging
+      packaging = Packaging.find(params[:packaging_id])
+      machine = Machine.find(params[:machine_id])
+      printer = machine&.printers&.first
+      production_ids = params[:production_ids]
+      @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id, number: Batch.number_from_id, printer_id: printer&.id, production_ids: production_ids)
+      if @batch.save!
+        create_default_warehouse_transaction(@batch, packaging)
+        redirect_to batch_path(@batch), notice: t('.notice')
+      else
+        render :new
+      end
+    end
+
     def edit_open_production
       @production.user = current_user
       @workorders = @machine.workorders
@@ -168,6 +182,22 @@ module Manufacturing
         :user_id,
         :note,
         :planned
+      )
+    end
+
+    def create_default_warehouse_transaction(batch, packaging)
+      default_warehouse_id = @current_company.add_default_warehouse_batch_transaction_warehouse_id || packaging&.product&.default_warehouse_id
+      return unless default_warehouse_id
+
+      default_warehouse = Warehouse.find(default_warehouse_id)
+      # Create the transaction
+      default_warehouse.transactions.create(
+        product: batch.product,
+        quantity: batch.quantity,
+        transaction_type: 'in',
+        transactorable: batch,
+        date: Time.zone.now,
+        note: "Incoming inventory from packaging batch ##{batch.number}"
       )
     end
   end
