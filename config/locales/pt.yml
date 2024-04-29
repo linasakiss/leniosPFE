@@ -2749,6 +2749,7 @@ pt:
         add_delivery_note: Adicionar uma nota de entrega
         add_production: Adicionar produção
         articles: Itens
+        consumed_articles: Artigos consumidos
         delete_confirmation: Tem certeza de que deseja excluir este pedido? todos os relatórios de produção e entrega serão excluídos
         delivered_products: Itens entregues
         deliveries: Entregas
@@ -2758,7 +2759,7 @@ pt:
         no_downtimes: Nenhum tempo de inatividade já foi feito para este pedido.
         no_item_order: Nenhum item pedido
         no_productions: Nenhuma produção já foi feita para este pedido.
-        no_workorders: Nenhuma ordem de fabricação para este pedido.
+        nothing_consumed: Nada consumido
         ordered_products: Itens Encomendas
         productions: Produções
         receptions: Recepções

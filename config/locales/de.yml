@@ -2749,6 +2749,7 @@ de:
         add_delivery_note: Lieferschein hinzufügen
         add_production: Produktionsbericht hinzufügen
         articles: Artikel
+        consumed_articles: Verbrauchte Artikel
         delete_confirmation: Möchten Sie diese Bestellung wirklich löschen? Alle Produktions- und Lieferberichte werden gelöscht
         delivered_products: Gelieferte Artikel
         deliveries: Lieferungen
@@ -2758,7 +2759,7 @@ de:
         no_downtimes: Für diesen Auftrag wurden noch keine Ausfallzeiten vorgenommen.
         no_item_order: Kein Artikel bestellt
         no_productions: Zu dieser Bestellung liegt bislang kein Produktionsbericht vor.
-        no_workorders: Für diesen Auftrag gibt es keinen Fertigungsauftrag.
+        nothing_consumed: Nichts verbraucht
         ordered_products: Artikel bestellt
         productions: Produktionen
         receptions: Empfänge

@@ -2749,6 +2749,7 @@ fr:
         add_delivery_note: Ajouter Un bon de livraison
         add_production: Ajouter une Production
         articles: Articles
+        consumed_articles: Articles consommés
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
         delivered_products: Articles Livrés
         deliveries: Livraisons
@@ -2758,7 +2759,7 @@ fr:
         no_downtimes: Aucune downtimes n'a été deja faite pour cette commande.
         no_item_order: Aucun Article commandé
         no_productions: Aucune Productions n'a été deja faite pour cette commande.
-        no_workorders: Aucune Ordre de Fabriation pour cette commande.
+        nothing_consumed: Rien de consommé
         ordered_products: Articles commandés
         productions: Productions
         receptions: Réceptions

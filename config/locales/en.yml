@@ -2749,6 +2749,7 @@ en:
         add_delivery_note: Add a delivery note
         add_production: Add Production
         articles: Items
+        consumed_articles: Consumed articles
         delete_confirmation: Are you sure to delete this order? all production and delivery reports will be deleted
         delivered_products: Items Delivered
         deliveries: Deliveries
@@ -2758,7 +2759,7 @@ en:
         no_downtimes: No downtimes have already been made for this order.
         no_item_order: No Item ordered
         no_productions: No Productions have already been made for this order.
-        no_workorders: No Manufacturing Orders for this order.
+        nothing_consumed: Nothing consumed
         ordered_products: Items ordered
         productions: Productions
         receptions: Receptions
