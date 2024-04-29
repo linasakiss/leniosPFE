@@ -12,6 +12,7 @@
             <th><%= t('activerecord.attributes.consumed_article.cost') %></th>
             <th><%= t('activerecord.attributes.consumed_article.unit') %></th>
             <th><%= t('activerecord.attributes.consumed_article.scrap_rate') %></th>
+            <th><%= t('activerecord.attributes.consumed_article.report') %></th>
           </tr>
         </thead>
         <tbody>
@@ -36,9 +37,24 @@
               <td><%= formatted_number(consumed_article.quantity&.round(5)) %></td>
               <td><%= formatted_number(consumed_article&.cost&.round(3) || 0) %></td>
               <td><%= consumed_article.unit %></td>
-              <td><%= consumed_article.scrap_rate %> %</td>
-              <% consumed_article.product.productions.each do |cons_pro| %>
-                <td><%= link_to icon('visibility'), production_path(cons_pro), class: "btn-floating" %></td>
+              <td><%= consumed_article.scrap_rate %> %</td> 
+              <% if consumed_article.product.productions.size < 2 %>
+                <% consumed_article.product.productions.each do |cons_pro| %>
+                  <td><%= link_to icon('visibility'), production_path(cons_pro), class: "btn-floating" %></td>
+                <% end %>
+              <% else %>
+                <td>
+                  <div class="action-box">
+                    <a class="dropdown-trigger cursor-pointer" href="#" data-target='productionList'>
+                      <%= icon 'visibility', class: "btn-floating size-40"%>
+                    </a>
+                    <ul id="productionList" class="dropdown-content" style="display: none;">
+                      <% consumed_article.product.productions.where(order_id: @production.order_id).order(created_at: :asc).each do |production| %>
+                        <li><%= link_to production.batch_number, production_path(production) %></li>
+                      <% end %>
+                    </ul>
+                  </div>
+                </td>
               <% end %>
             </tr>
           <% end %>

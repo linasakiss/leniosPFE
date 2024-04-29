@@ -100,6 +100,7 @@ de:
         cost: Kosten
         product: Artikel
         quantity: Menge
+        report: Produktionsbericht
         scrap_rate: Abfallrate
         unit: Einheit
       custom_property:
