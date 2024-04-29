@@ -269,9 +269,10 @@ class Production < ApplicationRecord
   def consumed_articles_without_waste
     consumed_articles.includes(:product).group('products.id', 'products.name', 'products.reference').sum(:quantity).map do |k, v|
       waste_qty = wastes.where(product_id: k[0]).sum(:quantity)
+      consumed_article_unit = wastes.pluck(:unit)&.first
       diff = v - waste_qty
       diff = diff.negative? ? 0 : diff
-      [k[2], diff]
+      [k[2], diff, consumed_article_unit]
     end
   end
 
