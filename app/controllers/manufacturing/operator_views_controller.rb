@@ -67,6 +67,7 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(Production.new)
       @production = CustomPropertyDecorator.new(@production)
       @origin_path = params[:origin_path]
+      @machines = Machine.undeleted_machine
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @user = User.undeleted_user.find(params[:user_id]) if params[:user_id]
       @production.user = @user
