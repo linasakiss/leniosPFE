@@ -104,7 +104,7 @@ module Manufacturing
     end
 
     def edit
-      @boms = @production.product.boms&.active_bom
+      @boms = @production.product&.boms&.active_bom
       if params[:product_id]
         product = Product.find(params[:product_id])
         @production.product = product

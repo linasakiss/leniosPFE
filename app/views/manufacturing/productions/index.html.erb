@@ -41,15 +41,21 @@
               <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
               <td><%= production&.machine.try(:name) %></td>
               <td style="display: -webkit-inline-box;">
+                <% if production.product.present? %>
                   <div class="action-box print:hidden">
-                  <%= link_to icon('edit'), edit_production_path(production), class: "btn-floating" %>
+                    <%= link_to icon('edit'), edit_production_path(production,product_id: production.product_id), class: "btn-floating" %>
                   </div>
-                  <div class="action-box print:hidden" style="margin-left: 10px;">
+                <% else %>
+                  <div class="action-box print:hidden">
+                    <%= link_to icon('edit'), edit_production_path(production,bom_id: production.bom_id), class: "btn-floating" %>
+                  </div>
+                <% end %>
+                <div class="action-box print:hidden" style="margin-left: 10px;">
                   <%= link_to icon('visibility'), production_path(production), class: "btn-floating" %>
-                  </div>
-                  <div class="action-box print:hidden" style="margin-left: 10px;">
-                    <%= link_to icon('history'), history_production_production_path(production), class: "btn-floating" %>
-                  </div>
+                </div>
+                <div class="action-box print:hidden" style="margin-left: 10px;">
+                  <%= link_to icon('history'), history_production_production_path(production), class: "btn-floating" %>
+                </div>
               </td>
             </tr>
           <% end %>

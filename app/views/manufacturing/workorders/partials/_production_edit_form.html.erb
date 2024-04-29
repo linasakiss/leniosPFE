@@ -63,7 +63,7 @@
             <div class="collapsible-body p-4">
               <% @custom_properties.each do |field| %>
                 <% if @reference.settings[field.internal_name] %>
-                  <% if @reference.settings[field.internal_name].to_i == 1%>
+                  <% if @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name].to_i == 1 %>
                     <div class="input-field">
                       <%= custom_field_input(f, field) %>
                     </div>
