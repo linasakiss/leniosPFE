@@ -2144,6 +2144,7 @@ de:
       supply_nav:
         purchase_orders: tbd
         suppliers: Lieferanten
+  lower_bound: Untere Grenze
   manufacturing:
     aps:
       machine_workorder:
@@ -2362,7 +2363,6 @@ de:
       production_workorder:
         add_packaging: Verpackung hinzufügen
         add_production: " Produktionsbericht hinzufügen"
-        back: zurück
         needed_material: Benötigtes Material
         stop_this_production: Produktionsvorgang stoppen
         tooltip:
@@ -2524,12 +2524,19 @@ de:
         pending: Ausstehend
         search: Suchen
       partials:
+        allocate_workorder:
+          allocated_products_exceed_required_quantity: Zugewiesene Produkte überschreiten die erforderliche Menge
+          confirm_delete: Bestätigen Sie das Löschen
+          create: Zuteilen
+          select_batch: Charge auswählen
+          update: Aktualisieren
         batch_fields:
           allocated_products_exceed_required_quantity: Die gesamte zugewiesene Menge übersteigt die noch benötigte Menge!
           confirm_delete: Sind sie sicher, dass Sie diese Zuweisung löschen möchten?
           create: Zuweisen
           select_batch: Los/Charge Auswählen
           update: Ändern
+          verify_weight: Prüfen Sie das Gewicht
         deleted_items:
           destroyed_at: zerstört am
           event: Veranstaltung
@@ -2592,8 +2599,13 @@ de:
         defective_weight_kg: Gewicht nicht konform (in kg)
         global_waste: Produkt / Maschinenabfall oder Schrott (in kg)
         this_product_has_no_components_defined: Das Rohmaterial oder die Komponenten für dieses Produkt sind nicht definiert.
+      production_operator_scanner:
+        back: Zurück
+        required_components: Erforderliche Komponenten
       schedule_workorder:
         aps_board: Timeline
+      schedule_workorder_allocate:
+        identify_batch: Identify batch
       update:
         notice: Arbeitauftrag erfolgreich zugewiesen
         select_machine_to_start_production: Maschine muss ausgewählt werden
@@ -2919,6 +2931,7 @@ de:
       quantity: Menge
       rejected: Bestellung abgelehnt
       your_order: Ihre Bestellung
+  required_quantity: Erforderliche Menge
   roles:
     administrator: Administrator
     finances: Finanzen
@@ -2930,6 +2943,7 @@ de:
     stock: Lager
     stock_admin: Verwaltung der Läger
     supply: Einkauf
+  scale_weight: Gewicht der Waage
   shared:
     change_password:
       change_later: Später ändern
@@ -3118,6 +3132,7 @@ de:
       short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: Die Menge wurde erfolgreich geändert. <br> Laden Sie die Seite neu um den Status des Arbeitsauftrags zu aktualisieren.
+  upper_bound: Obere Grenze
   users:
     mailer:
       reset_password_instructions:

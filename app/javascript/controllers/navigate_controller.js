@@ -22,4 +22,23 @@ export default class extends Controller {
 
     this.element.src = url;
   }
+
+  on(e){
+    e.preventDefault(); 
+
+    let { url, requiredQuantity,associationId } = e.target.dataset;
+    const required_quantity = 'required_quantity';
+    const association_id = 'association_id';
+    if (required_quantity) {
+
+      if (url.includes('?')) {
+        url = url + `&${required_quantity}=${requiredQuantity}` + `&${association_id}=${associationId}`;
+      } else {
+        url = url + `?${required_quantity}=${requiredQuantity}` + `&${association_id}=${associationId}`;
+        alert('the scale api does not respond');
+      }
+      
+    }
+    this.element.src = url;
+  }
 }

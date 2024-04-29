@@ -523,6 +523,8 @@ Rails.application.routes.draw do
           get 'schedule_workorder'
           get 'history_workorder'
           post 'auto_generate_subworkorders'
+          patch 'add_packaging/:packaging_id', to: 'workorders#add_packaging', as: :add_packaging
+          get 'production_operator_scanner'
         end
 
         collection do

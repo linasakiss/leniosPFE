@@ -47,6 +47,31 @@ $('.collapsible').collapsible();
 
   $('.dropdown-trigger').dropdown();
 
+  $('.checkbox-toggle-div').change(function(){
+    var target_div = $(this).data("target")
+    $('#' + target_div).toggleClass('hide');
+    $(".select2").select2();
+  })
+
+
+  $('#smart-scan-field').on('input', function() {
+    var scannedProductName = JSON.parse($(this).val()).product_name;
+    var scannedProductId = JSON.parse($(this).val()).product_id;
+    $('.inline-flex').each(function() {
+      var componentText = $(this).text().trim();
+
+      var element = document.getElementById("checkbox_id");
+      element.scrollIntoView();
+  
+      if (scannedProductName === componentText) {
+        $(this).closest('.collapsible-body').find('#checkbox-product-' + scannedProductId).prop('checked', true);
+        // checkbox toggle div
+        var target_div = $('#checkbox-product-' + scannedProductId).data("target")
+        $('#' + target_div).toggleClass('hide');
+        $(".select2").select2();
+      }
+    });
+  });
 })
 
 document.addEventListener("turbo:load", function() {
@@ -54,6 +79,10 @@ document.addEventListener("turbo:load", function() {
   $('select').formSelect();
 
   $('.tooltipped').tooltip();
+  initialize_drag_and_drop();
+
+  // checkbox toggle div
+
   jQuery(".best_in_place").best_in_place();
   $('.dropdown-trigger-stock').dropdown({
     container: $('#test3')
@@ -69,6 +98,21 @@ document.addEventListener("turbo:load", function() {
     var key = $(this).val();
     $(this).closest('.characteristic-field').find('.value').attr('name', 'product[custom_fields][' + key + ']');
   });
+
+
+$( ".chracteristic" ).hover(
+  function() {
+      $( this ).addClass( "z-depth-3" );
+  }, function() {
+      $( this ).removeClass( "z-depth-3" );
+  }
+);
+
+$("i.edit-chracteristic").click(function(){
+  $( this ).closest(".chracteristic").find(".value-field").attr('type', '');
+  $( this ).closest(".chracteristic").find(".key-field").hide();
+  $( this ).hide();
+  $( this ).closest(".chracteristic").find(".submit-edit").removeClass('hide');
 
   $("#add-characteristic-btn").click(function(){
     $(".new-characteristic").removeClass('hide');
@@ -97,4 +141,5 @@ document.addEventListener("turbo:load", function() {
 
     $('.tooltipped').tooltip();
     $('.dropdown-trigger').dropdown();
+  });
 });

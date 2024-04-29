@@ -1,84 +1,87 @@
 <div class="modal-content">
   <div class="container center-align">
     <div class="modal-header">
-            <h4><%= @workorder.product&.name %></h4>
-            <h3 class="center-align"><%= formatted_number(@workorder.quantity) %></h3>
-            <%= t('.total_quantity') %>
-            <br>
-            <br>
-          <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
-      </div>
-
+      <h4><%= @workorder.product&.name %></h4>
+      <h3 class="center-align"><%= formatted_number(@workorder.quantity) %></h3>
+      <%= t('.total_quantity') %>
+      <br>
+      <br>
+    <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
+    </div>
+    <div id="smart-scanner" class="input-field my-1">
+      <%= label_tag :smart_scan %>
+      <%= text_field_tag :smart_scan, '', id: 'smart-scan-field' %>
+    </div>
     <div class="modal-body">
-     <% if user_has_role_production_admin? && controller_name != 'orders'%>
+      <% if user_has_role_production_admin? && controller_name != 'orders'%>
         <% if @workorder.internal %>
           <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 absolute top-4 left-4", id: "delete" %>
         <%end%>
           <div class="flex justify-end action-box space-x-4">
         <%= link_to icon('history'), history_workorder_manufacturing_workorder_path(@workorder), class: "btn-floating blue" %>
         <%= link_to icon('check'), close_workorder_manufacturing_workorder_path(@workorder), method: :patch, data: { confirm: t('.confirm_close_workorder') }, class: "btn-floating blue" %>
-     <%end%>
+      <%end%>
     </div>
 
-      <ul class="collapsible">
-        <li class="active">
-          <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
-          <div class="collapsible-body">
-            <div class="p-0" id="planning-panel">
-              <% if @associations&.count&.zero? %>
-                <%= component :alert do %>
-                  <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
-                <% end %>
-              <% elsif @associations&.any? %>
-                <% @associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
-                  <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
-                <% end %>
-
+    <ul class="collapsible">
+      <li class="active">
+        <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
+        <div class="collapsible-body">
+          <div class="p-0" id="planning-panel">
+            <% if @workorder.product.final_product_associations.count.zero? %>
+              <%= component :alert do %>
+                <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
               <% end %>
-            </div>
-          </div>
-        </li>
-        <li>
-          <a class="collapsible-header"><i class="material-icons">content_copy</i><%= t('.duplicate_workorder') %></a>
-          <div class="collapsible-body">
-            <div class="p-6">
-              <span><%= t('.duplicate_description') %></span>
-              <%= form_for @workorder, url: duplicate_manufacturing_workorder_path(@workorder) do |f| %>
-                <%= f.number_field :quantity, value: (@workorder.quantity / 2).round(0), step: 'any' %>
-                <%= f.submit t('.duplicate'), class: 'btn duplicate' %>
+            <% else %>
+              <% @workorder.product.final_product_associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
+                <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
               <% end %>
-            </div>
+
+            <% end %>
           </div>
-        </li>
-      </ul>
-
-      <div class="panel mt-10">
-        <div class="panel-heading">
-          <h4><%= t('.consumed_articles') %></h4>
         </div>
-        <div class="panel-body">
-          <% if @workorder.consumed_articles_with_waste.any? %>
-            <table class="highlight responsive-table">
-              <thead>
-                <tr>
-                  <th><%= t('activerecord.attributes.consumed_article.product') %></th>
-                  <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
-
-                </tr>
-              </thead>
-              <tbody>
-                <% @workorder.consumed_articles_without_waste.each do |consumed_article| %>
-                    <td><%= consumed_article[0][1] %></td>
-                    <td><%= consumed_article[1].round(5)%></td>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
-          <% else %>
-            <%= t('.nothing_consumed') %>
-          <% end %>
+      </li>
+      <li>
+        <a class="collapsible-header"><i class="material-icons">content_copy</i><%= t('.duplicate_workorder') %></a>
+        <div class="collapsible-body">
+          <div class="p-6">
+            <span><%= t('.duplicate_description') %></span>
+            <%= form_for @workorder, url: duplicate_manufacturing_workorder_path(@workorder) do |f| %>
+              <%= f.number_field :quantity, value: (@workorder.quantity / 2).round(0), step: 'any' %>
+              <%= f.submit t('.duplicate'), class: 'btn duplicate' %>
+            <% end %>
+          </div>
         </div>
+      </li>
+    </ul>
+
+    <div class="panel mt-10">
+      <div class="panel-heading">
+        <h4><%= t('.consumed_articles') %></h4>
       </div>
+      <div class="panel-body">
+        <% if @workorder.consumed_articles_with_waste.any? %>
+          <table class="highlight responsive-table">
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.consumed_article.product') %></th>
+                <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
+
+              </tr>
+            </thead>
+            <tbody>
+              <% @workorder.consumed_articles_without_waste.each do |consumed_article| %>
+                  <td><%= consumed_article[0][1] %></td>
+                  <td><%= consumed_article[1].round(5)%></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        <% else %>
+          <%= t('.nothing_consumed') %>
+        <% end %>
+      </div>
+    </div>
     </div>
   </div>
 </div>

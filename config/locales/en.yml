@@ -2144,6 +2144,7 @@ en:
       supply_nav:
         purchase_orders: Supply orders
         suppliers: Suppliers
+  lower_bound: Lower bound
   manufacturing:
     aps:
       machine_workorder:
@@ -2362,7 +2363,6 @@ en:
       production_workorder:
         add_packaging: Add packaging
         add_production: " Add production"
-        back: return
         needed_material: Necessary items
         stop_this_production: Stop this production
         tooltip:
@@ -2524,12 +2524,19 @@ en:
         pending: Pending
         search: Search
       partials:
+        allocate_workorder:
+          allocated_products_exceed_required_quantity: Allocated products exceed required quantity
+          confirm_delete: Confirm delete
+          create: Allocate
+          select_batch: Select batch
+          update: Update
         batch_fields:
           allocated_products_exceed_required_quantity: The total allocated quantity exceeds the quantity still required!
           confirm_delete: Are you sure you want to delete the batch allocation to this OF?
           create: Allocate
           select_batch: Choose Batch
           update: Edit
+          verify_weight: Verify weight
         deleted_items:
           destroyed_at: Destroyed At
           event: Event
@@ -2592,8 +2599,13 @@ en:
         defective_weight_kg: Non-conforming Weight (in kg)
         global_waste: Product / Machine Waste or Scrap (in kg)
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
+      production_operator_scanner:
+        back: Back
+        required_components: Required components
       schedule_workorder:
         aps_board: timeline
+      schedule_workorder_allocate:
+        identify_batch: Identify batch
       update:
         notice: M.O. updated successfully!
         select_machine_to_start_production: Please select a machine to start production!
@@ -2919,6 +2931,7 @@ en:
       quantity: Quantity
       rejected: Rejected order
       your_order: Your order
+  required_quantity: Required quantity
   roles:
     administrator: Administrator
     finances: Finance
@@ -2930,6 +2943,7 @@ en:
     stock: Stock
     stock_admin: Admin Inventory
     supply: Supply
+  scale_weight: Scale weight
   shared:
     change_password:
       change_later: Change later
@@ -3118,6 +3132,7 @@ en:
       short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: The MO quantity has been successfully updated. <br> Please refresh the page to update the OF status
+  upper_bound: Upper bound
   users:
     mailer:
       reset_password_instructions:

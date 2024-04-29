@@ -7,14 +7,11 @@
 <% end %>
 
 <meta http-equiv="refresh" content="220" id="refresh-page-tag">
-  
 <div class="row operator-view mb-0">
 
   <div class="production col s12 l9 xl10 push-l3 push-xl2 pl-1 p-8">
-
     <div class="panel h-full mb-1">
       <%= turbo_frame_tag 'new_production_operator_view_form' do %>
-
         <div class="panel-heading pb-0 center-align hide-on-small-only">
           <h4><%= @machine.name %>  <%= "(" + @machine.area.name + ")" if @machine.area %></h4>
           <small><%= t('.in_production') %></small>

@@ -2144,6 +2144,7 @@ pt:
       supply_nav:
         purchase_orders: Encomendas de fornecimento
         suppliers: Fornecedores
+  lower_bound: Limite inferior
   manufacturing:
     aps:
       machine_workorder:
@@ -2362,7 +2363,6 @@ pt:
       production_workorder:
         add_packaging: Adicionar Embalagem
         add_production: " Adicionar produção"
-        back: Retorna
         needed_material: Itens necessários
         stop_this_production: Pare esta produção
         tooltip:
@@ -2524,12 +2524,19 @@ pt:
         pending: Pendente
         search: Pesquisar
       partials:
+        allocate_workorder:
+          allocated_products_exceed_required_quantity: Os produtos atribuídos excedem a quantidade necessária
+          confirm_delete: Confirmar a eliminação
+          create: Atribuir
+          select_batch: Selecionar lote
+          update: Atualizar
         batch_fields:
           allocated_products_exceed_required_quantity: A quantidade total alocada excede a quantidade ainda necessária!
           confirm_delete: Tem certeza de que deseja excluir a alocação de lote para este OF?
           create: distribuir
           select_batch: Escolher Lote
           update: Editar
+          verify_weight: Verificar o peso
         deleted_items:
           destroyed_at: Destroyed at
           event: Eventos
@@ -2592,8 +2599,13 @@ pt:
         defective_weight_kg: Peso não conforme (em kg)
         global_waste: Resíduos ou Sucata de Produto / Máquina (em kg)
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
+      production_operator_scanner:
+        back: Voltar
+        required_components: Componentes necessários
       schedule_workorder:
         aps_board: Linha do tempo
+      schedule_workorder_allocate:
+        identify_batch: Identify batch
       update:
         notice: O.F Encomendado com sucesso!
         select_machine_to_start_production: Selecione uma máquina para iniciar a produção!
@@ -2919,6 +2931,7 @@ pt:
       quantity: Quantidade
       rejected: Pedido rejeitado
       your_order: Seu pedido
+  required_quantity: Quantidade requerida
   roles:
     administrator: Administrador
     finances: Finança
@@ -2930,6 +2943,7 @@ pt:
     stock: Ações
     stock_admin: Inventário do administrador
     supply: Fornecer
+  scale_weight: Peso da balança
   shared:
     change_password:
       change_later: Alterar mais tarde
@@ -3118,6 +3132,7 @@ pt:
       short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: A quantidade OF foi atualizada com sucesso. <br> Atualize a página para atualizar o status OF
+  upper_bound: Limite superior
   users:
     mailer:
       reset_password_instructions:

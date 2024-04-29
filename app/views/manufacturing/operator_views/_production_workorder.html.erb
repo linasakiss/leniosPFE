@@ -34,41 +34,13 @@
     <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), class: 'ml-1 btn btn-small light-green waves-effect waves-light', id:'add_production' %>
     
     <!-- Modal Trigger -->
-    <%= link_to icon('assignment'), "#modal1" , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
+    <%= link_to icon('assignment'), production_operator_scanner_manufacturing_workorder_path(workorder) , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
 
     <% if @current_company.tracaebility_feature %>
       <%= link_to icon('add'), add_batches_manufacturing_workorder_path(workorder, machine_id: workorder.machine) , class: 'btn-floating tooltipped ', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
     <%end%>
   </div>
   <!-- Modal Structure -->
-  <div id="modal1" class="modal"> 
-    <div class="modal-content">
-      <div> 
-        <%=  %>
-      </div>
-
-      <% bom = workorder.bom || workorder.product.default_bom %>
-
-      <div class="flex"> 
-        <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: workorder.product.name %>
-        <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: bom&.name %>
-      </div>
-
-      <% bom&.associations&.order(created_at: :asc)&.includes(:component)&.each do |association|%>
-        <div class="grid grid-cols-1">
-          <div class="w-min inline-flex items-center bg-white dark:!bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
-            <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center bg-red-500">
-              <%= formatted_number((association.proportion.to_f * workorder.remaining.to_f).round(3)) %> <%= association.unit %>
-            </span> 
-            <span class="inline-flex px-2 truncate"><%= association.component.name %></span> 
-          </div>
-        </div>
-      <% end %>
-    </div>
-    <div class="modal-footer">
-      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
-    </div>
-  </div>
   <% if workorder.product.default_operation&.document&.attached? %>
     <%= link_to icon('picture_as_pdf'), preview_pdf_product_bom_operation_path(workorder.product, workorder.bom || workorder.product&.default_bom, workorder.product.default_operation), remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') if workorder.bom || workorder.product&.default_bom %>
   <% end %>

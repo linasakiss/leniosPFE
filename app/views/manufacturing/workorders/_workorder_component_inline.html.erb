@@ -3,10 +3,10 @@
     <div class="w-full text-left">
       <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
         <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, local_assigns[:association].required_component_quantity(parent_workorder)) %>"><%= formatted_number(local_assigns[:association]&.component&.quantity.round(3)) %></span>
-        <span class="inline-flex px-2 truncate"><%= local_assigns[:association]&.component&.name %></span>
+        <span class="inline-flex px-2 truncate" id="product_name"><%= local_assigns[:association]&.component&.name %></span>
       </div>
-      <label class="ml-4">
-        <input name="assign-batch" type="checkbox" class="checkbox-toggle-div" data-target="allocated-products-<%= association.id %>" <%= 'checked' if parent_workorder.allocated_products.for_product(association.component.id).any? %>/>
+      <label class="ml-4" id="checkbox_id"> 
+        <input name="assign-batch" type="checkbox"id="checkbox-product-<%= association.component&.id%>" data-target="allocated-products-<%= association.id %>" class="checkbox-toggle-div" <%= 'checked' if parent_workorder.allocated_products.for_product(association.component.id).any? %>/>
         <span class="my-2"><%= t('.identify_batch') %></span>
       </label>
     </div>
@@ -34,14 +34,7 @@
             <%= f.hidden_field :product_id, value: local_assigns[:association]&.component.id %>
             <%= f.hidden_field :order_id, value: @workorder.order.id %>
             <%= f.hidden_field :parent_uuid, value: parent_workorder.uuid %>
-            <div class="flex justify-between">
-              <div class="input-field m-0">
-                <%= f.number_field :quantity, value: local_assigns[:association].required_component_quantity(parent_workorder), step: 0.001 %>
-                <%= f.label :quantity, class: 'active' %>
-              </div>
-              <div>
-                <%= f.submit 'OK', class: 'btn-floating' %>
-              </div>
+          </div>
             </div>
           <% end %>
         <% end %>

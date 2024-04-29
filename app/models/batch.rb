@@ -24,6 +24,7 @@ class Batch < ApplicationRecord
   def save_qr_details_and_generate_codes
     details = {}
     details['product_name'] = product.name
+    details['product_id'] = product.id
     details['product_code'] = product.code if product.code
     details['lot'] = number
     details['qty'] = quantity

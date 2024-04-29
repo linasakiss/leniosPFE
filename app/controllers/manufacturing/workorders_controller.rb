@@ -1,12 +1,39 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder add_batches]
+    before_action :set_workorder, only: %i[auto_generate_subworkorders production_operator_scanner schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder add_batches]
+
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
 
     def user_for_paper_trail
       current_user.email
+    end
+
+    def production_operator_scanner
+      @workorder = Workorder.find(params[:id])
+      @packaging = Packaging.find_by(product_id: @workorder.product_id)
+      @machine = @workorder.machine
+      @scale = @machine.scales.first
+
+      return unless params[:required_quantity]
+
+      return false unless response
+
+      response = Faraday.get(@scale.url, {}) if @scale.url
+
+      response_body = Oj.load(response.body)
+      @scale_weight = response_body['weight'].to_f
+      @required_quantity = params[:required_quantity].to_f
+      @association = Association.find(params[:association_id])
+      tolerance = @association&.tolerance
+      @lower_bound = @required_quantity * (1 - tolerance / 100)
+      @upper_bound = @required_quantity * (1 + tolerance / 100)
+      @weight_status = if @scale_weight >= @lower_bound && @scale_weight <= @upper_bound
+                         true
+                       else
+                         false
+                       end
     end
 
     def deleted_workorders

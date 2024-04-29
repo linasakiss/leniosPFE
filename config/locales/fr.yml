@@ -2144,6 +2144,7 @@ fr:
       supply_nav:
         purchase_orders: Commandes d'approvisonnement
         suppliers: Fournisseurs
+  lower_bound: Limite inférieure
   manufacturing:
     aps:
       machine_workorder:
@@ -2362,7 +2363,6 @@ fr:
       production_workorder:
         add_packaging: Ajouter Conditionnement
         add_production: " Ajouter une production"
-        back: retour
         needed_material: Articles nécessaires
         stop_this_production: Arrêter cette production
         tooltip:
@@ -2524,12 +2524,19 @@ fr:
         pending: En Attente
         search: Rechercher
       partials:
+        allocate_workorder:
+          allocated_products_exceed_required_quantity: Les produits alloués dépassent la quantité requise
+          confirm_delete: Confirmer la suppression
+          create: Allouer
+          select_batch: Sélectionner le lot
+          update: Mettre à jour
         batch_fields:
           allocated_products_exceed_required_quantity: La quantité allouée totale dépasse la quantité encore requise!
           confirm_delete: Etes vous sûre de vouloir supprimer l'allocation du lot à cet OF?
           create: Allouer
           select_batch: Choisir Lot
           update: Modifier
+          verify_weight: Vérifier le poids
         deleted_items:
           destroyed_at: Supprimer à
           event: Événement
@@ -2592,8 +2599,13 @@ fr:
         defective_weight_kg: Poids Non Conforme (en kg)
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
+      production_operator_scanner:
+        back: Retour
+        required_components: Composants nécessaires
       schedule_workorder:
         aps_board: Chronologie
+      schedule_workorder_allocate:
+        identify_batch: Identify batch
       update:
         notice: O.F Ordonnancé avec succés!
         select_machine_to_start_production: Veuillez selectionner une machine pour lancer la production!
@@ -2919,6 +2931,7 @@ fr:
       quantity: quantité
       rejected: Commande Rejeter
       your_order: Votre commande
+  required_quantity: Quantité requise
   roles:
     administrator: Administrateur
     finances: Finance
@@ -2930,6 +2943,7 @@ fr:
     stock: Stock
     stock_admin: Admin Stock
     supply: Approvisonnement
+  scale_weight: Poids de la balance
   shared:
     change_password:
       change_later: Changer plus tard
@@ -3118,6 +3132,7 @@ fr:
       short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: La quantité de l'OF a été mise à jour avec succés. <br> Veuillez rafraîchir la page pour actualiser le statut de l'OF
+  upper_bound: Limite supérieure
   users:
     mailer:
       reset_password_instructions:
