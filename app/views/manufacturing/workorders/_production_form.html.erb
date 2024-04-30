@@ -4,10 +4,6 @@
     <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @workorder&.machine&.name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @workorder&.user&.full_name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @workorder&.product&.name %> </b></small><br>
-    <% if @production.bom&.operations&.any? %>
-      <small><%= t('activerecord.attributes.production.operation') %> : <b> <%= @workorder&.current_operation&.name %> </b></small><br>
-    <% end %>
-    
     <%= form_for @production, url: form_url, html: { method: :put } do |f| %>
 
       <% @area = @workorder.machine&.area %>
@@ -27,11 +23,11 @@
       </div>
 
       <%= turbo_frame_tag 'new_production_operator_view', data: { controller: 'navigate' } do %>
-      <% if @production.bom&.operations&.any? %>
+        <% if @production.bom&.operations&.any? %>
           <div class="container row mt-2">
             <div class="col s6 xl6 offset-xl3 offset-s3">
               <%= f.label :operation %>
-              <%= f.collection_select :operation_id, @production.bom&.operations, :id, :name, { selected: @workorder.current_operation_id }, class: 'select2 browser-default', id: 'current-operation-dropdown'  %>
+              <%= f.collection_select :operation_id, @production.bom&.operations, :id, :name, { selected: @workorder.current_operation_id }, class: 'select2 browser-default' %>
             </div>
           </div>
         <% end %>
@@ -79,6 +75,7 @@
           <%= f.hidden_field :user_id, value: @workorder.user.id %>
         <% end %>
 
+        <%= f.hidden_field :machine_id, value: @workorder&.machine&.id %>
         <%= f.hidden_field :order_id, value: @workorder&.order&.id %>
         <br>
         <%= hidden_field_tag :back_url, @origin_path&.presence %>
@@ -229,26 +226,6 @@
             </li>
           <% end %>
         </ul>
-        <% if @production.bom&.operations&.any? %>
-        <%= turbo_frame_tag 'operation_list', data: { controller: 'navigate' } do %>
-          <div class="container row mt-2">
-            <div class="col s6 xl6">
-              <%= f.label :destination_operation %>
-              <%= f.collection_select :operation_id, @production.bom&.operations, :id, :name, { prompt: t('.choose_operation'), selected: params[:operation_id].presence }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: 'operation_id' } } %>
-            </div>
-            <div class="col s6 xl6">
-              <%= f.label :destination_machine %>
-              <%= f.collection_select :machine_id, @machines, :id, :name, { prompt: t('.choose_machine') }, { class: 'select2 browser-default', id: 'current-production_machine_id' } %>
-            </div>
-          </div>
-          <% if params[:machine_id].blank? && params[:operation_id].blank? %>
-            <%= f.hidden_field :machine_id, value: @workorder.machine.id %>
-            <%= f.hidden_field :operation_id, value: @workorder.current_operation_id %>
-          <% end %>
-        <% end %>
-        <% else %>
-          <%= f.hidden_field :machine_id, value: @workorder&.machine&.id %>
-        <% end %>
       <% end %>
 
       <%= f.submit t('.add_production'), class: 'btn-small light-green loading-trigger create-prod'%>

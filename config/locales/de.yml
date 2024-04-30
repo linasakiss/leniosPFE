@@ -285,7 +285,6 @@ de:
         defective_quantity_or_weight: Nicht konformität
         defective_weight: Gewicht nicht konform
         defective_weight_kg: Gewicht nicht konform (in kg)
-        destination_machine: Zielmaschine \ Linie
         duration: Laufzeit Maschine
         global_waste: Produkt / Maschinenabfall oder Schrott (in kg)
         labor_productivity_rate: Arbeitsproduktivitätsrate
@@ -2590,8 +2589,6 @@ de:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen
         choose_collaborator: Maschinenbediener / Team auswählen
-        choose_machine: Maschine auswählen
-        choose_operation: Wählen Sie den Vorgang aus
         choose_unit: Einheit wählen
         close: Schließen
         custom_properties: Benutzerdefinierte Felder
@@ -2619,7 +2616,6 @@ de:
         add_production: Produktion hinzufügen
         choose_collaborator: Wählen Sie einen Mitarbeiter
         choose_machine: Wählen Sie eine Maschine
-        choose_operation: Wählen Sie den Vorgang aus
         deadline: Verzögerungen
         delayed: Verspätet
         launch: Starten

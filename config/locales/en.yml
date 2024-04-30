@@ -285,7 +285,6 @@ en:
         defective_quantity_or_weight: Qty. / Weight Non-Conforming
         defective_weight: Non-conforming Weight
         defective_weight_kg: Non-conforming Weight (in kg)
-        destination_machine: Destination Machine \ Line
         duration: Machine Duration
         global_waste: Product / Machine Waste or Scrap (in kg)
         labor_productivity_rate: labor productivity rate
@@ -2590,8 +2589,6 @@ en:
         add_new_production_report: Add a Production report
         add_production: Add Production
         choose_collaborator: Choose Operator / Team
-        choose_machine: Choose machine
-        choose_operation: Choose operation
         choose_unit: Choose unit
         close: Close
         custom_properties: Custom fields
@@ -2619,7 +2616,6 @@ en:
         add_production: Add production
         choose_collaborator: Choose an employee
         choose_machine: Choose machine
-        choose_operation: Choose operation
         deadline: Duedate
         delayed: Delayed
         launch: Start

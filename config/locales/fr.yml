@@ -285,7 +285,6 @@ fr:
         defective_quantity_or_weight: Qté. / Poids Non Conforme
         defective_weight: Poids Non Conforme
         defective_weight_kg: Poids Non Conforme (en kg)
-        destination_machine: Machine de destination \ Ligne
         duration: Durée Machine
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
         labor_productivity_rate: Taux de productivité de la MOD
@@ -2590,8 +2589,6 @@ fr:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
         choose_collaborator: Choisir Opérateur / Équipe
-        choose_machine: Choisir machine
-        choose_operation: Choisir l'opération
         choose_unit: Choisir unité
         close: Fermer
         custom_properties: Champs personnalisés
@@ -2619,7 +2616,6 @@ fr:
         add_production: Ajouter production
         choose_collaborator: Choisir un employé
         choose_machine: Choisir une machine
-        choose_operation: Choisir l'opération
         deadline: Delais
         delayed: En retard
         launch: Lancer

@@ -74,11 +74,6 @@ module Manufacturing
                            .where(status: 4).first(15)
       @machines = Machine.undeleted_machine.order(:sort).all
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
-      return if params[:operation_id].blank?
-
-      @operation = Operation.find(params[:operation_id])
-      @operation_machines = @operation.machines
-      @workorder = Workorder.find(params[:format])
     end
 
     def machine
@@ -170,10 +165,6 @@ module Manufacturing
       production = CustomPropertyDecorator.new(Production.new)
       production.assign_attributes(production_params)
       if production.save
-        @workorder = Workorder.find(production_params[:workorder_id])
-        current_data = @workorder.data
-        current_data['current_operation_id'] = production_params[:operation_id]
-        @workorder.update_columns(machine_id: production_params[:machine_id], data: current_data)
         return redirect_to params[:back_url], notice: t('.success') if params[:back_url].present?
 
         redirect_to production_board_path, notice: t('.success')
@@ -207,14 +198,6 @@ module Manufacturing
         @production.bom = bom
         @production.user = @user
         @boms = product.boms
-      end
-
-      if params[:operation_id].present?
-        @operation = Operation.find(params[:operation_id])
-        @machines = @operation.machines
-      elsif @workorder.current_operation_id.present?
-        @operation = Operation.find(@workorder.current_operation_id)
-        @machines = @operation.machines
       end
       bom ||= selected_bom
       return unless bom
