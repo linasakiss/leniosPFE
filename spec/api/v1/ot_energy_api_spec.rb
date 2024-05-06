@@ -42,12 +42,13 @@ describe '/api/v1/ot_energy', type: :request do
     end
 
     it 'post single point with all mondatory attributes & machine_id' do
+      seed_machine
       mock_influx_client
 
       post api_v1_create_ot_energy_points_url, params: {
         "uuid": 'ks8dowq6adw4qsc',
         "name": 'air',
-        "machine_id": 1,
+        "machine_id": @machine.id,
         "unit": 'bar',
         "value": 30
       }, as: :json, headers: { "Authorization": "Basic #{token}" }
@@ -97,6 +98,7 @@ describe '/api/v1/ot_energy', type: :request do
     end
 
     it 'post multipoints without one of the mondatory attributes' do
+      seed_machine
       mock_influx_client
 
       params = [
@@ -123,6 +125,7 @@ describe '/api/v1/ot_energy', type: :request do
     end
 
     it 'post multipoints with all mondatory attributes & machine_id' do
+      seed_machine
       mock_influx_client
 
       params = [
