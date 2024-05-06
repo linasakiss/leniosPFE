@@ -1229,6 +1229,7 @@ pt:
         article_references: Referências do artigo? (Opcional)
         close: Perto
         code: Código de barras/código QR
+        control_measurements: Medições de controle
         custom_properties: Os campos personalizados
         customer_reference: Referência do cliente
         expiration_date: Data de expiração (em meses)
@@ -1269,12 +1270,15 @@ pt:
           add_sell_purchase_price: Adicione um preço de compra ou um preço de venda
           code: Código de barras/código QR
           customer_reference: Referência do cliente
+          deal_time: tempo de transação
           material_cost: Custo Total de Materiais (Preço de Compra)
           min_sell_price: Preço mínimo de venda
           price_history: Histórico de preços
           reference: Referência
           refresh_sel_price: Atualizar preço de compra e venda
           selling_price: Último preço de venda
+          stock_max: Estoque máximo
+          stock_min: Estoque mínimo
           wording: redação
         stock:
           in_stock: Entrada em estoque

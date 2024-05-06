@@ -1,12 +1,12 @@
-<%= form_for @product, html: { autocomplete: "off" } do |f| %>
+  <%= form_for @product, html: { autocomplete: "off" } do |f| %>
     <% if @product.errors.any? %>
-        <div id="error_explanation">
-          <ul>
-            <% @product.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
+      <div id="error_explanation">
+        <ul>
+          <% @product.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
     <% end %>
 
     <div class="input-field">
@@ -27,18 +27,18 @@
         <label>
           <%= f.check_box :is_component %>
           <span> <b><%= f.label :is_component %></b></span>
-          </label>
-      </div>
-      <div class="col s12 m4 mb-1">
-          <label>
-            <%= f.check_box :is_semi_finished %>
-            <span> <b>  <%= f.label :is_semi_finished %></b></span>
         </label>
       </div>
       <div class="col s12 m4 mb-1">
-          <label>
-            <%= f.check_box :is_final_product %>
-            <span> <b>  <%= f.label :is_final_product %></b></span>
+        <label>
+          <%= f.check_box :is_semi_finished %>
+          <span> <b>  <%= f.label :is_semi_finished %></b></span>
+        </label>
+      </div>
+      <div class="col s12 m4 mb-1">
+        <label>
+          <%= f.check_box :is_final_product %>
+          <span> <b>  <%= f.label :is_final_product %></b></span>
         </label>
       </div>
     </div>
@@ -61,60 +61,79 @@
         <div class="collapsible-body">
           <div class="input-field">
             <i class="material-icons prefix">assignment</i>
-
             <%= f.label :reference, t('.reference') %>
             <%= f.text_field :reference %>
           </div>
           <div class="input-field">
             <i class="material-icons prefix">assignment_ind</i>
-
             <%= f.label :customer_reference, t('.customer_reference') %>
             <%= f.text_field :customer_reference %>
           </div>
           <div class="input-field">
             <i class="material-icons prefix">apps</i>
-
             <%= f.label :code, t('.code') %>
             <%= f.text_field :code %>
-
-            <% if false # QR CODE SCANNER %>
-              <a class="btn-floating btn-small waves-effect waves-light btn modal-trigger absolute right-2" href="#qrcode-scanner-modal"><%= icon('camera_alt') %></a>
-            <% end %>
           </div>
         </div>
       </li>
+        <li>
+        <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.control_measurements') %></div>
+        <div class="collapsible-body">
+    
+
+<div class="input-field">
+  <i class="material-icons prefix">download</i>
+  <%= f.label :stock_min %>
+  <%= f.number_field :stock_min %>
+</div>
+
+<div class="input-field">
+  <i class="material-icons prefix">publish</i>
+  <%= f.label :stock_max %>
+  <%= f.number_field :stock_max %>
+</div>
+
+<div class="input-field">
+    <i class="material-icons prefix">timelapse</i>
+    <%= f.label :deal_time %>
+    <%= f.number_field :deal_time %>
+  </div>
+      </li>
+
     </ul>
-    <div class="input-field" >
-        <i class="material-icons prefix">monitor_weight</i>
-        <%= f.label :weight %>
-        <%= f.number_field :weight, step: 0.0001, min: 0 %>
+    
+    <div class="input-field">
+      <i class="material-icons prefix">monitor_weight</i>
+      <%= f.label :weight %>
+      <%= f.number_field :weight, step: 0.0001, min: 0 %>
     </div>
-    <div class="input-field" >
-        <i class="material-icons prefix">schedule</i>
-        <%= f.label t('.expiration_date') %>
-        <%= f.number_field :expiration_date %>
+    
+
+    <div class="input-field ">
+      <i class="material-icons prefix">schedule</i>
+      <%= f.label t('.expiration_date') %>
+      <%= f.number_field :expiration_date %>
     </div>
     <br>
     <div class="actions">
       <%= f.submit class: 'btn' %>
     </div>
     <br>
-<% end %>
+  <% end %>
 
-<% if false # QR CODE SCANNER %>
-   <!-- Modal Structure -->
-  <div id="qrcode-scanner-modal" class="modal">
-    <div class="modal-content">
-      <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessFillinCodeField', preload: true %>
+  <% if false # QR CODE SCANNER %>
+    <!-- Modal Structure -->
+    <div id="qrcode-scanner-modal" class="modal">
+      <div class="modal-content">
+        <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessFillinCodeField', preload: true %>
+      </div>
+      <div class="modal-footer">
+        <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
+      </div>
     </div>
-    <div class="modal-footer">
-      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
-    </div>
-  </div>
+  <% end %>
 
-<% end %>
-
-<script type="text/javascript">
+  <script type="text/javascript">
     // Autocomplete for Products
     $(document).ready(function(){
       var obj = {};
@@ -130,4 +149,4 @@
         });
       });
     });
-</script>
+  </script>

@@ -1229,6 +1229,7 @@ en:
         article_references: Article references? (Optional)
         close: Close
         code: Barcode / QR-Code
+        control_measurements: Control measurements
         custom_properties: Custom fields
         customer_reference: Client reference
         expiration_date: Expiration date ( in month )
@@ -1269,12 +1270,15 @@ en:
           add_sell_purchase_price: Add a buy price or a sell price
           code: Bar code / QR code
           customer_reference: Client reference
+          deal_time: Deal time
           material_cost: Total Material Cost (Purchase Price)
           min_sell_price: Min Sell Price
           price_history: Price history
           reference: Reference
           refresh_sel_price: Update buy and sell price
           selling_price: Last Selling price
+          stock_max: Stock max
+          stock_min: Stock min
           wording: Tags
         stock:
           in_stock: Inbound Movement
