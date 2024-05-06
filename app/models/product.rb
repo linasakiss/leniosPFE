@@ -41,6 +41,7 @@ class Product < ApplicationRecord
   has_many :prices, -> { order(created_at: :desc) }, dependent: :destroy, inverse_of: :product
   has_many :productions, dependent: :restrict_with_error
   has_many :boms, dependent: :destroy
+  has_many :quality_checks, dependent: :destroy
 
   belongs_to :foreign_portal, class_name: 'Portal', optional: true
   belongs_to :default_warehouse, class_name: 'Warehouse', optional: true

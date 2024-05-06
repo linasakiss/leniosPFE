@@ -183,6 +183,9 @@ pt:
         downtime_threshold: Limite de tempo de inatividade (em minutos)
         name: Designação
         reference: Referência
+      operation:
+        control_types:
+          select_a_control_type: Select a control type
       operations_machine:
         batch_duration: Duração (em H)
         batch_size: Quantidade
@@ -326,6 +329,12 @@ pt:
       quality_defects:
         name: Nome
         quality_defect_type: Gentil
+      report_quality_check:
+        conformity: Conformity
+        date_time: Date / Time
+        note: Note
+        user_name: User name
+        value: Value
       sensor:
         all_parts_count: Último valor de todas as peças
         bad_parts_count: Valor das últimas peças ruins
@@ -431,6 +440,7 @@ pt:
         global: Produto / Máquina
         non_conformity: Produto não conforme
         product: Artigo
+        quality_defect: Quality defect
         quantity: Quantidade de Resíduos
         scrap_quantity: Qtd. Cair
         type: Tipo
@@ -1067,6 +1077,9 @@ pt:
         sync_manufacturing_orders: Sincronizar as ordens de produção
       update:
         notice: Integração atualizada com sucesso
+    operation_quality_controls:
+      create:
+        add_quality_control: Add quality control
     operations:
       destroy:
         notice: A operação foi eliminada com sucesso
@@ -1076,17 +1089,36 @@ pt:
         machine: Máquina / Estação / Linha de Produção
         name: Nome
         upload_file: Carregar instruções como arquivo PDF
+      form_quality_control:
+        Quality: Quality
+        add_quality_control: Add quality control
+        back: Back
+        control_type: Control type
+        name: Name
       nested_machines_form:
         add_machine: Adicionar estação
         choose_machine: Escolher máquina
+      nested_quality_control_form:
+        choose_quality_defect: Choose quality defect
+        duration: Duration
+        frequency_type: Frequency type
+        quantity: Quantity
+        sample_quantity: Sample quantity
+        unity: Unity
+        valeur_max: Valeur max
+        valeur_min: Valeur min
       operation:
-        add_consumable: "+ Consumível"
-        add_operation: "+ Operação"
+        all_part: All part
         confirm_delete: Tem a certeza que pretende eliminar esta operação?
         tooltip:
           delete_operation: Eliminar a operação
           edit_operation: Editar operação
           view_attached_file: Mostrar documento
+      operation_dropdown:
+        add_consumable: "+ Consumível"
+        add_operation: "+ Operação"
+        machine: Machine
+        quality_control: Quality control
       update:
         notice: Operação atualizada com sucesso
     packagings:
@@ -1309,11 +1341,15 @@ pt:
       product_card:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
+        machine: Machine
+        quality_control: Quality control
       product_component:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
         confirm_delete: Tem certeza?
         define_buy_price: Defina o preço de compra
+        machine: Machine
+        quality_control: Quality control
         tooltip:
           add_product_price: Adicione o preço de compra de %{product}
           delete_association: Excluir esta associação (componente)
@@ -2337,9 +2373,9 @@ pt:
         new_allocation: 'Adicionar mesada :'
     operator_views:
       add_packaging:
-        notice: Lotes adicionados com sucesso
+        notice: Lote criado com sucesso!
       add_production:
-        success: Relatório de produção adicionado com sucesso
+        success: Relatório de produção adicionado com êxito
       open_downtime_form:
         choose_collaborator: Escolha Operador/Equipe
         choose_downtime_issue: Escolha o tipo de parada
@@ -2364,25 +2400,33 @@ pt:
         this_product_has_no_components_defined: Nomenclatura do produto não definida
         update_production: Atualizar Produção
       production_workorder:
+        add_batch: Adicionar um lote
+        add_batch_group: Adicionar grupo de lotes
         add_packaging: Adicionar Embalagem
+        add_packagings: Adicionar embalagens
         add_production: " Adicionar produção"
+        back: Voltar
         needed_material: Itens necessários
         stop_this_production: Pare esta produção
         tooltip:
           cancel_production: Cancelar/Parar Produção
           view_attached_file: Veja o arquivo anexado
+      quality_check_report:
+        no_quality_check_found: No quality check found
+        panel_heading: 'Report of '
       show:
         add_downtime: " Adicionar uma parada"
+        choose_collaborator: Choose collaborator
         close: Perto
         in_production: Em produção
         new: Adicionar
         pending: Pendente
       update_open_downtime:
-        success: A produção foi atualizada com sucesso
+        success: O tempo de inatividade foi alterado com êxito
       update_open_production:
-        success: A produção foi atualizada com sucesso
+        success: A produção foi actualizada com sucesso
       update_production:
-        success: A produção foi atualizada com sucesso!
+        success: A produção foi actualizada com sucesso
     operators:
       form:
         back: Opinião
@@ -2429,6 +2473,13 @@ pt:
       new:
         back: Retornar
         panel_heading: Adicionar produção
+      quality_check:
+        conform: Conformity
+        title: Quality control
+        value: Value
+      quality_check_report:
+        back: Back
+        panel_heading: 'Report of '
       sensors:
         title: Sensores
       show:

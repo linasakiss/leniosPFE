@@ -1,0 +1,8 @@
+<%= fields model: @operation do |form| %>
+  <%= form.fields_for :operation_quality_controls, child_index: params[:index] do |quality_controls_form| %>
+    <%= turbo_frame_tag "quality_control_#{quality_controls_form.index}" do %>
+      <%= quality_controls_form.hidden_field :id, value: params[:id] %>
+      <%= quality_controls_form.hidden_field :_destroy, value: true %>
+    <% end %>
+  <% end %>
+<% end %>

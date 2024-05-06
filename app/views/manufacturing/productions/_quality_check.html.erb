@@ -1,0 +1,42 @@
+<% if @production.quality_checks&.any? %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.title') %> </h4>
+    </div>
+
+    <%= turbo_frame_tag 'quality_check_production_report_show' do %>
+      <div class="panel-body center-align">
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.waste.quality_defect') %></th>
+              <th><%= t('activerecord.attributes.waste.type') %></th>              
+            </tr>
+          </thead>
+          <tbody>
+            <% defect_types = {} %>
+            <% @production.quality_checks.each do |quality_check| %>
+              <% defect_name = quality_check.quality_defect.name %>
+              <% value_type = quality_check.value.nil? ? t('.conform') : t('.value') %>
+              <% defect_id = quality_check.quality_defect.id %>
+              
+              <% if defect_types[defect_name].nil? %>
+                <% defect_types[defect_name] = { value_type: value_type, defect_ids: [defect_id] } %>
+              <% else %>
+                <% defect_types[defect_name][:defect_ids] << defect_id unless defect_types[defect_name][:defect_ids].include?(defect_id) %>
+              <% end %>
+            <% end %>
+            
+            <% defect_types.each do |defect_name, data| %>
+              <tr>
+                <td><%= defect_name %></td>
+                <td><%= data[:value_type] %></td>
+                <td><%= link_to icon('visibility'), quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </div>
+<% end %>

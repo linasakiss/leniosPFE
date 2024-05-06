@@ -3,6 +3,9 @@ class QualityDefect < ApplicationRecord
   validates :quality_defect_type, presence: true
   validates :color, presence: true
 
+  has_many :operation_quality_controls, dependent: :destroy
+  has_many :quality_checks, dependent: :destroy
+
   enum quality_defect_types: { value: 0, conformity: 1 }
 
   def self.filtred_params(params)

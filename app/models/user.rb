@@ -21,6 +21,7 @@ class User < ApplicationRecord
 
   # Portal Associations
   has_many :portal_users, foreign_key: :user_uuid, primary_key: :uuid, dependent: :destroy
+  has_many :quality_checks, dependent: :nullify
 
   validates :email, presence: true
 

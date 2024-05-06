@@ -235,9 +235,20 @@ Rails.application.routes.draw do
           put :deactivate
         end
       end
-      resources :quality_defects
+      resources :quality_defects do
+        member do
+          get 'quality_defect_type'
+        end
+      end
       resources :downtime_issues
       resources :custom_properties
+
+      resources :operation_quality_controls, only: [], param: :index do
+        member do
+          delete '(:id)' => 'operation_quality_controls#destroy', as: ''
+          post '/' => 'operation_quality_controls#create'
+        end
+      end
 
       resources :products do
         resources :associations, except: %i[index show]
@@ -257,6 +268,10 @@ Rails.application.routes.draw do
           resources :operations, except: %i[index show] do
             member do
               get 'preview_pdf'
+              get 'edit_operation_quality_control'
+            end
+            collection do
+              get 'new_operation_quality_control'
             end
           end
         end
@@ -490,6 +505,8 @@ Rails.application.routes.draw do
           patch 'update_open_downtime/:downtime_id', to: 'operator_views#update_open_downtime', as: :update_open_downtime
           get 'edit_production/:production_id', to: 'operator_views#edit_production', as: :edit_production
           patch 'update_production/:production_id', to: 'operator_views#update_production', as: :update_production
+          post 'create_quality', to: 'operator_views#create_quality'
+          get 'quality_check_report/:quality_defect_id', to: 'operator_views#quality_check_report', as: :quality_check_report
           patch 'add_packaging', to: 'operator_views#add_packaging', as: :add_packaging
         end
       end
@@ -502,6 +519,7 @@ Rails.application.routes.draw do
       resources :productions do
         member do
           get 'history_production'
+          get 'quality_check_report/:quality_defect_id', to: 'productions#quality_check_report', as: :quality_check_report
         end
 
         collection do

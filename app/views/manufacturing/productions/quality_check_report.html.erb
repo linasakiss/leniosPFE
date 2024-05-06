@@ -1,0 +1,50 @@
+<%= turbo_frame_tag 'quality_check_production_report_show' do %>
+  <div class="panel-heading ">
+    <h4><%= t('.panel_heading') + @quality_defect.name %></h4>
+  </div>
+
+  <div class="panel-body">
+    <table class="highlight centered responsive-table">
+      <% if @quality_defect.quality_defect_type == "conformity" %>
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.report_quality_check.conformity') %></th>
+            <th><%= t('activerecord.attributes.report_quality_check.note') %></th>
+            <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+            <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @production.quality_checks.where(value: nil).each do |quality_check_conformity| %>
+          <tr class="rounded <%= quality_check_conformity.conform ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+            <td class="uppercase font-bold text-white <%= quality_check_conformity.conform ? 'bg-green-500' : 'bg-red-500' %>"><%= quality_check_conformity.conform %></td>
+            <td><%= quality_check_conformity.note.present? ? quality_check_conformity.note : "N/A" %></td>
+            <td><%= quality_check_conformity.dateTime.strftime("%Y-%m-%d")%> / <%= quality_check_conformity.dateTime.strftime("%H:%M:%S")%></td>
+            <td><%= quality_check_conformity.user.full_name%></td>
+          </tr>
+          <% end %>
+        </tbody>
+      <% else %>
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.report_quality_check.value') %></th>
+            <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+            <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @production.quality_checks.where(conform: nil).each do |quality_check_value| %>
+            <tr>
+              <td><%= quality_check_value.value %></td>
+              <td><%= quality_check_value.dateTime.strftime("%Y-%m-%d")%> / <%= quality_check_value.dateTime.strftime("%H:%M:%S")%></td>
+              <td><%= quality_check_value.user.full_name%></td>
+            </tr>
+          <% end %>
+        </tbody>
+      <% end %>
+    </table>
+  </div>
+  <%= link_to t('.back'), production_path(@production), class: 'ml-6' %>
+  <br>
+  <br>
+<% end %>

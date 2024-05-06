@@ -1,0 +1,17 @@
+<%= fields model: @operation do |form| %>
+  <%= form.fields_for :operation_quality_controls, child_index: params[:index] do |quality_controls_form| %>
+    <%= turbo_stream.replace "add-quality-control" do %>
+      <%= form.submit t('.add_quality_control'), 
+        formaction: operation_quality_control_path(quality_controls_form.index.to_i + 1, bom_id: @bom.id), 
+        formmethod: :post, 
+        formnovalidate: true, 
+        id: "add-quality-control",
+        class: 'btn-flat',
+        style: 'color: #4285f4;'
+      %>
+    <% end %>
+    <%= turbo_stream.append "operation_quality_controls" do %>
+      <%= render 'backend/operations/nested_quality_control_form', f: quality_controls_form %>
+    <% end %>
+  <% end %>
+<% end %>

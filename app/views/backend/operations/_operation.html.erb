@@ -1,71 +1,116 @@
-<% if false %>
-  <div class="operation card mb-0 mt-1 left-align">
-    <%= icon('settings', 'left') %>
-    <strong><%= operation&.name %></strong>
-    <% if user_has_role_admin? %>
-      <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
-        <i class="material-icons">edit</i>
+<% if operation.operation_type == "quality_control" %>
+  <% if false %>
+    <div class="operation card mb-0 mt-1 left-align">
+      <%= icon('settings', 'left') %>
+      <strong><%= operation&.name %></strong>
+      <% if user_has_role_admin? %>
+        <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+          <i class="material-icons">edit</i>
+        <% end %>
       <% end %>
-    <% end %>
-  </div>
-
-  <% if operation.operations_machines.any? %>
-    <div class="card operation-machine p-1 mt-0">
-      <table class="striped">
-        <tbody>
-          <% operation.operations_machines.order(id: :asc).includes(:machine).each do |operation_machine| %>
-            <tr>
-              <td><%= operation_machine.machine.name %></td>
-              <td><%= formatted_number operation_machine.capacity %> / h</td>
-              <td><%= float_to_duration operation_machine.setup_time %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
     </div>
   <% end %>
-<% end %>
 
-
-<ul class="collapsible">
-  <li class="<%= 'active' if operation.operations_machines.any? %>">
-    <div class="collapsible-header relative lg-indigo-100 border !border-indigo-500"><i class="material-icons">splitscreen</i>
-      <%= operation.name %> (<%= operation.step %>)
-      <% if user_has_role_admin? %>
-         <% if operation.document.attached? %>
-
-           <%= link_to icon('picture_as_pdf'), preview_pdf_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'absolute right-24 top-4 float-right !bg-none bg-white !text-blue-800  modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
-         <%end%>
-          <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+  <ul class="collapsible">
+    <li class="<%= 'active' if operation.operation_quality_controls.any? %>">
+      <div class="collapsible-header relative lg-indigo-100 border !border-orange-500">
+        <i class="material-icons">policy</i>
+        <%= operation.name %> (<%= operation.step %>)
+        <% if user_has_role_admin? %>
+          <%= link_to edit_operation_quality_control_product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat btn-small float-right edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
             <i class="material-icons">edit</i>
           <% end %>
           <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
             <i class="material-icons">delete</i>
           <% end %>
-    <% end %>
+        <% end %>
+      </div>
+      <div class="collapsible-body">
+        <table class="striped">
+          <tbody>
+            <% operation.operation_quality_controls.includes(:quality_defect).each do |operation_quality| %>
+              <tr>
+                <td><%= operation_quality.quality_defect&.name || 'Quality_control_Deleted' %></td>
+                <td>
+                  <% if operation_quality&.duration %>
+                    <%= float_to_duration(operation_quality&.duration) %> / <%= operation_quality&.sample_quantity %> 
+                  <% elsif operation_quality&.quantity %>
+                    <%= formatted_number(operation_quality&.quantity) %> / <%= operation_quality&.sample_quantity %>
+                  <% else %>
+                    <%= t('.all_part') %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </li>
+  </ul>
+
+  <%= render  'backend/operations/operation_dropdown', operation: operation, product: product%>
+<% else %>
+
+  <% if false %>
+    <div class="operation card mb-0 mt-1 left-align">
+      <%= icon('settings', 'left') %>
+      <strong><%= operation&.name %></strong>
+      <% if user_has_role_admin? %>
+        <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+          <i class="material-icons">edit</i>
+        <% end %>
+      <% end %>
     </div>
-    <div class="collapsible-body">
-      <table class="striped">
-        <tbody>
-          <% operation.operations_machines.order(id: :asc).includes(:machine).each do |operation_machine| %>
-            <tr>
-              <td><%= operation_machine.machine&.name || 'Machine_Deleted' %></td>
-              <td><%= formatted_number operation_machine.capacity %> / h</td>
-              <td><%= float_to_duration operation_machine.setup_time %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    </div>
-  </li>
-</ul>
-<div class="flex gap-1 h-10 mt-1 mb-4 text-white ">
-  <% if operation.first? %>
-    <%= link_to new_product_association_path(product.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase flex-auto" do %>
-      <%= t('.add_consumable') %>
+
+    <% if operation.operations_machines.any? %>
+      <div class="card operation-machine p-1 mt-0">
+        <table class="striped">
+          <tbody>
+            <% operation.operations_machines.order(id: :asc).includes(:machine).each do |operation_machine| %>
+              <tr>
+                <td><%= operation_machine.machine.name %></td>
+                <td><%= formatted_number operation_machine.capacity %> / h</td>
+                <td><%= float_to_duration operation_machine.setup_time %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
     <% end %>
   <% end %>
-  <%= link_to new_product_bom_operation_path(operation.product, @bom, step: operation.step + 1, parent_product_id: @product.id, parent_bom_id: @bom.id), class: "bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase flex-auto" do %>
-    <%= t('.add_operation')%>
-  <% end %>
-</div>
+
+  <ul class="collapsible">
+    <li class="<%= 'active' if operation.operations_machines.any? %>">
+      <div class="collapsible-header relative lg-indigo-100 border !border-indigo-500"><i class="material-icons">splitscreen</i>
+        <%= operation.name %> (<%= operation.step %>)
+        <% if user_has_role_admin? %>
+          <% if operation.document.attached? %>
+
+            <%= link_to icon('picture_as_pdf'), preview_pdf_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'absolute right-24 top-4 float-right !bg-none bg-white !text-blue-800  modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
+          <%end%>
+            <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+              <i class="material-icons">edit</i>
+            <% end %>
+            <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
+              <i class="material-icons">delete</i>
+            <% end %>
+      <% end %>
+      </div>
+      <div class="collapsible-body">
+        <table class="striped">
+          <tbody>
+            <% operation.operations_machines.order(id: :asc).includes(:machine).each do |operation_machine| %>
+              <tr>
+                <td><%= operation_machine.machine&.name || 'Machine_Deleted' %></td>
+                <td><%= formatted_number operation_machine.capacity %> / h</td>
+                <td><%= float_to_duration operation_machine.setup_time %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </li>
+  </ul>
+
+  <%= render  'backend/operations/operation_dropdown', operation: operation, product: product%>
+<% end %>

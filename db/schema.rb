@@ -124,9 +124,9 @@ ActiveRecord::Schema.define(version: 2024_04_29_235235) do
     t.boolean "flat"
     t.boolean "non_conformity_consumable", default: false
     t.boolean "global_waste_consumable"
-    t.bigint "bom_id"
     t.string "reference"
     t.float "sequence"
+    t.bigint "bom_id"
     t.float "tolerance", default: 0.0
     t.index ["bom_id"], name: "index_associations_on_bom_id"
   end
@@ -289,6 +289,9 @@ ActiveRecord::Schema.define(version: 2024_04_29_235235) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -506,6 +509,24 @@ ActiveRecord::Schema.define(version: 2024_04_29_235235) do
     t.index ["operator_id"], name: "index_machines_operators_on_operator_id"
   end
 
+  create_table "operation_quality_controls", force: :cascade do |t|
+    t.integer "type"
+    t.float "v_min"
+    t.float "v_max"
+    t.boolean "control_value"
+    t.string "frequency_type"
+    t.float "duration"
+    t.integer "quantity"
+    t.integer "sample_quantity"
+    t.string "unit"
+    t.bigint "operation_id"
+    t.bigint "quality_defect_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["operation_id"], name: "index_operation_quality_controls_on_operation_id"
+    t.index ["quality_defect_id"], name: "index_operation_quality_controls_on_quality_defect_id"
+  end
+
   create_table "operations", force: :cascade do |t|
     t.string "name"
     t.integer "operation_type"
@@ -514,6 +535,7 @@ ActiveRecord::Schema.define(version: 2024_04_29_235235) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "bom_id"
+    t.string "control_type"
     t.index ["bom_id"], name: "index_operations_on_bom_id"
     t.index ["product_id"], name: "index_operations_on_product_id"
   end
@@ -834,6 +856,26 @@ ActiveRecord::Schema.define(version: 2024_04_29_235235) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["uuid"], name: "index_products_categories_on_uuid"
+  end
+
+  create_table "quality_checks", force: :cascade do |t|
+    t.datetime "dateTime"
+    t.boolean "conform"
+    t.string "note"
+    t.string "value"
+    t.integer "production_id"
+    t.bigint "quality_defect_id", null: false
+    t.bigint "workorder_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "machine_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
+    t.index ["product_id"], name: "index_quality_checks_on_product_id"
+    t.index ["quality_defect_id"], name: "index_quality_checks_on_quality_defect_id"
+    t.index ["user_id"], name: "index_quality_checks_on_user_id"
+    t.index ["workorder_id"], name: "index_quality_checks_on_workorder_id"
   end
 
   create_table "quality_defects", force: :cascade do |t|
@@ -1172,6 +1214,8 @@ ActiveRecord::Schema.define(version: 2024_04_29_235235) do
   add_foreign_key "inventory_items", "products"
   add_foreign_key "machines_operators", "machines"
   add_foreign_key "machines_operators", "operators"
+  add_foreign_key "operation_quality_controls", "operations"
+  add_foreign_key "operation_quality_controls", "quality_defects"
   add_foreign_key "operations", "boms"
   add_foreign_key "operations", "products"
   add_foreign_key "operations_machines", "machines"
@@ -1204,6 +1248,11 @@ ActiveRecord::Schema.define(version: 2024_04_29_235235) do
   add_foreign_key "products", "companies"
   add_foreign_key "products", "product_categories"
   add_foreign_key "products", "warehouses", column: "default_warehouse_id"
+  add_foreign_key "quality_checks", "machines"
+  add_foreign_key "quality_checks", "products"
+  add_foreign_key "quality_checks", "quality_defects"
+  add_foreign_key "quality_checks", "users"
+  add_foreign_key "quality_checks", "workorders"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "team_resources", "functions"

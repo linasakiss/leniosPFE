@@ -1,7 +1,7 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy]
+    before_action :find_production, only: %i[show edit update destroy quality_check_report]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
@@ -13,6 +13,10 @@ module Manufacturing
         else
           Production.includes(:product, :user, :machine, order: :customer, workorder: :order).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
         end
+    end
+
+    def quality_check_report
+      @quality_defect = QualityDefect.find(params[:quality_defect_id])
     end
 
     def deleted_productions

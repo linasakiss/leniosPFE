@@ -1,0 +1,63 @@
+<%= turbo_frame_tag 'new_production_operator_view_form' do %> 
+  <div class="panel-heading ">
+    <h4 class="pb-0 center-align hide-on-small-only"><%= @machine.name %>  <%= "(" + @machine.area.name + ")" if @machine.area %></h4>
+    <h2 class="pb-0 center-align hide-on-small-only font-semibold"><%= @workorder.product.name %></h2>          
+    <br>
+    <br>
+    <h4><%= t('.panel_heading') + @quality_defect.name %><span class="badge">total  <%= @report_quality_check.count %></span></h4>
+  </div>
+
+  <div class="panel-body">
+
+    <% if @report_quality_check.any? %>
+
+      <table class="highlight centered responsive-table">
+        <% if @quality_defect.quality_defect_type == "conformity" %>
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.report_quality_check.conformity') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.note') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+            </tr>
+          </thead>              
+          <tbody>
+            <% @report_quality_check.each do |qc| %>
+              <tr class="rounded <%= qc.conform ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+                <td class="uppercase font-bold text-white <%= qc.conform ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.conform %></td>
+                <td><%= qc.note.present? ? qc.note : "N/A" %></td>
+                <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
+                <td><%= qc.user.full_name%></td>
+              </tr>
+            <% end %>
+          </tbody>
+        <% else %>
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.report_quality_check.value') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+            </tr>
+          </thead>              
+          <tbody>
+            <% @report_quality_check.each do |qc| %>
+              <tr>
+                <td><%= qc.value %></td>
+                <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
+                <td><%= qc.user.full_name%></td>
+              </tr>   
+            <% end %>
+          </tbody>
+
+        <% end %>
+      </table>
+      <br>
+      <br>
+      <% else %>
+      <div class="col s12 center-align">
+        <%= t('.no_quality_check_found') %>
+      </div>
+    <% end %>
+  </div>
+
+<% end %>

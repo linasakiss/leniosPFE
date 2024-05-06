@@ -1,12 +1,48 @@
 module Manufacturing
   class OperatorViewsController < ManufacturingController
     before_action :check_access, :set_machine
-    before_action :set_workorder, only: %i[new_production to_production to_pending]
+    before_action :set_workorder, only: %i[new_production to_production to_pending quality_check_report]
     before_action :find_production, only: %i[edit_open_production update_open_production edit_production update_production]
     before_action :production_custom_properties, except: %i[edit_open_downtime update_open_downtime to_production to_pending]
 
     def show
       @batch_group = BatchGroup.new
+      @machine_workorders = Workorder.where(machine_id: @machine.id)
+
+      @names = []
+
+      @machine_workorders.each do |work|
+        work.product.operations.where(operation_type: 'quality_control').each do |operation_quality|
+          operation_quality.operation_quality_controls.each do |quality|
+            conforming_count = QualityCheck.where(conform: true, workorder_id: work.id, production_id: nil, quality_defect_id: quality.quality_defect_id).count
+            non_conforming_count = QualityCheck.where(conform: false, workorder_id: work.id, production_id: nil, quality_defect_id: quality.quality_defect_id).count
+
+            defect = quality.quality_defect
+            @names << { defect: defect, conforming_count: conforming_count, non_conforming_count: non_conforming_count }
+          end
+        end
+      end
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+    end
+
+    def create_quality
+      @quality_check = QualityCheck.new(quality_check_params)
+      if params[:conform_button]
+        @quality_check.conform = true
+      elsif params[:nonconform_button]
+        @quality_check.conform = false
+      end
+      @quality_check.dateTime = Time.zone.now
+      @quality_check.save!
+      redirect_to action: :show
+    end
+
+    def quality_check_report
+      @quality_defect = QualityDefect.find(params[:quality_defect_id])
+
+      Workorder.where(machine_id: @machine).each do |work_check|
+        @report_quality_check = QualityCheck.where(workorder_id: work_check.id, quality_defect_id: params[:quality_defect_id], production_id: nil)
+      end
     end
 
     def add_packaging
@@ -184,6 +220,10 @@ module Manufacturing
         :note,
         :planned
       )
+    end
+
+    def quality_check_params
+      params.require(:quality_check).permit(:note, :value, :conform, :workorder_id, :machine_id, :product_id, :quality_defect_id, :user_id)
     end
 
     def create_default_warehouse_transaction(batch, packaging)

@@ -183,6 +183,9 @@ de:
         downtime_threshold: Stopp-Schwelle (in Minuten)
         name: Bezeichnung
         reference: Referenz
+      operation:
+        control_types:
+          select_a_control_type: Select a control type
       operations_machine:
         batch_duration: Dauer min.
         batch_size: Anzahl
@@ -326,6 +329,12 @@ de:
       quality_defects:
         name: Bezeichnung
         quality_defect_type: Typ
+      report_quality_check:
+        conformity: Konform
+        date_time: Datum / Time
+        note: Notiz
+        user_name: Benutzername
+        value: Wert
       sensor:
         all_parts_count: Letzter Wert aller Teile
         bad_parts_count: Letzter Wert von Schlechtteilen
@@ -431,6 +440,7 @@ de:
         global: Produkt / Maschine
         non_conformity: Produkt Nichtkonformität
         product: Artikel
+        quality_defect: Qualitätsmangel
         quantity: Menge vermeidbarer Ausschuss
         scrap_quantity: Menge unvermeidbarer Ausschuss
         type: Type
@@ -1067,6 +1077,9 @@ de:
         sync_manufacturing_orders: Fertigungsaufträge synchronisieren
       update:
         notice: Intégration erfolgreich berabeitet
+    operation_quality_controls:
+      create:
+        add_quality_control: Add quality control
     operations:
       destroy:
         notice: Vorgang wurde erfolgreich gelöscht
@@ -1076,17 +1089,36 @@ de:
         machine: Maschine / Arbeitstation / Produktionsline
         name: Name
         upload_file: Hochladen als PDF hochladen
+      form_quality_control:
+        Quality: Quality
+        add_quality_control: Add quality control
+        back: Back
+        control_type: Control type
+        name: Name
       nested_machines_form:
         add_machine: Andere Arbeitstation
         choose_machine: Maschine auswählen
+      nested_quality_control_form:
+        choose_quality_defect: Choose quality defect
+        duration: Duration
+        frequency_type: Frequency type
+        quantity: Quantity
+        sample_quantity: Sample quantity
+        unity: Unity
+        valeur_max: Valeur max
+        valeur_min: Valeur min
       operation:
-        add_consumable: "+ Verbrauchsmaterial"
-        add_operation: "+ Betrieb"
+        all_part: Allteil
         confirm_delete: Sind Sie sicher, dass Sie diesen Vorgang löschen wollen?
         tooltip:
           delete_operation: Löschen der Operation
           edit_operation: Vorgang bearbeiten
           view_attached_file: Dokument anhängen
+      operation_dropdown:
+        add_consumable: "+ Verbrauchsmaterial"
+        add_operation: "+ Betrieb"
+        machine: Maschine
+        quality_control: Qualitätskontrolle
       update:
         notice: Vorgang erfolgreich aktualisiert
     packagings:
@@ -1309,11 +1341,15 @@ de:
       product_card:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
+        machine: Maschine
+        quality_control: Quality control
       product_component:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
         confirm_delete: Sind Sie sich sicher?
         define_buy_price: Definieren Sie den Einkaufspreis
+        machine: Maschine
+        quality_control: Qualitätskontrolle
         tooltip:
           add_product_price: Fügen Sie den Einkaufspreis zu %{product} hinzu
           delete_association: Diese Produktzuordnung löschen (Komponente)
@@ -2337,9 +2373,9 @@ de:
         new_allocation: 'Zuordnung hinzufügen :'
     operator_views:
       add_packaging:
-        notice: Lots wurde erfolgreich hinzugefügt
+        notice: Charge erfolgreich erstellt!
       add_production:
-        success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
+        success: Produktionsbericht erfolgreich hinzugefügt
       open_downtime_form:
         choose_collaborator: Maschinenbediener / Team auswählen
         choose_downtime_issue: Art der Ausfallzeit wählen
@@ -2364,25 +2400,33 @@ de:
         this_product_has_no_components_defined: Stückliste / struktur undefiniert
         update_production: Produkion bearbeiten
       production_workorder:
+        add_batch: Eine Charge hinzufügen
+        add_batch_group: Chargengruppe hinzufügen
         add_packaging: Verpackung hinzufügen
+        add_packagings: Verpackungen hinzufügen
         add_production: " Produktionsbericht hinzufügen"
+        back: Zurück
         needed_material: Benötigtes Material
         stop_this_production: Produktionsvorgang stoppen
         tooltip:
           cancel_production: Produktionsvorgang abbrechen
           view_attached_file: siehe angehängtes Dokument
+      quality_check_report:
+        no_quality_check_found: Keine Qualitätsprüfung gefunden
+        panel_heading: 'Bericht von '
       show:
         add_downtime: " Ausfallzeit hinzufügen"
+        choose_collaborator: Mitarbeiter wählen
         close: Schließen
         in_production: In Produktion
         new: Hinzufügen
         pending: Warteschlange
       update_open_downtime:
-        success: Die Ausfallzeit wurde erfolgreich bearbeitet
+        success: Ausfallzeit wurde erfolgreich geändert
       update_open_production:
-        success: Der Produktionsbericht wurde erfolgreich bearbeitet.
+        success: Die Produktion wurde erfolgreich aktualisiert
       update_production:
-        success: Produktion erfolgreich bearbeitet
+        success: Die Produktion wurde erfolgreich aktualisiert
     operators:
       form:
         back: Rückmeldung
@@ -2429,6 +2473,13 @@ de:
       new:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu
+      quality_check:
+        conform: Konformität
+        title: Qualitätskontrolle
+        value: Wert
+      quality_check_report:
+        back: Zurück
+        panel_heading: 'Bericht von '
       sensors:
         title: Sensoren
       show:

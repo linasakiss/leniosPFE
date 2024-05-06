@@ -1,11 +1,23 @@
 module Backend
   class OperationsController < BackendController
-    before_action :set_product, only: %i[new create edit edit update destroy]
-    before_action :set_operation, only: %i[edit update preview_pdf destroy]
+    before_action :set_product, only: %i[new create edit edit_operation_quality_control update destroy]
+    before_action :set_operation, only: %i[edit edit_operation_quality_control update preview_pdf destroy]
 
     access_control do
       allow logged_in, only: %i[index preview_pdf]
-      allow :administrator, only: %i[new edit create update destroy]
+      allow :administrator, only: %i[new_operation_quality_control new edit edit_operation_quality_control create update destroy]
+    end
+
+    def new_operation_quality_control
+      @bom = Bom.find(params[:bom_id])
+      @product = Product.find(params[:product_id])
+
+      @operation = @bom.operations.new(operation_quality_controls: [OperationQualityControl.new])
+      @frequency_type = params[:frequency_type_id]
+    end
+
+    def edit_operation_quality_control
+      @bom = Bom.find(params[:bom_id])
     end
 
     def new
@@ -22,12 +34,21 @@ module Backend
 
     def create
       @bom = Bom.find(params[:bom_id])
-      @operation = @bom.operations.new(operation_params.except(:operations_machines_attributes))
+      @operation = @bom.operations.new(operation_params.except(:operations_machines_attributes, :operation_quality_controls_attributes))
 
       operation_params[:operations_machines_attributes]&.each do |_key, attributes|
         operations_machine = CustomPropertyDecorator.new(@operation.operations_machines.new)
         operations_machine.assign_attributes(attributes.except(:_destroy))
       end
+
+      operation_params[:operation_quality_controls_attributes]&.each do |_key, attributes|
+        next if attributes[:_destroy] == 'true'
+
+        operation_quality_control = @operation.operation_quality_controls.new(attributes.except(:_destroy))
+        operation_quality_control.frequency_type = attributes[:frequency_type]
+        operation_quality_control.assign_attributes(attributes.except(:_destroy))
+      end
+
       respond_to do |format|
         if @operation.save
           format.html { redirect_to products_navigator_path(params[:operation][:parent_product_id], bom_id: params[:operation][:parent_bom_id]) }
@@ -83,7 +104,7 @@ module Backend
     end
 
     def operation_params
-      params.require(:operation).permit(:name, :document, :operation_type, :product_id, :step, operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy, :reference])
+      params.require(:operation).permit(:name, :document, :operation_type, :product_id, :step, :control_type, operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy, :reference], operation_quality_controls_attributes: %i[id type v_min v_max quality_defect_id control_value frequency_type duration quantity sample_quantity unit _destroy])
     end
 
     def custom_properties

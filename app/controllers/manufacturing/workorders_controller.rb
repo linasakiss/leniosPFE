@@ -116,7 +116,11 @@ module Manufacturing
             redirect_to production_board_path, alert: t('.select_machine_to_start_production')
           else
             @workorder.update(workorder_params)
-            redirect_to production_board_path
+            if params[:origin] == 'operator_view'
+              redirect_to operator_view_path(workorder_params[:machine_id])
+            else
+              redirect_to production_board_path
+            end
           end
         end
         format.js { @workorder.update(workorder_params) }

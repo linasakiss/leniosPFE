@@ -1,26 +1,23 @@
 <div class="in-production-wo h-full flex flex-col">
-  <% if workorder.stopping?  %>
-    <div class="alert alert-danger small white-text" role="alert">
-      <%= icon('warning') %>
-      <h4><%= t('.stop_this_production') %></h4>
-    </div>
-  <% end %>
-  <% if workorder.product.picture.attached? %>
-    <div class="product-card-image" style="background-image:url('<%= url_for workorder.product.picture %>')">
-    </div>
-  <% else %>
-    <div class="product-card-image" style="background-image:url('<%= image_path('portal_core/not-found.png') %>')">
-    </div>
-  <% end %>
-  <h2 class="mt-2"><%= workorder.product.name %></h2>
-  <p class="m-0"> <%= workorder.order.note %></p>
-  <h2 class="jumbo my-6"><% if workorder.planned_quantity.blank? %><%= formatted_number workorder.remaining %><% else %> <%= formatted_number workorder.planned_quantity %> <% end %></h2>
-  <div class="grid grid-cols-2 w-full my-4">
+  <div class="grid grid-cols-7 w-full top-0">
     <div>
-      <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto mb-2">
+      <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto mb-2 ">
         <%= icon('play_arrow') %>
       </div>
       <%= l(workorder.planned_start_datetime, format: :short) %>
+    </div>
+
+    <div class="flex col-span-5 px-72">  
+      <% if workorder.product.picture.attached? %>
+        <div class="product-card-image" style="background-image:url('<%= url_for workorder.product.picture %>')"></div>
+      <% else %>
+        <div class="product-card-image" style="background-image:url('<%= image_path('portal_core/not-found.png') %>')"></div>
+      <% end %>
+      <div class="flex-none">
+        <h2 class="mt-2 font-semibold "><%= workorder.product.name %></h2>
+        <p class="m-0 font-normal"> <%= workorder.order.note %></p>
+        <h2 class="jumbo my-20"><% if workorder.planned_quantity.blank? %><%= formatted_number workorder.remaining %><% else %> <%= formatted_number workorder.planned_quantity %> <% end %></h2>
+      </div>
     </div>
     <div>
       <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto mb-2">
@@ -28,7 +25,100 @@
       </div>
       <%= l(workorder.planned_finish_datetime, format: :short) %>
     </div>
+    </div>
+
+    <div class="-mt-10">
+      <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.count.to_f <= 1) || workorder.completed? %>
+        <div class="pl-[39%] font-semibold">            
+          <%= formatted_number workorder.produced_quantity %> / <%= formatted_number workorder.quantity %>
+        </div>
+        <div class="grid grid-cols-7 ">
+          <div class="overflow-hidden h-2 col-start-3 col-span-3 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
+            <div style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>                                        
+          </div>
+        </div>
+      <% else %>
+        <div class="grid grid-cols-7">
+          <div class="col-start-3 col-span-3 ">
+            <%= render 'manufacturing/workorders/partials/operations_progress_bar', workorder:  workorder %>
+          </div>
+        </div>
+      <% end %>
+    </div>         
+    <br>
+
+  <% if workorder.stopping?  %>
+    <div class="alert alert-danger small white-text" role="alert">
+      <%= icon('warning') %>
+      <h4><%= t('.stop_this_production') %></h4>
+    </div>
+  <% end %>
+  <div class="grid grid-cols-5 gap-5 p-2">
+    <% @names.each do |item| %>
+      <div class="panel">
+        <div class="panel-heading flex">
+          <div class="w-4 h-4 justify-center flex-none rounded-full -ml-2" style="background-color:<%= item[:defect].color %>;"></div>
+
+          <h4 class="justify-self-center flex-grow"><%= item[:defect].name %></h4>
+
+          <div class="justify-self-end pr-2">
+            <%= link_to icon('visibility'), quality_check_report_operator_view_path(@machine.id, item[:defect].id, workorder_id: workorder.id), class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>
+          </div>
+        </div>
+
+        <div class="panel-body -mt-10">
+          <% if  item[:defect].quality_defect_type == "conformity"%>
+            <div class="flex items-center justify-center mt-4">
+              <div class="m-4">
+                <%= form_with(model: QualityCheck.new, url: create_quality_operator_view_path(machine_id: @machine.id)) do |qualityCheck_field| %>
+                  <%= item[:conforming_count] %>
+                  <%= qualityCheck_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
+                  <br>
+                  <div class="input-field" >
+                    <%= qualityCheck_field.label :note, action:"active" %>
+                    <%= qualityCheck_field.text_field :note %>
+                  </div>
+
+                  <%= item[:non_conforming_count] %>
+                  <%= qualityCheck_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
+
+                  <%= qualityCheck_field.hidden_field :user_id, value: workorder.user&.id %>
+                  <%= qualityCheck_field.hidden_field :workorder_id, value: workorder.id %>
+                  <%= qualityCheck_field.hidden_field :machine_id, value: @machine.id%>
+                  <%= qualityCheck_field.hidden_field :product_id, value: workorder.product&.id%>
+                  <%= qualityCheck_field.hidden_field :quality_defect_id, value: item[:defect].id%>
+                <% end %>
+              </div>
+            </div>
+
+          <% elsif item[:defect].quality_defect_type == "value"%>
+
+            <%= form_with(model: QualityCheck.new, url: create_quality_operator_view_path(machine_id: @machine.id)) do |qualityCheck_field| %>
+
+              <div class="input-field" >
+                <%= qualityCheck_field.label :value, action:"active" %>
+                <%= qualityCheck_field.text_field :value %>
+              </div>
+              
+              <%= qualityCheck_field.hidden_field :user_id, value: workorder.user&.id %>
+              <%= qualityCheck_field.hidden_field :workorder_id, value: workorder.id %>
+              <%= qualityCheck_field.hidden_field :machine_id, value: @machine.id%>
+              <%= qualityCheck_field.hidden_field :product_id, value: workorder.product&.id%>
+              <%= qualityCheck_field.hidden_field :quality_defect_id, value: item[:defect].id%>
+
+              <div class="input-field ">
+                <%= qualityCheck_field.submit "submit", class: 'btn' %>
+              </div>
+
+            <% end %>
+
+          <% end %>
+        </div>
+
+      </div>
+    <% end %> 
   </div>
+
   <div>
     <%= link_to icon('keyboard_backspace'), to_pending_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating btn-small waves-effect waves-light grey tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
     <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), class: 'ml-1 btn btn-small light-green waves-effect waves-light', id:'add_production' %>
@@ -41,7 +131,59 @@
     <%end%>
   </div>
   <!-- Modal Structure -->
+  <div id="modal1" class="modal"> 
+    <div class="modal-content">
+
+
+      <% bom = workorder.bom || workorder.product.default_bom %>
+
+      <div class="flex"> 
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: workorder.product.name %>
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: bom&.name %>
+      </div>
+
+      <% bom&.associations&.order(created_at: :asc)&.includes(:component)&.each do |association|%>
+        <div class="grid grid-cols-1">
+          <div class="w-min inline-flex items-center bg-white dark:!bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+            <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center bg-red-500">
+              <%= formatted_number((association.proportion.to_f * workorder.remaining.to_f).round(3)) %> <%= association.unit %>
+            </span> 
+            <span class="inline-flex px-2 truncate"><%= association.component.name %></span> 
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
+    </div>
+  </div>
   <% if workorder.product.default_operation&.document&.attached? %>
     <%= link_to icon('picture_as_pdf'), preview_pdf_product_bom_operation_path(workorder.product, workorder.bom || workorder.product&.default_bom, workorder.product.default_operation), remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') if workorder.bom || workorder.product&.default_bom %>
   <% end %>
+  <div id="modal2" class="modal"> 
+    <div class="panel">
+      <div class="panel-headding text-2xl pt-6">
+        <h4> <b> <%= t('.add_packagings') %> </b> </h4>
+      </div>
+      <div class="panel-body">
+        <div>
+          <span> <b> <%= t('.add_batch') %> : </b> </span> 
+          <div>
+            <% workorder.product.packagings.each do |packaging|%>
+              <%= link_to icon('inventory_2'), add_packaging_manufacturing_workorder_path(workorder, packaging.id, machine_id: @machine.id), method: :patch, class: 'btn-floating  bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name, id: "packaging-#{packaging.id}" %>
+            <%end%>
+          </div>
+        </div>
+        <div class="mt-6">
+          <div class=" text-center pt-4">
+            <h4> <b> <%= t('.add_batch_group') %> : </b> </h4>
+          </div>
+          <%= render 'backend/batch_groups/form', workorder: workorder %>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
+    </div>
+  </div>
 </div>

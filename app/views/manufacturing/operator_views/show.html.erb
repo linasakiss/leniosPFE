@@ -12,9 +12,24 @@
   <div class="production col s12 l9 xl10 push-l3 push-xl2 pl-1 p-8">
     <div class="panel h-full mb-1">
       <%= turbo_frame_tag 'new_production_operator_view_form' do %>
-        <div class="panel-heading pb-0 center-align hide-on-small-only">
-          <h4><%= @machine.name %>  <%= "(" + @machine.area.name + ")" if @machine.area %></h4>
-          <small><%= t('.in_production') %></small>
+        <div class="panel-heading">
+          <div class=" pb-0 center-align hide-on-small-only">
+            <h4><%= @machine.name %>  <%= "(" + @machine.area.name + ")" if @machine.area %></h4>
+            <small><%= t('.in_production') %></small>
+          </div>
+          <% @machine.workorders.in_production.each do |workorder| %>
+            <div class="float-right flex text-red-600 -mt-14" >
+              <% unless workorder&.user %>
+                <i class="material-icons prefix w-100 pt-4 pr-2">person</i>
+                <div>
+                  <%= form_for(workorder, url: manufacturing_workorder_path(workorder, origin: 'operator_view'), html: {method: :put}) do |f| %>
+                    <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator') }, class: 'text-lg', required: true, onchange: 'this.form.submit()' %>
+                    <%= f.hidden_field :machine_id, value: params[:machine_id] %>
+                  <% end %>   
+                </div>      
+              <% end %>
+            </div>
+          <% end %>
         </div>
         <div class="panel-body">
           <div class="flex flex-wrap justify-center">
@@ -34,7 +49,7 @@
           <div class="row">
             <div class="display-view">
               <% @machine.workorders.in_production.each do |workorder| %>
-                <%= render 'production_workorder', workorder: workorder %>
+                <%= render 'production_workorder', workorder: workorder, user_id: workorder.user&.id %>
               <% end %>
               <% unless @machine.workorders.in_production.any? %>
                 <%= icon('block' ,'xlarge p-1 grey-text') %>
@@ -102,8 +117,6 @@
         <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
     </div>
 </div>
-
-
 
 <!-- ADD this for (remote) modal downtimes -->
 <div id="modal-downtimes" class="modal" style="min-height: 70%;">

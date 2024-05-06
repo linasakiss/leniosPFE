@@ -32,6 +32,7 @@ class Production < ApplicationRecord
   has_many :warehouse_transactions, class_name: 'Transaction', as: :transactionable, dependent: :destroy
   has_many :wastes, dependent: :destroy
   has_many :consumed_articles, dependent: :destroy
+  has_many :quality_checks, dependent: :destroy
 
   accepts_nested_attributes_for :wastes
   accepts_nested_attributes_for :consumed_articles
@@ -67,7 +68,7 @@ class Production < ApplicationRecord
 
   after_update :check_product_changed?, :run_important_update_callbacks
 
-  after_commit :enqueue_goals_calculations, :enqueue_labor_time_calculation, on: %i[create update]
+  after_commit :enqueue_goals_calculations, :enqueue_labor_time_calculation, :assign_quality_defects, on: %i[create update]
 
   before_destroy :update_workorder_produced_quantity_callback, :on_destroy_integrations_callbacks
 
@@ -684,5 +685,9 @@ class Production < ApplicationRecord
   def forumla_validation
     validation_formula = Formula.find_by(formula_type: 'Validation')&.formula
     instance_eval(validation_formula) if validation_formula
+  end
+
+  def assign_quality_defects
+    QualityCheck.where(machine_id: machine_id, product_id: product_id).where('created_at > ? AND created_at < ?', started_at, date).update_all(production_id: id)
   end
 end

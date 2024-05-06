@@ -1,0 +1,157 @@
+<%= turbo_frame_tag "quality_control_#{f.index}" do %>
+  <div class="row operation-quality-input jumbotron">
+    <div class="input-field col s12 m2">
+      <%= f.collection_select :quality_defect_id, QualityDefect.all, :id, :name, { prompt: t('.choose_quality_defect') }, { required: true, class: 'browser-default quality-defect-select', data: { index: f.index }, id: "quality_defect_select_#{f.index}" } %>
+    </div>
+
+    <div id="value_field_<%= f.index %>" style="display:none;" >
+      <div class="input-field col m1">
+        <%= f.label t('.valeur_min'), class: 'active' %>
+        <%= f.number_field :v_min%>
+      </div>
+      <div class="input-field col m1">
+        <%= f.label t('.valeur_max'), class: 'active' %>
+        <%= f.number_field :v_max%>
+      </div>
+    </div>
+    <div class="input-field col s12 m2">
+      <%= f.label t('.frequency_type'), class: 'active' %>
+      <%= f.select :frequency_type, options_for_select([["Quantity", 1], ["Time", 2], ["all_part", 3]]), {class: 'select browser-default choice-select'}, name: "operation_quality_control[frequency_type]" %>
+    </div>
+
+    <div name="duration-partie">
+      <div class="input-field col s12 m2">
+        <%= f.label t('.duration'), class: 'active' %>
+        <%= f.number_field :duration %>
+      </div>
+    </div>
+    <div name="quantity-partie">
+      <div class="input-field col s12 m2">
+        <%= f.label t('.quantity'), class: 'active' %>
+        <%= f.number_field :quantity %>
+      </div>
+      <div class="input-field col s12 m1">
+        <%= f.label t('.unity'), class: 'active' %>
+        <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s) %>
+      </div>
+    </div>
+
+    <div class="input-field col m2" name="sample-quantity-partie">
+      <%= f.label t('.sample_quantity'), class: 'active' %>
+      <%= f.number_field :sample_quantity %>
+    </div>
+
+    <div class="input-field col s12 m1">
+      <%= f.submit "X", 
+        formaction: operation_quality_control_path(f.index, f.object.id, bom_id: @bom.id), 
+        formmethod: :delete, 
+        formnovalidate: true, 
+        data: { turbo_frame: "quality_control_#{f.index}" }, class:"btn-floating btn-small grey-text font-bold" %>
+    </div>
+  </div>
+<% end %>
+
+<script>
+  $('select').formSelect();
+  document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.operation-quality-input form').forEach(function(form) {
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      
+      var frequencyTypeField = form.querySelector('select[name="operation[operation_quality_controls_attributes][0][frequency_type]"]');
+      var selectedFrequencyType = frequencyTypeField.value;
+
+      var hiddenFrequencyTypeField = form.querySelector('input[name="operation[operation_quality_controls_attributes][0][frequency_type]"]');
+      hiddenFrequencyTypeField.value = selectedFrequencyType;
+
+      form.submit();
+    });
+  });
+});
+  function handleFrequencyTypeChange(selectField) {
+    var selectedValue = selectField.value;
+
+    var quantityPartie = selectField.closest('.operation-quality-input').querySelector("[name='quantity-partie']");
+    var durationPartie = selectField.closest('.operation-quality-input').querySelector("[name='duration-partie']");
+    var samplePartie = selectField.closest('.operation-quality-input').querySelector("[name='sample-quantity-partie']");
+
+    var quantityFields = quantityPartie.querySelectorAll('input[type="number"]');
+    var durationFields = durationPartie.querySelectorAll('input[type="number"]');
+    var sampleFields = samplePartie.querySelectorAll('input[type="number"]');
+
+    if (selectedValue == "1") {
+      quantityPartie.style.display = "block";
+      samplePartie.style.display = "block";
+      durationPartie.style.display = "none";
+      makeFieldsRequired(quantityFields);
+      makeFieldsRequired(sampleFields);
+      makeFieldsNotRequired(durationFields);
+    } else if (selectedValue == "2") {
+      quantityPartie.style.display = "none";
+      durationPartie.style.display = "block";
+      samplePartie.style.display = "block";
+      makeFieldsRequired(durationFields);
+      makeFieldsRequired(sampleFields);
+      makeFieldsNotRequired(quantityFields);
+    } else if (selectedValue == "3") {
+      quantityPartie.style.display = "none";
+      durationPartie.style.display = "none";
+      samplePartie.style.display = "none";
+      makeFieldsNotRequired(quantityFields);
+      makeFieldsNotRequired(sampleFields);
+      makeFieldsNotRequired(durationFields);
+    }
+  }
+
+  document.querySelectorAll("[name='operation_quality_control[frequency_type]']").forEach(function(selectField) {
+    handleFrequencyTypeChange(selectField);
+
+    selectField.addEventListener("change", function() {
+      handleFrequencyTypeChange(this);
+    });
+  });
+
+  document.querySelectorAll('.quality-defect-select').forEach(function(selectElement) {
+    selectElement.addEventListener('change', function(event) {
+      var index = event.target.getAttribute('data-index');
+      var selectedDefectId = event.target.value;
+
+      var xhr = new XMLHttpRequest();
+      var url = '/quality_defects/' + selectedDefectId + '/quality_defect_type';
+
+      xhr.open('GET', url);
+      xhr.onload = function() {
+        if (xhr.status === 200) {
+          var data = JSON.parse(xhr.responseText);
+
+          var valueField = document.getElementById('value_field_' + index);
+
+          if (data.quality_defect_type === 'value') {
+            valueField.style.display = 'block';
+            makeFieldsRequired(valueField.querySelectorAll('input[type="number"]'));
+          } else {
+            valueField.style.display = 'none';
+            makeFieldsNotRequired(valueField.querySelectorAll('input[type="number"]'));
+          }
+        } else {
+          console.error('Erreur lors de la récupération des informations sur QualityDefect.');
+        }
+      };
+      xhr.send();
+    });
+  });
+  
+  $('.quality-defect-select').change();
+
+  function makeFieldsRequired(fields) {
+    fields.forEach(function(field) {
+      field.setAttribute('required', 'required');
+    });
+  }
+
+  function makeFieldsNotRequired(fields) {
+    fields.forEach(function(field) {
+      field.removeAttribute('required');
+    });
+  }
+</script>

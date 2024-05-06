@@ -1,0 +1,25 @@
+<div class="flex gap-1 h-10 mt-1 mb-4 text-white">
+<% if operation.first? %>
+  <%= link_to new_product_association_path(product.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase flex-auto" do %>
+    <%= t('.add_consumable') %>
+  <% end %>
+<% end %>
+<a class="dropdown-trigger-2 bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase flex-auto" href="#" data-target="op-<%= dom_id(operation.product) %>">
+  <%= t('.add_operation') %>
+</a>
+<ul id="op-<%= dom_id(operation.product) %>" class="dropdown-content overflow-hidden">
+  <li>
+    <%= link_to new_product_bom_operation_path(operation.product, @bom, step: operation.step + 1, parent_product_id: @product.id, parent_bom_id: @bom.id), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
+      <%= t('.machine') %>
+    <% end %>
+  </li>
+  <li>
+    <%= link_to new_operation_quality_control_product_bom_operations_path(operation.product, @bom, step: operation.step + 1, parent_product_id: @product.id, parent_bom_id: @bom.id), class: "bg-orange-500 hover:bg-orange-600 !text-white text-center" do %>
+      <%= t('.quality_control') %>
+    <% end %>
+  </li>
+</ul>
+</div>
+<script>
+  $('.dropdown-trigger-2').dropdown();
+</script>

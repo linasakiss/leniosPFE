@@ -17,9 +17,21 @@
             <%= t('.add_consumable')%>
           <% end %>
         <% end %>
-        <%=  link_to new_product_bom_operation_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase" do %>
-          <%= t('.add_operation')%>
-        <% end %>
+        <a class='dropdown-trigger bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase' href='#' data-target='<%= dom_id @bom %>'>
+          <%= t('.add_operation') %>
+        </a>
+        <ul id='<%= dom_id @bom %>' class='dropdown-content overflow-hidden'>
+          <li> 
+            <%=  link_to new_product_bom_operation_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
+              <%= t('.machine')%>
+            <% end %>
+          </li>
+          <li>
+            <%=  link_to new_operation_quality_control_product_bom_operations_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-orange-500 hover:bg-orange-600 py-5 !text-white text-center" do %>
+              <%= t('.quality_control')%>
+            <% end %>
+          </li>
+        </ul>
       </div>
     <% end %>
   <% end %>
@@ -36,4 +48,3 @@
     </div>
   <% end %>
 </div>
-
