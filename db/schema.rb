@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_04_29_235235) do
+ActiveRecord::Schema.define(version: 2024_05_03_162953) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -494,6 +494,7 @@ ActiveRecord::Schema.define(version: 2024_04_29_235235) do
     t.boolean "connected", default: false
     t.jsonb "settings", default: "{}", null: false
     t.integer "area_id"
+    t.integer "default_scale_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"

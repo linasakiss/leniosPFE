@@ -13,6 +13,8 @@ module Manufacturing
     def production_operator_scanner
       @workorder = Workorder.find(params[:id])
       @packaging = Packaging.find_by(product_id: @workorder.product_id)
+      @scales = Scale.all
+      @machines = Machine.all
       @machine = @workorder.machine
       @scale = @machine.scales.first
 

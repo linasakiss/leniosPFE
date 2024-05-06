@@ -1,5 +1,7 @@
 ---
 en:
+  Default scale updated successfully: Default scale updated successfully
+  Error updating default scale: Error updating default scale
   activerecord:
     attributes:
       adminuser:

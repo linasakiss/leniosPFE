@@ -473,6 +473,7 @@ Rails.application.routes.draw do
           get 'machine_shape', to: 'machines#machine_shape', as: :panel_machine_shape
           get 'workorder_panel', to: 'machines#workorder_panel', as: :panel_workorder_panel
           get 'quantity_control', to: 'machines#quantity_control', as: :panel_quantity_control
+          patch 'update_default_scale'
         end
       end
 
@@ -542,6 +543,7 @@ Rails.application.routes.draw do
           get 'history_workorder'
           post 'auto_generate_subworkorders'
           patch 'add_packaging/:packaging_id', to: 'workorders#add_packaging', as: :add_packaging
+          patch 'production_operator_scanner'
           get 'production_operator_scanner'
         end
 

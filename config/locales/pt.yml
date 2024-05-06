@@ -1,5 +1,7 @@
 ---
 pt:
+  Default scale updated successfully: Escala predefinida actualizada com êxito
+  Error updating default scale: Escala predefinida actualizada com êxito
   activerecord:
     attributes:
       adminuser:

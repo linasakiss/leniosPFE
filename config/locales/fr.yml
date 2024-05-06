@@ -1,5 +1,7 @@
 ---
 fr:
+  Default scale updated successfully: Mise à jour réussie du barème par défaut
+  Error updating default scale: Erreur de mise à jour de l'échelle par défaut
   activerecord:
     attributes:
       adminuser:
