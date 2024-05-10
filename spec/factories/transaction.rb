@@ -10,7 +10,7 @@ FactoryBot.define do
     f.note { Faker::Company.catch_phrase }
     f.date { Time.zone.now }
     f.uuid { SecureRandom.uuid }
-    f.batch_id { FactoryBot.create(:batch) }
+    f.batch_id { FactoryBot.create(:batch).id }
   end
 
   factory :invalid_transaction, class: 'Transaction' do |f|

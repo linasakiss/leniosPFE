@@ -1,5 +1,6 @@
 class Transaction < ApplicationRecord
   include Storext.model
+  attr_accessor :batch_ref
 
   scope :ordred, -> { order('date DESC NULLS LAST') }
   scope :inbound, -> { where(transaction_type: :in) }

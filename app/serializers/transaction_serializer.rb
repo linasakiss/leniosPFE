@@ -1,5 +1,5 @@
 class TransactionSerializer < ActiveModel::Serializer
-  attributes :id, :uuid, :quantity, :transaction_type, :product_ref, :custom_properties, :warehouse_ref, :note, :date, :transactorable_type, :transactorable_id, :batch_id, :remaining_quantity, :reference, :warehouse_name
+  attributes :id, :uuid, :quantity, :transaction_type, :product_ref, :custom_properties, :warehouse_ref, :note, :date, :transactorable_type, :transactorable_id, :remaining_quantity, :reference, :warehouse_name, :batch_ref, :batch_number
 
   def product_ref
     object.product&.reference
@@ -11,5 +11,13 @@ class TransactionSerializer < ActiveModel::Serializer
 
   def warehouse_ref
     object.warehouse&.reference
+  end
+
+  def batch_ref
+    object.batch&.reference
+  end
+
+  def batch_number
+    object.batch&.number
   end
 end

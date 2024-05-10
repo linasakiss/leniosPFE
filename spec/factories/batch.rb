@@ -7,5 +7,6 @@ FactoryBot.define do
     f.expiration_date { Faker::Date.forward(days: 20) }
     f.quantity { Faker::Number.digit }
     f.locked_quantity { 0 }
+    f.reference { Faker::Invoice.creditor_reference }
   end
 end

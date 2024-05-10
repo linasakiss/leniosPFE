@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_05_03_162953) do
+ActiveRecord::Schema.define(version: 2024_05_07_092233) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -167,6 +167,7 @@ ActiveRecord::Schema.define(version: 2024_05_03_162953) do
     t.string "code"
     t.string "foreign_number"
     t.string "printer_id"
+    t.string "reference"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true

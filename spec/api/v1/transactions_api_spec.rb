@@ -50,7 +50,7 @@ describe '/api/v1/transactions', type: :request do
 
   describe '#create' do
     let!(:transaction_now) { OpenStruct.new(id: 2, remaining_quantity: 130.0, quantity: 130.0, transaction_type: 'in', product_id: @product.id, date: DateTime.current.beginning_of_day, warehouse_id: @warehouse.id, note: 'trial', transactorable_type: 'User', transactorable_id: @user.id, reference: 'REF1TEST', custom_properties: { @custom_property.label.to_s => 'Standard' }) }
-    it 'creates transaction in Json format' do
+    it 'creates transaction' do
       post api_v1_transactions_url, params: {
         "quantity": transaction_now.quantity,
         "transaction_type": transaction_now.transaction_type,
@@ -58,7 +58,7 @@ describe '/api/v1/transactions', type: :request do
         "reference": transaction_now.reference,
         "date": transaction_now.date,
         "product_ref": @product.reference,
-        "#{@custom_property.label}": 'Standard',
+        "#{@custom_property.label}": transaction_now.custom_properties[@custom_property.label.to_s],
         "warehouse_ref": @warehouse.reference
       }, headers: { "Authorization": "Basic #{token}" }
       expect(JSON.parse(response.body)).to eq(api_json_fixture('create_transaction'))
@@ -66,23 +66,46 @@ describe '/api/v1/transactions', type: :request do
     end
   end
 
-  describe '#update' do
-    let(:transaction_now) { OpenStruct.new(id: 1, remaining_quantity: 130.0, quantity: 130.0, transaction_type: 'in', product_id: @product.id, date: DateTime.current.beginning_of_day, warehouse_id: @warehouse.id, note: 'trial', transactorable_type: 'User', transactorable_id: @user.id, uuid: '2eb1c8a6-7cb5-4764-9745-b61854b02e2e', reference: 'REF1TEST', custom_properties: { @custom_property.label.to_s => 'Standard updated' }) }
-
-    it 'update transaction in Json ' do
-      patch api_v1_transaction_url(@transaction.id), params: {
-        "uuid": transaction_now.uuid,
+  describe '#create' do
+    let!(:transaction_now) { OpenStruct.new(id: 2, remaining_quantity: 130.0, quantity: 130.0, transaction_type: 'in', product_id: @product.id, date: DateTime.current.beginning_of_day, warehouse_id: @warehouse.id, note: 'trial', transactorable_type: 'User', transactorable_id: @user.id, reference: 'REF1TEST', custom_properties: { @custom_property.label.to_s => 'Standard' }, batch_ref: 'FGDH', batch_number: 'RFET') }
+    it 'creates transaction with batch' do
+      post api_v1_transactions_url, params: {
         "quantity": transaction_now.quantity,
-        "transaction_type": transaction_now.transaction_type, # Corrected from transaction_now_type
-        "product_id": transaction_now.product_id,
-        "warehouse_id": transaction_now.warehouse_id,
-        "reference": transaction_now.reference,
+        "transaction_type": transaction_now.transaction_type,
         "note": transaction_now.note,
-        "#{@custom_property.label}": 'Standard updated',
-        "date": transaction_now.date
+        "reference": transaction_now.reference,
+        "date": transaction_now.date,
+        "product_ref": @product.reference,
+        "#{@custom_property.label}": transaction_now.custom_properties[@custom_property.label.to_s],
+        "warehouse_ref": @warehouse.reference,
+        "batch_attributes":
+          { 'batch_ref': transaction_now.batch_ref,
+            'number': transaction_now.batch_number }
+      }, headers: { "Authorization": "Basic #{token}" }
+      expect(JSON.parse(response.body)).to eq(api_json_fixture('create_transaction'))
+      expect(response).to have_http_status(:success)
+    end
+  end
+
+  describe '#update' do
+    let(:transaction_now) { OpenStruct.new(id: 1, remaining_quantity: 130.0, quantity: 130.0, transaction_type: 'in', date: DateTime.current.beginning_of_day, note: 'trial', transactorable_type: 'User', transactorable_id: @user.id, uuid: '2eb1c8a6-7cb5-4764-9745-b61854b02e2e', reference: 'REF1TEST', custom_properties: { @custom_property.label.to_s => 'Standard updated' }, batch_ref: 'FDS', batch_number: 'EZA') }
+    it 'update transaction with batch ' do
+      @new_warehouse = seed_warehouse
+      patch api_v1_transaction_url(@transaction.id), params: {
+        "quantity": transaction_now.quantity,
+        "transaction_type": transaction_now.transaction_type,
+        "note": transaction_now.note,
+        "reference": transaction_now.reference,
+        "date": transaction_now.date,
+        "product_ref": @product.reference,
+        "#{@custom_property.label}": transaction_now.custom_properties[@custom_property.label.to_s],
+        "warehouse_ref": @new_warehouse.reference,
+        "batch_attributes":
+          { 'batch_ref': transaction_now.batch_ref,
+            'number': transaction_now.batch_number }
       }, headers: { "Authorization": "Basic #{token}" }
 
-      expect(JSON.parse(response.body)).to eq(api_json_fixture('create_transaction'))
+      expect(JSON.parse(response.body)).to eq(api_json_fixture('update_transaction'))
       expect(response).to have_http_status(:success)
     end
   end
