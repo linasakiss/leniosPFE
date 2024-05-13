@@ -7,8 +7,8 @@ class CreateOperationQualityControls < ActiveRecord::Migration[6.1]
       t.boolean :control_value
       t.string :frequency_type
       t.float :duration
-      t.integer :quantity
-      t.integer :sample_quantity
+      t.float :quantity
+      t.float :sample_quantity
       t.string :unit
       t.references :operation, foreign_key: true
       t.references :quality_defect, foreign_key: true

@@ -16,6 +16,8 @@
   </div>
   <br>
 <% end %>
+<%= turbo_frame_tag "new_in_place" do %>
+
 <div class="row">
   <div class="w-full pl-0">
     <div class="panel">
@@ -55,45 +57,45 @@
       </div>
     </div>
   </div>
+  <% unless  @warehouses.any? %>
+    <div class="w-full pr-0">
+      <div class="panel">
+        <div class="panel-body">
+          <div class="row center-align">
+            <br>
+            <div class="col m4 s12 center-align">
+              <%= link_to icon('add_box', 'left') + t('.add_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'), class: 'waves-effect waves-light btn light-green'%>
+              <br>
+              <br>
+            </div>
+            <div class="col m4 s12 center-align">
+              <%= link_to icon('swap_horiz', 'left') + t('.transfer_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'), class: 'waves-effect waves-light btn orange accent-2' %>
+              <br>
+              <br>
+            </div>
+            <div class="col m4 s12 center-align">
+              <%= link_to icon('indeterminate_check_box', 'left') + t('.stock_exit'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), class: 'waves-effect waves-light btn red accent-2' %>
+              <br>
+              <br>
+            </div>
 
-<% unless  @warehouses.any? %>
-  <div class="w-full pr-0">
-    <div class="panel">
-      <div class="panel-body">
-        <div class="row center-align">
-          <br>
-          <div class="col m4 s12 center-align">
-            <%= link_to icon('add_box', 'left') + t('.add_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'),remote: true, class: 'waves-effect waves-light btn light-green modal-trigger', "data-target": "modal-transaction" %>
-            <br>
-            <br>
           </div>
-          <div class="col m4 s12 center-align">
-            <%= link_to icon('swap_horiz', 'left') + t('.transfer_stock'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert'),remote: true, class: 'waves-effect waves-light btn orange accent-2 modal-trigger', "data-target": "modal-transaction" %>
-            <br>
-            <br>
-          </div>
-          <div class="col m4 s12 center-align">
-            <%= link_to icon('indeterminate_check_box', 'left') + t('.stock_exit'), new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'),remote: true, class: 'waves-effect waves-light btn red accent-2 modal-trigger', "data-target": "modal-transaction" %>
-            <br>
-            <br>
-          </div>
-
-        </div>
-        <div class="row center-align">
-          <div class="col m7 s12 center-align">
-            <%= link_to icon('local_shipping', 'left') + t('.add_delivery_note'), new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn' %>
-            <br>
-            <br>
-          </div>
-          <div class="col m5 s12 center-align">
-            <%= link_to icon('library_books', 'left') + t('.add_inventory'), new_warehouse_inventory_path(@warehouse), class: 'waves-effect waves-light btn purple lighten-1' %>
-            <br>
-            <br>
+          <div class="row center-align">
+            <div class="col m7 s12 center-align">
+              <%= link_to icon('local_shipping', 'left') + t('.add_delivery_note'), new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn' %>
+              <br>
+              <br>
+            </div>
+            <div class="col m5 s12 center-align">
+              <%= link_to icon('library_books', 'left') + t('.add_inventory'), new_warehouse_inventory_path(@warehouse), class: 'waves-effect waves-light btn purple lighten-1' %>
+              <br>
+              <br>
+            </div>
           </div>
         </div>
-      </div>
+      </div>    
     </div>
-  </div>
+  <% end %>
   <% end %>
 </div>
 

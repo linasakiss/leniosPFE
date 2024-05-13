@@ -1465,10 +1465,8 @@ pt:
         edit: Editar
         panel_heading: Mudança de transação
       forms:
-        modal_form:
-          add_stock: Adicionar movimento de estoque a
-          close: Perto
         transaction_form:
+          back: Retornar
           choose_order: escolha o pedido
           custom_properties: Custom properties
           date: Encontro
@@ -1487,6 +1485,8 @@ pt:
       new:
         link: Retorna
         panel_heading: Adicionar movimento de estoque a
+      new_in_place:
+        add_stock: Adicionar movimento de estoque a
       transaction:
         confirm: Tem certeza de que deseja excluir esta transação?
         order: 'Encomendado:'

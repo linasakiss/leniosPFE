@@ -1,0 +1,10 @@
+<%= turbo_frame_tag "new_in_place" do %>
+  <div class="panel">
+    <div class="container center-align dark:text-gray-200 panel-heading">
+      <h6><%= t('.add_stock')%> </h6><b><%= @warehouse.name %></b><br><br>
+    </div>
+    <div class="panel-body">  
+      <%= render 'backend/transactions/forms/transaction_form', transaction: @transaction,transaction_type: @transaction_type, warehouse: @warehouse, order_id: @order_id, html: {id: 'transaction_form' }%>
+    </div>
+  </div>
+<% end %>

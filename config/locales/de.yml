@@ -1465,10 +1465,8 @@ de:
         edit: Bearbeiten
         panel_heading: Transaktionsänderung
       forms:
-        modal_form:
-          add_stock: Fügen Sie eine Lagerbewegung zu hinzu
-          close: Schließen
         transaction_form:
+          back: Zurück
           choose_order: Bestellung wählen
           custom_properties: Custom properties
           date: Datum
@@ -1487,6 +1485,8 @@ de:
       new:
         link: Zurück
         panel_heading: Fügen Sie eine Lagerbewegung hinzu
+      new_in_place:
+        add_stock: Fügen Sie eine Lagerbewegung hinzu
       transaction:
         confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
         order: 'Auftrag:'

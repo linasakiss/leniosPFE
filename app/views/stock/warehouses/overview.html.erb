@@ -18,6 +18,7 @@
 <% end %>
 
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
+
         <!-- Order Type Filter -->
     <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :xlsx) do %>
     <div class='btn' href='#' >
@@ -39,7 +40,12 @@
     <a class="btn-floating waves-effect waves-light red accent-2" href="/stock/warehouses/overview"><i class="material-icons">close</i></a>
 </div> 
 
-<%= render 'warehouses_panel' %>
+    <%= turbo_frame_tag "new_in_place" do %>
+
+        <%= render 'warehouses_panel' %>
+
+    <% end %>
+
 
 <!-- ADD this for (remote) modal transaction forms -->
 <div id="modal-transaction" class="modal remote-modal">

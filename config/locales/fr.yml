@@ -1465,10 +1465,8 @@ fr:
         edit: Modifier
         panel_heading: Modification de Transaction
       forms:
-        modal_form:
-          add_stock: Ajouter un mouvement de Stock à
-          close: Fermer
         transaction_form:
+          back: Retour
           choose_order: choisir la commande
           custom_properties: Custom properties
           date: Date
@@ -1487,6 +1485,8 @@ fr:
       new:
         link: retour
         panel_heading: 'Ajouter un Mouvement de Stock à '
+      new_in_place:
+        add_stock: 'Ajouter un Mouvement de Stock à '
       transaction:
         confirm: Êtes-vous sûre de vouloir supprimer cette transaction?
         order: 'Commande : '

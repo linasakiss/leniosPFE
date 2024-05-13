@@ -72,6 +72,15 @@ $('.collapsible').collapsible();
       }
     });
   });
+
+  $('input[name="transaction[batch_sync_link]"]').click(function(){
+    $('.batch-fields').toggleClass('hide');
+    $('.select2').select2({
+    dropdownParent: $('.batch-fields')
+    });
+    $('.datepicker').datepicker();
+  });
+
 })
 
 document.addEventListener("turbo:load", function() {
@@ -99,14 +108,6 @@ document.addEventListener("turbo:load", function() {
     $(this).closest('.characteristic-field').find('.value').attr('name', 'product[custom_fields][' + key + ']');
   });
 
-
-$( ".chracteristic" ).hover(
-  function() {
-      $( this ).addClass( "z-depth-3" );
-  }, function() {
-      $( this ).removeClass( "z-depth-3" );
-  }
-);
 
 $("i.edit-chracteristic").click(function(){
   $( this ).closest(".chracteristic").find(".value-field").attr('type', '');

@@ -30,9 +30,7 @@
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
         type: 'in',
-        product_id: product.id),
-      remote: true,
-      class: 'modal-trigger', "data-target": "modal-transaction"  %>
+        product_id: product.id)%>
     </li>
   <% end %>
 </ul>
@@ -43,9 +41,7 @@
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
         type: 'out',
-        product_id: product.id),
-      remote: true,
-      class: 'modal-trigger', "data-target": "modal-transaction" %>
+        product_id: product.id)%>
     </li>
   <% end %>
 </ul>

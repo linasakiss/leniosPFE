@@ -1,43 +1,43 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link @warehouse.name, @warehouse %>
-    <%= bc_link  t('.all_transactions') %>
+	<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+	<%= bc_link @warehouse.name, @warehouse %>
+	<%= bc_link  t('.all_transactions') %>
 <% end %>
 
 <div class="search-bar-wrapper">
-    <div class="row">
-        <div class="col s11 print:hidden">
-            <nav class="search-bar" style="position: relative;z-index: 1;">
-                <div class="nav-wrapper">
-                    <%= form_tag warehouse_transactions_path(@warehouse), method: :get , autocomplete: 'off', id: 'seach-form' do %>
-                        <div class="input-field" >
+	<div class="row">
+		<div class="col s11 print:hidden">
+			<nav class="search-bar" style="position: relative;z-index: 1;">
+				<div class="nav-wrapper">
+					<%= form_tag warehouse_transactions_path(@warehouse), method: :get , autocomplete: 'off', id: 'seach-form' do %>
+						<div class="input-field" >
 
-                            <%= text_field_tag :search, params[:search], id: 'search', type: 'search' %>
+							<%= text_field_tag :search, params[:search], id: 'search', type: 'search' %>
 
-                            <label class="label-icon" for="search"><i class="material-icons">search</i></label>
-                            <i class="material-icons" id="hide-search"><%= t('.close') %></i>
-                        </div>
-                    <% end %>
-                </div>
-            </nav>
-        </div>
-    </div>
+							<label class="label-icon" for="search"><i class="material-icons">search</i></label>
+							<i class="material-icons" id="hide-search"><%= t('.close') %></i>
+						</div>
+					<% end %>
+				</div>
+			</nav>
+		</div>
+	</div>
 </div>
 
 <div class="panel">
-    <div class="panel-heading">
-        <h4><%= t('.panel_heading') %> <span class="badge">total <%= @transactions.count %></span></h4>
-    </div>
-    <div class="panel-body">
-        <table class="highlight responsive-table">
-          <%= render 'header' ,show_warehouse: true%>
-          <tbody>
-            <%= render @transactions, show_warehouse: true %>
-          <div class="row align center" > <%= will_paginate @transactions %>  </div>
-          </tbody>
-        </table>
-        <div class="row align center"><%= will_paginate @transactions %> </div>
-    </div>
+	<div class="panel-heading">
+		<h4><%= t('.panel_heading') %> <span class="badge">total <%= @transactions.count %></span></h4>
+	</div>
+	<div class="panel-body">
+		<table class="highlight responsive-table">
+			<%= render 'header' ,show_warehouse: true%>
+			<tbody>
+				<%= render @transactions, show_warehouse: true %>
+			<div class="row align center" > <%= will_paginate @transactions %>  </div>
+			</tbody>
+		</table>
+		<div class="row align center"><%= will_paginate @transactions %> </div>
+	</div>
 </div>
 
 <%= link_to t('.link'), warehouse_path(@warehouse) %>

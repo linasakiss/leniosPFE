@@ -39,6 +39,7 @@
 
     <a class="btn-floating waves-effect waves-light red accent-2" href="/products"><i class="material-icons">close</i></a>
 </div>
+    <%= turbo_frame_tag "new_in_place" do %>
 
 <div class="panel">
     <div class="row center-align">
@@ -51,6 +52,7 @@
             <%= link_to icon('add_circle_outline'), new_product_path, class: "btn-floating #{ 'pulse' unless Product.any? }" %>
         </div>
     </div>
+
     <div class="panel-body">
       <% if @products.any? %>
         <table class="highlight responsive-table">
@@ -71,7 +73,9 @@
         </div>
       <% end %>
     </div>
+
 </div>
+      <% end %>
 
 <br>
 

@@ -70,7 +70,7 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
 
     click_on 'Entrée en stock'
     # fill_in 'product_name', with: @product.name
-    select @product.name, from: 'transaction[product_id]'
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '500'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'

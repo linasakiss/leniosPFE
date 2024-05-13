@@ -215,7 +215,7 @@ Rails.application.routes.draw do
         end
         resources :transactions do
           collection do
-            get 'new_in_place', format: :js
+            get 'new_in_place'
           end
         end
       end

@@ -17,7 +17,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
     click_on 'Entrée en stock'
     # fill_in 'product_name', with: @product.name
-    select @product.name, from: 'transaction[product_id]'
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
@@ -30,7 +30,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
     click_on 'Entrée en stock'
     # fill_in 'product_name', with: @product.name
-    select @product.name, from: 'transaction[product_id]'
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '9'
     fill_in 'transaction[note]', with: 'inbound transaction test 2'
     click_button 'Entrée en stock'
@@ -51,7 +51,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
     click_on 'Sortie de stock'
     # fill_in 'product_name', with: @product.name
-    select @product.name, from: 'transaction[product_id]'
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '30'
     fill_in 'transaction[note]', with: 'outbound transaction test'
     click_button 'Sortie de stock'
@@ -73,7 +73,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
     click_on 'Sortie de stock'
     # fill_in 'product_name', with: @product.name
-    select @product.name, from: 'transaction[product_id]'
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '22'
     fill_in 'transaction[note]', with: 'outbound transaction test 2'
     click_button 'Sortie de stock'
@@ -93,6 +93,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
     # Modify one old inbound transaction quantity
     visit edit_warehouse_transaction_path(warehouse_id: 1, id: 1)
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '150'
     click_button 'Confirmer'
     visit "/warehouses/#{@warehouse.id}"
@@ -110,6 +111,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
     # Modify one old outbound transaction quantity
     visit edit_warehouse_transaction_path(warehouse_id: 1, id: 3)
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '40'
     click_button 'Confirmer'
     visit "/warehouses/#{@warehouse.id}"
@@ -132,7 +134,7 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
     click_on 'Entrée en stock'
     # fill_in 'product_name', with: @product.name
-    select @product.name, from: 'transaction[product_id]'
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'

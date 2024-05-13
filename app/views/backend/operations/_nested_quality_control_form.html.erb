@@ -7,11 +7,11 @@
     <div id="value_field_<%= f.index %>" style="display:none;" >
       <div class="input-field col m1">
         <%= f.label t('.valeur_min'), class: 'active' %>
-        <%= f.number_field :v_min%>
+        <%= f.number_field :v_min, step: :any %>
       </div>
       <div class="input-field col m1">
         <%= f.label t('.valeur_max'), class: 'active' %>
-        <%= f.number_field :v_max%>
+        <%= f.number_field :v_max, step: :any %>
       </div>
     </div>
     <div class="input-field col s12 m2">
@@ -22,13 +22,13 @@
     <div name="duration-partie">
       <div class="input-field col s12 m2">
         <%= f.label t('.duration'), class: 'active' %>
-        <%= f.number_field :duration %>
+        <%= f.number_field :duration, step: :any %>
       </div>
     </div>
     <div name="quantity-partie">
       <div class="input-field col s12 m2">
         <%= f.label t('.quantity'), class: 'active' %>
-        <%= f.number_field :quantity %>
+        <%= f.number_field :quantity, step: :any %>
       </div>
       <div class="input-field col s12 m1">
         <%= f.label t('.unity'), class: 'active' %>
@@ -38,7 +38,7 @@
 
     <div class="input-field col m2" name="sample-quantity-partie">
       <%= f.label t('.sample_quantity'), class: 'active' %>
-      <%= f.number_field :sample_quantity %>
+      <%= f.number_field :sample_quantity, step: :any %>
     </div>
 
     <div class="input-field col s12 m1">

@@ -2,10 +2,10 @@
   <div class="flex flex-col items-center justify-center max-w-s px-4 mx-auto my-8 relative" id="<%= dom_id warehouse %>">
     <% unless warehouse.warehouse_areas.any? %>
       <div class="flex flex-row absolute -top-8">
-      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'in'), remote: true, class: 'm-1 btn-floating light-green btn modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_inbound_transaction'), "data-target": "modal-transaction" do %>
+      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'in'), class: 'm-1 btn-floating light-green btn tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_inbound_transaction') do %>
         <i class="material-icons">add_box</i>
       <% end %>
-      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'out'), remote: true, class: 'm-1 btn-floating red accent-2 modal-trigger tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_outbound_transaction'), "data-target": "modal-transaction" do %>
+      <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse.id, type: 'out'), class: 'm-1 btn-floating red accent-2 tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_outbound_transaction') do %>
         <i class="material-icons">indeterminate_check_box</i>
       <% end %>
       <%= link_to new_delivery_note_path(warehouse_id: warehouse.id), class: 'm-1 btn-floating tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_delivery_note') do %>

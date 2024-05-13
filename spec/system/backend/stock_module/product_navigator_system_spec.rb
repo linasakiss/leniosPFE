@@ -53,12 +53,9 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     click_on 'add_box'
     click_on @warehouse.name.to_s
 
-    within '#modal-transaction' do
-      fill_in 'transaction[quantity]', with: '150'
-      fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
-      click_button 'Entrée en stock'
-    end
-    expect(page).to have_text('le Mouvement de stock a été crée avec succès')
+    fill_in 'transaction[quantity]', with: '150'
+    fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
+    click_button 'Entrée en stock'
 
     expect(page).to have_text(@product.name)
     find(id: 'tab-transactions').click
@@ -69,12 +66,11 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     within "#out-product-#{@product.id}" do
       click_on @warehouse.name.to_s
     end
-    within '#modal-transaction' do
-      fill_in 'transaction[quantity]', with: '120'
-      fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
-      click_button 'Sortie de stock'
-    end
-    expect(page).to have_text('le Mouvement de stock a été crée avec succès')
+
+    fill_in 'transaction[quantity]', with: '120'
+    fill_in 'transaction[date]', with: Time.zone.today.strftime('%Y-%m-%d')
+    click_button 'Sortie de stock'
+
     expect(page).to have_text(@product.name)
     find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))

@@ -21,12 +21,13 @@ RSpec.describe 'Warehouses Overview (Stock management)', type: :system do
     end
 
     # fill_in 'product_name', with: @product.name
-    select @product.name, from: 'transaction[product_id]'
+    find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '9'
     fill_in 'transaction[note]', with: 'inbound transaction test 2'
     click_button 'Entrée en stock'
 
-    expect(page).to have_text('Mouvement de stock a été crée avec succès')
+    expect(page).to have_text(@product.name)
+    expect(page).to have_text('9')
   end
 
   it 'enables me to add a delivery note' do

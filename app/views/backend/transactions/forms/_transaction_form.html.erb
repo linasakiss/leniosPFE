@@ -15,7 +15,7 @@
 
   <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 dark:bg-darkelement rounded-xl pt-2 mx-2' do %>
     <div class="row">
-      <div class="mx-auto text-center'">
+      <div class="mx-auto text-center">
         <span class="text-xs dark:text-gray-300"><%= t('.batch_and_supplier') %></span>
         <%= component :switch, form: f, object: @transaction, field_key: :batch_sync_link %>
       </div>
@@ -70,19 +70,13 @@
   <% if transaction_type == 'out' %>
     <% @products = @warehouse.products %>
   <% end  %>
-  <% if @product.present? %>
-    <div class="input-field">
-      Article: <h5><b><%= @product.name %></b></h5>
-      <%= f.hidden_field :product_id, value: @product.id %>
-    </div>
-    <br>
-  <% else %>
-    <div class="input-field">
-      <p><%= f.label :article %></p>
-      <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.select_product'), selected: @transaction.product_id }, class: 'select2 browser-default' %>
-    </div>
-  <% end %>
 
+    <div class="input-field">
+      <%= turbo_frame_tag 'select_product' , data: { controller: 'navigate' } do %>
+        <p><%= f.label :article %></p>
+        <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.select_product'), selected: params[:product_id] }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'), param_key: 'product_id' }, id: 'product_select_id'%>
+      <% end %>
+    </div>
 
   <div class="input-field" >
     <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
@@ -141,7 +135,6 @@
   <% end %>
   </div>
 
-
   <br>
 
   <div class="actions">
@@ -161,7 +154,10 @@
       <%= f.submit t('.submit_btn'), class: 'btn' %>
     </div>
   <% end %>
-    <script type="text/javascript">
+
+  <%= link_to t('.back'), stock_warehouses_overview_path %>
+
+  <script type="text/javascript">
     $(document).ready(function(){
       $('.collapsible').collapsible({accordion: false});
       $('.datepicker').datepicker();

@@ -59,6 +59,7 @@
           <% end %>
         </div>
       </div>
+    <%= turbo_frame_tag "new_in_place" do %>
       <div id="test3" class="col s12 panel-body">
         <%= render 'backend/products/partials/stock', product: @product %>
         <div class="panel">
@@ -84,6 +85,7 @@
           </div>
         </div>
       </div>
+    <% end %>
 
       <div id="test4" class="col s12 panel-body">
         <div class="panel">

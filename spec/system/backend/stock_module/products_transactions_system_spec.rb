@@ -18,11 +18,10 @@ RSpec.describe 'Products transactions management', type: :system, js: true do
     within "#in-product-#{@product.id}" do
       click_on @warehouse.name.to_s
     end
-    within '#modal-transaction' do
-      fill_in 'transaction[quantity]', with: '120'
-      fill_in 'transaction[date]', with: Time.zone.today
-      click_button 'Entrée en stock'
-    end
+
+    fill_in 'transaction[quantity]', with: '120'
+    fill_in 'transaction[date]', with: Time.zone.today
+    click_button 'Entrée en stock'
 
     expect(page).to have_text('120')
     visit  products_navigator_path(@product)
