@@ -2590,6 +2590,7 @@ fr:
           allocated_products_exceed_required_quantity: La quantité allouée totale dépasse la quantité encore requise!
           confirm_delete: Etes vous sûre de vouloir supprimer l'allocation du lot à cet OF?
           create: Allouer
+          scale_not_stable: La balance n'est pas stable
           select_batch: Choisir Lot
           update: Modifier
           verify_weight: Vérifier le poids

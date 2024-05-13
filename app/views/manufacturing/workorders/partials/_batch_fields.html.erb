@@ -97,7 +97,7 @@
                 <% else %>
                   <%= f.button t('.verify_weight'), class: 'btn', id: 'verify_weight_submit', type: 'button', data: { action: 'click->navigate#on', url: production_operator_scanner_manufacturing_workorder_path(@workorder), required_quantity: required_quantity, association_id: association.id } %>
                   <button class="btn-floating green hide" id="btn_green"><i class="material-icons">check</i></button>
-                  <button class="btn-floating red" id="btn_red"><i class="material-icons">close</i></button>
+                  <button class="btn-floating red" id="btn_red"><i class="material-icons">close</i></button> <%= t('.scale_not_stable')%>
                   <br>
                   <br>
                   <div class="flex flex-row gap-4 right-10  text-center">

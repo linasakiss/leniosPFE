@@ -2590,6 +2590,7 @@ pt:
           allocated_products_exceed_required_quantity: A quantidade total alocada excede a quantidade ainda necessária!
           confirm_delete: Tem certeza de que deseja excluir a alocação de lote para este OF?
           create: distribuir
+          scale_not_stable: Escala não estável
           select_batch: Escolher Lote
           update: Editar
           verify_weight: Verificar o peso

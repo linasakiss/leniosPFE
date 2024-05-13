@@ -35,7 +35,6 @@ export default class extends Controller {
         url = url + `&${required_quantity}=${requiredQuantity}` + `&${association_id}=${associationId}`;
       } else {
         url = url + `?${required_quantity}=${requiredQuantity}` + `&${association_id}=${associationId}`;
-        alert('the scale api does not respond');
       }
       
     }

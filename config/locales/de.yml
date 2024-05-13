@@ -2590,6 +2590,7 @@ de:
           allocated_products_exceed_required_quantity: Die gesamte zugewiesene Menge übersteigt die noch benötigte Menge!
           confirm_delete: Sind sie sicher, dass Sie diese Zuweisung löschen möchten?
           create: Zuweisen
+          scale_not_stable: Skala nicht stabil
           select_batch: Los/Charge Auswählen
           update: Ändern
           verify_weight: Prüfen Sie das Gewicht

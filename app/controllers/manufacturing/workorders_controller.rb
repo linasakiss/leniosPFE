@@ -20,12 +20,18 @@ module Manufacturing
 
       return unless params[:required_quantity]
 
-      return false unless response
-
       response = Faraday.get(@scale.url, {}) if @scale.url
 
+      return false unless response # error connecting to scale
+
       response_body = Oj.load(response.body)
+      @scale_state = response_body['scale_state']
       @scale_weight = response_body['weight'].to_f
+      if response_body['unit'] == 'g'
+        @scale_weight /= 1000.0
+      end
+      return unless (@scale_state = 'ST')
+
       @required_quantity = params[:required_quantity].to_f
       @association = Association.find(params[:association_id])
       tolerance = @association&.tolerance

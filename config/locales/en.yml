@@ -2590,6 +2590,7 @@ en:
           allocated_products_exceed_required_quantity: The total allocated quantity exceeds the quantity still required!
           confirm_delete: Are you sure you want to delete the batch allocation to this OF?
           create: Allocate
+          scale_not_stable: Scale not stable
           select_batch: Choose Batch
           update: Edit
           verify_weight: Verify weight
