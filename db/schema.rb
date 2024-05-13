@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_05_03_162953) do
+ActiveRecord::Schema.define(version: 2024_05_06_082806) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -124,9 +124,9 @@ ActiveRecord::Schema.define(version: 2024_05_03_162953) do
     t.boolean "flat"
     t.boolean "non_conformity_consumable", default: false
     t.boolean "global_waste_consumable"
+    t.bigint "bom_id"
     t.string "reference"
     t.float "sequence"
-    t.bigint "bom_id"
     t.float "tolerance", default: 0.0
     t.index ["bom_id"], name: "index_associations_on_bom_id"
   end
@@ -290,9 +290,6 @@ ActiveRecord::Schema.define(version: 2024_05_03_162953) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-  end
-
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -840,6 +837,9 @@ ActiveRecord::Schema.define(version: 2024_05_03_162953) do
     t.integer "expiration_date"
     t.string "unit"
     t.jsonb "quality_att", default: {}
+    t.boolean "stock_min_alert_exists", default: false
+    t.boolean "stock_max_alert_exists", default: false
+    t.boolean "dlc_alert_exists", default: false
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"

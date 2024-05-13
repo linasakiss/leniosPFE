@@ -1,3 +1,4 @@
+# app/models/warehouses_product.rb
 class WarehousesProduct < ApplicationRecord
   include SpreadsheetArchitect
   belongs_to :warehouse

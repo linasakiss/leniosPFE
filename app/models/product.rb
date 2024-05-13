@@ -3,7 +3,7 @@ class Product < ApplicationRecord
   store :quality_att, coder: JSON
   include Storext.model
   store_attributes :quality_att do
-    deal_time Integer, default: nil
+    lead_time Integer, default: 0
     stock_min Integer, default: 0
     stock_max Integer, default: 0
   end

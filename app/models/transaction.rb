@@ -25,6 +25,7 @@ class Transaction < ApplicationRecord
   after_commit :calculate_goals_current_achievement, on: %i[create update destroy]
   after_commit :update_counts, :on_create_integrations_callbacks, on: %i[create]
   after_commit :on_update_integrations_callbacks, on: %i[update]
+  after_commit :check_alert_existence, on: %i[create update]
 
   before_update :update_counts_on_update
 
@@ -72,6 +73,17 @@ class Transaction < ApplicationRecord
     weekly_goals.each(&:calculate_current_achievement)
     monthly_goals.each(&:calculate_current_achievement)
     yearly_goals.each(&:calculate_current_achievement)
+  end
+
+  def check_alert_existence
+    warehouse_product_quantity = WarehousesProduct.find_by(warehouse_id: warehouse.id, product_id: product.id)&.quantity.to_f
+    warehouse_product_quantity += quantity if transaction_type == 'in'
+    warehouse_product_quantity -= quantity if transaction_type == 'out'
+
+    max_alert_changed = product.stock_max <= warehouse_product_quantity
+    min_alert_changed = product.stock_min >= warehouse_product_quantity
+    product.update(stock_max_alert_exists: max_alert_changed) if product.stock_max_alert_exists != max_alert_changed
+    product.update(stock_min_alert_exists: min_alert_changed) if product.stock_min_alert_exists != min_alert_changed
   end
 
   def system_lock_stock_postive_quantity
