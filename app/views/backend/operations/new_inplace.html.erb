@@ -1,0 +1,16 @@
+<%= turbo_frame_tag @turbo_frame do %>
+  <%= form_with model: @operation, url: inplace_create_product_bom_operations_path do |f| %>
+    <div class="grid grid-cols-5">
+        <div class="input-field col-span-4">
+          <%= f.label :name, class: 'active' %>
+          <%= f.text_field :name %>
+          <span class="text-xs red-text"><%= @operation.errors.full_messages_for(:name).join(', ') %></span>
+        </div>
+      <div class="actions">
+        <%= hidden_field_tag :redirect_path, @redirect_path %>
+        <%= hidden_field_tag :turbo_frame, @turbo_frame %>
+        <%= f.submit 'OK', class: 'btn-floating btn-small mt-6 left-1/3', id: 'OK' %>
+      </div>
+    </div>
+  <% end %>
+<% end %>

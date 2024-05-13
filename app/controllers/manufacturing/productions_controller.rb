@@ -62,11 +62,11 @@ module Manufacturing
       @boms = []
 
       if params[:product_id]
-        product = Product.find(params[:product_id])
-        @production.product = product
-        @boms = product&.boms&.active_bom
+        @product = Product.find(params[:product_id])
+        @production.product = @product
+        @boms = @product&.boms&.active_bom
         selected_bom = if @boms&.active_bom&.count&. > 1
-                         product&.default_bom
+                         @product&.default_bom
                        else
                          @boms.active_bom&.first
                        end
@@ -76,9 +76,9 @@ module Manufacturing
       if params[:bom_id]
 
         bom = Bom.find(params[:bom_id])
-        product = bom.product
+        @product = bom.product
 
-        @production.product = product
+        @production.product = @product
         @production.bom = bom
 
       end
@@ -90,9 +90,9 @@ module Manufacturing
         Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
       end
 
-      return if product.blank?
+      return if @product.blank?
 
-      @boms = product&.boms&.active_bom if product&.boms&.active_bom&.present?
+      @boms = @product&.boms&.active_bom if @product&.boms&.active_bom&.present?
       @selected_bom = @boms.present? && @boms.active_bom&.count.to_f > 1 ? @production.bom_id || @production.product&.default_bom&.id : @boms&.active_bom&.first&.id
     end
 

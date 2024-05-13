@@ -41,8 +41,8 @@ class Operation < ApplicationRecord
   def reorder_operations
     return unless saved_changes.include?(:step)
 
-    bom.operations.where(product_id: product.id).where('step >= ?', step).where.not(id: id).find_each do |operation|
-      operation.update_column(:step, step + 1)
+    bom.operations.where(product_id: product.id).where('step >= ?', step).where.not(id: id).find_each do |op|
+      op.update_column(:step, op.step + 1)
     end
   end
 

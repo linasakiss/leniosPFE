@@ -2465,6 +2465,7 @@ pt:
         consumed_electricity: Total de eletricidade consumida
         title: Consumo de energia e recursos
       form:
+        add_operation: "+ Operação de adição"
         choose_unit: Escolher unidade
         custom_properties: Os campos personalizados
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.

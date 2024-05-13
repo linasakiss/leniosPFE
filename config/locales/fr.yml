@@ -2465,6 +2465,7 @@ fr:
         consumed_electricity: Total de l'électricité consommée
         title: Consommation d'énergie et de ressources
       form:
+        add_operation: "+ Ajouter une opération"
         choose_unit: Choisir l'unité
         custom_properties: Champs personnalisés
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.

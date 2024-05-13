@@ -2465,6 +2465,7 @@ de:
         consumed_electricity: Insgesamt verbrauchte Elektrizität
         title: Vollendung von Energie und Ressourcen
       form:
+        add_operation: "+ Addiervorgang"
         choose_unit: Einheit wählen
         custom_properties: Benutzerdefinierte Felder
         this_product_has_no_components_defined: Die Rohmaterialien oder -bestandteile dieses Produktes wurden nicht definiert.

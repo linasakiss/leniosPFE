@@ -266,6 +266,10 @@ Rails.application.routes.draw do
             get 'set_to_draft'
           end
           resources :operations, except: %i[index show] do
+            collection do
+              get 'new_inplace'
+              post 'inplace_create'
+            end
             member do
               get 'preview_pdf'
               get 'edit_operation_quality_control'

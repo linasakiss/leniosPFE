@@ -8,16 +8,26 @@ export default class extends Controller {
   to(e){
     e.preventDefault(); 
 
-    let { url, paramKey } = e.target.dataset;
+    let { url, paramKey, boardSource } = e.target.dataset;
+    const board_source = 'board_source';
     if (paramKey) {
       let param_value = e.target.selectedOptions[0].value
 
-      if (url.includes('?')) {
-        url = url + `&${paramKey}=${param_value}`;
-      } else {
-        url = url + `?${paramKey}=${param_value}`;
+      if (boardSource){
+        if (url.includes('?')) {
+          url = url + `&${paramKey}=${param_value}` + `&${board_source}=${boardSource}`;
+        }
+        else {
+          url = url + `?${paramKey}=${param_value}` + `&${board_source}=${boardSource}`;
+        }
       }
-      
+      else{
+        if (url.includes('?')) {
+          url = url + `&${paramKey}=${param_value}`;
+        } else {
+          url = url + `?${paramKey}=${param_value}`;
+        }
+      }
     } 
 
     this.element.src = url;

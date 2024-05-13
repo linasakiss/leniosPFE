@@ -2465,6 +2465,7 @@ en:
         consumed_electricity: Total Consumed Electricity
         title: Energy and resource consumption
       form:
+        add_operation: "+ Add operation"
         choose_unit: Choose unit
         custom_properties: Custom fields
         this_product_has_no_components_defined: The raw material or component of this product is not defined.

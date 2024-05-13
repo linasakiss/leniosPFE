@@ -1,11 +1,11 @@
 module Backend
   class OperationsController < BackendController
-    before_action :set_product, only: %i[new create edit edit_operation_quality_control update destroy]
+    before_action :set_product, only: %i[new create edit edit_operation_quality_control update destroy new_inplace inplace_create]
     before_action :set_operation, only: %i[edit edit_operation_quality_control update preview_pdf destroy]
 
     access_control do
       allow logged_in, only: %i[index preview_pdf]
-      allow :administrator, only: %i[new_operation_quality_control new edit edit_operation_quality_control create update destroy]
+      allow :administrator, only: %i[new_operation_quality_control new edit edit_operation_quality_control create update destroy new_inplace inplace_create]
     end
 
     def new_operation_quality_control
@@ -90,6 +90,25 @@ module Backend
         end
       else
         format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
+      end
+    end
+
+    def new_inplace
+      @turbo_frame = params[:turbo_frame]
+      @redirect_path = params[:redirect_path]
+      @operation = @product.operations.new
+      @boms = @product.boms
+    end
+
+    def inplace_create
+      @operation = @product.operations.new(operation_params.except(:operations_machines_attributes))
+      @operation.update(bom_id: params[:bom_id], step: 0, operation_type: 0)
+      @turbo_frame = params[:turbo_frame]
+      @redirect_path = params[:redirect_path]
+      if @operation.save
+        redirect_to @redirect_path
+      else
+        render :new_inplace
       end
     end
 
