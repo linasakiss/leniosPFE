@@ -2490,8 +2490,8 @@ en:
         delete_production: Delete Production
         edit_production: Modify Production
         history: History
+        last_operation: Last operation
         machine_panel: Machine / Operator / Team
-        operations_panel: Operations
         panel_heading: Production Report No.
         performances_panel: Performance
         quantities_panel: Quantity

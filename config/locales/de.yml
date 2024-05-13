@@ -2490,8 +2490,8 @@ de:
         delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
         history: Verlauf
+        last_operation: Letzte Operation
         machine_panel: Maschine / Bediener / Team
-        operations_panel: Operationen
         panel_heading: Angaben zur Produktions-ID
         performances_panel: Leistung
         quantities_panel: Menge

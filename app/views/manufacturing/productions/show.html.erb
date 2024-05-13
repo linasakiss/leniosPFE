@@ -121,27 +121,26 @@
 
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.operations_panel') %></h4>
+    <h4><%= t('.last_operation') %></h4>
   </div>
   <div class="panel-body">
   <% if @production.bom&.operations&.any? %>
     <table class="highlight responsive-table">
       <%= render 'header' %>
       <tbody>
-        <% @productions.each do |production| %>
-            <tr class="<%= 'border-l-4 border-r-4 border-t border-b border-red-400' if production.open? %>">
-              <td><%= link_to production.batch_number, production_path(production) %></td>
-              <td><%= link_to production&.name, products_navigator_path(production.product || production.operation.product) if production.product || production.operation  %></td>
-              <td><%= I18n.l(production.started_at, format: :short) %></td>
-              <td><%= production.translated_date %></td>
-              <td><%= formatted_number production.quantity %></td>
-              <td><%= production.total_weight&.round(4) %></td>
-              <td><%= production.human_readable_duration %></td>
-              <td><%= production.user&.full_name %></td>
-              <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
-              <td><%= production&.machine.try(:name) %></td>
-            </tr>
-        <% end %>
+        <% last_production = @productions.first %>
+        <tr class="<%= 'border-l-4 border-r-4 border-t border-b border-red-400' if last_production.open? %>">
+          <td><%= link_to last_production.batch_number, production_path(last_production) %></td>
+          <td><%= link_to last_production&.name, products_navigator_path(last_production.product || last_production.operation.product) if last_production.product || last_production.operation  %></td>
+          <td><%= I18n.l(last_production.started_at, format: :short) %></td>
+          <td><%= last_production.translated_date %></td>
+          <td><%= formatted_number last_production.quantity %></td>
+          <td><%= last_production.total_weight&.round(4) %></td>
+          <td><%= last_production.human_readable_duration %></td>
+          <td><%= last_production.user&.full_name %></td>
+          <td><%= last_production&.order&.customized_number || last_production&.workorder&.order&.customized_number %></td>
+          <td><%= last_production&.machine.try(:name) %></td>
+        </tr>
       </tbody>
     </table>
   <% end %>

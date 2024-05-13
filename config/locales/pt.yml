@@ -2490,8 +2490,8 @@ pt:
         delete_production: Excluir produção
         edit_production: Modificar produção
         history: Histórico
+        last_operation: Última operação
         machine_panel: Máquina / Operador / Equipe
-        operations_panel: Operações
         panel_heading: Nº do Relatório de Produção
         performances_panel: Desempenho
         quantities_panel: Quantidade
