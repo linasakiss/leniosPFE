@@ -6,11 +6,11 @@
   <div class="col s5">
     <br>
     <i class="material-icons vertical-mid-align">access_time</i>
-    <%= t('.duration') %> : 
+    <%= t('.duration') %> :
   </div>
   <div class="col s2">
     <div class="input-field" style="margin-bottom: 0px;">
-      <%= number_field_tag :duration_hours, duration_hh, min: 0 %>
+      <%= number_field_tag :duration_hours, duration_hh, min: 0, required: true %>
       <%= label_tag :hh %>
     </div>
   </div>
