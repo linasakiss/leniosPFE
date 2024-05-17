@@ -717,5 +717,34 @@ describe '/api/v1/ot_counter', type: :request do
       expect(last_production.quantity).to eq(25)
       expect(@sensor1.reload.all_parts_count).to eq(50)
     end
+
+    it 'Global Downtime Creation' do
+      seed_shift
+      seed_machine
+      seed_sensors(machine_id: @machine.id, good_parts_count: 5)
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      production_timestamp = 1665402778
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5, shift_id: @shift.id)
+      seed_downtime(machine: @machine, status: :open)
+      seed_downtime(machine: @machine, status: :open)
+      seed_downtime(machine: @machine, status: :open)
+      seed_downtime(machine: @machine, status: :open)
+      params = [{
+        "uuid": 'ma2el6a8h6dqsd7q3tza',
+        "counter_type": 'good_parts',
+        "machine_id": @machine.id,
+        "sensor_id": @sensor.id,
+        "count": 50,
+        "timestamp": 1665402878
+      }]
+      mock_influx_client(convert_influx_point_format(params))
+      post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+      Downtime.all.each do |downtime|
+        expect(downtime.status).to eq('complete')
+      end
+      expect(Production.last.quantity).to eq(45)
+      expect(DowntimeCategory.last.name).to eq("GLD:'#{@machine.name}'")
+      expect(DowntimeCategory.count).to eq(1)
+    end
   end
 end
