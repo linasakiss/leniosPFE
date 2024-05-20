@@ -2591,7 +2591,7 @@ en:
           allocated_products_exceed_required_quantity: The total allocated quantity exceeds the quantity still required!
           confirm_delete: Are you sure you want to delete the batch allocation to this OF?
           create: Allocate
-          scale_not_stable: Scale not stable
+          incompatible_weight: The measured weight is outside the acceptable range!
           select_batch: Choose Batch
           update: Edit
           verify_weight: Verify weight
@@ -3014,6 +3014,10 @@ en:
       index:
         available_batches: Available Batches
         unavailable_batches: Unavailable Batches
+      print_qr:
+        an_error_has_been_occured: An error has been occured
+        label_printed_successfully: Label printed successfully
+        printer_not_found: Printer not found
       show:
         batch_transactions: Batch Traceability and Movements
     inventories:

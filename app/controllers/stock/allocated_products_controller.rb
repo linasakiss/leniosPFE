@@ -3,6 +3,10 @@ module Stock
     before_action :find_allocated_product, except: [:create]
 
     def create
+      @workorder = Workorder.find(allocated_product_params[:workorder_id])
+      @packaging = Packaging.find_by(product_id: @workorder.product_id)
+      @machine = @workorder.machine
+      @scale = @machine&.scales&.first
       @allocated_product = AllocatedProduct.new(allocated_product_params)
       @allocated_product.save
     end

@@ -38,52 +38,49 @@
         <%= f.hidden_field :workorder_id, value: parent_workorder.id %>
         <%= f.hidden_field :product_id, value: association.component.id %>
 
-        <%= turbo_frame_tag 'weight_check', data: { controller: 'navigate' } do %>
           <div class="flex flex-row gap-4 justify-between items-center">
             <div class="flex flex-col">
               <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch'), selected: Batch.available.where(product_id: association.component.id).first }, class: 'select2 browser-default w-full', id: 'batch_allocated_product' %>
             </div>
+        <%= turbo_frame_tag 'weight_check', data: { controller: 'navigate' } do %>
             <div class="flex flex-col">
               <% association = @association if @association %>
               <% if @packaging.present? %>
                 <% required_quantity = association.proportion.to_f * @packaging.quantity %>
-                <%= f.hidden_field :quantity, value: required_quantity %>
-                <span class="text-center rounded bg-white dark:bg-darkelement text-xl"> <%= formatted_number(required_quantity.round(3)) %> </span>
-              <% else %>
-                <span class="text-center rounded bg-white dark:bg-darkelement text-xl"> <%= f.number_field :quantity, value: association.unallocated_component_quantity(parent_workorder).round(3), step: 'any', class: 'w-6 p-2 border rounded-md' %> </span>
+                <%= f.hidden_field :quantity, value: @scale_weight %>
+                <span class="inline-block text-center px-3 py-1 rounded bg-white dark:bg-darkelement text-xl" style="border: 1px solid black;"><%= formatted_number(required_quantity.round(3)) %> </span>
+              <% elsif required_quantity %>
+                <span class="inline-block text-center px-3 py-1 rounded bg-white dark:bg-darkelement text-xl" style="border: 1px solid black;"><%= formatted_number(required_quantity.round(3)) %> </span>
               <% end %>
             </div>
             <div>
-              <% if @weight_status.nil? %>
-                <%= f.submit t('.create'), class: 'btn', data: { turbo: false } %>
-              <% elsif @weight_status %>
-                <%= f.submit t('.create'), class: 'btn', data: { turbo: false } %>
-              <% else %>
-                <%= f.submit t('.create'), class: 'btn bg-gray-400 cursor-not-allowed', data: { turbo: false }, disabled: true %>
+              <% if @scale %> <!-- machine connected to a scale -->
+                <% if @weight_status %> <!-- machine connected to a scale and weight accepted -->
+                  <%= f.submit t('.create'), class: 'btn', data: { turbo: false } %>
+                <% end %>
+                <% else %> <!-- machine not connected to any scale, normal case -->
+                <%= f.submit t('.create'), class: 'btn', data: { turbo: false } %> 
               <% end %>
             </div>
             <div>
             <% if @machine %>
               <%= form_with(model: @model, local: true) do |f| %>
-                <% if @weight_status.nil? %>
+                <% if @weight_status.nil? %> <!-- weight not accepted-->
                   <div id="verify_weight_button">
                     <%= f.button t('.verify_weight'), class: 'btn', id: 'verify_weight_submit', type: 'button', data: { action: 'click->navigate#on', url: production_operator_scanner_manufacturing_workorder_path(@workorder), required_quantity: required_quantity, association_id: association.id } if @scale&.url? %>
                   </div>
-                  <button class="btn-floating green hide" id="btn_green"><i class="material-icons">check</i></button>
-                  <button class="btn-floating red hide" id="btn_red"><i class="material-icons">close</i></button>
-                <% elsif @weight_status %>
+                <% elsif @weight_status %> <!-- weight accepted-->
                   <button class="btn-floating green" id="btn_green"><i class="material-icons">check</i></button>
-                  <button class="btn-floating red hide" id="btn_red"><i class="material-icons">close</i></button>
                   <br>
                   <br>
                   <div class="flex flex-row gap-4 right-10  text-center">
                     <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('required_quantity')%> </span> 
-                      <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= required_quantity %> </span>
-                    </div>
-                    <div class="flex flex-col">
                       <span class="text-xs mb-1 -mt-1"> <%= t('lower_bound')%> </span>
                       <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= @lower_bound %> </span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="text-xs mb-1 -mt-1"> <%= t('required_quantity')%> </span> 
+                      <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= required_quantity %> </span>
                     </div>
                     <div class="flex flex-col">
                       <span class="text-xs mb-1 -mt-1"> <%= t('upper_bound')%> </span>
@@ -96,9 +93,13 @@
                   </div>
                 <% else %>
                   <%= f.button t('.verify_weight'), class: 'btn', id: 'verify_weight_submit', type: 'button', data: { action: 'click->navigate#on', url: production_operator_scanner_manufacturing_workorder_path(@workorder), required_quantity: required_quantity, association_id: association.id } %>
-                  <button class="btn-floating green hide" id="btn_green"><i class="material-icons">check</i></button>
-                  <button class="btn-floating red" id="btn_red"><i class="material-icons">close</i></button> <%= t('.scale_not_stable')%>
-                  <br>
+                  <button class="btn-floating red" id="btn_red"><i class="material-icons">close</i></button>
+                  <div class="text-center">
+                    <div class="flex items-center justify-center p-1 ml-2 rounded bg-gray-200 dark:bg-darkelement border border-red-500">
+                      <%= icon('warning', class: 'h-6 w-6 mr-2') %> 
+                      <span><%= t('.incompatible_weight') %></span>
+                    </div>
+                  </div>
                   <br>
                   <div class="flex flex-row gap-4 right-10  text-center">
                     <div class="flex flex-col">

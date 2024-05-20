@@ -2591,7 +2591,7 @@ fr:
           allocated_products_exceed_required_quantity: La quantité allouée totale dépasse la quantité encore requise!
           confirm_delete: Etes vous sûre de vouloir supprimer l'allocation du lot à cet OF?
           create: Allouer
-          scale_not_stable: La balance n'est pas stable
+          incompatible_weight: Le poids mesuré est en dehors de la plage acceptable
           select_batch: Choisir Lot
           update: Modifier
           verify_weight: Vérifier le poids
@@ -3014,6 +3014,10 @@ fr:
       index:
         available_batches: Lots disponible
         unavailable_batches: Lots indisponible
+      print_qr:
+        an_error_has_been_occured: Une erreur s'est produite
+        label_printed_successfully: L'étiquette a été imprimée avec succès
+        printer_not_found: Printer not found
       show:
         batch_transactions: Tracabilité et Mouvements du Lot
     inventories:

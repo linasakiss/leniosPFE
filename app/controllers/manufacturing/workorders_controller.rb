@@ -20,12 +20,12 @@ module Manufacturing
 
       return unless params[:required_quantity]
 
-      response = Faraday.get(@scale.url, {}) if @scale.url
+      response = Faraday.get(@scale.url, {}, { 'Authorization' => 'Basic ZmM1Nzk0OTQtZjk1Yi00ZGQwLTk3OTktYTQ3YzliZmEwMGJiOkI3ZDFYRlc5Z2J4QTdTeXFjRm9TeXo4TEJKYUd5NG9mY3lHWnBqbXFDWThhZVh6TG5XZ1BZUWh4bGF0d1J4Ujg=' }) if @scale.url
 
       return false unless response # error connecting to scale
 
       response_body = Oj.load(response.body)
-      @scale_state = response_body['scale_state']
+      @scale_state = response_body['stab']
       @scale_weight = response_body['weight'].to_f
       if response_body['unit'] == 'g'
         @scale_weight /= 1000.0

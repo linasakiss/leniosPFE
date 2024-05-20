@@ -2591,7 +2591,7 @@ de:
           allocated_products_exceed_required_quantity: Die gesamte zugewiesene Menge übersteigt die noch benötigte Menge!
           confirm_delete: Sind sie sicher, dass Sie diese Zuweisung löschen möchten?
           create: Zuweisen
-          scale_not_stable: Skala nicht stabil
+          incompatible_weight: Das gemessene Gewicht liegt außerhalb des zulässigen Bereichs
           select_batch: Los/Charge Auswählen
           update: Ändern
           verify_weight: Prüfen Sie das Gewicht
@@ -3014,6 +3014,10 @@ de:
       index:
         available_batches: Verfügbare Chargen
         unavailable_batches: nicht verfügbare Chargen
+      print_qr:
+        an_error_has_been_occured: Es ist ein Fehler aufgetreten
+        label_printed_successfully: Etikett erfolgreich gedruckt
+        printer_not_found: Printer not found
       show:
         batch_transactions: Chargenrückverfolgung
     inventories:

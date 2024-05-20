@@ -159,7 +159,11 @@ Rails.application.routes.draw do
 
       resources :warehouses_products, only: [:destroy]
 
-      resources :batches, only: %i[index show]
+      resources :batches, only: %i[index show] do
+        member do
+          get 'print_qr'
+        end
+      end
 
       resources :allocated_products, only: %i[create update destroy]
     end

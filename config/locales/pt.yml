@@ -2591,7 +2591,7 @@ pt:
           allocated_products_exceed_required_quantity: A quantidade total alocada excede a quantidade ainda necessária!
           confirm_delete: Tem certeza de que deseja excluir a alocação de lote para este OF?
           create: distribuir
-          scale_not_stable: Escala não estável
+          incompatible_weight: O peso medido está fora do intervalo aceitável
           select_batch: Escolher Lote
           update: Editar
           verify_weight: Verificar o peso
@@ -3014,6 +3014,10 @@ pt:
       index:
         available_batches: Lotes disponíveis
         unavailable_batches: Lotes não disponíveis
+      print_qr:
+        an_error_has_been_occured: ocorreu um erro
+        label_printed_successfully: etiqueta impressa com sucesso
+        printer_not_found: Printer not found
       show:
         batch_transactions: Rastreabilidade e Movimentos do Lote
     inventories:

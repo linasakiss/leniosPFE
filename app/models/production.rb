@@ -186,6 +186,10 @@ class Production < ApplicationRecord
     "#{operation&.product&.name || product&.name} - #{operation&.name}"
   end
 
+  def details
+    "#{number} || #{operation&.product&.name || product&.name} - #{operation&.name}"
+  end
+
   def enqueue_labor_time_calculation
     return unless operator_allocations.any?
 

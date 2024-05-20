@@ -12,7 +12,7 @@
 
           <div class="row center">  
             <%= form_with(model: @packaging_operator, url: add_packaging_operator_view_path(@machine.id), method: :patch, remote: true, html: { id: 'packaging_form' }) do |f| %>
-              <%= f.collection_select :production_ids, Production.all, :id, :name, { prompt: true, selected: @production_ids }, class: 'select2 browser-default w-48', required: true, multiple: true, data: { action: 'change->navigate#to', url: add_batches_manufacturing_workorder_path(@workorder, machine_id: @workorder.machine), param_key: 'production_ids' } %>
+              <%= f.collection_select :production_ids, Production.all.order(date: :desc), :id, :details, { prompt: true, selected: @production_ids }, class: 'select2 browser-default w-48', required: true, multiple: true, data: { action: 'change->navigate#to', url: add_batches_manufacturing_workorder_path(@workorder, machine_id: @workorder.machine), param_key: 'production_ids' } %>
             <% end %>
             <br>
             <div id="packaging_icons">

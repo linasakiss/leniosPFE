@@ -236,7 +236,8 @@ module Manufacturing
         product: batch.product,
         quantity: batch.quantity,
         transaction_type: 'in',
-        transactorable: batch,
+        transactorable: current_user,
+        batch: batch,
         date: Time.zone.now,
         note: "Incoming inventory from packaging batch ##{batch.number}"
       )
