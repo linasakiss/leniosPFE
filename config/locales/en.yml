@@ -1394,7 +1394,7 @@ en:
         delete: Delete
         edit: Edit
       index:
-        add_quality_defect: Add quality control criteria criteria
+        add_quality_defect: Add quality control criteria
         no_quality_defect_found: No quality control criteria found
         panel_heading: List of quality control criterias
       new:

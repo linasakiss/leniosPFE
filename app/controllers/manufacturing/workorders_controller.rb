@@ -195,11 +195,13 @@ module Manufacturing
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
 
       @boms = @workorder.product&.boms&.active_bom
-      selected_bom = if @boms&.active_bom&.count&. > 1
-                       @workorder.product&.default_bom
-                     else
-                       @boms.active_bom&.first
-                     end
+      selected_bom =  if @workorder.bom
+                        @workorder.bom
+                      elsif @boms&.active_bom&.count&. > 1
+                        @workorder.product&.default_bom
+                      else
+                        @boms.active_bom&.first
+                      end
       @production.bom = selected_bom if @production.bom.nil?
 
       if params[:bom_id]
