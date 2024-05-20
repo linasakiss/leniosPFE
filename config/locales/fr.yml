@@ -442,7 +442,7 @@ fr:
         global: Déchet Produit / Machine
         non_conformity: Non Conformité Produit
         product: Article
-        quality_defect: Défaut de qualité
+        quality_defect: critères de contrôle de la qualité
         quantity: Qté Déchet
         scrap_quantity: Qté. Chute
         type: Type
@@ -895,8 +895,8 @@ fr:
       quality: Qualité
       quality_defects:
         edit: Modifier
-        index: Défauts de qualité
-        new: Nouveau défaut de qualité
+        index: Critères de contrôle de la qualité
+        new: Nouveau critères de contrôle de la qualité
       sensor: capteur
       shifts:
         index: Postes / Shifts
@@ -1095,13 +1095,12 @@ fr:
         Quality: Quality
         add_quality_control: Add quality control
         back: Back
-        control_type: Control type
         name: Name
       nested_machines_form:
         add_machine: Ajouter Station
         choose_machine: Choisir machine
       nested_quality_control_form:
-        choose_quality_defect: Choose quality defect
+        choose_quality_defect: Choose critères de contrôle de la qualité
         duration: Duration
         frequency_type: Frequency type
         quantity: Quantity
@@ -1381,28 +1380,30 @@ fr:
         notice: L'image de l'article a été actualisée avec succés
     quality_defects:
       create:
-        notice: Défauts de qualité a été crée avec succès
+        notice: Critères de contrôle de la qualité a été crée avec succès
       destroy:
         alert: Une Erreur a eu lieu
-        notice: Défauts de qualité supprimée avec succés
+        notice: Critères de contrôle de la qualité supprimée avec succés
       edit:
-        panel_heading: Modifier défaut de qualité
+        panel_heading: Modifier critères de contrôle de la qualité
       form:
+        btn_edit: Modifier critères de contrôle de la qualité
+        btn_new: Ajouter critères de contrôle de la qualité
         choose_color: Choisir la couleur
       header:
         delete: Supprimer
         edit: Modifier
       index:
-        add_quality_defect: Ajouter défaut de qualité
-        no_quality_defect_found: Aucun défaut de qualité trouvé
-        panel_heading: Liste des défauts de qualité
+        add_quality_defect: Ajouter critères de contrôle de la qualité
+        no_quality_defect_found: Aucun critères de contrôle de la qualité trouvé
+        panel_heading: Liste des critères de contrôle de la qualité
       new:
-        panel_heading: Ajouter défaut de qualité
+        panel_heading: Ajouter critères de contrôle de la qualité
       quality_defect:
-        confirmation_message: Etes vous sure de supprimer definitivement cet défaut de qualité?
+        confirmation_message: Etes vous sure de supprimer definitivement cet critères de contrôle de la qualité?
       update:
         alert: Une Erreur a eu lieu
-        notice: Le défaut de qualité a été mis à jour avec success!
+        notice: Le critères de contrôle de la qualité a été mis à jour avec success!
     scales:
       form:
         add_scale: Ajouter une balance
@@ -2165,7 +2166,7 @@ fr:
         custom_properties: Champs personnalisés
         downtime_issues: Types | Catégories d'arrêt
         product_categories: Catégories d'articles
-        quality_defects: Défauts de qualité
+        quality_defects: Critères de contrôle de la qualité
       sidenav_core:
         articles_overview: Articles
         board: Acceuil
@@ -2407,13 +2408,16 @@ fr:
         add_packaging: Ajouter Conditionnement
         add_packagings: Ajouter des Conditionnements
         add_production: " Ajouter une production"
+        all_part: Toute la partie
         back: Retour
         needed_material: Articles nécessaires
         stop_this_production: Arrêter cette production
         tooltip:
           cancel_production: Annuler/Arrêter la Production
           view_attached_file: voir le fichier joint
+        total: 'Total '
       quality_check_report:
+        back: Retour
         no_quality_check_found: Aucun contrôle de qualité n'a été effectué
         panel_heading: 'Rapport du '
       show:

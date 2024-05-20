@@ -1,5 +1,6 @@
 class QualityCheck < ApplicationRecord
   belongs_to :quality_defect
+  belongs_to :operation
   belongs_to :workorder
   belongs_to :product
   belongs_to :machine

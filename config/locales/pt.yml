@@ -442,7 +442,7 @@ pt:
         global: Produto / Máquina
         non_conformity: Produto não conforme
         product: Artigo
-        quality_defect: Quality defect
+        quality_defect: Critérios de controlo da qualidade
         quantity: Quantidade de Resíduos
         scrap_quantity: Qtd. Cair
         type: Tipo
@@ -895,8 +895,8 @@ pt:
       quality: Qualidad
       quality_defects:
         edit: Editar
-        index: Defeitos de qualidade
-        new: Novo defeito de qualidade
+        index: Critérios de controlo da qualidade
+        new: Novo Critérios de controlo da qualidade
       sensor: sensor
       shifts:
         index: Cargos / Turnos
@@ -1095,13 +1095,12 @@ pt:
         Quality: Quality
         add_quality_control: Add quality control
         back: Back
-        control_type: Control type
         name: Name
       nested_machines_form:
         add_machine: Adicionar estação
         choose_machine: Escolher máquina
       nested_quality_control_form:
-        choose_quality_defect: Choose quality defect
+        choose_quality_defect: Choose Critérios de controlo da qualidade
         duration: Duration
         frequency_type: Frequency type
         quantity: Quantity
@@ -1381,28 +1380,30 @@ pt:
         notice: A imagem do item foi atualizada com sucesso
     quality_defects:
       create:
-        notice: Defeitos de qualidade criada com sucesso!
+        notice: Critérios de controlo da qualidade criada com sucesso!
       destroy:
         alert: ocorreu um erro
-        notice: Defeitos de qualidade excluída com sucesso!
+        notice: Critérios de controlo da qualidade excluída com sucesso!
       edit:
-        panel_heading: Editar defeitos de qualidade
+        panel_heading: Editar Critérios de controlo da qualidade
       form:
+        btn_edit: Editar Critérios de controlo da qualidade
+        btn_new: Adicionar Critérios de controlo da qualidade
         choose_color: Escolher a cor
       header:
         delete: Excluir
         edit: Editar
       index:
-        add_quality_defect: Adicionar defeito de qualidade
-        no_quality_defect_found: Não foi encontrado qualquer defeito de qualidade
-        panel_heading: Lista de defeitos de qualidade
+        add_quality_defect: Adicionar Critérios de controlo da qualidade
+        no_quality_defect_found: Não foi encontrado qualquer Critérios de controlo da qualidade
+        panel_heading: Lista de Critérios de controlo da qualidade
       new:
-        panel_heading: Adicionar Defeitos de qualidade
+        panel_heading: Adicionar Critérios de controlo da qualidade
       quality_defect:
-        confirmation_message: Tem certeza de que deseja remover este defeitos de qualidade?
+        confirmation_message: Tem certeza de que deseja remover este Critérios de controlo da qualidade?
       update:
         alert: ocorreu um erro
-        notice: Defeitos de qualidade atualizado com sucesso!
+        notice: Critérios de controlo da qualidade atualizado com sucesso!
     scales:
       form:
         add_scale: Adicionar escala
@@ -2165,7 +2166,7 @@ pt:
         custom_properties: Os campos personalizados
         downtime_issues: Tipos de parada | Categorias
         product_categories: Categorias de artigos
-        quality_defects: Defeitos de qualidade
+        quality_defects: Critérios de controlo da qualidade
       sidenav_core:
         articles_overview: Itens
         board: Casa
@@ -2407,13 +2408,16 @@ pt:
         add_packaging: Adicionar Embalagem
         add_packagings: Adicionar embalagens
         add_production: " Adicionar produção"
+        all_part: toda a parte
         back: Voltar
         needed_material: Itens necessários
         stop_this_production: Pare esta produção
         tooltip:
           cancel_production: Cancelar/Parar Produção
           view_attached_file: Veja o arquivo anexado
+        total: 'Total '
       quality_check_report:
+        back: Voltar
         no_quality_check_found: No quality check found
         panel_heading: 'Report of '
       show:

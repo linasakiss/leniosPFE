@@ -692,6 +692,6 @@ class Production < ApplicationRecord
   end
 
   def assign_quality_defects
-    QualityCheck.where(machine_id: machine_id, product_id: product_id).where('created_at > ? AND created_at < ?', started_at, date).update_all(production_id: id)
+    QualityCheck.where(machine_id: machine_id, product_id: product_id, workorder_id: workorder_id, production_id: nil).update_all(production_id: id)
   end
 end

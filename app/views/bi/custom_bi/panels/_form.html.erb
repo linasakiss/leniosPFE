@@ -1,5 +1,5 @@
 <%= form_for [:bi, :custom_bi, :dashboard, @panel] do |f| %>
- <% if @panel.errors.any? %>
+  <% if @panel.errors.any? %>
         <div id="error_explanation">
             <h2><%= pluralize(@panel.errors.count, t('.error')) %> <%= t('.error_msg') %> </h2>
             <ul>

@@ -16,9 +16,14 @@ module Manufacturing
           operation_quality.operation_quality_controls.each do |quality|
             conforming_count = QualityCheck.where(conform: true, workorder_id: work.id, production_id: nil, quality_defect_id: quality.quality_defect_id).count
             non_conforming_count = QualityCheck.where(conform: false, workorder_id: work.id, production_id: nil, quality_defect_id: quality.quality_defect_id).count
-
+            value_count = QualityCheck.where(note: nil, workorder_id: work.id, production_id: nil, quality_defect_id: quality.quality_defect_id).count
             defect = quality.quality_defect
-            @names << { defect: defect, conforming_count: conforming_count, non_conforming_count: non_conforming_count }
+            quantity = quality.quantity
+            unit = quality.unit
+            duration = quality.duration
+            sample_quantity = quality.sample_quantity
+
+            @names << { defect: defect, conforming_count: conforming_count, non_conforming_count: non_conforming_count, value_count: value_count, quantity: quantity, unit: unit, duration: duration, sample_quantity: sample_quantity }
           end
         end
       end
@@ -33,12 +38,13 @@ module Manufacturing
         @quality_check.conform = false
       end
       @quality_check.dateTime = Time.zone.now
-      @quality_check.save!
+      @quality_check.save
       redirect_to action: :show
     end
 
     def quality_check_report
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
+      @operation_quality_control = OperationQualityControl.find_by(operation_id: params[:operation_id], quality_defect_id: @quality_defect)
 
       Workorder.where(machine_id: @machine).each do |work_check|
         @report_quality_check = QualityCheck.where(workorder_id: work_check.id, quality_defect_id: params[:quality_defect_id], production_id: nil)
@@ -223,7 +229,7 @@ module Manufacturing
     end
 
     def quality_check_params
-      params.require(:quality_check).permit(:note, :value, :conform, :workorder_id, :machine_id, :product_id, :quality_defect_id, :user_id)
+      params.require(:quality_check).permit(:note, :value, :conform, :workorder_id, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id)
     end
 
     def create_default_warehouse_transaction(batch, packaging)

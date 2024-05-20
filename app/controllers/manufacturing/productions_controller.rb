@@ -17,6 +17,7 @@ module Manufacturing
 
     def quality_check_report
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
+      @operation_quality_control = OperationQualityControl.find_by(operation_id: @production.operation.id, quality_defect_id: @quality_defect)
     end
 
     def deleted_productions

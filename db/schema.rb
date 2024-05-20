@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_05_07_092233) do
+ActiveRecord::Schema.define(version: 2024_05_20_073412) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -124,9 +124,9 @@ ActiveRecord::Schema.define(version: 2024_05_07_092233) do
     t.boolean "flat"
     t.boolean "non_conformity_consumable", default: false
     t.boolean "global_waste_consumable"
-    t.bigint "bom_id"
     t.string "reference"
     t.float "sequence"
+    t.bigint "bom_id"
     t.float "tolerance", default: 0.0
     t.index ["bom_id"], name: "index_associations_on_bom_id"
   end
@@ -290,6 +290,9 @@ ActiveRecord::Schema.define(version: 2024_05_07_092233) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -864,7 +867,7 @@ ActiveRecord::Schema.define(version: 2024_05_07_092233) do
     t.datetime "dateTime"
     t.boolean "conform"
     t.string "note"
-    t.string "value"
+    t.float "value"
     t.integer "production_id"
     t.bigint "quality_defect_id", null: false
     t.bigint "workorder_id", null: false
@@ -873,7 +876,9 @@ ActiveRecord::Schema.define(version: 2024_05_07_092233) do
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "operation_id", null: false
     t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
+    t.index ["operation_id"], name: "index_quality_checks_on_operation_id"
     t.index ["product_id"], name: "index_quality_checks_on_product_id"
     t.index ["quality_defect_id"], name: "index_quality_checks_on_quality_defect_id"
     t.index ["user_id"], name: "index_quality_checks_on_user_id"
@@ -1250,6 +1255,7 @@ ActiveRecord::Schema.define(version: 2024_05_07_092233) do
   add_foreign_key "products", "product_categories"
   add_foreign_key "products", "warehouses", column: "default_warehouse_id"
   add_foreign_key "quality_checks", "machines"
+  add_foreign_key "quality_checks", "operations"
   add_foreign_key "quality_checks", "products"
   add_foreign_key "quality_checks", "quality_defects"
   add_foreign_key "quality_checks", "users"

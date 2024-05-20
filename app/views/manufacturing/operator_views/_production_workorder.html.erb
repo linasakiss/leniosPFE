@@ -55,17 +55,27 @@
   <% end %>
   <div class="grid grid-cols-5 gap-5 p-2">
     <% @names.each do |item| %>
+
       <div class="panel">
-        <div class="panel-heading flex">
-          <div class="w-4 h-4 justify-center flex-none rounded-full -ml-2" style="background-color:<%= item[:defect].color %>;"></div>
-
-          <h4 class="justify-self-center flex-grow"><%= item[:defect].name %></h4>
-
-          <div class="justify-self-end pr-2">
-            <%= link_to icon('visibility'), quality_check_report_operator_view_path(@machine.id, item[:defect].id, workorder_id: workorder.id), class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>
+        <div class="panel-heading ">
+          <div class="flex">
+            <div class="w-4 h-4 justify-center flex-none rounded-full -ml-2" style="background-color:<%= item[:defect].color %>;"></div>
+            <h4 class="justify-self-center flex-grow"><%= item[:defect].name %></h4>
+            <div class="justify-self-end pr-2">
+              <%= link_to icon('visibility'), quality_check_report_operator_view_path(@machine.id, item[:defect].id, workorder_id: workorder.id, operation_id: workorder.data["current_operation_id"]), class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>
+            </div>
+          </div>
+          <div class="bg-blue-700/25 shadow-md text-slate-700 font-bold py-1 mr-6 rounded justify-self-center">
+            <% if item[:duration] %>
+              <%= float_to_duration(item[:duration]) %> / <%= item[:sample_quantity] %>
+            <% elsif item[:quantity] %>
+              <%=  formatted_number(item[:quantity])  %> <%= item[:unit] %>/ <%= item[:sample_quantity] %>
+            <% else %>
+              <%= t('.all_part') %>
+            <% end %>
           </div>
         </div>
-
+          
         <div class="panel-body -mt-10">
           <% if  item[:defect].quality_defect_type == "conformity"%>
             <div class="flex items-center justify-center mt-4">
@@ -78,7 +88,6 @@
                     <%= qualityCheck_field.label :note, action:"active" %>
                     <%= qualityCheck_field.text_field :note %>
                   </div>
-
                   <%= item[:non_conforming_count] %>
                   <%= qualityCheck_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
 
@@ -87,6 +96,7 @@
                   <%= qualityCheck_field.hidden_field :machine_id, value: @machine.id%>
                   <%= qualityCheck_field.hidden_field :product_id, value: workorder.product&.id%>
                   <%= qualityCheck_field.hidden_field :quality_defect_id, value: item[:defect].id%>
+                  <%= qualityCheck_field.hidden_field :operation_id, value: workorder.data["current_operation_id"]%>
                 <% end %>
               </div>
             </div>
@@ -94,10 +104,18 @@
           <% elsif item[:defect].quality_defect_type == "value"%>
 
             <%= form_with(model: QualityCheck.new, url: create_quality_operator_view_path(machine_id: @machine.id)) do |qualityCheck_field| %>
-
-              <div class="input-field" >
-                <%= qualityCheck_field.label :value, action:"active" %>
-                <%= qualityCheck_field.text_field :value %>
+              <div class="flex pt-5">
+                <div class="input-field ">
+                  <%= qualityCheck_field.label :value, action:"active" %>
+                  <%= qualityCheck_field.text_field :value, required: true %>
+                </div>
+                <div class="pt-10 font-semibold"><%= item[:unit] %></div>           
+              </div>
+              <div class="font-medium bg-blue-600 -mx-4 py-1 text-gray-50">
+                <%= t('.total') %><%= item[:value_count] %>
+              </div>           
+              <div class="input-field ">
+                <%= qualityCheck_field.submit "submit", class: 'btn' %>
               </div>
 
               <%= qualityCheck_field.hidden_field :user_id, value: workorder.user&.id %>
@@ -105,16 +123,10 @@
               <%= qualityCheck_field.hidden_field :machine_id, value: @machine.id%>
               <%= qualityCheck_field.hidden_field :product_id, value: workorder.product&.id%>
               <%= qualityCheck_field.hidden_field :quality_defect_id, value: item[:defect].id%>
-
-              <div class="input-field ">
-                <%= qualityCheck_field.submit "submit", class: 'btn' %>
-              </div>
-
+              <%= qualityCheck_field.hidden_field :operation_id, value: workorder.data["current_operation_id"]%>
             <% end %>
-
           <% end %>
         </div>
-
       </div>
     <% end %>
   </div>

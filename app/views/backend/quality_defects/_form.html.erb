@@ -26,8 +26,11 @@
       </div>
 
     <div class="actions">
-        <%= f.submit class: 'btn' %>
+        <% if action_name == 'new' %>
+            <%= f.submit t('.btn_new'), class: 'btn' %>
+        <% elsif action_name == 'edit'%>
+            <%= f.submit t('.btn_edit'), class: 'btn' %>
+        <% end %>
     </div>
- 
     <br>
 <% end %>

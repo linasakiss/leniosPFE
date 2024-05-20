@@ -15,7 +15,7 @@
           </tr>
         </thead>
         <tbody>
-          <% @production.quality_checks.where(value: nil).each do |quality_check_conformity| %>
+          <% @production.quality_checks.where(value: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).each do |quality_check_conformity| %>
           <tr class="rounded <%= quality_check_conformity.conform ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
             <td class="uppercase font-bold text-white <%= quality_check_conformity.conform ? 'bg-green-500' : 'bg-red-500' %>"><%= quality_check_conformity.conform %></td>
             <td><%= quality_check_conformity.note.present? ? quality_check_conformity.note : "N/A" %></td>
@@ -33,9 +33,9 @@
           </tr>
         </thead>
         <tbody>
-          <% @production.quality_checks.where(conform: nil).each do |quality_check_value| %>
-            <tr>
-              <td><%= quality_check_value.value %></td>
+          <% @production.quality_checks.where(conform: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).each do |quality_check_value| %>
+            <tr class="rounded <%= (quality_check_value.value >= @operation_quality_control&.v_min) && (quality_check_value.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+              <td class="uppercase font-bold text-white <%= (quality_check_value.value >= @operation_quality_control.v_min) && (quality_check_value.value <= @operation_quality_control.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= quality_check_value.value %></td>
               <td><%= quality_check_value.dateTime.strftime("%Y-%m-%d")%> / <%= quality_check_value.dateTime.strftime("%H:%M:%S")%></td>
               <td><%= quality_check_value.user.full_name%></td>
             </tr>

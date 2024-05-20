@@ -41,14 +41,13 @@
           </thead>              
           <tbody>
             <% @report_quality_check.each do |qc| %>
-              <tr>
-                <td><%= qc.value %></td>
+              <tr class="rounded <%= (qc.value >= @operation_quality_control.v_min) && (qc.value <= @operation_quality_control.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+                <td class="uppercase font-bold text-white <%= (qc.value >= @operation_quality_control.v_min) && (qc.value <= @operation_quality_control.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.value %></td>
                 <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
                 <td><%= qc.user.full_name%></td>
               </tr>   
             <% end %>
           </tbody>
-
         <% end %>
       </table>
       <br>
@@ -59,5 +58,5 @@
       </div>
     <% end %>
   </div>
-
+  <%= link_to t('.back'), operator_view_path %>
 <% end %>

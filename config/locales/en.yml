@@ -442,7 +442,7 @@ en:
         global: Product / Machine
         non_conformity: Product Non Conformity
         product: Article
-        quality_defect: Quality defect
+        quality_defect: Quality control criteria
         quantity: Qty Waste
         scrap_quantity: Qty. Fall
         type: Type
@@ -895,8 +895,8 @@ en:
       quality: Quality
       quality_defects:
         edit: Edit
-        index: Quality defects
-        new: New quality defect
+        index: Quality control criteria
+        new: New Quality control criteria
       sensor: sensor
       shifts:
         index: Positions / Shifts
@@ -1095,13 +1095,12 @@ en:
         Quality: Quality
         add_quality_control: Add quality control
         back: Back
-        control_type: Control type
         name: Name
       nested_machines_form:
         add_machine: Add Station
         choose_machine: Choose machine
       nested_quality_control_form:
-        choose_quality_defect: Choose quality defect
+        choose_quality_defect: Choose quality control criteria
         duration: Duration
         frequency_type: Frequency type
         quantity: Quantity
@@ -1381,28 +1380,30 @@ en:
         notice: Item image has been successfully updated
     quality_defects:
       create:
-        notice: Quality defect created successfully!
+        notice: Quality control criteria created successfully!
       destroy:
         alert: An error has occurred
-        notice: Quality defect successfully destroyed!
+        notice: Quality control criteria successfully destroyed!
       edit:
-        panel_heading: Edit quality defect
+        panel_heading: Edit quality control criteria
       form:
+        btn_edit: Update quality control criteria
+        btn_new: New quality control criteria
         choose_color: Choose color
       header:
         delete: Delete
         edit: Edit
       index:
-        add_quality_defect: Add quality defect
-        no_quality_defect_found: No quality defect found
-        panel_heading: List of quality defects
+        add_quality_defect: Add quality control criteria criteria
+        no_quality_defect_found: No quality control criteria found
+        panel_heading: List of quality control criterias
       new:
-        panel_heading: Add quality defect
+        panel_heading: Add quality control criteria
       quality_defect:
-        confirmation_message: Are you sure you want to delete this quality defect?
+        confirmation_message: Are you sure you want to delete this quality control criteria?
       update:
         alert: An error has occurred
-        notice: Quality defect has been updated successfully!
+        notice: Quality control criteria has been updated successfully!
     scales:
       form:
         add_scale: Add scale
@@ -2165,7 +2166,7 @@ en:
         custom_properties: Custom fields
         downtime_issues: Downtime issues | Categories
         product_categories: Items Categories
-        quality_defects: Quality defects
+        quality_defects: Quality control criteria
       sidenav_core:
         articles_overview: Products / Items
         board: Home
@@ -2407,13 +2408,16 @@ en:
         add_packaging: Add packaging
         add_packagings: Add packagings
         add_production: " Add production"
+        all_part: All part
         back: Back
         needed_material: Necessary items
         stop_this_production: Stop this production
         tooltip:
           cancel_production: Cancel/Stop Production
           view_attached_file: see attached file
+        total: 'Total '
       quality_check_report:
+        back: Back
         no_quality_check_found: No quality check found
         panel_heading: 'Report of '
       show:

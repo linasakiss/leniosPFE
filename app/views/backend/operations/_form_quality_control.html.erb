@@ -1,14 +1,12 @@
 <%= form_for [@product, @bom, @operation], html: {class: 'container'} do |f| %>
-  <div class="grid grid-cols-2 gap-2 " >
+  <div class="grid grid-cols-2 gap-2" >
     <div class="input-field">
       <i class="material-icons prefix">bookmark_border</i>
       <%= f.label t('.name'), class: 'active' %>
       <%= f.text_field :name, required: true %>
     </div>
     <div class="input-field">
-      <i class="material-icons prefix">supervised_user_circle</i>
-      <%= f.label t('.control_type'), class: 'active' %>
-      <%= f.collection_select(:control_type, Operation.control_types.map {|control_type| [t("activerecord.attributes.operation.control_types.#{control_type.first}"), control_type.first]}, :last, :first, { prompt: t("activerecord.attributes.operation.control_types.select_a_control_type") }) %>
+      <%= f.collection_select(:control_type, Operation.control_types.map {|control_type| [t("activerecord.attributes.operation.control_types.#{control_type.first}"), control_type.first]}, :last, :first, { prompt: t("activerecord.attributes.operation.control_types.select_a_control_type") }, { required: true, class: 'browser-default'}) %>
     </div>
   </div>
 

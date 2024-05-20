@@ -3,6 +3,7 @@ class Operation < ApplicationRecord
   belongs_to :bom, optional: true
   has_many :operations_machines, dependent: :destroy
   has_many :operation_quality_controls, dependent: :destroy
+  has_many :quality_checks, dependent: :destroy
   has_one_attached :document
 
   validates :name, presence: true

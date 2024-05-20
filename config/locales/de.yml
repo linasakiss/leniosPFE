@@ -442,7 +442,7 @@ de:
         global: Produkt / Maschine
         non_conformity: Produkt Nichtkonformität
         product: Artikel
-        quality_defect: Qualitätsmangel
+        quality_defect: Kriterien für die Qualitätskontrolle
         quantity: Menge vermeidbarer Ausschuss
         scrap_quantity: Menge unvermeidbarer Ausschuss
         type: Type
@@ -895,8 +895,8 @@ de:
       quality: Qualität
       quality_defects:
         edit: Ändern
-        index: Qualitätsmängel
-        new: Neues Qualitätsmängel
+        index: Kriterien für die Qualitätskontrolle
+        new: Neues Kriterien für die Qualitätskontrolle
       sensor: Sensor
       shifts:
         index: Positionen / Schichten
@@ -1095,13 +1095,12 @@ de:
         Quality: Quality
         add_quality_control: Add quality control
         back: Back
-        control_type: Control type
         name: Name
       nested_machines_form:
         add_machine: Andere Arbeitstation
         choose_machine: Maschine auswählen
       nested_quality_control_form:
-        choose_quality_defect: Choose quality defect
+        choose_quality_defect: Choose Kriterien für die Qualitätskontrolle
         duration: Duration
         frequency_type: Frequency type
         quantity: Quantity
@@ -1381,28 +1380,30 @@ de:
         notice: Das Artikelbild wurde erfolgreich aktualisiert
     quality_defects:
       create:
-        notice: Qualitätsmangel erfolgreich erzeugt!
+        notice: Kriterien für die Qualitätskontrolle erfolgreich erzeugt!
       destroy:
         alert: Es ist ein Fehler aufgetreten
-        notice: Qualitätsmangel erfolgreich beseitigt!
+        notice: Kriterien für die Qualitätskontrolle erfolgreich beseitigt!
       edit:
-        panel_heading: Qualitätsmangel bearbeiten
+        panel_heading: Kriterien für die Qualitätskontrolle bearbeiten
       form:
-        choose_color: Qualitätsmangel bearbeiten
+        btn_edit: Kriterien für die Qualitätskontrolle bearbeiten
+        btn_new: Kriterien für die Qualitätskontrolle hinzufügen
+        choose_color: Kriterien für die Qualitätskontrolle bearbeiten
       header:
         delete: Löschen
         edit: bearbeiten
       index:
-        add_quality_defect: Qualitätsmangel hinzufügen
-        no_quality_defect_found: Kein Qualitätsmangel gefunden
-        panel_heading: Liste der Qualitätsmängel
+        add_quality_defect: Kriterien für die Qualitätskontrolle hinzufügen
+        no_quality_defect_found: Kein Kriterien für die Qualitätskontrolle gefunden
+        panel_heading: Liste der Kriterien für die Qualitätskontrolle
       new:
-        panel_heading: Qualitätsmangel hinzufügen
+        panel_heading: Kriterien für die Qualitätskontrolle hinzufügen
       quality_defect:
-        confirmation_message: Sind Sie sicher, dass Sie diesen Qualitätsmangel löschen wollen?
+        confirmation_message: Sind Sie sicher, dass Sie diesen Kriterien für die Qualitätskontrolle löschen wollen?
       update:
         alert: Es ist ein Fehler aufgetreten
-        notice: Der Qualitätsmangel wurde erfolgreich aktualisiert!
+        notice: Der Kriterien für die Qualitätskontrolle wurde erfolgreich aktualisiert!
     scales:
       form:
         add_scale: Skala hinzufügen
@@ -2165,7 +2166,7 @@ de:
         custom_properties: Personnalsierte Felder
         downtime_issues: Ursache für Ausfallzeit | Kategorien
         product_categories: Artikelkategorien
-        quality_defects: Qualitätsmängel
+        quality_defects: Kriterien für die Qualitätskontrolle
       sidenav_core:
         articles_overview: Artikeln
         board: Dashboard
@@ -2407,13 +2408,16 @@ de:
         add_packaging: Verpackung hinzufügen
         add_packagings: Verpackungen hinzufügen
         add_production: " Produktionsbericht hinzufügen"
+        all_part: Ganzer Teil
         back: Zurück
         needed_material: Benötigtes Material
         stop_this_production: Produktionsvorgang stoppen
         tooltip:
           cancel_production: Produktionsvorgang abbrechen
           view_attached_file: siehe angehängtes Dokument
+        total: 'Gesamt '
       quality_check_report:
+        back: zurück
         no_quality_check_found: Keine Qualitätsprüfung gefunden
         panel_heading: 'Bericht von '
       show:
