@@ -10,8 +10,8 @@ class ElectricityJob
 
   def perform
     @productions.each do |production|
-      electricity = production.consumed_electricity
-      production.update(consumed_electricity: electricity)
+      duration = production.duration
+      production.update(consumed_electricity: duration)
     end
   end
 
@@ -20,7 +20,7 @@ class ElectricityJob
   end
 
   def queue_name
-    'UpdateProductions'
+    'UPDATE_ELECTRICITY'
   end
 
   def enqueue(job)

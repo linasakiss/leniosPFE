@@ -106,7 +106,7 @@ class Odoo < Integration
 
   def on_workorder_update_callbacks(workorder)
     mo = Integrations::Odoo::Models::ManufacturingOrder.find(workorder.order.reference)
-    return if mo.state == 'done'
+    return if mo&.state == 'done'
 
     consumed_electricity = workorder.productions.sum(:consumed_electricity).to_f
     electricity_move_raw = mo.move_raws.select { |mv_r| mv_r if mv_r.product_uom[1] == 'KW' } if consumed_electricity
