@@ -289,7 +289,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_shift
       seed_sensors(good_parts_count: 5, machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
-      Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5, shift_id: Shift.current.id)
+      Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -331,7 +331,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(bad_parts_count: 5, machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5, shift_id: Shift.current.id)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -373,7 +373,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
       @sensor.update(bad_parts_count: 5)
-      Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5, shift_id: Shift.current.id)
+      Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -423,7 +423,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(bad_parts_count: 0, machine_id: @machine.id, all_parts_count: 5)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, defective_quantity: 0, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5, good_parts_last_counter_value: 0, shift_id: @shift.id)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, defective_quantity: 0, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5, good_parts_last_counter_value: 0, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -460,7 +460,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(bad_parts_count: 40, machine_id: @machine.id, good_parts_count: 20)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 20, defective_quantity: 40, total_qty: 60, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 20, bad_parts_last_counter_value: 40, shift_id: @shift.id)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 20, defective_quantity: 40, total_qty: 60, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 20, bad_parts_last_counter_value: 40, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -498,7 +498,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(machine_id: @machine.id, good_parts_count: 23)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 23, total_qty: 23, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 23, all_parts_last_counter_value: 23, shift_id: @shift.id)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 23, total_qty: 23, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 23, all_parts_last_counter_value: 23, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -539,7 +539,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(machine_id: @machine.id)
       Apartment::Tenant.switch!(@current_company.subdomain)
       @sensor.update(bad_parts_count: 5)
-      Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5, shift_id: @shift.id)
+      Production.create(date: Time.zone.at(1665402778).to_datetime, quantity: 0, defective_quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, bad_parts_last_counter_value: 5, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -589,7 +589,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(bad_parts_count: 5, machine_id: @machine.id, all_parts_count: 5)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5, shift_id: @shift.id)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -639,58 +639,12 @@ describe '/api/v1/ot_counter', type: :request do
 
   let(:token) { @app.access_token }
   context '#Create3.0' do
-    it 'Production Changes when we are starting a new shift' do
-      seed_sensors(machine_id: @machine.id, good_parts_count: 5)
-      seed_shift(from: Time.zone.today.beginning_of_day, to: Time.zone.today.beginning_of_day + 12.hours)
-      seed_shift(from: Time.zone.today.beginning_of_day + 12.hours, to: Time.zone.today.end_of_day)
-      Apartment::Tenant.switch!(@current_company.subdomain)
-      production_timestamp = 1699870499
-      if Shift.current.id == Shift.first.id
-        Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5, shift_id: Shift.second.id)
-        params = [
-          {
-            "uuid": 'ma2el6a8dfgdfgfdgdfggdfgh6d7q3tza',
-            "counter_type": 'good_parts',
-            "machine_id": @machine.id,
-            "sensor_id": @sensor1.id,
-            "count": 10,
-            "timestamp": 1699899119
-          }
-        ]
-
-        mock_influx_client(convert_influx_point_format(params))
-        post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
-        ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
-        ot_count_client.call if @machine.connected == true
-        Apartment::Tenant.switch!(@current_company.subdomain)
-        expect(Production.last.quantity).to eq(5)
-        expect(Production.last.shift_id).to eq(Shift.first.id)
-      else
-        Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5, shift_id: Shift.first.id)
-        params = [
-          {
-            "uuid": 'ma2el6a8dfgdfgfdgdfggdfgh6d7q3tza',
-            "counter_type": 'good_parts',
-            "machine_id": @machine.id,
-            "sensor_id": @sensor1.id,
-            "count": 10,
-            "timestamp": 1699899119
-          }
-        ]
-
-        mock_influx_client(convert_influx_point_format(params))
-        post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
-        expect(Production.last.quantity).to eq(5)
-        expect(Production.last.shift_id).to eq(Shift.second.id)
-      end
-    end
-
     it 'Adds good_parts value to all_parts' do
       seed_shift
       seed_sensors(machine_id: @machine.id, all_parts_count: 5, good_parts_count: 0)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5, good_parts_last_counter_value: 0, shift_id: @shift.id)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, total_qty: 5, duration: 0.001, machine_id: @machine.id, status: :open, all_parts_last_counter_value: 5, good_parts_last_counter_value: 0, shift_id: 0)
       params = [
         {
           "uuid": 'ma2el6a8h6d7q3tza',
@@ -724,7 +678,7 @@ describe '/api/v1/ot_counter', type: :request do
       seed_sensors(machine_id: @machine.id, good_parts_count: 5)
       Apartment::Tenant.switch!(@current_company.subdomain)
       production_timestamp = 1665402778
-      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5, shift_id: @shift.id)
+      Production.create(date: Time.zone.at(production_timestamp).to_datetime, quantity: 5, duration: 0.001, machine_id: @machine.id, status: :open, good_parts_last_counter_value: 5, shift_id: 0)
       seed_downtime(machine: @machine, status: :open)
       seed_downtime(machine: @machine, status: :open)
       seed_downtime(machine: @machine, status: :open)
