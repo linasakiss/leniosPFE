@@ -9,9 +9,11 @@ class ElectricityJob
   end
 
   def perform
+    Apartment::Tenant.switch!(subdomain)
+
     @productions.each do |production|
-      duration = production.duration
-      production.update(consumed_electricity: duration)
+      production.save_consumed_electricity
+      production.workorder&.on_update_integrations_callbacks
     end
   end
 
