@@ -3,13 +3,12 @@ class ElectricityJob
     @current_company_subdomain = subdomain
     Apartment::Tenant.switch!(subdomain)
 
-    @energy_data = Timeseries::OtEnergy.new(subdomain)
     @machine_id = machine_id
     @productions = Production.where(machine_id: @machine_id).where('DATE(created_at) = ?', Time.zone.today)
   end
 
   def perform
-    Apartment::Tenant.switch!(subdomain)
+    Apartment::Tenant.switch!(@current_company_subdomain)
 
     @productions.each do |production|
       production.save_consumed_electricity
