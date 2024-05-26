@@ -781,7 +781,7 @@ fr:
       add_packaging: Ajouter Embalage
       add_printer: Ajouter une imprimante
       add_scale: Ajouter une balance
-      add_sensor: Ajouter capteur
+      add_sensor: Ajouter un capteur
       app:
         edit: Modifier
         index: Liste des applications
@@ -1413,11 +1413,11 @@ fr:
         delete: Supprimer
         edit_scale: Modifier une balance
         machine: Machine
-        scales: Balences
+        scales: Balances
         url: Url
     sensors:
       form:
-        add_sensor: Ajouter capteur
+        add_sensor: Ajouter un capteur
       header:
         machine: Machine
         name: Nom
@@ -1426,10 +1426,10 @@ fr:
         status: Etat
         type: Type
       index:
-        add_sensor: Ajouter capteur
+        add_sensor: Ajouter un capteur
         machine_id: Id de la machine
         sensors: Capteurs
-        view_details: Voir la details
+        view_details: Voir les details
       sensor_charts:
         energy:
           title: Consommation d'énergie de
@@ -1437,7 +1437,7 @@ fr:
           title: Capteurs
       sensors_tabs:
         printers: Imprimantes
-        scales: Balences
+        scales: Balances
         sensors: Capteurs
       show:
         confirm: Confirmer
@@ -2652,6 +2652,8 @@ fr:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
         choose_collaborator: Choisir Opérateur / Équipe
+        choose_next_machine: Choisir la machine suivante
+        choose_next_operation: Choisir l'opération suivante
         choose_unit: Choisir unité
         close: Fermer
         custom_properties: Champs personnalisés
@@ -2679,6 +2681,7 @@ fr:
         add_production: Ajouter production
         choose_collaborator: Choisir un employé
         choose_machine: Choisir une machine
+        choose_operation: Choisir l'opération
         deadline: Delais
         delayed: En retard
         launch: Lancer

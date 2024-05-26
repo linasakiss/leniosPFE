@@ -2652,6 +2652,8 @@ pt:
         add_new_production_report: Adicionar um relatório de produção
         add_production: Adicionar produção
         choose_collaborator: Escolha Operador/Equipe
+        choose_next_machine: Escolha a próxima máquina
+        choose_next_operation: Escolha a próxima operação
         choose_unit: Escolher unidade
         close: Perto
         custom_properties: Os campos personalizados
@@ -2679,6 +2681,7 @@ pt:
         add_production: Adicionar produção
         choose_collaborator: Escolha um funcionário
         choose_machine: Escolha uma máquina
+        choose_operation: Escolha a operação
         deadline: Limite de tempo
         delayed: Tarde
         launch: Lançar

@@ -2652,6 +2652,8 @@ de:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen
         choose_collaborator: Maschinenbediener / Team auswählen
+        choose_next_machine: Wählen Sie die nächste Maschine
+        choose_next_operation: Wählen Sie den nächsten Vorgang
         choose_unit: Einheit wählen
         close: Schließen
         custom_properties: Benutzerdefinierte Felder
@@ -2679,6 +2681,7 @@ de:
         add_production: Produktion hinzufügen
         choose_collaborator: Wählen Sie einen Mitarbeiter
         choose_machine: Wählen Sie eine Maschine
+        choose_operation: Wählen Sie den Vorgang aus
         deadline: Verzögerungen
         delayed: Verspätet
         launch: Starten

@@ -82,6 +82,11 @@ module Manufacturing
                            .where(status: 4).first(15)
       @machines = Machine.undeleted_machine.order(:sort).all
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
+      return if params[:operation_id].blank?
+
+      @operation = Operation.find(params[:operation_id])
+      @operation_machines = @operation.machines.presence || Machine.all
+      @workorder = Workorder.find(params[:format])
     end
 
     def machine
@@ -175,8 +180,14 @@ module Manufacturing
 
     def add_production
       production = CustomPropertyDecorator.new(Production.new)
-      production.assign_attributes(production_params)
+      production.assign_attributes(production_params.except(:next_operation_id, :next_machine_id))
       if production.save
+        if production_params[:next_operation_id].present? && production_params[:next_machine_id].present?
+          @workorder = Workorder.find(production_params[:workorder_id])
+          current_data = @workorder&.data
+          current_data['current_operation_id'] = production_params[:next_operation_id]
+          @workorder.update_columns(machine_id: production_params[:next_machine_id], data: current_data)
+        end
         return redirect_to params[:back_url], notice: t('.success') if params[:back_url].present?
 
         redirect_to production_board_path, notice: t('.success')
@@ -203,7 +214,7 @@ module Manufacturing
                         @boms.active_bom&.first
                       end
       @production.bom = selected_bom if @production.bom.nil?
-
+      @machines = []
       if params[:bom_id]
 
         bom = Bom.find(params[:bom_id])
@@ -212,6 +223,11 @@ module Manufacturing
         @production.bom = bom
         @production.user = @user
         @boms = product.boms
+      end
+
+      if params[:next_operation_id].present?
+        @operation = Operation.find(params[:next_operation_id])
+        @machines = @operation.machines.presence || Machine.all
       end
       bom ||= selected_bom
       return unless bom
@@ -311,7 +327,7 @@ module Manufacturing
     end
 
     def workorder_params
-      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id, :defective_quantity, :parent_uuid)
+      params.require(:workorder).permit(:machine_id, :user_id, :quantity, :product_id, :internal, :order_id, :defective_quantity, :parent_uuid, :next_operation_id, :next_machine_id)
     end
 
     def production_params
@@ -333,6 +349,8 @@ module Manufacturing
         :unit_weight,
         :defective_weight,
         :global_waste,
+        :next_operation_id,
+        :next_machine_id,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
         consumed_articles_attributes: %i[id product_id quantity unit]
       ).merge!(

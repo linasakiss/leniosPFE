@@ -31,13 +31,13 @@ RSpec.describe 'sensor crud ', type: :system, js: true do
   end
   it 'View Sensor details' do
     visit sensors_path
-    click_on 'Voir la details'
+    click_on 'Voir les details'
     expect(page).to have_content(@sensor.name)
     expect(page).to have_content(@sensor.machine_id)
   end
   it 'edit Sensor details without machine_id & sensor_name' do
     visit sensors_path
-    click_on 'Voir la details'
+    click_on 'Voir les details'
     expect(page).to have_content(@sensor.name)
     expect(page).to have_content(@sensor.machine_id)
     click_on 'edit'
@@ -49,7 +49,7 @@ RSpec.describe 'sensor crud ', type: :system, js: true do
   end
   it 'edit Sensor details with machine_id & sensor_name' do
     visit sensors_path
-    click_on 'Voir la details'
+    click_on 'Voir les details'
     expect(page).to have_content(@sensor.name)
     expect(page).to have_content(@sensor.machine_id)
     click_on 'edit'
@@ -64,7 +64,7 @@ RSpec.describe 'sensor crud ', type: :system, js: true do
   end
   it 'delete sensor' do
     visit sensors_path
-    click_on 'Voir la details'
+    click_on 'Voir les details'
     expect(page).to have_content(@sensor.name)
     expect(page).to have_content(@sensor.machine_id)
     click_on 'delete'
