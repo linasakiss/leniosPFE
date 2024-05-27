@@ -6,6 +6,20 @@
   <%= t('.final_product') if warehouses_product.product.is_final_product %></td>
   <td><%= formatted_number(warehouses_product.quantity) %></td>
   <td>
+      <% if warehouses_product.product.dlc_alert_exists %>
+        <i class="material-icons prefix">timelapse</i>
+      <% end %>
+      <% if warehouses_product.product.stock_max_alert_exists %>
+        <i class="material-icons prefix">publish</i>
+      <% end %>
+      <% if warehouses_product.product.stock_min_alert_exists %>
+        <i class="material-icons prefix">download</i>
+      <% end %>
+      <% if !warehouses_product.product.dlc_alert_exists && !warehouses_product.product.stock_max_alert_exists && !warehouses_product.product.stock_min_alert_exists %>
+        <i class="material-icons prefix">check</i>
+      <% end %>
+   </td>   
+  <td>
     <%= link_to icon('add_box'), new_in_place_warehouse_transactions_path(
       warehouse_id: @warehouse.id,
       type: 'in',
@@ -20,4 +34,8 @@
   <td>
     <%= link_to icon('delete'), warehouses_product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
   </td>
+
+
+
+
 </tr>

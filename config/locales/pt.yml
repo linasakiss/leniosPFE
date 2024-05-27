@@ -320,6 +320,7 @@ pt:
         name: Sobrenome
         quantity: Quantia
         reference: Referência
+        status: Status
       quality:
         Notice: Notice
         Operator: Operador
@@ -391,6 +392,7 @@ pt:
         number: Número
       transaction:
         created_at: criou o
+        expires_at: expira em
         inbound_quantity: Entrada / Recepção
         note: Nota / conectado a
         order: Pedido / PO

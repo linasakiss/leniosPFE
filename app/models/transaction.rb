@@ -79,11 +79,18 @@ class Transaction < ApplicationRecord
     warehouse_product_quantity = WarehousesProduct.find_by(warehouse_id: warehouse.id, product_id: product.id)&.quantity.to_f
     warehouse_product_quantity += quantity if transaction_type == 'in'
     warehouse_product_quantity -= quantity if transaction_type == 'out'
-
     max_alert_changed = product.stock_max <= warehouse_product_quantity
     min_alert_changed = product.stock_min >= warehouse_product_quantity
+    if batch&.expiration_date.present? && product.lead_time.present?
+      alert_month = (batch&.expiration_date&.month&. - product.lead_time) % 12
+      current_month = Time.zone.now.month
+      dlc_alert_changed = current_month >= alert_month
+    else
+      dlc_alert_changed = false
+    end
     product.update(stock_max_alert_exists: max_alert_changed) if product.stock_max_alert_exists != max_alert_changed
     product.update(stock_min_alert_exists: min_alert_changed) if product.stock_min_alert_exists != min_alert_changed
+    product.update(dlc_alert_exists: dlc_alert_changed) if product.dlc_alert_exists != dlc_alert_changed
   end
 
   def system_lock_stock_postive_quantity

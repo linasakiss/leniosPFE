@@ -320,6 +320,7 @@ de:
         name: Bezeichnung
         quantity: Menge
         reference: Referenz
+        status: Status
       quality:
         Notice: Notice
         Operator: Operator
@@ -391,6 +392,7 @@ de:
         number: Nummer
       transaction:
         created_at: Erstellt am
+        expires_at: läuft ab um
         inbound_quantity: Wareneingang / Empfang
         note: Hinweis / verbunden mit
         order: Bestellung / PO

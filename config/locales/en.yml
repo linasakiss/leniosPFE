@@ -320,6 +320,7 @@ en:
         name: Name
         quantity: Quantity
         reference: Reference
+        status: Status
       quality:
         Notice: Notice
         Operator: Operator
@@ -391,6 +392,7 @@ en:
         number: Number
       transaction:
         created_at: Created at
+        expires_at: Expires at
         inbound_quantity: Entrance / Reception
         note: Note / connected to
         order: Order / PO
