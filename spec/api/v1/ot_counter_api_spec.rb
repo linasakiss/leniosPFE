@@ -700,5 +700,137 @@ describe '/api/v1/ot_counter', type: :request do
       expect(DowntimeCategory.last.name).to eq("GLD:'#{@machine.name}'")
       expect(DowntimeCategory.count).to eq(1)
     end
+
+    it 'Check shift changes and new productions' do
+      seed_shift(from: Time.zone.today.beginning_of_day, to: Time.zone.today.beginning_of_day + 8.hours)
+      seed_shift(from: Time.zone.today.beginning_of_day + 8.hours, to: Time.zone.today.beginning_of_day + 16.hours)
+      seed_shift(from: Time.zone.today.beginning_of_day + 16.hours, to: Time.zone.today.end_of_day)
+      seed_sensors(machine_id: @machine.id)
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      params = [
+        {
+          "uuid": 'ma2el6a8h6d7qsdqdsqdqdq3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 20,
+          "timestamp": 1716447038
+        },
+        {
+          "uuid": 'ma2el6a8h6d7qqsdqsdqsdqsd3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 25,
+          "timestamp": 1716447138
+        },
+        {
+          "uuid": 'ma2el6a8h6qdqdd7q3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 30,
+          "timestamp": 1716447238
+        },
+        {
+          "uuid": 'ma2el6qsdqsdqsdqsda8h6d7q3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 50,
+          "timestamp": 1716475838
+        },
+        {
+          "uuid": 'ma2el6xwcwcxwca8h6d7q3tza',
+          "counter_type": 'good_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 120,
+          "timestamp": 1716504638
+        }
+      ]
+
+      mock_influx_client(convert_influx_point_format(params))
+      post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+      ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
+      ot_count_client.call if @machine.connected == true
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      expect(Production.count).to eq(3)
+
+      expect(Production.first.quantity).to eq(35)
+      expect(Production.first.shift_id).to eq(1)
+
+      expect(Production.second.quantity).to eq(20)
+      expect(Production.second.shift_id).to eq(2)
+
+      expect(Production.last.quantity).to eq(70)
+      expect(Production.last.shift_id).to eq(3)
+    end
+
+    it 'Check shift changes and new productions bad parts' do
+      seed_shift(from: Time.zone.today.beginning_of_day, to: Time.zone.today.beginning_of_day + 8.hours)
+      seed_shift(from: Time.zone.today.beginning_of_day + 8.hours, to: Time.zone.today.beginning_of_day + 16.hours)
+      seed_shift(from: Time.zone.today.beginning_of_day + 16.hours, to: Time.zone.today.end_of_day)
+      seed_sensors(machine_id: @machine.id)
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      params = [
+        {
+          "uuid": 'ma2el6a8h6d7qsdqdsqdqdq3tza',
+          "counter_type": 'bad_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 20,
+          "timestamp": 1716447038
+        },
+        {
+          "uuid": 'ma2el6a8h6d7qqsdqsdqsdqsd3tza',
+          "counter_type": 'bad_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 25,
+          "timestamp": 1716447138
+        },
+        {
+          "uuid": 'ma2el6a8h6qdqdd7q3tza',
+          "counter_type": 'bad_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 30,
+          "timestamp": 1716447238
+        },
+        {
+          "uuid": 'ma2el6qsdqsdqsdqsda8h6d7q3tza',
+          "counter_type": 'bad_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 50,
+          "timestamp": 1716475838
+        },
+        {
+          "uuid": 'ma2el6xwcwcxwca8h6d7q3tza',
+          "counter_type": 'bad_parts',
+          "machine_id": @machine.id,
+          "sensor_id": @sensor1.id,
+          "count": 120,
+          "timestamp": 1716504638
+        }
+      ]
+
+      mock_influx_client(convert_influx_point_format(params))
+      post api_v1_create_ot_counter_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
+      ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
+      ot_count_client.call if @machine.connected == true
+      Apartment::Tenant.switch!(@current_company.subdomain)
+      expect(Production.count).to eq(3)
+
+      expect(Production.first.defective_quantity).to eq(35)
+      expect(Production.first.shift_id).to eq(1)
+
+      expect(Production.second.defective_quantity).to eq(20)
+      expect(Production.second.shift_id).to eq(2)
+
+      expect(Production.last.defective_quantity).to eq(70)
+      expect(Production.last.shift_id).to eq(3)
+    end
   end
 end
