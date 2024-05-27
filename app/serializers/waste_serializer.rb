@@ -1,5 +1,5 @@
 class WasteSerializer < ActiveModel::Serializer
-  attributes :reference, :quantity, :unit, :waste_type, :created_at, :product_ref, :production_number, :workorder_ref
+  attributes :id, :reference, :quantity, :unit, :waste_type, :created_at, :product_ref, :production_number, :workorder_ref
 
   delegate :workorders, to: :object
 
