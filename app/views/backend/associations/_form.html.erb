@@ -119,19 +119,24 @@
 
 		<br>
 		<div class="row">
-			<div class="input-field col s5">
+			<div class="input-field col s3">
 				<%= f.label :proportion, id: 'proportion-label', class: 'active' %>
 				<%= f.number_field :proportion, id: 'proportion', step: :any, required: true, value: @association.proportion || 1 %>
 			</div>
 
 			<div class="input-field col s3">
 				<%= f.label :unit, class: 'active' %>
-				<%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s)%>
+				<%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s) %>
 			</div>
 
-			<div class="input-field col s4">
+			<div class="input-field col s3">
 				<%= f.label :tolerance, class: 'active' %>
 				<%= f.number_field :tolerance, value: f.object.tolerance || 0, step: :any %>
+			</div>
+
+			<div class="input-field col s3">
+				<%= f.label :order, class: 'active' %>
+				<%= f.number_field :order, value: f.object.order %>
 			</div>
 		</div>
 		<div class="row">
