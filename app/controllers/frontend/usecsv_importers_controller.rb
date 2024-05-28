@@ -27,6 +27,7 @@ module Frontend
       end
 
       result = Product.insert_all(valid_products) if valid_products.present?
+      result.each { |p| p.boms.create(name: p.name) }
       logger.info result
       render json: {}, status: :ok
     end

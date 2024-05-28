@@ -81,11 +81,12 @@ module Manufacturing
                            .order(updated_at: :desc)
                            .where(status: 4).first(15)
       @machines = Machine.undeleted_machine.order(:sort).all
+      @operation_machines = @machines
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
       return if params[:operation_id].blank?
 
       @operation = Operation.find(params[:operation_id])
-      @operation_machines = @operation.machines.presence || Machine.all
+      @operation_machines = @operation.machines.presence || Machine.all.undeleted_machine
       @workorder = Workorder.find(params[:format])
     end
 
