@@ -8,6 +8,8 @@ class Serverless < Integration
     production_updated_web_hook_url String, default: ''
     waste_created_web_hook_url String, default: ''
     waste_updated_web_hook_url String, default: ''
+    operating_time_created_web_hook_url String, default: ''
+    operating_time_updated_web_hook_url String, default: ''
     authorization String, default: ''
   end
 
@@ -58,6 +60,10 @@ class Serverless < Integration
   def on_waste_update_callbacks(object)
     Faraday.post(waste_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WasteSerializer }).to_json, headers) if waste_updated_web_hook_url.present?
   end
+
+  def on_operating_time_created_callbacks(object); end
+
+  def on_operating_time_updated_callbacks(object); end
 
   def on_waste_destroy_callbacks(object); end
 

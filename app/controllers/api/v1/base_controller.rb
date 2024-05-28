@@ -43,7 +43,9 @@ module Api
           :close_workorder_web_hook_url,
           :waste_created_web_hook_url,
           :waste_updated_web_hook_url,
-          :waste_destroyed_web_hook_url
+          :waste_destroyed_web_hook_url,
+          :operating_time_created_web_hook_url,
+          :operating_time_updated_web_hook_url
         )
       end
     end
