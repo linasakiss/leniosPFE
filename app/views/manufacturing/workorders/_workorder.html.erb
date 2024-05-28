@@ -153,7 +153,7 @@
             </div>
             <div class="input-field">
               <i class="material-icons prefix">settings_applications</i>
-              <%= f.collection_select :machine_id, (params[:operation_id].presence ? @operation_machines : workorder.current_operation&.machines), :id, :name, { prompt: t('.choose_machine')}, required: true %>
+              <%= f.collection_select :machine_id, (params[:operation_id].presence ? @operation_machines : workorder.current_operation&.machines || @operation_machines ), :id, :name, { prompt: t('.choose_machine')}, required: true %>
             </div>
           <% end %>
           <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
