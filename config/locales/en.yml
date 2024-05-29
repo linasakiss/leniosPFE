@@ -1626,6 +1626,7 @@ en:
         form:
           error: Error
           error_msg: prohibited this dashboard from being saved
+          name: Name
         index:
           confirm_delete: Are you sure you want to remove this Dashboard?
           delete: Delete
@@ -1655,6 +1656,7 @@ en:
           error: Error
           error_msg: prohibited this panel from being saved
           panel_length: Panel Length
+          title: Title
         new:
           add_panel: add a panel
           back: Return
@@ -1665,6 +1667,9 @@ en:
         update:
           alert: An error has occurred.
           notice: Panel has been successfully updated
+      shared:
+        navigation:
+          add_dashboard: Add Dashboard
     goals:
       create:
         notice: Objective successfully added

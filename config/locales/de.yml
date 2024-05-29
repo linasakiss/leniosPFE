@@ -1626,6 +1626,7 @@ de:
         form:
           error: Problem
           error_msg: die Speicherung dieses dashboards untersagt
+          name: Name
         index:
           confirm_delete: Möchten Sie dieses Dashboard wirklich entfernen ?
           delete: Entfernen
@@ -1655,6 +1656,7 @@ de:
           error: Problem
           error_msg: die Speicherung dieses Panels untersagt
           panel_length: Plattenlänge
+          title: Titel
         new:
           add_panel: Fügen Sie eine Tafel hinzu
           back: Rückmeldung
@@ -1665,6 +1667,9 @@ de:
         update:
           alert: Ein Problem ist aufgetreten
           notice: Ziel wurde erfolgreich bearbeitet
+      shared:
+        navigation:
+          add_dashboard: Dashboard hinzufügen
     goals:
       create:
         notice: Ziel wurde erfolgreich hinzugefügt

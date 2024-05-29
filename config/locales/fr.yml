@@ -444,7 +444,7 @@ fr:
         global: Déchet Produit / Machine
         non_conformity: Non Conformité Produit
         product: Article
-        quality_defect: critères de contrôle de la qualité
+        quality_defect: critères de contrôle qualité
         quantity: Qté Déchet
         scrap_quantity: Qté. Chute
         type: Type
@@ -803,7 +803,7 @@ fr:
       custom_bi:
         dashboards:
           edit: Modifier
-          new: Nouveau Dashboard
+          new: Nouveau tableau de bord
         panels:
           edit: Modifier
           new: Nouveau Panel
@@ -897,8 +897,8 @@ fr:
       quality: Qualité
       quality_defects:
         edit: Modifier
-        index: Critères de contrôle de la qualité
-        new: Nouveau critères de contrôle de la qualité
+        index: Critères de contrôle qualité
+        new: Nouveau critères de contrôle qualité
       sensor: capteur
       shifts:
         index: Postes / Shifts
@@ -1102,7 +1102,7 @@ fr:
         add_machine: Ajouter Station
         choose_machine: Choisir machine
       nested_quality_control_form:
-        choose_quality_defect: Choose critères de contrôle de la qualité
+        choose_quality_defect: Choose critères de contrôle qualité
         duration: Duration
         frequency_type: Frequency type
         quantity: Quantity
@@ -1382,30 +1382,30 @@ fr:
         notice: L'image de l'article a été actualisée avec succés
     quality_defects:
       create:
-        notice: Critères de contrôle de la qualité a été crée avec succès
+        notice: Critères de contrôle qualité a été crée avec succès
       destroy:
         alert: Une Erreur a eu lieu
-        notice: Critères de contrôle de la qualité supprimée avec succés
+        notice: Critères de contrôle qualité supprimée avec succés
       edit:
-        panel_heading: Modifier critères de contrôle de la qualité
+        panel_heading: Modifier critères de contrôle qualité
       form:
-        btn_edit: Modifier critères de contrôle de la qualité
-        btn_new: Ajouter critères de contrôle de la qualité
+        btn_edit: Modifier critères de contrôle qualité
+        btn_new: Ajouter critères de contrôle qualité
         choose_color: Choisir la couleur
       header:
         delete: Supprimer
         edit: Modifier
       index:
-        add_quality_defect: Ajouter critères de contrôle de la qualité
-        no_quality_defect_found: Aucun critères de contrôle de la qualité trouvé
-        panel_heading: Liste des critères de contrôle de la qualité
+        add_quality_defect: Ajouter critères de contrôle qualité
+        no_quality_defect_found: Aucun critères de contrôle qualité trouvé
+        panel_heading: Liste des critères de contrôle qualité
       new:
-        panel_heading: Ajouter critères de contrôle de la qualité
+        panel_heading: Ajouter critères de contrôle qualité
       quality_defect:
-        confirmation_message: Etes vous sure de supprimer definitivement cet critères de contrôle de la qualité?
+        confirmation_message: Etes vous sure de supprimer definitivement cet critères de contrôle qualité?
       update:
         alert: Une Erreur a eu lieu
-        notice: Le critères de contrôle de la qualité a été mis à jour avec success!
+        notice: Le critères de contrôle qualité a été mis à jour avec success!
     scales:
       form:
         add_scale: Ajouter une balance
@@ -1616,30 +1616,31 @@ fr:
     custom_bi:
       dashboards:
         create:
-          notice: Dashboard ajoutée avec succès
+          notice: Tableau de bord ajoutée avec succès
         destroy:
           alert: Une erreur est produite
-          notice: Dashboard supprimé
+          notice: Tableau de bord supprimé
         edit:
           back: Retour
-          edit_dashboard: Editer Dashboard
+          edit_dashboard: Editer tableau de bord
         form:
           error: Erreur
-          error_msg: a empêché l'enregistrement de ce dashboard
+          error_msg: a empêché l'enregistrement de ce tableau de bord
+          name: Nom
         index:
-          confirm_delete: Êtes vous sûre de vouloir supprimer ce Dashboard?
+          confirm_delete: Êtes vous sûre de vouloir supprimer ce Tableau de bord?
           delete: Supprimer
           edit: Modifier
-          no_dashboard_found: Aucun Dashboard trouvé
-          panel_heading: Liste des Dashbords
+          no_dashboard_found: Aucun tableau de bord trouvé
+          panel_heading: Liste des tableaux de bord
         new:
-          add_dashboard: Ajouter Dashboard
+          add_dashboard: Ajouter tableau de bord
           back: Retour
         show:
           add_panel: Ajouter Panel
         update:
           alert: Une erreur est produite
-          notice: Dashboard est mis a jour avec succés
+          notice: Tableau de bord est mis a jour avec succés
       panels:
         create:
           notice: Panel ajoutée avec succès
@@ -1650,11 +1651,12 @@ fr:
           add_panel: Editer Panel
           back: Retour
         form:
-          choose_length: Choisir la longueur du panneau
+          choose_length: Choisir la longueur du panel
           choose_panel: Choisir le Panel
           error: Erreur
           error_msg: a empêché l'enregistrement de ce Panel
-          panel_length: Longueur du panneau
+          panel_length: Longueur du panel
+          title: Titre
         new:
           add_panel: Ajouter un panel
           back: Retour
@@ -1665,6 +1667,9 @@ fr:
         update:
           alert: Une erreur est produite
           notice: Panel mis a jour avec succès
+      shared:
+        navigation:
+          add_dashboard: Ajouter un tableau de bord
     goals:
       create:
         notice: Objectif ajouté avec succés
@@ -2168,7 +2173,7 @@ fr:
         custom_properties: Champs personnalisés
         downtime_issues: Types | Catégories d'arrêt
         product_categories: Catégories d'articles
-        quality_defects: Critères de contrôle de la qualité
+        quality_defects: Critères de contrôle qualité
       sidenav_core:
         articles_overview: Articles
         board: Acceuil

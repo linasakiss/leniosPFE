@@ -20,7 +20,7 @@ RSpec.describe 'Dashboard', type: :system, js: true do
     fill_in 'dashboard_name', with: 'Dashboard 1'
     click_button 'commit'
 
-    expect(page).to have_content('Dashboard ajoutée avec succès')
+    expect(page).to have_content('Tableau de bord ajoutée avec succès')
 
     expect(page).to have_content('Dashboard 1')
   end
@@ -34,7 +34,7 @@ RSpec.describe 'Dashboard', type: :system, js: true do
     click_link 'edit'
     fill_in 'dashboard_name', with: 'Dashboard 2'
     click_button 'commit'
-    expect(page).to have_content('Dashboard est mis a jour avec succés')
+    expect(page).to have_content('Tableau de bord est mis a jour avec succés')
     expect(page).to have_content('Dashboard 2')
   end
 
@@ -43,6 +43,6 @@ RSpec.describe 'Dashboard', type: :system, js: true do
     accept_alert do
       click_on 'delete'
     end
-    expect(page).to have_content('Dashboard supprimé')
+    expect(page).to have_content('Tableau de bord supprimé')
   end
 end

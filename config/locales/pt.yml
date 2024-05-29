@@ -1626,6 +1626,7 @@ pt:
         form:
           error: Erro
           error_msg: proibiu este painéis de ser salvo
+          name: nome
         index:
           confirm_delete: Tem a certeza de que quer apagar este Painel de Controlo
           delete: Deletar
@@ -1655,6 +1656,7 @@ pt:
           error: Erro
           error_msg: proibiu este painel de ser salvo
           panel_length: Comprimento do painel
+          title: título
         new:
           add_panel: adicionar um painel
           back: volte
@@ -1665,6 +1667,9 @@ pt:
         update:
           alert: Ocorreu um erro.
           notice: Panel actualizado com sucesso
+      shared:
+        navigation:
+          add_dashboard: Adicionar painel de controlo
     goals:
       create:
         notice: Objetivo adicionado com sucesso

@@ -9,22 +9,12 @@ module Manufacturing
       @batch_group = BatchGroup.new
       @machine_workorders = Workorder.where(machine_id: @machine.id)
 
-      @names = []
-
       @machine_workorders.each do |work|
         work.product.operations.where(operation_type: 'quality_control').each do |operation_quality|
-          operation_quality.operation_quality_controls.each do |quality|
-            conforming_count = QualityCheck.where(conform: true, workorder_id: work.id, production_id: nil, quality_defect_id: quality.quality_defect_id).count
-            non_conforming_count = QualityCheck.where(conform: false, workorder_id: work.id, production_id: nil, quality_defect_id: quality.quality_defect_id).count
-            value_count = QualityCheck.where(note: nil, workorder_id: work.id, production_id: nil, quality_defect_id: quality.quality_defect_id).count
-            defect = quality.quality_defect
-            quantity = quality.quantity
-            unit = quality.unit
-            duration = quality.duration
-            sample_quantity = quality.sample_quantity
-
-            @names << { defect: defect, conforming_count: conforming_count, non_conforming_count: non_conforming_count, value_count: value_count, quantity: quantity, unit: unit, duration: duration, sample_quantity: sample_quantity }
-          end
+          @op_quality = operation_quality.operation_quality_controls
+          @conforming_count = QualityCheck.where(conform: true, production_id: nil)
+          @non_conforming_count = QualityCheck.where(conform: false, production_id: nil)
+          @value_count = QualityCheck.where(note: nil, production_id: nil)
         end
       end
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
