@@ -1102,16 +1102,18 @@ pt:
         add_machine: Adicionar estação
         choose_machine: Escolher máquina
       nested_quality_control_form:
+        all_part: Toda a parte
         choose_quality_defect: Choose Critérios de controlo da qualidade
         duration: Duration
         frequency_type: Frequency type
-        quantity: Quantity
+        quantity: Quantidade
         sample_quantity: Sample quantity
+        time: Tempo
         unity: Unity
         valeur_max: Valeur max
         valeur_min: Valeur min
       operation:
-        all_part: All part
+        all_part: Toda a parte
         confirm_delete: Tem a certeza que pretende eliminar esta operação?
         tooltip:
           delete_operation: Eliminar a operação

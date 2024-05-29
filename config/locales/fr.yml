@@ -1102,11 +1102,13 @@ fr:
         add_machine: Ajouter Station
         choose_machine: Choisir machine
       nested_quality_control_form:
+        all_part: Toute la partie
         choose_quality_defect: Choose critères de contrôle qualité
         duration: Duration
         frequency_type: Frequency type
-        quantity: Quantity
+        quantity: Quantité
         sample_quantity: Sample quantity
+        time: Temps
         unity: Unity
         valeur_max: Valeur max
         valeur_min: Valeur min

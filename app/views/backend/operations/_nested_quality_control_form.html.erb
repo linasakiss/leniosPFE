@@ -16,8 +16,9 @@
     </div>
     <div class="input-field col s12 m2">
       <%= f.label t('.frequency_type'), class: 'active' %>
-      <%= f.select :frequency_type, options_for_select([["Quantity", 1], ["Time", 2], ["all_part", 3]]), {class: 'select browser-default choice-select'}, name: "operation_quality_control[frequency_type]" %>
+      <%= f.select :frequency_type, options_for_select([[t('.quantity'), 1], [t('.time'), 2], [t('.all_part'), 3]], selected: f.object.frequency_type), {class: 'select browser-default choice-select' }, id: "operation_quality_control_frequency_type_#{f.index}"%>
     </div>
+    <%=  %>
 
     <div name="duration-partie">
       <div class="input-field col s12 m2">
@@ -54,20 +55,21 @@
 <script>
   $('select').formSelect();
   document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.operation-quality-input form').forEach(function(form) {
-    form.addEventListener('submit', function(event) {
-      event.preventDefault();
-      
-      var frequencyTypeField = form.querySelector('select[name="operation[operation_quality_controls_attributes][0][frequency_type]"]');
-      var selectedFrequencyType = frequencyTypeField.value;
+    document.querySelectorAll('.operation-quality-input form').forEach(function(form) {
+      form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        var frequencyTypeField = form.querySelector('select[id^="operation_quality_control_frequency_type_"]');
+        var selectedFrequencyType = frequencyTypeField.value;
 
-      var hiddenFrequencyTypeField = form.querySelector('input[name="operation[operation_quality_controls_attributes][0][frequency_type]"]');
-      hiddenFrequencyTypeField.value = selectedFrequencyType;
+        var hiddenFrequencyTypeField = form.querySelector('input[name="operation[operation_quality_controls_attributes][0][frequency_type]"]');
+        hiddenFrequencyTypeField.value = selectedFrequencyType;
 
-      form.submit();
+        form.submit();
+      });
     });
   });
-});
+
   function handleFrequencyTypeChange(selectField) {
     var selectedValue = selectField.value;
 
@@ -103,7 +105,7 @@
     }
   }
 
-  document.querySelectorAll("[name='operation_quality_control[frequency_type]']").forEach(function(selectField) {
+  document.querySelectorAll("[id^='operation_quality_control_frequency_type_']").forEach(function(selectField) {
     handleFrequencyTypeChange(selectField);
 
     selectField.addEventListener("change", function() {
@@ -112,48 +114,48 @@
   });
 
   document.querySelectorAll('.quality-defect-select').forEach(selectElement => {
-  selectElement.addEventListener('change', event => {
-    const index = event.target.getAttribute('data-index');
-    const selectedDefectId = event.target.value;
+    selectElement.addEventListener('change', event => {
+      const index = event.target.getAttribute('data-index');
+      const selectedDefectId = event.target.value;
 
-    const xhr = new XMLHttpRequest();
-    const url = `/quality_defects/${selectedDefectId}/quality_defect_type`;
+      const xhr = new XMLHttpRequest();
+      const url = `/quality_defects/${selectedDefectId}/quality_defect_type`;
 
-    xhr.open('GET', url);
-    xhr.onload = () => {
-      if (xhr.status === 200) {
-        const data = JSON.parse(xhr.responseText);
-        const valueField = document.getElementById(`value_field_${index}`);
+      xhr.open('GET', url);
+      xhr.onload = () => {
+        if (xhr.status === 200) {
+          const data = JSON.parse(xhr.responseText);
+          const valueField = document.getElementById(`value_field_${index}`);
 
-        if (data.quality_defect_type === 'value') {
-          valueField.style.display = 'block';
-          makeFieldsRequired(valueField.querySelectorAll('input[type="number"]'));
+          if (data.quality_defect_type === 'value') {
+            valueField.style.display = 'block';
+            makeFieldsRequired(valueField.querySelectorAll('input[type="number"]'));
+          } else {
+            valueField.style.display = 'none';
+            makeFieldsNotRequired(valueField.querySelectorAll('input[type="number"]'));
+          }
         } else {
-          valueField.style.display = 'none';
-          makeFieldsNotRequired(valueField.querySelectorAll('input[type="number"]'));
+          console.error('Erreur lors de la récupération des informations sur QualityDefect.');
         }
-      } else {
-        console.error('Erreur lors de la récupération des informations sur QualityDefect.');
-      }
-    };
-    xhr.send();
+      };
+      xhr.send();
+    });
   });
-});
 
-document.querySelectorAll('.quality-defect-select').forEach(selectElement => {
-  const event = new Event('change');
-  selectElement.dispatchEvent(event);
-});
-
-function makeFieldsRequired(fields) {
-  fields.forEach(field => {
-    field.required = true;
+  document.querySelectorAll('.quality-defect-select').forEach(selectElement => {
+    const event = new Event('change');
+    selectElement.dispatchEvent(event);
   });
-}
 
-function makeFieldsNotRequired(fields) {
-  fields.forEach(field => {
-    field.required = false;
-  });
-}
+  function makeFieldsRequired(fields) {
+    fields.forEach(field => {
+      field.required = true;
+    });
+  }
+
+  function makeFieldsNotRequired(fields) {
+    fields.forEach(field => {
+      field.required = false;
+    });
+  }
 </script>

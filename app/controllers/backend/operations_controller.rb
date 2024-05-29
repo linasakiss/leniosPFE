@@ -13,7 +13,6 @@ module Backend
       @product = Product.find(params[:product_id])
 
       @operation = @bom.operations.new(operation_quality_controls: [OperationQualityControl.new])
-      @frequency_type = params[:frequency_type_id]
     end
 
     def edit_operation_quality_control

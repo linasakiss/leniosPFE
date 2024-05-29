@@ -1102,11 +1102,13 @@ de:
         add_machine: Andere Arbeitstation
         choose_machine: Maschine auswählen
       nested_quality_control_form:
+        all_part: Allteil
         choose_quality_defect: Choose Kriterien für die Qualitätskontrolle
         duration: Duration
         frequency_type: Frequency type
-        quantity: Quantity
-        sample_quantity: Sample quantity
+        quantity: Menge
+        sample_quantity: Menge der Proben
+        time: Zeit
         unity: Unity
         valeur_max: Valeur max
         valeur_min: Valeur min
