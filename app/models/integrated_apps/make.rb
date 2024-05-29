@@ -33,7 +33,7 @@ class Make < Integration
     waste_updated_web_hook_url String, default: ''
     waste_destroyed_web_hook_url String, default: ''
     operating_time_created_web_hook_url String, default: ''
-    operating_time__updated_web_hook_url String, default: ''
+    operating_time_updated_web_hook_url String, default: ''
   end
 
   def validate_app
@@ -60,17 +60,11 @@ class Make < Integration
   end
 
   def on_production_create_callbacks(object)
-    # suivis OF
     Faraday.post(production_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).as_json) if production_created_web_hook_url.present?
-    # suivi operating time
-    Faraday.post(operating_time_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json) if operating_time_created_web_hook_url.present?
   end
 
   def on_production_update_callbacks(object)
-    # suivis OF
     Faraday.post(production_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).as_json) if production_updated_web_hook_url.present?
-    # suivis operating time
-    Faraday.post(operating_time_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json) if operating_time_updated_web_hook_url.present?
   end
 
   def on_production_destroy_callbacks(object)
