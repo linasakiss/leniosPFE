@@ -2601,6 +2601,14 @@ de:
           select_batch: Los/Charge Auswählen
           update: Ändern
           verify_weight: Prüfen Sie das Gewicht
+        batch_fields_with_scale:
+          allocated_products_exceed_required_quantity: Zugewiesene Produkte übersteigen die erforderliche Menge
+          confirm_delete: Bestätigen Sie das Löschen
+          create: erstellen
+          incompatible_weight: Inkompatibles Gewicht
+          select_batch: Charge auswählen
+          update: Aktualisieren
+          verify_weight: Gewicht überprüfen
         deleted_items:
           destroyed_at: zerstört am
           event: Veranstaltung

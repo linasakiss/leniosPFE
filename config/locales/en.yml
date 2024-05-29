@@ -2601,6 +2601,14 @@ en:
           select_batch: Choose Batch
           update: Edit
           verify_weight: Verify weight
+        batch_fields_with_scale:
+          allocated_products_exceed_required_quantity: Allocated products exceed required quantity
+          confirm_delete: Confirm delete
+          create: Create
+          incompatible_weight: Incompatible weight
+          select_batch: Select batch
+          update: Update
+          verify_weight: Verify weight
         deleted_items:
           destroyed_at: Destroyed At
           event: Event

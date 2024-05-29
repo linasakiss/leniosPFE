@@ -42,7 +42,10 @@
     <% end %>
   </div>
   <div id="batch-allocated-products-<%= association.id %>">
-    <%= render 'manufacturing/workorders/partials/batch_fields', association: association, parent_workorder: parent_workorder %>
+    <% if @scale.present? %>
+      <%= render 'manufacturing/workorders/partials/batch_fields_with_scale', association: association, parent_workorder: parent_workorder %>
+    <% else %>
+      <%= render 'manufacturing/workorders/partials/batch_fields', association: association, parent_workorder: parent_workorder %>
+    <% end %>
   </div>
-  
 </div>

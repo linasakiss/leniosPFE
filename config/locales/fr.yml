@@ -2601,6 +2601,14 @@ fr:
           select_batch: Choisir Lot
           update: Modifier
           verify_weight: Vérifier le poids
+        batch_fields_with_scale:
+          allocated_products_exceed_required_quantity: Les produits alloués dépassent la quantité requise
+          confirm_delete: Confirmer la suppression
+          create: Créer
+          incompatible_weight: Poids incompatible
+          select_batch: Sélectionner le lot
+          update: Mettre à jour
+          verify_weight: Vérifier le poids
         deleted_items:
           destroyed_at: Supprimer à
           event: Événement
