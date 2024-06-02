@@ -422,4 +422,10 @@ module SpecHelpers
       @bom = create(:bom, params)
     end
   end
+
+  def seed_quality_defect
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @quality_defect = create(:quality_defect)
+    end
+  end
 end
