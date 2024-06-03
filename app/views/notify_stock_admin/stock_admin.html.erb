@@ -1,0 +1,25 @@
+<p>
+  <p><%= t('.dear') %> <%= @administrator&.full_name %>,</p>
+
+  <p>
+    <%= t('.we_would_like_to_inform_you') %> <%= t('.that_the_expiration_date_for_the_following_batch_is_in_one_month') %>:
+  </p>
+
+  <p>
+    <strong><%= t('.batch_details') %>:</strong><br>
+    <%= t('.product_name') %>: <%= @batch.product.name %><br>
+    <%= t('.batch_number') %>: <%= @batch.number %><br>
+    <%= t('.expiration_date') %>: <%= @batch.expiration_date.strftime('%d %B %Y') %>
+  </p>
+
+  <p><%= t('.please_review_the_batch_details_at_your_earliest_convenience') %>:</p>
+
+  <%= link_to t('.view_batch_details'), batch_url(@batch, subdomain: @administrator&.company&.subdomain), style: 'color: #1a73e8;' %>
+
+  <p><%= t('.if_you_have_any_questions_or_need_further_assistance_please_contact_us_at') %> <%= @support_email %>.</p>
+
+  <p><%= t('.cordially') %>,</p>
+
+  <p><%= t('.leanios_team') %></p>
+  <%= link_to 'Leanios', 'https://www.leanios.com', style: 'color: #1a73e8;' %>
+</p>

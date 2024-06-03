@@ -82,15 +82,15 @@ class Transaction < ApplicationRecord
     max_alert_changed = product.stock_max <= warehouse_product_quantity
     min_alert_changed = product.stock_min >= warehouse_product_quantity
     if batch&.expiration_date.present? && product.lead_time.present?
-      alert_month = (batch&.expiration_date&.month&. - product.lead_time) % 12
-      current_month = Time.zone.now.month
-      dlc_alert_changed = current_month >= alert_month
-    else
-      dlc_alert_changed = false
+      alert_date = batch&.expiration_date&. - product.lead_time.month
+      User.undeleted_user.all.find_each do |user|
+        if user.has_role?(:stock_admin) || user.has_role?(:administrator)
+          Delayed::Job.enqueue(DlcStockJob.new(product.id, batch.id, user.id), run_at: alert_date)
+        end
+      end
     end
     product.update(stock_max_alert_exists: max_alert_changed) if product.stock_max_alert_exists != max_alert_changed
     product.update(stock_min_alert_exists: min_alert_changed) if product.stock_min_alert_exists != min_alert_changed
-    product.update(dlc_alert_exists: dlc_alert_changed) if product.dlc_alert_exists != dlc_alert_changed
   end
 
   def system_lock_stock_postive_quantity

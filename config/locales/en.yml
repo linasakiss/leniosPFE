@@ -2737,6 +2737,21 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
+  notify_stock_admin:
+    stock_admin:
+      batch_details: Batch details
+      batch_expiration_date: Batch expiration date
+      batch_number: Batch number
+      cordially: Cordially
+      dear: Dear
+      expiration_date: Expiration date
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: If you have any questions or need further assistance please contact us at
+      leanios_team: Leanios team
+      please_review_the_batch_details_at_your_earliest_convenience: Please review the batch details at your earliest convenience
+      product_name: Product name
+      that_the_expiration_date_for_the_following_batch_is_in_one_month: That the expiration date for the following batch is in one month
+      view_batch_details: View batch details
+      we_would_like_to_inform_you: We would like to inform you
   notify_user_mailer:
     pending_user:
       administrator: Administrator

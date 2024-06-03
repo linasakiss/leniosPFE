@@ -2737,6 +2737,21 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
+  notify_stock_admin:
+    stock_admin:
+      batch_details: Angaben zur Charge
+      batch_expiration_date: Verfallsdatum der Charge
+      batch_number: Chargennummer
+      cordially: Herzlichst
+      dear: Liebe
+      expiration_date: Verfallsdatum
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Wenn Sie Fragen haben oder weitere Unterstützung benötigen, wenden Sie sich bitte an uns
+      leanios_team: Leanios team
+      please_review_the_batch_details_at_your_earliest_convenience: Bitte prüfen Sie die Details der Charge so bald wie möglich
+      product_name: Name des Produkts
+      that_the_expiration_date_for_the_following_batch_is_in_one_month: dass das Verfallsdatum für die folgende Charge in einem Monat ist
+      view_batch_details: Details zur Charge anzeigen
+      we_would_like_to_inform_you: Wir möchten Sie informieren
   notify_user_mailer:
     pending_user:
       administrator: Administrator

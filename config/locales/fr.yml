@@ -2737,6 +2737,21 @@ fr:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepôt
+  notify_stock_admin:
+    stock_admin:
+      batch_details: Détails du lot
+      batch_expiration_date: Date d'expiration du lot
+      batch_number: Numéro de lot
+      cordially: Cordialement
+      dear: Chère
+      expiration_date: Date d'expiration
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Si vous avez des questions ou si vous avez besoin d'aide, veuillez nous contacter à l'adresse suivante
+      leanios_team: Équipe Leanios
+      please_review_the_batch_details_at_your_earliest_convenience: Veuillez consulter les détails du lot dès que possible
+      product_name: Nom du produit
+      that_the_expiration_date_for_the_following_batch_is_in_one_month: Que la date de péremption du lot suivant est dans un mois
+      view_batch_details: Voir les détails du lot
+      we_would_like_to_inform_you: Nous souhaitons vous informer
   notify_user_mailer:
     pending_user:
       administrator: Administrateur
