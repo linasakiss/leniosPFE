@@ -322,9 +322,16 @@ pt:
         reference: Referência
         status: Status
       quality:
+        Machine: Máquina
         Notice: Notice
         Operator: Operador
+        conform_quantity: Quantidade conforme
         duration: Duração
+        non_conform_quantity: Quantidade não conforme
+        non_conformity_rate: Taxa de não conformidade
+        product_type: Tipo de Produto
+        quantity_controlled: Quantidade controlada
+        total_operations: Operações totais
       quality_defect:
         quality_defect_types:
           conformity: Conformidade / Não conformidade
@@ -1307,7 +1314,7 @@ pt:
           add_sell_purchase_price: Adicione um preço de compra ou um preço de venda
           code: Código de barras/código QR
           customer_reference: Referência do cliente
-          deal_time: tempo de transação
+          lead_time: tempo de espera
           material_cost: Custo Total de Materiais (Preço de Compra)
           min_sell_price: Preço mínimo de venda
           price_history: Histórico de preços
@@ -1774,15 +1781,12 @@ pt:
           all_operators: Todos os Operadores
       quality:
         charts:
-          article_quantities: Qtd de itens produzidos (em Pcs)
-          article_quantities_percentage: Qtd de itens produzidos (em %)
           no_data: Não há dados disponíveis para a duração selecionada
-        criteria:
-          close: Perto
         index:
+          close: Perto
           criteria: Critério
-          nothing: Sem Dados
-          performance: atuação
+        quality_checks:
+          close: Perto
       shared:
         navigation:
           energy: Energia

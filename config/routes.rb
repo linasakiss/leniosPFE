@@ -394,6 +394,10 @@ Rails.application.routes.draw do
         resources :quality, only: [:index] do
           collection do
             get 'criteria'
+            get :defect_quality_checks
+          end
+          member do
+            get 'quality_defects'
           end
         end
 

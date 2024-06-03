@@ -322,9 +322,16 @@ de:
         reference: Referenz
         status: Status
       quality:
+        Machine: Maschine
         Notice: Notice
         Operator: Operator
+        conform_quantity: Konforme Menge
         duration: Dauer
+        non_conform_quantity: nicht konforme Menge
+        non_conformity_rate: Nichtkonformitätsrate
+        product_type: Produktart
+        quantity_controlled: Mengengesteuert
+        total_operations: Gesamtoperationen
       quality_defect:
         quality_defect_types:
           conformity: Konform / Nicht konform
@@ -1307,7 +1314,7 @@ de:
           add_sell_purchase_price: Hinzufügen eines Kauf- oder Verkaufspreises
           code: Barcode / QR-Code
           customer_reference: Kundenreferenz
-          deal_time: Verkaufszeit
+          lead_time: Vorlaufzeit
           material_cost: Gesamtkosten materialkosten (Kaufpreis)
           min_sell_price: Minimale Veraufspreis
           price_history: Preisentwicklung
@@ -1774,15 +1781,12 @@ de:
           all_operators: Alle Maschinenbediener
       quality:
         charts:
-          article_quantities: Anzahl der hergestellten Artikeln (in Stück)
-          article_quantities_percentage: Anteil der produzierten Artikel (in%)
-          no_data: Keine Daten für den ausgewählten Zeitraum verfügbar
-        criteria:
-          close: Schließen
+          no_data: Keine Daten
         index:
+          close: Schließen
           criteria: Kriterium
-          nothing: Keine Daten
-          performance: Leistung
+        quality_checks:
+          close: Schließen
       shared:
         navigation:
           energy: Energie

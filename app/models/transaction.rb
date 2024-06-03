@@ -287,4 +287,8 @@ class Transaction < ApplicationRecord
     new_quantity = quantity_formula.present? ? instance_eval(quantity_formula) : quantity
     update_column(:quantity, new_quantity) if new_quantity
   end
+
+  def product_created_at
+    product&.created_at
+  end
 end

@@ -8,6 +8,10 @@ class QualityDefect < ApplicationRecord
 
   enum quality_defect_types: { value: 0, conformity: 1 }
 
+  def checks_count
+    quality_checks.count
+  end
+
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
 

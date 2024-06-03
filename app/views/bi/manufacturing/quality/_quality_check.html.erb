@@ -1,0 +1,23 @@
+<tr  <%= quality_check.conform  %>>
+              <td><%= quality_check.dateTime.strftime("%Y-%m-%d") %> / <%= quality_check.dateTime.strftime("%H:%M:%S") %></td>
+              <td><%= quality_check.machine.name %></td>
+              <td><%= quality_check.user.full_name %></td>
+              <td><%= quality_check.product.name %></td>
+              <td><%= quality_check.note.present? ? quality_check.note : "N/A" %></td>
+              <td class="uppercase font-bold text-white 
+              <% if quality_check.conform.nil? %>
+                 bg-blue-500
+              <% elsif quality_check.conform %>
+                 bg-green-500
+              <% else %>
+                 bg-red-500
+              <% end %>">
+              <% if quality_check.conform.nil? %>
+                  Conform value
+              <% elsif quality_check.conform %>
+                  Conform
+              <% else %>
+                  Non-Conform
+              <% end %>
+              </td>
+            </tr>

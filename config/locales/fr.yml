@@ -322,9 +322,16 @@ fr:
         reference: Référence
         status: Statut
       quality:
+        Machine: Machine
         Notice: Notice
         Operator: Operateur
+        conform_quantity: Quantité conforme
         duration: Durée
+        non_conform_quantity: Taux de non conformité
+        non_conformity_rate: Taux conformité
+        product_type: Type de produit
+        quantity_controlled: Quantité contrôlée
+        total_operations: Total des opérations
       quality_defect:
         quality_defect_types:
           conformity: Conformité / Non conformité
@@ -1307,7 +1314,7 @@ fr:
           add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente
           code: Bar-code / QR-code
           customer_reference: Référence client
-          deal_time: Temps de transaction
+          lead_time: délai de mise en œuvre
           material_cost: Coût total des matières (Prix d'achat)
           min_sell_price: Prix minimal de vente
           price_history: Historique des prix
@@ -1774,15 +1781,12 @@ fr:
           all_operators: Tous les Opérateurs
       quality:
         charts:
-          article_quantities: Qté des articles produits (en Pcs)
-          article_quantities_percentage: Qté des articles produits (en %)
-          no_data: No data
-        criteria:
-          close: Fermer
+          no_data: Pas de données
         index:
+          close: Fermer
           criteria: Critére
-          nothing: Pas de Donnée
-          performance: Performance
+        quality_checks:
+          close: Fermer
       shared:
         navigation:
           energy: Energie

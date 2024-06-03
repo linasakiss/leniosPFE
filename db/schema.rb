@@ -124,9 +124,9 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
     t.boolean "flat"
     t.boolean "non_conformity_consumable", default: false
     t.boolean "global_waste_consumable"
+    t.bigint "bom_id"
     t.string "reference"
     t.float "sequence"
-    t.bigint "bom_id"
     t.float "tolerance", default: 0.0
     t.integer "order"
     t.index ["bom_id"], name: "index_associations_on_bom_id"
@@ -292,10 +292,8 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
   end
-
   create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
-
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
