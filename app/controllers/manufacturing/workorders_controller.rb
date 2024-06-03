@@ -130,6 +130,9 @@ module Manufacturing
             redirect_to production_board_path, alert: t('.select_machine_to_start_production')
           else
             @workorder.update(workorder_params)
+            current_data = @workorder&.data
+            current_data['current_operation_id'] = params[:workorder][:operation_id]
+            @workorder.update_column(:data, current_data)
             if params[:origin] == 'operator_view'
               redirect_to operator_view_path(workorder_params[:machine_id])
             else

@@ -17,21 +17,39 @@
               <%= t('.delayed') %>
             </div>
           <% end %>
-          <div class="text-right"
-            data-target="countup-production-small.countProd"
-            data-target="countup-production-small.countedId" >
-            <span class="text-sm font-semibold inline-block text-gray-400">
-              <span id="prod-qty-<%= dom_id(workorder) %>"
-                data-controller="countup"
-                data-count-prod="<%= workorder.produced_quantity %>"
-                data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_quantity %>" 
-                data-count-id="<%= "prod-qty-#{dom_id(workorder)}" %>"
-                class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>">
-                <%= formatted_number workorder.produced_quantity %>
-              </span> |
-              <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%=  best_in_place_if workorder.internal, workorder, :quantity, as: :input, url: manufacturing_workorder_path(workorder), display_with: lambda { |v| formatted_number(v) }  %></span>
-            </span>
-          </div>
+          <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %> 
+            <div class="text-right"
+              data-target="countup-production-small.countProd"
+              data-target="countup-production-small.countedId" >
+              <span class="text-sm font-semibold inline-block text-gray-400">
+                <span id="prod-qty-<%= dom_id(workorder) %>"
+                  data-controller="countup"
+                  data-count-prod="<%= workorder.produced_quantity %>"
+                  data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_quantity %>" 
+                  data-count-id="<%= "prod-qty-#{dom_id(workorder)}" %>"
+                  class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>">
+                  <%= formatted_number workorder.produced_quantity %>
+                </span> |
+                <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%=  best_in_place_if workorder.internal, workorder, :quantity, as: :input, url: manufacturing_workorder_path(workorder), display_with: lambda { |v| formatted_number(v) }  %></span>
+              </span>
+            </div>
+          <% else %>
+            <div class="text-right"
+              data-target="countup-production-small.countProd"
+              data-target="countup-production-small.countedId" >
+              <span class="text-sm font-semibold inline-block text-gray-400">
+                <span id="prod-qty-<%= dom_id(workorder) %>"
+                  data-controller="countup"
+                  data-count-prod="<%= workorder.produced_operations[workorder.current_operation_id.to_s] || 0 %>"
+                  data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_operations[workorder.current_operation_id.to_s] || 0 %>" 
+                  data-count-id="<%= "prod-qty-#{dom_id(workorder)}" %>"
+                  class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>">
+                  <%= formatted_number workorder.produced_operations[workorder.current_operation_id.to_s] || 0 %>
+                </span> |
+                <span class="tooltipped" data-position="right" id="edit_workorder" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%=  best_in_place_if workorder.internal, workorder, :quantity, as: :input, url: manufacturing_workorder_path(workorder), display_with: lambda { |v| formatted_number(v) }  %></span>
+              </span>
+            </div>
+          <% end %>
         </div>
         <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>        
           <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>-200">

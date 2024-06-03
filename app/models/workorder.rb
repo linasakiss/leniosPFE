@@ -100,12 +100,15 @@ class Workorder < ApplicationRecord
   end
 
   def assign_current_operation
-    return unless product.operations.any?
+    return unless product.operations.where.not(operation_type: 'quality_control').any?
 
-    product.operations&.reverse&.each do |operation|
+    product.operations&.where&.not(operation_type: 'quality_control')&.reverse&.each do |operation|
       next if produced_operations[operation.id.to_s] && produced_operations[operation.id.to_s] >= quantity
 
-      return self.current_operation_id = operation.id
+      if current_operation_id.blank?
+        self.current_operation_id = operation.id
+        return
+      end
     end
   end
 
@@ -344,9 +347,28 @@ class Workorder < ApplicationRecord
   end
 
   def check_status
-    completed_produced_quantity = productions.complete.sum(:quantity)
-    update_column(:status, 4) if completed_produced_quantity >= quantity
-    update_column(:produced_quantity, completed_produced_quantity) if completed_produced_quantity != produced_quantity
+    if product.default_bom && product.default_bom.operations&.where&.not(operation_type: 'quality_control')&.count.to_f <= 1
+      completed_produced_quantity = productions.complete.sum(:quantity)
+      update_column(:status, 4) if completed_produced_quantity >= quantity
+      update_column(:produced_quantity, completed_produced_quantity) if completed_produced_quantity != produced_quantity
+    else
+      all_operations_completed = false
+      product.default_bom.operations.where.not(operation_type: 'quality_control').find_each do |operation|
+        produced_quantity_per_operation = 0
+        produced_quantity_per_operation = produced_operations[operation.id.to_s].to_f if produced_operations[operation.id.to_s]
+        if produced_quantity_per_operation < quantity
+          all_operations_completed = false
+          break
+        else
+          all_operations_completed = true
+        end
+      end
+
+      if all_operations_completed
+        update_columns(status: 4, machine_id: nil)
+        update_column(:produced_quantity, produced_operations[product.default_bom.operations.where.not(operation_type: 'quality_control').pluck(:id).first.to_s]) if produced_operations[product.default_bom.operations.where.not(operation_type: 'quality_control').pluck(:id).first.to_s] != produced_quantity
+      end
+    end
   end
 
   def update_bom_id
