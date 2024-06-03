@@ -2482,6 +2482,11 @@ de:
         choose_unit: Einheit wählen
         custom_properties: Benutzerdefinierte Felder
         this_product_has_no_components_defined: Die Rohmaterialien oder -bestandteile dieses Produktes wurden nicht definiert.
+      form_control_agent:
+        Quality_control_validation: Validierung der Qualitätskontrolle
+        back: Zurück
+        choose_collaborator: Wählen Sie einen Qualitätsagenten
+        comment: wie
       index:
         add_production: Produktion hinzufügen
         deleted_productions: Gelöschte Produktionen
@@ -2490,7 +2495,11 @@ de:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu
       quality_check:
+        comment: 'wie:'
         conform: Konformität
+        control_agent_name: 'Name des Kontrollmittels:'
+        rapport_non_valide: ungültiger Qualitätsbericht
+        rapport_valide: gültiger Qualitätsbericht
         title: Qualitätskontrolle
         value: Wert
       quality_check_report:

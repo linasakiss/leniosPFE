@@ -1,5 +1,5 @@
 <%= turbo_frame_tag 'quality_check_production_report_show' do %>
-  <div class="panel-heading ">
+  <div class="panel-heading">
     <h4><%= t('.panel_heading') + @quality_defect.name %></h4>
   </div>
 
@@ -34,8 +34,8 @@
         </thead>
         <tbody>
           <% @production.quality_checks.where(conform: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).each do |quality_check_value| %>
-            <tr class="rounded <%= (quality_check_value.value >= @operation_quality_control&.v_min) && (quality_check_value.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
-              <td class="uppercase font-bold text-white <%= (quality_check_value.value >= @operation_quality_control.v_min) && (quality_check_value.value <= @operation_quality_control.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= quality_check_value.value %></td>
+            <tr class="rounded <%= @operation_quality_control&.v_min && @operation_quality_control&.v_max && (quality_check_value.value >= @operation_quality_control&.v_min) && (quality_check_value.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+              <td class="uppercase font-bold text-white <%= @operation_quality_control&.v_min && @operation_quality_control&.v_max && (quality_check_value.value >= @operation_quality_control.v_min) && (quality_check_value.value <= @operation_quality_control.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= quality_check_value.value %></td>
               <td><%= quality_check_value.dateTime.strftime("%Y-%m-%d")%> / <%= quality_check_value.dateTime.strftime("%H:%M:%S")%></td>
               <td><%= quality_check_value.user.full_name%></td>
             </tr>

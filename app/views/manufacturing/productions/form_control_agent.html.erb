@@ -1,0 +1,27 @@
+<%= turbo_frame_tag 'control_agent_form' do %>
+  <br>
+  <div class="jumbotron">
+    <div class="row jumbotron">
+      <h4><%= t('.Quality_control_validation') %></h4>
+      <%= form_with model: @quality_check, url: create_form_control_agent_production_path(@production), method: :post do |f| %>
+        <div class="input-field col s12 m3">
+          <%= f.collection_select :control_agent, @users, :full_name, :full_name, { prompt: t('.choose_collaborator') }, class: 'text-lg', required: true %>
+        </div>
+
+        <div class="input-field col s12 m5">
+          <%= f.label t('.comment') %>
+          <%= f.text_field :comment %>
+        </div>
+
+        <button class="btn-floating green" name="validate_button">
+          <i class="material-icons">check</i>
+        </button>
+
+        <button class="btn-floating red" name="reject_button">
+          <i class="material-icons">close</i>
+        </button>
+      <% end %>
+    </div>
+    <%= link_to t('.back'), production_path(@production) %>
+  </div>
+<% end %>

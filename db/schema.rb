@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_05_22_144632) do
+ActiveRecord::Schema.define(version: 2024_05_29_094442) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -871,13 +871,16 @@ ActiveRecord::Schema.define(version: 2024_05_22_144632) do
     t.float "value"
     t.integer "production_id"
     t.bigint "quality_defect_id", null: false
-    t.bigint "workorder_id", null: false
     t.bigint "product_id", null: false
-    t.bigint "machine_id", null: false
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "operation_id", null: false
+    t.bigint "operation_id"
+    t.bigint "machine_id"
+    t.bigint "workorder_id"
+    t.string "control_agent"
+    t.string "comment"
+    t.integer "status"
     t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
     t.index ["operation_id"], name: "index_quality_checks_on_operation_id"
     t.index ["product_id"], name: "index_quality_checks_on_product_id"

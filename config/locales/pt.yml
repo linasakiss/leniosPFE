@@ -2482,6 +2482,11 @@ pt:
         choose_unit: Escolher unidade
         custom_properties: Os campos personalizados
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
+      form_control_agent:
+        Quality_control_validation: Validação do controlo de qualidade
+        back: voltar
+        choose_collaborator: Selecionar o agente de qualidade
+        comment: 'Comentário:'
       index:
         add_production: Adicionar produção
         deleted_productions: Dupressão da produção
@@ -2490,11 +2495,15 @@ pt:
         back: Retornar
         panel_heading: Adicionar produção
       quality_check:
+        comment: 'Comentário:'
         conform: Conformity
+        control_agent_name: 'Nome do agente de controlo:'
+        rapport_non_valide: Relatório de qualidade não validado
+        rapport_valide: Relatório de qualidade validado
         title: Quality control
         value: Value
       quality_check_report:
-        back: Back
+        back: voltar
         panel_heading: 'Report of '
       sensors:
         title: Sensores

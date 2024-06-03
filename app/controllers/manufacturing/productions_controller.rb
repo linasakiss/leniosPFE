@@ -1,10 +1,11 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy quality_check_report]
+    before_action :find_production, only: %i[show edit update destroy quality_check_report form_control_agent create_form_control_agent]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
+    before_action :find_quality_check, only: %i[form_control_agent create_form_control_agent]
 
     def index
       @productions =
@@ -17,7 +18,24 @@ module Manufacturing
 
     def quality_check_report
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
-      @operation_quality_control = OperationQualityControl.find_by(operation_id: @production.operation.id, quality_defect_id: @quality_defect)
+      @operation_quality_control = OperationQualityControl.find_by(operation_id: @production.operation.id, quality_defect_id: @quality_defect) unless @production.operation.nil?
+    end
+
+    def form_control_agent
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+    end
+
+    def create_form_control_agent
+      if @quality_check.update(quality_check_params)
+        if params[:validate_button]
+          @quality_check.update(status: 1)
+        elsif params[:reject_button]
+          @quality_check.update(status: 0)
+        end
+        redirect_to action: :show
+      else
+        redirect_to action: :form_control_agent
+      end
     end
 
     def deleted_productions
@@ -43,6 +61,7 @@ module Manufacturing
       @sensors = ot_sensor.where_production(@production, id: sensor_references)&.group_by { |point| point['id'] } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
       @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
+      @quality_check = QualityCheck.find_by(production_id: @production)
 
       return unless @current_company.connected_factory
 
@@ -226,6 +245,14 @@ module Manufacturing
 
     def production_custom_properties
       @custom_properties = CustomProperty.where(related_model: 'Production')
+    end
+
+    def quality_check_params
+      params.require(:quality_check).permit(:control_agent, :comment)
+    end
+
+    def find_quality_check
+      @quality_check = QualityCheck.where(production_id: @production)
     end
   end
 end

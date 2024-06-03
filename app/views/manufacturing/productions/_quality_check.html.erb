@@ -2,6 +2,39 @@
   <div class="panel">
     <div class="panel-heading">
       <h4><%= t('.title') %> </h4>
+      <%= turbo_frame_tag 'control_agent_form' do %>
+        <% if @quality_check.status == 1 %>
+          <div class="leanios-dropdown">
+            <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-green-500 to-green-700 rounded-lg">
+              <%= t('.rapport_valide') %>
+            </div>
+            <div class="leanios-dropdown-content absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-green-500 to-green-700 rounded-lg">
+              <div class="font-bold"> <%= t('.control_agent_name')%> </div> 
+              <%= @quality_check.control_agent %>
+
+              <div class="font-bold"> <%= t('.comment') %> </div> 
+              <%= @quality_check.comment %>
+            </div>
+          </div>
+        <% elsif @quality_check.status == 0  %>
+          <div class="leanios-dropdown">
+            <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-red-500 to-red-700 rounded-lg">
+              <%= t('.rapport_non_valide') %>
+            </div>
+            <div class="leanios-dropdown-content absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-red-500 to-red-700 rounded-lg">
+              <div class="font-bold"> <%= t('.control_agent_name')%> </div> 
+              <%= @quality_check.control_agent %>
+
+              <div class="font-bold"> <%= t('.comment') %> </div> 
+              <%= @quality_check.comment %>
+            </div>
+          </div>
+        <% elsif @quality_check.status.nil? %>
+          <div class="action-box">
+            <%= link_to icon('how_to_reg'), form_control_agent_production_path, class: 'btn-floating btn-small waves-effect waves-light light-green' %>
+          </div>
+        <% end %>
+      <% end %>
     </div>
 
     <%= turbo_frame_tag 'quality_check_production_report_show' do %>

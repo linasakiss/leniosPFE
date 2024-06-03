@@ -2482,6 +2482,11 @@ en:
         choose_unit: Choose unit
         custom_properties: Custom fields
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
+      form_control_agent:
+        Quality_control_validation: Quality control validation
+        back: Back
+        choose_collaborator: Choose quality agent
+        comment: Comment
       index:
         add_production: Add Production
         deleted_productions: Deleted Productions
@@ -2490,7 +2495,11 @@ en:
         back: Return
         panel_heading: Add Production
       quality_check:
+        comment: 'Comment:'
         conform: Conformity
+        control_agent_name: 'Control agent name:'
+        rapport_non_valide: Quality report invalid
+        rapport_valide: Quality report valid
         title: Quality control
         value: Value
       quality_check_report:
