@@ -1,7 +1,7 @@
 module Backend
   class QualityDefectsController < BackendController
     before_action :check_admin_permissions!
-    before_action :set_quality_defect, only: %i[edit update destroy show quality_defect_type]
+    before_action :set_quality_defect, only: %i[edit update destroy quality_defect_type]
 
     def index
       @quality_defects = QualityDefect.filtred_params(params).order(created_at: :asc).paginate(page: params[:page], per_page: 50)

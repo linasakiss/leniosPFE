@@ -292,8 +292,10 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
   end
+
   create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
   end
+
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false

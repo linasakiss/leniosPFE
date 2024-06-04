@@ -61,7 +61,7 @@
             <div class="w-4 h-4 justify-center flex-none rounded-full -ml-2" style="background-color:<%= item.quality_defect.color %>;"></div>
             <h4 class="justify-self-center flex-grow"><%= item.quality_defect.name %></h4>
             <div class="justify-self-end pr-2">
-              <%= link_to icon('visibility'), quality_check_report_operator_view_path(@machine.id, item.quality_defect.id, workorder_id: workorder.id, operation_id: workorder.data["current_operation_id"]), class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>
+              <%= link_to icon('visibility'), quality_check_report_operator_view_path(@machine.id, item.quality_defect.id, workorder_id: workorder.id, operation_id: item.operation.id), class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>
             </div>
           </div>
           <div class="bg-blue-700/25 shadow-md text-slate-950 font-medium py-1 mr-6 rounded justify-self-center">
@@ -94,7 +94,7 @@
                   <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
                   <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
                   <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
-                  <%= quality_check_field.hidden_field :operation_id, value: workorder.data["current_operation_id"]%>
+                  <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
                 <% end %>
               </div>
             </div>          
@@ -120,7 +120,7 @@
               <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
               <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
               <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
-              <%= quality_check_field.hidden_field :operation_id, value: workorder.data["current_operation_id"]%>
+              <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
             <% end %>
           <% end %>
         </div>
