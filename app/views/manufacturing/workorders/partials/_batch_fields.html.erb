@@ -51,9 +51,9 @@
             </div>
             <div>
             <% if @weight_status.nil? || @weight_status %>
-                <%= f.submit t('.create'), class: 'btn', data: { turbo: false } %>
+                <%= f.submit t('.create'), class: 'btn' %>
               <% else %>
-                <%= f.submit t('.create'), class: 'btn bg-gray-400 cursor-not-allowed', data: { turbo: false } %>
+                <%= f.submit t('.create'), class: 'btn bg-gray-400 cursor-not-allowed' %>
               <% end %>
             </div>
             <div>

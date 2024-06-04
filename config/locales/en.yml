@@ -474,6 +474,8 @@ en:
       models:
         allocated_product:
           attributes:
+            product:
+              no_match_with_batch_product: is not the same as the Lot product
             quantity:
               no_match_with_batch_product: is not the same as the Lot product
               unsuficient_batch_quantity: allocated is greater than the available quantity of the chosen lot.

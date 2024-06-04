@@ -474,6 +474,8 @@ pt:
       models:
         allocated_product:
           attributes:
+            product:
+              no_match_with_batch_product: não é o mesmo que o produto Lote
             quantity:
               no_match_with_batch_product: não é o mesmo que o produto Lote
               unsuficient_batch_quantity: alocado é maior que a quantidade disponível do lote escolhido.

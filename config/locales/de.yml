@@ -474,6 +474,8 @@ de:
       models:
         allocated_product:
           attributes:
+            product:
+              no_match_with_batch_product: Entspricht nicht dem Produkt der Charge bzw. des Loses.
             quantity:
               no_match_with_batch_product: Entspricht nicht dem Produkt der Charge bzw. des Loses.
               unsuficient_batch_quantity: Die zugewiesene Menge übersteigt die zur Verfügung stehende Menge der Charge / des Loses.

@@ -8,7 +8,9 @@ module Stock
       @machine = @workorder.machine
       @scale = @machine&.scales&.first
       @allocated_product = AllocatedProduct.new(allocated_product_params)
-      @allocated_product.save
+      return unless @allocated_product.save
+
+      redirect_to production_operator_scanner_manufacturing_workorder_path(allocated_product_params[:workorder_id])
     end
 
     def destroy
