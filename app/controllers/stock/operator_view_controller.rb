@@ -67,14 +67,6 @@ module Stock
       end
     end
 
-    def smart_scan
-      res = SmartScanService.new(params[:value]).call
-
-      respond_to do |format|
-        format.json { render json: res.to_json, status: :ok }
-      end
-    end
-
     private
 
     def transaction_params

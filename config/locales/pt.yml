@@ -2622,13 +2622,13 @@ pt:
           update: Editar
           verify_weight: Verificar o peso
         batch_fields_with_scale:
-          allocated_products_exceed_required_quantity: Os produtos atribuídos excedem a quantidade necessária
-          confirm_delete: Confirmar a eliminação
-          create: Criar
-          incompatible_weight: Peso incompatível
-          select_batch: Selecionar lote
-          update: Atualizar
-          verify_weight: Verificar peso
+          allocated_products_exceed_required_quantity: A quantidade total alocada excede a quantidade ainda necessária!
+          confirm_delete: Tem certeza de que deseja excluir a alocação de lote para este OF?
+          create: distribuir
+          incompatible_weight: O peso medido está fora do intervalo aceitável
+          select_batch: Escolher Lote
+          update: Editar
+          verify_weight: Verificar o peso
         deleted_items:
           destroyed_at: Destroyed at
           event: Eventos
@@ -2693,7 +2693,6 @@ pt:
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
       production_operator_scanner:
         back: Voltar
-        required_components: Componentes necessários
       schedule_workorder:
         aps_board: Linha do tempo
       schedule_workorder_allocate:

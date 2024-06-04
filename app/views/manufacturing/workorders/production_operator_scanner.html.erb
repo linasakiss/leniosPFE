@@ -1,49 +1,44 @@
 <%= turbo_frame_tag 'new_production_operator_view_form' do %>
   <div class="panel full-height-scrollable-column">
-    <% if @machines.any? %>
-      <% machine = @machines.first %>
-      <%= form_with(model: machine, url: update_default_scale_machine_path(machine), method: :patch) do |form| %>
-        <div class="leanios-dropdown">
-          <div class="action-box pt-2 pl-2">
-            <div class="btn-floating waves-effect waves-light blue right" id="settings-btn">
-              <%= icon('settings') %>
+    <div class="flex justify-between items-center">
+      <div>
+        <% if @machines.any? %>
+          <% machine = @machines.first %>
+          <%= form_with(model: machine, url: update_default_scale_machine_path(machine), method: :patch) do |form| %>
+            <div class="leanios-dropdown">
+              <div class="action-box pt-2 pl-2">
+                <div class="btn-floating waves-effect waves-light blue right" id="settings-btn">
+                  <%= icon('settings') %>
+                </div>
+              </div>
+              <div class="leanios-dropdown-content text-left w-auto">
+                <%= form.collection_select :default_scale_id, @scales, :id, :name, { prompt: true }, class: "form-select" %>
+                <%= form.submit "Save Default Scale", class: "btn btn-primary", data: { turbo: false } %>
+              </div>
             </div>
-          </div>
-          <div class="leanios-dropdown-content text-left w-auto">
-            <%= form.collection_select :default_scale_id, @scales, :id, :name, { prompt: true }, class: "form-select" %>
-            <%= form.submit "Save Default Scale", class: "btn btn-primary", data: { turbo: false } %>
-          </div>
-        </div>
-      <% end %>
-    <% end %>
-    <div class="panel-heading center">
-      <b><%= @workorder.product.name %></b>
+          <% end %>
+        <% end %>
+      </div>
+      <div class="text-center flex-1">
+        <b><%= @workorder.product.name %></b>
+      </div>
     </div>
     <div class="panel-body">
-      <br>
-      <br>
       <div id="smart-scanner" class="input-field my-1">
         <%= label_tag :smart_scan %>
-        <%= text_field_tag :smart_scan, '', id: 'smart-scan-field', autofocus: true %>
+        <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view', autofocus: true %>
       </div>
-      <ul class="collapsible">
-        <li class="active">
-          <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
-          <div class="collapsible-body">
-            <div class="p-0" id="planning-panel">
-              <% if @workorder.product.default_bom&.associations&.count&.zero? %>
-                <%= component :alert do %>
-                  <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
-                <% end %>
-              <% else %>
-                <% @workorder.product.default_bom&.associations&.order(created_at: :asc)&.includes(component: {operations: { operations_machines: :machine }})&.order('products.is_semi_finished')&.each do |association| %>
-                  <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
-                <% end %>
-              <% end %>
-            </div>
-          </div>
-        </li>
-      </ul>
+      <div class="p-0" id="planning-panel">
+        <% if @workorder.product.default_bom&.associations&.count&.zero? %>
+          <%= component :alert do %>
+            <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
+          <% end %>
+        <% else %>
+          <% @workorder.product.default_bom&.associations&.order(created_at: :asc)&.includes(component: {operations: { operations_machines: :machine }})&.order('products.is_semi_finished')&.each do |association| %>
+            <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
+          <% end %>
+        <% end %>
+      </div>
     </div>
     <div class="panel-footer">
       <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>

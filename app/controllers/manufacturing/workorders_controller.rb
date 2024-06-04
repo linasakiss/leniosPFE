@@ -30,7 +30,7 @@ module Manufacturing
       if response_body['unit'] == 'g'
         @scale_weight /= 1000.0
       end
-      return unless (@scale_state = 'ST')
+      return unless @scale_state == 'ST'
 
       @required_quantity = params[:required_quantity].to_f
       @association = Association.find(params[:association_id])

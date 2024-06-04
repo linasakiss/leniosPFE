@@ -2622,12 +2622,12 @@ en:
           update: Edit
           verify_weight: Verify weight
         batch_fields_with_scale:
-          allocated_products_exceed_required_quantity: Allocated products exceed required quantity
-          confirm_delete: Confirm delete
-          create: Create
-          incompatible_weight: Incompatible weight
-          select_batch: Select batch
-          update: Update
+          allocated_products_exceed_required_quantity: The total allocated quantity exceeds the quantity still required!
+          confirm_delete: Are you sure you want to delete the batch allocation to this OF?
+          create: Allocate
+          incompatible_weight: The measured weight is outside the acceptable range
+          select_batch: Choose Batch
+          update: Edit
           verify_weight: Verify weight
         deleted_items:
           destroyed_at: Destroyed At
@@ -2693,7 +2693,6 @@ en:
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
       production_operator_scanner:
         back: Back
-        required_components: Required components
       schedule_workorder:
         aps_board: timeline
       schedule_workorder_allocate:

@@ -10,7 +10,7 @@
     </div>
     <div id="smart-scanner" class="input-field my-1">
       <%= label_tag :smart_scan %>
-      <%= text_field_tag :smart_scan, '', id: 'smart-scan-field' %>
+      <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view' %>
     </div>
     <div class="modal-body">
       <% if user_has_role_production_admin? && controller_name != 'orders'%>

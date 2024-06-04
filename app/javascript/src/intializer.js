@@ -54,24 +54,14 @@ $('.collapsible').collapsible();
   })
 
 
-  $('#smart-scan-field').on('input', function() {
-    var scannedProductName = JSON.parse($(this).val()).product_name;
+  $('#smart-scan-field-operator_view').on('input', function() {
     var scannedProductId = JSON.parse($(this).val()).product_id;
-    $('.inline-flex').each(function() {
-      var componentText = $(this).text().trim();
-
-      var element = document.getElementById("checkbox_id");
-      element.scrollIntoView();
   
-      if (scannedProductName === componentText) {
-        $(this).closest('.collapsible-body').find('#checkbox-product-' + scannedProductId).prop('checked', true);
-        // checkbox toggle div
-        var target_div = $('#checkbox-product-' + scannedProductId).data("target")
-        $('#' + target_div).toggleClass('hide');
-        $(".select2").select2();
-      }
-    });
-  });
+    $('#batch-product-'+ scannedProductId ).removeClass('hidden');
+    $('#verify_weight_submit-'+ scannedProductId).click();
+  });  
+
+  $('#allocate-').click();
 
   $('input[name="transaction[batch_sync_link]"]').click(function(){
     $('.batch-fields').toggleClass('hide');
