@@ -153,15 +153,15 @@ class Odoo < Integration
 
     return if odoo_waste.blank?
 
-    update_lot(odoo_waste.id)
     waste.update_column(:reference, odoo_waste.id)
+    update_lot(odoo_waste.id)
     Integrations::Odoo::Models::Scrap.find(odoo_waste&.id)&.create_stock_move
   end
 
   def on_waste_update_callbacks(waste)
     return if waste&.production&.workorder&.reference.nil? || waste&.product&.reference.nil? || Integrations::Odoo::Models::ManufacturingOrder.find(waste.production&.workorder&.reference.to_i)&.state == 'done' || Integrations::Odoo::Models::Product.find(waste.product&.reference&.to_i).nil? || waste.quantity <= 0
 
-    odoo_waste = Integrations::Odoo::Models::Scrap.find_by(id: waste.reference)
+    odoo_waste = Integrations::Odoo::Models::Scrap.find_by(id: waste.reference&.to_i) if waste.reference
 
     if odoo_waste
       odoo_waste.update(
@@ -186,8 +186,8 @@ class Odoo < Integration
         scrap_location_id: scrap_location_id
       )
     end
-    update_lot(odoo_waste.id)
     waste.update_column(:reference, odoo_waste.id)
+    update_lot(odoo_waste.id)
   end
 
   def on_waste_destroy_callbacks(waste)
