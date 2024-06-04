@@ -12,10 +12,10 @@
     <%= stylesheet_link_tag 'backend', media: 'all' %>
 
     <%= javascript_importmap_tags  %>
-  
+
     <%= javascript_include_tag 'backend' %>
     <%= stylesheet_link_tag 'tailwind', media: 'all' %>
-    
+
 
     <%= favicon_link_tag asset_path('favicon-32x32.png') %>
 
@@ -29,32 +29,34 @@
           document.documentElement.classList.remove('dark')
       }
     </script>
-    
+
     <%= yield :head %>
 
     <!-- Start Froged -->
-    <% if user_signed_in? && user_has_role_admin? %>
-      <script>
-        window.frogedSettings = {
-          appId: "y9v5bp"
-        }
-      </script>
-      <script>
-        (function(){var a=document,b=window;if("function"!=typeof Froged){Froged=function(a,b,c){Froged.c(a,b,c)},Froged.q=[],Froged.c=function(a,b,c){Froged.q.push([a,b,c])},fg_data={hooks:{}};var c=function(){var b=a.createElement("script");b.type="text/javascript",b.async=!0,b.src="https://y9v5bp.sdk.froged.com";var c=a.getElementsByTagName("script")[0];c.parentNode.insertBefore(b,c)};"complete"===a.readyState?c():window.attachEvent?b.attachEvent("onload",c):b.addEventListener("load",c,!1)}})()
-        Froged('set', {
-          userId: '<%= current_user.uuid %>',
-          language_leanios: '<%= current_user.language %>',
-          email : '<%= current_user.email %>',
-          firstname: '<%= current_user.firstname %>',
-          lastname: '<%= current_user.lastname %>',
-          account: {
-            accountId: '<%= @current_company.subdomain %>',
-            name: '<%= @current_company.name %>',
+    <% if ENV.fetch('TRACKING_ENABLED', 'false') == 'true' %>
+      <% if user_signed_in? && user_has_role_admin? %>
+        <script>
+          window.frogedSettings = {
+            appId: "y9v5bp"
           }
-        });
-      </script>
+        </script>
+        <script>
+          (function(){var a=document,b=window;if("function"!=typeof Froged){Froged=function(a,b,c){Froged.c(a,b,c)},Froged.q=[],Froged.c=function(a,b,c){Froged.q.push([a,b,c])},fg_data={hooks:{}};var c=function(){var b=a.createElement("script");b.type="text/javascript",b.async=!0,b.src="https://y9v5bp.sdk.froged.com";var c=a.getElementsByTagName("script")[0];c.parentNode.insertBefore(b,c)};"complete"===a.readyState?c():window.attachEvent?b.attachEvent("onload",c):b.addEventListener("load",c,!1)}})()
+          Froged('set', {
+            userId: '<%= current_user.uuid %>',
+            language_leanios: '<%= current_user.language %>',
+            email : '<%= current_user.email %>',
+            firstname: '<%= current_user.firstname %>',
+            lastname: '<%= current_user.lastname %>',
+            account: {
+              accountId: '<%= @current_company.subdomain %>',
+              name: '<%= @current_company.name %>',
+            }
+          });
+        </script>
+      <% end %>
     <% end %>
-    <!-- End Froged -->
+      <!-- End Froged -->
 
   </head>
 
@@ -62,7 +64,7 @@
   </div>
 
   <body class="dark:font-medium dark:bg-darkprimary">
-  
+
     <script type="text/javascript">
       if (navigator.serviceWorker) {
         navigator.serviceWorker.register('/serviceworker.js', { scope: './' })
@@ -73,9 +75,9 @@
     </script>
 
     <%= render 'layouts/i18n_scripts' %>
-    
+
     <%= render partial: 'layouts/navs/sidenav_core' %>
-    
+
 
     <div class="content <%= 'subnav-margin' if content_for? :subnav %> <%= 'extra-margin' if ['stock/products', 'backend/products'].include?(controller_path) %>">
       <div class="mx-auto px-1 container <%=  content_for?(:container_fluid) ? 'md:px-0' : 'md:px-32' %>">
@@ -89,7 +91,7 @@
             <p><%= t('.invoices_delayed', remaining_days: @current_company&.current_active_subscription.remaining_days_until_bi_blockage) %>  </p>
           </div>
         <% end %>
-        
+
 
         <% flash.each do |key, value| %>
             <div class="card-panel flash dark:!text-gray-200 dark:border dark:border-darkborder">
@@ -119,7 +121,7 @@
 
     <script src="/materialize.js"></script>
     <script src="https://unpkg.com/flowbite@1.5.3/dist/flowbite.js"></script>
-    
+
     <% if ENV.fetch('TRACKING_ENABLED', 'false') == 'true' %>
         <%= render 'layouts/chatbots/index' %>
         <!-- Hotjar Tracking Code for www.bivision.cloud -->
@@ -157,10 +159,10 @@
             <!-- Customerly Live Chat Snippet Code -->
             <script>
             !function(){var e=window,i=document,t="customerly",n="queue",o="load",r="settings",u=e[t]=e[t]||[];if(u.t){return void u.i("[customerly] SDK already initialized. Snippet included twice.")}u.t=!0;u.loaded=!1;u.o=["event","attribute","update","show","hide","open","close"];u[n]=[];u.i=function(t){e.console&&!u.debug&&console.error&&console.error(t)};u.u=function(e){return function(){var t=Array.prototype.slice.call(arguments);return t.unshift(e),u[n].push(t),u}};u[o]=function(t){u[r]=t||{};if(u.loaded){return void u.i("[customerly] SDK already loaded. Use customerly.update to change settings.")}u.loaded=!0;var e=i.createElement("script");e.type="text/javascript",e.async=!0,e.src="https://messenger.customerly.io/launcher.js";var n=i.getElementsByTagName("script")[0];n.parentNode.insertBefore(e,n)};u.o.forEach(function(t){u[t]=u.u(t)})}();
-          
+
             customerly.load({
-                "app_id": "c503754f", 
-                "name": "<%= @current_user.lastname %>"+" <%= @current_user.firstname %>", 
+                "app_id": "c503754f",
+                "name": "<%= @current_user.lastname %>"+" <%= @current_user.firstname %>",
                 "email": "<%= @current_user.email %>",
                 "attributes": {
                     "user_uuid": "<%= @current_user.uuid %>",
@@ -173,7 +175,7 @@
                     //property_name: property_value
                 }
             });
-          
+
           </script>
           <!-- End of Customerly Live Chat Snippet Code -->
         <% end %>
