@@ -326,10 +326,11 @@ en:
         Notice: Notice
         Operator: Operator
         conform_quantity: Conform quantity
+        control_operations: Control operations
         duration: Duration
         non_conform_quantity: Non conform quantity
         non_conformity_rate: Non conformity rate
-        product_type: Product type
+        product_type: Criteria name
         quantity_controlled: Quantity controlled
         total_operations: Total operations
       quality_defect:
@@ -1784,6 +1785,7 @@ en:
       quality:
         charts:
           no_data: No data
+          non_confomity_percentage: Non confomity percentage
         index:
           close: Close
           criteria: Criteria

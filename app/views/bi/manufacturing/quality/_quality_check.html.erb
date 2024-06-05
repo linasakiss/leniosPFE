@@ -1,23 +1,29 @@
-<tr  <%= quality_check.conform  %>>
-              <td><%= quality_check.dateTime.strftime("%Y-%m-%d") %> / <%= quality_check.dateTime.strftime("%H:%M:%S") %></td>
-              <td><%= quality_check.machine.name %></td>
-              <td><%= quality_check.user.full_name %></td>
-              <td><%= quality_check.product.name %></td>
-              <td><%= quality_check.note.present? ? quality_check.note : "N/A" %></td>
-              <td class="uppercase font-bold text-white 
-              <% if quality_check.conform.nil? %>
-                 bg-blue-500
-              <% elsif quality_check.conform %>
-                 bg-green-500
-              <% else %>
-                 bg-red-500
-              <% end %>">
-              <% if quality_check.conform.nil? %>
-                  Conform value
-              <% elsif quality_check.conform %>
-                  Conform
-              <% else %>
-                  Non-Conform
-              <% end %>
-              </td>
-            </tr>
+<tr class="<%= quality_check.conform.nil? ? 'bg-white-500' : (quality_check.conform ? 'bg-green-500' : 'bg-red-500') %>">
+  <td><%= quality_check.dateTime.strftime("%Y-%m-%d %H:%M:%S") %></td>
+  <td><%= quality_check.machine.name %></td>
+  <td><%= quality_check.user.full_name %></td>
+  <td><%= quality_check.product.name %></td>
+  <td><%= quality_check.note.presence || "N/A" %></td>
+  <td class="uppercase font-bold">
+    <% if quality_check.conform.nil? %>
+      <% operation_quality_controls = OperationQualityControl.where(operation_id: quality_check.operation_id, quality_defect_id: quality_check.quality_defect_id) %>
+      <% if operation_quality_controls.any? %>
+        <% operation_quality_control = operation_quality_controls.first %>
+        <% if quality_check.value > operation_quality_control.v_min && quality_check.value < operation_quality_control.v_max %>
+          <%= quality_check.value %>
+           <span style="display: inline-block;"><i class="material-icons"  >check</i></span>
+          <% else %>
+          <%= quality_check.value %>
+           <span style="display: inline-block;"><i class="material-icons"  >close</i></span>
+        <% end %>
+      <% else %>
+        <%= quality_check.value %>
+      <% end %>
+    <% elsif quality_check.conform %>
+      Conform
+    <% else %> 
+      Non-Conform
+    <% end %>
+  </td>
+  
+</tr>

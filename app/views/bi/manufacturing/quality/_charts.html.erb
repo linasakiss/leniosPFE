@@ -8,11 +8,11 @@
       </div>
       <div id="donut-chart" class="col s12">
           <% data = @quality_defects.map { |defect| [defect.name, defect.non_conformity_rate] } %>
-          <%= pie_chart data, donut: true, suffix: "%", round: 2, messages: { empty: t('.no_data') }, download: { filename: 'quality_defects_chart' } %>
+          <%= pie_chart data, donut: true, suffix: "%", round: 2, title: t('.non_confomity_percentage'), messages: { empty: t('.no_data') }, download: { filename: 'quality_defects_chart' } %>
       </div>
       <div id="bars-chart" class="col s12">
-          <% data = @quality_defects.map { |defect| { name: defect.name, data: defect.non_conformity_rate } } %>
-          <%= column_chart data, donut: true, messages: { empty: t('.no_data') }, download: { filename: 'quality_defects_chart' } %>
+          <% sorted_data = @quality_defects.sort_by { |defect| -defect.non_conformity_rate }.map { |defect| [defect.name, defect.non_conformity_rate] } %>
+          <%= column_chart sorted_data, title: t('.non_confomity_percentage'), messages: { empty: t('.no_data') }, download: { filename: 'quality_defects_chart' } %>
       </div>      
     </div>
 </div>

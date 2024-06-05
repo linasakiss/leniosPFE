@@ -326,6 +326,7 @@ de:
         Notice: Notice
         Operator: Operator
         conform_quantity: Konforme Menge
+        control_operations: Kontrolloperationen
         duration: Dauer
         non_conform_quantity: nicht konforme Menge
         non_conformity_rate: Nichtkonformitätsrate
@@ -1784,6 +1785,7 @@ de:
       quality:
         charts:
           no_data: Keine Daten
+          non_confomity_percentage: Prozentsatz der Nichtkonformität
         index:
           close: Schließen
           criteria: Kriterium

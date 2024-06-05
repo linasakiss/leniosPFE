@@ -326,6 +326,7 @@ pt:
         Notice: Notice
         Operator: Operador
         conform_quantity: Quantidade conforme
+        control_operations: Operações de controle
         duration: Duração
         non_conform_quantity: Quantidade não conforme
         non_conformity_rate: Taxa de não conformidade
@@ -1784,6 +1785,7 @@ pt:
       quality:
         charts:
           no_data: Não há dados disponíveis para a duração selecionada
+          non_confomity_percentage: Non confomity percentage
         index:
           close: Perto
           criteria: Critério
