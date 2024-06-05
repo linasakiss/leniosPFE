@@ -2620,6 +2620,7 @@ fr:
           confirm_delete: Etes vous sûre de vouloir supprimer l'allocation du lot à cet OF?
           create: Allouer
           incompatible_weight: Le poids mesuré est en dehors de la plage acceptable
+          instable_scale: Balance instable ! Assurez-vous qu'elle soit stable avant de procéder.
           select_batch: Choisir Lot
           update: Modifier
           verify_weight: Vérifier le poids
@@ -2628,6 +2629,7 @@ fr:
           confirm_delete: Etes vous sûre de vouloir supprimer l'allocation du lot à cet OF?
           create: Allouer
           incompatible_weight: Le poids dépasse la plage acceptable
+          instable_scale: Balance instable ! Assurez-vous qu'elle soit stable avant de procéder.
           select_batch: Choisir Lot
           update: Modifier
           verify_weight: Vérifier le poids

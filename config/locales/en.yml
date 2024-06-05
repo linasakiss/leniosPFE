@@ -2620,6 +2620,7 @@ en:
           confirm_delete: Are you sure you want to delete the batch allocation to this OF?
           create: Allocate
           incompatible_weight: The measured weight is outside the acceptable range!
+          instable_scale: Unstable balance! Ensure it is stable before proceeding.
           select_batch: Choose Batch
           update: Edit
           verify_weight: Verify weight
@@ -2628,6 +2629,7 @@ en:
           confirm_delete: Are you sure you want to delete the batch allocation to this OF?
           create: Allocate
           incompatible_weight: The measured weight is outside the acceptable range
+          instable_scale: Unstable balance! Ensure it is stable before proceeding.
           select_batch: Choose Batch
           update: Edit
           verify_weight: Verify weight

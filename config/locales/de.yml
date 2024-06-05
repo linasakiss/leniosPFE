@@ -2620,6 +2620,7 @@ de:
           confirm_delete: Sind sie sicher, dass Sie diese Zuweisung löschen möchten?
           create: Zuweisen
           incompatible_weight: Das gemessene Gewicht liegt außerhalb des zulässigen Bereichs
+          instable_scale: Instabile Waage! Stellen Sie sicher, dass sie stabil ist, bevor Sie fortfahren.
           select_batch: Los/Charge Auswählen
           update: Ändern
           verify_weight: Prüfen Sie das Gewicht
@@ -2628,6 +2629,7 @@ de:
           confirm_delete: Sind sie sicher, dass Sie diese Zuweisung löschen möchten?
           create: Zuweisen
           incompatible_weight: Das gemessene Gewicht liegt außerhalb des zulässigen Bereichs
+          instable_scale: Instabile Waage! Stellen Sie sicher, dass sie stabil ist, bevor Sie fortfahren.
           select_batch: Los/Charge Auswählen
           update: Ändern
           verify_weight: Prüfen Sie das Gewicht

@@ -189,7 +189,7 @@ class Odoo < Integration
       odoo_waste_id = odoo_waste
     end
     waste.update_column(:reference, odoo_waste_id)
-    update_lot(odoo_waste.id)
+    update_lot(odoo_waste_id)
   end
 
   def on_waste_destroy_callbacks(waste)
