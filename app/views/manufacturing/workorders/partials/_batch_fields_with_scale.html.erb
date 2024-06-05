@@ -58,10 +58,10 @@
               <div class="flex justify-center items-center space-x-4">
                 <% if @scale %> <!-- machine connected to a scale -->
                   <% if @weight_status %> <!-- machine connected to a scale and weight accepted -->
-                    <%= f.submit t('.create'),id:'allocate-', class: 'btn', data: { turbo: false } %>
+                    <%= f.submit t('.create'),id:'allocate-', class: 'btn' %>
                   <% end %>
                 <% else %> <!-- machine not connected to any scale, normal case -->
-                  <%= f.submit t('.create'), class: 'btn', data: { turbo: false } %> 
+                  <%= f.submit t('.create'), class: 'btn' %> 
                 <% end %>
                 <button class="btn-floating green" id="btn_green"><i class="material-icons">check</i></button>
               </div>

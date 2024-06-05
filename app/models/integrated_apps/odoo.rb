@@ -173,6 +173,7 @@ class Odoo < Integration
         date_done: waste.production.date.strftime('%Y-%m-%d %H:%M:%S'),
         scrap_location_id: scrap_location_id
       )
+      odoo_waste_id = odoo_waste.id
     else
       odoo_waste = Integrations::Odoo::Models::Scrap.create(
         name: "SP/#{waste.waste_type}/#{waste.production.batch_number}",
@@ -185,8 +186,9 @@ class Odoo < Integration
         state: 'draft',
         scrap_location_id: scrap_location_id
       )
+      odoo_waste_id = odoo_waste
     end
-    waste.update_column(:reference, odoo_waste.id)
+    waste.update_column(:reference, odoo_waste_id)
     update_lot(odoo_waste.id)
   end
 
