@@ -22,7 +22,7 @@ module OT
       @last_production_date = @last_production ? @last_production.date : Time.zone.at(0)
       @production_duration = @last_production&.duration || 0
       @last_point_enddate = @last_point_enddate || @last_production&.date || @last_downtime&.end_datetime
-      @this_shift = @last_production&.shift_id || 0
+      @this_shift = @last_production&.shift_id || nil
     end
 
     def data
@@ -98,7 +98,7 @@ module OT
     #  *** when we dont have any older downtimes or productions process ***  #
 
     def process_good_parts_without_older_production
-      current_shift = check_shift_change(@good_parts_data[1]) || 0
+      current_shift = check_shift_change(@good_parts_data[1]) || nil
       counter_diff = @good_parts_data[1]['_value'] - @good_parts_data[0]['_value']
       time_diff = (Time.zone.parse(@good_parts_data[1]['_time']) - Time.zone.parse(@good_parts_data[0]['_time'])) / 3600
       sensor = @machine.sensors.find(@good_parts_data[1]['sensor_id'])
@@ -151,7 +151,7 @@ module OT
     end
 
     def process_bad_parts_without_older_production
-      current_shift = check_shift_change(@bad_parts_data[1]) || 0
+      current_shift = check_shift_change(@bad_parts_data[1]) || nil
       bad_parts_counter = @bad_parts_data[1]['_value'] - @bad_parts_data[0]['_value']
       time_diff = (Time.zone.parse(@bad_parts_data[1]['_time']) - Time.zone.parse(@bad_parts_data[0]['_time'])) / 3600
       sensor = @machine.sensors.find(@bad_parts_data[1]['sensor_id'])
@@ -207,7 +207,7 @@ module OT
     end
 
     def process_all_parts_without_older_production
-      current_shift = check_shift_change(@all_parts_data[1]) || 0
+      current_shift = check_shift_change(@all_parts_data[1]) || nil
       all_parts_counter_diff = @all_parts_data[1]['_value'] - @all_parts_data[0]['_value']
       time_diff = (Time.zone.parse(@all_parts_data[1]['_time']) - Time.zone.parse(@all_parts_data[0]['_time'])) / 3600
       sensor = @machine.sensors.find(@all_parts_data[1]['sensor_id'])
@@ -254,9 +254,9 @@ module OT
           delete_point(point)
           mark_processed(point, 0)
         end
-        @this_shift = check_shift_change(point) || 0
+        @this_shift = check_shift_change(point) || nil
         sensor = @machine.sensors.find(sensor_id)
-        if @last_production&.shift_id == @this_shift || @last_downtime&.shift_id == @this_shift || @last_production.shift_id&.zero? || @last_downtime&.shift_id&.zero? # if we are working in the same shift
+        if @last_production&.shift_id == @this_shift || @last_downtime&.shift_id == @this_shift || @last_production.shift_id&.nil? || @last_downtime&.shift_id&.nil? # if we are working in the same shift
           case counter_type
           when 'good_parts' # Good parts process
             process_good_parts(sensor, point_value, point)
