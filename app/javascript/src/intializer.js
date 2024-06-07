@@ -56,10 +56,10 @@ $('.collapsible').collapsible();
 
   $('#smart-scan-field-operator_view').on('input', function() {
     var scannedProductId = JSON.parse($(this).val()).product_id;
-  
+
     $('#batch-product-'+ scannedProductId ).removeClass('hidden');
     $('#verify_weight_submit-'+ scannedProductId).click();
-  });  
+  });
 
   $('#allocate-').click();
 
@@ -70,6 +70,25 @@ $('.collapsible').collapsible();
     });
     $('.datepicker').datepicker();
   });
+
+  var SmartScanBatchInputField = document.getElementById('smart-scan-field-operator_view');
+  if (SmartScanBatchInputField) {
+    SmartScanBatchInputField.readOnly = true;
+    SmartScanBatchInputField.focus();
+    setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
+  }
+
+  var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
+
+  if(BatchsmartScanField){
+    BatchsmartScanField.addEventListener("input", function() {
+      var data = JSON.parse(BatchsmartScanField.value);
+      var batch_number  = data.lot;
+      var product_id  = data.product_id;
+      console.log(batch_number)
+      select_field_value(('batch_allocated_product-' + product_id), batch_number)
+    });
+  }
 
 })
 
@@ -118,6 +137,24 @@ $("i.edit-chracteristic").click(function(){
     }
   );
 
+  var SmartScanBatchInputField = document.getElementById('smart-scan-field-operator_view');
+  if (SmartScanBatchInputField) {
+    SmartScanBatchInputField.readOnly = true;
+    SmartScanBatchInputField.focus();
+    setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
+  }
+
+  var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
+
+  if(BatchsmartScanField){
+    BatchsmartScanField.addEventListener("input", function() {
+      var data = JSON.parse(BatchsmartScanField.value);
+      var batch_number  = data.lot;
+      var product_id  = data.product_id;
+      console.log(batch_number)
+      select_field_value(('batch_allocated_product-' + product_id), batch_number)
+    });
+  }
 
   $('.dropdown-trigger').dropdown();
 
@@ -134,3 +171,15 @@ $("i.edit-chracteristic").click(function(){
     $('.dropdown-trigger').dropdown();
   });
 });
+
+
+function select_field_value(field_id, value) {
+  var field = $("#" + field_id);
+  var optionToSelect = field.find('option:contains("' + value + '")');
+  
+  if (optionToSelect.val()){
+    field.val(optionToSelect.val());
+    field.trigger('change');
+    field.parent().addClass('valid');
+  }
+}

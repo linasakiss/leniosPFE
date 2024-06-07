@@ -79,8 +79,8 @@ class Transaction < ApplicationRecord
     warehouse_product_quantity = WarehousesProduct.find_by(warehouse_id: warehouse.id, product_id: product.id)&.quantity.to_f
     warehouse_product_quantity += quantity if transaction_type == 'in'
     warehouse_product_quantity -= quantity if transaction_type == 'out'
-    max_alert_changed = product.stock_max <= warehouse_product_quantity
-    min_alert_changed = product.stock_min >= warehouse_product_quantity
+    max_alert_changed = product.stock_max <= warehouse_product_quantity unless product.stock_max.zero? # the alert should be checked only if the user configure a max Threshold
+    min_alert_changed = product.stock_min >= warehouse_product_quantity unless product.stock_min.zero? # the alert should be checked only if the user configure a min Threshold
     if batch&.expiration_date.present? && product.lead_time.present?
       alert_date = batch&.expiration_date&. - product.lead_time.month
       User.undeleted_user.all.find_each do |user|

@@ -1,3 +1,4 @@
-$("#batch-allocated-products-<%= @association.id %>").html("<%= j render 'manufacturing/workorders/partials/batch_fields', association: @association, parent_workorder: @parent_workorder %>");
+<% partial_to_render = @scale ? 'manufacturing/workorders/partials/batch_fields_with_scale' : 'manufacturing/workorders/partials/batch_fields' %>
+$("#batch-allocated-products-<%= @allocated_product.product_association.id %>").html("<%= j render partial_to_render, association: @allocated_product.product_association, parent_workorder: @allocated_product.workorder %>");
 
 $(".select2").select2();

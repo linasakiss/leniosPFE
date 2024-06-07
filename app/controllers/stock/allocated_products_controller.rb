@@ -15,11 +15,14 @@ module Stock
 
     def destroy
       @parent_workorder = @allocated_product.workorder
+      @scale = @parent_workorder.machine&.scales&.first
+
       @association = @allocated_product.product_association
       @allocated_product.destroy
     end
 
     def update
+      @scale = @allocated_product.workorder.machine&.scales&.first
       @allocated_product.update(allocated_product_params)
     end
 

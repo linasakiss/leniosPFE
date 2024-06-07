@@ -18,7 +18,7 @@
           <%= f.number_field :quantity, step: 'any' %>
         </div>
         <div>
-          <%= f.submit t('.update'), class: 'btn !bg-none bg-slate-300' %>
+          <%= f.submit t('.update'), class: 'btn !bg-none bg-slate-300', remote: true %>
 
           <%= link_to icon('delete_forever'),  allocated_product, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2 ml-4", remote: true %>
         </div>
@@ -35,10 +35,10 @@
     <%= f.hidden_field :association_id, value: association.id %>
     <%= f.hidden_field :workorder_id, value: parent_workorder.id %>
     <%= f.hidden_field :product_id, value: association.component.id %>
-    <%= turbo_frame_tag 'weight_check', data: { controller: 'navigate' } do %>
-      <div class="flex flex-col">
-        <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch'), selected: Batch.available.where(product_id: association.component.id).first }, class: 'select2 browser-default w-full', id: 'batch_allocated_product' %>
+      <div class="">
+        <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch') }, class: 'select2 browser-default', id: "batch_allocated_product-#{association.component_id}" %>
       </div>
+    <%= turbo_frame_tag 'weight_check', data: { controller: 'navigate' } do %>
       <div class="flex flex-col mt-6">
         <% association = @association if @association %>
         <% if @packaging.present? %>
@@ -70,15 +70,15 @@
               <div class="grid grid-cols-2 gap-4 text-center">
                 <div class="flex flex-col">
                   <span class="text-xs mb-1 -mt-1"><%= t('lower_bound') %></span>
-                  <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= @lower_bound %></span>
+                  <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= @lower_bound.round(3) %></span>
                 </div>
                 <div class="flex flex-col">
                   <span class="text-xs mb-1 -mt-1"><%= t('required_quantity') %></span>
-                  <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= required_quantity %></span>
+                  <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= required_quantity.round(3) %></span>
                 </div>
                 <div class="flex flex-col">
                   <span class="text-xs mb-1 -mt-1"><%= t('upper_bound') %></span>
-                  <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= @upper_bound %></span>
+                  <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= @upper_bound.round(3) %></span>
                 </div>
                 <div class="flex flex-col">
                   <span class="text-xs mb-1 -mt-1"><%= t('scale_weight') %></span>
@@ -97,7 +97,7 @@
                 </div>
                 <div class="flex flex-col">
                   <span class="text-xs mb-1 -mt-1"><%= t('required_quantity') %></span>
-                  <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= required_quantity %></span>
+                  <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= required_quantity.round(3) %></span>
                 </div>
                 <div class="flex flex-col">
                   <span class="text-xs mb-1 -mt-1"><%= t('upper_bound') %></span>
