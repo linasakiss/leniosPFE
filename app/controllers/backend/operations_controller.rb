@@ -21,7 +21,6 @@ module Backend
 
     def new
       @bom = Bom.find(params[:bom_id])
-
       @operation = @bom.operations.new
     end
 
@@ -34,7 +33,6 @@ module Backend
     def create
       @bom = Bom.find(params[:bom_id])
       @operation = @bom.operations.new(operation_params.except(:operations_machines_attributes, :operation_quality_controls_attributes))
-
       operation_params[:operations_machines_attributes]&.each do |_key, attributes|
         operations_machine = CustomPropertyDecorator.new(@operation.operations_machines.new)
         operations_machine.assign_attributes(attributes.except(:_destroy))
@@ -82,7 +80,11 @@ module Backend
     end
 
     def destroy
+      next_operations = Operation.where(product_id: @operation.product_id).where('step > ?', @operation.step)
       if @operation.destroy
+        next_operations.each do |op|
+          op.update!(step: op.step - 1)
+        end
         respond_to do |format|
           format.html { redirect_to "#{products_navigator_path(params[:parent_product_id], bom_id: params[:parent_bom_id])}#product-structure", notice: t('.notice') }
           format.json { head :no_content }
