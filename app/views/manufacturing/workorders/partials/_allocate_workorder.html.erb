@@ -7,7 +7,7 @@
   <% available_batches = Batch.available.where(product_id: association.component.id) %>
   <% parent_workorder.allocated_products.for_product(association.component.id).order(id: :asc).each do |allocated_product| %>
     <div class="p-4 m-2 mr-8">
-      <%= form_with model: allocated_product, local: false, class: 'grid grid-cols-4 gap-4'  do |f| %>
+      <%= form_with model: allocated_product, local: false, class: 'grid grid-cols-4 gap-4' do |f| %>
         <%= f.hidden_field :association_id, value: association.id %>
         <%= f.hidden_field :workorder_id, value: parent_workorder.id %>
         <%= f.hidden_field :product_id, value: association.component.id %>
@@ -19,8 +19,7 @@
         </div>
         <div>
           <%= f.submit t('.update'), class: 'btn !bg-none bg-slate-300' %>
-
-          <%= link_to icon('delete_forever'),  allocated_product, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2 ml-4", remote: true %>
+          <%= link_to icon('delete_forever'), allocated_product, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2 ml-4", remote: true %>
         </div>
       <% end %>
     </div>
@@ -32,13 +31,13 @@
           <%= @allocated_product&.errors&.full_messages.join(' / ') %>
         </p>
       <% end %>
-      
+
       <%= form_with model: parent_workorder.allocated_products.new, class: 'grid grid-cols-4 gap-4', local: false do |f| %>
         <%= f.hidden_field :association_id, value: association.id %>
         <%= f.hidden_field :workorder_id, value: parent_workorder.id %>
         <%= f.hidden_field :product_id, value: association.component.id %>
         <div class="col-span-2">
-          <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch'), selected: Batch.available.where(product_id: association.component.id).first }, class: 'select2 browser-default w-full', id: <%= "batch_allocated_product-#{association.component_id}" %> %>
+          <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch'), selected: Batch.available.where(product_id: association.component.id).first }, { class: 'select2 browser-default w-full', id: "batch_allocated_product-#{association.component_id}" } %>
         </div>
         <div>
           <%= f.number_field :quantity, value: association.unallocated_component_quantity(parent_workorder), step: 'any' %>
@@ -46,7 +45,6 @@
         <div>
           <%= f.submit t('.create'), class: 'btn' %>
         </div>
-
       <% end %>
     </div>
   </div>

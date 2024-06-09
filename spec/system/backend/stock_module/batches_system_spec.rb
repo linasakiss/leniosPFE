@@ -111,7 +111,7 @@ RSpec.describe 'Testing Batches and allocated products feature', type: :system d
 
       Apartment::Tenant.switch!(@current_company.subdomain)
       batch_name = Batch.find(@tc2.batch_id).name
-      select_element = find('#batch_allocated_product')
+      select_element = find("##{"batch_allocated_product-#{@tc2.product_id}"}")
       select_element.select(batch_name)
       click_button 'Allouer' # Allocate Batch 3
       sleep(0.5)

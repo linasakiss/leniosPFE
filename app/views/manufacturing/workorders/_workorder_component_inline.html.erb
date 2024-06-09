@@ -1,6 +1,17 @@
 <div class="relative p-2 border-b dark:border-darkborder">
   <div class="flex justify-between items-start">
-    <% unless @scale %>
+      <% if @scale %>
+       <div class="w-full text-left">
+        <% @required_quantity = association.proportion.to_f * @packaging&.quantity&.to_f %>
+        <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm" id= <%= "batch_product-#{association.component_id}"%>>
+          <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, @required_quantity) %>"><%= @required_quantity %></span>
+          <span class="inline-flex px-2 truncate" id="product_name"><%= local_assigns[:association]&.component&.name %></span>
+        </div>
+      </div>
+      
+      </div>
+      <% else %>
+
       <div class="w-full text-left">
         <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
           <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center <%= required_quantity_to_color(local_assigns[:association]&.component&.quantity, local_assigns[:association].required_component_quantity(parent_workorder)) %>"><%= formatted_number(local_assigns[:association]&.component&.quantity.round(3)) %></span>
@@ -22,6 +33,7 @@
           <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= formatted_number(total_required_quantity.round(3)) %></span>
         </div>
       </div>
+     
     <% end %>
     
     <% if association.component.is_semi_finished %>

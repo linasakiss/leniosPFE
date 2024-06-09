@@ -63,8 +63,9 @@ document.addEventListener("DOMContentLoaded", function() {
       var data = JSON.parse(BatchsmartScanField.value);
       var batch_number  = data.lot;
       var product_id  = data.product_id;
-      console.log(batch_number)
-      select_field_value(('batch_allocated_product-' + product_id), batch_number)
+      document.getElementById('batch_product-'+ product_id ).scrollIntoView({ behavior: 'smooth'});
+      console.log(batch_number);
+      select_field_value(('batch_allocated_product-' + product_id), batch_number);
     });
   }
 });
