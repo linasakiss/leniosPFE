@@ -123,6 +123,10 @@ module Manufacturing
         @production.user = @user
         @boms = product.boms
       end
+      if params[:next_operation_id].present?
+        @operation = Operation.find(params[:next_operation_id])
+        @machines = @operation.machines.presence || Machine.all
+      end
       bom ||= @selected_bom
       return unless bom
 
@@ -132,12 +136,20 @@ module Manufacturing
 
     def add_production
       production = CustomPropertyDecorator.new(Production.new)
-      production.assign_attributes(production_params)
+      production.assign_attributes(production_params.except(:next_operation_id, :next_machine_id))
       if production.save
         wo = Workorder.find(production_params[:workorder_id])
         wo.update_column(:user_id, nil)
-
-        redirect_to operator_view_path(@machine), notice: t('.success')
+        if production_params[:next_operation_id].present? && production_params[:next_machine_id].present?
+          current_data = wo.data
+          current_data['current_operation_id'] = production_params[:next_operation_id]
+          wo.update_columns(machine_id: production_params[:next_machine_id], data: current_data)
+        end
+        if production_params[:next_operation_id].present? && production_params[:next_machine_id].present?
+          redirect_to production_board_path(@machine), notice: t('.success')
+        else
+          redirect_to operator_view_path(@machine), notice: t('.success')
+        end
       else
         redirect_to operator_view_path(@machine), alert: production.errors.full_messages.join(' | ')
       end
@@ -186,6 +198,8 @@ module Manufacturing
         :unit_weight,
         :defective_weight,
         :global_waste,
+        :next_operation_id,
+        :next_machine_id,
         :date,
         :bom_id,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
