@@ -826,7 +826,7 @@ module OT
       when 'good_parts' # shift changed and we have a good parts process
         good_parts_count = sensor.reload.good_parts_count
         counter_diff = point_value - good_parts_count
-        if counter_diff.zero? && hourly_time_diff >= @machine.downtime_threshold_in_hours
+        if counter_diff.zero?
           @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: last_point_date, machine_id: point['machine_id'], status: :open, shift_id: @this_shift)
         elsif counter_diff.positive?
           if hourly_time_diff >= @machine.downtime_threshold_in_hours
@@ -846,7 +846,7 @@ module OT
       when 'bad_parts' # shift changed and we have a bad parts process
         bad_parts_count = sensor.reload.bad_parts_count
         bad_parts_counter = point_value - bad_parts_count
-        if bad_parts_counter.zero? && hourly_time_diff >= @machine.downtime_threshold_in_hours
+        if bad_parts_counter.zero?
           @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: last_point_date, machine_id: point['machine_id'], status: :open, shift_id: @this_shift)
         elsif bad_parts_counter.positive?
           if hourly_time_diff >= @machine.downtime_threshold_in_hours
@@ -867,7 +867,7 @@ module OT
         all_parts_count = sensor.reload.all_parts_count
         counter_diff = point['_value'] - all_parts_count
 
-        if counter_diff.zero? && hourly_time_diff >= @machine.downtime_threshold_in_hours
+        if counter_diff.zero?
           @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: last_point_date, machine_id: point['machine_id'], status: :open, shift_id: @this_shift)
         elsif counter_diff.positive?
           if hourly_time_diff >= @machine.downtime_threshold_in_hours
