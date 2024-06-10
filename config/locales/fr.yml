@@ -280,6 +280,7 @@ fr:
         Operator: Operateur
         allocated_time: Temps alloué
         area: Zone
+        availability: Disponibilité
         average_consumed_electricity: "%{unit} / %{reference}"
         bom: Nomenclature
         capacity: Capacité (pcs/h)

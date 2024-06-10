@@ -293,9 +293,6 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
-  create_table "data_migrations", primary_key: "version", id: :string, force: :cascade do |t|
-  end
-
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -620,7 +617,6 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
     t.index ["company_id"], name: "index_orders_on_company_id"
     t.index ["customer_id"], name: "index_orders_on_customer_id"
     t.index ["internal"], name: "index_orders_on_internal"
-    t.index ["number"], name: "index_orders_on_number", unique: true
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
@@ -871,13 +867,13 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
     t.float "value"
     t.integer "production_id"
     t.bigint "quality_defect_id", null: false
+    t.bigint "workorder_id", null: false
     t.bigint "product_id", null: false
+    t.bigint "machine_id", null: false
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "operation_id"
-    t.bigint "machine_id"
-    t.bigint "workorder_id"
     t.string "control_agent"
     t.string "comment"
     t.integer "status"

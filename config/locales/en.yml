@@ -152,9 +152,9 @@ en:
         name: Name
         oee_type: Affects OEE
         oee_types:
-          affecting_availability: Availability rate
-          affecting_performance: Performance rate
-        rate: Affecte availability with rate
+          affecting_availability: Availability
+          affecting_performance: Performance
+        rate: Affects Performace (%)
       function:
         function_deleted: Function deleted
         name: Designation
@@ -204,7 +204,7 @@ en:
         operator_deleted: Operator deleted
       operator_allocation:
         absent: Absent?
-        from: Of
+        from: From
         function: Function
         machine: Machine / station
         operator: Operator
@@ -280,6 +280,7 @@ en:
         Operator: Operator
         allocated_time: Allocated time
         area: Area
+        availability: Availability
         average_consumed_electricity: "%{unit} / %{reference}"
         bom: BoM
         capacity: Capacity (pcs/h)
@@ -298,11 +299,11 @@ en:
         number: Prod. No.
         operation: Operation
         order: Ordered
-        performance: Performance Rate
+        performance: Performance
         piece: Piece
         product: Article
         productivity: Productivity
-        quality: Quality Rate
+        quality: Quality
         quantity: Qty Compliant
         quantity_validation: Quantity Validation
         shift: Shift
@@ -356,7 +357,7 @@ en:
         name: Name
         uuid: Uuid
       shift:
-        from: Of
+        from: From
         name: Designation
         shift_deleted: Shift deleted
         to: To
@@ -567,7 +568,7 @@ en:
       product_category: Item category
       production: Production
       products: Items
-      shift: Job
+      shift: Shift
       subscription: Subscription
       subscription_type: Subscription type
       supplier: Supplier
@@ -2174,7 +2175,7 @@ en:
         machines: Machines / Areas
         production_board: Production Board
         productions_list: Lists of productions
-        shifts_teams_operators: Positions / Operators / Teams
+        shifts_teams_operators: Shifts / Operators / Teams
       ordering_nav:
         customers: Clients
         ordering_board: Orders Table

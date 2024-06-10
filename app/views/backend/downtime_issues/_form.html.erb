@@ -50,8 +50,8 @@
     var performanceRateLabel = document.getElementById("performanceRateLabel");
     var selectedValue = slider.value;
 
-    availabilityRateLabel.innerHTML = "<i class='material-icons mr-2'>access_time</i><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_availability') %>: " + selectedValue + "%";
-    performanceRateLabel.innerHTML = "<i class='material-icons mr-2'>speed</i><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_performance') %>: " + (100 - selectedValue) + "%";
+    availabilityRateLabel.innerHTML = "<i class='material-icons mr-2'>access_time</i><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_availability') %>: " + (100 - selectedValue) + "%";
+    performanceRateLabel.innerHTML = "<i class='material-icons mr-2'>speed</i><%= t('activerecord.attributes.downtime_issue.oee_types.affecting_performance') %>: " + selectedValue + "%";
 
     slider.style.setProperty("--value", selectedValue);
   }

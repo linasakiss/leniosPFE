@@ -280,6 +280,7 @@ pt:
         Operator: Operador
         allocated_time: tempo alocado
         area: Área
+        availability: Disponibilidade
         average_consumed_electricity: "%{unit} / %{reference}"
         bom: Nomenclatura
         capacity: Capacidade (pcs/h)

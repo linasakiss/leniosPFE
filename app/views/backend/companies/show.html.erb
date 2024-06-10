@@ -118,6 +118,20 @@
 			<div class="row">
 				<div>
 					<label>
+						<%= f.check_box :operator_view_production_performances %>
+						<span><b><%= f.label :operator_view_production_performances %> </b></span>
+					</label>
+				</div>
+				<br>
+				<div>
+					<label>
+						<%= f.check_box :allow_planned_downtime %>
+						<span><b><%= f.label :allow_planned_downtime %> </b></span>
+					</label>
+				</div>
+				<hr class="my-3">
+				<div>
+					<label>
 						<%= f.check_box :reports_production_unit_weight %>
 						<span><b><%= f.label :reports_production_unit_weight %> </b></span>
 					</label>
@@ -165,12 +179,7 @@
 					</label>
 				</div>
 				<br>
-				<div>
-					<label>
-						<%= f.check_box :allow_planned_downtime %>
-						<span><b><%= f.label :allow_planned_downtime %> </b></span>
-					</label>
-				</div>
+				
 			</div>
 		</div>
 	</div>

@@ -280,6 +280,7 @@ de:
         Operator: Betreiber
         allocated_time: Zugeteilte Zeit
         area: Area
+        availability: Verfügbarkeit
         average_consumed_electricity: "%{unit} / %{reference}"
         bom: Nomenklatur
         capacity: Kapazität (Anzahl / Std)

@@ -99,6 +99,9 @@ class Company < ApplicationRecord
     reports_production_non_conformity_quantity Boolean, default: true
     reports_production_non_conformity_weight Boolean, default: true
 
+    # operator view production
+    operator_view_production_performances Boolean, default: false
+
     # Downtime planned? from DowntimeCategory
     allow_planned_downtime Boolean, default: false
 

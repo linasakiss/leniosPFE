@@ -1,51 +1,59 @@
 <div class="in-production-wo h-full flex flex-col">
-  <div class="grid grid-cols-7 w-full top-0">
-    <div>
-      <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto mb-2 ">
+  <div class="grid grid-cols-7 w-full top-0 -mt-6 z-20">
+    <div class="text-xs">
+      <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto mb-2 mt-4">
         <%= icon('play_arrow') %>
       </div>
       <%= l(workorder.planned_start_datetime, format: :short) if workorder.planned_start_datetime %>
     </div>
 
-    <div class="flex col-span-5 px-72">
-      <% if workorder.product.picture.attached? %>
-        <div class="product-card-image" style="background-image:url('<%= url_for workorder.product.picture %>')"></div>
-      <% else %>
-        <div class="product-card-image" style="background-image:url('<%= image_path('portal_core/not-found.png') %>')"></div>
-      <% end %>
-      <div class="flex-none">
-        <h2 class="mt-2 font-semibold "><%= workorder.product.name %></h2>
-        <p class="m-0 font-normal"> <%= workorder.order.note %></p>
-        <h2 class="jumbo my-20"><% if workorder.planned_quantity.blank? %><%= formatted_number workorder.remaining %><% else %> <%= formatted_number workorder.planned_quantity %> <% end %></h2>
-      </div>
-    </div>
-    <div>
-      <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto mb-2">
+    <div class="col-span-5 border-b-2 h-8"></div>
+    <div class="text-xs">
+      <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto mb-2 mt-4">
         <%= icon('stop') %>
       </div>
       <%= l(workorder.planned_finish_datetime, format: :short) %>
     </div>
-    </div>
+  </div>
 
-    <div class="-mt-10">
-      <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.count.to_f <= 1) || workorder.completed? %>
-        <div class="pl-[39%] font-semibold">
-          <%= formatted_number workorder.produced_quantity %> / <%= formatted_number workorder.quantity %>
+  <div class="-mt-8 mb-3">
+    <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.count.to_f <= 1) || workorder.completed? %>
+
+      <div class="font-semibold text-center">
+        <%= formatted_number workorder.produced_quantity %> / <%= formatted_number workorder.quantity %>
+      </div>
+      <div class="grid grid-cols-7 ">
+        <div class="overflow-hidden h-3 col-start-3 col-span-3 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
+          <div style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500 !text-black"> <span class="ml-2"><%= formatted_number workorder.produced_quantity.percent_of(workorder.quantity)&.round %>% </span></div>
         </div>
-        <div class="grid grid-cols-7 ">
-          <div class="overflow-hidden h-2 col-start-3 col-span-3 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>>-200">
-            <div style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>
-          </div>
+      </div>
+    <% else %>
+      <div class="grid grid-cols-7">
+        <div class="col-start-3 col-span-3 ">
+          <%= render 'manufacturing/workorders/partials/operations_progress_bar', workorder:  workorder %>
         </div>
-      <% else %>
-        <div class="grid grid-cols-7">
-          <div class="col-start-3 col-span-3 ">
-            <%= render 'manufacturing/workorders/partials/operations_progress_bar', workorder:  workorder %>
-          </div>
-        </div>
-      <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @current_company.operator_view_production_performances %>
+    <div class="grid md:grid-cols-6 px-2">
+      <%= render 'performance_kpis', workorder:  workorder %>
     </div>
-    <br>
+  <% end %>
+  
+  <div class="grid grid-cols-2 mx-auto gap-2">
+    <% if workorder.product.picture.attached? %>
+      <div class="product-card-image h-32" style="background-image:url('<%= url_for(workorder.product.picture) %>')"></div>
+    <% else %>
+      <div class="product-card-image h-32" style="background-image:url('<%= image_path('portal_core/not-found.png') %>')"></div>
+    <% end %>
+    <div class="flex-none mt-4">
+      <h2 class="mt-2 font-semibold "><%= workorder.product.name %></h2>
+      <p class="m-0 font-normal"> <%= workorder.order.note %></p>
+      <h2 class="text-5xl my-1"><% if workorder.planned_quantity.blank? %><%= formatted_number workorder.remaining %><% else %> <%= formatted_number workorder.planned_quantity %> <% end %></h2>
+    </div>
+  </div>
 
   <% if workorder.stopping?  %>
     <div class="alert alert-danger small white-text" role="alert">

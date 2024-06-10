@@ -12,18 +12,18 @@
   <div class="production col s12 l9 xl10 push-l3 push-xl2 pl-1 p-8">
     <div class="panel h-full mb-1">
       <%= turbo_frame_tag 'new_production_operator_view_form' do %>
-        <div class="panel-heading">
-          <div class=" pb-0 center-align hide-on-small-only">
+        <div class="panel-heading !pb-0 z-0">
+          <div class=" pb-0 center-align">
             <h4><%= @machine.name %>  <%= "(" + @machine.area.name + ")" if @machine.area %></h4>
             <small><%= t('.in_production') %></small>
           </div>
           <% @machine.workorders.in_production.each do |workorder| %>
-            <div class="float-right flex text-red-600 -mt-14" >
+            <div class="relative flex justify-center text-red-600 w-full" >
               <% unless workorder&.user %>
                 <i class="material-icons prefix w-100 pt-4 pr-2">person</i>
                 <div>
                   <%= form_for(workorder, url: manufacturing_workorder_path(workorder, origin: 'operator_view'), html: {method: :put}) do |f| %>
-                    <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator') }, class: 'text-lg', required: true, onchange: 'this.form.submit()' %>
+                    <%= f.collection_select :user_id, @users, :id, :full_name, { selected: current_user.id, prompt: t('.choose_collaborator') }, class: 'text-lg', required: true, onchange: 'this.form.submit()' %>
                     <%= f.hidden_field :machine_id, value: params[:machine_id] %>
                   <% end %>   
                 </div>      
@@ -31,7 +31,7 @@
             </div>
           <% end %>
         </div>
-        <div class="panel-body">
+        <div class="panel-body !pt-0">
           <div class="flex flex-wrap justify-center">
             <% @machine.current_operator_allocations&.each_slice(6) do |allocations| %>
               <div class="flex justify-between w-full">
@@ -43,7 +43,7 @@
               </div>
             <% end %>
           </div>
-          <div class="row center-align">
+          <div class="row center-align !mb-0 p-1">
             <%= render 'open_productions_and_downtimes' %>
           </div>
           <div class="row">
@@ -56,17 +56,19 @@
               <% end %>
             </div>
           </div>  
-          <div class="w-full center-align downtimes">
+          <div class="w-full center-align downtimes -mt-4">
             <div>
               <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
             </div>
             <br>
-              <% DowntimeCategory.all.each do |downtime_category| %>
+            
+            <div class="flex flex-wrap gap-2 justify-center -mt-4">
+              <% @machine&.area&.downtime_categories&.each do |downtime_category| %>
                 <div>
-                <%= link_to icon('warning', 'vertical-mid-align') + t('.new') + ' '+ downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small orange accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
+                  <%= link_to icon('warning', 'vertical-mid-align') + ' ' + t('.new') + ' ' + downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small orange accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
                 </div>
-                <br>
               <% end %>
+            </div>
             <div class="production-dots mt-2">
               <% @machine.productions.complete.recent.order(date: :asc).each do |production| %>
                 <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>

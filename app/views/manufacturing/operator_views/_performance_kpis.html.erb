@@ -1,0 +1,14 @@
+<div class="md:col-start-2 grid grid-cols-4 gap-4 mt-1 col-span-4">
+    <%= render 'oee_gauge', oee: @oee.oee %>
+    <div class="md:col-span-1">
+        <%= component :gauge, value: formatted_number(@oee.performance&.round(2) || 0), title: t('activerecord.attributes.production.performance'), icon: 'speed', size: 'small' %>
+    </div>
+   
+    <div class="md:col-span-1">    
+        <%= component :gauge, value: formatted_number(@oee.quality&.round(2) || 0), title: t('activerecord.attributes.production.quality'), icon: 'search', size: 'small' %>
+    </div>
+
+    <div class="md:col-span-1">    
+        <%= component :gauge, value: formatted_number(@oee.availability&.round(2) || 0), title: t('activerecord.attributes.production.availability'), icon: 'search', size: 'small' %>
+    </div>
+</div>

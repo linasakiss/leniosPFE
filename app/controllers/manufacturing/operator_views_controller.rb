@@ -18,6 +18,7 @@ module Manufacturing
         end
       end
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      @oee = Oee::Calculation.new(@current_company, @machine, oee_params)
     end
 
     def create_quality
@@ -179,6 +180,20 @@ module Manufacturing
 
     def set_workorder
       @workorder = @machine.workorders.find(params[:workorder_id])
+    end
+
+    def oee_params
+      if Shift.current
+        {
+          since: Shift.current.current_from,
+          till: Shift.current.current_to
+        }
+      else
+        {
+          since: Time.zone.now.beginning_of_day,
+          till: Time.zone.now.end_of_day
+        }
+      end
     end
 
     def production_params
