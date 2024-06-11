@@ -307,6 +307,32 @@ module Manufacturing
       redirect_to production_board_path, notice: t('.success')
     end
 
+    def edit_open_downtime_issue
+      @downtime = Downtime.find(params[:downtime_id])
+      @downtime_issue = DowntimeCategory.find(params[:downtime_category_id])
+      @downtime_issues = if DowntimeCategory.any?
+                           if params[:downtime_category_id].present?
+                             DowntimeIssue.where(downtime_category_id: params[:downtime_category_id])
+                           elsif @downtime.downtime_category&.present?
+                             @downtime.downtime_category.downtime_issues
+                           else
+                             DowntimeIssue.where(downtime_category_id: nil)
+                           end
+                         else
+                           DowntimeIssue.all
+                         end
+      @downtime.user = current_user
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+    end
+
+    def update_open_downtime_issue
+      @downtime = Downtime.find(params[:downtime_id])
+      @downtime.update(open_downtime_params)
+      @downtime.complete!
+      @downtime.save
+      redirect_to production_board_path, notice: t('.success')
+    end
+
     def edit_production
       @machine = @production.machine
       @workorder = @production.workorder

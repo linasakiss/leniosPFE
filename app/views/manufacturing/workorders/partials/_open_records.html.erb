@@ -5,15 +5,26 @@
         <% if production.open? %>
           <span class="rounded-full  top-2 h-8 w-8 animate-ping absolute opacity-75 !bg-lime-500"></span>
         <% end %>
-        
+
         <%= link_to production.open? ? icon('warning') : icon('library_books'), production.open? ? edit_open_production_manufacturing_workorders_path(production) : edit_production_manufacturing_workorders_path(production), remote:true, class: "btn-floating btn-small opacity-100 !bg-none !bg-lime-500 modal-trigger", "data-target": production.open? ?  "modal-open-records" : 'production-modal' %>
       <% end %>
     </div>
-    
 
-    <div class="absolute right-3 top-1">
+
+    <div class="leanios-dropdown absolute right-3 top-1" >
       <% @machine.downtimes.open.order(end_datetime: :asc).each do |downtime| %>
-        <%= link_to icon('warning'), edit_open_downtime_manufacturing_workorders_path(downtime), remote: true, class: 'btn-floating btn-small opacity-100 !bg-none !bg-red-500 animate-pulse modal-trigger', "data-target": "modal-open-records" %>
+        <% downtime_categories = @machine.area.present? ? @machine.area.downtime_categories : @downtimes_categories %>
+        <% if downtime_categories&.any? %>
+          <div class="btn-floating btn-small opacity-100 !bg-none !bg-red-500 animate-pulse" ><%=  icon('warning') %></div>
+            <div class="leanios-dropdown-content right-6 top-4 p-2 text-white  rounded-lg dark:bg-darkelement">
+              <%= link_to t('.add_downtime'), edit_open_downtime_manufacturing_workorders_path(downtime), remote: true, class: 'btn !bg-none red accent w-max modal-trigger', "data-target": "modal-open-records" %>
+            <% downtime_categories.all.each_with_index do |downtime_category, index| %>
+              <%= link_to downtime_category.name, edit_open_downtime_issue_manufacturing_workorders_path(downtime, downtime_category), remote: true, class: 'btn !bg-none orange w-max flex accent modal-trigger text-ellipsis', "data-target": "modal-open-records" %>
+            <% end %>
+          </div>
+        <% else %>
+          <%= link_to icon('warning'), edit_open_downtime_manufacturing_workorders_path(downtime), remote: true, class: 'btn-floating btn-small opacity-100 !bg-none !bg-red-500 animate-pulse modal-trigger', "data-target": "modal-open-records" %>
+        <% end %>
       <% end %>
     </div>
   </div>

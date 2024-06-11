@@ -566,8 +566,10 @@ Rails.application.routes.draw do
         collection do
           get 'edit_open_production/:production_id', to: 'workorders#edit_open_production', as: :edit_open_production
           get 'edit_open_downtime/:downtime_id', to: 'workorders#edit_open_downtime', as: :edit_open_downtime
+          get 'edit_open_downtime_issue/:downtime_id/:downtime_category_id', to: 'workorders#edit_open_downtime_issue', as: :edit_open_downtime_issue
           patch 'update_open_production/:production_id', to: 'workorders#update_open_production', as: :update_open_production
           patch 'update_open_downtime/:downtime_id', to: 'workorders#update_open_downtime', as: :update_open_downtime
+          patch 'update_open_downtime_issue/:downtime_id/:downtime_category_id', to: 'workorders#update_open_downtime_issue', as: :update_open_downtime_issue
           get 'edit_production/:production_id', to: 'workorders#edit_production', as: :edit_production
           patch 'update_production/:production_id', to: 'workorders#update_production', as: :update_production
           get 'deleted_workorders', to: 'workorders#deleted_workorders', as: :deleted_items

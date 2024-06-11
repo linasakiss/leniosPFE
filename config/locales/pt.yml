@@ -2660,12 +2660,19 @@ pt:
           choose_downtime_issue: Escolha o tipo de parada
           close: Perto
           planned_downtime: desligamento planejado?
+        open_downtime_issue_edit_form:
+          choose_collaborator: Escolha Operador/Equipe
+          choose_downtime_issue: Escolha o tipo de parada
+          close: Perto
+          planned_downtime: desligamento planejado?
         open_production_edit_form:
           choose_operator: Escolha Operador/Equipe
           choose_unit: escolher unidade
           choose_workrorder: Escolha o OF
           close: Perto
           this_product_has_no_components_defined: Este produto não possui componente/material configurado na BOM
+        open_records:
+          add_downtime: Adicionar uma parada
         production_edit_form:
           choose_unit: Escolher unidade
           close: Perto
@@ -2710,6 +2717,8 @@ pt:
         notice: O.F Encomendado com sucesso!
         select_machine_to_start_production: Selecione uma máquina para iniciar a produção!
       update_open_downtime:
+        success: O tempo de inatividade foi alterado com sucesso
+      update_open_downtime_issue:
         success: O tempo de inatividade foi alterado com sucesso
       update_open_production:
         success: A produção foi atualizada com sucesso

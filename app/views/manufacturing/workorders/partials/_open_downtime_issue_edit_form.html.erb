@@ -1,0 +1,55 @@
+<div class="modal-content">
+  <div class="container center-align">
+    <h2 class="text-2xl text-gray-500"><%= t('activerecord.models.downtime') %></h2>
+    <div class="flex m-4 p-8">
+      <div class="flex-none center-align">
+        <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto">
+          <%= icon('play_arrow') %>
+        </div>
+        <p class="mt-2"><%= l(@downtime.started_at, format: :short) %></p>
+      </div>
+      <div class="grow border-b-2 h-fit pb-1">
+      <%= @downtime.human_readable_duration %>
+      </div>
+      <div class="flex-none center-align">
+        <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto">
+          <%= icon('stop') %>
+        </div>
+        <p class="mt-2"><%= l(@downtime.finished_at, format: :short) %></p>
+      </div>
+    </div>
+
+    <div class="container center-align">
+      <div class="col s12 l8 offset-l2">
+        <div class="row mt-3">
+          <%= form_with model: @downtime, url: form_url do |f| %>
+
+            <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: @downtime.machine.workorders.first&.user_id || @downtime.user_id },class: 'select2 browser-default', required: true %>
+            <br> <br>
+            <%= f.collection_select :downtime_issue_id, @downtime_issues, :id, :safe_name,  { prompt: t('.choose_downtime_issue') } ,class: 'select2 browser-default', required: true  %>
+
+            <br><br>
+
+            <div class="input-field" >
+              <i class="material-icons prefix">note</i>
+              <%= f.label :note %>
+              <%= f.text_field :note %>
+            </div>
+
+            <div class="row">
+              <label>
+                <%= f.check_box :planned %>
+                <span> <b>  <%= f.label :planned, t('.planned_downtime') %> </b>   </span>
+              </label>
+            </div>
+
+            <%= f.submit class: 'btn' %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
+  </div>
+</div>
