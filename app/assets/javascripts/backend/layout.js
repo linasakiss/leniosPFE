@@ -26,7 +26,9 @@ $(document).ready(function(){
     this.dispatchEvent(event);
   });
 
+
   $('.datepicker').datepicker();
+  MaterialDateTimePicker.create($('#datetime-downtime'));
 
   $('.loading-trigger').click(function(){
     $('#loading-bar').removeClass('hide');
@@ -50,7 +52,13 @@ $(document).ready(function(){
     elmnt.scrollIntoView({block: 'end'});
   }
 
- 
+   // auto click on scanner text input field
+   var SmartScanBatchInputField = document.getElementById('smart-scan-field-operator_view');
+   if (SmartScanBatchInputField) {
+     SmartScanBatchInputField.readOnly = true;
+     SmartScanBatchInputField.focus();
+     setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
+   }
 
   // checkbox toggle div
   $('.checkbox-toggle-div').change(function(){

@@ -1,0 +1,66 @@
+<div class="panel">
+ 
+  <div class="panel-body center-align">
+    <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @machine&.name %> </b></small><br>
+      <div class="row mt-3">
+        <b><%= DowntimeCategory.find(params[:downtime_category_id]).name if params[:downtime_category_id].present? %> </b>
+        <%= form_for [@machine, @downtime], url: machine_downtimes_path(@machine) do |f| %>
+        <div class="col s12 l8 offset-l2">
+          <div class="row">
+            <div class="input-field col s12">
+              <i class="material-icons prefix grey-text">date_range</i>
+              <%= f.text_field :end_datetime, value: @downtime.end_datetime || Time.zone.now, id: 'datetime-downtime', class: 'datepicker' %>
+              <%= f.label :end_datetime, class: 'active' %>
+            </div>
+          </div>
+
+          <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('manufacturing.downtimes.form.choose_collaborator'), selected: @machine.workorders.first&.user_id || @downtime.user_id },class: 'select2 browser-default', required: true %>
+          <br> <br>
+    
+          <%= f.collection_select :downtime_issue_id, @downtime_issues, :id, :safe_name,  { prompt: t('manufacturing.downtimes.form.choose_downtime_issue') } ,class: 'select2 browser-default', required: true  %>
+          
+          <br><br>
+          <%= f.label t('manufacturing.downtimes.form.choose_workorder'), class: "text-xl" %>
+          <%= f.collection_select :workorder_ids, Workorder.all, :id, :beautiful_name,  {}, { multiple: true, class: 'select2 browser-default' } %>          
+           <div class="input-field" >
+            <i class="material-icons prefix">note</i>
+
+            <%= f.label :note %>
+            <%= f.text_field :note %>
+          </div>
+
+          <%= component :duration_fields, object: @downtime %>
+          <%= f.hidden_field :downtime_category_id, value: params[:downtime_category_id] || @downtime.downtime_category_id %>
+          <%= f.hidden_field :origin, value: 'show_machine'%>
+
+          <br>
+          <% if @current_company.allow_planned_downtime == false %>
+              <div class="row <%= 'hide 'if @downtime_category.present? && !@downtime_category&.planned %>">
+                <label>
+                  <%= f.check_box :planned %>
+                  <span> <b>  <%= f.label :planned, t('manufacturing.downtimes.form.planned_downtime') %> </b>   </span>
+                </label>
+              </div>
+          <% end %>
+          <%= hidden_field_tag :back_url, @origin_path&.presence %>
+          
+          <div class="actions">
+            <%= f.submit class: 'btn-small light-green loading-trigger mt-2' %>
+          </div>
+          
+        </div>  
+      <% end %>
+    </div>
+    <div class="actions flex ml-4">
+      <%= link_to t('manufacturing.downtimes.form.back'), :back, class: 'btn-flat' %>
+    </div>
+  </div>
+</div>
+
+<script>
+$(document).ready(function(){
+$('.datepicker').datepicker()
+
+	MaterialDateTimePicker.create($('#datetime-downtime'))
+});
+</script>

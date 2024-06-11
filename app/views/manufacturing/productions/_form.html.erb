@@ -65,10 +65,12 @@
           <% end %>
         <% end %>
       </div>
-      <div class="input-field <%= 'hide ' if @boms&.count == 1 %>">
-        <p> <%= f.label :bom %></p>
-        <%= f.collection_select :bom_id, @boms, :id, :name, { prompt: true, selected: @production.bom&.id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'bom_id' } %>
-      </div>
+      <% unless @production.status == 'open' %>
+        <div class="input-field <%= 'hide ' if @boms&.count == 1 %>">
+          <p> <%= f.label :bom %></p>
+          <%= f.collection_select :bom_id, @boms, :id, :name, { prompt: true, selected: @production.bom&.id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'bom_id' } %>
+        </div>
+      <% end %>
       <div class="input-field">
         <p> <%= f.label :order %></p>
           <%= f.collection_select :order_id, @production.orders, :id, :customized_number, { selected: params[:order_id] || @production&.order_id,  prompt: true }, class: 'select2 browser-default' %>

@@ -6,6 +6,7 @@ class Downtime < ApplicationRecord
 
   store_attributes :ot_data do
     shift_id Integer, default: 0
+    origin String, default: nil
   end
 
   belongs_to :downtime_issue, optional: true
@@ -70,7 +71,7 @@ class Downtime < ApplicationRecord
   def associate_workorders
     return unless complete?
 
-    workorders << machine.current_production_workorders
+    workorders << machine.current_production_workorders if origin.nil?
   end
 
   def self.parse_duration_to_float(hh, mm)

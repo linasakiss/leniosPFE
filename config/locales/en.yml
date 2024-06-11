@@ -2311,8 +2311,10 @@ en:
         panel_heading: Edit Downtime
       form:
         add_new_downtime: Add downtime
+        back: Back
         choose_collaborator: Choose an operator
         choose_downtime_issue: Choose The Downtime Issue
+        choose_workorder: Choose workorder
         planned_downtime: Planned shutdown?
       global:
         add_new_global_downtime: Add Global Downtime

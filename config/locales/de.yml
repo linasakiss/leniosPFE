@@ -2311,8 +2311,10 @@ de:
         panel_heading: Ausfallzeit bearbeiten
       form:
         add_new_downtime: Eine Ausfallzeit hinzufügen
+        back: Zurück
         choose_collaborator: Maschinenbediener auswählen
         choose_downtime_issue: Art der Ausfallzeit wählen
+        choose_workorder: Arbeitsauftrag auswählen
         planned_downtime: Geplante Ausfallzeit?
       global:
         add_new_global_downtime: Neue globale Ausfallzeit hinzufügen

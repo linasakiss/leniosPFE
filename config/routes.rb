@@ -528,6 +528,7 @@ Rails.application.routes.draw do
 
       get 'new_global', to: 'downtimes#new_global'
       post 'add_global_downtime', to: 'downtimes#create_global'
+      get 'machines/:machine_id/new_downtime', to: 'downtimes#new_downtime_workorder', as: :new_downtime_workorder
 
       resources :productions do
         member do

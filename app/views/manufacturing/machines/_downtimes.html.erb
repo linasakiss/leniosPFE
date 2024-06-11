@@ -1,7 +1,8 @@
 <div class="panel">
-    <div class="panel-heading">
-        <h4><%= t('.downtimes') %></h4>
-    </div>
+<div class="flex items-center justify-between panel-heading">
+    <h4><%= t('.downtimes') %></h4>
+    <%= link_to icon('trending_down'), new_downtime_workorder_path(@machine), class: 'btn-floating waves-effect waves-light red downtime tooltipped', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime') if controller_name=='machines'%>
+</div>
     <div class="panel-body" id="machine-downtimes">
     <%  if @downtimes.count.positive?  %>
         <table class="highlight responsive-table">

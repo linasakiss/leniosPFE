@@ -2311,8 +2311,10 @@ pt:
         panel_heading: Editar tempo de inatividade
       form:
         add_new_downtime: Adicionar tempo de inatividade
+        back: Retornar
         choose_collaborator: Escolha o operador
         choose_downtime_issue: Escolha o tipo de parada
+        choose_workorder: selecionar ordem de fabrico
         planned_downtime: Desligamento planejado?
       global:
         add_new_global_downtime: Adicionar tempo de inatividade global

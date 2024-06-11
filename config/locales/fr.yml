@@ -2311,8 +2311,10 @@ fr:
         panel_heading: Modifier temps d'arrêt
       form:
         add_new_downtime: Ajouter un temps d'arrêt
+        back: Retour
         choose_collaborator: Choisir l'opérateur
         choose_downtime_issue: Choisir le type d'arrêt
+        choose_workorder: choisir un ordre de travail
         planned_downtime: Arrêt planifié ?
       global:
         add_new_global_downtime: Ajouter un temps d'arrêt global

@@ -1,6 +1,6 @@
 module Manufacturing
   class DowntimesController < ManufacturingController
-    before_action :find_machine, only: %i[new create]
+    before_action :find_machine, only: %i[new create new_downtime_workorder]
     before_action :find_downtime, only: %i[edit update destroy]
     before_action :all_downtimes
 
@@ -44,9 +44,12 @@ module Manufacturing
     def create
       @downtime = @machine.downtimes.new(downtime_params)
       if @downtime.save
+        return redirect_to machine_path(@machine) if params[:downtime][:origin] == 'show_machine'
+
         return redirect_to params[:back_url], notice: t('.notice') if params[:back_url].present?
 
         redirect_to production_board_path, notice: t('.notice')
+
       else
         return redirect_to params[:back_url], alert: @downtime.errors.full_messages.join(', ') if params[:back_url].present?
 
@@ -87,6 +90,23 @@ module Manufacturing
       end
     end
 
+    def new_downtime_workorder
+      @downtime = @machine.downtimes.new
+      @downtime_category = DowntimeCategory.find(params[:downtime_category_id]) if params[:downtime_category_id]
+      @downtime_issues = if DowntimeCategory.any?
+                           if params[:downtime_category_id].present?
+                             DowntimeIssue.where(downtime_category_id: params[:downtime_category_id])
+                           elsif @downtime.downtime_category&.present?
+                             @downtime.downtime_category.downtime_issues
+                           else
+                             DowntimeIssue.where(downtime_category_id: nil)
+                           end
+                         else
+                           DowntimeIssue.all
+                         end
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+    end
+
     private
 
     def find_downtime
@@ -102,8 +122,9 @@ module Manufacturing
     end
 
     def downtime_params
-      params.require(:downtime).permit(:downtime_category_id, :downtime_issue_id, :planned, :end_datetime, :user_id, :note).merge(
-        duration: Downtime.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f)
+      params.require(:downtime).permit(:downtime_category_id, :downtime_issue_id, :planned, :end_datetime, :user_id, :note, workorder_ids: []).merge(
+        duration: Downtime.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
+        origin: params[:downtime][:origin]
       )
     end
   end

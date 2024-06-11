@@ -63,6 +63,8 @@ $('.collapsible').collapsible();
 
   $('#allocate-').click();
 
+  $('.datepicker').datepicker();
+  MaterialDateTimePicker.create($('#datetime-downtime'));
   $('input[name="transaction[batch_sync_link]"]').click(function(){
     $('.batch-fields').toggleClass('hide');
     $('.select2').select2({
@@ -139,6 +141,7 @@ $("i.edit-chracteristic").click(function(){
     }
   );
 
+  // auto click on scanner text input field
   var SmartScanBatchInputField = document.getElementById('smart-scan-field-operator_view');
   if (SmartScanBatchInputField) {
     SmartScanBatchInputField.readOnly = true;
@@ -146,6 +149,7 @@ $("i.edit-chracteristic").click(function(){
     setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
   }
 
+  // scroll and select batch (operator view)
   var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
 
   if(BatchsmartScanField){
@@ -175,6 +179,9 @@ $("i.edit-chracteristic").click(function(){
     $('.tooltipped').tooltip();
     $('.dropdown-trigger').dropdown();
   });
+
+$('.datepicker').datepicker();
+MaterialDateTimePicker.create($('#datetime-downtime'));
 });
 
 
