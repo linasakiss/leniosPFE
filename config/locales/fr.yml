@@ -154,7 +154,7 @@ fr:
         oee_types:
           affecting_availability: Taux de disponibilté
           affecting_performance: Taux de performance
-        rate: Affecter la disponibilité au taux
+        rate: Affecte la performance (%)
       function:
         function_deleted: Fonction supprimé
         name: Désignation

@@ -65,7 +65,6 @@ module OT
 
       @last_production = Production.where(machine_id: @machine_id).order(date: :asc).last
       @last_downtime = Downtime.where(machine_id: @machine_id).order(end_datetime: :asc).last
-
       if @last_production.nil? && @last_downtime.nil?
         process_points_without_older_records
       else
@@ -256,7 +255,7 @@ module OT
         end
         @this_shift = check_shift_change(point) || nil
         sensor = @machine.sensors.find(sensor_id)
-        if @last_production&.shift_id == @this_shift || @last_downtime&.shift_id == @this_shift || @last_production.shift_id&.nil? || @last_downtime&.shift_id&.nil? # if we are working in the same shift
+        if @last_production&.shift_id == @this_shift || @last_downtime&.shift_id == @this_shift || @last_production&.shift_id&.nil? || @last_downtime&.shift_id&.nil? # if we are working in the same shift
           case counter_type
           when 'good_parts' # Good parts process
             process_good_parts(sensor, point_value, point)
@@ -627,25 +626,25 @@ module OT
       nil
     end
 
-    def global_downtime_process(point)
-      @last_downtime_date = Time.zone.parse(point['_time'])
-      downtime_category = DowntimeCategory.create(
-        name: "GLD:'#{@machine.name}'",
-        created_at: @machine.downtimes.open.first.created_at,
-        updated_at: @last_downtime_date
-      )
-      area = Area.where(machines: @machine)
-      dt_category = DowntimeIssue.all || nil
-      downtime_category.areas << area
-      downtime_category.downtime_issues << dt_category
-      @user = User.undeleted_user.with_any_role(:production, :production_admin, :administrator).first
-      @machine.downtimes.open.each do |mdt|
-        mdt.update(user: @user)
-        mdt.update(downtime_issue: DowntimeIssue.first)
-        mdt.update(status: :complete)
-        mdt.save!
-      end
-    end
+    # def global_downtime_process(point)
+    #   @last_downtime_date = Time.zone.parse(point['_time'])
+    #   downtime_category = DowntimeCategory.create(
+    #     name: "GLD:'#{@machine.name}'",
+    #     created_at: @machine.downtimes.open.first.created_at,
+    #     updated_at: @last_downtime_date
+    #   )
+    #   area = Area.where(machines: @machine)
+    #   dt_category = DowntimeIssue.all || nil
+    #   downtime_category.areas << area
+    #   downtime_category.downtime_issues << dt_category
+    #   @user = User.undeleted_user.with_any_role(:production, :production_admin, :administrator).first
+    #   @machine.downtimes.open.each do |mdt|
+    #     mdt.update(user: @user)
+    #     mdt.update(downtime_issue: DowntimeIssue.first)
+    #     mdt.update(status: :complete)
+    #     mdt.save!
+    #   end
+    # end
 
     def check_counter_diff_zero(point, time_diff)
       if @last_production_date >= @last_downtime_date # last record is a production
@@ -696,10 +695,11 @@ module OT
 
       @last_production_date = Time.zone.parse(point['_time'])
       speed_point = counter_diff / hourly_time_diff
-      total_shifts = Shift.undeleted_shift.present? ? Shift.undeleted_shift.count : 1
-      if @machine.downtimes.open.any? && @machine.downtimes.open.count > total_shifts
-        global_downtime_process(point)
-      end
+      # **** NEED ENHANCEMENT ****
+      # total_shifts = Shift.undeleted_shift.present? ? Shift.undeleted_shift.count : 1
+      # if @machine.downtimes.open.any? && @machine.downtimes.open.count > total_shifts
+      #   global_downtime_process(point)
+      # end
       if @machine.workorders.count == 1
         workorder = Workorder.where(machine_id: @machine)[0]
         @last_production = Production.create!(workorder_id: workorder.id, product_id: workorder.product_id, number: Production.number_from_id, date: @last_production_date, quantity: counter_diff, defective_quantity: 0, duration: 0.001, machine_id: point['machine_id'].to_i, status: :open, good_parts_last_counter_value: point['_value'], total_qty: counter_diff, shift_id: @this_shift)
