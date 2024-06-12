@@ -23,7 +23,7 @@
       </div>
 
       <%= turbo_frame_tag 'new_production_operator_view', data: { controller: 'navigate' } do %>
-        <% if @production.bom&.operations&.any? %>
+        <% if @production.bom&.operations&.where.not(operation_type: "quality_control").any? %>
           <div class="container row mt-2">
             <div class="col s6 xl6 offset-xl3 offset-s3">
               <%= f.label :operation %>
@@ -225,7 +225,7 @@
             </li>
           <% end %>
         </ul>
-        <% if @production.bom&.operations&.any? %>
+        <% if @production.bom&.operations&.where.not(operation_type: "quality_control").any? %>
           <%= turbo_frame_tag 'operation_list', data: { controller: 'navigate' } do %>
             <div class="container row mt-2">
               <div class="col s6 xl6">
