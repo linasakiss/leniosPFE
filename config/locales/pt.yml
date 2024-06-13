@@ -1622,9 +1622,13 @@ pt:
         alert: Ocorreu um erro Tente novamente
     warehouses_products:
       warehouses_product:
+        check: Existências validadas
         confirmation_message: Tem certeza?
+        download: Estoque mínimo
         final_product: Produto final
+        publish: Stock máximo
         raw_material: Matéria-prima
+        timelapse: Alerta de prazo
   bi:
     custom_bi:
       dashboards:
@@ -1786,12 +1790,29 @@ pt:
       quality:
         charts:
           no_data: Não há dados disponíveis para a duração selecionada
-          non_confomity_percentage: Non confomity percentage
         index:
+          all_machines: Todas as máquinas
+          all_operators: Todos os Operadores
+          all_products: Todos os itens
           close: Perto
-          criteria: Critério
+          conformities: Conformidade
+          control_criteria: Critérios de inspeção
+          control_performed: Controlos efectuados
+          list_of_criteria: Lista de critérios de controlo
+          non_confomity_percentage: Percentagem de não-conformidade
+          non_conformities: Não-conformidade
+          non_conformities_rate: Percentagem de não-conformidade
+        quality_check:
+          conform: Conformidade
+          no_conform: Não conformidade
         quality_checks:
           close: Perto
+        total_bar:
+          conformities: Conformidade
+          control_performed: Controlos efectuados
+          non_conformities: Não-conformidades
+          rate: Tarifas
+          total: Total
       shared:
         navigation:
           energy: Energia

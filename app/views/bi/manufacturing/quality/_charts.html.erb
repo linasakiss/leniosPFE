@@ -1,18 +1,2 @@
-<div class="col s12 m6">
-    <div class="row">
-      <div class="col s12 print:hidden">
-        <ul class="tabs">
-          <li class="tab col s6"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
-          <li class="tab col s6"><a class="active" href="#bars-chart"><%= icon('insert_chart', 'vertical-mid-align grey-text') %></a></li>
-        </ul>
-      </div>
-      <div id="donut-chart" class="col s12">
-          <% data = @quality_defects.map { |defect| [defect.name, defect.non_conformity_rate] } %>
-          <%= pie_chart data, donut: true, suffix: "%", round: 2, title: t('.non_confomity_percentage'), messages: { empty: t('.no_data') }, download: { filename: 'quality_defects_chart' } %>
-      </div>
-      <div id="bars-chart" class="col s12">
-          <% sorted_data = @quality_defects.sort_by { |defect| -defect.non_conformity_rate }.map { |defect| [defect.name, defect.non_conformity_rate] } %>
-          <%= column_chart sorted_data, title: t('.non_confomity_percentage'), messages: { empty: t('.no_data') }, download: { filename: 'quality_defects_chart' } %>
-      </div>      
-    </div>
-</div>
+<% sorted_data = @quality_defects.sort_by { |defect| defect.non_conformity_rate }.map { |defect| [defect.name, defect.non_conformity_rate] } %>
+<%= column_chart sorted_data, suffix: "%", messages: { empty: t('.no_data') }, download: { filename: 'quality_defects_chart' } %>

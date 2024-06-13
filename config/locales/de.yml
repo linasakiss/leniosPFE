@@ -1622,9 +1622,13 @@ de:
         alert: Ein Fehler ist aufgetreten. Versuchen Sie es erneut
     warehouses_products:
       warehouses_product:
+        check: Gültiger Bestand
         confirmation_message: Sind Sie sicher?
+        download: Lagerbestand Minmum
         final_product: Fertiges Produkt
+        publish: Maximaler Bestand
         raw_material: Rohmaterial
+        timelapse: Vorlaufzeit Alarm
   bi:
     custom_bi:
       dashboards:
@@ -1786,12 +1790,29 @@ de:
       quality:
         charts:
           no_data: Keine Daten
-          non_confomity_percentage: Prozentsatz der Nichtkonformität
         index:
+          all_machines: Alle Maschinen
+          all_operators: Alle Bediener
+          all_products: Alle Produkte
           close: Schließen
-          criteria: Kriterium
+          conformities: Konformitäten
+          control_criteria: Kontrollkriterien
+          control_performed: Durchgeführte Kontrollen
+          list_of_criteria: Liste der Kriterien
+          non_confomity_percentage: Nichtkonformitäten Prozentsatz
+          non_conformities: Nichtkonformitäten
+          non_conformities_rate: Nichtkonformitäten rate
+        quality_check:
+          conform: Konformitäten
+          no_conform: Nichtkonformitäten
         quality_checks:
           close: Schließen
+        total_bar:
+          conformities: Konformitäten
+          control_performed: Durchgeführte Kontrollen
+          non_conformities: Nichtkonformitäten
+          rate: Rate
+          total: Total
       shared:
         navigation:
           energy: Energie

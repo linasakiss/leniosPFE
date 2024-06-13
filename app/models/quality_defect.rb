@@ -16,7 +16,13 @@ class QualityDefect < ApplicationRecord
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
+
     result = result.where('name ILIKE :search ', search: "%#{params[:search].strip}%") if params[:search].present?
+
     result
+  end
+
+  def self.filtered_with_quality_checks(params)
+    joins(:quality_checks).merge(QualityCheck.filtred_params(params)).distinct
   end
 end

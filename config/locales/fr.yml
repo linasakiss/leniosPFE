@@ -1622,9 +1622,13 @@ fr:
         alert: Une Erreur a eu lieu Ressayer
     warehouses_products:
       warehouses_product:
+        check: Stock validé
         confirmation_message: Êtes vous sure?
+        download: Stock minimal
         final_product: Produit Fini
+        publish: Stock maximal
         raw_material: Matiere Premiere
+        timelapse: Alerte sur les délais
   bi:
     custom_bi:
       dashboards:
@@ -1786,12 +1790,29 @@ fr:
       quality:
         charts:
           no_data: Pas de données
-          non_confomity_percentage: Taux de non conformité par critére (en%)
         index:
+          all_machines: Toutes les Machines
+          all_operators: Tous les Opérateurs
+          all_products: Tous les articles
           close: Fermer
-          criteria: Critére
+          conformities: Conformités
+          control_criteria: Critères de contrôle
+          control_performed: Contrôles effectués
+          list_of_criteria: Liste des critères de contrôle
+          non_confomity_percentage: Non confomity percentage
+          non_conformities: Non Conformités
+          non_conformities_rate: Taux non Conformités
+        quality_check:
+          conform: Conform
+          no_conform: Non conform
         quality_checks:
           close: Fermer
+        total_bar:
+          conformities: Conformités
+          control_performed: Contrôles effectués
+          non_conformities: Non-conformités
+          rate: Taux
+          total: Total
       shared:
         navigation:
           energy: Energie

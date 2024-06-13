@@ -7,18 +7,18 @@
   <td><%= formatted_number(warehouses_product.quantity) %></td>
   <td>
       <% if warehouses_product.product.dlc_alert_exists %>
-        <i class="material-icons prefix">timelapse</i>
+        <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="' + t('.timelapse') + '">timelapse</i>') %>
       <% end %>
       <% if warehouses_product.product.stock_max_alert_exists %>
-        <i class="material-icons prefix">publish</i>
+        <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="' + t('.publish') + '">publish</i>') %>
       <% end %>
       <% if warehouses_product.product.stock_min_alert_exists %>
-        <i class="material-icons prefix">download</i>
+        <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="' + t('.download') + '">download</i>') %>
       <% end %>
       <% if !warehouses_product.product.dlc_alert_exists && !warehouses_product.product.stock_max_alert_exists && !warehouses_product.product.stock_min_alert_exists %>
-        <i class="material-icons prefix">check</i>
+        <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="' + t('.check') + '">check</i>') %>
       <% end %>
-   </td>   
+   </td>
   <td>
     <%= link_to icon('add_box'), new_in_place_warehouse_transactions_path(
       warehouse_id: @warehouse.id,
@@ -34,8 +34,4 @@
   <td>
     <%= link_to icon('delete'), warehouses_product, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
   </td>
-
-
-
-
 </tr>

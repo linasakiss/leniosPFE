@@ -1622,9 +1622,13 @@ en:
         alert: An Error Occurred Try Again
     warehouses_products:
       warehouses_product:
+        check: Stock valide
         confirmation_message: Are you sure?
+        download: Stock Minmum
         final_product: Finished Product
+        publish: Stock maximum
         raw_material: Raw material
+        timelapse: Lead time alert
   bi:
     custom_bi:
       dashboards:
@@ -1786,12 +1790,29 @@ en:
       quality:
         charts:
           no_data: No data
-          non_confomity_percentage: Non confomity percentage
         index:
+          all_machines: All machines
+          all_operators: All operators
+          all_products: All products
           close: Close
-          criteria: Criteria
+          conformities: Conformities
+          control_criteria: Control criteria
+          control_performed: Control performed
+          list_of_criteria: List of control criteria
+          non_confomity_percentage: No confomity criteria percentage
+          non_conformities: No conformities
+          non_conformities_rate: No conformities rate
+        quality_check:
+          conform: Conform
+          no_conform: No conform
         quality_checks:
           close: Close
+        total_bar:
+          conformities: Conformities
+          control_performed: Control performed
+          non_conformities: No conformities
+          rate: Rate
+          total: Total
       shared:
         navigation:
           energy: Energy
