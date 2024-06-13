@@ -33,9 +33,9 @@
                 <td><%= operation_quality.quality_defect&.name || 'Quality_control_Deleted' %></td>
                 <td>
                   <% if operation_quality&.frequency_type == "2" %>
-                    <%= float_to_duration(operation_quality&.duration) %> / <%= operation_quality&.sample_quantity %> 
+                    <%= operation_quality&.sample_quantity %> / <%= float_to_duration(operation_quality&.duration) %>
                   <% elsif operation_quality&.frequency_type == "1" %>
-                    <%= formatted_number(operation_quality&.quantity) %> / <%= operation_quality&.sample_quantity %>
+                    <%= operation_quality&.sample_quantity %> <%= operation_quality&.unit %> / <%= formatted_number(operation_quality&.quantity) %>
                   <% else %>
                     <%= t('.all_part') %>
                   <% end %>
