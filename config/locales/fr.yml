@@ -2428,6 +2428,7 @@ fr:
         choose_operator: Choisir l'operateur / Equipe
         choose_workrorder: Choisir l'O.F
       open_productions_and_downtimes:
+        add_downtime: Ajouter un arrêt
         close: fermer
       pending_workorder:
         tooltip:

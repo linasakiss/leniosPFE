@@ -75,7 +75,7 @@ module Manufacturing
     def dashboard; end
 
     def show
-      @productions = @machine.productions.filtred_params(params).paginate(page: params[:page], per_page: 50)
+      @productions = @machine.productions.filtred_params(params).paginate(page: params[:page], per_page: 50).order(date: :asc)
       @downtimes = @machine.downtimes.filtred_params(params).order(end_datetime: :desc).paginate(page: params[:page], per_page: 50)
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
       sensor_references = @machine.sensors.pluck(:reference)

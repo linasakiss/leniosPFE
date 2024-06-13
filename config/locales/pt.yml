@@ -2428,6 +2428,7 @@ pt:
         choose_operator: Escolha o operador/Equipe
         choose_workrorder: Escolha o OF
       open_productions_and_downtimes:
+        add_downtime: Adicionar uma parada
         close: perto
       pending_workorder:
         tooltip:

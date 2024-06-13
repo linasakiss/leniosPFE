@@ -35,18 +35,20 @@
                   <br/>
                   <%= link_to icon('add', 'vertical-mid-align') + t('.new_bom'), new_product_bom_path(@product, origin: :overview), class: 'ml-1 btn btn-small light-green waves-effect waves-light ', id: "new_bom", 'data-turbo-frame': "new_bom-#{@product.id}" %>
                 </div>
-                <div class="col s12">
-                  <div class="status <%= @bom&.status %>"><%= t("activerecord.attributes.bom.status.#{@bom&.status}") %></div>
-                </div>
-                <a class="dropdown-trigger cursor-pointer" href="#" data-target="dropdown-menu" >
-                  <i class="material-icons ">more_vert</i>
-                </a>
-                <ul id="dropdown-menu" class="dropdown-content bg-white !w-auto z-10 dropdown-menu-hidden divide-y whitespace-nowrap">
-                  <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.edit'), edit_product_bom_path(@product, @bom), 'data-turbo-frame': "new_bom-#{@product.id}" %> </li>
-                  <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"> <%= link_to t('.delete'), product_bom_path(@product, @bom), method: :delete, data: { confirm: t('.confirm_delete') } %> </li>
-                  <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.history_associations'), history_associations_product_path(@product.id) %></li>
-                  <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.deleted_associations'), deleted_items_associations_url(@product, @bom) %> </li>
-                </ul>
+                <% if @bom %>
+                  <div class="col s12">
+                    <div class="status <%= @bom&.status %>"><%= t("activerecord.attributes.bom.status.#{@bom&.status}") %></div>
+                  </div>
+                  <a class="dropdown-trigger cursor-pointer" href="#" data-target="dropdown-menu" >
+                    <i class="material-icons ">more_vert</i>
+                  </a>
+                  <ul id="dropdown-menu" class="dropdown-content bg-white !w-auto z-10 dropdown-menu-hidden divide-y whitespace-nowrap">
+                    <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.edit'), edit_product_bom_path(@product, @bom), 'data-turbo-frame': "new_bom-#{@product.id}" %> </li>
+                    <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"> <%= link_to t('.delete'), product_bom_path(@product, @bom), method: :delete, data: { confirm: t('.confirm_delete') } %> </li>
+                    <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.history_associations'), history_associations_product_path(@product.id) %></li>
+                    <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.deleted_associations'), deleted_items_associations_url(@product, @bom) %> </li>
+                  </ul>
+                <% end %>
               </div>
               <%= turbo_frame_tag "new" do %>
                 <div id="new-bom" class="col s12">
@@ -118,4 +120,3 @@
     </div>
   </div>
 </div>
-

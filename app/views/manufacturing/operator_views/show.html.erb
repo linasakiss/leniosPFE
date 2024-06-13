@@ -25,8 +25,8 @@
                   <%= form_for(workorder, url: manufacturing_workorder_path(workorder, origin: 'operator_view'), html: {method: :put}) do |f| %>
                     <%= f.collection_select :user_id, @users, :id, :full_name, { selected: current_user.id, prompt: t('.choose_collaborator') }, class: 'text-lg', required: true, onchange: 'this.form.submit()' %>
                     <%= f.hidden_field :machine_id, value: params[:machine_id] %>
-                  <% end %>   
-                </div>      
+                  <% end %>
+                </div>
               <% end %>
             </div>
           <% end %>
@@ -46,6 +46,7 @@
           <div class="row center-align !mb-0 p-1">
             <%= render 'open_productions_and_downtimes' %>
           </div>
+          <br>
           <div class="row">
             <div class="display-view">
               <% @machine.workorders.in_production.each do |workorder| %>
@@ -55,13 +56,13 @@
                 <%= icon('block' ,'xlarge p-1 grey-text') %>
               <% end %>
             </div>
-          </div>  
+          </div>
           <div class="w-full center-align downtimes -mt-4">
             <div>
               <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
             </div>
             <br>
-            
+
             <div class="flex flex-wrap gap-2 justify-center -mt-4">
               <% @machine&.area&.downtime_categories&.each do |downtime_category| %>
                 <div>

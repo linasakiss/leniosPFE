@@ -2428,6 +2428,7 @@ en:
         choose_operator: Choose the operator / Team
         choose_workrorder: Choose the MO
       open_productions_and_downtimes:
+        add_downtime: Add a Downtime
         close: close
       pending_workorder:
         tooltip:
