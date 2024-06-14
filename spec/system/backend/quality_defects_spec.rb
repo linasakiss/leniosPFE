@@ -72,7 +72,7 @@ RSpec.describe 'QualityDefect Management', type: :system, js: true do
     visit quality_defects_path
 
     accept_alert do
-      click_on 'delete'
+      click_on 'delete', match: :first
     end
 
     expect(page).to have_text('Critères de contrôle qualité supprimée avec succés')

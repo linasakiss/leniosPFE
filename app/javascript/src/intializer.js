@@ -20,7 +20,8 @@ document.addEventListener("turbo:frame-render", function (e) {
   });
   $('.tabs').tabs();
 
-  
+  $('.collapsible').collapsible();
+
   initialize_drag_and_drop();
 
 $('.collapsible').collapsible();
@@ -99,6 +100,9 @@ $('.collapsible').collapsible();
 document.addEventListener("turbo:load", function() {
   $(".select2").select2();
   $('select').formSelect();
+  $('.collapsible').collapsible({accordion: false});
+  $('.collapsible').collapsible();
+  $('.collapsible.expandable').collapsible({accordion: false});
 
   $('.tooltipped').tooltip();
   initialize_drag_and_drop();
@@ -179,6 +183,8 @@ $("i.edit-chracteristic").click(function(){
     $('.tooltipped').tooltip();
     $('.dropdown-trigger').dropdown();
   });
+
+  $('.collapsible').collapsible();
 
 $('.datepicker').datepicker();
 MaterialDateTimePicker.create($('#datetime-downtime'));

@@ -10,6 +10,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
       seed_products
       seed_warehouse_products
       seed_machine
+      seed_quality_defect
     end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -110,10 +111,10 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     expect(page).to have_text("L'image de l'article a été actualisée avec succés")
   end
 
-  it 'enables me create BoM, Operation and Associations' do
+  it 'enables me create BoM, Operations (machine and quality) and Associations' do
     visit products_navigator_path(@product)
 
-    # adding operation
+    # adding operation machine
 
     find('#product-structure-trigger').click
 
@@ -159,5 +160,37 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     expect(page).to have_text('component-a-1')
     expect(page).to have_text('0.5')
+
+    # adding operation quality control
+    within "##{dom_id(@product)}" do
+      click_on '+ Opération'
+      click_on 'Contrôle de la qualité'
+    end
+
+    fill_in 'operation[name]', with: 'operation_1'
+    select 'Auto Control', from: 'operation[control_type]'
+    click_on 'X'
+    click_on 'Add quality control'
+    select @quality_defect.name, from: 'operation[operation_quality_controls_attributes][1][quality_defect_id]'
+    fill_in 'operation[operation_quality_controls_attributes][1][v_min]', with: '5'
+    fill_in 'operation[operation_quality_controls_attributes][1][v_max]', with: '100'
+    find('.select-dropdown.dropdown-trigger', match: :first).click
+    find('ul.dropdown-content li', text: 'Temps', visible: true).click
+    fill_in 'operation[operation_quality_controls_attributes][1][duration]', with: '1'
+    fill_in 'operation[operation_quality_controls_attributes][1][sample_quantity]', with: '5'
+    click_on 'Add quality control'
+
+    select @quality_defect_conformity.name, from: 'operation[operation_quality_controls_attributes][2][quality_defect_id]'
+    fill_in 'operation[operation_quality_controls_attributes][2][quantity]', with: '10'
+    all('.select-dropdown.dropdown-trigger').last.click
+    find('ul.dropdown-content li', text: 'kg', visible: true).click
+    fill_in 'operation[operation_quality_controls_attributes][2][sample_quantity]', with: '10'
+    click_on 'Créer un(e) Operation'
+
+    expect(page).to have_text('operation_1')
+    expect(page).to have_text(@quality_defect.name)
+    expect(page).to have_text('10.0 kg / 10')
+    expect(page).to have_text(@quality_defect_conformity.name)
+    expect(page).to have_text('5.0 / 1h 0m')
   end
 end

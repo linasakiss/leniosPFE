@@ -1,4 +1,13 @@
 <%= form_for [@product, @bom, @operation], html: {class: 'container'} do |f| %>
+  <% if @operation.errors.any? %>
+    <div id="error_explanation">
+      <ul>
+        <% @operation.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
   <div class="grid grid-cols-2 gap-2" >
     <div class="input-field">
       <i class="material-icons prefix">bookmark_border</i>
@@ -10,7 +19,7 @@
     </div>
   </div>
 
-  <ul class="collapsible" >
+  <ul class="collapsible expandable" >
     <li class="active">
       <div class="collapsible-header"><i class="material-icons">verified</i><%= t('.Quality') %></div>
       <div class="collapsible-body p-4" >

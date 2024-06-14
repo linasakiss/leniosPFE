@@ -41,17 +41,19 @@ module Backend
       operation_params[:operation_quality_controls_attributes]&.each do |_key, attributes|
         next if attributes[:_destroy] == 'true'
 
-        operation_quality_control = @operation.operation_quality_controls.new(attributes.except(:_destroy))
+        operation_quality_control = @operation.operation_quality_controls.build(attributes.except(:_destroy))
         operation_quality_control.frequency_type = attributes[:frequency_type]
         operation_quality_control.assign_attributes(attributes.except(:_destroy))
       end
 
-      respond_to do |format|
-        if @operation.save
+      if @operation.save
+        respond_to do |format|
           format.html { redirect_to products_navigator_path(params[:operation][:parent_product_id], bom_id: params[:operation][:parent_bom_id]) }
-        else
-          format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
         end
+      else
+        render turbo_stream: turbo_stream.update('new', partial: 'backend/operations/form_quality_control', locals: { operation: @operation,
+                                                                                                                      bom: @bom,
+                                                                                                                      params: params.merge(parent_product_id: params[:operation][:parent_product_id], bom_id: params[:operation][:parent_bom_id]) })
       end
     end
 

@@ -144,9 +144,25 @@ module SpecHelpers
     end
   end
 
+  def seed_operation_quality_controls(options = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @operation_quality_control = if @quality_defect.quality_defect_type == 'value'
+                                     create(:operation_quality_control_value, options)
+                                   else
+                                     create(:operation_quality_control_conformity, options)
+                                   end
+    end
+  end
+
   def seed_operation(options = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
       @operation = create(:operation, options)
+    end
+  end
+
+  def seed_operation_type_quality(options = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @operation_quality = create(:operation_quality, options)
     end
   end
 
@@ -425,7 +441,8 @@ module SpecHelpers
 
   def seed_quality_defect
     Apartment::Tenant.switch(@current_company.subdomain) do
-      @quality_defect = create(:quality_defect)
+      @quality_defect = create(:quality_defect_value_type)
+      @quality_defect_conformity = create(:quality_defect_conformity_type)
     end
   end
 end
