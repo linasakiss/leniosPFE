@@ -191,6 +191,10 @@ MaterialDateTimePicker.create($('#datetime-downtime'));
 });
 
 
+document.addEventListener("turbo:frame-load", function (e) {
+MaterialDateTimePicker.create($('#datetime-production'));
+});
+
 function select_field_value(field_id, value) {
   var field = $("#" + field_id);
   var optionToSelect = field.find('option:contains("' + value + '")');
