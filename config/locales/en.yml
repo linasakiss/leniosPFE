@@ -2452,6 +2452,7 @@ en:
         add_production: " Add production"
         all_part: All part
         back: Back
+        choose_collaborator: Choose collaborator
         needed_material: Necessary items
         stop_this_production: Stop this production
         tooltip:
@@ -2464,7 +2465,6 @@ en:
         panel_heading: 'Report of '
       show:
         add_downtime: " Add a Downtime"
-        choose_collaborator: Choose collaborator
         close: Close
         in_production: In production
         new: Add

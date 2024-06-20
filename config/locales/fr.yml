@@ -2452,6 +2452,7 @@ fr:
         add_production: " Ajouter une production"
         all_part: Toute la partie
         back: Retour
+        choose_collaborator: Choisir un collaborateur
         needed_material: Articles nécessaires
         stop_this_production: Arrêter cette production
         tooltip:
@@ -2464,7 +2465,6 @@ fr:
         panel_heading: 'Rapport du '
       show:
         add_downtime: " Ajouter un arrêt"
-        choose_collaborator: Choisir un collaborateur
         close: Fermer
         in_production: En Production
         new: Ajouter

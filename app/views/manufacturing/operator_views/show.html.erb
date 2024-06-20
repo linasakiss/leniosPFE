@@ -17,19 +17,6 @@
             <h4><%= @machine.name %>  <%= "(" + @machine.area.name + ")" if @machine.area %></h4>
             <small><%= t('.in_production') %></small>
           </div>
-          <% @machine.workorders.in_production.each do |workorder| %>
-            <div class="relative flex justify-center text-red-600 w-full" >
-              <% unless workorder&.user %>
-                <i class="material-icons prefix w-100 pt-4 pr-2">person</i>
-                <div>
-                  <%= form_for(workorder, url: manufacturing_workorder_path(workorder, origin: 'operator_view'), html: {method: :put}) do |f| %>
-                    <%= f.collection_select :user_id, @users, :id, :full_name, { selected: current_user.id, prompt: t('.choose_collaborator') }, class: 'text-lg', required: true, onchange: 'this.form.submit()' %>
-                    <%= f.hidden_field :machine_id, value: params[:machine_id] %>
-                  <% end %>
-                </div>
-              <% end %>
-            </div>
-          <% end %>
         </div>
         <div class="panel-body !pt-0">
           <div class="flex flex-wrap justify-center">

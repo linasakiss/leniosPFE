@@ -1,4 +1,15 @@
 <div class="in-production-wo h-full flex flex-col">
+  <div class="relative flex justify-center text-red-600 w-full " >
+    <% unless workorder&.user %>
+      <i class="material-icons prefix w-100 pt-4 pr-2">person</i>
+      <div>
+        <%= form_for(workorder, url: manufacturing_workorder_path(workorder, origin: 'operator_view'), html: {method: :put}) do |f| %>
+          <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator') }, class: 'z-40 text-lg', required: true, onchange: 'this.form.submit()' %>
+          <%= f.hidden_field :machine_id, value: params[:machine_id] %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
   <div class="grid grid-cols-7 w-full top-0 -mt-6 z-20">
     <div class="text-xs">
       <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto mb-2 mt-4">

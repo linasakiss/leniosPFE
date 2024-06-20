@@ -4,7 +4,9 @@
     <%= formatted_number(warehouses_product.quantity) %>
   </span>
   <% if warehouses_product.product.dlc_alert_exists %>
-    <i class="material-icons prefix animate-ping">timelapse</i>
+    <div class="btn-floating btn-small opacity-100 !bg-none !bg-rose-600 -my-4 ml-1 animate-pulse" >
+      <i class="material-icons ">timelapse</i>
+    </div>
   <% end %>
   <span class="inline-flex px-2">
     <%= warehouses_product.product.name %>
