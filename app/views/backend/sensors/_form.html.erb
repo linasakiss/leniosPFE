@@ -34,7 +34,7 @@
                         </div>
                         <div class="input-field" >
                             <i class="material-icons prefix">sensors</i>
-                            <%= f.label :reference %>
+                            <%= f.label t('.reference') %>
                             <%= f.text_field :reference %>
                         </div>
                 
@@ -49,16 +49,16 @@
                     <% when 'Flow' %>
                         <div id="machine_id">
                             <%= f.label :counter_sensor_id %>
-                            <%= f.collection_select :counter_sensor_id, Counter.all, :id, :name, prompt: true %>
+                            <%= f.collection_select t('.counter_sensor_id'), Counter.all, :id, :name, prompt: true %>
                         </div>
                         <div class="input-field mt-6" >
                             <i class="material-icons prefix">calculate</i>
-                            <%= f.label :conversion_coefficient, class: 'active' %>
+                            <%= f.label t('.conversion_coefficient'), class: 'active' %>
                             <%= f.number_field :conversion_coefficient, step: :any %>
                         </div>
                         <div class="input-field mt-6" >
                             <i class="material-icons prefix">calculate</i>
-                            <%= f.label :downtime_deadband, class: 'active' %>
+                            <%= f.label t('.downtime_deadband') , class: 'active' %>
                             <%= f.number_field :downtime_deadband, step: :any %>
                         </div>
                     <% when 'Counter' %>
@@ -73,13 +73,13 @@
                         </div>
                         <div class="input-field mt-6" >
                             <i class="material-icons prefix">reorder</i>
-                            <%= f.label :unit, class: 'active' %>
+                            <%= f.label t('.unit'), class: 'active' %>
                             <%= f.text_field :unit %>
                         </div>
                     <% else %>
                         <div class="input-field mt-6" >
                             <i class="material-icons prefix">reorder</i>
-                            <%= f.label :unit, class: 'active' %>
+                            <%= f.label t('.unit'), class: 'active' %>
                             <%= f.text_field :unit %>
                         </div>
                         
@@ -90,7 +90,7 @@
                     <div class="actions">
                         <%= f.submit class: 'btn submit-transction-form' %>
                     </div>
-                    <%= link_to "Cancel", new_sensor_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
+                    <%= link_to t('.cancel'), new_sensor_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
                 </div>
             </div>
         </div>

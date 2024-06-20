@@ -24,18 +24,18 @@
           <div class=" h-30 w-96">
             <div class="input-field" >
               <i class="material-icons prefix">print</i>
-              <%= f.label :name %>
+              <%= f.label t('.name') %>
               <%= f.text_field :name%>
             </div>
             <div class="input-field" >
               <i class="material-icons prefix">link</i>
-              <%= f.label :url %>
+              <%= f.label :URL %>
               <%= f.text_field :url%>
             </div>
             <div class="flex">
               <div class="input-field h-30 w-96">
-                <%= f.label :printed_by_type, class: 'active' %>
-                <%= f.select :printed_by_type, options_for_select(["Machine", "Warehouse"]), {prompt: true}, id: "choice-select" %>
+                <%= f.label t('printed_by_type'), class: 'active' %>
+                <%= f.select :printed_by_type, options_for_select([ "Machine", "Warehouse"]), {prompt: true}, id: "choice-select" %>
               </div>
             </div>
             <div>
@@ -52,7 +52,7 @@
           <div class="actions">
             <%= f.submit class: 'btn submit-transction-form' %>
           </div>
-            <%= link_to "Cancel", new_printer_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
+            <%= link_to t('.cancel'), new_printer_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
         </div>
       </div>
     </div>

@@ -187,7 +187,7 @@ pt:
         reference: Referência
       operation:
         control_types:
-          select_a_control_type: Select a control type
+          select_a_control_type: Seleccione um tipo de controle
       operations_machine:
         batch_duration: Duração (em H)
         batch_size: Quantidade
@@ -1094,7 +1094,7 @@ pt:
         notice: Integração atualizada com sucesso
     operation_quality_controls:
       create:
-        add_quality_control: Add quality control
+        add_quality_control: Adicionar Controle de Qualidade
     operations:
       destroy:
         notice: A operação foi eliminada com sucesso
@@ -1105,24 +1105,24 @@ pt:
         name: Nome
         upload_file: Carregar instruções como arquivo PDF
       form_quality_control:
-        Quality: Quality
-        add_quality_control: Add quality control
-        back: Back
-        name: Name
+        Quality: Qualidade
+        add_quality_control: Adicionar Controle de Qualidade
+        back: Retornar
+        name: Nome
       nested_machines_form:
         add_machine: Adicionar estação
         choose_machine: Escolher máquina
       nested_quality_control_form:
         all_part: Toda a parte
-        choose_quality_defect: Choose Critérios de controlo da qualidade
-        duration: Duration
-        frequency_type: Frequency type
+        choose_quality_defect: Escolher Critérios de controlo da qualidade
+        duration: Duração
+        frequency_type: Tipo de frequência
         quantity: Quantidade
-        sample_quantity: Sample quantity
+        sample_quantity: Quantidade de amostra
         time: Tempo
-        unity: Unity
-        valeur_max: Valeur max
-        valeur_min: Valeur min
+        unity: Unidade
+        valeur_max: Valor Max
+        valeur_min: Valor Min
       operation:
         all_part: Toda a parte
         confirm_delete: Tem a certeza que pretende eliminar esta operação?
@@ -1223,6 +1223,8 @@ pt:
     printers:
       form:
         add_printer: Adicionar impressora
+        cancel: Cancelar
+        name: Nome
       index:
         add_printer: Adicionar impressora
         confirm: Confirmar
@@ -1281,7 +1283,10 @@ pt:
         custom_properties: Os campos personalizados
         customer_reference: Referência do cliente
         expiration_date: Data de expiração (em meses)
+        lead_time: dlc quase
         reference: Referência do artigo
+        stock_max: Estoque máximo
+        stock_min: Estoque mínimo
       header:
         action: ação de ações
         delete: Deletar
@@ -1318,7 +1323,7 @@ pt:
           add_sell_purchase_price: Adicione um preço de compra ou um preço de venda
           code: Código de barras/código QR
           customer_reference: Referência do cliente
-          lead_time: tempo de espera
+          lead_time: dlc quase
           material_cost: Custo Total de Materiais (Preço de Compra)
           min_sell_price: Preço mínimo de venda
           price_history: Histórico de preços
@@ -1358,7 +1363,7 @@ pt:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
         machine: Machine
-        quality_control: Quality control
+        quality_control: Controle de qualidade
       product_component:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
@@ -1422,6 +1427,8 @@ pt:
     scales:
       form:
         add_scale: Adicionar escala
+        cancel: Cancelar
+        name: Nome
       index:
         add_scale: Adicionar escala
         confirm: Confirmar
@@ -1433,6 +1440,12 @@ pt:
     sensors:
       form:
         add_sensor: Adicionar sensor
+        cancel: Cancelar
+        conversion_coefficient: Coeficiente de conversão
+        counter_sensor_id: Counter
+        downtime_deadband: Bandas mortas em tempo de parada
+        reference: Referência
+        unit: Unidade
       header:
         machine: Máquina
         name: Nome
@@ -1628,7 +1641,7 @@ pt:
         final_product: Produto final
         publish: Stock máximo
         raw_material: Matéria-prima
-        timelapse: Alerta de prazo
+        timelapse: dlc quase alerta
   bi:
     custom_bi:
       dashboards:
@@ -3078,6 +3091,7 @@ pt:
       quantity: Quantidade
       rejected: Pedido rejeitado
       your_order: Seu pedido
+  printed_by_type: Associado a
   required_quantity: Quantidade requerida
   roles:
     administrator: Administrador

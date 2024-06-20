@@ -1121,8 +1121,8 @@ en:
         sample_quantity: Sample quantity
         time: Time
         unity: Unity
-        valeur_max: Valeur max
-        valeur_min: Valeur min
+        valeur_max: Max Value
+        valeur_min: Min Value
       operation:
         all_part: All part
         confirm_delete: Are you sure you want to delete this operation ?
@@ -1223,6 +1223,8 @@ en:
     printers:
       form:
         add_printer: Add printer
+        cancel: Cancel
+        name: Name
       index:
         add_printer: Add printer
         confirm: Confirm
@@ -1281,7 +1283,10 @@ en:
         custom_properties: Custom fields
         customer_reference: Client reference
         expiration_date: Expiration date ( in month )
+        lead_time: DLC near
         reference: Item reference
+        stock_max: Maximum Stock
+        stock_min: Minimum Stock
       header:
         action: Inventory actions
         delete: Delete
@@ -1318,15 +1323,15 @@ en:
           add_sell_purchase_price: Add a buy price or a sell price
           code: Bar code / QR code
           customer_reference: Client reference
-          lead_time: Lead time
+          lead_time: DLC near
           material_cost: Total Material Cost (Purchase Price)
           min_sell_price: Min Sell Price
           price_history: Price history
           reference: Reference
           refresh_sel_price: Update buy and sell price
           selling_price: Last Selling price
-          stock_max: Stock max
-          stock_min: Stock min
+          stock_max: Maximum Stock
+          stock_min: Minimum Stock
           wording: Tags
         stock:
           in_stock: Inbound Movement
@@ -1422,6 +1427,8 @@ en:
     scales:
       form:
         add_scale: Add scale
+        cancel: Cancel
+        name: Name
       index:
         add_scale: Add scale
         confirm: Confirm
@@ -1433,6 +1440,12 @@ en:
     sensors:
       form:
         add_sensor: Add sensor
+        cancel: Cancel
+        conversion_coefficient: Conversion coefficient
+        counter_sensor_id: Counter sensor
+        downtime_deadband: Downtime deadband
+        reference: Reference
+        unit: Unit
       header:
         machine: Machine
         name: Name
@@ -1628,7 +1641,7 @@ en:
         final_product: Finished Product
         publish: Stock maximum
         raw_material: Raw material
-        timelapse: Lead time alert
+        timelapse: dlc near alert
   bi:
     custom_bi:
       dashboards:
@@ -1816,7 +1829,7 @@ en:
       shared:
         navigation:
           energy: Energy
-          machines: Machines / Lines / Worktation
+          machines: Machines / Lines / Workstation
           oee: OEE
           ooe: OOE
           product_categories: Category/Family of articles
@@ -3078,6 +3091,7 @@ en:
       quantity: Quantity
       rejected: Rejected order
       your_order: Your order
+  printed_by_type: Associated to
   required_quantity: Required quantity
   roles:
     administrator: Administrator

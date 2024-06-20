@@ -187,7 +187,7 @@ de:
         reference: Referenz
       operation:
         control_types:
-          select_a_control_type: Select a control type
+          select_a_control_type: Ein Steuerungstyp auswählen
       operations_machine:
         batch_duration: Dauer min.
         batch_size: Anzahl
@@ -1094,7 +1094,7 @@ de:
         notice: Intégration erfolgreich berabeitet
     operation_quality_controls:
       create:
-        add_quality_control: Add quality control
+        add_quality_control: Qualitätskontrolle hinzufügen
     operations:
       destroy:
         notice: Vorgang wurde erfolgreich gelöscht
@@ -1105,24 +1105,24 @@ de:
         name: Name
         upload_file: Hochladen als PDF hochladen
       form_quality_control:
-        Quality: Quality
-        add_quality_control: Add quality control
-        back: Back
+        Quality: Qualität
+        add_quality_control: Qualitätskontrolle hinzufügen
+        back: Zurück
         name: Name
       nested_machines_form:
         add_machine: Andere Arbeitstation
         choose_machine: Maschine auswählen
       nested_quality_control_form:
         all_part: Allteil
-        choose_quality_defect: Choose Kriterien für die Qualitätskontrolle
-        duration: Duration
-        frequency_type: Frequency type
+        choose_quality_defect: Wählen Kriterien für die Qualitätskontrolle
+        duration: Dauer
+        frequency_type: Frequenztyp
         quantity: Menge
         sample_quantity: Menge der Proben
         time: Zeit
-        unity: Unity
-        valeur_max: Valeur max
-        valeur_min: Valeur min
+        unity: Einheit
+        valeur_max: Wert Max
+        valeur_min: Wert Min
       operation:
         all_part: Allteil
         confirm_delete: Sind Sie sicher, dass Sie diesen Vorgang löschen wollen?
@@ -1223,6 +1223,8 @@ de:
     printers:
       form:
         add_printer: Drucker hinzufügen
+        cancel: Stornieren
+        name: Name
       index:
         add_printer: Drucker hinzufügen
         confirm: Bestätigen Sie
@@ -1281,7 +1283,10 @@ de:
         custom_properties: Personnaliserte Felder
         customer_reference: Kundenreferenz
         expiration_date: Verfallsdatum ( in Monat )
+        lead_time: dlc naher
         reference: Artikelreferenz
+        stock_max: Maximaler Lager
+        stock_min: Minimaler Lager
       header:
         action: Lagerbewegung
         delete: Entfernen
@@ -1318,15 +1323,15 @@ de:
           add_sell_purchase_price: Hinzufügen eines Kauf- oder Verkaufspreises
           code: Barcode / QR-Code
           customer_reference: Kundenreferenz
-          lead_time: Vorlaufzeit
+          lead_time: dlc naher
           material_cost: Gesamtkosten materialkosten (Kaufpreis)
           min_sell_price: Minimale Veraufspreis
           price_history: Preisentwicklung
           reference: Referenz
           refresh_sel_price: Aktualisieren Sie den Einkaufs- und Verkaufspreis
           selling_price: Letzte Verkaufspreis
-          stock_max: Lagerbestand max
-          stock_min: Lagerbestand min
+          stock_max: Maximaler Lager
+          stock_min: Minimaler Lager
           wording: Wortlaut
         stock:
           in_stock: Auf Lager
@@ -1358,7 +1363,7 @@ de:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
         machine: Maschine
-        quality_control: Quality control
+        quality_control: Qualitätskontrolle
       product_component:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
@@ -1422,6 +1427,8 @@ de:
     scales:
       form:
         add_scale: Skala hinzufügen
+        cancel: Stornieren
+        name: Name
       index:
         add_scale: Skala hinzufügen
         confirm: Bestätigen
@@ -1433,6 +1440,12 @@ de:
     sensors:
       form:
         add_sensor: Sensor hinzufügen
+        cancel: Stornieren
+        conversion_coefficient: Konvertierungskoeffizient
+        counter_sensor_id: Counter
+        downtime_deadband: Toten Banden in der Stoppzeit
+        reference: Referenz
+        unit: Einheit
       header:
         machine: Maschinen
         name: Name
@@ -1628,7 +1641,7 @@ de:
         final_product: Fertiges Produkt
         publish: Maximaler Bestand
         raw_material: Rohmaterial
-        timelapse: Vorlaufzeit Alarm
+        timelapse: dlc naher alert
   bi:
     custom_bi:
       dashboards:
@@ -3078,6 +3091,7 @@ de:
       quantity: Menge
       rejected: Bestellung abgelehnt
       your_order: Ihre Bestellung
+  printed_by_type: Verbunden mit
   required_quantity: Erforderliche Menge
   roles:
     administrator: Administrator

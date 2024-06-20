@@ -39,7 +39,7 @@ fr:
         variable_consumption: Consommation Variable
         wastable: Présence De Déchets
       batch:
-        QR_code: QR code
+        QR_code: Code QR
         bar_code: Code à Barre
         expiration_date: Date d'expiration
         locked_quantity: Qté Allouée
@@ -50,7 +50,7 @@ fr:
         quantity: Qté
         supplier: fournisseur
       batch_group:
-        QR_code: QR code
+        QR_code: Code QR
         bar_code: Code à Barre
         delete: Supprimer
         edit: Editer
@@ -187,7 +187,7 @@ fr:
         reference: Référence
       operation:
         control_types:
-          select_a_control_type: Select a control type
+          select_a_control_type: Sélectionner un type de contrôle
       operations_machine:
         batch_duration: Durée (en H)
         batch_size: Qté
@@ -1094,7 +1094,7 @@ fr:
         notice: Intégration mise à jour avec succés
     operation_quality_controls:
       create:
-        add_quality_control: Add quality control
+        add_quality_control: Ajouter controle qualité
     operations:
       destroy:
         notice: Opération supprimée avec succés
@@ -1105,22 +1105,22 @@ fr:
         name: Nom
         upload_file: Charger les Instructions comme fichier PDF
       form_quality_control:
-        Quality: Quality
-        add_quality_control: Add quality control
-        back: Back
-        name: Name
+        Quality: Qualité
+        add_quality_control: Ajouter controle qualité
+        back: Retour
+        name: Nom
       nested_machines_form:
-        add_machine: Ajouter Station
+        add_machine: Ajouter une station
         choose_machine: Choisir machine
       nested_quality_control_form:
         all_part: Toute la partie
-        choose_quality_defect: Choose critères de contrôle qualité
-        duration: Duration
-        frequency_type: Frequency type
+        choose_quality_defect: Choisir critères de contrôle qualité
+        duration: Durée
+        frequency_type: Type de fréquence
         quantity: Quantité
-        sample_quantity: Sample quantity
+        sample_quantity: Quantité d'échantillon
         time: Temps
-        unity: Unity
+        unity: Unité
         valeur_max: Valeur max
         valeur_min: Valeur min
       operation:
@@ -1223,6 +1223,8 @@ fr:
     printers:
       form:
         add_printer: Ajouter une imprimante
+        cancel: Annuler
+        name: Nom
       index:
         add_printer: Ajouter une imprimante
         confirm: Confirmer
@@ -1276,12 +1278,15 @@ fr:
       form:
         article_references: Références de l'article ? (Optionelle)
         close: Fermer
-        code: Code-barres / QR-Code
+        code: Code à barre / Code-QR
         control_measurements: Mesures de controle
         custom_properties: Champs personnalisés
         customer_reference: Référence client
         expiration_date: Date d'expiration ( en mois )
+        lead_time: DLC proche
         reference: Référence de l'article
+        stock_max: Stock Maximum
+        stock_min: Stock Minimum
       header:
         action: Action de stock
         delete: Supprimer
@@ -1316,17 +1321,17 @@ fr:
           custom_properties: Champs personnalisés
         details:
           add_sell_purchase_price: Ajouter un Prix d'achat ou un prix de vente
-          code: Bar-code / QR-code
+          code: Code à barre / Code-QR
           customer_reference: Référence client
-          lead_time: délai de mise en œuvre
+          lead_time: DLC proche
           material_cost: Coût total des matières (Prix d'achat)
           min_sell_price: Prix minimal de vente
           price_history: Historique des prix
           reference: Référence
           refresh_sel_price: Actualiser le prix d'achat et de vente
           selling_price: Dernier Prix de vente
-          stock_max: Stock maximal
-          stock_min: Stock minimal
+          stock_max: Stock maximum
+          stock_min: Stock maximum
           wording: libellé
         stock:
           in_stock: Entrée en Stock
@@ -1422,6 +1427,8 @@ fr:
     scales:
       form:
         add_scale: Ajouter une balance
+        cancel: Annuler
+        name: Nom
       index:
         add_scale: Ajouter une balance
         confirm: Confirmer
@@ -1429,14 +1436,20 @@ fr:
         edit_scale: Modifier une balance
         machine: Machine
         scales: Balances
-        url: Url
+        url: URL
     sensors:
       form:
         add_sensor: Ajouter un capteur
+        cancel: Annuler
+        conversion_coefficient: Coefficient de conversion
+        counter_sensor_id: Counter
+        downtime_deadband: Bandes mortes en temps d'arrêt
+        reference: Référence
+        unit: Unité
       header:
         machine: Machine
         name: Nom
-        reference: Tagname / reference
+        reference: Tagname / référence
         sensor_type: Type de capteur
         status: Etat
         type: Type
@@ -1628,7 +1641,7 @@ fr:
         final_product: Produit Fini
         publish: Stock maximal
         raw_material: Matiere Premiere
-        timelapse: Alerte sur les délais
+        timelapse: Alerte sur DLC proche
   bi:
     custom_bi:
       dashboards:
@@ -3078,6 +3091,7 @@ fr:
       quantity: quantité
       rejected: Commande Rejeter
       your_order: Votre commande
+  printed_by_type: Associé à
   required_quantity: Quantité requise
   roles:
     administrator: Administrateur
