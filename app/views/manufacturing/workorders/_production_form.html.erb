@@ -225,7 +225,7 @@
             </li>
           <% end %>
         </ul>
-        <% if @production.bom&.operations&.where.not(operation_type: "quality_control").any? %>
+        <% if @production.bom&.operations&.where&.not(operation_type: "quality_control")&.count > 1 %>
           <%= turbo_frame_tag 'operation_list', data: { controller: 'navigate' } do %>
             <div class="container row mt-2">
               <div class="col s6 xl6">
