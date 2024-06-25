@@ -8,14 +8,14 @@ module Stock
       @machine = @workorder.machine
       @scale = @machine&.scales&.first
       @allocated_product = AllocatedProduct.new(allocated_product_params)
-      return unless @allocated_product.save
+      return unless @allocated_product.save!
 
       redirect_to production_operator_scanner_manufacturing_workorder_path(allocated_product_params[:workorder_id])
     end
 
     def destroy
-      @parent_workorder = @allocated_product.workorder
-      @scale = @parent_workorder.machine&.scales&.first
+      @workorder = @allocated_product.workorder
+      @scale = @workorder.machine&.scales&.first
 
       @association = @allocated_product.product_association
       @allocated_product.destroy
@@ -33,7 +33,7 @@ module Stock
     end
 
     def allocated_product_params
-      params.require(:allocated_product).permit(:workorder_id, :product_id, :association_id, :batch_id, :quantity)
+      params.require(:allocated_product).permit(:workorder_id, :product_id, :association_id, :batch_id, :quantity, :iteration_id)
     end
   end
 end

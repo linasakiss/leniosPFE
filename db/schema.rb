@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_06_21_103704) do
+ActiveRecord::Schema.define(version: 2024_06_25_120915) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -76,8 +76,10 @@ ActiveRecord::Schema.define(version: 2024_06_21_103704) do
     t.float "quantity", default: 0.0
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "iteration_id"
     t.index ["association_id"], name: "index_allocated_products_on_association_id"
     t.index ["batch_id"], name: "index_allocated_products_on_batch_id"
+    t.index ["iteration_id"], name: "index_allocated_products_on_iteration_id"
     t.index ["product_id"], name: "index_allocated_products_on_product_id"
     t.index ["workorder_id"], name: "index_allocated_products_on_workorder_id"
   end
@@ -493,6 +495,15 @@ ActiveRecord::Schema.define(version: 2024_06_21_103704) do
     t.datetime "updated_at", null: false
     t.index ["inventory_id"], name: "index_inventory_items_on_inventory_id"
     t.index ["product_id"], name: "index_inventory_items_on_product_id"
+  end
+
+  create_table "iterations", force: :cascade do |t|
+    t.integer "number", default: 0
+    t.float "quantity"
+    t.bigint "workorder_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["workorder_id"], name: "index_iterations_on_workorder_id"
   end
 
   create_table "machines", force: :cascade do |t|
@@ -1196,6 +1207,7 @@ ActiveRecord::Schema.define(version: 2024_06_21_103704) do
     t.datetime "duedate"
     t.string "bom_reference"
     t.bigint "bom_id"
+    t.integer "current_iteration_id"
     t.index ["bom_id"], name: "index_workorders_on_bom_id"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"
@@ -1210,6 +1222,7 @@ ActiveRecord::Schema.define(version: 2024_06_21_103704) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "allocated_products", "associations"
   add_foreign_key "allocated_products", "batches"
+  add_foreign_key "allocated_products", "iterations"
   add_foreign_key "allocated_products", "products"
   add_foreign_key "allocated_products", "workorders"
   add_foreign_key "apps", "users"
@@ -1238,6 +1251,7 @@ ActiveRecord::Schema.define(version: 2024_06_21_103704) do
   add_foreign_key "inventories", "warehouses"
   add_foreign_key "inventory_items", "inventories"
   add_foreign_key "inventory_items", "products"
+  add_foreign_key "iterations", "workorders"
   add_foreign_key "machines_operators", "machines"
   add_foreign_key "machines_operators", "operators"
   add_foreign_key "operation_quality_controls", "operations"

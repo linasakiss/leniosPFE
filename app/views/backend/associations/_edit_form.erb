@@ -98,7 +98,7 @@
 
       <div class="input-field col s3">
 				<%= f.label :tolerance, class: 'active' %>
-				<%= f.number_field :tolerance, value: f.object.tolerance || 0 %>
+				<%= f.number_field :tolerance, value: f.object.tolerance || 0, step: :any %>
 			</div>
 
       <div class="input-field col s3">

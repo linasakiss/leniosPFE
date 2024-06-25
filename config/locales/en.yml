@@ -2686,7 +2686,7 @@ en:
       create:
         notice: M.O Created successfully!
       create_internal_order:
-        internal_create_notice: Pedido criado com sucesso!
+        internal_create_notice: Internal create notice
       destroy:
         alert: An error has occurred
         notice: Production Order has been successfully deleted
@@ -2857,6 +2857,11 @@ en:
       workorder_inline:
         choose_machine: Choose Machine
         choose_operator: Choose An Operator
+      workorder_iteration:
+        continue: Continue
+        current_iteration: Current iteration
+        next: Next
+        no_iterations_yet: No iterations yet
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse

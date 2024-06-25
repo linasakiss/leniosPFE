@@ -11,7 +11,7 @@
   </thead>
 
   <tbody>
-    <% @workorder.product.final_product_associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
+    <% @workorder.product.default_bom.associations.order(order: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
       <tr>
         <td><b><%= link_to association.component.name, products_navigator_path(association.component) %> </b></td>
         <td><%= formatted_number(association.proportion * @workorder.quantity) %></td>

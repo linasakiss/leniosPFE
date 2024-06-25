@@ -2857,6 +2857,11 @@ fr:
       workorder_inline:
         choose_machine: Choisir Machine
         choose_operator: Choisir Opérateur
+      workorder_iteration:
+        continue: Poursuivre
+        current_iteration: Itération courante
+        next: Suivant
+        no_iterations_yet: Pas encore d'itérations
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepôt

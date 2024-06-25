@@ -2686,7 +2686,7 @@ pt:
       create:
         notice: O.F Criado com sucesso!
       create_internal_order:
-        internal_create_notice: Internal create notice
+        internal_create_notice: Pedido criado com sucesso!
       destroy:
         alert: ocorreu um erro
         notice: A ordem de produção foi excluída com sucesso
@@ -2857,6 +2857,11 @@ pt:
       workorder_inline:
         choose_machine: Escolha a máquina
         choose_operator: Escolher Operador
+      workorder_iteration:
+        continue: Continuar
+        current_iteration: Iteração atual
+        next: Seguinte
+        no_iterations_yet: Ainda não há iterações
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito

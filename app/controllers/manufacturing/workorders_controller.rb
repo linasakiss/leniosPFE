@@ -1,7 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :set_workorder, only: %i[auto_generate_subworkorders production_operator_scanner schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder add_batches]
+    before_action :set_workorder, only: %i[auto_generate_subworkorders production_operator_scanner schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder add_batches workorder_iteration assign_next_iteration]
 
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
@@ -15,6 +15,7 @@ module Manufacturing
       @packaging = Packaging.find_by(product_id: @workorder.product_id)
       @scales = Scale.all
       @machines = Machine.all
+
       @machine = @workorder.machine
       @scale = @machine&.scales&.first
 
@@ -31,8 +32,7 @@ module Manufacturing
       end
 
       @required_quantity = params[:required_quantity].to_f
-      @association = Association.find(params[:association_id])
-      tolerance = @association&.tolerance
+      tolerance = @association&.tolerance.to_i
       @lower_bound = @required_quantity * (1 - tolerance / 100)
       @upper_bound = @required_quantity * (1 + tolerance / 100)
       @weight_status = if @scale_weight >= @lower_bound && @scale_weight <= @upper_bound
@@ -44,6 +44,27 @@ module Manufacturing
 
       @weight_status = false
       @scale_stable = false
+    end
+
+    def workorder_iteration
+      # @current_iteration_id = @workorder.current_iteration_id
+      # current_iteration = Iteration.find(@current_iteration_id) if @current_iteration_id
+      # @allocated_products = current_iteration.allocated_products
+      # @is_last_iteration = current_iteration.last_iteration?
+    end
+
+    def assign_next_iteration
+      current_iteration = Iteration.find(@workorder.current_iteration_id)
+      next_iteration = current_iteration.next_iteration
+
+      if next_iteration
+        @workorder.update_column(:current_iteration_id, next_iteration.id)
+        @is_last_iteration = next_iteration.last_iteration?
+      else
+        @is_last_iteration = true
+      end
+
+      redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder)
     end
 
     def deleted_workorders

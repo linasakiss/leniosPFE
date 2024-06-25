@@ -19,6 +19,7 @@ class Workorder < ApplicationRecord
   has_many :downtimes_workorders, dependent: :destroy
   has_many :allocated_products, dependent: :destroy
   has_many :quality_checks, dependent: :destroy
+  has_many :iterations, dependent: :destroy
 
   validates :quantity, presence: true
   validates :quantity, numericality: { greater_than: 0.0 }
@@ -33,6 +34,7 @@ class Workorder < ApplicationRecord
 
   before_save :assign_current_operation
   after_commit :on_create_integrations_callbacks, on: [:create]
+  after_commit :create_iterations, on: %i[create]
   after_commit :update_bom_id, :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
   after_commit :update_duedate_workorder, on: %i[create]
   after_update_commit :update_remaining_quantity
@@ -392,5 +394,17 @@ class Workorder < ApplicationRecord
     return unless Make.active.exists?
 
     Make.on_close_workorder_update_callbacks(self)
+  end
+
+  private
+
+  def create_iterations
+    return unless product.packagings.any?
+
+    (quantity / product.packagings.first.quantity).floor.times do
+      iterations.create(quantity: product.packagings.first.quantity)
+    end
+    iterations.create(quantity: product.packagings.first.quantity) unless (quantity % product.packagings.first.quantity).zero?
+    update_column(:current_iteration_id, iterations.order(id: :asc).first.id)
   end
 end

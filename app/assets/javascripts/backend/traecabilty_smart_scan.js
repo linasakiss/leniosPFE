@@ -54,21 +54,50 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 
-
 document.addEventListener("DOMContentLoaded", function() {
   var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
 
-  if(BatchsmartScanField){
+  if (BatchsmartScanField) {
     BatchsmartScanField.addEventListener("input", function() {
-      var data = JSON.parse(BatchsmartScanField.value);
-      var batch_number  = data.lot;
-      var product_id  = data.product_id;
-      document.getElementById('batch_product-'+ product_id ).scrollIntoView({ behavior: 'smooth'});
-      console.log(batch_number);
-      select_field_value(('batch_allocated_product-' + product_id), batch_number);
+      try {
+        var data = JSON.parse(BatchsmartScanField.value);
+        var batch_number = data.lot;
+        var product_id = data.product_id;
+  
+        document.getElementById('batch_product-' + product_id).scrollIntoView({ behavior: 'smooth' });
+        console.log(batch_number);
+        select_field_value(('batch_allocated_product-' + product_id), batch_number);
+  
+        fetch('/iterations/' + BatchsmartScanField.getAttribute('data-iteration-id') + '/check_previous_allocations?component_id=' + product_id)
+          .then(response => {
+            if (!response.ok) {
+              throw new Error('Network response was not ok');
+            }
+            return response.json();
+          })
+          .then(data => {
+            if (data === false) {
+              BatchsmartScanField.value = '';
+              alert("Order Not Respected!");
+            } else {
+              // Assuming 'smart-scan-field-operator_view' is the same as BatchsmartScanField,
+              // so the event listener should be applied only once to avoid redundancy.
+              $('#batch_product-' + product_id).removeClass('hidden');
+              $('#verify_weight_submit-' + product_id).click();
+            }
+            console.log('Response:', data);
+          })
+          .catch(error => {
+            console.error('There was a problem with the fetch operation:', error.message);
+          });
+  
+      } catch (e) {
+        console.error('Error parsing JSON:', e.message);
+      }
     });
   }
 });
+
 
 // use this for select inputs
 function select_field_value(field_id, value) {

@@ -28,6 +28,14 @@ class Association < ApplicationRecord
     end
   end
 
+  def previous_order
+    bom.associations.order(order: :asc).where('"order" < ?', order).pluck(:component_id).compact
+  end
+
+  def first_order?
+    bom.associations.order(order: :asc).pluck(:order).first == order
+  end
+
   def unallocated_component_quantity(workorder)
     (workorder.remaining.to_f * proportion.to_f) - workorder.allocated_products.for_product(component.id).sum(:quantity)
   end

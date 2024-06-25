@@ -2857,6 +2857,11 @@ de:
       workorder_inline:
         choose_machine: Maschine auswählen
         choose_operator: Produktionsmitarbeiter auswählen
+      workorder_iteration:
+        continue: Weiter
+        current_iteration: Aktuelle Iteration
+        next: Nächste
+        no_iterations_yet: Noch keine Iterationen
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt

@@ -564,6 +564,8 @@ Rails.application.routes.draw do
           patch 'add_packaging/:packaging_id', to: 'workorders#add_packaging', as: :add_packaging
           patch 'production_operator_scanner'
           get 'production_operator_scanner'
+          get 'workorder_iteration'
+          patch 'assign_next_iteration'
         end
 
         collection do
@@ -599,6 +601,7 @@ Rails.application.routes.draw do
       put 'add_production', to: 'workorders#add_production'
       put 'set_workorder_to_waiting/:id', to: 'workorders#set_workorder_to_waiting', as: 'set_workorder_to_waiting'
       get 'workorder_components', to: 'workorders#workorder_components', format: :js
+      get 'iterations/:id/check_previous_allocations', to: 'iterations#check_previous_allocations', as: :check_previous_allocations
     end
 
     # API

@@ -60,6 +60,7 @@ $(document).ready(function(){
      setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
    }
 
+
   // checkbox toggle div
   $('.checkbox-toggle-div').change(function(){
     var target_div = $(this).data("target")

@@ -3,6 +3,7 @@ class AllocatedProduct < ApplicationRecord
   belongs_to :workorder
   belongs_to :batch
   belongs_to :product_association, class_name: 'Association', foreign_key: :association_id, optional: true, inverse_of: :allocated_products
+  belongs_to :iteration, optional: true
 
   validates :quantity, numericality: { greater_than: 0 }
 
