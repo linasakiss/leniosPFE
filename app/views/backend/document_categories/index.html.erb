@@ -1,0 +1,44 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.document_categories.index') %>
+<% end %>
+
+<% content_for :subnav do %>
+  <%= render 'partials/subnav_search', path: document_categories_path %>
+  <div class="center-align">
+    <%= render 'partials/subnav_link', path: new_document_category_path, text: t('.add_category'), icon_key: 'add_circle_outline' %>
+  </div>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.panel_heading') %><span class="badge">total <%= @document_categories.count %></span></h4>
+    <div class="action-box">
+      <%= link_to icon('add_circle_outline'), new_document_category_path, class: "btn-floating #{ 'pulse' unless DocumentCategory.any? }" %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <% if @document_categories.any? %>
+      <table class="highlight centered responsive-table">
+        <%= render 'header' %>
+        <tbody>
+          <div class="row align center">
+            <%= will_paginate @document_categories %>
+          </div>
+          <%= render @document_categories %>
+        </tbody>
+      </table>
+      <br>
+      <br>
+      <div class="row align center">
+        <%= will_paginate @document_categories %>
+      </div>
+    <% else %>
+      <div class="col s12 center-align">
+        <%= t('.no_category_found') %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<br>

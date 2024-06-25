@@ -1,0 +1,21 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.document.index'), document_category_documents_path %>
+  <%= bc_link t('backend.breadcrumb.documents.new') %>
+<% end %>
+
+<div class="row">
+  <br>
+  <div class="col s12 m6 offset-m3">
+    <div class="panel">
+      <div class="panel-heading">
+        <h4><%= t('.panel_heading') %></h4>
+      </div>
+      <div class="panel-body">
+        <%= render 'form', category: @document %>
+      </div>
+    </div>
+    <br>
+    <%= link_to t('.link'), document_category_documents_path %>
+  </div>
+</div>

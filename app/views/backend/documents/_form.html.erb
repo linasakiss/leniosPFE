@@ -1,0 +1,23 @@
+<%= form_with(model: [@category, @document], local: true, html: { multipart: true }) do |f| %>
+  <% if @document.errors.any? %>
+    <div id="error_explanation">
+      <ul>
+        <% @document.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="input-field">
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+  <div class="input-field">
+    <%= f.file_field :file %>
+  </div>
+  <div class="actions">
+    <%= f.submit class: 'btn' %>
+  </div>
+  <br>
+<% end %>

@@ -67,6 +67,8 @@ fr:
           acitve: Active
           active_default: Nomenclature par défaut
           draft: Brouillon
+      category:
+        name: Nom
       company:
         address: Address
         allow_planned_downtime: Temps d'Arrêt planifiés à partir de la  Catégories de Temps d'Arrêt
@@ -140,6 +142,10 @@ fr:
         unit_sell_price: Prix U.HT
       demand_line_items:
         unit_sell_price: Prix U.HT
+      document:
+        title: Titre
+      document_category:
+        name: Nom
       downtime:
         downtime_issue: Type d'arrêt
         duration: Durée
@@ -489,6 +495,11 @@ fr:
           attributes:
             unit_sell_price:
               min_sell_price_not_met: Ne respecte pas le prix minimal de vente
+        document:
+          attributes:
+            file:
+              file_type: Doit être un document PDF, Word, Excel ou une image
+              too_large: Le fichier est trop grand. La taille maximale est de 5 Mo
         downtime_issue:
           attributes:
             name:
@@ -833,6 +844,14 @@ fr:
         index: Bons de livraison
         new: créer un bon de Livraison
       details_packaging: Détails d'emballage
+      document:
+        index: Liste des documents
+      document_categories:
+        edit: Modifier
+        index: Catégorie
+        new: Ajouter
+      documents:
+        new: Ajouter
       downtime_categories:
         index: Catégories de temps d'arrêt
       downtime_issues:
@@ -1037,11 +1056,49 @@ fr:
         warehouse_shop: " Entrepôt / Magazin"
       update:
         updated: Le bon de livraison a été mis à jour avec succès.
+    document_categories:
+      create:
+        notice: la catégorie a été créée avec succès
+      destroy:
+        destroyed: la catégorie a été supprimée avec succès
+      document_category:
+        confirmation_message: Êtes-vous sûr de supprimer cette catégorie ? tous les documents seront supprimés !
+      edit:
+        link: Retour
+        panel_heading: Modifier la catégorie
+      header:
+        delete: Supprimer
+        edit: Modifier
+      index:
+        add_category: Ajouter une catégorie
+        no_category_found: Aucune catégorie trouvée
+        panel_heading: Liste des catégories
+      new:
+        link: Retour
+        panel_heading: Ajouter une catégorie
+      update:
+        updated: la catégorie a été mise à jour avec succès
+    documents:
+      create:
+        notice: le document a été créé avec succés
+      destroy:
+        destroyed: le document a été supprimée avec succès
+      document:
+        confirmation_message: Etes vous Sure de supprimer cet document?
+      header:
+        delete: Supprimer
+        download: Télécharger
+      index:
+        add_document: Ajouter un document
+        panel_heading: Liste des documents
+      new:
+        link: Retour
+        panel_heading: Ajouter un document
     downtime_issues:
       create:
-        notice: Le Type d’arrêt a été créé avec succès
+        notice: Le type d’arrêt a été créé avec succès
       destroy:
-        destroyed: Le Type d’arrêt a été detruit avec succès
+        destroyed: Le type d’arrêt a été detruit avec succès
       downtime_issue:
         confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
       edit:
@@ -2216,6 +2273,7 @@ fr:
       settings_nav:
         automation_settings: Automatisation
         custom_properties: Champs personnalisés
+        document_categories: Catégories des documents
         downtime_issues: Types | Catégories d'arrêt
         product_categories: Catégories d'articles
         quality_defects: Critères de contrôle qualité

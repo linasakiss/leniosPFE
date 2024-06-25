@@ -67,6 +67,8 @@ en:
           acitve: Active
           active_default: Default Bom
           draft: Draft
+      category:
+        name: Name
       company:
         address: Address
         allow_planned_downtime: Planned Downtimes from Downtime Categories
@@ -140,6 +142,10 @@ en:
         unit_sell_price: Unit Price
       demand_line_items:
         unit_sell_price: Unit Price
+      document:
+        title: Title
+      document_category:
+        name: Name
       downtime:
         downtime_issue: Downtime Issue
         duration: Duration
@@ -489,6 +495,11 @@ en:
           attributes:
             unit_sell_price:
               min_sell_price_not_met: Does not respect the minimum sale price
+        document:
+          attributes:
+            file:
+              file_type: Must be a PDF, Word document, Excel spreadsheet, or image
+              too_large: is too large. Maximum size is 5MB
         downtime_issue:
           attributes:
             name:
@@ -833,6 +844,14 @@ en:
         index: Delivery notes
         new: create a delivery note
       details_packaging: Details Packaging
+      document:
+        index: Index
+      document_categories:
+        edit: Edit
+        index: Category
+        new: New
+      documents:
+        new: New
       downtime_categories:
         index: Downtime Categories
       downtime_issues:
@@ -1037,6 +1056,44 @@ en:
         warehouse_shop: " Warehouse / Store"
       update:
         updated: The packing slip has been updated successfully.
+    document_categories:
+      create:
+        notice: category was created successfully
+      destroy:
+        destroyed: category was successfully deleted
+      document_category:
+        confirmation_message: Are you sure to delete this category? all documents will be deleted!
+      edit:
+        link: Back
+        panel_heading: Edit category
+      header:
+        delete: Delete
+        edit: Edit
+      index:
+        add_category: Add category
+        no_category_found: No category found
+        panel_heading: List of categories
+      new:
+        link: Back
+        panel_heading: Add category
+      update:
+        updated: category was successfully updated
+    documents:
+      create:
+        notice: document was created successfully
+      destroy:
+        destroyed: document was successfully deleted
+      document:
+        confirmation_message: Are you sure to delete this document?
+      header:
+        delete: Delete
+        download: Download
+      index:
+        add_document: Add document
+        panel_heading: List of documents
+      new:
+        link: Return
+        panel_heading: Add document
     downtime_issues:
       create:
         notice: The Downtime Issue was successfully created
@@ -2216,6 +2273,7 @@ en:
       settings_nav:
         automation_settings: Automation
         custom_properties: Custom fields
+        document_categories: Document categories
         downtime_issues: Downtime issues | Categories
         product_categories: Items Categories
         quality_defects: Quality control criteria

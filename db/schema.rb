@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_05_29_094442) do
+ActiveRecord::Schema.define(version: 2024_06_21_103704) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -340,6 +340,21 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
     t.index ["uuid"], name: "index_demand_line_items_on_uuid"
   end
 
+  create_table "document_categories", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "documents", force: :cascade do |t|
+    t.string "title"
+    t.string "file"
+    t.bigint "document_category_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["document_category_id"], name: "index_documents_on_document_category_id"
+  end
+
   create_table "downtime_categories", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
@@ -536,8 +551,12 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
     t.datetime "updated_at", null: false
     t.bigint "bom_id"
     t.string "control_type"
+    t.integer "production_operation_id"
+    t.integer "production_quality_id"
     t.index ["bom_id"], name: "index_operations_on_bom_id"
     t.index ["product_id"], name: "index_operations_on_product_id"
+    t.index ["production_operation_id"], name: "index_operations_on_production_operation_id"
+    t.index ["production_quality_id"], name: "index_operations_on_production_quality_id"
   end
 
   create_table "operations_machines", force: :cascade do |t|
@@ -1207,6 +1226,7 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
   add_foreign_key "customers", "companies"
   add_foreign_key "demand_line_items", "orders"
   add_foreign_key "demand_line_items", "products"
+  add_foreign_key "documents", "document_categories"
   add_foreign_key "downtime_issues", "downtime_categories"
   add_foreign_key "downtimes", "downtime_categories"
   add_foreign_key "downtimes", "downtime_issues"
@@ -1223,6 +1243,8 @@ ActiveRecord::Schema.define(version: 2024_05_29_094442) do
   add_foreign_key "operation_quality_controls", "operations"
   add_foreign_key "operation_quality_controls", "quality_defects"
   add_foreign_key "operations", "boms"
+  add_foreign_key "operations", "operations", column: "production_operation_id"
+  add_foreign_key "operations", "operations", column: "production_quality_id"
   add_foreign_key "operations", "products"
   add_foreign_key "operations_machines", "machines"
   add_foreign_key "operations_machines", "operations"

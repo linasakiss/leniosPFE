@@ -67,6 +67,8 @@ de:
           acitve: Aktiv
           active_default: Standardnomenklatur
           draft: Entwurf
+      category:
+        name: Name
       company:
         address: Adresse
         allow_planned_downtime: Geplante Ausfallzeiten aus Ausfallzeitkategorien
@@ -140,6 +142,10 @@ de:
         unit_sell_price: Einzelpreis
       demand_line_items:
         unit_sell_price: Einzelpreis
+      document:
+        title: Titel
+      document_category:
+        name: Name
       downtime:
         downtime_issue: Art der Ausfallzeit
         duration: Dauer
@@ -489,6 +495,11 @@ de:
           attributes:
             unit_sell_price:
               min_sell_price_not_met: Hält den Mindestverkaufspreis nicht ein
+        document:
+          attributes:
+            file:
+              file_type: muss ein PDF, Word-Dokument, eine Excel-Tabelle oder ein Bild sein
+              too_large: Datei ist zu groß. Maximale Größe ist 5 MB
         downtime_issue:
           attributes:
             name:
@@ -833,6 +844,14 @@ de:
         index: Lieferscheine
         new: Erstellen Sie einen Lieferschein
       details_packaging: Details Verpackung
+      document:
+        index: Liste der Dokumente
+      document_categories:
+        edit: Bearbeiten
+        index: Kategorie
+        new: Hinzufügen
+      documents:
+        new: Hinzufügen
       downtime_categories:
         index: Ausfallzeitkategorien
       downtime_issues:
@@ -1037,6 +1056,44 @@ de:
         warehouse_shop: " Lager / Geschäft"
       update:
         updated: Der Lieferschein wurde erfolgreich aktualisiert.
+    document_categories:
+      create:
+        notice: Kategorie wurde erfolgreich erstellt
+      destroy:
+        destroyed: Kategorie wurde erfolgreich gelöscht
+      document_category:
+        confirmation_message: Möchten Sie diese Kategorie wirklich löschen? Alle Dokumente werden gelöscht!
+      edit:
+        link: Zurück
+        panel_heading: Kategorie bearbeiten
+      header:
+        delete: Löschen
+        edit: Bearbeiten
+      index:
+        add_category: Kategorie hinzufügen
+        no_category_found: Keine Kategorie gefunden
+        panel_heading: Liste der Kategorien
+      new:
+        link: Zurück
+        panel_heading: Kategorie hinzufügen
+      update:
+        updated: Kategorie wurde erfolgreich aktualisiert
+    documents:
+      create:
+        notice: Dokument wurde erfolgreich erstellt
+      destroy:
+        destroyed: Dokument wurde erfolgreich gelöscht
+      document:
+        confirmation_message: Möchten Sie dieses Dokument wirklich löschen?
+      header:
+        delete: LÖSCHEN
+        download: Herunterladen
+      index:
+        add_document: Dokument hinzufügen
+        panel_heading: Liste der Dokumente
+      new:
+        link: Zurück
+        panel_heading: Dokument hinzufügen
     downtime_issues:
       create:
         notice: Ursache für Ausfallzeit wurde erfolgreich erstellt
@@ -2216,6 +2273,7 @@ de:
       settings_nav:
         automation_settings: Automatisierung
         custom_properties: Personnalsierte Felder
+        document_categories: Dokumentkategorien
         downtime_issues: Ursache für Ausfallzeit | Kategorien
         product_categories: Artikelkategorien
         quality_defects: Kriterien für die Qualitätskontrolle

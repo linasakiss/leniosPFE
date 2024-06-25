@@ -1,0 +1,13 @@
+<tr style="border-left: 5px">
+  <td class = "m-auto flex items-center">
+    <div class="grow">
+      <%= link_to document_category.name, document_category_documents_path(document_category) %>
+    </div>
+  </td>
+  <td>
+    <%= link_to icon('edit'), edit_document_category_path(document_category), class: "btn-floating blue accent-1" %>
+  </td>
+  <td>
+    <%= link_to icon('delete'), document_category, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+  </td>
+</tr>

@@ -1,0 +1,13 @@
+<tr style="border-left: 5px">
+    <td class = "m-auto flex items-center">
+        <div class="grow">
+        <%= document.title %>
+        </div>
+    </td> 
+    <td>
+        <%= link_to icon('download'), rails_blob_url(document.file, disposition: "attachment"), class: "btn-floating blue accent-2" %>
+    </td>        
+    <td>
+        <%= link_to icon('delete'), document_category_document_path(@category, document), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+    </td>
+</tr>

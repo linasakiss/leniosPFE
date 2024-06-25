@@ -1,0 +1,44 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.document_categories.index'), document_categories_path %>
+  <%= bc_link @category.name %>
+  <%= bc_link t('backend.breadcrumb.document.index'), document_category_documents_path %>
+<% end %>
+
+<% content_for :subnav do %>
+  <%= render 'partials/subnav_search', path: document_category_documents_path %>
+  <div>
+    <h4 class="hide-on-small-only" style="font-weight:600;color:grey;font-size:18px"><%= @category.name %></h4>
+  </div>
+  <div class="center-align">
+    <%= render 'partials/subnav_link', path: new_document_category_document_path, text: t('.add_document'), icon_key: 'add_circle_outline' %>
+  </div>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.panel_heading') %><span class="badge">total <%= @documents.count %></span></h4>
+    <div class="action-box">
+      <%= link_to icon('add_circle_outline'), new_document_category_document_path, class: "btn-floating #{ 'pulse' unless Document.any? }" %>
+    </div>
+  </div>
+  <div class="panel-body">
+    <% if @documents.any? %>
+      <table class="highlight centered responsive-table">
+        <%= render 'header' %>
+        <tbody>
+          <div class="row align center">
+            <%= will_paginate @documents %>
+          </div>
+          <%= render @documents %>
+        </tbody>
+      </table>
+      <br>
+      <br>
+    <% else %>
+      <p>No documents found for this category.</p>
+    <% end %>
+  </div>
+</div>
+
+<br>

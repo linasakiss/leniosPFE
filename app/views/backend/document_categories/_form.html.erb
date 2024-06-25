@@ -1,0 +1,21 @@
+<%= form_for(@document_category) do |f| %>
+  <% if @document_category.errors.any? %>
+    <div id="error_explanation">
+      <ul>
+        <% @document_category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="input-field">
+    <i class="material-icons prefix">category</i>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+  <div class="actions">
+    <%= f.submit class: 'btn' %>
+  </div>
+  <br>
+<% end %>

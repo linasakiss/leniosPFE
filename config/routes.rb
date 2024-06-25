@@ -244,6 +244,9 @@ Rails.application.routes.draw do
           get 'quality_defect_type'
         end
       end
+      resources :document_categories do
+        resources :documents
+      end
       resources :downtime_issues
       resources :custom_properties
 
