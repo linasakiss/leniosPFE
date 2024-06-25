@@ -562,12 +562,8 @@ ActiveRecord::Schema.define(version: 2024_06_25_120915) do
     t.datetime "updated_at", null: false
     t.bigint "bom_id"
     t.string "control_type"
-    t.integer "production_operation_id"
-    t.integer "production_quality_id"
     t.index ["bom_id"], name: "index_operations_on_bom_id"
     t.index ["product_id"], name: "index_operations_on_product_id"
-    t.index ["production_operation_id"], name: "index_operations_on_production_operation_id"
-    t.index ["production_quality_id"], name: "index_operations_on_production_quality_id"
   end
 
   create_table "operations_machines", force: :cascade do |t|
@@ -1257,8 +1253,6 @@ ActiveRecord::Schema.define(version: 2024_06_25_120915) do
   add_foreign_key "operation_quality_controls", "operations"
   add_foreign_key "operation_quality_controls", "quality_defects"
   add_foreign_key "operations", "boms"
-  add_foreign_key "operations", "operations", column: "production_operation_id"
-  add_foreign_key "operations", "operations", column: "production_quality_id"
   add_foreign_key "operations", "products"
   add_foreign_key "operations_machines", "machines"
   add_foreign_key "operations_machines", "operations"

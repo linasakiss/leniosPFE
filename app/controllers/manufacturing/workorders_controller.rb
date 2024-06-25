@@ -47,10 +47,10 @@ module Manufacturing
     end
 
     def workorder_iteration
-      # @current_iteration_id = @workorder.current_iteration_id
-      # current_iteration = Iteration.find(@current_iteration_id) if @current_iteration_id
-      # @allocated_products = current_iteration.allocated_products
-      # @is_last_iteration = current_iteration.last_iteration?
+      @current_iteration_id = @workorder.current_iteration_id
+      current_iteration = Iteration.find(@current_iteration_id) if @current_iteration_id
+      @allocated_products = current_iteration.allocated_products
+      @is_last_iteration = current_iteration.last_iteration?
     end
 
     def assign_next_iteration

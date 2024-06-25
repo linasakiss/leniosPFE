@@ -2860,6 +2860,7 @@ fr:
       workorder_iteration:
         continue: Poursuivre
         current_iteration: Itération courante
+        iteration_number: térations numéro
         next: Suivant
         no_iterations_yet: Pas encore d'itérations
   model:

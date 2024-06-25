@@ -4,19 +4,21 @@
       <b class="text-2xl"><%= @workorder.product.name %></b>
     </div>
     <div class="panel-body h-screen mt-12">
-      <p class="text-center mb-8"> <b> Number of Iterations : </b> <%= @workorder.iterations.count %> </p>
+      <p class="text-center mb-8"> <b><%= t('.iteration_number') %>:</b> <%= @workorder.iterations.count %> </p>
       <div class="row flex justify-center mb-4">
         <%= button_tag(type: 'button', id: 'current_iteration_id', class: 'px-4 py-2 rounded bg-green-500 text-white hover:bg-green-700', style: 'color: white;') do %>
           <%= icon('confirmation_number', 'vertical-mid-align') + t('.current_iteration') + ": " + (@workorder.current_iteration_id ? @workorder.current_iteration_id.to_s : t('.no_iterations_yet')) %>
         <% end %>
       </div>
+      <br>
+      <br>
       <div class="row flex"> 
         <div class="w-1/2 flex justify-center">
           <%= link_to icon('double_arrow', 'vertical-mid-align') + t('.continue'), production_operator_scanner_manufacturing_workorder_path(@workorder), class: 'px-4 py-2 rounded bg-blue-700 text-white hover:bg-blue-800', style: 'color: white;', id: 'continue'   %>
         </div>
         <% unless @is_last_iteration %>
           <div class="w-1/2 flex justify-center">
-            <%= link_to icon('arrow_forward_ios', 'vertical-mid-align') + t('.next'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: 'px-4 py-2 rounded bg-red-600 text-white hover:bg-red-700', style: 'color: white;', id: 'next' %>
+            <%= link_to icon('arrow_forward_ios', 'vertical-mid-align') + t('.next'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: 'px-4 py-2 rounded bg-red-600 text-white hover:bg-red-700', style: 'color: white;',  data: { turbo_frame: "new_production_operator_view_form"},id: 'next' %>
           </div>
         <% end %>
       </div>
