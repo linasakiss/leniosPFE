@@ -7,7 +7,8 @@
       <p class="text-center mb-8"> <b><%= t('.iteration_number') %>:</b> <%= @workorder.iterations.count %> </p>
       <div class="row flex justify-center mb-4">
         <%= button_tag(type: 'button', id: 'current_iteration_id', class: 'px-4 py-2 rounded bg-green-500 text-white hover:bg-green-700', style: 'color: white;') do %>
-          <%= icon('confirmation_number', 'vertical-mid-align') + t('.current_iteration') + ": " + (@workorder.current_iteration_id ? @workorder.current_iteration_id.to_s : t('.no_iterations_yet')) %>
+          <% current_iteration_number =  @workorder.iterations.pluck(:id).index(@workorder.current_iteration_id) + 1 %>
+          <%= icon('confirmation_number', 'vertical-mid-align') + t('.current_iteration') + ": " + (@workorder.current_iteration_id ? current_iteration_number.to_s : t('.no_iterations_yet')) %>
         <% end %>
       </div>
       <br>
