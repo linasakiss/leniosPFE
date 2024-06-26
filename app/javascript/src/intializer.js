@@ -75,7 +75,6 @@ $('.collapsible').collapsible();
     SmartScanBatchInputField.focus();
     setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
   }
-
   var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
 
   if (BatchsmartScanField) {
@@ -90,23 +89,23 @@ $('.collapsible').collapsible();
         select_field_value(('batch_allocated_product-' + product_id), batch_number);
   
         fetch('/iterations/' + BatchsmartScanField.getAttribute('data-iteration-id') + '/check_previous_allocations?component_id=' + product_id)
-        .then(response => {
+          .then(response => {
             if (!response.ok) {
               throw new Error('Network response was not ok');
             }
             return response.json();
           })
-          .then(data => {
-            if (data === false) {
+          .then(responseData => {
+            if (responseData === false) {
               BatchsmartScanField.value = '';
               alert("Order Not Respected!");
             } else {
-              // Assuming 'smart-scan-field-operator_view' is the same as BatchsmartScanField,
-              // so the event listener should be applied only once to avoid redundancy.
-              $('#batch_product-' + product_id).removeClass('hidden');
-              $('#verify_weight_submit-' + product_id).click();
+              var scannedProductId = JSON.parse(BatchsmartScanField.value).product_id;
+  
+              document.getElementById('batch-product-' + scannedProductId).classList.remove('hidden');
+              document.getElementById('verify_weight_submit-' + scannedProductId).click();
             }
-            console.log('Response:', data);
+            console.log('Response:', responseData);
           })
           .catch(error => {
             console.error('There was a problem with the fetch operation:', error.message);
@@ -117,6 +116,7 @@ $('.collapsible').collapsible();
       }
     });
   }
+  
   
 
 })
@@ -192,23 +192,23 @@ $("i.edit-chracteristic").click(function(){
         select_field_value(('batch_allocated_product-' + product_id), batch_number);
   
         fetch('/iterations/' + BatchsmartScanField.getAttribute('data-iteration-id') + '/check_previous_allocations?component_id=' + product_id)
-        .then(response => {
+          .then(response => {
             if (!response.ok) {
               throw new Error('Network response was not ok');
             }
             return response.json();
           })
-          .then(data => {
-            if (data === false) {
+          .then(responseData => {
+            if (responseData === false) {
               BatchsmartScanField.value = '';
               alert("Order Not Respected!");
             } else {
-              // Assuming 'smart-scan-field-operator_view' is the same as BatchsmartScanField,
-              // so the event listener should be applied only once to avoid redundancy.
-              $('#batch_product-' + product_id).removeClass('hidden');
-              $('#verify_weight_submit-' + product_id).click();
+              var scannedProductId = JSON.parse(BatchsmartScanField.value).product_id;
+  
+              document.getElementById('batch-product-' + scannedProductId).classList.remove('hidden');
+              document.getElementById('verify_weight_submit-' + scannedProductId).click();
             }
-            console.log('Response:', data);
+            console.log('Response:', responseData);
           })
           .catch(error => {
             console.error('There was a problem with the fetch operation:', error.message);
