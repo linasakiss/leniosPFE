@@ -24,26 +24,33 @@
           </tr>
           <% end %>
         </tbody>
+      </table> <br>
+          <%= pie_chart @quality_checks_conformity_type, donut: true, title: "Conformity Distribution", height: '250px' %>
       <% else %>
-        <thead>
-          <tr>
-            <th><%= t('activerecord.attributes.report_quality_check.value') %></th>
-            <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
-            <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @production.quality_checks.where(conform: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).each do |quality_check_value| %>
-            <tr class="rounded <%= @operation_quality_control&.v_min && @operation_quality_control&.v_max && (quality_check_value.value >= @operation_quality_control&.v_min) && (quality_check_value.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
-              <td class="uppercase font-bold text-white <%= @operation_quality_control&.v_min && @operation_quality_control&.v_max && (quality_check_value.value >= @operation_quality_control.v_min) && (quality_check_value.value <= @operation_quality_control.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= quality_check_value.value %></td>
-              <td><%= quality_check_value.dateTime.strftime("%Y-%m-%d")%> / <%= quality_check_value.dateTime.strftime("%H:%M:%S")%></td>
-              <td><%= quality_check_value.user.full_name%></td>
+        <table>
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.report_quality_check.value') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
             </tr>
-          <% end %>
-        </tbody>
+          </thead>
+          <tbody>
+            <% @production.quality_checks.where(conform: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).each do |quality_check_value| %>
+              <tr class="rounded <%= @operation_quality_control&.v_min && @operation_quality_control&.v_max && (quality_check_value.value >= @operation_quality_control&.v_min) && (quality_check_value.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+                <td class="uppercase font-bold text-white <%= @operation_quality_control&.v_min && @operation_quality_control&.v_max && (quality_check_value.value >= @operation_quality_control.v_min) && (quality_check_value.value <= @operation_quality_control.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= quality_check_value.value %></td>
+                <td><%= quality_check_value.dateTime.strftime("%Y-%m-%d")%> / <%= quality_check_value.dateTime.strftime("%H:%M:%S")%></td>
+                <td><%= quality_check_value.user.full_name%></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+        <% if @quality_checks_value_type.count > 1 %>
+          <br>
+          <%= area_chart @quality_checks_value_type.map { |qc| [qc.created_at, qc.value] }.sort_by { |timestamp, _| timestamp }, title: "Value Type", height: '250px', min: @quality_checks_value_type&.map {|qc| qc.value}&.min&.floor, max: @quality_checks_value_type&.map {|qc| qc.value}&.max&.ceil %>
+        <% end %>
       <% end %>
-    </table>
-  </div>
+   </div>
   <%= link_to t('.back'), production_path(@production), class: 'ml-6' %>
   <br>
   <br>
