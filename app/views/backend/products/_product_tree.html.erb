@@ -1,4 +1,9 @@
 <div class="tree">
+    <% if params[:message] %>
+      <div class="alert alert-<%= type %>">
+        <%= message %>
+      </div>
+    <% end %>
 	<ul class="tree-ul zoom-target">
     <li class="tree-li">
       <%= render 'backend/products/product_card', product: @product, bom: bom %>

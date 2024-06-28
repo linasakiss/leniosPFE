@@ -10,11 +10,21 @@ module Manufacturing
       @machine_workorders = Workorder.where(machine_id: @machine.id)
 
       @machine_workorders.each do |work|
-        work.product.operations.where(operation_type: 'quality_control').each do |operation_quality|
-          @op_quality = operation_quality.operation_quality_controls
+        step_zero_operation = work.product.operations.where(operation_type: 'quality_control', step: 0).last
+        if step_zero_operation
+          @op_quality = step_zero_operation.operation_quality_controls
           @conforming_count = QualityCheck.where(conform: true, production_id: nil)
           @non_conforming_count = QualityCheck.where(conform: false, production_id: nil)
           @value_count = QualityCheck.where(note: nil, production_id: nil)
+        else
+          work.product.operations.where(operation_type: 'quality_control').each do |operation_quality|
+            if operation_quality.production_operation_id == work.current_operation_id && !operation_quality.production_operation_id.nil?
+              @op_quality = operation_quality.operation_quality_controls
+            end
+            @conforming_count = QualityCheck.where(conform: true, production_id: nil)
+            @non_conforming_count = QualityCheck.where(conform: false, production_id: nil)
+            @value_count = QualityCheck.where(note: nil, production_id: nil)
+          end
         end
       end
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]

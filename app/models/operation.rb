@@ -1,6 +1,8 @@
 class Operation < ApplicationRecord
   belongs_to :product
   belongs_to :bom, optional: true
+  belongs_to :production_operation, class_name: 'Operation', optional: true
+  belongs_to :quality_operation, class_name: 'Operation', optional: true
   has_many :operations_machines, dependent: :destroy
   has_many :machines, through: :operations_machines
   has_many :operation_quality_controls, dependent: :destroy
@@ -12,6 +14,8 @@ class Operation < ApplicationRecord
   accepts_nested_attributes_for :operations_machines, reject_if: :all_blank, allow_destroy: true
   accepts_nested_attributes_for :operation_quality_controls, reject_if: :all_blank, allow_destroy: true
 
+  before_destroy :handle_destroy
+  after_commit :update_operation_associations, on: [:create]
   after_commit :reorder_operations, on: %i[create update]
 
   after_commit :on_create_integrations_callbacks, on: [:create]
@@ -66,5 +70,68 @@ class Operation < ApplicationRecord
     return unless Make.active.any? || Serverless.active.exists?
 
     Integration.on_create_callbacks(self)
+  end
+
+  private
+
+  def control_quality_operation?
+    operation_type == 'quality_control'
+  end
+
+  def update_operation_associations
+    if control_quality_operation?
+      set_quality_operation_id
+      update_association_operation
+    else
+      next_quality_control_operation = Operation.where(product_id: product_id).where(operation_type: 'quality_control').where(step: step + 1).last
+      if next_quality_control_operation
+        update(production_quality_id: next_quality_control_operation.id)
+        next_quality_control_operation.update(production_operation_id: id)
+      end
+
+      previous_non_quality_operation = Operation.where(product_id: product_id)
+                                                .where.not(operation_type: 'quality_control')
+                                                .where(step: step - 1).last
+      previous_non_quality_operation&.update_columns(production_quality_id: nil)
+    end
+  end
+
+  def set_quality_operation_id
+    return unless step.positive?
+
+    last_association_operation = Operation.where(product_id: product_id)
+                                          .where.not(operation_type: 'quality_control')
+                                          .where(step: step - 1).last
+
+    return unless last_association_operation
+
+    update(production_operation_id: last_association_operation.id)
+  end
+
+  def update_association_operation
+    return unless production_operation
+
+    production_operation.update(production_quality_id: id)
+  end
+
+  def handle_destroy
+    if control_quality_operation?
+      handle_quality_control_operation_destroy
+    elsif operation_type != 'quality_control' && !production_quality_id.nil?
+      handle_non_quality_control_operation_destroy
+    end
+  end
+
+  def handle_quality_control_operation_destroy
+    return unless production_operation
+
+    production_operation.update(production_quality_id: nil)
+  end
+
+  def handle_non_quality_control_operation_destroy
+    quality_control_operation = Operation.find_by(id: production_quality_id)
+    quality_control_operation.update_columns(production_operation_id: nil)
+    update(production_quality_id: nil)
+    quality_control_operation&.destroy
   end
 end

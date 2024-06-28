@@ -113,7 +113,11 @@
                   <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
                   <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
                   <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
-                  <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
+                  <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
+                    <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
+                  <% else %>
+                    <%= quality_check_field.hidden_field :operation_id, value: workorder.current_operation_id%>
+                  <% end %>
                 <% end %>
               </div>
             </div>          
@@ -139,7 +143,11 @@
               <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
               <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
               <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
-              <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
+              <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
+                <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
+              <% else %>
+                <%= quality_check_field.hidden_field :operation_id, value: workorder.current_operation_id%>
+              <% end %>
             <% end %>
           <% end %>
         </div>
