@@ -1,9 +1,30 @@
 module PortalCore
   module Backend
     class PortalsController < PortalBackendController
-      before_action :set_portal, only: %i[show edit update preview]
+      before_action :set_portal, only: %i[show edit update preview destroy]
+      before_action :set_paper_trail_whodunnit
 
       require 'will_paginate/array'
+
+      def user_for_paper_trail
+        current_user.email
+      end
+
+      def deleted_portals
+        @deleted_portals = PaperTrail::Version.where(item_type: 'Portal', event: 'destroy')
+        @portals = @deleted_portals.map(&:reify)
+      end
+
+      def history
+        @portal = @current_company.portals.find_by(uuid: params[:uuid])
+        @versions = @portal.versions.reverse
+      end
+
+      def deleted_portal
+        version = PaperTrail::Version.find(params[:version_id])
+        @portal = version.reify
+        @versions = @portal.versions
+      end
 
       def index
         @portals = @current_company.portals.filtred_params(params[:search])
@@ -31,7 +52,7 @@ module PortalCore
       def edit; end
 
       def update
-        return redirect_to poratl_path(uuid: @portal.uuid), alert: t('.alert') if supplier_customer_changed?
+        return redirect_to portal_path(uuid: @portal.uuid), alert: t('.alert') if supplier_customer_changed?
 
         if @portal.update(portal_params)
           redirect_to portal_path(uuid: @portal.uuid), notice: t('.notice')
@@ -44,6 +65,11 @@ module PortalCore
         @portal_order = @portal.portal_orders.new
         @portal_products = @portal.portal_products_with_instances(params, @portal.supplier.subdomain).paginate(page: params[:page], per_page: 10)
         render 'portal_core/frontend/portals/show'
+      end
+
+      def destroy
+        @portal.destroy
+        redirect_to portals_path, notice: t('.notice')
       end
 
       private

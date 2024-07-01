@@ -900,7 +900,9 @@ en:
         new: New order
         new_internal: Add Internal Order
       portals:
+        deleted_portals: Deleted portals
         edit: Configure
+        history: History
         index: Portals
         new: Create
       product_categories:
@@ -3038,6 +3040,8 @@ en:
         create:
           customer_not_selected: No Customer selected
           notice: The Portal has been created successfully
+        destroy:
+          notice: The portal has been removed from the portals
         edit:
           back: Return
           edit_portal: Configure Portal
@@ -3051,6 +3055,7 @@ en:
             show_stock: The customer can see the quantities available in my warehouses.
         index:
           add_portails: Add A Customer Portal
+          deleted_portals: Deleted portals
           no_portals: The list is empty. Add a Customer Portal
           panel_heading: List of Customer Portals
         new:

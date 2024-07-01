@@ -11,6 +11,7 @@
     <div class="action-box">
         <%= link_to icon('visibility'), preview_portal_path(@portal.uuid), class: 'btn-floating' %>
         <%= link_to icon('edit'), edit_portal_path(uuid: @portal.uuid), class: "btn-floating" %>
+        <%= link_to icon('history'), history_portal_path(uuid: @portal.uuid), class: "btn-floating blue" %>
     </div>
   </div>
   <div class="panel-body">
@@ -57,7 +58,7 @@
     <div class="row">
       <div class="col s12">
         <dl class="info-caption">
-          <dt class="portal_link" > 
+          <dt class="portal_link" >
             <%= link_to portal_link(@portal), portal_link(@portal), id:'copy-clipboard' %>
 
             <a class="btn-floating" onclick="copyClipboard(this, '<%= t('.link_copied') %>')"><i class="material-icons">content_copy</i></a>
@@ -68,7 +69,6 @@
     </div>
   </div>
 </div>
-
 <div class="row">
   <div class="col s12 m6 partial_products">
     <%= render 'portal_core/backend/portals/partials/products' %>

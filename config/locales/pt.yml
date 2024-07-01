@@ -900,7 +900,9 @@ pt:
         new: Nova ordem
         new_internal: Adicionar pedido interno
       portals:
+        deleted_portals: Portais eliminados
         edit: Configurar
+        history: História
         index: Portais
         new: Crio
       product_categories:
@@ -3038,6 +3040,8 @@ pt:
         create:
           customer_not_selected: Nenhum cliente seleccionado
           notice: O Portal foi criado com sucesso
+        destroy:
+          notice: O portal foi retirado do portal
         edit:
           back: Retornar
           edit_portal: Configurar Portal
@@ -3051,6 +3055,7 @@ pt:
             show_stock: O cliente pode ver as quantidades disponíveis nos meus armazéns.
         index:
           add_portails: Adicionar portais
+          deleted_portals: Portais eliminados
           no_portals: A lista está vazia. Adicionar um Portal do Cliente
           panel_heading: Lista de Portais de Clientes
         new:

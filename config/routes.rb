@@ -120,18 +120,11 @@ Rails.application.routes.draw do
           end
           member do
             get 'preview'
+            get 'history'
           end
-        end
-      end
-    end
-
-    # Portal : (Backend - Portal orders managament - Customer interface)
-
-    scope module: :portal_core do
-      scope module: :backend do
-        resources :portals, param: :uuid do
-          member do
-            get 'preview'
+          collection do
+            get '/deleted_portals', to: 'portals#deleted_portals', as: :deleted_portals
+            get 'deleted_portals/uuid', to: 'portals#deleted_portal', as: :deleted_portal
           end
         end
       end

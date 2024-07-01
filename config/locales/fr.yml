@@ -900,7 +900,9 @@ fr:
         new: Nouvelle Commande
         new_internal: Ajouter Commande interne
       portals:
+        deleted_portals: Portails supprimés
         edit: Configurer
+        history: Historique
         index: Portails
         new: Créer
       product_categories:
@@ -3038,6 +3040,8 @@ fr:
         create:
           customer_not_selected: Pas de client selectionné
           notice: Le Portail a été crée avec succès
+        destroy:
+          notice: Le portail a été supprimé
         edit:
           back: Retour
           edit_portal: Configurer le Portail
@@ -3051,6 +3055,7 @@ fr:
             show_stock: Le client peut voir les quantités disponible dans mes entrepots.
         index:
           add_portails: Ajouter des Portails
+          deleted_portals: Portails supprimés
           no_portals: La liste est vide. Ajouter un Portail client
           panel_heading: Liste des Portails client
         new:

@@ -900,7 +900,9 @@ de:
         new: Neue Bestellung
         new_internal: Innenauftrag hinzufügen
       portals:
+        deleted_portals: Verwijderde portalen
         edit: Konfigurieren
+        history: Geschiedenis
         index: Portal
         new: Erstellen
       product_categories:
@@ -3038,6 +3040,8 @@ de:
         create:
           customer_not_selected: Kein Kunde ausgewählt
           notice: Das Portal wurde erfolgreich erstellt
+        destroy:
+          notice: Het portal is verwijderd uit het portal
         edit:
           back: Zurück
           edit_portal: Konfigurieren Sie das Portal
@@ -3051,6 +3055,7 @@ de:
             show_stock: Der Kunde kann die in meinen Lägern verfügbaren Mengen einsehen.
         index:
           add_portails: Portale hinzufügen
+          deleted_portals: Verwijderde portalen
           no_portals: Die Liste ist leer. Neues Portal hinzufügen
           panel_heading: Liste der Kundenportale
         new:

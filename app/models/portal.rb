@@ -8,6 +8,8 @@ class Portal < ApplicationRecord
 
   validates :supplier_customer_id, uniqueness: { scope: :supplier_id, message: :has_already_portal }
 
+  has_paper_trail
+
   after_commit :create_supplier_for_customer, on: :create
 
   def portal_products_with_instances(params, subdomain = 'public')
