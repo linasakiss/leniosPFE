@@ -160,7 +160,11 @@
     <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), class: 'ml-1 btn btn-small light-green waves-effect waves-light', id:'add_production' %>
 
     <!-- Modal Trigger -->
-    <%= link_to icon('assignment'), workorder_iteration_manufacturing_workorder_path(workorder), data:{turbo: false} , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
+    <% if workorder.iterations.any? %>
+      <%= link_to icon('assignment'), workorder_iteration_manufacturing_workorder_path(workorder), data:{turbo: false} , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
+    <% else %>
+      <%= link_to icon('assignment'), production_operator_scanner_manufacturing_workorder_path(workorder), data:{turbo: false} , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
+    <% end %>
 
     <% if @current_company.tracaebility_feature %>
       <%= link_to icon('add'), add_batches_manufacturing_workorder_path(workorder, machine_id: workorder.machine) , class: 'btn-floating tooltipped ', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>

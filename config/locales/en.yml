@@ -2719,11 +2719,8 @@ en:
           allocated_products_exceed_required_quantity: The total allocated quantity exceeds the quantity still required!
           confirm_delete: Are you sure you want to delete the batch allocation to this OF?
           create: Allocate
-          incompatible_weight: The measured weight is outside the acceptable range!
-          instable_scale: Unstable balance! Ensure it is stable before proceeding.
           select_batch: Choose Batch
           update: Edit
-          verify_weight: Verify weight
         batch_fields_with_scale:
           allocated_products_exceed_required_quantity: The total allocated quantity exceeds the quantity still required!
           confirm_delete: Are you sure you want to delete the batch allocation to this OF?

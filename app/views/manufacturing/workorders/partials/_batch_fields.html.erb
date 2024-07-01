@@ -50,72 +50,11 @@
               <% end %>
             </div>
             <div>
-            <% if @weight_status.nil? || @weight_status %>
+              <% if @weight_status.nil? || @weight_status %>
                 <%= f.submit t('.create'), class: 'btn' %>
               <% else %>
                 <%= f.submit t('.create'), class: 'btn bg-gray-400 cursor-not-allowed' %>
               <% end %>
-            </div>
-            <div>
-            <% if @machine %>
-              <%= form_with(model: @model, local: true) do |f| %>
-                <% if @weight_status.nil? %>
-                  <div id="verify_weight_button">
-                    <%= f.button t('.verify_weight'), class: 'btn', id: 'verify_weight_submit', type: 'button', data: { action: 'click->navigate#on', url: production_operator_scanner_manufacturing_workorder_path(@workorder), required_quantity: required_quantity, association_id: association.id } if @scale&.url? %>
-                  </div>
-                <% elsif @weight_status %> <!-- weight accepted-->
-                  <button class="btn-floating green" id="btn_green"><i class="material-icons">check</i></button>
-                  <br>
-                  <br>
-                  <div class="flex flex-row gap-4 right-10  text-center">
-                    <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('required_quantity')%> </span>
-                      <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= required_quantity.round(3) %> </span>
-                    </div>
-                    <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('lower_bound')%> </span>
-                      <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= @lower_bound.round(3) %> </span>
-                    </div>
-                    <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('upper_bound')%> </span>
-                      <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= @upper_bound.round(3)%> </span>
-                    </div>
-                    <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('scale_weight')%> </span>
-                      <span class="text-center text-sm p-1 rounded bg-green-400 dark:bg-darkelement"> <%= @scale_weight %> </span>
-                    </div>
-                  </div>
-                <% else %>
-                  <%= f.button t('.verify_weight'), class: 'btn', id: 'verify_weight_submit', type: 'button', data: { action: 'click->navigate#on', url: production_operator_scanner_manufacturing_workorder_path(@workorder), required_quantity: required_quantity, association_id: association.id } %>
-                  <button class="btn-floating red" id="btn_red"><i class="material-icons">close</i></button>
-                  <div class="text-center">
-                    <div class="flex items-center justify-center p-1 ml-2 rounded bg-gray-200 dark:bg-darkelement border border-red-500">
-                      <%= icon('warning', class: 'h-6 w-6 mr-2') %>
-                      <span><%= !@scale_stable ? t('.instable_scale') : t('.incompatible_weight')  %></span>
-                    </div>
-                  </div>
-                  <br>
-                  <div class="flex flex-row gap-4 right-10  text-center">
-                    <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('required_quantity')%> </span>
-                      <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= required_quantity.round(3) %> </span>
-                    </div>
-                    <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('lower_bound')%> </span>
-                      <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= @lower_bound.round(3) %> </span>
-                    </div>
-                    <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('upper_bound')%> </span>
-                      <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"> <%= @upper_bound.round(3) %> </span>
-                    </div>
-                    <div class="flex flex-col">
-                      <span class="text-xs mb-1 -mt-1"> <%= t('scale_weight')%> </span>
-                      <span class="text-center text-sm p-1 rounded bg-red-500 dark:bg-darkelement"> <%= @scale_weight %> </span>
-                    </div>
-                  </div>
-                <% end %>
-              <% end %>
-            <% end %>
             </div>
           </div>
         <% end %>

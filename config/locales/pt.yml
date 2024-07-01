@@ -2719,11 +2719,8 @@ pt:
           allocated_products_exceed_required_quantity: A quantidade total alocada excede a quantidade ainda necessária!
           confirm_delete: Tem certeza de que deseja excluir a alocação de lote para este OF?
           create: distribuir
-          incompatible_weight: O peso medido está fora do intervalo aceitável
-          instable_scale: Balança instável! Certifique-se de que está estável antes de continuar.
           select_batch: Escolher Lote
           update: Editar
-          verify_weight: Verificar o peso
         batch_fields_with_scale:
           allocated_products_exceed_required_quantity: A quantidade total alocada excede a quantidade ainda necessária!
           confirm_delete: Tem certeza de que deseja excluir a alocação de lote para este OF?
