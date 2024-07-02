@@ -1520,7 +1520,7 @@ fr:
         view_details: Voir les details
       sensor_charts:
         counter:
-          sensor_chart: Diagramme de Vélocité du Capteur (par heure)
+          sensor_chart: Diagramme de la Cadence du Capteur (par heure)
         energy:
           title: Consommation d'énergie de
         sensor:
@@ -2576,9 +2576,9 @@ fr:
         nothing_consumed: Aucuns articles consommés
         title: Matière première / Composante consommées
       counters:
-        average_speed: Vélocité moyenne de la production
-        counter_speed_chart: Diagramme de Vélocité de Production (par minute)
-        machine_speed_average: Vélocité Moyenne de la Machine
+        average_speed: Cadence moyenne de la production
+        counter_speed_chart: Diagramme de la Cadence de Production (par minute)
+        machine_speed_average: Cadence Moyenne de la Machine
         title: Compteurs
       create:
         notice: Production a été crée avec succès

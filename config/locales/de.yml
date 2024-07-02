@@ -1520,7 +1520,7 @@ de:
         view_details: Einzelheiten anzeigen
       sensor_charts:
         counter:
-          sensor_chart: Diagramm der geschwindigkeit (pro Stunde)
+          sensor_chart: Diagramm der Sensorrate (pro Stunde)
         energy:
           title: Energieverbrauch von
         sensor:
@@ -2576,9 +2576,9 @@ de:
         nothing_consumed: Kein Material verbraucht
         title: Verbrauchtes Material
       counters:
-        average_speed: Durchschnittliche Geschwindigkeit
-        counter_speed_chart: Diagramm zur Produktionsgeschwindigkeit (pro Minute)
-        machine_speed_average: Durchschnittliche Geschwindigkeit der Maschine
+        average_speed: Durchschnittliche Produktionsrate
+        counter_speed_chart: Diagramm der Produktionsrate (pro Minute)
+        machine_speed_average: Durchschnittliche Maschinenkadenz
         title: Zähler
       create:
         notice: Die Produktion wurde erfolgreich erstellt

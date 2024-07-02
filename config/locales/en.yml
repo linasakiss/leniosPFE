@@ -1520,7 +1520,7 @@ en:
         view_details: View_details
       sensor_charts:
         counter:
-          sensor_chart: Sensor Velocity Diagram (per hour)
+          sensor_chart: Sensor Speed Diagram (per hour)
         energy:
           title: Energy Consumption of
         sensor:
@@ -2576,9 +2576,9 @@ en:
         nothing_consumed: No items consumed
         title: Raw material / Component consumed
       counters:
-        average_speed: Average Production Velocity
-        counter_speed_chart: Production Velocity Chart
-        machine_speed_average: Average Machine Velocity
+        average_speed: Average Production Speed
+        counter_speed_chart: Production Speed Chart
+        machine_speed_average: Average Machine Speed
         title: Counters
       create:
         notice: Production has been successfully created

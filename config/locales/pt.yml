@@ -1520,7 +1520,7 @@ pt:
         view_details: Ver detalhes
       sensor_charts:
         counter:
-          sensor_chart: Diagrama de velocidade (por hora)
+          sensor_chart: Diagrama da cadência do sensor (por hora)
         energy:
           title: Consumo de energia de
         sensor:
@@ -2576,8 +2576,8 @@ pt:
         nothing_consumed: Nenhum item consumido
         title: Matéria-prima / Componente consumido
       counters:
-        average_speed: Velocidade média
-        counter_speed_chart: Diagrama de velocidade de produção (por minuto)
+        average_speed: Taxa de produção média
+        counter_speed_chart: Diagrama da taxa de produção (por minuto)
         machine_speed_average: Velocidade média da máquina
         title: Contadores
       create:
