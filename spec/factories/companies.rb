@@ -7,6 +7,7 @@ FactoryBot.define do
     f.manufacturing_smart_planner_feature { true }
     f.manufacturing_operator_view_feature { true }
     f.tracaebility_feature { true }
+    f.workorder_iteration_feature { true }
     f.default_currency { 'EUR' }
   end
 end

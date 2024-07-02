@@ -100,6 +100,12 @@
               </dl>
             </div>
             <div class="col s6">
+              <dl class="info-caption">
+                <dt><%= bool_to_icon @company.workorder_iteration_feature %></dt>
+                <dd><%= t('activerecord.attributes.company.workorder_iteration_feature') %> </dd>
+              </dl>
+            </div>
+            <div class="col s6">
                 <dl class="info-caption">
                     <dt><%= bool_to_icon @company.connected_factory %></dt>
                     <dd>connected_factory</dd>

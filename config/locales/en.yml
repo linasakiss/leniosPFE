@@ -91,6 +91,7 @@ en:
         reports_production_total_weight: Total Weight
         reports_production_unit_weight: Unit Weight
         subdomain: Subdomain
+        workorder_iteration_feature: workorder_iteration_feature
       company_types:
         expenses: Spent
         iot: IoT

@@ -91,6 +91,7 @@ fr:
         reports_production_total_weight: Poids Total
         reports_production_unit_weight: Poids Unitaire
         subdomain: Sous Domaine
+        workorder_iteration_feature: Fonction d'itération des ordres de travail
       company_types:
         expenses: Dépense
         iot: IoT
