@@ -23,11 +23,15 @@
       <div class="col s12 l8 offset-l2">
         <div class="row mt-3">
           <%= form_with model: @downtime, url: form_url do |f| %>
-            
+            <% if params[:op_view_source] == 'true' %>
+              <%= hidden_field_tag :redirect_to_board, 'false' %>
+            <% else %>
+              <%= hidden_field_tag :redirect_to_board, 'true' %>
+            <% end %>
             <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: @downtime.machine.workorders.first&.user_id || @downtime.user_id },class: 'select2 browser-default', required: true %>
             <br> <br>
             <%= f.collection_select :downtime_issue_id, @downtime_issues, :id, :safe_name,  { prompt: t('.choose_downtime_issue') } ,class: 'select2 browser-default', required: true  %>
-            
+
             <div class="input-field" >
               <i class="material-icons prefix">note</i>
               <%= f.label :note %>
@@ -40,7 +44,7 @@
                 <span> <b>  <%= f.label :planned, t('.planned_downtime') %> </b>   </span>
               </label>
             </div>
-            
+
             <%= f.submit class: 'btn' %>
           <% end %>
         </div>

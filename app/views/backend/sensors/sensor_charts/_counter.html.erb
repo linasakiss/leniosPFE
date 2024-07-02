@@ -4,8 +4,20 @@
       <%= component :info_caption, attribute: t('activerecord.attributes.sensor.bad_parts_count'), value: formatted_number(@sensor.bad_parts_count), format: :large %>
     <% elsif @sensor.sensor_type == 'all' %>
       <%= component :info_caption, attribute: t('activerecord.attributes.sensor.all_parts_count'), value: formatted_number(@sensor.all_parts_count), format: :large %>
-    <% else %>  
+    <% else %>
       <%= component :info_caption, attribute: t('activerecord.attributes.sensor.good_parts_count'), value: formatted_number(@sensor.good_parts_count), format: :large %>
     <% end %>
   </div>
+  <% if @counter_points %>
+    <div class="panel-body center-align">
+      <% @counter_points&.each do |sensor_id, data_points| %>
+        <% if @sensor.id == sensor_id.to_i %>
+          <% data = data_points.sort_by { |d| d['_time'] } %>
+          <br>
+          <%= area_chart data.map { |d| [d['_time'], d['speed']] }, title: t('.sensor_chart'), height: '250px', points: false, discrete: true %>
+          <br>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
 </div>

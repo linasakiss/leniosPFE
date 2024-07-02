@@ -64,13 +64,45 @@ module Manufacturing
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
       @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
       @quality_check = QualityCheck.find_by(production_id: @production)
-
       return unless @current_company.connected_factory
 
       ot_flow = Timeseries::OtFlow.new(@current_company.subdomain)
       @flow_points = @production&.machine&.flow_sensors&.map do |flow_sensor|
         [flow_sensor, ot_flow.where_production(@production, id: flow_sensor.reference)]
       end
+
+      ot_counter = Timeseries::OtCount.new(@current_company.subdomain)
+      data_points = ot_counter.where_production(@production)
+      grouped_data_points = data_points.group_by { |point| point['sensor_id'] }
+      @counter_points = grouped_data_points.map do |sensor_id, points|
+        speeds = calculate_speeds(points)
+        sensor = Sensor.find(sensor_id)
+        { sensor: sensor, data: speeds }
+      end
+    end
+
+    def calculate_speeds(data_points)
+      speeds = []
+      grouped_points = data_points.group_by { |point| Time.zone.parse(point['_time']).beginning_of_minute }
+
+      grouped_points.each do |minute, points|
+        total_speed = 0
+        points.sort_by! { |point| Time.zone.parse(point['_time']) }
+
+        points.each_cons(2) do |prev, curr|
+          time_diff = (Time.zone.parse(curr['_time']) - Time.zone.parse(prev['_time'])) / 60.0
+          next if time_diff <= 0
+
+          quantity_diff = (curr['_value'] - prev['_value']).abs
+          speed = quantity_diff / time_diff
+          total_speed += speed
+        end
+
+        average_speed = total_speed / (points.size - 1)
+        speeds << { '_time' => minute, 'speed' => average_speed }
+      end
+
+      speeds
     end
 
     def user_for_paper_trail

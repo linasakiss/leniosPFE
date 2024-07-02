@@ -90,6 +90,26 @@ module Timeseries
       self.class.measurement_names
     end
 
+    def where_production(production, params = {})
+      where_data(production.date - production.duration.hours, production.date, params)
+    end
+
+    def where_data(since, till, params = {})
+      query = "from(bucket: \"#{@company_subdomain}\")
+      |> range(start: #{since.utc.iso8601}, stop: #{till.utc.iso8601})
+      |> filter(fn: (r) => r[\"_measurement\"] == \"#{name}\")
+      "
+      params.each do |key, value|
+        query += "|> filter(fn: (r) => r[\"#{key}\"] == \"#{value}\")"
+      end
+      begin
+        clean @client.create_query_api.query(query: query, org: @org)
+      rescue InfluxDB2::InfluxError => e
+        Rails.logger.debug "Rescued: #{e.inspect}"
+        nil
+      end
+    end
+
     def format_tags(data)
       tag_names.each_with_object({}) do |tag_name, hash|
         hash[tag_name.to_sym] = data[tag_name.to_sym] if data[tag_name.to_sym]

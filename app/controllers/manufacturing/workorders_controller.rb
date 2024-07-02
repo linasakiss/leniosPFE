@@ -325,7 +325,8 @@ module Manufacturing
       @downtime.update(open_downtime_params)
       @downtime.complete!
       @downtime.save
-      redirect_to production_board_path, notice: t('.success')
+      @redirect_path = params[:redirect_to_board] == 'true' ? production_board_path : operator_view_path(@downtime.machine_id)
+      redirect_to @redirect_path, notice: t('.success')
     end
 
     def edit_open_downtime_issue

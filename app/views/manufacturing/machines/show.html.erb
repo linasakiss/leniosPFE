@@ -37,7 +37,7 @@
     <div class="my-6 flex justify-center" id="machine-settings">
       <%= render 'machine_settings_form'  %>
     </div>
-    
+
   </div>
   <div class="panel-body">
     <div class="col m6 s12">
@@ -95,6 +95,7 @@
 
 <%= render 'manufacturing/productions/flows' if @current_company.connected_factory %>
 <%= render 'manufacturing/productions/sensors' if @current_company.connected_factory %>
+<%= render 'manufacturing/productions/counters' if @current_company.connected_factory %>
 <%= render 'manufacturing/productions/energy' if @current_company.connected_factory %>
 
 <script>

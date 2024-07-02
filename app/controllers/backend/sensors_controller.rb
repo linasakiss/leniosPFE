@@ -13,6 +13,32 @@ module Backend
       @sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(date_since, date_till, sensor_id: @sensor.id)
       ot_flow = Timeseries::OtFlow.new(@current_company.subdomain)
       @flow_points = ot_flow.where_data(date_since, date_till, id: @sensor.reference) if @current_company.connected_factory
+      ot_counter = Timeseries::OtCount.new(@current_company.subdomain)
+      @counter_points = ot_counter.where_data(date_since, date_till)&.group_by { |data_point| data_point['sensor_id'] }&.transform_values { |data_points| calculate_speeds(data_points) }
+    end
+
+    def calculate_speeds(data_points)
+      speeds = []
+      grouped_points = data_points.group_by { |point| Time.zone.parse(point['_time']).beginning_of_hour }
+
+      grouped_points.each do |hour, points|
+        total_speed = 0
+        points.sort_by! { |point| Time.zone.parse(point['_time']) }
+
+        points.each_cons(2) do |prev, curr|
+          time_diff = (Time.zone.parse(curr['_time']) - Time.zone.parse(prev['_time'])) / 3600.0
+          next if time_diff <= 0
+
+          quantity_diff = (curr['_value'] - prev['_value']).abs
+          speed = quantity_diff / time_diff
+          total_speed += speed
+        end
+
+        average_speed = total_speed / (points.size - 1)
+        speeds << { '_time' => hour, 'speed' => average_speed }
+      end
+
+      speeds
     end
 
     def new

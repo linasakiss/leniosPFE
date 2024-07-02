@@ -61,6 +61,10 @@ class Machine < ApplicationRecord
     sensors.where(type: 'Flow')
   end
 
+  def counter_sensors
+    sensors.where(type: 'Counter')
+  end
+
   def downtime_threshold_in_hours
     (downtime_threshold.to_f / 60)
   end
