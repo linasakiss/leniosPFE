@@ -9,7 +9,6 @@ document.addEventListener("turbo:frame-render", function (e) {
   $('.collapsible').collapsible({accordion: false});
   $('.tooltipped').tooltip();
   $('.datepicker').datepicker();
-  MaterialDateTimePicker.create($('#datetime-production'));
   MaterialDateTimePicker.create($('#datetime'));
  
 
@@ -60,7 +59,7 @@ $('.collapsible').collapsible();
   $('#allocate-').click();
 
   $('.datepicker').datepicker();
-  MaterialDateTimePicker.create($('#datetime-downtime'));
+  MaterialDateTimePicker.create($('#datetime'));
   $('input[name="transaction[batch_sync_link]"]').click(function(){
     $('.batch-fields').toggleClass('hide');
     $('.select2').select2({
@@ -141,7 +140,6 @@ document.addEventListener("turbo:load", function() {
   $('.tabs').tabs();
 
   $('.datepicker').datepicker();
-  MaterialDateTimePicker.create($('#datetime-production'));
   MaterialDateTimePicker.create($('#datetime'));
 
   $('#property').change(function(){
@@ -238,12 +236,12 @@ $("i.edit-chracteristic").click(function(){
   $('.collapsible').collapsible();
 
 $('.datepicker').datepicker();
-MaterialDateTimePicker.create($('#datetime-downtime'));
+MaterialDateTimePicker.create($('#datetime'));
 });
 
 
 document.addEventListener("turbo:frame-load", function (e) {
-MaterialDateTimePicker.create($('#datetime-production'));
+MaterialDateTimePicker.create($('#datetime'));
 
 
 });

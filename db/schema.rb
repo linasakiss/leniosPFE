@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_06_25_120915) do
+ActiveRecord::Schema.define(version: 2024_07_01_174022) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -389,11 +389,13 @@ ActiveRecord::Schema.define(version: 2024_06_25_120915) do
     t.integer "status", default: 0
     t.bigint "downtime_category_id"
     t.jsonb "ot_data", default: {}, null: false
+    t.bigint "shift_id"
     t.index ["downtime_category_id"], name: "index_downtimes_on_downtime_category_id"
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
     t.index ["machine_id"], name: "index_downtimes_on_machine_id"
     t.index ["planned"], name: "index_downtimes_on_planned"
+    t.index ["shift_id"], name: "index_downtimes_on_shift_id"
     t.index ["user_id"], name: "index_downtimes_on_user_id"
   end
 
@@ -832,6 +834,7 @@ ActiveRecord::Schema.define(version: 2024_06_25_120915) do
     t.bigint "bom_id"
     t.string "bom_reference"
     t.bigint "batch_id"
+    t.bigint "shift_id"
     t.index ["batch_id"], name: "index_productions_on_batch_id"
     t.index ["bom_id"], name: "index_productions_on_bom_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
@@ -839,6 +842,7 @@ ActiveRecord::Schema.define(version: 2024_06_25_120915) do
     t.index ["operation_id"], name: "index_productions_on_operation_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
     t.index ["product_id"], name: "index_productions_on_product_id"
+    t.index ["shift_id"], name: "index_productions_on_shift_id"
     t.index ["user_id"], name: "index_productions_on_user_id"
     t.index ["uuid"], name: "index_productions_on_uuid", unique: true
     t.index ["workorder_id"], name: "index_productions_on_workorder_id"
@@ -1244,6 +1248,7 @@ ActiveRecord::Schema.define(version: 2024_06_25_120915) do
   add_foreign_key "downtimes", "downtime_categories"
   add_foreign_key "downtimes", "downtime_issues"
   add_foreign_key "downtimes", "machines"
+  add_foreign_key "downtimes", "shifts"
   add_foreign_key "downtimes", "users"
   add_foreign_key "downtimes_workorders", "downtimes"
   add_foreign_key "downtimes_workorders", "workorders"
@@ -1286,6 +1291,7 @@ ActiveRecord::Schema.define(version: 2024_06_25_120915) do
   add_foreign_key "productions", "operations"
   add_foreign_key "productions", "orders"
   add_foreign_key "productions", "products"
+  add_foreign_key "productions", "shifts"
   add_foreign_key "productions", "users"
   add_foreign_key "products", "companies"
   add_foreign_key "products", "product_categories"

@@ -9,13 +9,28 @@ class Shift < ApplicationRecord
   scope :deleted_shift, -> { where(deleted: true) }
 
   def self.current
+    which_shift?(Time.current)
+  end
+
+  def duration
+    if to < from
+      part1_duration = Time.zone.parse('24:00') - from
+      part2_duration = to - Time.zone.parse('00:00')
+      total_duration = part1_duration + part2_duration
+    else
+      total_duration = to - from
+    end
+    total_duration / 3600
+  end
+
+  def self.which_shift?(time)
     undeleted_shift.find_each do |shift|
       tod_shift = Tod::Shift.new(
         shift.tod_from,
         shift.tod_to
       )
-      current_time_hours = Time.current.strftime('%H').to_i
-      current_time_minutes = Time.current.strftime('%H').to_i
+      current_time_hours = (time - 1.second).strftime('%H').to_i
+      current_time_minutes = (time - 1.second).strftime('%H').to_i
       return shift if tod_shift.include?(Tod::TimeOfDay.new(current_time_hours, current_time_minutes))
     end
     nil

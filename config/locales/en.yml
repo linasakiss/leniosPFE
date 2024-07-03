@@ -1832,6 +1832,9 @@ en:
           oee: OEE
           performance: Performance
           quality: Quality
+        oee_time:
+          all_operators: All Operators
+          all_shifts: All Shifts
       ooe:
         index:
           all_operators: All Operators

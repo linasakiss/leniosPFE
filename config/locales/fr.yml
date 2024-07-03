@@ -1832,6 +1832,9 @@ fr:
           oee: TRS
           performance: Performance
           quality: Qualité
+        oee_time:
+          all_operators: Tous les Opérateurs
+          all_shifts: Tous les Postes
       ooe:
         index:
           all_operators: Tous les opérateurs

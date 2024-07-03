@@ -1,5 +1,5 @@
 <div class="progress-bar-container">
-  <div class="progress-bar mx-auto">
+  <div class="progress-bar mx-auto" style="--oee-value: <%= oee %>%;">
     <%= oee %>%
   </div>
 </div>
@@ -14,7 +14,7 @@
   border-radius: 50%;
   background: 
     radial-gradient(closest-side, white 79%, transparent 80% 100%),
-    conic-gradient(darkblue <%= oee %>%, lightblue 0); 
+    conic-gradient(darkblue var(--oee-value), lightblue 0); 
 }
 
 </style>

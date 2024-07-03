@@ -28,7 +28,7 @@ $(document).ready(function(){
 
 
   $('.datepicker').datepicker();
-  MaterialDateTimePicker.create($('#datetime-downtime'));
+  MaterialDateTimePicker.create($('#datetime'));
 
   $('.loading-trigger').click(function(){
     $('#loading-bar').removeClass('hide');

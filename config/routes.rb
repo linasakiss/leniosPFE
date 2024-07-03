@@ -385,7 +385,9 @@ Rails.application.routes.draw do
         end
         resources :wastes, only: [:index]
         resources :product_categories, only: [:index]
-        resources :oee, only: [:index]
+        resources :oee, only: [:index] do
+          get 'oee_time', on: :collection
+        end
         resources :ooe, only: [:index]
         resources :quality, only: [:index] do
           collection do

@@ -1832,6 +1832,9 @@ pt:
           oee: TRS
           performance: atuação
           quality: Qualidade
+        oee_time:
+          all_operators: Todos os Operadores
+          all_shifts: Todos os turnos
       ooe:
         index:
           all_operators: Todos os Operadores

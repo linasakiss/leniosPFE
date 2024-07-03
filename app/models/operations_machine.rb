@@ -17,6 +17,12 @@ class OperationsMachine < ApplicationRecord
     (batch_duration / batch_size)
   end
 
+  def unit_per_minute
+    return batch_duration if batch_size.nil? || batch_size.zero?
+
+    capacity / 60
+  end
+
   def capacity
     return batch_size if batch_duration.nil? || batch_size.zero?
 

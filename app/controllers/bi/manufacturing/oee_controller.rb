@@ -19,6 +19,16 @@ module Bi
           end
         end
       end
+
+      def oee_time
+        @machines = Machine.undeleted_machine.order(name: :asc).all
+        @machine_oees = {}
+
+        @machines.each do |machine|
+          oee = Oee::OeeTime.new(@current_company, machine, params)
+          @machine_oees[machine.name] = oee.oee
+        end
+      end
     end
   end
 end

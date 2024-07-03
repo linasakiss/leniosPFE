@@ -5,14 +5,14 @@ class Downtime < ApplicationRecord
   store :ot_data, coder: JSON
 
   store_attributes :ot_data do
-    shift_id Integer, default: 0
-    origin String, default: nil
+    origin String, default: ''
   end
 
   belongs_to :downtime_issue, optional: true
   belongs_to :machine
   belongs_to :user, optional: true
   belongs_to :downtime_category, optional: true
+  belongs_to :shift, optional: true
   has_many :downtimes_workorders, dependent: :destroy
   has_many :workorders, through: :downtimes_workorders, dependent: :destroy
 
@@ -27,7 +27,7 @@ class Downtime < ApplicationRecord
   scope :unplanned_affecting_availabilty, -> { includes(:downtime_issue).where(planned: false, downtime_issues: { rate: 0..100 }) }
 
   after_create :associate_workorders
-  after_commit :update_planned, on: %i[create update]
+  after_commit :update_planned, :assign_shift, on: %i[create update]
 
   def started_at
     end_datetime - duration.hours
@@ -60,6 +60,8 @@ class Downtime < ApplicationRecord
 
     result = result.where(planned: params[:planned]) if params[:planned]
 
+    result = result.where(shift_id: params[:shift_id]) if params[:shift_id]
+
     result
   end
 
@@ -72,6 +74,12 @@ class Downtime < ApplicationRecord
     return unless complete?
 
     workorders << machine.current_production_workorders if origin.nil?
+  end
+
+  def assign_shift
+    return unless Shift.any?
+
+    update_column(:shift_id, Shift.which_shift?(end_datetime).id) unless Shift.which_shift?(end_datetime).nil?
   end
 
   def self.parse_duration_to_float(hh, mm)

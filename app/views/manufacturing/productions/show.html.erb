@@ -95,11 +95,7 @@
   <div class="panel-body">
     <div class="grid grid-cols-3">
       <%= component :info_caption, attribute: t('activerecord.attributes.production.machine'), value: @production.machine&.name %>
-      <% if @production&.shift_id == 0 || Shift.count == 0 %>
-        <%= component :info_caption, attribute: t('activerecord.attributes.production.shift'), value: '-' %>
-      <% else %>
-        <%= component :info_caption, attribute: t('activerecord.attributes.production.shift'), value: @production.shift_id ? Shift.find(@production.shift_id)&.name : '-' %>
-      <% end %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.shift'), value: @production.shift&.name || '-' %>
       <%= component :info_caption, attribute: t('activerecord.attributes.production.user'), value: @production.user&.full_name %>
     </div>
     <div class="grid grid-cols-2">

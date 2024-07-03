@@ -12,7 +12,6 @@ class Production < ApplicationRecord
     bad_parts_last_counter_value Integer, default: 0
     all_parts_last_counter_value Integer, default: 0
     good_parts_initial_value Integer, default: 0
-    shift_id Integer, default: nil
   end
 
   enum status: { complete: 0, open: 1 }
@@ -26,6 +25,7 @@ class Production < ApplicationRecord
   belongs_to :workorder, optional: true
   belongs_to :bom, optional: true
   belongs_to :batch, optional: true
+  belongs_to :shift, optional: true
 
   before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
 
@@ -68,7 +68,7 @@ class Production < ApplicationRecord
 
   after_update :check_product_changed?, :run_important_update_callbacks
 
-  after_commit :enqueue_goals_calculations, :enqueue_labor_time_calculation, :assign_quality_defects, on: %i[create update]
+  after_commit :enqueue_goals_calculations, :enqueue_labor_time_calculation, :assign_quality_defects, :assign_shift, on: %i[create update]
 
   before_destroy :update_workorder_produced_quantity_callback, :on_destroy_integrations_callbacks
 
@@ -139,7 +139,7 @@ class Production < ApplicationRecord
 
   def downtimes
     company = Company.find_by(subdomain: Apartment::Tenant.current)
-    Downtime.includes(:workorders).where(user_id: user_id, machine_id: machine_id, workorders: { id: workorder_id }).where('end_datetime >= ? AND end_datetime <= ?', date.beginning_of_day + company.working_day_hours_shifting.hours, date.end_of_day + company.working_day_hours_shifting.hours).order(end_datetime: :desc)
+    Downtime.includes(:workorders).where(user_id: user_id, machine_id: machine_id, shift_id: shift_id, workorders: { id: workorder_id }).where('end_datetime >= ? AND end_datetime <= ?', date.beginning_of_day + company.working_day_hours_shifting.hours, date.end_of_day + company.working_day_hours_shifting.hours).order(end_datetime: :desc)
   end
 
   def operator_allocations
@@ -179,6 +179,8 @@ class Production < ApplicationRecord
     result = result.where(workorder_id: params[:workorder_id]) if params[:workorder_id]
 
     result = result.where(status: params[:status]) if params[:status]
+
+    result = result.where(shift_id: params[:shift_id]) if params[:shift_id]
 
     result
   end
@@ -358,6 +360,12 @@ class Production < ApplicationRecord
 
   def check_date
     update_column(:date, Time.zone.now) if date.nil?
+  end
+
+  def assign_shift
+    return unless Shift.any?
+
+    update_column(:shift_id, Shift.which_shift?(date).id) unless Shift.which_shift?(date).nil?
   end
 
   def translated_date

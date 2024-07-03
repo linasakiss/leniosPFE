@@ -1832,6 +1832,9 @@ de:
           oee: OEE
           performance: Leistung
           quality: Qualität
+        oee_time:
+          all_operators: Alle Maschinenbediener
+          all_shifts: Alle Arbeitsschichten
       ooe:
         index:
           all_operators: Alle Maschinenbediener
