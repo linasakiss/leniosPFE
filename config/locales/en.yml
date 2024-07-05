@@ -2709,7 +2709,7 @@ en:
         add_production: Add production
         no_workorders: No Production Order is pending
       new_internal:
-        add_internal_order: Adicionar ordem interna
+        add_internal_order: Add internal order
         back: Back
       open_workorders:
         final_product_workorders: External MOs
@@ -2813,6 +2813,7 @@ en:
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
       production_operator_scanner:
         back: Back
+        save: Save Default Scale
       schedule_workorder:
         aps_board: timeline
       schedule_workorder_allocate:

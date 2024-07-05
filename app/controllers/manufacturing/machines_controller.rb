@@ -14,7 +14,7 @@ module Manufacturing
 
     def update_default_scale
       @machine = Machine.find(params[:id])
-      if @machine.update(default_scale_id: params[:default_scale_id])
+      if @machine.update(default_scale_id: params[:machine][:default_scale_id])
         redirect_to production_operator_scanner_manufacturing_workorder_path, notice: t('Default scale updated successfully')
       else
         redirect_to production_operator_scanner_manufacturing_workorder_path, notice: t('Error updating default scale')

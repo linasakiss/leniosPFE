@@ -2709,7 +2709,7 @@ pt:
         add_production: Adicionar produção
         no_workorders: Nenhuma Ordem de Produção está pendente
       new_internal:
-        add_internal_order: Add internal order
+        add_internal_order: Adicionar ordem interna
         back: Retornar
       open_workorders:
         final_product_workorders: OFs externas
@@ -2813,6 +2813,7 @@ pt:
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
       production_operator_scanner:
         back: Voltar
+        save: Guardar a escala predefinida
       schedule_workorder:
         aps_board: Linha do tempo
       schedule_workorder_allocate:

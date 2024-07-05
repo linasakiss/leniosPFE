@@ -1,6 +1,6 @@
 ---
 fr:
-  Default scale updated successfully: Mise à jour réussie du barème par défaut
+  Default scale updated successfully: Mise à jour réussie de la balance par défaut
   Error updating default scale: Erreur de mise à jour de l'échelle par défaut
   activerecord:
     attributes:
@@ -2813,6 +2813,7 @@ fr:
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       production_operator_scanner:
         back: Retour
+        save: Sauvegardé la balance
       schedule_workorder:
         aps_board: Chronologie
       schedule_workorder_allocate:

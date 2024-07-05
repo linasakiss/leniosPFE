@@ -13,6 +13,7 @@ module Backend
 
     def create
       @scale = Scale.new(scale_params)
+      @machines = Machine.all
       if @scale.save
         redirect_to scales_path
       else
@@ -33,6 +34,7 @@ module Backend
     end
 
     def update
+      @machines = Machine.all
       if @scale.update(scale_params)
         redirect_to scales_path
       else

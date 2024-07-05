@@ -1,23 +1,27 @@
 <%= turbo_frame_tag 'new_production_operator_view_form' do %>
   <div class="panel full-height-scrollable-column">
     <div class="flex justify-between items-center">
-      <div>
-        <% if @machines.any? %>
-          <% machine = @machines.first %>
+      <div id="settings-modal" class="fixed inset-y-0 left-0 mt-6 pt-8 items-start justify-start bg-black bg-opacity-50 hidden">
+        <div class="bg-white p-4 rounded-lg shadow-lg w-64 mt-4 ml-4">
+          <% machine = @workorder.machine %>
           <%= form_with(model: machine, url: update_default_scale_machine_path(machine), method: :patch) do |form| %>
-          <div class="leanios-dropdown">
-            <div class="action-box pt-2 pl-2">
-              <div class="btn-floating waves-effect waves-light blue right" id="settings-btn">
-                <%= icon('settings') %>
-              </div>
+            <div class="text-right">
+              <button type="button" class="text-gray-600 hover:text-gray-900" id="close-modal">&times;</button>
             </div>
-            <div class="leanios-dropdown-content text-left w-auto">
-                <%= form.collection_select :default_scale_id, @scales, :id, :name, { prompt: true }, class: "form-select" %>
-              <%= form.submit "Save Default Scale", class: "btn btn-primary", data: { turbo: false } %>
+            <div class="mt-4">
+              <%= form.collection_select :default_scale_id, @scales, :id, :name, { prompt: true, selected: machine.default_scale_id }, class: "select2 browser-default", id: 'scales_select' %>
             </div>
-          </div>
+            <div class="mt-4">
+              <%= form.submit t('.save'), class: "btn btn-primary w-full", data: { turbo: false } %>
+            </div>
           <% end %>
-        <% end %>
+        </div>
+      </div>
+
+      <div class="action-box pt-2 pl-2">
+        <button class="btn-floating waves-effect waves-light blue right" id="settings-btn">
+          <%= icon('settings') %>
+        </button>
       </div>
       <div class="text-center flex-1">
         <b><%= @workorder.product.name %></b>
@@ -46,8 +50,29 @@
   </div>
 <% end %>
 <script>
-$(document).ready(function(){
-  $('.tooltipped').tooltip();
-  $('.collapsible').collapsible();
-});
+  $(document).ready(function(){
+    $('.tooltipped').tooltip();
+    $('.collapsible').collapsible();
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const settingsBtn = document.getElementById('settings-btn');
+    const closeModalBtn = document.getElementById('close-modal');
+    const modal = document.getElementById('settings-modal');
+
+    settingsBtn.addEventListener('click', function() {
+      modal.classList.remove('hidden');
+    });
+
+    closeModalBtn.addEventListener('click', function() {
+      modal.classList.add('hidden');
+    });
+
+    // Optional: Close modal on outside click
+    window.addEventListener('click', function(event) {
+      if (event.target === modal) {
+        modal.classList.add('hidden');
+      }
+    });
+  });
 </script>

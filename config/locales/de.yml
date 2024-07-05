@@ -2813,6 +2813,7 @@ de:
         this_product_has_no_components_defined: Das Rohmaterial oder die Komponenten für dieses Produkt sind nicht definiert.
       production_operator_scanner:
         back: Zurück
+        save: Speichern der Standardskala
       schedule_workorder:
         aps_board: Timeline
       schedule_workorder_allocate:
