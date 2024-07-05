@@ -28,20 +28,39 @@ RSpec.describe 'Production board Feature', type: :system, js: true do
 
     click_link 'add_circle_outline'
 
+    click_on '+ Ajouter Produit'
+
+    fill_in 'product[name]', with: 'Mon article 1'
+    click_button id: 'OK'
+
+    sleep(1)
     fill_in 'order[duedate]', with: 'Sep 30, 2020'
     fill_in 'order[note]', with: 'note'
-    find('select[name="order[workorders_attributes][0][product_id]"]').select(@product.name)
+
+    find('select[name="order[workorders_attributes][0][product_id]"]').select 'Mon article 1'
     fill_in 'order[workorders_attributes][0][quantity]', with: '5'
 
+    click_link 'add'
+
+    all('.select2-selection__arrow').last.click
+    find('.select2-results', text: @product.name, visible: true).click
+
+    within all('.input-field').last do
+      find('input[name*="[quantity]"]').set('10')
+    end
+
     click_button 'commit'
+
     sign_in @user
 
     expect(page).to have_text('Commande interne a été ajouté avec succèss')
 
     within '.internal-workorders-cards' do
+      expect(page).to have_text('Mon article 1')
       expect(page).to have_text(@product.name)
       expect(page).to have_text('note')
       expect(page).to have_text('5')
+      expect(page).to have_text('10')
       expect(page).to have_text('30 sept')
     end
   end
