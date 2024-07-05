@@ -902,6 +902,7 @@ fr:
         new_internal: Ajouter Commande interne
       portals:
         deleted_portals: Portails supprimés
+        deleted_portals_user: Utilisateur de portails supprimé
         edit: Configurer
         history: Historique
         index: Portails

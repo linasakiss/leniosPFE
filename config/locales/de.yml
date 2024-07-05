@@ -902,6 +902,7 @@ de:
         new_internal: Innenauftrag hinzufügen
       portals:
         deleted_portals: Verwijderde portalen
+        deleted_portals_user: Verwijderde portals gebruiker
         edit: Konfigurieren
         history: Geschiedenis
         index: Portal

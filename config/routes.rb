@@ -111,6 +111,13 @@ Rails.application.routes.draw do
           resources :users, only: %i[new create destroy] do
             #  get :portal_invitation
             put :portal_invitation
+            member do
+              get 'history'
+            end
+            collection do
+              get '/deleted_portal_users', to: 'users#deleted_portal_users', as: :deleted_portal_users
+              get ':id/deleted_portal_user', to: 'users#deleted_portal_user', as: :deleted_portal_user
+            end
           end
           resources :orders, only: [], param: :uuid do
             member do

@@ -1,6 +1,7 @@
 class PortalUser < ApplicationRecord
   belongs_to :portal
   validates :user_uuid, presence: true, uniqueness: { scope: :portal, message: :has_already_user }
+  has_paper_trail
 
   enum status: { 'invited' => 0, 'accepted' => 1 }
 

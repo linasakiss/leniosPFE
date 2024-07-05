@@ -19,15 +19,21 @@
                 <td>
                   <% if obj == :name %>
                     <% value = item.reify.name %>
+                    <% elsif obj == :number %>
+                  <%= item.reify.beautiful_name%>
                   <% elsif obj.present? && item.reify.respond_to?(obj) %>
                     <% value = item.reify.send(obj)&.name %>
+                  <% elsif item.reify.user.email && obj == :email %>
+                  <%= item.reify.user.email%>
+                  <%else %>
+                  <%= 'N/A' %>
                   <% end %>
                   <%= value %>
                 </td>
                 <td><%= item.created_at.strftime("%d/%m/%Y %H:%M") %></td>
                 <td><%= item.event %></td>
                 <td><%= item.whodunnit %></td>
-                <td><%= link_to t('.view_history'), send(path, item.id, version_id: item.id ),  class: 'btn history-link', id: 'history' %></td>
+                <td><%= link_to t('.view_history'), send(path, id: item.reify.id, version_id: item.id ),  class: 'btn history-link', id: 'history' %></td>
             <% end %>
           </tbody>
         </table>

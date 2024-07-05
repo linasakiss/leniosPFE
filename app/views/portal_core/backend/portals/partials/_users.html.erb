@@ -3,6 +3,7 @@
     <h4><%= t('.portal_users_list') %></h4>
     <div class="action-box">
       <%= link_to icon('add_circle_outline'), new_portal_user_path(portal_uuid: @portal.uuid), remote: true, class: "btn-floating #{ 'pulse' unless @portal_users.any? }" %>
+      <%= link_to icon('delete'), deleted_portal_users_portal_users_path(portal_uuid: @portal.uuid),  class: "btn-floating" %>
     </div>
   </div>
   <div class="panel-body">
@@ -27,6 +28,7 @@
               </td>
               <td>
                 <%= link_to icon('delete'), portal_user_path(pu, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+                <%= link_to icon('history'), history_portal_user_path(pu, portal_uuid: @portal.uuid), class: "btn-floating" %>
               </td>
             </tr>
           <% end %>
@@ -56,4 +58,3 @@
       <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
   </div>
 </div>
-

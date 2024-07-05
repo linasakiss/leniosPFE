@@ -902,6 +902,7 @@ pt:
         new_internal: Adicionar pedido interno
       portals:
         deleted_portals: Portais eliminados
+        deleted_portals_user: Utilizador dos portais eliminado
         edit: Configurar
         history: História
         index: Portais

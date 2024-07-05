@@ -2,6 +2,28 @@ module PortalCore
   module Backend
     class UsersController < PortalBackendController
       before_action :set_portal
+      before_action :set_paper_trail_whodunnit
+
+      def user_for_paper_trail
+        current_user.email
+      end
+
+      def deleted_portal_users
+        @deleted_portal_users = PaperTrail::Version.where(item_type: 'PortalUser', event: 'destroy')
+        @portal_users = @deleted_portal_users.map(&:reify)
+        @portal = Portal.find_by(uuid: params[:uuid])
+      end
+
+      def history
+        @portal_user = PortalUser.find(params[:id])
+        @versions = @portal_user.versions.reverse
+      end
+
+      def deleted_portal_user
+        version = PaperTrail::Version.find(params[:version_id])
+        @portal_user = version.reify
+        @versions = @portal_user.versions
+      end
 
       def new
         @user = @portal.portal_users.new

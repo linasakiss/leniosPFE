@@ -1,0 +1,8 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.portals.index'), portals_path %>
+  <%= bc_link t('backend.breadcrumb.portals.deleted_portals_user') , deleted_portal_users_portal_users_path %>
+  <%= bc_link @portal_user.user.email %>
+<% end %>
+
+<%= render 'manufacturing/workorders/partials/history' , item: @portal_user , versions: @versions  %>
