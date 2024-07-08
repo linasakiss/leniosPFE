@@ -5,6 +5,15 @@ module Backend
 
     def index
       @downtime_issues = DowntimeIssue.filtred_params(params).order(created_at: :asc).paginate(page: params[:page], per_page: 50)
+      respond_to do |format|
+        format.html
+        format.json do
+          downtime_issues = DowntimeIssue.where(downtime_category_id: params[:category_id]).map do |issue|
+            { id: issue.id, safe_name: issue.safe_name }
+          end
+          render json: downtime_issues
+        end
+      end
     end
 
     def edit

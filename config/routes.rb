@@ -526,6 +526,7 @@ Rails.application.routes.draw do
           post 'create_quality', to: 'operator_views#create_quality'
           get 'quality_check_report/:quality_defect_id', to: 'operator_views#quality_check_report', as: :quality_check_report
           patch 'add_packaging', to: 'operator_views#add_packaging', as: :add_packaging
+          get 'downtimes_counter_form', to: 'operator_views#downtimes_form', as: :downtimes_form
         end
       end
 

@@ -2500,6 +2500,18 @@ pt:
         notice: Lote criado com sucesso!
       add_production:
         success: Relatório de produção adicionado com êxito
+      downtimes_form:
+        Duration: Duração
+        add_new_downtime: Adicionar uma parada
+        attention_downtime: Atenção
+        choose_collaborator: Escolha Operador/Equipe
+        choose_downtime_category: Selecionar a categoria de tempo de inatividade
+        choose_downtime_issue: Escolha o tipo de parada
+        counter_started: Estamos a chegar a um impasse
+        planned_downtime: Desligamento planejado?
+        select: Prima o botão produção de currículos quando esta estiver concluída.
+        start: início
+        stop: produção de currículos
       open_downtime_form:
         choose_collaborator: Escolha Operador/Equipe
         choose_downtime_issue: Escolha o tipo de parada
@@ -2546,6 +2558,7 @@ pt:
       show:
         add_downtime: " Adicionar uma parada"
         close: Perto
+        downtime_setup: Configurar um tempo de inatividade
         in_production: Em produção
         new: Adicionar
         pending: Pendente

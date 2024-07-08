@@ -31,6 +31,25 @@ module Manufacturing
       @oee = Oee::Calculation.new(@current_company, @machine, oee_params)
     end
 
+    def downtimes_form
+      @downtime = @machine.downtimes.new
+      @downtime_category = DowntimeCategory.find(params[:downtime_category_id]) if params[:downtime_category_id]
+      @origin_path = params[:origin_path]
+      @downtime_issues = if DowntimeCategory.any?
+                           if params[:downtime_category_id].present?
+                             DowntimeIssue.where(downtime_category_id: params[:downtime_category_id])
+                           elsif @downtime.downtime_category&.present?
+                             @downtime.downtime_category.downtime_issues
+                           else
+                             DowntimeIssue.where(downtime_category_id: nil)
+                           end
+                         else
+                           DowntimeIssue.all
+                         end
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      render 'downtimes_form'
+    end
+
     def create_quality
       @quality_check = QualityCheck.new(quality_check_params)
       if params[:conform_button]

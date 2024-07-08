@@ -2500,6 +2500,18 @@ en:
         notice: Batch created successfully!
       add_production:
         success: Production report successfully added
+      downtimes_form:
+        Duration: Duration
+        add_new_downtime: Add new downtime
+        attention_downtime: Attention
+        choose_collaborator: Choose collaborator
+        choose_downtime_category: Choose downtime category
+        choose_downtime_issue: Choose downtime issue
+        counter_started: Downtime has been started
+        planned_downtime: Planned downtime
+        select: Please press the Resume Production button when finished.
+        start: Start
+        stop: Resume Production
       open_downtime_form:
         choose_collaborator: Choose Operator / Team
         choose_downtime_issue: Choose the Downtime Issue
@@ -2546,6 +2558,7 @@ en:
       show:
         add_downtime: " Add a Downtime"
         close: Close
+        downtime_setup: Configure a downtime
         in_production: In production
         new: Add
         pending: Pending
