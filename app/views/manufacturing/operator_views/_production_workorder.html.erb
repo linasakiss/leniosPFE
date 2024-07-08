@@ -98,26 +98,47 @@
             <div class="flex items-center justify-center mt-4">
               <div class="m-4">
                 <%= form_with(model: QualityCheck.new, url: create_quality_operator_view_path(machine_id: @machine.id)) do |quality_check_field| %>
-                  <%= @conforming_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %>
-                  <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
-                  <br>
-                  <div class="input-field" >
-                    <%= quality_check_field.label :note, action:"active" %>
-                    <%= quality_check_field.text_field :note %>
+                  <div style="display: flex; justify-content: center;">
+                    <button class='btn-floating btn-small bg-amber-300 -mt-5' id='edit-icon' type='button'>
+                      <%= icon('edit') %>
+                    </button>
                   </div>
-                  <%= @non_conforming_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %>
-                  <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
+                  <div id="input-fields" style="display: none; align-items: center; flex-wrap: nowrap;">
+                    <div class="input-field" style="display: flex; justify-content: space-between;">
+                      <%= quality_check_field.label :quantity, "Quantity" %>
+                      <%= quality_check_field.number_field :quantity, id: 'input-value', class: 'w-24' %>
+                    </div>
+                    <button class='btn-floating btn-small bg-red-300' id='delete-icon' type='button'>
+                      <%= icon('close') %>
+                    </button>
+                  </div>
+                    <div class="input-field" >
+                      <%= quality_check_field.label :note, action:"active" %>
+                      <%= quality_check_field.text_field :note %>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                      <div style="text-align: center;">
+                        <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %> 
+                        <br>
+                        <span><%= @conforming_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %></span>
+                      </div>
+                      <div style="text-align: center;">
+                        <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %> 
+                        <br>
+                        <span><%= @non_conforming_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %></span>
+                      </div>
+                    </div>
 
-                  <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
-                  <%= quality_check_field.hidden_field :workorder_id, value: workorder.id %>
-                  <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
-                  <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
-                  <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
-                  <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
-                    <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
-                  <% else %>
-                    <%= quality_check_field.hidden_field :operation_id, value: workorder.current_operation_id%>
-                  <% end %>
+                    <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
+                    <%= quality_check_field.hidden_field :workorder_id, value: workorder.id %>
+                    <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
+                    <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
+                    <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
+                    <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
+                      <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
+                    <% else %>
+                      <%= quality_check_field.hidden_field :operation_id, value: workorder.current_operation_id%>
+                    <% end %>
                 <% end %>
               </div>
             </div>          
@@ -160,13 +181,7 @@
     <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), class: 'ml-1 btn btn-small light-green waves-effect waves-light', id:'add_production' %>
 
     <!-- Modal Trigger -->
-    <% if @current_company.workorder_iteration_feature %>
-      <% if workorder.iterations.any? %>
-        <%= link_to icon('assignment'), workorder_iteration_manufacturing_workorder_path(workorder), data: { turbo: false }, class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', 'data-tooltip': t('.needed_material') %>
-      <% end %>
-    <% else %>
-      <%= link_to icon('assignment'), production_operator_scanner_manufacturing_workorder_path(workorder), data: { turbo: false }, class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', 'data-tooltip': t('.needed_material') %>
-    <% end %>
+    <%= link_to icon('assignment'), workorder_iteration_manufacturing_workorder_path(workorder), data:{turbo: false} , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>
 
     <% if @current_company.tracaebility_feature %>
       <%= link_to icon('add'), add_batches_manufacturing_workorder_path(workorder, machine_id: workorder.machine) , class: 'btn-floating tooltipped ', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>

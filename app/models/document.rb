@@ -27,7 +27,7 @@ class Document < ApplicationRecord
       errors.add(:file, I18n.t('activerecord.errors.models.document.attributes.file.file_type'))
     end
 
-    return unless file.blob.byte_size > 5.megabytes
+    return unless file.blob.byte_size > 25.megabytes
 
     errors.add(:file, I18n.t('activerecord.errors.models.document.attributes.file.too_large'))
   end

@@ -51,14 +51,11 @@ module Manufacturing
     end
 
     def create_quality
-      @quality_check = QualityCheck.new(quality_check_params)
-      if params[:conform_button]
-        @quality_check.conform = true
-      elsif params[:nonconform_button]
-        @quality_check.conform = false
+      if params[:quality_check][:quantity].present?
+        process_multiple_quality_checks
+      else
+        process_single_quality_check
       end
-      @quality_check.dateTime = Time.zone.now
-      @quality_check.save
       redirect_to action: :show
     end
 
@@ -295,6 +292,35 @@ module Manufacturing
         date: Time.zone.now,
         note: "Incoming inventory from packaging batch ##{batch.number}"
       )
+    end
+
+    def process_multiple_quality_checks
+      quantity = params[:quality_check][:quantity].to_i
+      quantity.times do
+        @quality_check = QualityCheck.new(quality_check_params)
+        set_conform_status
+        @quality_check.dateTime = Time.zone.now
+        unless @quality_check.save
+          render :new and return
+        end
+      end
+    end
+
+    def process_single_quality_check
+      @quality_check = QualityCheck.new(quality_check_params)
+      set_conform_status
+      @quality_check.dateTime = Time.zone.now
+      return if @quality_check.save
+
+      render :new and return
+    end
+
+    def set_conform_status
+      if params[:conform_button]
+        @quality_check.conform = true
+      elsif params[:nonconform_button]
+        @quality_check.conform = false
+      end
     end
   end
 end

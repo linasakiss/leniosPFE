@@ -53,7 +53,7 @@ $('.collapsible').collapsible();
     $(".select2").select2();
   })
 
-
+  initializeEventLitenersForOperatorView()
 
 
   $('#allocate-').click();
@@ -129,7 +129,7 @@ document.addEventListener("turbo:load", function() {
 
   $('.tooltipped').tooltip();
   initialize_drag_and_drop();
-
+  initializeEventLitenersForOperatorView()
   // checkbox toggle div
 
   jQuery(".best_in_place").best_in_place();
@@ -254,5 +254,31 @@ function select_field_value(field_id, value) {
     field.val(optionToSelect.val());
     field.trigger('change');
     field.parent().addClass('valid');
+  }
+}
+
+// sets up event listeners for edit and close buttons to reset the quantity input in quality control (type: conformity) on the operator view.
+
+function initializeEventLitenersForOperatorView() {
+  const editButton = document.getElementById('edit-icon');
+  const deleteButton = document.getElementById('delete-icon');
+  const inputFields = document.getElementById('input-fields');
+  const quantityInput = document.getElementById('input-value');
+
+  if (editButton && deleteButton && inputFields) {
+    editButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      inputFields.style.display = 'flex';
+      editButton.style.display = 'none';
+      deleteButton.style.display = 'inline-block';
+    });
+
+    deleteButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      inputFields.style.display = 'none';
+      deleteButton.style.display = 'none';
+      editButton.style.display = 'block';
+      quantityInput.value = '';
+    });
   }
 }
