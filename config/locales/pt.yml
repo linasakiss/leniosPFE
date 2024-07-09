@@ -1990,6 +1990,7 @@ pt:
           order: ordenado
         transactions:
           close: Perto
+  collaborator_missing: Escolha o colaborador
   components:
     alert:
       tooltip:

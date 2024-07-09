@@ -58,5 +58,6 @@
       </div>
     <% end %>
   </div>
-  <%= link_to t('.back'), operator_view_path %>
+  <div class="row align center" ><%= will_paginate @report_quality_check %></div>
+  <%= link_to t('.back'), operator_view_path, class: ' p-6'%>
 <% end %>

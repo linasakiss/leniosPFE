@@ -8,25 +8,24 @@ module Manufacturing
     def show
       @batch_group = BatchGroup.new
       @machine_workorders = Workorder.where(machine_id: @machine.id)
+      @op_qualities_by_workorder = {}
 
       @machine_workorders.each do |work|
         step_zero_operation = work.product.operations.where(operation_type: 'quality_control', step: 0).last
         if step_zero_operation
-          @op_quality = step_zero_operation.operation_quality_controls
-          @conforming_count = QualityCheck.where(conform: true, production_id: nil)
-          @non_conforming_count = QualityCheck.where(conform: false, production_id: nil)
-          @value_count = QualityCheck.where(note: nil, production_id: nil)
+          @op_qualities_by_workorder[work.id] = step_zero_operation.operation_quality_controls
         else
           work.product.operations.where(operation_type: 'quality_control').each do |operation_quality|
             if operation_quality.production_operation_id == work.current_operation_id && !operation_quality.production_operation_id.nil?
-              @op_quality = operation_quality.operation_quality_controls
+              @op_qualities_by_workorder[work.id] = operation_quality.operation_quality_controls
             end
-            @conforming_count = QualityCheck.where(conform: true, production_id: nil)
-            @non_conforming_count = QualityCheck.where(conform: false, production_id: nil)
-            @value_count = QualityCheck.where(note: nil, production_id: nil)
           end
         end
       end
+
+      @conforming_count = QualityCheck.where(conform: true, production_id: nil)
+      @non_conforming_count = QualityCheck.where(conform: false, production_id: nil)
+      @value_count = QualityCheck.where(note: nil, production_id: nil)
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @oee = Oee::Calculation.new(@current_company, @machine, oee_params)
     end
@@ -51,7 +50,9 @@ module Manufacturing
     end
 
     def create_quality
-      if params[:quality_check][:quantity].present?
+      if params[:quality_check][:user_id].blank?
+        flash[:error] = I18n.t('collaborator_missing')
+      elsif params[:quality_check][:quantity].present?
         process_multiple_quality_checks
       else
         process_single_quality_check
@@ -62,10 +63,7 @@ module Manufacturing
     def quality_check_report
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
       @operation_quality_control = OperationQualityControl.find_by(operation_id: params[:operation_id], quality_defect_id: @quality_defect)
-
-      Workorder.where(machine_id: @machine).each do |work_check|
-        @report_quality_check = QualityCheck.where(workorder_id: work_check.id, quality_defect_id: params[:quality_defect_id], production_id: nil)
-      end
+      @report_quality_check = QualityCheck.where(machine_id: params[:machine_id], workorder_id: params[:workorder_id], quality_defect_id: params[:quality_defect_id], production_id: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def add_packaging
@@ -300,9 +298,7 @@ module Manufacturing
         @quality_check = QualityCheck.new(quality_check_params)
         set_conform_status
         @quality_check.dateTime = Time.zone.now
-        unless @quality_check.save
-          render :new and return
-        end
+        @quality_check.save
       end
     end
 
@@ -310,9 +306,7 @@ module Manufacturing
       @quality_check = QualityCheck.new(quality_check_params)
       set_conform_status
       @quality_check.dateTime = Time.zone.now
-      return if @quality_check.save
-
-      render :new and return
+      @quality_check.save
     end
 
     def set_conform_status

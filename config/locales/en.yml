@@ -1990,6 +1990,7 @@ en:
           order: Order
         transactions:
           close: Close
+  collaborator_missing: Choose collaborator
   components:
     alert:
       tooltip:

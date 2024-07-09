@@ -1990,6 +1990,7 @@ de:
           order: Befehl
         transactions:
           close: Schließen
+  collaborator_missing: Wählen Sie einen Mitarbeiter
   components:
     alert:
       tooltip:
