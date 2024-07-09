@@ -54,7 +54,6 @@ RSpec.describe 'Operator View', type: :system, js: true do
   it 'enables me to add downtime' do
     visit operator_view_path(@machine.id)
 
-    find('#dropdown').click
     find('#add-downtime').click
 
     within '.modal-content' do
