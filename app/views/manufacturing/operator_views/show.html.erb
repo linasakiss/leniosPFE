@@ -44,34 +44,25 @@
               <% end %>
             </div>
           </div>
+          <div class="w-full center-align downtimes -mt-4">
+            <div>
+              <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
+            </div>
+            <br>
 
-          <div class="row center-align !mb-0 p-1">
-            <%= link_to icon('timer', 'mb-2 vertical-mid-align'), downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine)), class: 'btn btn-small green accent-2 waves-effect waves-light mr-2' %>
-            <div class="leanios-dropdown ">
-              <div class="btn btn-small opacity-100 !bg-none !bg-red-500 " style="margin-right: 5px;"> <%= icon('arrow_drop_down', 'vertical-mid-align') + t('.downtime_setup') %> </div>
-              <div class="leanios-dropdown-content text-white rounded-lg dark:bg-darkelement">
-                <div class="w-full center-align downtimes">
-                  <div>
-                    <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
-                  </div>
-                  <br>
-
-                  <div class="flex flex-wrap gap-2 justify-center -mt-4">
-                    <% @machine&.area&.downtime_categories&.each do |downtime_category| %>
-                      <div>
-                        <%= link_to icon('warning', 'vertical-mid-align') + ' ' + t('.new') + ' ' + downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small orange accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
-                      </div>
-                    <% end %>
-                  </div>
-                  <div class="production-dots mt-2">
-                    <% @machine.productions.complete.recent.order(date: :asc).each do |production| %>
-                      <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
-                        <span class="dot tooltipped bg-lime-500" data-position="bottom"  data-tooltip="<%= " #{production.user.full_name} | #{production.name} | #{formatted_number production.quantity} | #{production.human_readable_duration}" %>" ></span>
-                      <% end %>
-                    <% end %>
-                  </div>
+            <div class="flex flex-wrap gap-2 justify-center -mt-4">
+              <% @machine&.area&.downtime_categories&.each do |downtime_category| %>
+                <div>
+                  <%= link_to icon('warning', 'vertical-mid-align') + ' ' + t('.new') + ' ' + downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small orange accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
                 </div>
-              </div>
+              <% end %>
+            </div>
+            <div class="production-dots mt-2">
+              <% @machine.productions.complete.recent.order(date: :asc).each do |production| %>
+                <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
+                  <span class="dot tooltipped bg-lime-500" data-position="bottom"  data-tooltip="<%= " #{production.user.full_name} | #{production.name} | #{formatted_number production.quantity} | #{production.human_readable_duration}" %>" ></span>
+                <% end %>
+              <% end %>
             </div>
             <div class="downtime-dots mt-2">
               <% @machine.downtimes.complete.recent.each do |downtime| %>

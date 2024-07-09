@@ -43,13 +43,6 @@ module Manufacturing
 
     def create
       @downtime = @machine.downtimes.new(downtime_params)
-      if @downtime.duration.zero?
-        hours, minutes = params[:downtime][:duration]&.split(':')&.map(&:to_i)
-        if hours && minutes
-          total_duration = hours + (minutes.to_f / 60.0)
-          @downtime.update(duration: total_duration)
-        end
-      end
       if @downtime.save
         return redirect_to machine_path(@machine) if params[:downtime][:origin] == 'show_machine'
 

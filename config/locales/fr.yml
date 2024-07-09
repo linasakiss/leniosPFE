@@ -2501,18 +2501,6 @@ fr:
         notice: Lots a été ajouté avec succés !
       add_production:
         success: Rapport de production ajouté avec succès
-      downtimes_form:
-        Duration: Durée
-        add_new_downtime: Ajouter un arrêt
-        attention_downtime: Attention
-        choose_collaborator: Choisir Opérateur / Équipe
-        choose_downtime_category: Choisir la catégorie d'arrêt
-        choose_downtime_issue: Choisir le type d'arrêt
-        counter_started: Un temps d'arrêt est en train de se produire
-        planned_downtime: Arrêt planifié ?
-        select: Veuillez appuyer sur le bouton repris de production une fois qu'elle est terminée.
-        start: Commencer
-        stop: Repris de Production
       open_downtime_form:
         choose_collaborator: Choisir Opérateur / Équipe
         choose_downtime_issue: Choisir le type d'arrêt
@@ -2559,7 +2547,6 @@ fr:
       show:
         add_downtime: " Ajouter un arrêt"
         close: Fermer
-        downtime_setup: Configurer un temps d'arrêt
         in_production: En Production
         new: Ajouter
         pending: En Attente

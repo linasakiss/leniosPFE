@@ -2501,18 +2501,6 @@ de:
         notice: Charge erfolgreich erstellt!
       add_production:
         success: Produktionsbericht erfolgreich hinzugefügt
-      downtimes_form:
-        Duration: Dauer
-        add_new_downtime: Ausfallzeit hinzufügen
-        attention_downtime: Achtung
-        choose_collaborator: Maschinenbediener / Team auswählen
-        choose_downtime_category: Wählen Sie eine Ausfallzeitkategorie
-        choose_downtime_issue: Art der Ausfallzeit wählen
-        counter_started: Ausfallzeit wurde eingeleitet
-        planned_downtime: Geplante Ausfallzeit?
-        select: Bitte drücken Sie die Taste Produktionsaufnahme, wenn sie abgeschlossen ist.
-        start: Start
-        stop: die Produktion wieder aufnehmen
       open_downtime_form:
         choose_collaborator: Maschinenbediener / Team auswählen
         choose_downtime_issue: Art der Ausfallzeit wählen
@@ -2559,7 +2547,6 @@ de:
       show:
         add_downtime: " Ausfallzeit hinzufügen"
         close: Schließen
-        downtime_setup: Konfigurieren Sie eine Ausfallzeit
         in_production: In Produktion
         new: Hinzufügen
         pending: Warteschlange
