@@ -91,7 +91,8 @@ RSpec.describe 'Testing Batches and allocated products feature', type: :system d
 
   it 'enables allocating products on workorders', js: true do
     create_batches_and_workorder
-
+    Apartment::Tenant.switch! @current_company.subdomain
+    @workorder.update_column(:machine_id, @machine.id)
     visit schedule_workorder_manufacturing_workorder_path(@workorder)
 
     expect(page).to have_text(@association1.component.name)
