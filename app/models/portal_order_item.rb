@@ -2,6 +2,8 @@ class PortalOrderItem < ApplicationRecord
   belongs_to :portal_order
   belongs_to :portal_product
 
+  has_paper_trail
+
   validates :product_uuid, presence: true, uniqueness: { scope: :portal_order, message: :has_already_product }
 
   validates :quantity, presence: true
