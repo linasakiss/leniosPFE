@@ -63,6 +63,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
   end
 
   it 'enables me to delete orders' do
+    @user.add_role(:orders)
     order = @orders[0]
 
     visit order_path(order)
