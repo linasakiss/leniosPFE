@@ -1835,6 +1835,7 @@ pt:
           quality: Qualidade
         oee_time:
           all_operators: Todos os Operadores
+          all_products: Todos os itens
           all_shifts: Todos os turnos
       ooe:
         index:

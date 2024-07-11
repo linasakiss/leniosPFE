@@ -1835,6 +1835,7 @@ en:
           quality: Quality
         oee_time:
           all_operators: All Operators
+          all_products: All products
           all_shifts: All Shifts
       ooe:
         index:
