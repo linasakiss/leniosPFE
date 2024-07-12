@@ -1,10 +1,10 @@
 <div class="p-3">
-  <ul class="text-sm font-medium text-center text-gray-500 rounded-lg divide-x divide-gray-200 shadow flex dark:divide-gray-700 dark:text-gray-400">
+  <ul class="text-base font-medium text-center text-gray-500 rounded-lg divide-x divide-gray-200 shadow flex dark:divide-gray-700 dark:text-gray-400">
     <li class="w-full">
-      <%= link_to  t('.machines'), machines_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white #{'!bg-gray-100 dark:!bg-gray-800' if controller_name == 'machines' }" %>
+      <%= link_to  t('.machines'), machines_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold #{' !bg-blue-600 !text-white' if controller_name == 'machines' }" %>
     </li>
     <li class="w-full">
-      <%= link_to  @current_company.areas.blank? ? t('.areas'): @current_company.areas, areas_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white #{' !bg-gray-100 dark:!bg-gray-800' if controller_name == 'areas' }" %>
+      <%= link_to  @current_company.areas.blank? ? t('.areas'): @current_company.areas, areas_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold #{' !bg-blue-600 !text-white' if controller_name == 'areas' }" %>
     </li>
   </ul>
 </div>
