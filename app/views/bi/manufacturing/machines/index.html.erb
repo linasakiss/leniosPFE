@@ -38,6 +38,21 @@
       <div class="panel" >
         <div class="panel-heading center-align">
           <h4><%= machine %></h4>
+          <br>
+      <div>
+          <% machine_duration_total = @machines_products_duration[machine].values.sum.round(2) + (@compared_machines_products_duration[machine]&.values&.sum&.round(2) || 0) %>
+          <% machine_downtime_total = @machine_downtimes[machine].values.sum&.round(2) + (@compared_machine_downtimes[machine]&.values&.sum&.round(2) || 0) %>
+          <% total_sum = machine_duration_total + machine_downtime_total %>
+          <% hours = total_sum.floor %>
+          <% minutes = ((total_sum - hours) * 60).round %>
+          <% total_time = "#{hours}h #{minutes}m" %>
+            <h4>
+              <span class="badge">
+                <%= t('.total') %> : <%= total_time %>
+              </span>
+            </h4>
+        </span></p>
+      </div>
         </div>
         <div class="row">
           <div class="col s12">
@@ -67,7 +82,7 @@
                     </tr>
                     <% product_quantities.each do |product, quantity| %>
                       <tr>
-                        <td><%= link_to product, productions_bi_manufacturing_machines_path({bi_machine_name: machine, product_name: product, since: params[:since], till: params[:till]}), remote: true, class:"modal-trigger", "data-target": "machine-modal" %></td>
+                        <td><%= link_to product, productions_bi_manufacturing_machines_path({bi_machine_name: machine, product_name: product, since: params[:since], till: params[:till]}), remote: true, class: "modal-trigger", "data-target": "machine-modal" %></td>
                         <td><%= bi_compare(quantity.round(0), @compared_machines_products_quantity.dig(machine, product)&.round(0)) %></td>
                         <td><%= bi_compare(@machines_products_duration[machine][product].round(2), @compared_machines_products_duration.dig(machine, product)&.round(2), duration: true) %></td>
                         <td><%= bi_compare(@machines_products_labor_time[machine][product].round(2), @compared_machines_products_labor_time.dig(machine, product)&.round(2), duration: true, invert_colors: true) %></td>
@@ -101,7 +116,7 @@
         <div id="donut-chart" class="col s12">
           <div class="panel-body">
             <div class="mx-auto w-fit">
-              <%= pie_chart @machines_productions_quantity_percentage, suffix: "%",round: 3, donut: true, messages: {empty: "no data"}, title: t('.production_machine_percentage'), download: { filename: chart_file_name } %>
+              <%= pie_chart @machines_productions_quantity_percentage, suffix: "%", round: 3, donut: true, messages: {empty: "no data"}, title: t('.production_machine_percentage'), download: { filename: chart_file_name } %>
             </div>  
           </div>
         </div>
@@ -109,6 +124,7 @@
     </div>
   </div>
 </div>
+
 <div id="modal-downtimes" class="modal">
   <div class="modal-content">
     <%= render 'shared/modal_loading' %>
@@ -133,6 +149,5 @@
     $('.container').css('width', '95%');
     $('.container').css('max-width', '2000px');
     $('.tabs').tabs('updateTabIndicator');
-   
   });
 </script>

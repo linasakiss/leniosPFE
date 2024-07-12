@@ -1824,6 +1824,7 @@ de:
           downtimes: Ausfallzeiten
           production_machine_percentage: Stückzahl der konformen Produkte nach Maschine (in %)
           productions: Produktion
+          total: Insgesamt
         productions:
           close: Schließen
       oee:

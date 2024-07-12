@@ -1824,6 +1824,7 @@ en:
           downtimes: Stops
           production_machine_percentage: Qty of compliant items produced per machine / line (in %)
           productions: Productions
+          total: Total
         productions:
           close: Close
       oee:

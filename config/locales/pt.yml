@@ -1824,6 +1824,7 @@ pt:
           downtimes: Paradas
           production_machine_percentage: Qtde de itens em conformidade produzidos por máquina/linha (em %)
           productions: Produções
+          total: Total
         productions:
           close: Perto
       oee:

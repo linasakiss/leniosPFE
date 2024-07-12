@@ -1824,6 +1824,7 @@ fr:
           downtimes: Arrêts
           production_machine_percentage: Qté des articles conforme produits par machine / ligne (en %)
           productions: Productions
+          total: Total
         productions:
           close: Fermer
       oee:
