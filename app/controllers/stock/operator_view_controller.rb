@@ -16,7 +16,14 @@ module Stock
       @transaction.product = product
 
       @batches = product.batches.available
-      @warehouses = product.warehouses.undeleted_warehouse.without_parent
+    end
+
+    def smart_scan
+      res = SmartScanService.new(params[:value]).call
+
+      respond_to do |format|
+        format.json { render json: res.to_json, status: :ok }
+      end
     end
 
     def create_transaction

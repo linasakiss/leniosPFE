@@ -24,6 +24,7 @@ module Backend
       @transaction = CustomPropertyDecorator.new(Transaction.new)
       @batches = Batch.available
       @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
+      @warehouses = Warehouse.undeleted_warehouse.without_parent
       @product_select = params[:product_id]
     end
 
