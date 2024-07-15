@@ -2,6 +2,8 @@ class PortalProduct < ApplicationRecord
   belongs_to :portal
   belongs_to :product, foreign_key: :product_uuid, primary_key: :uuid, inverse_of: :portal_products
 
+  has_paper_trail
+
   validates :product_uuid, presence: true, uniqueness: { scope: :portal, message: :has_already_product }
   has_many :portal_order_items, dependent: :nullify
 

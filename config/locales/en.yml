@@ -901,12 +901,15 @@ en:
         new: New order
         new_internal: Add Internal Order
       portals:
+        deleted_portal_products: Deleted portal products
         deleted_portals: Deleted portals
         deleted_portals_user: Deleted portals user
         edit: Configure
         history: History
         index: Portals
         new: Create
+      portals_product:
+        history: History
       product_categories:
         edit: Edit
         index: Item Categories

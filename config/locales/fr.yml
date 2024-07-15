@@ -901,12 +901,15 @@ fr:
         new: Nouvelle Commande
         new_internal: Ajouter Commande interne
       portals:
+        deleted_portal_products: Produits de portail supprimés
         deleted_portals: Portails supprimés
         deleted_portals_user: Utilisateur de portails supprimé
         edit: Configurer
         history: Historique
         index: Portails
         new: Créer
+      portals_product:
+        history: Historique
       product_categories:
         edit: Modifier
         index: Catégories D'articles

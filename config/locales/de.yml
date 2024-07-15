@@ -901,12 +901,15 @@ de:
         new: Neue Bestellung
         new_internal: Innenauftrag hinzufügen
       portals:
+        deleted_portal_products: Gelöschte Portalprodukte
         deleted_portals: Verwijderde portalen
         deleted_portals_user: Verwijderde portals gebruiker
         edit: Konfigurieren
         history: Geschiedenis
         index: Portal
         new: Erstellen
+      portals_product:
+        history: Geschichte
       product_categories:
         edit: Bearbeiten
         index: Artikelkategorien

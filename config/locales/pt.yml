@@ -901,12 +901,15 @@ pt:
         new: Nova ordem
         new_internal: Adicionar pedido interno
       portals:
+        deleted_portal_products: Produtos do portal eliminados
         deleted_portals: Portais eliminados
         deleted_portals_user: Utilizador dos portais eliminado
         edit: Configurar
         history: História
         index: Portais
         new: Crio
+      portals_product:
+        history: História
       product_categories:
         edit: Editar
         index: Categorias de itens

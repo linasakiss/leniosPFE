@@ -107,7 +107,15 @@ Rails.application.routes.draw do
     scope module: :portal_core do
       scope module: :backend do
         resources :portals, param: :uuid do
-          resources :products, only: %i[new create destroy]
+          resources :products, only: %i[new create destroy] do
+            member do
+              get 'history'
+            end
+            collection do
+              get 'deleted_products', to: 'products#deleted_portal_products', as: :deleted_products
+              get 'deleted_product', to: 'products#deleted_portal_product', as: :deleted_product
+            end
+          end
           resources :users, only: %i[new create destroy] do
             #  get :portal_invitation
             put :portal_invitation

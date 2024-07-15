@@ -2,6 +2,30 @@ module PortalCore
   module Backend
     class ProductsController < PortalBackendController
       before_action :set_portal
+      before_action :set_paper_trail_whodunnit
+
+      def user_for_paper_trail
+        current_user.email
+      end
+
+      def deleted_portal_products
+        @portal = Portal.find_by(uuid: params[:portal_uuid])
+        deleted_portal_products_versions = PaperTrail::Version.where(item_type: 'PortalProduct', event: 'destroy')
+        @deleted_portal_products = deleted_portal_products_versions.select { |deleted_portal_product| deleted_portal_product.reify if deleted_portal_product.reify.portal_id == @portal.id }
+      end
+
+      def history
+        @portal_product = PortalProduct.find(params[:id])
+        @versions = @portal_product.versions.reverse
+      end
+
+      def deleted_portal_product
+        version = PaperTrail::Version.find(params[:version_id])
+        @portal_product = version.reify
+        @versions = @portal_product.versions
+        @portal = Portal.find_by(uuid: params[:uuid])
+        @product = Product.find(params[:id])
+      end
 
       def new
         @product = @portal.portal_products.new
