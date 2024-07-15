@@ -287,6 +287,16 @@ module SpecHelpers
     end
   end
 
+  def seed_printer(params = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @printer = create(:printer, params)
+    end
+  end
+
+  def seed_printer_warehouse
+    @printer = create(:printer_warehouse)
+  end
+
   def seed_shift(params = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
       @shift = create(:shift, params)

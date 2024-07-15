@@ -24,7 +24,7 @@
     <%= f.hidden_field :goal_timeframe, value: :monthly %>
 		<div class="input-field p-4">
 			<p> <%= f.label :goal_type %></p>
-        <%= f.select(:goal_type , options_for_select(Goal::GOAL_TYPES.map { |type| [t("bi.goals.goal_types.#{type}"), type] }, @goal.goal_type), class: '') %>
+        <%= f.select(:goal_type , options_for_select(Goal::GOAL_TYPES.map { |type| [t("bi.goals.goal_types.#{type}"), type] }, @goal.goal_type), class: '   ') %>
 		</div>
     <div class="input-field" >
         <i class="material-icons prefix">track_changes</i>
