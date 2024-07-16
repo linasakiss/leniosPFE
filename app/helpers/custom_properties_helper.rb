@@ -1,13 +1,13 @@
 module CustomPropertiesHelper
   def custom_field_input(form, custom_property, value = nil)
-    label_content = form.label custom_property.internal_name, custom_property.label
+    label_content = form.label custom_property.internal_name, custom_property.label, class: 'active'
     field_content = case custom_property.field_type
                     when /string/
-                      form.text_field custom_property.internal_name, id: custom_property.internal_name, required: custom_property.required, class: 'active'
+                      form.text_field custom_property.internal_name, id: custom_property.internal_name, value: value, required: custom_property.required
                     when /integer/
-                      form.number_field custom_property.internal_name, id: custom_property.internal_name, required: custom_property.required, class: 'active'
+                      form.number_field custom_property.internal_name, id: custom_property.internal_name, value: value, required: custom_property.required
                     when /float/
-                      form.number_field custom_property.internal_name, id: custom_property.internal_name, required: custom_property.required, step: :any, class: 'active'
+                      form.number_field custom_property.internal_name, id: custom_property.internal_name, value: value, required: custom_property.required, step: :any
                     when /datetime/
                       form.text_field custom_property.internal_name.to_sym, class: 'datepicker', id: custom_property.internal_name, value: value, required: custom_property.required
                     when /boolean/

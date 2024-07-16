@@ -42,15 +42,28 @@
           <br>
         </div>
       <% end %>
+      <br>
+      <% if @workorder.product.packagings.any? %>
+        <%= f.collection_select :packaging_id, @workorder.product.packagings, :id, :name, { prompt: t('.choose_packaging'), selected: @production.packaging_id }, required: false, class: 'select2 browser-default' %>
+      <% end %>
+      <br>
         <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
         <div class="row mb-0">
-          <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %>
-            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+          <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %>            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
               <i class="material-icons prefix">add_box</i>
               <%= f.number_field :quantity, step: 'any'%>
               <%= f.label :quantity %>
             </div>
           <% end %>
+          <% if @workorder.product.packagings.any? %>
+
+            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">inventory_2</i>
+              <%= f.number_field :packaging_quantity  , step: 'any', required: true, value: @production.packaging_quantity %>
+              <%= f.label :packaging_quantity, class: 'active'%>
+            </div>
+          <% end %>
+
           <% if @reference.reports_production_total_weight == true %>
             <div class="input-field col s4 m3" style="margin-bottom: 0px;">
               <i class="material-icons prefix">monitor_weight</i>
@@ -105,11 +118,13 @@
                       <% end%>
                     </div>
                   <% else %>
-                    <% @custom_properties.each do |field| %>
-                      <div class="input-field">
-                        <%= custom_field_input(f, field) %>
-                      </div>
-                    <% end%>
+                    <div class="grid grid-cols-3 gap-4">
+                      <% @custom_properties.each do |field| %>
+                        <div class="input-field">
+                          <%= custom_field_input(f, field) %>
+                        </div>
+                      <% end%>
+                    </div>
                   <% end %>
                 </div>
             </li>
@@ -141,14 +156,14 @@
                         <% if waste_fields.object.wastable %>
                           <div class="flex-auto p-2 left-align">
                             <%= waste_fields.label :quantity %>
-                            <%= waste_fields.number_field :quantity, step: 0.0001 %>
+                            <%= waste_fields.number_field :quantity, step: :any %>
                           </div>
                         <% end %>
 
                         <% if waste_fields.object.scrapable %>
                           <div class="flex-auto p-2 left-align">
                             <%= waste_fields.label :scrap_quantity %>
-                            <%= waste_fields.number_field :scrap_quantity, step: 0.0001 %>
+                            <%= waste_fields.number_field :scrap_quantity, step: :any %>
                           </div>
                         <% end %>
                         <div class="flex-auto p-2 pr-4 left-align">
@@ -178,7 +193,7 @@
                       </div>
                       <div class="col s4 m4  left-align">
                         <%= consumed_article.label :quantity %>
-                        <%= consumed_article.number_field :quantity, step: 0.0001 %>
+                        <%= consumed_article.number_field :quantity, step: :any %>
                       </div>
                       <div class="col s4 m4 left-align">
                         <%= consumed_article.label :unit %>
@@ -241,14 +256,13 @@
         <% end %>
       <% end %>
 
-      <%= f.submit t('.add_production'), class: 'btn-small light-green loading-trigger create-prod'%>
+      <%= f.submit t('.add_production'), class: 'btn-small light-green loading-trigger create-prod', data: { turbo: false }%>
     <% end %>
   </div>
 </div>
-<div >
-  <a href="#!" class="waves-effect waves-green btn-flat"><%= t('.close') %></a>
+<div>
+  <%= link_to t('.back'), :back, class: 'btn ml-4', data: { turbo: false } %>
 </div>
-
 <script>
   $(document).ready(function(){
   $('.collapsible.expandable').collapsible({accordion: false});

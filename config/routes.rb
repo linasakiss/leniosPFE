@@ -534,6 +534,11 @@ Rails.application.routes.draw do
           post 'create_quality', to: 'operator_views#create_quality'
           get 'quality_check_report/:quality_defect_id', to: 'operator_views#quality_check_report', as: :quality_check_report
           patch 'add_packaging', to: 'operator_views#add_packaging', as: :add_packaging
+
+          put 'create_production_increment', to: 'operator_views#create_production_increment', as: :create_production_increment
+          put 'close_production_increment/:production_id', to: 'operator_views#close_production_increment', as: :close_production_increment
+          put 'update_production_increment/:production_id', to: 'operator_views#update_production_increment', as: :update_production_increment
+          get 'new_production_increment/:workorder_id', to: 'operator_views#new_production_increment', as: :new_production_increment
         end
       end
 

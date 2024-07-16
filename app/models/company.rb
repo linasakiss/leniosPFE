@@ -114,6 +114,9 @@ class Company < ApplicationRecord
     # System Locks and validations
     system_lock_stock_postive_quantity Boolean, default: false
     system_lock_stock_orders_reservation Boolean, default: false
+
+    # Increment Feature(manually)
+    operator_view_increment_feature Boolean, default: false
   end
 
   store_attributes :features do

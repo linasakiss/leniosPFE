@@ -1,7 +1,7 @@
 <% if @machine.productions.open.any? || @machine.downtimes.open.any? || @machine.productions.recent.any? %>
   <div class="p-2 opacity-90 bg-gray-300 dark:bg-gray-900 sticky h-14 top-0 left-0 w-full z-10">
     <div class="absolute left-3 top-1">
-      <% if @machine.productions.open.count > 4 || @machine.productions.complete.count > 4 %>
+      <% if @machine.productions.open.count > 4 || @machine.productions.active.count > 4 %>
         <div class="leanios-production-dropdown left">
           <div class="btn-floating animate-pulse btn-small opacity-100 !bg-none !bg-lime-500" style="margin-right: 5px;"> <%= icon('play_arrow') %> </div>
           <div class="leanios-production-dropdown-content text-left w-full top-4 p-2 text-white rounded-lg dark:bg-darkelement">

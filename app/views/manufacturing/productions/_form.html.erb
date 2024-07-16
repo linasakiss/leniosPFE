@@ -36,7 +36,7 @@
         <% if @current_company.reports_production_unit_weight == true %>
           <div class="input-field col s6 m6" style="margin-bottom: 0px;">
             <i class="material-icons prefix">monitor_weight</i>
-            <%= f.number_field :unit_weight, step: 0.001, required: false %>
+            <%= f.number_field :unit_weight, step: :any, required: false %>
             <%= f.label :unit_weight_with_unit %>
           </div>
         <% end %>

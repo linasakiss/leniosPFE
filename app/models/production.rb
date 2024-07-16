@@ -14,7 +14,8 @@ class Production < ApplicationRecord
     good_parts_initial_value Integer, default: 0
   end
 
-  enum status: { complete: 0, open: 1 }
+  enum status: { complete: 0, open: 1, progress: 2 }
+  scope :active, -> { where(status: %i[progress complete]) }
 
   belongs_to :product, optional: true
   belongs_to :operation, optional: true
@@ -26,6 +27,7 @@ class Production < ApplicationRecord
   belongs_to :bom, optional: true
   belongs_to :batch, optional: true
   belongs_to :shift, optional: true
+  belongs_to :packaging, optional: true
 
   before_destroy :remove_related_transactions # This should always come before has_many :warehouse_transactions
 
@@ -399,7 +401,7 @@ class Production < ApplicationRecord
   end
 
   def calculate_and_save_consumed_articles
-    return unless complete? && product
+    return unless (complete? || progress?) && product
 
     # Check this, not sure if this logic will be valid for all customers
     quantity =
@@ -551,7 +553,7 @@ class Production < ApplicationRecord
   end
 
   def apply_company_automation_settings
-    return unless complete?
+    return unless complete? || progress?
 
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
   end
@@ -562,7 +564,7 @@ class Production < ApplicationRecord
   end
 
   def run_important_update_callbacks
-    return unless complete?
+    return unless complete? || progress?
 
     reset_finished_products_transactions
   end
@@ -626,7 +628,7 @@ class Production < ApplicationRecord
   end
 
   def calculate_quality_and_performance
-    return unless complete?
+    return unless complete? || progress?
 
     calculate_quality
     calculate_performance

@@ -306,6 +306,8 @@ de:
         number: Losnummer
         operation: Betrieb
         order: Bestellung
+        packaging: Verpackung
+        packaging_quantity: Verpackungsmenge
         performance: Leistung
         piece: Stück
         product: Artikel
@@ -997,6 +999,7 @@ de:
         confirm_reinitializing: Neuinitialisierung bestätigen ?
         customized_titles: Kundenspezifische Titel
         no_subscription: Es ist kein Abonnement aktiv.
+        operator_view_increment_feature: Funktion zur Erhöhung der Bedieneransicht
         submit_text: Bestätigen
       update:
         alert: Ein Fehler ist aufgetreten
@@ -2506,6 +2509,9 @@ de:
         notice: Charge erfolgreich erstellt!
       add_production:
         success: Produktionsbericht erfolgreich hinzugefügt
+      new_production_increment:
+        choose_packaging: Verpackung wählen
+        start_production: Beginn der Produktion
       open_downtime_form:
         choose_collaborator: Maschinenbediener / Team auswählen
         choose_downtime_issue: Art der Ausfallzeit wählen
@@ -2516,18 +2522,23 @@ de:
       open_productions_and_downtimes:
         add_downtime: Ausfallzeit hinzufügen
         close: Schließen
+      packaging_icrement:
+        packaging_quantity: Anzahl der Verpackungen
       pending_workorder:
         tooltip:
           already_produced: Bereits produzierte Menge
           ordered_quantity: Bestellmenge
           start_production: Produktion starten
       production_form:
+        choose_packaging: Verpackung wählen
+        choose_quantity_unit: Mengeneinheit wählen
         choose_unit: Einheit auswählen
-        close: Fermer
         custom_properties: Benutzerdefinierte Felder
         defective_quantity: Menge / Gewicht (nicht konform)
         defective_weight_kg: Gewicht nicht konform (in kg)
         global_waste: Produkt / Maschinenabfall oder Schrott (in kg)
+        packaging: Verpackung
+        piece: Stück
         this_product_has_no_components_defined: Stückliste / struktur undefiniert
         update_production: Produkion bearbeiten
       production_workorder:
@@ -2540,6 +2551,8 @@ de:
         back: Zurück
         choose_collaborator: Mitarbeiter wählen
         needed_material: Benötigtes Material
+        product_name: Artikelname
+        start_production: Start der Inkrementproduktion
         stop_this_production: Produktionsvorgang stoppen
         tooltip:
           cancel_production: Produktionsvorgang abbrechen
@@ -2807,11 +2820,12 @@ de:
       production_form:
         add_new_production_report: Neuer Produktionsbericht
         add_production: Produktionsbericht hinzufügen
+        back: Zurük
         choose_collaborator: Maschinenbediener / Team auswählen
         choose_next_machine: Wählen Sie die nächste Maschine
         choose_next_operation: Wählen Sie den nächsten Vorgang
+        choose_packaging: Choose packaging
         choose_unit: Einheit wählen
-        close: Schließen
         custom_properties: Benutzerdefinierte Felder
         defective_quantity: Menge / Gewicht (nicht konform)
         defective_weight_kg: Gewicht nicht konform (in kg)
@@ -3028,6 +3042,7 @@ de:
       nested_form:
         add_article: Artikel hinzufügen
         choose_article: Artikel Auswählen
+  packaging_name: Name der Verpackung
   partials:
     date_range_filters:
       since: Von

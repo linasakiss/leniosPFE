@@ -306,6 +306,8 @@ fr:
         number: N° Lot
         operation: Opération
         order: Commande
+        packaging: Carton
+        packaging_quantity: Quantité du carton
         performance: Performance
         piece: Pièce
         product: Article
@@ -997,6 +999,7 @@ fr:
         confirm_reinitializing: Êtes vous sure?
         customized_titles: Titres Personnalisés
         no_subscription: Aucun Abonnement n'est actif.
+        operator_view_increment_feature: Fonction d'incrémentation de production de la part de vue de l'opérateur
         submit_text: Valider
       update:
         alert: Une erreur a eu lieu
@@ -2506,6 +2509,9 @@ fr:
         notice: Lots a été ajouté avec succés !
       add_production:
         success: Rapport de production ajouté avec succès
+      new_production_increment:
+        choose_packaging: Choisir le carton
+        start_production: Lancer la production
       open_downtime_form:
         choose_collaborator: Choisir Opérateur / Équipe
         choose_downtime_issue: Choisir le type d'arrêt
@@ -2516,18 +2522,23 @@ fr:
       open_productions_and_downtimes:
         add_downtime: Ajouter un arrêt
         close: fermer
+      packaging_icrement:
+        packaging_quantity: Nbr de carton
       pending_workorder:
         tooltip:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
           start_production: Commencer la production
       production_form:
+        choose_packaging: Choisir le carton
+        choose_quantity_unit: Choisir l'unité de quantité
         choose_unit: choisir l'unité
-        close: Fermer
         custom_properties: Champs personnalisés
         defective_quantity: Qté. Non Conforme
         defective_weight_kg: Poids Non Conforme (en kg)
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
+        packaging: Carton
+        piece: Pièce
         this_product_has_no_components_defined: Nomenclature du produit non définit
         update_production: Mettre à jour la Production
       production_workorder:
@@ -2540,6 +2551,8 @@ fr:
         back: Retour
         choose_collaborator: Choisir un collaborateur
         needed_material: Articles nécessaires
+        product_name: Désignation Article
+        start_production: Lancer Production par Incrémention
         stop_this_production: Arrêter cette production
         tooltip:
           cancel_production: Annuler/Arrêter la Production
@@ -2807,11 +2820,12 @@ fr:
       production_form:
         add_new_production_report: Ajouter un rapport de Production
         add_production: Ajouter Production
+        back: Retour
         choose_collaborator: Choisir Opérateur / Équipe
         choose_next_machine: Choisir la machine suivante
         choose_next_operation: Choisir l'opération suivante
+        choose_packaging: Choose packaging
         choose_unit: Choisir unité
-        close: Fermer
         custom_properties: Champs personnalisés
         defective_quantity: Qté. Non Conforme
         defective_weight_kg: Poids Non Conforme (en kg)
@@ -3028,6 +3042,7 @@ fr:
       nested_form:
         add_article: Ajouter article
         choose_article: Choisir l'article
+  packaging_name: Nom de l'emballage
   partials:
     date_range_filters:
       since: Du

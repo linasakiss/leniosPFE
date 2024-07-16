@@ -306,6 +306,8 @@ en:
         number: Prod. No.
         operation: Operation
         order: Ordered
+        packaging: Packaging
+        packaging_quantity: Packaging quantity
         performance: Performance
         piece: Piece
         product: Article
@@ -610,7 +612,7 @@ en:
         total_sell_price: Total selling price
         warehouse_name: Name Warehouse
       warehouse_products_pdf:
-        product_name: Product Name
+        product_name: Article designation
         product_reference: product reference
         products_count: Number of Products
         quantity: Quantity
@@ -997,6 +999,7 @@ en:
         confirm_reinitializing: Are you sure?
         customized_titles: Customized titles
         no_subscription: No Subscription is active.
+        operator_view_increment_feature: Operator view increment feature
         submit_text: Validate
       update:
         alert: An error has occurred
@@ -2506,6 +2509,9 @@ en:
         notice: Batch created successfully!
       add_production:
         success: Production report successfully added
+      new_production_increment:
+        choose_packaging: Choose packaging
+        start_production: Start production
       open_downtime_form:
         choose_collaborator: Choose Operator / Team
         choose_downtime_issue: Choose the Downtime Issue
@@ -2516,18 +2522,23 @@ en:
       open_productions_and_downtimes:
         add_downtime: Add a Downtime
         close: close
+      packaging_icrement:
+        packaging_quantity: Packaging count
       pending_workorder:
         tooltip:
           already_produced: Quantity already produced
           ordered_quantity: Ordered Qty
           start_production: start production
       production_form:
+        choose_packaging: Choose packaging
+        choose_quantity_unit: Choose quantity unit
         choose_unit: choose unit
-        close: Close
         custom_properties: Custom fields
         defective_quantity: Qty Non-Conforming
         defective_weight_kg: Non-conforming Weight (in kg)
         global_waste: Product / Machine Waste or Scrap (in kg)
+        packaging: Packaging
+        piece: Piece
         this_product_has_no_components_defined: Product BoM Process / planning not defined
         update_production: Update Production
       production_workorder:
@@ -2540,7 +2551,9 @@ en:
         back: Back
         choose_collaborator: Choose collaborator
         needed_material: Necessary items
-        stop_this_production: Stop this production
+        product_name: Product name
+        start_production: Start production
+        stop_this_production: Start Increment Production
         tooltip:
           cancel_production: Cancel/Stop Production
           view_attached_file: see attached file
@@ -2807,11 +2820,12 @@ en:
       production_form:
         add_new_production_report: Add a Production report
         add_production: Add Production
+        back: Back
         choose_collaborator: Choose Operator / Team
         choose_next_machine: Choose next machine
         choose_next_operation: Choose next operation
+        choose_packaging: Choose packaging
         choose_unit: Choose unit
-        close: Close
         custom_properties: Custom fields
         defective_quantity: Qty Non-Conforming
         defective_weight_kg: Non-conforming Weight (in kg)
@@ -3028,6 +3042,7 @@ en:
       nested_form:
         add_article: Add An Item
         choose_article: Choose an item
+  packaging_name: Packaging name
   partials:
     date_range_filters:
       since: From

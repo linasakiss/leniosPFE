@@ -81,6 +81,7 @@ module Backend
         :operator_view_production_performances,
         :energy_data_unit,
         :allow_planned_downtime,
+        :operator_view_increment_feature,
         *customized_titles,
         *production_waste_titles,
         reports_excluded_user_ids: [],

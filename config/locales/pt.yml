@@ -306,6 +306,8 @@ pt:
         number: Lote N º.
         operation: Operação
         order: Encomendado
+        packaging: Embalagem
+        packaging_quantity: Quantidade de embalagem
         performance: Taxa de desempenho
         piece: Pedaço
         product: Artigo
@@ -997,6 +999,7 @@ pt:
         confirm_reinitializing: Tem certeza?
         customized_titles: Títulos Personalizados
         no_subscription: Nenhuma assinatura está ativa.
+        operator_view_increment_feature: Função de incremento da vista do operador
         submit_text: Validar
       update:
         alert: ocorreu um erro
@@ -2506,6 +2509,9 @@ pt:
         notice: Lote criado com sucesso!
       add_production:
         success: Relatório de produção adicionado com êxito
+      new_production_increment:
+        choose_packaging: Escolher a embalagem
+        start_production: Iniciar a produção
       open_downtime_form:
         choose_collaborator: Escolha Operador/Equipe
         choose_downtime_issue: Escolha o tipo de parada
@@ -2516,18 +2522,23 @@ pt:
       open_productions_and_downtimes:
         add_downtime: Adicionar uma parada
         close: perto
+      packaging_icrement:
+        packaging_quantity: Contagem de embalagens
       pending_workorder:
         tooltip:
           already_produced: Quantidade já produzida
           ordered_quantity: Quantidade encomendada
           start_production: iniciar a produção
       production_form:
+        choose_packaging: Escolher a embalagem
+        choose_quantity_unit: Selecionar a unidade de quantidade
         choose_unit: escolher unidade
-        close: Perto
         custom_properties: Os campos personalizados
         defective_quantity: Qtd. Impróprio
         defective_weight_kg: Peso não conforme (em kg)
         global_waste: Resíduos ou Sucata de Produto / Máquina (em kg)
+        packaging: Embalagem
+        piece: Pedaço
         this_product_has_no_components_defined: Nomenclatura do produto não definida
         update_production: Atualizar Produção
       production_workorder:
@@ -2540,6 +2551,8 @@ pt:
         back: Voltar
         choose_collaborator: Escolha o colaborador
         needed_material: Itens necessários
+        product_name: Designação do artigo
+        start_production: Iniciar incremento de produção
         stop_this_production: Pare esta produção
         tooltip:
           cancel_production: Cancelar/Parar Produção
@@ -2807,11 +2820,12 @@ pt:
       production_form:
         add_new_production_report: Adicionar um relatório de produção
         add_production: Adicionar produção
+        back: Voltar
         choose_collaborator: Escolha Operador/Equipe
         choose_next_machine: Escolha a próxima máquina
         choose_next_operation: Escolha a próxima operação
+        choose_packaging: Escolher a embalagem
         choose_unit: Escolher unidade
-        close: Perto
         custom_properties: Os campos personalizados
         defective_quantity: Qtd. Impróprio
         defective_weight_kg: Peso não conforme (em kg)
@@ -3028,6 +3042,7 @@ pt:
       nested_form:
         add_article: Adicionar iten
         choose_article: Escolher item
+  packaging_name: Nome da embalagem
   partials:
     date_range_filters:
       since: A partir de

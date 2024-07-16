@@ -75,6 +75,9 @@ module Manufacturing
 
       ot_counter = Timeseries::OtCount.new(@current_company.subdomain)
       data_points = ot_counter.where_production(@production)
+
+      return unless data_points
+
       grouped_data_points = data_points.group_by { |point| point['sensor_id'] }
       @counter_points = grouped_data_points.map do |sensor_id, points|
         speeds = calculate_speeds(points)

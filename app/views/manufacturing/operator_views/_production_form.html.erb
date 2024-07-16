@@ -9,11 +9,31 @@
       <% @reference = @area ?  @area : @current_company %>
       <%= @area.name  if @area%>
       <ul class="collapsible expandable">
-        <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-          <i class="material-icons prefix">add_box</i>
-          <%= f.number_field :quantity, step: 'any', required: true %>
-          <%= f.label :quantity, class: 'active'%>
+        <div class="flex gap-4 items-center m-4">
+          <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+            <i class="material-icons prefix">add_box</i>
+            <%= f.number_field :quantity, step: 'any', required: true %>
+            <%= f.label :quantity, class: 'active'%>
+          </div>
+        <% if @production.product.packagings.any? %>
+
+          <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+            <i class="material-icons prefix">inventory_2</i>
+            <%= f.number_field :packaging_quantity  , step: 'any', required: true, value: @production.packaging_quantity %>
+            <%= f.label :packaging_quantity, class: 'active'%>
+          </div>
+          <% end %>
+
         </div>
+        <br>
+        <% if @production.product.packagings.any? %>
+          <div class="flex gap-4 items-center m-4">
+            <%= f.collection_select :quantity_type, [['Packaging', t('.packaging')], ['Piece', t('.piece')]], :first, :last, { prompt: t('.choose_quantity_unit'), selected: @production.quantity_type }, class: 'select2 browser-default' %>
+            <%= f.collection_select :packaging_id, @production.product.packagings, :id, :name, { prompt: t('.choose_packaging'), selected: @production.packaging_id }, required: false, class: 'select2 browser-default' %>
+          </div>
+          <% end %>
+        <br>
+        <br>
 
         <% if @reference.reports_production_total_weight == true %>
           <div class="input-field col s4 m3" style="margin-bottom: 0px;">
@@ -185,6 +205,6 @@
     <% end %>
   </div>
 </div>
-<div class="modal-footer">
-  <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
+<div >
+  <%= link_to t('manufacturing.workorders.production_form.back'), :back, class: 'btn ml-4', data: { turbo: false } %>
 </div>

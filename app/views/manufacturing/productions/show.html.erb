@@ -49,6 +49,8 @@
         <%= component :info_caption, attribute: t('activerecord.attributes.production.order'), value: @production.order&.customized_number ? link_to(@production.order&.customized_number, order_path(@production.order)) : "N/A"  %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: @production.bom ? @production.bom&.name : 'N/A' %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.operation'), value: @production.operation ? @production.operation&.name : 'N/A' %>
+        <%= component :info_caption, attribute: t('activerecord.attributes.production.packaging'), value: @production.packaging&.name if @production.packaging %>
+
       <% if @custom_properties.any? %>
         <% @custom_properties.each do |custom_property| %>
           <% if @production.machine.area.present? %>
@@ -56,9 +58,7 @@
             <%= component :info_caption, attribute: custom_property.label, value: @production.custom_properties[custom_property.internal_name] || "N/A"  %>
             <% end %>
           <% else %>
-          <div class="col m6 s12">
             <%= component :info_caption, attribute: custom_property.label, value: @production.custom_properties[custom_property.internal_name] || "N/A"  %>
-          </div>
           <% end %>
         <% end %>
       <% end %>
@@ -75,14 +75,16 @@
     <div class="grid grid-cols-1 md:grid-cols-3 flex items-center">
       <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@production.quantity), format: :large %>
       <%= component :info_caption, attribute: t('activerecord.attributes.production.total_qty'), value: @production.total_qty.zero? ? formatted_number(@production.total_quantity) : formatted_number(@production.total_qty), format: :large %>
+
       <div class="grid grid-rows-2">
         <%= component :info_caption, attribute: t('activerecord.attributes.production.total_weight'), value: formatted_number(@production.total_weight&.round(3)) || 'N/A', unit: 'kg' %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.unit_weight'), value: formatted_number(@production.unit_weight&.round(3)) || 'N/A', unit: 'g' %>
       </div>
     </div>
-    <div class="grid grid-cols-3 my-2 bg-gray-100 jumbotron">
+    <div class="grid grid-cols-4 my-2 bg-gray-100 jumbotron">
       <%= component :info_caption, attribute: t('activerecord.attributes.production.defective_quantity'), value: formatted_number(@production&.defective_quantity) || 'N/A', format: :small %>
       <%= component :info_caption, attribute: t('activerecord.attributes.production.defective_weight'), value: formatted_number(@production&.defective_weight) || 'N/A', format: :small, unit: 'kg' %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.packaging_quantity'), value: @production.packaging&.quantity if @production.packaging %>
       <%= component :info_caption, attribute: t('activerecord.attributes.production.global_waste'), value: formatted_number(@production&.global_waste) || 'N/A', format: :small %>
     </div>
   </div>

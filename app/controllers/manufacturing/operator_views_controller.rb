@@ -1,7 +1,7 @@
 module Manufacturing
   class OperatorViewsController < ManufacturingController
     before_action :check_access, :set_machine
-    before_action :set_workorder, only: %i[new_production to_production to_pending quality_check_report]
+    before_action :set_workorder, only: %i[new_production to_production to_pending quality_check_report new_production_increment]
     before_action :find_production, only: %i[edit_open_production update_open_production edit_production update_production]
     before_action :production_custom_properties, except: %i[edit_open_downtime update_open_downtime to_production to_pending]
 
@@ -172,6 +172,43 @@ module Manufacturing
       redirect_to operator_view_path
     end
 
+    def new_production_increment
+      @production = CustomPropertyDecorator.new(Production.new)
+      @packagings = @workorder.product.packagings
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      @user = User.undeleted_user.find(params[:user_id]) if params[:user_id]
+      @production.user = @user
+      return unless params[:quantity_type]
+
+      @quantity_type = params[:quantity_type]
+    end
+
+    def create_production_increment
+      @production = CustomPropertyDecorator.new(Production.new)
+      @production.assign_attributes(production_params)
+      @production.save
+      redirect_to operator_view_path
+    end
+
+    def close_production_increment
+      @production = Production.find(params[:production_id])
+      return unless @production
+
+      @production.update(status: :complete)
+      redirect_to operator_view_path
+    end
+
+    def update_production_increment
+      @production = Production.find(params[:production_id])
+      if @production.quantity_type == 'Packaging'
+        new_packaging_quantity = @production.packaging_quantity + 1
+        @production.update(packaging_quantity: new_packaging_quantity, quantity: new_packaging_quantity * @production.packaging.quantity, date: Time.zone.now)
+      elsif @production.quantity_type == 'Piece'
+        @production.update(quantity: @production.quantity + 1, date: Time.zone.now)
+      end
+      redirect_to operator_view_path
+    end
+
     private
 
     def check_access
@@ -222,6 +259,10 @@ module Manufacturing
         :next_machine_id,
         :date,
         :bom_id,
+        :packaging_id,
+        :status,
+        :duration,
+        :quantity_type,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
         consumed_articles_attributes: %i[id product_id quantity unit]
       )
@@ -235,7 +276,7 @@ module Manufacturing
     end
 
     def production_custom_properties
-      @custom_properties = CustomProperty.where(related_model: 'Production')
+      @custom_properties = CustomProperty.where(related_model: 'Production').order(created_at: :asc)
     end
 
     def find_production

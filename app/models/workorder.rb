@@ -287,7 +287,7 @@ class Workorder < ApplicationRecord
       duration = production? ? (unit_duration * remaining).hours : product_operation_machine.estimated_duration(remaining) * 3600
     else
       productions = Production.where(product: product, machine: machine).last(10)
-      duration = productions.any? ? ((productions.sum(&:duration) / productions.sum(&:quantity)) * remaining) * 3600 : 0
+      duration = productions.any? && !productions.sum(&:quantity).zero? ? ((productions.sum(&:duration) / productions.sum(&:quantity)) * remaining) * 3600 : 0
     end
     Time.use_zone(current_company.timezone) do
       starting_time ||= Time.zone.now
@@ -350,7 +350,7 @@ class Workorder < ApplicationRecord
 
   def check_status
     if product.default_bom && product.default_bom.operations&.where&.not(operation_type: 'quality_control')&.count.to_f <= 1
-      completed_produced_quantity = productions.complete.sum(:quantity)
+      completed_produced_quantity = productions.active.sum(:quantity)
       update_column(:status, 4) if completed_produced_quantity >= quantity
       update_column(:produced_quantity, completed_produced_quantity) if completed_produced_quantity != produced_quantity
     else

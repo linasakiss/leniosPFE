@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_07_01_174022) do
+ActiveRecord::Schema.define(version: 2024_07_12_155908) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -835,12 +835,16 @@ ActiveRecord::Schema.define(version: 2024_07_01_174022) do
     t.string "bom_reference"
     t.bigint "batch_id"
     t.bigint "shift_id"
+    t.bigint "packaging_id"
+    t.float "packaging_quantity", default: 0.0
+    t.string "quantity_type", default: ""
     t.index ["batch_id"], name: "index_productions_on_batch_id"
     t.index ["bom_id"], name: "index_productions_on_bom_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
     t.index ["machine_id"], name: "index_productions_on_machine_id"
     t.index ["operation_id"], name: "index_productions_on_operation_id"
     t.index ["order_id"], name: "index_productions_on_order_id"
+    t.index ["packaging_id"], name: "index_productions_on_packaging_id"
     t.index ["product_id"], name: "index_productions_on_product_id"
     t.index ["shift_id"], name: "index_productions_on_shift_id"
     t.index ["user_id"], name: "index_productions_on_user_id"
@@ -1290,6 +1294,7 @@ ActiveRecord::Schema.define(version: 2024_07_01_174022) do
   add_foreign_key "productions", "machines"
   add_foreign_key "productions", "operations"
   add_foreign_key "productions", "orders"
+  add_foreign_key "productions", "packagings"
   add_foreign_key "productions", "products"
   add_foreign_key "productions", "shifts"
   add_foreign_key "productions", "users"
