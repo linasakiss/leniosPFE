@@ -143,9 +143,13 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
     });
   } else {
     const jsonObject = JSON.parse(decodedText);
-    $.get( "/stock/find_batch_by_number.json?number=" + JSON.parse(decodedText).lot_number, function( batch ) {
+    $.get( "/stock/find_batch_by_number.json?number=" + JSON.parse(decodedText).lot, function( batch ) {
       if (batch) {
-        $('#batches-select2').val(batch.id); // Select the option with a value of '1'
+        $('#scanner-product-select').val(JSON.parse(decodedText).product_id); // Select the product from options
+        $('#scanner-product-select').trigger('change');
+        $('#scanner-product-select').parent().addClass('valid');
+        $('#toggle-flash-light').hide();
+        $('#batches-select2').val(batch.id); // Select the batch from options
         $('#batches-select2').trigger('change');
         $('#batches-select2').parent().addClass('valid');
         $('#toggle-flash-light').hide();
