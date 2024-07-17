@@ -259,26 +259,32 @@ function select_field_value(field_id, value) {
 
 // sets up event listeners for edit and close buttons to reset the quantity input in quality control (type: conformity) on the operator view.
 
-function initializeEventLitenersForOperatorView() {
-  const editButton = document.getElementById('edit-icon');
-  const deleteButton = document.getElementById('delete-icon');
-  const inputFields = document.getElementById('input-fields');
-  const quantityInput = document.getElementById('input-value');
+function initializeEventListenersForOperatorView() {
+  const quantityInputBlocks = document.querySelectorAll('.quantity-input-block');
 
-  if (editButton && deleteButton && inputFields) {
-    editButton.addEventListener('click', (event) => {
-      event.preventDefault();
-      inputFields.style.display = 'flex';
-      editButton.style.display = 'none';
-      deleteButton.style.display = 'inline-block';
-    });
+  quantityInputBlocks.forEach(block => {
+    const editButton = block.querySelector('.edit-icon');
+    const deleteButton = block.querySelector('.delete-icon');
+    const inputFields = block.querySelector('.input-fields');
+    const quantityInput = block.querySelector('.input-value');
 
-    deleteButton.addEventListener('click', (event) => {
-      event.preventDefault();
-      inputFields.style.display = 'none';
-      deleteButton.style.display = 'none';
-      editButton.style.display = 'block';
-      quantityInput.value = '';
-    });
-  }
+    if (editButton && deleteButton && inputFields) {
+      editButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        inputFields.style.display = 'flex';
+        editButton.style.display = 'none';
+        deleteButton.style.display = 'inline-block';
+      });
+
+      deleteButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        inputFields.style.display = 'none';
+        deleteButton.style.display = 'none';
+        editButton.style.display = 'block';
+        quantityInput.value = '';
+      });
+    }
+  });
 }
+
+document.addEventListener('DOMContentLoaded', initializeEventListenersForOperatorView);

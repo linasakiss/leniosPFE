@@ -132,19 +132,21 @@
               <div class="flex items-center justify-center mt-4">
                 <div class="m-4">
                   <%= form_with(model: QualityCheck.new, url: create_quality_operator_view_path(machine_id: @machine.id)) do |quality_check_field| %>
-                    <div style="display: flex; justify-content: center;">
-                      <button class='btn-floating btn-small bg-amber-300 -mt-5' id='edit-icon' type='button'>
-                        <%= icon('edit') %>
-                      </button>
-                    </div>
-                    <div id="input-fields" style="display: none; align-items: center; flex-wrap: nowrap;">
-                      <div class="input-field" style="display: flex; justify-content: space-between;">
-                        <%= quality_check_field.label :quantity, "Quantity" %>
-                        <%= quality_check_field.number_field :quantity, id: 'input-value', class: 'w-24' %>
+                    <div class="quantity-input-block">
+                      <div style="display: flex; justify-content: center;">
+                        <button class='btn-floating btn-small bg-amber-300 -mt-5 edit-icon' type='button'>
+                          <%= icon('edit') %>
+                        </button>
                       </div>
-                      <button class='btn-floating btn-small bg-red-300' id='delete-icon' type='button'>
-                        <%= icon('close') %>
-                      </button>
+                      <div class="input-fields" style="display: none; align-items: center; flex-wrap: nowrap;">
+                        <div class="input-field" style="display: flex; justify-content: space-between;">
+                          <%= quality_check_field.label :quantity, "Quantity" %>
+                          <%= quality_check_field.number_field :quantity, class: 'w-24 input-value' %>
+                        </div>
+                        <button class='btn-floating btn-small bg-red-300 delete-icon' type='button'>
+                          <%= icon('close') %>
+                        </button>
+                      </div>
                     </div>
                       <div class="input-field" >
                         <%= quality_check_field.label :note, action:"active" %>
