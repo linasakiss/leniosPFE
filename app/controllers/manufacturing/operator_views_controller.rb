@@ -209,6 +209,17 @@ module Manufacturing
       redirect_to operator_view_path
     end
 
+    def update_production_decriment
+      @production = Production.find(params[:production_id])
+      if @production.quantity_type == 'Packaging'
+        new_packaging_quantity = @production.packaging_quantity - 1
+        @production.update(packaging_quantity: new_packaging_quantity, quantity: new_packaging_quantity * @production.packaging.quantity, date: Time.zone.now)
+      elsif @production.quantity_type == 'Piece'
+        @production.update(quantity: @production.quantity - 1, date: Time.zone.now)
+      end
+      redirect_to operator_view_path
+    end
+
     private
 
     def check_access

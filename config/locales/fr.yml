@@ -223,7 +223,7 @@ fr:
         delivery_geolocation: Localisation de livraison
         demand_line_items: Articles commandés
         duedate: Délais
-        note: Avis
+        note: OF Num
         number: Numéro
         step: statut
       packaging:
@@ -242,7 +242,7 @@ fr:
         supplier_customer_id: Client
       portal_order:
         duedate: Delais de Livraison
-        note: Avis
+        note: OF Num
       portal_order_item:
         product_uuid: Article
       portal_product:
@@ -308,7 +308,7 @@ fr:
         operation: Opération
         order: Commande
         packaging: Carton
-        packaging_quantity: Quantité du carton
+        packaging_quantity: Quantité par carton
         performance: Performance
         piece: Pièce
         product: Article
@@ -318,6 +318,7 @@ fr:
         quantity_validation: La quantité ne peut pas être une banque & sans formule de quantité !
         shift: Poste de travail
         start_date: Date Début
+        total_packaging_quantity: Quantité des cartons
         total_qty: Qté totale
         total_weight: poids total
         total_weight_with_unit: poids total (en kg)
@@ -2555,7 +2556,7 @@ fr:
         back: Retour
         choose_collaborator: Choisir un collaborateur
         needed_material: Articles nécessaires
-        start_production: Lancer Production par Incrémention
+        start_production: Incrémenter Production
         stop_this_production: Arrêter cette production
         tooltip:
           cancel_production: Annuler/Arrêter la Production

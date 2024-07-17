@@ -318,6 +318,7 @@ pt:
         quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
         shift: Camada
         start_date: Data de início
+        total_packaging_quantity: Quantidade de embalagens
         total_qty: Quantidade total
         total_weight: peso total
         total_weight_with_unit: peso total (em kg)

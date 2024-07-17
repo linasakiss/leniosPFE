@@ -318,6 +318,7 @@ de:
         quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
         shift: Schicht
         start_date: Datum Beginn
+        total_packaging_quantity: Verpackungsmenge
         total_qty: Menge (Gesamt)
         total_weight: Gesamtgewicht
         total_weight_with_unit: Gesamtgewicht (in kg)

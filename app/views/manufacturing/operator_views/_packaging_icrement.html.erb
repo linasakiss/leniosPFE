@@ -5,18 +5,20 @@
    
     <div class="input-field">
       <%= f.label t('.packaging_quantity') %>
-      <%= f.number_field :packaging_quantity, value: @last_production.packaging_quantity, id: 'count_field' %>
+<%= f.number_field :packaging_quantity, value: @last_production.packaging_quantity.to_i, id: 'count_field', class: 'text-5xl' %>
     </div>
     <% elsif @quantity_type == 'Piece' %>
     <div class="input-field">
       <%= f.label t('activerecord.attributes.production.quantity') %>
-      <%= f.number_field :quantity, value: @last_production.quantity, id: 'count_field' %>
+      <%= f.number_field :quantity, value: @last_production.quantity.to_i, id: 'count_field' %>
     </div>
   <% end %>
 
 
     <div class="actions">
-      <%= f.submit '+', class: 'bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded', data: { turbo: false } %>
+      <%= link_to '-', update_production_decriment_operator_view_path(@machine, @last_production), method: :put, class: 'text-white bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded gap-x-8 ', data: { turbo: false } %>
+
+      <%= f.submit '+', class: 'bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded gap-x-8', data: { turbo: false } %>
     </div>
   <% end %>
 

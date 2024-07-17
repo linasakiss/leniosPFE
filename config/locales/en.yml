@@ -318,6 +318,7 @@ en:
         quantity_validation: Quantity Validation
         shift: Shift
         start_date: Start Date
+        total_packaging_quantity: Total packagings quantity
         total_qty: Total Qty
         total_weight: total weight
         total_weight_with_unit: total weight (in kg)

@@ -70,18 +70,21 @@
                       <% if @area.settings[field.internal_name].present? %>
                         <% if @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 %>
                           <div class="input-field">
-                            <%= custom_field_input(f, field) %>
+                            <%= custom_field_input(f, field, @production.try(field.internal_name.to_sym)) %>
                           </div>
                         <% end %>
                       <% end %>
                     <% end%>
                   </div>
                 <% else %>
-                  <% @custom_properties.each do |field| %>
-                    <div class="input-field">
-                      <%= custom_field_input(f, field) %>
-                    </div>
-                  <% end%>
+                  <div class="grid grid-cols-3 gap-4">
+
+                    <% @custom_properties.each do |field| %>
+                      <div class="input-field">
+                        <%= custom_field_input(f, field, @production.try(field.internal_name.to_sym)) %>
+                      </div>
+                    <% end%>
+                  </div>
                 <% end %>
               </div>
           </li>

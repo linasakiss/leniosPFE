@@ -541,6 +541,7 @@ Rails.application.routes.draw do
           put 'create_production_increment', to: 'operator_views#create_production_increment', as: :create_production_increment
           put 'close_production_increment/:production_id', to: 'operator_views#close_production_increment', as: :close_production_increment
           put 'update_production_increment/:production_id', to: 'operator_views#update_production_increment', as: :update_production_increment
+          put 'update_production_decriment/:production_id', to: 'operator_views#update_production_decriment', as: :update_production_decriment
           get 'new_production_increment/:workorder_id', to: 'operator_views#new_production_increment', as: :new_production_increment
         end
       end
