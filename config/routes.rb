@@ -445,6 +445,7 @@ Rails.application.routes.draw do
           put 'set_to_stocked'
           put 'set_to_delivered'
           put 'set_to_archived'
+          get 'history'
         end
         collection do
           get 'board'
@@ -452,6 +453,8 @@ Rails.application.routes.draw do
           get 'production_orders'
           get 'delivered_orders'
           get 'pending_orders'
+          get '/deleted_orders', to: 'orders#deleted_orders', as: :deleted_orders
+          get '/deleted_order', to: 'orders#deleted_order', as: :deleted_order
         end
       end
     end

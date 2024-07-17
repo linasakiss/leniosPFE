@@ -217,6 +217,7 @@ de:
         operator: Operator
         to: Zu
       order:
+        action: Aktion
         beautiful_number: Nummer
         customer: Kunde
         delivery_geolocation: Localisation de livraison
@@ -895,6 +896,8 @@ de:
       operators:
         import_operators: Importieren
         index: Betreiber
+      order:
+        history: History
       orders:
         board: Bestellungen
         edit: Bearbeiten
@@ -903,6 +906,7 @@ de:
         new: Neue Bestellung
         new_internal: Innenauftrag hinzufügen
       portals:
+        deleted_orders: Gelöschte Aufträge
         deleted_portal_products: Gelöschte Portalprodukte
         deleted_portals: Verwijderde portalen
         deleted_portals_user: Verwijderde portals gebruiker
@@ -2961,6 +2965,7 @@ de:
       board:
         add_order: Neue Bestellung hinzufügen
         delivered: Geliefert
+        destroyed_order: Destroyed order
         display_in_production_board: In der Produktion einblenden ?
         in_production: In der Produktion
         in_warehouses: Auf Lager
@@ -2980,6 +2985,7 @@ de:
         archived: Archiviert
         client: Klient
         delivered: Geliefert
+        destroyed_order: Gelöschte Aufträge
         filter: filtert
         import_orders: Import orders
         no_orders: Keine Bestellungen gefunden. Fügen Sie zuerst eine Bestellung hinzu.
@@ -3018,6 +3024,8 @@ de:
         productions: Produktionen
         receptions: Empfänge
         workorders: Fertigungsaufträge
+      order_table:
+        delete_confirmation: Sind Sie sicher, dass Sie diese Bestellung löschen können? Alle Produktions- und Lieferberichte werden gelöscht.
       orders_with_portal:
         portal: Portal
         waiting: Ausstehend

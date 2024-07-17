@@ -5,6 +5,8 @@ class Order < ApplicationRecord
 
   store :data, coder: JSON
 
+  has_paper_trail
+
   set_sortable :sort
 
   belongs_to :company, optional: true

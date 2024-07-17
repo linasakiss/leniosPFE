@@ -6,7 +6,10 @@
 <%= content_for :container_fluid do %>use container fluid<% end %>
 
 <% content_for :subnav do %>
-  <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add' %>
+    <div class="grid grid-cols-2">
+      <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add' %>
+      <%= render 'partials/subnav_link', path: deleted_orders_orders_path(@id), text: t('.destroyed_order'), icon_key: 'delete' %>
+    </div>
 <% end %>
 
 <div class="panel">

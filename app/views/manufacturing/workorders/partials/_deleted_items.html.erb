@@ -1,9 +1,8 @@
-<div class= "panel">
+<div class="panel">
   <div class="panel-body">
     <div class="modal-content">
       <div class="container center-align">
-
-      <table>
+        <table>
           <thead>
             <tr>
               <th><%= t('.name') %></th>
@@ -16,16 +15,18 @@
           <tbody>
             <% deleted_items.each do |item| %>
               <tr>
-                <td>
+                 <td>
                   <% if obj == :name %>
                     <% value = item.reify.name %>
+                  <% elsif obj == :customized_number %>
+                    <%= item.reify.customized_number %>
                   <% elsif obj == :number %>
                     <%= item.reify.beautiful_name%>
                   <% elsif obj.present? && item.reify.respond_to?(obj) %>
                     <% value = item.reify.send(obj)&.name %>
                   <% elsif item.reify.user.email && obj == :email %>
                     <%= item.reify.user.email%>
-                  <% else %>
+                  <%else %>
                     <%= 'N/A' %>
                   <% end %>
                     <%= value %>
@@ -33,7 +34,10 @@
                 <td><%= item.created_at.strftime("%d/%m/%Y %H:%M") %></td>
                 <td><%= item.event %></td>
                 <td><%= item.whodunnit %></td>
-                <td><%= link_to t('.view_history'), send(path, id: item.reify.id, version_id: item.id ),  class: 'btn history-link', id: 'history' %></td>
+                <td>
+                  <%= link_to t('.view_history'), send(path, id: item.reify.id, version_id: item.id), class: 'btn history-link', id: 'history' %>
+                </td>
+              </tr>
             <% end %>
           </tbody>
         </table>

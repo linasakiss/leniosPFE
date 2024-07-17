@@ -217,6 +217,7 @@ fr:
         operator: Opérateur
         to: à
       order:
+        action: Action
         beautiful_number: Numéro
         customer: Client
         delivery_geolocation: Localisation de livraison
@@ -895,6 +896,8 @@ fr:
       operators:
         import_operators: Importer
         index: Opérateurs
+      order:
+        history: Historique
       orders:
         board: Tableaux De Commandes
         edit: Modifier
@@ -903,6 +906,7 @@ fr:
         new: Nouvelle Commande
         new_internal: Ajouter Commande interne
       portals:
+        deleted_orders: Deleted orders
         deleted_portal_products: Produits de portail supprimés
         deleted_portals: Portails supprimés
         deleted_portals_user: Utilisateur de portails supprimé
@@ -2961,6 +2965,7 @@ fr:
       board:
         add_order: Ajouter une nouvelle commande
         delivered: Livrée
+        destroyed_order: Destroyed order
         display_in_production_board: Afficher à la production?
         in_production: En Production
         in_warehouses: En Stock
@@ -2980,6 +2985,7 @@ fr:
         archived: Archivé
         client: Client
         delivered: Livré
+        destroyed_order: Ordre supprimer
         filter: Filtres
         import_orders: Importer des commandes
         no_orders: Aucune commande trouvée. Ajouter les commandes en premier.
@@ -3018,6 +3024,8 @@ fr:
         productions: Productions
         receptions: Réceptions
         workorders: Ordres de Fabrication
+      order_table:
+        delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
       orders_with_portal:
         portal: Portail
         waiting: En Attente

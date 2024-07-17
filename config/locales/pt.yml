@@ -217,6 +217,7 @@ pt:
         operator: Operador
         to: Para
       order:
+        action: açãos
         beautiful_number: Número
         customer: Cliente
         delivery_geolocation: Local de entrega
@@ -895,6 +896,8 @@ pt:
       operators:
         import_operators: Importar
         index: operadores
+      order:
+        history: História
       orders:
         board: Painéis de controle
         edit: Editar
@@ -903,6 +906,7 @@ pt:
         new: Nova ordem
         new_internal: Adicionar pedido interno
       portals:
+        deleted_orders: Deleted orders
         deleted_portal_products: Produtos do portal eliminados
         deleted_portals: Portais eliminados
         deleted_portals_user: Utilizador dos portais eliminado
@@ -2961,6 +2965,7 @@ pt:
       board:
         add_order: Adicionar um novo pedido
         delivered: Libré
+        destroyed_order: Ordem destruída
         display_in_production_board: Mostrar na produção?
         in_production: Em produção
         in_warehouses: Em estoque
@@ -2980,6 +2985,7 @@ pt:
         archived: Arquivado
         client: Cliente
         delivered: Entregue
+        destroyed_order: Destroyed order
         filter: Filtros
         import_orders: Import orders
         no_orders: Nenhum comando encontrado. Adicione comandos primeiro.
@@ -3018,6 +3024,8 @@ pt:
         productions: Produções
         receptions: Recepções
         workorders: Ordens de Fabricação
+      order_table:
+        delete_confirmation: Tem a certeza de que pretende apagar esta encomenda? Todos os relatórios de produção e de entrega serão apagados.
       orders_with_portal:
         portal: Portão
         waiting: Pendente

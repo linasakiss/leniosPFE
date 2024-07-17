@@ -36,6 +36,7 @@
   <%# ORDERED / OVERVIEW  %>
   <div id="tab-<%= order.id %>-1">
     <div class="row">
+      <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
       <%= link_to icon('edit', 'left') + t('.edit_order'), edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
     </div>
     <table class="responsive-table centered">

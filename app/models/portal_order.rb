@@ -7,6 +7,8 @@ class PortalOrder < ApplicationRecord
 
   enum status: { 'cart' => 0, 'draft' => 1, 'submitted' => 2, 'confirmed' => 3, 'received' => 4, 'rejected' => 5, 'archived' => 6 }
 
+  has_paper_trail
+
   store_attributes :data do
     stocked Boolean, default: false
   end

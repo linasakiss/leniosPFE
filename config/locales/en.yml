@@ -217,6 +217,7 @@ en:
         operator: Operator
         to: To
       order:
+        action: Action
         beautiful_number: Number
         customer: Customer
         delivery_geolocation: Delivery Geolocation
@@ -895,6 +896,8 @@ en:
       operators:
         import_operators: Import
         index: Operators
+      order:
+        history: History
       orders:
         board: Orders Board
         edit: Edit
@@ -903,6 +906,7 @@ en:
         new: New order
         new_internal: Add Internal Order
       portals:
+        deleted_orders: Deleted orders
         deleted_portal_products: Deleted portal products
         deleted_portals: Deleted portals
         deleted_portals_user: Deleted portals user
@@ -2961,6 +2965,7 @@ en:
       board:
         add_order: Add a new order
         delivered: Delivered
+        destroyed_order: Destroyed order
         display_in_production_board: Show in production board?
         in_production: In production
         in_warehouses: In stock
@@ -2980,6 +2985,7 @@ en:
         archived: Archived
         client: Client
         delivered: Delivered
+        destroyed_order: Destroyed order
         filter: Filters
         import_orders: Import orders
         no_orders: No order found. Add a new order first.
@@ -3018,6 +3024,8 @@ en:
         productions: Productions
         receptions: Receptions
         workorders: Manufacturing Orders
+      order_table:
+        delete_confirmation: Are you sure you want to delete this order? All production and delivery reports will be deleted.
       orders_with_portal:
         portal: Portals
         waiting: Pending

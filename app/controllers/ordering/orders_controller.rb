@@ -2,9 +2,13 @@ module Ordering
   class OrdersController < OrderingController
     extend AsyncView::Action
 
-    before_action :set_order, except: %w[index new create board new_internal pending_orders production_orders delivered_orders]
-
+    before_action :set_order, except: %i[index deleted_orders deleted_order new create board new_internal pending_orders production_orders delivered_orders]
     before_action :decorate_order, only: %i[show edit update]
+    before_action :set_paper_trail_whodunnit
+
+    def user_for_paper_trail
+      current_user.email
+    end
 
     def pending_orders
       @pending_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc, duedate: :asc).where(step: 'pending')
@@ -83,6 +87,21 @@ module Ordering
         @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
         render :new, alert: t('users.sessions.order_alert')
       end
+    end
+
+    def history
+      @versions = @order.versions.reverse
+    end
+
+    def deleted_orders
+      @deleted_orders = PaperTrail::Version.where(item_type: 'Order', event: 'destroy')
+      @portal_orders = @deleted_orders.map(&:reify)
+    end
+
+    def deleted_order
+      version = PaperTrail::Version.find(params[:version_id])
+      @portal_order = version.reify
+      @versions = @portal_order.versions
     end
 
     def destroy

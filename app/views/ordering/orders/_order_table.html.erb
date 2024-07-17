@@ -12,7 +12,10 @@
       <td><%= order.custom_properties[custom_property.internal_name] %></td>
     <% end %>
   <% end %>
-  <%=  %>
+  <td>
+    <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
+    <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2"%>
+  </td>
   <td>
     <% if order.step == "archived" %>
       <%= link_to set_to_delivered_order_path(order), method: :put, remote: true, class: "unarchive_#{order.id}" do %>
@@ -22,4 +25,5 @@
       <% end %>
     <% end %>
   </td>
+
 </tr>
