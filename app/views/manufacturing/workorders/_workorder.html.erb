@@ -156,7 +156,6 @@
     <% else %>
       <% if workorder.machine.blank? %>
         <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put, class: 'relative mt-16'}) do |f| %>
-        <%= turbo_frame_tag 'workorder_operations', data: { controller: 'navigate' } do %>
             <% @users ||= users %>
             <div class="input-field w-100">
               <i class="material-icons prefix">person</i>
@@ -165,13 +164,14 @@
             <% if params[:operation_id].presence %>
             <% workorder = @workorder %>
             <% end %>
+          <%= turbo_frame_tag 'workorder_operations', data: { controller: 'navigate' } do %>
             <div class="input-field">
               <i class="material-icons prefix">assignment</i>
               <%= f.collection_select :operation_id, workorder.product&.operations&.where.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_operation'), selected: (params[:operation_id].presence || workorder.current_operation_id) }, required: true, data: { action: 'change->navigate#to', url: production_board_path(workorder), param_key: 'operation_id' }  %>
             </div>
             <div class="input-field">
               <i class="material-icons prefix">settings_applications</i>
-              <%= f.collection_select :machine_id, (params[:operation_id].presence ? @operation_machines : (workorder.current_operation&.machines.presence || @operation_machines)), :id, :name, { prompt: t('.choose_machine') }, required: true %>
+              <%= f.collection_select :machine_id, (params[:operation_id].presence ? @operation_machines : (workorder.current_operation&.machines.presence || Machine.undeleted_machine)), :id, :name, { prompt: t('.choose_machine') }, required: true %>
             </div>
           <% end %>
           <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>

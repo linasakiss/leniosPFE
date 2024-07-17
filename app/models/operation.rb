@@ -7,6 +7,7 @@ class Operation < ApplicationRecord
   has_many :machines, through: :operations_machines
   has_many :operation_quality_controls, dependent: :destroy
   has_many :quality_checks, dependent: :destroy
+  has_many :productions, dependent: :restrict_with_error
   has_one_attached :document
 
   validates :name, presence: true
@@ -119,6 +120,9 @@ class Operation < ApplicationRecord
       handle_quality_control_operation_destroy
     elsif operation_type != 'quality_control' && !production_quality_id.nil?
       handle_non_quality_control_operation_destroy
+      handle_current_operation_destroy
+    else
+      handle_current_operation_destroy
     end
   end
 
@@ -133,5 +137,9 @@ class Operation < ApplicationRecord
     quality_control_operation.update_columns(production_operation_id: nil)
     update(production_quality_id: nil)
     quality_control_operation&.destroy
+  end
+
+  def handle_current_operation_destroy
+    Workorder.all.find_each { |wo| wo.update_column(:data, wo.data.merge(current_operation_id: nil)) if wo.current_operation_id == id }
   end
 end

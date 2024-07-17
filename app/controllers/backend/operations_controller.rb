@@ -92,7 +92,8 @@ module Backend
           format.json { head :no_content }
         end
       else
-        format.html { redirect_to products_navigator_path(@product), alert: @operation.errors.full_messages }
+        @operation.errors.each { |error| flash[:error] = error.full_message }
+        redirect_to products_navigator_path(params[:parent_product_id], bom_id: params[:parent_bom_id], anchor: 'product-structure')
       end
     end
 

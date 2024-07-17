@@ -20,7 +20,7 @@
           <%= link_to edit_operation_quality_control_product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat btn-small float-right edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
             <i class="material-icons">edit</i>
           <% end %>
-          <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
+          <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('.confirm_delete'), turbo: false }, method: :delete, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
             <i class="material-icons">delete</i>
           <% end %>
         <% end %>
@@ -91,7 +91,7 @@
             <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
               <i class="material-icons">edit</i>
             <% end %>
-            <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
+            <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('.confirm_delete'), turbo: false }, method: :delete , class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
               <i class="material-icons">delete</i>
             <% end %>
       <% end %>

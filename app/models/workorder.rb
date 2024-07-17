@@ -98,7 +98,8 @@ class Workorder < ApplicationRecord
   end
 
   def current_operation
-    product.operations.find(current_operation_id) if current_operation_id
+    workorder_operation = Operation.find_by(id: current_operation_id)
+    product.operations.where.not(operation_type: 'quality_control').find(current_operation_id) if workorder_operation
   end
 
   def assign_current_operation
