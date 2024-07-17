@@ -9,7 +9,7 @@
         <div class="p-1 pb-0 pt-0 text-center ">
           <div class= "p-2 text-xs overflow-x-auto h-10">
             <% duedate = workorder&.duedate || workorder&.order&.duedate  %>
-            <% if workorder.estimated_finish_datetime && duedate && workorder.estimated_finish_datetime > duedate && !workorder.completed? %>
+            <% if workorder.estimated_finish_datetime && duedate && workorder.estimated_finish_datetime > duedate.end_of_day && !workorder.completed? %>
             <div class="p-1 px-q text-xs uppercase bg-red-400 text-white font-bold rounded-xl">
               <%= t('.delayed') %>
             </div>
