@@ -2551,7 +2551,6 @@ fr:
         back: Retour
         choose_collaborator: Choisir un collaborateur
         needed_material: Articles nécessaires
-        product_name: Désignation Article
         start_production: Lancer Production par Incrémention
         stop_this_production: Arrêter cette production
         tooltip:

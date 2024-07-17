@@ -2551,7 +2551,6 @@ en:
         back: Back
         choose_collaborator: Choose collaborator
         needed_material: Necessary items
-        product_name: Product name
         start_production: Start production
         stop_this_production: Start Increment Production
         tooltip:

@@ -5,12 +5,12 @@
    
     <div class="input-field">
       <%= f.label t('.packaging_quantity') %>
-      <%= f.number_field :packaging_quantity, value: @last_production.packaging_quantity, id: 'packaging_count_field' %>
+      <%= f.number_field :packaging_quantity, value: @last_production.packaging_quantity, id: 'count_field' %>
     </div>
     <% elsif @quantity_type == 'Piece' %>
     <div class="input-field">
       <%= f.label t('activerecord.attributes.production.quantity') %>
-      <%= f.number_field :quantity, value: @last_production.quantity %>
+      <%= f.number_field :quantity, value: @last_production.quantity, id: 'count_field' %>
     </div>
   <% end %>
 
@@ -25,3 +25,19 @@
   <%= link_to icon('edit'), edit_production_operator_view_path(@machine, @last_production), remote: true, class: 'modal-trigger btn-floating blue accent-2 m-4', "data-target": "production-modal" %>
   <%= link_to icon('check', 'text-green-500'), close_production_increment_operator_view_url(@machine,@last_production), method: :put, class: 'btn-floating green accent-4 m-4', "data-target": "production-modal" %>
 </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('workorder_form');
+    const packagingCountField = document.getElementById('count_field');
+    const initialPackagingCount = parseInt(packagingCountField.value);
+
+    form.addEventListener('submit', (event) => {
+      const currentValue = parseInt(packagingCountField.value);
+
+      if (currentValue === initialPackagingCount) {
+        packagingCountField.value = currentValue + 1;
+      }
+    });
+  });
+</script>

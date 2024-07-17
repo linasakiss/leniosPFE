@@ -49,9 +49,12 @@ export default class extends Controller {
     }
 
     if (countId && countProd && countLastProd) {
+      var duration = (countProd - countLastProd) > 40 ? 5 : 65;
+      duration = (countProd - countLastProd) === 1 ? 1 : duration;
+
       const options2 = {
         startVal: parseFloat(countLastProd),
-        duration: 65,
+        duration: duration,
       };
       const countupProduction2 = new CountUp(countId, parseFloat(countProd), options2);
       if (!countupProduction2.error) {
