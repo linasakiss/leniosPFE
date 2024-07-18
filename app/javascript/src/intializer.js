@@ -68,53 +68,10 @@ $('.collapsible').collapsible();
     $('.datepicker').datepicker();
   });
 
-  var SmartScanBatchInputField = document.getElementById('smart-scan-field-operator_view');
-  if (SmartScanBatchInputField) {
-    SmartScanBatchInputField.readOnly = true;
-    SmartScanBatchInputField.focus();
-    setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
-  }
-  var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
-
-  if (BatchsmartScanField) {
-    BatchsmartScanField.addEventListener("input", function() {
-      try {
-        var data = JSON.parse(BatchsmartScanField.value);
-        var batch_number = data.lot;
-        var product_id = data.product_id;
-  
-        document.getElementById('batch_product-' + product_id).scrollIntoView({ behavior: 'smooth' });
-        console.log(batch_number);
-        select_field_value(('batch_allocated_product-' + product_id), batch_number);
-  
-        fetch('/iterations/' + BatchsmartScanField.getAttribute('data-iteration-id') + '/check_previous_allocations?component_id=' + product_id)
-          .then(response => {
-            if (!response.ok) {
-              throw new Error('Network response was not ok');
-            }
-            return response.json();
-          })
-          .then(responseData => {
-            if (responseData === false) {
-              BatchsmartScanField.value = '';
-              alert("Order Not Respected!");
-            } else {
-              var scannedProductId = JSON.parse(BatchsmartScanField.value).product_id;
-  
-              document.getElementById('batch-product-' + scannedProductId).classList.remove('hidden');
-              document.getElementById('verify_weight_submit-' + scannedProductId).click();
-            }
-            console.log('Response:', responseData);
-          })
-          .catch(error => {
-            console.error('There was a problem with the fetch operation:', error.message);
-          });
-  
-      } catch (e) {
-        console.error('Error parsing JSON:', e.message);
-      }
-    });
-  }
+  // auto click on scanner text input field
+  batch_scan_input_field_focus();
+  // scroll and select batch (operator view)
+  batch_smart_scan_operator_view();
   
   
 
@@ -168,55 +125,10 @@ $("i.edit-chracteristic").click(function(){
   );
 
   // auto click on scanner text input field
-  var SmartScanBatchInputField = document.getElementById('smart-scan-field-operator_view');
-  if (SmartScanBatchInputField) {
-    SmartScanBatchInputField.readOnly = true;
-    SmartScanBatchInputField.focus();
-    setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
-  }
+  batch_scan_input_field_focus();
 
   // scroll and select batch (operator view)
-  var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
-
-  if (BatchsmartScanField) {
-    BatchsmartScanField.addEventListener("input", function() {
-      try {
-        var data = JSON.parse(BatchsmartScanField.value);
-        var batch_number = data.lot;
-        var product_id = data.product_id;
-  
-        document.getElementById('batch_product-' + product_id).scrollIntoView({ behavior: 'smooth' });
-        console.log(batch_number);
-        select_field_value(('batch_allocated_product-' + product_id), batch_number);
-  
-        fetch('/iterations/' + BatchsmartScanField.getAttribute('data-iteration-id') + '/check_previous_allocations?component_id=' + product_id)
-          .then(response => {
-            if (!response.ok) {
-              throw new Error('Network response was not ok');
-            }
-            return response.json();
-          })
-          .then(responseData => {
-            if (responseData === false) {
-              BatchsmartScanField.value = '';
-              alert("Order Not Respected!");
-            } else {
-              var scannedProductId = JSON.parse(BatchsmartScanField.value).product_id;
-  
-              document.getElementById('batch-product-' + scannedProductId).classList.remove('hidden');
-              document.getElementById('verify_weight_submit-' + scannedProductId).click();
-            }
-            console.log('Response:', responseData);
-          })
-          .catch(error => {
-            console.error('There was a problem with the fetch operation:', error.message);
-          });
-  
-      } catch (e) {
-        console.error('Error parsing JSON:', e.message);
-      }
-    });
-  }
+  batch_smart_scan_operator_view();
 
   $('.dropdown-trigger').dropdown();
 
@@ -243,7 +155,6 @@ MaterialDateTimePicker.create($('#datetime'));
 document.addEventListener("turbo:frame-load", function (e) {
 MaterialDateTimePicker.create($('#datetime'));
 
-
 });
 
 function select_field_value(field_id, value) {
@@ -254,6 +165,65 @@ function select_field_value(field_id, value) {
     field.val(optionToSelect.val());
     field.trigger('change');
     field.parent().addClass('valid');
+  }
+}
+
+function batch_smart_scan_operator_view() {
+  var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
+
+  if (BatchsmartScanField) {
+    BatchsmartScanField.addEventListener("input", function() {
+      // prevent twice scan
+      if (BatchsmartScanField.value.includes('{') && BatchsmartScanField.value.includes('}')) {
+        BatchsmartScanField.disabled = true;
+      }
+      try {
+        var data = JSON.parse(BatchsmartScanField.value);
+        var batch_number = data.lot;
+        var product_id = data.product_id;
+
+        document.getElementById('batch_product-' + product_id).scrollIntoView({ behavior: 'smooth' });
+        console.log(batch_number);
+        select_field_value(('batch_allocated_product-' + product_id), batch_number);
+
+        fetch('/iterations/' + BatchsmartScanField.getAttribute('data-iteration-id') + '/check_previous_allocations?component_id=' + product_id)
+          .then(response => {
+            if (!response.ok) {
+              throw new Error('Network response was not ok');
+            }
+            return response.json();
+          })
+          .then(responseData => {
+            if (responseData === false) {
+              BatchsmartScanField.disabled = false;
+              batch_scan_input_field_focus();
+              BatchsmartScanField.value = '';
+              alert("Order Not Respected!");
+            } else {
+              var scannedProductId = JSON.parse(BatchsmartScanField.value).product_id;
+
+              document.getElementById('batch-product-' + scannedProductId).classList.remove('hidden');
+              document.getElementById('verify_weight_submit-' + scannedProductId).click();
+            }
+            console.log('Response:', responseData);
+          })
+          .catch(error => {
+            console.error('There was a problem with the fetch operation:', error.message);
+          });
+
+      } catch (e) {
+        console.error('Error parsing JSON:', e.message);
+      }
+    });
+  }
+}
+
+function batch_scan_input_field_focus(){
+  var SmartScanBatchInputField = document.getElementById('smart-scan-field-operator_view');
+  if (SmartScanBatchInputField) {
+    SmartScanBatchInputField.readOnly = true;
+    SmartScanBatchInputField.focus();
+    setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
   }
 }
 

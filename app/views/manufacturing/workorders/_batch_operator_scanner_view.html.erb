@@ -1,0 +1,74 @@
+<div class="panel full-height-scrollable-column">
+  <% if @allocated_product&.errors&.any? %>
+    <div id="error_explanation">
+      <ul>
+        <% @allocated_product&.errors&.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="flex justify-between items-center">
+    <div id="settings-modal" class="fixed inset-y-0 left-0 mt-6 pt-8 items-start justify-start bg-black bg-opacity-50 hidden">
+      <div class="bg-white p-4 rounded-lg shadow-lg w-64 mt-4 ml-4">
+        <% machine = @workorder.machine %>
+        <%= form_with(model: machine, url: update_default_scale_machine_path(machine), method: :patch) do |form| %>
+          <div class="text-right">
+            <button type="button" class="text-gray-600 hover:text-gray-900" id="close-modal">&times;</button>
+          </div>
+          <div class="mt-4">
+            <%= form.collection_select :default_scale_id, @scales, :id, :name, { prompt: true, selected: machine.default_scale_id }, class: "select2 browser-default", id: 'scales_select' %>
+          </div>
+          <div class="mt-4">
+            <%= form.submit t('.save'), class: "btn btn-primary w-full", data: { turbo: false } %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="action-box pt-2 pl-2">
+      <button class="btn-floating waves-effect waves-light blue right" id="settings-btn">
+        <%= icon('settings') %>
+      </button>
+    </div>
+    <%= link_to production_operator_scanner_manufacturing_workorder_path(@workorder) do %>
+      <div class="flex-1 flex flex-col items-center">
+        <div class="text-center flex-1">
+          <%= @workorder.product.name %>
+        </div>
+        <% current_iteration_number = @workorder.iterations.pluck(:id).index(@workorder.current_iteration_id).to_i + 1 %>
+        <div class="text-xl text-teal-700 bg-gray-100 py-1 px-4 rounded">
+          <%= "#{current_iteration_number} / #{@workorder.iterations.count}" %>
+        </div>
+      </div>
+    <% end %>
+
+    <% unless @is_last_iteration %>
+      <div class="">
+        <%= link_to icon('add_circle_outline'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-green-500 m-4 pulse" %>      
+      </div>
+    <% end %>
+    </div>
+
+    <div class="panel-body">
+      <div id="smart-scanner" class="input-field my-1">
+        <%= label_tag :smart_scan %>
+        <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view', data: { iteration_id: @workorder.current_iteration_id }, autofocus: true %>
+      </div>
+      <div class="p-0" id="planning-panel">
+        <% if @workorder.product.default_bom&.associations&.count&.zero? %>
+          <%= component :alert do %>
+            <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product), class: 'blue-text' %>
+          <% end %>
+        <% else %>
+          <% @workorder.product.default_bom&.associations&.order(order: :asc)&.includes(component: { operations: { operations_machines: :machine } })&.order('products.is_semi_finished')&.each do |association| %>
+            <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+
+    <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), workorder_iteration_manufacturing_workorder_path(@workorder), class: 'ml-4' %>
+  
+  </div>

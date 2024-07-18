@@ -2720,6 +2720,8 @@ en:
         back: Back
       add_production:
         success: Production report successfully added
+      batch_operator_scanner_view:
+        save: Save Default Scale
       create:
         notice: M.O Created successfully!
       create_internal_order:
@@ -2837,7 +2839,6 @@ en:
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
       production_operator_scanner:
         back: Back
-        save: Save Default Scale
       schedule_workorder:
         aps_board: timeline
       schedule_workorder_allocate:

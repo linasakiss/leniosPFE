@@ -72,15 +72,19 @@ $(document).ready(function(){
 
   if (BatchsmartScanField) {
     BatchsmartScanField.addEventListener("input", function() {
+      // prevent twice scan
+      if (BatchsmartScanField.value.includes('{') && BatchsmartScanField.value.includes('}')) {
+        BatchsmartScanField.disabled = true;
+      }
       try {
         var data = JSON.parse(BatchsmartScanField.value);
         var batch_number = data.lot;
         var product_id = data.product_id;
-  
+
         document.getElementById('batch_product-' + product_id).scrollIntoView({ behavior: 'smooth' });
         console.log(batch_number);
         select_field_value(('batch_allocated_product-' + product_id), batch_number);
-  
+
         fetch('/iterations/' + BatchsmartScanField.getAttribute('data-iteration-id') + '/check_previous_allocations?component_id=' + product_id)
           .then(response => {
             if (!response.ok) {
@@ -90,11 +94,13 @@ $(document).ready(function(){
           })
           .then(responseData => {
             if (responseData === false) {
+              BatchsmartScanField.disabled = false;
+              batch_scan_input_field_focus();
               BatchsmartScanField.value = '';
               alert("Order Not Respected!");
             } else {
               var scannedProductId = JSON.parse(BatchsmartScanField.value).product_id;
-  
+
               document.getElementById('batch-product-' + scannedProductId).classList.remove('hidden');
               document.getElementById('verify_weight_submit-' + scannedProductId).click();
             }
@@ -103,7 +109,7 @@ $(document).ready(function(){
           .catch(error => {
             console.error('There was a problem with the fetch operation:', error.message);
           });
-  
+
       } catch (e) {
         console.error('Error parsing JSON:', e.message);
       }

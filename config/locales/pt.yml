@@ -2720,6 +2720,8 @@ pt:
         back: Voltar
       add_production:
         success: Relatório de produção adicionado com sucesso
+      batch_operator_scanner_view:
+        save: Guardar a escala predefinida
       create:
         notice: O.F Criado com sucesso!
       create_internal_order:
@@ -2837,7 +2839,6 @@ pt:
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
       production_operator_scanner:
         back: Voltar
-        save: Guardar a escala predefinida
       schedule_workorder:
         aps_board: Linha do tempo
       schedule_workorder_allocate:

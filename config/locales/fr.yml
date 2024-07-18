@@ -2720,6 +2720,8 @@ fr:
         back: Retour
       add_production:
         success: Rapport de Production a été ajouté avec succés
+      batch_operator_scanner_view:
+        save: Sauvegarder
       create:
         notice: O.F Créé avec succés!
       create_internal_order:
@@ -2837,7 +2839,6 @@ fr:
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       production_operator_scanner:
         back: Retour
-        save: Sauvegardé la balance
       schedule_workorder:
         aps_board: Chronologie
       schedule_workorder_allocate:
