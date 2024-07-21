@@ -53,7 +53,7 @@ $('.collapsible').collapsible();
     $(".select2").select2();
   })
 
-  initializeEventLitenersForOperatorView()
+  initializeEventListenersForOperatorView()
 
 
   $('#allocate-').click();
@@ -86,7 +86,7 @@ document.addEventListener("turbo:load", function() {
 
   $('.tooltipped').tooltip();
   initialize_drag_and_drop();
-  initializeEventLitenersForOperatorView()
+  initializeEventListenersForOperatorView()
   // checkbox toggle div
 
   jQuery(".best_in_place").best_in_place();
