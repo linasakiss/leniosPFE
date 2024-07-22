@@ -3,7 +3,7 @@
     <h4><%= t('.portal_products_list') %></h4>
     <div class="action-box">
         <%= link_to icon('add_circle_outline'), new_portal_product_path(portal_uuid: @portal.uuid), remote: true, class: "btn-floating #{ 'pulse' unless @portal_products.any? }" %>
-        <%= link_to icon('delete'), deleted_products_portal_products_path(portal_uuid: @portal.uuid),  class: "btn-floating" %>
+        <%= link_to icon('delete'), deleted_products_portal_products_path(portal_uuid: @portal.uuid),  class: "btn-floating", id: "protal_products_delete" %>
     </div>
   </div>
   <div class="panel-body">
@@ -27,7 +27,7 @@
               </td>
               <td><%= pp.min_quantity %></td>
               <td><%= pp.max_quantity %></td>
-              <td><%= link_to icon('delete'), portal_product_path(pp, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %></td>
+              <td><%= link_to icon('delete'), portal_product_path(pp, portal_uuid: @portal.uuid), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2", id: "product_delete" %></td>
             <td> <%= link_to icon('history'), history_portal_product_path(pp, portal_uuid: @portal.uuid), class: "btn-floating blue" %> </td>
             </tr>
           <% end %>

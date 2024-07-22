@@ -9,7 +9,6 @@ module PortalCore
       end
 
       def deleted_portal_products
-        @portal = Portal.find_by(uuid: params[:portal_uuid])
         deleted_portal_products_versions = PaperTrail::Version.where(item_type: 'PortalProduct', event: 'destroy')
         @deleted_portal_products = deleted_portal_products_versions.select { |deleted_portal_product| deleted_portal_product.reify if deleted_portal_product.reify.portal_id == @portal.id }
       end
@@ -23,7 +22,6 @@ module PortalCore
         version = PaperTrail::Version.find(params[:version_id])
         @portal_product = version.reify
         @versions = @portal_product.versions
-        @portal = Portal.find_by(uuid: params[:uuid])
         @product = Product.find(params[:id])
       end
 

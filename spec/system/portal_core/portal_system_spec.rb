@@ -85,4 +85,37 @@ RSpec.describe 'Portal System', type: :system, js: true do
       expect(page).to have_text(@current_company.name)
     end
   end
+
+  it 'Delete portal product' do
+    visit '/portals'
+    click_link 'add_circle_outline'
+
+    click_button 'commit'
+    expect(page).to have_text('Pas de client selectionné')
+
+    click_link 'add_circle_outline'
+
+    select @customer.name, from: 'portal[supplier_customer_id]'
+    click_button 'commit'
+    expect(page).to have_text(@customer.name)
+    expect(page).to have_text(15)
+
+    # #Delete products
+    within '.partial_products' do
+      click_link 'add_circle_outline'
+      select @product.name, from: 'portal_product[product_uuid]'
+      click_on "Ajouter l'article au portail"
+      accept_alert do
+        find('#product_delete').click
+      end
+    end
+    expect(page).to have_content("L'article a été retiré du portail")
+    click_link 'protal_products_delete'
+
+    click_link 'history'
+
+    expect(page).to have_text(@product.name)
+    expect(page).to have_text(100)
+    expect(page).to have_text(1000000)
+  end
 end
