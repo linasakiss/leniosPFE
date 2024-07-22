@@ -1,13 +1,36 @@
 module Backend
   class TransactionsController < BackendController
     before_action :check_stock_permissions!
-    before_action :set_warehouse, only: %i[show index new create new_in_place edit update destroy]
+    before_action :set_warehouse, only: %i[show index new create new_in_place edit update destroy history deleted_transaction deleted_transactions]
     before_action :set_transaction_by_product, only: [:show]
     before_action :set_transaction, only: %i[edit update destroy]
     before_action :set_transaction_data, only: %i[new_in_place edit]
     before_action :find_transactorable, only: %i[new create]
     # before_action :transaction_custom_properties, only: %i[new create show edit update]
     before_action :decorate_transaction, only: %i[show edit update]
+    before_action :set_paper_trail_whodunnit
+
+    def user_for_paper_trail
+      current_user.email
+    end
+
+    def deleted_transactions
+      @deleted_transactions = PaperTrail::Version.where(item_type: 'Transaction', event: 'destroy')
+      @transactions = @deleted_transactions.map(&:reify)
+    end
+
+    def history
+      @product = Product.find(params[:id])
+      @transaction = Transaction.find(params[:id])
+      @versions = @transaction.versions.reverse
+    end
+
+    def deleted_transaction
+      @product = Product.find(params[:id])
+      version = PaperTrail::Version.find(params[:version_id])
+      @transaction = version.reify
+      @versions = @transaction.versions
+    end
 
     def index
       @transactions = @warehouse.transactions.includes(:product, :user, :warehouse, :delivery_note, order: [:customer]).ordred.filtred_params(params).paginate(page: params[:page], per_page: 100)

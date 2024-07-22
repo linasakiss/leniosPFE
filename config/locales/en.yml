@@ -954,6 +954,10 @@ en:
         index: Process Locks
       teams:
         index: Model Team
+      transactions:
+        deleted_transactions: Deleted transactions
+        history: History
+        index: Index
       users:
         import_users: import users
         index: Users
@@ -1698,11 +1702,13 @@ en:
         add_stock: Inbound Movement
         confirm: Are you sure to permanently delete this Warehouse?
         delete_warehouse: Delete this Warehouse
+        deleted_transactions: Deleted transactions
         last_transactions: Last stock movements
         link4: List of all Movements
         panel_heading: Warehouse / Store
         search: To research
         stock_exit: Outbound Movement
+        transaction: Transaction
         transfer_stock: Transfer to another stock
         warehouse_text: No movement is recorded on this warehouse. Start by adding a Stock entry.
       update:

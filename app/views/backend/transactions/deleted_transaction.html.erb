@@ -1,0 +1,10 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.transactions.index'), warehouses_path %>
+  <%= bc_link  @warehouse.name, warehouse_path(@warehouse)%>
+  <%= bc_link t('backend.breadcrumb.transactions.deleted_transactions'), deleted_transactions_warehouse_transactions_path %>
+  <%= bc_link "#{@product.name}" %>
+<% end %>
+
+
+<%= render 'manufacturing/workorders/partials/history' , item: @transaction , versions: @versions  %>

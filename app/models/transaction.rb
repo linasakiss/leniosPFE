@@ -37,6 +37,8 @@ class Transaction < ApplicationRecord
   validate :system_lock_stock_postive_quantity
   validate :system_lock_stock_orders_reservation
 
+  has_paper_trail
+
   store_attributes :meta_params do
     batch_sync_link Boolean, default: false
   end

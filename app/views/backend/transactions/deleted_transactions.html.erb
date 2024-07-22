@@ -1,0 +1,8 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.transactions.index'), warehouses_path %>
+  <%= bc_link t('backend.breadcrumb.transactions.deleted_transactions') %>
+<% end %>
+
+<%= render  "manufacturing/workorders/partials/deleted_items", obj: :product , deleted_items: @deleted_transactions , path: :deleted_transaction_warehouse_transactions_path %>
+

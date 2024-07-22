@@ -954,6 +954,10 @@ pt:
         index: Bloqueios de processo
       teams:
         index: Equipa modelo
+      transactions:
+        deleted_transactions: Transacções eliminadas
+        history: Histórico
+        index: Metas
       users:
         import_users: importar usuários
         index: Usuários
@@ -1698,11 +1702,13 @@ pt:
         add_stock: Entrada em estoque
         confirm: Tem certeza de que deseja excluir permanentemente este Armazém?
         delete_warehouse: Excluir este depósito
+        deleted_transactions: Transacções eliminadas
         last_transactions: Últimos movimentos de estoque
         link4: Lista de todas as transações
         panel_heading: Armazém / Loja
         search: Pesquisar
         stock_exit: Fora de estoque
+        transaction: Transacções
         transfer_stock: Transferir para outro estoque
         warehouse_text: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
       update:

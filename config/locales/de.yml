@@ -954,6 +954,10 @@ de:
         index: Prozesssperren
       teams:
         index: Modell-Team
+      transactions:
+        deleted_transactions: Gelöschte Transaktionen
+        history: Verlauf
+        index: Ziele
       users:
         import_users: Benutzer importieren
         index: Benutzer
@@ -1698,11 +1702,13 @@ de:
         add_stock: Eingang ins Lager
         confirm: Möchten Sie dieses Lager wirklich dauerhaft löschen?
         delete_warehouse: Lager löschen
+        deleted_transactions: Gelöschte Transaktionen
         last_transactions: Letzte Lagerbewegungen
         link4: Liste aller Transaktionen
         panel_heading: Lager / Geschäft
         search: Forschen
         stock_exit: Ausverkauft
+        transaction: Transaktionen
         transfer_stock: Umbuchung in ein anderes Lager
         warehouse_text: In diesem Lager wurde keine Bewegung erfasst. Beginnen Sie mit dem Hinzufügen eines Eintrags zum Lager.
       update:

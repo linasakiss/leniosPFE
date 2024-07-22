@@ -226,8 +226,13 @@ Rails.application.routes.draw do
           post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'
         end
         resources :transactions do
+          member do
+            get 'history'
+          end
           collection do
             get 'new_in_place'
+            get 'deleted_transactions', to: 'transactions#deleted_transactions', as: :deleted_transactions
+            get 'deleted_transaction/:id', to: 'transactions#deleted_transaction', as: :deleted_transaction
           end
         end
       end
