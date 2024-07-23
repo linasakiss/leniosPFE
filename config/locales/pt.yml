@@ -1131,6 +1131,10 @@ pt:
         add_downtime_issue: Adicionar tipo de parada
         no_downtime_issue_found: Nenhum tipo de parada encontrado
         panel_heading: Lista de tipos de parada
+      machine_nested:
+        add_config: Adicionar configuração
+        choose_machine: Escolher máquina
+        duration: Duração(Min)
       new:
         panel_heading: Adicionar tipo de parada
       tabs_headers:

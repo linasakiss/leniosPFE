@@ -1131,6 +1131,10 @@ fr:
         add_downtime_issue: Ajouter un Type d’arrêt
         no_downtime_issue_found: Aucun Type d’arrêt Trouvé
         panel_heading: Liste des Types d'arrêt
+      machine_nested:
+        add_config: Ajouter une configuration
+        choose_machine: Choisir une machine
+        duration: Durée(Min)
       new:
         panel_heading: Ajouter un Type d’arrêt
       tabs_headers:

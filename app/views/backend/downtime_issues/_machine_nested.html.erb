@@ -1,0 +1,61 @@
+<div id="fields-for-workorders" class="numerous">
+  <%= f.fields_for :downtime_issue_configs, DowntimeIssueConfig.new, :child_index => 'replace_this' do | form | %>
+    <div class="input-field">
+      <div class="row">
+        <div class="col s7">
+          <%= form.label :machine_id %>
+          <%= form.collection_select :machine_id, Machine.undeleted_machine.all, :id, :name,  { prompt: t('.choose_machine') }, { class: 'head-select browser-default' } %>
+        </div>
+        <div class="col s4">
+          <%= form.label t('.duration') %>
+          <%= form.number_field :duration %>
+        </div>
+        <br><br>
+        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+<div id="workorders">
+  <%= f.fields_for :downtime_issue_configs do |config_form| %>
+    <div class="input-field">
+      <div class="row">
+        <div class="col s7">
+        <%= config_form.label :machine_id %>
+        <%= config_form.collection_select :machine_id, Machine.undeleted_machine.all, :id, :name,  { prompt: t('.choose_machine') }, { class: 'head-select browser-default' } %>
+        </div>
+        <div class="col s4">
+          <%= config_form.label t('.duration') %>
+          <%= config_form.number_field :duration %>
+          <%= config_form.check_box :_destroy, checked: false, class: 'destroy_workorder' %>
+        </div>
+        <br><br>
+        <%= link_to icon('clear'), '#', class: 'numerous-remove grey-text num-remove' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= link_to icon('add', 'left') + t('.add_config'), '#', class: 'btn-flat', id: 'add-to-workorders' %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    Numerous.init({
+      'workorders': {
+        'add': function(form){
+          $('.head-select').select2();
+        },
+        'remove': function(form){
+          $(form).find('input').remove();
+          $('.numerous-remove-field').remove();
+        }
+      }
+    });
+
+    $(".num-remove").on("click", function(e) {
+      $(this).parent().find('.destroy_workorder').prop('checked', true);
+      $(this).closest(".input-field").hide();
+      e.preventDefault();
+    });
+  });
+</script>

@@ -45,11 +45,9 @@ module Manufacturing
       @downtime = @machine.downtimes.new(downtime_params)
       if @downtime.save
         return redirect_to machine_path(@machine) if params[:downtime][:origin] == 'show_machine'
-
         return redirect_to params[:back_url], notice: t('.notice') if params[:back_url].present?
 
         redirect_to production_board_path, notice: t('.notice')
-
       else
         return redirect_to params[:back_url], alert: @downtime.errors.full_messages.join(', ') if params[:back_url].present?
 
@@ -122,7 +120,7 @@ module Manufacturing
     end
 
     def downtime_params
-      params.require(:downtime).permit(:downtime_category_id, :downtime_issue_id, :planned, :end_datetime, :user_id, :note, workorder_ids: []).merge(
+      params.require(:downtime).permit(:downtime_category_id, :parent_downtime_id, :child_downtime_id, :downtime_issue_id, :planned, :end_datetime, :user_id, :note, workorder_ids: []).merge(
         duration: Downtime.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
         origin: params[:downtime][:origin]
       )

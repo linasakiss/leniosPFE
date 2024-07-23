@@ -1131,6 +1131,10 @@ en:
         add_downtime_issue: Add Downtime Issue
         no_downtime_issue_found: No Downtime Issue Found
         panel_heading: List of Downtime Issues
+      machine_nested:
+        add_config: Add configuration
+        choose_machine: Select Machine
+        duration: Duration(Min)
       new:
         panel_heading: Add Downtime Issue
       tabs_headers:

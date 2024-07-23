@@ -16,7 +16,7 @@
     <%= f.label :name %>
     <%= f.text_field :name, value: @downtime_issue&.safe_name %>
   </div>
-  
+
   <style>
     input[type="range"]::-webkit-slider-runnable-track {
       background: linear-gradient(to right, purple 0%, red calc(var(--value) * 1%), green calc(var(--value) * 1%), #9999 100%);
@@ -31,7 +31,7 @@
 
     <input type="range" id="rate" name="downtime_issue[rate]" min="0" max="100" step="1" value="<%= @downtime_issue.rate %>" oninput="updateSliderValue()" style="--value: <%= @downtime_issue.rate %>;">
   </div>
-
+  <%= render 'machine_nested', f: f %>
   <div class="actions">
     <%= f.submit class: "btn" %>
   </div>
@@ -56,7 +56,3 @@
     slider.style.setProperty("--value", selectedValue);
   }
 </script>
-
-
-
-

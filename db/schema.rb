@@ -365,6 +365,16 @@ ActiveRecord::Schema.define(version: 2024_07_12_155908) do
     t.index ["name"], name: "index_downtime_categories_on_name", unique: true
   end
 
+  create_table "downtime_issue_configs", force: :cascade do |t|
+    t.float "duration"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.integer "downtime_issue_id"
+    t.integer "machine_id"
+    t.index ["downtime_issue_id"], name: "index_downtime_issue_configs_on_downtime_issue_id"
+    t.index ["machine_id"], name: "index_downtime_issue_configs_on_machine_id"
+  end
+
   create_table "downtime_issues", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -389,6 +399,8 @@ ActiveRecord::Schema.define(version: 2024_07_12_155908) do
     t.integer "status", default: 0
     t.bigint "downtime_category_id"
     t.jsonb "ot_data", default: {}, null: false
+    t.integer "parent_downtime_id"
+    t.integer "child_downtime_id"
     t.bigint "shift_id"
     t.index ["downtime_category_id"], name: "index_downtimes_on_downtime_category_id"
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"

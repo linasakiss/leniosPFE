@@ -5,6 +5,8 @@ class DowntimeIssue < ApplicationRecord
   enum oee_type: { affecting_availability: 0, affecting_performance: 1 }
   belongs_to :downtime_category, optional: true
   has_many :downtimes, dependent: :nullify
+  has_many :downtime_issue_configs, dependent: :nullify
+  accepts_nested_attributes_for :downtime_issue_configs, reject_if: :all_blank, allow_destroy: true
 
   def safe_name
     translated_slug = slug.present? ? I18n.t("defaults.downtime_issues.#{slug}") : nil

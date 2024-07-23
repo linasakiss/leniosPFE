@@ -61,7 +61,7 @@ module Backend
     end
 
     def downtime_issue_params
-      params.require(:downtime_issue).permit(:name, :text, :oee_type, :rate)
+      params.require(:downtime_issue).permit(:name, :text, :oee_type, :rate, downtime_issue_configs_attributes: %i[id machine_id duration _destroy])
     end
   end
 end

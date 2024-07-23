@@ -1131,6 +1131,10 @@ de:
         add_downtime_issue: Ursache für Ausfallzeit hinzufügen
         no_downtime_issue_found: Keine Ursache für Ausfallzeit hinterlegt.
         panel_heading: Liste der Ursache für Ausfallzeit
+      machine_nested:
+        add_config: Konfiguration hinzufügen
+        choose_machine: Maschine auswählen
+        duration: Dauer(Min)
       new:
         panel_heading: Ursache für Ausfallzeit bearbeiten
       tabs_headers:

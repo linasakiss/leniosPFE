@@ -7,7 +7,8 @@ class Downtime < ApplicationRecord
   store_attributes :ot_data do
     origin String, default: ''
   end
-
+  belongs_to :downtime, class_name: 'Downtime', foreign_key: 'parent_downtime_id', optional: true, inverse_of: :sub_downtimes
+  has_many :sub_downtimes, class_name: 'Downtime', foreign_key: 'child_downtime_id', dependent: :destroy, inverse_of: :downtime
   belongs_to :downtime_issue, optional: true
   belongs_to :machine
   belongs_to :user, optional: true
@@ -27,7 +28,7 @@ class Downtime < ApplicationRecord
   scope :unplanned_affecting_availabilty, -> { includes(:downtime_issue).where(planned: false, downtime_issues: { rate: 0..100 }) }
 
   after_create :associate_workorders
-  after_commit :update_planned, :assign_shift, on: %i[create update]
+  after_commit :update_planned, :assign_shift, :calculate_planned_duration, on: %i[create update]
 
   def started_at
     end_datetime - duration.hours
@@ -85,6 +86,15 @@ class Downtime < ApplicationRecord
   def self.parse_duration_to_float(hh, mm)
     minutes_in_decimal = mm / 60.0
     (hh + minutes_in_decimal).round(2)
+  end
+
+  def calculate_planned_duration
+    machine_downtime_config = downtime_issue&.downtime_issue_configs&.where(machine_id: machine.id)&.first
+    return unless machine_downtime_config && ((duration * 60) > machine_downtime_config.duration && planned?)
+
+    duration = self.duration - (machine_downtime_config.duration / 60)
+    child_downtime = Downtime.create(duration: duration, end_datetime: end_datetime, machine_id: machine_id, user_id: user_id, downtime_issue_id: downtime_issue_id, parent_downtime_id: id)
+    update(duration: (machine_downtime_config.duration / 60), child_downtime_id: child_downtime.id)
   end
 
   def human_readable_duration
