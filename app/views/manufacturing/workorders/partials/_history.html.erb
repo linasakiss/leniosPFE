@@ -32,7 +32,7 @@
                    <strong>  <span class="bg-red-500  text-white px-4 py-2 rounded-full"><%= t('.destroyed') %></span> </strong>
                   <% end %>
                 </td>
-                <% model = version.reify.present? ? version.reify : item %>
+                <% model = version.reify.present? ? version.reify : (item || version.item_type.constantize) %>
                 <% jsonb_attributes = model.class.columns_hash.select { |_, column| column.type == :jsonb }.keys %>
                 <td class="p-4 divide-y">
                   <% if version.object_changes.present? %>
@@ -42,8 +42,8 @@
                         <% value_0 = values[0].is_a?(String) ? JSON.parse(values[0]) : JSON.parse(JSON.parse(values[0])) %>
                         <% value_0 = value_0.is_a?(String) ? JSON.parse(value_0) :  value_0 %>
                         <% value_0.each do |attr, val| %>
-                        <% if val.is_a?(Array) && val[0].present? %>
-                        <strong><%= attribute + " : " + attr %>:</strong> <%= val %><br>
+                          <% if val.is_a?(Array) && val[0].present? %>
+                            <strong><%= attribute + " : " + attr %>:</strong> <%= val %><br>
                           <% end %>
                         <% end %>
                       <% else %>
@@ -57,11 +57,11 @@
                     <% changes = JSON.parse(version.object_changes) %>
                     <% changes.except('updated_at').each do |attribute, values| %>
                       <% if jsonb_attributes.include?(attribute) && values[1] %>
-                      <% value_1 = values[1].is_a?(String) ? JSON.parse(values[1]) :  JSON.parse(JSON.parse(values[1])) %>
-                      <% value_1 = value_1.is_a?(String) ? JSON.parse(value_1) :  value_1 %>
+                        <% value_1 = values[1].is_a?(String) ? JSON.parse(values[1]) :  JSON.parse(JSON.parse(values[1])) %>
+                        <% value_1 = value_1.is_a?(String) ? JSON.parse(value_1) :  value_1 %>
                         <% value_1.each do |attr, val| %>
-                        <% if val.is_a?(Array) && val[1].present? %>
-                        <strong><%= attribute + " : " + attr %>:</strong> <%= val %><br>
+                          <% if val.is_a?(Array) && val[1].present? %>
+                            <strong><%= attribute + " : " + attr %>:</strong> <%= val %><br>
                           <% end %>
                         <% end %>
                       <% else %>

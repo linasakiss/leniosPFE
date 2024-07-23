@@ -74,6 +74,51 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     expect(page).to_not have_text(order.beautiful_number)
   end
 
+  it 'enables me to see history order ' do
+    order = @orders.first
+    new_note = Faker::Company.catch_phrase
+
+    visit order_path(order)
+
+    click_on 'edit'
+
+    select @customers[1].name, from: 'order[customer_id]'
+    select @order_user.full_name, from: 'order[ordered_by_id]'
+    fill_in 'order[duedate]', with: (Time.zone.now + 2.days)
+    fill_in 'order[note]', with: new_note
+
+    find("select[name*='product_id']").select @products[0].name
+    find("input[name*='quantity']").fill_in(with: '5000')
+
+    click_on 'commit'
+
+    visit order_path(order)
+
+    click_link 'history'
+    expect(page).to have_text(new_note)
+  end
+
+  it 'enables me to view deleted portals' do
+    order = @orders.first
+
+    visit order_path(order)
+
+    accept_alert do
+      click_on 'delete'
+    end
+
+    click_on 'Destroyed order'
+    expect(page).to have_text('destroy')
+
+    click_on 'history'
+
+    expect(page).to have_text('Supprimé')
+    expect(page).to have_text(order.beautiful_number)
+    expect(page).to have_text(order.customer_id)
+    expect(page).to have_text(order.reference)
+    expect(page).to have_text(order.uuid)
+  end
+
   it 'enables me to add customer from orders form' do
     visit new_order_path
 
