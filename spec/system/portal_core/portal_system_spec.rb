@@ -118,4 +118,37 @@ RSpec.describe 'Portal System', type: :system, js: true do
     expect(page).to have_text(100)
     expect(page).to have_text(1000000)
   end
+
+  it 'Delete portal user' do
+    visit '/portals'
+    click_link 'add_circle_outline'
+
+    click_button 'commit'
+    expect(page).to have_text('Pas de client selectionné')
+
+    click_link 'add_circle_outline'
+
+    select @customer.name, from: 'portal[supplier_customer_id]'
+    click_button 'commit'
+    expect(page).to have_text(@customer.name)
+    expect(page).to have_text(15)
+
+    within '.partial_users' do
+      click_link 'add_circle_outline'
+      fill_in 'portal_user[email]', with: 'portaluser@gmail.com'
+      click_on 'Ajouter comme utilisateur à ce portail'
+      accept_alert do
+        find('#delete_user').click
+      end
+    end
+
+    expect(page).to have_content("L'utilisateur a été retiré du portail")
+    click_link 'delete_portal_user'
+
+    click_link 'history'
+    expect(page).to have_text('portaluser@gmail.com')
+    expect(page).to have_text(@user.email)
+    expect(page).to have_text('Créée')
+    expect(page).to have_text('Supprimé')
+  end
 end
