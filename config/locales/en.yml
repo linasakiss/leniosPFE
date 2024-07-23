@@ -1118,17 +1118,15 @@ en:
         notice: The Downtime Issue was successfully created
       destroy:
         destroyed: Downtime Issue was successfully destroyed
-      downtime_issue:
-        confirmation_message: Are you sure you want to delete this Category?
       edit:
         panel_heading: Change Downtime Issue
       form:
         link: Return
-      header:
-        delete: Delete
-        edit: Edit
       index:
         add_downtime_issue: Add Downtime Issue
+        confirmation_message: Are you sure you want to delete this Category?
+        delete: Delete
+        edit: Edit
         no_downtime_issue_found: No Downtime Issue Found
         panel_heading: List of Downtime Issues
       machine_nested:

@@ -383,6 +383,7 @@ ActiveRecord::Schema.define(version: 2024_07_12_155908) do
     t.integer "oee_type", default: 0
     t.float "rate"
     t.bigint "downtime_category_id"
+    t.integer "sort"
     t.index ["downtime_category_id"], name: "index_downtime_issues_on_downtime_category_id"
   end
 

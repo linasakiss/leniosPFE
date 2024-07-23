@@ -1118,17 +1118,15 @@ pt:
         notice: O tipo de parada foi criado com sucesso
       destroy:
         destroyed: O tipo de parada foi destruído com sucesso
-      downtime_issue:
-        confirmation_message: Tem certeza de que deseja excluir esta categoria?
       edit:
         panel_heading: Alterar tipo de parada
       form:
         link: Retornar
-      header:
-        delete: Deletar
-        edit: Editar
       index:
         add_downtime_issue: Adicionar tipo de parada
+        confirmation_message: Tem certeza de que deseja excluir esta categoria?
+        delete: Deletar
+        edit: Editar
         no_downtime_issue_found: Nenhum tipo de parada encontrado
         panel_heading: Lista de tipos de parada
       machine_nested:

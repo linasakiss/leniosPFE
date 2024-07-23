@@ -1,4 +1,8 @@
 class DowntimeIssue < ApplicationRecord
+  include RailsSortable::Model
+
+  set_sortable :sort, without_updating_timestamps: true
+
   validates :name, presence: true, unless: ->(downtime_issue) { downtime_issue.slug.present? }
   validates :name, uniqueness: { message: :exists_already }, unless: ->(downtime_issue) { downtime_issue.slug.present? }
 

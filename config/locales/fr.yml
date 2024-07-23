@@ -1118,17 +1118,15 @@ fr:
         notice: Le type d’arrêt a été créé avec succès
       destroy:
         destroyed: Le type d’arrêt a été detruit avec succès
-      downtime_issue:
-        confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
       edit:
         panel_heading: Modifier de type d’arrêt
       form:
         link: Retour
-      header:
-        delete: Supprimer
-        edit: Modifier
       index:
         add_downtime_issue: Ajouter un Type d’arrêt
+        confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
+        delete: Supprimer
+        edit: Modifier
         no_downtime_issue_found: Aucun Type d’arrêt Trouvé
         panel_heading: Liste des Types d'arrêt
       machine_nested:

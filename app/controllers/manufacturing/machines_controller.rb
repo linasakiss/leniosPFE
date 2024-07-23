@@ -76,7 +76,7 @@ module Manufacturing
 
     def show
       @productions = @machine.productions.filtred_params(params).paginate(page: params[:page], per_page: 50).order(date: :asc)
-      @downtimes = @machine.downtimes.filtred_params(params).order(end_datetime: :desc).paginate(page: params[:page], per_page: 50)
+      @downtimes = @machine.downtimes.filtred_params(params).order(:sort).paginate(page: params[:page], per_page: 50)
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
       sensor_references = @machine.sensors.pluck(:reference)
       @sensors = ot_sensor.where_data(params[:since], params[:till], id: sensor_references)&.group_by { |point| point['id'] } if @current_company.connected_factory

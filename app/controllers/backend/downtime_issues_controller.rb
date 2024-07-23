@@ -4,7 +4,7 @@ module Backend
     before_action :set_downtime_issue, only: %i[show edit update destroy]
 
     def index
-      @downtime_issues = DowntimeIssue.filtred_params(params).order(created_at: :asc).paginate(page: params[:page], per_page: 50)
+      @downtime_issues = DowntimeIssue.filtred_params(params).order(:sort).paginate(page: params[:page], per_page: 50)
     end
 
     def edit
@@ -61,7 +61,7 @@ module Backend
     end
 
     def downtime_issue_params
-      params.require(:downtime_issue).permit(:name, :text, :oee_type, :rate, downtime_issue_configs_attributes: %i[id machine_id duration _destroy])
+      params.require(:downtime_issue).permit(:name, :text, :oee_type, :rate, :sort, downtime_issue_configs_attributes: %i[id machine_id duration _destroy])
     end
   end
 end

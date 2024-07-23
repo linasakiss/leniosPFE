@@ -1118,17 +1118,15 @@ de:
         notice: Ursache für Ausfallzeit wurde erfolgreich erstellt
       destroy:
         destroyed: Ursache für Ausfallzeit wurde erfolgreich entfernt
-      downtime_issue:
-        confirmation_message: Wollen Sie diese Ursache für eine Ausfallzeit definitiv löschen?
       edit:
         panel_heading: Ursache bearbeiten
       form:
         link: Zurück
-      header:
-        delete: Löschen
-        edit: Bearbeiten
       index:
         add_downtime_issue: Ursache für Ausfallzeit hinzufügen
+        confirmation_message: Wollen Sie diese Ursache für eine Ausfallzeit definitiv löschen?
+        delete: Löschen
+        edit: Bearbeiten
         no_downtime_issue_found: Keine Ursache für Ausfallzeit hinterlegt.
         panel_heading: Liste der Ursache für Ausfallzeit
       machine_nested:
