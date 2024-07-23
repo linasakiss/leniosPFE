@@ -91,10 +91,85 @@ RSpec.describe 'Weight Check', js: true do
     click_on 'next'
     sleep 2
     fill_in 'smart_scan', with: qr_details
-    find('#smart-scan-field-operator_view').click
 
-    expect(page).to have_content(@batch1.quantity.to_s)
-    expect(page).to have_content(@batch1.number.to_s)
+    expect(page).to have_content('Le poids dépasse la plage acceptable')
+    expect(page).to have_button('Vérifier le poids')
+    expect(page).to have_content('600')
+    expect(page).to have_content('600')
+    expect(page).to have_content('1.0')
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(@batch1.quantity).to eq(1000)
+      expect(page).to have_content(@batch1.number.to_s)
+      expect(page).to have_content(@batch1.product.name.to_s)
+      expect(page).to have_content('2')
+      expect(page).to have_content(@batch1.name)
+    end
+  end
+
+  it 'weight not accepted/accepted', js: true do
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
+    response_body = { 'stab' => 'ST', 'weight' => '1000', 'unit' => 'g' }.to_json
+    response = double('Faraday::Response', body: response_body)
+
+    allow(Faraday).to receive(:get).and_return(response)
+    create_batches_and_transactions
+
+    # Generate QR code content for the batch
+    qr_details = {
+      product_name: @batch1.product.name,
+      product_id: @batch1.product.id,
+      product_code: @batch1.product.code,
+      lot: @batch1.number,
+      qty: @batch1.quantity,
+      supplier: @batch1.supplier.name
+    }.to_json
+
+    visit operator_view_path(@machine)
+
+    click_on 'assignment'
+    click_on 'next'
+    sleep 2
+    fill_in 'smart_scan', with: qr_details
+
+    expect(page).to have_content('Le poids dépasse la plage acceptable')
+    expect(page).to have_button('Vérifier le poids')
+    expect(page).to have_content('600')
+    expect(page).to have_content('600')
+    expect(page).to have_content('1.0')
+
+    click_on 'Vérifier le poids'
+
+    response_body = { 'stab' => 'ST', 'weight' => '600', 'unit' => 'kg' }.to_json
+    response = double('Faraday::Response', body: response_body)
+
+    allow(Faraday).to receive(:get).and_return(response)
+    create_batches_and_transactions
+
+    sleep 2
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(@batch1.quantity).to eq(1000)
+      expect(page).to have_content(@batch1.id.to_s)
+      expect(page).to have_content(@batch1.number.to_s)
+      expect(page).to have_content(@batch1.product.name.to_s)
+      expect(page).to have_content('2')
+      expect(page).to have_content(@batch1.name)
+    end
+  end
+
+  it 'Next iteration', js: true do
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
+    visit operator_view_path(@machine)
+    click_on 'assignment'
+    click_on 'next'
+    click_on 'add_circle_outline'
+
+    expect(page).to have_content('2')
   end
 
   it 'weight not accepted with tolerance + check order', js: true do
@@ -123,13 +198,6 @@ RSpec.describe 'Weight Check', js: true do
     click_on 'next'
     sleep 2
     fill_in 'smart_scan', with: qr_details
-    find('#smart-scan-field-operator_view').click
-
-    begin
-      page.accept_alert 'Order Not Respected!'
-    rescue Capybara::ModalNotFound
-      # If the alert does not appear, continue with the test
-    end
 
     expect(page).not_to have_content('Order Not Respected!')
   end
@@ -160,10 +228,17 @@ RSpec.describe 'Weight Check', js: true do
     click_on 'next'
     sleep 2
     fill_in 'smart_scan', with: qr_details
-    find('#smart-scan-field-operator_view').click
 
-    expect(page).to have_content(@batch3.quantity.to_s)
-    expect(page).to have_content(@batch3.number.to_s)
+    sleep 2
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(page).to have_content(@batch3.id.to_s)
+      expect(@batch3.name)
+      expect(@batch3.quantity).to eq(300)
+      expect(page).to have_content(@batch3.product.name.to_s)
+      expect(page).to have_content('2')
+      expect(page).to have_content(@batch3.number.to_s)
+    end
   end
 
   it 'weight accepted with tolerance', js: true do
@@ -192,10 +267,17 @@ RSpec.describe 'Weight Check', js: true do
     click_on 'next'
     sleep 2
     fill_in 'smart_scan', with: qr_details
-    find('#smart-scan-field-operator_view').click
 
-    expect(page).to have_content(@batch4.quantity.to_s)
-    expect(page).to have_content(@batch4.number.to_s)
+    sleep 2
+
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(page).to have_content(@batch4.id.to_s)
+      expect(@batch4.name)
+      expect(@batch4.quantity).to eq(300)
+      expect(page).to have_content(@batch4.product.name.to_s)
+      expect(page).to have_content('2')
+      expect(page).to have_content(@batch4.number.to_s)
+    end
   end
 
   it 'weight accepted with tolerance + check order', js: true do
@@ -224,14 +306,8 @@ RSpec.describe 'Weight Check', js: true do
     click_on 'next'
     sleep 2
     fill_in 'smart_scan', with: qr_details
-    find('#smart-scan-field-operator_view').click
 
-    begin
-      page.accept_alert 'Order Not Respected!'
-    rescue Capybara::ModalNotFound
-      # If the alert does not appear, continue with the test
-    end
-
+    sleep 2
     expect(page).not_to have_content('Order Not Respected!')
   end
 end
