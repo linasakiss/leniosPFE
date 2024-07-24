@@ -33,7 +33,7 @@
       </thead>
         <tbody class = "sortable" >
           <% @downtime_issues.each_with_sortable_id do |downtime_issue , sortable_id| %>
-              <tr id="<%= sortable_id %>">
+              <tr id="<%= dom_id downtime_issue %>">
                 <td><%= downtime_issue&.safe_name %></td>
                 <td><%= downtime_issue&.rate || 50 %></td>
                 <td>
