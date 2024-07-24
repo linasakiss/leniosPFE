@@ -28,7 +28,7 @@
   </div>
 
   <div class="-mt-8 mb-3">
-    <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.count.to_f <= 1) || workorder.completed? %>
+    <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) || workorder.completed? %>
 
       <div class="font-semibold text-center">
         <%= formatted_number workorder.produced_quantity %> / <%= formatted_number workorder.quantity %>
