@@ -1853,6 +1853,9 @@ pt:
           oee: TRS
           performance: atuação
           quality: Qualidade
+        oee_machine:
+          products: Itens
+          shifts: Todos
         oee_time:
           all_operators: Todos os Operadores
           all_products: Todos os itens

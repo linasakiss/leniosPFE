@@ -407,6 +407,7 @@ Rails.application.routes.draw do
         resources :product_categories, only: [:index]
         resources :oee, only: [:index] do
           get 'oee_time', on: :collection
+          get 'machines/:id', on: :collection, to: 'oee#oee_machine', as: :oee_machine
         end
         resources :ooe, only: [:index]
         resources :quality, only: [:index] do

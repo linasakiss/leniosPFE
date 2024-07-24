@@ -1853,6 +1853,9 @@ en:
           oee: OEE
           performance: Performance
           quality: Quality
+        oee_machine:
+          products: Products
+          shifts: Shifts
         oee_time:
           all_operators: All Operators
           all_products: All products

@@ -1853,6 +1853,9 @@ fr:
           oee: TRS
           performance: Performance
           quality: Qualité
+        oee_machine:
+          products: Products
+          shifts: Postes
         oee_time:
           all_operators: Tous les Opérateurs
           all_products: Tous les articles

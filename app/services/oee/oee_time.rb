@@ -17,6 +17,7 @@ module Oee
       tot = @compare ? total_opening_time(@filter_params[:compared_since], @filter_params[:compared_till]) : total_opening_time(@filter_params[:since], @filter_params[:till])
       if @filter_params['shift_id']
         shift = Shift.undeleted_shift.find(@filter_params['shift_id'].to_i)
+        @filter_params[:since] = @filter_params[:since].to_time if @filter_params[:since].is_a?(Date)
         days_number = (((@filter_params[:till] - @filter_params[:since]) / 3600) / 24).round
         tot = days_number * shift.duration
       end

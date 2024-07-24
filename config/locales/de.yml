@@ -1853,6 +1853,9 @@ de:
           oee: OEE
           performance: Leistung
           quality: Qualität
+        oee_machine:
+          products: Produktes
+          shifts: Verschiebungen
         oee_time:
           all_operators: Alle Maschinenbediener
           all_products: Alle Produkte

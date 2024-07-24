@@ -29,6 +29,21 @@ module Bi
           @machine_oees[machine.name] = oee.oee
         end
       end
+
+      def oee_machine
+        @machine = Machine.undeleted_machine.find(params[:id])
+        @machine_shifts = {}
+        @machine_products = {}
+        Shift.undeleted_shift.each do |shift|
+          oee = Oee::OeeTime.new(@current_company, @machine, params.merge(shift_id: shift.id))
+          @machine_shifts[shift.name] = oee.oee
+        end
+
+        Product.all.each do |product|
+          oee = Oee::OeeTime.new(@current_company, @machine, params.merge(product_id: product.id))
+          @machine_products[product.name] = oee.oee
+        end
+      end
     end
   end
 end

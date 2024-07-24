@@ -1,0 +1,104 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.oee'), oee_time_bi_manufacturing_oee_index_path  %>
+  <%= bc_link @machine.name %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: oee_machine_bi_manufacturing_oee_index_path(@machine,since: params[:since], till: params[:till]) %>
+
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:shift_id].present? || params[:product_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :user_id, :compared_since, :compared_till, :shift_id, :product_id) %>
+
+  <!-- Users Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+    <% if params[:user_id].present? %>
+      <%= User.undeleted_user.find(params[:user_id]).full_name %>
+    <% else %>
+      <%= t('bi.manufacturing.oee.oee_time.all_operators') %>
+    <% end %>
+  </a>
+  <ul id='users-dropdown' class='dropdown-content'>
+    <li><%= link_to t('bi.manufacturing.oee.oee_time.all_operators'), oee_machine_bi_manufacturing_oee_index_path(@machine, permitted_filter_params.except(:user_id)) %></li>
+    <% User.undeleted_user.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+      <li><%= link_to user.full_name, oee_machine_bi_manufacturing_oee_index_path(@machine, permitted_filter_params.merge(user_id: user.id)), class: 'dropdown-button' %></li>
+    <% end %>
+  </ul>
+  <!-- End Users Filter -->
+
+  <!-- Shifts Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='shifts-dropdown'>
+    <% if params[:shift_id].present? %>
+      <%= Shift.undeleted_shift.find(params[:shift_id]).name %>
+    <% else %>
+      <%= t('bi.manufacturing.oee.oee_time.all_shifts') %>
+    <% end %>
+  </a>
+  <ul id='shifts-dropdown' class='dropdown-content'>
+    <li><%= link_to t('bi.manufacturing.oee.oee_time.all_shifts'), oee_machine_bi_manufacturing_oee_index_path(@machine, permitted_filter_params.except(:shift_id)) %></li>
+    <% Shift.all.order(created_at: :asc).each do |shift| %>
+      <li><%= link_to shift.name, oee_machine_bi_manufacturing_oee_index_path(@machine, permitted_filter_params.merge(shift_id: shift.id)), class: 'dropdown-button' %></li>
+    <% end %>
+  </ul>
+  <!-- End Shifts Filter -->
+
+  <!-- Products Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='products-dropdown'>
+    <% if params[:product_id].present? %>
+      <%= Product.find(params[:product_id]).name %>
+    <% else %>
+      <%= t('bi.manufacturing.oee.oee_time.all_products') %>
+    <% end %>
+  </a>
+  <ul id='products-dropdown' class='dropdown-content'>
+      <li><%= link_to t('bi.manufacturing.oee.oee_time.all_products'), oee_machine_bi_manufacturing_oee_index_path(@machine, permitted_filter_params.except(:is_final_product)) %></li>
+    <% Product.where(is_final_product: true).each do |product| %>
+      <li><%= link_to product.name, oee_machine_bi_manufacturing_oee_index_path(@machine, permitted_filter_params.merge(product_id: product.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Products Filter -->
+
+  <%= link_to icon('close'), oee_machine_bi_manufacturing_oee_index_path(@machine, since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+<div class="panel">
+
+  <div class="flex">
+    <div class="panel-heading">
+      <h4> <%= t('.shifts') %></h4>
+    </div>
+    <div class="panel-heading">
+      <h4> <%=  @machine.name %></h4>
+    </div>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-1 col-span-4">
+    <% @machine_shifts.each do |shift, oee| %>
+      <div class="flex flex-col items-center p-4">
+        <%= render 'manufacturing/operator_views/oee_gauge', oee: oee || 0 %>
+        <div class="panel-heading text-center">
+          <h4 class="text-lg font-semibold"><%= shift %></h4>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+<div class="panel">
+
+  <div class="panel-heading">
+    <h4> <%= t('.products') %></h4>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-1 col-span-4">
+    <% @machine_products.each do |product, oee| %>
+      <div class="flex flex-col items-center p-4">
+        <%= render 'manufacturing/operator_views/oee_gauge', oee: oee || 0 %>
+        <div class="panel-heading text-center">
+          <h4 class="text-lg font-semibold"><%= product %></h4>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <br>
+</div>
+
+<%= component :fullscreen_button, class: 'fixed' %>
