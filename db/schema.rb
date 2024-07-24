@@ -366,11 +366,11 @@ ActiveRecord::Schema.define(version: 2024_07_12_155908) do
   end
 
   create_table "downtime_issue_configs", force: :cascade do |t|
+    t.integer "machine_id"
     t.float "duration"
+    t.integer "downtime_issue_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.integer "downtime_issue_id"
-    t.integer "machine_id"
     t.index ["downtime_issue_id"], name: "index_downtime_issue_configs_on_downtime_issue_id"
     t.index ["machine_id"], name: "index_downtime_issue_configs_on_machine_id"
   end
