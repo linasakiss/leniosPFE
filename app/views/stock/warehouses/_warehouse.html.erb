@@ -16,13 +16,11 @@
     
     <div class="w-full h-64 bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
       <% warehouse.warehouses_products.order(quantity: :desc).includes(:product).where("quantity > ?", 0).each do |warehouses_product| %>
-        <%= render 'stock/warehouses/warehouse_product', warehouses_product: warehouses_product  %>
+        <%= render 'stock/warehouses/warehouse_product', warehouses_product: warehouses_product, product: nil, quantity: nil  %>
       <% end %>
-      <% warehouse.warehouse_areas.each do |wa| %>
-        <% wa.warehouses_products.order(quantity: :desc).includes(:product).where("quantity > ?", 0).each do |w_p| %>
-          <%= render 'stock/warehouses/warehouse_product', warehouses_product: w_p  %>
-        <% end %>
-      <% end %>
+      <% warehouse.products_quantity.each do |product, quantity| %>
+      <%= render 'stock/warehouses/warehouse_product', product: product, quantity: quantity %>
+    <% end %>
     </div>
     
     <% active_alerts_count = warehouse.warehouses_products.joins(:product).where("products.stock_max_alert_exists = ? OR products.stock_min_alert_exists = ? OR products.dlc_alert_exists = ?", true, true, true).count %>

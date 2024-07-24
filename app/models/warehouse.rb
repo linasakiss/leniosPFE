@@ -75,4 +75,8 @@ class Warehouse < ApplicationRecord
     update(deleted: true)
     update(name: "#{name} (warehouse_deleted) ")
   end
+
+  def products_quantity
+    warehouse_areas.map { |w_a| w_a.warehouses_products.map { |wp| wp } }.flatten.group_by(&:product).map { |product, warehouse_products| [product, warehouse_products.sum(&:quantity)] }
+  end
 end
