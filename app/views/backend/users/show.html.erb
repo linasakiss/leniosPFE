@@ -18,6 +18,7 @@
         <h4><%= t('activerecord.models.user') %></h4>
         <div class="action-box">
         <%= link_to icon('edit'), edit_user_path(@user), class: "btn-floating" %>
+        <%= link_to icon('history'), history_user_path(@user), class: "btn-floating" %>
       </div>
 			<% if  user_has_role_admin? %>
 			<div class="action-box">

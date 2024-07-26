@@ -959,6 +959,8 @@ en:
         history: History
         index: Index
       users:
+        deleted_user_users: Deleted user
+        deleted_users: Deleted users
         import_users: import users
         index: Users
       warehouses:
@@ -1620,6 +1622,7 @@ en:
         edit_user: Edit User
       index:
         active: Active Users
+        deleted_users: Deleted users
         import_users: import users
         no_users_found: no users found
         pending: Pending Invitations

@@ -959,6 +959,8 @@ de:
         history: Verlauf
         index: Ziele
       users:
+        deleted_user_users: Gelöschter Benutzer
+        deleted_users: Gelöschte Benutzer
         import_users: Benutzer importieren
         index: Benutzer
       warehouses:
@@ -1620,6 +1622,7 @@ de:
         edit_user: Benutzer bearbeiten
       index:
         active: Aktive Benutzern
+        deleted_users: Deleted users
         import_users: Benutzer importieren
         no_users_found: keine Benutzer gefunden
         pending: Nutzereinladungen

@@ -25,6 +25,8 @@ class User < ApplicationRecord
 
   validates :email, presence: true
 
+  has_paper_trail
+
   scope :active, -> { where(pending: false, password_changed: true) }
   scope :pending, -> { where(pending: true) }
 

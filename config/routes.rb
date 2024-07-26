@@ -218,6 +218,11 @@ Rails.application.routes.draw do
           put 'accept'
           put 'decline'
           put 'notify_admins'
+          get 'history'
+        end
+        collection do
+          get '/deleted_users', to: 'users#deleted_users', as: :deleted_users
+          get ':id/deleted_user', to: 'users#deleted_user', as: :deleted_user
         end
       end
 

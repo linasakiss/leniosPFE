@@ -20,6 +20,8 @@
                     <% value = item.reify.name %>
                   <% elsif obj == :customized_number %>
                     <%= item.reify.customized_number %>
+                  <% elsif obj == :firstname %>
+                    <%= item.reify.firstname %>
                   <% elsif obj == :number %>
                     <%= item.reify.beautiful_name%>
                   <% elsif obj.present? && item.reify.respond_to?(obj) %>

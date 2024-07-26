@@ -1,0 +1,8 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.users.index'), users_path %>
+    <%= bc_link t('backend.breadcrumb.users.deleted_user_users'), deleted_user_users_path%>
+    <%= bc_link @user.firstname %>
+<% end %>
+
+<%= render 'manufacturing/workorders/partials/history' , item: @user , versions: @versions  %>

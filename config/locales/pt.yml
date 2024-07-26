@@ -959,6 +959,8 @@ pt:
         history: Histórico
         index: Metas
       users:
+        deleted_user_users: Utilizador eliminado
+        deleted_users: Utilizadores eliminados
         import_users: importar usuários
         index: Usuários
       warehouses:
@@ -1620,6 +1622,7 @@ pt:
         edit_user: Editar usuário
       index:
         active: Usuários ativos
+        deleted_users: Deleted users
         import_users: importar usuários
         no_users_found: usuários não encontrados
         pending: Convites pendentes
