@@ -33,14 +33,15 @@
       </thead>
         <tbody class = "sortable" >
           <% @downtime_issues.each_with_sortable_id do |downtime_issue , sortable_id| %>
-              <tr id="<%= dom_id downtime_issue %>">
+              <tr id="<%= sortable_id %>">
                 <td><%= downtime_issue&.safe_name %></td>
                 <td><%= downtime_issue&.rate || 50 %></td>
                 <td>
-                  <%= link_to icon('edit'), edit_downtime_issue_path(downtime_issue), class: "btn-floating blue accent-1" %>
+                  <%= link_to icon('edit'), edit_downtime_issue_path(downtime_issue), class: "btn-floating blue accent-1", id: "edit_#{dom_id(downtime_issue)}" %>
+
                 </td>
                 <td>
-                  <%= link_to icon('delete'), downtime_issue, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+                  <%= link_to icon('delete'), downtime_issue, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2", id: "delete_#{dom_id(downtime_issue)}" %>
                 </td>
               </tr>
             <% end %>

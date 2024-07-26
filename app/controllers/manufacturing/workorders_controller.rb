@@ -319,7 +319,7 @@ module Manufacturing
       @downtime = Downtime.find(params[:downtime_id])
       @downtime.user = current_user
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
-      @downtime_issues = DowntimeIssue.all
+      @downtime_issues = DowntimeIssue.all.order(sort: :asc)
     end
 
     def update_open_downtime
@@ -336,14 +336,14 @@ module Manufacturing
       @downtime_issue = DowntimeCategory.find(params[:downtime_category_id])
       @downtime_issues = if DowntimeCategory.any?
                            if params[:downtime_category_id].present?
-                             DowntimeIssue.where(downtime_category_id: params[:downtime_category_id])
+                             DowntimeIssue.where(downtime_category_id: params[:downtime_category_id]).order(sort: :asc)
                            elsif @downtime.downtime_category&.present?
-                             @downtime.downtime_category.downtime_issues
+                             @downtime.downtime_category.downtime_issues.order(sort: :asc)
                            else
-                             DowntimeIssue.where(downtime_category_id: nil)
+                             DowntimeIssue.where(downtime_category_id: nil).order(sort: :asc)
                            end
                          else
-                           DowntimeIssue.all
+                           DowntimeIssue.all.order(sort: :asc)
                          end
       @downtime.user = current_user
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]

@@ -34,9 +34,7 @@ RSpec.describe 'DowntimeIssue management', type: :system, js: true do
   it 'enables me to edit a downtime_issue' do
     visit '/downtime_issues'
 
-    within "##{dom_id(@downtime_issue)}" do
-      click_link 'edit'
-    end
+    click_link "edit_#{dom_id(@downtime_issue)}"
 
     fill_in 'downtime_issue[name]', with: 'categorie_y'
 
@@ -50,10 +48,8 @@ RSpec.describe 'DowntimeIssue management', type: :system, js: true do
   it 'enables me to delete a downtime_issue' do
     visit '/downtime_issues'
 
-    within "##{dom_id(@downtime_issue)}" do
-      accept_alert do
-        click_link 'delete'
-      end
+    accept_alert do
+      click_link "delete_#{dom_id(@downtime_issue)}"
     end
 
     expect(page).to_not have_text(@downtime_issue.name)
