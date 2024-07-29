@@ -414,7 +414,9 @@ Rails.application.routes.draw do
           get 'oee_time', on: :collection
           get 'machines/:id', on: :collection, to: 'oee#oee_machine', as: :oee_machine
         end
-        resources :ooe, only: [:index]
+        resources :ooe, only: [:index] do
+          get 'ooe_time', on: :collection
+        end
         resources :quality, only: [:index] do
           collection do
             get 'criteria'

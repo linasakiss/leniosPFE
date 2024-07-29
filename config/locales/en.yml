@@ -2570,7 +2570,7 @@ en:
         choose_collaborator: Choose collaborator
         needed_material: Necessary items
         start_production: Start production
-        stop_this_production: Start Increment Production
+        stop_this_production: Stop this production
         tooltip:
           cancel_production: Cancel/Stop Production
           view_attached_file: see attached file

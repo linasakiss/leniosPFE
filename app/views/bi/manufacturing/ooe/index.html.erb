@@ -28,6 +28,10 @@
   <%= link_to icon('close'), bi_manufacturing_ooe_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
 
+<div class="flex items-center justify-center">
+  <%= render 'partials/pages_toggle', paths: [ooe_time_bi_manufacturing_ooe_index_path(since: params[:since], till: params[:till]), bi_manufacturing_ooe_index_path(since: params[:since], till: params[:till])], icons: ['access_time', 'assessment'] %>
+</div>
+
 <div class="mt-4 print:grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2" id="fullScreenBoard">
 
   <% @machine_performances.each do |machine_name, performance| %>
