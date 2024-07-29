@@ -1713,7 +1713,6 @@ fr:
         panel_heading: Entrepôt / Magasin
         search: Rechercher
         stock_exit: Sortie de stock
-        transaction: Transaction
         transfer_stock: Transferer vers un autre stock
         warehouse_text: Aucun mouvement n'est enregistree sur cet entrepôt. Commencer par ajouter une entrée en Stock.
       update:

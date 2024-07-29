@@ -124,9 +124,6 @@
       <h4><%= t('.last_transactions') %></h4>
       <%= link_to icon('delete_forever', 'left') + t('.deleted_transactions'), deleted_transactions_warehouse_transactions_path(@warehouse) ,class: "btn red accent-2" %>
     </div>
-    <div class="center-align">
-      <%= link_to icon('delete_forever', 'left') + t('.transaction'), deleted_transactions_warehouse_transactions_path(@warehouse) ,class: "btn red accent-2" %>
-    </div>
     <div class="panel-body" id="last-transactions">
       <% if @transactions.any? %>
         <table class="highlight responsive-table">

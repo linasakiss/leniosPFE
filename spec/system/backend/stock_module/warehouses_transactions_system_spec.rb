@@ -129,6 +129,62 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     end
   end
 
+  it 'enables me to see history transaction' do
+    visit "/warehouses/#{@warehouse.id}"
+    click_on 'Entrée en stock'
+    find('#product_select_id').select(@product.name)
+    fill_in 'transaction[quantity]', with: '121'
+    fill_in 'transaction[note]', with: 'inbound transaction test'
+    click_button 'Entrée en stock'
+
+    expect(page).to have_text('inbound transaction test')
+    within '#last-transactions' do
+      expect(page).to have_text('121', count: 2)
+    end
+
+    visit edit_warehouse_transaction_path(warehouse_id: 1, id: 1)
+    find('#product_select_id').select(@product.name)
+
+    fill_in 'transaction[quantity]', with: '150'
+    fill_in 'transaction[note]', with: 'outbound transaction test'
+    click_button 'Confirmer'
+    visit "/warehouses/#{@warehouse.id}"
+    click_link 'history'
+
+    expect(page).to have_text('121')
+    expect(page).to have_text('150')
+    expect(page).to have_text(@product.name)
+    expect(page).to have_text(@user.email)
+    expect(page).to have_text('inbound transaction test')
+    expect(page).to have_text('transaction test')
+  end
+
+  it 'enables me to see Deleted transaction' do
+    visit "/warehouses/#{@warehouse.id}"
+    click_on 'Entrée en stock'
+    find('#product_select_id').select(@product.name)
+    fill_in 'transaction[quantity]', with: '121'
+    fill_in 'transaction[note]', with: 'inbound transaction test'
+    click_button 'Entrée en stock'
+
+    expect(page).to have_text('inbound transaction test')
+    within '#last-transactions' do
+      expect(page).to have_text('121', count: 2)
+    end
+
+    accept_alert do
+      click_on 'delete_transaction'
+    end
+
+    click_link 'Transactions supprimées'
+
+    click_link 'Voir Historique'
+
+    expect(page).to have_text('121')
+    expect(page).to have_text(@product.name)
+    expect(page).to have_text('inbound transaction test')
+  end
+
   it 'enables me to delete safely a product_warehouse' do
     visit "/warehouses/#{@warehouse.id}"
 

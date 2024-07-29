@@ -1713,7 +1713,6 @@ en:
         panel_heading: Warehouse / Store
         search: To research
         stock_exit: Outbound Movement
-        transaction: Transaction
         transfer_stock: Transfer to another stock
         warehouse_text: No movement is recorded on this warehouse. Start by adding a Stock entry.
       update:

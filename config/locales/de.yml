@@ -1713,7 +1713,6 @@ de:
         panel_heading: Lager / Geschäft
         search: Forschen
         stock_exit: Ausverkauft
-        transaction: Transaktionen
         transfer_stock: Umbuchung in ein anderes Lager
         warehouse_text: In diesem Lager wurde keine Bewegung erfasst. Beginnen Sie mit dem Hinzufügen eines Eintrags zum Lager.
       update:

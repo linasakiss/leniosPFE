@@ -1713,7 +1713,6 @@ pt:
         panel_heading: Armazém / Loja
         search: Pesquisar
         stock_exit: Fora de estoque
-        transaction: Transacções
         transfer_stock: Transferir para outro estoque
         warehouse_text: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
       update:

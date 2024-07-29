@@ -15,8 +15,8 @@ module Backend
     end
 
     def deleted_transactions
-      @deleted_transactions = PaperTrail::Version.where(item_type: 'Transaction', event: 'destroy')
-      @transactions = @deleted_transactions.map(&:reify)
+      deleted_transactions = PaperTrail::Version.where(item_type: 'Transaction', event: 'destroy')
+      @transactions = deleted_transactions.select { |deleted_transaction| deleted_transaction.reify if deleted_transaction.reify.warehouse_id == @warehouse.id }
     end
 
     def history

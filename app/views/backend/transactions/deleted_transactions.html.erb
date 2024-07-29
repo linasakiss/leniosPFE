@@ -4,5 +4,5 @@
   <%= bc_link t('backend.breadcrumb.transactions.deleted_transactions') %>
 <% end %>
 
-<%= render  "manufacturing/workorders/partials/deleted_items", obj: :product , deleted_items: @deleted_transactions , path: :deleted_transaction_warehouse_transactions_path %>
+<%= render  "manufacturing/workorders/partials/deleted_items", obj: :product , deleted_items: @transactions , path: :deleted_transaction_warehouse_transactions_path %>
 
