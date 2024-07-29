@@ -959,7 +959,6 @@ de:
         history: Verlauf
         index: Ziele
       users:
-        deleted_user_users: Gelöschter Benutzer
         deleted_users: Gelöschte Benutzer
         import_users: Benutzer importieren
         index: Benutzer
@@ -1615,6 +1614,13 @@ de:
         user_created: Registrierter Benutzer
       decline:
         user_decline: Benutzeranforderung abbrechen
+      deleted_items:
+        destroyed_at: Zerstört bei
+        event: Ereignis
+        history: Geschichte
+        name: Name
+        user: Benutzer
+        view_history: Historie anzeigen
       destroy:
         user_destroyed: Benutzer erfolgreich entfernt
       edit:

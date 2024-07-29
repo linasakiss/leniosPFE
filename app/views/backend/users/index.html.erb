@@ -6,7 +6,7 @@
 
 <% content_for :subnav do %>
     <%= render 'partials/subnav_search', path: users_path %>
-    <%= render  'partials/subnav_link', path: deleted_users_users_path(@user), text: t('.deleted_users'), icon_key: 'delete' %>
+    <%= render 'partials/subnav_link', path: deleted_users_users_path, text: t('.deleted_users'), icon_key: 'delete' %>
 <% end %>
 
 <div class="panel">

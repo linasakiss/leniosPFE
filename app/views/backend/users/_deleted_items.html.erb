@@ -1,0 +1,38 @@
+<div class="panel">
+  <div class="panel-body">
+    <div class="modal-content">
+      <div class="container center-align">
+        <table>
+          <thead>
+            <tr>
+              <th><%= t('.name') %></th>
+              <th><%= t('.destroyed_at') %></th>
+              <th><%= t('.event') %></th>
+              <th><%= t('.user') %></th>
+              <th><%= t('.history') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @deleted_users.each do |user| %>
+              <tr>
+                <td>
+                  <% if obj == :firstname %>
+                    <%= user.firstname %>
+                  <% else %>
+                    <%= 'N/A' %>
+                  <% end %>
+                </td>
+                <td><%= user.updated_at.strftime("%d/%m/%Y %H:%M") %></td>
+                <td><%= 'destroy' %></td>
+                <td><%= current_user.email %></td>
+                <td>
+                  <%= link_to t('.view_history'), deleted_user_users_path(id: user.id), class: 'btn history-link', id: 'history' %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

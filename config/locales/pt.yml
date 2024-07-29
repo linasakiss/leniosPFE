@@ -959,7 +959,6 @@ pt:
         history: Histórico
         index: Metas
       users:
-        deleted_user_users: Utilizador eliminado
         deleted_users: Utilizadores eliminados
         import_users: importar usuários
         index: Usuários
@@ -1615,6 +1614,13 @@ pt:
         user_created: Usuário Registrado
       decline:
         user_decline: solicitação do usuário cancelar
+      deleted_items:
+        destroyed_at: Destruído em
+        event: Evento
+        history: Histórico
+        name: Nome
+        user: Utilizador
+        view_history: Ver histórico
       destroy:
         user_destroyed: Usuário destruído com sucesso
       edit:

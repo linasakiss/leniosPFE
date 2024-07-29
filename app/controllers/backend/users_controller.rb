@@ -1,6 +1,6 @@
 module Backend
   class UsersController < BackendController
-    before_action :find_user, only: %i[show edit update history update_avatar destroy update_password accept decline notify_admins update_roles]
+    before_action :find_user, only: %i[show edit update history deleted_user update_avatar destroy update_password accept decline notify_admins update_roles]
     before_action :check_user_permissions, except: %i[index show]
     before_action :set_paper_trail_whodunnit
 
@@ -9,8 +9,7 @@ module Backend
     end
 
     def deleted_users
-      @deleted_users = PaperTrail::Version.where(item_type: 'User', event: 'destroy')
-      @users = @deleted_users.map(&:reify)
+      @deleted_users = User.where(deleted: true)
     end
 
     def history
@@ -18,8 +17,6 @@ module Backend
     end
 
     def deleted_user
-      version = PaperTrail::Version.find(params[:version_id])
-      @user = version.reify
       @versions = @user.versions
     end
 

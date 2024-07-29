@@ -116,6 +116,59 @@ RSpec.describe 'Users management', type: :system do
     expect(page).to_not have_text(user.email)
   end
 
+  it 'enables me to check history', js: true do
+    user = seed_user
+
+    visit user_path(user)
+    click_on 'history'
+
+    expect(page).to have_text(user.id)
+    expect(page).to have_text(user.email)
+    expect(page).to have_text(user.firstname)
+    expect(page).to have_text(user.lastname)
+    expect(page).to have_text('Créée')
+
+    visit user_path(user)
+    click_link 'edit'
+
+    fill_in 'user[email]', with: 'edited@example.com'
+    fill_in 'user[firstname]', with: 'edited'
+
+    within '.actions' do
+      click_button 'commit'
+    end
+
+    click_on 'history'
+
+    expect(page).to have_text(user.id)
+    expect(page).to have_text('edited@example.com')
+    expect(page).to have_text('edited')
+    expect(page).to have_text(user.lastname)
+    expect(page).to have_text('Créée')
+  end
+
+  it 'enables me to check deleted users', js: true do
+    user = seed_user
+
+    visit user_path(user)
+
+    accept_alert do
+      find('#delete_user').click
+    end
+    expect(page).to_not have_text(user.email)
+
+    visit '/users'
+
+    click_on 'Deleted users'
+
+    click_on 'history'
+
+    expect(page).to have_text(user.id)
+    expect(page).to have_text(user.email)
+    expect(page).to have_text(user.firstname)
+    expect(page).to have_text(user.lastname)
+  end
+
   it 'enables me to add an avatar', js: true do
     visit '/users'
     click_link @admin_user.email

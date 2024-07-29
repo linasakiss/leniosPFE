@@ -959,7 +959,6 @@ en:
         history: History
         index: Index
       users:
-        deleted_user_users: Deleted user
         deleted_users: Deleted users
         import_users: import users
         index: Users
@@ -1615,6 +1614,13 @@ en:
         user_created: Registered user
       decline:
         user_decline: user request cancel
+      deleted_items:
+        destroyed_at: Destroyed at
+        event: Event
+        history: History
+        name: Name
+        user: User
+        view_history: View history
       destroy:
         user_destroyed: User successfully destroyed
       edit:

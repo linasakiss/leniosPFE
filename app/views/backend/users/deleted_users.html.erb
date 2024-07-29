@@ -4,5 +4,5 @@
   <%= bc_link t('backend.breadcrumb.users.deleted_users') %>
 <% end %>
 
-<%= render  "manufacturing/workorders/partials/deleted_items", obj: :firstname , deleted_items: @deleted_users , path: :deleted_user_users_path %>
+<%= render  "backend/users/deleted_items", obj: :firstname , deleted_items: @deleted_users , path: :deleted_user_users_path %>
 
