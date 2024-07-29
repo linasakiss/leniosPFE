@@ -35,6 +35,39 @@ module Api
         end
       end
 
+      def increment_production
+        @machine = Machine.undeleted_machine.find_by(reference: params[:id])
+        unless @machine
+          render json: { error: 'machine-not-found' }, status: :not_found
+          return
+        end
+
+        production = @machine.productions.where(status: 'progress').last
+
+        unless production
+          render json: { error: 'production-not-found' }, status: :not_found
+          return
+        end
+
+        case production.quantity_type
+        when 'Piece'
+          quantity = production.quantity + 1
+          packaging_quantity = 0
+        when 'Packaging'
+          quantity = production.quantity + production.packaging.quantity
+          packaging_quantity = production.packaging_quantity + 1
+        else
+          quantity = production.quantity
+          packaging_quantity = production.packaging_quantity
+        end
+
+        if production.update(quantity: quantity, date: Time.zone.now, packaging_quantity: packaging_quantity)
+          render json: production, status: :ok
+        else
+          render json: { errors: production.errors }, status: :unprocessable_entity
+        end
+      end
+
       private
 
       def machine_params

@@ -657,7 +657,9 @@ Rails.application.routes.draw do
         resources :orders do
           resources :workorders
         end
-        resources :machines
+        resources :machines do
+          put :increment_production, on: :member
+        end
         resources :sensors
         resources :workorders do
           member do
