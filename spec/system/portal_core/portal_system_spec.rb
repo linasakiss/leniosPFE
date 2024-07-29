@@ -86,37 +86,52 @@ RSpec.describe 'Portal System', type: :system, js: true do
     end
   end
 
-  it 'Delete portal product' do
+  it 'enables me to see history portals' do
     visit '/portals'
     click_link 'add_circle_outline'
-
-    click_button 'commit'
-    expect(page).to have_text('Pas de client selectionné')
-
-    click_link 'add_circle_outline'
-
     select @customer.name, from: 'portal[supplier_customer_id]'
     click_button 'commit'
     expect(page).to have_text(@customer.name)
-    expect(page).to have_text(15)
-
-    # #Delete products
-    within '.partial_products' do
-      click_link 'add_circle_outline'
-      select @product.name, from: 'portal_product[product_uuid]'
-      click_on "Ajouter l'article au portail"
-      accept_alert do
-        find('#product_delete').click
-      end
-    end
-    expect(page).to have_content("L'article a été retiré du portail")
-    click_link 'protal_products_delete'
-
+    click_on 'edit'
+    fill_in 'portal[minimum_delivery_days]', with: 10
+    click_button 'Modifier ce(tte) Portail'
     click_link 'history'
+    expect(page).to have_text(10)
+    @formatted_time = Time.zone.now.strftime('%d/%m/%Y %H:%M')
+    expect(page).to have_text(@formatted_time)
+  end
 
-    expect(page).to have_text(@product.name)
-    expect(page).to have_text(100)
-    expect(page).to have_text(1000000)
+  it 'enables me to view deleted portals' do
+    customer = create(:customer)
+    supplier = create(:supplier)
+
+    @portal = Portal.create(customer_id: customer.id, supplier_id: supplier.id)
+    visit '/portals'
+
+    click_link 'add_circle_outline'
+    select @customer.name, from: 'portal[supplier_customer_id]'
+    fill_in 'portal[minimum_delivery_days]', with: 10
+    check('portal_interactive', allow_label_click: true)
+    check('portal_show_global_status', allow_label_click: true)
+    check('portal_show_stock', allow_label_click: true)
+    click_button 'commit'
+
+    visit '/portals'
+
+    accept_alert do
+      click_on 'delete'
+    end
+
+    click_on 'Portails supprimés'
+    expect(page).to have_text(@customer.name)
+    expect(page).to have_text('destroy')
+
+    click_on 'history'
+
+    expect(page).to have_text('Supprimé')
+    expect(page).to have_text(@customer.name)
+    expect(page).to have_text(10)
+    expect(@portal.show_global_status).to eq(true)
   end
 
   it 'Delete portal user' do
