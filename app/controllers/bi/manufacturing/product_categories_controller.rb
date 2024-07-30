@@ -2,7 +2,7 @@ module Bi
   module Manufacturing
     class ProductCategoriesController < BiController
       def index
-        @categories_products = ProductCategory.where(final_product: true).all
+        @categories_products = ProductCategory.where(final_product: true).order(:sort)
         @categories_products_quantity = {}
         @categories_products_duration = {}
         @categories_products_labor_time = {}

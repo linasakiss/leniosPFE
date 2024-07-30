@@ -4,7 +4,7 @@
   <%= bc_link t('backend.breadcrumb.product_categories.index') %>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_product_categories_path , compare_feature: true %>
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_product_categories_path, compare_feature: true %>
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id,:compared_since, :compared_till) %>
@@ -23,9 +23,9 @@
       <li><%= link_to user.full_name, bi_manufacturing_product_categories_path(permitted_filter_params.merge(user_id: user.id)) %></li>
     <% end %>
   </ul>
-  <!-- End Users Filter -->
+<!-- End Users Filter -->
 
-    <!-- Machines Filter -->
+  <!-- Machines Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
     <% if params['machine_id'].present? %>
       <%= Machine.find(params[:machine_id]).name %>
@@ -40,67 +40,69 @@
       <li><%= link_to machine.name, bi_manufacturing_product_categories_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
     <% end %>
   </ul>
-  <!-- End Machines Filter -->
+<!-- End Machines Filter -->
 
   <%= link_to icon('close'), bi_manufacturing_product_categories_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
 
 <% if @categories_products_quantity.any? %>
   <div class="row mt-2">
-    <% @categories_products_quantity.sort.each do |category, product_quantities| %>
-      <div class="col s12 m4 xl3">
-        <div class="panel panel-bi" style="border-top: 4px solid <%= @colors[category]%>;border-bottom: 4px solid <%= @colors[category]%>">
-          <div class="panel-heading">
-            <h4><%= category %></h4>
-          </div>
-          <div class="panel-body p-0 scroll-y">
-            <% if product_quantities.any? %>
-              <table class="highlight responsive-table">
-                <thead>
-                  <tr>
-                    <th><%= t('activerecord.attributes.production.product') %></th>
-                    <th><%= t('activerecord.attributes.production.quantity') %></th>
-                    <th><%= t('activerecord.attributes.production.defective_quantity') %> </th>
-                    <th><%= t('activerecord.attributes.production.defective_weight') %> </th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  <tr>
-                    <td><strong>Total</strong></td>
-                    <td><strong><%= bi_compare(product_quantities.values.sum.round,@compared_categories_products_quantity[category]&.values&.sum&.round(0)) %></strong></td>
-                    <td><strong><%= bi_compare(@categories_products_defective_quantity[category].values.sum.round, @compared_categories_products_defective_quantity[category]&.values&.sum&.round(2), defective_quantity: true ) %></strong></td>
-                    <td><strong><%= bi_compare(@categories_products_defective_weight[category].values.sum.round, @compared_categories_products_defective_weight[category]&.values&.sum&.round(2), defective_weight: true ) %></strong></td>
-                  </tr>
-                  <% product_quantities.each do |product, quantity| %>
+    <div class="sortable">
+      <% @categories_products.each_with_sortable_id do |category, sortable_id| %>
+        <div class="col s12 m4 xl3" id="<%= sortable_id %>">
+          <div class="panel panel-bi" style="border-top: 4px solid <%= @colors[category.name]%>;border-bottom: 4px solid <%= @colors[category.name]%>">
+            <div class="panel-heading">
+              <h4><%= category.name %></h4>
+            </div>
+            <div class="panel-body p-0 scroll-y">
+              <% product_quantities = @categories_products_quantity[category.name] %>
+              <% if product_quantities.any? %>
+                <table class="highlight responsive-table">
+                  <thead>
                     <tr>
-                      <td> <%=  product %></td>
-                      <td><%= bi_compare(quantity.round, @compared_categories_products_quantity.dig(category, product)&.round) %></td> 
-                      <td><%= bi_compare(@categories_products_defective_quantity[category][product].round, @compared_categories_products_defective_quantity.dig(category, product)&.round, defective_quantity: true)%></td> 
-                      <td><%= bi_compare(@categories_products_defective_weight[category][product].round, @compared_categories_products_defective_weight&.dig(category, product)&.round, defective_weight: true )%></td> 
+                      <th><%= t('activerecord.attributes.production.product') %></th>
+                      <th><%= t('activerecord.attributes.production.quantity') %></th>
+                      <th><%= t('activerecord.attributes.production.defective_quantity') %> </th>
+                      <th><%= t('activerecord.attributes.production.defective_weight') %> </th>
                     </tr>
-                  <% end %>
-                </tbody>
-              </table>
-            <% else %>
-              <%= render 'bi/shared/blank' %>
-            <% end %>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Total</strong></td>
+                      <td><strong><%= bi_compare(product_quantities.values.sum.round, @compared_categories_products_quantity[category.name]&.values&.sum&.round(0)) %></strong></td>
+                      <td><strong><%= bi_compare(@categories_products_defective_quantity[category.name].values.sum.round, @compared_categories_products_defective_quantity[category.name]&.values&.sum&.round(2), defective_quantity: true ) %></strong></td>
+                      <td><strong><%= bi_compare(@categories_products_defective_weight[category.name].values.sum.round, @compared_categories_products_defective_weight[category.name]&.values&.sum&.round(2), defective_weight: true ) %></strong></td>
+                    </tr>
+                    <% product_quantities.each do |product, quantity| %>
+                      <tr>
+                        <td><%= product %></td>
+                        <td><%= bi_compare(quantity.round, @compared_categories_products_quantity.dig(category.name, product)&.round) %></td>
+                        <td><%= bi_compare(@categories_products_defective_quantity[category.name][product].round, @compared_categories_products_defective_quantity.dig(category.name, product)&.round, defective_quantity: true) %></td>
+                        <td><%= bi_compare(@categories_products_defective_weight[category.name][product].round, @compared_categories_products_defective_weight.dig(category.name, product)&.round, defective_weight: true) %></td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              <% else %>
+                <%= render 'bi/shared/blank' %>
+              <% end %>
+            </div>
           </div>
         </div>
-      </div>
-    <% end %>
+      <% end %>
+    </div>
   </div>
 
   <div class="row">
     <div class="col s12">
       <div class="panel">
         <ul class="tabs print:hidden">
-          <li class="tab col s3"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text')%></a></li>
+          <li class="tab col s3"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
         </ul>
         <div id="donut-chart">
           <div class="panel-body w-full">
             <div class="mx-auto w-fit">
-              <%= pie_chart nested_hash_to_percentage(@categories_products_quantity),suffix: "%",round: 2, donut: true, messages: {empty: "no data"}, title: t('.products_categories_percentage'), download: { filename: chart_file_name } %>
+              <%= pie_chart nested_hash_to_percentage(@categories_products_quantity), suffix: "%", round: 2, donut: true, messages: { empty: "no data" }, title: t('.products_categories_percentage'), download: { filename: chart_file_name } %>
             </div>
           </div>
         </div>
@@ -119,6 +121,7 @@
 <% end %>
 
 <script type="text/javascript">
+  sorting("sortable");
   $(document).ready(function(){
     $('.container').css('width', '95%');
     $('.container').css('max-width', '2000px');

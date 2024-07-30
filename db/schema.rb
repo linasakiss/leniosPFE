@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_07_12_155908) do
+ActiveRecord::Schema.define(version: 2024_07_30_123224) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -810,6 +810,7 @@ ActiveRecord::Schema.define(version: 2024_07_12_155908) do
     t.boolean "raw_material", default: false
     t.string "color"
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.integer "sort"
   end
 
   create_table "productions", force: :cascade do |t|
