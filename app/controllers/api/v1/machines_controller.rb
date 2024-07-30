@@ -45,8 +45,15 @@ module Api
         production = @machine.productions.where(status: 'progress').last
 
         unless production
-          render json: { error: 'production-not-found' }, status: :not_found
-          return
+
+          workorder = @machine.workorders.production.last
+          if params["increment_packaging"] == true
+            packaging = Packaging.find_by(quantity: params[:packaging_quantity]) if params[:packaging_quantity]
+            packaging ||= workorder.product.packagings.first
+            production = workorder.productions.create(machine: @machine, duration: 0.000001, status: 2, product_id: workorder.product_id, bom_id: workorder.bom_id || workorder.product.default_bom.id, user_id: workorder.user_id,  quantity: 0, date: Time.zone.now, packaging_quantity: 0, quantity_type: 'Packaging', packaging: packaging)
+          else
+            production = workorder.productions.create(machine: @machine, duration: 0.000001, status: 2, product_id: workorder.product_id, bom_id: workorder.bom_id || workorder.product.default_bom.id, user_id: workorder.user_id,  quantity: 0, date: Time.zone.now, packaging_quantity: 0, quantity_type: 'Piece')
+          end
         end
 
         case production.quantity_type
