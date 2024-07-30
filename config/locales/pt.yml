@@ -2533,6 +2533,18 @@ pt:
         notice: Lote criado com sucesso!
       add_production:
         success: Relatório de produção adicionado com êxito
+      downtimes_form:
+        Duration: Duração
+        add_new_downtime: Adicionar uma parada
+        attention_downtime: Atenção
+        back: Voltar
+        choose_collaborator: Escolha Operador/Equipe
+        choose_downtime_category: Selecionar a categoria de tempo de inatividade
+        choose_downtime_issue: Escolha o tipo de parada
+        counter_started: Estamos a chegar a um impasse
+        planned_downtime: Desligamento planejado?
+        select: Prima o botão produção de currículos quando esta estiver concluída.
+        stop: produção de currículos
       new_production_increment:
         choose_packaging: Escolher a embalagem
         start_production: Iniciar a produção
@@ -2586,11 +2598,14 @@ pt:
         no_quality_check_found: No quality check found
         panel_heading: 'Report of '
       show:
+        active_downtime: Duração do tempo de inatividade ativo
         add_downtime: " Adicionar uma parada"
         close: Perto
         in_production: Em produção
         new: Adicionar
         pending: Pendente
+      submit_downtime_timer_form:
+        notice: Notice
       update_open_downtime:
         success: O tempo de inatividade foi alterado com êxito
       update_open_production:
@@ -2936,6 +2951,35 @@ pt:
       product_name: Nome do produto
       that_the_expiration_date_for_the_following_batch_is_in_one_month: Que a data de expiração do lote seguinte é daqui a um mês
       view_batch_details: Ver detalhes do lote
+      we_would_like_to_inform_you: Gostaríamos de o informar
+  notify_stock_admin_quantity:
+    max_stock:
+      cordially: Cordialmente
+      current_quantity: Quantidade atual
+      dear: Caro
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Se tiver alguma dúvida ou precisar de mais assistência, contacte-nos através de
+      leanios_team: Equipa Leanios
+      max_quantity: Quantidade máxima
+      please_review_the_product_details_and_take_necessary_action_at_your_earliest_convenience: Por favor, reveja os detalhes do produto e tome as medidas necessárias o mais rapidamente possível
+      product_details: Detalhes do produto
+      product_name: Nome do produto
+      stock_quantity: Quantidade em stock
+      that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: Que a quantidade máxima em stock do seguinte produto foi atingida
+      view_product_details: Ver detalhes do produto
+      we_would_like_to_inform_you: Gostaríamos de o informar
+    min_stock:
+      cordially: Cordialmente
+      current_quantity: Quantidade atual
+      dear: Caro
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Se tiver alguma dúvida ou precisar de mais assistência, contacte-nos através de
+      leanios_team: Equipa Leanios
+      min_quantity: Quantidade mínima
+      please_review_the_product_details_and_take_necessary_action_at_your_earliest_convenience: Por favor, reveja os detalhes do produto e tome as medidas necessárias o mais rapidamente possível
+      product_details: Detalhes do produto
+      product_name: Nome do produto
+      stock_quantity: Quantidade em stock
+      that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: Que a quantidade mínima em stock para o seguinte produto foi atingida
+      view_product_details: Ver detalhes do produto
       we_would_like_to_inform_you: Gostaríamos de o informar
   notify_user_mailer:
     pending_user:

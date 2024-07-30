@@ -2533,6 +2533,18 @@ fr:
         notice: Lots a été ajouté avec succés !
       add_production:
         success: Rapport de production ajouté avec succès
+      downtimes_form:
+        Duration: Durée
+        add_new_downtime: Ajouter un arrêt
+        attention_downtime: Attention
+        back: Retour
+        choose_collaborator: Choisir Opérateur / Équipe
+        choose_downtime_category: Choisir la catégorie d'arrêt
+        choose_downtime_issue: Choisir le type d'arrêt
+        counter_started: Un temps d'arrêt est en train de se produire
+        planned_downtime: Arrêt planifié ?
+        select: Veuillez appuyer sur le bouton repris de production une fois qu'elle est terminée.
+        stop: Repris de Production
       new_production_increment:
         choose_packaging: Choisir le carton
         start_production: Lancer la production
@@ -2586,11 +2598,14 @@ fr:
         no_quality_check_found: Aucun contrôle de qualité n'a été effectué
         panel_heading: 'Rapport du '
       show:
+        active_downtime: Durée du temps d'arrêt actif
         add_downtime: " Ajouter un arrêt"
         close: Fermer
         in_production: En Production
         new: Ajouter
         pending: En Attente
+      submit_downtime_timer_form:
+        notice: Notice
       update_open_downtime:
         success: Le temps d'arrêt a été modifié avec succès
       update_open_production:
@@ -2928,7 +2943,7 @@ fr:
       batch_expiration_date: Date d'expiration du lot
       batch_number: Numéro de lot
       cordially: Cordialement
-      dear: Chère
+      dear: Cher
       expiration_date: Date d'expiration
       if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Si vous avez des questions ou si vous avez besoin d'aide, veuillez nous contacter à l'adresse suivante
       leanios_team: Équipe Leanios
@@ -2936,6 +2951,35 @@ fr:
       product_name: Nom du produit
       that_the_expiration_date_for_the_following_batch_is_in_one_month: Que la date de péremption du lot suivant est dans un mois
       view_batch_details: Voir les détails du lot
+      we_would_like_to_inform_you: Nous souhaitons vous informer
+  notify_stock_admin_quantity:
+    max_stock:
+      cordially: Cordialement
+      current_quantity: Quantité actuelle
+      dear: Cher
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Si vous avez des questions ou si vous avez besoin d'aide, veuillez nous contacter à l'adresse suivante
+      leanios_team: Équipe Leanios
+      max_quantity: Quantité maximale
+      please_review_the_product_details_and_take_necessary_action_at_your_earliest_convenience: Veuillez examiner les détails du produit et prendre les mesures nécessaires dans les plus brefs délais.
+      product_details: Détails du produit
+      product_name: Nom du produit
+      stock_quantity: Quantité en stock
+      that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: Que la quantité maximale du stock pour le produit suivant a été atteinte
+      view_product_details: Détails du produit
+      we_would_like_to_inform_you: Nous souhaitons vous informer
+    min_stock:
+      cordially: Cordialement
+      current_quantity: Quantité actuelle
+      dear: Cher
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Si vous avez des questions ou si vous avez besoin d'aide, veuillez nous contacter à l'adresse suivante
+      leanios_team: Équipe Leanios
+      min_quantity: Quantité minimale
+      please_review_the_product_details_and_take_necessary_action_at_your_earliest_convenience: Veuillez examiner les détails du produit et prendre les mesures nécessaires dans les plus brefs délais.
+      product_details: Détails du produit
+      product_name: Nom du produit
+      stock_quantity: Quantité en stock
+      that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: Que la quantité minimum du stock pour le produit suivant a été atteinte
+      view_product_details: Détails du produit
       we_would_like_to_inform_you: Nous souhaitons vous informer
   notify_user_mailer:
     pending_user:

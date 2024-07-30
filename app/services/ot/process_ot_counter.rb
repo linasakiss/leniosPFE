@@ -278,7 +278,7 @@ module OT
       good_parts_count = sensor.good_parts_count
       counter_diff = point_value - good_parts_count
       if counter_diff.negative?
-        handle_negative_counter(sensor, point, :good)
+        handle_negative_counter_good_parts(sensor, point)
       else
         @last_downtime_date = @last_downtime ? @last_downtime.end_datetime : Time.zone.at(0)
         handle_production_good_parts(sensor, point, point_value, counter_diff)
@@ -384,7 +384,7 @@ module OT
       bad_parts_counter = point_value - bad_parts_count
 
       if bad_parts_counter.negative?
-        handle_negative_counter(sensor, point, :bad)
+        handle_negative_counter_bad_parts(sensor, point)
       elsif @last_production_date >= @last_downtime_date # last record is a production
         @last_downtime_date = @last_downtime ? @last_downtime.end_datetime : Time.zone.at(0)
         handle_production_based_on_last_record_bad_parts(sensor, point, point_value, bad_parts_counter)
@@ -486,7 +486,7 @@ module OT
       all_parts_counter_diff = point_value - all_parts_count
 
       if all_parts_counter_diff.negative?
-        handle_negative_counter(sensor, point, :all)
+        handle_negative_counter_all_parts(sensor, point, :all)
       elsif @last_production_date >= @last_downtime_date
         @last_downtime_date = @last_downtime ? @last_downtime.end_datetime : Time.zone.at(0)
         handle_production_based_on_last_record_all_parts(sensor, point, point_value, all_parts_counter_diff)
@@ -671,10 +671,22 @@ module OT
       delete_point_and_mark_processed(point, speed_point)
     end
 
-    def handle_negative_counter(sensor, point, part_type)
-      key = part_type == :good ? :good_parts_count : :bad_parts_count
+    def handle_negative_counter_good_parts(sensor, point)
+      sensor.update_column(:ot_data, sensor.ot_data.merge(good_parts_count: 0))
 
-      sensor.update_column(:ot_data, sensor.ot_data.merge(key => 0))
+      speed_point = 0
+      delete_point_and_mark_processed(point, speed_point)
+    end
+
+    def handle_negative_counter_bad_parts(sensor, point)
+      sensor.update_column(:ot_data, sensor.ot_data.merge(bad_parts_count: 0))
+
+      speed_point = 0
+      delete_point_and_mark_processed(point, speed_point)
+    end
+
+    def handle_negative_counter_all_parts_parts(sensor, point)
+      sensor.update_column(:ot_data, sensor.ot_data.merge(all_parts_count: 0))
 
       speed_point = 0
       delete_point_and_mark_processed(point, speed_point)

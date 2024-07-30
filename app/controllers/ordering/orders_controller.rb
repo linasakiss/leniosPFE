@@ -2,7 +2,7 @@ module Ordering
   class OrdersController < OrderingController
     extend AsyncView::Action
 
-    before_action :set_order, except: %i[index deleted_orders new create board new_internal pending_orders production_orders delivered_orders deleted_order]
+    before_action :set_order, except: %i[index deleted_orders deleted_order new create board new_internal pending_orders production_orders delivered_orders]
     before_action :decorate_order, only: %i[show edit update]
     before_action :set_paper_trail_whodunnit
 

@@ -9,6 +9,7 @@ module PortalCore
       end
 
       def deleted_portal_users
+        @portal = Portal.find_by(uuid: params[:portal_uuid])
         deleted_portal_users_versions = PaperTrail::Version.where(item_type: 'PortalUser', event: 'destroy')
         @deleted_portal_users = deleted_portal_users_versions.select { |deleted_portal_user| deleted_portal_user.reify if deleted_portal_user.reify.portal_id == @portal.id }
       end

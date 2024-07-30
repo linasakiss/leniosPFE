@@ -20,7 +20,7 @@
   </div>
   <div class="col s2">
     <div class="input-field" style="margin-bottom: 0px;">
-      <%= number_field_tag :duration_minutes, duration.present? ? duration_mm : nil, max: 59, min: 0 %>
+      <%= number_field_tag :duration_minutes, duration.present? ? duration_mm : nil, max: 59, min: 0, required: true %>
       <%= label_tag :mm %>
     </div>
   </div>

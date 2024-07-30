@@ -1,5 +1,5 @@
 class Downtime < ApplicationRecord
-  enum status: { complete: 0, open: 1 }
+  enum status: { complete: 0, open: 1, active: 2 }
   include Storext.model
 
   store :ot_data, coder: JSON

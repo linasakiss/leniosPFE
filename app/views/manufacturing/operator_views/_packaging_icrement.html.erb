@@ -1,8 +1,8 @@
 <div class=" gap-4 mt-1 p-4 flex justify-center items-center ">
-   
+
   <%= form_for(workorder, url: update_production_increment_operator_view_path(@machine, @last_production, origin: 'operator_view'), html: { method: :put, id: 'workorder_form' }) do |f| %>
    <% if @quantity_type == 'Packaging' %>
-   
+
     <div class="input-field">
       <%= f.label t('.packaging_quantity') %>
 <%= f.number_field :packaging_quantity, value: @last_production.packaging_quantity.to_i, id: 'count_field', class: 'text-5xl' %>

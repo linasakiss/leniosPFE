@@ -68,7 +68,7 @@
 
   <% @last_production = Production.where(machine_id: @machine.id, workorder_id: workorder.id).where('date > ?', Time.zone.now.beginning_of_day).where(status: 2)&.last %>
   <%= turbo_frame_tag 'new_production_increment', data: { controller: 'navigate' } do %>
-    
+
     <% if @current_company.operator_view_increment_feature %> <!-- increment feature -->
       <% if @last_production %> <!-- increment production -->
         <% @quantity_type = @last_production.quantity_type %>
@@ -121,7 +121,7 @@
               <% if item.duration %>
                 <%= item.sample_quantity %> / <%= float_to_duration(item.duration) %>
               <% elsif item.quantity %>
-                <%= item.sample_quantity %> <%= item.unit  %> / <%=  item.quantity %> 
+                <%= item.sample_quantity %> <%= item.unit  %> / <%=  item.quantity %>
               <% else %>
                 <%= t('.all_part') %>
               <% end %>
@@ -154,12 +154,12 @@
                       </div>
                       <div style="display: flex; justify-content: space-between;">
                         <div style="text-align: center;">
-                          <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %> 
+                          <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
                           <br>
                           <span><%= @conforming_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %></span>
                         </div>
                         <div style="text-align: center;">
-                          <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %> 
+                          <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
                           <br>
                           <span><%= @non_conforming_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %></span>
                         </div>
@@ -177,7 +177,7 @@
                       <% end %>
                   <% end %>
                 </div>
-              </div>          
+              </div>
             <% elsif item.quality_defect.quality_defect_type == "value"%>
               <%= form_with(model: QualityCheck.new, url: create_quality_operator_view_path(machine_id: @machine.id)) do |quality_check_field| %>
                 <div class="flex pt-5">
@@ -185,11 +185,11 @@
                     <%= quality_check_field.label :value, action:"active" %>
                     <%= quality_check_field.text_field :value, required: true %>
                   </div>
-                  <div class="pt-10 pl-4 font-semibold"><%= item.unit %></div>  
+                  <div class="pt-10 pl-4 font-semibold"><%= item.unit %></div>
                 </div>
                 <div class="font-medium bg-blue-600 -mx-4 py-1 text-gray-50">
                   <%= t('.total') %><%= @value_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %>
-                </div>       
+                </div>
                 <div class="input-field ">
                   <%= quality_check_field.submit "submit", class: 'btn' %>
                 </div>

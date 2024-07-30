@@ -1,0 +1,172 @@
+<%= turbo_frame_tag "new_production_operator_view_form" do %>
+  <div class="container center-align mt-12 overflow-hidden">
+    <h6><%= t('.add_new_downtime') %></h6>
+    <small><%= t('activerecord.attributes.production.machine') %> : <b><%= @machine&.name %></b></small><br>
+
+    <div class="row mt-3">
+      <b><%= DowntimeCategory.find(params[:downtime_category_id]).name if params[:downtime_category_id].present? %></b>
+      <%= form_for [@machine, @downtime], html: { id: 'new_downtime_form' }, method: :put,url: submit_downtime_timer_form_operator_view_path(@machine) do |f| %>
+        <%= f.hidden_field :form_source, value: 'new_production_operator_view_form' %>
+        <div class="col s12 l8 offset-l2">
+          <div class="row">
+            <div class="input-field col s12">
+              <i class="material-icons prefix grey-text">date_range</i>
+              <%= f.text_field :end_datetime, value: @downtime.end_datetime || Time.zone.now, id: 'datetime-downtime', class: 'datepicker' %>
+              <%= f.label :end_datetime, class: 'active' %>
+            </div>
+          </div>
+
+          <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: @downtime.user_id || @machine.workorders.first&.user_id }, class: 'select2 browser-default', required: true %>
+          <br><br>
+          <% if DowntimeCategory.any? %>
+            <%= f.collection_select :downtime_category_id, DowntimeCategory.all, :id, :name, { prompt: t('.choose_downtime_category') }, class: 'select2 browser-default', required: true, onchange: "fetchDowntimeIssues(this.value)" %>
+            <br><br>
+
+            <%= f.collection_select :downtime_issue_id, [], :id, :safe_name, { prompt: t('.choose_downtime_issue') }, class: 'select2 browser-default', required: true, id: 'downtime-issues-select' %>
+            <br><br>
+          <% else %>
+            <%= f.collection_select :downtime_issue_id, DowntimeIssue.all, :id, :safe_name, { prompt: t('.choose_downtime_issue') }, class: 'select2 browser-default', required: true, id: 'downtime-issues-select' %>
+            <br><br>
+          <% end %>
+
+          <div class="input-field">
+            <i class="material-icons prefix">note</i>
+            <%= f.label :note %>
+            <%= f.text_field :note %>
+          </div>
+          <label class='left'><%= t('.Duration')%> </label>
+          <div class="input-field col s12">
+            <div class="display-block">
+              <span class="text-5xl mr-2 ml-2" id="counter">00:00:00</span>
+              <%= f.hidden_field :duration, id: 'duration-field' %>
+              <%= f.submit t('.stop'), class: 'btn-small mb-8 opacity-100 !bg-none !bg-lime-500', id: 'stop-button' %>
+            </div>
+          </div>
+
+          <div id="downtime-alert" style="background-color: Crimson; color: white; padding: 10px; margin-top: 10px;">
+            <div class="text-3xl">
+              <%= icon('warning') %> <%= t('.attention_downtime') %>
+            </div><br>
+            <div class="text-l">
+              <%= t('.counter_started') %><br>
+              <%= t('.select') %>
+            </div>
+          </div>
+
+          <br>
+          <% if @current_company.allow_planned_downtime == false %>
+            <div class="row <%= 'hide ' if @downtime_category.present? && !@downtime_category&.planned %>">
+              <label>
+                <%= f.check_box :planned %>
+                <span> <b> <%= f.label :planned, t('.planned_downtime') %> </b> </span>
+              </label>
+            </div>
+          <% end %>
+          <%= hidden_field_tag :back_url, @origin_path&.presence %>
+          <%= link_to t('.back'), operator_view_path, data: { turbo: false } %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    function fetchDowntimeIssues(categoryId) {
+      $.ajax({
+        url: '<%= downtime_issues_path %>',
+        type: 'GET',
+        dataType: 'json',
+        data: { category_id: categoryId },
+        success: function(data) {
+          if (Array.isArray(data)) {
+            const downtimeIssuesSelect = document.getElementById('downtime-issues-select');
+            downtimeIssuesSelect.innerHTML = '<option value=""><%= t('.choose_downtime_issue') %></option>';
+            data.forEach(function(issue) {
+              const option = document.createElement('option');
+              option.value = issue.id;
+              option.text = issue.safe_name;
+              downtimeIssuesSelect.appendChild(option);
+            });
+          } else {
+            console.error('Response is not an array:', data);
+          }
+        },
+        error: function(xhr, status, error) {
+          console.error('Error fetching downtime issues:', error);
+        }
+      });
+    }
+
+    var startTime;
+    var interval;
+    var counterElement = document.getElementById('counter');
+    var durationField = document.getElementById('duration-field');
+
+    function startCounter(initialDuration) {
+      if (initialDuration) {
+        startTime = new Date(Date.now() - initialDuration);
+      } else {
+          startTime = new Date();
+          localStorage.setItem('downtimeStartTime', startTime.getTime());
+      }
+      interval = setInterval(updateCounter, 1000);
+    }
+
+    function stopCounter() {
+      clearInterval(interval);
+      localStorage.removeItem('downtimeStartTime');
+      updateCounter();
+    }
+
+    function updateCounter() {
+      const elapsed = Date.now() - startTime.getTime();
+      const hours = Math.floor(elapsed / (1000 * 60 * 60));
+      const minutes = Math.floor((elapsed % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((elapsed % (1000 * 60)) / 1000);
+      const formattedTime = String(hours).padStart(2, '0') + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+
+      counterElement.innerText = formattedTime;
+      durationField.value = formattedTime;
+    }
+
+    $(document).ready(function() {
+      const initialDuration = <%= @initial_duration %>;
+      startCounter(initialDuration);
+
+      $('#stop-button').click(function() {
+        stopCounterAndSubmit();
+      });
+
+      function stopCounterAndSubmit() {
+        if (validateForm()) {
+          stopCounter();
+          document.getElementById('new_downtime_form').submit();
+        }
+      }
+
+      function validateForm() {
+        let formValid = true;
+        const downtimeCategoryId = document.getElementById('downtime_downtime_category_id');
+        const downtimeIssueId = document.getElementById('downtime-issues-select');
+
+        if (downtimeCategoryId && !downtimeCategoryId.value) {
+          formValid = false;
+        } else {
+          downtimeCategoryId && downtimeCategoryId.setCustomValidity('');
+        }
+
+        if (downtimeIssueId && !downtimeIssueId.value) {
+          formValid = false;
+        } else {
+          downtimeIssueId && downtimeIssueId.setCustomValidity('');
+        }
+
+        formValid = formValid && document.querySelector('form').reportValidity();
+        return formValid;
+      }
+
+      window.addEventListener('beforeunload', function() {
+        clearInterval(interval);
+      });
+    });
+  </script>
+<% end %>

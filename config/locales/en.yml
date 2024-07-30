@@ -2533,6 +2533,18 @@ en:
         notice: Batch created successfully!
       add_production:
         success: Production report successfully added
+      downtimes_form:
+        Duration: Duration
+        add_new_downtime: Add new downtime
+        attention_downtime: Attention
+        back: Back
+        choose_collaborator: Choose collaborator
+        choose_downtime_category: Choose downtime category
+        choose_downtime_issue: Choose downtime issue
+        counter_started: Downtime has been started
+        planned_downtime: Planned downtime
+        select: Please press the Resume Production button when finished.
+        stop: Resume Production
       new_production_increment:
         choose_packaging: Choose packaging
         start_production: Start production
@@ -2586,11 +2598,14 @@ en:
         no_quality_check_found: No quality check found
         panel_heading: 'Report of '
       show:
+        active_downtime: Active downtime duration
         add_downtime: " Add a Downtime"
         close: Close
         in_production: In production
         new: Add
         pending: Pending
+      submit_downtime_timer_form:
+        notice: Notice
       update_open_downtime:
         success: Downtime has been changed successfully
       update_open_production:
@@ -2936,6 +2951,35 @@ en:
       product_name: Product name
       that_the_expiration_date_for_the_following_batch_is_in_one_month: That the expiration date for the following batch is in one month
       view_batch_details: View batch details
+      we_would_like_to_inform_you: We would like to inform you
+  notify_stock_admin_quantity:
+    max_stock:
+      cordially: Cordially
+      current_quantity: Current quantity
+      dear: Dear
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: If you have any questions or need further assistance please contact us at
+      leanios_team: Leanios team
+      max_quantity: Maximum quantity
+      please_review_the_product_details_and_take_necessary_action_at_your_earliest_convenience: Please review the product details and take necessary action at your earliest convenience
+      product_details: Product details
+      product_name: Product name
+      stock_quantity: Stock quantity
+      that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: That the stock maximum quantity for the following product has been reached
+      view_product_details: View product details
+      we_would_like_to_inform_you: We would like to inform you
+    min_stock:
+      cordially: Cordially
+      current_quantity: Current quantity
+      dear: Dear
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: If you have any questions or need further assistance please contact us at
+      leanios_team: Leanios team
+      min_quantity: Minimum quantity
+      please_review_the_product_details_and_take_necessary_action_at_your_earliest_convenience: Please review the product details and take necessary action at your earliest convenience
+      product_details: Product details
+      product_name: Product name
+      stock_quantity: Stock quantity
+      that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: That the stock minimum quantity for the following product has been reached
+      view_product_details: View product details
       we_would_like_to_inform_you: We would like to inform you
   notify_user_mailer:
     pending_user:

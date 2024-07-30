@@ -6,6 +6,10 @@ module Manufacturing
     before_action :production_custom_properties, except: %i[edit_open_downtime update_open_downtime to_production to_pending]
 
     def show
+      active_downtime = @machine.downtimes.find_by(status: :active)
+      if active_downtime.present?
+        @active_downtime = active_downtime
+      end
       @batch_group = BatchGroup.new
       @machine_workorders = Workorder.where(machine_id: @machine.id)
       @op_qualities_by_workorder = {}
@@ -28,6 +32,32 @@ module Manufacturing
       @value_count = QualityCheck.where(note: nil, production_id: nil)
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @oee = Oee::Calculation.new(@current_company, @machine, oee_params)
+    end
+
+    def downtimes_form
+      active_downtime = @machine.downtimes.find_by(status: :active)
+      if active_downtime.nil?
+        Downtime.create(status: :active, duration: 0.001, end_datetime: Time.zone.now, machine_id: @machine.id)
+        @initial_duration = 0
+      else
+        @initial_duration = (Time.zone.now - active_downtime.end_datetime) * 1000 # Convert to milliseconds
+      end
+      @downtime = @machine.downtimes.new
+      @downtime_category = DowntimeCategory.find(params[:downtime_category_id]) if params[:downtime_category_id]
+      @origin_path = params[:origin_path]
+      @downtime_issues = if DowntimeCategory.any?
+                           if params[:downtime_category_id].present?
+                             DowntimeIssue.where(downtime_category_id: params[:downtime_category_id])
+                           elsif @downtime.downtime_category&.present?
+                             @downtime.downtime_category.downtime_issues
+                           else
+                             DowntimeIssue.where(downtime_category_id: nil)
+                           end
+                         else
+                           DowntimeIssue.all
+                         end
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      render 'downtimes_form'
     end
 
     def create_quality
@@ -138,6 +168,32 @@ module Manufacturing
 
       bom.associations.where('wastable = true OR scrapable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable) }
       bom.associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
+    end
+
+    def submit_downtime_timer_form
+      @downtime = @machine.downtimes.where(status: :active).last
+      @downtime.update(downtime_params)
+      hours, minutes = params[:downtime][:duration]&.split(':')&.map(&:to_i)
+      if hours && minutes
+        total_duration = hours + (minutes.to_f / 60.0)
+        @downtime.update(duration: total_duration, status: :complete)
+      end
+      if @downtime.save
+        return redirect_to params[:back_url], notice: t('.notice') if params[:back_url].present?
+
+        redirect_to operator_view_path(@machine), notice: t('.notice')
+      else
+        return redirect_to params[:back_url], alert: @downtime.errors.full_messages.join(', ') if params[:back_url].present?
+
+        redirect_to operator_view_path(@machine), alert: @downtime.errors.full_messages.join(', ')
+      end
+    end
+
+    def downtime_params
+      params.require(:downtime).permit(:downtime_category_id, :parent_downtime_id, :child_downtime_id, :downtime_issue_id, :planned, :end_datetime, :user_id, :note, workorder_ids: []).merge(
+        duration: Downtime.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
+        origin: params[:downtime][:origin]
+      )
     end
 
     def add_production

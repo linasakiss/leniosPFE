@@ -10,17 +10,17 @@
           <%= f.hidden_field :quantity_type, value: 'Piece' %>
         <% end %>
 
-        
+
         <% if @workorder.user %>
           <%= f.hidden_field :user_id, value: @workorder.user.id %>
         <% end %>
-        
+
         <% if @quantity_type == 'Packaging' %>
           <div class="col-span-1">
             <%= f.collection_select :packaging_id, @packagings, :id, :name, { prompt: t('.choose_packaging') }, required: false, class: 'select2 browser-default w-full' %>
           </div>
         <% end %>
-        
+
         <div class="col-span-1">
           <%= f.collection_select :user_id, @users, :id, :full_name, { selected: @workorder.user_id, prompt: t('manufacturing.operator_views.production_workorder.choose_collaborator') }, class: 'select2 browser-default w-full', required: true %>
         </div>

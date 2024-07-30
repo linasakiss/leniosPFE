@@ -2533,6 +2533,18 @@ de:
         notice: Charge erfolgreich erstellt!
       add_production:
         success: Produktionsbericht erfolgreich hinzugefügt
+      downtimes_form:
+        Duration: Dauer
+        add_new_downtime: Ausfallzeit hinzufügen
+        attention_downtime: Achtung
+        back: Zurück
+        choose_collaborator: Maschinenbediener / Team auswählen
+        choose_downtime_category: Wählen Sie eine Ausfallzeitkategorie
+        choose_downtime_issue: Art der Ausfallzeit wählen
+        counter_started: Ausfallzeit wurde eingeleitet
+        planned_downtime: Geplante Ausfallzeit?
+        select: Bitte drücken Sie die Taste Produktionsaufnahme, wenn sie abgeschlossen ist.
+        stop: die Produktion wieder aufnehmen
       new_production_increment:
         choose_packaging: Verpackung wählen
         start_production: Beginn der Produktion
@@ -2586,11 +2598,14 @@ de:
         no_quality_check_found: Keine Qualitätsprüfung gefunden
         panel_heading: 'Bericht von '
       show:
+        active_downtime: Dauer der aktiven Ausfallzeit
         add_downtime: " Ausfallzeit hinzufügen"
         close: Schließen
         in_production: In Produktion
         new: Hinzufügen
         pending: Warteschlange
+      submit_downtime_timer_form:
+        notice: Notice
       update_open_downtime:
         success: Ausfallzeit wurde erfolgreich geändert
       update_open_production:
@@ -2936,6 +2951,35 @@ de:
       product_name: Name des Produkts
       that_the_expiration_date_for_the_following_batch_is_in_one_month: dass das Verfallsdatum für die folgende Charge in einem Monat ist
       view_batch_details: Details zur Charge anzeigen
+      we_would_like_to_inform_you: Wir möchten Sie informieren
+  notify_stock_admin_quantity:
+    max_stock:
+      cordially: Herzlichst
+      current_quantity: Aktuelle Menge
+      dear: Liebe
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Wenn Sie Fragen haben oder weitere Unterstützung benötigen, wenden Sie sich bitte an uns
+      leanios_team: Leanios-Team
+      max_quantity: Maximale Menge
+      please_review_the_product_details_and_take_necessary_action_at_your_earliest_convenience: Bitte prüfen Sie die Produktdetails und ergreifen Sie die erforderlichen Maßnahmen so schnell wie möglich.
+      product_details: Einzelheiten zum Produkt
+      product_name: Name des Produkts
+      stock_quantity: Vorratsmenge
+      that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: dass die maximale Lagermenge für das folgende Produkt erreicht ist
+      view_product_details: Details zum Produkt anzeigen
+      we_would_like_to_inform_you: Wir möchten Sie informieren
+    min_stock:
+      cordially: Herzlichst
+      current_quantity: Aktuelle Menge
+      dear: Liebe
+      if_you_have_any_questions_or_need_further_assistance_please_contact_us_at: Wenn Sie Fragen haben oder weitere Unterstützung benötigen, wenden Sie sich bitte an uns
+      leanios_team: Leanios-Team
+      min_quantity: Mindestmenge
+      please_review_the_product_details_and_take_necessary_action_at_your_earliest_convenience: Bitte prüfen Sie die Produktdetails und ergreifen Sie die erforderlichen Maßnahmen so schnell wie möglich.
+      product_details: Einzelheiten zum Produkt
+      product_name: Name des Produkts
+      stock_quantity: Vorratsmenge
+      that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: dass die Mindestlagermenge für das folgende Produkt erreicht ist
+      view_product_details: Details zum Produkt anzeigen
       we_would_like_to_inform_you: Wir möchten Sie informieren
   notify_user_mailer:
     pending_user:

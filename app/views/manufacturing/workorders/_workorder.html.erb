@@ -17,7 +17,7 @@
               <%= t('.delayed') %>
             </div>
           <% end %>
-          <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %> 
+          <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
             <div class="text-right"
               data-target="countup-production-small.countProd"
               data-target="countup-production-small.countedId" >
@@ -25,7 +25,7 @@
                 <span id="prod-qty-<%= dom_id(workorder) %>"
                   data-controller="countup"
                   data-count-prod="<%= workorder.produced_quantity %>"
-                  data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_quantity %>" 
+                  data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_quantity %>"
                   data-count-id="<%= "prod-qty-#{dom_id(workorder)}" %>"
                   class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>">
                   <%= formatted_number workorder.produced_quantity %>
@@ -41,7 +41,7 @@
                 <span id="prod-qty-<%= dom_id(workorder) %>"
                   data-controller="countup"
                   data-count-prod="<%= workorder.produced_operations[workorder.current_operation_id.to_s] || 0 %>"
-                  data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_operations[workorder.current_operation_id.to_s] || 0 %>" 
+                  data-count-last-prod="<%= local_assigns[:last_produced_quantity] ? last_produced_quantity : workorder.produced_operations[workorder.current_operation_id.to_s] || 0 %>"
                   data-count-id="<%= "prod-qty-#{dom_id(workorder)}" %>"
                   class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>">
                   <%= formatted_number workorder.produced_operations[workorder.current_operation_id.to_s] || 0 %>
@@ -51,7 +51,7 @@
             </div>
           <% end %>
         </div>
-        <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>        
+        <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
           <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-<%= workorder_status_to_color(workorder.status) %>-200 dark:bg-<%= workorder_status_to_color(workorder.status) %>-200">
             <div style="width:<%= workorder.produced_quantity.percent_of(workorder.quantity) %>%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-<%= workorder_status_to_color(workorder.status) %>-500"></div>
           </div>
@@ -66,7 +66,7 @@
             </div>
           </div>
         <% end %>
-        
+
         <div class="w-fit pl-5 inline-block align-middle">
           <h4 class="text-black-400 text-xl font-bold my-1">
             <%= workorder.product.name %>
@@ -85,9 +85,9 @@
             <span id="remaining-qty-<%= dom_id(workorder) %>"
               data-controller="countup"
               data-count-remaining="<%= workorder.remaining %>"
-              data-count-last-remaining="<%= local_assigns[:last_remaining_quantity] ? last_remaining_quantity : workorder.remaining %>" 
+              data-count-last-remaining="<%= local_assigns[:last_remaining_quantity] ? last_remaining_quantity : workorder.remaining %>"
               data-count-id="<%= "remaining-qty-#{dom_id(workorder)}" %>">
-              <%= formatted_number workorder.remaining %> 
+              <%= formatted_number workorder.remaining %>
             </span>
           </span>
           <%= formatted_number workorder.planned_quantity %>
@@ -103,17 +103,17 @@
 
     <div class="flex w-full pr-4 justify-between max-w-full mt-2 items-center">
       <p class="text-sm text-center text-gray-700 dark:text-gray-400 my-0">
-        <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{workorder&.user&.full_name}" %></span>  
+        <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{workorder&.user&.full_name}" %></span>
       </p>
       <p class="text-xs text-center my-0 text-white rounded-lg py-1 px-2"  style="background: linear-gradient(180deg, #<%= workorder.order.color %> 0%, #<%= workorder.color %> 100%);">
         <%= icon('shopping_cart', 'tiny inline-block align-middle') %> <span class="inline-block w-28 wrap-text"> <%= workorder.order.customized_number %> </span>
       </p>
       <% if workorder.estimated_finish_datetime %>
         <p class="text-sm text-center text-gray-700 dark:text-gray-400 my-0">
-          <%= icon('access_time', 'tiny inline-block align-middle') %> <%= l(workorder.estimated_finish_datetime, format: :short) %> 
+          <%= icon('access_time', 'tiny inline-block align-middle') %> <%= l(workorder.estimated_finish_datetime, format: :short) %>
         </p>
       <% end %>
-      
+
     </div>
 
     <hr class="my-3">
@@ -121,7 +121,7 @@
       <div class="my-2">
         <b> <%= t('.deadline') %>: </b><div class="<%= duedate_to_color(workorder.order.duedate) %> px-2 py-1 ml-1 inline-block rounded"><%= l(workorder.order.duedate, format: '%d %b') %> </div>
       </div>
-      
+
       <% if workorder.machine.blank? %>
         <a class="waves-effect waves-light btn-small activator m-0" name="launch-production"> <%= 're' if workorder.complete? %><%= t('.launch') %></a>
       <% else %>
@@ -130,7 +130,7 @@
     </div>
   </div>
   <div class="card-reveal left-align !overflow-visible relative">
-    <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %> 
+    <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
       <% if workorder.machine.blank? %>
         <%= form_for(workorder, url: manufacturing_workorder_path(workorder), html: {method: :put, class: 'relative mt-16'}) do |f| %>
             <% @users ||= users %>
@@ -149,7 +149,7 @@
       <% else %>
         <div class="w-full mt-12">
           <p class="center-align mt-0 grey-text"><%= t('.stop_this_production') %></p>
-          <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), class: 'btn-small light-green', id: "add-suspend-production", data: {turbo_frame: 'new_production_form'} %> 
+          <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), class: 'btn-small light-green', id: "add-suspend-production", data: {turbo_frame: 'new_production_form'} %>
           <%= link_to t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
         </div>
       <% end %>
@@ -179,7 +179,7 @@
       <% else %>
         <div class="w-full mt-12">
           <p class="center-align mt-0 grey-text"><%= t('.stop_this_production') %></p>
-          <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), class: 'btn-small light-green', id: "add-suspend-production", data: {turbo_frame: 'new_production_form'} %> 
+          <%= link_to t('.add_production'), new_production_modal_manufacturing_workorder_path(workorder, origin_path: production_board_path), class: 'btn-small light-green', id: "add-suspend-production", data: {turbo_frame: 'new_production_form'} %>
           <%= link_to t('.to_waiting'), set_workorder_to_waiting_path(workorder), method: :put, class: 'waves-effect red lighten-1 waves-light btn-small loading-trigger' %>
         </div>
       <% end %>
