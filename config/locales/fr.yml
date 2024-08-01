@@ -2605,7 +2605,7 @@ fr:
         new: Ajouter
         pending: En Attente
       submit_downtime_timer_form:
-        notice: Notice
+        notice: Le temps d'arrêt a été ajouté avec succès
       update_open_downtime:
         success: Le temps d'arrêt a été modifié avec succès
       update_open_production:

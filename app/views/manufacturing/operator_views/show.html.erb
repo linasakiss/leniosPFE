@@ -69,13 +69,6 @@
                     </div>
                   <% end %>
                 </div>
-                <div class="production-dots mt-2">
-                  <% @machine.productions.complete.recent.order(date: :asc).each do |production| %>
-                    <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
-                      <span class="dot tooltipped bg-lime-500" data-position="bottom"  data-tooltip="<%= " #{production.user.full_name} | #{production.name} | #{formatted_number production.quantity} | #{production.human_readable_duration}" %>" ></span>
-                    <% end %>
-                  <% end %>
-                </div>
               </div>
             <% else %>
               <%= link_to icon('timer', 'vertical-mid-align'), downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine)), class: 'btn-floating red accent-2 waves-effect waves-light mr-2' %>

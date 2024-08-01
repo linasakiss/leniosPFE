@@ -5,7 +5,7 @@
 
     <div class="row mt-3">
       <b><%= DowntimeCategory.find(params[:downtime_category_id]).name if params[:downtime_category_id].present? %></b>
-      <%= form_for [@machine, @downtime], html: { id: 'new_downtime_form' }, method: :put,url: submit_downtime_timer_form_operator_view_path(@machine) do |f| %>
+      <%= form_for [@machine, @downtime], html: { id: 'new_downtime_form' }, method: :put, url: submit_downtime_timer_form_operator_view_path(@machine) do |f| %>
         <%= f.hidden_field :form_source, value: 'new_production_operator_view_form' %>
         <div class="col s12 l8 offset-l2">
           <div class="row">
@@ -71,11 +71,18 @@
 
   <script type="text/javascript">
     function fetchDowntimeIssues(categoryId) {
+      let url = '<%= downtime_issues_path %>';
+      let data = {};
+
+      if (categoryId) {
+        data.category_id = categoryId;
+      }
+
       $.ajax({
-        url: '<%= downtime_issues_path %>',
+        url: url,
         type: 'GET',
         dataType: 'json',
-        data: { category_id: categoryId },
+        data: data,
         success: function(data) {
           if (Array.isArray(data)) {
             const downtimeIssuesSelect = document.getElementById('downtime-issues-select');
@@ -145,19 +152,21 @@
 
       function validateForm() {
         let formValid = true;
-        const downtimeCategoryId = document.getElementById('downtime_downtime_category_id');
         const downtimeIssueId = document.getElementById('downtime-issues-select');
-
-        if (downtimeCategoryId && !downtimeCategoryId.value) {
-          formValid = false;
-        } else {
-          downtimeCategoryId && downtimeCategoryId.setCustomValidity('');
-        }
+        const userId = document.getElementById('downtime_user_id');
 
         if (downtimeIssueId && !downtimeIssueId.value) {
           formValid = false;
+          downtimeIssueId.setCustomValidity('<%= t(".choose_downtime_issue") %>');
         } else {
           downtimeIssueId && downtimeIssueId.setCustomValidity('');
+        }
+
+        if (userId && !userId.value) {
+          formValid = false;
+          userId.setCustomValidity('<%= t(".choose_collaborator") %>');
+        } else {
+          userId && userId.setCustomValidity('');
         }
 
         formValid = formValid && document.querySelector('form').reportValidity();
@@ -167,6 +176,10 @@
       window.addEventListener('beforeunload', function() {
         clearInterval(interval);
       });
+
+      if (!document.getElementById('downtime_downtime_category_id').value) {
+        fetchDowntimeIssues();
+      }
     });
   </script>
 <% end %>

@@ -2605,7 +2605,7 @@ en:
         new: Add
         pending: Pending
       submit_downtime_timer_form:
-        notice: Notice
+        notice: Downtime has been added successfully
       update_open_downtime:
         success: Downtime has been changed successfully
       update_open_production:

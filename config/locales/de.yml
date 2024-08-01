@@ -2605,7 +2605,7 @@ de:
         new: Hinzufügen
         pending: Warteschlange
       submit_downtime_timer_form:
-        notice: Notice
+        notice: Die Leerlaufzeit wurde erfolgreich erstellt
       update_open_downtime:
         success: Ausfallzeit wurde erfolgreich geändert
       update_open_production:

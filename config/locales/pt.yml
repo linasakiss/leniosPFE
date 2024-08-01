@@ -2605,7 +2605,7 @@ pt:
         new: Adicionar
         pending: Pendente
       submit_downtime_timer_form:
-        notice: Notice
+        notice: O tempo de inatividade foi criado com sucesso
       update_open_downtime:
         success: O tempo de inatividade foi alterado com êxito
       update_open_production:

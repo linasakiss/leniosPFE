@@ -40,7 +40,7 @@ module Manufacturing
         Downtime.create(status: :active, duration: 0.001, end_datetime: Time.zone.now, machine_id: @machine.id)
         @initial_duration = 0
       else
-        @initial_duration = (Time.zone.now - active_downtime.end_datetime) * 1000 # Convert to milliseconds
+        @initial_duration = (Time.zone.now - active_downtime.end_datetime) * 1000
       end
       @downtime = @machine.downtimes.new
       @downtime_category = DowntimeCategory.find(params[:downtime_category_id]) if params[:downtime_category_id]
