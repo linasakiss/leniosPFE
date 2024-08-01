@@ -2,7 +2,6 @@
 	<div class="flex pb-3">
 		<% bom = workorder.bom || workorder.product.default_bom %>
 		<% if bom%>
-		<%= bom&.operations&.where.not(operation_type: "quality_control").count %>
 			<% bom&.operations&.where.not(operation_type: "quality_control").reverse&.each do |operation| %>
 				<div class="w-1/3 align-center items-center align-middle content-center flex">
 					<div class="w-full bg-gray-200 rounded items-center align-middle align-center ">
