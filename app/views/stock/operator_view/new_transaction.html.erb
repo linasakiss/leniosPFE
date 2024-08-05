@@ -81,12 +81,12 @@
           <% end %>
           <div class="input-field my-0" >
             <p> <%= f.label :warehouse %></p>
-          <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse'), selected: @transaction.warehouse_id ||  @warehouses.first }, class: 'select2 browser-default', id: 'scanner-warehouse-select', required: true  %>
+            <%= f.collection_select :warehouse_id, @warehouses, :id, :name, {prompt: t('.select_warehouse') }, class: 'select2 browser-default', id: 'warehouse-select8', required: true  %>
           </div>
         <% end %>
         <div class="input-field mt-6" >
           <%= f.label :quantity %>
-          <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true %>
+          <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true, class:'active' %>
         </div>
 
         <%= f.hidden_field :transaction_type, value: params[:transaction_type]  %>

@@ -82,7 +82,8 @@ module Manufacturing
       machine = Machine.find(params[:machine_id])
       printer = machine&.printers&.first
       production_ids = params[:production_ids]
-      @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id, number: Batch.number_from_id, printer_id: printer&.id, production_ids: production_ids)
+      production = Production.find_by(id: production_ids)
+      @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id, number: Batch.number_from_id, printer_id: printer&.id, production_ids: production_ids, production_date: production.date)
       if @batch.save!
         create_default_warehouse_transaction(@batch, packaging)
         redirect_to batch_path(@batch), notice: t('.notice')

@@ -74,6 +74,17 @@ module Stock
       end
     end
 
+    def available_batch_quantity_and_warehouse_id
+      batch = Batch.find_by(id: params[:id])
+
+      @available_quantity = batch.quantity - batch.locked_quantity
+      @warehouse_id = batch.transactions.last&.warehouse_id
+      @available_batch_quantity_and_warehouse_id = { "available_quantity": @available_quantity, "warehouse_id": @warehouse_id }
+      respond_to do |format|
+        format.json { render json: @available_batch_quantity_and_warehouse_id }
+      end
+    end
+
     private
 
     def transaction_params

@@ -146,13 +146,21 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
     $.get( "/stock/find_batch_by_number.json?number=" + JSON.parse(decodedText).lot, function( batch ) {
       if (batch) {
         $('#scanner-product-select').val(JSON.parse(decodedText).product_id); // Select the product from options
+        $('#production-date').val(batch.production_date ); // Select the product from options
+        $('#expiration-date').val(batch.expiration_date); // Select the product from options
         $('#scanner-product-select').trigger('change');
         $('#scanner-product-select').parent().addClass('valid');
+        
         $('#toggle-flash-light').hide();
         $('#batches-select2').val(batch.id); // Select the batch from options
         $('#batches-select2').trigger('change');
         $('#batches-select2').parent().addClass('valid');
         $('#toggle-flash-light').hide();
+        $.get( "/stock/available_batch_quantity_and_warehouse_id.json?id=" + batch.id, function( batch_data ) {
+          $('#transaction-qty').val(batch_data.available_quantity); // Set the batch available quantity
+          $('#transaction-qty').addClass('valid');
+
+        });
         html5QrCode.stop();
       } else { 
         html5QrCode.pause();

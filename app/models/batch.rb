@@ -35,6 +35,12 @@ class Batch < ApplicationRecord
     generate_qr_code_and_bar_code
   end
 
+  def translated_production_date
+    return unless production_date
+
+    I18n.l(production_date, format: :short)
+  end
+
   def generate_qr_code_and_bar_code
     GenerateQr.new(self, Apartment::Tenant.current).call
     update_column(:code, gs1_ean_128_code)

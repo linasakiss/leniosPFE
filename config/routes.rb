@@ -185,6 +185,7 @@ Rails.application.routes.draw do
       post 'operator_view/transactions', to: 'operator_view#create_transaction'
       get 'find_by_code', to: 'operator_view#find_by_code'
       get 'find_batch_by_number', to: 'operator_view#find_batch_by_number'
+      get 'available_batch_quantity_and_warehouse_id', to: 'operator_view#available_batch_quantity_and_warehouse_id'
       get 'smart_scan', to: 'operator_view#smart_scan'
     end
 
