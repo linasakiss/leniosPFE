@@ -2541,10 +2541,10 @@ fr:
         choose_collaborator: Choisir Opérateur / Équipe
         choose_downtime_category: Choisir la catégorie d'arrêt
         choose_downtime_issue: Choisir le type d'arrêt
-        counter_started: Un temps d'arrêt est en train de se produire
+        counter_started: Un temps d'arrêt est en train de se produire.
         planned_downtime: Arrêt planifié ?
-        select: Veuillez appuyer sur le bouton repris de production une fois qu'elle est terminée.
-        stop: Repris de Production
+        select: Veuillez appuyer sur le bouton de reprise de production une fois qu'il est terminé.
+        stop: Reprise de Production
       new_production_increment:
         choose_packaging: Choisir le carton
         start_production: Lancer la production
