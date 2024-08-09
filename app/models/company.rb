@@ -117,6 +117,9 @@ class Company < ApplicationRecord
 
     # Increment Feature(manually)
     operator_view_increment_feature Boolean, default: false
+
+    # email_reception_for_stock_limits for stock max or stock min
+    email_reception_for_stock_limits Boolean, default: false
   end
 
   store_attributes :features do

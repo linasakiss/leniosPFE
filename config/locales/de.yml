@@ -91,6 +91,7 @@ de:
         reports_production_total_weight: Gesamtgewicht
         reports_production_unit_weight: Gewichtseinheit
         subdomain: Unterdomäne
+        warehouse_configuration: Lagerkonfiguration
         workorder_iteration_feature: Iterationsfunktion für Arbeitsaufträge
       company_types:
         expenses: Ausgaben
@@ -1008,6 +1009,7 @@ de:
         company_not_connected: Unternehmen Nicht Verbunden
         confirm_reinitializing: Neuinitialisierung bestätigen ?
         customized_titles: Kundenspezifische Titel
+        email_reception_for_stock_limits: E-Mail-Empfang für Bestandswarnungen (Limits/DLC)
         no_subscription: Es ist kein Abonnement aktiv.
         operator_view_increment_feature: Funktion zur Erhöhung der Bedieneransicht
         submit_text: Bestätigen

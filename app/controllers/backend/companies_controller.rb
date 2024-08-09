@@ -82,6 +82,7 @@ module Backend
         :energy_data_unit,
         :allow_planned_downtime,
         :operator_view_increment_feature,
+        :email_reception_for_stock_limits,
         *customized_titles,
         *production_waste_titles,
         reports_excluded_user_ids: [],

@@ -91,6 +91,7 @@ en:
         reports_production_total_weight: Total Weight
         reports_production_unit_weight: Unit Weight
         subdomain: Subdomain
+        warehouse_configuration: Warehouse configuration
         workorder_iteration_feature: workorder_iteration_feature
       company_types:
         expenses: Spent
@@ -1008,6 +1009,7 @@ en:
         company_not_connected: Company Not Connected
         confirm_reinitializing: Are you sure?
         customized_titles: Customized titles
+        email_reception_for_stock_limits: Email reception for stock alerts (limits / DLC)
         no_subscription: No Subscription is active.
         operator_view_increment_feature: Operator view increment feature
         submit_text: Validate
