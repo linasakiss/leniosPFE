@@ -64,6 +64,8 @@ class Product < ApplicationRecord
   has_many :portal_products, foreign_key: :product_uuid, primary_key: :uuid, dependent: :destroy, inverse_of: :product
   has_many :portals, primary_key: :uuid, through: :portal_products, foreign_key: :product_uuid, inverse_of: :portal_products, dependent: :destroy, class_name: 'Portal'
 
+  after_initialize :set_uuid, if: :new_record?
+
   after_commit :create_bom, on: %i[create]
 
   def self.filtred_params(params)
@@ -80,6 +82,10 @@ class Product < ApplicationRecord
     result = result.where('name ilike :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
     result
+  end
+
+  def generate_uuid
+    self.uuid ||= SecureRandom.uuid
   end
 
   def create_bom
@@ -237,6 +243,10 @@ class Product < ApplicationRecord
 
   def default_bom
     boms.default_bom&.first || boms.active_bom&.first
+  end
+
+  def set_uuid
+    self.uuid ||= SecureRandom.uuid
   end
 
   def self.smart_find(identifier)

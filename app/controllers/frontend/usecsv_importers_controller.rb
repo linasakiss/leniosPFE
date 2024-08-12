@@ -12,6 +12,15 @@ module Frontend
         product['is_component'] = products_params.dig('metadata', 'is_component')
         product['is_semi_finished'] = products_params.dig('metadata', 'is_semi_finished')
         product['is_final_product'] = products_params.dig('metadata', 'is_final_product')
+
+        # Handle category association
+        category_name = product['category_name']
+        product.delete('category_name')
+        if category_name
+          category = ProductCategory.find_or_create_by(name: category_name)
+          product['product_category_ids'] = category.uuid
+        end
+
         product
       end
 
@@ -20,15 +29,13 @@ module Frontend
 
       products.each do |product|
         if Product.new(product).valid?
+          Product.create(product)
           valid_products << product
         else
+          logger.error "Invalid product data: #{Product.new(product).errors.full_messages.join(', ')}"
           invalid_products << product
         end
       end
-
-      result = Product.insert_all(valid_products) if valid_products.present?
-      result.each { |p| p.boms.create(name: p.name) }
-      logger.info result
       render json: {}, status: :ok
     end
 
@@ -97,6 +104,13 @@ module Frontend
       machines = machines_params['rows'].map do |machine|
         machine['created_at'] = Time.zone.now
         machine['updated_at'] = Time.zone.now
+
+        if machine['area'].present?
+          area_name = machine['area']
+          machine.delete('area')
+          area = Area.find_or_create_by(name: area_name)
+          machine['area_id'] = area.id
+        end
         machine
       end
 
@@ -118,7 +132,7 @@ module Frontend
     private
 
     def products_params
-      params.require(:usecsv_importer).permit(rows: %i[reference name code], user: {}, metadata: {})
+      params.require(:usecsv_importer).permit(rows: %i[reference name code category_name], user: {}, metadata: {})
     end
 
     def portal_order_items_params
@@ -130,7 +144,7 @@ module Frontend
     end
 
     def machines_params
-      params.require(:usecsv_importer).permit(rows: %i[name description reference], user: {}, metadata: {})
+      params.require(:usecsv_importer).permit(rows: %i[name description reference area], user: {}, metadata: {})
     end
 
     def associations_params
