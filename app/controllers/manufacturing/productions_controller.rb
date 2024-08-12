@@ -103,7 +103,7 @@ module Manufacturing
           total_speed += speed
         end
 
-        average_speed = total_speed && points ? total_speed / (points.size - 1) : 0
+        average_speed = points&.size.to_i > 1 && total_speed ? total_speed / (points.size - 1) : 0
         speeds << { '_time' => minute, 'speed' => average_speed }
       end
 

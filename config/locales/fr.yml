@@ -1412,7 +1412,7 @@ fr:
           refresh_sel_price: Actualiser le prix d'achat et de vente
           selling_price: Dernier Prix de vente
           stock_max: Stock maximum
-          stock_min: Stock maximum
+          stock_min: Stock minimum
           wording: libellé
         stock:
           in_stock: Entrée en Stock
