@@ -39,7 +39,7 @@
                   <div class="col s6"> 
                     <div class="input-field" >
                       <%= batch_fields.label :ext_lot, class: 'active' %>
-                      <%= batch_fields.text_field :foreign_number, id: 'foreign-number' %>
+                      <%= batch_fields.text_field :foreign_number, autofocus: true, id: 'foreign-number' %>
                     </div>
                   </div>
                   <div class="col s6">
@@ -53,14 +53,14 @@
                     <div class="input-field" >
                       <i class="material-icons prefix">date_range</i>
                       <%= batch_fields.label :expiration_date,nil ,class: 'active' %>
-                      <%= batch_fields.text_field :expiration_date, class: 'datepicker', id: 'expiration-date' %>
+                      <%= batch_fields.text_field :expiration_date, class: 'datepicker', autofocus: true, id: 'expiration-date' %>
                     </div>
                   </div>
                   <div class="col s12 m6">
                     <div class="input-field" >
                       <i class="material-icons prefix">date_range</i>
                       <%= batch_fields.label :production_date,nil, class: 'active' %>
-                      <%= batch_fields.text_field :production_date, class: 'datepicker', id: 'production-date' %>
+                      <%= batch_fields.text_field :production_date, class: 'datepicker', autofocus: true, id: 'production-date' %>
                     </div>
                   </div>
                 </div>
@@ -86,7 +86,7 @@
         <% end %>
         <div class="input-field mt-6" >
           <%= f.label :quantity %>
-          <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true, class:'active' %>
+          <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true, autofocus: true, class:'active' %>
         </div>
 
         <%= f.hidden_field :transaction_type, value: params[:transaction_type]  %>
