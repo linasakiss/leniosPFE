@@ -39,7 +39,8 @@ module Bi
           @machine_shifts[shift.name] = oee.oee
         end
 
-        Product.all.each do |product|
+        product_ids = @machine.productions.pluck(:product_id).uniq.compact
+        Product.where(id: product_ids).each do |product|
           oee = Oee::OeeTime.new(@current_company, @machine, params.merge(product_id: product.id))
           @machine_products[product.name] = oee.oee
         end
