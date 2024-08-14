@@ -155,6 +155,14 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
         $('#batches-select2').val(batch.id); // Select the batch from options
         $('#batches-select2').trigger('change');
         $('#batches-select2').parent().addClass('valid');
+        
+        // Set supplier based on batch data
+        if (batch.supplier_id) {
+          $('#transaction_batch_attributes_supplier_id').val(batch.supplier_id);
+          $('#transaction_batch_attributes_supplier_id').trigger('change');
+          $('#transaction_batch_attributes_supplier_id').parent().addClass('valid');
+        }
+
         $('#toggle-flash-light').hide();
         $.get( "/stock/available_batch_quantity_and_warehouse_id.json?id=" + batch.id, function( batch_data ) {
           $('#transaction-qty').val(batch_data.available_quantity); // Set the batch available quantity
