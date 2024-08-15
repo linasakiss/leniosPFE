@@ -13,7 +13,7 @@
   <%= javascript_include_tag 'backend' %>
   <%= stylesheet_link_tag 'tailwind', media: 'all' %>
   <%= favicon_link_tag asset_path('favicon-32x32.png') %>
-  <link rel="manifest" href="<%= manifest_url(subdomain: @current_company.subdomain) %>" crossorigin="use-credentials">
+  <link rel="manifest" href="<%= manifest_url(subdomain: @current_company.subdomain, path: request.original_url) %>" crossorigin="use-credentials">
   <script>
       // On page load or when changing themes, best to add inline in `head` to avoid FOUC
       if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
