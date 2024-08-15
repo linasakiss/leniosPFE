@@ -30,6 +30,8 @@ class Downtime < ApplicationRecord
   after_create :associate_workorders
   after_commit :update_planned, :assign_shift, :calculate_planned_duration, on: %i[create update]
 
+  has_paper_trail
+
   def started_at
     end_datetime - duration.hours
   end

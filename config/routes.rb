@@ -561,8 +561,14 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :downtimes
+      resources :downtimes do
+        member do
+          get 'history_downtimes'
+        end
+      end
 
+      get 'machines/:id/deleted_downtimes', to: 'downtimes#deleted_downtimes', as: :deleted_downtimes
+      get 'machines/deleted_downtime/:id', to: 'downtimes#deleted_downtime', as: :deleted_downtime
       get 'new_global', to: 'downtimes#new_global'
       post 'add_global_downtime', to: 'downtimes#create_global'
       get 'machines/:machine_id/new_downtime', to: 'downtimes#new_downtime_workorder', as: :new_downtime_workorder

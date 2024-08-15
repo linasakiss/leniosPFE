@@ -1,0 +1,9 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.machines.index'), machines_path %>
+    <%= bc_link @machine.name, machine_path(@machine) %>
+    <%= bc_link t('backend.breadcrumb.machines.deleted_downtimes') %>
+<% end %>
+
+<%= render  "manufacturing/workorders/partials/deleted_items", obj: :downtime_issue , deleted_items: @deleted_downtimes, path: :deleted_downtime_path %>
+

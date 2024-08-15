@@ -884,9 +884,11 @@ fr:
       list_sensor: Liste des capteurs
       machines:
         dashboard: Dashboard
+        deleted_downtimes: Liste des temps d'arrêt supprimés
         edit: Modifier
         edit_downtime: Modifier l'arrêt
         edit_panel: Modifier panel
+        history_downtime: Historique des temps d'arrêt
         import_machines: Importer
         index: Stations
         new_panel: Ajouter panel
@@ -2460,6 +2462,7 @@ fr:
       header:
         destroy: Supprimer
         edit: Modifier
+        history: Historique
       update:
         notice: le Temps d'arrêt a été modifié avec succès
     functions:
@@ -2482,6 +2485,7 @@ fr:
         alert: Une erreur s'est produite.
         notice: Station / Chaine a été supprimer avec succès
       downtimes:
+        destroyed_downtimes: Liste des temps d'arrêt supprimés
         downtimes: Liste des temps d'arrêts
         no_downtimes: Pas de temps d'arrêts pour la periode selectionnée
       edit:

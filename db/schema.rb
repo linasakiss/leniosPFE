@@ -400,9 +400,9 @@ ActiveRecord::Schema.define(version: 2024_07_30_123224) do
     t.integer "status", default: 0
     t.bigint "downtime_category_id"
     t.jsonb "ot_data", default: {}, null: false
+    t.bigint "shift_id"
     t.integer "parent_downtime_id"
     t.integer "child_downtime_id"
-    t.bigint "shift_id"
     t.index ["downtime_category_id"], name: "index_downtimes_on_downtime_category_id"
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
@@ -614,6 +614,7 @@ ActiveRecord::Schema.define(version: 2024_07_30_123224) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "custom_properties", default: {}, null: false
+    t.bigint "workorder_id"
     t.index ["absent"], name: "index_operator_allocations_on_absent"
     t.index ["function_id"], name: "index_operator_allocations_on_function_id"
     t.index ["machine_id"], name: "index_operator_allocations_on_machine_id"

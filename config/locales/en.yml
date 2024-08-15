@@ -884,9 +884,11 @@ en:
       list_sensor: Sensors List
       machines:
         dashboard: Dashboard
+        deleted_downtimes: Deleted downtimes
         edit: Edit
         edit_downtime: Edit stop
         edit_panel: Edit panel
+        history_downtime: History downtime
         import_machines: Import
         index: Stations
         new_panel: New panel
@@ -2460,6 +2462,7 @@ en:
       header:
         destroy: Delete
         edit: Edit
+        history: History
       update:
         notice: Downtime successfully changed
     functions:
@@ -2482,6 +2485,7 @@ en:
         alert: An error has occurred.
         notice: Station / Channel has been successfully deleted
       downtimes:
+        destroyed_downtimes: Destroyed downtimes
         downtimes: List of downtimes
         no_downtimes: No downtime for the selected period
       edit:

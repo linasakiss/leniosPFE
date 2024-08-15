@@ -6,6 +6,7 @@
   <td><%= downtime&.note %></td>
   <td><%= downtime.human_readable_duration %></td>
   <td><%= bool_to_icon downtime.planned %></td>
+  <td><%= link_to icon('history'), history_downtimes_downtime_path(downtime), class: "btn-floating" %></td>
   <td><%= link_to icon('edit'), edit_downtime_path(downtime), class: "btn-floating" %></td>
   <td><%= link_to icon('delete'), downtime, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red" %></td>
 </tr>

@@ -884,9 +884,11 @@ de:
       list_sensor: Listensensor
       machines:
         dashboard: Dashboard
+        deleted_downtimes: Liste Gelöschte Ausfallzeiten
         edit: Bearbeiten
         edit_downtime: Ausfallzeit bearbeiten
         edit_panel: Feld bearbeiten
+        history_downtime: Geschichte Ausfallzeit
         import_machines: Importieren
         index: Stationen
         new_panel: Neues Feld
@@ -2460,6 +2462,7 @@ de:
       header:
         destroy: Löschen
         edit: Bearbeiten
+        history: Geschichte
       update:
         notice: Die Ausfallzeit wurde erfolgreich bearbeitet
     functions:
@@ -2482,6 +2485,7 @@ de:
         alert: Ein Fehler ist aufgetreten.
         notice: Anlage / Station wurde erfolgreich gelöscht
       downtimes:
+        destroyed_downtimes: Zerstörte Ausfallzeiten
         downtimes: Liste der Ausfallzeiten
         no_downtimes: Für diese Bestellung wurden noch keine Downtimes durchgeführt.
       edit:

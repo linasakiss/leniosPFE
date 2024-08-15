@@ -884,9 +884,11 @@ pt:
       list_sensor: Lista de sensores
       machines:
         dashboard: Painel
+        deleted_downtimes: Lista Tempos de paragem eliminados
         edit: Editar
         edit_downtime: Editar parada
         edit_panel: Editar painel
+        history_downtime: Tempo de inatividade histórico
         import_machines: Importar
         index: Estações
         new_panel: Novo painel
@@ -2460,6 +2462,7 @@ pt:
       header:
         destroy: Deletar
         edit: Editar
+        history: História
       update:
         notice: Tempo de inatividade alterado com sucesso
     functions:
@@ -2482,6 +2485,7 @@ pt:
         alert: Ocorreu um erro.
         notice: A estação/canal foi deletada com sucesso
       downtimes:
+        destroyed_downtimes: Tempos de inatividade destruídos
         downtimes: Lista de paradas
         no_downtimes: Sem tempo de inatividade para o período selecionado
       edit:
