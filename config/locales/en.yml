@@ -2427,10 +2427,13 @@ en:
       new:
         panel_heading: Add Downtime Category
       show:
+        actions: Actions
+        area_name: Area name
         confirm_delete: Are you sure you want to remove this downtime Category ?
         delete_downtime_category: Delete Downtime Category
         downtime_issues: Downtime Issues
         edit_downtime_category: Edit Downtime Category
+        issue_name: Issue name
         no_areas: No Manufacturing Operation or Zone is selected
         no_downtime_issues: No downtime Issues for this Dowtime Category
       update:

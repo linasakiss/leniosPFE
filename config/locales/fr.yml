@@ -2427,10 +2427,13 @@ fr:
       new:
         panel_heading: Ajouter une nouvelle catégorie de temps d'arrêt
       show:
+        actions: Actions
+        area_name: Nom de la zone
         confirm_delete: Voulez-vous vraiment supprimer cette catégorie de temps d'arrêt ?
         delete_downtime_category: Supprimer cette catégorie de temps d'arrêt
         downtime_issues: Types d'arrêt
         edit_downtime_category: Modifier cette catégorie de temps d'arrêt
+        issue_name: Types d'arrêt
         no_areas: Aucune Opération de Fabrication ou Zone est sélectionnée
         no_downtime_issues: Aucun type d'arrêt pour cette catégorie de temps d'arrêt
       update:

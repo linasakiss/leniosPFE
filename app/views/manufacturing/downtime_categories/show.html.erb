@@ -1,18 +1,18 @@
 <% content_for :breadcrumb do %>
-	<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-	<%= bc_link t('backend.breadcrumb.downtime_categories.index'), downtime_categories_path %>
-	<%= bc_link @downtime_category.name %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.downtime_categories.index'), downtime_categories_path %>
+  <%= bc_link @downtime_category.name %>
 <% end %>
+
 <% content_for :subnav do %>
-
-	<div class="center-align print:hidden">
-		<%= render 'partials/subnav_link', path: edit_downtime_category_path(@downtime_category), text: t('.edit_downtime_category'), icon_key: 'edit' %>
-	</div>
-  <div>
-      <%= link_to icon('delete_forever', 'left') + t('.delete_downtime_category'),  @downtime_category, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
+  <div class="center-align print:hidden">
+    <%= render 'partials/subnav_link', path: edit_downtime_category_path(@downtime_category), text: t('.edit_downtime_category'), icon_key: 'edit' %>
   </div>
+  <div>
+    <%= link_to icon('delete_forever', 'left') + t('.delete_downtime_category'), @downtime_category, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
+  </div>
+<% end %>
 
-<%end %>
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('backend.breadcrumb.areas') %></h4>
@@ -20,23 +20,39 @@
   <div class="panel-body">
     <% if @downtime_category.areas.any? %>
       <% @downtime_category.areas.each do |area| %>
-        <%= area.name %>
+        <h3 class="py-4 mb-6 font-bold tracking-wide text-center text-gray-800 dark:text-white"> 
+          <%= t('.area_name') %> : <%= area.name %>
+        </h3>
         <br>
       <% end %>
     <% else %>
       <%= t('.no_areas') %>
     <% end %>
   </div>
+
   <div class="panel-heading">
     <h4><%= t('.downtime_issues') %></h4>
   </div>
   <div class="panel-body">
     <% if @downtime_category.downtime_issues.any? %>
-      <% @downtime_category.downtime_issues.each do |downtime_issue| %>
-        <%= downtime_issue.safe_name %>
-        <%= link_to icon('edit'), edit_downtime_issue_path(downtime_issue), class: "btn-floating blue accent-1" %>
-        <br>
-      <% end %>
+      <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th><%= t('.issue_name') %></th>
+            <th><%= t('.actions') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @downtime_category.downtime_issues.each do |downtime_issue| %>
+            <tr>
+              <td><%= downtime_issue.safe_name %></td>
+              <td>
+                <%= link_to icon('edit'), edit_downtime_issue_path(downtime_issue), class: "btn-floating blue accent-1" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
     <% else %>
       <div class="row">
         <div class="col s12 center-align">

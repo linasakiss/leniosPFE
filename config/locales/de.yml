@@ -2427,10 +2427,13 @@ de:
       new:
         panel_heading: Ausfallzeitkategorie hinzufügen
       show:
+        actions: Aktionen
+        area_name: Name des Gebiets
         confirm_delete: Sind Sie sicher, dass Sie diese Ausfallzeitkategorie entfernen möchten?
         delete_downtime_category: Ausfallzeitkategorie löschen
         downtime_issues: Probleme mit Ausfallzeiten
         edit_downtime_category: Ausfallzeitkategorie bearbeiten
+        issue_name: Name der Ausgabe
         no_areas: Es ist kein Fertigungsbetrieb oder keine Fertigungszone ausgewählt
         no_downtime_issues: Keine Ausfallzeitprobleme für diese Ausfallzeitkategorie
       update:

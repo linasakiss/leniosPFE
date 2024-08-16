@@ -2427,10 +2427,13 @@ pt:
       new:
         panel_heading: Adicionar categoria de tempo de inatividade
       show:
+        actions: Ações
+        area_name: Nome da área
         confirm_delete: Tem certeza de que deseja remover esta categoria de inatividade?
         delete_downtime_category: Excluir categoria de tempo de inatividade
         downtime_issues: Problemas de inatividade
         edit_downtime_category: Editar categoria de tempo de inatividade
+        issue_name: Problemas de inatividade
         no_areas: Nenhuma operação ou zona de fabricação foi selecionada
         no_downtime_issues: Sem problemas de tempo de inatividade para esta categoria de tempo de inatividade
       update:
