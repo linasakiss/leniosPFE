@@ -1015,6 +1015,7 @@ de:
         no_subscription: Es ist kein Abonnement aktiv.
         operator_view_increment_feature: Funktion zur Erhöhung der Bedieneransicht
         submit_text: Bestätigen
+        workorder_iteration_feature: Iterationsfunktion für Arbeitsaufträge
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Firma erfolgreich aktualisiert

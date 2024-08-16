@@ -92,7 +92,7 @@ fr:
         reports_production_unit_weight: Poids Unitaire
         subdomain: Sous Domaine
         warehouse_configuration: Configuration de l'entrepôt
-        workorder_iteration_feature: Fonction d'itération des ordres de travail
+        workorder_iteration_feature: Fonction d'itération des ordres de fabrication
       company_types:
         expenses: Dépense
         iot: IoT
@@ -1015,6 +1015,7 @@ fr:
         no_subscription: Aucun Abonnement n'est actif.
         operator_view_increment_feature: Fonction d'incrémentation de production de la part de vue de l'opérateur
         submit_text: Valider
+        workorder_iteration_feature: Fonction d'itération des ordres de travail
       update:
         alert: Une erreur a eu lieu
         notice: Configuration mise à jour avec succès

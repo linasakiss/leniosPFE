@@ -1015,6 +1015,7 @@ en:
         no_subscription: No Subscription is active.
         operator_view_increment_feature: Operator view increment feature
         submit_text: Validate
+        workorder_iteration_feature: Workorder iteration feature
       update:
         alert: An error has occurred
         notice: Configuration updated successfully

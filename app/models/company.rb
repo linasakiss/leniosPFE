@@ -98,6 +98,7 @@ class Company < ApplicationRecord
     reports_production_global_waste Boolean, default: true
     reports_production_non_conformity_quantity Boolean, default: true
     reports_production_non_conformity_weight Boolean, default: true
+    workorder_iteration_feature Boolean, default: false
 
     # operator view production
     operator_view_production_performances Boolean, default: false
@@ -126,7 +127,6 @@ class Company < ApplicationRecord
     manufacturing_operator_view_feature Boolean, default: false
     manufacturing_smart_planner_feature Boolean, default: false
     tracaebility_feature Boolean, default: false
-    workorder_iteration_feature Boolean, default: false
     locked Boolean, default: false
   end
 

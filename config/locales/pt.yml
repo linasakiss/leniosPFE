@@ -1015,6 +1015,7 @@ pt:
         no_subscription: Nenhuma assinatura está ativa.
         operator_view_increment_feature: Função de incremento da vista do operador
         submit_text: Validar
+        workorder_iteration_feature: Funcionalidade de iteração de ordens de trabalho
       update:
         alert: ocorreu um erro
         notice: Configuração atualizada com sucesso
