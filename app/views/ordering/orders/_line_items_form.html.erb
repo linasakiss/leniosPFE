@@ -32,7 +32,7 @@
         </div>
         <div class="col s3">
           <%= demand_line_item_field.label :unit_sell_price %>
-          <%= demand_line_item_field.number_field :unit_sell_price, step: :any %>
+          <%= demand_line_item_field.number_field :unit_sell_price, step: :any, required: true %>
         </div>
         <div class="col s3">
           <%= demand_line_item_field.label :quantity  %>

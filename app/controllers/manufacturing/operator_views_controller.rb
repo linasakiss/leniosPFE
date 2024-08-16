@@ -251,15 +251,17 @@ module Manufacturing
       @production = Production.find(params[:production_id])
       return unless @production
 
-      @production.update(status: :complete)
+      duration = @production.duration + (Time.zone.now - @production.date) / 3600
+      @production.update(status: :complete, duration: duration, date: Time.zone.now)
       redirect_to operator_view_path
     end
 
     def update_production_increment
       @production = Production.find(params[:production_id])
+      duration = @production.duration + (Time.zone.now - @production.date) / 3600
       if @production.quantity_type == 'Packaging'
         new_packaging_quantity = @production.packaging_quantity + 1
-        @production.update(packaging_quantity: new_packaging_quantity, quantity: new_packaging_quantity * @production.packaging.quantity, date: Time.zone.now)
+        @production.update(packaging_quantity: new_packaging_quantity, quantity: new_packaging_quantity * @production.packaging.quantity, duration: duration, date: Time.zone.now)
       elsif @production.quantity_type == 'Piece'
         @production.update(quantity: @production.quantity + 1, date: Time.zone.now)
       end
@@ -268,11 +270,13 @@ module Manufacturing
 
     def update_production_decriment
       @production = Production.find(params[:production_id])
+      duration = @production.duration + (Time.zone.now - @production.date) / 3600
+
       if @production.quantity_type == 'Packaging'
         new_packaging_quantity = @production.packaging_quantity - 1
-        @production.update(packaging_quantity: new_packaging_quantity, quantity: new_packaging_quantity * @production.packaging.quantity, date: Time.zone.now)
+        @production.update(packaging_quantity: new_packaging_quantity, quantity: new_packaging_quantity * @production.packaging.quantity, duration: duration, date: Time.zone.now)
       elsif @production.quantity_type == 'Piece'
-        @production.update(quantity: @production.quantity - 1, date: Time.zone.now)
+        @production.update(quantity: @production.quantity - 1, duration: duration, date: Time.zone.now)
       end
       redirect_to operator_view_path
     end
