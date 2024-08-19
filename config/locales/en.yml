@@ -2554,6 +2554,7 @@ en:
         counter_started: Downtime has been started
         planned_downtime: Planned downtime
         select: Please press the Resume Production button when finished.
+        select_downtime_issue: Choose downtime issue
         stop: Resume Production
       new_production_increment:
         choose_packaging: Choose packaging

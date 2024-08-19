@@ -2554,6 +2554,7 @@ de:
         counter_started: Ausfallzeit wurde eingeleitet
         planned_downtime: Geplante Ausfallzeit?
         select: Bitte drücken Sie die Taste Produktionsaufnahme, wenn sie abgeschlossen ist.
+        select_downtime_issue: Art der Ausfallzeit wählen
         stop: die Produktion wieder aufnehmen
       new_production_increment:
         choose_packaging: Verpackung wählen

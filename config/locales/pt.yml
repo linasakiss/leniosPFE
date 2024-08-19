@@ -2554,6 +2554,7 @@ pt:
         counter_started: Estamos a chegar a um impasse
         planned_downtime: Desligamento planejado?
         select: Prima o botão produção de currículos quando esta estiver concluída.
+        select_downtime_issue: Escolha o tipo de parada
         stop: produção de currículos
       new_production_increment:
         choose_packaging: Escolher a embalagem
