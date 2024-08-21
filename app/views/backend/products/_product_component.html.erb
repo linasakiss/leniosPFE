@@ -46,7 +46,7 @@
     <% unless local_assigns[:without_component] %>
       <div class="grid grid-cols-<%= association.component.operations.any? ? '1 ' : '2 ' %> gap-2 h-10 my-6 text-white ">
         <% unless association.component.operations.any?  %>
-          <%= link_to new_product_association_path(association.component.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase" do %>
+          <%= link_to new_product_association_path(association.component.id, bom_id: association.component.default_bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase" do %>
             <%= t('.add_consumable')%>
           <% end %>
         <% end %>
@@ -55,12 +55,12 @@
         </a>
         <ul id='<%= dom_id association.component %>' class='dropdown-content overflow-hidden'>
           <li> 
-            <%=  link_to new_product_bom_operation_path(association.component, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
+            <%=  link_to new_product_bom_operation_path(association.component, association.component.default_bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
               <%= t('.machine')%>
             <% end %>
           </li>
           <li>
-            <%=  link_to new_operation_quality_control_product_bom_operations_path(association.component, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0), class: "bg-orange-500 hover:bg-orange-600 py-5 !text-white text-center" do %>
+            <%=  link_to new_operation_quality_control_product_bom_operations_path(association.component, association.component.default_bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0), class: "bg-orange-500 hover:bg-orange-600 py-5 !text-white text-center" do %>
               <%= t('.quality_control')%>
             <% end %>
           </li>
@@ -69,13 +69,11 @@
     <% end %>
   <% end %>
   <div class="product-operations">
-    <% if association.component.operations.any? %>
       <% if association.component.operations.any? %>
-        <% association.component.operations.where(bom_id: @bom.id).order(step: :asc).each do |operation| %>
-          <%= render 'backend/operations/operation', operation: operation, product: association.component %>
+        <% association.component.operations.where(bom_id: association.component.default_bom.id).order(step: :asc).each do |operation| %>
+          <%= render 'backend/operations/operation', operation: operation, product: association.component, bom: association.component.default_bom %>
         <% end %>
       <% end %>
-    <% end %>
   </div>
 </div>
 <ul class="tree-ul">

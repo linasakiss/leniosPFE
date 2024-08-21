@@ -4,7 +4,7 @@
       <%= icon('settings', 'left') %>
       <strong><%= operation&.name %></strong>
       <% if user_has_role_admin? %>
-        <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+        <%= link_to edit_product_bom_operation_path(operation.product, bom || @bom, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
           <i class="material-icons">edit</i>
         <% end %>
       <% end %>
@@ -17,10 +17,10 @@
         <i class="material-icons">policy</i>
         <%= operation.name %> (<%= operation.step %>)
         <% if user_has_role_admin? %>
-          <%= link_to edit_operation_quality_control_product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat btn-small float-right edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+          <%= link_to edit_operation_quality_control_product_bom_operation_path(operation.product, bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat btn-small float-right edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
             <i class="material-icons">edit</i>
           <% end %>
-          <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('.confirm_delete'), turbo: false }, method: :delete, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
+          <%= link_to product_bom_operation_path(operation.product, bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('.confirm_delete'), turbo: false }, method: :delete, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
             <i class="material-icons">delete</i>
           <% end %>
         <% end %>
@@ -48,7 +48,7 @@
     </li>
   </ul>
 
-  <%= render  'backend/operations/operation_dropdown', operation: operation, product: product%>
+  <%= render  'backend/operations/operation_dropdown', operation: operation, product: product, bom: bom || @bom%>
 <% else %>
 
   <% if false %>
@@ -56,7 +56,7 @@
       <%= icon('settings', 'left') %>
       <strong><%= operation&.name %></strong>
       <% if user_has_role_admin? %>
-        <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+        <%= link_to edit_product_bom_operation_path(operation.product,  bom || @bom, operation), remote: true, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
           <i class="material-icons">edit</i>
         <% end %>
       <% end %>
@@ -86,12 +86,12 @@
         <% if user_has_role_admin? %>
           <% if operation.document.attached? %>
 
-            <%= link_to icon('picture_as_pdf'), preview_pdf_product_bom_operation_path(operation.product, @bom, operation), remote: true, class: 'absolute right-24 top-4 float-right !bg-none bg-white !text-blue-800  modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
+            <%= link_to icon('picture_as_pdf'), preview_pdf_product_bom_operation_path(operation.product, bom || @bom, operation), remote: true, class: 'absolute right-24 top-4 float-right !bg-none bg-white !text-blue-800  modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
           <%end%>
-            <%= link_to edit_product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
+            <%= link_to edit_product_bom_operation_path(operation.product,  bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
               <i class="material-icons">edit</i>
             <% end %>
-            <%= link_to product_bom_operation_path(operation.product, @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('.confirm_delete'), turbo: false }, method: :delete , class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
+            <%= link_to product_bom_operation_path(operation.product,  bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('.confirm_delete'), turbo: false }, method: :delete , class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
               <i class="material-icons">delete</i>
             <% end %>
       <% end %>
@@ -112,5 +112,5 @@
     </li>
   </ul>
 
-  <%= render  'backend/operations/operation_dropdown', operation: operation, product: product%>
+  <%= render  'backend/operations/operation_dropdown', operation: operation, product: product, bom: bom || @bom%>
 <% end %>

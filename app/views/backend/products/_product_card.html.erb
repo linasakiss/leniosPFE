@@ -44,7 +44,7 @@
       <% if @bom.operations&.any? %>
         <%@bom.operations.where(product_id: product.id).order(id: :asc).each do |operation| %>
 
-          <%= render 'backend/operations/operation', product: product, operation: operation %>
+          <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %>
         <% end %>
       <% end %>
     </div>
