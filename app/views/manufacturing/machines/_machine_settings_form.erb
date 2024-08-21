@@ -11,4 +11,33 @@
       </div>
     </div>
   <% end %>
+      <div class="row center-align">
+      <div class="col s6">    
+        <label>
+          <%= f.check_box :add_production  %>
+          <span> <b>  <%= f.label :add_production %> </b>   </span> 
+        </label>
+      </div>
+      <div class="col s6">    
+        <label>
+          <%= f.check_box :add_downtime %>
+          <span> <b>  <%= f.label :add_downtime %> </b>   </span> 
+        </label>
+      </div>
+      <br>
+      <div class="row mt-6">
+        <div class="col s6">    
+          <label>
+            <%= f.check_box :add_chrono_downtime %>
+            <span> <b>  <%= f.label :add_chrono_downtime %> </b>   </span> 
+          </label>
+        </div>
+        <div class="col s6">    
+          <label>
+            <%= f.check_box :add_downtime_category %>
+            <span> <b>  <%= f.label :add_downtime_category %> </b>   </span> 
+          </label>
+        </div>
+      </div>
+    </div>
 <% end %>

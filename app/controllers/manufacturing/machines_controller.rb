@@ -136,7 +136,11 @@ module Manufacturing
         :description,
         :reference,
         :connected,
-        :downtime_threshold
+        :downtime_threshold,
+        :add_production,
+        :add_downtime,
+        :add_chrono_downtime,
+        :add_downtime_category
       )
     end
 
