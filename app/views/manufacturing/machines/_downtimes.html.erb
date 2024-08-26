@@ -3,7 +3,7 @@
     <h4><%= t('.downtimes') %></h4>
     <div class="flex space-x-2">
       <%= link_to icon('trending_down'), new_downtime_workorder_path(@machine), class: 'btn-floating waves-effect waves-light red downtime tooltipped', "data-position": "top", "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime') if controller_name=='machines' %>
-      <%= link_to t('.destroyed_downtimes'), deleted_downtimes_path, class: 'ml-1 btn btn-small light-green waves-effect waves-light', id: 'add_production' %>
+      <%= link_to t('.destroyed_downtimes'), deleted_downtimes_path, class: 'ml-1 btn btn-small light-green waves-effect waves-light', id: 'add_production' if controller_name=='machines' %>
     </div>
   </div>
 
