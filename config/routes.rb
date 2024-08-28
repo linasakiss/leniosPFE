@@ -228,15 +228,18 @@ Rails.application.routes.draw do
       end
 
       resources :warehouses do
-        member do
-          post 'create_warehouse_product', to: 'products#create_warehouse_product', as: 'create_product'
-        end
+        post 'create_warehouse_product', on: :member, to: 'products#create_warehouse_product', as: 'create_product'
+
         resources :transactions do
           member do
             get 'history'
           end
           collection do
             get 'new_in_place'
+            get 'new_quality_control', to: 'transactions#new_quality_control'
+            post 'create_quality', to: 'transactions#create_quality'
+            get 'quality_check_report/:quality_defect_id', to: 'transactions#quality_check_report', as: :quality_check_report
+            get 'quality_check_warehouse/:transaction_id', to: 'transactions#quality_check_warehouse', as: :quality_check_warehouse
             get 'deleted_transactions', to: 'transactions#deleted_transactions', as: :deleted_transactions
             get 'deleted_transaction/:id', to: 'transactions#deleted_transaction', as: :deleted_transaction
           end

@@ -1,7 +1,7 @@
 module Manufacturing
   class OperatorViewsController < ManufacturingController
     before_action :check_access, :set_machine
-    before_action :set_workorder, only: %i[new_production to_production to_pending quality_check_report new_production_increment]
+    before_action :set_workorder, only: %i[new_production to_production to_pending new_production_increment]
     before_action :find_production, only: %i[edit_open_production update_open_production edit_production update_production]
     before_action :production_custom_properties, except: %i[edit_open_downtime update_open_downtime to_production to_pending]
 
@@ -63,7 +63,9 @@ module Manufacturing
     def quality_check_report
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
       @operation_quality_control = OperationQualityControl.find_by(operation_id: params[:operation_id], quality_defect_id: @quality_defect)
-      @report_quality_check = QualityCheck.where(machine_id: params[:machine_id], workorder_id: params[:workorder_id], quality_defect_id: params[:quality_defect_id], production_id: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @product_name = Workorder.find(params[:checkable]).product.name
+
+      @report_quality_check = QualityCheck.where(machine_id: params[:machine_id], checkable: params[:checkable], quality_defect_id: params[:quality_defect_id], production_id: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def add_packaging
@@ -355,7 +357,7 @@ module Manufacturing
     end
 
     def quality_check_params
-      params.require(:quality_check).permit(:note, :value, :conform, :workorder_id, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id)
+      params.require(:quality_check).permit(:note, :value, :conform, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id)
     end
 
     def create_default_warehouse_transaction(batch, packaging)

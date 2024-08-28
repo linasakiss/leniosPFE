@@ -18,7 +18,7 @@ class Workorder < ApplicationRecord
   has_many :productions, dependent: :nullify
   has_many :downtimes_workorders, dependent: :destroy
   has_many :allocated_products, dependent: :destroy
-  has_many :quality_checks, dependent: :destroy
+  has_many :quality_checks, dependent: :destroy, as: :checkable, inverse_of: :checkable
   has_many :iterations, dependent: :destroy
 
   validates :quantity, presence: true

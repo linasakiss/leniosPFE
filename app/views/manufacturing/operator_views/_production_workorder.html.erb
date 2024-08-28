@@ -114,7 +114,7 @@
               <div class="justify-center flex-none rounded-full -ml-2" style="background-color:<%= item.quality_defect.color %>;"></div>
               <h4 class="justify-self-center flex-grow"><%= item.quality_defect.name %></h4>
               <div class="justify-self-end pr-2">
-                <%= link_to icon('visibility'), quality_check_report_operator_view_path(@machine.id, item.quality_defect.id, workorder_id: workorder.id, operation_id: item.operation.id), class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>
+                <%= link_to icon('visibility'), quality_check_report_operator_view_path(@machine.id, item.quality_defect.id, checkable: workorder, operation_id: item.operation.id), class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>
               </div>
             </div>
             <div class="bg-blue-700/25 shadow-md text-slate-950 font-medium py-1 mr-6 rounded justify-self-center">
@@ -156,17 +156,18 @@
                         <div style="text-align: center;">
                           <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
                           <br>
-                          <span><%= @conforming_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %></span>
+                          <span><%= @conforming_count.where(quality_defect_id: item.quality_defect.id, checkable: workorder).count %></span>
                         </div>
                         <div style="text-align: center;">
                           <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
                           <br>
-                          <span><%= @non_conforming_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %></span>
+                          <span><%= @non_conforming_count.where(quality_defect_id: item.quality_defect.id, checkable: workorder).count %></span>
                         </div>
                       </div>
 
                       <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
-                      <%= quality_check_field.hidden_field :workorder_id, value: workorder.id %>
+                      <%= quality_check_field.hidden_field :checkable_id, value: workorder.id %>
+                      <%= quality_check_field.hidden_field :checkable_type, value: 'Workorder' %>
                       <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
                       <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
                       <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
@@ -188,14 +189,15 @@
                   <div class="pt-10 pl-4 font-semibold"><%= item.unit %></div>
                 </div>
                 <div class="font-medium bg-blue-600 -mx-4 py-1 text-gray-50">
-                  <%= t('.total') %><%= @value_count.where(quality_defect_id: item.quality_defect.id, workorder_id: workorder.id).count %>
+                  <%= t('.total') %><%= @value_count.where(quality_defect_id: item.quality_defect.id, checkable_id: workorder.id).count %>
                 </div>
                 <div class="input-field ">
                   <%= quality_check_field.submit "submit", class: 'btn' %>
                 </div>
 
                 <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
-                <%= quality_check_field.hidden_field :workorder_id, value: workorder.id %>
+                <%= quality_check_field.hidden_field :checkable_id, value: workorder.id %>
+                <%= quality_check_field.hidden_field :checkable_type, value: 'Workorder' %>
                 <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
                 <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
                 <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
@@ -210,7 +212,6 @@
         </div>
       <% end %>
     </div>
-
   <div>
       <%= link_to icon('keyboard_backspace'), to_pending_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating btn-small waves-effect waves-light grey tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
           <% if @machine.add_production %>

@@ -17,6 +17,8 @@ class Transaction < ApplicationRecord
   belongs_to :batch, optional: true
   belongs_to :transactorable, polymorphic: true
 
+  has_many :quality_checks, dependent: :destroy, as: :checkable, inverse_of: :checkable
+
   accepts_nested_attributes_for :batch
 
   enum transaction_type: { in: 0, out: 1 }

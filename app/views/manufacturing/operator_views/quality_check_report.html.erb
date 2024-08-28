@@ -1,7 +1,7 @@
 <%= turbo_frame_tag 'new_production_operator_view_form' do %> 
   <div class="panel-heading ">
     <h4 class="pb-0 center-align hide-on-small-only"><%= @machine.name %>  <%= "(" + @machine.area.name + ")" if @machine.area %></h4>
-    <h2 class="pb-0 center-align hide-on-small-only font-semibold"><%= @workorder.product.name %></h2>          
+    <h2 class="pb-0 center-align hide-on-small-only font-semibold"><%= @product_name %></h2>          
     <br>
     <br>
     <h4><%= t('.panel_heading') + @quality_defect.name %><span class="badge">total  <%= @report_quality_check.count %></span></h4>

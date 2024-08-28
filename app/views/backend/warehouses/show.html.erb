@@ -78,15 +78,20 @@
               <br>
               <br>
             </div>
-
           </div>
+
           <div class="row center-align">
-            <div class="col m7 s12 center-align">
+            <div class="col m4 s12 center-align">
               <%= link_to icon('local_shipping', 'left') + t('.add_delivery_note'), new_delivery_note_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn' %>
               <br>
               <br>
             </div>
-            <div class="col m5 s12 center-align">
+            <div class="col m4 s12 center-align">
+              <%= link_to icon('verified_user', 'left') + t('.quality_control'), new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), class: 'waves-effect waves-light btn orange accent-3' %>
+              <br>
+              <br>
+            </div>
+            <div class="col m4 s12 center-align">
               <%= link_to icon('library_books', 'left') + t('.add_inventory'), new_warehouse_inventory_path(@warehouse), class: 'waves-effect waves-light btn purple lighten-1' %>
               <br>
               <br>

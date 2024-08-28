@@ -23,6 +23,6 @@ class QualityDefect < ApplicationRecord
   end
 
   def self.filtered_with_quality_checks(params)
-    joins(:quality_checks).merge(QualityCheck.filtred_params(params)).distinct
+    joins(:quality_checks).merge(QualityCheck.filtred_params(params).where(checkable_type: 'Workorder')).distinct
   end
 end

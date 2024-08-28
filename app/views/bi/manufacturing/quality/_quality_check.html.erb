@@ -1,6 +1,6 @@
 <tr>
   <td><%= quality_check.dateTime.strftime("%Y-%m-%d %H:%M:%S") %></td>
-  <td><%= quality_check.machine.name %></td>
+  <td><%= quality_check.machine&.name %></td>
   <td><%= quality_check.user.full_name %></td>
   <td><%= quality_check.product.name %></td>
   <td><%= quality_check.note.presence || "N/A" %></td>

@@ -12,6 +12,7 @@ class Warehouse < ApplicationRecord
 
   belongs_to :parent, class_name: 'Warehouse', optional: true
   has_many :warehouse_areas, class_name: 'Warehouse', foreign_key: :parent_id, inverse_of: :parent, dependent: :nullify
+
   accepts_nested_attributes_for :warehouse_areas, reject_if: :all_blank, allow_destroy: true
 
   validates :name, presence: true

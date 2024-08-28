@@ -1,9 +1,9 @@
 class QualityCheck < ApplicationRecord
+  belongs_to :checkable, polymorphic: true, inverse_of: :quality_checks
   belongs_to :quality_defect
-  belongs_to :operation
-  belongs_to :workorder
+  belongs_to :operation, optional: true
   belongs_to :product
-  belongs_to :machine
+  belongs_to :machine, optional: true
   belongs_to :user
   belongs_to :production, optional: true
 

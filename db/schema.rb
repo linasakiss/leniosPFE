@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_07_30_123224) do
+ActiveRecord::Schema.define(version: 2024_08_06_092834) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -920,22 +920,24 @@ ActiveRecord::Schema.define(version: 2024_07_30_123224) do
     t.float "value"
     t.integer "production_id"
     t.bigint "quality_defect_id", null: false
-    t.bigint "workorder_id", null: false
     t.bigint "product_id", null: false
-    t.bigint "machine_id", null: false
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "operation_id"
+    t.bigint "machine_id"
     t.string "control_agent"
     t.string "comment"
     t.integer "status"
+    t.string "checkable_type"
+    t.bigint "checkable_id"
+    t.boolean "assigned", default: false
+    t.index ["checkable_type", "checkable_id"], name: "index_quality_checks_on_checkable"
     t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
     t.index ["operation_id"], name: "index_quality_checks_on_operation_id"
     t.index ["product_id"], name: "index_quality_checks_on_product_id"
     t.index ["quality_defect_id"], name: "index_quality_checks_on_quality_defect_id"
     t.index ["user_id"], name: "index_quality_checks_on_user_id"
-    t.index ["workorder_id"], name: "index_quality_checks_on_workorder_id"
   end
 
   create_table "quality_defects", force: :cascade do |t|
@@ -1321,7 +1323,6 @@ ActiveRecord::Schema.define(version: 2024_07_30_123224) do
   add_foreign_key "quality_checks", "products"
   add_foreign_key "quality_checks", "quality_defects"
   add_foreign_key "quality_checks", "users"
-  add_foreign_key "quality_checks", "workorders"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "team_resources", "functions"

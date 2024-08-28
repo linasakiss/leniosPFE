@@ -704,9 +704,9 @@ class Production < ApplicationRecord
 
   def assign_quality_defects
     if product_id
-      QualityCheck.where(machine_id: machine_id, product_id: product_id, workorder_id: workorder_id, production_id: nil).update_all(production_id: id)
+      QualityCheck.where(machine_id: machine_id, product_id: product_id, checkable_id: workorder_id, production_id: nil).update_all(production_id: id)
     else
-      QualityCheck.where(machine_id: machine_id, workorder_id: workorder_id, operation_id: operation_id, production_id: nil).update_all(production_id: id)
+      QualityCheck.where(machine_id: machine_id, checkable_id: workorder_id, operation_id: operation_id, production_id: nil).update_all(production_id: id)
     end
   end
 end

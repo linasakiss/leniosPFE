@@ -970,6 +970,8 @@ de:
         index: Lager
         new: Neues Lager
         new_inventory: Inventar hinzufügen
+        quality_control: Qualitätskontrolle
+        quality_control_report: Bericht über die Qualitätskontrolle
         stock_management: Lagerverwaltung
       workorders:
         aps_board: Planungstabelle
@@ -1580,6 +1582,15 @@ de:
         edit: Bearbeiten
         panel_heading: Transaktionsänderung
       forms:
+        quality_control_transaction_form:
+          all_part: Alle Teile
+          back: Zurück
+          product: Produkt
+          quality_submit: Qualität einreichen
+          select_product: Produkt auswählen
+          select_transaction: Transaktion auswählen
+          total: Gesamt
+          transaction: Transaktion
         transaction_form:
           back: Zurück
           choose_order: Bestellung wählen
@@ -1602,9 +1613,20 @@ de:
         panel_heading: Fügen Sie eine Lagerbewegung hinzu
       new_in_place:
         add_stock: Fügen Sie eine Lagerbewegung hinzu
+      new_quality_control:
+        quality_control_warehouse: Qualitätskontrolle Lager
+      quality_check_report:
+        back: Zurück
+        panel_heading: 'Bericht übe '
+      quality_check_warehouse:
+        conform: Conform
+        panel_heading: 'Bericht über '
+        quality_control: Qualitätskontrolle
+        value: Wert
       transaction:
         confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
         order: 'Auftrag:'
+        quality_control_report: Bericht über die Qualitätskontrolle
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Die Lagerbewegung wurde erfolgreich geändert
@@ -1722,6 +1744,7 @@ de:
         last_transactions: Letzte Lagerbewegungen
         link4: Liste aller Transaktionen
         panel_heading: Lager / Geschäft
+        quality_control: Qualitätskontrolle
         search: Forschen
         stock_exit: Ausverkauft
         transfer_stock: Umbuchung in ein anderes Lager
@@ -3410,6 +3433,7 @@ de:
         operator_view: Terminalbetreiber
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Hier Klicken um eine Notiz hinzufügen ...
+        quality_control_warehouse: Lager für die Qualitätskontrolle
         tooltip:
           add_delivery_note: Fügen Sie einen Lieferschein hinzu
           add_inbound_transaction: Fügen Sie einen Lagereingang hinzu

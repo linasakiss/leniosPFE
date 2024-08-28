@@ -42,7 +42,7 @@ module Bi
       end
 
       def quality_defects
-        @quality_checkss = QualityDefect.find(params[:id]).quality_checks
+        @quality_checks = QualityDefect.find(params[:id]).quality_checks.where(checkable_type: 'Workorder')
       end
     end
   end

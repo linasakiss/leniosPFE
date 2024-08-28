@@ -970,6 +970,8 @@ pt:
         index: Armazéns
         new: Novo Armazém
         new_inventory: Adicionar inventário
+        quality_control: Controlo de qualidade
+        quality_control_report: Relatório de controlo de qualidade
         stock_management: Gestão de inventário
       workorders:
         aps_board: Placa de planejamento
@@ -1580,6 +1582,15 @@ pt:
         edit: Editar
         panel_heading: Mudança de transação
       forms:
+        quality_control_transaction_form:
+          all_part: Todas as peças
+          back: Voltar
+          product: Produto
+          quality_submit: Submeter qualidade
+          select_product: Selecionar produto
+          select_transaction: Selecionar transação
+          total: Total
+          transaction: Transação
         transaction_form:
           back: Retornar
           choose_order: escolha o pedido
@@ -1602,9 +1613,20 @@ pt:
         panel_heading: Adicionar movimento de estoque a
       new_in_place:
         add_stock: Adicionar movimento de estoque a
+      new_quality_control:
+        quality_control_warehouse: Armazém de controlo de qualidade
+      quality_check_report:
+        back: Voltar
+        panel_heading: 'Relatório de '
+      quality_check_warehouse:
+        conform: Conformidade
+        panel_heading: 'Relatório de '
+        quality_control: Controlo de qualidade
+        value: Valor
       transaction:
         confirm: Tem certeza de que deseja excluir esta transação?
         order: 'Encomendado:'
+        quality_control_report: Relatório de controlo de qualidade
       update:
         alert: ocorreu um erro
         notice: O movimento foi atualizado com sucesso
@@ -1722,6 +1744,7 @@ pt:
         last_transactions: Últimos movimentos de estoque
         link4: Lista de todas as transações
         panel_heading: Armazém / Loja
+        quality_control: Controlo de qualidade
         search: Pesquisar
         stock_exit: Fora de estoque
         transfer_stock: Transferir para outro estoque
@@ -3410,6 +3433,7 @@ pt:
         operator_view: Operador de Terminal
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Clique para adicionar uma nota...
+        quality_control_warehouse: Armazém de controlo de qualidade
         tooltip:
           add_delivery_note: Adicionar uma nota de entrega
           add_inbound_transaction: Adicionar uma entrada de estoque

@@ -1,8 +1,7 @@
-  <%= form_for [@warehouse, @transaction] do |f| %>
+<%= form_for [@warehouse, @transaction] do |f| %>
     <% if transaction.errors.any? %>
       <div id="error_explanation">
         <h2><%= pluralize(transaction.errors.count, "error") %> prohibited this product from being saved:</h2>
-
         <ul>
           <% transaction.errors.full_messages.each do |message| %>
             <li><%= message %></li>
@@ -136,7 +135,7 @@
     </div>
 
     <br>
-
+    
     <div class="actions">
       <% if transaction_type == 'in' %>
         <%= button_tag icon('add_box', 'left') + t('.entry_in_stock'), class: 'btn' %>
@@ -167,4 +166,4 @@
         <% end %>
       });
     </script>
-  <% end %>
+<% end %>

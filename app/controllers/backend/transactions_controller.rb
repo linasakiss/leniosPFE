@@ -1,10 +1,10 @@
 module Backend
   class TransactionsController < BackendController
     before_action :check_stock_permissions!
-    before_action :set_warehouse, only: %i[show index new create new_in_place edit update destroy history deleted_transaction deleted_transactions]
+    before_action :set_warehouse, only: %i[show index new create new_in_place edit new_quality_control update destroy history deleted_transaction deleted_transactions quality_check_warehouse]
     before_action :set_transaction_by_product, only: [:show]
     before_action :set_transaction, only: %i[edit update destroy]
-    before_action :set_transaction_data, only: %i[new_in_place edit]
+    before_action :set_transaction_data, only: %i[new_in_place new_quality_control edit]
     before_action :find_transactorable, only: %i[new create]
     # before_action :transaction_custom_properties, only: %i[new create show edit update]
     before_action :decorate_transaction, only: %i[show edit update]
@@ -47,8 +47,52 @@ module Backend
       @transaction = CustomPropertyDecorator.new(Transaction.new)
       @batches = Batch.available
       @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
+
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       @product_select = params[:product_id]
+    end
+
+    def new_quality_control
+      @products = Product.all
+      @transactions = Transaction.where(product_id: @product, warehouse_id: @warehouse)
+      @transaction = Transaction.find(params[:checkable]) if params[:checkable].present?
+
+      Operation.where(product_id: @product, operation_type: 'quality_control').each do |op|
+        @op_quality = op.operation_quality_controls
+      end
+
+      return unless params[:name] == 'assigned_button'
+
+      QualityCheck.where(checkable: @transaction, assigned: false).update_all(assigned: true)
+    end
+
+    def create_quality
+      if params[:quality_check][:quantity].present?
+        process_multiple_quality_checks
+      else
+        process_single_quality_check
+      end
+      redirect_to action: :new_quality_control, product_id: params[:product_id], transaction_id: params[:transaction_id]
+    end
+
+    def quality_check_report
+      @quality_defect = QualityDefect.find(params[:quality_defect_id])
+      @operation = Operation.find_by(product_id: params[:product_id], operation_type: 'quality_control')
+      @operation_quality_control = OperationQualityControl.find_by(operation_id: @operation, quality_defect_id: @quality_defect)
+
+      @report_quality_check = QualityCheck.where(quality_defect_id: params[:quality_defect_id], checkable: params[:checkable], assigned: false).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+    end
+
+    def quality_check_warehouse
+      @transaction = Transaction.find(params[:transaction_id])
+      @quality_check = QualityCheck.where(checkable: @transaction, assigned: true).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @operation = Operation.find_by(product_id: @transaction.product_id, operation_type: 'quality_control')
+      return if params[:defect_id].blank?
+
+      @selected_defect = QualityDefect.find(params[:defect_id])
+      @operation_quality_control = OperationQualityControl.find_by(operation_id: @operation, quality_defect_id: params[:defect_id])
+      @quality_checks_value_type_chart = QualityCheck.where(assigned: true, checkable: @transaction).where.not(value: nil)
+      @quality_checks_conformity_type_chart = QualityCheck.where(assigned: true, checkable: @transaction).group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
     end
 
     def create
@@ -118,9 +162,9 @@ module Backend
       params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
     end
 
-    # def transaction_custom_properties
-    #   CustomProperty.where(related_model: 'Transaction')
-    # end
+    def quality_check_params
+      params.require(:quality_check).permit(:note, :value, :conform, :product_id, :quality_defect_id, :user_id, :checkable_type, :checkable_id)
+    end
 
     def find_transaction
       @transaction = Transaction.find(params[:id])
@@ -166,6 +210,31 @@ module Backend
         note: "#{t('.intern_transaction_from')} #{@warehouse.name}",
         batch_id: @transaction.batch_id
       )
+    end
+
+    def process_multiple_quality_checks
+      quantity = params[:quality_check][:quantity].to_i
+      quantity.times do
+        @quality_check = QualityCheck.new(quality_check_params)
+        set_conform_status
+        @quality_check.dateTime = Time.zone.now
+        @quality_check.save
+      end
+    end
+
+    def process_single_quality_check
+      @quality_check = QualityCheck.new(quality_check_params)
+      set_conform_status
+      @quality_check.dateTime = Time.zone.now
+      @quality_check.save
+    end
+
+    def set_conform_status
+      if params[:conform_button]
+        @quality_check.conform = true
+      elsif params[:nonconform_button]
+        @quality_check.conform = false
+      end
     end
   end
 end

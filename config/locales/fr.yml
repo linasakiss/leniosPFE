@@ -970,6 +970,8 @@ fr:
         index: Entrepôts
         new: Nouveau Entrepôt
         new_inventory: Ajouter inventaire
+        quality_control: Contrôle qualité
+        quality_control_report: Rapport de contrôle qualité
         stock_management: Gestion de stock
       workorders:
         aps_board: Tableau de planification
@@ -1580,6 +1582,15 @@ fr:
         edit: Modifier
         panel_heading: Modification de Transaction
       forms:
+        quality_control_transaction_form:
+          all_part: Toutes les pièces
+          back: Retour
+          product: Produit
+          quality_submit: Soumission de qualité
+          select_product: Sélectionner un produit
+          select_transaction: Sélectionner une transaction
+          total: Total
+          transaction: Transaction
         transaction_form:
           back: Retour
           choose_order: choisir la commande
@@ -1602,9 +1613,20 @@ fr:
         panel_heading: 'Ajouter un Mouvement de Stock à '
       new_in_place:
         add_stock: 'Ajouter un Mouvement de Stock à '
+      new_quality_control:
+        quality_control_warehouse: Contrôle qualité de l'entrepôt
+      quality_check_report:
+        back: Retour
+        panel_heading: 'Rapport de '
+      quality_check_warehouse:
+        conform: conformité
+        panel_heading: 'Rapport de '
+        quality_control: Contrôle qualité
+        value: Valeur
       transaction:
         confirm: Êtes-vous sûre de vouloir supprimer cette transaction?
         order: 'Commande : '
+        quality_control_report: Rapport de contrôle qualité
       update:
         alert: Une Erreur a eu lieu
         notice: Le mouvement a été mis à jour avec success
@@ -1722,6 +1744,7 @@ fr:
         last_transactions: Dernièrs Mouvements de stock
         link4: Liste de toutes les Transactions
         panel_heading: Entrepôt / Magasin
+        quality_control: Contrôle de qualité
         search: Rechercher
         stock_exit: Sortie de stock
         transfer_stock: Transferer vers un autre stock
@@ -3410,6 +3433,7 @@ fr:
         operator_view: Terminal Operateur
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Cliquez pour ajouter une note ...
+        quality_control_warehouse: Entrepôt de contrôle qualité
         tooltip:
           add_delivery_note: Ajouter un bon de livraison
           add_inbound_transaction: Ajouter une entrée en stock
