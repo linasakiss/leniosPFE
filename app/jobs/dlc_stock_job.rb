@@ -1,13 +1,13 @@
 class DlcStockJob
-  def initialize(warehouse_product_id, batch_id, user_id)
-    @warehouse_product_id = warehouse_product_id
+  def initialize(product_id, batch_id, user_id)
+    @product_id = product_id
     @batch_id = batch_id
     @user_id = user_id
   end
 
   def perform
-    warehouse_product = WarehousesProduct.find(@warehouse_product_id)
-    warehouse_product.update(dlc_alert_exists: true)
+    product = Product.find(@product_id)
+    product.update(dlc_alert_exists: true)
     Delayed::Job.enqueue(Notify::EmailDlcTime.new(@user_id, @batch_id))
   end
 

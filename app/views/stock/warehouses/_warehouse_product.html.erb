@@ -1,10 +1,10 @@
 <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm dark:border dark:!border-darkborder warehouse-product">
   <% if product.present? && quantity.present? %>
-    <span class="inline-flex <%= product.warehouses_products.any? { |warehouse_product| warehouse_product.stock_max_alert_exists == true  && warehouse.warehouse_area_ids.include?(warehouse_product.warehouse.id) } ? 'bg-red-500' : (product.warehouses_products.any? { |warehouse_product| warehouse_product.stock_min_alert_exists == true  && warehouse.warehouse_area_ids.include?(warehouse_product.warehouse.id) } ? 'bg-orange-500' : 'bg-gray-500') %> text-white rounded-full h-6 px-3 justify-center items-center" 
-          title="<%= product.warehouses_products.any? { |warehouse_product| warehouse_product.stock_max_alert_exists == true  && warehouse.warehouse_area_ids.include?(warehouse_product.warehouse.id) } ? 'Max value: ' + formatted_number(product.stock_max) : (product.warehouses_products.any? { |warehouse_product| warehouse_product.stock_max_alert_exists == true  && warehouse.warehouse_area_ids.include?(warehouse_product.warehouse.id) } ? 'Min value: ' + formatted_number(product.stock_min) : (product.warehouses_products.any? { |warehouse_product| warehouse_product.dlc_alert_exists == true  && warehouse.warehouse_area_ids.include?(warehouse_product.warehouse.id) } ? 'DLC Alert' : '')) %>">
+    <span class="inline-flex <%= product.stock_max_alert_exists ? 'bg-red-500' : (product.stock_min_alert_exists ? 'bg-orange-500' : 'bg-gray-500') %> text-white rounded-full h-6 px-3 justify-center items-center" 
+          title="<%= product.stock_max_alert_exists ? 'Max value: ' + formatted_number(product.stock_max) : (product.stock_min_alert_exists ? 'Min value: ' + formatted_number(product.stock_min) : (product.dlc_alert_exists ? 'DLC Alert' : '')) %>">
       <%= formatted_number(quantity) %>
     </span>
-    <% if product.warehouses_products.any? { |warehouse_product| warehouse_product.dlc_alert_exists == true  && warehouse.warehouse_area_ids.include?(warehouse_product.warehouse.id) } %>
+    <% if product.dlc_alert_exists %>
       <div class="btn-floating btn-small opacity-100 !bg-none !bg-rose-600 -my-4 ml-1 animate-pulse" >
         <i class="material-icons ">timelapse</i>
       </div>
@@ -13,11 +13,11 @@
       <%= product.name %>
     </span>
   <% else %>
-    <span class="inline-flex <%= warehouses_product.stock_max_alert_exists ? 'bg-red-500' : (warehouses_product.stock_min_alert_exists ? 'bg-orange-500' : 'bg-gray-500') %> text-white rounded-full h-6 px-3 justify-center items-center" 
-          title="<%= warehouses_product.stock_max_alert_exists ? 'Max value: ' + formatted_number(warehouses_product.product.stock_max) : (warehouses_product.stock_min_alert_exists ? 'Min value: ' + formatted_number(warehouses_product.product.stock_min) : (warehouses_product.dlc_alert_exists ? 'DLC Alert' : '')) %>">
+    <span class="inline-flex <%= warehouses_product.product.stock_max_alert_exists ? 'bg-red-500' : (warehouses_product.product.stock_min_alert_exists ? 'bg-orange-500' : 'bg-gray-500') %> text-white rounded-full h-6 px-3 justify-center items-center" 
+          title="<%= warehouses_product.product.stock_max_alert_exists ? 'Max value: ' + formatted_number(warehouses_product.product.stock_max) : (warehouses_product.product.stock_min_alert_exists ? 'Min value: ' + formatted_number(warehouses_product.product.stock_min) : (warehouses_product.product.dlc_alert_exists ? 'DLC Alert' : '')) %>">
       <%= formatted_number(warehouses_product.quantity) %>
     </span>
-    <% if warehouses_product.dlc_alert_exists %>
+    <% if warehouses_product.product.dlc_alert_exists %>
       <div class="btn-floating btn-small opacity-100 !bg-none !bg-rose-600 -my-4 ml-1 animate-pulse" >
         <i class="material-icons ">timelapse</i>
       </div>

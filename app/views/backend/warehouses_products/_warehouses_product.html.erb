@@ -6,16 +6,16 @@
   <%= t('.final_product') if warehouses_product.product.is_final_product %></td>
   <td><%= formatted_number(warehouses_product.quantity) %></td>
   <td>
-      <% if warehouses_product.dlc_alert_exists %>
+      <% if warehouses_product.product.dlc_alert_exists %>
         <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="' + t('.timelapse') + '">timelapse</i>') %>
       <% end %>
-      <% if warehouses_product.stock_max_alert_exists %>
+      <% if warehouses_product.product.stock_max_alert_exists %>
         <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="' + t('.publish') + '">publish</i>') %>
       <% end %>
-      <% if warehouses_product.stock_min_alert_exists %>
+      <% if warehouses_product.product.stock_min_alert_exists %>
         <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="' + t('.download') + '">download</i>') %>
       <% end %>
-      <% if !warehouses_product.dlc_alert_exists && !warehouses_product.stock_max_alert_exists && !warehouses_product.stock_min_alert_exists %>
+      <% if !warehouses_product.product.dlc_alert_exists && !warehouses_product.product.stock_max_alert_exists && !warehouses_product.product.stock_min_alert_exists %>
         <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="' + t('.check') + '">check</i>') %>
       <% end %>
    </td>
