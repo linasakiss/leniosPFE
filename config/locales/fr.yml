@@ -584,6 +584,7 @@ fr:
       product: Article
       product_category: Catégorie d'article
       production: Production
+      productions: Productions
       products: Articles
       shift: Poste
       subscription: Abonnement
@@ -3330,6 +3331,7 @@ fr:
         label_printed_successfully: L'étiquette a été imprimée avec succès
         printer_not_found: Printer not found
       show:
+        batch_productions: lot des productions
         batch_transactions: Tracabilité et Mouvements du Lot
     inventories:
       confirm:

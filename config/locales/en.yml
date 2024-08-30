@@ -584,6 +584,7 @@ en:
       product: Article
       product_category: Item category
       production: Production
+      productions: Productions
       products: Items
       shift: Shift
       subscription: Subscription
@@ -3330,6 +3331,7 @@ en:
         label_printed_successfully: Label printed successfully
         printer_not_found: Printer not found
       show:
+        batch_productions: Batch productions
         batch_transactions: Batch Traceability and Movements
     inventories:
       confirm:

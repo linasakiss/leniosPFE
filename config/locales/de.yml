@@ -584,6 +584,7 @@ de:
       product: Artikel
       product_category: Artikel Kategorie
       production: Produktion
+      productions: Produktionen
       products: Waren
       shift: Schicht
       subscription: Abonnement
@@ -3330,6 +3331,7 @@ de:
         label_printed_successfully: Etikett erfolgreich gedruckt
         printer_not_found: Printer not found
       show:
+        batch_productions: Batch-Produktionen
         batch_transactions: Chargenrückverfolgung
     inventories:
       confirm:

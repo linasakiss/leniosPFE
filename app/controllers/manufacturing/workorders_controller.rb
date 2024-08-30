@@ -82,9 +82,11 @@ module Manufacturing
     def add_batches
       @machine = Machine.includes(workorders: %i[product order]).find(params[:machine_id])
       @batch_group = BatchGroup.new
-      return unless params[:production_ids]
 
-      @production_ids = params[:production_ids]
+      return if params[:production_ids].blank?
+
+      # Ensure @production_ids is an array of integers
+      @production_ids = params[:production_ids].split(',').map(&:to_i)
     end
 
     def deleted_workorder

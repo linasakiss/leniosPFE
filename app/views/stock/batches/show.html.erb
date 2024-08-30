@@ -102,3 +102,31 @@
     </table>
   </div>
 </div>
+
+<div class="panel" id="productions-panel">
+  <div class="panel-heading">
+    <h4><%= t('.batch_productions') %></h4>
+  </div>
+  <div class="panel-body">
+    <table class="highlight responsive-table">
+      <thead>
+        <tr>
+          <th><%= t('activerecord.models.productions') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if @batch&.productions.present? %>
+          <% @batch.productions.each do |production| %>
+            <tr>
+              <td><%= production.name %></td>
+            </tr>
+          <% end %>
+        <% else %>
+          <tr>
+            <td><%= 'N/A' %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

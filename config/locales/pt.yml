@@ -584,6 +584,7 @@ pt:
       product: Artigo
       product_category: Categoria do item
       production: Produção
+      productions: Produções
       products: Itens
       shift: Trabalho
       subscription: Inscrição
@@ -3330,6 +3331,7 @@ pt:
         label_printed_successfully: etiqueta impressa com sucesso
         printer_not_found: Printer not found
       show:
+        batch_productions: Produções em lote
         batch_transactions: Rastreabilidade e Movimentos do Lote
     inventories:
       confirm:
