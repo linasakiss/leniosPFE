@@ -1,7 +1,7 @@
 module Manufacturing
   class DowntimesController < ManufacturingController
     before_action :find_machine, only: %i[new create new_downtime_workorder]
-    before_action :find_downtime, only: %i[edit update destroy history_downtimes deleted_downtimes]
+    before_action :find_downtime, only: %i[edit update destroy history_downtimes]
     before_action :all_downtimes
     before_action :set_paper_trail_whodunnit
 
@@ -10,8 +10,8 @@ module Manufacturing
     end
 
     def deleted_downtimes
-      @machine = @downtime.machine
       deleted_downtime_versions = PaperTrail::Version.where(item_type: 'Downtime', event: 'destroy')
+      @machine = Machine.find(params[:id])
       @deleted_downtimes = deleted_downtime_versions.select { |deleted_downtime| deleted_downtime.reify if deleted_downtime.reify.machine_id == @machine.id }
     end
 
