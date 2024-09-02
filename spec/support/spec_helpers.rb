@@ -281,6 +281,12 @@ module SpecHelpers
     end
   end
 
+  def seed_downtime_category(params = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @downtime_category = create(:downtime_category, params)
+    end
+  end
+
   def seed_scale(params = {})
     Apartment::Tenant.switch(@current_company.subdomain) do
       @scale = create(:scale, params)

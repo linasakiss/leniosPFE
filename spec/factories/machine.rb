@@ -5,6 +5,14 @@ FactoryBot.define do
     f.name { Faker::Name.unique.first_name }
     f.description { Faker::Company.catch_phrase }
     f.connected { true }
+    f.settings do
+      {
+        add_production: true,
+        add_downtime: true,
+        add_chrono_downtime: true,
+        add_downtime_category: true
+      }
+    end
   end
 
   factory :machine_with_area do |f|

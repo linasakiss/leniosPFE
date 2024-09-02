@@ -2523,6 +2523,11 @@ fr:
         add_machine: Ajouter une machine
         import_machines: Importer des machines par fichier xls ou csv
         panel_heading: Liste des Postes de Charge / Chaines
+      machine_settings_form:
+        add_chrono_downtime: Ajouter un chrono temps d'arrêt
+        add_downtime: Ajouter un temps d'arrêt
+        add_downtime_category: Ajouter un temps d'arrêt a partir d'une catégorie d'arrêt
+        add_production: Ajouter la production
       new:
         back: Retour
         panel_heading: Ajouter une Station

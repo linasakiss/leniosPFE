@@ -2523,6 +2523,11 @@ pt:
         add_machine: Adicionar máquina
         import_machines: Importar máquinas por arquivo xls ou csv
         panel_heading: Lista de Estações / Canais
+      machine_settings_form:
+        add_chrono_downtime: Adicionar tempo de inatividade do cronómetro
+        add_downtime: Adicionar tempo de inatividade
+        add_downtime_category: Adicionar categoria de tempo de inatividade
+        add_production: Adicionar produção
       new:
         back: Retornar
         panel_heading: Adicionar estação

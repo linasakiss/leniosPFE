@@ -2523,6 +2523,11 @@ en:
         add_machine: Add machine
         import_machines: Import Machines by xls or csv file
         panel_heading: List of Machines / Lines / Workstations
+      machine_settings_form:
+        add_chrono_downtime: Add chrono downtime
+        add_downtime: Add downtime
+        add_downtime_category: Add downtime category
+        add_production: Add production
       new:
         back: Return
         panel_heading: Add Machine
@@ -2617,7 +2622,7 @@ en:
         add_batch_group: Add batch group
         add_packaging: Add packaging
         add_packagings: Add packagings
-        add_production: " Add production"
+        add_production: Add production
         all_part: All part
         back: Back
         choose_collaborator: Choose collaborator

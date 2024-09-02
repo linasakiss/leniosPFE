@@ -1,4 +1,4 @@
-<%= form_with model: @machine, url: machine_path(@machine.id), html: {id: 'machine_settings_form', class: 'w-full'}, local: false do |f| %>
+<%= form_with model: @machine, url: machine_path(@machine.id), html: { id: 'machine_settings_form', class: 'w-full' }, local: false do |f| %>
   <%= component :interactive_jumbotron_panel, active: @machine.connected, css_class: 'w-full' do %>
     <div class="grid grid-cols-1 text-center">
       <%= t('activerecord.attributes.machine.connected') %>
@@ -11,33 +11,32 @@
       </div>
     </div>
   <% end %>
-      <div class="row center-align">
-      <div class="col s6">    
-        <label>
-          <%= f.check_box :add_production  %>
-          <span> <b>  <%= f.label :add_production %> </b>   </span> 
-        </label>
-      </div>
-      <div class="col s6">    
-        <label>
-          <%= f.check_box :add_downtime %>
-          <span> <b>  <%= f.label :add_downtime %> </b>   </span> 
-        </label>
-      </div>
-      <br>
-      <div class="row mt-6">
-        <div class="col s6">    
-          <label>
-            <%= f.check_box :add_chrono_downtime %>
-            <span> <b>  <%= f.label :add_chrono_downtime %> </b>   </span> 
-          </label>
-        </div>
-        <div class="col s6">    
-          <label>
-            <%= f.check_box :add_downtime_category %>
-            <span> <b>  <%= f.label :add_downtime_category %> </b>   </span> 
-          </label>
-        </div>
-      </div>
-    </div>
+  
+  <div class="col s6">
+    <%= f.label :add_production, id: 'add_production_checkbox' do %>
+      <%= f.check_box :add_production, class: 'checkbox-toggle-div start-prod', id: 'checkbox-1' %>
+      <span><b><%= t('.add_production') %></b></span>
+    <% end %>
+  </div>
+
+  <div class="col s6">
+    <%= f.label :add_downtime, id: 'add_downtime_checkbox' do %>
+      <%= f.check_box :add_downtime, class: 'checkbox-toggle-div start-prod', id: 'checkbox-2' %>
+      <span><b><%=t('.add_downtime') %></b></span>
+    <% end %>
+  </div>
+
+  <div class="col s6">
+    <%= f.label :add_chrono_downtime, id: 'add_chrono_downtime_checkbox' do %>
+      <%= f.check_box :add_chrono_downtime, class: 'checkbox-toggle-div start-prod', id: 'checkbox-3' %>
+      <span><b><%=t('.add_chrono_downtime') %></b></span>
+    <% end %>
+  </div>
+
+  <div class="col s6">
+    <%= f.label :add_downtime_category, id: 'add_downtime_category_checkbox' do %>
+      <%= f.check_box :add_downtime_category, class: 'checkbox-toggle-div start-prod', id: 'checkbox-4' %>
+      <span><b><%=t('.add_downtime_category') %></b></span>
+    <% end %>
+  </div>
 <% end %>

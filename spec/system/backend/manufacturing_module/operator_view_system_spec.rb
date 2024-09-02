@@ -8,13 +8,15 @@ RSpec.describe 'Operator View', type: :system, js: true do
     setup_account_and_sign_in
     @current_company.manufacturing_operator_view_feature = true
     @current_company.save
-    seed_downtime_issue
-    seed_final_product
-    seed_bom(product: @product)
-    seed_customer
-    seed_machine
-    seed_order(@customer)
     Apartment::Tenant.switch(@current_company.subdomain) do
+      seed_downtime_issue
+      seed_final_product
+      seed_bom(product: @product)
+      seed_customer
+      seed_machine
+      seed_area(machine_ids: [@machine.id])
+      seed_downtime_category(area_ids: [@area.id])
+      seed_order(@customer)
       @user.add_role(:production_admin)
       @user.add_role(:production)
       @user.save
@@ -207,7 +209,8 @@ RSpec.describe 'Operator View', type: :system, js: true do
       Apartment::Tenant.switch(@current_company.subdomain) do
         production = Production.create(unit_weight: 150, quantity: 40, machine_id: @machine.id, duration: 1, product_id: @product.id, operation_id: nil, user_id: @user.id)
 
-        production.update(unit_weight: 200)
+        production.update(unit_weight: 200) # seed_workorder(machine_id: @machine.id, status: 1)
+
         expect(production.unit_weight).to eq(200)
         expect(production.total_weight).to eq(production.unit_weight * production.quantity / 1000)
         expect(production.user_weight).to eq('unit_weight')
@@ -257,5 +260,72 @@ RSpec.describe 'Operator View', type: :system, js: true do
         expect(production.user_weight).to eq('total_weight')
       end
     end
+  end
+
+  it 'enable me to have_checked_field  add production' do
+    @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
+    visit machines_path
+    click_on @machine_2.name
+
+    find('#add_production_checkbox').click
+
+    seed_workorder(machine_id: @machine_2.id, status: 1)
+
+    visit operator_view_path(@machine_2.id)
+    expect(page).to have_text('AJOUTER UNE PRODUCTION')
+  end
+
+  it 'enable me to have_checked_field add a downtime ' do
+    @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
+
+    visit machines_path
+    click_on @machine_2.name
+
+    find('#add_downtime_checkbox').click
+    seed_workorder(machine_id: @machine_2.id, status: 1)
+
+    visit operator_view_path(@machine_2.id)
+    expect(page).to have_text('AJOUTER UN ARRÊT')
+  end
+
+  it 'enable me to have_checked_field add a chrono downtime ' do
+    @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
+
+    visit machines_path
+    click_on @machine_2.name
+
+    find('#add_chrono_downtime_checkbox').click
+    seed_workorder(machine_id: @machine_2.id, status: 1)
+
+    visit operator_view_path(@machine_2.id)
+    expect(page).to have_css('i.material-icons', text: 'timer')
+  end
+
+  it 'enable me to have_checked_field add a downtime category ' do
+    seed_machine(area_id: @area.id, settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
+    seed_product
+    seed_workorder(machine_id: @machine.id, quantity: 10, product_id: @product.id, status: 'production')
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @user.add_role(:production_admin)
+      @user.save
+    end
+
+    visit '/areas'
+    click_link 'edit'
+    fill_in 'area[name]', with: @area.name
+    select @machine.name, from: 'area_machine_ids'
+    within '.actions' do
+      click_button 'commit'
+    end
+
+    visit machines_path
+    click_on @machine.name
+
+    find('#add_downtime_category_checkbox').click
+
+    seed_workorder(machine_id: @machine.id, status: 1)
+
+    visit operator_view_path(@machine.id)
+    expect(page).to have_css('i.material-icons', text: 'warning')
   end
 end

@@ -2523,6 +2523,11 @@ de:
         add_machine: Anlage hinzufügen
         import_machines: Importieren Sie Maschinen per XLS- oder CSV-Datei
         panel_heading: Liste der Stationen / Maschinen
+      machine_settings_form:
+        add_chrono_downtime: Stoppuhr hinzufügen
+        add_downtime: Ausfallzeit hinzufügen
+        add_downtime_category: Eine Stoppzeit aus einer Stoppkategorie hinzufügen
+        add_production: Produktion hinzufügen
       new:
         back: Zurück
         panel_heading: Station hinzufügen
