@@ -103,22 +103,29 @@
   </div>
 </div>
 
-<div class="panel" id="productions-panel">
-  <div class="panel-heading">
-    <h4><%= t('.batch_productions') %></h4>
+<div class="panel">
+  <div class="panel-heading pb-0">
+    <div class="row">
+      <h4><%= t('.batch_productions') %></h4>
+    </div>
   </div>
-  <div class="panel-body">
+  <div class="panel-body pt-0">
     <table class="highlight responsive-table">
-      <thead>
-        <tr>
-          <th><%= t('activerecord.models.productions') %></th>
-        </tr>
-      </thead>
+      <%= render 'manufacturing/productions/header' %>
       <tbody>
         <% if @batch&.productions.present? %>
           <% @batch.productions.each do |production| %>
-            <tr>
-              <td><%= production.name %></td>
+            <tr class="<%= 'border-l-4 border-r-4 border-t border-b border-red-400' if production.open? %>">
+              <td><%= link_to production.batch_number, production_path(production) %></td>
+              <td><%= link_to production&.name, products_navigator_path(production.product || production.operation.product) if production.product || production.operation  %></td>
+              <td><%= I18n.l(production.started_at, format: :short) %></td>
+              <td><%= production.translated_date %></td>
+              <td><%= formatted_number production.quantity %></td>
+              <td><%= production.total_weight&.round(4) %></td>
+              <td><%= production.human_readable_duration %></td>
+              <td><%= production.user&.full_name %></td>
+              <td><%= production&.order&.customized_number || production&.workorder&.order&.customized_number %></td>
+              <td><%= production&.machine.try(:name) %></td>
             </tr>
           <% end %>
         <% else %>
