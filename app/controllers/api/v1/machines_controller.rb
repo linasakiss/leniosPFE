@@ -64,7 +64,7 @@ module Api
           quantity = production.quantity + production.packaging.quantity
           packaging_quantity = production.packaging_quantity + 1
         else
-          quantity = production.quantity
+          quantity = production.quantity + 1
           packaging_quantity = production.packaging_quantity
         end
 
