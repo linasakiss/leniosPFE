@@ -18,23 +18,16 @@
     <% end %>
     
     <div class="w-full h-64 bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
-      <% warehouse.warehouses_products&.order(quantity: :desc).includes(:product).where("quantity > ?", 0).each do |warehouses_product| %>
+      <% warehouse.warehouses_products.order(quantity: :desc).includes(:product).where("quantity > ?", 0).each do |warehouses_product| %>
         <%= render 'stock/warehouses/warehouse_product', warehouses_product: warehouses_product, product: nil, quantity: nil  %>
       <% end %>
-      <% warehouse.products_quantity&.each do |product, quantity| %>
-      <% if  product.warehouses_products.present? %>
-      <%= render 'stock/warehouses/warehouse_product', product: product, quantity: quantity, warehouse: warehouse %>
-      <% end %>
+      <% warehouse.products_quantity.each do |product, quantity| %>
+      <%= render 'stock/warehouses/warehouse_product', product: product, quantity: quantity %>
     <% end %>
     </div>
-    <% if  warehouse.warehouse_areas.present? %>
-      <% active_alerts_count = 0 %>
-      <% warehouse.warehouse_areas.each do |w_a|
-        active_alerts_count = active_alerts_count + w_a.warehouses_products&.where("warehouses_products.stock_max_alert_exists = ? OR warehouses_products.stock_min_alert_exists = ? OR warehouses_products.dlc_alert_exists = ?", true, true, true).count %>
-      <% end %>
-    <% else %>
-      <% active_alerts_count = warehouse.warehouses_products.where("warehouses_products.stock_max_alert_exists = ? OR warehouses_products.stock_min_alert_exists = ? OR warehouses_products.dlc_alert_exists = ?", true, true, true).count %>
-    <% end %>
+    
+    <% active_alerts_count = warehouse.warehouses_products.joins(:product).where("products.stock_max_alert_exists = ? OR products.stock_min_alert_exists = ? OR products.dlc_alert_exists = ?", true, true, true).count %>
+    
     <div class="w-96 -mt-10 overflow-hidden bg-white rounded-lg shadow-lg md:w-72 dark:bg-gray-900 z-10">
       <h3 class="py-4 mb-6 font-bold tracking-wide text-center text-gray-800 dark:text-white">
         <%= link_to warehouse.name, warehouse, class: 'text-gray-800' %>

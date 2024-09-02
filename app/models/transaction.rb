@@ -25,9 +25,9 @@ class Transaction < ApplicationRecord
 
   after_commit :generate_batch_codes, :calculate_quantity, on: %i[create update]
   after_commit :calculate_goals_current_achievement, on: %i[create update destroy]
-  after_commit :check_alert_existence, on: %i[create update]
   after_commit :update_counts, :on_create_integrations_callbacks, on: %i[create]
   after_commit :on_update_integrations_callbacks, on: %i[update]
+  after_commit :check_alert_existence, on: %i[create update]
 
   before_update :update_counts_on_update
 
@@ -80,12 +80,11 @@ class Transaction < ApplicationRecord
   end
 
   def check_alert_existence
-    warehouse_product = WarehousesProduct.find_by(warehouse_id: warehouse.id, product_id: product.id)
-    warehouse_product_quantity = warehouse_product&.quantity.to_f
+    warehouse_product_quantity = WarehousesProduct.find_by(warehouse_id: warehouse.id, product_id: product.id)&.quantity.to_f
     warehouse_product_quantity += quantity if transaction_type == 'in'
     warehouse_product_quantity -= quantity if transaction_type == 'out'
     if warehouse_product_quantity > product.stock_min && warehouse_product_quantity < product.stock_max
-      warehouse_product.update_columns(stock_max_alert_exists: false, stock_min_alert_exists: false, dlc_alert_exists: false)
+      product.update_columns(stock_max_alert_exists: false, stock_min_alert_exists: false, dlc_alert_exists: false)
     else
       max_alert_changed = product.stock_max <= warehouse_product_quantity unless product.stock_max.nil? || product.stock_max.zero? # the alert should be checked only if the user configure a max Threshold
       min_alert_changed = product.stock_min >= warehouse_product_quantity unless product.stock_min.nil? || product.stock_min.zero? # the alert should be checked only if the user configure a min Threshold
@@ -93,14 +92,15 @@ class Transaction < ApplicationRecord
         if (user.has_role?(:stock_admin) || user.has_role?(:administrator)) && !user.has_role?(:read_only)
           if batch&.expiration_date.present? && product.lead_time.present?
             alert_date = batch&.expiration_date&. - product.lead_time.month
-            Delayed::Job.enqueue(DlcStockJob.new(warehouse_product.id, batch.id, user.id), run_at: alert_date)
+            Delayed::Job.enqueue(DlcStockJob.new(product.id, batch.id, user.id), run_at: alert_date)
           end
-          if warehouse_product.stock_max_alert_exists != max_alert_changed && product.stock_max.present? && product.stock_max != 0
+
+          if product.stock_max_alert_exists != max_alert_changed && product.stock_max.present? && product.stock_max != 0
             type = 'max'
-            Delayed::Job.enqueue(StockQuantityJob.new(warehouse_product.id, user.id, max_alert_changed, type, current_company.subdomain))
-          elsif warehouse_product.stock_min_alert_exists != min_alert_changed && product.stock_min.present? && product.stock_min != 0
+            Delayed::Job.enqueue(StockQuantityJob.new(product.id, user.id, max_alert_changed, type, current_company.subdomain))
+          elsif product.stock_min_alert_exists != min_alert_changed && product.stock_min.present? && product.stock_min != 0
             type = 'min'
-            Delayed::Job.enqueue(StockQuantityJob.new(warehouse_product.id, user.id, min_alert_changed, type, current_company.subdomain))
+            Delayed::Job.enqueue(StockQuantityJob.new(product.id, user.id, min_alert_changed, type, current_company.subdomain))
           end
         end
       end

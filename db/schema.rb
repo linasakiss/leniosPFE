@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_09_02_083833) do
+ActiveRecord::Schema.define(version: 2024_08_06_092834) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -400,9 +400,9 @@ ActiveRecord::Schema.define(version: 2024_09_02_083833) do
     t.integer "status", default: 0
     t.bigint "downtime_category_id"
     t.jsonb "ot_data", default: {}, null: false
+    t.bigint "shift_id"
     t.integer "parent_downtime_id"
     t.integer "child_downtime_id"
-    t.bigint "shift_id"
     t.index ["downtime_category_id"], name: "index_downtimes_on_downtime_category_id"
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
@@ -614,6 +614,7 @@ ActiveRecord::Schema.define(version: 2024_09_02_083833) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "custom_properties", default: {}, null: false
+    t.bigint "workorder_id"
     t.index ["absent"], name: "index_operator_allocations_on_absent"
     t.index ["function_id"], name: "index_operator_allocations_on_function_id"
     t.index ["machine_id"], name: "index_operator_allocations_on_machine_id"
@@ -1184,9 +1185,6 @@ ActiveRecord::Schema.define(version: 2024_09_02_083833) do
     t.float "quantity", default: 0.0
     t.float "min_quantity"
     t.float "max_quantity"
-    t.boolean "stock_max_alert_exists", default: false
-    t.boolean "stock_min_alert_exists", default: false
-    t.boolean "dlc_alert_exists", default: false
     t.index ["product_id"], name: "index_warehouses_products_on_product_id"
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end
