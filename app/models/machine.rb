@@ -41,10 +41,10 @@ class Machine < ApplicationRecord
     downtime_threshold Integer, default: 15
     color String, default: ''
     ot_counter_job_enqued Boolean, default: false
-    add_production Boolean, default: false
-    add_downtime Boolean, default: false
-    add_chrono_downtime Boolean, default: false
-    add_downtime_category Boolean, default: false
+    add_production Boolean, default: true
+    add_downtime Boolean, default: true
+    add_chrono_downtime Boolean, default: true
+    add_downtime_category Boolean, default: true
   end
 
   def set_default_panels
