@@ -728,6 +728,7 @@ de:
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
         update_association: Aktualisieren Sie die Produktzuordnung
         variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials manuell einzugeben.
+        waste_description: Prüfen Sie, ob der Verbrauch dieses Materials wiederverwendet oder recycelt werden kann. Wenn dieses Kästchen angekreuzt ist, muss der Produktionsbetreiber bei den Produktionsmeldungen manuell angeben, ob das Material zur Wiederverwendung gelagert oder entsorgt werden soll.
         wasteable_description: Ankreuzen wenn dieses Verbrauchsmaterial während der Produktion zu vermeidbarem Abfall oder Ausschuss führen kann
         wastes: Abfall, Verschnitt und Schrott
       form:
@@ -741,6 +742,7 @@ de:
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
         submit_text: Rohstoff hinzufügen
         variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials während der Deklaration manuell einzugeben.
+        waste_description: Prüfen Sie, ob der Verbrauch dieses Materials wiederverwendet oder recycelt werden kann. Wenn dieses Kästchen angekreuzt ist, muss der Produktionsbetreiber bei den Produktionsmeldungen manuell angeben, ob das Material zur Wiederverwendung gelagert oder entsorgt werden soll.
         wasteable_description: Ankreuzen wenn dieses Verbrauchsmaterial während der Produktion zu vermeidbarem Abfall oder Ausschuss führen kann
         wastes: Abfall, Verschnitt und Schrott
       history_association:
@@ -754,6 +756,7 @@ de:
       settings:
         add_default_warehouse_batch_transaction: Standardlager für Stapeltransaktionen
         add_default_warehouse_batch_transaction_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
+        default_warehouse_reusable_waste: Standardlager für wiederverwendbare Abfälle
         production_auto_sync_final_products_default_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
         production_auto_sync_final_products_stock: Die <b>Fertigprodukte</b> automatisch zum Lager hinzufügen bei der Erstellung des Produktionsberichtes
         production_auto_sync_raw_material_default_warehouse_id: Wählen Sie das Lager, von denen die Rohstoffe/Komponenten abgezogen werden sollen.

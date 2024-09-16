@@ -145,7 +145,7 @@ module Manufacturing
 
       return unless bom
 
-      @production.wastes = bom&.associations&.where('wastable = true OR scrapable = true')&.map do |association|
+      @production.wastes = bom&.associations&.where('wastable = true OR scrapable = true OR reusable = true')&.map do |association|
         Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
       end
 
@@ -158,7 +158,7 @@ module Manufacturing
     def new_production_product
       @production = CustomPropertyDecorator.new(Production.new)
       product = Product.find(params[:product_id])
-      @production.wastes = product.final_product_associations.where('wastable = true OR scrapable = true').map do |association|
+      @production.wastes = product.final_product_associations.where('wastable = true OR scrapable = true OR reusable = true').map do |association|
         Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
       end
       respond_to do |format|
@@ -190,7 +190,7 @@ module Manufacturing
       @production.bom = bom
       @boms = product.boms
 
-      @production.wastes = bom.associations.where('wastable = true OR scrapable = true').map do |association|
+      @production.wastes = bom.associations.where('wastable = true OR scrapable = true OR reusable = true').map do |association|
         Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
       end
       # @production.wastes.destroy if bom.associations.where('wastable = true OR scrapable = true').blank? if we change the prodct and the old product boms has wastable associations and there are not removed from the from when changing the product

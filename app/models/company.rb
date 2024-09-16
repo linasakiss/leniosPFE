@@ -65,6 +65,9 @@ class Company < ApplicationRecord
     production_auto_sync_raw_material_default_warehouse_id Integer
     add_default_warehouse_batch_transaction Boolean, default: false
     add_default_warehouse_batch_transaction_warehouse_id Integer
+    default_warehouse_reusable_waste Boolean, default: false
+    default_reusable_waste_warehouse_id Integer
+
     # Orders / Production Board
     production_display_pending_orders_in_production_board Boolean, default: true
 

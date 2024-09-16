@@ -159,6 +159,12 @@
                             <%= waste_fields.number_field :quantity, step: :any %>
                           </div>
                         <% end %>
+                         <% if waste_fields.object.reusable %>
+                        <div class="flex-auto p-2 left-align">
+                          <%= waste_fields.label :quantity %>
+                          <%= waste_fields.number_field :quantity, step: :any %>
+                        </div>
+                      <% end %>
 
                         <% if waste_fields.object.scrapable %>
                           <div class="flex-auto p-2 left-align">

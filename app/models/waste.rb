@@ -10,11 +10,12 @@ class Waste < ApplicationRecord
 
   attribute :wastable, default: false
   attribute :scrapable, default: false
+  attribute :reusable, default: false
 
   after_commit :on_update_integrations_callbacks, on: [:update]
   after_commit :on_create_integrations_callbacks, on: [:create]
 
-  enum waste_type: { common: 0, non_conformity: 1, global: 2 }
+  enum waste_type: { common: 0, non_conformity: 1, global: 2, reusable: 3 }
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

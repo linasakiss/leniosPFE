@@ -463,6 +463,22 @@ class Production < ApplicationRecord
 
         price = consumed_article.product.buy_price || 0
 
+        # When Association is reusable
+        if association.reusable == true
+          waste_record = wastes.find_by(product: association.component)
+          waste_quantity = waste_record&.quantity || 0
+          reusable_waste_warehouse = @current_company&.default_warehouse_reusable_waste || product.default_warehouse
+          if waste_quantity.positive?
+            Transaction.create!(
+              product: association.component,
+              warehouse: reusable_waste_warehouse,
+              transaction_type: 'in',
+              quantity: waste_quantity,
+              transactorable: user
+            )
+          end
+        end
+
         # When Association is Flat
         if association.flat && !workorder.nil?
           unless workorder.consumed_article_id.include? association.component_id

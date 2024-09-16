@@ -18,7 +18,9 @@ module Backend
         :production_auto_sync_raw_material_stock,
         :production_display_pending_orders_in_production_board,
         :add_default_warehouse_batch_transaction,
-        :add_default_warehouse_batch_transaction_warehouse_id
+        :add_default_warehouse_batch_transaction_warehouse_id,
+        :default_reusable_waste_warehouse_id,
+        :default_warehouse_reusable_waste
       )
     end
   end

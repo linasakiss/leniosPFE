@@ -728,6 +728,7 @@ en:
         scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
         update_association: Update association
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked the production operator will be asked to enter the consumption of this material manually.
+        waste_description: Check if the consumption of this material  can be reused or recycled. If this box is checked, the production operator will be required to manually indicate whether the material should be stored for reuse or discarded during production declarations.
         wasteable_description: Check if this consumable can present avoidable waste or scrap during production
         wastes: Waste, offcuts and scrap
       form:
@@ -741,6 +742,7 @@ en:
         scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
         submit_text: Add Raw Material
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked, the production operator will be asked to insert the consumption of this material manually during the declarations.
+        waste_description: Check if the consumption of this material  can be reused or recycled. If this box is checked, the production operator will be required to manually indicate whether the material should be stored for reuse or discarded during production declarations.
         wasteable_description: Check if this consumable can present avoidable waste or scrap during production
         wastes: Waste, offcuts and scrap
       history_association:
@@ -754,6 +756,7 @@ en:
       settings:
         add_default_warehouse_batch_transaction: Default warehouse for batch transactions
         add_default_warehouse_batch_transaction_warehouse_id: Choose the default warehouse where the produced items will be added
+        default_warehouse_reusable_waste: Default warehouse for reusable waste
         production_auto_sync_final_products_default_warehouse_id: Choose the default warehouse where the produced items will be added
         production_auto_sync_final_products_stock: Automatically add <b>finished items</b> to stock when adding a production report
         production_auto_sync_raw_material_default_warehouse_id: Choose the default warehouse where the components / raw materials will be deducted

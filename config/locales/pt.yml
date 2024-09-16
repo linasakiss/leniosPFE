@@ -728,6 +728,7 @@ pt:
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
         update_association: Atualizar associação
         variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente.
+        waste_description: Verifique se o consumo deste material pode ser reutilizado ou reciclado. Se esta caixa for assinalada, o operador de produção terá de indicar manualmente se o material deve ser armazenado para reutilização ou eliminado durante as declarações de produção
         wasteable_description: Verifique se este consumível pode apresentar desperdícios ou sucatas evitáveis durante a produção
         wastes: Resíduos, aparas e sucata
       form:
@@ -741,6 +742,7 @@ pt:
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
         submit_text: Adicionar Matéria Prima
         variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente durante as declarações.
+        waste_description: Verifique se o consumo deste material pode ser reutilizado ou reciclado. Se esta caixa for assinalada, o operador de produção terá de indicar manualmente se o material deve ser armazenado para reutilização ou eliminado durante as declarações de produção
         wasteable_description: Verifique se este consumível pode apresentar desperdícios ou sucatas evitáveis durante a produção
         wastes: Resíduos, aparas e sucata
       history_association:
@@ -754,6 +756,7 @@ pt:
       settings:
         add_default_warehouse_batch_transaction: Depósito predefinido para transacções em lote
         add_default_warehouse_batch_transaction_warehouse_id: Escolha o armazém padrão onde os itens produzidos serão adicionados
+        default_warehouse_reusable_waste: Armazém por defeito para resíduos reutilizáveis
         production_auto_sync_final_products_default_warehouse_id: Escolha o armazém padrão onde os itens produzidos serão adicionados
         production_auto_sync_final_products_stock: Adicione automaticamente <b>itens acabados</b> ao estoque ao adicionar um relatório de produção
         production_auto_sync_raw_material_default_warehouse_id: Escolha o armazém padrão onde serão deduzidos os componentes/matérias-primas
