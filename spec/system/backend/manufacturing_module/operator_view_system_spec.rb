@@ -263,6 +263,8 @@ RSpec.describe 'Operator View', type: :system, js: true do
   end
 
   it 'enable me to have_checked_field  add production' do
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
     @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
     visit machines_path
     click_on @machine_2.name
@@ -276,12 +278,15 @@ RSpec.describe 'Operator View', type: :system, js: true do
   end
 
   it 'enable me to have_checked_field add a downtime ' do
+    Apartment::Tenant.switch!(@current_company.subdomain)
     @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
 
     visit machines_path
     click_on @machine_2.name
 
     find('#add_downtime_checkbox').click
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
     seed_workorder(machine_id: @machine_2.id, status: 1)
 
     visit operator_view_path(@machine_2.id)
@@ -289,12 +294,16 @@ RSpec.describe 'Operator View', type: :system, js: true do
   end
 
   it 'enable me to have_checked_field add a chrono downtime ' do
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
     @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
 
     visit machines_path
     click_on @machine_2.name
 
     find('#add_chrono_downtime_checkbox').click
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
     seed_workorder(machine_id: @machine_2.id, status: 1)
 
     visit operator_view_path(@machine_2.id)
@@ -302,6 +311,8 @@ RSpec.describe 'Operator View', type: :system, js: true do
   end
 
   it 'enable me to have_checked_field add a downtime category ' do
+    Apartment::Tenant.switch!(@current_company.subdomain)
+
     seed_machine(area_id: @area.id, settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
     seed_product
     seed_workorder(machine_id: @machine.id, quantity: 10, product_id: @product.id, status: 'production')

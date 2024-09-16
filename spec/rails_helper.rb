@@ -51,6 +51,7 @@ Capybara.register_driver :custom_selenium_chrome_headless do |app|
   ].each { |arg| options.add_argument(arg) }
 
   driver = Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+  driver.browser.manage.window.maximize
   driver
 end
 
