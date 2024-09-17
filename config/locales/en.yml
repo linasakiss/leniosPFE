@@ -757,6 +757,7 @@ en:
         add_default_warehouse_batch_transaction: Default warehouse for batch transactions
         add_default_warehouse_batch_transaction_warehouse_id: Choose the default warehouse where the produced items will be added
         default_warehouse_reusable_waste: Default warehouse for reusable waste
+        default_warehouse_reusable_waste_warehouse: Choose the default warehouse where the reusable <b>raw material / components</b> will be added automatically
         production_auto_sync_final_products_default_warehouse_id: Choose the default warehouse where the produced items will be added
         production_auto_sync_final_products_stock: Automatically add <b>finished items</b> to stock when adding a production report
         production_auto_sync_raw_material_default_warehouse_id: Choose the default warehouse where the components / raw materials will be deducted

@@ -66,7 +66,7 @@
     </div>
   </div>
 
-  <% @last_production = Production.where(machine_id: @machine.id, workorder_id: workorder.id).where('date > ?', Time.zone.now.beginning_of_day).where(status: 2)&.last %>
+  <% @last_production = Production.where(machine_id: @machine.id, workorder_id: workorder.id).where('date > ?', Time.zone.now.beginning_of_day - 3.hour).where(status: 2)&.last %>
   <%= turbo_frame_tag 'new_production_increment', data: { controller: 'navigate' } do %>
 
     <% if @current_company.operator_view_increment_feature %> <!-- increment feature -->
@@ -90,7 +90,7 @@
           <% end %>
         </div>
       <% else %> <!-- start production -->
-          <% if @quantity_type == 'Packaging'  %>
+          <% if @quantity_type == 'Packaging' && @last_production  %>
           <%= render 'packaging_icrement', workorder: workorder %>
           <% else %>
             <%= link_to t('.start_production'), new_production_increment_operator_view_path(@machine, workorder), data:{turbo_frame_tag: 'new_production_increment'}, class: 'btn blue accent-1' %>
