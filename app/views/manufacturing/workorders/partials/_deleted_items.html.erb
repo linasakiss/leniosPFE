@@ -21,7 +21,7 @@
                   <% elsif obj == :customized_number %>
                     <%= item.reify.customized_number %>
                   <% elsif obj == :number %>
-                    <%= item.reify.beautiful_name%>
+                    <%= item&.reify&.beautiful_name || 'N/A' %>
                   <% elsif obj.present? && item.reify.respond_to?(obj) %>
                     <% value = item.reify.send(obj)&.name %>
                   <% elsif item.reify.user.email && obj == :email %>
