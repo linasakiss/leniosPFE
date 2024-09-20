@@ -8,6 +8,7 @@
   <div class="panel-heading" >
     <h4><%= t('activerecord.models.batch') %> <%= @batch.number %></h4>
     <div class="action-box">
+      <%= link_to icon('history'), history_batch_path(@batch.id), class: "btn-floating", id: "history_button_#{@batch.id}" %>
       <% if Quermes.active.last %>
         <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch.label),method: :post, class: 'btn-floating'%>
       <% else %>

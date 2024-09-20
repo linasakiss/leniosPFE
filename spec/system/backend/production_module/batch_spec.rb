@@ -23,4 +23,17 @@ RSpec.describe 'Batch management ', type: :system, js: true do
 
     expect(page).to have_content('Lots a été ajouté avec succés')
   end
+
+  it 'enable to see history batch' do
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    seed_batch
+
+    visit batches_path
+
+    click_on 'history'
+
+    expect(page).to have_content(@batch.number)
+    expect(page).to have_content(@batch.quantity)
+  end
 end

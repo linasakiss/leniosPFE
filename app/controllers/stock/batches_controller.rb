@@ -1,6 +1,16 @@
 module Stock
   class BatchesController < StockController
     before_action :set_batch, only: %i[show print_qr]
+    before_action :set_paper_trail_whodunnit
+
+    def user_for_paper_trail
+      current_user.email
+    end
+
+    def history
+      @batch = Batch.find(params[:id])
+      @versions = @batch.versions.reverse
+    end
 
     def index
       @batches = Batch.available.filtred_params(params)

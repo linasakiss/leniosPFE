@@ -42,6 +42,7 @@ en:
         QR_code: QR code
         bar_code: Barcode
         expiration_date: Expiration date
+        history: History
         locked_quantity: Qty Allocated
         number: Batch No.
         product: Product
@@ -828,6 +829,7 @@ en:
         add_batch_group: Add Batch Group
         index: Batch Group
       batches:
+        history: History
         index: Batches
       bi: BI
       company:

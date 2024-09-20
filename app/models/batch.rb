@@ -8,6 +8,8 @@ class Batch < ApplicationRecord
   has_many :allocated_products, dependent: :destroy
   has_many :productions, dependent: :destroy
 
+  has_paper_trail
+
   belongs_to :product
   belongs_to :printer, optional: true
   belongs_to :supplier, optional: true

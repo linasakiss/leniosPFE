@@ -42,6 +42,7 @@ fr:
         QR_code: Code QR
         bar_code: Code à Barre
         expiration_date: Date d'expiration
+        history: History
         locked_quantity: Qté Allouée
         number: N du Lot
         product: Produit
@@ -828,6 +829,7 @@ fr:
         add_batch_group: Ajouter Groupe des Lots
         index: Groupe de lots
       batches:
+        history: Historique
         index: Lots
       bi: BI
       company:

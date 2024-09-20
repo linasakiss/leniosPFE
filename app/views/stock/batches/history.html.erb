@@ -1,0 +1,10 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.batches.index'), batches_path %>
+    <%= bc_link @batch.number , batch_path%>
+    <%= bc_link t('backend.breadcrumb.batches.history') %>
+
+<% end %>
+
+
+<%= render 'manufacturing/workorders/partials/history' , item: @batch, versions: @versions %>

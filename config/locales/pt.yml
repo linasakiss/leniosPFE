@@ -42,6 +42,7 @@ pt:
         QR_code: Código QR
         bar_code: Código de barras
         expiration_date: Data de validade
+        history: histórico
         locked_quantity: Quantidade alocada
         number: Lote N º.
         product: produtos
@@ -828,6 +829,7 @@ pt:
         add_batch_group: Adicionar grupo de lotes
         index: Grupo de lotes
       batches:
+        history: History
         index: Lotes
       bi: BI
       company:

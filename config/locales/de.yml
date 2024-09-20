@@ -42,6 +42,7 @@ de:
         QR_code: QR-Code
         bar_code: Bar-Code
         expiration_date: Ablaufdatum
+        history: Geschichte
         locked_quantity: Zugeordnete Menge
         number: Chargennummer
         product: Artikel
@@ -828,6 +829,7 @@ de:
         add_batch_group: Batch-Gruppe hinzufügen
         index: Charge Gruppe
       batches:
+        history: History
         index: Chargen
       bi: BI
       company:
