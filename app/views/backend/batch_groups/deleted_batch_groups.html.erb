@@ -1,0 +1,6 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.batch_groups.index'), batch_groups_path %>
+    <%= bc_link t('backend.breadcrumb.batch_groups.deleted_items') %>
+<% end %>
+<%= render  "manufacturing/workorders/partials/deleted_items", obj: :number , deleted_items: @deleted_batch_groups, path: :deleted_batch_group_batch_groups_path %>

@@ -1,6 +1,26 @@
 module Backend
   class BatchGroupsController < BackendController
     before_action :find_batch_group, only: %i[show destroy edit update]
+    before_action :set_paper_trail_whodunnit
+
+    def user_for_paper_trail
+      current_user.email
+    end
+
+    def deleted_batch_groups
+      @deleted_batch_groups = PaperTrail::Version.where(item_type: 'BatchGroup', event: 'destroy')
+    end
+
+    def history
+      @batch_group = BatchGroup.find(params[:id])
+      @versions = @batch_group.versions.reverse
+    end
+
+    def deleted_batch_group
+      version = PaperTrail::Version.find(params[:version_id])
+      @batch_group = version.reify
+      @versions = @batch_group.versions
+    end
 
     def index
       @batch_groups = BatchGroup.all

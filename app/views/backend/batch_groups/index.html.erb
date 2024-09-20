@@ -5,6 +5,9 @@
 
 <% content_for :subnav do %> 
     <%= render 'partials/subnav_search', path: batch_groups_path %>
+  <div class="center-align flex gap-2">
+    <%= render 'partials/subnav_link', path: deleted_batch_groups_batch_groups_path, text: t('.deleted_batch_group'), icon_key: 'delete'%>
+  </div>  
 <% end %>
 
 <div class="row panel">
@@ -25,6 +28,7 @@
               <th><%= t('activerecord.attributes.batch_group.quantity') %></th>
               <th><%= t('activerecord.attributes.batch_group.edit') %></th>
               <th><%= t('activerecord.attributes.batch_group.delete') %></th>
+              <th><%= t('activerecord.attributes.batch_group.history') %></th>
             </tr>
           </thead>
           <tbody>
@@ -34,10 +38,12 @@
                 <td><%= batch_group.product.name %></td>
                 <td><%= formatted_number batch_group.quantity %></td>
                 <td>
-                  <%= link_to icon('edit'), edit_batch_group_path(batch_group), class: "btn-floating blue accent-1" %>
-                </td>
+                  <%= link_to icon('edit'), edit_batch_group_path(batch_group.id), class: "btn-floating blue accent-1" , id: "batch_groupe-#{batch_group.id}" %>                </td>
                 <td>
-                  <%= link_to icon('delete'), batch_group_path(batch_group.id), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+                  <%= link_to icon('delete'), batch_group_path(batch_group.id), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" , id: "delete-#{batch_group.id}" %>
+                </td>
+                 <td>
+                  <%= link_to icon('history'), history_batch_group_path(batch_group.id), class: "btn-floating blue accent-2" %>
                 </td>
               </tr>
             <% end %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_09_12_105446) do
+ActiveRecord::Schema.define(version: 2024_09_20_102823) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -150,6 +150,7 @@ ActiveRecord::Schema.define(version: 2024_09_12_105446) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "code"
+    t.datetime "date"
     t.index ["batch_id"], name: "index_batch_groups_on_batch_id"
     t.index ["packaging_id"], name: "index_batch_groups_on_packaging_id"
     t.index ["product_id"], name: "index_batch_groups_on_product_id"

@@ -12,6 +12,7 @@
       <% if Quermes.active.last %>
         <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch_group.label),method: :post, class: 'btn-floating'%>
       <%end%>
+        <%= link_to icon('history'), history_batch_group_path( @batch_group.id), class: "btn-floating blue accent-2" %>
     </div>
   </div>
   <div class="panel-body">
@@ -82,16 +83,5 @@
         </dl>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="panel" id="transactions-panel">
-  <div class="panel-heading">
-    <h4><%= t('.batch_group_transactions') %></h4>
-  </div>
-  <div class="panel-body">
-    <table class="highlight responsive-table">
-      <%= render 'backend/transactions/header' ,show_warehouse: true %>
-    </table>
   </div>
 </div>

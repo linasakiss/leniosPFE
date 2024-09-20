@@ -15,21 +15,30 @@
           <tbody>
             <% deleted_items.each do |item| %>
               <tr>
-                 <td>
-                  <% if obj == :name %>
-                    <% value = item.reify.name %>
-                  <% elsif obj == :customized_number %>
-                    <%= item.reify.customized_number %>
-                  <% elsif obj == :number %>
-                    <%= item&.reify&.beautiful_name || 'N/A' %>
-                  <% elsif obj.present? && item.reify.respond_to?(obj) %>
-                    <% value = item.reify.send(obj)&.name %>
-                  <% elsif item.reify.user.email && obj == :email %>
-                    <%= item.reify.user.email%>
-                  <%else %>
-                    <%= 'N/A' %>
+                <td>
+                  <% value = case obj %>
+                    <% when :name %>
+                      <%= item.reify.name %>
+                    <% when :customized_number %>
+                      <%= item.reify.customized_number %>
+                    <% when :number %>
+                      <% if item.reify.respond_to?(:beautiful_name) && item.reify.beautiful_name.present? %>
+                        <%= item.reify.beautiful_name %>
+                      <% elsif item.reify.respond_to?(:number) %>
+                        <%= item.reify.number %>
+                      <% else %>
+                        'N/A'
+                      <% end %>
+                    <% when :email %>
+                      <%= item.reify.user.email if item.reify.user.email.present? %>
+                    <% else %>
+                      <% if obj.present? && item.reify.respond_to?(obj) %>
+                        <%= item.reify.send(obj)&.name %>
+                      <% else %>
+                        'N/A'
+                      <% end %>
                   <% end %>
-                    <%= value %>
+                  <%= value %>
                 </td>
                 <td><%= item.created_at.strftime("%d/%m/%Y %H:%M") %></td>
                 <td><%= item.event %></td>

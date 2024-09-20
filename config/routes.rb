@@ -343,7 +343,15 @@ Rails.application.routes.draw do
       resources :scales
       resources :energies
       resources :counters
-      resources :batch_groups
+      resources :batch_groups do
+        member do
+          get 'history'
+        end
+        collection do
+          get 'deleted_batch_groups', to: 'batch_groups#deleted_batch_groups', as: :deleted_batch_groups
+          get 'deleted_batch_group', to: 'batch_groups#deleted_batch_group', as: :deleted_batch_group
+        end
+      end
 
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end

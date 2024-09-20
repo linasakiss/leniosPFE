@@ -56,6 +56,7 @@ en:
         delete: Delete
         edit: Edit
         expiration_date: Expiration date
+        history: History
         locked_quantity: Qty Allocated
         number: Batch No.
         product: Product
@@ -771,7 +772,7 @@ en:
       destroy:
         notice: Batch Group Delete Successfully!
       edit:
-        add_batch_group: Add Batch Group
+        edit_batch_group: Edit batch group
       form:
         batches: Batches
         date: Date
@@ -779,11 +780,10 @@ en:
       index:
         available_batch_group: Available Batch Group
         confirmation_message: Are you sur ?
+        deleted_batch_group: Deleted batch group
         unavailable_batch_group: Unavailable Batch Group
       new:
         add_batch_group: Add Batch Group
-      show:
-        batch_group_transactions: Batch Group Transactions
     boms:
       bom:
         activate: Activate BoM
@@ -827,6 +827,8 @@ en:
         history: History
       batch_groups:
         add_batch_group: Add Batch Group
+        deleted_items: Deleted items
+        history: History
         index: Batch Group
       batches:
         history: History
@@ -2555,7 +2557,7 @@ en:
       show:
         confirm_delete: Are you sure to delete this Machine / Workstation?
         last_productions: List of Productions
-        panel_heading: Workstation / Mahine / Line
+        panel_heading: Workstation / Machine / Line
         since: Since
         till: Until
       tabs_headers:

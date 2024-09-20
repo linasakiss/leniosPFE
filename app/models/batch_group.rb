@@ -7,6 +7,8 @@ class BatchGroup < ApplicationRecord
 
   store :details, coder: JSON
 
+  has_paper_trail
+
   scope :available, -> { includes(:product, :supplier).where('batch_groups.quantity > ?', 0) }
   scope :unavailable, -> { includes(:product, :supplier).where('batch_groups.quantity <= ?', 0) }
 

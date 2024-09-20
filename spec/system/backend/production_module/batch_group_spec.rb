@@ -46,4 +46,52 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
     # expect(page).to have_text(formatted_number(batch_2.quantity))
     # expect(page).to have_text(formatted_number(@batch_2.number))
   end
+
+  it 'enable me to see history Batches Group' do
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    seed_batch_group
+
+    visit batch_groups_path
+    click_on 'edit'
+    fill_in 'batch_group[number]', with: 'G0000006'
+
+    click_on 'commit'
+
+    click_on 'history'
+
+    expect(page).to have_text('G0000006')
+  end
+
+  it 'enables me to delete a batch groupe' do
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    seed_batch_group
+
+    visit batch_groups_path
+
+    accept_alert do
+      click_link "delete-#{@batch_group.id}"
+    end
+
+    expect(page).to_not have_text(@batch_group.number)
+  end
+
+  it 'enables me to see deleted  batch groupe' do
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    seed_batch_group
+
+    visit batch_groups_path
+
+    accept_alert do
+      click_link "delete-#{@batch_group.id}"
+    end
+
+    click_link 'Groupe de lots supprimé'
+
+    click_link 'Voir Historique'
+
+    expect(page).to have_text(@batch_group.number)
+  end
 end

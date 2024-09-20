@@ -443,6 +443,12 @@ module SpecHelpers
     end
   end
 
+  def seed_batch_group
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @batch_group = create(:batch_group)
+    end
+  end
+
   def seed_operator
     Apartment::Tenant.switch(@current_company.subdomain) do
       @operator = create(:operator)

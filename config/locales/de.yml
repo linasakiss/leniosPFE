@@ -56,6 +56,7 @@ de:
         delete: Löschen
         edit: Bearbeiten
         expiration_date: Ablaufdatum
+        history: Verlauf
         locked_quantity: Zugeordnete Menge
         number: Chargennummer
         product: Artikel
@@ -771,7 +772,7 @@ de:
       destroy:
         notice: Batch Group Delete Erfolgreich!
       edit:
-        add_batch_group: Chargengruppe hinzufügen
+        edit_batch_group: Chargengruppe bearbeiten
       form:
         batches: Lose
         date: Datum
@@ -779,11 +780,10 @@ de:
       index:
         available_batch_group: Verfügbare Chargengruppe
         confirmation_message: Sind Sie sicher ?
+        deleted_batch_group: Gelöschte Chargengruppe
         unavailable_batch_group: Nicht verfügbare Chargengruppe
       new:
         add_batch_group: Chargengruppe hinzufügen
-      show:
-        batch_group_transactions: Batch-Gruppen-Transaktionen
     boms:
       bom:
         activate: aktiv
@@ -827,6 +827,8 @@ de:
         history: Verlauf
       batch_groups:
         add_batch_group: Batch-Gruppe hinzufügen
+        deleted_items: Gelöschte Chargengruppe
+        history: Verlauf
         index: Charge Gruppe
       batches:
         history: History
