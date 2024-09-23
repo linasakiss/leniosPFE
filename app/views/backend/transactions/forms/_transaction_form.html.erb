@@ -154,7 +154,8 @@
       </div>
     <% end %>
 
-    <%= link_to t('.back'), stock_warehouses_overview_path %>
+    <%= link_to t('.back'), request.referer %>
+
 
     <script type="text/javascript">
       $(document).ready(function(){
