@@ -76,9 +76,9 @@ class Workorder < ApplicationRecord
   def self.mrp
     all.map do |wo|
       merged_hash = {}
-      bom ||= wo.product.default_bom
-      wo.product.all_required_qty_component_ids_recursion(bom, wo.remaining).flatten.each do |hash|
-        merged_hash.merge!(hash)
+      bom ||= wo.product&.default_bom
+      wo.product&.all_required_qty_component_ids_recursion(bom, wo.remaining)&.flatten&.each do |hash|
+        merged_hash.merge!(hash || {})
       end
       { wo => merged_hash }
     end
@@ -88,9 +88,9 @@ class Workorder < ApplicationRecord
     global = {}
     all.find_each do |wo|
       merged_hash = {}
-      bom ||= wo.product.default_bom
-      wo.product.all_required_qty_component_ids_recursion(bom, wo.remaining).flatten.each do |hash|
-        merged_hash.merge!(hash) { |_key, oldval, newval| newval + oldval }
+      bom ||= wo.product&.default_bom
+      wo.product&.all_required_qty_component_ids_recursion(bom, wo.remaining)&.flatten&.each do |hash|
+        merged_hash.merge!(hash || {}) { |_key, oldval, newval| newval + oldval }
       end
       global.merge!(merged_hash) { |_key, oldval, newval| newval + oldval }
     end
