@@ -950,6 +950,8 @@ de:
         semi_finished: Halbfabrikate
       purchase_orders:
         board: Beschaffungsauftrag
+      qualities:
+        index: Qualität
       quality: Qualität
       quality_defects:
         edit: Ändern
@@ -2031,25 +2033,51 @@ de:
       productions_per_family:
         exclude_description: Artikelkategorien vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Artikelkategorien
-        total: Total
+        total: Gesamt
         update: Bestätigen
       productions_per_machine:
         exclude_description: Linie od. Maschine vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Linien oder Maschine
-        total: Total
+        total: Gesamt
         update: Bestätigen
       productions_per_user:
         exclude_description: Maschinenbediener oder Teams vom Bericht ausschließen
         excluded_resources: Ausgeschlossene Maschinenbediener oder Teams
-        total: Total
+        total: Gesamt
         update: Bestätigen
     shared:
       blank:
         no_data: Keine Daten für den ausgewählten Zeitraum verfügbar
     stock:
+      qualities:
+        charts:
+          no_data: Keine Daten
+        index:
+          all_operators: Alle Betreiber
+          all_products: Alle Produkte
+          close: Schließen
+          conformities: Konformitäten
+          control_criteria: Kriterien der Kontrolle
+          control_performed: Durchgeführte Kontrolle
+          list_of_criteria: Liste der Kriterien
+          non_confomity_percentage: Prozentsatz der Nichtkonformität
+          non_conformities: Keine Konformitäten
+          non_conformities_rate: Quote der Nichtkonformitäten
+        quality_check:
+          conform: Konformität
+          no_conform: Nicht konform
+        quality_checks:
+          close: Schließen
+        total_bar:
+          conformities: Konformitäten
+          control_performed: Durchgeführte Kontrolle
+          non_conformities: Nicht übereinstimmend
+          rate: Rate
+          total: Gesamt
       shared:
         navigation:
           by_warehouse: Pro Lager
+          qualities: Qualitäten
           since: Seit
           till: Bis
       warehouses:

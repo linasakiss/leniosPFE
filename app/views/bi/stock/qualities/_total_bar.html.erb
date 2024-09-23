@@ -1,0 +1,41 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-0 mt-6 print:flex space-x-4">
+  <div class="panel mb-1">
+    <div class="panel-body center-align">
+      <strong><%= t('.total') %></strong>
+      <br>
+      <%= t('.control_performed') %>
+      <br>
+      <%= @total_quality_check %>
+    </div>
+  </div>
+
+  <div class="panel mb-1">
+    <div class="panel-body center-align">
+      <strong><%= t('.total') %></strong>
+      <br>
+      <%= t('.conformities') %>
+      <br>
+      <%= @total_conform_checks %>
+    </div>
+  </div>
+
+  <div class="panel mb-1">
+    <div class="panel-body center-align">
+      <strong><%= t('.total') %></strong>
+      <br>
+      <%= t('.non_conformities') %>
+      <br>
+      <%= @total_non_conform_checks %>
+    </div>
+  </div>
+
+  <div class="panel mb-1">
+    <div class="panel-body center-align">
+      <strong><%= t('.rate') %></strong>
+      <br>
+      <%= t('.non_conformities') %>
+      <br>
+      <%= @total_non_conformity_rate %>%
+    </div>
+  </div>
+</div>

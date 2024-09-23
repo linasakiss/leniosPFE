@@ -80,7 +80,7 @@ module Backend
       @operation = Operation.find_by(product_id: params[:product_id], operation_type: 'quality_control')
       @operation_quality_control = OperationQualityControl.find_by(operation_id: @operation, quality_defect_id: @quality_defect)
 
-      @report_quality_check = QualityCheck.where(quality_defect_id: params[:quality_defect_id], checkable: params[:checkable], assigned: false).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @report_quality_check = QualityCheck.where(quality_defect_id: params[:quality_defect_id], checkable_type: 'Transaction', checkable_id: params[:checkable_id], assigned: false).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def quality_check_warehouse
@@ -163,7 +163,7 @@ module Backend
     end
 
     def quality_check_params
-      params.require(:quality_check).permit(:note, :value, :conform, :product_id, :quality_defect_id, :user_id, :checkable_type, :checkable_id)
+      params.require(:quality_check).permit(:note, :value, :conform, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id)
     end
 
     def find_transaction

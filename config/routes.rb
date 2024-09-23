@@ -230,9 +230,7 @@ Rails.application.routes.draw do
         post 'create_warehouse_product', on: :member, to: 'products#create_warehouse_product', as: 'create_product'
 
         resources :transactions do
-          member do
-            get 'history'
-          end
+          member { get :history }
           collection do
             get 'new_in_place'
             get 'new_quality_control', to: 'transactions#new_quality_control'
@@ -261,9 +259,7 @@ Rails.application.routes.draw do
         end
       end
       resources :quality_defects do
-        member do
-          get 'quality_defect_type'
-        end
+        member { get :quality_defect_type }
       end
       resources :document_categories do
         resources :documents
@@ -324,15 +320,12 @@ Rails.application.routes.draw do
           delete 'destroy_characteristic'
           patch 'update_picture', constraints: { format: :js }
           get 'estimation'
-
           get 'history_associations'
         end
       end
 
       resources :associations, except: %i[index show] do
-        member do
-          get 'history_association'
-        end
+        member { get :history_association }
         collection do
           get ':product_id/:bom_id/deleted_associations', to: 'associations#deleted_associations', as: 'deleted_items'
           get 'deleted_association', to: 'associations#deleted_association', as: 'deleted_item'
@@ -400,6 +393,13 @@ Rails.application.routes.draw do
             get 'transactions'
           end
         end
+        resources :qualities, only: [:index] do
+          collection do
+            get :criteria
+            get :defect_quality_checks
+          end
+          member { get :quality_defects }
+        end
       end
 
       namespace :ordering do
@@ -430,12 +430,10 @@ Rails.application.routes.draw do
         end
         resources :quality, only: [:index] do
           collection do
-            get 'criteria'
+            get :criteria
             get :defect_quality_checks
           end
-          member do
-            get 'quality_defects'
-          end
+          member { get :quality_defects }
         end
 
         resources :energy do

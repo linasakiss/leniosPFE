@@ -950,6 +950,8 @@ fr:
         semi_finished: Produits semi finis
       purchase_orders:
         board: Commandes d'approvisionnement
+      qualities:
+        index: Qualité
       quality: Qualité
       quality_defects:
         edit: Modifier
@@ -2047,9 +2049,35 @@ fr:
       blank:
         no_data: Pas de données pour la période ou les filtres selectionnés
     stock:
+      qualities:
+        charts:
+          no_data: Pas de données
+        index:
+          all_operators: Tous les opérateurs
+          all_products: Tous les produits
+          close: Fermer
+          conformities: Conformité
+          control_criteria: Critères de contrôle
+          control_performed: Contrôle effectué
+          list_of_criteria: Liste des critères
+          non_confomity_percentage: Pourcentage de non conformité
+          non_conformities: Non conformité
+          non_conformities_rate: Taux de non-conformité
+        quality_check:
+          conform: Conformité
+          no_conform: Non conforme
+        quality_checks:
+          close: Fermer
+        total_bar:
+          conformities: Conformités
+          control_performed: Contrôle effectué
+          non_conformities: Non conformités
+          rate: Taux
+          total: Total
       shared:
         navigation:
           by_warehouse: Par Stock
+          qualities: Qualités
           since: Du
           till: Jusqu'au
       warehouses:

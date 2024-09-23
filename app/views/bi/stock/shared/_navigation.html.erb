@@ -15,35 +15,17 @@
           <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
         </div>
       </div>  
-
-      <% if local_assigns[:compare_feature] %>
-        <div class="compare-fields">
-          <div class="grid grid-cols-2">
-            <div class="subnav-search input-field pl-0">
-              <i class="material-icons prefix">date_range</i>
-              <%= text_field_tag :compared_since, params[:compared_since]&.strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
-              <label for="icon_prefix white-text"><%= t('.since') %></label>
-              <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
-            </div>
-            <div class="subnav-search input-field pl-1">
-              <i class="material-icons prefix">date_range</i>
-              <%= text_field_tag :compared_till, params[:compared_till]&.strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
-              <label for="icon_prefix white-text"><%= t('.till') %></label>
-              <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
-            </div>
-          </div>
-        </div>
-      <% end %>
     <% end %>
   </div>
 
-  <% if local_assigns[:compare_feature] %>
-     <%= render 'partials/subnav_link', path: '#', text: 'Compare', icon_key: 'compare_arrows', class_name: 'btn-small compare-fields-trigger' %>
+    <% if local_assigns[:filter_feature] %>
+    <%= render 'partials/subnav_link', path: '#', text: 'Filters', icon_key: 'filter_list', class_name: 'print:hidden filter-icon btn-small btn-secondary' %>
   <% end %>
 <% end %>
 
 
 <ul class="bi-nav z-depth-4">
   <li id="<%= 'active' if controller_name == 'warehouses' && action_name == 'index' %>" class="<%= 'active' if controller_name == 'warehouses' && action_name == 'index' %>"> <%= link_to t('.by_warehouse'), bi_stock_warehouses_path(since: params[:since], till: params[:till], compared_since: params[:compared_since], compared_till: params[:compared_till]) %></li>
+  <li id="<%= 'active' if controller_name == 'qualities' %>" class="<%= 'active' if controller_name == 'qualities' %>"><%= link_to t('.qualities'), bi_stock_qualities_path(since: params[:since], till: params[:till], compared_since: params[:compared_since], compared_till: params[:compared_till], current: params[:current]) %></li>
 </ul>
 

@@ -616,7 +616,6 @@ ActiveRecord::Schema.define(version: 2024_09_20_102823) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "custom_properties", default: {}, null: false
-    t.bigint "workorder_id"
     t.index ["absent"], name: "index_operator_allocations_on_absent"
     t.index ["function_id"], name: "index_operator_allocations_on_function_id"
     t.index ["machine_id"], name: "index_operator_allocations_on_machine_id"

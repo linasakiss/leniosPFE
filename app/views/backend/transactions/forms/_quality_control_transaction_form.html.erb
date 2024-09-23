@@ -24,7 +24,7 @@
                   <%= link_to icon('visibility'), 
                 quality_check_report_warehouse_transactions_path(
                     quality_defect_id: quality_panel.quality_defect_id, product_id: params[:product_id], 
-                    checkable: @transactions.find(params[:transaction_id]).present? ? @transactions.find(params[:transaction_id]) : nil
+                    checkable_id: @transactions.find(params[:transaction_id]).present? ? @transactions.find(params[:transaction_id]) : nil
                 ),class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>
               <% end %>                 
             </div>
@@ -71,12 +71,12 @@
                 <div style="text-align: center;">
                   <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
                   <br>
-                  <span><%= QualityCheck.where(conform: true, quality_defect_id: quality_panel.quality_defect.id, checkable_id: params[:transaction_id], assigned: false).count %></span>
+                  <span><%= QualityCheck.where(conform: true, quality_defect_id: quality_panel.quality_defect.id, checkable_id: params[:transaction_id], checkable_type: 'Transaction', assigned: false).count %></span>
                 </div>
                 <div style="text-align: center;">
                   <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
                   <br>
-                  <span><%= QualityCheck.where(conform: false, quality_defect_id: quality_panel.quality_defect.id, checkable_id: params[:transaction_id], assigned: false).count %></span>
+                  <span><%= QualityCheck.where(conform: false, quality_defect_id: quality_panel.quality_defect.id, checkable_id: params[:transaction_id], checkable_type: 'Transaction', assigned: false).count %></span>
                 </div>
               </div>
               
@@ -85,6 +85,7 @@
               <%= quality_check_field.hidden_field :quality_defect_id, value: quality_panel.quality_defect.id %>
               <%= quality_check_field.hidden_field :checkable_id, value: params[:transaction_id] %>
               <%= quality_check_field.hidden_field :checkable_type, value: 'Transaction' %>
+              <%= quality_check_field.hidden_field :operation_id, value: quality_panel.operation_id%>
             <% end %>
           <% elsif quality_panel.quality_defect.quality_defect_type == "value" %>
             <%= form_with(model: QualityCheck.new, url: create_quality_warehouse_transactions_path(product_id: params[:product_id], transaction_id: params[:transaction_id]), remote: true, class: 'quality-check-form') do |quality_check_field| %>
@@ -97,7 +98,7 @@
               </div>
 
               <div class="font-medium bg-blue-600 -mx-4 py-1 text-gray-50 text-center">
-                <%= t('.total') %> <%= QualityCheck.where(note: nil, quality_defect_id: quality_panel.quality_defect.id, checkable_id: params[:transaction_id], assigned: false).count %>
+                <%= t('.total') %> <%= QualityCheck.where(note: nil, quality_defect_id: quality_panel.quality_defect.id, checkable_id: params[:transaction_id], checkable_type: 'Transaction', assigned: false).count %>
               </div>
 
               <div class="flex justify-center input-field">
@@ -109,12 +110,15 @@
               <%= quality_check_field.hidden_field :quality_defect_id, value: quality_panel.quality_defect.id %>
               <%= quality_check_field.hidden_field :checkable_id, value: params[:transaction_id] %>
               <%= quality_check_field.hidden_field :checkable_type, value: 'Transaction' %>
+              <%= quality_check_field.hidden_field :operation_id, value: quality_panel.operation_id%>
             <% end %>
           <% end %>
         </div>
       </div>
     <% end %>
   </div>
+
+
 
   <% if params[:transaction_id].present? %>
     <%= link_to t('.quality_submit'), new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id, checkable: @transactions.find(params[:transaction_id]), name: 'assigned_button'), class: 'btn test_click' %>

@@ -950,6 +950,8 @@ en:
         semi_finished: Semi-finished products
       purchase_orders:
         board: Supply orders
+      qualities:
+        index: Quality
       quality: Quality
       quality_defects:
         edit: Edit
@@ -2047,9 +2049,35 @@ en:
       blank:
         no_data: No data for the selected period or filters
     stock:
+      qualities:
+        charts:
+          no_data: No data
+        index:
+          all_operators: All operators
+          all_products: All products
+          close: Close
+          conformities: Conformities
+          control_criteria: Control criteria
+          control_performed: Control performed
+          list_of_criteria: List of criteria
+          non_confomity_percentage: No confomity percentage
+          non_conformities: No conformities
+          non_conformities_rate: No conformities rate
+        quality_check:
+          conform: Conform
+          no_conform: No conform
+        quality_checks:
+          close: Close
+        total_bar:
+          conformities: Conformities
+          control_performed: Control performed
+          non_conformities: Non conformities
+          rate: Rate
+          total: Total
       shared:
         navigation:
           by_warehouse: By Inventory
+          qualities: Quality
           since: From
           till: Until
       warehouses:

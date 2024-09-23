@@ -4,8 +4,9 @@
   <%= bc_link t('backend.breadcrumb.warehouses.index') %>
 <% end %>
 
-<%= render 'bi/stock/shared/navigation', search_path: bi_stock_warehouses_path, compare_feature: false %>
-
+<%= render 'bi/stock/shared/navigation', search_path: bi_stock_warehouses_path, filter_feature: false%>
+<br>
+ 
 <div class="row mt-2">
   <% @warehouses_products_inbound_quantity.sort.each do |warehouse, inbound_quantities| %>
     <div class="col s12 m6 xl6">

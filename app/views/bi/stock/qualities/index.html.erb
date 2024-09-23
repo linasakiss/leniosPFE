@@ -1,0 +1,110 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.qualities.index') %>
+<% end %>
+
+<%= render 'bi/stock/shared/navigation', search_path: bi_stock_qualities_path, filter_feature: true %>
+<br>
+
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
+
+    <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id, :product_id) %>
+    <!-- Users Filter -->
+    <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+      <% if params['user_id'].present? %>
+        <%= User.undeleted_user.find(params[:user_id]).full_name %>
+      <% else %>
+        <%= t('.all_operators') %>
+      <% end %>
+    </a>
+
+    <ul id='users-dropdown' class='dropdown-content'>
+      <li><%= link_to t('.all_operators'), bi_stock_qualities_path(permitted_filter_params.except(:user_id)) %></li>
+      <% User.undeleted_user.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+        <li><%= link_to user.full_name, bi_stock_qualities_path(permitted_filter_params.merge(user_id: user.id)) %></li>
+      <% end %>
+    </ul>
+    <!-- End Users Filter -->
+
+    <!-- Products Filter -->
+    <a class='dropdown-trigger btn' href='#' data-target='products-dropdown'>
+      <% if params['product_id'].present? %>
+        <%= Product.find(params[:product_id]).name %>
+      <% else %>
+        <%= t('.all_products') %>
+      <% end %>
+    </a>
+
+    <ul id='products-dropdown' class='dropdown-content'>
+      <li><%= link_to t('.all_products'), bi_stock_qualities_path(permitted_filter_params.except(:product_id)) %></li>
+      <% Product.all.each do |product| %>
+        <li><%= link_to product.name, bi_stock_qualities_path(permitted_filter_params.merge(product_id: product.id)) %></li>
+      <% end %>
+    </ul>
+    <!-- End Products Filter -->
+
+    <%= link_to icon('close'), bi_stock_qualities_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+<%= render 'total_bar' %>
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-0 mt-6 print:flex space-x-4">
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.list_of_criteria') %></h4>
+      <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+    </div>
+
+    <div class="row panel-body">
+      <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th><%= t('.control_criteria') %></th>
+            <th><%= t('.control_performed') %></th>
+            <th><%= t('.conformities') %></th>
+            <th><%= t('.non_conformities') %></th>
+            <th><%= t('.non_conformities_rate') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @quality_defects.each do |defect| %>
+            <tr>
+              <td>
+                <%= link_to defect.name, quality_defects_bi_stock_quality_path(defect.id), remote: true, class:"modal-trigger", "data-target": "criteria-modal" %>
+              </td>
+              <td><%= defect.total_checks %></td>
+              <td><%= defect.conform_quantity %></td>
+              <td><%= defect.non_conform_quantity %></td>
+              <td>
+                <% if defect.total_checks > 0 %>
+                  <%= "#{defect.non_conformity_rate}%" %>
+                <% else %>
+                  N/A
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="panel"><div class="panel-heading">
+        <h4><%= t('.non_confomity_percentage') %></h4>
+        <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+      </div>
+      <div class="panel-body overflow-y-auto">
+        <%= render 'bi/manufacturing/quality/charts' %>
+      </div>
+  </div>
+</div>
+
+<div id="criteria-modal" class="modal">
+  <div class="modal-content">
+    <%= render 'shared/modal_loading' %>
+  </div>
+  <div class="modal-footer">
+    <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.close') %></a>
+  </div>
+</div>
