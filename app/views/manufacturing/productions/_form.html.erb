@@ -42,11 +42,8 @@
         <% end %>
       </div>
 
-      <% if params[:board_source] == 'true' %>
-        <%= hidden_field_tag :redirect_to_board, 'true' %>
-      <% else %>
-        <%= hidden_field_tag :redirect_to_board, 'false' %>
-      <% end %>
+      <%= hidden_field_tag :redirect_to_board, params[:board_source] == 'true' ? 'false' : 'true' %>
+
       <div class="input-field">
           <i class="material-icons prefix">timer</i>
           <%= f.label :date %>
@@ -58,18 +55,20 @@
       <div class="input-field">
         <%= turbo_frame_tag f do %>
           <p> <%= f.label :product %></p>
-          <%= link_to t('activerecord.attributes.product.new'),new_inplace_products_path(turbo_frame: f, redirect_path:  params[:board_source]  ? production_board_path : new_production_path ), class: 'text-xs right test_click', id:'add_product' %>
+          <%= link_to t('activerecord.attributes.product.new'),new_inplace_products_path(turbo_frame: f, redirect_path:  params[:board_source] ? production_board_path : new_production_path ), class: 'text-xs right test_click', id:'add_product' %>
           <%= f.collection_select :product_id, Product.all, :id, :name, {prompt: true}, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'product_id',board_source: params['board_source']}, selected: @product %>
           <% if @product %>
-          <%= link_to t('.add_operation'), new_inplace_product_bom_operations_path(turbo_frame: f, redirect_path: params[:board_source] ? production_board_path : new_production_path, bom_id: @product.default_bom, product_id: @product), class: 'text-xs right test_click', id: 'add_operation' %>
+            <%= link_to t('.add_operation'), new_inplace_product_bom_operations_path(turbo_frame: f, redirect_path: params[:board_source] ? production_board_path : new_production_path, bom_id: @product.default_bom, product_id: @product), class: 'text-xs right test_click', id: 'add_operation' %>
           <% end %>
         <% end %>
       </div>
-      <% unless @production.status == 'open' %>
-        <div class="input-field <%= 'hide ' if @boms&.count == 1 %>">
-          <p> <%= f.label :bom %></p>
-          <%= f.collection_select :bom_id, @boms, :id, :name, { prompt: true, selected: @production.bom&.id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'bom_id' } %>
-        </div>
+      <% if @product && @product.boms.count > 1 %>
+        <% unless @production.status == 'open' %>
+          <div class="input-field <%= 'hide ' if @boms&.count == 1 %>">
+            <p> <%= f.label :bom %></p>
+            <%= f.collection_select :bom_id, @boms, :id, :name, { prompt: true, selected: @production.bom&.id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'bom_id' } %>
+          </div>
+        <% end %>
       <% end %>
       <div class="input-field">
         <p> <%= f.label :order %></p>
@@ -79,9 +78,9 @@
         <p> <%= f.label :machine %></p>
           <%= f.collection_select :machine_id, Machine.undeleted_machine, :id, :name, { selected: @production&.machine_id }, id: 'production_machine_id', class: 'select2 browser-default' %>
       </div>
-        <div class="input-field">
+      <div class="input-field">
         <p> <%= f.label :user %></p>
-          <%= f.collection_select :user_id, @users, :id, :full_name, {}, class: 'select2 browser-default'  %>
+        <%= f.collection_select :user_id, @users, :id, :full_name, {}, class: 'select2 browser-default'  %>
       </div>
       <br>
       <ul class="collapsible">
@@ -93,7 +92,7 @@
             </div>
           </li>
         <% end %>
-        <% if @custom_properties.any? %>
+        <% if @custom_properties&.any? %>
           <li class="active">
             <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
             <div class="collapsible-body">

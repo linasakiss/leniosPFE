@@ -20,11 +20,22 @@ module Backend
     end
 
     def inplace_create
+      @production = Production.new
+      @users = User.undeleted_user.all
+      params[:board_source] = params[:redirect_path] == '/production/board'
       @product = Product.new(product_params)
       @turbo_frame = params[:turbo_frame]
-      @redirect_path = params[:redirect_path]
       if @product.save
-        redirect_to params[:redirect_path]
+        render turbo_stream: turbo_stream.replace(
+          'new_production_form',
+          partial: 'manufacturing/productions/form',
+          locals: {
+            product: @product,
+            machine_id: params[:machine_id],
+            turbo_frame: 'new_production_form',
+            url: '/productions/new'
+          }
+        )
       else
         render :new_inplace
       end
