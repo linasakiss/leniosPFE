@@ -36,11 +36,13 @@ module Manufacturing
     end
 
     def destroy
-      if @area.destroy
-        redirect_to areas_path, notice: t('.notice')
+      if @area.machines.any? || @area.teams.any?
+        flash[:alert] = t('.alert')
       else
-        redirect_to areas_path, alert: t('.alert')
+        @area.destroy
+        flash[:notice] = t('.notice')
       end
+      redirect_to areas_path
     end
 
     private

@@ -2399,7 +2399,7 @@ fr:
         alert: Une erreur est produite
         notice: Zone a été ajouté avec succès
       destroy:
-        alert: Une erreur est produite
+        alert: Impossible de supprimer cette zone à laquelle sont associées des machines ou des équipes.
         notice: Zone a été supprimé avec succès
       edit:
         back: Retour

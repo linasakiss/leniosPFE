@@ -2399,7 +2399,7 @@ de:
         alert: Es ist ein Fehler aufgetreten.
         notice: Bereich erfolgreich erstellt!
       destroy:
-        alert: Es ist ein Fehler aufgetreten.
+        alert: Dieser Bereich kann nicht gelöscht werden, da ihm Maschinen oder Teams zugeordnet sind.
         notice: Erea wurde erfolgreich gelöscht
       edit:
         back: Zurück

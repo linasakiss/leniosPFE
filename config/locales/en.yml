@@ -2399,7 +2399,7 @@ en:
         alert: An error has occurred.
         notice: Area created successfully!
       destroy:
-        alert: An error has occurred.
+        alert: Cannot delete this area it has machines or teams associated with it
         notice: Area has been successfully deleted
       edit:
         back: Back

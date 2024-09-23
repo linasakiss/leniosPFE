@@ -70,7 +70,23 @@ RSpec.describe 'Area Management', type: :system, js: true do
     expect(page).to have_text(@machine2.name)
   end
 
-  it 'Enables me to delete an Area' do
+  it 'Prevents deletion of an Area with associated machines or teams' do
+    seed_machine(area_id: @area.id)
+    seed_team(area_id: @area.id)
+
+    visit '/areas'
+
+    accept_alert do
+      click_on 'delete'
+    end
+
+    expect(page).to have_text('Impossible de supprimer cette zone à laquelle sont associées des machines ou des équipes.')
+    expect(page).to have_text(@area.name)
+  end
+
+  it 'Allows deletion of an Area with no associated machines or teams' do
+    @area = Area.create!(name: 'My Area')
+
     visit '/areas'
 
     accept_alert do

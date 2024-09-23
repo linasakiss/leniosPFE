@@ -2399,7 +2399,7 @@ pt:
         alert: Ocorreu um erro.
         notice: Área criada com sucesso!
       destroy:
-        alert: Ocorreu um erro.
+        alert: Não é possível eliminar esta área, pois tem máquinas ou equipas associadas
         notice: A Erea foi eliminada com êxito
       edit:
         back: Retornar

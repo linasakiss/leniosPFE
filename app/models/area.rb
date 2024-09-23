@@ -4,6 +4,7 @@ class Area < ApplicationRecord
   has_many :machines, dependent: :nullify
   has_many :area_downtime_categories, dependent: :nullify
   has_many :downtime_categories, through: :area_downtime_categories
+  has_many :teams, dependent: :nullify
 
   validates :name, presence: true
   after_initialize :add_accessors_for_content_attributes
