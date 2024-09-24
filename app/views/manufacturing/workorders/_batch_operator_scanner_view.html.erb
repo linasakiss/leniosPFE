@@ -13,16 +13,18 @@
     <div id="settings-modal" class="fixed inset-y-0 left-0 mt-6 pt-8 items-start justify-start bg-black bg-opacity-50 hidden">
       <div class="bg-white p-4 rounded-lg shadow-lg w-64 mt-4 ml-4">
         <% machine = @workorder.machine %>
-        <%= form_with(model: machine, url: update_default_scale_machine_path(machine), method: :patch) do |form| %>
-          <div class="text-right">
-            <button type="button" class="text-gray-600 hover:text-gray-900" id="close-modal">&times;</button>
-          </div>
-          <div class="mt-4">
-            <%= form.collection_select :default_scale_id, @scales, :id, :name, { prompt: true, selected: machine.default_scale_id }, class: "select2 browser-default", id: 'scales_select' %>
-          </div>
-          <div class="mt-4">
-            <%= form.submit t('.save'), class: "btn btn-primary w-full", data: { turbo: false } %>
-          </div>
+        <% if machine %>
+          <%= form_with(model: machine, url: update_default_scale_machine_path(machine), method: :patch) do |form| %>
+            <div class="text-right">
+              <button type="button" class="text-gray-600 hover:text-gray-900" id="close-modal">&times;</button>
+            </div>
+            <div class="mt-4">
+              <%= form.collection_select :default_scale_id, @scales, :id, :name, { prompt: true, selected: machine.default_scale_id }, class: "select2 browser-default", id: 'scales_select' %>
+            </div>
+            <div class="mt-4">
+              <%= form.submit t('.save'), class: "btn btn-primary w-full", data: { turbo: false } %>
+            </div>
+          <% end %>
         <% end %>
       </div>
     </div>
