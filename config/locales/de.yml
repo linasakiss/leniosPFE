@@ -1027,6 +1027,7 @@ de:
         email_reception_for_stock_limits: E-Mail-Empfang für Bestandswarnungen (Limits/DLC)
         no_subscription: Es ist kein Abonnement aktiv.
         operator_view_increment_feature: Funktion zur Erhöhung der Bedieneransicht
+        production_report_validation_feature: Funktion zur Validierung von Produktionsberichten
         submit_text: Bestätigen
         workorder_iteration_feature: Iterationsfunktion für Arbeitsaufträge
       update:
@@ -2738,6 +2739,12 @@ de:
         back: Zurück
         choose_collaborator: Wählen Sie einen Qualitätsagenten
         comment: wie
+      form_production_report_validation:
+        choose_validation_agent: Validierungsagent auswählen
+        close: schließen
+        comment: Kommentar
+        non_valide: Nicht valide
+        valide: Gültig
       index:
         add_production: Produktion hinzufügen
         deleted_productions: Gelöschte Produktionen
@@ -2760,15 +2767,21 @@ de:
         title: Sensoren
       show:
         changes: Änderungen seit der Erstellung der Bericht
+        comment: 'Kommentar: '
         confirm_delete: Möchten Sie diesen Bericht endgültig löschen?
         delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
+        edit_production_report_validation: Bearbeiten Produktionsbericht validieren
         history: Verlauf
         last_operation: Letzte Operation
         machine_panel: Maschine / Bediener / Team
+        non_valide: Nicht valide
         panel_heading: Angaben zur Produktions-ID
         performances_panel: Leistung
+        production_report_validation: Produktionsbericht validieren
         quantities_panel: Menge
+        validation_agent_name: 'Name des Validierungsagenten: '
+        valide: Gültig
       update:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
         notice: Die Produktion wurde erfolgreich geändert

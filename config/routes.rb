@@ -586,8 +586,9 @@ Rails.application.routes.draw do
           get 'history_production'
           get 'quality_check_report/:quality_defect_id', to: 'productions#quality_check_report', as: :quality_check_report
           get 'form_control_agent', to: 'productions#form_control_agent', as: :form_control_agent
-          post :create_form_control_agent
-          patch :create_form_control_agent
+          get 'form_production_report_validation'
+          match 'create_form_control_agent', to: 'productions#create_form_control_agent', via: %i[post patch]
+          match 'create_form_production_report_validation', to: 'productions#create_form_production_report_validation', via: %i[post patch]
         end
 
         collection do

@@ -10,6 +10,13 @@
   <div class="center-align print:hidden">
     <%= render 'partials/subnav_link', path: history_production_production_path(@production), text: t('.history'), icon_key: 'history' %>
   </div>
+  <% if @current_company.production_report_validation_feature && user_has_role_production_admin? %>
+    <% if  @production.report_status == 1 || @production.report_status == 0 %>
+      <%= link_to icon('how_to_reg', 'left') + t('.edit_production_report_validation'), form_production_report_validation_production_path(@production), class: "waves-effect waves-light btn orange accent-3 modal-trigger", "data-target": "edit_form_production_report_validation_modal" %>
+    <% else %>
+      <%= link_to icon('how_to_reg', 'left') + t('.production_report_validation'), form_production_report_validation_production_path(@production), class: "waves-effect waves-light btn orange accent-3 modal-trigger", "data-target": "form_production_report_validation_modal" %>
+    <% end %>
+  <% end %>
   <div>
     <% if user_has_role_production_admin? %>
       <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
@@ -17,13 +24,42 @@
   </div>
 <% end %>
 
-
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.panel_heading') %> </h4>
-    <div class="absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg">
-      BATCH # <%= @production.batch_number %>
-    </div>
+    <h4><%= t('.panel_heading') %> </h4>      
+    <% if @production.report_status == 1 && @current_company.production_report_validation_feature %>
+      <div class="leanios-dropdown">
+        <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
+            BATCH <%= t('.valide') %> # <%= @production.batch_number %>
+        </div>
+
+        <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
+          <div class="font-bold"> <%= t('.validation_agent_name')%> </div> 
+          <%= @full_name_validation_agent %>
+
+          <div class="font-bold"> <%= t('.comment') %> </div> 
+          <%= @production&.comment %>
+        </div>
+      </div>
+    <% elsif @production.report_status == 0 && @current_company.production_report_validation_feature %>        
+      <div class="leanios-dropdown">
+        <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
+          BATCH <%= t('.non_valide') %> # <%= @production.batch_number %>
+        </div>
+
+        <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
+          <div class="font-bold"> <%= t('.validation_agent_name')%> </div> 
+          <%= @full_name_validation_agent %>
+
+          <div class="font-bold"> <%= t('.comment') %> </div> 
+          <%= @production&.comment %>
+        </div>
+      </div>
+    <% else %>
+      <div class="absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg">
+        BATCH # <%= @production.batch_number %>
+      </div>
+    <% end %> 
   </div>
   <div class="panel-body">
      <div class="flex m-4 p-8">
@@ -43,6 +79,7 @@
         <p class="text-xl mt-2"><%= l(@production.finished_at, format: :short) %></p>
       </div>
     </div>
+
     <div class="row grid print:grid-rows-2 print:grid-flow-col grid-cols-1 md:grid-cols-2 gap-4">
 
         <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: @production.product ? link_to(@production.product&.name, products_navigator_path(@production.product)) : 'N/A'%>
@@ -212,3 +249,11 @@
   </div>
 <% end %>
 <%= link_to 'Back', :back ,class: "print:hidden" %>
+
+<div id="form_production_report_validation_modal" class="modal">
+  <%= render 'form_production_report_validation', title: t('.production_report_validation') %>
+</div>
+
+<div id="edit_form_production_report_validation_modal" class="modal">
+  <%= render 'form_production_report_validation', title: t('.edit_production_report_validation') %>
+</div>

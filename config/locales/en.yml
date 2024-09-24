@@ -1027,6 +1027,7 @@ en:
         email_reception_for_stock_limits: Email reception for stock alerts (limits / DLC)
         no_subscription: No Subscription is active.
         operator_view_increment_feature: Operator view increment feature
+        production_report_validation_feature: Production report validation feature
         submit_text: Validate
         workorder_iteration_feature: Workorder iteration feature
       update:
@@ -2738,6 +2739,12 @@ en:
         back: Back
         choose_collaborator: Choose quality agent
         comment: Comment
+      form_production_report_validation:
+        choose_validation_agent: Choose validation agent
+        close: Close
+        comment: Comment
+        non_valide: Non valide
+        valide: Valide
       index:
         add_production: Add Production
         deleted_productions: Deleted Productions
@@ -2760,15 +2767,21 @@ en:
         title: Sensors
       show:
         changes: Changes since report creation
+        comment: Comment
         confirm_delete: Are you sure you want to permanently delete this report?
         delete_production: Delete Production
         edit_production: Modify Production
+        edit_production_report_validation: Edit production report validation
         history: History
         last_operation: Last operation
         machine_panel: Machine / Operator / Team
+        non_valide: Non valide
         panel_heading: Production Report No.
         performances_panel: Performance
+        production_report_validation: Validate production report
         quantities_panel: Quantity
+        validation_agent_name: Validation agent name
+        valide: Valide
       update:
         alert: A problem has occurred, the production has not been modified
         notice: Production has been changed successfully

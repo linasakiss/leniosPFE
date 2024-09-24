@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_09_20_102823) do
+ActiveRecord::Schema.define(version: 2024_09_18_132017) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -854,6 +854,9 @@ ActiveRecord::Schema.define(version: 2024_09_20_102823) do
     t.bigint "packaging_id"
     t.float "packaging_quantity", default: 0.0
     t.string "quantity_type", default: ""
+    t.integer "validation_agent_id"
+    t.string "comment"
+    t.integer "report_status"
     t.index ["batch_id"], name: "index_productions_on_batch_id"
     t.index ["bom_id"], name: "index_productions_on_bom_id"
     t.index ["company_id"], name: "index_productions_on_company_id"

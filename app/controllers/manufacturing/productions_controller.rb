@@ -1,7 +1,7 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy quality_check_report form_control_agent create_form_control_agent]
+    before_action :find_production, only: %i[show edit update destroy quality_check_report form_control_agent create_form_control_agent create_form_production_report_validation]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
@@ -26,7 +26,7 @@ module Manufacturing
     end
 
     def form_control_agent
-      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      @users = User.undeleted_user.with_any_role(:production, :production_admin, :administrator)
     end
 
     def create_form_control_agent
@@ -39,6 +39,19 @@ module Manufacturing
         redirect_to action: :show
       else
         redirect_to action: :form_control_agent
+      end
+    end
+
+    def create_form_production_report_validation
+      if @production.update_columns(validation_agent_id: production_params[:validation_agent_id], comment: production_params[:comment])
+        if params[:validate_button]
+          @production.update(report_status: 1)
+        elsif params[:reject_button]
+          @production.update(report_status: 0)
+        end
+        redirect_to action: :show
+      else
+        redirect_to action: :form_production_report_validation
       end
     end
 
@@ -66,6 +79,8 @@ module Manufacturing
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
       @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
       @quality_check = QualityCheck.find_by(production_id: @production)
+      @users = User.undeleted_user.with_any_role(:production, :production_admin, :administrator)
+      @full_name_validation_agent = User.find_by(id: @production.validation_agent_id)&.full_name
       return unless @current_company.connected_factory
 
       ot_flow = Timeseries::OtFlow.new(@current_company.subdomain)
@@ -251,6 +266,8 @@ module Manufacturing
         :order_id,
         :machine_id,
         :date,
+        :validation_agent_id,
+        :comment,
         :defective_quantity,
         :workorder_id,
         :number,

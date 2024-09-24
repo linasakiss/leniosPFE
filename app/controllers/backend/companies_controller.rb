@@ -83,6 +83,7 @@ module Backend
         :allow_planned_downtime,
         :operator_view_increment_feature,
         :workorder_iteration_feature,
+        :production_report_validation_feature,
         :email_reception_for_stock_limits,
         *customized_titles,
         *production_waste_titles,

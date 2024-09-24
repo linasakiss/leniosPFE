@@ -102,6 +102,7 @@ class Company < ApplicationRecord
     reports_production_non_conformity_quantity Boolean, default: true
     reports_production_non_conformity_weight Boolean, default: true
     workorder_iteration_feature Boolean, default: false
+    production_report_validation_feature Boolean, default: false
 
     # operator view production
     operator_view_production_performances Boolean, default: false
