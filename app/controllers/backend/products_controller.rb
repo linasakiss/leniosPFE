@@ -1,7 +1,7 @@
 module Backend
   class ProductsController < BackendController
     before_action :set_paper_trail_whodunnit
-    before_action :check_admin_permissions!, only: %i[edit update destroy destroy_characteristic]
+    before_action :check_admin_permissions!, only: %i[destroy destroy_characteristic]
     before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture estimation history_associations]
     before_action :decorate_product, only: %i[show edit update]
 
