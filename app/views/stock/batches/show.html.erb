@@ -86,6 +86,12 @@
           <dd><%= t('activerecord.attributes.batch.expiration_date') %></dd>
         </dl>
       </div>
+      <div class="col s6 hide-on-small-only">
+        <dl class="info-caption">
+          <dt class=""><%= @batch&.productions&.first&.name || 'N/A' %></dt>
+          <dd><%= t('activerecord.attributes.batch.production') %></dd>
+        </dl>
+      </div>
     </div>
   </div>
 </div>

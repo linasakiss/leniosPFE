@@ -32,22 +32,24 @@
         <%= icon('settings') %>
       </button>
     </div>
-    <%= link_to production_operator_scanner_manufacturing_workorder_path(@workorder) do %>
-      <div class="flex-1 flex flex-col items-center">
-        <div class="text-center flex-1">
-          <%= @workorder.product.name %>
+    <% if @current_company.workorder_iteration_feature == true %>
+      <%= link_to production_operator_scanner_manufacturing_workorder_path(@workorder) do %>
+        <div class="flex-1 flex flex-col items-center">
+          <div class="text-center flex-1">
+            <%= @workorder.product.name %>
+          </div>
+          <% current_iteration_number = @workorder.iterations.pluck(:id).index(@workorder.current_iteration_id).to_i + 1 %>
+          <div class="text-xl text-teal-700 bg-gray-100 py-1 px-4 rounded">
+            <%= "#{current_iteration_number} / #{@workorder.iterations.count}" %>
+          </div>
         </div>
-        <% current_iteration_number = @workorder.iterations.pluck(:id).index(@workorder.current_iteration_id).to_i + 1 %>
-        <div class="text-xl text-teal-700 bg-gray-100 py-1 px-4 rounded">
-          <%= "#{current_iteration_number} / #{@workorder.iterations.count}" %>
-        </div>
-      </div>
-    <% end %>
+      <% end %>
 
-    <% unless @is_last_iteration %>
-      <div class="">
-        <%= link_to icon('add_circle_outline'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-green-500 m-4 pulse" %>      
-      </div>
+      <% unless @is_last_iteration %>
+        <div class="">
+          <%= link_to icon('add_circle_outline'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-green-500 m-4 pulse" %>      
+        </div>
+      <% end %>
     <% end %>
     </div>
 
@@ -69,6 +71,6 @@
       </div>
     </div>
 
-    <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), workorder_iteration_manufacturing_workorder_path(@workorder), class: 'ml-4' %>
+    <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder), data: { turbo: false } , class: 'ml-4' %>
   
   </div>
