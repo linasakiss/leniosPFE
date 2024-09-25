@@ -4,6 +4,13 @@ class WarehousesProduct < ApplicationRecord
   belongs_to :warehouse
   belongs_to :product
 
+  after_commit :reset_and_calculate_global_stock, on: :destroy
+
+  def reset_and_calculate_global_stock
+    product.reset_and_calculate_global_stock
+    product.save!
+  end
+
   def safe_destroy(user)
     Transaction.create(transaction_type: 'out', product: product, quantity: quantity, warehouse: warehouse, user: user, date: Time.zone.now, note: I18n.t('model.warehouses_product.product_deleted_from_warehouse'))
     destroy
