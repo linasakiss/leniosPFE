@@ -7,6 +7,8 @@ module Bi
         @product_quantities = @productions.group('products.name', 'products.reference').sum(:quantity)
         @product_durations = @productions.group('products.name').sum(:duration)
         @product_quantities_percentage = hash_to_percentage(@product_quantities)
+        @production_report_selected = Production.find(params[:id]) if params[:id].present?
+        @productions_per_date = Production.all.filtred_params(params)
         query_compared_period(true)
       end
 

@@ -6,8 +6,8 @@
 
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path , compare_feature: true %>
 
-<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
-  <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? || params[:production_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id, :production_id ) %>
   <!-- Users Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
     <% if params['user_id'].present? %>
@@ -25,7 +25,7 @@
   </ul>
   <!-- End Users Filter -->
 
-    <!-- Machines Filter -->
+  <!-- Machines Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
     <% if params['machine_id'].present? %>
       <%= Machine.find(params[:machine_id]).name %>
@@ -41,6 +41,30 @@
     <% end %>
   </ul>
   <!-- End Machines Filter -->
+
+  <!-- Production Reports Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='production-reports-dropdown'>
+    <% if params['id'].present? %> 
+      <%= @production_report_selected.report_status == 1 ? icon('check_box', 'left') : (@production_report_selected.report_status == 0 ? icon('disabled_by_default', 'left') : '') %>
+      <%= @production_report_selected.name + "BATCH " + @production_report_selected.batch_number%>
+    <% else %>
+      <%= t('.all_production_reports') %>
+    <% end %>
+  </a>
+
+  <ul id='production-reports-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_production_reports'), bi_manufacturing_products_path(permitted_filter_params.except(:id)) %></li>
+    <% @productions_per_date.each do |production_report| %>
+      <% if production_report.report_status == 1 %>
+        <li><%= link_to icon('check_box', 'left') + production_report.name + "BATCH " + production_report.batch_number, bi_manufacturing_products_path(permitted_filter_params.merge(id: production_report.id)) %></li>
+      <% elsif production_report.report_status == 0 %>
+        <li><%= link_to icon('disabled_by_default', 'left') + production_report.name + "BATCH " + production_report.batch_number, bi_manufacturing_products_path(permitted_filter_params.merge(id: production_report.id)) %></li>
+      <% else %>
+        <li><%= link_to production_report.name + "BATCH " + production_report.batch_number, bi_manufacturing_products_path(permitted_filter_params.merge(id: production_report.id)) %></li>
+      <% end %>
+    <% end %>
+  </ul>
+  <!-- End Production Reports Filter -->
 
   <%= link_to icon('close'), bi_manufacturing_products_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>

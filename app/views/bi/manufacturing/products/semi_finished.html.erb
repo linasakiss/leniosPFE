@@ -18,9 +18,9 @@
   </a>
 
   <ul id='users-dropdown' class='dropdown-content'>
-    <li><%= link_to t('.all_operators'), bi_manufacturing_products_path(permitted_filter_params.except(:user_id)) %></li>
+    <li><%= link_to t('.all_operators'), semi_finished_bi_manufacturing_products_path(permitted_filter_params.except(:user_id)) %></li>
     <% User.undeleted_user.with_any_role(:production, :production_admin).each do |user| %>
-      <li><%= link_to user.full_name, bi_manufacturing_products_path(permitted_filter_params.merge(user_id: user.id)) %></li>
+      <li><%= link_to user.full_name, semi_finished_bi_manufacturing_products_path(permitted_filter_params.merge(user_id: user.id)) %></li>
     <% end %>
   </ul>
   <!-- End Users Filter -->
@@ -35,14 +35,14 @@
   </a>
 
   <ul id='machines-dropdown' class='dropdown-content'>
-    <li><%= link_to t('.all_machines'), bi_manufacturing_products_path(permitted_filter_params.except(:machine_id)) %></li>
+    <li><%= link_to t('.all_machines'), semi_finished_bi_manufacturing_products_path(permitted_filter_params.except(:machine_id)) %></li>
     <% Machine.undeleted_machine.each do |machine| %>
-      <li><%= link_to machine.name, bi_manufacturing_products_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
+      <li><%= link_to machine.name, semi_finished_bi_manufacturing_products_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
     <% end %>
   </ul>
   <!-- End Machines Filter -->
 
-  <%= link_to icon('close'), bi_manufacturing_products_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+  <%= link_to icon('close'), semi_finished_bi_manufacturing_products_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
 
 <%= render 'main_report', production_filter: {semi_finished: true} %>

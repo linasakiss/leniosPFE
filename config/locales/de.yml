@@ -1926,6 +1926,7 @@ de:
         index:
           all_machines: Alle Maschinen / Anlagen
           all_operators: Alle Maschinenbediener
+          all_production_reports: Alle Produktionsberichte
         main_report:
           article_durations: Dauer der hergestellten Artikeln (in h)
           article_quantities: Anzahl der hergestellten Artikeln (in Stück)

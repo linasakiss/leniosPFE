@@ -81,6 +81,8 @@ class Product < ApplicationRecord
 
     result = result.where('name ilike :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
+    result = result.where(production_id: params[:production_id]) if params[:production_id]
+
     result
   end
 
