@@ -52,7 +52,7 @@ module Backend
     end
 
     def quality_defect_params
-      params.require(:quality_defect).permit(:name, :quality_defect_type, :color)
+      params.require(:quality_defect).permit(:name, :quality_defect_type, :color, :criteria_type)
     end
   end
 end

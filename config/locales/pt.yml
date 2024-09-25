@@ -353,6 +353,7 @@ pt:
           conformity: Conformidade / Não conformidade
           value: Valor
       quality_defects:
+        criteria_type: Tipo de critério
         name: Nome
         quality_defect_type: Gentil
       report_quality_check:

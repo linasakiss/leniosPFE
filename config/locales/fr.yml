@@ -353,6 +353,7 @@ fr:
           conformity: Conformité / Non conformité
           value: valeur
       quality_defects:
+        criteria_type: Type de critère
         name: Nom
         quality_defect_type: Type
       report_quality_check:
@@ -2079,7 +2080,7 @@ fr:
       shared:
         navigation:
           by_warehouse: Par Stock
-          qualities: Qualités
+          qualities: Qualité
           since: Du
           till: Jusqu'au
       warehouses:

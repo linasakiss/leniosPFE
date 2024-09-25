@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_09_18_132017) do
+ActiveRecord::Schema.define(version: 2024_09_25_150333) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -950,6 +950,7 @@ ActiveRecord::Schema.define(version: 2024_09_18_132017) do
     t.string "color"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "criteria_type"
   end
 
   create_table "roles", force: :cascade do |t|

@@ -7,6 +7,7 @@ class QualityDefect < ApplicationRecord
   has_many :quality_checks, dependent: :destroy
 
   enum quality_defect_types: { value: 0, conformity: 1 }
+  enum criteria_type: { stock: 0, production: 1 }
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?

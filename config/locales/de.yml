@@ -353,6 +353,7 @@ de:
           conformity: Konform / Nicht konform
           value: Wert
       quality_defects:
+        criteria_type: Kriterium Typ
         name: Bezeichnung
         quality_defect_type: Typ
       report_quality_check:

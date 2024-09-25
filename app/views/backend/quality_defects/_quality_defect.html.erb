@@ -1,7 +1,7 @@
 <tr style="border-left: 5px solid <%= quality_defect.color %>" id="<%= dom_id quality_defect %>">
   <td><%= quality_defect.name %></td>
-  <td><%= t("activerecord.attributes.quality_defect.quality_defect_types.#{quality_defect.quality_defect_type}")
- %></td>
+  <td><%= t("activerecord.attributes.quality_defect.quality_defect_types.#{quality_defect.quality_defect_type}")%></td>
+  <td><%= t("activerecord.attributes.quality_defect.criteria_types.#{quality_defect.criteria_type}")%></td>
   <td>
     <%= link_to icon('edit'), edit_quality_defect_path(quality_defect), class: "btn-floating blue accent-1" %>
   </td>

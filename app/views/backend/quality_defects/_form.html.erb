@@ -1,36 +1,40 @@
 <%= form_for(@quality_defect) do |f| %>
-    <% if @quality_defect.errors.any? %>
-        <div id="error_explanation">
-            <ul>
-                <% @quality_defect.errors.full_messages.each do |message| %>
-                    <li><%= message %></li>
-                <% end %>
-            </ul>
-        </div>
-    <% end %>
-
-    <div class="input-field" >
-        <i class="material-icons prefix">category</i>
-        <%= f.label :name %>
-        <%= f.text_field :name %>
-    </div>
-
-		<div class="input-field">
-      <%= f.collection_select :quality_defect_type, QualityDefect.quality_defect_types.map {|quality_defect| [t("activerecord.attributes.quality_defect.quality_defect_types.#{quality_defect.first}"), quality_defect.first]}, :last, :first %></td>
-		</div>
-
-      <div class="input-field">
-        <%= f.label :color, t('.choose_color') %>
-        <br><br>
-        <%= f.color_field :color, value: @quality_defect.color %>
-      </div>
-
-    <div class="actions">
-        <% if action_name == 'new' %>
-            <%= f.submit t('.btn_new'), class: 'btn' %>
-        <% elsif action_name == 'edit'%>
-            <%= f.submit t('.btn_edit'), class: 'btn' %>
+  <% if @quality_defect.errors.any? %>
+    <div id="error_explanation">
+      <ul>
+        <% @quality_defect.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
         <% end %>
+      </ul>
     </div>
-    <br>
+  <% end %>
+
+  <div class="input-field" >
+    <i class="material-icons prefix">category</i>
+    <%= f.label :name %>
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="input-field">
+    <%= f.collection_select :quality_defect_type, QualityDefect.quality_defect_types.map {|quality_defect| [t("activerecord.attributes.quality_defect.quality_defect_types.#{quality_defect.first}"), quality_defect.first]}, :last, :first %>
+  </div>
+
+  <div class="input-field">
+    <%= f.collection_select :criteria_type, QualityDefect.criteria_types.keys.map { |k| [t("activerecord.attributes.quality_defect.criteria_types.#{k}"), k] }, :second, :first %>
+  </div>
+
+  <div class="input-field">
+    <%= f.label :color, t('.choose_color') %>
+    <br><br>
+    <%= f.color_field :color, value: @quality_defect.color %>
+  </div>
+
+  <div class="actions">
+    <% if action_name == 'new' %>
+      <%= f.submit t('.btn_new'), class: 'btn' %>
+    <% elsif action_name == 'edit'%>
+      <%= f.submit t('.btn_edit'), class: 'btn' %>
+    <% end %>
+  </div>
+  <br>
 <% end %>
