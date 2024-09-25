@@ -225,6 +225,7 @@ ActiveRecord::Schema.define(version: 2024_09_25_150333) do
     t.boolean "supply", default: true
     t.boolean "portals", default: false
     t.boolean "iot", default: false
+    t.boolean "quality_control"
   end
 
   create_table "company_users", id: :serial, force: :cascade do |t|
@@ -402,9 +403,9 @@ ActiveRecord::Schema.define(version: 2024_09_25_150333) do
     t.integer "status", default: 0
     t.bigint "downtime_category_id"
     t.jsonb "ot_data", default: {}, null: false
-    t.bigint "shift_id"
     t.integer "parent_downtime_id"
     t.integer "child_downtime_id"
+    t.bigint "shift_id"
     t.index ["downtime_category_id"], name: "index_downtimes_on_downtime_category_id"
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
@@ -482,6 +483,7 @@ ActiveRecord::Schema.define(version: 2024_09_25_150333) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "flow_parameters", default: "{}", null: false
+    t.jsonb "connection_features", default: {}, null: false
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -550,6 +552,17 @@ ActiveRecord::Schema.define(version: 2024_09_25_150333) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["machine_id"], name: "index_machines_operators_on_machine_id"
     t.index ["operator_id"], name: "index_machines_operators_on_operator_id"
+  end
+
+  create_table "operation_associations", force: :cascade do |t|
+    t.string "unit"
+    t.float "proportion"
+    t.bigint "operation_id"
+    t.bigint "product_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["operation_id"], name: "index_operation_associations_on_operation_id"
+    t.index ["product_id"], name: "index_operation_associations_on_product_id"
   end
 
   create_table "operation_quality_controls", force: :cascade do |t|
@@ -936,6 +949,7 @@ ActiveRecord::Schema.define(version: 2024_09_25_150333) do
     t.string "checkable_type"
     t.bigint "checkable_id"
     t.boolean "assigned", default: false
+    t.string "control_type"
     t.index ["checkable_type", "checkable_id"], name: "index_quality_checks_on_checkable"
     t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
     t.index ["operation_id"], name: "index_quality_checks_on_operation_id"
@@ -996,6 +1010,19 @@ ActiveRecord::Schema.define(version: 2024_09_25_150333) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deleted", default: false
+  end
+
+  create_table "sub_productions", force: :cascade do |t|
+    t.bigint "product_id"
+    t.float "quantity"
+    t.bigint "production_id"
+    t.bigint "operation_id"
+    t.string "unit"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["operation_id"], name: "index_sub_productions_on_operation_id"
+    t.index ["product_id"], name: "index_sub_productions_on_product_id"
+    t.index ["production_id"], name: "index_sub_productions_on_production_id"
   end
 
   create_table "subscription_types", force: :cascade do |t|
@@ -1285,6 +1312,8 @@ ActiveRecord::Schema.define(version: 2024_09_25_150333) do
   add_foreign_key "iterations", "workorders"
   add_foreign_key "machines_operators", "machines"
   add_foreign_key "machines_operators", "operators"
+  add_foreign_key "operation_associations", "operations"
+  add_foreign_key "operation_associations", "products"
   add_foreign_key "operation_quality_controls", "operations"
   add_foreign_key "operation_quality_controls", "quality_defects"
   add_foreign_key "operations", "boms"
@@ -1328,6 +1357,9 @@ ActiveRecord::Schema.define(version: 2024_09_25_150333) do
   add_foreign_key "quality_checks", "products"
   add_foreign_key "quality_checks", "quality_defects"
   add_foreign_key "quality_checks", "users"
+  add_foreign_key "sub_productions", "operations"
+  add_foreign_key "sub_productions", "productions"
+  add_foreign_key "sub_productions", "products"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "team_resources", "functions"

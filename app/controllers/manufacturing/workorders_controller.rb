@@ -258,6 +258,20 @@ module Manufacturing
         @boms = product.boms
       end
 
+      if params[:operation_id]
+        @current_operation = Operation.find(params[:operation_id])
+      end
+
+      if @current_operation.nil? && @production.bom&.operations&.where&.not(operation_type: 'quality_control')&.count == 1
+        @current_operation = @production.bom&.operations&.where&.not(operation_type: 'quality_control')&.first
+      end
+
+      if @current_operation
+        @current_operation&.operation_associations&.each { |operation_association| @production.sub_productions << SubProduction.new(product_id: operation_association.product_id, quantity: 0, operation_id: operation_association.operation_id) }
+        @sub_production_products = @current_operation.operation_associations.map(&:product)
+        @sub_production_units = @current_operation.operation_associations.map(&:unit)
+      end
+
       if params[:next_operation_id].present?
         @operation = Operation.find(params[:next_operation_id])
         @machines = @operation.machines.presence || Machine.all
@@ -412,7 +426,8 @@ module Manufacturing
         :next_operation_id,
         :next_machine_id,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
-        consumed_articles_attributes: %i[id product_id quantity unit]
+        consumed_articles_attributes: %i[id product_id quantity unit],
+        sub_productions_attributes: %i[id product_id quantity unit operation_id production_id]
       ).merge!(
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)
       )

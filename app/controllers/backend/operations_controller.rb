@@ -1,11 +1,11 @@
 module Backend
   class OperationsController < BackendController
     before_action :set_product, only: %i[new create edit edit_operation_quality_control update destroy new_inplace inplace_create]
-    before_action :set_operation, only: %i[edit edit_operation_quality_control update preview_pdf destroy]
+    before_action :set_operation, only: %i[edit edit_operation_quality_control update preview_pdf destroy new_operation_association create_operation_association]
 
     access_control do
       allow logged_in, only: %i[index preview_pdf]
-      allow :administrator, only: %i[new_operation_quality_control new edit edit_operation_quality_control create update destroy new_inplace inplace_create]
+      allow :administrator, only: %i[new_operation_quality_control new edit edit_operation_quality_control create update destroy new_inplace inplace_create new_operation_association create_operation_association]
     end
 
     def new_operation_quality_control
@@ -17,6 +17,25 @@ module Backend
 
     def edit_operation_quality_control
       @bom = Bom.find(params[:bom_id])
+    end
+
+    def create_operation_association
+      @product = Product.find(params[:product_id])
+      @bom = Bom.find(params[:bom_id])
+      @association = Association.new(final_product_id: @product.id, bom_id: @bom.id, component_id: @product.id)
+    end
+
+    def new_operation_association
+      @product = Product.find(params[:product_id])
+      @association = Association.find_or_initialize_by(final_product_id: @product.id, bom_id: params.dig(:association, :bom_id))
+      @operation_association = OperationAssociation.new(operation_association_params.merge(operation_id: @operation.id))
+
+      return unless @operation_association.save
+
+      respond_to do |format|
+        format.html { redirect_to "#{products_navigator_path(params[:product_id], bom_id: params[:bom_id])}#product-structure", notice: t('.notice') }
+        format.json { head :no_content }
+      end
     end
 
     def new
@@ -128,6 +147,10 @@ module Backend
 
     def operation_params
       params.require(:operation).permit(:name, :document, :operation_type, :product_id, :step, :control_type, operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy, :reference], operation_quality_controls_attributes: %i[id type v_min v_max quality_defect_id control_value frequency_type duration quantity sample_quantity unit _destroy])
+    end
+
+    def operation_association_params
+      params.require(:operation_association).permit(:proportion, :unit, :product_id)
     end
 
     def custom_properties

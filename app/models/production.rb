@@ -35,9 +35,11 @@ class Production < ApplicationRecord
   has_many :wastes, dependent: :destroy
   has_many :consumed_articles, dependent: :destroy
   has_many :quality_checks, dependent: :destroy
+  has_many :sub_productions, dependent: :destroy
 
   accepts_nested_attributes_for :wastes
   accepts_nested_attributes_for :consumed_articles
+  accepts_nested_attributes_for :sub_productions
 
   has_paper_trail
 
@@ -592,6 +594,12 @@ class Production < ApplicationRecord
 
     consumed_articles.destroy_all
     Odoo.active.present? ? on_waste_destroy_callbacks : wastes.destroy_all
+  end
+
+  def check_sub_production_changed
+    operation.operation_associations.each do |operation_association|
+      sub_productions.find_or_create_by(product_id: operation_association.product).update(quantity: operation_association.proportion * quantity)
+    end
   end
 
   def on_waste_destroy_callbacks

@@ -79,6 +79,7 @@ module Manufacturing
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
       @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
       @quality_check = QualityCheck.find_by(production_id: @production)
+      @sub_productions = @production.sub_productions
       @users = User.undeleted_user.with_any_role(:production, :production_admin, :administrator)
       @full_name_validation_agent = User.find_by(id: @production.validation_agent_id)&.full_name
       return unless @current_company.connected_factory
@@ -183,6 +184,7 @@ module Manufacturing
 
     def edit
       @boms = @production.product&.boms&.active_bom
+      @boms = @production.operation.product.boms.active_bom if @production.operation
       if params[:product_id]
         product = Product.find(params[:product_id])
         @production.product = product

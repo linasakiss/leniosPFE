@@ -297,6 +297,8 @@ Rails.application.routes.draw do
             member do
               get 'preview_pdf'
               get 'edit_operation_quality_control'
+              get 'create_operation_association'
+              post 'new_operation_association'
             end
             collection do
               get 'new_operation_quality_control'

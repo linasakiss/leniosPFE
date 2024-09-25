@@ -131,7 +131,6 @@ module Manufacturing
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @user = User.undeleted_user.find(params[:user_id]) if params[:user_id]
       @production.user = @user
-
       @boms = @workorder.product&.boms&.active_bom
       @selected_bom = if @workorder.bom
                         @workorder.bom
@@ -150,6 +149,20 @@ module Manufacturing
         @production.bom = bom
         @production.user = @user
         @boms = product.boms
+      end
+
+      if params[:operation_id]
+        @current_operation = Operation.find(params[:operation_id])
+      end
+
+      if @current_operation.nil? && @production.bom&.operations&.where&.not(operation_type: 'quality_control')&.count == 1
+        @current_operation = @production.bom&.operations&.where&.not(operation_type: 'quality_control')&.first
+      end
+
+      if @current_operation
+        @current_operation&.operation_associations&.each { |operation_association| @production.sub_productions << SubProduction.new(product_id: operation_association.product_id, quantity: 0, operation_id: operation_association.operation_id) }
+        @sub_production_products = @current_operation.operation_associations.map(&:product)
+        @sub_production_units = @current_operation.operation_associations.map(&:unit)
       end
       if params[:next_operation_id].present?
         @operation = Operation.find(params[:next_operation_id])
@@ -327,7 +340,8 @@ module Manufacturing
         :duration,
         :quantity_type,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
-        consumed_articles_attributes: %i[id product_id quantity unit]
+        consumed_articles_attributes: %i[id product_id quantity unit],
+        sub_productions_attributes: %i[id product_id quantity unit operation_id production_id]
       )
       params_hash[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
       params_hash[:labor_time] = Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f) if params[:labor_time_hours] || params[:labor_time_minutes]

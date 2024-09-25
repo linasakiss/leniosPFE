@@ -21,7 +21,7 @@
           <%= t('.add_operation') %>
         </a>
         <ul id='<%= dom_id @bom %>' class='dropdown-content overflow-hidden'>
-          <li> 
+          <li>
             <%=  link_to new_product_bom_operation_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
               <%= t('.machine')%>
             <% end %>
@@ -40,13 +40,39 @@
 
   <% unless local_assigns[:without_component] %>
 
-    <div class="product-operations">
-      <% if @bom.operations&.any? %>
-        <%@bom.operations.where(product_id: product.id).order(id: :asc).each do |operation| %>
-
+  <div class="product-operations">
+    <% if @bom.operations&.any? %>
+      <%@bom.operations.where(product_id: product.id).order(id: :asc).each do |operation| %>
+        <% if operation.operation_associations.any? %>
+        <div class="grid grid-cols-2 gap-4 panel">
+          <span class="col-span-1 mt-2">
+            <table class="ml-2 pr-4 panel rounded-lg">
+              <thead>
+                <tr>
+                  <th><%=t('activerecord.attributes.product.name')%></th>
+                  <th><%=t('activerecord.attributes.association.proportion')%></th>
+                  <th><%=t('activerecord.attributes.association.unit')%></th>
+                </tr>
+              </thead>
+              <tbody>
+              <% operation.operation_associations.each do |op_association| %>
+                <tr>
+                  <% operation_product = Product.find(op_association.product_id) %>
+                  <td><%= link_to operation_product.name, products_navigator_path(operation_product)   %></td>
+                  <td><%= op_association.proportion %></td>
+                  <td><%= op_association.unit %></td>
+                </tr>
+              <% end %>
+              <tbody>
+            </table>
+          </span>
+          <span> <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %> </span>
+        </div>
+        <% else %>
           <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %>
         <% end %>
       <% end %>
-    </div>
+    <% end %>
+  </div>
   <% end %>
 </div>

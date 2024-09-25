@@ -312,6 +312,7 @@ pt:
         order: Encomendado
         packaging: Embalagem
         packaging_quantity: Quantidade de embalagem
+        parent_product: Article
         performance: Taxa de desempenho
         piece: Pedaço
         product: Artigo
@@ -319,12 +320,14 @@ pt:
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
         quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
+        raw_product: Article
         shift: Camada
         start_date: Data de início
         total_packaging_quantity: Quantidade de embalagens
         total_qty: Quantidade total
         total_weight: peso total
         total_weight_with_unit: peso total (em kg)
+        unit: unitário
         unit_weight: peso unitário
         unit_weight_with_unit: peso unitário (em g)
         user: Operador
@@ -1222,10 +1225,13 @@ pt:
         unity: Unidade
         valeur_max: Valor Max
         valeur_min: Valor Min
+      new_operation_association:
+        notice: Operação Associação Criada com sucesso
       operation:
         all_part: Toda a parte
         confirm_delete: Tem a certeza que pretende eliminar esta operação?
         tooltip:
+          add_operation_association: Adicionar associação de operações
           delete_operation: Eliminar a operação
           edit_operation: Editar operação
           view_attached_file: Mostrar documento
@@ -1234,6 +1240,10 @@ pt:
         add_operation: "+ Operação"
         machine: Machine
         quality_control: Quality control
+      operations_association:
+        back: Back
+        choose_unit: Selecionar a unidade
+        submit_text: Enviar
       update:
         notice: Operação atualizada com sucesso
     packagings:
@@ -2782,6 +2792,7 @@ pt:
         performances_panel: Desempenho
         production_report_validation: Validar relatório de produção
         quantities_panel: Quantidade
+        sub_productions: Subproduções
         validation_agent_name: 'Nome do agente de validação: '
         valide: Válido
       update:
@@ -2961,6 +2972,7 @@ pt:
         defective_quantity: Qtd. Impróprio
         defective_weight_kg: Peso não conforme (em kg)
         global_waste: Resíduos ou Sucata de Produto / Máquina (em kg)
+        select_product: Selecionar produto
         this_product_has_no_components_defined: A matéria-prima ou componente deste produto não está definido.
       production_operator_scanner:
         back: Voltar

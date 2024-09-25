@@ -5,7 +5,6 @@
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @workorder&.user&.full_name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @workorder&.product&.name %> </b></small><br>
     <%= form_for @production, url: form_url, html: { method: :put } do |f| %>
-
       <% @area = @workorder.machine&.area %>
       <% @reference = @area ?  @area : @current_company %>
       <small><%= t('activerecord.attributes.production.area') %> : <b> <%= @reference.name %> </b></small><br>
@@ -27,7 +26,7 @@
           <div class="container row mt-2">
             <div class="col s6 xl6 offset-xl3 offset-s3 <%= 'hide' if @production.bom&.operations&.where.not(operation_type: "quality_control").count == 1 %>">
               <%= f.label :operation %>
-              <%= f.collection_select :operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { selected: @workorder.current_operation_id }, class: 'select2 browser-default', id: 'current-operation-dropdown'  %>
+              <%= f.collection_select :operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { selected: @current_operation&.id }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: :operation_id } } %>
             </div>
           </div>
         <% end %>
@@ -79,6 +78,19 @@
             </div>
           <% end %>
         </div>
+        <% if @current_operation&.operation_associations&.any? %>
+          <%= f.fields_for :sub_productions, @production.sub_productions do |sub_production_fields| %>
+            <div class="grid grid-cols-3 gap-4">
+              <span class="mt-8"><%= sub_production_fields.collection_select :product_id, @sub_production_products , :id, :name, { prompt: t('.select_product') }, { class: 'select2 browser-default' } %></span>
+              <span>
+                <%= sub_production_fields.label :quantity %>
+                <%= sub_production_fields.number_field :quantity %>
+                <%= sub_production_fields.hidden_field :operation_id, value: @current_operation.id  %>
+              </span>
+              <span class="mt-8"><%= sub_production_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit') } )%></span>
+            </div>
+          <% end %>
+        <% end %>
 
         <%= f.hidden_field :product_id, value: @workorder&.product&.id  %>
         <%= f.hidden_field :workorder_id, value: @workorder&.id %>

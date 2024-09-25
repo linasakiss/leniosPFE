@@ -312,6 +312,7 @@ de:
         order: Bestellung
         packaging: Verpackung
         packaging_quantity: Verpackungsmenge
+        parent_product: Artikel
         performance: Leistung
         piece: Stück
         product: Artikel
@@ -319,12 +320,14 @@ de:
         quality: Qualität
         quantity: Menge (konform)
         quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
+        raw_product: Artikel
         shift: Schicht
         start_date: Datum Beginn
         total_packaging_quantity: Verpackungsmenge
         total_qty: Menge (Gesamt)
         total_weight: Gesamtgewicht
         total_weight_with_unit: Gesamtgewicht (in kg)
+        unit: Einheit
         unit_weight: Gewichtseinheit
         unit_weight_with_unit: Gewichtseinheit (in g)
         user: Benutzer
@@ -1222,10 +1225,13 @@ de:
         unity: Einheit
         valeur_max: Wert Max
         valeur_min: Wert Min
+      new_operation_association:
+        notice: Operation Association erfolgreich angelegt
       operation:
         all_part: Allteil
         confirm_delete: Sind Sie sicher, dass Sie diesen Vorgang löschen wollen?
         tooltip:
+          add_operation_association: Operationsassoziation hinzufügen
           delete_operation: Löschen der Operation
           edit_operation: Vorgang bearbeiten
           view_attached_file: Dokument anhängen
@@ -1234,6 +1240,10 @@ de:
         add_operation: "+ Betrieb"
         machine: Maschine
         quality_control: Qualitätskontrolle
+      operations_association:
+        back: Zurück
+        choose_unit: Einheit wählen
+        submit_text: Einreichen
       update:
         notice: Vorgang erfolgreich aktualisiert
     packagings:
@@ -2782,6 +2792,7 @@ de:
         performances_panel: Leistung
         production_report_validation: Produktionsbericht validieren
         quantities_panel: Menge
+        sub_productions: Unterproduktionen
         validation_agent_name: 'Name des Validierungsagenten: '
         valide: Gültig
       update:
@@ -2961,6 +2972,7 @@ de:
         defective_quantity: Menge / Gewicht (nicht konform)
         defective_weight_kg: Gewicht nicht konform (in kg)
         global_waste: Produkt / Maschinenabfall oder Schrott (in kg)
+        select_product: Produkt auswählen
         this_product_has_no_components_defined: Das Rohmaterial oder die Komponenten für dieses Produkt sind nicht definiert.
       production_operator_scanner:
         back: Zurück

@@ -26,7 +26,7 @@
 
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.panel_heading') %> </h4>      
+    <h4><%= t('.panel_heading') %> </h4>
     <% if @production.report_status == 1 && @current_company.production_report_validation_feature %>
       <div class="leanios-dropdown">
         <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
@@ -34,24 +34,24 @@
         </div>
 
         <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
-          <div class="font-bold"> <%= t('.validation_agent_name')%> </div> 
+          <div class="font-bold"> <%= t('.validation_agent_name')%> </div>
           <%= @full_name_validation_agent %>
 
-          <div class="font-bold"> <%= t('.comment') %> </div> 
+          <div class="font-bold"> <%= t('.comment') %> </div>
           <%= @production&.comment %>
         </div>
       </div>
-    <% elsif @production.report_status == 0 && @current_company.production_report_validation_feature %>        
+    <% elsif @production.report_status == 0 && @current_company.production_report_validation_feature %>
       <div class="leanios-dropdown">
         <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
           BATCH <%= t('.non_valide') %> # <%= @production.batch_number %>
         </div>
 
         <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
-          <div class="font-bold"> <%= t('.validation_agent_name')%> </div> 
+          <div class="font-bold"> <%= t('.validation_agent_name')%> </div>
           <%= @full_name_validation_agent %>
 
-          <div class="font-bold"> <%= t('.comment') %> </div> 
+          <div class="font-bold"> <%= t('.comment') %> </div>
           <%= @production&.comment %>
         </div>
       </div>
@@ -59,7 +59,7 @@
       <div class="absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg">
         BATCH # <%= @production.batch_number %>
       </div>
-    <% end %> 
+    <% end %>
   </div>
   <div class="panel-body">
      <div class="flex m-4 p-8">
@@ -183,6 +183,32 @@
   <% end %>
   </div>
 </div>
+<% if @sub_productions %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.sub_productions') %></h4>
+    </div>
+    <div class="panel-body">
+      <table class="highlight responsive-table">
+        <%= render 'sub_productions_header' %>
+        <tbody>
+          <% @sub_productions.each do | sub_prod | %>
+            <% product = Product.find(sub_prod.product_id) %>
+            <tr>
+              <td><%= link_to product.name, products_navigator_path(product)  %></td>
+              <td><%= I18n.l(last_production.started_at, format: :short) %></td>
+              <td><%= last_production.translated_date %></td>
+              <td><%= sub_prod.quantity.round(2) %></td>
+              <td><%= sub_prod.unit %></td>
+              <td><%= last_production.user&.full_name %></td>
+              <td><%= last_production&.machine.try(:name) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% end %>
 
 <div class="panel">
   <div class="panel-heading">

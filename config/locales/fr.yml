@@ -312,6 +312,7 @@ fr:
         order: Commande
         packaging: Carton
         packaging_quantity: Quantité par carton
+        parent_product: Produit
         performance: Performance
         piece: Pièce
         product: Article
@@ -319,12 +320,14 @@ fr:
         quality: Qualité
         quantity: Qté Conforme
         quantity_validation: La quantité ne peut pas être une banque & sans formule de quantité !
+        raw_product: Produit
         shift: Poste de travail
         start_date: Date Début
         total_packaging_quantity: Quantité des cartons
         total_qty: Qté totale
         total_weight: poids total
         total_weight_with_unit: poids total (en kg)
+        unit: Unité
         unit_weight: poids unitaire
         unit_weight_with_unit: poids unitaire (en g)
         user: Opérateur
@@ -1222,10 +1225,13 @@ fr:
         unity: Unité
         valeur_max: Valeur max
         valeur_min: Valeur min
+      new_operation_association:
+        notice: Opération Association Créée avec succès
       operation:
         all_part: Toute la partie
         confirm_delete: Voulez-vous vraiment supprimer cette opération?
         tooltip:
+          add_operation_association: Ajouter une association d'opérations
           delete_operation: Supprimer l'opération
           edit_operation: Modifier l'opération
           view_attached_file: Afficher le document
@@ -1234,6 +1240,10 @@ fr:
         add_operation: "+ operation"
         machine: Machine
         quality_control: Contrôle de la qualité
+      operations_association:
+        back: Retour
+        choose_unit: Choisir l'unité
+        submit_text: Soumettre
       update:
         notice: Opération mise à jour avec succés
     packagings:
@@ -2782,6 +2792,7 @@ fr:
         performances_panel: Performances
         production_report_validation: Valider le rapport de production
         quantities_panel: Quantitée
+        sub_productions: Sous-productions
         validation_agent_name: 'Nom de l''agent de validation :'
         valide: Valide
       update:
@@ -2961,6 +2972,7 @@ fr:
         defective_quantity: Qté. Non Conforme
         defective_weight_kg: Poids Non Conforme (en kg)
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
+        select_product: Sélectionner un produit
         this_product_has_no_components_defined: La matière première ou composante de ce produit ne sont pas definit.
       production_operator_scanner:
         back: Retour
