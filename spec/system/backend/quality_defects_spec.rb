@@ -13,8 +13,10 @@ RSpec.describe 'QualityDefect Management', type: :system, js: true do
     visit new_quality_defect_path
 
     fill_in 'quality_defect[name]', with: 'type_valeur'
-    find('.select-dropdown.dropdown-trigger').click
+    first('.select-dropdown.dropdown-trigger').click
     find('li', text: 'valeur').click
+    all('.select-dropdown.dropdown-trigger').last.click
+    find('li', text: 'Production').click
     fill_in 'quality_defect[color]', with: '#000000'
 
     within '.actions' do
@@ -55,8 +57,10 @@ RSpec.describe 'QualityDefect Management', type: :system, js: true do
     visit edit_quality_defect_path(@quality_defect)
 
     fill_in 'quality_defect[name]', with: 'type_c/nc'
-    find('.select-dropdown.dropdown-trigger').click
+    first('.select-dropdown.dropdown-trigger').click
     find('li', text: 'Conformité / Non conformité').click
+    all('.select-dropdown.dropdown-trigger').last.click
+    find('li', text: 'Stock').click
     fill_in 'quality_defect[color]', with: '#FFFFFF'
 
     within '.actions' do
