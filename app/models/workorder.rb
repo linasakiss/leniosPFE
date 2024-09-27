@@ -397,10 +397,8 @@ class Workorder < ApplicationRecord
     Make.on_close_workorder_update_callbacks(self)
   end
 
-  private
-
   def create_iterations
-    return unless product.packagings.any? && current_company.workorder_iteration_feature
+    return unless product.packagings.any? && current_company.workorder_iteration_feature && iterations.empty?
 
     (quantity / product.packagings.first.quantity).floor.times do
       iterations.create(quantity: product.packagings.first.quantity)

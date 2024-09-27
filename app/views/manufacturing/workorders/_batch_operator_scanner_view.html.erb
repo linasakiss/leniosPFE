@@ -73,6 +73,6 @@
       </div>
     </div>
 
-    <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder), data: { turbo: false } , class: 'ml-4' %>
+    <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder.machine), data: { turbo: false } , class: 'ml-4' %>
   
   </div>
