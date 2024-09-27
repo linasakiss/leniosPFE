@@ -161,6 +161,7 @@ Rails.application.routes.draw do
           member do
             put 'confirm'
             get 'generate_inventory_pdf', to: 'inventories#generate_pdf'
+            get 'form_pdf_download_modal'
           end
         end
       end

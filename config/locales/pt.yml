@@ -3411,6 +3411,14 @@ pt:
       destroy:
         already_confirmed_alert: Você não pode excluir um inventário que já foi confirmado!
         notice: O inventário foi excluído com sucesso
+      form_pdf_download:
+        advanced_functions: Características avançadas
+        close: Fechar
+        from: Tipo de qual quantidade
+        mark_quantity: Intervalo de quantidade a ser marcado em verde (quantidades fora do intervalo serão marcadas em vermelho)
+        range_end: Fim do Intervalo
+        range_start: Iniciar intervalo
+        to: Digite até que quantidade
       header:
         delete: Deletar
       inventory:
@@ -3422,21 +3430,14 @@ pt:
         no_inventories: Este armazém ainda não tem estoques
         title: Lista de Inventários
       show:
-        advanced_functions: Características avançadas
-        close: Fechar
         confirm_and_sync: Confirme e sincronize o estoque
         confirm_only: Confirmar apenas
         confirmation_message: As quantidades dos itens neste armazém serão sincronizadas com as quantidades neste estoque. Os itens não presentes nesta lista serão redefinidos Confirmar?
         download: Download
         draft: "(Desorganizado)"
-        from: Tipo de qual quantidade
         inventory_items_list: Lista de artigos
-        mark_quantity: Intervalo de quantidade a ser marcado em verde (quantidades fora do intervalo serão marcadas em vermelho)
         no_inventory_items: Adicionar itens a este inventário
-        range_end: Fim do Intervalo
-        range_start: Iniciar intervalo
         sync_stock_description: As quantidades dos itens neste armazém serão sincronizadas com as quantidades neste estoque. Os itens não presentes nesta lista serão redefinidos.
-        to: Digite até que quantidade
     inventory_items:
       alerts:
         impossible_operation: A operação não é possível! O inventário já está confirmado

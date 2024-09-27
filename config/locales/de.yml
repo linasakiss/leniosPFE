@@ -3411,6 +3411,14 @@ de:
       destroy:
         already_confirmed_alert: Sie können ein bereits bestätigtes Inventar nicht entfernen!
         notice: Das Inventar wurde erfolgreich gelöscht
+      form_pdf_download:
+        advanced_functions: Mehr Funktionen
+        close: Schließen
+        from: Geben Sie die minimale Menge ein
+        mark_quantity: Geben Sie das Intervall an, das grün markiert werden soll.
+        range_end: Min. Menge
+        range_start: Max. Menge
+        to: Geben Sie die maximale Menge ein
       header:
         delete: Entfernen
       inventory:
@@ -3422,21 +3430,14 @@ de:
         no_inventories: Dieses Lager verfügt derzeit über keine Lagerbestände
         title: Liste der Lagerbestände
       show:
-        advanced_functions: Mehr Funktionen
-        close: Schließen
         confirm_and_sync: Bestand bestätigen und synchronisieren
         confirm_only: Nur bestätigen
         confirmation_message: Die Mengen der Artikel in diesem Lager werden mit den Mengen dieses Inventars synchronisiert. Nicht in dieser Liste enthaltene Elemente werden zurückgesetzt. Bestätigen?
         download: Herunterladen
         draft: "(Entwurf)"
-        from: Geben Sie die minimale Menge ein
         inventory_items_list: Liste der Artikel
-        mark_quantity: Geben Sie das Intervall an, das grün markiert werden soll.
         no_inventory_items: Fügen Sie Artikel zu diesem Inventar hinzu
-        range_end: Min. Menge
-        range_start: Max. Menge
         sync_stock_description: Die Mengen der Artikel in diesem Lager werden mit den Mengen dieses Inventars synchronisiert. Nicht in dieser Liste enthaltene Elemente werden zurückgesetzt.
-        to: Geben Sie die maximale Menge ein
     inventory_items:
       alerts:
         impossible_operation: Dieser Vorgang ist nicht möglich! Das Inventar wurde bereits bestätigt

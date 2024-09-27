@@ -3411,6 +3411,14 @@ en:
       destroy:
         already_confirmed_alert: You cannot delete an inventory that has already been confirmed!
         notice: Inventory was successfully deleted
+      form_pdf_download:
+        advanced_functions: Advanced Features
+        close: Close
+        from: Type from which Quantity
+        mark_quantity: Quantity interval to be marked in Green (Quantities outside the interval will be marked in red)
+        range_end: End Interval
+        range_start: Start Interval
+        to: Type up to what quantity
       header:
         delete: Delete
       inventory:
@@ -3422,21 +3430,14 @@ en:
         no_inventories: This warehouse has no inventories yet
         title: List of Inventory Adjustments
       show:
-        advanced_functions: Advanced Features
-        close: Close
         confirm_and_sync: Confirm and synchronize stock
         confirm_only: Confirm Only
         confirmation_message: The Quantities of the items in this warehouse will be synchronized with the quantities in this inventory. Items not present on this list will be reset Confirm?
         download: Download
         draft: "(Draft)"
-        from: Type from which Quantity
         inventory_items_list: List of articles
-        mark_quantity: Quantity interval to be marked in Green (Quantities outside the interval will be marked in red)
         no_inventory_items: Add Items to this Inventory
-        range_end: End Interval
-        range_start: Start Interval
         sync_stock_description: The Quantities of the items in this warehouse will be synchronized with the quantities in this inventory. Items not present on this list will be reset.
-        to: Type up to what quantity
     inventory_items:
       alerts:
         impossible_operation: The operation is not possible! The inventory is already confirmed
