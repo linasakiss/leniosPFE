@@ -1,7 +1,7 @@
 module Stock
   class InventoriesController < StockController
     before_action :set_warehouse
-    before_action :set_inventory, only: %i[show confirm destroy generate_pdf]
+    before_action :set_inventory, only: %i[show confirm destroy generate_pdf form_pdf_download]
 
     def new
       @inventory = @warehouse.inventories.new
@@ -9,6 +9,8 @@ module Stock
     end
 
     def show; end
+
+    def form_pdf_download; end
 
     def create
       @inventory = @warehouse.inventories.new(inventory_params)

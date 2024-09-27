@@ -1,0 +1,52 @@
+<%= turbo_frame_tag 'pdf_download' do %>
+  <div class="panel row">
+    <div class="panel-heading">
+      <h4><%= t('activerecord.attributes.inventory.pdf_downlod') %></h4>
+    </div>
+    <div class="panel-body">
+      <%= form_tag generate_inventory_pdf_warehouse_inventory_path(id: @inventory.id), method: :get do %>
+        <br>
+        <div class="row">
+          <div class="col s12 m6">
+            <label class="flex items-center space-x-2 border p-2 rounded">
+              <input type="checkbox" value="0" name="buy_price" class="form-checkbox text-blue-600" />
+              <span><b><%= label_tag t('activerecord.attributes.inventory.product_buy_price') %></b></span>
+            </label>
+          </div>
+          <div class="col s12 m6">
+            <label class="flex items-center space-x-2 border p-2 rounded">
+              <input type="checkbox" value="1" name="sell_price" class="form-checkbox text-blue-600" />
+              <span><b><%= label_tag t('activerecord.attributes.inventory.product_sell_price') %></b></span>
+            </label>
+          </div>
+        </div>
+          <ul class="collapsible">
+            <li>
+              <div class="collapsible-header text-black lowercase"><i class="material-icons">arrow_drop_down</i><%= t('.advanced_functions') %></div>
+              <div class="collapsible-body">
+                <div class="input-field " >
+                  <div class="input-field col s6">
+                    <input placeholder="<%=  t('.from') %> " id="min_quantity" name="min_quantity" type="number" class="validate">
+                    <label for="bad_values_range_1"><%=  t('.range_start') %> </label>
+                  </div>
+                  <div class="input-field col s6">
+                    <input placeholder="<%=  t('.to') %> " id="max_quantity" name="max_quantity" type="number" class="validate">
+                    <label for="bad_values_range_2"><%=  t('.range_end') %></label>
+                  </div>
+                  
+                    <span class="s_2"><%= label_tag t('.mark_quantity')  %></span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        <br>
+
+        <div class="actions center-align">
+          <%= submit_tag("#{t('activerecord.attributes.inventory.agree')}", class: 'btn text-white font-semibold', name: "submit", formtarget: "_blank") %>
+        </div>
+        <br>
+        <%= link_to t('.close'), request.referer %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
