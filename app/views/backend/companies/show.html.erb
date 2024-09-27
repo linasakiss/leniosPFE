@@ -179,10 +179,10 @@
 					</label>
 				</div>
 				<br>
-				<div>
+				<div id="operator_view_increment_feature">
 					<label>
-						<%= f.check_box :operator_view_increment_feature %>
-						<span><b><%= f.label t('.operator_view_increment_feature') %> </b></span>
+						<%= f.check_box :operator_view_increment_feature, id: 'checkbox_id', disabled: false %>
+						<span><b><%= f.label t('.operator_view_increment_feature') %></b></span>
 					</label>
 				</div>
 				<br>
