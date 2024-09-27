@@ -84,7 +84,7 @@
       <div class="input-field">
         <%= turbo_frame_tag 'select_product' , data: { controller: 'navigate' } do %>
           <p><%= f.label :article %></p>
-          <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.select_product'), selected: params[:product_id] }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'), param_key: 'product_id' }, id: 'product_select_id'%>
+          <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.select_product'), selected: params[:product_id] || @transaction.product_id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'), param_key: 'product_id' }, id: 'product_select_id'%>
         <% end %>
       </div>
 

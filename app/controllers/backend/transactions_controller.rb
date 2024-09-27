@@ -21,8 +21,8 @@ module Backend
     end
 
     def history
-      @product = Product.find(params[:id])
       @transaction = Transaction.find(params[:id])
+      @product = Product.find(@transaction.product.id)
       @versions = @transaction.versions.reverse
     end
 
