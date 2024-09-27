@@ -54,6 +54,17 @@
               </div>
               <%= batch_fields.hidden_field :product_id, value: @transaction.product_id %>
             </div>
+            <% if CustomProperty.where(related_model: 'Batch').any? %>
+              <div class="row p-4">
+                <% CustomProperty.where(related_model: 'Batch').each do |field| %>
+                  <div class="col s12 m6">
+                    <div class="input-field">
+                      <%= custom_field_input(batch_fields, field, @transaction.batch.try(field.internal_name.to_sym)) %>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            <% end %>
           <% else %>
             <div id="batch-select">
               <div class="input-field px-8">

@@ -116,6 +116,7 @@ de:
         label: Label
         related_model: Objekt
         related_models:
+          batch: Charge
           operations_machine: Operations machine
           operationsmachine: Betriebsmaschine
           operator_allocation: Betreiberzuweisung

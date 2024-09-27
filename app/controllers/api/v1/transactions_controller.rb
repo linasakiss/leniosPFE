@@ -104,7 +104,7 @@ module Api
           :order_id, :note,
           *custom_properties,
           :delivery_note_id, :batch_ref,
-          batch_attributes: %i[id number supplier_id expiration_date production_date product_ref batch_ref number]
+          batch_attributes: [:id, :number, :supplier_id, :expiration_date, :production_date, :product_id, *batch_custom_properties]
         )
       end
 
@@ -114,6 +114,10 @@ module Api
 
       def custom_properties
         CustomProperty.where(related_model: 'Transaction').pluck(:internal_name)
+      end
+
+      def batch_custom_properties
+        CustomProperty.where(related_model: 'Batch').pluck(:internal_name)
       end
     end
   end

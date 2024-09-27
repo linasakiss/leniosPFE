@@ -116,6 +116,7 @@ pt:
         label: Designação
         related_model: Objeto relacionado
         related_models:
+          batch: lote
           operations_machine: Operations machine
           operationsmachine: Máquina de operações
           operator_allocation: Atribuição do operador

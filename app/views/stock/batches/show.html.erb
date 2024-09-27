@@ -92,6 +92,14 @@
           <dd><%= t('activerecord.attributes.batch.production') %></dd>
         </dl>
       </div>
+      <% @batch.custom_properties&.each do |key, value| %>
+        <div class="col s6 hide-on-small-only">
+          <dl class="info-caption">
+            <dt class=""><%= value.blank? ? 'N/A' : value%></dt>
+            <dd><%= key %></dd>
+          </dl>
+        </div>
+      <% end %>
     </div>
   </div>
 </div>

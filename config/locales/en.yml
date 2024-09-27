@@ -116,6 +116,7 @@ en:
         label: Designation
         related_model: Related object
         related_models:
+          batch: Batch
           operations_machine: Operations machine
           operationsmachine: Operations machine
           operator_allocation: Operator allocation
