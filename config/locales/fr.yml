@@ -474,6 +474,7 @@ fr:
         product: Article
         quality_defect: critères de contrôle qualité
         quantity: Qté Déchet
+        reusable: Réutilisable
         scrap_quantity: Qté. Chute
         type: Type
         unit: Unité

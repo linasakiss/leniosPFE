@@ -474,6 +474,7 @@ en:
         product: Article
         quality_defect: Quality control criteria
         quantity: Qty Waste
+        reusable: Reusable
         scrap_quantity: Qty. Fall
         type: Type
         unit: Unity

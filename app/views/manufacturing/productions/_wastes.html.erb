@@ -1,4 +1,3 @@
-
 <% if @production.wastes&.any? %>
   <div class="panel">
     <div class="panel-heading">
@@ -14,21 +13,38 @@
               <% unless @production.wastes.all?(&:blank?) %>
                 <th><%= t('activerecord.attributes.waste.scrap_quantity') %></th>
               <% end %>
-              
               <th><%= t('activerecord.attributes.waste.unit') %></th>
               <th><%= t('activerecord.attributes.waste.type') %></th>
+              <th><%= t('activerecord.attributes.waste.reusable') %></th> 
             </tr>
           </thead>
           <tbody>
             <% @production.wastes.each do |waste| %>
               <tr>
-                <td><%= waste.product.try(:name) %></td>
+                <td><%= link_to waste.product.try(:name) , products_navigator_path(waste.product) %>
+
+                <% @production.warehouse_transactions.where(product: waste.product).each do |transaction| %>
+                  <br>
+                  <div class="inline-flex items-center bg-white dark:bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
+                    <span class="inline-flex bg-gray-700 text-white rounded-full h-6 px-3 justify-center items-center"><%= formatted_number(transaction.quantity) %></span>
+                    <span class="inline-flex px-2"><%= transaction.warehouse.name %> |
+                    <% if transaction.batch %>
+                      <%= link_to "Lot # #{ transaction&.batch&.number }", batch_path(transaction&.batch), class: 'ml-1' %> </span>
+                    <% else %>
+                      N/A
+                    <% end %>
+                  </div>
+                <% end %>
+              </td>
                 <td><%= formatted_number waste.quantity.to_f.round(5) %></td>
                 <% unless @production.wastes.all?(&:blank?) %>
                   <td><%= formatted_number waste.scrap_quantity if waste.scrap_quantity %></td>
                 <% end %>
                 <td><%= waste.unit %></td>
                 <td><%= t("activerecord.attributes.waste.#{waste.waste_type}") %></td>
+                <td>
+                <%= waste.waste_type == 'reusable' ? '✓' : '✗' %>
+                </td>
               </tr>
             <% end %>
           </tbody>
@@ -39,4 +55,3 @@
     </div>
   </div>
 <% end %>
-

@@ -474,6 +474,7 @@ de:
         product: Artikel
         quality_defect: Kriterien für die Qualitätskontrolle
         quantity: Menge vermeidbarer Ausschuss
+        reusable: Wiederverwendbar
         scrap_quantity: Menge unvermeidbarer Ausschuss
         type: Type
         unit: Einheit

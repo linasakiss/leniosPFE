@@ -474,6 +474,7 @@ pt:
         product: Artigo
         quality_defect: Critérios de controlo da qualidade
         quantity: Quantidade de Resíduos
+        reusable: Reutilizável
         scrap_quantity: Qtd. Cair
         type: Tipo
         unit: Unidade
