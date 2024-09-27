@@ -104,7 +104,7 @@ module Api
           :order_id, :note,
           *custom_properties,
           :delivery_note_id, :batch_ref,
-          batch_attributes: [:id, :number, :supplier_id, :expiration_date, :production_date, :product_id, *batch_custom_properties]
+          batch_attributes: [:id, :number, :supplier_id, :expiration_date, :production_date, :product_ref, :batch_ref, *batch_custom_properties]
         )
       end
 
