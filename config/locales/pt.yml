@@ -1242,7 +1242,6 @@ pt:
         quality_control: Quality control
       operations_association:
         back: Back
-        choose_unit: Selecionar a unidade
         submit_text: Enviar
       update:
         notice: Operação atualizada com sucesso

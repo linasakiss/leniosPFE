@@ -14,18 +14,18 @@
   <div class="row">
     <div class="input-field col s3">
       <i class="material-icons prefix">bookmark_border</i>
-      <%= text_field_tag :product_name, nil, class: 'products-autocomplete' %>
+      <%= text_field_tag :product_name, nil, class: 'products-autocomplete', required: true %>
       <%= f.hidden_field :product_id, id: 'operation_association_product_id' %>
     </div>
 
     <div class="input-field col s3">
       <%= f.label :proportion, id: 'proportion-label', class: 'active' %>
-      <%= f.number_field :proportion, id: 'proportion', step: :any, required: true, value: @association.proportion || 1 %>
+      <%= f.number_field :proportion, id: 'proportion', step: :any, required: true, value: @association.proportion || 1, required: true %>
     </div>
 
     <div class="input-field col s3">
       <%= f.label :unit, class: 'active' %>
-      <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+      <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s %>
     </div>
   </div>
   <div class="row">
@@ -52,17 +52,18 @@
 <script type="text/javascript">
   $(document).ready(function() {
     var products = {};
-
-    $.getJSON("/products.json", function(data) {
+    var productIds = {};
+    $.get("/products.json", function(data) {
       data.forEach(function(product) {
-        products[product.name] = product.id;
+        products[product.name] = null;
+        productIds[product.name] = product.id;
       });
 
       $('.products-autocomplete').autocomplete({
         data: products,
         limit: 5,
         onAutocomplete: function(val) {
-          var productId = products[val]; // Map the product name to its ID
+          var productId = productIds[val];
           $('#operation_association_product_id').val(productId);
         },
         minLength: 1

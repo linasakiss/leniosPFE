@@ -1242,7 +1242,6 @@ fr:
         quality_control: Contrôle de la qualité
       operations_association:
         back: Retour
-        choose_unit: Choisir l'unité
         submit_text: Soumettre
       update:
         notice: Opération mise à jour avec succés

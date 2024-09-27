@@ -258,6 +258,7 @@ module Manufacturing
         @boms = product.boms
       end
 
+      @current_operation = @workorder.current_operation
       if params[:operation_id]
         @current_operation = Operation.find(params[:operation_id])
       end
