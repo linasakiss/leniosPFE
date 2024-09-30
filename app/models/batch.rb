@@ -43,28 +43,19 @@ class Batch < ApplicationRecord
     I18n.l(production_date, format: :short)
   end
 
+  def details_to_print
+    batch_details = {}
+    batch_details['product_name'] = product.name
+    batch_details['product_id'] = product.id
+    batch_details['lot'] = number
+    batch_details['qty'] = quantity
+    batch_details
+  end
+
   def generate_qr_code_and_bar_code
     GenerateQr.new(self, Apartment::Tenant.current).call
     update_column(:code, gs1_ean_128_code)
     GenerateBarcodeBatch.new(self, Apartment::Tenant.current).call
-  end
-
-  def label
-    current_company = Company.find_by(subdomain: Apartment::Tenant.current)
-
-    {
-      "text": {
-        "title": number,
-        "greet": product.name,
-        "company": "Powered by #{current_company.name}",
-        "qrCode": details.except(:order_name, :production_date, :quantity).to_s,
-        "lines": [
-          { "label": 'OF origine', "value": details[:order_name] },
-          { "label": 'Production Date', "value": details[:production_date] },
-          { "label": 'Quantity', "value": details[:quantity] }
-        ]
-      }
-    }
   end
 
   def self.filtred_params(params)
