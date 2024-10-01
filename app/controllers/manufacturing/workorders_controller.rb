@@ -32,7 +32,8 @@ module Manufacturing
       end
 
       @required_quantity = params[:required_quantity].to_f
-      tolerance = @association&.tolerance.to_i
+      @association = Association.find(params[:association_id])
+      tolerance = @association&.tolerance.to_f
       @lower_bound = @required_quantity * (1 - tolerance / 100)
       @upper_bound = @required_quantity * (1 + tolerance / 100)
       @weight_status = if @scale_weight >= @lower_bound && @scale_weight <= @upper_bound
