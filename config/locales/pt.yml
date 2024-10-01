@@ -985,6 +985,7 @@ pt:
       warehouses:
         edit: Editar
         index: Armazéns
+        inventory_pdf_download: Descarregar PDF
         new: Novo Armazém
         new_inventory: Adicionar inventário
         quality_control: Controlo de qualidade
@@ -3415,7 +3416,7 @@ pt:
         notice: O inventário foi excluído com sucesso
       form_pdf_download:
         advanced_functions: Características avançadas
-        close: Fechar
+        back: Retornar
         from: Tipo de qual quantidade
         mark_quantity: Intervalo de quantidade a ser marcado em verde (quantidades fora do intervalo serão marcadas em vermelho)
         range_end: Fim do Intervalo

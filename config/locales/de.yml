@@ -985,6 +985,7 @@ de:
       warehouses:
         edit: Ändern
         index: Lager
+        inventory_pdf_download: PDF-Download
         new: Neues Lager
         new_inventory: Inventar hinzufügen
         quality_control: Qualitätskontrolle
@@ -3415,7 +3416,7 @@ de:
         notice: Das Inventar wurde erfolgreich gelöscht
       form_pdf_download:
         advanced_functions: Mehr Funktionen
-        close: Schließen
+        back: Zurück
         from: Geben Sie die minimale Menge ein
         mark_quantity: Geben Sie das Intervall an, das grün markiert werden soll.
         range_end: Min. Menge

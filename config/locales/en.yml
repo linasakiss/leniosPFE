@@ -985,6 +985,7 @@ en:
       warehouses:
         edit: Edit
         index: Warehouses
+        inventory_pdf_download: PDF download
         new: New Warehouse
         new_inventory: Add inventory adjustment
         quality_control: Quality control
@@ -3415,7 +3416,7 @@ en:
         notice: Inventory was successfully deleted
       form_pdf_download:
         advanced_functions: Advanced Features
-        close: Close
+        back: Back
         from: Type from which Quantity
         mark_quantity: Quantity interval to be marked in Green (Quantities outside the interval will be marked in red)
         range_end: End Interval

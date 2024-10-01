@@ -7,8 +7,8 @@ module Backend
     before_action :set_transaction_data, only: %i[new_in_place new_quality_control edit]
     before_action :find_transactorable, only: %i[new create]
     # before_action :transaction_custom_properties, only: %i[new create show edit update]
-    before_action :decorate_transaction, only: %i[edit update]
-    before_action :decorate_batch, only: %i[show edit update]
+    before_action :decorate_transaction, only: %i[show edit update]
+    before_action :decorate_batch, only: %i[edit update]
     before_action :set_paper_trail_whodunnit
 
     def user_for_paper_trail
@@ -103,13 +103,15 @@ module Backend
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
 
-      CustomPropertyDecorator.new(@transaction.batch)
-      @transaction.batch.assign_attributes(batch_params)
       if @transaction.transaction_type == 'in'
         if @transaction.batch
+          CustomPropertyDecorator.new(@transaction.batch)
+          @transaction.batch.assign_attributes(batch_params)
           @transaction.batch.product = @transaction.product
           @transaction.batch.printer_id = @transaction.warehouse.printers.first.id if @transaction.warehouse.printers&.any?
         end
+
+        @transaction.batch.product = @transaction.product if @transaction.batch
       else
         @transaction.batch_id = params[:transaction][:batch_id]
       end

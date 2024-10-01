@@ -985,6 +985,7 @@ fr:
       warehouses:
         edit: Modifier
         index: Entrepôts
+        inventory_pdf_download: Téléchargement PDF
         new: Nouveau Entrepôt
         new_inventory: Ajouter inventaire
         quality_control: Contrôle qualité
@@ -3415,7 +3416,7 @@ fr:
         notice: L'inventaire a été supprimer avec succès
       form_pdf_download:
         advanced_functions: Fonctions Avancées
-        close: Fermer
+        back: Retour
         from: Tapez a partir de quel Quantitée
         mark_quantity: Intervalle de quantitée a marquer en Vert (Les quantitées hors de l'intervalle seront marquer en rouge)
         range_end: Fin Intervalle

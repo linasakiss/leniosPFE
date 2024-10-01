@@ -38,27 +38,25 @@ module Stock
     private
 
     def print_with_api
-      @url = Printer.find(@batch.printer_id)&.url if @batch.printer_id
+      @url = Printer.find(@batch.transactions.first.warehouse.printers.first.id)&.url if @batch.transactions.first&.warehouse
+      label_data = {
+        "text": {
+          "title": @batch.number.to_s,
+          "greet": @batch.product.name.to_s,
+          "company": 'Powered by Quermes',
+          "qrCode": @batch.details_to_print.to_json,
+          "lines": [
+            { "label": 'Quantity', "value": @batch.quantity },
+            { "label": "Date d'éxpiration", "value": @batch.expiration_date.strftime('%d/%m/%Y') || 'N/A' }
+          ]
+        }
+      }
 
       if @url
-        uri = URI.parse(@url)
-        params = CGI.parse(uri.query)
-
-        variables = JSON.parse(params['variables'].first)
-        qr_code = JSON.parse(variables['QRCODE'])
-
-        qr_code['productname'] = @batch.product.name if @batch.product.name.present?
-        qr_code['lot'] = (@batch.number.presence || qr_code['lot'])
-        qr_code['quantity'] = @batch.quantity if @batch.quantity.present?
-
-        variables['QRCODE'] = qr_code.to_json
-        params['variables'] = variables.to_json
-
-        new_query = URI.encode_www_form(params)
-        new_url = "#{uri.scheme}://#{uri.host}#{uri.path}?#{new_query}"
-
-        response = Faraday.post(new_url)
-
+        response = Faraday.post(@url) do |req|
+          req.headers['Content-Type'] = 'application/json'
+          req.body = label_data.to_json
+        end
         if response.status == 200
           redirect_to batch_path(@batch), notice: t('.label_printed_successfully')
         else
