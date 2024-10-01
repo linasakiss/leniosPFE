@@ -3,7 +3,7 @@
   <%= bc_link t('backend.breadcrumb.list_printer'), printers_path %>
   <%= bc_link t('backend.breadcrumb.add_printer'), new_printer_path %>
 <% end %>
-<%= form_for [@printer] do |f| %>
+<%= form_with model: @printer do |f| %>
   <% if @printer.errors.any? %>
     <div id="error_explanation">
       <h2><%= pluralize(@printer.errors.count, "error") %> prohibited this app from being saved:</h2>
@@ -27,17 +27,22 @@
               <%= f.label t('.name') %>
               <%= f.text_field :name%>
             </div>
-            <div class="input-field" >
+             <div class="input-field" >
+   
+              <%= f.label :printer_type, class: 'active' %>
+              <%= f.select :printer_type, options_for_select([ "local", "api"], @printer.printer_type),{}, id: "printer_type_select" %>
+            </div>
+            <div class="input-field" id="url_field">
               <i class="material-icons prefix">link</i>
-              <%= f.label :URL %>
+              <%= f.label :url, 'URL' %>
               <%= f.text_field :url%>
             </div>
-            <div class="flex">
-              <div class="input-field h-30 w-96" id="printed_by_type">
-                <%= f.label t('printed_by_type'), class: 'active' %>
-                <%= f.select :printed_by_type, options_for_select([ "Machine", "Warehouse"]), {prompt: true}, class: 'select2 browser-default', id: "choice-select" %>
-              </div>
+    
+            <div class="input mt-4" id="printed_by_type">
+              <%= f.label t('printed_by_type'), class: 'active' %>
+              <%= f.select :printed_by_type, options_for_select([ "Machine", "Warehouse"], @printer.printed_by_type), {prompt: true}, class: 'select2 browser-default', id: "choice-select" %>
             </div>
+  
             <div>
               <div id="machine_id" class='hide'>
                 <%= f.label :machine_id %>
@@ -49,10 +54,11 @@
               </div>
             </div>
           </div>
-          <div class="actions">
+          <%= render 'label_config', f: f %>
+          <div class="actions mt-4">
             <%= f.submit class: 'btn submit-transction-form' %>
           </div>
-            <%= link_to t('.cancel'), new_printer_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
+            <%= link_to t('.cancel'), printers_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
         </div>
       </div>
     </div>
@@ -60,6 +66,20 @@
 
 <script>
   $(document).ready(function() {
+      var selectedValue = $("#choice-select").val();
+    if (selectedValue == "Machine") {
+      $("#machine_id").removeClass('hide');
+      $("#warehouse_id").addClass('hide');
+      // Enable the machine collection_select and disable the warehouse collection_select
+      $("#machine_id select").prop("disabled", false);
+      $("#warehouse_id select").prop("disabled", true);
+    } else if (selectedValue == "Warehouse") {
+      $("#machine_id").addClass('hide');
+      $("#warehouse_id").removeClass('hide');
+      // Enable the warehouse collection_select and disable the machine collection_select
+      $("#machine_id select").prop("disabled", true);
+      $("#warehouse_id select").prop("disabled", false);
+    }
     $("#choice-select").change(function() {
       var selectedValue = $(this).val();
       if (selectedValue == "Machine") {
@@ -77,6 +97,32 @@
       }
       $('.select2').select2();
     });
+  });
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var printerTypeSelect = document.getElementById("printer_type_select");
+    var urlField = document.getElementById("url_field");
+    var labelConfigFields = document.getElementById("label_config_fields");
+
+    function toggleUrlField() {
+      if (printerTypeSelect.value === "local") {
+        urlField.classList.add('hide');
+        urlField.querySelector('input').disabled = true;
+        labelConfigFields.classList.remove('hide');
+        labelConfigFields.querySelector('input').disabled = false;
+      } else {
+        urlField.classList.remove('hide');
+        urlField.querySelector('input').disabled = false;
+        labelConfigFields.classList.add('hide');
+        labelConfigFields.querySelector('input').disabled = true;
+      }
+    }
+
+    // Run the toggle function on page load
+    toggleUrlField();
+
+    // Listen for changes in the printer type selection
+    printerTypeSelect.addEventListener("change", toggleUrlField);
   });
   
 </script>

@@ -149,7 +149,6 @@ group :development do
   gem 'binding_of_caller'
   gem 'easy_translate'
   gem 'guard-rspec', require: false
-  gem 'heavens_door'
   # gem 'i18n-debug'
   gem 'listen', '~> 3.0.5'
   gem 'pry'

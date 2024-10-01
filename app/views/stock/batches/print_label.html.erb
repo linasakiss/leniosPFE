@@ -1,0 +1,118 @@
+<div class="border border-purple-400 p-1" id="content-to-print" onload="window.print();">
+  
+  <% if @printer.qr_code %>
+    <% if @batch.barcode.attached? %>
+      <%= image_tag url_for(@batch.qr_code), style: 'height: 60%', class: 'mx-auto' %>
+    <% end %>
+  <% end %>
+
+  <% if @printer.barcode %>
+    <% if @batch.barcode.attached? %>
+      <%= image_tag url_for(@batch.barcode), style: 'height: 60%', class: 'mx-auto' %>
+    <% end %>
+  <% end %>
+
+  <% unless @printer.product_name == "false" %>
+    <div class="grid grid-cols-1 mt-1">
+      <%= @batch.product.name %>
+      <% if @printer.product_name == "true_with_name" %>
+        <span class="text-xs font-bold -mt-1">Article</span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% unless @printer.lot == "false" %>
+    <div class="grid grid-cols-1 mt-1">
+      <%= @batch.number %>
+      <% if @printer.lot == "true_with_name" %>
+        <span class="text-xs font-bold -mt-1">Lot</span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% unless @printer.product_code == "false" %>
+    <div class="grid grid-cols-1 mt-1">
+      <%= @batch.product.code %>
+      <% if @printer.product_code == "true_with_name" %>
+        <span class="text-xs font-bold -mt-1">Code Article</span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% unless @printer.product_reference == "false" %>
+    <div class="grid grid-cols-1 mt-1">
+      <%= @batch.product.reference %>
+      <% if @printer.product_reference == "true_with_name" %>
+        <span class="text-xs font-bold -mt-1">Ref. Article</span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% unless @printer.expiration_date == "false" %>
+    <div class="grid grid-cols-1 mt-1">
+      <%= @batch.expiration_date %>
+      <% if @printer.expiration_date == "true_with_name" %>
+        <span class="text-xs font-bold -mt-1">DLC</span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% unless @printer.production_date == "false" %>
+    <div class="grid grid-cols-1 mt-1">
+      <%= @batch.production_date %>
+      <% if @printer.production_date == "true_with_name" %>
+        <span class="text-xs font-bold -mt-1">DP</span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% unless @printer.supplier == "false" %>
+    <div class="grid grid-cols-1 mt-1">
+      <%= @batch.supplier.name %>
+      <% if @printer.supplier == "true_with_name" %>
+        <span class="text-xs font-bold -mt-1">Fournisseur</span>
+      <% end %>
+    </div>
+  <% end %>
+  
+  
+
+
+</div>
+
+
+<style>
+  #content-to-print {
+      width: <%= @printer.width %>mm; /* Largeur de l'étiquette en mm CHANGE THIS AND MAKE IT CONFIGURABLE*/ 
+      height: <%= @printer.height %>mm; /* Hauteur de l'étiquette en mm CHANGE THIS AND MAKE IT CONFIGURABLE*/
+
+      text-align: center;
+      margin: 0 auto;
+    font-size: 10pt;
+  }
+
+   @page {
+          size: <%= @printer.width %>mm <%= @printer.height %>mm landscape; /* Width 50mm, Height 30mm */
+        }
+
+  @media print {
+
+ 
+
+    #content-to-print, #content-to-print * {
+        visibility: visible;
+    }
+    #content-to-print {
+        position: absolute;
+        transform: rotate(0deg); /* Rotate content to fit correctly */
+        top: 0;
+        left: 0;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+      window.print();
+  });
+</script>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_09_25_163123) do
+ActiveRecord::Schema.define(version: 2024_09_27_163420) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -150,7 +150,6 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "code"
-    t.datetime "date"
     t.index ["batch_id"], name: "index_batch_groups_on_batch_id"
     t.index ["packaging_id"], name: "index_batch_groups_on_packaging_id"
     t.index ["product_id"], name: "index_batch_groups_on_product_id"
@@ -226,7 +225,6 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.boolean "supply", default: true
     t.boolean "portals", default: false
     t.boolean "iot", default: false
-    t.boolean "quality_control"
   end
 
   create_table "company_users", id: :serial, force: :cascade do |t|
@@ -484,7 +482,6 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "flow_parameters", default: "{}", null: false
-    t.jsonb "connection_features", default: {}, null: false
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -814,6 +811,8 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.string "printed_by_type"
     t.bigint "printed_by_id"
     t.string "url"
+    t.integer "printer_type", default: 0
+    t.jsonb "printing_attributes", default: "{}", null: false
     t.index ["printed_by_type", "printed_by_id"], name: "index_printers_on_printed_by"
     t.index ["uuid"], name: "index_printers_on_uuid"
   end
@@ -942,15 +941,14 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "operation_id"
-    t.bigint "machine_id"
     t.string "control_agent"
     t.string "comment"
     t.integer "status"
+    t.bigint "operation_id"
+    t.bigint "machine_id"
     t.string "checkable_type"
     t.bigint "checkable_id"
     t.boolean "assigned", default: false
-    t.string "control_type"
     t.index ["checkable_type", "checkable_id"], name: "index_quality_checks_on_checkable"
     t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
     t.index ["operation_id"], name: "index_quality_checks_on_operation_id"

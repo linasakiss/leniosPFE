@@ -274,7 +274,6 @@ GEM
       guard-compat (~> 1.1)
       rspec (>= 2.99.0, < 4.0)
     hashery (2.1.2)
-    heavens_door (0.3.0)
     highline (2.1.0)
     htmlentities (4.3.4)
     i18n (1.12.0)
@@ -680,7 +679,6 @@ DEPENDENCIES
   groupdate
   gs1
   guard-rspec
-  heavens_door
   i18n-tasks (~> 0.9.37)
   image_processing (>= 1.12.2)
   importmap-rails

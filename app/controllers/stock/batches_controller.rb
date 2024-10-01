@@ -29,6 +29,15 @@ module Stock
     end
 
     def print_qr
+      @printer = @batch.printer
+      return render 'print_label' if @printer.local?
+
+      print_with_api
+    end
+
+    private
+
+    def print_with_api
       @url = Printer.find(@batch.printer_id)&.url if @batch.printer_id
 
       if @url
@@ -59,8 +68,6 @@ module Stock
         redirect_to batch_path(@batch), alert: t('.printer_not_found')
       end
     end
-
-    private
 
     def set_batch
       @batch = Batch.find params[:id]

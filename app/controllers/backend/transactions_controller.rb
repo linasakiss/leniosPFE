@@ -106,7 +106,10 @@ module Backend
       CustomPropertyDecorator.new(@transaction.batch)
       @transaction.batch.assign_attributes(batch_params)
       if @transaction.transaction_type == 'in'
-        @transaction.batch.product = @transaction.product if @transaction.batch
+        if @transaction.batch
+          @transaction.batch.product = @transaction.product
+          @transaction.batch.printer_id = @transaction.warehouse.printers.first.id if @transaction.warehouse.printers&.any?
+        end
       else
         @transaction.batch_id = params[:transaction][:batch_id]
       end
