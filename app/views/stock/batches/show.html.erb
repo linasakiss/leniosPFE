@@ -12,12 +12,7 @@
       <% if Quermes.active.last %>
         <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch.label),method: :post, class: 'btn-floating'%>
       <% else %>
-      
-      <% if @batch&.printer %>
         <%= link_to icon('print'), print_qr_batch_path(@batch) , class: 'btn-floating' %>
-      <% end %>
-      
-
       <% end %>
       <%= link_to icon('settings_overscan'), stock_operator_view_path, class: 'btn-floating'%>
     </div>
@@ -157,5 +152,3 @@
     </table>
   </div>
 </div>
-
-

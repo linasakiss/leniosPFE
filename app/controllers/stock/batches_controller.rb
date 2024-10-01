@@ -29,28 +29,7 @@ module Stock
     end
 
     def print_qr
-      @printer = @batch.printer
-      return render 'print_label' if @printer.local?
-
-      print_with_api
-    end
-
-    private
-
-    def print_with_api
-      @url = Printer.find(@batch.transactions.first.warehouse.printers.first.id)&.url if @batch.transactions.first&.warehouse
-      label_data = {
-        "text": {
-          "title": @batch.number.to_s,
-          "greet": @batch.product.name.to_s,
-          "company": 'Powered by Quermes',
-          "qrCode": @batch.details_to_print.to_json,
-          "lines": [
-            { "label": 'Quantity', "value": @batch.quantity },
-            { "label": "Date d'éxpiration", "value": @batch.expiration_date.strftime('%d/%m/%Y') || 'N/A' }
-          ]
-        }
-      }
+      @url = Printer.find(@batch.printer_id)&.url if @batch.printer_id
 
       if @url
         response = Faraday.post(@url) do |req|
@@ -66,6 +45,8 @@ module Stock
         redirect_to batch_path(@batch), alert: t('.printer_not_found')
       end
     end
+
+    private
 
     def set_batch
       @batch = Batch.find params[:id]
