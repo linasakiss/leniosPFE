@@ -28,8 +28,6 @@ module Stock
       @batch = Batch.find params[:id]
     end
 
-
-
     def print_qr
       @url = Printer.find(@batch.transactions.first.warehouse.printers.first.id)&.url if @batch.transactions.first&.warehouse
       label_data = {
