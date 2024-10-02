@@ -3396,7 +3396,7 @@ de:
       index:
         available_batches: Verfügbare Chargen
         unavailable_batches: nicht verfügbare Chargen
-      print_qr:
+      print_with_api:
         an_error_has_been_occured: Es ist ein Fehler aufgetreten
         label_printed_successfully: Etikett erfolgreich gedruckt
         printer_not_found: Printer not found

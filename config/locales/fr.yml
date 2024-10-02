@@ -3396,7 +3396,7 @@ fr:
       index:
         available_batches: Lots disponible
         unavailable_batches: Lots indisponible
-      print_qr:
+      print_with_api:
         an_error_has_been_occured: Une erreur s'est produite
         label_printed_successfully: L'étiquette a été imprimée avec succès
         printer_not_found: Printer not found

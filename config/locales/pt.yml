@@ -3396,9 +3396,9 @@ pt:
       index:
         available_batches: Lotes disponíveis
         unavailable_batches: Lotes não disponíveis
-      print_qr:
-        an_error_has_been_occured: ocorreu um erro
-        label_printed_successfully: etiqueta impressa com sucesso
+      print_with_api:
+        an_error_has_been_occured: Ocorreu um erro
+        label_printed_successfully: Etiqueta impressa com sucesso
         printer_not_found: Printer not found
       show:
         batch_productions: Produções em lote

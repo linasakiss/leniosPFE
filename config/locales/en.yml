@@ -3396,7 +3396,7 @@ en:
       index:
         available_batches: Available Batches
         unavailable_batches: Unavailable Batches
-      print_qr:
+      print_with_api:
         an_error_has_been_occured: An error has been occured
         label_printed_successfully: Label printed successfully
         printer_not_found: Printer not found
