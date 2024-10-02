@@ -67,8 +67,6 @@ module Stock
       end
     end
 
-    private
-
     def set_batch
       @batch = Batch.find params[:id]
     end
