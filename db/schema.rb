@@ -1218,6 +1218,9 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.float "quantity", default: 0.0
     t.float "min_quantity"
     t.float "max_quantity"
+    t.boolean "stock_max_alert_exists", default: false
+    t.boolean "stock_min_alert_exists", default: false
+    t.boolean "dlc_alert_exists", default: false
     t.index ["product_id"], name: "index_warehouses_products_on_product_id"
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end
