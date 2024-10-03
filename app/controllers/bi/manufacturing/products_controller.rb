@@ -4,8 +4,14 @@ module Bi
       include BiHelper
       def index
         @productions = Production.joins(:product).where(products: { is_final_product: true }).filtred_params(params)
-        @product_quantities = @productions.group('products.name', 'products.reference').sum(:quantity)
-        @product_durations = @productions.group('products.name').sum(:duration)
+        @sub_productions = SubProduction.joins(:product).where(products: { is_final_product: true }).filtred_params(params)
+        @productions_product_quantities = @productions.group('products.name', 'products.reference').sum(:quantity)
+        @sub_productions_product_quantities = @sub_productions.group('products.name', 'products.reference').sum(:quantity)
+        @product_quantities = @productions_product_quantities.merge(@sub_productions_product_quantities) { |_key, production_quantities, sub_production_quantities| production_quantities + sub_production_quantities }
+
+        @productions_product_durations = @productions.group('products.name').sum(:duration)
+        @sub_productions_duration = @sub_productions.each_with_object(Hash.new(0)) { |sub, acc| acc[sub.product.name] += sub.duration }
+        @product_durations = @productions_product_durations.merge(@sub_productions_duration) { |_key, productions_duration, sub_productions_duration| productions_duration + sub_productions_duration }
         @product_quantities_percentage = hash_to_percentage(@product_quantities)
         @production_report_selected = Production.find(params[:id]) if params[:id].present?
         @productions_per_date = Production.all.filtred_params(params)
@@ -14,8 +20,14 @@ module Bi
 
       def semi_finished
         @productions = Production.joins(:product).where(products: { is_semi_finished: true }).filtred_params(params)
-        @product_quantities = @productions.group('products.name', 'products.reference').sum(:quantity)
-        @product_durations = @productions.group('products.name').sum(:duration)
+        @sub_productions = SubProduction.joins(:product).where(products: { is_semi_finished: true }).filtred_params(params)
+        @productions_product_quantities = @productions.group('products.name', 'products.reference').sum(:quantity)
+        @sub_productions_product_quantities = @sub_productions.group('products.name', 'products.reference').sum(:quantity)
+        @product_quantities = @productions_product_quantities.merge(@sub_productions_product_quantities) { |_key, production_quantities, sub_production_quantities| production_quantities + sub_production_quantities }
+
+        @productions_product_durations = @productions.group('products.name').sum(:duration)
+        @sub_productions_duration = @sub_productions.each_with_object(Hash.new(0)) { |sub, acc| acc[sub.product.name] += sub.duration }
+        @product_durations = @productions_product_durations.merge(@sub_productions_duration) { |_key, productions_duration, sub_productions_duration| productions_duration + sub_productions_duration }
         @product_quantities_percentage = hash_to_percentage(@product_quantities)
         query_compared_period(false)
       end
