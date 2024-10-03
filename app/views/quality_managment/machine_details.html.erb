@@ -1,0 +1,50 @@
+<%= content_for :container_fluid, true %>
+
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.warehouses.quality_control'), quality_control_qc_production_path %>
+  <%= bc_link @machine.name %>
+<% end %>
+
+<div class="grid grid-rows-6 operator-view gap-2">
+  <div class="panel h-full mb-0 row-span-2 scroll-y">
+    <div class="center-align panel-heading">
+      <h4><%= t('.pending') %></h4>
+    </div>
+    <div class="panel-body">
+      <div class="grid grid-cols-1 lg:grid-cols-6 gap-3">
+          <% @machine.workorders.pending.each do |workorder| %>
+            <span class="col-span-2 rounded-lg pt-2 pr-2 pl-2 pb-2  bg-gray-200 dark:bg-gray-700">
+              <%= render 'pending_workorder', workorder: workorder%>
+            </span>
+          <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="production col s12 l3 xl2 pull-l9 pull-xl10 p-0 row-span-4">
+    <div class="panel h-full">
+      <div class="panel-heading !pb-0 z-0">
+        <div class=" pb-0 center-align">
+          <h4><%= @machine.name %>  <%= "(" + @machine.area.name + ")" if @machine.area %></h4>
+          <small><%= t('.in_production') %></small>
+        </div>
+      </div>
+      <div class="panel-body !pt-0">
+        <br>
+        <div class="row">
+          <div class="text-center">
+            <% @machine.workorders.in_production.each do |workorder| %>
+              <div class="panel pt-6 bg-gray-100">
+                <%= render 'production_workorder', workorder: workorder, user_id: workorder.user&.id, control_type: 1 %>
+              </div>
+            <% end %>
+            <% unless @machine.workorders.in_production.any? %>
+              <%= icon('block' ,'xlarge p-1 grey-text') %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

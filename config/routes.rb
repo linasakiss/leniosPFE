@@ -352,6 +352,29 @@ Rails.application.routes.draw do
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end
 
+    # Quality Control : Module
+    scope module: :quality_managment do
+      namespace :quality_control do
+        get 'qc_production'
+        get 'qc_stock'
+      end
+      resources :machine_details do
+        collection do
+          get 'quality_details/:machine_id', to: 'quality_control#machine_details', as: :quality_details
+          post 'create_quality', to: 'quality_control#create_quality'
+          get 'new_quality_control', to: 'quality_control#new_quality_control'
+          get 'quality_check_report/:quality_defect_id', to: 'quality_control#quality_check_report', as: :quality_check_report
+        end
+      end
+      resources :warehouse_details do
+        collection do
+          get '/:warehouse_id/stock_new_quality_control', to: 'quality_control#stock_new_quality_control', as: :stock_quality
+          get 'quality_check_report/:quality_defect_id', to: 'quality_control#stock_quality_check_report', as: :quality_check_report
+          post 'stock_create_quality', to: 'quality_control#stock_create_quality'
+        end
+      end
+    end
+
     # BI : Module
 
     namespace :bi do

@@ -1,0 +1,49 @@
+<%= turbo_frame_tag 'quality_control_warehouse' do %>
+  <div class="panel-heading ">
+    <h4><%= t('.panel_heading') + ': ' + @quality_defect.name %><span class="badge">total  <%= @report_quality_check.count %></span></h4>
+  </div>
+
+  <div class="panel-body">
+      <table class="highlight centered responsive-table">
+        <% if @quality_defect.quality_defect_type == "conformity" %>
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.report_quality_check.conformity') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.note') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @report_quality_check.each do |qc| %>
+              <tr class="rounded <%= qc.conform ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+                <td class="uppercase font-bold text-white <%= qc.conform ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.conform %></td>
+                <td><%= qc.note.present? ? qc.note : "N/A" %></td>
+                <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
+                <td><%= qc.user.full_name%></td>
+              </tr>
+            <% end %>
+          </tbody>
+        <% else %>
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.report_quality_check.value') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+              <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @report_quality_check.each do |qc| %>
+              <tr class="rounded <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+                <td class="uppercase font-bold text-white <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.value %></td>
+                <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
+                <td><%= qc.user.full_name%></td>
+              </tr>
+            <% end %>
+          </tbody>
+        <% end %>
+      </table>
+  </div>
+  <div class="row align center" ><%= will_paginate @report_quality_check %></div>
+  <%= link_to t('.back'), stock_quality_warehouse_details_path(product_id: params[:product_id], transaction_id: params[:transaction_id], warehouse_id: params[:warehouse_id] ) %>
+<% end %>

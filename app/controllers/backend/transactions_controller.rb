@@ -80,20 +80,19 @@ module Backend
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
       @operation = Operation.find_by(product_id: params[:product_id], operation_type: 'quality_control')
       @operation_quality_control = OperationQualityControl.find_by(operation_id: @operation, quality_defect_id: @quality_defect)
-
-      @report_quality_check = QualityCheck.where(quality_defect_id: params[:quality_defect_id], checkable_type: 'Transaction', checkable_id: params[:checkable_id], assigned: false).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @report_quality_check = QualityCheck.where(quality_defect_id: params[:quality_defect_id], checkable_type: 'Transaction', control_type: '0', checkable_id: params[:checkable_id], assigned: false).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def quality_check_warehouse
       @transaction = Transaction.find(params[:transaction_id])
-      @quality_check = QualityCheck.where(checkable: @transaction, assigned: true).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @quality_check = QualityCheck.where(checkable: @transaction, assigned: true, control_type: '0').order(created_at: :desc).paginate(page: params[:page], per_page: 50)
       @operation = Operation.find_by(product_id: @transaction.product_id, operation_type: 'quality_control')
       return if params[:defect_id].blank?
 
       @selected_defect = QualityDefect.find(params[:defect_id])
       @operation_quality_control = OperationQualityControl.find_by(operation_id: @operation, quality_defect_id: params[:defect_id])
-      @quality_checks_value_type_chart = QualityCheck.where(assigned: true, checkable: @transaction).where.not(value: nil)
-      @quality_checks_conformity_type_chart = QualityCheck.where(assigned: true, checkable: @transaction).group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
+      @quality_checks_value_type_chart = QualityCheck.where(assigned: true, checkable: @transaction, control_type: '0').where.not(value: nil)
+      @quality_checks_conformity_type_chart = QualityCheck.where(assigned: true, checkable: @transaction, control_type: '0').group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
     end
 
     def create
@@ -175,7 +174,7 @@ module Backend
     end
 
     def quality_check_params
-      params.require(:quality_check).permit(:note, :value, :conform, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id)
+      params.require(:quality_check).permit(:note, :value, :conform, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id, :control_type)
     end
 
     def find_transaction

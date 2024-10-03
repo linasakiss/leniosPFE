@@ -17,6 +17,7 @@ module PermissionsHandler
     helper_method :user_has_role_orders?
     helper_method :user_has_role_supply?
     helper_method :user_has_role_portals?
+    helper_method :user_has_role_quality_admin?
     helper_method :user_has_any_of_admin_roles?
   end
 
@@ -81,6 +82,10 @@ module PermissionsHandler
 
   def user_has_role_production_admin?
     user_roles.include?(ROLES[0]) || user_roles.include?('production_admin')
+  end
+
+  def user_has_role_quality_admin?
+    user_roles.include?(ROLES[0]) || user_roles.include?('production') || user_roles.include?('quality_admin')
   end
 
   def user_has_role_orders?

@@ -102,6 +102,7 @@ en:
         name: Name
         ordering: Orders
         portals: Portals
+        quality: Quality
         stock: Stock
         supply: Supply
       consumed_article:
@@ -1303,6 +1304,8 @@ en:
         orders_management: Order management
         portals: PORTALS
         portals_management: Create and configure B2B Shops
+        quality_control: Quality control
+        quality_managment: Quality managment
         stock: INVENTORY
         stock_management: Inventory management
         supply: Supply
@@ -3369,6 +3372,48 @@ en:
       rejected: Rejected order
       your_order: Your order
   printed_by_type: Associated to
+  quality_managment:
+    machine_details:
+      in_production: In production
+      pending: Pending
+    pending_workorder:
+      tooltip:
+        already_produced: Already produced
+        ordered_quantity: Ordered quantity
+    production_workorder:
+      all_part: All parts
+      back: Back
+      quality_submit: Validate Quality
+      tooltip:
+        view_attached_file: View attached file
+      total: Total
+    qc_production:
+      no_workorders: No workorders for this machine
+      qc_production: Production Quality Control
+    qc_stock:
+      no_products: No products for this warehouse
+      qc_stock: Stock Quality Control
+      transcations: transaction(s)
+    quality_check_report:
+      back: Back
+      panel_heading: Panel heading
+    quality_control_stock_form:
+      all_part: All parts
+      back: Back
+      product: Product
+      quality_submit: Validate Quality
+      select_product: Select product
+      select_transaction: Select transaction
+      total: Total
+      transaction: Transaction
+    stock_new_quality_control:
+      quality_control_warehouse: Quality control warehouse
+    stock_quality_check_report:
+      back: Back
+      panel_heading: Quality Check Report
+    tabs_header:
+      quality_production: Production Quality
+      quality_stock: Stock Quality
   required_quantity: Required quantity
   roles:
     administrator: Administrator

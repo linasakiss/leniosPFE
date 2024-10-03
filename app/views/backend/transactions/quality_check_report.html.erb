@@ -1,4 +1,4 @@
-<%= turbo_frame_tag 'quality_control_warehouse' do %> 
+<%= turbo_frame_tag 'quality_control_warehouse' do %>
   <div class="panel-heading ">
     <h4><%= t('.panel_heading') + @quality_defect.name %><span class="badge">total  <%= @report_quality_check.count %></span></h4>
   </div>
@@ -13,7 +13,7 @@
               <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
               <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
             </tr>
-          </thead>              
+          </thead>
           <tbody>
             <% @report_quality_check.each do |qc| %>
               <tr class="rounded <%= qc.conform ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
@@ -31,14 +31,14 @@
               <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
               <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
             </tr>
-          </thead>              
+          </thead>
           <tbody>
             <% @report_quality_check.each do |qc| %>
               <tr class="rounded <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
                 <td class="uppercase font-bold text-white <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.value %></td>
                 <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
                 <td><%= qc.user.full_name%></td>
-              </tr>   
+              </tr>
             <% end %>
           </tbody>
         <% end %>

@@ -19,6 +19,7 @@
               <th><%=t('activerecord.attributes.company_types.name') %></th>
               <th><%=t('activerecord.attributes.company_types.ordering') %></th>
               <th><%=t('activerecord.attributes.company_types.manufacturing') %></th>
+              <th><%=t('activerecord.attributes.company_types.quality') %></th>
               <th><%=t('activerecord.attributes.company_types.iot') %></th>
               <th><%=t('activerecord.attributes.company_types.stock') %></th>
               <th><%=t('activerecord.attributes.company_types.supply') %></th>
@@ -36,8 +37,13 @@
                  </td>
                   <td>
                     <% if company_types.manufacturing == true then %>
-                        <%=icon('check')  %> <% else %> <%= icon('close') %>
-                      <% end %>
+                      <%=icon('check')  %> <% else %> <%= icon('close') %>
+                    <% end %>
+                  </td>
+                  <td>
+                    <% if company_types.quality_control == true then %>
+                      <%=icon('check')  %> <% else %> <%= icon('close') %>
+                    <% end %>
                   </td>
                   <td>
                     <% if company_types.iot == true then %>

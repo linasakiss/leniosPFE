@@ -17,7 +17,6 @@
       </div>
       <%= l(workorder.planned_start_datetime, format: :short) if workorder.planned_start_datetime %>
     </div>
-
     <div class="col-span-5 border-b-2 h-8"></div>
     <div class="text-xs">
       <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto mb-2 mt-4">
@@ -26,10 +25,8 @@
       <%= l(workorder.planned_finish_datetime, format: :short) %>
     </div>
   </div>
-
   <div class="-mt-8 mb-3">
     <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) || workorder.completed? %>
-
       <div class="font-semibold text-center">
         <%= formatted_number workorder.produced_quantity %> / <%= formatted_number workorder.quantity %>
       </div>
@@ -46,13 +43,11 @@
       </div>
     <% end %>
   </div>
-
   <% if @current_company.operator_view_production_performances %>
     <div class="grid md:grid-cols-6 px-2">
       <%= render 'performance_kpis', workorder:  workorder %>
     </div>
   <% end %>
-
   <div class="grid grid-cols-2 mx-auto gap-2">
     <% if workorder.product.picture.attached? %>
       <div class="product-card-image h-32" style="background-image:url('<%= url_for(workorder.product.picture) %>')"></div>
@@ -65,24 +60,18 @@
       <h2 class="text-5xl my-1"><% if workorder.planned_quantity.blank? %><%= formatted_number workorder.remaining %><% else %> <%= formatted_number workorder.planned_quantity %> <% end %></h2>
     </div>
   </div>
-
   <% @last_production = Production.where(machine_id: @machine.id, workorder_id: workorder.id).where('date > ?', Time.zone.now.beginning_of_day - 3.hour).where(status: 2)&.last %>
   <%= turbo_frame_tag 'new_production_increment', data: { controller: 'navigate' } do %>
-
     <% if @current_company.operator_view_increment_feature %> <!-- increment feature -->
       <% if @last_production %> <!-- increment production -->
         <% @quantity_type = @last_production.quantity_type %>
-
         <div class="p-4 flex justify-center items-center ">
           <% if @quantity_type == 'Packaging' %>
             <div class="bg-gray-200 w-max p-4 w-full md:w-auto grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded">
               <%= component :info_caption, attribute: t('packaging_name'), value: @last_production.packaging&.name || 'N/A' %>
-
               <%= render 'packaging_icrement', workorder: workorder %>
             </div>
-
           <% elsif @quantity_type == 'Piece' %>
-
             <div class="bg-gray-200 w-max p-4 w-full md:w-auto grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded">
               <span class="text-2xl text-gray-800"><%= t('activerecord.attributes.production.piece') %></span>
               <%= render 'packaging_icrement', workorder: workorder %>
@@ -97,9 +86,7 @@
           <% end %>
         <% end %>
   <% end %>
-  <% end %> 
-
-
+  <% end %>
   <% if workorder.stopping?  %>
     <div class="alert alert-danger small white-text" role="alert">
       <%= icon('warning') %>
@@ -133,6 +120,7 @@
                 <div class="flex items-center justify-center mt-4">
                   <div class="m-4">
                     <%= form_with(model: QualityCheck.new, url: create_quality_operator_view_path(machine_id: @machine.id)) do |quality_check_field| %>
+                      <%= quality_check_field.hidden_field :control_type, value: 0 %>
                       <div class="quantity-input-block">
                         <div style="display: flex; justify-content: center;">
                           <button class='btn-floating btn-small bg-amber-300 -mt-5 edit-icon' type='button'>
@@ -157,15 +145,14 @@
                           <div style="text-align: center;">
                             <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
                             <br>
-                            <span><%= @conforming_count.where(quality_defect_id: item.quality_defect.id, checkable: workorder).count %></span>
+                            <span><%= @conforming_count.where(quality_defect_id: item.quality_defect.id, checkable: workorder, control_type: '0').count %></span>
                           </div>
                           <div style="text-align: center;">
                             <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
                             <br>
-                            <span><%= @non_conforming_count.where(quality_defect_id: item.quality_defect.id, checkable: workorder).count %></span>
+                            <span><%= @non_conforming_count.where(quality_defect_id: item.quality_defect.id, checkable: workorder, control_type: '0').count %></span>
                           </div>
                         </div>
-
                         <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
                         <%= quality_check_field.hidden_field :checkable_id, value: workorder.id %>
                         <%= quality_check_field.hidden_field :checkable_type, value: 'Workorder' %>
@@ -182,6 +169,7 @@
                 </div>
               <% elsif item.quality_defect.quality_defect_type == "value"%>
                 <%= form_with(model: QualityCheck.new, url: create_quality_operator_view_path(machine_id: @machine.id)) do |quality_check_field| %>
+                  <%= quality_check_field.hidden_field :control_type, value: 0 %>
                   <div class="flex pt-5">
                     <div class="input-field">
                       <%= quality_check_field.label :value, action:"active" %>
@@ -190,12 +178,11 @@
                     <div class="pt-10 pl-4 font-semibold"><%= item.unit %></div>
                   </div>
                   <div class="font-medium bg-blue-600 -mx-4 py-1 text-gray-50">
-                    <%= t('.total') %><%= @value_count.where(quality_defect_id: item.quality_defect.id, checkable: workorder).count %>
+                    <%= t('.total') %><%= @value_count.where(quality_defect_id: item.quality_defect.id, checkable: workorder, control_type: '0').count %>
                   </div>
                   <div class="input-field ">
                     <%= quality_check_field.submit "submit", class: 'btn' %>
                   </div>
-
                   <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
                   <%= quality_check_field.hidden_field :checkable_id, value: workorder.id %>
                   <%= quality_check_field.hidden_field :checkable_type, value: 'Workorder' %>
@@ -210,7 +197,7 @@
                 <% end %>
               <% end %>
             </div>
-          </div>  
+          </div>
         <% end %>
       <% end %>
     </div>
@@ -228,20 +215,15 @@
       <% if @current_company.tracaebility_feature %>
         <%= link_to icon('add'), add_batches_manufacturing_workorder_path(workorder, machine_id: workorder.machine) , class: 'btn-floating tooltipped ', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
       <%end%>
-
   </div>
   <!-- Modal Structure -->
   <div id="modal1" class="modal">
     <div class="modal-content">
-
-
       <% bom = workorder.bom || workorder.product.default_bom %>
-
       <div class="flex">
         <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: workorder.product.name %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: bom&.name %>
       </div>
-
       <% bom&.associations&.order(created_at: :asc)&.includes(:component)&.each do |association|%>
         <div class="grid grid-cols-1">
           <div class="w-min inline-flex items-center bg-white dark:!bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">

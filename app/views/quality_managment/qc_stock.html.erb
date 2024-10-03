@@ -1,0 +1,44 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('.qc_stock') %>
+<% end %>
+<%= render 'tabs_header' %>
+
+<div class="panel">
+  <div class="panel-body md:grid-cols-2 lg-grid-cols-2 grid grid-cols-1 gap-4">
+    <% @warehouses.each do | wh | %>
+      <div class="bg-gray-100 rounded-lg shadow-lg md:w-full dark:bg-gray-900 z-10 mr-6 grid grid-rows-8">
+        <div class=" bg-blue-700 rounded-lg shadow-lg md:w-full h-12 dark:bg-gray-800 z-10 justify-center pt-3 text-center flex dark:text-l dark:font-bold row-span-2 text-xl font-bold">
+          <%= link_to wh.name, warehouse_path(wh), style: "color: white;"%>
+        </div>
+        <div class="mt-2 gap-2 grid scroll-y h-32 row-span-4">
+          <% if wh.products.any? %>
+            <% wh.products.each do | product | %>
+              <div class="grid grid-cols-4 text-center w-full m-auto">
+                <span class="dark:bg-gray-700 bg-gray-400 w-2/3 pl-2 pr-2 text-white rounded-full h-6 ml-3 flex justify-center items-center overflow-hidden text-ellipsis whitespace-nowrap ">
+                  <%= link_to product.name, product_path(product), style: "color: white; max-width: 100%;" %>
+                </span>
+                <div class="col-span-2">
+                  <span class="text-xl font-bold"><%= formatted_number WarehousesProduct.where(warehouse_id: wh.id).last.quantity %></span>
+                </div>
+                <div class="col-span-1">
+                  <span class="text-xl font-bold"><%= formatted_number product.transactions.count%> <%= t('.transcations') %> </span>
+                </div>
+              </div>
+            <% end %>
+          <% else %>
+            <div class="text-center">
+              <%= t('.no_products') %>
+              <br><br>
+            </div>
+          <% end %>
+        </div>
+        <% if wh.products.any? %>
+          <div class="m-auto mt-2 w-fit row-span-2 mb-2">
+            <%= link_to icon('fact_check'), stock_quality_warehouse_details_path(warehouse_id: wh), class: 'waves-effect waves-light btn orange accent-3' %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

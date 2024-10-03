@@ -1,0 +1,15 @@
+<div class="main">
+  <span class="left font-bold"><%= workorder.product.name %></span>
+  <span class="right text-blue-500"><b><%= formatted_number workorder.remaining  %></b></span>
+  <div class="progress" style="margin:0.5rem 0 0.2rem 0">
+      <div class="determinate" style="width: <%= workorder.produced_quantity.percent_of(workorder.quantity) %>%"></div>
+  </div>
+  <div class="right">
+    <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.tooltip.already_produced') %>"><%= formatted_number workorder.produced_quantity %></span> /
+    <span class="tooltipped" data-position="right" data-tooltip="<%= t('.tooltip.ordered_quantity') %>"><%= formatted_number workorder.quantity %></span>
+  </div>
+  <small><%= workorder.user&.full_name %></small>
+  <br>
+  <small><%= workorder.order.customized_number %></small>
+  <span class="duedate rounded-lg <%= duedate_to_color(workorder.order.duedate) %>"> <%= l(workorder.order.duedate, format: '%d %b') %> </span>
+</div>

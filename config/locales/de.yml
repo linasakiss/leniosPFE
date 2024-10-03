@@ -102,6 +102,7 @@ de:
         name: Name
         ordering: Bestellungen
         portals: Portale
+        quality: Qualität
         stock: Lagerbestand
         supply: Einkauf
       consumed_article:
@@ -1303,6 +1304,8 @@ de:
         orders_management: Auftragsverwaltung
         portals: PORTALE
         portals_management: B2B Shops erstellen und konfigurieren
+        quality_control: Qualitätskontrolle
+        quality_managment: Verwaltung der Qualität
         stock: LAGERBESTAND
         stock_management: Lagerverwaltung
         supply: EINKAUF
@@ -3369,6 +3372,48 @@ de:
       rejected: Bestellung abgelehnt
       your_order: Ihre Bestellung
   printed_by_type: Verbunden mit
+  quality_managment:
+    machine_details:
+      in_production: In der Produktion
+      pending: Anhängig
+    pending_workorder:
+      tooltip:
+        already_produced: Bereits produziert
+        ordered_quantity: Bestellte Menge
+    production_workorder:
+      all_part: Alle Teile
+      back: Zurück
+      quality_submit: Qualität einreichen
+      tooltip:
+        view_attached_file: Angehängte Datei anzeigen
+      total: Insgesamt
+    qc_production:
+      no_workorders: Keine Arbeitsaufträge
+      qc_production: Qualitätskontrolle Produktion
+    qc_stock:
+      no_products: Keine Produkte
+      qc_stock: Qualitätskontrolle der Bestände
+      transcations: Übergänge
+    quality_check_report:
+      back: Zurück
+      panel_heading: Überschrift des Panels
+    quality_control_stock_form:
+      all_part: Alle Teile
+      back: Zurück
+      product: Produkt
+      quality_submit: Qualität einreichen
+      select_product: Produkt auswählen
+      select_transaction: Transaktion auswählen
+      total: Insgesamt
+      transaction: Transaktion
+    stock_new_quality_control:
+      quality_control_warehouse: Lager für Qualitätskontrolle
+    stock_quality_check_report:
+      back: zurück
+      panel_heading: Bericht über die Qualitätskontrolle
+    tabs_header:
+      quality_production: Qualität der Produktion
+      quality_stock: Qualitätsbestand
   required_quantity: Erforderliche Menge
   roles:
     administrator: Administrator

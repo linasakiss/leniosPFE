@@ -17,6 +17,7 @@ class CompanyType < ApplicationRecord
   def roles_module_mapping
     {
       production_admin: 'manufacturing',
+      quality_admin: 'quality_control',
       orders_admin: 'ordering',
       stock_admin: 'stock',
       production: 'manufacturing',

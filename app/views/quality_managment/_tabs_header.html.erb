@@ -1,0 +1,10 @@
+<div class="mb-4">
+  <ul class="text-base font-medium text-center text-gray-500 rounded-lg divide-x divide-gray-200 shadow flex dark:divide-gray-700 dark:text-gray-400">
+    <li class="w-full">
+      <%= link_to  t('.quality_production'), quality_control_qc_production_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold #{' !bg-blue-600 !text-white' if params[:action] == 'qc_production' }" %>
+    </li>
+    <li class="w-full">
+      <%= link_to  t('.quality_stock'), quality_control_qc_stock_path, class: "inline-block p-4 w-full  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold #{' !bg-blue-600 !text-white' if params[:action] == 'qc_stock' }" %>
+    </li>
+  </ul>
+</div>

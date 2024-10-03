@@ -29,6 +29,12 @@
               <dd>Stock</dd>
           </dl>
           <dl class="info-caption col s12 m6 l3">
+          <dt><% if @company_type.quality_control == true then %>
+              <%= icon('check')  %> <% else %> <%= icon('close') %>
+              <% end %></dt>
+            <dd>Quality Control</dd>
+          </dl>
+          <dl class="info-caption col s12 m6 l3">
               <dt><% if @company_type.ordering == true then %>
                   <%= icon('check')  %> <% else %> <%= icon('close') %>
                 <% end %></dt>

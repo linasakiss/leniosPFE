@@ -1,0 +1,14 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.warehouses.quality_control'), quality_control_qc_stock_path %>
+  <%= bc_link @warehouse.name, stock_quality_warehouse_details_path(warehouse_id: @warehouse.id) %>
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.quality_control_warehouse')%> </h4>
+  </div>
+  <div class="panel-body">
+    <%= render 'quality_control_stock_form', transaction: @transaction,transaction_type: @transaction_type, warehouse: @warehouse, order_id: @order_id %>
+  </div>
+</div>

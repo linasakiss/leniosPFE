@@ -102,6 +102,7 @@ pt:
         name: Sobrenome
         ordering: Encomendas
         portals: Portais
+        quality: Qualidade
         stock: Ações
         supply: Fornecer
       consumed_article:
@@ -1303,6 +1304,8 @@ pt:
         orders_management: Gerenciamento de Encomendas
         portals: PORTAIS
         portals_management: Criar e configurar lojas B2B
+        quality_control: Controlo de qualidade
+        quality_managment: Gestão da qualidade
         stock: ESTOQUE
         stock_management: Gestão de inventário
         supply: Fornecer
@@ -3369,6 +3372,48 @@ pt:
       rejected: Pedido rejeitado
       your_order: Seu pedido
   printed_by_type: Associado a
+  quality_managment:
+    machine_details:
+      in_production: Em produção
+      pending: Pendente
+    pending_workorder:
+      tooltip:
+        already_produced: Já produzido
+        ordered_quantity: Quantidade encomendada
+    production_workorder:
+      all_part: Todas as peças
+      back: Voltar
+      quality_submit: Apresentação da qualidade
+      tooltip:
+        view_attached_file: Ver ficheiro anexo
+      total: Total
+    qc_production:
+      no_workorders: Sem ordens de serviço
+      qc_production: Produção Qc
+    qc_stock:
+      no_products: Nenhum produto
+      qc_stock: Estoque Qc
+      transcations: Transacçõe(s)
+    quality_check_report:
+      back: Voltar
+      panel_heading: Panel heading
+    quality_control_stock_form:
+      all_part: Todas as peças
+      back: Voltar
+      product: Produto
+      quality_submit: Apresentação da qualidade
+      select_product: Selecionar produto
+      select_transaction: Selecionar transação
+      total: Total
+      transaction: Transação
+    stock_new_quality_control:
+      quality_control_warehouse: Armazém de controlo de qualidade
+    stock_quality_check_report:
+      back: Voltar
+      panel_heading: Relatório de controlo de qualidade
+    tabs_header:
+      quality_production: Produção de qualidade
+      quality_stock: Stock de qualidade
   required_quantity: Quantidade requerida
   roles:
     administrator: Administrador

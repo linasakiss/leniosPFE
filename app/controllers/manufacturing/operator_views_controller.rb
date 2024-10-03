@@ -27,9 +27,9 @@ module Manufacturing
         end
       end
 
-      @conforming_count = QualityCheck.where(conform: true, production_id: nil)
-      @non_conforming_count = QualityCheck.where(conform: false, production_id: nil)
-      @value_count = QualityCheck.where(note: nil, production_id: nil)
+      @conforming_count = QualityCheck.where(conform: true, production_id: nil, control_type: '0')
+      @non_conforming_count = QualityCheck.where(conform: false, production_id: nil, control_type: '0')
+      @value_count = QualityCheck.where(note: nil, production_id: nil, control_type: '0')
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @oee = Oee::Calculation.new(@current_company, @machine, oee_params)
     end
@@ -64,8 +64,7 @@ module Manufacturing
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
       @operation_quality_control = OperationQualityControl.find_by(operation_id: params[:operation_id], quality_defect_id: @quality_defect)
       @product_name = Workorder.find(params[:checkable]).product.name
-
-      @report_quality_check = QualityCheck.where(machine_id: params[:machine_id], checkable: params[:checkable], quality_defect_id: params[:quality_defect_id], production_id: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @report_quality_check = QualityCheck.where(machine_id: params[:machine_id], checkable: params[:checkable], quality_defect_id: params[:quality_defect_id], production_id: nil, control_type: '0').order(created_at: :desc).paginate(page: params[:page], per_page: 50)
     end
 
     def add_packaging
@@ -371,7 +370,7 @@ module Manufacturing
     end
 
     def quality_check_params
-      params.require(:quality_check).permit(:note, :value, :conform, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id)
+      params.require(:quality_check).permit(:note, :value, :conform, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id, :control_type)
     end
 
     def create_default_warehouse_transaction(batch, packaging)

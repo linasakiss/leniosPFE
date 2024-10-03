@@ -6,6 +6,7 @@ class QualityCheck < ApplicationRecord
   belongs_to :machine, optional: true
   belongs_to :user
   belongs_to :production, optional: true
+  enum control_types: { auto_control: 0, quality_agent: 1 }
 
   def self.filtred_params(params)
     result = self

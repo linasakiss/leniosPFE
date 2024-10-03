@@ -95,6 +95,20 @@
     </div>
   <% end %>
 
+  <% if @current_company.company_type.quality_control && user_has_role_quality_admin? %>
+    <div class="col s12 m6 xl4">
+      <%= link_to quality_control_qc_production_path do %>
+        <div class="card bivision-border hoverable module-card video-bg-color">
+          <div class="card-image video-bg-color bivision-border">
+            <%= video_tag 'animations/Team.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
+          </div>
+          <span class="card-title"><%= t('.quality_control') %></span>
+          <p class="subtitle"><%= t('.quality_managment') %></p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
   <% if @current_company.company_type.customer? %>
     <div class="col s12 m6 xl8">
       <%= render 'foreign_portals' %>
