@@ -9,6 +9,7 @@
 # migrations use external dependencies or application code.
 #
 # It's strongly recommended that you check this file into your version control system.
+
 ActiveRecord::Schema.define(version: 2024_09_25_163123) do
 
   # These are extensions that must be enabled in order to support this database
@@ -955,15 +956,15 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "operation_id"
+    t.bigint "machine_id"
     t.string "control_agent"
     t.string "comment"
     t.integer "status"
-    t.bigint "operation_id"
-    t.bigint "machine_id"
     t.string "checkable_type"
     t.bigint "checkable_id"
-    t.boolean "assigned", default: false
     t.string "control_type"
+    t.boolean "assigned", default: false
     t.index ["checkable_type", "checkable_id"], name: "index_quality_checks_on_checkable"
     t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
     t.index ["operation_id"], name: "index_quality_checks_on_operation_id"
