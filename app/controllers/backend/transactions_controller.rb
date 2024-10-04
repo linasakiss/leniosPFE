@@ -190,7 +190,7 @@ module Backend
       @order_id = params[:order_id] if params[:order_id]
       @transaction_type = params[:type] if params[:type]
       @warehouse = Warehouse.find(params[:warehouse_id]) if params[:warehouse_id]
-      @product = Product.find(params[:product_id]) if params[:product_id]
+      @product = Product.find(params[:product_id]) if params[:product_id].present?
     end
 
     def set_transaction_by_product
