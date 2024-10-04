@@ -699,6 +699,28 @@ pt:
         add_subscription: Adicionar assinatura
   auto_generate_subworkorders: Geração automática de ordens de trabalho parciais
   backend:
+    alerts:
+      create:
+        Alerts were successfully created: Os alertas foram criados com êxito
+        must be selected: Deve ser selecionado
+      form:
+        add_alert: Adicionar alerta
+        cancel: Cancelar
+      index:
+        activated: Ativado
+        add_alert: Adicionar alerta
+        alert_type: Tipo de alerta
+        alerts: Alertas
+        confirmation_message: Alerta eliminado com êxito
+        delete: Eliminar
+        edit: Editar
+        max_value: Valor máximo
+        min_value: Valor mínimo
+        sensors: Sensores
+        threshold: hora de alerta
+        users: Utilizadores
+      update:
+        Alert was successfully updated: O alerta foi atualizado com êxito
     apps:
       create:
         notice: Aplicativo criado com sucesso
@@ -821,10 +843,12 @@ pt:
       update:
         bom_updated: a lista de materiais foi actualizada com êxito
     breadcrumb:
+      add_alert: Add alert
       add_packaging: Adicionar embalagem
       add_printer: Adicionar impressora
       add_scale: Adicionar escala
       add_sensor: Adicionar sensor
+      alert_list: Alert list
       app:
         edit: Editar
         index: Lista de aplicativos
@@ -2380,6 +2404,7 @@ pt:
       who_are_we: Quem somos nós?
     navs:
       configuration_nav:
+        alerts: Alerts
         apps: Integrações / Aplicativos
         company: Configuração da empresa
         system_locks: Bloqueios de processo
@@ -3090,6 +3115,17 @@ pt:
       view_product_details: Ver detalhes do produto
       we_would_like_to_inform_you: Gostaríamos de o informar
   notify_user_mailer:
+    alert_notification:
+      alert_type: Tipo de alerta
+      an_alert_has_been_triggered_for_a_sensor_with_the_following_details: Foi acionado um alerta para um sensor com os seguintes detalhes
+      cordially: Cordialmente
+      dear: Caro
+      leanios: Leanios
+      max_value: Valor máximo
+      min_value: Valor mínimo
+      please_take_the_necessary_actions: Por favor, tome as medidas necessárias
+      sensor_alert_notification: Notificação de alerta do sensor
+      the_user: O utilizador
     pending_user:
       administrator: Administrador
       cordially: Cordialmente

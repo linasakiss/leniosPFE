@@ -23,10 +23,12 @@ class GenerateBarcodeBatch < ApplicationService
     png.xdim = xdim
     png.height = height
     barcode_image = png.to_png
+    png = Barby::PngOutputter.new(barcode).to_png
 
     image_name = SecureRandom.hex
     file_path = "tmp/#{image_name}.png"
     IO.binwrite(file_path, barcode_image)
+    IO.binwrite(file_path, png.to_s)
 
     image = MiniMagick::Image.open(file_path)
 
@@ -35,6 +37,7 @@ class GenerateBarcodeBatch < ApplicationService
     image.resize "#{final_width}x#{final_height}"
 
     final_image_path = "tmp/#{image_name}_with_text.png"
+
     image.write(final_image_path)
 
     @batch.barcode.attach(io: File.open(final_image_path), filename: "#{image_name}_with_text.png")

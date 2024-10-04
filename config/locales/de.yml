@@ -699,6 +699,28 @@ de:
         add_subscription: Abonnement hinzufügen
   auto_generate_subworkorders: Automatische Generierung von Unteraufträgen
   backend:
+    alerts:
+      create:
+        Alerts were successfully created: Warnungen wurden erfolgreich erstellt
+        must be selected: Muss ausgewählt werden
+      form:
+        add_alert: Alarm hinzufügen
+        cancel: Abbrechen
+      index:
+        activated: Aktiviert
+        add_alert: Alarm hinzufügen
+        alert_type: Art der Warnung
+        alerts: Warnmeldungen
+        confirmation_message: Warnung Erfolgreich gelöscht
+        delete: Warnung löschen
+        edit: Bearbeiten
+        max_value: Maximaler Wert
+        min_value: Minimaler Wert
+        sensors: Sensoren
+        threshold: Alarmzeit
+        users: Benutzer
+      update:
+        Alert was successfully updated: Warnung wurde erfolgreich aktualisiert
     apps:
       create:
         notice: Anwendung erfolgreich erstellt
@@ -821,10 +843,12 @@ de:
       update:
         bom_updated: Die Stückliste wurde erfolgreich aktualisiert
     breadcrumb:
+      add_alert: Add alert
       add_packaging: Verpackung hinzufügen
       add_printer: Drucker hinzufügen
       add_scale: Skala hinzufügen
       add_sensor: Sensor hinzufügen
+      alert_list: Alert list
       app:
         edit: Bearbeiten
         index: Liste der Anwendungen
@@ -2380,6 +2404,7 @@ de:
       who_are_we: Wer wir sind
     navs:
       configuration_nav:
+        alerts: Alerts
         apps: Integrationen / Apps
         company: Konfiguration des Unternehmens
         system_locks: Prozesssperren
@@ -3090,6 +3115,17 @@ de:
       view_product_details: Details zum Produkt anzeigen
       we_would_like_to_inform_you: Wir möchten Sie informieren
   notify_user_mailer:
+    alert_notification:
+      alert_type: Art der Warnung
+      an_alert_has_been_triggered_for_a_sensor_with_the_following_details: Für einen Sensor mit den folgenden Details wurde ein Alarm ausgelöst
+      cordially: Herzlichst
+      dear: Liebe
+      leanios: Leanios
+      max_value: Maximaler Wert
+      min_value: Minimaler Wert
+      please_take_the_necessary_actions: Bitte ergreifen Sie die erforderlichen Maßnahmen
+      sensor_alert_notification: Sensoralarm-Benachrichtigung
+      the_user: Der Benutzer
     pending_user:
       administrator: Administrator
       cordially: Grüße

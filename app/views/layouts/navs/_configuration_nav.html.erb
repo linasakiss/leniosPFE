@@ -9,4 +9,5 @@
     <li class="<%= 'active' if controller_name == 'apps' || controller_name == 'integrations' %>"><%= link_to integrations_path do %><i class="material-icons">settings_applications</i><%= t('.apps') %></a><% end %></li>
     <li class="<%= 'active' if (controller_name == 'system_locks' ) %>"><%= link_to system_locks_path do %> <%= icon 'lock' %> <%= t('.system_locks')%><% end %></li>
   <% end %>
+    <li class="<%= 'active' if controller_name == 'alerts' %>"><%= link_to alerts_path do %><i class="material-icons">notification_important</i><%= t('.alerts') %></a><% end %></li>
 </ul>

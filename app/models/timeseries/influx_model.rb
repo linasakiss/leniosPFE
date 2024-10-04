@@ -34,7 +34,7 @@ module Timeseries
     end
 
     def name
-      raise 'undefined name for point'
+      'sensor_data'
     end
 
     def valid?(data)

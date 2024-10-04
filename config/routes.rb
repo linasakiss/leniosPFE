@@ -275,6 +275,8 @@ Rails.application.routes.draw do
         end
       end
 
+      resources :alerts
+
       resources :products do
         resources :associations, except: %i[index show]
 

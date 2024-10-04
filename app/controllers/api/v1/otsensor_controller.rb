@@ -4,6 +4,14 @@ module Api
       def create
         ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
         if ot_sensor.create(point_params.to_h)
+          sensor = Sensor.find_by(id: point_params[:id])
+
+          render json: { errors: ['Sensor not found or no alert configured'] }, status: :not_found and return unless sensor&.alerts&.exists?
+
+          value = point_params[:v].to_f
+          t = point_params[:t].present? ? Time.zone.parse(point_params[:t]) : Time.current
+          sensor.check_alerts_and_notify(value, t)
+
           render json: true, status: :ok
         else
           render json: { errors: ot_sensor.errors.full_messages }, status: :unprocessable_entity

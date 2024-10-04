@@ -699,6 +699,28 @@ en:
         add_subscription: Add Subscription
   auto_generate_subworkorders: Auto generate subworkorders
   backend:
+    alerts:
+      create:
+        Alerts were successfully created: Alerts were successfully created
+        must be selected: Must be selected
+      form:
+        add_alert: Add alert
+        cancel: Cancel
+      index:
+        activated: Activated
+        add_alert: Add alert
+        alert_type: Alert type
+        alerts: Alerts
+        confirmation_message: Alert Deleted Successfully
+        delete: Delete
+        edit: Edit
+        max_value: Max value
+        min_value: Min value
+        sensors: Sensors
+        threshold: alert time
+        users: Users
+      update:
+        Alert was successfully updated: Alert was successfully updated
     apps:
       create:
         notice: Application created successfully
@@ -821,10 +843,12 @@ en:
       update:
         bom_updated: the Bill Of Material has been updated successfully
     breadcrumb:
+      add_alert: Add alert
       add_packaging: Add Packaging
       add_printer: Add printer
       add_scale: Add scale
       add_sensor: add sensor
+      alert_list: Alert list
       app:
         edit: Edit
         index: List of apps
@@ -2380,6 +2404,7 @@ en:
       who_are_we: Who are we?
     navs:
       configuration_nav:
+        alerts: Alerts
         apps: Integrations / Apps
         company: Company Setup
         system_locks: Process Locks
@@ -3090,6 +3115,17 @@ en:
       view_product_details: View product details
       we_would_like_to_inform_you: We would like to inform you
   notify_user_mailer:
+    alert_notification:
+      alert_type: Alert type
+      an_alert_has_been_triggered_for_a_sensor_with_the_following_details: An alert has been triggered for a sensor with the following details
+      cordially: Cordially
+      dear: Dear
+      leanios: Leanios
+      max_value: Max value
+      min_value: Min value
+      please_take_the_necessary_actions: Please take the necessary actions
+      sensor_alert_notification: Sensor alert notification
+      the_user: The user
     pending_user:
       administrator: Administrator
       cordially: Cordially

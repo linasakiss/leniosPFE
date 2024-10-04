@@ -109,7 +109,6 @@ module Backend
           @transaction.batch.product = @transaction.product
           @transaction.batch.printer_id = @transaction.warehouse.printers.first.id if @transaction.warehouse.printers&.any?
         end
-
         @transaction.batch.product = @transaction.product if @transaction.batch
       else
         @transaction.batch_id = params[:transaction][:batch_id]

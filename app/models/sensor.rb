@@ -7,6 +7,8 @@ class Sensor < ApplicationRecord
   SENSOR_TYPES = %w[general good_parts bad_parts all].freeze
 
   belongs_to :machine
+  has_many :alerts, as: :alertable, dependent: :nullify, inverse_of: :alertable
+
   validates :name, presence: true
   validates :type, presence: true, inclusion: { in: TYPES }
   validates :machine_id, presence: true, numericality: { only_integer: true }
@@ -19,6 +21,18 @@ class Sensor < ApplicationRecord
 
   store_attributes :configs do
     unit String, default: ''
+  end
+
+  def check_alerts_and_notify(value, timestamp)
+    alerts.each do |alert|
+      next unless alert.activated
+
+      # Fetch points from the threshold window: timestamp - 10 minutes to timestamp
+      points_out_of_range = check_points_out_of_range(value, timestamp, alert)
+
+      # Notify users only if all points in the 10-minute window are out of range
+      notify_users(alert) if points_out_of_range
+    end
   end
 
   def self.filtred_params(params)
@@ -37,6 +51,43 @@ class Sensor < ApplicationRecord
       find_by(id: identifier)
     else
       find_by(reference: identifier.to_s)
+    end
+  end
+
+  private
+
+  def check_points_out_of_range(_current_value, timestamp, alert)
+    influx_model = Timeseries::InfluxModel.new(@company_subdomain)
+
+    # Define the time window based on the 'timestamp' sent by the sensor
+    threshold = alert.threshold.minutes
+    since = timestamp - threshold
+    till = timestamp
+
+    points = influx_model.where_data(since, till, { 'id' => id }) || []
+
+    # Ensure that all points in the window are out of range, using `out_of_range?` method
+    points.all? do |point|
+      value = point[:v].to_f
+      out_of_range?(value, alert)
+    end
+  end
+
+  # Check if a single point is out of range based on alert thresholds
+  # Must be either above max_value or below min_value to be considered out of range
+  def out_of_range?(value, alert)
+    return true if alert.max_value.present? && value > alert.max_value
+    return true if alert.min_value.present? && value < alert.min_value
+
+    false
+  end
+
+  def notify_users(alert)
+    alert.notified_user_ids.compact.each do |user_id|
+      user = User.find_by(id: user_id)
+      if user
+        DeviseNotificationJob.new(NotifyUserMailer, :alert_notification, user, alert).perform
+      end
     end
   end
 end

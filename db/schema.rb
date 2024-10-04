@@ -9,7 +9,6 @@
 # migrations use external dependencies or application code.
 #
 # It's strongly recommended that you check this file into your version control system.
-
 ActiveRecord::Schema.define(version: 2024_09_25_163123) do
 
   # These are extensions that must be enabled in order to support this database
@@ -66,6 +65,20 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.index ["email"], name: "index_adminusers_on_email", unique: true
     t.index ["reset_password_token"], name: "index_adminusers_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_adminusers_on_unlock_token", unique: true
+  end
+
+  create_table "alerts", force: :cascade do |t|
+    t.integer "max_value"
+    t.integer "min_value"
+    t.integer "threshold"
+    t.string "alert_type"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "alertable_type"
+    t.bigint "alertable_id"
+    t.integer "notified_user_ids", default: [], array: true
+    t.boolean "activated"
+    t.index ["alertable_type", "alertable_id"], name: "index_alerts_on_alertable"
   end
 
   create_table "allocated_products", force: :cascade do |t|
@@ -942,11 +955,11 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "operation_id"
-    t.bigint "machine_id"
     t.string "control_agent"
     t.string "comment"
     t.integer "status"
+    t.bigint "operation_id"
+    t.bigint "machine_id"
     t.string "checkable_type"
     t.bigint "checkable_id"
     t.boolean "assigned", default: false
