@@ -2779,13 +2779,15 @@ fr:
       form_control_agent:
         Quality_control_validation: Validation du contrôle qualité
         back: Retour
-        choose_collaborator: Choisir un agent de qualité
         comment: 'Commentaire:'
+        reject_button: Rejeter le rapport
+        validate_button: Valider le rapport
       form_production_report_validation:
-        choose_validation_agent: Choix de l'agent de validation
         close: fermer
         comment: Commentaire
-        non_valide: Non valide
+        non_valide: Invalide
+        reject_button: Rejeter le rapport
+        validate_button: Valider le rapport
         valide: Valide
       index:
         add_production: Ajouter une Production
@@ -2798,7 +2800,7 @@ fr:
         comment: 'Commentaire:'
         conform: Conformity
         control_agent_name: 'Control agent name:'
-        rapport_non_valide: Rapport qualité non valide
+        rapport_non_valide: Rapport qualité Invalide
         rapport_valide: Rapport qualité valide
         title: Contrôle de la qualité
         value: Valeur
@@ -2817,7 +2819,7 @@ fr:
         history: Historique
         last_operation: Dernière opération
         machine_panel: Équipe / Temps Opératoire
-        non_valide: Non valide
+        non_valide: Invalide
         panel_heading: Rapport de Production
         performances_panel: Performances
         production_report_validation: Valider le rapport de production

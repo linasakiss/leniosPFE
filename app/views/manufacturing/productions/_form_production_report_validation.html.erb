@@ -4,34 +4,34 @@
   </div>
   <% if @production.report_status == 1 %>
     <div class="absolute right-10 top-4 p-2 text-white font-bold bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
-        BATCH <%= t('.valide') %> # <%= @production.batch_number %>
+      <%= t('.valide') %> # <%= @production.batch_number %>
     </div>
   <% elsif @production.report_status == 0 %>        
     <div class="absolute right-10 top-4 p-2 text-white font-bold bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
-      BATCH <%= t('.non_valide') %> # <%= @production.batch_number %>
+      <%= t('.non_valide') %> # <%= @production.batch_number %>
     </div>
   <% else %>
     <div class="absolute right-10 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg">
-      BATCH # <%= @production.batch_number %>
+      # <%= @production.batch_number %>
     </div>
   <% end %> 
   <%= form_with model: @production, url: create_form_production_report_validation_production_path(@production), method: :post do |f| %>
-      <div class="input-field col s12 m3">
-        <%= f.collection_select :validation_agent_id, @users, :id, :full_name, { prompt: t('.choose_validation_agent') }, class: 'text-lg', required: true %>
-      </div>
-
       <div class="input-field col s12 m5">
         <%= f.label t('.comment') %>
         <%= f.text_field :comment %>
       </div>
 
-      <button class="btn-floating green" name="validate_button">
-        <i class="material-icons">check</i>
+      <button class="waves-effect btn accent-4 green" name="validate_button">
+        <i class="material-icons left">check</i>
+        <%= t('.validate_button') %>
       </button>
 
-      <button class="btn-floating red" name="reject_button">
-        <i class="material-icons">close</i>
+      <button class="waves-effect btn red accent-3" name="reject_button">
+        <i class="material-icons left">close</i>
+        <%= t('.reject_button') %>
       </button>
+
+      <%= f.hidden_field :validation_agent_id, value: current_user&.id %>
   <% end %>
 </div>
 

@@ -2779,13 +2779,15 @@ pt:
       form_control_agent:
         Quality_control_validation: Validação do controlo de qualidade
         back: voltar
-        choose_collaborator: Selecionar o agente de qualidade
         comment: 'Comentário:'
+        reject_button: Rejeitar o relatório
+        validate_button: Validar o relatório
       form_production_report_validation:
-        choose_validation_agent: Selecionar agente de validação
         close: Fechar
         comment: Comentar
         non_valide: Não válido
+        reject_button: Rejeitar o relatório
+        validate_button: Validar o relatório
         valide: Válido
       index:
         add_production: Adicionar produção

@@ -29,8 +29,8 @@
     <h4><%= t('.panel_heading') %> </h4>
     <% if @production.report_status == 1 && @current_company.production_report_validation_feature %>
       <div class="leanios-dropdown">
-        <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
-            BATCH <%= t('.valide') %> # <%= @production.batch_number %>
+        <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-green-500 to-green-600 rounded-lg font-bold">
+           <%= t('.valide') %> # <%= @production.batch_number %>
         </div>
 
         <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
@@ -43,8 +43,8 @@
       </div>
     <% elsif @production.report_status == 0 && @current_company.production_report_validation_feature %>
       <div class="leanios-dropdown">
-        <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
-          BATCH <%= t('.non_valide') %> # <%= @production.batch_number %>
+        <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-red-500 to-red-600 rounded-lg font-bold">
+         <%= t('.non_valide') %> # <%= @production.batch_number %>
         </div>
 
         <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
@@ -56,8 +56,8 @@
         </div>
       </div>
     <% else %>
-      <div class="absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg">
-        BATCH # <%= @production.batch_number %>
+      <div class="absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg font-bold">
+        # <%= @production.batch_number %>
       </div>
     <% end %>
   </div>

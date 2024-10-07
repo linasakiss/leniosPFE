@@ -25,9 +25,7 @@ module Manufacturing
       @quality_checks_conformity_type = QualityCheck.where(production_id: @production.id).group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
     end
 
-    def form_control_agent
-      @users = User.undeleted_user.with_any_role(:production, :production_admin, :administrator)
-    end
+    def form_control_agent; end
 
     def create_form_control_agent
       if @quality_check.update(quality_check_params)
@@ -80,7 +78,6 @@ module Manufacturing
       @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
       @quality_check = QualityCheck.find_by(production_id: @production)
       @sub_productions = @production.sub_productions
-      @users = User.undeleted_user.with_any_role(:production, :production_admin, :administrator)
       @full_name_validation_agent = User.find_by(id: @production.validation_agent_id)&.full_name
       return unless @current_company.connected_factory
 

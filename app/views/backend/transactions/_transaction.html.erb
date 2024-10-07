@@ -24,7 +24,7 @@
         <%= link_to icon('edit'), edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating print:hidden" %>
         <%= link_to icon('delete'), warehouse_transaction_path(transaction.warehouse, transaction) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 print:hidden" , id: "delete_transaction"%>
         <%= link_to icon('history'), history_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating" %>
-        <%= link_to icon('fact_check'),quality_check_warehouse_warehouse_transactions_path(transaction_id: transaction, warehouse_id: transaction.warehouse),class: "btn-floating orange tooltipped", "data-position": "bottom", "data-tooltip": t('.quality_control_report') %>      
+        <%= link_to icon('fact_check'),quality_check_warehouse_warehouse_transactions_path(transaction_id: transaction, warehouse_id: transaction.warehouse),class: "btn-floating orange tooltipped", "data-position": "bottom", "data-tooltip": t('.quality_control_report') if QualityCheck.where(checkable: transaction, assigned: true).present? %>      
       <% end %>
     </td>
   </tr>

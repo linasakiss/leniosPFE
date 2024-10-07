@@ -2100,7 +2100,7 @@ en:
           close: Close
           conformities: Conformities
           control_criteria: Control criteria
-          control_performed: Control performed
+          control_performed: Controls performed
           list_of_criteria: List of criteria
           non_confomity_percentage: No confomity percentage
           non_conformities: No conformities
@@ -2112,8 +2112,8 @@ en:
           close: Close
         total_bar:
           conformities: Conformities
-          control_performed: Control performed
-          non_conformities: Non conformities
+          control_performed: Controls performed
+          non_conformities: No conformities
           rate: Rate
           total: Total
       shared:
@@ -2779,13 +2779,15 @@ en:
       form_control_agent:
         Quality_control_validation: Quality control validation
         back: Back
-        choose_collaborator: Choose quality agent
         comment: Comment
+        reject_button: Reject the report
+        validate_button: Validate the repor
       form_production_report_validation:
-        choose_validation_agent: Choose validation agent
         close: Close
         comment: Comment
-        non_valide: Non valide
+        non_valide: Invalid
+        reject_button: Reject the report
+        validate_button: Validate the report
         valide: Valide
       index:
         add_production: Add Production
@@ -2817,7 +2819,7 @@ en:
         history: History
         last_operation: Last operation
         machine_panel: Machine / Operator / Team
-        non_valide: Non valide
+        non_valide: Invalide
         panel_heading: Production Report No.
         performances_panel: Performance
         production_report_validation: Validate production report
