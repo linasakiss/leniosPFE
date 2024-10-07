@@ -63,8 +63,6 @@ class Serverless < Integration
     Faraday.post(waste_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WasteSerializer }).to_json, headers) if waste_updated_web_hook_url.present?
   end
 
-  def on_operating_time_created_callbacks(object); end
-
   def on_operating_time_updated_callbacks(object); end
 
   def on_waste_destroy_callbacks(object); end

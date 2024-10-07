@@ -4,11 +4,12 @@ module Api
       before_action :find_operator, only: %i[show update]
 
       def index
-        @operators = Operator.all
+        @operators = Operator.undeleted_operator.all
         render json: @operators, status: :ok
       end
 
       def show
+        @operator = Operator.undeleted_operator.find_by(number: params[:id])
         if @operator.nil?
           error_info = { error: 'operator-not-found' }
           render json: error_info.to_json, status: :not_found
@@ -38,10 +39,23 @@ module Api
         end
       end
 
+      def create_operators
+        @operators = Operator.create(operators_params[:_json])
+        if @operators.all?(&:persisted?)
+          render json: @operators, status: :created
+        else
+          render json: { error: @operators.errors.full_messages }, status: :unprocessable_entity
+        end
+      end
+
       private
 
       def operator_params
         params.require(:operator).permit(:full_name, :number, machine_ids: [])
+      end
+
+      def operators_params
+        params.permit(_json: %w[full_name number])
       end
 
       def find_operator
