@@ -4,15 +4,29 @@ module Api
       def create
         ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
         if ot_sensor.create(point_params.to_h)
-          sensor = Sensor.find_by(id: point_params[:id])
+          sensor = Sensor.find_by(reference: point_params[:id])
 
-          render json: { errors: ['Sensor not found or no alert configured'] }, status: :not_found and return unless sensor&.alerts&.exists?
+          if point_params['_json']&.count.to_i > 1
+            point_params['_json'].each do |point|
+              sensor = Sensor.find_by(reference: point[:id])
 
-          value = point_params[:v].to_f
-          t = point_params[:t].present? ? Time.zone.parse(point_params[:t]) : Time.current
-          sensor.check_alerts_and_notify(value, t)
+              next unless sensor.alerts&.any?
 
-          render json: true, status: :ok
+              value = point[:v].to_f
+              t = point[:t].present? ? Time.zone.parse(point[:t]) : Time.zone.now
+              sensor.check_alerts_and_notify(value, t)
+            end
+            render json: true, status: :ok
+          elsif sensor
+            if sensor.alerts&.any?
+              value = point_params[:v].to_f
+              t = point_params[:t].present? ? Time.zone.parse(point_params[:t]) : Time.zone.now
+              sensor.check_alerts_and_notify(value, t)
+            end
+            render json: true, status: :ok
+          else
+            render json: { errors: ['Sensor not found or no alert configured'] }, status: :not_found
+          end
         else
           render json: { errors: ot_sensor.errors.full_messages }, status: :unprocessable_entity
         end

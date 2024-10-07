@@ -7,7 +7,8 @@ describe '/api/v1/ot_sensor', type: :request do
   before do
     setup_account
     seed_app
-
+    seed_machine
+    seed_sensor(machine: @machine)
     host! "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -29,7 +30,7 @@ describe '/api/v1/ot_sensor', type: :request do
       mock_influx_client
 
       post api_v1_create_ot_sensor_points_url, params: {
-        "id": 'lmj8sj',
+        "id": @sensor.reference,
         "t": '1234567891',
         "v": 180
       }, as: :json, headers: { "Authorization": "Basic #{token}" }
@@ -59,15 +60,14 @@ describe '/api/v1/ot_sensor', type: :request do
 
     it 'post multipoints with all mondatory attributes' do
       mock_influx_client
-
       params = [
         {
-          "id": 'lmj8sj',
+          "id": @sensor.reference,
           "t": '1234567891',
           "v": 180
         },
         {
-          "id": 'lmj8sj',
+          "id": @sensor.reference,
           "t": '1234567891',
           "v": 180
         }
