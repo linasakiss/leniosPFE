@@ -1967,6 +1967,7 @@ fr:
           all_machines: Toutes les Machines
           all_operators: Tous les Opérateurs
           all_production_reports: Tous les rapports de production
+          num: 'Num. '
         main_report:
           article_durations: Durée des articles produits (en H)
           article_quantities: Qté des articles produits (en Pcs)

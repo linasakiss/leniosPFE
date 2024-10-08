@@ -14,7 +14,7 @@ module Bi
         @product_durations = @productions_product_durations.merge(@sub_productions_duration) { |_key, productions_duration, sub_productions_duration| productions_duration + sub_productions_duration }
         @product_quantities_percentage = hash_to_percentage(@product_quantities)
         @production_report_selected = Production.find(params[:id]) if params[:id].present?
-        @productions_per_date = Production.all.filtred_params(params)
+        @productions_per_date = Production.all.filtred_params(params.except(:id))
         query_compared_period(true)
       end
 
