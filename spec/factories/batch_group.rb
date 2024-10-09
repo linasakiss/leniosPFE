@@ -6,7 +6,6 @@ FactoryBot.define do
     f.batches { [create(:batch)] }
     f.uuid { SecureRandom.uuid }
     f.code { '002' }
-    f.date { Time.zone.now }
     f.production_date { Time.zone.now }
     f.expiration_date { Faker::Date.forward(days: 20) }
     f.quantity { Faker::Number.digit }

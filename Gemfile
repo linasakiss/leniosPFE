@@ -149,7 +149,6 @@ group :development do
   gem 'binding_of_caller'
   gem 'easy_translate'
   gem 'guard-rspec', require: false
-  gem 'heavens_door'
   # gem 'i18n-debug'
   gem 'listen', '~> 3.0.5'
   gem 'pry'
@@ -173,6 +172,7 @@ group :test do
   gem 'rspec-retry'
   gem 'selenium-webdriver'
   gem 'simplecov', require: false
+  gem 'timecop'
   gem 'webdrivers'
 end
 

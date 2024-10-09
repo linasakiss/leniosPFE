@@ -37,6 +37,10 @@ module Stock
 
     private
 
+    def set_batch
+      @batch = Batch.find params[:id]
+    end
+
     def print_with_api
       @url = Printer.find(@batch.transactions.first.warehouse.printers.first.id)&.url if @batch.transactions.first&.warehouse
       label_data = {
@@ -65,10 +69,6 @@ module Stock
       else
         redirect_to batch_path(@batch), alert: t('.printer_not_found')
       end
-    end
-
-    def set_batch
-      @batch = Batch.find params[:id]
     end
   end
 end

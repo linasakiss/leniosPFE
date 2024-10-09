@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_09_25_163123) do
+ActiveRecord::Schema.define(version: 2024_09_27_163420) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -828,6 +828,8 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.string "printed_by_type"
     t.bigint "printed_by_id"
     t.string "url"
+    t.integer "printer_type", default: 0
+    t.jsonb "printing_attributes", default: "{}", null: false
     t.index ["printed_by_type", "printed_by_id"], name: "index_printers_on_printed_by"
     t.index ["uuid"], name: "index_printers_on_uuid"
   end
@@ -963,8 +965,8 @@ ActiveRecord::Schema.define(version: 2024_09_25_163123) do
     t.integer "status"
     t.string "checkable_type"
     t.bigint "checkable_id"
-    t.string "control_type"
     t.boolean "assigned", default: false
+    t.string "control_type"
     t.index ["checkable_type", "checkable_id"], name: "index_quality_checks_on_checkable"
     t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
     t.index ["operation_id"], name: "index_quality_checks_on_operation_id"

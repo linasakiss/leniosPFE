@@ -21,14 +21,15 @@ RSpec.describe 'Printers CRUD', type: :system do
     end
     expect(page).to have_content('Printed by doit exister')
     expect(page).to have_content('Name doit être rempli(e)')
-    expect(page).to have_content('Url doit être rempli(e)')
   end
 
   it 'Add printer with name, url & machine_id', js: true do
     visit printers_path
     click_on 'add_circle'
     fill_in 'printer[name]', with: 'printer 1'
-    fill_in 'printer[url]', with: 'https://first.example/api/v1/print'
+    select_materialize('printer-type-input-field', 'api')
+
+    fill_in 'printer[url]', with: 'http://first.example/api/v1/print'
 
     find('#choice-select').select 'Machine'
     find('#machine_id').select @machine.name
@@ -43,7 +44,8 @@ RSpec.describe 'Printers CRUD', type: :system do
     visit printers_path
     click_on 'add_circle'
     fill_in 'printer[name]', with: 'printer 2'
-    fill_in 'printer[url]', with: 'https://first.example/api/v1/print'
+    select_materialize('printer-type-input-field', 'api')
+    fill_in 'printer[url]', with: 'http://first.example/api/v1/print'
 
     find('#choice-select').select 'Warehouse'
     find('#warehouse_id').select @warehouse.name
@@ -58,6 +60,7 @@ RSpec.describe 'Printers CRUD', type: :system do
     visit printers_path
     click_on 'Modifier'
     fill_in 'printer[name]', with: ''
+    select_materialize('printer-type-input-field', 'api')
 
     within '.actions' do
       click_on 'commit'
@@ -69,7 +72,8 @@ RSpec.describe 'Printers CRUD', type: :system do
     visit printers_path
     click_on 'Modifier'
     fill_in 'printer[name]', with: 'printer 2'
-    fill_in 'printer[url]', with: 'https://demo.client/api/v1/print'
+    select_materialize('printer-type-input-field', 'api')
+    fill_in 'printer[url]', with: 'http://demo.client/api/v1/print'
 
     within '.actions' do
       click_on 'commit'
@@ -81,7 +85,8 @@ RSpec.describe 'Printers CRUD', type: :system do
     visit printers_path
     click_on 'Modifier'
     fill_in 'printer[name]', with: 'printer 3'
-    fill_in 'printer[url]', with: 'https://demo.client/api/v1/print'
+    select_materialize('printer-type-input-field', 'api')
+    fill_in 'printer[url]', with: 'http://demo.client/api/v1/print'
 
     find('#choice-select').select 'Warehouse'
     find('#warehouse_id').select @warehouse.name

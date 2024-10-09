@@ -2,6 +2,12 @@ module SpecHelpers
   include DeviseSpecHelpers
   include ActionView::Helpers::NumberHelper
 
+  def select_materialize(warraper_id, selected_option)
+    materialize_select_element = find("##{warraper_id}")
+    materialize_select_element.find('input').click
+    materialize_select_element.find('.select-wrapper li', text: selected_option).click
+  end
+
   def setup_account
     @current_company = create(:company)
     seed_user

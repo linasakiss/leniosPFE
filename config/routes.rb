@@ -170,6 +170,7 @@ Rails.application.routes.draw do
       resources :batches, only: %i[index show] do
         member do
           get 'print_qr'
+          get 'print_local'
           get 'history'
         end
       end

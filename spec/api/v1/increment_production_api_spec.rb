@@ -23,7 +23,7 @@ describe '/api/v1/machines/machine_ref/increment_production', type: :request do
   context 'increment packaging' do
     it 'increments packaging with old production' do
       Apartment::Tenant.switch! @current_company.subdomain
-      @production = seed_production(machine: @machine, status: 'progress', quantity: 10, product_id: @product.id, user_id: @user.id, duration: 2.0, quantity_type: 'Pakaging', packaging_quantity: 10, date: Time.zone.now)
+      @production = seed_production(machine: @machine, status: 'progress', quantity: 10, product_id: @product.id, user_id: @user.id, duration: 2.0, quantity_type: 'Pakaging', packaging_quantity: 10, date: Time.zone.now - 2.hours)
       put increment_production_api_v1_machine_url(machine_ref), headers: headers
 
       @production.reload
@@ -33,7 +33,7 @@ describe '/api/v1/machines/machine_ref/increment_production', type: :request do
       expect(@production.quantity_type).to eq('Pakaging')
       expect(@production.packaging_quantity).to eq(10)
       expect(@production.quantity).to eq(11)
-      expect(@production.duration).to eq(2.0)
+      expect(@production.duration).to be_between(2.0, Float::INFINITY).exclusive
       expect(@production.product_id).to eq(1)
       expect(@production.user_id).to eq(1)
     end
@@ -47,7 +47,7 @@ describe '/api/v1/machines/machine_ref/increment_production', type: :request do
 
       expect(production.quantity).to eq(1.0)
       expect(production.status).to eq('progress')
-      expect(production.packaging_quantity).to eq(0.0)
+      expect(production.packaging_quantity).to eq(nil)
       expect(production.product_id).to eq(1)
       expect(production.user_id).to eq(3)
     end
@@ -74,7 +74,7 @@ describe '/api/v1/machines/machine_ref/increment_production', type: :request do
   context 'increment piece' do
     it 'increments piece with old production' do
       Apartment::Tenant.switch! @current_company.subdomain
-      @production = seed_production(machine: @machine, status: 'progress', quantity: 10, product_id: @product.id, user_id: @user.id, duration: 2.0, quantity_type: 'Piece', packaging_quantity: 20, date: Time.zone.now)
+      @production = seed_production(machine: @machine, status: 'progress', quantity: 10, product_id: @product.id, user_id: @user.id, duration: 2.0, quantity_type: 'Piece', packaging_quantity: 20, date: Time.zone.now - 2.hours)
 
       put increment_production_api_v1_machine_url(machine_ref), headers: headers
 
@@ -84,7 +84,7 @@ describe '/api/v1/machines/machine_ref/increment_production', type: :request do
       expect(@production.quantity).to eq(11)
       expect(@production.quantity_type).to eq('Piece')
       expect(@production.status).to eq('progress')
-      expect(@production.duration).to eq(2.0)
+      expect(@production.duration).to be_between(2.0, Float::INFINITY).exclusive
       expect(@production.product_id).to eq(1)
       expect(@production.user_id).to eq(1)
     end

@@ -1,0 +1,60 @@
+ <div class="jumbotron mt-4 hide" id="label_config_fields">
+  Label Config
+
+  <div class="input-field">
+    <%= f.label :width, class: 'active' %>
+    <%= f.number_field :width, placeholder: 'width in mm', required: true %>
+  </div>
+
+  <div class="input-field">
+    <%= f.label :height, class: 'active' %>
+    <%= f.number_field :height, placeholder: 'height in mm', required: true %>
+  </div>
+
+  <div class="input-field">
+    <%= f.label :barcode, class: 'active' %>
+    <%= f.select :barcode, options_for_select([['False', false], ['True', true]], @printer.barcode) %>
+  </div>
+
+  <div class="input-field">
+    <%= f.label :qr_code, class: 'active' %>
+    <%= f.select :qr_code, options_for_select([['False', false], ['True', true]], @printer.qr_code) %>
+  </div>
+
+  <div class="input-field">
+    <%= f.label :product_name, class: 'active' %>
+    <%= f.select :product_name, options_for_select([['False', false], ['True', true], ['True with attribute name', 'true_with_name']], @printer.product_name) %>
+  </div>
+
+   <div class="input-field">
+    <%= f.label :lot, class: 'active' %>
+    <%= f.select :lot, options_for_select([['False', false], ['True', true], ['True with attribute name', 'true_with_name']], @printer.lot) %>
+  </div>
+
+  <div class="input-field">
+    <%= f.label :product_reference, class: 'active' %>
+    <%= f.select :product_reference, options_for_select([['False', false], ['True', true], ['True with attribute name', 'true_with_name']], @printer.product_reference) %>
+  </div>
+
+
+   <div class="input-field">
+    <%= f.label :product_code, class: 'active' %>
+    <%= f.select :product_code, options_for_select([['False', false], ['True', true], ['True with attribute name', 'true_with_name']], @printer.product_code) %>
+  </div>
+
+  <div class="input-field">
+    <%= f.label :supplier, class: 'active' %>
+    <%= f.select :supplier, options_for_select([['False', false], ['True', true], ['True with attribute name', 'true_with_name']], @printer.supplier) %>
+  </div>
+
+
+  <div class="input-field">
+    <%= f.label :expiration_date, class: 'active' %>
+    <%= f.select :expiration_date, options_for_select([['False', false], ['True', true], ['True with attribute name', 'true_with_name']], @printer.expiration_date) %>
+  </div>
+
+   <div class="input-field">
+    <%= f.label :production_date, class: 'active' %>
+    <%= f.select :production_date, options_for_select([['False', false], ['True', true], ['True with attribute name', 'true_with_name']], @printer.production_date) %>
+  </div>
+</div>
