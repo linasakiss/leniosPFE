@@ -1,0 +1,20 @@
+  <tr id="<%= dom_id(dlc_warehouse_product) %>" class="warehouse-product">
+    <td><%= dlc_warehouse_product.number %></td>
+    <td><%= link_to dlc_warehouse_product.product.name, products_navigator_path(dlc_warehouse_product.product) %></td>
+    <td><%= dlc_warehouse_product.quantity %></td>
+    <td><%= dlc_warehouse_product.transactions.first.created_at.strftime('%Y-%m-%d') %></td>
+    <td><%= dlc_warehouse_product.expiration_date.strftime('%Y-%m-%d') %></td>
+    <td>
+      <% time_remaining = (dlc_warehouse_product.expiration_date.to_date - Time.current.to_date).to_i %>
+      <%= time_remaining > 0 ? "#{time_remaining} days" : t('activerecord.attributes.alerts.expired') %>
+    </td>
+    <td>
+      <% if time_remaining > 30 %>
+        <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="Stock OK" style="color: red">warning</i>') %>
+      <% elsif time_remaining > 0 && time_remaining <= 30 %>
+        <%= raw('<i class="material-icons prefix tooltipped animate-pulse" data-tooltip="Near Expiration" style="color: red; animation: pulse 0.5s infinite;">warning</i>') %>
+      <% else %>
+        <%= raw('<i class="material-icons prefix tooltipped" data-tooltip="Expired" style="color: red;">error</i>') %>
+      <% end %>
+    </td>
+  </tr>

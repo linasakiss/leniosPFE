@@ -9,6 +9,26 @@ pt:
         email: E-mail
         firstname: Primeiro nome
         lastname: Sobrenome
+      alerts:
+        all: Todos
+        batch_id: lotes
+        created_at: criados em
+        current_date: Data atual
+        current_quantity: Quantidade atual
+        difference: Diferença
+        expiration_date: Data de validade
+        expired: Expirado
+        lot_name: Nome do lote
+        max_quantity: Quantidade máxima
+        min_quantity: Quantidade mínima
+        name: Nome
+        not_expired: Não expirado
+        product_name: Nome do produto
+        quantity: Quantidade
+        reference: Referência
+        status: Estatuto
+        stock_level: Nível de stock
+        time_remaining: Tempo restante
       allocated_product:
         batch: Lote
         product: produtos
@@ -1008,6 +1028,7 @@ pt:
         import_users: importar usuários
         index: Usuários
       warehouses:
+        alerts: Alertas
         edit: Editar
         index: Armazéns
         inventory_pdf_download: Descarregar PDF
@@ -3595,6 +3616,12 @@ pt:
           add_delivery_note: Adicionar uma nota de entrega
           add_inbound_transaction: Adicionar uma entrada de estoque
           add_outbound_transaction: Adicionar uma emissão de ações
+      warehouses_alerts:
+        alerts:
+          alerts_products_list: lista de alertas de produtos
+          alerts_products_list_DLC: lista de alertas de produtos dlc
+          alerts_products_list_min_max: lista de alertas de produtos min/max
+          search: pesquisa
       warehouses_panel:
         add_warehouse: adicionar armazém
         no_warehouses: A lista está vazia, comece com

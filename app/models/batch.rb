@@ -22,6 +22,7 @@ class Batch < ApplicationRecord
   has_one_attached :qr_code
   has_one_attached :barcode
   after_commit :save_qr_details_and_generate_codes, on: :create
+  after_update :handle_expiration_date_update, if: :saved_change_to_expiration_date?
 
   def save_qr_details_and_generate_codes
     details = {}
@@ -95,5 +96,9 @@ class Batch < ApplicationRecord
       warehouses << warehouse if warehouse.available_batch_quantity.positive?
     end
     warehouses.sort_by(&:available_batch_quantity).reverse
+  end
+
+  def handle_expiration_date_update
+    product.handle_lead_time_update
   end
 end

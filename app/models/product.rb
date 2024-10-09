@@ -67,6 +67,7 @@ class Product < ApplicationRecord
   after_initialize :set_uuid, if: :new_record?
 
   after_commit :create_bom, on: %i[create]
+  after_update :handle_lead_time_update, if: :saved_change_to_lead_time?
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -259,6 +260,28 @@ class Product < ApplicationRecord
       find_by(id: identifier)
     else
       find_by(reference: identifier.to_s)
+    end
+  end
+
+  def handle_lead_time_update
+    dlc_stock_jobs = Delayed::Job.where('handler LIKE ?', "%DlcStockJob%product_id: #{id}%").where(locked_at: nil).where(failed_at: nil).where(tenant: Apartment::Tenant.current)
+
+    grouped_jobs_by_warehouse_product_id = dlc_stock_jobs.group_by do |job|
+      handler_data = job.payload_object
+      handler_data.instance_variable_get('@warehouse_product_id')
+    end
+
+    grouped_jobs_by_warehouse_product_id.each do |warehouse_product_id, jobs|
+      warehouse_product = WarehousesProduct.find(warehouse_product_id)
+      warehouse_product.update(dlc_alert_exists: false)
+      jobs.each do |job|
+        handler_data = job.payload_object
+        batch_id = handler_data.instance_variable_get('@batch_id')
+        batch = Batch.find(batch_id)
+        if batch.expiration_date.present? && lead_time.present?
+          job.update(run_at: batch.expiration_date - lead_time.month)
+        end
+      end
     end
   end
 end

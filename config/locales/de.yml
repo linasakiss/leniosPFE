@@ -9,6 +9,26 @@ de:
         email: E-mail
         firstname: Vorname
         lastname: Nachname
+      alerts:
+        all: All
+        batch_id: Batches
+        created_at: Erstellt ein
+        current_date: Aktuelles Datum
+        current_quantity: Aktuelle Menge
+        difference: Unterschied
+        expiration_date: Verfallsdatum
+        expired: Abgelaufen
+        lot_name: Losname
+        max_quantity: Maximale Menge
+        min_quantity: Mindestmenge
+        name: Name
+        not_expired: Nicht abgelaufen
+        product_name: Produktname
+        quantity: Menge
+        reference: Referenz
+        status: Status
+        stock_level: Lagerbestand
+        time_remaining: Verbleibende Zeit
       allocated_product:
         batch: Charge
         product: Produkt
@@ -1008,6 +1028,7 @@ de:
         import_users: Benutzer importieren
         index: Benutzer
       warehouses:
+        alerts: Warnungen
         edit: Ändern
         index: Lager
         inventory_pdf_download: PDF-Download
@@ -3595,6 +3616,12 @@ de:
           add_delivery_note: Fügen Sie einen Lieferschein hinzu
           add_inbound_transaction: Fügen Sie einen Lagereingang hinzu
           add_outbound_transaction: Fügen Sie einen Lagerausgang hinzu
+      warehouses_alerts:
+        alerts:
+          alerts_products_list: Liste der Produktwarnungen
+          alerts_products_list_DLC: Liste der Produktwarnungen dlc
+          alerts_products_list_min_max: Liste der Produktwarnungen Min. Max.
+          search: Suchen
       warehouses_panel:
         add_warehouse: Lager hinzufügen
         no_warehouses: Die Liste ist leer. Beginnen Sie damit ein Lager hinzuzufügen.

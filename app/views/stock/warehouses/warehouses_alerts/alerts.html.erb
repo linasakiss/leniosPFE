@@ -1,0 +1,109 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link @warehouse.name + t('backend.breadcrumb.warehouses.alerts') %>
+<% end %>
+ <div class="panel" id="warehouses-products">
+  <div class="panel-heading">
+  <div class="row">
+    <div class="col s6">
+      <div class="panel-heading">
+        <h4><%= t('.alerts_products_list') %>
+          <span class="badge">total <%= @min_max_warehouses_products.count + @dlc_warehouses_products.count %></span>
+        </h4>
+      </div>
+    </div>
+    <div class="col s6 right-align">
+      <div class="input-field">
+        <i class="material-icons prefix">search</i>
+        <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'warehouses-products', 'warehouse-product')", autocomplete: "off" } %>
+        <%= label_tag :search, t('.search') %>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col s12">
+ <ul class="tabs">
+    <li class="tab col s6"><a href="#min_max_tab"><%= t('.alerts_products_list_min_max') %></a></li>
+    <li class="tab col s6">
+      <a href="#dlc_tab" id="dlc_tab_link"><%= t('.alerts_products_list_DLC') %></a>
+    </li>
+  </ul>
+    </div>
+  </div>
+  <div id="min_max_tab" class="col s6">
+    <div class="panel-body">
+      <div class="panel-heading">
+        <h4><%= t('.alerts_products_list_(min / max)') %><span class="badge">total <%= @min_max_warehouses_products.count %></span></h4>
+      </div>
+
+      <% if @min_max_warehouses_products.any? %>
+        <div class="row align center">
+          <%= will_paginate @min_max_warehouses_products %>
+        </div>
+        <table class="highlight responsive-table">
+          <%= render 'stock/warehouses/warehouses_alerts/alert_stock_min_max_header' %>
+          <tbody>
+           <% @min_max_warehouses_products.each do |min_max_warehouses_products| %>
+              <%= render 'stock/warehouses/warehouses_alerts/min_max_warehouses_product', min_max_warehouses_product: min_max_warehouses_products %>
+            <% end %>
+          </tbody>
+        </table>
+        <div class="row align center">
+          <%= will_paginate @min_max_warehouses_products %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div id="dlc_tab" class="col s3">
+    <div class="panel-body">
+      <div class="panel-heading">
+        <h4><%= t('.alerts_products_list_( DLC )') %><span class="badge">total <%= @dlc_warehouses_products.count %></span></h4>
+      </div>
+
+      <% if @dlc_warehouses_products.any? %>
+        <%= form_with(url: stock_alerts_warehouse_path(anchor: 'dlc_tab'), method: :get, local: true, id: "filter-form") do %>
+          <div class="input-field">
+            <%= select_tag :filter, options_for_select([[t('activerecord.attributes.alerts.all'), 'all'], [t('activerecord.attributes.alerts.expired'), 'expired'], [t('activerecord.attributes.alerts.not_expired'), 'not_expired']], params[:filter]), { class: 'browser-default' } %>
+          </div>
+        <% end %>
+
+        <div class="row align center">
+          <%= will_paginate @dlc_warehouses_products %>
+        </div>
+        <table class="highlight responsive-table">
+          <%= render 'stock/warehouses/warehouses_alerts/dlc_alert_stock_header' %>
+          <tbody>
+            <% @dlc_warehouses_products.each do |dlc_warehouse_product| %>
+              <%= render 'stock/warehouses/warehouses_alerts/dlc_warehouse_product', dlc_warehouse_product: dlc_warehouse_product %>
+            <% end %>
+          </tbody>
+        </table>
+        <div class="row align center">
+          <%= will_paginate @dlc_warehouses_products %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var tabs = M.Tabs.init(document.querySelector('.tabs'));
+    document.querySelector('#filter-form select').addEventListener('change', function() {
+      document.querySelector('#filter-form').submit();
+    });
+    var hash = window.location.hash;
+    if (hash) {
+      var instance = M.Tabs.getInstance(document.querySelector('.tabs'));
+      instance.select(hash.substring(1));
+    }
+    document.querySelectorAll('.tabs a').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        window.location.hash = tab.getAttribute('href');
+      });
+    });
+  });
+</script>

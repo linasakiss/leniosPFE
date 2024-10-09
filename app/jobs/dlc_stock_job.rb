@@ -1,6 +1,7 @@
 class DlcStockJob
-  def initialize(warehouse_product_id, batch_id, user_id)
+  def initialize(warehouse_product_id, product_id, batch_id, user_id)
     @warehouse_product_id = warehouse_product_id
+    @product_id = product_id
     @batch_id = batch_id
     @user_id = user_id
   end

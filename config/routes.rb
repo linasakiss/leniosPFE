@@ -177,6 +177,7 @@ Rails.application.routes.draw do
     end
 
     namespace :stock do
+      get 'warehouse/:warehouse_id/alerts', to: 'warehouses#alerts', as: 'alerts_warehouse'
       get 'warehouses/overview', to: 'warehouses#overview'
       get 'generate_warehouse_products_pdf', to: 'warehouses#generate_pdf'
       get 'generate_warehouse_products_xlsx_csv', to: 'warehouses#generate_xlsx_csv'

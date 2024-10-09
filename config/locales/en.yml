@@ -9,6 +9,26 @@ en:
         email: E-mail
         firstname: First name
         lastname: Last name
+      alerts:
+        all: All
+        batch_id: Batch
+        created_at: Created at
+        current_date: Current date
+        current_quantity: Current quantity
+        difference: Difference
+        expiration_date: Expiration date
+        expired: Expired
+        lot_name: Lot name
+        max_quantity: Max quantity
+        min_quantity: Min quantity
+        name: Name
+        not_expired: Not expired
+        product_name: Product name
+        quantity: Quantity
+        reference: Reference
+        status: Status
+        stock_level: Stock level
+        time_remaining: Time remaining
       allocated_product:
         batch: Batch
         product: Product
@@ -1008,6 +1028,7 @@ en:
         import_users: import users
         index: Users
       warehouses:
+        alerts: Alerts
         edit: Edit
         index: Warehouses
         inventory_pdf_download: PDF download
@@ -3595,6 +3616,12 @@ en:
           add_delivery_note: Add a delivery note
           add_inbound_transaction: Inbound Movement
           add_outbound_transaction: Outbound Movement
+      warehouses_alerts:
+        alerts:
+          alerts_products_list: Alerts products list
+          alerts_products_list_DLC: Alerts products list dlc
+          alerts_products_list_min_max: Alerts products list min max
+          search: Search
       warehouses_panel:
         add_warehouse: add warehouse
         no_warehouses: The list is empty, start with

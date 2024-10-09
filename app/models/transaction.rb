@@ -85,7 +85,7 @@ class Transaction < ApplicationRecord
     warehouse_product_quantity += quantity if transaction_type == 'in'
     warehouse_product_quantity -= quantity if transaction_type == 'out'
     if warehouse_product_quantity > product.stock_min && warehouse_product_quantity < product.stock_max
-      warehouse_product.update_columns(stock_max_alert_exists: false, stock_min_alert_exists: false, dlc_alert_exists: false)
+      warehouse_product.update_columns(stock_max_alert_exists: false, stock_min_alert_exists: false)
     else
       max_alert_changed = product.stock_max <= warehouse_product_quantity unless product.stock_max.nil? || product.stock_max.zero? # the alert should be checked only if the user configure a max Threshold
       min_alert_changed = product.stock_min >= warehouse_product_quantity unless product.stock_min.nil? || product.stock_min.zero? # the alert should be checked only if the user configure a min Threshold
@@ -93,7 +93,7 @@ class Transaction < ApplicationRecord
         if (user.has_role?(:stock_admin) || user.has_role?(:administrator)) && !user.has_role?(:read_only)
           if batch&.expiration_date.present? && product.lead_time.present?
             alert_date = batch&.expiration_date&. - product.lead_time.month
-            Delayed::Job.enqueue(DlcStockJob.new(warehouse_product.id, batch.id, user.id), run_at: alert_date)
+            Delayed::Job.enqueue(DlcStockJob.new(warehouse_product.id, warehouse_product.product_id, batch.id, user.id), run_at: alert_date)
           end
           if warehouse_product.stock_max_alert_exists != max_alert_changed && product.stock_max.present? && product.stock_max != 0
             type = 'max'
