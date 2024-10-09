@@ -26,7 +26,7 @@
           <div class="container row mt-2">
             <div class="col s6 xl6 offset-xl3 offset-s3 <%= 'hide' if @production.bom&.operations&.where.not(operation_type: "quality_control").count == 1 %>">
               <%= f.label :operation %>
-              <%= f.collection_select :operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { selected: @current_operation&.id }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: :operation_id } } %>
+              <%= f.collection_select :operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { selected: @current_operation&.id || @workorder.current_operation_id }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: :operation_id } } %>
             </div>
           </div>
         <% end %>

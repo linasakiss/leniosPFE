@@ -125,6 +125,7 @@ module Manufacturing
     def new_production
       @production = CustomPropertyDecorator.new(Production.new)
       @production = CustomPropertyDecorator.new(@production)
+      @current_operation = Operation.find(@workorder.current_operation_id)
       @origin_path = params[:origin_path]
       @machines = Machine.undeleted_machine
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
