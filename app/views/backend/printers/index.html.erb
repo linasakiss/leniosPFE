@@ -28,6 +28,7 @@
                 <span class="card-title text-blue-500"><%= printer.name %></span>
                 <p><b><%= t('.uuid') %>:</b> <%= printer.uuid %></p>
                 <p><b><%= t('.related_to') %>:</b> <%= printer.printed_by.name %></p>
+                <p><b><%= t('type') %>:</b> <%= printer.printer_type %></p>
               </div>
               <div class="card-action">
                 <%= link_to t('.edit_printer'), edit_printer_path(printer) %>

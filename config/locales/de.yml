@@ -2700,6 +2700,7 @@ de:
         add_downtime: Ausfallzeit hinzufügen
         close: Schließen
       packaging_icrement:
+        add_packaging: Verpackung hinzufügen
         packaging_quantity: Anzahl der Verpackungen
       pending_workorder:
         tooltip:
@@ -3501,7 +3502,7 @@ de:
       index:
         available_batches: Verfügbare Chargen
         unavailable_batches: nicht verfügbare Chargen
-      print_with_api:
+      print:
         an_error_has_been_occured: Es ist ein Fehler aufgetreten
         label_printed_successfully: Etikett erfolgreich gedruckt
         printer_not_found: Printer not found
@@ -3688,6 +3689,7 @@ de:
       short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: Die Menge wurde erfolgreich geändert. <br> Laden Sie die Seite neu um den Status des Arbeitsauftrags zu aktualisieren.
+  type: Typ
   upper_bound: Obere Grenze
   users:
     mailer:

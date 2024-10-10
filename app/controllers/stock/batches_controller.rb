@@ -61,13 +61,11 @@ module Stock
           req.headers['Content-Type'] = 'application/json'
           req.body = label_data.to_json
         end
-        if response.status == 200
-          redirect_to batch_path(@batch), notice: t('.label_printed_successfully')
-        else
-          redirect_to batch_path(@batch), alert: t('.an_error_has_been_occured')
-        end
+        redirect_to(params[:back_url] || batch_path(@batch),
+                    notice: response.status == 200 ? t('stock.batches.print.label_printed_successfully') : nil,
+                    alert: response.status == 200 ? nil : t('stock.batches.print.an_error_has_been_occured'))
       else
-        redirect_to batch_path(@batch), alert: t('.printer_not_found')
+        redirect_to params[:back_url] || batch_path(@batch), alert: t('stock.batches.print.printer_not_found')
       end
     end
   end

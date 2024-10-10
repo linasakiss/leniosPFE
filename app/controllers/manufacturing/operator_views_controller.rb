@@ -76,7 +76,11 @@ module Manufacturing
       @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id, number: Batch.number_from_id, printer_id: printer&.id, production_ids: production_ids, production_date: production&.date)
       if @batch.save!
         create_default_warehouse_transaction(@batch, packaging)
-        redirect_to batch_path(@batch), notice: t('.notice')
+        if params[:back_url]
+          redirect_to print_qr_batch_path(@batch, back_url: params[:back_url]), notice: t('.notice')
+        else
+          redirect_to batch_path(@batch), notice: t('.notice')
+        end
       else
         render :new
       end
@@ -125,7 +129,7 @@ module Manufacturing
     def new_production
       @production = CustomPropertyDecorator.new(Production.new)
       @production = CustomPropertyDecorator.new(@production)
-      @current_operation = Operation.find(@workorder.current_operation_id)
+      @current_operation = Operation.find(@workorder.current_operation_id) if @workorder.current_operation_id
       @origin_path = params[:origin_path]
       @machines = Machine.undeleted_machine
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]

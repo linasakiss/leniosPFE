@@ -2700,6 +2700,7 @@ en:
         add_downtime: Add a Downtime
         close: close
       packaging_icrement:
+        add_packaging: Add packaging
         packaging_quantity: Packaging count
       pending_workorder:
         tooltip:
@@ -3501,7 +3502,7 @@ en:
       index:
         available_batches: Available Batches
         unavailable_batches: Unavailable Batches
-      print_with_api:
+      print:
         an_error_has_been_occured: An error has been occured
         label_printed_successfully: Label printed successfully
         printer_not_found: Printer not found
@@ -3688,6 +3689,7 @@ en:
       short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: The MO quantity has been successfully updated. <br> Please refresh the page to update the OF status
+  type: Type
   upper_bound: Upper bound
   users:
     mailer:

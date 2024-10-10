@@ -2700,6 +2700,7 @@ pt:
         add_downtime: Adicionar uma parada
         close: perto
       packaging_icrement:
+        add_packaging: Adicionar Embalagem
         packaging_quantity: Contagem de embalagens
       pending_workorder:
         tooltip:
@@ -3501,7 +3502,7 @@ pt:
       index:
         available_batches: Lotes disponíveis
         unavailable_batches: Lotes não disponíveis
-      print_with_api:
+      print:
         an_error_has_been_occured: Ocorreu um erro
         label_printed_successfully: Etiqueta impressa com sucesso
         printer_not_found: Printer not found
@@ -3688,6 +3689,7 @@ pt:
       short: "%d %b %H:%M"
   toasts:
     workorder_quantity_edited: A quantidade OF foi atualizada com sucesso. <br> Atualize a página para atualizar o status OF
+  type: Tipo
   upper_bound: Limite superior
   users:
     mailer:
