@@ -186,6 +186,7 @@ module Manufacturing
       if hours && minutes
         total_duration = hours + (minutes.to_f / 60.0)
         @downtime.update(duration: total_duration, status: :complete)
+        @downtime.associate_workorders
       end
       if @downtime.save
         return redirect_to params[:back_url], notice: t('.notice') if params[:back_url].present?
