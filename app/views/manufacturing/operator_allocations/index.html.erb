@@ -18,20 +18,25 @@
       <%= content_tag :span, @area&.name, class: 'py-1 px-2 bg-blue-400 text-white right mr-4' if @area %>
     </h4>
   </div>
-  <div class="panel-body">
+ <div class="panel-body">
+  <% if @shift.present? %>
     <%= render 'form', allocation: OperatorAllocation.new(from: @shift.from, to: @shift.to), title: t('.new_allocation'), jumbotron: false %>
-    <hr>
+  <% else %>
+    <%= render 'form', allocation: OperatorAllocation.new, title: t('.new_allocation'), jumbotron: false %>
+  <% end %>
+  
+  <hr>
 
-    <% @operator_allocations&.each do |allocation| %>
-      <%= turbo_frame_tag allocation do %>
-        <%= render 'manufacturing/operator_allocations/allocation', allocation: allocation %>
-      <% end %>
+  <% @operator_allocations&.each do |allocation| %>
+    <%= turbo_frame_tag allocation do %>
+      <%= render 'manufacturing/operator_allocations/allocation', allocation: allocation %>
     <% end %>
+  <% end %>
 
-    <% @new_allocations.each do |allocation| %>
-      <%= render 'form', allocation: allocation %>
-    <% end %>
-    
+  <% @new_allocations.each do |allocation| %>
+    <%= render 'form', allocation: allocation %>
+  <% end %>
+  
   </div>
 </div>
 
