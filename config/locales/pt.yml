@@ -1445,6 +1445,7 @@ pt:
         lead_time: dlc quase
         reference: Referência do artigo
         stock_max: Estoque máximo
+        stock_max_min_validation: O stock máximo deve ser superior ao stock mínimo!
         stock_min: Estoque mínimo
       header:
         action: ação de ações

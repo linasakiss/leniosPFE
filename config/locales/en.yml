@@ -1445,6 +1445,7 @@ en:
         lead_time: DLC near
         reference: Item reference
         stock_max: Maximum Stock
+        stock_max_min_validation: Max stock must be greater than min stock!
         stock_min: Minimum Stock
       header:
         action: Inventory actions

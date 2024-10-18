@@ -1445,6 +1445,7 @@ de:
         lead_time: dlc naher
         reference: Artikelreferenz
         stock_max: Maximaler Lager
+        stock_max_min_validation: Der maximale Lagerbestand muss größer sein als der minimale Lagerbestand!
         stock_min: Minimaler Lager
       header:
         action: Lagerbewegung

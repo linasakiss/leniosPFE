@@ -68,6 +68,7 @@ class Product < ApplicationRecord
 
   after_commit :create_bom, on: %i[create]
   after_update :handle_lead_time_update, if: :saved_change_to_lead_time?
+  after_update :handle_alert_quantity_min_max_update, if: :saved_change_to_stock_min_or_max?
 
   def self.filtred_params(params)
     return (current_scope || self) if params.nil?
@@ -281,6 +282,30 @@ class Product < ApplicationRecord
         if batch.expiration_date.present? && lead_time.present?
           job.update(run_at: batch.expiration_date - lead_time.month)
         end
+      end
+    end
+  end
+
+  def saved_change_to_stock_min_or_max?
+    saved_change_to_stock_min? || saved_change_to_stock_max?
+  end
+
+  def handle_alert_quantity_min_max_update
+    quality_att['stock_min'] = 0 if quality_att['stock_min'].blank?
+    quality_att['stock_max'] = 0 if quality_att['stock_max'].blank?
+    update(quality_att: quality_att)
+    warehouses_products = WarehousesProduct.where(product_id: id)
+
+    warehouses_products.find_each do |warehouse_product|
+      if stock_min.present? && stock_min.positive? && warehouse_product.quantity.to_f <= stock_min
+        warehouse_product.update_columns(stock_min_alert_exists: true)
+      else
+        warehouse_product.update_columns(stock_min_alert_exists: false)
+      end
+      if stock_max.present? && stock_max.positive? && warehouse_product.quantity.to_f >= stock_max
+        warehouse_product.update_columns(stock_max_alert_exists: true)
+      else
+        warehouse_product.update_columns(stock_max_alert_exists: false)
       end
     end
   end

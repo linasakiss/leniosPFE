@@ -1445,6 +1445,7 @@ fr:
         lead_time: DLC proche
         reference: Référence de l'article
         stock_max: Stock Maximum
+        stock_max_min_validation: Stock max doit être supérieur à stock min!
         stock_min: Stock Minimum
       header:
         action: Action de stock
