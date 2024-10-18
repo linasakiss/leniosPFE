@@ -10,17 +10,19 @@
       </div>
     <% end %>
 
-    <%# Batch Feature below %>
-
+    <%# Batch Feature below %>   
+  <%= turbo_frame_tag 'product_batch_filter' , data: { controller: 'navigate' } do %> 
     <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 dark:bg-darkelement rounded-xl pt-2 mx-2' do %>
       <div class="row">
         <div class="mx-auto text-center">
           <span class="text-xs dark:text-gray-300"><%= t('.batch_and_supplier') %></span>
-          <%= component :switch, form: f, object: @transaction, field_key: :batch_sync_link %>
+            <% if @selected_batch %>
+              <% @transaction.batch_sync_link = true %>
+            <% end %>
+          <%= component :switch, form: f, object: @transaction, field_key: :batch_sync_link, checked: true %>
         </div>
       </div>
-
-      <div class="batch-fields row <%= 'hide' unless @transaction.batch_sync_link %>">
+      <div class="batch-fields row <%= 'hide' unless @transaction.batch_sync_link || @selected_batch %>">
         <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>
           <% if transaction_type == 'in' || @transaction.transaction_type == 'in' %>
             <div class="row mb-0">
@@ -68,7 +70,7 @@
           <% else %>
             <div id="batch-select">
               <div class="input-field px-8">
-                <%= collection_select :transaction, :batch_id, @batches, :id, :name, { prompt: t('.select_batch') }, class: 'select2 browser-default w-full', id: 'batches-select2' %>
+                <%= collection_select :transaction, :batch_id, @batches, :id, :name, { prompt: t('.select_batch'), selected: @selected_batch  }, class: 'select2 browser-default w-full', data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), param_key: 'batch_id' }, id: 'batches-select2' %>
               </div>
             </div>
           <% end %>
@@ -80,13 +82,11 @@
     <% if transaction_type == 'out' %>
       <% @products = @warehouse.products %>
     <% end  %>
-
       <div class="input-field">
-        <%= turbo_frame_tag 'select_product' , data: { controller: 'navigate' } do %>
           <p><%= f.label :article %></p>
-          <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.select_product'), selected: params[:product_id] || @transaction.product_id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'), param_key: 'product_id' }, id: 'product_select_id'%>
-        <% end %>
+          <%= f.collection_select :product_id, (@selected_batch_product ? [@selected_batch_product] : @products), :id, :name, { prompt: t('.select_product'), selected: @selected_batch_product ? @selected_batch_product.id : (params[:product_id] || @transaction.product_id) }, class: 'select2 browser-default', required: true,  id: 'product_select_id'%>
       </div>
+  <% end %>
 
     <div class="input-field" >
       <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>

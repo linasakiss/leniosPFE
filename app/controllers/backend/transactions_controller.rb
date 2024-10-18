@@ -6,7 +6,6 @@ module Backend
     before_action :set_transaction, only: %i[edit update destroy]
     before_action :set_transaction_data, only: %i[new_in_place new_quality_control edit]
     before_action :find_transactorable, only: %i[new create]
-    # before_action :transaction_custom_properties, only: %i[new create show edit update]
     before_action :decorate_transaction, only: %i[show edit update]
     before_action :decorate_batch, only: %i[edit update]
     before_action :set_paper_trail_whodunnit
@@ -48,9 +47,11 @@ module Backend
       @transaction = CustomPropertyDecorator.new(Transaction.new)
       @batches = Batch.available
       @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
-
       @warehouses = Warehouse.undeleted_warehouse.without_parent
-      @product_select = params[:product_id]
+      return if params[:batch_id].blank?
+
+      @selected_batch = Batch.find_by(id: params[:batch_id]).id
+      @selected_batch_product = Batch.find_by(id: params[:batch_id]).product
     end
 
     def new_quality_control
