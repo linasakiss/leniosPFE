@@ -3,9 +3,11 @@
   <%= bc_link t('backend.breadcrumb.bi') %>
 <% end %>
 
-<%= content_for :container_fluid do %>use container fluid<% end %>
+<%= content_for :container_fluid do %>
+  use container fluid
+<% end %>
 
-<%= render 'subnav', search_path: bi_path , compare_feature: false %>
+<%= render 'subnav', search_path: bi_path, compare_feature: false %>
 
 <%= render 'navigation' %>
 
@@ -13,81 +15,75 @@
   <div class="panel lg:col-span-2">
     <div class="panel-heading">
       <td class="p-10">
-        <h4><%= render '/backend/companies/customized_title' , key: :monthly_goal_rate %></h4>
-        <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till, :current).merge(goal_type: 'production_quantity')), event_name: "bi-report-loaded"  %>
+        <h4><%= render '/backend/companies/customized_title', key: :monthly_goal_rate %></h4>
+        <%= render_async bi_reports_monthly_goal_rate_path(params.permit(:since, :till, :current).merge(goal_type: 'production_quantity')), event_name: "bi-report-loaded" %>
       </td>
     </div>
   </div>
-<% end %>
-
-<% if @current_company.company_type.manufacturing %>
-  <div class="grid grid-cols-1 lg:grid-cols-6 gap-2 mt-4 ">
-    <div class="lg:col-span-6 panel">
-      <div class="panel-heading">
-        <h4><%= render '/backend/companies/customized_title' , key: :ordered_produced_delivered %></h4>
-      </div>
-      <div class="panel-body">
-        <%= render_async bi_reports_ordered_produced_delivered_path(params.permit(:since, :till, :current)) , event_name: "bi-report-loaded"%>
-      </div>
-    </div>
-  </div>
-
-  <div class="grid grid-cols-1 lg:grid-cols-6 gap-2" id="fullScreenBoard">
-
-    <div class="lg:col-span-4 panel !h-[59vh] !mb-0">
-      <div class="panel-heading">
-        <h4><%= render '/backend/companies/customized_title' , key: :daily_production %></h4>
-        <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
-      </div>
-      <div class="panel-body overflow-y-auto">
-        <%= render_async bi_reports_daily_production_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 30000, container_class: 'lg:col-span-4' %>
-      </div>
-    </div>
-
-    <div class="panel lg:col-span-2 !h-[59vh] !mb-0" id="production-per-user">
+<div id='fullScreenBoard' class= 'overflow-auto'>
+      <div class="panel">
         <div class="panel-heading">
-          <h4><%= render '/backend/companies/customized_title' , key: :production_per_operator %></h4>
-          <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+          <h4><%= render '/backend/companies/customized_title', key: :daily_production %></h4>
+        </div>
+        <div class="panel-body">
+          <%= render_async bi_reports_daily_production_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded" %>
+        </div>
       </div>
-      <div class="panel-body !pt-0">
-        <%= render_async bi_reports_productions_per_user_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 30000, container_class: 'lg:col-span-2' %>
+      <div class="panel">
+        <div class="panel-heading">
+          <h4><%= render '/backend/companies/customized_title', key: :title %></h4>
+          <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+        </div>
+        <div class="panel-body">
+          <%= render_async bi_reports_daily_productions_per_machine_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 180000 %>
+        </div>
+      </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4"  >
+      <div class="panel">
+        <div class="panel-heading">
+          <h4><%= render '/backend/companies/customized_title', key: :production_per_family %></h4>
+          <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+        </div>
+        <div class="panel-body">
+          <%= render_async bi_reports_productions_per_family_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 30000 %>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <h4><%= render '/backend/companies/customized_title', key: :production_per_operator %></h4>
+          <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+        </div>
+        <div class="panel-body">
+          <%= render_async bi_reports_productions_per_user_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 30000 %>
+        </div>
       </div>
     </div>
+    </div >
 
-    <div class="panel !h-[40vh] !mb-0 lg:col-span-4">
+  <div class="grid grid-cols-1 lg:grid-cols-6 gap-2 mt-4">
+    <div class="panel lg:col-span-6">
       <div class="panel-heading">
-        <h4><%= render '/backend/companies/customized_title' , key: :title %></h4>
-        <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
+        <h4><%= render '/backend/companies/customized_title', key: :topdowntime %></h4>
       </div>
       <div class="panel-body">
-        <%= render_async bi_reports_daily_productions_per_machine_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 180000, container_class: 'lg:col-span-4' %>
-      </div>
-    </div>
-
-    <%#= render_async bi_reports_productions_per_machine_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded"  %>
-
-    <div class="panel lg:col-span-2 !h-[40vh] !mb-0">
-      <div class="panel-heading">
-        <h4><%= render '/backend/companies/customized_title' , key: :production_per_family %></h4>
-        <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
-      </div>
-      <div class="panel-body !pt-0">
-        <%= render_async bi_reports_productions_per_family_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 30000, container_class: 'lg:col-span-2' %>
+        <%= render_async bi_reports_topdowntime_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded" %>
       </div>
     </div>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-6 gap-2">
-    <div class="panel mt-4 lg:col-span-6">
+  <div class="grid grid-cols-1 lg:grid-cols-6 gap-2 mt-4">
+    <div class="panel lg:col-span-6">
       <div class="panel-heading">
-        <h4><%= render '/backend/companies/customized_title' , key: :topdowntime %></h4>
+        <h4><%= render '/backend/companies/customized_title', key: :ordered_produced_delivered %></h4>
       </div>
       <div class="panel-body">
-        <%= render_async bi_reports_topdowntime_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded"  %>
+        <%= render_async bi_reports_ordered_produced_delivered_path(params.permit(:since, :till, :current)), event_name: "bi-report-loaded", interval: 30000, container_class: 'lg:col-span-6' %>
       </div>
     </div>
   </div>
 <% end %>
 
 <%= content_for :render_async %>
-<%= component :fullscreen_button, class: 'fixed' %>
+<%= component :fullscreen_button , class: 'fixed'%>
