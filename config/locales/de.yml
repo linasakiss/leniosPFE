@@ -2817,6 +2817,7 @@ de:
         add_production: Produktion hinzufügen
         deleted_productions: Gelöschte Produktionen
         panel_heading: Liste der Produktionen
+        quality_control_present: Dieser Bericht enthält eine Qualitätskontrolle.
       new:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu

@@ -2817,6 +2817,7 @@ pt:
         add_production: Adicionar produção
         deleted_productions: Dupressão da produção
         panel_heading: Lista de Produções
+        quality_control_present: Este relatório contém um controle de qualidade.
       new:
         back: Retornar
         panel_heading: Adicionar produção

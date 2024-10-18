@@ -234,7 +234,7 @@ module Manufacturing
       product_id = params[:production][:product_id]
       product = Product.find_by(id: product_id)
       @production.product = product if product.present?
-      @boms = @production.product.boms
+      @boms = @production&.product&.boms || []
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       if @production.update(production_params)
         redirect_to @production, notice: t('.notice')
