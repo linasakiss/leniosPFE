@@ -2823,6 +2823,7 @@ de:
         comment: 'wie:'
         conform: Konformität
         control_agent_name: 'Name des Kontrollmittels:'
+        quality_control_validation: Validierung der Qualitätskontrolle
         rapport_non_valide: ungültiger Qualitätsbericht
         rapport_valide: gültiger Qualitätsbericht
         title: Qualitätskontrolle

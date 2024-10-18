@@ -2823,6 +2823,7 @@ en:
         comment: 'Comment:'
         conform: Conformity
         control_agent_name: 'Control agent name:'
+        quality_control_validation: Quality control validation
         rapport_non_valide: Quality report invalid
         rapport_valide: Quality report valid
         title: Quality control

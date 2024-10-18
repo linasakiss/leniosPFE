@@ -2823,6 +2823,7 @@ pt:
         comment: 'Comentário:'
         conform: Conformity
         control_agent_name: 'Nome do agente de controlo:'
+        quality_control_validation: Validação do controlo de qualidade
         rapport_non_valide: Relatório de qualidade não validado
         rapport_valide: Relatório de qualidade validado
         title: Quality control

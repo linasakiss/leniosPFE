@@ -18,11 +18,15 @@ module Manufacturing
 
     def quality_check_report
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
+
       @quality_checks_conformity = @production.quality_checks.where(value: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
       @quality_checks_value = @production.quality_checks.where(conform: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
-      @operation_quality_control = OperationQualityControl.find_by(operation_id: @production.operation.id, quality_defect_id: @quality_defect) unless @production.operation.nil?
       @quality_checks_value_type = QualityCheck.where(production_id: @production).where.not(value: nil)
       @quality_checks_conformity_type = QualityCheck.where(production_id: @production.id).group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
+
+      quality_operation = Operation.where(operation_type: 'quality_control', product_id: @production.product_id, step: 0).first
+      quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: @production.operation_id).first
+      @operation_quality_control = OperationQualityControl.find_by(operation_id: quality_operation.id, quality_defect_id: @quality_defect)
     end
 
     def form_control_agent; end
