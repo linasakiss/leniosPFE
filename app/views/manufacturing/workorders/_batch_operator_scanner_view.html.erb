@@ -10,7 +10,7 @@
   <% end %>
 
   <div class="flex justify-between items-center">
-    <div id="settings-modal" class="fixed inset-y-0 left-0 mt-6 pt-8 items-start justify-start bg-black bg-opacity-50 hidden">
+    <!-- <div id="settings-modal" class="fixed inset-y-0 left-0 mt-6 pt-8 items-start justify-start bg-black bg-opacity-50 hidden">
       <div class="bg-white p-4 rounded-lg shadow-lg w-64 mt-4 ml-4">
         <% machine = @workorder.machine %>
         <% if machine %>
@@ -28,12 +28,12 @@
         <% end %>
       </div>
     </div>
-
     <div class="action-box pt-2 pl-2">
       <button class="btn-floating waves-effect waves-light blue right" id="settings-btn">
         <%= icon('settings') %>
       </button>
     </div>
+    -->
     <% if @current_company.workorder_iteration_feature == true %>
       <%= link_to production_operator_scanner_manufacturing_workorder_path(@workorder) do %>
         <div class="flex-1 flex flex-col items-center">
@@ -72,7 +72,9 @@
         <% end %>
       </div>
     </div>
-
-    <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder.machine), data: { turbo: false } , class: 'ml-4' %>
-  
+    <% if @workorder.machine.present? %>
+      <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder.machine), data: { turbo: false }, class: 'ml-4' %>
+    <% else %>
+      <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), production_board_path, data: { turbo: false }, class: 'ml-4'%>
+    <% end %>
   </div>
