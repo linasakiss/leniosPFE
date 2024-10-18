@@ -24,23 +24,6 @@
     </div>
 
     <ul class="collapsible">
-      <li class="active">
-        <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
-        <div class="collapsible-body">
-          <div class="p-0" id="planning-panel">
-            <% if @associations.count.zero? %>
-              <%= component :alert do %>
-                <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product) , class: 'blue-text'%>
-              <% end %>
-            <% else %>
-              <% @associations.order(created_at: :asc).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
-                <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
-              <% end %>
-
-            <% end %>
-          </div>
-        </div>
-      </li>
       <li>
         <a class="collapsible-header"><i class="material-icons">content_copy</i><%= t('.duplicate_workorder') %></a>
         <div class="collapsible-body">

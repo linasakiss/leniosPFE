@@ -3084,7 +3084,6 @@ en:
         duplicate_workorder: Duplicate Work Order
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
         nothing_consumed: Nothing Consumed
-        required_components: Raw material / components required
         total_quantity: Total quantity
       workorder_inline:
         choose_machine: Choose Machine

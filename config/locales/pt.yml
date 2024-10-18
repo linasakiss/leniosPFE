@@ -3084,7 +3084,6 @@ pt:
         duplicate_workorder: Ordem de Serviço Duplicada
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
         nothing_consumed: Nada consumido
-        required_components: Matéria-prima / componentes necessários
         total_quantity: Quantidade total
       workorder_inline:
         choose_machine: Escolha a máquina

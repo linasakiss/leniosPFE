@@ -3084,7 +3084,6 @@ fr:
         duplicate_workorder: Dupliquer le Bon de travail
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         nothing_consumed: Rien de consommé
-        required_components: Matiére première / composantes requise
         total_quantity: Quantité totale
       workorder_inline:
         choose_machine: Choisir Machine

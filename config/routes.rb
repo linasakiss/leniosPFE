@@ -643,6 +643,7 @@ Rails.application.routes.draw do
           patch 'add_packaging/:packaging_id', to: 'workorders#add_packaging', as: :add_packaging
           patch 'production_operator_scanner'
           get 'production_operator_scanner'
+          delete 'production_operator_scanner'
           get 'workorder_iteration'
           patch 'assign_next_iteration'
         end

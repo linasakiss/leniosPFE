@@ -3084,7 +3084,6 @@ de:
         duplicate_workorder: Arbeitsauftrag duplizieren
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         nothing_consumed: Nichts verbraucht
-        required_components: Rohmaterial / Komponenten erforderlich
         total_quantity: Gesamtmenge
       workorder_inline:
         choose_machine: Maschine auswählen
