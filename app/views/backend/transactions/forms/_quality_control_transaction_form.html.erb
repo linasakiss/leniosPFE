@@ -30,9 +30,9 @@
                 </div>
               </div>
               <div class="bg-blue-700/25 shadow-md text-slate-950 font-medium py-1 mr-6 rounded text-center mt-2">
-                <% if quality_panel.duration %>
+                <% if quality_panel&.frequency_type == "2" %>
                   <%= quality_panel.sample_quantity %> / <%= float_to_duration(quality_panel.duration) %>
-                <% elsif quality_panel.quantity %>
+                <% elsif quality_panel&.frequency_type == "1" %>
                   <%= quality_panel.sample_quantity %> <%= quality_panel.unit  %> / <%=  quality_panel.quantity %>
                 <% else %>
                   <%= t('.all_part') %>

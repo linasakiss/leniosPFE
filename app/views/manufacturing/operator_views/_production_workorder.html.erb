@@ -106,9 +106,9 @@
                 </div>
               </div>
               <div class="bg-blue-700/25 shadow-md text-slate-950 font-medium py-1 mr-6 rounded justify-self-center">
-                <% if item.duration %>
+                <% if item&.frequency_type == "2" %>
                   <%= item.sample_quantity %> / <%= float_to_duration(item.duration) %>
-                <% elsif item.quantity %>
+                <% elsif item&.frequency_type == "1" %>
                   <%= item.sample_quantity %> <%= item.unit  %> / <%=  item.quantity %>
                 <% else %>
                   <%= t('.all_part') %>
