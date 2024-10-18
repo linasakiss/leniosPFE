@@ -21,14 +21,10 @@
                       <%= item.reify.name %>
                     <% when :customized_number %>
                       <%= item.reify.customized_number %>
+                    <% when :beautiful_name %>
+                      <%= item.reify.beautiful_name %>
                     <% when :number %>
-                      <% if item.reify.respond_to?(:beautiful_name) && item.reify.beautiful_name&.present? %>
-                        <%= item.reify.beautiful_name %>
-                      <% elsif item.reify.respond_to?(:number) %>
-                        <%= item.reify.number %>
-                      <% else %>
-                        'N/A'
-                      <% end %>
+                      <%= item.reify.number %>
                     <% when :email %>
                       <%= item.reify.user.email if item.reify.user.email.present? %>
                     <% else %>

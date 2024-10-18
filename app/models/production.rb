@@ -284,7 +284,7 @@ class Production < ApplicationRecord
       consumed_article_unit = wastes.pluck(:unit)&.first
       diff = v - waste_qty
       diff = diff.negative? ? 0 : diff
-      [k[2], diff, consumed_article_unit]
+      [k[2], diff, consumed_article_unit, k[1]]
     end
   end
 
