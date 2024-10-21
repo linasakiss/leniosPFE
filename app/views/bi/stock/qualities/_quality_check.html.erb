@@ -2,6 +2,7 @@
   <td><%= quality_check.dateTime.strftime("%Y-%m-%d %H:%M:%S") %></td>
   <td><%= quality_check.user.full_name %></td>
   <td><%= quality_check.product.name %></td>
+  <td><%= quality_check.control_type == '0' ? t('.auto_control') : t('.quality_agent') %></td>
   <td><%= quality_check.note.presence || "N/A" %></td>
   <% if quality_check.conform.nil? %>
     <% operation_quality_controls = OperationQualityControl.where(operation_id: quality_check.operation_id, quality_defect_id: quality_check.quality_defect_id) %>

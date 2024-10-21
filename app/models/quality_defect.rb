@@ -18,15 +18,13 @@ class QualityDefect < ApplicationRecord
     result
   end
 
-  def self.filtered_with_quality_checks(params)
-    joins(:quality_checks).merge(QualityCheck.filtred_params(params)).distinct
-  end
+  def calculate_quality_checks_with_filtered_checks(filtered_checks, checkable_type)
+    relevant_checks = filtered_checks.where(quality_defect_id: id)
 
-  def calculate_quality_checks(checkable_type)
-    conform_checks = quality_checks.where(checkable_type: checkable_type, conform: true).count
-    non_conform_checks = quality_checks.where(checkable_type: checkable_type, conform: false).count
+    conform_checks = relevant_checks.where(checkable_type: checkable_type, conform: true).count
+    non_conform_checks = relevant_checks.where(checkable_type: checkable_type, conform: false).count
 
-    quality_checks.where(checkable_type: checkable_type).where.not(value: nil).find_each do |qc|
+    relevant_checks.where.not(value: nil).find_each do |qc|
       operation_quality_controls = OperationQualityControl.where(operation_id: qc.operation_id, quality_defect_id: qc.quality_defect_id)
 
       operation_quality_controls.each do |oqc|
@@ -38,7 +36,7 @@ class QualityDefect < ApplicationRecord
       end
     end
 
-    total_checks = quality_checks.where(checkable_type: checkable_type).count
+    total_checks = relevant_checks.count
     non_conformity_rate = total_checks.positive? ? (non_conform_checks.to_f * 100 / total_checks.to_f).round(2) : 0
 
     {

@@ -367,6 +367,7 @@ en:
         Operator: Operator
         conform_quantity: Conform quantity
         control_operations: Control operations
+        control_type: Control type
         duration: Duration
         non_conform_quantity: Non conform quantity
         non_conformity_rate: Non conformity rate
@@ -2009,17 +2010,22 @@ en:
           all_machines: All machines
           all_operators: All operators
           all_products: All products
+          auto_control: Auto control
           close: Close
           conformities: Conformities
           control_criteria: Control criteria
           control_performed: Control performed
+          control_types: Control types
           list_of_criteria: List of control criteria
           non_confomity_percentage: No confomity criteria percentage
           non_conformities: No conformities
           non_conformities_rate: No conformities rate
+          quality_agent: Quality agent
         quality_check:
+          auto_control: Auto control
           conform: Conform
           no_conform: No conform
+          quality_agent: Quality agent
         quality_checks:
           close: Close
         total_bar:
@@ -2120,17 +2126,22 @@ en:
         index:
           all_operators: All operators
           all_products: All products
+          auto_control: Auto control
           close: Close
           conformities: Conformities
           control_criteria: Control criteria
           control_performed: Controls performed
+          control_types: Control types
           list_of_criteria: List of criteria
           non_confomity_percentage: No confomity percentage
           non_conformities: No conformities
           non_conformities_rate: No conformities rate
+          quality_agent: Quality agent
         quality_check:
+          auto_control: Auto control
           conform: Conform
           no_conform: No conform
+          quality_agent: Quality agent
         quality_checks:
           close: Close
         total_bar:

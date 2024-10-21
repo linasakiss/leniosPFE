@@ -367,6 +367,7 @@ fr:
         Operator: Operateur
         conform_quantity: Quantité conforme
         control_operations: Des contrôles effectués
+        control_type: Type de contrôle
         duration: Durée
         non_conform_quantity: Quantité non conforme
         non_conformity_rate: Taux de non conformité
@@ -2009,17 +2010,22 @@ fr:
           all_machines: Toutes les Machines
           all_operators: Tous les Opérateurs
           all_products: Tous les articles
+          auto_control: Contrôle automatique
           close: Fermer
           conformities: Conformités
           control_criteria: Critères de contrôle
           control_performed: Contrôles effectués
+          control_types: Types de contrôle
           list_of_criteria: Liste des critères de contrôle
           non_confomity_percentage: Non confomity percentage
           non_conformities: Non Conformités
           non_conformities_rate: Taux non Conformités
+          quality_agent: Agent de qualité
         quality_check:
+          auto_control: Contrôle automatique
           conform: Conform
           no_conform: Non conform
+          quality_agent: Agent de qualité
         quality_checks:
           close: Fermer
         total_bar:
@@ -2120,17 +2126,22 @@ fr:
         index:
           all_operators: Tous les opérateurs
           all_products: Tous les produits
+          auto_control: Contrôle automatique
           close: Fermer
           conformities: Conformité
           control_criteria: Critères de contrôle
           control_performed: Contrôle effectué
+          control_types: Control types
           list_of_criteria: Liste des critères
           non_confomity_percentage: Pourcentage de non conformité
           non_conformities: Non conformité
           non_conformities_rate: Taux de non-conformité
+          quality_agent: Agent de qualité
         quality_check:
+          auto_control: Contrôle automatique
           conform: Conformité
           no_conform: Non conforme
+          quality_agent: Agent de qualité
         quality_checks:
           close: Fermer
         total_bar:

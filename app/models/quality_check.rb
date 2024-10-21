@@ -6,6 +6,7 @@ class QualityCheck < ApplicationRecord
   belongs_to :machine, optional: true
   belongs_to :user
   belongs_to :production, optional: true
+
   enum control_types: { auto_control: 0, quality_agent: 1 }
 
   def self.filtred_params(params)
@@ -19,6 +20,8 @@ class QualityCheck < ApplicationRecord
     result = result.where(machine_id: params[:machine_id]) if params[:machine_id]
 
     result = result.where(product_id: params[:product_id]) if params[:product_id]
+
+    result = result.where(control_type: params[:control_type]) if params[:control_type]
 
     result
   end

@@ -5,61 +5,80 @@
 <% end %>
 <%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_quality_index_path %>
 
-<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? || params[:product_id].present? || params[:control_type].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id, :product_id, :control_type) %>
+  <!-- Users Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
+    <% if params['user_id'].present? %>
+      <%= User.undeleted_user.find(params[:user_id]).full_name %>
+    <% else %>
+      <%= t('.all_operators') %>
+    <% end %>
+  </a>
 
-    <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id, :product_id) %>
-    <!-- Users Filter -->
-    <a class='dropdown-trigger btn' href='#' data-target='users-dropdown'>
-      <% if params['user_id'].present? %>
-        <%= User.undeleted_user.find(params[:user_id]).full_name %>
-      <% else %>
-        <%= t('.all_operators') %>
-      <% end %>
-    </a>
+  <ul id='users-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_operators'), bi_manufacturing_quality_index_path(permitted_filter_params.except(:user_id)) %></li>
+    <% User.undeleted_user.with_any_role(:production, :production_admin, :administrator).each do |user| %>
+      <li><%= link_to user.full_name, bi_manufacturing_quality_index_path(permitted_filter_params.merge(user_id: user.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Users Filter -->
 
-    <ul id='users-dropdown' class='dropdown-content'>
-      <li><%= link_to t('.all_operators'), bi_manufacturing_quality_index_path(permitted_filter_params.except(:user_id)) %></li>
-      <% User.undeleted_user.with_any_role(:production, :production_admin, :administrator).each do |user| %>
-        <li><%= link_to user.full_name, bi_manufacturing_quality_index_path(permitted_filter_params.merge(user_id: user.id)) %></li>
-      <% end %>
-    </ul>
-    <!-- End Users Filter -->
+    <!-- Machines Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
+    <% if params['machine_id'].present? %>
+      <%= Machine.find(params[:machine_id]).name %>
+    <% else %>
+      <%= t('.all_machines') %>
+    <% end %>
+  </a>
 
-     <!-- Machines Filter -->
-    <a class='dropdown-trigger btn' href='#' data-target='machines-dropdown'>
-      <% if params['machine_id'].present? %>
-        <%= Machine.find(params[:machine_id]).name %>
-      <% else %>
-        <%= t('.all_machines') %>
-      <% end %>
-    </a>
+  <ul id='machines-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_machines'), bi_manufacturing_quality_index_path(permitted_filter_params.except(:machine_id)) %></li>
+    <% Machine.undeleted_machine.each do |machine| %>
+      <li><%= link_to machine.name, bi_manufacturing_quality_index_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Machines Filter -->
 
-    <ul id='machines-dropdown' class='dropdown-content'>
-      <li><%= link_to t('.all_machines'), bi_manufacturing_quality_index_path(permitted_filter_params.except(:machine_id)) %></li>
-      <% Machine.undeleted_machine.each do |machine| %>
-        <li><%= link_to machine.name, bi_manufacturing_quality_index_path(permitted_filter_params.merge(machine_id: machine.id)) %></li>
-      <% end %>
-    </ul>
-    <!-- End Machines Filter -->
+  <!-- Products Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='products-dropdown'>
+    <% if params['product_id'].present? %>
+      <%= Product.find(params[:product_id]).name %>
+    <% else %>
+      <%= t('.all_products') %>
+    <% end %>
+  </a>
 
-    <!-- Products Filter -->
-    <a class='dropdown-trigger btn' href='#' data-target='products-dropdown'>
-      <% if params['product_id'].present? %>
-        <%= Product.find(params[:product_id]).name %>
-      <% else %>
-        <%= t('.all_products') %>
-      <% end %>
-    </a>
+  <ul id='products-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_products'), bi_manufacturing_quality_index_path(permitted_filter_params.except(:product_id)) %></li>
+    <% Product.all.each do |product| %>
+      <li><%= link_to product.name, bi_manufacturing_quality_index_path(permitted_filter_params.merge(product_id: product.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Products Filter -->
 
-    <ul id='products-dropdown' class='dropdown-content'>
-      <li><%= link_to t('.all_products'), bi_manufacturing_quality_index_path(permitted_filter_params.except(:product_id)) %></li>
-      <% Product.all.each do |product| %>
-        <li><%= link_to product.name, bi_manufacturing_quality_index_path(permitted_filter_params.merge(product_id: product.id)) %></li>
-      <% end %>
-    </ul>
-    <!-- End Products Filter -->
+  <!-- Control types Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='control-types-dropdown'>
+    <% control_type = params[:control_type].to_i if params[:control_type].present? %>
+    <%= case control_type 
+    when 0
+      t('.auto_control')
+    when 1
+      t('.quality_agent')
+    else
+      t('.control_types')
+    end %>
+  </a>
 
-    <%= link_to icon('close'), bi_manufacturing_quality_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+  <ul id='control-types-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.control_types'), bi_manufacturing_quality_index_path(permitted_filter_params.except(:control_type)) %></li>
+    <li><%= link_to t('.auto_control'), bi_manufacturing_quality_index_path(permitted_filter_params.merge(control_type: 0)) %></li>
+    <li><%= link_to t('.quality_agent'), bi_manufacturing_quality_index_path(permitted_filter_params.merge(control_type: 1)) %></li>
+  </ul>
+  <!-- End Control types Filter -->
+
+  <%= link_to icon('close'), bi_manufacturing_quality_index_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
 </div>
 
 <%= render 'total_bar' %>
@@ -86,7 +105,7 @@
           <% @quality_defects.each do |defect| %>
             <tr>
               <td>
-                <%= link_to defect.name, quality_defects_bi_manufacturing_quality_path(defect.id), remote: true, class:"modal-trigger", "data-target": "criteria-modal" %>
+                <%= link_to defect.name, quality_defects_bi_manufacturing_quality_path(defect.id, since: params[:since], till: params[:till], user_id: params[:user_id], machine_id: params[:machine_id], product_id: params[:product_id], control_type: params[:control_type]), remote: true, class:"modal-trigger", "data-target": "criteria-modal" %>
               </td>
               <td><%= defect.total_checks %></td>
               <td><%= defect.conform_quantity %></td>

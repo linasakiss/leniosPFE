@@ -367,6 +367,7 @@ de:
         Operator: Operator
         conform_quantity: Konforme Menge
         control_operations: Kontrolloperationen
+        control_type: Arten der Kontrolle
         duration: Dauer
         non_conform_quantity: nicht konforme Menge
         non_conformity_rate: Nichtkonformitätsrate
@@ -2009,17 +2010,22 @@ de:
           all_machines: Alle Maschinen
           all_operators: Alle Bediener
           all_products: Alle Produkte
+          auto_control: Automatische Kontrolle
           close: Schließen
           conformities: Konformitäten
           control_criteria: Kontrollkriterien
           control_performed: Durchgeführte Kontrollen
+          control_types: Arten der Kontrolle
           list_of_criteria: Liste der Kriterien
           non_confomity_percentage: Nichtkonformitäten Prozentsatz
           non_conformities: Nichtkonformitäten
           non_conformities_rate: Nichtkonformitäten rate
+          quality_agent: Agent für Qualitätssicherung
         quality_check:
+          auto_control: Automatische Kontrolle
           conform: Konformitäten
           no_conform: Nichtkonformitäten
+          quality_agent: Agent für Qualitätssicherung
         quality_checks:
           close: Schließen
         total_bar:
@@ -2120,17 +2126,22 @@ de:
         index:
           all_operators: Alle Betreiber
           all_products: Alle Produkte
+          auto_control: Automatische Kontrolle
           close: Schließen
           conformities: Konformitäten
           control_criteria: Kriterien der Kontrolle
           control_performed: Durchgeführte Kontrolle
+          control_types: Arten der Kontrolle
           list_of_criteria: Liste der Kriterien
           non_confomity_percentage: Prozentsatz der Nichtkonformität
           non_conformities: Keine Konformitäten
           non_conformities_rate: Quote der Nichtkonformitäten
+          quality_agent: Agent für Qualitätssicherung
         quality_check:
+          auto_control: Automatische Kontrolle
           conform: Konformität
           no_conform: Nicht konform
+          quality_agent: Agent für Qualitätssicherung
         quality_checks:
           close: Schließen
         total_bar:

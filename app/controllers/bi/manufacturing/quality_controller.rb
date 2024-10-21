@@ -4,14 +4,16 @@ module Bi
       def index
         checkable_type = 'Workorder'
 
-        @filtred_quality_defects = QualityDefect.filtered_with_quality_checks(params)
+        @filtred_quality_checks = QualityCheck.where(checkable_type: checkable_type).filtred_params(params)
 
         @total_conform_checks = 0
         @total_non_conform_checks = 0
         @total_quality_check = 0
 
-        @quality_defects = @filtred_quality_defects.map do |defect|
-          quality_data = defect.calculate_quality_checks(checkable_type)
+        @quality_defects = @filtred_quality_checks.includes(:quality_defect).map(&:quality_defect).uniq
+
+        @quality_defects.each do |defect|
+          quality_data = defect.calculate_quality_checks_with_filtered_checks(@filtred_quality_checks, checkable_type)
 
           @total_conform_checks += quality_data[:conform_checks]
           @total_non_conform_checks += quality_data[:non_conform_checks]
@@ -23,13 +25,11 @@ module Bi
           defect.define_singleton_method(:conform_quantity) { quality_data[:conform_checks] }
           defect.define_singleton_method(:non_conform_quantity) { quality_data[:non_conform_checks] }
           defect.define_singleton_method(:non_conformity_rate) { quality_data[:non_conformity_rate] }
-
-          defect
         end
       end
 
       def quality_defects
-        @quality_checks = QualityDefect.find(params[:id]).quality_checks.where(checkable_type: 'Workorder')
+        @quality_checks = QualityCheck.where(quality_defect_id: params[:id], checkable_type: 'Workorder').merge(QualityCheck.filtred_params(params)).order(created_at: :desc)
       end
     end
   end
