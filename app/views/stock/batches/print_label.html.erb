@@ -68,7 +68,7 @@
 
   <% unless @printer.supplier == "false" %>
     <div class="grid grid-cols-1 mt-1">
-      <%= @batch.supplier.name %>
+      <%= @batch.supplier&.name %>
       <% if @printer.supplier == "true_with_name" %>
         <span class="text-xs font-bold -mt-1">Fournisseur</span>
       <% end %>
