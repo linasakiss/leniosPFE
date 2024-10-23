@@ -74,6 +74,48 @@ module Stock
       end
     end
 
+    def find_warehouse_by_id
+      id = params[:id]
+
+      if id.blank? || id == 'undefined' || id == 'null'
+        respond_to do |format|
+          format.json { render json: { error: 'Invalid ID parameter' }, status: :bad_request }
+        end
+        return
+      end
+
+      @warehouse = Warehouse.find_by(id: id)
+
+      respond_to do |format|
+        if @warehouse
+          format.json { render json: @warehouse, status: :ok }
+        else
+          format.json { render json: { error: 'Warehouse not found' }, status: :not_found }
+        end
+      end
+    end
+
+    def find_warehouse_by_uuid
+      uuid = params[:uuid]
+
+      if uuid.blank? || uuid == 'undefined' || uuid == 'null'
+        respond_to do |format|
+          format.json { render json: { error: 'Invalid UUID parameter' }, status: :bad_request }
+        end
+        return
+      end
+
+      @warehouse = Warehouse.find_by(uuid: uuid)
+
+      respond_to do |format|
+        if @warehouse
+          format.json { render json: @warehouse, status: :ok }
+        else
+          format.json { render json: { error: 'Warehouse not found' }, status: :not_found }
+        end
+      end
+    end
+
     def available_batch_quantity_and_warehouse_id
       batch = Batch.find_by(id: params[:id])
 

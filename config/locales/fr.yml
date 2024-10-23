@@ -484,6 +484,8 @@ fr:
         updated_at: Date de mise à jour
         user_deleted: Utilisateur supprimé
       warehouse:
+        QR_code: Code QR
+        bar_code: Code à Barre
         description: Description
         name: Nom
         note: Avis

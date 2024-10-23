@@ -124,6 +124,7 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
   // Handle on success condition with the decoded text or result.
   beep();
   console.log(decodedText)
+  const transactionType = $('#transaction_type').val(); 
   if (decodedResult.result.format.formatName == 'EAN_13') {
     $.get( "/stock/find_by_code.json?code=" + decodedText, function( product ) {
       if (product) {
@@ -176,7 +177,63 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
           }
         });
         html5QrCode.stop();
-      } else { 
+          if (transactionType === 'in') {
+            html5QrCode.start({ facingMode: "environment" }, config, onScanSuccessSelectWarehouse).catch(err => {
+              console.error(`Error starting QR Code scanner: ${err}`);
+            });
+          }
+        } else { 
+        html5QrCode.pause();
+        if(confirm(decodedText)){
+          window.location.reload();  
+        } else {
+          window.location.reload();  
+        }
+      } 
+    });
+  }
+}
+
+function onScanSuccessSelectWarehouse(decodedText, decodedResult) {
+  beep();
+  console.log(decodedText);
+
+  let jsonObject;
+
+  try {
+    jsonObject = JSON.parse(decodedText);
+  } catch (e) {
+    jsonObject = null; 
+  }
+
+  if (jsonObject && (jsonObject.id || jsonObject.uuid)) {
+    const warehouseIdentifier = jsonObject.id || jsonObject.uuid; 
+    const endpoint = jsonObject.id ? '/stock/find_warehouse_by_id.json?id=' : '/stock/find_warehouse_by_uuid.json?uuid=';
+
+    $.get(endpoint + warehouseIdentifier, function(warehouse) {
+      if (warehouse) {
+        $('#warehouse-select8').val(warehouse.id);
+        $('#warehouse-select8').trigger('change');
+        $('#warehouse-select8').parent().addClass('valid');
+
+        $('#warehouse-name').val(warehouse.name);
+        $('#warehouse-name').addClass('valid');
+
+        $('#toggle-flash-light').hide();
+        html5QrCode.stop();
+      } else {
+        handleWarehouseNotFound(decodedText);
+      }
+    });
+  } else if (decodedResult.result.format.formatName === 'EAN_13') {
+    $.get("/stock/find_warehouse_by_id.json?id=" + decodedText, function(warehouse) {
+      if (warehouse) {
+        $('#warehouse-select8').val(warehouse.id);
+        $('#warehouse-select8').trigger('change');
+        $('#warehouse-select8').parent().addClass('valid');
+        $('#toggle-flash-light').hide();
+        html5QrCode.stop();
+      } else {
         html5QrCode.pause();
         if(confirm(decodedText)){
           window.location.reload();  
@@ -188,7 +245,6 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
   }
   
 }
-
 
 function onScanSuccessDisplayInResult(decodedText, decodedResult) {
   // Handle on success condition with the decoded text or result.

@@ -1,6 +1,7 @@
 class Warehouse < ApplicationRecord
   include WithUUID
   include SpreadsheetArchitect
+  include WarehouseBarcodeHelper
 
   has_many :transactions, dependent: :destroy
   has_many :delivery_notes, dependent: :destroy
@@ -20,6 +21,10 @@ class Warehouse < ApplicationRecord
   scope :undeleted_warehouse, -> { where(deleted: false) }
   scope :deleted_warehouse, -> { where(deleted: true) }
   attribute :available_batch_quantity, default: 0.0
+
+  has_one_attached :qr_code
+  has_one_attached :barcode
+  after_commit :generate_qr_code_and_bar_code, on: :create
 
   def update_stock(product_params, current_app)
     validate_payload(product_params)
@@ -79,5 +84,11 @@ class Warehouse < ApplicationRecord
 
   def products_quantity
     warehouse_areas.map { |w_a| w_a.warehouses_products.map { |wp| wp } }.flatten.group_by(&:product).map { |product, warehouse_products| [product, warehouse_products.sum(&:quantity)] }
+  end
+
+  def generate_qr_code_and_bar_code
+    GenerateQrWarehouse.new(self, Apartment::Tenant.current).call
+    update_column(:code, WarehouseBarcodeHelper.gs1_ean_128_code)
+    GenerateBarcodeWarehouse.new(self, Apartment::Tenant.current).call
   end
 end

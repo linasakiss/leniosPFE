@@ -484,6 +484,8 @@ pt:
         updated_at: Data atualizada
         user_deleted: Utilizador eliminado
       warehouse:
+        QR_code: Código QR
+        bar_code: Código de barras
         description: Descrição
         name: Sobrenome
         note: Perceber

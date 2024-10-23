@@ -189,6 +189,8 @@ Rails.application.routes.draw do
       get 'find_batch_by_number', to: 'operator_view#find_batch_by_number'
       get 'available_batch_quantity_and_warehouse_id', to: 'operator_view#available_batch_quantity_and_warehouse_id'
       get 'smart_scan', to: 'operator_view#smart_scan'
+      get 'find_warehouse_by_id', to: 'operator_view#find_warehouse_by_id'
+      get 'find_warehouse_by_uuid', to: 'operator_view#find_warehouse_by_uuid'
     end
 
     # Backend : Stock managament

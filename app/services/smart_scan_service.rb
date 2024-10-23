@@ -6,6 +6,7 @@ class SmartScanService
   def call
     return decode_json if json?
     return decode_gs1 if gs1_128?
+    return find_warehouse if warehouse_id?
 
     find_product
   end
@@ -52,6 +53,16 @@ class SmartScanService
       product_code: parsed_gs1.gtin&.data&.sub(/\A0+/, ''),
       expiration_date: parsed_gs1.expiration_date&.data ? Date.parse(parsed_gs1.expiration_date&.data) : ''
     }.merge(find_lot(parsed_gs1.batch&.data))
+  end
+
+  def find_warehouse
+    warehouse = Warehouse.find_by(uuid: @value) || Warehouse.find_by(id: @value.sub(/\A0+/, ''))
+
+    if warehouse
+      { warehouse_id: warehouse.id, warehouse_name: warehouse.name }
+    else
+      { foreign_number: @value }
+    end
   end
 
   private

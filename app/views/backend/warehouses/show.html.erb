@@ -16,8 +16,8 @@
   </div>
   <br>
 <% end %>
-<%= turbo_frame_tag "new_in_place" do %>
 
+<%= turbo_frame_tag "new_in_place" do %>
 <div class="row">
   <div class="w-full pl-0">
     <div class="panel">
@@ -26,8 +26,37 @@
         <div class="action-box">
           <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
         </div>
+          <div class="action-box">
+          <%= link_to icon('qr_code_2', 'left'), '#', class: 'waves-effect waves-light qr-barcode-toggle btn-floating', id: 'toggleQrBarcode' %>
+        </div>
       </div>
       <div class="panel-body">
+      <div class="row qr-barcode-section hide" id="qrBarcodeSection">
+      <div class="col m6 s12">
+        <div class="flex flex-col items-center">
+          <dl class="info-caption">
+            <dt>
+              <% if @warehouse.qr_code.attached? %>
+                <%= image_tag url_for(@warehouse.qr_code), width: '160' %>
+              <% end %>
+            </dt>
+            <dd><%= t('activerecord.attributes.warehouse.QR_code') %></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="col m6 s12">
+        <div class="flex flex-col items-center">
+          <dl class="info-caption">
+            <dt>
+              <% if @warehouse.barcode.attached? %>
+                  <%= image_tag url_for(@warehouse.barcode), width: '120' %>
+              <% end %>
+            </dt>
+            <dd><%= t('activerecord.attributes.warehouse.bar_code') %></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
         <div class="row">
           <div class="col m3 s12">
             <dl class="info-caption">
@@ -161,6 +190,14 @@
 <!--  -->
 <script type="text/javascript">
   $(document).ready(function(){
+    // Initialize modals
     $('.modal').modal();
+
+    // Toggle the QR and Barcode section when the button is clicked
+    document.getElementById('toggleQrBarcode').addEventListener('click', function(event) {
+      event.preventDefault();
+      const section = document.getElementById('qrBarcodeSection');
+      section.classList.toggle('hide');
+    });
   });
 </script>

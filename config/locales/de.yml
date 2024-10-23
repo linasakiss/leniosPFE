@@ -484,6 +484,8 @@ de:
         updated_at: Aktualisiert am
         user_deleted: Benutzer gelöscht
       warehouse:
+        QR_code: QR-Code
+        bar_code: Bar-Code
         description: Beschreibung
         name: Bezeichnung
         note: Notiz

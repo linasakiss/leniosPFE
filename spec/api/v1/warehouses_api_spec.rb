@@ -52,8 +52,7 @@ describe '/api/v1/warehouses', type: :request do
         warehouse: {
           "name": warehouse.name,
           "description": warehouse.description,
-          "note": warehouse.note,
-          "code": warehouse.code
+          "note": warehouse.note
         }
       }, headers: { 'Authorization' => "Basic #{token}" }
 
@@ -71,9 +70,7 @@ describe '/api/v1/warehouses', type: :request do
         warehouse: {
           "name": warehouse.name,
           "description": warehouse.description,
-          "note": warehouse.note,
-          "code": warehouse.code
-
+          "note": warehouse.note
         }
       }, headers: { 'Authorization' => "Basic #{token}" }
 

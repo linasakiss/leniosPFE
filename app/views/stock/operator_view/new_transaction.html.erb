@@ -1,8 +1,8 @@
 <%= content_for :container_fluid, true %>
 <div class="panel pb-1">
   <div class="bg-gray-100 relative">
-    <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectProduct', preload: true %>
-  </div>
+    <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectProduct', preload: true%>
+ </div>
   <div class="panel-body">
     <% if @transaction.errors.any? %>
       <div id="error_explanation">
@@ -89,7 +89,7 @@
           <%= f.number_field :quantity, step: :any, id: 'transaction-qty', required: true, autofocus: true, class:'active' %>
         </div>
 
-        <%= f.hidden_field :transaction_type, value: params[:transaction_type]  %>
+        <%= f.hidden_field :transaction_type, value: params[:transaction_type] , id:'transaction_type' %>
 
         <div class="input-field" >
           <% if params[:transaction_type] == 'in' %>
