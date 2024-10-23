@@ -33,8 +33,13 @@ module Bi
       end
 
       def productions
+        if params[:product_name]
+          product = Product.find_by(name: params[:product_name])
+          @sub_productions = SubProduction.joins(:product).where(products: { is_final_product: true }, product: product) if params[:final_product]
+          @sub_productions = SubProduction.joins(:product).where(products: { is_semi_finished: true }, product: product) if params[:semi_finished]
+        end
         @productions = Production.joins(:product).where(products: { is_semi_finished: true }).filtred_params(params) if params[:semi_finished]
-        @productions = Production.joins(:product).where(products: { is_final_product: true }).filtred_params(params).filtred_params(params) if params[:final_product]
+        @productions = Production.joins(:product).where(products: { is_final_product: true }).filtred_params(params) if params[:final_product]
       end
 
       private

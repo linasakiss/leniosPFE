@@ -1,0 +1,12 @@
+<% if sub_production.quantity %>
+  <tr>
+    <td> <%=link_to sub_production.production.batch_number, production_path(sub_production.production) %></td>
+    <td><%= link_to sub_production.product.try(:name), products_navigator_path(sub_production.product) %></td>
+    <td> <%=sub_production.production.translated_date %></td>
+    <td> <%=formatted_number sub_production.quantity %></td>
+    <td> <%=sub_production.production.human_readable_duration %></td>
+    <td><%= "#{sub_production.production.user.try(:firstname) } #{sub_production.production.user.try(:lastname) }" %></td>
+    <td><%= sub_production.production&.workorder&.order&.beautiful_number.presence || sub_production.production&.order&.beautiful_number %></td>
+    <td><%= sub_production.production&.machine.try(:name) %></td>
+  </tr>
+<% end %>

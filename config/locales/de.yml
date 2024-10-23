@@ -2744,12 +2744,14 @@ de:
         back: Zurück
         choose_collaborator: Mitarbeiter wählen
         needed_material: Benötigtes Material
+        remaining_quantity_alert: Meldung der RestmengeMeldung der Restmenge
         start_production: Start der Inkrementproduktion
         stop_this_production: Produktionsvorgang stoppen
         tooltip:
           cancel_production: Produktionsvorgang abbrechen
           view_attached_file: siehe angehängtes Dokument
         total: 'Gesamt '
+        verify_production_details: Bitte überprüfen Sie alle Produktionsangaben, bevor Sie die endgültige Menge hinzufügen.
       quality_check_report:
         back: zurück
         no_quality_check_found: Keine Qualitätsprüfung gefunden

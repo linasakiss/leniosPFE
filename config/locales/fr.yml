@@ -2744,12 +2744,14 @@ fr:
         back: Retour
         choose_collaborator: Choisir un collaborateur
         needed_material: Articles nécessaires
+        remaining_quantity_alert: Alerte pour la quantité restante
         start_production: Incrémenter Production
         stop_this_production: Arrêter cette production
         tooltip:
           cancel_production: Annuler/Arrêter la Production
           view_attached_file: voir le fichier joint
         total: 'Total '
+        verify_production_details: Veuillez vérifier tous les détails de la production avant d'ajouter la quantité finale.
       quality_check_report:
         back: Retour
         no_quality_check_found: Aucun contrôle de qualité n'a été effectué
