@@ -82,8 +82,6 @@ class Transaction < ApplicationRecord
   def check_alert_existence
     warehouse_product = WarehousesProduct.find_by(warehouse_id: warehouse.id, product_id: product.id)
     warehouse_product_quantity = warehouse_product&.quantity.to_f
-    warehouse_product_quantity += quantity if transaction_type == 'in'
-    warehouse_product_quantity -= quantity if transaction_type == 'out'
     if warehouse_product_quantity > product.stock_min && warehouse_product_quantity < product.stock_max
       warehouse_product.update_columns(stock_max_alert_exists: false, stock_min_alert_exists: false)
     else
