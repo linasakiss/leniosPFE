@@ -6,7 +6,7 @@ RSpec.describe ' Product Packaging management ', type: :system, js: true do
   before do
     setup_account_and_sign_in
     seed_product
-    seed_packaging
+    seed_packaging(product_id: @product.id)
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
   it 'Add packaging without name & quantity' do
@@ -70,6 +70,6 @@ RSpec.describe ' Product Packaging management ', type: :system, js: true do
       click_on 'delete'
     end
 
-    expect(page).to have_content('Conditionnement supprimée avec succés')
+    expect(page).to have_content('Emballage détruit avec succès')
   end
 end

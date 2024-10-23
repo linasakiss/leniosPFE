@@ -1301,7 +1301,8 @@ de:
       create:
         notice: Die Verpackung wurde erfolgreich hinzugefügt
       destroy:
-        notice: Verpackung erfolgreich entfernt
+        notice: Verpackung erfolgreich zerstört
+        production_error: Verpackung kann nicht gelöscht werden. Abhängige(s) Produkt(e) vorhanden
       destroy_properties:
         product_updated: Produkt aktualisiert
       form:

@@ -1301,7 +1301,8 @@ fr:
       create:
         notice: Conditionnement a été ajoutée avec succés
       destroy:
-        notice: Conditionnement supprimée avec succés
+        notice: Emballage détruit avec succès
+        production_error: Impossible de supprimer l'emballage. Il existe une (des) production(s) dépendante(s)
       destroy_properties:
         product_updated: Conditionnement a été mis à jour avec succés
       form:

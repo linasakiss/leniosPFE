@@ -1301,7 +1301,8 @@ pt:
       create:
         notice: A embalagem foi adicionada com sucesso
       destroy:
-        notice: Embalagem removida com sucesso
+        notice: Embalagem destruída com êxito
+        production_error: Não é possível eliminar a embalagem. Existe(m) produto(s) dependente(s)
       destroy_properties:
         product_updated: Produto atualizado
       form:

@@ -1301,7 +1301,8 @@ en:
       create:
         notice: Packaging has been successfully added
       destroy:
-        notice: Packaging successfully removed
+        notice: Packaging deleted successfully
+        production_error: Cannot delete packaging. Depandant prodiction(s) exists
       destroy_properties:
         product_updated: Packaging updated
       form:

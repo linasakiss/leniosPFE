@@ -10,7 +10,7 @@
       <table class="responsive-table highlight absloute">
           <%= render 'header'%>
           <tbody id="alert-configurations-table-body">
-              <% @packagings.each do |packaging| %>
+              <% @product.packagings.each do |packaging| %>
               <tr>
                   <td><%= link_to packaging.name, product_packaging_url(packaging.product, packaging) %></td>
                   <td><%= packaging.quantity %></td>
@@ -27,5 +27,3 @@
       </table>
     </div>
 </div>
-
-
