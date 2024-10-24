@@ -56,10 +56,17 @@
     </div>
 
     <div class="panel-body">
-      <div id="smart-scanner" class="input-field my-1">
-        <%= label_tag :smart_scan %>
-        <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view', data: { iteration_id: @workorder.current_iteration_id }, autofocus: true %>
-      </div>
+      <% if @scale %>
+        <div id="smart-scanner" class="input-field my-1">
+          <%= label_tag :smart_scan %>
+          <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view', data: { iteration_id: @workorder.current_iteration_id }, autofocus: true %>
+        </div>
+      <%else%>
+        <div id="smart-scanner" class="input-field my-1">
+          <%= label_tag :smart_scan %>
+          <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view_without_scale', autofocus: true %>
+        </div>
+      <% end %>
       <div class="p-0" id="planning-panel">
         <% if @workorder.product.default_bom&.associations&.count&.zero? %>
           <%= component :alert do %>

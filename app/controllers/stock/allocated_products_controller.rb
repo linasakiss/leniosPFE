@@ -14,6 +14,7 @@ module Stock
       respond_to do |format|
         if @allocated_product.save
           format.html { redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder) }
+          format.js { render js: 'window.location.reload();' }
           format.js { render js: "window.location = '#{schedule_workorder_manufacturing_workorder_path(@workorder)}'" }
         else
           format.js { head :unprocessable_entity }
@@ -29,11 +30,20 @@ module Stock
       @scales = Scale.all
       @association = @allocated_product.product_association
 
-      return unless @allocated_product.destroy
+      source = params[:source]
 
       respond_to do |format|
-        format.html { redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder), notice: 'Allocated product was successfully deleted.' }
-        format.js { render js: "window.location = '#{schedule_workorder_manufacturing_workorder_path(@workorder)}'" }
+        if @allocated_product.destroy
+          if source == 'scanner'
+            format.html { redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder), notice: 'Allocated product was successfully deleted.' }
+            format.js { render js: "window.location = '#{production_operator_scanner_manufacturing_workorder_path(@workorder)}'" }
+          elsif source == 'schedule'
+            format.html { redirect_to schedule_workorder_manufacturing_workorder_path(@workorder), notice: 'Allocated product was successfully deleted.' }
+            format.js { render js: "window.location = '#{schedule_workorder_manufacturing_workorder_path(@workorder)}'" }
+          end
+        else
+          format.js { head :unprocessable_entity }
+        end
       end
     end
 

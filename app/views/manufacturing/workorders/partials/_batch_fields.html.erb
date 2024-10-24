@@ -19,7 +19,7 @@
         </div>
         <div>
           <%= f.submit t('.update'), class: 'btn !bg-none bg-slate-300' %>
-          <%= link_to icon('delete_forever'),  allocated_product, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2 ml-4", remote: true %>
+          <%= link_to icon('delete_forever'), allocated_product_path(allocated_product, source: 'scanner'), method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2 ml-4", remote: true %>
         </div>
       <% end %>
     </div>
@@ -35,29 +35,23 @@
         <%= f.hidden_field :association_id, value: association.id %>
         <%= f.hidden_field :workorder_id, value: parent_workorder.id %>
         <%= f.hidden_field :product_id, value: association.component.id %>
-        <%= turbo_frame_tag 'weight_check', data: { controller: 'navigate' } do %>
-          <div class="flex flex-row gap-4 justify-between items-center">
-            <div class="flex flex-col">
-              <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch'), selected: Batch.available.where(product_id: association.component.id).first }, class: 'select2 browser-default w-full', id: "batch_allocated_product-#{association.component_id}" %>
-            </div>
-            <div class="flex flex-col">
-              <% association = @association if @association %>
-              <% if @packaging.present? %>
-                <% required_quantity = association.proportion.to_f * @packaging.quantity %>
-                <%= f.number_field :quantity, value: required_quantity.round(3), step: 'any', class: 'w-6 p-2 border rounded-md text-center bg-white dark:bg-darkelement text-xl' %>
-              <% else %>
-                <%= f.number_field :quantity, value: association.unallocated_component_quantity(parent_workorder).round(3), step: 'any', class: 'w-6 p-2 border rounded-md text-center bg-white dark:bg-darkelement text-xl' %>
-              <% end %>
-            </div>
-            <div>
-              <% if @weight_status.nil? || @weight_status %>
-                <%= f.submit t('.create'), class: 'btn' %>
-              <% else %>
-                <%= f.submit t('.create'), class: 'btn bg-gray-400 cursor-not-allowed' %>
-              <% end %>
-            </div>
+        <div class="flex flex-row gap-4 justify-between items-center">
+          <div class="flex flex-col">
+            <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch'), selected: Batch.available.where(product_id: association.component.id).first }, class: 'select2 browser-default w-full', id: "batch_allocated_product-#{association.component_id}" %>
           </div>
-        <% end %>
+          <div class="flex flex-col">
+            <% association = @association if @association %>
+            <% if @packaging.present? %>
+              <% required_quantity = association.proportion.to_f * @packaging.quantity %>
+              <%= f.number_field :quantity, value: required_quantity.round(3), step: 'any', class: 'w-6 p-2 border rounded-md text-center bg-white dark:bg-darkelement text-xl' %>
+            <% else %>
+              <%= f.number_field :quantity, value: association.unallocated_component_quantity(parent_workorder).round(3), step: 'any', class: 'w-6 p-2 border rounded-md text-center bg-white dark:bg-darkelement text-xl' %>
+            <% end %>
+          </div>
+          <div>
+            <%= f.submit t('.create'), class: 'btn bg-gray-400', remote: true %>
+          </div>
+        </div>
       <% end %>
     </div>
   </div>

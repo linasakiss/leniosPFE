@@ -60,13 +60,47 @@ $(document).ready(function(){
      setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
    }
 
-
   // checkbox toggle div
   $('.checkbox-toggle-div').change(function(){
     var target_div = $(this).data("target")
     $('#' + target_div).toggleClass('hide');
     $(".select2").select2();
   })
+
+  const BatchsmartScanFieldWithoutScale = document.getElementById("smart-scan-field-operator_view_without_scale");
+
+  if (BatchsmartScanFieldWithoutScale) {
+    BatchsmartScanFieldWithoutScale.addEventListener("input", function() {
+      // Ensure input contains a valid JSON structure and prevent multiple scans
+      const inputValue = BatchsmartScanFieldWithoutScale.value;
+      if (inputValue.includes('{') && inputValue.includes('}')) {
+        BatchsmartScanFieldWithoutScale.disabled = true;  // Disable field to prevent further input
+      }
+      
+      try {
+        // Attempt to parse the JSON input
+        const data = JSON.parse(inputValue);
+        const { lot: batch_number, product_id } = data;
+
+        // Locate and check the product checkbox
+        const checkbox = document.getElementById(`checkbox-product-${product_id}`);
+        if (checkbox) {
+          checkbox.checked = true;  // Check the checkbox
+          var target_div = $('#checkbox-product-' + product_id).data("target")
+          $('#' + target_div).toggleClass('hide');
+          $(".select2").select2();
+          
+        }
+        select_field_value(('batch_allocated_product-' + product_id), batch_number);
+
+        
+      } catch (e) {
+        console.error('Error parsing JSON input:', e.message);
+        // Optionally, re-enable the field if you want the user to attempt scanning again
+        BatchsmartScanFieldWithoutScale.disabled = false;
+      }
+    });
+  }
 
   var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
 

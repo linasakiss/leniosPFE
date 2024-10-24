@@ -168,6 +168,39 @@ function select_field_value(field_id, value) {
   }
 }
 
+function batch_smart_scan_operator_view_without_scale() {
+  var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view_without_scale");
+  if (BatchsmartScanField) {
+    BatchsmartScanField.addEventListener("input", function() {
+      // Prevent multiple scans if value already contains a scanned JSON object
+      if (BatchsmartScanField.value.includes('{') && BatchsmartScanField.value.includes('}')) {
+        BatchsmartScanField.disabled = true;
+      }
+      try {
+        // Parse the JSON data
+        var data = JSON.parse(BatchsmartScanField.value);
+        var product_id = data.product_id;
+        var batch_number = data.lot;
+
+        // Find the checkbox element and check it
+        var checkbox = document.getElementById('checkbox-product-' + product_id);
+        if (checkbox) {
+          checkbox.checked = true;  // Check the checkbox
+          var target_div = $('#checkbox-product-' + product_id).data("target")
+          $('#' + target_div).toggleClass('hide');
+          $(".select2").select2();
+        }
+        select_field_value(('batch_allocated_product-' + product_id), batch_number);
+
+
+      } catch (e) {
+        console.error('Error parsing JSON:', e.message);
+        BatchsmartScanField.disabled = false; // Re-enable field on error
+      }
+    });
+  }
+}
+
 function batch_smart_scan_operator_view() {
   var BatchsmartScanField = document.getElementById("smart-scan-field-operator_view");
 
