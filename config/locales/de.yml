@@ -92,6 +92,7 @@ de:
       category:
         name: Name
       company:
+        StockPicking: Auswahl der Aktien
         address: Adresse
         allow_planned_downtime: Geplante Ausfallzeiten aus Ausfallzeitkategorien
         created_at: Erstellt am
@@ -866,6 +867,9 @@ de:
       update:
         bom_updated: Die Stückliste wurde erfolgreich aktualisiert
     breadcrumb:
+      Home: Startseite
+      StockPickingProcess: Prozess der Aktienauswahl
+      StockPickings: Auswahl der Aktien
       add_alert: Add alert
       add_packaging: Verpackung hinzufügen
       add_printer: Drucker hinzufügen
@@ -1703,8 +1707,12 @@ de:
         value: Wert
       transaction:
         confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
+        delete: Löschen
+        edit: bearbeiten
+        history: Geschichte
         order: 'Auftrag:'
         quality_control_report: Bericht über die Qualitätskontrolle
+        stock_picking: Auswahl der Aktien
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Die Lagerbewegung wurde erfolgreich geändert
@@ -2480,6 +2488,7 @@ de:
         batches: Liste der Chargen
         delivery_notes: Lieferschein
         stock_management: Lagerverwaltung
+        stock_pickings: Auswahl der Aktien
       supply_nav:
         purchase_orders: tbd
         suppliers: Lieferanten
@@ -2933,6 +2942,7 @@ de:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       batch_operator_scanner_view:
         save: Speichern der Standardskala
+        view_stock_pickings: Auswahl an Aktien ansehen
       create:
         notice: Der Arbeitsauftrag wurde erfolgreich erstellt.
       create_internal_order:
@@ -3102,6 +3112,7 @@ de:
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         nothing_consumed: Nichts verbraucht
         total_quantity: Gesamtmenge
+        view_stock_pickings: Auswahl an Aktien ansehen
       workorder_inline:
         choose_machine: Maschine auswählen
         choose_operator: Produktionsmitarbeiter auswählen
@@ -3276,6 +3287,7 @@ de:
         ordered_products: Artikel bestellt
         productions: Produktionen
         receptions: Empfänge
+        view_stock_pickings: Auswahl an Aktien ansehen
         workorders: Fertigungsaufträge
       order_table:
         delete_confirmation: Sind Sie sicher, dass Sie diese Bestellung löschen können? Alle Produktions- und Lieferberichte werden gelöscht.
@@ -3528,6 +3540,10 @@ de:
       show:
         batch_productions: Batch-Produktionen
         batch_transactions: Chargenrückverfolgung
+    breadcrumb:
+      Home: Startseite
+      StockPickingProcess: Stock Picking Prozess
+      StockPickings: Stock Picking
     inventories:
       confirm:
         alert: Ein Problem ist aufgetreten!
@@ -3624,6 +3640,23 @@ de:
         import: Importieren
         import_with_bom: Mit Stücklisten importieren
         title: Artikel aus einer externen Datei importieren
+    stock_pickings:
+      form:
+        complete_the_process: den Vorgang abschließen
+        delete_confirmation: Sind Sie sicher, dass Sie diese Auswahl aus dem Bestand entfernen möchten?
+        destination_location_type: Art des Zielortes
+        destination_machine: Zielmaschine
+        destination_warehouse: Ziellager
+        origin_location_type: Art des Herkunftsorts
+        origin_machine: Ursprungsmaschine
+        origin_warehouse: Ursprungslager
+      new_transaction:
+        back: Zurück
+        complete_the_process: Beendet den Prozess
+        select_batch: Charge auswählen
+        select_product: Produkt auswählen
+        select_supplier: Lieferant auswählen
+        select_warehouse: Lager auswählen
     warehouses:
       overview:
         add_warehouse: Lager hinzufügen

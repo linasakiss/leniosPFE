@@ -10,18 +10,31 @@
   <div class="center-align print:hidden">
     <%= render 'partials/subnav_link', path: history_production_production_path(@production), text: t('.history'), icon_key: 'history' %>
   </div>
+
   <% if @current_company.production_report_validation_feature && user_has_role_production_admin? %>
     <% if  @production.report_status == 1 || @production.report_status == 0 %>
-      <%= link_to icon('how_to_reg', 'left') + t('.edit_production_report_validation'), form_production_report_validation_production_path(@production), class: "waves-effect waves-light btn orange accent-3 modal-trigger", "data-target": "edit_form_production_report_validation_modal" %>
+      <%= link_to icon('how_to_reg', 'left') + t('.edit_production_report_validation'), form_production_report_validation_production_path(@production), class: "waves-effect waves-light btn green accent-4 modal-trigger", "data-target": "edit_form_production_report_validation_modal" %>
     <% else %>
-      <%= link_to icon('how_to_reg', 'left') + t('.production_report_validation'), form_production_report_validation_production_path(@production), class: "waves-effect waves-light btn orange accent-3 modal-trigger", "data-target": "form_production_report_validation_modal" %>
+      <%= link_to icon('how_to_reg', 'left') + t('.production_report_validation'), form_production_report_validation_production_path(@production), class: "waves-effect waves-light btn green accent-4 modal-trigger", "data-target": "form_production_report_validation_modal" %>
     <% end %>
   <% end %>
+    <% if @current_company.features['stock_picking_view_feature'] %>
+  <div class="center-align print:hidden">
+          <% if StockPicking.exists?(product_id: @production.product_id, origin_document_id: @production.id, origin_document_type: 'Production') %>
+          <%= content_tag :span, class: 'btn-floating green' do %>
+            <i class="material-icons">check</i>
+          <% end %>
+        <% else %>
+          <%= link_to icon('precision_manufacturing', 'left') + t('.Create Stock Picking '), create_automatic_from_production_stock_stock_pickings_path(production: @production.id), method: :post, class: 'btn blue accent-4 ' %>
+        <% end %>
+  </div>
+  <%end%>
   <div>
     <% if user_has_role_production_admin? %>
       <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
     <% end %>
   </div>
+
 <% end %>
 
 <div class="panel">

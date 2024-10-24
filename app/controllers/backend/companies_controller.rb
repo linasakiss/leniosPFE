@@ -85,6 +85,7 @@ module Backend
         :workorder_iteration_feature,
         :production_report_validation_feature,
         :email_reception_for_stock_limits,
+        :stock_picking_view_feature,
         *customized_titles,
         *production_waste_titles,
         reports_excluded_user_ids: [],

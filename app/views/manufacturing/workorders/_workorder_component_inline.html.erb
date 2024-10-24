@@ -1,5 +1,5 @@
 <div class="relative p-2 border-b dark:border-darkborder">
-  <div class="flex justify-between items-start">
+  <div class="flex justify-between items-start"> 
       <% if @scale %>
        <div class="w-full text-left">
         <% @required_quantity = association.proportion.to_f %>
@@ -32,7 +32,17 @@
           <span class="text-center text-sm p-1 rounded bg-gray-200 dark:bg-darkelement"><%= formatted_number(total_required_quantity.round(3)) %></span>
         </div>
       </div>
-     
+      <% if @current_company.features['stock_picking_view_feature'] && @workorder.machine_id.present? %>
+      <div class="flex flex-col items-center justify-center">
+        <% if StockPicking.exists?(product_id: association.component_id, origin_document_id: @workorder.id, origin_document_type: 'Workorder') %>
+          <%= content_tag :span, class: 'btn-floating green' do %>
+            <i class="material-icons">check</i>
+          <% end %>
+        <% else %>
+          <%= link_to t('.Create Stock Picking '), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id, association_id: association.id), method: :post, class: 'btn' %>
+        <% end %>
+      </div>
+      <%end%>
     <% end %>
     
     <% if association.component.is_semi_finished %>

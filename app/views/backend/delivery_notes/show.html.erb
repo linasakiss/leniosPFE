@@ -7,6 +7,9 @@
   <div class="center-align">
     <%= render 'partials/subnav_link', path: edit_delivery_note_path(@delivery_note), text: t('.edit_delivery_note'), icon_key: 'edit' %>
   </div>
+  <% if @current_company.features['stock_picking_view_feature'] %>
+  <%= link_to icon('precision_manufacturing', 'left') + t('.Create Stock Picking '), create_automatic_from_deliverynote_stock_stock_pickings_path(delivery_note_id: @delivery_note.id),method: :post, class: 'btn green accent-4 ' %>
+  <% end %>
   <div class="center-align">
     <%= render 'partials/subnav_link_delete', path: delivery_note_path(@delivery_note), message: { confirm: t('.confim_delete') }, text: t('.delete_delivery_note'), icon_key: 'delete' %>
   </div>
@@ -57,7 +60,7 @@
     <h4><%= t('activerecord.models.products') %></h4>
   </div>
   <div class="panel-body">
-     <table class="highlight responsive-table tran_table_allignment">
+     <table class="highlight responsive-table ">
       <%= render 'backend/transactions/header' ,show_warehouse: true%>
       <tbody>
         <%= render partial: "backend/transactions/transaction", collection: @delivery_note.transactions, locals: { show_warehouse: true } %>

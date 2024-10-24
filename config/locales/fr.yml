@@ -92,6 +92,7 @@ fr:
       category:
         name: Nom
       company:
+        StockPicking: sélection de stock
         address: Address
         allow_planned_downtime: Temps d'Arrêt planifiés à partir de la  Catégories de Temps d'Arrêt
         created_at: Crée le
@@ -383,7 +384,7 @@ fr:
         name: Nom
         quality_defect_type: Type
       report_quality_check:
-        conformity: Conformity
+        conformity: Conformité
         date_time: Date / Temps
         note: Note
         user_name: nom d'utilisateur
@@ -866,6 +867,9 @@ fr:
       update:
         bom_updated: La nomenclature a été modifiée avec succès
     breadcrumb:
+      Home: Accueil
+      StockPickingProcess: Processus de sélection des stocks
+      StockPickings: Sélection des stocks
       add_alert: Add alert
       add_packaging: Ajouter Embalage
       add_printer: Ajouter une imprimante
@@ -1703,8 +1707,12 @@ fr:
         value: Valeur
       transaction:
         confirm: Êtes-vous sûre de vouloir supprimer cette transaction?
+        delete: Supprimer
+        edit: Editer
+        history: Historique
         order: 'Commande : '
         quality_control_report: Rapport de contrôle qualité
+        stock_picking: Sélection des stocks
       update:
         alert: Une Erreur a eu lieu
         notice: Le mouvement a été mis à jour avec success
@@ -2480,6 +2488,7 @@ fr:
         batches: Liste des Lots
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock
+        stock_pickings: Sélection des stock
       supply_nav:
         purchase_orders: Commandes d'approvisonnement
         suppliers: Fournisseurs
@@ -2933,6 +2942,7 @@ fr:
         success: Rapport de Production a été ajouté avec succés
       batch_operator_scanner_view:
         save: Sauvegarder
+        view_stock_pickings: Voir les sélections des stock
       create:
         notice: O.F Créé avec succés!
       create_internal_order:
@@ -3102,6 +3112,7 @@ fr:
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         nothing_consumed: Rien de consommé
         total_quantity: Quantité totale
+        view_stock_pickings: Voir les sélections des stock
       workorder_inline:
         choose_machine: Choisir Machine
         choose_operator: Choisir Opérateur
@@ -3276,6 +3287,7 @@ fr:
         ordered_products: Articles commandés
         productions: Productions
         receptions: Réceptions
+        view_stock_pickings: Voir les sélections des stock
         workorders: Ordres de Fabrication
       order_table:
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
@@ -3528,6 +3540,10 @@ fr:
       show:
         batch_productions: lot des productions
         batch_transactions: Tracabilité et Mouvements du Lot
+    breadcrumb:
+      Home: Accueil
+      StockPickingProcess: Processus de sélection des stocks
+      StockPickings: Sélection des stocks
     inventories:
       confirm:
         alert: Un Problème est survenue!
@@ -3624,6 +3640,23 @@ fr:
         import: Importer
         import_with_bom: Importer avec des Nomenclatures
         title: Importer des Produits Depuis un Fichier externe
+    stock_pickings:
+      form:
+        complete_the_process: Terminer le processus
+        delete_confirmation: Êtes-vous sûr de vouloir supprimer ce selection de stock ?
+        destination_location_type: Type de lieu de destination
+        destination_machine: Machine de destination
+        destination_warehouse: Entrepôt de destination
+        origin_location_type: Type de lieu d'origine
+        origin_machine: Machine d'origine
+        origin_warehouse: Entrepôt d'origine
+      new_transaction:
+        back: Retour
+        complete_the_process: Terminer le processus
+        select_batch: Sélectionner le lot
+        select_product: Sélectionner le produit
+        select_supplier: Sélectionner le fournisseur
+        select_warehouse: Sélectionner l'entrepôt
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt

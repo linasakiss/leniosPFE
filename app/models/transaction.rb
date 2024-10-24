@@ -16,6 +16,7 @@ class Transaction < ApplicationRecord
   belongs_to :transactionable, polymorphic: true, optional: true
   belongs_to :batch, optional: true
   belongs_to :transactorable, polymorphic: true
+  belongs_to :stock_picking, optional: true
 
   has_many :quality_checks, dependent: :destroy, as: :checkable, inverse_of: :checkable
 

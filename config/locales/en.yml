@@ -92,6 +92,7 @@ en:
       category:
         name: Name
       company:
+        StockPicking: Stock picking
         address: Address
         allow_planned_downtime: Planned Downtimes from Downtime Categories
         created_at: Created the
@@ -866,6 +867,9 @@ en:
       update:
         bom_updated: the Bill Of Material has been updated successfully
     breadcrumb:
+      Home: Home
+      StockPickingProcess: Stockpickingprocess
+      StockPickings: Stockpickings
       add_alert: Add alert
       add_packaging: Add Packaging
       add_printer: Add printer
@@ -1703,8 +1707,12 @@ en:
         value: Value
       transaction:
         confirm: Are you sure you want to delete this transaction?
+        delete: Delete
+        edit: Edit
+        history: History
         order: 'Order N.:'
         quality_control_report: Quality control report
+        stock_picking: Stock picking
       update:
         alert: An error has occurred
         notice: The movement has been updated successfully
@@ -2480,6 +2488,7 @@ en:
         batches: List of Batches
         delivery_notes: Delivery Note
         stock_management: Inventory management
+        stock_pickings: Stock pickings
       supply_nav:
         purchase_orders: Supply orders
         suppliers: Suppliers
@@ -2933,6 +2942,7 @@ en:
         success: Production report successfully added
       batch_operator_scanner_view:
         save: Save Default Scale
+        view_stock_pickings: View stock pickings
       create:
         notice: M.O Created successfully!
       create_internal_order:
@@ -3102,6 +3112,7 @@ en:
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
         nothing_consumed: Nothing Consumed
         total_quantity: Total quantity
+        view_stock_pickings: View stock pickings
       workorder_inline:
         choose_machine: Choose Machine
         choose_operator: Choose An Operator
@@ -3276,6 +3287,7 @@ en:
         ordered_products: Items ordered
         productions: Productions
         receptions: Receptions
+        view_stock_pickings: View stock pickings
         workorders: Manufacturing Orders
       order_table:
         delete_confirmation: Are you sure you want to delete this order? All production and delivery reports will be deleted.
@@ -3528,6 +3540,10 @@ en:
       show:
         batch_productions: Batch productions
         batch_transactions: Batch Traceability and Movements
+    breadcrumb:
+      Home: Home
+      StockPickingProcess: Stockpickingprocess
+      StockPickings: Stockpickings
     inventories:
       confirm:
         alert: A Problem Occurred!
@@ -3624,6 +3640,23 @@ en:
         import: Import
         import_with_bom: Import With BOMs
         title: Import Products From an External File
+    stock_pickings:
+      form:
+        complete_the_process: Complete the process
+        delete_confirmation: Are you sure to delete this stock picking?
+        destination_location_type: Destination location type
+        destination_machine: Destination machine
+        destination_warehouse: Destination warehouse
+        origin_location_type: Origin location type
+        origin_machine: Origin machine
+        origin_warehouse: Origin warehouse
+      new_transaction:
+        back: Back
+        complete_the_process: Complete the process
+        select_batch: Select batch
+        select_product: Select product
+        select_supplier: Select supplier
+        select_warehouse: Select warehouse
     warehouses:
       overview:
         add_warehouse: add warehouse

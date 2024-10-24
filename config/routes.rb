@@ -354,7 +354,6 @@ Rails.application.routes.draw do
           get 'deleted_batch_group', to: 'batch_groups#deleted_batch_group', as: :deleted_batch_group
         end
       end
-
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'
     end
 
@@ -686,6 +685,24 @@ Rails.application.routes.draw do
       get 'iterations/:id/check_previous_allocations', to: 'iterations#check_previous_allocations', as: :check_previous_allocations
     end
 
+    namespace :stock do
+      get 'find_by_code', to: 'stock_pickings#find_by_code'
+      get 'find_batch_by_number', to: 'stock_pickings#find_batch_by_number'
+      get 'available_batch_quantity_and_warehouse_id', to: 'stock_pickings#available_batch_quantity_and_warehouse_id'
+      get 'smart_scan', to: 'stock_pickings#smart_scan'
+      post 'stock_pickings/transactions', to: 'stock_pickings#create_transaction'
+      resources :stock_pickings do
+        collection do
+          post 'create_automatic'
+          post 'create_automatic_from_workorder'
+          post 'create_automatic_from_production'
+          post 'create_automatic_from_deliverynote'
+          post 'create_transaction_from_scan'
+          get 'stock_pickings/overview', to: 'stock_pickings#overview', as: :stock_pickings_overview
+          get 'stock_pickings/new_transaction', to: 'stock_pickings#new_transaction'
+        end
+      end
+    end
     # API
 
     namespace :api do

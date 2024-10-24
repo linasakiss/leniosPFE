@@ -360,6 +360,14 @@ ActiveRecord::Schema.define(version: 2024_09_27_163420) do
     t.index ["uuid"], name: "index_demand_line_items_on_uuid"
   end
 
+  create_table "destination_locations", force: :cascade do |t|
+    t.string "documentable_type", null: false
+    t.bigint "documentable_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["documentable_type", "documentable_id"], name: "index_destination_locations_on_documentable"
+  end
+
   create_table "document_categories", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
@@ -554,6 +562,8 @@ ActiveRecord::Schema.define(version: 2024_09_27_163420) do
     t.jsonb "settings", default: "{}", null: false
     t.integer "area_id"
     t.integer "default_scale_id"
+    t.float "longitude"
+    t.float "latitude"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
@@ -695,6 +705,22 @@ ActiveRecord::Schema.define(version: 2024_09_27_163420) do
     t.index ["ordered_by_type", "ordered_by_id"], name: "index_orders_on_ordered_by_type_and_ordered_by_id"
     t.index ["reference"], name: "index_orders_on_reference", unique: true
     t.index ["uuid"], name: "index_orders_on_uuid", unique: true
+  end
+
+  create_table "origin_documents", force: :cascade do |t|
+    t.string "documentable_type", null: false
+    t.bigint "documentable_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["documentable_type", "documentable_id"], name: "index_origin_documents_on_documentable"
+  end
+
+  create_table "origin_locations", force: :cascade do |t|
+    t.string "documentable_type", null: false
+    t.bigint "documentable_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["documentable_type", "documentable_id"], name: "index_origin_locations_on_documentable"
   end
 
   create_table "packagings", force: :cascade do |t|
@@ -1029,6 +1055,29 @@ ActiveRecord::Schema.define(version: 2024_09_27_163420) do
     t.boolean "deleted", default: false
   end
 
+  create_table "stock_pickings", force: :cascade do |t|
+    t.bigint "product_id"
+    t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.datetime "duedate"
+    t.string "origin_location_type"
+    t.bigint "origin_location_id"
+    t.string "destination_location_type"
+    t.bigint "destination_location_id"
+    t.float "quantity"
+    t.integer "status", default: 0
+    t.float "remaining_quantity"
+    t.bigint "batch_id"
+    t.string "origin_document_type"
+    t.bigint "origin_document_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["batch_id"], name: "index_stock_pickings_on_batch_id"
+    t.index ["destination_location_type", "destination_location_id"], name: "index_destination_location"
+    t.index ["origin_document_type", "origin_document_id"], name: "index_origin_document"
+    t.index ["origin_location_type", "origin_location_id"], name: "index_origin_location"
+    t.index ["product_id"], name: "index_stock_pickings_on_product_id"
+    t.index ["uuid"], name: "index_stock_pickings_on_uuid"
+  end
   create_table "sub_productions", force: :cascade do |t|
     t.bigint "product_id"
     t.float "quantity"
@@ -1124,7 +1173,7 @@ ActiveRecord::Schema.define(version: 2024_09_27_163420) do
   create_table "transactions", id: :serial, force: :cascade do |t|
     t.float "quantity"
     t.integer "transaction_type"
-    t.integer "product_id"
+    t.integer "product_id", null: false
     t.integer "warehouse_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -1144,10 +1193,12 @@ ActiveRecord::Schema.define(version: 2024_09_27_163420) do
     t.bigint "transactorable_id"
     t.string "reference"
     t.jsonb "custom_properties", default: {}, null: false
+    t.bigint "stock_picking_id"
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
     t.index ["reference"], name: "index_transactions_on_reference", unique: true, where: "((reference)::text <> ''::text)"
+    t.index ["stock_picking_id"], name: "index_transactions_on_stock_picking_id"
     t.index ["transactionable_type", "transactionable_id"], name: "index_transactionable_type_and_transactionable_id"
     t.index ["transactorable_type", "transactorable_id"], name: "index_transactions_on_transactorable_type_and_transactorable_id"
     t.index ["uuid"], name: "index_transactions_on_uuid", unique: true
@@ -1377,6 +1428,8 @@ ActiveRecord::Schema.define(version: 2024_09_27_163420) do
   add_foreign_key "quality_checks", "products"
   add_foreign_key "quality_checks", "quality_defects"
   add_foreign_key "quality_checks", "users"
+  add_foreign_key "stock_pickings", "batches"
+  add_foreign_key "stock_pickings", "products"
   add_foreign_key "sub_productions", "operations"
   add_foreign_key "sub_productions", "productions"
   add_foreign_key "sub_productions", "products"
@@ -1391,6 +1444,7 @@ ActiveRecord::Schema.define(version: 2024_09_27_163420) do
   add_foreign_key "transactions", "inventories"
   add_foreign_key "transactions", "orders"
   add_foreign_key "transactions", "products"
+  add_foreign_key "transactions", "stock_pickings"
   add_foreign_key "warehouses", "companies"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"

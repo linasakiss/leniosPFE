@@ -10,6 +10,10 @@ class Warehouse < ApplicationRecord
   has_many :products, through: :warehouses_products, dependent: :nullify
   has_many :printers, as: :printed_by, dependent: :nullify
   has_many :automation_products, class_name: 'Product', foreign_key: :default_warehouse_id, dependent: :nullify
+  has_many :origin_stock_pickings, as: :origin_location, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_location
+  has_many :destination_stock_pickings, as: :destination_location, class_name: 'StockPicking', dependent: :destroy, inverse_of: :destination_location
+  has_many :destination_locations, as: :documentable, dependent: :destroy, inverse_of: :documentable
+  has_many :origin_locations, as: :documentable, dependent: :destroy, inverse_of: :documentable
 
   belongs_to :parent, class_name: 'Warehouse', optional: true
   has_many :warehouse_areas, class_name: 'Warehouse', foreign_key: :parent_id, inverse_of: :parent, dependent: :nullify

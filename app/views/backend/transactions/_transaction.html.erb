@@ -20,12 +20,68 @@
     <% end %>
     <% end %>
     <td>
-      <% if transaction.warehouse %>
-        <%= link_to icon('edit'), edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating print:hidden" %>
-        <%= link_to icon('delete'), warehouse_transaction_path(transaction.warehouse, transaction) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 print:hidden" , id: "delete_transaction"%>
-        <%= link_to icon('history'), history_warehouse_transaction_path(transaction.warehouse, transaction), class: "btn-floating" %>
-        <%= link_to icon('fact_check'),quality_check_warehouse_warehouse_transactions_path(transaction_id: transaction, warehouse_id: transaction.warehouse),class: "btn-floating orange tooltipped", "data-position": "bottom", "data-tooltip": t('.quality_control_report') if QualityCheck.where(checkable: transaction, assigned: true).present? %>      
-      <% end %>
+    <% if transaction.warehouse %>
+      <div class="flex justify-center items-center">
+        <a class="dropdown-trigger cursor-pointer w-12 h-12 flex justify-center items-center" href="#" data-target="dropdownt">
+            <i class="material-icons text-blue-500 text-xl small">more_vert</i>
+        </a>
+
+        <ul id="dropdownt" class="dropdown-content">
+          <li>
+            <%= link_to edit_warehouse_transaction_path(transaction.warehouse, transaction) do %>
+              <i class="material-icons text-blue-500">edit</i>
+              <span><%= t('.edit') %></span>
+            <% end %>
+          </li>
+          <li>
+            <%= link_to warehouse_transaction_path(transaction.warehouse, transaction), method: :delete, data: { confirm: t('.confirm') }, id: "delete_transaction" do %>
+              <i class="material-icons text-red-500">delete</i>
+              <span><%= t('.delete') %></span>
+            <% end %>
+          </li>
+          <li>
+            <%= link_to history_warehouse_transaction_path(transaction.warehouse, transaction) do %>
+              <i class="material-icons text-green-500">history</i>
+              <span><%= t('.history') %></span>
+            <% end %>
+          </li>
+          <% if QualityCheck.where(checkable: transaction, assigned: true).present? %>
+            <li>
+              <%= link_to quality_check_warehouse_warehouse_transactions_path(transaction_id: transaction.id, warehouse_id: transaction.warehouse.id) do  %>
+                <i class="material-icons text-orange-500">fact_check</i>
+                <span><%= t('.quality_control_report') %></span>
+              <% end %>
+            </li>
+          <% end %>
+          <% if @current_company.features['stock_picking_view_feature'] %>
+            <% if @delivery_note && @delivery_note.id %>
+
+            <li>
+              <div class="flex flex-col items-center justify-center">
+              <% if StockPicking.exists?(product_id: transaction.product_id, origin_document_id: @delivery_note.id, origin_document_type: 'DeliveryNote') %>
+                <%= content_tag :span do %>
+                  <i class="material-icons mt-3 text-green-500 text-3xl">check</i>
+                <% end %>
+              <% else %>
+                <%= link_to create_automatic_from_deliverynote_stock_stock_pickings_path(delivery_note_id: @delivery_note.id, transaction_id: transaction.id), method: :post, local: true do %>
+                  <i class="material-icons text-green-500">precision_manufacturing</i>
+                  <span><%= t('.stock_picking') %></span>
+                <% end %>
+              <% end %>
+              </div>
+            </li>
+            <% end %>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
     </td>
   </tr>
 <% end %>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var elems = document.querySelectorAll('.dropdown-trigger');
+  var instances = M.Dropdown.init(elems);
+});
+</script>

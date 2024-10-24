@@ -3,7 +3,7 @@ class CreateTransactions < ActiveRecord::Migration[5.0]
     create_table :transactions do |t|
       t.float :quantity
       t.integer :transaction_type
-      t.references :product, foreign_key: true
+      t.references :product, null: false, foreign_key: true
       t.integer :warehouse_id, foreign_key: true
       t.timestamps
     end

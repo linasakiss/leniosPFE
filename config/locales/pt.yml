@@ -92,6 +92,7 @@ pt:
       category:
         name: Nome
       company:
+        StockPicking: Seleção de acções
         address: Endereço
         allow_planned_downtime: Tempos de inatividade planejados das categorias de tempo de inatividade
         created_at: Criou o
@@ -383,11 +384,11 @@ pt:
         name: Nome
         quality_defect_type: Gentil
       report_quality_check:
-        conformity: Conformity
-        date_time: Date / Time
-        note: Note
-        user_name: User name
-        value: Value
+        conformity: Conformidade
+        date_time: Data / Hora
+        note: Nota
+        user_name: Nome do utilizador
+        value: Valor
       sensor:
         all_parts_count: Último valor de todas as peças
         bad_parts_count: Valor das últimas peças ruins
@@ -866,6 +867,9 @@ pt:
       update:
         bom_updated: a lista de materiais foi actualizada com êxito
     breadcrumb:
+      Home: Seleção de acções
+      StockPickingProcess: Processo de seleção de acções
+      StockPickings: Seleção de acções
       add_alert: Add alert
       add_packaging: Adicionar embalagem
       add_printer: Adicionar impressora
@@ -1703,8 +1707,12 @@ pt:
         value: Valor
       transaction:
         confirm: Tem certeza de que deseja excluir esta transação?
+        delete: Eliminar
+        edit: Editar
+        history: História
         order: 'Encomendado:'
         quality_control_report: Relatório de controlo de qualidade
+        stock_picking: Seleção de acções
       update:
         alert: ocorreu um erro
         notice: O movimento foi atualizado com sucesso
@@ -2480,6 +2488,7 @@ pt:
         batches: Lista de Lotes
         delivery_notes: Formulário de entrega
         stock_management: Gestão de inventário
+        stock_pickings: Seleção de acções
       supply_nav:
         purchase_orders: Encomendas de fornecimento
         suppliers: Fornecedores
@@ -2933,6 +2942,7 @@ pt:
         success: Relatório de produção adicionado com sucesso
       batch_operator_scanner_view:
         save: Guardar a escala predefinida
+        view_stock_pickings: Ver as escolhas de acções
       create:
         notice: O.F Criado com sucesso!
       create_internal_order:
@@ -3102,6 +3112,7 @@ pt:
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
         nothing_consumed: Nada consumido
         total_quantity: Quantidade total
+        view_stock_pickings: Ver as escolhas de acções
       workorder_inline:
         choose_machine: Escolha a máquina
         choose_operator: Escolher Operador
@@ -3217,7 +3228,7 @@ pt:
     orders:
       board:
         add_order: Adicionar um novo pedido
-        delivered: Libré
+        delivered: entregue
         destroyed_order: Ordem destruída
         display_in_production_board: Mostrar na produção?
         in_production: Em produção
@@ -3276,6 +3287,7 @@ pt:
         ordered_products: Itens Encomendas
         productions: Produções
         receptions: Recepções
+        view_stock_pickings: Ver as escolhas de acções
         workorders: Ordens de Fabricação
       order_table:
         delete_confirmation: Tem a certeza de que pretende apagar esta encomenda? Todos os relatórios de produção e de entrega serão apagados.
@@ -3528,6 +3540,10 @@ pt:
       show:
         batch_productions: Produções em lote
         batch_transactions: Rastreabilidade e Movimentos do Lote
+    breadcrumb:
+      Home: Página inicial
+      StockPickingProcess: Processo de seleção de ações
+      StockPickings: seleção de ações
     inventories:
       confirm:
         alert: Ocorreu um problema!
@@ -3624,6 +3640,23 @@ pt:
         import: Importar
         import_with_bom: Importar com BOMs
         title: Importar produtos de um arquivo externo
+    stock_pickings:
+      form:
+        complete_the_process: Concluir o processo
+        delete_confirmation: Tem a certeza de que pretende remover esta seleção de acções?
+        destination_location_type: Tipo de local de destino
+        destination_machine: Máquina de destino
+        destination_warehouse: Depósito de destino
+        origin_location_type: Tipo de local de origem
+        origin_machine: Máquina de origem
+        origin_warehouse: Armazém de origem
+      new_transaction:
+        back: Voltar
+        complete_the_process: Concluir o processo
+        select_batch: Selecionar lote
+        select_product: Selecionar produto
+        select_supplier: Selecionar fornecedor
+        select_warehouse: Selecionar armazém
     warehouses:
       overview:
         add_warehouse: adicionar armazém

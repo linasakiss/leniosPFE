@@ -132,6 +132,7 @@ class Company < ApplicationRecord
     manufacturing_smart_planner_feature Boolean, default: false
     tracaebility_feature Boolean, default: false
     locked Boolean, default: false
+    stock_picking_view_feature Boolean, default: false
   end
 
   store_attributes :customized_titles do

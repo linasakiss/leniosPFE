@@ -20,7 +20,10 @@
           <div class="flex justify-end action-box space-x-4">
         <%= link_to icon('history'), history_workorder_manufacturing_workorder_path(@workorder), class: "btn-floating blue" %>
         <%= link_to icon('check'), close_workorder_manufacturing_workorder_path(@workorder), method: :patch, data: { confirm: t('.confirm_close_workorder') }, class: "btn-floating blue" %>
-      <%end%>
+        <% if @current_company.features['stock_picking_view_feature'] && @workorder.machine_id.present?%>
+        <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green", style: 'float:right; margin-right: 10px;', title: t('.view_stock_pickings'), method: :post %>
+        <%end%>
+         <%end%>
     </div>
 
     <ul class="collapsible">

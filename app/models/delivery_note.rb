@@ -5,6 +5,7 @@ class DeliveryNote < ApplicationRecord
   belongs_to :warehouse
   belongs_to :order, optional: true
   has_many :transactions, as: :transactionable
+  has_many :origin_documents, as: :origin_document, class_name: 'StockPicking'
 
   accepts_nested_attributes_for :transactions
 

@@ -52,7 +52,13 @@
           <%= link_to icon('add_circle_outline'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-green-500 m-4 pulse" %>      
         </div>
       <% end %>
-    <% end %>
+      <% end %>
+
+      <% if @current_company.features['stock_picking_view_feature'] %>
+        <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green mr-2 pr-2", title: t('.view_stock_pickings'), method: :post %>
+      <% end %>
+
+
     </div>
 
     <div class="panel-body">

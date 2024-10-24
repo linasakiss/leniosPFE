@@ -3,4 +3,7 @@
   <li class="<%= 'active' if controller_name == 'delivery_notes' %>"><%= link_to delivery_notes_path do %><i class="material-icons">local_shipping</i><%= t('.delivery_notes')%><% end %></li>
   <li class="<%= 'active' if controller_name == 'batches' %>"><%= link_to batches_path do %><i class="material-icons">pin</i><%= t('.batches')%><% end %></li>
   <li class="<%= 'active' if controller_name == 'batch_groups' %>"><%= link_to batch_groups_path do %><i class="material-icons">more</i><%= t('.batch_group')%><% end %></li>
+ <% if @current_company.features['stock_picking_view_feature'] %>
+ <li class="<%= 'active' if controller_name == 'stock_pickings' %>"><%= link_to stock_stock_pickings_path do %><i class="material-icons">precision_manufacturing</i><%= t('.stock_pickings') %><% end %></li>
+ <%end%>
 </ul>

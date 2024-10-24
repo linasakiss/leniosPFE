@@ -149,8 +149,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[note]', with: 'outbound transaction test'
     click_button 'Confirmer'
     visit "/warehouses/#{@warehouse.id}"
-    click_link 'history'
-
+    all('.dropdown-trigger').last.click
+    find('ul.dropdown-content li', text: 'history', visible: true).click
     expect(page).to have_text('121')
     expect(page).to have_text('150')
     expect(page).to have_text(@product.name)
@@ -173,7 +173,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     end
 
     accept_alert do
-      click_on 'delete_transaction'
+      all('.dropdown-trigger').last.click
+      find('ul.dropdown-content li', text: 'delete', visible: true).click
     end
 
     click_link 'Transactions supprimées'

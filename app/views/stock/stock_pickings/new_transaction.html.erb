@@ -1,0 +1,212 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.warehouses.stock_management'), stock_operator_view_path %>
+    <%= bc_link t('backend.breadcrumb.StockPickingProcess') %>
+<% end %>
+<div class="flex flex-col h-screen overflow-hidden">
+  <!-- Camera Section -->
+  <div class=" flex items-center justify-center bg-gray-100 ">
+    <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectProduct', preload: true %>
+  </div>
+  
+  <!-- Details Section -->
+  <div class="flex-grow overflow-auto h-1/2 p-6">
+      <% if @stock_picking.status == 'completed' %>
+        <div class="grid grid-cols-1 lg:grid-cols-1 gap-6 max-w-xl mx-auto"> <!-- Single column grid centered -->
+      <% else %>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6"> <!-- Two column grid -->
+      <% end %>
+      <div class="shadow-md rounded-lg p-6 border border-blue-200">
+      <p class="mb-2 flex items-center">
+        <% if @stock_picking.status == 'open' %>
+          <span class="bg-gray-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= @stock_picking.status %></span>
+        <% elsif @stock_picking.status == 'partial' %>
+          <span class="bg-green-500 mr-2 text-white text-center rounded-full px-3 py-1"><%= @stock_picking.status %></span>
+        <% elsif @stock_picking.status == 'completed' %>
+          <span class="bg-red-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= @stock_picking.status %></span>
+        <% else %>
+          <span class="bg-blue-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= @stock_picking.status %></span> 
+        <% end %>
+      </p>
+
+
+        <h1 class="text-2xl center font-semibold text-blue-600 mb-4">Details Of Stock Picking</h1>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <% product = Product.find(@stock_picking.product_id) %>
+          <div class=" flex  items-center  justify-center mb-4">
+            <% if product.picture.attached? %>
+              <div class="product-card-image w-64 h-64" style="background-image:url('<%= url_for product.picture %>')"></div>
+            <% else %>
+              <div class="product-card-image flex items-center justify-center bg-gray-200 w-48 h-40">
+                <span class="material-icons text-gray-500 text-4xl">photo_camera_back</span>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="mb-4 mt-4">
+            <p class="mb-4 text-xl flex flex-col items-center  justify-center">
+              <strong class="text-blue-600 text-lg  ml-4">Origin Document:</strong><br>
+              <% origin_document_type = Workorder.find(@stock_picking.origin_document_id).reference.presence || Workorder.find(@stock_picking.origin_document_id).beautiful_name %>
+              <%= origin_document_type %>
+            </p>
+            <p class="mb-4 text-xl flex flex-col items-center  justify-center ">
+              <strong class="text-blue-600 text-lg ">Product:</strong> <br>
+              <span class="mini text-xl dark:text-white "><%= @stock_picking.product&.name || "Non spécifié" %></span>
+            </p>
+          </div>
+          </div>
+            <p class="flex mt-4  mb-4 items-center  justify-center">
+              <strong class="text-blue-600 ml-4">Remaining Quantity:</strong>
+              <span class="mini text-xl dark:text-white mr-1 ml-4"><%= @stock_picking.remaining_quantity.nil? ? '0.0' : @stock_picking.remaining_quantity %></span>
+            </p>
+            <div class="flex  mb-4  items-center  justify-center">
+            <strong class="text-blue-600 ml-4"> Quantity:</strong> <br>
+            <span class="text-sm font-bold">
+              <span class="mini text-2xl dark:text-white ml-4 mr-1"><%= @transactions_quantity %></span> /
+              <span class="mini text-lg dark:text-white ml-2 mr-1"><%= @stock_picking.quantity %></span> 
+            </span>
+          </div>
+          <p class="flex  mb-4  items-center  justify-center">
+            <span class="flex items-center">
+              <span class="material-icons text-blue-600 text-4xl">arrow_forward</span> <!-- Adjusted size here -->
+              <span class="ml-1"><%= @stock_picking.destination_location&.name || "Non spécifié" %></span>
+            </span>
+          </p>
+          <% if @stock_picking.status == 'completed' %>
+          <div class="actions flex items-center mt-6">
+          <%= link_to t('.back'), stock_operator_view_path, class: 'btn btn-secondary  mr-2' %>
+        </div>
+          <% end %>
+      </div>
+      <% if @stock_picking.status != 'completed' %>
+      <div class="shadow-md rounded-lg p-6 border border-blue-200">
+        <%= form_with model: [:stock_stock_pickings, @transaction] do |f| %>
+          <%= f.hidden_field :stock_picking_id, value: @stock_picking.id %>
+          <%= f.hidden_field :transaction_type, value: params[:transaction_type] %>
+
+          <% if @transaction.errors.any? %>
+            <div id="error_explanation">
+              <h2><%= pluralize(@transaction.errors.count, "error") %> prohibited this transaction from being saved:</h2>
+              <ul>
+                <% @transaction.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="text-center">
+            <div class="panel-heading">
+              <h1 class="text-2xl center font-semibold text-blue-600 mb-6"><%= t('.complete_the_process') %></h1>
+            </div>
+            <!-- Smart Scanner -->
+            <div id="smart-scanner" class="my-4 hidden">
+              <%= label_tag :smart_scan, 'Smart Scan', class: 'block text-sm font-medium text-gray-700' %>
+              <%= text_field_tag :smart_scan, nil, id: 'smart-scan-field', class: 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm', autofocus: true %>
+            </div>
+
+            <div class="panel-body text-center">
+              <%= turbo_frame_tag 'new_transaction_fields', data: { controller: 'navigate' } do %>
+
+              <!-- Product Selection -->
+              <div class="input-field mb-4">
+                <p><%= f.label :product_id %></p>
+                <%= f.collection_select :product_id, @products, :id, :name, { prompt: t('.select_product') }, class: 'select2 browser-default', selected: @stock_picking.product_id, id: 'scanner-product-select', required: true, data: { action: 'change->navigate#to', url: stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction_type]), param_key: 'product_id' } %>
+              </div>
+              <%= hidden_field_tag :scanned_batch_id, nil, id: 'scanned_batch_id' %>
+              <%= hidden_field_tag :scanned_product_id, nil, id: 'scanned_product_id' %>
+              <!-- Batch Selection -->
+              <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>
+                <% if params[:transaction_type] == 'in' %>
+                  <% if @stock_picking.origin_document_type == 'Production' %>
+                    <div class="row mb-0">
+                      <div class="col s12">
+                        <div class="input-field" id="new_batch_number">
+                          <i class="material-icons prefix">pin</i>
+                          <%= batch_fields.label :number, class: 'active' %>
+                          <%= batch_fields.text_field :number, value: batch_fields.object&.number || batch_fields.object.number_from_id %>
+                        </div>
+                      </div>
+                      <div class="col s6">
+                        <div class="input-field">
+                          <%= batch_fields.label :ext_lot, class: 'active' %>
+                          <%= batch_fields.text_field :foreign_number, autofocus: true, id: 'foreign-number' %>
+                        </div>
+                      </div>
+                      <div class="col s6">
+                        <div class="input-field">
+                          <%= batch_fields.collection_select :supplier_id, Supplier.all, :id, :name, { prompt: t('.select_supplier'), selected: batch_fields.object&.supplier_id }, class: 'select2 browser-default w-full' %>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col s12 m6">
+                        <div class="input-field">
+                          <i class="material-icons prefix">date_range</i>
+                          <%= batch_fields.label :expiration_date, nil, class: 'active' %>
+                          <%= batch_fields.text_field :expiration_date, class: 'datepicker', autofocus: true, id: 'expiration-date' %>
+                        </div>
+                      </div>
+                      <div class="col s12 m6">
+                        <div class="input-field">
+                          <i class="material-icons prefix">date_range</i>
+                          <%= batch_fields.label :production_date, nil, class: 'active' %>
+                          <%= batch_fields.text_field :production_date, class: 'datepicker', autofocus: true, id: 'production-date' %>
+                        </div>
+                      </div>
+                    </div>
+                    <% end %>      
+                  <% else %>
+                    <div class="input-field mb-4">
+                      <p><%= f.label :batch_id %></p>
+                      <%= f.collection_select :batch_id, @batches, :id, :name, { prompt: t('.select_batch') }, class: 'select2 browser-default', id: 'batches-select2', required: true %>
+                    </div>
+                  <% end %>
+              <% end %>
+              <!-- Warehouse Selection -->
+              <div class="input-field mb-4">
+                <p><%= f.label :warehouse %></p>
+                <%= f.collection_select :warehouse_id, Warehouse.all, :id, :name, { prompt: t('.select_warehouse') }, class: 'select2 browser-default', id: 'warehouse-select8', required: true %>
+              </div>
+              <% end %>
+              <!-- Quantity Field -->
+              <div class="input-field mb-4">
+                <p><%= f.label :quantity %></p>
+                <%= f.number_field :quantity, id: 'stockquantity', required: true, step: 0.001, min: 1, max: @batch_quantity %> 
+              </div>
+              <!-- Action Buttons -->
+              <div class="actions mt-6">
+                <%= f.submit 'Save', class: 'btn submit-transaction-form mr-2' %>
+                <%= link_to t('.back'), stock_operator_view_path, class: 'btn btn-secondary mr-2' %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <% end %>
+
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const smartScannerField = document.getElementById('smart-scan-field');
+    const newBatchNumberField = document.getElementById('new_batch_number').querySelector('input');
+
+    smartScannerField.addEventListener('input', function(event) {
+      const scannedData = event.target.value;
+      try {
+        const parsedData = JSON.parse(scannedData);
+        const lotNumber = parsedData.lot;
+        newBatchNumberField.value = lotNumber;
+      } catch (error) {
+        console.error('Error parsing scanned data:', error);
+      }
+    });
+  });
+  
+</script>

@@ -145,7 +145,9 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
   } else {
     const jsonObject = JSON.parse(decodedText);
     $.get("/stock/find_batch_by_number.json?number=" + jsonObject.lot, function(batch) {
-      if (batch) {
+      if (batch) {            
+        $('#scanned_batch_id').val(batch.id);
+        $('#scanned_product_id').val(JSON.parse(decodedText).product_id);
         $('#scanner-product-select').val(JSON.parse(decodedText).product_id); // Select the product from options
         $('#production-date').val(batch.production_date ); // Select the product from options
         $('#expiration-date').val(batch.expiration_date); // Select the product from options
@@ -194,6 +196,80 @@ function onScanSuccessSelectProduct(decodedText, decodedResult) {
   }
 }
 
+function onScanSuccessSelectStockPicking(decodedText, decodedResult) {
+  beep();
+  console.log(decodedText)
+
+    if (decodedResult.result.format.formatName === 'EAN_13') {
+      $.get("/backend/find_by_code.json?code=" + decodedText, function (product) {
+        if (product) {
+          $('#scanner-product-select').val(product.id);
+          $('#scanner-product-select').trigger('change');
+          $('#scanner-product-select').parent().addClass('valid');
+          $('#toggle-flash-light').hide();
+          html5QrCode.stop();
+        } else { 
+          html5QrCode.pause();
+          if(confirm(decodedText)){
+            window.location.reload();  
+          } else {
+            window.location.reload();  
+          }
+        } 
+      });
+    } else {
+      try {
+        const jsonObject = JSON.parse(decodedText);
+
+        $.get("/backend/find_batch_by_number.json?number=" + jsonObject.lot, function (batch) {
+          if (batch) {
+            const productId = JSON.parse(decodedText).product_id; 
+            
+            $('#scanned_batch_id').val(batch.id);
+            $('#scanned_product_id').val(productId);
+            $('#scanner-product-select').val(productId); 
+            $('#production-date').val(batch.production_date); 
+            $('#expiration-date').val(batch.expiration_date); 
+            $('#scanner-product-select').trigger('change');
+            $('#scanner-product-select').parent().addClass('valid');
+            
+            $('#toggle-flash-light').hide();
+            
+            $('#batches-select2').val(batch.id);
+            $('#batches-select2').trigger('change');
+            $('#batches-select2').parent().addClass('valid');
+            
+            html5QrCode.stop();
+            $('#toggle-flash-light').hide();
+        
+            $.get("/backend/available_batch_quantity_and_warehouse_id.json?id=" + batch.id, function(batch_data) {
+              $('#transaction-qty').val(batch_data.available_quantity);
+              $('#transaction-qty').addClass('valid');
+              const originLocationType = $('#origin-choice-select').val();
+        
+              if (originLocationType !== 'Machine' && batch_data.origin_location_id) {
+                $('#origin-choice-select').val("Warehouse").trigger('change');
+                $('#origin-choice-select').parent().addClass('valid');
+                $('#origin_warehouse_select').val(batch_data.origin_location_id).trigger('change');
+                $('#origin_warehouse_select').parent().addClass('valid');
+                $('#origin_warehouse_select').select2();
+              }
+            });   
+          } else {
+            html5QrCode.pause();
+            if (confirm("Batch not found: " + decodedText)) {
+              window.location.reload();
+            } else {
+              window.location.reload();
+            }
+          }
+        });
+      } catch (error) {
+        console.error("Error parsing QR code: ", error);
+        alert("Invalid QR code format. Please scan a valid QR code.");
+      }
+    }
+  } 
 function onScanSuccessSelectWarehouse(decodedText, decodedResult) {
   beep();
   console.log(decodedText);

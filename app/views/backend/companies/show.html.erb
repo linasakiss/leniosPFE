@@ -217,6 +217,24 @@
 			</div>
 		</div>
 	</div>
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('activerecord.attributes.company.StockPicking') %></h4>
+  </div>
+  <div class="panel-body">
+    <div class="row">
+      <div>
+        <label>
+          <%= f.hidden_field :stock_picking_view_feature, value: false %> 
+          <%= f.check_box :stock_picking_view_feature %>  
+          <span><b><%= f.label :stock_picking_view_feature %></b></span>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 	<div class="panel">
 		<div class="panel-heading">
 			<h4><%= t('activerecord.attributes.company.energy_meters_configuration') %></h4>

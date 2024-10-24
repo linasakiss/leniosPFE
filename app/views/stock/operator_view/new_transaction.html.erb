@@ -1,8 +1,9 @@
 <%= content_for :container_fluid, true %>
 <div class="panel pb-1">
-  <div class="bg-gray-100 relative">
-    <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectProduct', preload: true%>
- </div>
+<div class="flex flex-col h-screen overflow-hidden">
+  <div class=" flex items-center justify-center bg-gray-100 ">
+    <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectProduct', preload: true %>
+  </div>
   <div class="panel-body">
     <% if @transaction.errors.any? %>
       <div id="error_explanation">
@@ -103,6 +104,7 @@
         </div>
       <% end %>
     </div>
+  </div>
   </div>
 </div>
 
