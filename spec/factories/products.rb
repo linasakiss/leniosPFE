@@ -14,6 +14,8 @@ FactoryBot.define do
   factory :final_product, class: 'Product' do |f|
     f.name { Faker::Name.unique.first_name }
     f.quantity { 0 }
+    f.stock_min { 200 }
+    f.stock_max { 300 }
     f.is_final_product { true }
     f.reference { Faker::Invoice.creditor_reference }
     f.uuid { SecureRandom.uuid }
