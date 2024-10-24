@@ -221,6 +221,9 @@ pt:
       operation:
         control_types:
           select_a_control_type: Seleccione um tipo de controle
+        operation_name: Nome da operação
+        quantity: Quantidade
+        related_product: Produto relacionado
       operations_machine:
         batch_duration: Duração (em H)
         batch_size: Quantidade
@@ -962,6 +965,7 @@ pt:
       new: Adicionar
       oee: TRS
       ooe: TRG
+      operations: Operaçãos
       operator_allocations:
         index: Subsídio de tripulação/operadores
       operators:
@@ -1989,6 +1993,16 @@ pt:
           ooe: TRG
           performance: atuação
           quality: Qualidade
+      operations:
+        index:
+          all_operators: Todos os operadores
+          all_products: Todos os produtos
+          close: Fechar
+          no_data: Sem dados
+          quantity_produced_per_operation: Quantidade produzida por operação
+          total_quantite: Quantidade total
+        operation_productions:
+          close: Fechar
       product_categories:
         index:
           all_machines: Todas as máquinas
@@ -2051,6 +2065,7 @@ pt:
           machines: Maquinário / Linhas
           oee: TRS
           ooe: TRG
+          operations: Operações
           product_categories: Categoria/Família de artigos
           products: Itens concluídos
           quality: Qualidade

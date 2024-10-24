@@ -221,6 +221,9 @@ en:
       operation:
         control_types:
           select_a_control_type: Select a control type
+        operation_name: Operation name
+        quantity: Quantity
+        related_product: Related product
       operations_machine:
         batch_duration: Duration (in H)
         batch_size: Qty
@@ -962,6 +965,7 @@ en:
       new: To add
       oee: OEE
       ooe: OOE
+      operations: Operations
       operator_allocations:
         index: Team/Operators Allowance
       operators:
@@ -1989,6 +1993,16 @@ en:
           ooe: OOE
           performance: Performance
           quality: Quality
+      operations:
+        index:
+          all_operators: All operators
+          all_products: All products
+          close: Close
+          no_data: No data
+          quantity_produced_per_operation: Quantity produced per operation
+          total_quantite: Total quantite
+        operation_productions:
+          close: Close
       product_categories:
         index:
           all_machines: All machines
@@ -2051,6 +2065,7 @@ en:
           machines: Machines / Lines / Workstation
           oee: OEE
           ooe: OOE
+          operations: Operations
           product_categories: Category/Family of articles
           products: Finished items
           quality: Quality

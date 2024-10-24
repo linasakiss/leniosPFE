@@ -221,6 +221,9 @@ fr:
       operation:
         control_types:
           select_a_control_type: Sélectionner un type de contrôle
+        operation_name: Nom de l'opération
+        quantity: Quantité
+        related_product: Produit associé
       operations_machine:
         batch_duration: Durée (en H)
         batch_size: Qté
@@ -962,6 +965,7 @@ fr:
       new: Ajouter
       oee: TRS
       ooe: TRG
+      operations: Opérations
       operator_allocations:
         index: Allocation d'équipe / opérateurs
       operators:
@@ -1989,6 +1993,16 @@ fr:
           ooe: TRG
           performance: Performance
           quality: Qualité
+      operations:
+        index:
+          all_operators: Tous les opérateurs
+          all_products: Tous les produits
+          close: Fermer
+          no_data: Pas de données
+          quantity_produced_per_operation: Quantité produite par opération
+          total_quantite: Quantité totale
+        operation_productions:
+          close: Fermer
       product_categories:
         index:
           all_machines: Toutes les Machines
@@ -2051,6 +2065,7 @@ fr:
           machines: Machines / Lignes
           oee: TRS
           ooe: TRG
+          operations: Opérations
           product_categories: Catégorie/Famille d'articles
           products: Articles finis
           quality: Qualité

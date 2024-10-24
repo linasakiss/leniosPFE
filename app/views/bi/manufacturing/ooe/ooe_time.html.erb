@@ -78,3 +78,11 @@
 </div>
 
 <%= component :fullscreen_button, class: 'fixed' %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').css('width', '95%');
+    $('.container').css('max-width', '2000px');
+    $('.tabs').tabs('updateTabIndicator');
+  });
+</script>

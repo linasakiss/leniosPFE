@@ -450,6 +450,11 @@ Rails.application.routes.draw do
             get 'productions'
           end
         end
+        resources :operations, only: [:index] do
+          collection do
+            get 'productions/:operation_id', to: 'operations#operation_productions', as: :operation_productions
+          end
+        end
         resources :wastes, only: [:index]
         resources :product_categories, only: [:index]
         resources :oee, only: [:index] do

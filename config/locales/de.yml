@@ -221,6 +221,9 @@ de:
       operation:
         control_types:
           select_a_control_type: Ein Steuerungstyp auswählen
+        operation_name: Name der Operation
+        quantity: Menge
+        related_product: Zugehöriges Produkt
       operations_machine:
         batch_duration: Dauer min.
         batch_size: Anzahl
@@ -962,6 +965,7 @@ de:
       new: Hinzufügen
       oee: OEE
       ooe: OOE
+      operations: Vorgange
       operator_allocations:
         index: Zulage für Besatzung/Betreiber
       operators:
@@ -1989,6 +1993,16 @@ de:
           ooe: OOE
           performance: Leistung
           quality: Qualität
+      operations:
+        index:
+          all_operators: Alle Betreiber
+          all_products: Alle Produkte
+          close: Schließen
+          no_data: Keine Daten
+          quantity_produced_per_operation: Produzierte Menge pro Vorgang
+          total_quantite: Gesamtmenge
+        operation_productions:
+          close: Schließen
       product_categories:
         index:
           all_machines: Alle Maschinen / Anlagen
@@ -2051,6 +2065,7 @@ de:
           machines: Maschinen / Anlagen
           oee: OEE
           ooe: OOE
+          operations: Vorgänge
           product_categories: Produktkategorien
           products: Produkte
           quality: Qualität
