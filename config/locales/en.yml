@@ -2697,6 +2697,7 @@ en:
         choose_downtime_category: Choose downtime category
         choose_downtime_issue: Choose downtime issue
         counter_started: Downtime has been started
+        delete_Downtime: Cancel downtime
         planned_downtime: Planned downtime
         select: Please press the Resume Production button when finished.
         select_downtime_issue: Choose downtime issue

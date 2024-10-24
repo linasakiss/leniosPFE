@@ -117,7 +117,11 @@ module Manufacturing
 
     def destroy
       if @downtime.destroy
-        redirect_to @downtime.machine, notice: t('.notice')
+        if params[:path] == 'operator_view'
+          redirect_to operator_view_path(params[:machine_id].to_i)
+        else
+          redirect_to @downtime.machine, notice: t('.notice')
+        end
       else
         redirect_to @downtime.machine, alert: @downtime.errors.full_messages.join(', ')
       end

@@ -2697,6 +2697,7 @@ fr:
         choose_downtime_category: Choisir la catégorie d'arrêt
         choose_downtime_issue: Choisir le type d'arrêt
         counter_started: Un temps d'arrêt est en train de se produire.
+        delete_Downtime: Annuler le temps d'arrêt
         planned_downtime: Arrêt planifié ?
         select: Veuillez appuyer sur le bouton de reprise de production une fois qu'il est terminé.
         select_downtime_issue: Choisir le type d'arrêt
