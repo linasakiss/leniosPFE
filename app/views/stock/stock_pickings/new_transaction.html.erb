@@ -44,11 +44,24 @@
           </div>
 
           <div class="mb-4 mt-4">
-            <p class="mb-4 text-xl flex flex-col items-center  justify-center">
-              <strong class="text-blue-600 text-lg  ml-4">Origin Document:</strong><br>
-              <% origin_document_type = Workorder.find(@stock_picking.origin_document_id).reference.presence || Workorder.find(@stock_picking.origin_document_id).beautiful_name %>
-              <%= origin_document_type %>
-            </p>
+            <% if @stock_picking.origin_document_type == "Workorder" %>
+              <% origin_document = Workorder.find(@stock_picking.origin_document_id) %>
+              <p class="mb-4 text-xl flex flex-col items-center justify-center">
+                <strong class="text-blue-600 text-lg ml-4">Origin Document:</strong><br>
+                <%= origin_document.reference.presence || origin_document.beautiful_name %>
+              </p>
+            <% elsif @stock_picking.origin_document_type == "Production" %>
+              <% origin_document = Production.find(@stock_picking.origin_document_id) %>
+              <p class="mb-4 text-xl flex flex-col items-center justify-center">
+                <strong class="text-blue-600 text-lg ml-4">Origin Document:</strong><br>
+                <%= origin_document.workorder.reference.presence || origin_document.workorder.beautiful_name %>
+              </p>  
+            <% else %>
+              <p class="mb-4 text-xl flex flex-col items-center justify-center">
+                <strong class="text-blue-600 text-lg ml-4">Origin Document:</strong><br>
+                <%= @stock_picking.origin_document_type %> <%=@stock_picking.origin_document_id.to_s %>
+              </p> 
+            <% end %>
             <p class="mb-4 text-xl flex flex-col items-center  justify-center ">
               <strong class="text-blue-600 text-lg ">Product:</strong> <br>
               <span class="mini text-xl dark:text-white "><%= @stock_picking.product&.name || "Non spécifié" %></span>
