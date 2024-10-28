@@ -532,13 +532,14 @@ class Production < ApplicationRecord
     sorted_energy_datapoints = energy_datapoints&.each_with_object({}) do |object, hash|
       hash[object[0]] = object[1].map { |energy_datapoint| [Time.zone.parse(energy_datapoint['_time']).to_s, energy_datapoint['_value'], energy_datapoint['unit']] }.sort_by { |timestamp, _value| timestamp }
     end
-
+    unit = 'wh'
     if current_company.energy_data_unit == 'kWh'
       sorted_energy_datapoints = sorted_energy_datapoints.transform_values do |values|
         values.map { |value| [value[0], value[1] / 1000.0, 'kWh'] }
       end
+      unit = 'kWh'
     end
-
+    update_column(:consumed_electricity_unit, unit)
     sorted_energy_datapoints&.each_with_object({}) do |object, hash|
       hash[object[0]] = object[1].each_with_index.map do |energy_datapoint, index|
         if index.zero?
@@ -563,7 +564,15 @@ class Production < ApplicationRecord
     calculate_consumed_electricity&.each do |_name, datapoints|
       consumed_electricity += datapoints.map { |_key, value| value }.sum.round(3)
     end
-    update_column(:consumed_electricity, consumed_electricity)
+    consumed_electricity_cost = if consumed_electricity_unit == 'kWh'
+                                  consumed_electricity * current_company.settings['energy_kwh_cost']
+                                else
+                                  (consumed_electricity / 1000.0) * current_company.settings['energy_kwh_cost']
+                                end
+    update_columns(
+      consumed_electricity: consumed_electricity,
+      consumed_electricity_cost: consumed_electricity_cost
+    )
   end
 
   def calculate_consumed_quantity(association, proportion, total_weight)

@@ -112,6 +112,7 @@ class Company < ApplicationRecord
 
     # Energy
     energy_data_unit String, default: 'Wh'
+    energy_kwh_cost  Float, default: 0.0
 
     # Orders
     display_internal_orders Boolean, default: false

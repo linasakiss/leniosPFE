@@ -100,6 +100,7 @@ de:
         description: Beschreibung
         email: Kontaktemail
         energy_data_unit: Dateneinheit für elektrische Energie
+        energy_kwh_cost: Energiekosten in kWh
         energy_meters_configuration: Einrichtung von Energiezählern
         locale_lang: Sprache
         locked: gesperrt
@@ -2835,6 +2836,7 @@ de:
         panel_heading: Ändern Sie die Produktion
       energy:
         consumed_electricity: Insgesamt verbrauchte Elektrizität
+        consumed_electricity_cost: verbrauchte Stromkosten
         title: Vollendung von Energie und Ressourcen
       form:
         add_operation: "+ Addiervorgang"

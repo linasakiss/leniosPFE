@@ -248,6 +248,14 @@
 								<span><b><%= f.label :energy_data_unit %> </b></span>
 								<%= f.select :energy_data_unit, options_for_select(['kWh', 'Wh'], @current_company.energy_data_unit) %>
 							</div>
+							<div class="relative ml-4">
+							<span><b><%= f.label :energy_kwh_cost, t('activerecord.attributes.company.energy_kwh_cost') %></span></b>
+							<div class="relative">
+								<%= f.number_field :energy_kwh_cost, value: @current_company.settings['energy_kwh_cost'],step: :any, min: 0 %>
+								<span class="absolute inset-y-0 right-3 pr-2 flex items-center text-gray-600">
+								<%= @current_company.settings['default_currency'] || 'DNT' %>
+								</span>
+							</div>
 						</div>
 					</div>
 					<div class="actions">

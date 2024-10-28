@@ -100,6 +100,7 @@ pt:
         description: Descrição
         email: email de contato
         energy_data_unit: Unidade de dados de energia elétrica
+        energy_kwh_cost: Custo de energia kwh
         energy_meters_configuration: Configuração dos medidores de energia
         locale_lang: Linguagem
         locked: bloqueado
@@ -2835,6 +2836,7 @@ pt:
         panel_heading: Modificar saída
       energy:
         consumed_electricity: Total de eletricidade consumida
+        consumed_electricity_cost: custo de eletricidade consumidaicity cost
         title: Consumo de energia e recursos
       form:
         add_operation: "+ Operação de adição"

@@ -100,6 +100,7 @@ en:
         description: Description
         email: Contact Email
         energy_data_unit: Electrical energy data unit
+        energy_kwh_cost: Energy kwh cost
         energy_meters_configuration: Energy Meters Configuration
         locale_lang: Language
         locked: Locked
@@ -2835,6 +2836,7 @@ en:
         panel_heading: Edit Production
       energy:
         consumed_electricity: Total Consumed Electricity
+        consumed_electricity_cost: Consumed electricity cost
         title: Energy and resource consumption
       form:
         add_operation: "+ Add operation"

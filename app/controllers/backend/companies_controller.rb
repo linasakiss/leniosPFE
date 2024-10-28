@@ -80,6 +80,7 @@ module Backend
         :reports_production_non_conformity_weight,
         :operator_view_production_performances,
         :energy_data_unit,
+        :energy_kwh_cost,
         :allow_planned_downtime,
         :operator_view_increment_feature,
         :workorder_iteration_feature,

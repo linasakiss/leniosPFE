@@ -100,6 +100,7 @@ fr:
         description: Description
         email: Contact Email
         energy_data_unit: Unité de données énergétiques électriques
+        energy_kwh_cost: Coût de l'énergie en kWh
         energy_meters_configuration: Configuration des Compteurs d'Energie
         locale_lang: Langue
         locked: verrouillé
@@ -2835,6 +2836,7 @@ fr:
         panel_heading: Modifier la production
       energy:
         consumed_electricity: Total de l'électricité consommée
+        consumed_electricity_cost: coût de l'électricité consommée
         title: Consommation d'énergie et de ressources
       form:
         add_operation: "+ Ajouter une opération"
