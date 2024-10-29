@@ -96,7 +96,7 @@ module Stock
       @transaction = current_user.transactions.new(transaction_params)
 
       if @stock_picking.status == 'completed'
-        redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: 'Stock picking quantity already completed. Cannot create more transactions.'
+        redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.stock_picking_quantity_already_completed_cannot_create_more_transactions')
         return
       end
 
@@ -106,20 +106,20 @@ module Stock
           redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
             stock_picking_id: @stock_picking.id,
             transaction_type: params[:transaction][:transaction_type]
-          ), alert: 'Scanned product does not match the selected stock picking product. Please check your inputs.'
+          ), alert: t('.scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs')
           return
         end
       end
 
       if params[:scanned_batch_id].present?
         batch = Batch.find_by(id: params[:scanned_batch_id])
-        if batch && transaction_params[:quantity].to_f > batch.quantity
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: "The quantity cannot exceed the batch quantity (#{batch.quantity})."
+        if batch && transaction_params[:quantity].to_f > @stock_picking.remaining_quantity
+          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity)
           return
         elsif batch
           @transaction.batch = batch
         else
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: 'Batch not found with scanned_batch_id.'
+          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.batch_not_found_with_scanned_batch_id.')
           return
         end
       end
@@ -129,7 +129,7 @@ module Stock
           redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
             stock_picking_id: @stock_picking.id,
             transaction_type: params[:transaction][:transaction_type]
-          ), alert: "Transaction quantity cannot exceed the stock picking remaining quantity.(#{@stock_picking.remaining_quantity})"
+          ), alert: t('.transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity', remaining_quantity: @stock_picking.remaining_quantity)
           return
         end
         batch_attributes = transaction_params[:batch_attributes]
@@ -147,7 +147,7 @@ module Stock
           redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
             stock_picking_id: @stock_picking.id,
             transaction_type: params[:transaction][:transaction_type]
-          ), alert: "Batch creation failed: #{batch.errors.full_messages.join(', ')}"
+          ), alert: t('batch_creation_failed', errors: batch.errors.full_messages.join(', '))
           return
         end
       end
@@ -155,12 +155,13 @@ module Stock
       if params[:transaction][:transaction_type] == 'out'
         batch = Batch.find_by(id: params[:transaction][:batch_id])
         if batch && transaction_params[:quantity].to_f > batch.quantity
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: "The quantity cannot exceed the batch quantity (#{batch.quantity})."
+          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity)
+
           return
         elsif batch
           @transaction.batch = batch
         else
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: 'Batch not found with batch_id.'
+          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('batch_not_found_with_batch_id')
           return
         end
       end
@@ -172,7 +173,7 @@ module Stock
       Transaction.transaction do
         if @transaction.save
           update_remaining_quantity(@stock_picking)
-          redirect_to stock_operator_view_path, notice: 'Transaction created successfully.'
+          redirect_to stock_operator_view_path, notice: t('.transaction_created_successfully')
         else
           @products = Product.select(:id, :code, :name)
           @warehouses = Warehouse.undeleted_warehouse.without_parent
@@ -201,7 +202,7 @@ module Stock
       scanned_product_id = params[:scanned_product_id]
 
       if scanned_batch_id != @stock_picking.batch_id.to_s || scanned_product_id != @stock_picking.product_id.to_s
-        flash.now[:alert] = 'Scanned batch or product does not match the selected stock picking. Please check your inputs.'
+        flash.now[:alert] = t('.scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs')
         render :edit and return
       end
 
@@ -214,7 +215,7 @@ module Stock
       end
 
       if stock_picking_params_with_product[:quantity].to_f > available_quantity
-        flash.now[:alert] = "The quantity cannot exceed the available stock (#{available_quantity})."
+        flash.now[:alert] = t('.the_quantity_cannot_exceed_the_available_stock', available_quantity: available_quantity)
         render :edit and return
       end
 
@@ -223,9 +224,9 @@ module Stock
         update_remaining_quantity(@stock_picking)
         if result[:success]
           if result[:action] == :created
-            redirect_to stock_stock_picking_path(@stock_picking), notice: 'Stock Picking updated and transaction created successfully.'
+            redirect_to stock_stock_picking_path(@stock_picking), notice:  t('.stock_picking_updated_and_transaction_created_successfully')
           elsif result[:action] == :updated
-            redirect_to stock_stock_picking_path(@stock_picking), notice: 'Stock Picking and transaction updated successfully.'
+            redirect_to stock_stock_picking_path(@stock_picking), notice:  t('.stock_picking_and_transaction_updated_successfully')
           end
         else
           flash.now[:alert] = result[:message]
@@ -241,7 +242,7 @@ module Stock
       stock_picking = StockPicking.find(stock_picking_id)
 
       unless current_user
-        return { success: false, message: 'No user logged in. Transaction creation failed.' }
+        return { success: false, message: t('.no_user_logged_in_transaction_creation_failed') }
       end
 
       transaction_type = map_transaction_type(stock_picking.origin_document_type)
@@ -259,7 +260,7 @@ module Stock
           transactorable_type: 'User',
           transactorable_id: current_user.id
         )
-          { success: true, message: 'Transaction successfully updated.', action: :updated }
+          { success: true, message: t('.transaction_successfully_updated'), action: :updated }
         else
           Rails.logger.error("Transaction update failed: #{existing_transaction.errors.full_messages.join(', ')}")
           { success: false, message: "Failed to update transaction: #{existing_transaction.errors.full_messages.join(', ')}" }
@@ -276,7 +277,7 @@ module Stock
           stock_picking_id: stock_picking.id
         )
 
-        return { success: true, message: 'Transaction successfully created.', action: :created } if new_transaction.save
+        return { success: true, message: t('.transaction_successfully_created'), action: :created } if new_transaction.save
 
         Rails.logger.error("Transaction creation failed: #{new_transaction.errors.full_messages.join(', ')}")
         { success: false, message: "Failed to create transaction: #{new_transaction.errors.full_messages.join(', ')}" }
@@ -309,7 +310,7 @@ module Stock
     def create
       @stock_picking = StockPicking.new(stock_picking_params)
       if @stock_picking.save
-        redirect_to stock_stock_pickings_path, notice: 'Stock Picking créé avec succès.'
+        redirect_to stock_stock_pickings_path, notice: t('.stock_picking_created_successfully')
       else
         render :new
         flash.now[:alert] = @stock_picking.errors.full_messages.join(', ')
@@ -319,7 +320,7 @@ module Stock
     def destroy
       @stock_picking = StockPicking.find(params[:id])
       @stock_picking.destroy
-      redirect_to stock_stock_pickings_path, notice: 'Stock Picking supprimé avec succès.'
+      redirect_to stock_stock_pickings_path, notice: t('.stock_picking_deleted_successfully')
     end
 
     def create_automatic
@@ -346,7 +347,7 @@ module Stock
                                                 .first&.warehouse_id
                              end
         if StockPicking.exists?(product_id: demand_line_item.product_id, origin_document_id: @order.id, origin_document_type: 'Order')
-          redirect_to order_path(@order.id), alert: 'Stock Picking already exists for this demand line item.'
+          redirect_to order_path(@order.id), alert: t('.stock_picking_already_exists_for_this_demand_line_item')
         else
           @stock_picking = StockPicking.new(
             product_id: demand_line_item.product_id,
@@ -358,16 +359,19 @@ module Stock
             remaining_quantity: demand_line_item.quantity,
             status: 0
           )
-
+          redirect_path = if @order.demand_line_items.count == 1
+                            stock_stock_pickings_path
+                          else
+                            order_path(@order.id)
+                          end
           if @stock_picking.save
-            redirect_to order_path(@order.id), notice: 'Stock Picking créé avec succès.'
+            redirect_to redirect_path, notice: t('.stock_picking_created_successfully')
           else
-            redirect_to order_path(@order.id), alert: 'Échec de la création du Stock Picking.'
+            redirect_to order_path(@order.id), alert: t('.failed_to_create_stock_picking')
           end
         end
-
       elsif @order.demand_line_items.all? { |item| StockPicking.exists?(product_id: item.product_id, origin_document_id: @order.id, origin_document_type: 'Order') }
-        redirect_to stock_stock_pickings_path, alert: 'Stock Picking already exists for this Order.'
+        redirect_to stock_stock_pickings_path, alert: t('.stock_picking_already_exists_for_this_Order')
 
       else
         @order.demand_line_items.each do |item|
@@ -403,12 +407,11 @@ module Stock
           )
 
           unless @stock_picking.save
-            redirect_to stock_stock_pickings_path, alert: 'Échec de la création du Stock Picking.'
-            next
+            return redirect_to stock_stock_pickings_path, alert: t('.failed_to_create_stock_picking')
           end
         end
 
-        redirect_to stock_stock_pickings_path, notice: 'Stock Picking(s) créé(s) avec succès.'
+        redirect_to stock_stock_pickings_path, notice: t('.stock_picking_created_successfully')
       end
     end
 
@@ -416,7 +419,7 @@ module Stock
       @workorder = Workorder.find(params[:workorder_id])
 
       if @workorder.product.default_bom.nil? || @workorder.product.default_bom.associations.empty?
-        redirect_to request.referer, alert: "This workorder doesn't have an association."
+        redirect_to request.referer, alert:  t(".this_workorder_doesn't_have_an_association")
         return
       end
 
@@ -440,7 +443,7 @@ module Stock
                              end
 
         if StockPicking.exists?(product_id: association.component_id, origin_document_id: @workorder.id, origin_document_type: 'Workorder')
-          redirect_to request.referer, alert: 'Stock Picking already exists for this association.'
+          redirect_to request.referer, alert: t('.stock_picking_already_exists_for_this_association')
         else
           @stock_picking = StockPicking.new(
             product_id: association.component_id,
@@ -454,16 +457,15 @@ module Stock
             remaining_quantity: association.proportion * @workorder.quantity.to_f,
             status: 0
           )
-
           if @stock_picking.save
-            redirect_to request.referer, notice: 'Stock Picking créé avec succès.'
+            redirect_to request.referer, notice: t('.stock_picking_created_successfully')
           else
-            redirect_to request.referer, alert: 'Échec de la création du Stock Picking.'
+            redirect_to request.referer, alert: t('.failed_to_create_stock_picking')
           end
         end
 
       elsif @workorder.product.default_bom.associations.all? { |assoc| StockPicking.exists?(product_id: assoc.component_id, origin_document_id: @workorder.id, origin_document_type: 'Workorder') }
-        redirect_to stock_stock_pickings_path, alert: 'Stock Picking already exists for this Workorder.'
+        redirect_to request.referer, alert: t('.stock_picking_already_exists_for_this_workorder')
       else
         @workorder.product.default_bom.associations.each do |wassociation|
           next if StockPicking.exists?(product_id: wassociation.component_id, origin_document_id: @workorder.id, origin_document_type: 'Workorder')
@@ -497,12 +499,11 @@ module Stock
           )
 
           unless @stock_picking.save
-            redirect_to stock_stock_pickings_path, alert: 'Échec de la création du Stock Picking.'
-            next
+            return redirect_to request.referer, alert: t('.failed_to_create_stock_picking')
           end
         end
 
-        redirect_to stock_stock_pickings_path, notice: 'Stock Picking(s) créé(s) avec succès.'
+        redirect_to request.referer, notice: t('.stock_picking_created_successfully')
       end
     end
 
@@ -510,7 +511,7 @@ module Stock
       @production = Production.find(params[:production])
 
       if StockPicking.exists?(product_id: @production.product_id, origin_document_id: @production.id, origin_document_type: 'Production')
-        redirect_to production_path(@production.id), alert: 'Stock Picking already exists for this production.'
+        redirect_to production_path(@production.id), alert: t('.stock_picking_already_exists_for_this_production')
       else
         batch = Batch.where(product_id: @production.product_id)
                      .order(expiration_date: :asc)
@@ -535,9 +536,9 @@ module Stock
           status: 0
         )
         if @stock_picking.save
-          redirect_to stock_stock_pickings_path, notice: 'Stock Picking créé avec succès.'
+          redirect_to stock_stock_pickings_path, notice: t('.stock_picking_created_successfully')
         else
-          redirect_to production_path(@production.id), alert: 'Échec de la création du Stock Picking.'
+          redirect_to production_path(@production.id), alert: t('.failed_to_create_stock_picking')
         end
       end
     end
@@ -557,7 +558,7 @@ module Stock
         #                .first
         # end
         if StockPicking.exists?(product_id: transaction.product_id, origin_document_id: @delivery_note.id, origin_document_type: 'DeliveryNote')
-          redirect_to request.referer, alert: 'Stock Picking already exists for this Transaction.'
+          redirect_to request.referer, alert: t('.stock_picking_already_exists_for_this_transaction')
         else
           @stock_picking = StockPicking.new(
             product_id: transaction.product_id,
@@ -566,19 +567,22 @@ module Stock
             quantity: transaction.quantity,
             origin_location_type: 'Warehouse',
             origin_location_id: @delivery_note.warehouse_id,
-            remaining_quantity: twarehouse_idransaction.quantity,
+            remaining_quantity: transaction.quantity,
             status: 0
           )
-
+          redirect_path = if @delivery_note.transactions.count == 1
+                            stock_stock_pickings_path
+                          else
+                            delivery_note_path(@delivery_note.id)
+                          end
           if @stock_picking.save
-            redirect_to delivery_note_path(@delivery_note.id), notice: 'Stock Picking created successfully.'
+            redirect_to redirect_path, notice: t('.stock_picking_created_successfully')
           else
-            redirect_to delivery_note_path(@delivery_note.id), alert: 'Failed to create Stock Picking.'
+            redirect_to delivery_note_path(@delivery_note.id), alert: t('.failed_to_create_stock_picking')
           end
         end
-
       elsif @delivery_note.transactions.all? { |trans| StockPicking.exists?(product_id: trans.product_id, origin_document_id: @delivery_note.id, origin_document_type: 'DeliveryNote') }
-        redirect_to stock_stock_pickings_path, alert: 'Stock Picking already exists for this DeliveryNote.'
+        redirect_to stock_stock_pickings_path, alert: t('.stock_picking_already_exists_for_this_deliverynote')
 
       else
         @delivery_note.transactions.each do |trans|
@@ -605,12 +609,10 @@ module Stock
           )
 
           unless @stock_picking.save
-            redirect_to stock_stock_pickings_path, alert: 'Échec de la création du Stock Picking.'
-            next
+            return redirect_to stock_stock_pickings_path, alert: t('.failed_to_create_stock_picking')
           end
         end
-
-        redirect_to stock_stock_pickings_path, notice: 'Stock Picking(s) créé(s) avec succès.'
+        redirect_to stock_stock_pickings_path, notice: t('.stock_picking_created_successfully')
       end
     end
 

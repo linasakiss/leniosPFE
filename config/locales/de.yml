@@ -1852,6 +1852,8 @@ de:
         publish: Maximaler Bestand
         raw_material: Rohmaterial
         timelapse: dlc naher alert
+  batch_creation_failed: Batch-Erstellung fehlgeschlagen
+  batch_not_found_with_batch_id: Charge nicht mit Charge gefunden
   bi:
     custom_bi:
       dashboards:
@@ -2959,6 +2961,7 @@ de:
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       batch_operator_scanner_view:
+        back: Zurück
         save: Speichern der Standardskala
         view_stock_pickings: Auswahl an Aktien ansehen
       create:
@@ -3129,6 +3132,7 @@ de:
         duplicate_workorder: Arbeitsauftrag duplizieren
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         nothing_consumed: Nichts verbraucht
+        required_components: Erforderliche Komponenten
         total_quantity: Gesamtmenge
         view_stock_pickings: Auswahl an Aktien ansehen
       workorder_inline:
@@ -3524,6 +3528,7 @@ de:
     tabs_header:
       quality_production: Qualität der Produktion
       quality_stock: Qualitätsbestand
+  quantity_cannot_exceed_batch_quantity: Menge kann Chargenmenge nicht überschreiten (%{batch_quantity})
   required_quantity: Erforderliche Menge
   roles:
     administrator: Administrator
@@ -3659,6 +3664,41 @@ de:
         import_with_bom: Mit Stücklisten importieren
         title: Artikel aus einer externen Datei importieren
     stock_pickings:
+      create:
+        stock_picking_created_successfully: Kommissionierung erfolgreich erstellt
+      create_automatic:
+        failed_to_create_stock_picking: Kommissionierung konnte nicht erstellt werden
+        stock_picking_already_exists_for_this_Order: Die Kommissionierung ist für diesen Auftrag bereits vorhanden
+        stock_picking_already_exists_for_this_demand_line_item: Die Kommissionierung für diese Bedarfsposition ist bereits vorhanden
+        stock_picking_created_successfully: Kommissionierung erfolgreich erstellt
+      create_automatic_from_deliverynote:
+        failed_to_create_stock_picking: Kommissionierung konnte nicht erstellt werden
+        stock_picking_already_exists_for_this_deliverynote: Für diesen Lieferschein existiert bereits eine Kommissionierung
+        stock_picking_already_exists_for_this_transaction: Für diese Transaktion existiert bereits eine Kommissionierung
+        stock_picking_created_successfully: Kommissionierung erfolgreich erstellt
+      create_automatic_from_production:
+        failed_to_create_stock_picking: Kommissionierung konnte nicht erstellt werden
+        stock_picking_already_exists_for_this_production: Die Kommissionierung existiert bereits für diese Produktion
+        stock_picking_created_successfully: Kommissionierung erfolgreich erstellt
+      create_automatic_from_workorder:
+        failed_to_create_stock_picking: Stockpicking konnte nicht erstellt werden
+        stock_picking_already_exists_for_this_association: Die Kommissionierung existiert bereits für diese Assoziation
+        stock_picking_already_exists_for_this_workorder: Für diesen Arbeitsauftrag existiert bereits eine Kommissionierung
+        stock_picking_created_successfully: Kommissionierung erfolgreich erstellt
+        this_workorder_doesn't_have_an_association: Dieser Arbeitsauftrag hat keine Assoziation
+      create_transaction:
+        batch_not_found_with_scanned_batch_id: Charge nicht mit gescannter Charge gefunden
+        quantity_cannot_exceed_batch_quantity: Menge kann Chargenmenge nicht überschreiten (%{batch_quantity})
+        scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Gescanntes Produkt stimmt nicht mit dem ausgewählten Auslagerungsprodukt überein, bitte überprüfen Sie Ihre Eingaben
+        stock_picking_quantity_already_completed_cannot_create_more_transactions: Die bereits abgeschlossene Auslagerungsmenge kann keine weiteren Transaktionen mehr erzeugen.
+        transaction_created_successfully: Transaktion erfolgreich erstellt
+        transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity: Transaktionsmenge darf die Kommissionierrestmenge nicht überschreiten (%{remaining_quantity})
+      create_transaction_from_scan:
+        no_user_logged_in_transaction_creation_failed: La création de la transaction a échoué parce qu'aucun utilisateur ne s'est connecté
+        transaction_successfully_created: Transaktion erfolgreich erstellt
+        transaction_successfully_updated: Transaktion erfolgreich aktualisiert
+      destroy:
+        stock_picking_deleted_successfully: Kommissionierung erfolgreich gelöscht
       form:
         complete_the_process: den Vorgang abschließen
         delete_confirmation: Sind Sie sicher, dass Sie diese Auswahl aus dem Bestand entfernen möchten?
@@ -3675,6 +3715,11 @@ de:
         select_product: Produkt auswählen
         select_supplier: Lieferant auswählen
         select_warehouse: Lager auswählen
+      update:
+        scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Die gescannte Charge oder das gescannte Produkt stimmt nicht mit der ausgewählten Auslagerung überein, bitte überprüfen Sie Ihre Eingaben
+        stock_picking_and_transaction_updated_successfully: Kommissionierung und Transaktion wurden erfolgreich aktualisiert
+        stock_picking_updated_and_transaction_created_successfully: Kommissionierung aktualisiert und Transaktion erfolgreich erstellt
+        the_quantity_cannot_exceed_the_available_stock: Die Menge kann den verfügbaren Bestand nicht überschreiten (%{available_quantity})
     warehouses:
       overview:
         add_warehouse: Lager hinzufügen

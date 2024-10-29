@@ -1852,6 +1852,8 @@ pt:
         publish: Stock máximo
         raw_material: Matéria-prima
         timelapse: dlc quase alerta
+  batch_creation_failed: Falha na criação do lote
+  batch_not_found_with_batch_id: O lote não foi encontrado com o lote
   bi:
     custom_bi:
       dashboards:
@@ -2959,6 +2961,7 @@ pt:
       add_production:
         success: Relatório de produção adicionado com sucesso
       batch_operator_scanner_view:
+        back: Voltar
         save: Guardar a escala predefinida
         view_stock_pickings: Ver as escolhas de acções
       create:
@@ -3129,6 +3132,7 @@ pt:
         duplicate_workorder: Ordem de Serviço Duplicada
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
         nothing_consumed: Nada consumido
+        required_components: Componentes necessários
         total_quantity: Quantidade total
         view_stock_pickings: Ver as escolhas de acções
       workorder_inline:
@@ -3524,6 +3528,7 @@ pt:
     tabs_header:
       quality_production: Produção de qualidade
       quality_stock: Stock de qualidade
+  quantity_cannot_exceed_batch_quantity: A quantidade não pode exceder a quantidade do lote (%{batch_quantity})
   required_quantity: Quantidade requerida
   roles:
     administrator: Administrador
@@ -3659,6 +3664,41 @@ pt:
         import_with_bom: Importar com BOMs
         title: Importar produtos de um arquivo externo
     stock_pickings:
+      create:
+        stock_picking_created_successfully: Picking de estoque criado com êxito
+      create_automatic:
+        failed_to_create_stock_picking: Falha ao criar picking de estoque
+        stock_picking_already_exists_for_this_Order: O picking de estoque já existe para esta ordem
+        stock_picking_already_exists_for_this_demand_line_item: O picking de estoque já existe para esta partida individual de demanda
+        stock_picking_created_successfully: O picking de estoque foi criado com êxito
+      create_automatic_from_deliverynote:
+        failed_to_create_stock_picking: Falha ao criar picking de estoque
+        stock_picking_already_exists_for_this_deliverynote: o picking de estoque já existe para esta nota de remessa
+        stock_picking_already_exists_for_this_transaction: O picking de estoque já existe para esta transação
+        stock_picking_created_successfully: O picking de estoque foi criado com êxito
+      create_automatic_from_production:
+        failed_to_create_stock_picking: Falha ao criar picking de estoque
+        stock_picking_already_exists_for_this_production: O picking de estoque já existe para esta produção
+        stock_picking_created_successfully: Picking de estoque criado com êxito
+      create_automatic_from_workorder:
+        failed_to_create_stock_picking: Falha ao criar a seleção de estoque
+        stock_picking_already_exists_for_this_association: O picking de estoque já existe para esta associação
+        stock_picking_already_exists_for_this_workorder: O picking de estoque já existe para esta ordem de serviço
+        stock_picking_created_successfully: O picking de estoque foi criado com êxito
+        this_workorder_doesn't_have_an_association: Esta ordem de serviço não tem uma associação
+      create_transaction:
+        batch_not_found_with_scanned_batch_id: Lote não encontrado com lote digitalizado
+        quantity_cannot_exceed_batch_quantity: A quantidade não pode exceder a quantidade do lote (%{batch_quantity})
+        scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: O produto digitalizado não corresponde ao produto de picking de estoque selecionado, verifique suas entradas
+        stock_picking_quantity_already_completed_cannot_create_more_transactions: A quantidade de picking de estoque já concluída não pode criar mais transações
+        transaction_created_successfully: Transação criada com êxito
+        transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity: A quantidade da transação não pode exceder a quantidade restante de picking de estoque (%{remaining_quantity})
+      create_transaction_from_scan:
+        no_user_logged_in_transaction_creation_failed: Falha na criação da transação por nenhum utilizador registado
+        transaction_successfully_created: A transação foi criada com êxito
+        transaction_successfully_updated: Transação atualizada com sucesso
+      destroy:
+        stock_picking_deleted_successfully: Eliminação bem-sucedida da seleção de estoque
       form:
         complete_the_process: Concluir o processo
         delete_confirmation: Tem a certeza de que pretende remover esta seleção de acções?
@@ -3675,6 +3715,11 @@ pt:
         select_product: Selecionar produto
         select_supplier: Selecionar fornecedor
         select_warehouse: Selecionar armazém
+      update:
+        scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: lote ou produto digitalizado não corresponde à saída de depósito selecionada, verifique as entradas
+        stock_picking_and_transaction_updated_successfully: Recolha de stock e transação actualizadas com êxito
+        stock_picking_updated_and_transaction_created_successfully: Picking de estoque atualizado e transação criada com êxito
+        the_quantity_cannot_exceed_the_available_stock: A quantidade não pode exceder o estoque disponível (%{available_quantity})
     warehouses:
       overview:
         add_warehouse: adicionar armazém

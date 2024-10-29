@@ -5,10 +5,12 @@
 <% end %>
 <div class="flex flex-col h-screen overflow-hidden">
   <!-- Camera Section -->
+  <% if @stock_picking.status != 'completed' %>
   <div class=" flex items-center justify-center bg-gray-100 ">
     <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectProduct', preload: true %>
   </div>
-  
+  <% end %>
+
   <!-- Details Section -->
   <div class="flex-grow overflow-auto h-1/2 p-6">
       <% if @stock_picking.status == 'completed' %>
@@ -95,7 +97,7 @@
       <div class="shadow-md rounded-lg p-6 border border-blue-200">
         <%= form_with model: [:stock_stock_pickings, @transaction] do |f| %>
           <%= f.hidden_field :stock_picking_id, value: @stock_picking.id %>
-          <%= f.hidden_field :transaction_type, value: params[:transaction_type] %>
+          <%= f.hidden_field :transaction_type, value: params[:transaction_type],id:'transaction_type' %>
 
           <% if @transaction.errors.any? %>
             <div id="error_explanation">
@@ -177,15 +179,15 @@
                   <% end %>
               <% end %>
               <!-- Warehouse Selection -->
-              <div class="input-field mb-4">
-                <p><%= f.label :warehouse %></p>
-                <%= f.collection_select :warehouse_id, Warehouse.all, :id, :name, { prompt: t('.select_warehouse') }, class: 'select2 browser-default', id: 'warehouse-select8', required: true %>
-              </div>
+            <div class="input-field mb-4">
+              <p><%= f.label :warehouse %></p>
+              <%= f.collection_select :warehouse_id, @warehouses, :id, :name, { prompt: t('.select_warehouse') }, class: 'select2 browser-default', id: 'warehouse-select8', required: true %>
+            </div>
               <% end %>
               <!-- Quantity Field -->
               <div class="input-field mb-4">
                 <p><%= f.label :quantity %></p>
-                <%= f.number_field :quantity, id: 'stockquantity', required: true, step: 0.001, min: 1, max: @batch_quantity %> 
+                <%= f.number_field :quantity, id: 'stockquantity', value: @stock_picking.quantity, required: true, step: 0.001, min: 1, max: @available_quantity %> 
               </div>
               <!-- Action Buttons -->
               <div class="actions mt-6">

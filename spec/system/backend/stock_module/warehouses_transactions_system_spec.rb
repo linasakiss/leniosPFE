@@ -160,13 +160,16 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
   end
 
   it 'enables me to see Deleted transaction' do
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
     visit "/warehouses/#{@warehouse.id}"
+    sleep(0.5)
     click_on 'Entrée en stock'
     find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
-
+    sleep(0.5)
     expect(page).to have_text('inbound transaction test')
     within '#last-transactions' do
       expect(page).to have_text('121', count: 2)

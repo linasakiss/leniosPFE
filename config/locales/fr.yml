@@ -1852,6 +1852,8 @@ fr:
         publish: Stock maximal
         raw_material: Matiere Premiere
         timelapse: Alerte sur DLC proche
+  batch_creation_failed: La création d'un lot a échoué
+  batch_not_found_with_batch_id: Le lot n'a pas été trouvé avec le lot
   bi:
     custom_bi:
       dashboards:
@@ -2959,6 +2961,7 @@ fr:
       add_production:
         success: Rapport de Production a été ajouté avec succés
       batch_operator_scanner_view:
+        back: Retour
         save: Sauvegarder
         view_stock_pickings: Voir les sélections des stock
       create:
@@ -3129,6 +3132,7 @@ fr:
         duplicate_workorder: Dupliquer le Bon de travail
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         nothing_consumed: Rien de consommé
+        required_components: Composants requis
         total_quantity: Quantité totale
         view_stock_pickings: Voir les sélections des stock
       workorder_inline:
@@ -3524,6 +3528,7 @@ fr:
     tabs_header:
       quality_production: Qualité de la production
       quality_stock: Qualité des stocks
+  quantity_cannot_exceed_batch_quantity: La quantité ne peut pas dépasser la quantité du lot (%{batch_quantity})
   required_quantity: Quantité requise
   roles:
     administrator: Administrateur
@@ -3659,6 +3664,41 @@ fr:
         import_with_bom: Importer avec des Nomenclatures
         title: Importer des Produits Depuis un Fichier externe
     stock_pickings:
+      create:
+        stock_picking_created_successfully: Le prélèvement de stock a été créé avec succès
+      create_automatic:
+        failed_to_create_stock_picking: Échec de la création d'un stock picking
+        stock_picking_already_exists_for_this_Order: Le prélèvement de stock existe déjà pour cette commande
+        stock_picking_already_exists_for_this_demand_line_item: Le prélèvement des stocks existe déjà pour ce poste de demande.
+        stock_picking_created_successfully: Le prélèvement de stock a été créé avec succès
+      create_automatic_from_deliverynote:
+        failed_to_create_stock_picking: Échec de la création d'un prélèvement de stock
+        stock_picking_already_exists_for_this_deliverynote: Le stock picking existe déjà pour cette note de livraison.
+        stock_picking_already_exists_for_this_transaction: Le stock picking existe déjà pour cette transaction
+        stock_picking_created_successfully: Le prélèvement de stock a été créé avec succès
+      create_automatic_from_production:
+        failed_to_create_stock_picking: Échec de la création d'un prélèvement de stock
+        stock_picking_already_exists_for_this_production: Le prélèvement de stock existe déjà pour cette production
+        stock_picking_created_successfully: Le prélèvement de stock a été créé avec succès
+      create_automatic_from_workorder:
+        failed_to_create_stock_picking: Échec de la création d'un stock picking
+        stock_picking_already_exists_for_this_association: Le prélèvement des stocks existe déjà pour cette association
+        stock_picking_already_exists_for_this_workorder: Le prélèvement des stocks existe déjà pour cette commande
+        stock_picking_created_successfully: Le prélèvement de stock a été créé avec succès
+        this_workorder_doesn't_have_an_association: Esta ordem de serviço não tem uma associação
+      create_transaction:
+        batch_not_found_with_scanned_batch_id: Le lot n'a pas été trouvé avec le lot scanné
+        quantity_cannot_exceed_batch_quantity: La quantité ne peut pas dépasser la quantité du lot (%{batch_quantity})
+        scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Le produit scanné ne correspond pas au produit de stock picking sélectionné. Veuillez vérifier vos entrées.
+        stock_picking_quantity_already_completed_cannot_create_more_transactions: La quantité de stock picking déjà complétée ne peut pas créer d'autres transactions.
+        transaction_created_successfully: La transaction a été créée avec succès
+        transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity: La quantité de la transaction ne peut pas dépasser la quantité restante du stock picking (%{remaining_quantity})
+      create_transaction_from_scan:
+        no_user_logged_in_transaction_creation_failed: La création de la transaction a échoué parce qu'aucun utilisateur ne s'est connecté
+        transaction_successfully_created: La transaction a été créée avec succès
+        transaction_successfully_updated: La transaction a été mise à jour avec succès
+      destroy:
+        stock_picking_deleted_successfully: Le prélèvement de stock a été supprimé avec succès
       form:
         complete_the_process: Terminer le processus
         delete_confirmation: Êtes-vous sûr de vouloir supprimer ce selection de stock ?
@@ -3675,6 +3715,11 @@ fr:
         select_product: Sélectionner le produit
         select_supplier: Sélectionner le fournisseur
         select_warehouse: Sélectionner l'entrepôt
+      update:
+        scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Le lot ou le produit scanné ne correspond pas au stock picking sélectionné. Veuillez vérifier vos entrées.
+        stock_picking_and_transaction_updated_successfully: Le stock picking et la transaction ont été mis à jour avec succès
+        stock_picking_updated_and_transaction_created_successfully: Stock picking mis à jour et transaction créée avec succès
+        the_quantity_cannot_exceed_the_available_stock: La quantité ne peut pas dépasser le stock disponible (%{available_quantity})
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt

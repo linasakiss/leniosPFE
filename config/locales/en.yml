@@ -1852,6 +1852,8 @@ en:
         publish: Stock maximum
         raw_material: Raw material
         timelapse: dlc near alert
+  batch_creation_failed: Batch creation failed
+  batch_not_found_with_batch_id: Batch not found with batch
   bi:
     custom_bi:
       dashboards:
@@ -2959,6 +2961,7 @@ en:
       add_production:
         success: Production report successfully added
       batch_operator_scanner_view:
+        back: Back
         save: Save Default Scale
         view_stock_pickings: View stock pickings
       create:
@@ -3129,6 +3132,7 @@ en:
         duplicate_workorder: Duplicate Work Order
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
         nothing_consumed: Nothing Consumed
+        required_components: Required components
         total_quantity: Total quantity
         view_stock_pickings: View stock pickings
       workorder_inline:
@@ -3524,6 +3528,7 @@ en:
     tabs_header:
       quality_production: Production Quality
       quality_stock: Stock Quality
+  quantity_cannot_exceed_batch_quantity: Quantity cannot exceed batch quantity (%{batch_quantity})
   required_quantity: Required quantity
   roles:
     administrator: Administrator
@@ -3659,6 +3664,41 @@ en:
         import_with_bom: Import With BOMs
         title: Import Products From an External File
     stock_pickings:
+      create:
+        stock_picking_created_successfully: Stock picking created successfully
+      create_automatic:
+        failed_to_create_stock_picking: Failed to create stock picking
+        stock_picking_already_exists_for_this_Order: Stock picking already exists for this order
+        stock_picking_already_exists_for_this_demand_line_item: Stock picking already exists for this demand line item
+        stock_picking_created_successfully: Stock picking created successfully
+      create_automatic_from_deliverynote:
+        failed_to_create_stock_picking: Failed to create stock picking
+        stock_picking_already_exists_for_this_deliverynote: Stock picking already exists for this deliverynote
+        stock_picking_already_exists_for_this_transaction: Stock picking already exists for this transaction
+        stock_picking_created_successfully: Stock picking created successfully
+      create_automatic_from_production:
+        failed_to_create_stock_picking: Failed to create stock picking
+        stock_picking_already_exists_for_this_production: Stock picking already exists for this production
+        stock_picking_created_successfully: Stock picking created successfully
+      create_automatic_from_workorder:
+        failed_to_create_stock_picking: Failed to create stock picking
+        stock_picking_already_exists_for_this_association: Stock picking already exists for this association
+        stock_picking_already_exists_for_this_workorder: Stock picking already exists for this workorder
+        stock_picking_created_successfully: Stock picking created successfully
+        this_workorder_doesn't_have_an_association: This workorder doesn't have an association
+      create_transaction:
+        batch_not_found_with_scanned_batch_id: Batch not found with scanned batch
+        quantity_cannot_exceed_batch_quantity: Quantity cannot exceed batch quantity (%{batch_quantity})
+        scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Scanned product does not match the selected stock picking product please check your inputs
+        stock_picking_quantity_already_completed_cannot_create_more_transactions: Stock picking quantity already completed cannot create more transactions
+        transaction_created_successfully: Transaction created successfully
+        transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity: Transaction quantity cannot exceed the stock picking remaining quantity (%{remaining_quantity})
+      create_transaction_from_scan:
+        no_user_logged_in_transaction_creation_failed: No user logged in transaction creation failed
+        transaction_successfully_created: Transaction successfully created
+        transaction_successfully_updated: Transaction successfully updated
+      destroy:
+        stock_picking_deleted_successfully: Stock picking deleted successfully
       form:
         complete_the_process: Complete the process
         delete_confirmation: Are you sure to delete this stock picking?
@@ -3675,6 +3715,11 @@ en:
         select_product: Select product
         select_supplier: Select supplier
         select_warehouse: Select warehouse
+      update:
+        scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Scanned batch or product does not match the selected stock picking please check your inputs
+        stock_picking_and_transaction_updated_successfully: Stock picking and transaction updated successfully
+        stock_picking_updated_and_transaction_created_successfully: Stock picking updated and transaction created successfully
+        the_quantity_cannot_exceed_the_available_stock: The quantity cannot exceed the available stock (%{available_quantity})
     warehouses:
       overview:
         add_warehouse: add warehouse
