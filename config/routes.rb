@@ -281,6 +281,12 @@ Rails.application.routes.draw do
 
       resources :alerts
 
+      resources :notifications do
+        collection do
+          get :warehouse_notification
+        end
+      end
+
       resources :products do
         resources :associations, except: %i[index show]
 

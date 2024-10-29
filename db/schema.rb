@@ -10,6 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+
 ActiveRecord::Schema.define(version: 2024_10_24_110854) do
 
   # These are extensions that must be enabled in order to support this database
@@ -576,6 +577,15 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["machine_id"], name: "index_machines_operators_on_machine_id"
     t.index ["operator_id"], name: "index_machines_operators_on_operator_id"
+  end
+
+  create_table "notifications", force: :cascade do |t|
+    t.string "origin_type", null: false
+    t.bigint "origin_id", null: false
+    t.string "message"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["origin_type", "origin_id"], name: "index_notifications_on_origin"
   end
 
   create_table "operation_associations", force: :cascade do |t|

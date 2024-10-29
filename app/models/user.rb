@@ -17,6 +17,7 @@ class User < ApplicationRecord
   has_many :orders, as: :ordered_by, dependent: :nullify
   has_many :productions, dependent: :nullify
   has_many :apps, dependent: :nullify
+
   has_one_attached :avatar
 
   # Portal Associations

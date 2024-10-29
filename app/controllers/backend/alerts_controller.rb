@@ -1,10 +1,13 @@
 module Backend
   class AlertsController < BackendController
-    before_action :set_alerts, only: %i[destroy edit update]
+    before_action :set_alerts, only: %i[destroy edit update show]
+    before_action :find_alert, only: %i[show]
 
     def index
-      @alerts = Alert.all
+      @alerts = Alert.all.filtred_params(params).order(:id)
     end
+
+    def show; end
 
     def new
       @alert = Alert.new

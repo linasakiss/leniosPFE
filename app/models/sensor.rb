@@ -8,6 +8,7 @@ class Sensor < ApplicationRecord
 
   belongs_to :machine
   has_many :alerts, as: :alertable, dependent: :nullify, inverse_of: :alertable
+  has_many :notifications, as: :origin, dependent: :destroy, inverse_of: :origin
 
   validates :name, presence: true
   validates :type, presence: true, inclusion: { in: TYPES }
@@ -25,8 +26,6 @@ class Sensor < ApplicationRecord
 
   def check_alerts_and_notify(value, timestamp)
     alerts.each do |alert|
-      next unless alert.activated
-
       # Fetch points from the threshold window: timestamp - 10 minutes to timestamp
       points_out_of_range = check_points_out_of_range(value, timestamp, alert)
 
@@ -76,18 +75,25 @@ class Sensor < ApplicationRecord
   # Check if a single point is out of range based on alert thresholds
   # Must be either above max_value or below min_value to be considered out of range
   def out_of_range?(value, alert)
-    return true if alert.max_value.present? && value > alert.max_value
-    return true if alert.min_value.present? && value < alert.min_value
-
-    false
+    value > alert.max_value || value < alert.min_value
   end
 
   def notify_users(alert)
+    return unless alert.activated.nil?
+    return if alert.activated? # Check if the alert has already been notified
+
     alert.notified_user_ids.compact.each do |user_id|
       user = User.find_by(id: user_id)
-      if user
-        DeviseNotificationJob.new(NotifyUserMailer, :alert_notification, user, alert).perform
-      end
+      next unless user
+
+      # Create a new notification record
+      Notification.create(origin: alert, message: "#{name} is out of range")
+
+      # Send email notification
+      DeviseNotificationJob.new(NotifyUserMailer, :alert_notification, user, alert).perform
     end
+
+    # Mark the alert as notified after sending the email
+    alert.update(activated: true)
   end
 end

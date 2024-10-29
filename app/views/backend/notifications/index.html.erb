@@ -1,0 +1,38 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.notifications.index') %>
+<% end %>
+<%= render 'tabs_headers'%>
+
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.notifications') %><span class="badge">total <%= @notifications.count %></span></h4>
+  </div>
+  <div class="panel-body" id="alerts-board">
+    <table class="responsive-table highlight">
+      <thead>
+        <tr>
+        <th><%= t('.message') %></th>
+        <th><%= t('.alert') %></th>
+        <th><%= t('.sensor') %></th>
+        <th><%= t('.created_at') %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @notifications.each do |notification| %>
+        <tr>
+          <td><%= notification.message %></td>
+          <td><%= link_to 'View Alert', alerts_path(notification_id: notification.id) %></td>
+          <% if notification.origin.present? && notification.origin.alertable.present? %>
+            <td>
+              <%= link_to notification.origin.alertable.name, sensor_path(notification.origin.alertable_id) %>
+            </td>
+          <% end %>          
+          <td><%= notification.created_at.strftime('%Y-%m-%d %H:%M') %></td>
+        </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

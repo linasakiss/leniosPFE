@@ -1,10 +1,15 @@
 
 <!-- Dropdown Structure -->
 <ul id="dropdown-notifications" class="dropdown-content">
-  <li><a href="#!">Notification 1 | Notifications are coming soon </a></li>
-  <li><a href="#!">Notification 2 | Notifications are coming soon </a></li>
-  <%# <li class="divider"></li>
-  <li><a href="#!">three</a></li> %>
+  <% if @notifications.present? %> <!-- Use .any? to check if there are unread notifications -->
+    <% @notifications.each do |notification| %>
+      <li> <a href="<%= alerts_path(notification_id: notification.id) %>"><%= notification.message %></a></li>
+    <% end %>
+    <li class="divider"></li>
+    <li><a href="#!">Mark all as read</a></li>
+  <% else %>
+    <li><a href="#!">No new notifications</a></li>
+  <% end %>
 </ul>
 
 <!-- Top Bar NAV-->
@@ -27,8 +32,12 @@
     <ul class="side-menu-top-nav notifications z-30">
       <li>
         <a class="dropdown-trigger valign-wrapper" href="#!" data-target="dropdown-notifications">
-          <div class="icons-wrapper hide">
-            <%= icon('public') %> <% if false %> <span class="new badge pulse">4</span> <% end %> <i class="material-icons">arrow_drop_down</i>
+          <div class="icons-wrapper mr-9 hide">
+            <%= icon('public') %>
+            <% if @notifications.present? %>
+              <span class="new badge pulse"><%= @notifications.count %></span>
+            <% end %>
+            <i class="material-icons">arrow_drop_down</i>
           </div>
         </a>
       </li>

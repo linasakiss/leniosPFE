@@ -965,6 +965,8 @@ en:
         index: Stations
         new_panel: New panel
       new: To add
+      notifications:
+        index: Notifications
       oee: OEE
       ooe: OOE
       operations: Operations
@@ -1256,6 +1258,16 @@ en:
         sync_manufacturing_orders: Synchronise Workorders
       update:
         notice: Successfully updated integration
+    notifications:
+      index:
+        alert: Alert
+        created_at: Created at
+        message: Message
+        notifications: Notifications
+        sensor: Sensor
+      tabs_headers:
+        iot_notifications: Iot notifications
+        warehouse_notifications: Warehouse notifications
     operation_quality_controls:
       create:
         add_quality_control: Add quality control

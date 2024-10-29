@@ -965,6 +965,8 @@ pt:
         index: Estações
         new_panel: Novo painel
       new: Adicionar
+      notifications:
+        index: Notificações
       oee: TRS
       ooe: TRG
       operations: Operaçãos
@@ -1256,6 +1258,16 @@ pt:
         sync_manufacturing_orders: Sincronizar as ordens de produção
       update:
         notice: Integração atualizada com sucesso
+    notifications:
+      index:
+        alert: Alerta
+        created_at: Criado em
+        message: Mensagem
+        notifications: Notificações
+        sensor: Sensor
+      tabs_headers:
+        iot_notifications: Notificações Iot
+        warehouse_notifications: Notificações de armazém
     operation_quality_controls:
       create:
         add_quality_control: Adicionar Controle de Qualidade

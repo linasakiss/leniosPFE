@@ -3,17 +3,19 @@
   <%= bc_link t('backend.breadcrumb.alert_list'),alerts_path  %>
 <% end %>
 
-<div class="p-10">
-  <div class="panel">
-      <div class="subnav valign-wrapper bivision-shadow z-20 print:absolute">
-        <%= render 'partials/subnav_link', path: new_alert_path , text: t('.add_alert'), icon_key: 'add_circle'%>
-      </div>
+<% content_for :subnav do %>
+  <div>
+    <%= render 'partials/panel_search', path: alerts_path %>
   </div>
-</div>
+  <%= render 'partials/subnav_link', path: new_alert_path , text: t('.add_alert'), icon_key: 'add_circle'%>
+<% end %>
 
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.alerts') %><span class="badge">total <%= @alerts.count %></span></h4>
+    <div class="action-box">
+      <%= link_to icon('notifications'), notifications_path, class: "btn-floating" %>
+    </div>
   </div>
   <div class="panel-body" id="alerts-board">
     <table class="responsive-table highlight">
@@ -33,8 +35,8 @@
       <tbody id="alerts-table-body">
         <% @alerts.each do |alert| %>
           <tr>
-            <td><%= alert.min_value %></td>
             <td><%= alert.max_value%></td>
+            <td><%= alert.min_value %></td>
             <td><%= alert.alert_type %></td>
             <td><%= alert.threshold %></td>
             <td>
@@ -44,10 +46,10 @@
             </td>
             <td><%= alert.alertable.name if alert.alertable_type == 'Sensor' %></td>
             <td>
-              <% if alert.activated == true %>
-                <i class="material-icons">check</i>
+              <% if alert.activated %>
+                <i class="material-icons"  style="color: green;" >check</i>
               <% else %>
-                <i class="material-icons">close</i>
+                <i class="material-icons"  style="color: red;" >close</i>
               <% end %>
             </td>
             <td>

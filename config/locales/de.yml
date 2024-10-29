@@ -965,6 +965,8 @@ de:
         index: Stationen
         new_panel: Neues Feld
       new: Hinzufügen
+      notifications:
+        index: Notifikationen
       oee: OEE
       ooe: OOE
       operations: Vorgange
@@ -1256,6 +1258,16 @@ de:
         sync_manufacturing_orders: Fertigungsaufträge synchronisieren
       update:
         notice: Intégration erfolgreich berabeitet
+    notifications:
+      index:
+        alert: Warnung
+        created_at: Erstellt am
+        message: Nachricht
+        notifications: Benachrichtigungen
+        sensor: Sensor
+      tabs_headers:
+        iot_notifications: Iot-Benachrichtigungen
+        warehouse_notifications: Lager-Benachrichtigungen
     operation_quality_controls:
       create:
         add_quality_control: Qualitätskontrolle hinzufügen
