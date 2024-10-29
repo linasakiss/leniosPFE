@@ -140,7 +140,8 @@ module Manufacturing
         :add_production,
         :add_downtime,
         :add_chrono_downtime,
-        :add_downtime_category
+        :add_downtime_category,
+        :share_per_product
       )
     end
 

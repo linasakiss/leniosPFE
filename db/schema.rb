@@ -562,6 +562,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.integer "default_scale_id"
     t.float "longitude"
     t.float "latitude"
+    t.float "share_per_product"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"

@@ -27,6 +27,13 @@
         <%= f.text_field :description%>
 
     </div>
+        <div class="input-field" >
+        <i class="material-icons prefix">attach_money</i>
+
+        <%= f.label :share_per_product %>
+        <%= f.number_field :share_per_product,min: 0, step: 1%>
+
+    </div>
     <br>
 
     <div class="actions">
