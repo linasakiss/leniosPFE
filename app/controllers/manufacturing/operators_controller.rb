@@ -40,7 +40,7 @@ module Manufacturing
     private
 
     def shift_params
-      params.require(:operator).permit(:full_name, :function_id, :number, machine_ids: [])
+      params.require(:operator).permit(:full_name, :function_id, :number, :hourly_labor_cost, machine_ids: [])
     end
 
     def find_shift

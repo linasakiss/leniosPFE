@@ -236,6 +236,7 @@ pt:
         full_name: Sobrenome primeiro nome
         function: Função
         function_id: Função
+        hourly_labor_cost: Custo de mão de obra por hora
         machine_ids: Máquinas / Estações
         number: Número de registro
         operator_deleted: Operador excluído

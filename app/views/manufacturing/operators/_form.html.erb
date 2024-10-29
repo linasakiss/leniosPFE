@@ -1,5 +1,5 @@
 <%= form_with model: @operator do |f| %>
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+  <div class="grid md:grid-cols-2 md:gap-6">
     <div class="input-field">
       <%= f.label :full_name, class: 'active' %>
       <%= f.text_field :full_name %>
@@ -20,6 +20,13 @@
        <%= f.collection_select :machine_ids, Machine.undeleted_machine, :id, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
     </div>
 
+    <div class="input-field">
+      <i class="material-icons prefix">attach_money</i>
+
+      <%= f.label :hourly_labor_cost, t('activerecord.attributes.operator.hourly_labor_cost'), class: 'active' %>
+      <%= f.number_field :hourly_labor_cost, step: :any, min: 0 %>
+    </div>
+    <br><br>
     <div class="actions">
         <%= f.submit class: 'btn' %>
         <%= link_to t('.back'), '', class: 'ml-4' %>

@@ -236,6 +236,7 @@ de:
         full_name: Nachname Vorname
         function: Funktion
         function_id: Funktion
+        hourly_labor_cost: Stundensatz
         machine_ids: Maschinen / Stationen
         number: Registrationsnummer
         operator_deleted: Betreiber gelöscht

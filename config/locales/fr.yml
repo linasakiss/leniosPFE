@@ -236,6 +236,7 @@ fr:
         full_name: Nom & Prénom
         function: Fonction
         function_id: Fonction
+        hourly_labor_cost: Coût horaire de la main-d'œuvre
         machine_ids: Machines / Stations
         number: Matricule
         operator_deleted: Opérateur supprimé

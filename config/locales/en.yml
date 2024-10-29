@@ -236,6 +236,7 @@ en:
         full_name: Last name First Name
         function: Function
         function_id: Function
+        hourly_labor_cost: Hourly labor cost
         machine_ids: Machines / Stations
         number: Registration number
         operator_deleted: Operator deleted

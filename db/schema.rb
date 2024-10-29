@@ -164,7 +164,6 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "code"
-    t.datetime "date"
     t.index ["batch_id"], name: "index_batch_groups_on_batch_id"
     t.index ["packaging_id"], name: "index_batch_groups_on_packaging_id"
     t.index ["product_id"], name: "index_batch_groups_on_product_id"
@@ -506,7 +505,6 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "flow_parameters", default: "{}", null: false
-    t.jsonb "connection_features", default: {}, null: false
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -677,6 +675,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deleted", default: false
+    t.float "hourly_labor_cost"
     t.index ["function_id"], name: "index_operators_on_function_id"
   end
 
@@ -1080,6 +1079,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.index ["product_id"], name: "index_stock_pickings_on_product_id"
     t.index ["uuid"], name: "index_stock_pickings_on_uuid"
   end
+
   create_table "sub_productions", force: :cascade do |t|
     t.bigint "product_id"
     t.float "quantity"
@@ -1175,7 +1175,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
   create_table "transactions", id: :serial, force: :cascade do |t|
     t.float "quantity"
     t.integer "transaction_type"
-    t.integer "product_id", null: false
+    t.integer "product_id"
     t.integer "warehouse_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
