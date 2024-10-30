@@ -5,22 +5,38 @@
 <% end %>
 
 <div class="panel">
-  <div class="panel-heading" >
-    <h4><%= t('activerecord.models.batch') %> <%= @batch.number %></h4>
+  <div class="panel-heading relative" >
+    <h4 class= "pl-6"><%= t('activerecord.models.batch') %> <%= @batch.number %></h4>
     <div class="action-box">
       <%= link_to icon('history'), history_batch_path(@batch.id), class: "btn-floating", id: "history_button_#{@batch.id}" %>
       <% if Quermes.active.last %>
         <%= link_to icon('print'), execute_action_integration_path(Quermes.active.last, view_action_name: 'print_label', data: @batch.label),method: :post, class: 'btn-floating'%>
       <% else %>
-      
-      <% if @batch&.printer %>
-        <%= link_to icon('print'), print_qr_batch_path(@batch) , class: 'btn-floating' %>
-      <% end %>
-      
+        <% if @batch&.printer %>
+          <%= link_to icon('print'), print_qr_batch_path(@batch) , class: 'btn-floating' %>
+        <% end %>
 
       <% end %>
       <%= link_to icon('settings_overscan'), stock_operator_view_path, class: 'btn-floating'%>
     </div>
+    <% if @batch&.printer %>
+      <%= form_with url: update_printer_batch_path(@batch), method: :patch, local: true, class: "printer-selection-form" do %>
+        <div class="leanios-dropdown">
+          <div class="action-box">
+            <div class="btn-floating absolute left-2 top-2" id="settings-btn">
+              <%= icon('settings') %>
+            </div>
+          </div>
+          <div class="leanios-dropdown-content text-left w-auto">
+            <div class="field">
+              <%= label_tag :printer_id, "Select Printer" %>
+              <%= select_tag :printer_id, options_from_collection_for_select(Printer.all, :id, :name, @batch.printer&.id), prompt: 'Choose Printer' %>
+            </div>
+            <%= submit_tag "Update Printer", class: 'btn' %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
   </div>
   <div class="panel-body">
     <div class="row">

@@ -3575,6 +3575,9 @@ fr:
       show:
         batch_productions: lot des productions
         batch_transactions: Tracabilité et Mouvements du Lot
+      update_printer:
+        failure: Échec imprimante non mise à jour
+        success: l'imprimante a été mise à jour avec succès
     breadcrumb:
       Home: Accueil
       StockPickingProcess: Processus de sélection des stocks

@@ -172,6 +172,7 @@ Rails.application.routes.draw do
           get 'print_qr'
           get 'print_local'
           get 'history'
+          patch 'update_printer'
         end
       end
       resources :allocated_products, only: %i[create update destroy]

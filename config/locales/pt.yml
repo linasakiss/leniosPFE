@@ -3575,6 +3575,9 @@ pt:
       show:
         batch_productions: Produções em lote
         batch_transactions: Rastreabilidade e Movimentos do Lote
+      update_printer:
+        failure: Falha impressora não actualizada
+        success: a impressora foi actualizada com êxito
     breadcrumb:
       Home: Página inicial
       StockPickingProcess: Processo de seleção de ações

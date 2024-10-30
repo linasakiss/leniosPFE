@@ -3575,6 +3575,9 @@ de:
       show:
         batch_productions: Batch-Produktionen
         batch_transactions: Chargenrückverfolgung
+      update_printer:
+        failure: Fehlerhafter Drucker nicht aktualisiert
+        success: Der Drucker wurde erfolgreich aktualisiert.
     breadcrumb:
       Home: Startseite
       StockPickingProcess: Stock Picking Prozess

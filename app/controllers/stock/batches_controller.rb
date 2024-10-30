@@ -1,6 +1,6 @@
 module Stock
   class BatchesController < StockController
-    before_action :set_batch, only: %i[show print_qr]
+    before_action :set_batch, only: %i[show print_qr update_printer show]
     before_action :set_paper_trail_whodunnit
 
     def user_for_paper_trail
@@ -24,15 +24,23 @@ module Stock
       end
     end
 
-    def show
-      @batch = Batch.find params[:id]
-    end
+    def show; end
 
     def print_qr
       @printer = @batch.printer
       return render 'print_label' if @printer.local?
 
       print_with_api
+    end
+
+    def update_printer
+      printer = Printer.find(params[:printer_id])
+
+      if @batch.update(printer: printer)
+        redirect_to batch_path(@batch), notice: t('stock.batches.update_printer.success')
+      else
+        redirect_to batch_path(@batch), alert: t('stock.batches.update_printer.failure')
+      end
     end
 
     private

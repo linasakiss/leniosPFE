@@ -3575,6 +3575,9 @@ en:
       show:
         batch_productions: Batch productions
         batch_transactions: Batch Traceability and Movements
+      update_printer:
+        failure: Failure printer not updated
+        success: printer has been updated successfully
     breadcrumb:
       Home: Home
       StockPickingProcess: Stockpickingprocess
