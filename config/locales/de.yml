@@ -1722,6 +1722,8 @@ de:
         conform: Conform
         panel_heading: 'Bericht über '
         quality_control: Qualitätskontrolle
+        quality_defect_name: Kriterien für die Qualitätskontrolle
+        type: Art
         value: Wert
       transaction:
         confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
@@ -2885,7 +2887,6 @@ de:
         add_production: Produktion hinzufügen
         deleted_productions: Gelöschte Produktionen
         panel_heading: Liste der Produktionen
-        quality_control_present: Dieser Bericht enthält eine Qualitätskontrolle.
       new:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu

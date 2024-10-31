@@ -1722,6 +1722,8 @@ fr:
         conform: conformité
         panel_heading: 'Rapport de '
         quality_control: Contrôle qualité
+        quality_defect_name: Nom Critères de contrôle qualité
+        type: Type
         value: Valeur
       transaction:
         confirm: Êtes-vous sûre de vouloir supprimer cette transaction?
@@ -2885,7 +2887,6 @@ fr:
         add_production: Ajouter une Production
         deleted_productions: Productions Supprimées
         panel_heading: Liste des Productions
-        quality_control_present: Ce rapport contient un contrôle de qualité.
       new:
         back: Retour
         panel_heading: Ajouter une Production

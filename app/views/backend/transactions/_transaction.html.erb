@@ -1,5 +1,5 @@
 <% if transaction.quantity %>
-  <tr>
+  <tr style="<%= 'border-left: 5px solid orange;' if transaction.quality_checks&.any? %>">
     <td><%= link_to transaction.product.try(:name), products_navigator_path(transaction.product) %></td>
     <td><%= l(transaction.date, format: :short, default: '--') %></td>
     <td><%= transaction.batch&.expiration_date.present? ? l(transaction.batch.expiration_date, format: :short, default: '--') : 'N/A' %></td>

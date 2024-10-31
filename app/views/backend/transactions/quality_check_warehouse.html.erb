@@ -5,19 +5,94 @@
   <%= bc_link t('backend.breadcrumb.warehouses.quality_control_report') %>
 <% end %>
 
-<div class="panel" id="quality-check-panel">
-  <div class="panel-heading">
-    <h4><%= t('.quality_control')%></h4>
+<div class="row operator-view mb-0">
+  <div class="production col s12 l9 xl10 push-l3 push-xl2 pl-1 p-8">
+    <div class="panel h-full mb-1">
+      <% if @selected_defect.present? %>
+       <div class="panel-heading !pb-0 z-0">
+          <div class=" pb-0 center-align">
+            <h4><%= t('.panel_heading') + @selected_defect.name %></h4>
+            <%= link_to icon('close'), quality_check_warehouse_warehouse_transactions_path(transaction_id: @transaction.id), class: 'btn-floating red right', method: :get %>
+          </div>
+
+          <ul class="tabs overflow-hidden">
+            <li class="tab w-1/2">
+              <a class="active" href="#table-view"><%= icon('table_rows', 'vertical-mid-align grey-text') %></a>
+            </li>
+            <li class="tab w-1/2">
+              <a href="#usage-chart"><%= icon('data_usage', 'vertical-mid-align grey-text') + icon('area_chart', 'vertical-mid-align grey-text')  %></a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel-body !pt-0">
+          <div id="table-view" class="tab-content">
+            <br>
+            <% if @selected_defect.quality_defect_type == "conformity" %>
+              <table class="highlight centered responsive-table">
+                <thead>
+                  <tr>
+                    <th><%= t('activerecord.attributes.report_quality_check.conformity') %></th>
+                    <th><%= t('activerecord.attributes.report_quality_check.note') %></th>
+                    <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+                    <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+                  </tr>
+                </thead>      
+                <tbody>
+                    <% @quality_check.where(quality_defect_id: params[:defect_id]).each do |qc| %>
+                    <tr class="rounded <%= qc.conform ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+                      <td class="uppercase font-bold text-white <%= qc.conform ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.conform %></td>
+                      <td><%= qc.note.present? ? qc.note : "N/A" %></td>
+                      <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
+                      <td><%= qc.user.full_name%></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            <% else %>
+              <table class="highlight centered responsive-table">
+                <thead>
+                  <tr>
+                    <th><%= t('activerecord.attributes.report_quality_check.value') %></th>
+                    <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+                    <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+                  </tr>
+                </thead>          
+                <tbody>
+                  <% @quality_check.where(quality_defect_id: params[:defect_id]).each do |qc| %>
+                    <tr class="rounded <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
+                      <td class="uppercase font-bold text-white <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.value %></td>
+                      <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
+                      <td><%= qc.user.full_name%></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            <% end %>
+          </div>
+
+          <div id="usage-chart" class="tab-content">
+            <br>
+            <% if @selected_defect.quality_defect_type == "conformity"%>
+              <%= pie_chart @quality_checks_conformity_type_chart, donut: true, title: "Conformity Distribution", height: '350px' %>
+            <% else %>
+              <% if @quality_checks_value_type_chart.count > 1 %>
+                <%= area_chart @quality_checks_value_type_chart.map { |qc| [qc.created_at, qc.value] }.sort_by { |timestamp, _| timestamp }, title: "Value Type", height: '250px', min: @quality_checks_value_type_chart&.map {|qc| qc.value}&.min&.floor, max: @quality_checks_value_type_chart&.map {|qc| qc.value}&.max&.ceil %>
+              <% end %>
+            <% end %>
+
+          </div>
+        </div>
+      <% end %>
+    </div>
   </div>
-  <div class="panel-body center-align">
-    <table class="highlight responsive-table">
-      <thead>
-        <tr>
-          <th><%= t('activerecord.attributes.waste.quality_defect') %></th>
-          <th><%= t('activerecord.attributes.waste.type') %></th>              
-        </tr>
-      </thead>
-      <tbody>
+
+  <div class="pending col s12 l3 xl2 pull-l9 pull-xl10 p-0">
+    <div class="panel h-full mb-0 scroll-y" id="quality-check-panel">
+      <div class="panel-heading pb-0 center-align">
+        <h4><%= t('.quality_control')%></h4>
+      </div>
+      <div class="panel-body">
         <% defect_types = {} %>
         <% @quality_check.each do |quality_check| %>
           <% defect_name = quality_check.quality_defect.name %>
@@ -32,74 +107,21 @@
         <% end %>
 
         <% defect_types.each do |defect_name, data| %>
-          <tr>
-            <td><%= defect_name %></td>
-            <td><%= data[:value_type] %></td>
-            <td>
+          <div class="card pending-workorder z-depth-2 p-1 pr-0 dark:bg-darkprimary">
+            <div class="main p-2">
+                <span class="mini tooltipped" data-position="left" data-tooltip="<%= t('.quality_defect_name') %>"><b><%= defect_name %></b></span>
+                <span class="right tooltipped" data-position="right" data-tooltip="<%= t('.type') %>"><%= data[:value_type] %></span>
+            </div>
+
+            <div class="action-buttons valign-wrapper grey lighten-2 center-align dark:!bg-darkelement">
               <%= link_to icon('visibility'), quality_check_warehouse_warehouse_transactions_path(transaction_id: @transaction.id, defect_id: data[:defect_ids].first), class: "btn-floating btn-small waves-effect waves-light light-green" %>
-            </td>
-          </tr>
+            </div>
+          </div>
         <% end %>          
-      </tbody>
-    </table>
+
+      </div>
+    </div>
   </div>
 </div>
 
-<% if @selected_defect.present? %>
-  <div class="panel">
-    <div class="panel-heading  flex justify-between items-center">
-      <h4><%= t('.panel_heading') + @selected_defect.name %><span class="badge">total  <%= @quality_check.count %></span></h4>
-      <%= link_to icon('close'), quality_check_warehouse_warehouse_transactions_path(transaction_id: @transaction.id), class: 'btn-floating red right', method: :get %>
-    </div>
-    <div class="panel-body">
-      <% if @selected_defect.quality_defect_type == "conformity" %>
-        <table class="highlight centered responsive-table">
-          <thead>
-            <tr>
-              <th><%= t('activerecord.attributes.report_quality_check.conformity') %></th>
-              <th><%= t('activerecord.attributes.report_quality_check.note') %></th>
-              <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
-              <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
-            </tr>
-          </thead>      
-          <tbody>
-              <% @quality_check.where(quality_defect_id: params[:defect_id]).each do |qc| %>
-              <tr class="rounded <%= qc.conform ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
-                <td class="uppercase font-bold text-white <%= qc.conform ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.conform %></td>
-                <td><%= qc.note.present? ? qc.note : "N/A" %></td>
-                <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
-                <td><%= qc.user.full_name%></td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-        <br>
-        <%= pie_chart @quality_checks_conformity_type_chart, donut: true, title: "Conformity Distribution", height: '250px' %>
-      <% else %>
-        <table class="highlight centered responsive-table">
-          <thead>
-            <tr>
-              <th><%= t('activerecord.attributes.report_quality_check.value') %></th>
-              <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
-              <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
-            </tr>
-          </thead>          
-          <tbody>
-            <% @quality_check.where(quality_defect_id: params[:defect_id]).each do |qc| %>
-              <tr class="rounded <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
-                <td class="uppercase font-bold text-white <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.value %></td>
-                <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
-                <td><%= qc.user.full_name%></td>
-              </tr>
-            <% end %>
-          </tbody>
-        </table>
-        <% if @quality_checks_value_type_chart.count > 1 %>
-          <br>
-          <%= area_chart @quality_checks_value_type_chart.map { |qc| [qc.created_at, qc.value] }.sort_by { |timestamp, _| timestamp }, title: "Value Type", height: '250px', min: @quality_checks_value_type_chart&.map {|qc| qc.value}&.min&.floor, max: @quality_checks_value_type_chart&.map {|qc| qc.value}&.max&.ceil %>
-        <% end %>
-      <% end %>
-    </div>
-    <div class="row align center" ><%= will_paginate @quality_check.where(quality_defect_id: params[:defect_id]) %></div>
-  </div>
-<% end %>
+
