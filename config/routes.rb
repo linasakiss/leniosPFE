@@ -593,6 +593,8 @@ Rails.application.routes.draw do
           put 'to_pending/:workorder_id', to: 'operator_views#to_pending', as: :to_pending
           get 'new_production/:workorder_id', to: 'operator_views#new_production', as: :new_production
           put 'add_production', to: 'operator_views#add_production', as: :add_production
+          get 'new_global_production', to: 'operator_views#new_global_production', as: :new_global_production
+          put 'add_global_production', to: 'operator_views#add_global_production', as: :add_global_production
           get 'edit_open_production/:production_id', to: 'operator_views#edit_open_production', as: :edit_open_production
           get 'edit_open_downtime/:downtime_id', to: 'operator_views#edit_open_downtime', as: :edit_open_downtime
           patch 'update_open_production/:production_id', to: 'operator_views#update_open_production', as: :update_open_production

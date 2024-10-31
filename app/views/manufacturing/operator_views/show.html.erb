@@ -67,8 +67,11 @@
                   </div>
                 </div>
               <% end %>
+              <% if @machine.add_global_production && @machine.workorders.in_production.count >= 2 %>
+                <%= link_to icon('add', 'vertical-mid-align')+ ' ' + t('.add_production'), new_global_production_operator_view_path(@machine), class: 'btn btn-small green accent-4 waves-effect waves-light', id:'add_production' %>
+              <% end %>
               <% if @machine.add_chrono_downtime %>
-                <%= link_to icon('timer', 'vertical-mid-align'), downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine)), class: 'btn-floating red accent-2 waves-effect waves-light mr-2' %>
+                <%= link_to icon('timer', 'vertical-mid-align'), downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine)), class: 'btn-floating red accent-2 waves-effect waves-light ml-2 mr-2' %>
               <% end %>
               <% if @machine.add_downtime %>
                 <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
@@ -76,8 +79,12 @@
             </div>
           <div class="production-dots mt-2 center">
             <% @machine.productions.active.recent.order(date: :asc).each do |production| %>
-              <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
-                <span class="dot tooltipped bg-lime-500" data-position="bottom"  data-tooltip="<%= " #{production.user.full_name} | #{production.name} | #{formatted_number production.quantity} | #{production.human_readable_duration}" %>" ></span>
+              <% if production.type == 'global' %>
+                <span class="dot tooltipped bg-green-500" data-position="bottom"  data-tooltip="<%= " #{production.user.full_name} | #{production.product&.name} | #{formatted_number production.quantity} | #{production.human_readable_duration}" %>" ></span>
+              <% else %>
+                <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
+                  <span class="dot tooltipped bg-lime-500" data-position="bottom"  data-tooltip="<%= " #{production.user.full_name} | #{production.name} | #{formatted_number production.quantity} | #{production.human_readable_duration}" %>" ></span>
+                <% end %>
               <% end %>
             <% end %>
           </div>

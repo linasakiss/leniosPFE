@@ -2683,6 +2683,7 @@ de:
         add_chrono_downtime: Stoppuhr hinzufügen
         add_downtime: Ausfallzeit hinzufügen
         add_downtime_category: Eine Stoppzeit aus einer Stoppkategorie hinzufügen
+        add_global_production: Globale Produktion hinzufügen
         add_production: Produktion hinzufügen
       new:
         back: Zurück
@@ -2724,6 +2725,8 @@ de:
         allocate_operators: Teamzuteilung und Operatoren
         new_allocation: 'Zuordnung hinzufügen :'
     operator_views:
+      add_global_production:
+        success: Globale Produktion erfolgreich hinzugefügt
       add_packaging:
         notice: Charge erfolgreich erstellt!
       add_production:
@@ -2742,6 +2745,12 @@ de:
         select: Bitte drücken Sie die Taste Produktionsaufnahme, wenn sie abgeschlossen ist.
         select_downtime_issue: Art der Ausfallzeit wählen
         stop: die Produktion wieder aufnehmen
+      global_production_form:
+        add_new_production_report: Neuen Produktionsbericht hinzufügen
+        add_production: Produktion hinzufügen
+        back: Zurück
+        choose_collaborator: Kollaborateur auswählen
+        custom_properties: Benutzerdefinierte Eigenschaften
       new_production_increment:
         choose_packaging: Verpackung wählen
         start_production: Beginn der Produktion
@@ -2800,6 +2809,7 @@ de:
       show:
         active_downtime: Dauer der aktiven Ausfallzeit
         add_downtime: " Ausfallzeit hinzufügen"
+        add_production: Produktion hinzufügen
         close: Schließen
         in_production: In Produktion
         new: Hinzufügen

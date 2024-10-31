@@ -2683,6 +2683,7 @@ fr:
         add_chrono_downtime: Ajouter un chrono temps d'arrêt
         add_downtime: Ajouter un temps d'arrêt
         add_downtime_category: Ajouter un temps d'arrêt a partir d'une catégorie d'arrêt
+        add_global_production: Ajouter une production globale
         add_production: Ajouter la production
       new:
         back: Retour
@@ -2724,6 +2725,8 @@ fr:
         allocate_operators: Allocation d'équipe & Opérateurs
         new_allocation: 'Nouvelle allocation :'
     operator_views:
+      add_global_production:
+        success: La production globale a été ajoutée avec succès
       add_packaging:
         notice: Lots a été ajouté avec succés !
       add_production:
@@ -2742,6 +2745,12 @@ fr:
         select: Veuillez appuyer sur le bouton de reprise de production une fois qu'il est terminé.
         select_downtime_issue: Choisir le type d'arrêt
         stop: Reprise de Production
+      global_production_form:
+        add_new_production_report: Ajouter un nouveau rapport de production
+        add_production: Ajouter unde production
+        back: Retour
+        choose_collaborator: Choisir Opérateur / Équipe
+        custom_properties: Propriétés personnalisées
       new_production_increment:
         choose_packaging: Choisir le carton
         start_production: Lancer la production
@@ -2800,6 +2809,7 @@ fr:
       show:
         active_downtime: Durée du temps d'arrêt actif
         add_downtime: " Ajouter un arrêt"
+        add_production: Ajouter une production
         close: Fermer
         in_production: En Production
         new: Ajouter

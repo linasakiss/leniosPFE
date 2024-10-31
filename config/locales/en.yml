@@ -2683,6 +2683,7 @@ en:
         add_chrono_downtime: Add chrono downtime
         add_downtime: Add downtime
         add_downtime_category: Add downtime category
+        add_global_production: Add global production
         add_production: Add production
       new:
         back: Return
@@ -2724,6 +2725,8 @@ en:
         allocate_operators: Team Allocation & Operators
         new_allocation: 'Add allocation :'
     operator_views:
+      add_global_production:
+        success: Global production added successfully
       add_packaging:
         notice: Batch created successfully!
       add_production:
@@ -2742,6 +2745,12 @@ en:
         select: Please press the Resume Production button when finished.
         select_downtime_issue: Choose downtime issue
         stop: Resume Production
+      global_production_form:
+        add_new_production_report: Add new production report
+        add_production: Add Global Production
+        back: Back
+        choose_collaborator: Choose collaborator
+        custom_properties: Custom properties
       new_production_increment:
         choose_packaging: Choose packaging
         start_production: Start production
@@ -2800,6 +2809,7 @@ en:
       show:
         active_downtime: Active downtime duration
         add_downtime: " Add a Downtime"
+        add_production: Add Global Production
         close: Close
         in_production: In production
         new: Add

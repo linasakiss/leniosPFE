@@ -209,12 +209,13 @@
             <% product = Product.find(sub_prod.product_id) %>
             <tr>
               <td><%= link_to product.name, products_navigator_path(product)  %></td>
-              <td><%= I18n.l(last_production.started_at, format: :short) %></td>
-              <td><%= last_production.translated_date %></td>
+              <td><%= I18n.l(sub_prod.production.started_at, format: :short) %></td>
+              <td><%= sub_prod.production.translated_date %></td>
               <td><%= sub_prod.quantity.round(2) %></td>
-              <td><%= sub_prod.unit %></td>
-              <td><%= last_production.user&.full_name %></td>
-              <td><%= last_production&.machine.try(:name) %></td>
+              <td><%= sub_prod.defective_quantity.round(2) %></td>
+              <td><%= sub_prod.unit || 'N/A' %></td>
+              <td><%= sub_prod.production.user&.full_name %></td>
+              <td><%= sub_prod.production&.machine.try(:name) %></td>
             </tr>
           <% end %>
         </tbody>

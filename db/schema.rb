@@ -505,6 +505,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "flow_parameters", default: "{}", null: false
+    t.jsonb "connection_features", default: {}, null: false
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -1098,9 +1099,12 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.string "unit"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.float "defective_quantity", default: 0.0
+    t.bigint "workorder_id"
     t.index ["operation_id"], name: "index_sub_productions_on_operation_id"
     t.index ["product_id"], name: "index_sub_productions_on_product_id"
     t.index ["production_id"], name: "index_sub_productions_on_production_id"
+    t.index ["workorder_id"], name: "index_sub_productions_on_workorder_id"
   end
 
   create_table "subscription_types", force: :cascade do |t|
@@ -1445,6 +1449,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
   add_foreign_key "sub_productions", "operations"
   add_foreign_key "sub_productions", "productions"
   add_foreign_key "sub_productions", "products"
+  add_foreign_key "sub_productions", "workorders"
   add_foreign_key "subscriptions", "companies"
   add_foreign_key "subscriptions", "subscription_types"
   add_foreign_key "team_resources", "functions"

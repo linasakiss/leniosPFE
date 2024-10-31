@@ -11,7 +11,7 @@
       </div>
     </div>
   <% end %>
-  
+
   <div class="col s6">
     <%= f.label :add_production, id: 'add_production_checkbox' do %>
       <%= f.check_box :add_production, class: 'checkbox-toggle-div start-prod', id: 'checkbox-1' %>
@@ -23,6 +23,13 @@
     <%= f.label :add_downtime, id: 'add_downtime_checkbox' do %>
       <%= f.check_box :add_downtime, class: 'checkbox-toggle-div start-prod', id: 'checkbox-2' %>
       <span><b><%=t('.add_downtime') %></b></span>
+    <% end %>
+  </div>
+
+  <div class="col s6">
+    <%= f.label :add_global_production, id: 'add_global_production_checkbox' do %>
+      <%= f.check_box :add_global_production, class: 'checkbox-toggle-div start-prod', id: 'checkbox-2' %>
+      <span><b><%=t('.add_global_production') %></b></span>
     <% end %>
   </div>
 

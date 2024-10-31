@@ -37,7 +37,13 @@
         <% @productions.each do |production| %>
             <tr class="<%= 'border-l-4 border-r-4 border-t border-b border-red-400' if production.open?%> " style="<%= 'border-left: 5px solid orange;' if production.quality_checks&.any? %>">
               <td><%= link_to production.batch_number, production_path(production) %></td>
-              <td><%= link_to production&.name, products_navigator_path(production.product || production.operation.product) if production.product || production.operation  %></td>
+              <% if production.type == "global" %>
+                <td class="text-green-500 tooltipped" data-position="top" data-tooltip="<%= production.sub_productions.map { |sp| sp.product.name }.join(', ') %>">
+                  <%= production.type.upcase %>
+                </td>
+              <% else %>
+                <td><%= link_to production&.name, products_navigator_path(production.product || production.operation.product) if production.product || production.operation  %></td>
+              <% end %>
               <td><%= I18n.l(production.started_at, format: :short) %></td>
               <td><%= production.translated_date %></td>
               <td><%= formatted_number production.quantity %></td>

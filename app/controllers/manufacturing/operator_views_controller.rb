@@ -126,6 +126,27 @@ module Manufacturing
       end
     end
 
+    def new_global_production
+      @workorders = @machine.workorders.where(status: 'production')
+      @production = CustomPropertyDecorator.new(Production.new)
+      @origin_path = params[:origin_path]
+      @machines = Machine.undeleted_machine
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      @user = User.undeleted_user.find(params[:user_id]) if params[:user_id]
+      @production.user = @user
+    end
+
+    def add_global_production
+      production = CustomPropertyDecorator.new(Production.new)
+      production.assign_attributes(production_params)
+      production.update(type: 'global')
+      if production.save
+        redirect_to operator_view_path(@machine), notice: t('.success')
+      else
+        redirect_to operator_view_path(@machine), alert: production.errors.full_messages.join(' | ')
+      end
+    end
+
     def new_production
       @production = CustomPropertyDecorator.new(Production.new)
       @production = CustomPropertyDecorator.new(@production)
@@ -346,7 +367,7 @@ module Manufacturing
         :quantity_type,
         wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
         consumed_articles_attributes: %i[id product_id quantity unit],
-        sub_productions_attributes: %i[id product_id quantity unit operation_id production_id]
+        sub_productions_attributes: %i[id product_id quantity unit operation_id production_id defective_quantity workorder_id]
       )
       params_hash[:duration] = Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f) if params[:duration_hours] || params[:duration_minutes]
       params_hash[:labor_time] = Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f) if params[:labor_time_hours] || params[:labor_time_minutes]

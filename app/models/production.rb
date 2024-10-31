@@ -12,6 +12,7 @@ class Production < ApplicationRecord
     bad_parts_last_counter_value Integer, default: 0
     all_parts_last_counter_value Integer, default: 0
     good_parts_initial_value Integer, default: 0
+    type String, default: ''
   end
 
   enum status: { complete: 0, open: 1, progress: 2 }
@@ -299,7 +300,7 @@ class Production < ApplicationRecord
   end
 
   def validate_product_presence?
-    complete? && operation_id.blank?
+    sub_productions.blank? && complete? && operation_id.blank?
   end
 
   def clean_up_production
@@ -713,11 +714,12 @@ class Production < ApplicationRecord
   def calculate_quantity
     quantity_formula = Formula.find_by(formula_type: 'Quantity')&.formula
     quantity = quantity_formula.present? ? instance_eval(quantity_formula) : quantity
+    quantity ||= sub_productions.sum(:quantity) if quantity.nil? && sub_productions.any?
     update_column(:quantity, quantity) if quantity
   end
 
   def find_operation_machine
-    OperationsMachine.find_by(machine: machine, operation: operation || product.default_operation)
+    OperationsMachine.find_by(machine: machine, operation: operation || product&.default_operation)
   end
 
   def total_quantity

@@ -2683,6 +2683,7 @@ pt:
         add_chrono_downtime: Adicionar tempo de inatividade do cronómetro
         add_downtime: Adicionar tempo de inatividade
         add_downtime_category: Adicionar categoria de tempo de inatividade
+        add_global_production: Adicionar produção global
         add_production: Adicionar produção
       new:
         back: Retornar
@@ -2724,6 +2725,8 @@ pt:
         allocate_operators: Alocação de Equipe e Operadores
         new_allocation: 'Adicionar mesada :'
     operator_views:
+      add_global_production:
+        success: Produção global foi acrescentada com êxito
       add_packaging:
         notice: Lote criado com sucesso!
       add_production:
@@ -2742,6 +2745,12 @@ pt:
         select: Prima o botão produção de currículos quando esta estiver concluída.
         select_downtime_issue: Escolha o tipo de parada
         stop: produção de currículos
+      global_production_form:
+        add_new_production_report: Adicionar novo relatório de produção
+        add_production: Adicionar produção
+        back: Voltar
+        choose_collaborator: Escolha Operador/Equipe
+        custom_properties: Propriedades personalizadas
       new_production_increment:
         choose_packaging: Escolher a embalagem
         start_production: Iniciar a produção
@@ -2800,6 +2809,7 @@ pt:
       show:
         active_downtime: Duração do tempo de inatividade ativo
         add_downtime: " Adicionar uma parada"
+        add_production: Adicionar produção
         close: Perto
         in_production: Em produção
         new: Adicionar

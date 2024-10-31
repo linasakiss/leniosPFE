@@ -2,11 +2,11 @@
   <div class="panel-heading">
     <h4><%= t('.title') %> </h4>
   </div>
-  
+
   <div class="panel-body center-align">
     <%= component :info_caption, attribute: t('.consumed_electricity'), value: @sorted_energy_consumptions_datapoints ? @production&.consumed_electricity || @machine&.productions&.filtred_params(params)&.sum(:consumed_electricity) : "N/A"  %>
     <br>
-    <%= component :info_caption, attribute: t('.consumed_electricity_cost'), value: "#{@production.consumed_electricity_cost} #{current_company.settings['default_currency'] || 'DNT'}" %>
+    <%= component :info_caption, attribute: t('.consumed_electricity_cost'), value: "#{@production&.consumed_electricity_cost} #{current_company.settings['default_currency'] || 'DNT'}" %>
 
     <br><br>
     <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>

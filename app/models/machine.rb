@@ -53,6 +53,7 @@ class Machine < ApplicationRecord
     add_downtime Boolean, default: true
     add_chrono_downtime Boolean, default: true
     add_downtime_category Boolean, default: true
+    add_global_production Boolean, default: true
   end
 
   def set_default_panels

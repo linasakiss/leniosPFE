@@ -20,6 +20,7 @@ class Workorder < ApplicationRecord
   has_many :allocated_products, dependent: :destroy
   has_many :quality_checks, dependent: :destroy, as: :checkable, inverse_of: :checkable
   has_many :iterations, dependent: :destroy
+  has_many :sub_productions, dependent: :destroy
   has_many :origin_documents, as: :origin_document, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_document
   has_many :stock_pickings, as: :origin_document, dependent: :destroy, inverse_of: :origin_document
   has_many :origin_documents, as: :documentable, dependent: :destroy, inverse_of: :documentable
@@ -215,7 +216,7 @@ class Workorder < ApplicationRecord
   end
 
   def beautiful_name
-    "#{product.name} | #{order&.customized_number} "
+    "#{product&.name} | #{order&.customized_number} "
   end
 
   def find_product_id

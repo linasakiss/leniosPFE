@@ -1,0 +1,110 @@
+<div class="p-6 ">
+  <div class="container center-align">
+    <h6> <%= t('.add_new_production_report') %></h6>
+    <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @machine.name %> </b></small><br>
+    <%= form_for @production, url: form_url, html: { method: :put } do |f| %>
+      <div class="row mb-0">
+        <div class="input-field col s6 xl3 offset-xl3">
+          <i class="material-icons prefix grey-text">date_range</i>
+          <%= f.text_field :date, value: Time.now, class: 'datepicker', id: 'datetime' %>
+          <%= f.label :date, class: 'active' %>
+        </div>
+        <div class="input-field col s6 xl3">
+          <i class="material-icons prefix grey-text">confirmation_number</i>
+          <%= f.text_field :number,  value: @production.number_from_id %>
+          <%= f.label :number, class: 'active' %>
+        </div>
+      </div>
+
+      <%= turbo_frame_tag 'new_production_operator_view', data: { controller: 'navigate' } do %>
+      <% unless @workorder&.user %>
+        <div class="container">
+          <br>
+          <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator') },class: 'select2 browser-default', required: true %>
+          <br>
+        </div>
+      <% end %>
+      <br>
+      <br>
+        <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
+        <div class="row mb-0">
+          <% @workorders.each do | wo | %>
+            <%= f.fields_for :sub_productions, @production.sub_productions.new do |sub_production_fields| %>
+              <div class="grid grid-cols-3 gap-4">
+                <span class="mt-8">
+                  <%= wo.product.name %><br>
+                  <%= wo&.order.note if wo.order %>
+                  <%= sub_production_fields.hidden_field :product_id, value: wo.product.id  %>
+                  <%= sub_production_fields.hidden_field :workorder_id, value: wo.id %>
+                </span>
+                <span>
+                  <%= sub_production_fields.label :quantity %>
+                  <%= sub_production_fields.number_field :quantity, value: 0 %>
+                  <%= f.hidden_field :quantity, value: 0 %>
+                </span>
+                <span>
+                  <%= sub_production_fields.label :defective_quantity %>
+                  <%= sub_production_fields.number_field :defective_quantity, value: 0 %>
+                </span>
+              </div>
+            <% end %>
+            <%= f.hidden_field :machine_id, value: @machine&.id %>
+            <br>
+            <%= hidden_field_tag :back_url, @origin_path&.presence %>
+          <% end %>
+        </div>
+        <ul class="collapsible expandable">
+          <% if @area && @custom_properties.any? {|field| @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 } || @custom_properties.present? && @reference == @current_company %>
+            <li class="active">
+              <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+                <div class="collapsible-body p-4">
+                  <% if @area && @custom_properties.any? {|field| @area&.settings[field.internal_name] == true || @area&.settings[field.internal_name]&.to_s.to_i == 1 } %>
+                    <div class="grid grid-cols-3 gap-4">
+                      <% @custom_properties.each do |field| %>
+                        <% if @area.settings[field.internal_name].present? %>
+                          <% if @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 %>
+                            <div class="input-field">
+                              <%= custom_field_input(f, field) %>
+                            </div>
+                          <% end %>
+                        <% end %>
+                      <% end%>
+                    </div>
+                  <% else %>
+                    <div class="grid grid-cols-3 gap-4">
+                      <% @custom_properties.each do |field| %>
+                        <div class="input-field">
+                          <%= custom_field_input(f, field) %>
+                        </div>
+                      <% end%>
+                    </div>
+                  <% end %>
+                </div>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+      <%= f.submit t('.add_production'), class: 'btn-small light-green loading-trigger create-prod', data: { turbo: false }%>
+    <% end %>
+  </div>
+</div>
+<div>
+  <%= link_to t('.back'), :back, class: 'btn ml-4', data: { turbo: false } %>
+</div>
+<script>
+  $(document).ready(function(){
+  $('.collapsible.expandable').collapsible({accordion: false});
+  $('select').formSelect();
+  $(".js-duration").intialize_js_duration();
+  $(".select2").select2({
+      dropdownParent: $('#production-modal')
+  });
+
+  $('.datepicker').datepicker();
+  MaterialDateTimePicker.create($('#datetime'));
+
+  <% CustomProperty.where(related_model: 'Production',field_type: 5).each do |custom_property_date| %>
+    MaterialDateTimePicker.create($('#<%= custom_property_date.internal_name %>'));
+  <% end %>
+});
+</script>
