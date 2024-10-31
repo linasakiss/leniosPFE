@@ -2,7 +2,7 @@ class CustomProperty < ApplicationRecord
   validates :label, :field_type, :related_model, presence: true
   validates :label, uniqueness: true
 
-  CUSTOM_PROPERTY_TYPES = [nil, 'integer', 'float', 'string', 'datetime', 'boolean'].freeze
+  CUSTOM_PROPERTY_TYPES = [nil, 'integer', 'float', 'string', 'text_area', 'datetime', 'boolean'].freeze
   RELATED_MODELS = %w[Order Product Production OperationsMachine Operator_Allocation Transaction Batch].freeze
 
   before_create :update_internal_name
@@ -24,7 +24,8 @@ class CustomProperty < ApplicationRecord
     integer: 1,
     float: 3,
     boolean: 4,
-    datetime: 5
+    datetime: 5,
+    text_area: 6
   }
 
   def update_internal_name

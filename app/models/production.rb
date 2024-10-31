@@ -173,7 +173,7 @@ class Production < ApplicationRecord
       result = result.where('productions.date <= ?', params[:till] + 0.000000001.seconds + company.working_day_hours_shifting.hours) if params[:till]
     end
 
-    result = result.where(id: params[:id]) if params[:id]
+    result = result.where(number: params[:number]) if params[:number]
 
     result = result.where(user_id: params[:user_id]) if params[:user_id]
 

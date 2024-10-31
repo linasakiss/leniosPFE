@@ -49,7 +49,7 @@
               </div>
               <div id="warehouse_id" class='hide'>
                 <%= f.label :warehouse_id %>
-                <%= f.collection_select :printed_by_id, Warehouse.all, :id, :name, { prompt: true, disabled: true }, class: 'select2 browser-default', id:'warehouse_select' %>
+                <%= f.collection_select :printed_by_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: true, disabled: true }, class: 'select2 browser-default', id:'warehouse_select' %>
               </div>
             </div>
           </div>

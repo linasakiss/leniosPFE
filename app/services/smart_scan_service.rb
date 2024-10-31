@@ -56,7 +56,7 @@ class SmartScanService
   end
 
   def find_warehouse
-    warehouse = Warehouse.find_by(uuid: @value) || Warehouse.find_by(id: @value.sub(/\A0+/, ''))
+    warehouse = Warehouse.undeleted_warehouse.find_by(uuid: @value) || Warehouse.undeleted_warehouse.find_by(id: @value.sub(/\A0+/, ''))
 
     if warehouse
       { warehouse_id: warehouse.id, warehouse_name: warehouse.name }

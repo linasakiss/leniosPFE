@@ -5,7 +5,7 @@ class InventoryPdf < Prawn::Document
     @inventory = document
     @inventory_number = document.number
     @inventory_date = document.date
-    @warehouse = Warehouse.find(document.warehouse_id)
+    @warehouse = Warehouse.undeleted_warehouse.find(document.warehouse_id)
     @products = @warehouse.products
     @inventory_items = document.inventory_items
     @current_company = current_company

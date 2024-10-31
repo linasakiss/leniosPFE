@@ -84,7 +84,7 @@ module Stock
         return
       end
 
-      @warehouse = Warehouse.find_by(id: id)
+      @warehouse = Warehouse.undeleted_warehouse.find_by(id: id)
 
       respond_to do |format|
         if @warehouse
@@ -105,7 +105,7 @@ module Stock
         return
       end
 
-      @warehouse = Warehouse.find_by(uuid: uuid)
+      @warehouse = Warehouse.undeleted_warehouse.find_by(uuid: uuid)
 
       respond_to do |format|
         if @warehouse

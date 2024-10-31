@@ -104,7 +104,7 @@
             <%= f.text_field :note , value: t('.transfert_note') %>
           </div>
           <div class="col s6">
-            <%= select_tag :destination_warehouse_id, options_from_collection_for_select(Warehouse.where.not(id: @warehouse.id), "id", "name") %>
+            <%= select_tag :destination_warehouse_id, options_from_collection_for_select(Warehouse.undeleted_warehouse.where.not(id: @warehouse.id), "id", "name") %>
           </div>
         <% else %>
           <%= f.label :note %>

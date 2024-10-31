@@ -12,7 +12,7 @@ module Api
         @transaction = CustomPropertyDecorator.new(Transaction.new)
 
         warehouse_ref = params[:warehouse_ref]
-        warehouse = Warehouse.find_by(reference: warehouse_ref) if warehouse_ref.present?
+        warehouse = Warehouse.undeleted_warehouse.find_by(reference: warehouse_ref) if warehouse_ref.present?
 
         product_ref = params[:product_ref]
         product = Product.find_by(reference: product_ref) if product_ref.present?
@@ -54,7 +54,7 @@ module Api
           end
 
           if transaction_params[:warehouse_ref].present?
-            warehouse = Warehouse.find_by(reference: transaction_params[:warehouse_ref])
+            warehouse = Warehouse.undeleted_warehouse.find_by(reference: transaction_params[:warehouse_ref])
             @transaction.warehouse = warehouse if warehouse
           end
 

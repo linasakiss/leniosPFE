@@ -77,7 +77,7 @@ module QualityManagment
 
     def stock_new_quality_control
       path = params[:warehouse_id] ? params[:warehouse_id].to_i : params[:warehouse].to_i
-      @warehouse = Warehouse.find(path)
+      @warehouse = Warehouse.undeleted_warehouse.find(path)
       if params[:product_id]
         @product = Product.find([params[:product_id]])
       end

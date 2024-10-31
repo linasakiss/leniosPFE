@@ -75,14 +75,14 @@
     <% permitted_filter_params = params.permit(:warehouse_id) %>
     <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>
       <% if params['warehouse_id'].present? %>
-        <%= Warehouse.find(params[:warehouse_id]).name %>
+        <%= Warehouse.undeleted_warehouse.find(params[:warehouse_id]).name %>
       <% else %>
         <%= t('.all_warehouses') %>
       <% end %>
     </a>
       <!-- Dropdown Structure for Product Type -->
     <ul id='dropdown1' class='dropdown-content'>
-      <% Warehouse.all.each do |warehouse| %>
+      <% Warehouse.undeleted_warehouse.each do |warehouse| %>
         <li><%= link_to warehouse.name, supplier_path(permitted_filter_params.merge(warehouse_id: warehouse.id)) %></li>
       <% end %>    
     </ul>

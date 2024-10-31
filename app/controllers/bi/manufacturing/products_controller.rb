@@ -13,8 +13,8 @@ module Bi
         @sub_productions_duration = @sub_productions.each_with_object(Hash.new(0)) { |sub, acc| acc[sub.product.name] += sub.duration }
         @product_durations = @productions_product_durations.merge(@sub_productions_duration) { |_key, productions_duration, sub_productions_duration| productions_duration + sub_productions_duration }
         @product_quantities_percentage = hash_to_percentage(@product_quantities)
-        @production_report_selected = Production.find(params[:id]) if params[:id].present?
-        @productions_per_date = Production.all.filtred_params(params.except(:id))
+        @production_report_selected = Production.find_by(number: params[:number]) if params[:number].present?
+        @productions_per_date = Production.all.filtred_params(params.except(:number))
         query_compared_period(true)
       end
 

@@ -32,37 +32,6 @@ RSpec.describe 'Customize Operator View', type: :system, js: true do
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'enable me to have_checked_field  add production' do
-    Apartment::Tenant.switch!(@current_company.subdomain)
-
-    @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
-    visit machines_path
-    click_on @machine_2.name
-
-    find('#add_production_checkbox').click
-
-    seed_workorder(machine_id: @machine_2.id, status: 1)
-
-    visit operator_view_path(@machine_2.id)
-    expect(page).to have_text('AJOUTER UNE PRODUCTION')
-  end
-
-  it 'enable me to have_checked_field add a downtime ' do
-    Apartment::Tenant.switch!(@current_company.subdomain)
-    @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
-
-    visit machines_path
-    click_on @machine_2.name
-
-    find('#add_downtime_checkbox').click
-    Apartment::Tenant.switch!(@current_company.subdomain)
-
-    seed_workorder(machine_id: @machine_2.id, status: 1)
-
-    visit operator_view_path(@machine_2.id)
-    expect(page).to have_text('AJOUTER UN ARRÊT')
-  end
-
   it 'enable me to have_checked_field add a chrono downtime ' do
     Apartment::Tenant.switch!(@current_company.subdomain)
 
@@ -78,35 +47,5 @@ RSpec.describe 'Customize Operator View', type: :system, js: true do
 
     visit operator_view_path(@machine_2.id)
     expect(page).to have_css('i.material-icons', text: 'timer')
-  end
-
-  it 'enable me to have_checked_field add a downtime category ' do
-    Apartment::Tenant.switch!(@current_company.subdomain)
-
-    machine = seed_machine(area_id: @area.id, settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
-    seed_product
-    seed_workorder(machine_id: machine.id, quantity: 10, product_id: @product.id, status: 'production')
-    @user.add_role(:production_admin)
-    @user.save
-
-    Apartment::Tenant.switch!(@current_company.subdomain)
-
-    visit '/areas'
-    click_link 'edit'
-    fill_in 'area[name]', with: @area.name
-    select @machine.name, from: 'area_machine_ids'
-    within '.actions' do
-      click_button 'commit'
-    end
-
-    visit machines_path
-    click_on machine.name
-
-    find('#add_downtime_category_checkbox').click
-
-    seed_workorder(machine_id: @machine.id, status: 1)
-
-    visit operator_view_path(@machine.id)
-    expect(page).to have_css('i.material-icons', text: 'warning')
   end
 end

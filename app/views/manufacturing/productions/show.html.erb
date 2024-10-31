@@ -105,10 +105,10 @@
         <% @custom_properties.each do |custom_property| %>
           <% if @production.machine.area.present? %>
             <% if @production.custom_properties[custom_property.internal_name].present? %>
-            <%= component :info_caption, attribute: custom_property.label, value: @production.custom_properties[custom_property.internal_name] || "N/A"  %>
+            <%= component :info_caption, attribute: custom_property.label, value: simple_format(@production.custom_properties[custom_property.internal_name] || "N/A")  %>
             <% end %>
           <% else %>
-            <%= component :info_caption, attribute: custom_property.label, value: @production.custom_properties[custom_property.internal_name] || "N/A"  %>
+            <%= component :info_caption, attribute: custom_property.label, value: simple_format(@production.custom_properties[custom_property.internal_name] || "N/A")  %>
           <% end %>
         <% end %>
       <% end %>

@@ -505,7 +505,6 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "flow_parameters", default: "{}", null: false
-    t.jsonb "connection_features", default: {}, null: false
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -606,8 +605,8 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.boolean "control_value"
     t.string "frequency_type"
     t.float "duration"
-    t.float "quantity"
-    t.float "sample_quantity"
+    t.integer "quantity"
+    t.integer "sample_quantity"
     t.string "unit"
     t.bigint "operation_id"
     t.bigint "quality_defect_id"
@@ -1189,7 +1188,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
   create_table "transactions", id: :serial, force: :cascade do |t|
     t.float "quantity"
     t.integer "transaction_type"
-    t.integer "product_id"
+    t.integer "product_id", null: false
     t.integer "warehouse_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

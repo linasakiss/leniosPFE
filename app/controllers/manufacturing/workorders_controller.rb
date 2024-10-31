@@ -14,7 +14,7 @@ module Manufacturing
       @workorder = Workorder.find(params[:id])
       @packaging = Packaging.find_by(product_id: @workorder.product_id)
       @scales = Scale.all
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
 
       @machine = @workorder.machine
       @scale = @machine&.scales&.first
@@ -114,7 +114,7 @@ module Manufacturing
       return if params[:operation_id].blank?
 
       @operation = Operation.find(params[:operation_id])
-      @operation_machines = @operation.machines.presence || Machine.all.undeleted_machine
+      @operation_machines = @operation.machines.undeleted_machine.presence || Machine.undeleted_machine
       @workorder = Workorder.find(params[:format])
     end
 
@@ -269,14 +269,14 @@ module Manufacturing
       end
 
       if @current_operation
-        @current_operation&.operation_associations&.each { |operation_association| @production.sub_productions << SubProduction.new(product_id: operation_association.product_id, quantity: 0, operation_id: operation_association.operation_id) }
+        @current_operation&.operation_associations&.each { |operation_association| @production.sub_productions << SubProduction.new(product_id: operation_association.product_id, quantity: 0, operation_id: operation_association.operation_id, unit: operation_association.unit) }
         @sub_production_products = @current_operation.operation_associations.map(&:product)
         @sub_production_units = @current_operation.operation_associations.map(&:unit)
       end
 
       if params[:next_operation_id].present?
         @operation = Operation.find(params[:next_operation_id])
-        @machines = @operation.machines.presence || Machine.all
+        @machines = @operation.machines.undeleted_machine.presence || Machine.undeleted_machine
       end
       bom ||= selected_bom
       return unless bom

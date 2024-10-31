@@ -8,12 +8,12 @@ module Backend
 
     def new
       @scale = Scale.new
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
     end
 
     def create
       @scale = Scale.new(scale_params)
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
       if @scale.save
         redirect_to scales_path
       else
@@ -30,11 +30,11 @@ module Backend
     end
 
     def edit
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
     end
 
     def update
-      @machines = Machine.all
+      @machines = Machine.undeleted_machine
       if @scale.update(scale_params)
         redirect_to scales_path
       else

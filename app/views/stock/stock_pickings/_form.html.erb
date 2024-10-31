@@ -52,12 +52,12 @@
 
           <div id="origin_machine_id" class='<%= @stock_picking.origin_location_type == "Machine" ? '' : 'hide' %>'>
             <%= f.label :origin_location_id, t('.origin_machine'), for: "origin_machine_select" %>
-            <%= f.collection_select :origin_location_id, Machine.all, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'origin_machine_select', selected: @stock_picking.origin_location_id  %>
+            <%= f.collection_select :origin_location_id, Machine.undeleted_machine, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'origin_machine_select', selected: @stock_picking.origin_location_id  %>
           </div>
 
           <div id="origin_warehouse_id" class='<%= @stock_picking.origin_location_type == "Warehouse" ? '' : 'hide' %>'>
             <%= f.label :origin_location_id, t('.origin_warehouse'), for: "origin_warehouse_select" %>
-            <%= f.collection_select :origin_location_id, Warehouse.all, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'origin_warehouse_select' %>
+            <%= f.collection_select :origin_location_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'origin_warehouse_select' %>
           </div>
 
           <!-- Destination Location Type -->
@@ -69,12 +69,12 @@
 
           <div id="destination_machine_id" class='<%= @stock_picking.destination_location_type == "Machine" ? '' : 'hide' %>'>
             <%= f.label :destination_location_id, t('.destination_machine'), for: "destination_machine_select" %>
-            <%= f.collection_select :destination_location_id, Machine.all, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'destination_machine_select' %>
+            <%= f.collection_select :destination_location_id, Machine.undeleted_machine, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'destination_machine_select' %>
           </div>
 
           <div id="destination_warehouse_id" class='<%= @stock_picking.destination_location_type == "Warehouse" ? '' : 'hide' %>'>
             <%= f.label :destination_location_id, t('.destination_warehouse'), for: "destination_warehouse_select" %>
-            <%= f.collection_select :destination_location_id, Warehouse.all, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'destination_warehouse_select' %>
+            <%= f.collection_select :destination_location_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'destination_warehouse_select' %>
           </div>
         </div>
         <% end %>

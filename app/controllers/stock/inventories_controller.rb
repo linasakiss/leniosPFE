@@ -65,7 +65,7 @@ module Stock
     end
 
     def set_warehouse
-      @warehouse = Warehouse.find params[:warehouse_id]
+      @warehouse = Warehouse.undeleted_warehouse.find params[:warehouse_id]
     end
 
     def inventory_params

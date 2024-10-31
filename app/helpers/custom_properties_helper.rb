@@ -4,6 +4,8 @@ module CustomPropertiesHelper
     field_content = case custom_property.field_type
                     when /string/
                       form.text_field custom_property.internal_name, id: custom_property.internal_name, value: value, required: custom_property.required
+                    when /text_area/
+                      form.text_area custom_property.internal_name, id: custom_property.internal_name, value: value, required: custom_property.required
                     when /integer/
                       form.number_field custom_property.internal_name, id: custom_property.internal_name, value: value, required: custom_property.required
                     when /float/
