@@ -209,7 +209,7 @@ module Manufacturing
       @boms = product.boms
 
       @production.wastes = bom.associations.where('wastable = true OR scrapable = true OR reusable = true').map do |association|
-        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable)
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable, reusable: association.reusable)
       end
       # @production.wastes.destroy if bom.associations.where('wastable = true OR scrapable = true').blank? if we change the prodct and the old product boms has wastable associations and there are not removed from the from when changing the product
     end
