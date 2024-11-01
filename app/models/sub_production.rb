@@ -1,7 +1,7 @@
 class SubProduction < ApplicationRecord
   belongs_to :production
   belongs_to :product
-  belongs_to :workorder
+  belongs_to :workorder, optional: true
 
   after_save  :calculate_workorder_produced_quantity,
               :caluclate_defective_quantity
