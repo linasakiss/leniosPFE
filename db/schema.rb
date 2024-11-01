@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_10_24_110854) do
+ActiveRecord::Schema.define(version: 2024_10_31_151756) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -926,6 +926,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.integer "report_status"
     t.float "consumed_electricity_cost"
     t.string "consumed_electricity_unit"
+    t.float "cost"
     t.index ["batch_id"], name: "index_productions_on_batch_id"
     t.index ["bom_id"], name: "index_productions_on_bom_id"
     t.index ["company_id"], name: "index_productions_on_company_id"
@@ -1353,6 +1354,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.string "bom_reference"
     t.bigint "bom_id"
     t.integer "current_iteration_id"
+    t.float "cost"
     t.index ["bom_id"], name: "index_workorders_on_bom_id"
     t.index ["company_id"], name: "index_workorders_on_company_id"
     t.index ["internal"], name: "index_workorders_on_internal"

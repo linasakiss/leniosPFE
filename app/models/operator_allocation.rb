@@ -40,6 +40,10 @@ class OperatorAllocation < ApplicationRecord
     update_column(:duration, duration)
   end
 
+  def calculate_cost
+    ((to - from) / 3600.0) * operator.hourly_labor_cost
+  end
+
   def operators
     Operator.includes(:machines_operators).where(machines_operators: { machine_id: machine_id }, function_id: function_id)
   end

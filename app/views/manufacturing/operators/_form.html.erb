@@ -1,5 +1,5 @@
 <%= form_with model: @operator do |f| %>
-  <div class="grid md:grid-cols-2 md:gap-6">
+  <div class="grid gap-4 md:grid-cols-2 md:gap-2">
     <div class="input-field">
       <%= f.label :full_name, class: 'active' %>
       <%= f.text_field :full_name %>
@@ -19,12 +19,17 @@
        <%= f.label :machine_ids, class: 'active' %>
        <%= f.collection_select :machine_ids, Machine.undeleted_machine, :id, :name, {}, :multiple => 'true', class: 'select2 browser-default' %>
     </div>
+  
+
 
     <div class="input-field">
-      <i class="material-icons prefix">attach_money</i>
-
-      <%= f.label :hourly_labor_cost, t('activerecord.attributes.operator.hourly_labor_cost'), class: 'active' %>
-      <%= f.number_field :hourly_labor_cost, step: :any, min: 0 %>
+      <span><%= f.label :hourly_labor_cost, t('activerecord.attributes.operator.hourly_labor_cost'), class: 'active' %></span>
+      <div class="relative">
+        <%= f.number_field :hourly_labor_cost, step: :any, min: 0 %>
+        <span class="absolute inset-y-0 right-3 pr-2 flex items-center text-gray-600">
+          <%= @current_company.settings['default_currency'] || 'TND' %>
+        </span>
+      </div>
     </div>
     <br><br>
     <div class="actions">

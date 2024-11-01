@@ -6,7 +6,7 @@
   <div class="panel-body center-align">
     <%= component :info_caption, attribute: t('.consumed_electricity'), value: @sorted_energy_consumptions_datapoints ? @production&.consumed_electricity || @machine&.productions&.filtred_params(params)&.sum(:consumed_electricity) : "N/A"  %>
     <br>
-    <%= component :info_caption, attribute: t('.consumed_electricity_cost'), value: "#{@production.consumed_electricity_cost} #{current_company.settings['default_currency'] || 'DTN'}" if controller_name == 'productions' && action_name == 'show' %>
+    <%= component :info_caption, attribute: t('.consumed_electricity_cost'), value: "#{@production.consumed_electricity_cost} #{current_company.settings['default_currency'] || 'TND'}" if controller_name == 'productions' && action_name == 'show' %>
 
     <br><br>
     <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>

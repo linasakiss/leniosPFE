@@ -41,7 +41,7 @@ class Workorder < ApplicationRecord
   after_commit :create_iterations, on: %i[create]
   after_commit :update_bom_id, :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
   after_commit :update_duedate_workorder, on: %i[create]
-  after_update_commit :update_remaining_quantity
+  after_update_commit :update_remaining_quantity, :update_cost
   before_destroy :on_destroy_integrations_callbacks
 
   def current_company
@@ -409,5 +409,9 @@ class Workorder < ApplicationRecord
     end
     iterations.create(quantity: product.packagings.first.quantity) unless (quantity % product.packagings.first.quantity).zero?
     update_column(:current_iteration_id, iterations.order(id: :asc).first.id)
+  end
+
+  def update_cost
+    update_column(:cost, productions.sum(:cost))
   end
 end

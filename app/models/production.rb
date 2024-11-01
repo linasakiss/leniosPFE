@@ -73,7 +73,7 @@ class Production < ApplicationRecord
              :change_wo_estimated_finish_datetime,
              :calculate_quality_and_performance
 
-  after_update :check_product_changed?, :run_important_update_callbacks
+  after_update :check_product_changed?, :run_important_update_callbacks, :update_total_cost
 
   after_commit :enqueue_goals_calculations, :enqueue_labor_time_calculation, :assign_quality_defects, :assign_shift, on: %i[create update]
 
@@ -522,6 +522,7 @@ class Production < ApplicationRecord
     end
 
     save_consumed_electricity
+    update_total_cost
   end
 
   def calculate_consumed_electricity
@@ -671,6 +672,22 @@ class Production < ApplicationRecord
     calculate_quality
     calculate_performance
     calculate_productivity
+  end
+
+  def update_total_cost
+    update_column(:cost, calculate_total_cost)
+  end
+
+  def calculate_total_cost
+    (consumed_electricity_cost || 0) + calculate_machine_cost + operator_allocations_cost
+  end
+
+  def calculate_machine_cost
+    (machine.share_per_product || 0) * quantity
+  end
+
+  def operator_allocations_cost
+    operator_allocations.sum(&:calculate_cost)
   end
 
   def calculate_productivity

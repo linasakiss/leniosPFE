@@ -2926,6 +2926,7 @@ pt:
         non_valide: Não válido
         panel_heading: Nº do Relatório de Produção
         performances_panel: Desempenho
+        production_cost: Custo de produção
         production_report_validation: Validar relatório de produção
         quantities_panel: Quantidade
         sub_productions: Subproduções
@@ -3167,6 +3168,7 @@ pt:
         required_components: Componentes necessários
         total_quantity: Quantidade total
         view_stock_pickings: Ver as escolhas de acções
+        workorder_cost: custo da ordem de serviço
       workorder_inline:
         choose_machine: Escolha a máquina
         choose_operator: Escolher Operador

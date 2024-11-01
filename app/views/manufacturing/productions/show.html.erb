@@ -92,7 +92,11 @@
         <p class="text-xl mt-2"><%= l(@production.finished_at, format: :short) %></p>
       </div>
     </div>
-
+    <div class="flex justify-center m-4 p-4 ">
+      <div class="text-xl font-bold text_base text-white">
+        <p><%= t('.production_cost') %>: <%= number_with_delimiter(@production.cost) %> <%= @current_company.settings['default_currency'] %></p>
+      </div>
+    </div>
     <div class="row grid print:grid-rows-2 print:grid-flow-col grid-cols-1 md:grid-cols-2 gap-4">
 
         <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: @production.product ? link_to(@production.product&.name, products_navigator_path(@production.product)) : 'N/A'%>

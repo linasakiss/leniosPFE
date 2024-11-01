@@ -2926,6 +2926,7 @@ de:
         non_valide: Nicht valide
         panel_heading: Angaben zur Produktions-ID
         performances_panel: Leistung
+        production_cost: Produktionskosten
         production_report_validation: Produktionsbericht validieren
         quantities_panel: Menge
         sub_productions: Unterproduktionen
@@ -3167,6 +3168,7 @@ de:
         required_components: Erforderliche Komponenten
         total_quantity: Gesamtmenge
         view_stock_pickings: Auswahl an Aktien ansehen
+        workorder_cost: Arbeitsauftragskosten
       workorder_inline:
         choose_machine: Maschine auswählen
         choose_operator: Produktionsmitarbeiter auswählen

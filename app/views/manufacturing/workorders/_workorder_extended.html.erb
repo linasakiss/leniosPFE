@@ -7,6 +7,11 @@
       <br>
       <br>
     <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
+    <div class="flex justify-center m-4 p-4 ">
+      <div class="text-xl font-bold text_base text-white">
+        <p><%= t('.workorder_cost') %>: <%= number_with_delimiter(@workorder.cost) %> <%= @current_company.settings['default_currency'] %></p>
+      </div>
+    </div>
     </div>
     <div id="smart-scanner" class="input-field my-1">
       <%= label_tag :smart_scan %>

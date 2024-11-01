@@ -2926,6 +2926,7 @@ fr:
         non_valide: Invalide
         panel_heading: Rapport de Production
         performances_panel: Performances
+        production_cost: Coût de production
         production_report_validation: Valider le rapport de production
         quantities_panel: Quantitée
         sub_productions: Sous-productions
@@ -3167,6 +3168,7 @@ fr:
         required_components: Composants requis
         total_quantity: Quantité totale
         view_stock_pickings: Voir les sélections des stock
+        workorder_cost: Coût d'ordre de production
       workorder_inline:
         choose_machine: Choisir Machine
         choose_operator: Choisir Opérateur
