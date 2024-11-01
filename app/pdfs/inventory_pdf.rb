@@ -20,15 +20,19 @@ class InventoryPdf < Prawn::Document
     buy_prices = I18n.t('activerecord.pdfs.inventory_pdf.buy_price')
     sell_prices = I18n.t('activerecord.pdfs.inventory_pdf.sell_price')
     total_cost_price = I18n.t('activerecord.pdfs.inventory_pdf.total_cost_price')
-
+    stock_physique = I18n.t('activerecord.pdfs.inventory_pdf.stock_physique')
+    theoretical_stock = I18n.t('activerecord.pdfs.inventory_pdf.theoretical_stock')
+    ecart = I18n.t('activerecord.pdfs.inventory_pdf.ecart')
+    precision = I18n.t('activerecord.pdfs.inventory_pdf.precision')
+    comment = I18n.t('activerecord.pdfs.inventory_pdf.comment')
     @d = if @buy_price.present? == false && @sell_price.present? == false
-           [[product_name, quantity]]
+           [[product_name, stock_physique, theoretical_stock, ecart, precision, comment]]
          elsif @buy_price.present? == false
-           [[product_name, sell_prices, quantity]]
+           [[product_name, sell_prices, stock_physique, theoretical_stock, ecart, precision, comment]]
          elsif @sell_price.present? == false
-           [[product_name, buy_prices, quantity]]
+           [[product_name, buy_prices, stock_physique, theoretical_stock, ecart, precision, comment]]
          else
-           [[product_name, buy_prices, sell_prices, quantity]]
+           [[product_name, buy_prices, sell_prices, stock_physique, theoretical_stock, ecart, precision, comment]]
          end
     @header_size = 18
     @label_size = 12
@@ -69,23 +73,23 @@ class InventoryPdf < Prawn::Document
       buy_price = inventory.product.buy_price || 'N/A'
       sell_price = inventory.product.sell_price || 'N/A'
       if @buy_price.present? == false && @sell_price.present? == false
-        @d << [inventory.product.name, inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == false && sell_price != 'N/A'
-        @d << [inventory.product.name, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == false && sell_price == 'N/A'
-        @d << [inventory.product.name, sell_price, inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", sell_price, inventory.quantity]
       elsif @sell_price.present? == false && buy_price != 'N/A'
-        @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @sell_price.present? == false && buy_price == 'N/A'
-        @d << [inventory.product.name, buy_price, inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", buy_price, inventory.quantity]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != 'N/A' && sell_price != 'N/A'
-        @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != 'N/A' && sell_price == 'N/A'
-        @d << [inventory.product.name, "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", sell_price.to_s, inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", sell_price.to_s, inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == 'N/A' && sell_price != 'N/A'
-        @d << [inventory.product.name, buy_price.to_s, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", buy_price.to_s, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.difference, inventory.product.quantity, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == 'N/A' && sell_price == 'N/A'
-        @d << [inventory.product.name, buy_price.to_s, sell_price.to_s, inventory.quantity]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", buy_price.to_s, sell_price.to_s, inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
       end
     end
     move_down 200
@@ -96,7 +100,7 @@ class InventoryPdf < Prawn::Document
                                     inline_format: true, size: 12, font_size: :bold)], @d
     ]
     if @@bad_values_range_1.present? && @@bad_values_range_2.present?
-      table(@d, column_widths: [120, 120, 120, 120], header: true) do
+      table(@d, header: true) do
         row(0).font_style = :bold
         # values = cells.columns(1..2).rows(1..-1)
         quantity_values = cells.columns(-1).rows(1..-1)
@@ -111,7 +115,7 @@ class InventoryPdf < Prawn::Document
         bad_quantity.background_color = 'FFAAAA'
       end
     else
-      table(@d, column_widths: [120, 120, 120, 120], header: true) do
+      table(@d, header: true) do
         row(0).font_style = :bold
       end
     end

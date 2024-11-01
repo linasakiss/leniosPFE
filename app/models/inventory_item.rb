@@ -1,13 +1,16 @@
 class InventoryItem < ApplicationRecord
   belongs_to :product
   belongs_to :inventory
-
   validates :quantity, presence: true
   validates :product, uniqueness: { scope: :inventory }
 
   def calculate_accuracy_and_create_transaction
     calculate_accuracy
     create_transaction
+  end
+
+  def difference
+    quantity - product.quantity
   end
 
   private

@@ -204,14 +204,17 @@ pt:
         agree: Para validar
         bad_quantity: Limite de quantidade a ser marcado em vermelho
         balance_accuracy: Precisão
+        comment: Comentário
         confirmed: confirmado?
         date: Encontro
         disagree: Retornar
+        ecart: Diferença
         number: 'Inventário N:'
         pdf_downlod: Baixar PDF
         product_buy_price: Preço de compra do item
         product_sell_price: Preço de venda do item
         sync_stock: Sincronizar Estoque.
+        theoretical_stock: stock teórico
         warehouse: Armazém
       machine:
         connected: Conectado?
@@ -367,6 +370,7 @@ pt:
         quantity: Quantia
         reference: Referência
         status: Status
+        stock_physique: Stock physique
       quality:
         Machine: Máquina
         Notice: Notice
@@ -643,11 +647,16 @@ pt:
         total_quantity: Quantidade total
       inventory_pdf:
         buy_price: preço de compra
+        comment: Comment
         date: Encontro
+        ecart: Ecart
         inventory: Inventário
+        precision: Precision
         product_name: Designação do artigo
         quantity: Quantidade
         sell_price: preço de venda
+        stock_physique: Stock physique
+        theoretical_stock: Theoretical stock
         total_buy_price: Preço total de compra
         total_cost_price: Custo total
         total_quantity: Quantidade total
@@ -3648,6 +3657,8 @@ pt:
       new:
         add_inventory_item: 'Adicionar item ao inventário: %{inventory_number}'
         back: Retornar
+      update:
+        item_updated_successfully: Item atualizado com sucesso
     operator_view:
       create_transaction:
         success: O movimento foi adicionado com sucesso.

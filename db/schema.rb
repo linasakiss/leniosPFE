@@ -164,6 +164,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "code"
+    t.datetime "date"
     t.index ["batch_id"], name: "index_batch_groups_on_batch_id"
     t.index ["packaging_id"], name: "index_batch_groups_on_packaging_id"
     t.index ["product_id"], name: "index_batch_groups_on_product_id"
@@ -533,6 +534,7 @@ ActiveRecord::Schema.define(version: 2024_10_24_110854) do
     t.bigint "inventory_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "comment"
     t.index ["inventory_id"], name: "index_inventory_items_on_inventory_id"
     t.index ["product_id"], name: "index_inventory_items_on_product_id"
   end

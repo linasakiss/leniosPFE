@@ -157,7 +157,7 @@ Rails.application.routes.draw do
 
       resources :warehouse, only: [] do
         resources :inventories, except: %i[index edit update] do
-          resources :inventory_items, only: %i[new create destroy]
+          resources :inventory_items, only: %i[new create update destroy]
           member do
             put 'confirm'
             get 'generate_inventory_pdf', to: 'inventories#generate_pdf'

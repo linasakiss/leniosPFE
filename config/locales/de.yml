@@ -204,14 +204,17 @@ de:
         agree: Weiter
         bad_quantity: Schwellenwert in rot gekennzeichnet
         balance_accuracy: Genauigkeit
+        comment: Kommentar
         confirmed: Bestätigen?
         date: Datum
         disagree: Abbrechen
+        ecart: Abweichung
         number: 'Inventarnummer:'
         pdf_downlod: PDF herunterladen
         product_buy_price: Einkaufspreis des Produktes
         product_sell_price: Verkaufspreis des Produktes
         sync_stock: Bestand synchronisieren
+        theoretical_stock: Theoretischer Bestand
         warehouse: Lager
       machine:
         connected: Angeschlossen
@@ -367,6 +370,7 @@ de:
         quantity: Menge
         reference: Referenz
         status: Status
+        stock_physique: Stock physique
       quality:
         Machine: Maschine
         Notice: Notice
@@ -643,11 +647,16 @@ de:
         total_quantity: Gesamtmenge
       inventory_pdf:
         buy_price: Kaufpreis
+        comment: Comment
         date: Datum
+        ecart: Ecart
         inventory: Inventar
+        precision: Precision
         product_name: Artikelname
         quantity: Menge
         sell_price: Verkaufspreis
+        stock_physique: Stock physique
+        theoretical_stock: Theoretical stock
         total_buy_price: Gesamteinkaufspreis
         total_cost_price: Gesamtkosten
         total_quantity: Gesamtmenge
@@ -3648,6 +3657,8 @@ de:
       new:
         add_inventory_item: 'Fügen Sie dem Inventar einen Artikel hinzu: %{inventory_number}'
         back: Zurück
+      update:
+        item_updated_successfully: Artikel erfolgreich aktualisiert
     operator_view:
       create_transaction:
         success: Bewegung wurde erfolgreich hinzugefügt.

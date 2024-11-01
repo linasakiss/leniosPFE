@@ -11,11 +11,25 @@ module Stock
 
     def create
       @inventory_item = @inventory.inventory_items.new(inventory_item_params)
+
       if @inventory_item.save
         redirect_to warehouse_inventory_path(@warehouse, @inventory), notice: t('.notice')
       else
         @products = Product.all
         render :new, alert: t('.alert')
+      end
+    end
+
+    def edit
+      @inventory_item = InventoryItem.find(params[:id])
+    end
+
+    def update
+      @inventory_item = InventoryItem.find(params[:inventory_item_id])
+      if @inventory_item.update(inventory_item_params)
+        redirect_to warehouse_inventory_path, notice: t('.item_updated_successfully.')
+      else
+        render :edit
       end
     end
 
@@ -32,7 +46,7 @@ module Stock
     end
 
     def inventory_item_params
-      params.require(:inventory_item).permit(:product_id, :quantity)
+      params.require(:inventory_item).permit(:product_id, :quantity, :comment)
     end
 
     def set_inventory

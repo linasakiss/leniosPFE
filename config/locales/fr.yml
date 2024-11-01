@@ -204,14 +204,17 @@ fr:
         agree: Valider
         bad_quantity: Seuil Quantitée a Marquer en rouge
         balance_accuracy: Précision
+        comment: Commentaire
         confirmed: confirmé?
         date: Date
         disagree: Retour
+        ecart: Ecart
         number: 'Inventaire N:'
         pdf_downlod: Téléchargement PDF
         product_buy_price: Prix ​​d'achat de l'article
         product_sell_price: Prix de vente de l'article
         sync_stock: Synchroniser Stock.
+        theoretical_stock: Stock théorique
         warehouse: Entrepôt
       machine:
         connected: Connectée ?
@@ -367,6 +370,7 @@ fr:
         quantity: Quantité
         reference: Référence
         status: Statut
+        stock_physique: Stock physique
       quality:
         Machine: Machine
         Notice: Notice
@@ -643,11 +647,16 @@ fr:
         total_quantity: Quantitée Totale
       inventory_pdf:
         buy_price: prix d'achat
+        comment: Comment
         date: Date
+        ecart: Ecart
         inventory: Inventaire
+        precision: Precision
         product_name: Désignation Article
         quantity: Quantitée
         sell_price: prix de vente
+        stock_physique: Stock physique
+        theoretical_stock: Theoretical stock
         total_buy_price: prix d'achat Total
         total_cost_price: Cout Total
         total_quantity: Quantitée Totale
@@ -3648,6 +3657,8 @@ fr:
       new:
         add_inventory_item: 'Ajouter un Article à l''inventaire : %{inventory_number}'
         back: Retour
+      update:
+        item_updated_successfully: L'article a été mis à jour avec succès
     operator_view:
       create_transaction:
         success: Le Mouvement a été ajouté avec succés.

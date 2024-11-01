@@ -204,14 +204,17 @@ en:
         agree: validate
         bad_quantity: Quantity threshold to mark in red
         balance_accuracy: Precision
+        comment: Comment
         confirmed: confirmed?
         date: Date
         disagree: Return
+        ecart: Ecart
         number: 'Inventory N:'
         pdf_downlod: PDF download
         product_buy_price: Item purchase price
         product_sell_price: Item selling price
         sync_stock: Synchronize Stock.
+        theoretical_stock: Theoretical stock
         warehouse: Warehouse
       machine:
         connected: Connected?
@@ -367,6 +370,7 @@ en:
         quantity: Quantity
         reference: Reference
         status: Status
+        stock_physique: Stock physique
       quality:
         Machine: Machine
         Notice: Notice
@@ -643,11 +647,16 @@ en:
         total_quantity: Total Quantity
       inventory_pdf:
         buy_price: purchase price
+        comment: Comment
         date: Date
+        ecart: Ecart
         inventory: Inventory Adjustment
+        precision: Precision
         product_name: Article designation
         quantity: Quantity
         sell_price: selling price
+        stock_physique: Stock physique
+        theoretical_stock: Theoretical stock
         total_buy_price: Total purchase price
         total_cost_price: Total cost
         total_quantity: Total Quantity
@@ -3648,6 +3657,8 @@ en:
       new:
         add_inventory_item: 'Add an item to this Inventory Adjustment: %{inventory_number}'
         back: Return
+      update:
+        item_updated_successfully: Item updated successfully
     operator_view:
       create_transaction:
         success: Movement was successfully added.

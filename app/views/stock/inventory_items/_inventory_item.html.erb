@@ -1,7 +1,24 @@
 <tr>
-  <td><%= inventory_item.product.name %></td>
+  <td>
+  <%= inventory_item.product.name %><br>
+  <small class="text-gray-400"><%= inventory_item.product.reference.presence %></small>
+</td>
   <td><%= formatted_number(inventory_item.quantity) %></td>
+  <td><%= formatted_number(inventory_item.product.quantity)%></td>
+  <td><%= inventory_item.difference %></td>
   <td><%= inventory_item.balance_accuracy %> %</td>
+  <td>
+  <% if @inventory.confirmed? %>
+    <%= form_for inventory_item, url: warehouse_inventory_inventory_item_path(@warehouse, @inventory, inventory_item_id: inventory_item.id), method: :patch, local: true do |form| %>
+      <%= form.text_field :comment, id: 'comment', value: inventory_item.comment, style: 'border: none; outline: none; background: transparent;', disabled: true %>
+    <% end %>
+  <% else %>
+    <%= form_for inventory_item, url: warehouse_inventory_inventory_item_path(@warehouse, @inventory, inventory_item_id: inventory_item.id), method: :patch, local: true do |form| %>
+      <%= form.text_field :comment, id: 'comment', value: inventory_item.comment, style: 'border: none; outline: none; background: transparent;' %>
+      <%= form.submit 'Save', class: "waves-effect waves-light btn-small m-0 rounded-2xl" %>
+    <% end %>
+  <% end %>
+</td>
   <% if @inventory.draft? %>
     <td>
       <%= link_to icon('delete'), warehouse_inventory_inventory_item_path(@warehouse, @inventory, inventory_item), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
