@@ -96,41 +96,37 @@ module Stock
       @transaction = current_user.transactions.new(transaction_params)
 
       if @stock_picking.status == 'completed'
-        redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.stock_picking_quantity_already_completed_cannot_create_more_transactions')
-        return
+        return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.stock_picking_quantity_already_completed_cannot_create_more_transactions')
       end
 
       if params[:scanned_product_id].present?
         scanned_product_id = params[:scanned_product_id].to_s
         if scanned_product_id != @stock_picking.product_id.to_s
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
             stock_picking_id: @stock_picking.id,
             transaction_type: params[:transaction][:transaction_type]
           ), alert: t('.scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs')
-          return
+
         end
       end
 
       if params[:scanned_batch_id].present?
         batch = Batch.find_by(id: params[:scanned_batch_id])
         if batch && transaction_params[:quantity].to_f > @stock_picking.remaining_quantity
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity)
-          return
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity)
         elsif batch
           @transaction.batch = batch
         else
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.batch_not_found_with_scanned_batch_id.')
-          return
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.batch_not_found_with_scanned_batch_id.')
         end
       end
 
       if params[:transaction][:transaction_type] == 'in'
         if params[:transaction][:quantity].to_f > @stock_picking.remaining_quantity
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
             stock_picking_id: @stock_picking.id,
             transaction_type: params[:transaction][:transaction_type]
           ), alert: t('.transaction_quantity_cannot_exceed_the_stock_picking_remaining_quantity', remaining_quantity: @stock_picking.remaining_quantity)
-          return
         end
         batch_attributes = transaction_params[:batch_attributes]
         batch = Batch.new(batch_attributes)
@@ -144,26 +140,29 @@ module Stock
             @transaction.batch.product = @transaction.product
           end
         else
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
             stock_picking_id: @stock_picking.id,
             transaction_type: params[:transaction][:transaction_type]
           ), alert: t('batch_creation_failed', errors: batch.errors.full_messages.join(', '))
-          return
         end
       end
 
       if params[:transaction][:transaction_type] == 'out'
         batch = Batch.find_by(id: params[:transaction][:batch_id])
-        if batch && transaction_params[:quantity].to_f > batch.quantity
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity)
 
-          return
-        elsif batch
-          @transaction.batch = batch
-        else
-          redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('batch_not_found_with_batch_id')
-          return
+        if batch.nil?
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('batch_not_found_with_batch_id')
         end
+
+        requested_quantity = transaction_params[:quantity].to_f
+        remaining_quantity = @stock_picking.remaining_quantity.to_f
+        if requested_quantity > batch.quantity
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('quantity_cannot_exceed_batch_quantity', batch_quantity: batch.quantity)
+        elsif requested_quantity > remaining_quantity
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('quantity_cannot_exceed_remaining_quantity', remaining_quantity: @stock_picking.remaining_quantity)
+        end
+
+        @transaction.batch = batch
       end
 
       @transaction.transaction_type = params[:transaction][:transaction_type]
@@ -198,18 +197,17 @@ module Stock
 
     def update
       @stock_picking = StockPicking.find(params[:id])
-      scanned_batch_id = params[:scanned_batch_id]
-      scanned_product_id = params[:scanned_product_id]
-
-      if scanned_batch_id != @stock_picking.batch_id.to_s || scanned_product_id != @stock_picking.product_id.to_s
+      batch_id = params[:scanned_batch_id].presence || stock_picking_params[:batch_id]
+      product_id = params[:scanned_product_id].presence || stock_picking_params[:product_id]
+      if batch_id && (batch_id != @stock_picking.batch_id.to_s || product_id != @stock_picking.product_id.to_s)
         flash.now[:alert] = t('.scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs')
         render :edit and return
       end
 
       stock_picking_params_with_product = stock_picking_params.except(:product_id).merge(product_id: @stock_picking.product_id)
-
       if @stock_picking.origin_location_type == 'Warehouse'
-        available_quantity = WarehousesProduct.where(product_id: @stock_picking.product_id, warehouse_id: @stock_picking.origin_location_id).pluck(:quantity).first.to_f
+        warehouse_id = stock_picking_params[:origin_location_id]
+        available_quantity = WarehousesProduct.where(product_id: @stock_picking.product_id, warehouse_id: warehouse_id).pluck(:quantity).first.to_f
       elsif @stock_picking.origin_location_type == 'Machine'
         available_quantity = Production.where(id: @stock_picking.origin_document_id).first.quantity.to_f
       end
@@ -220,7 +218,7 @@ module Stock
       end
 
       if @stock_picking.update(stock_picking_params_with_product)
-        result = create_transaction_from_scan(@stock_picking.id, scanned_batch_id, scanned_product_id)
+        result = create_transaction_from_scan(@stock_picking.id, batch_id, product_id)
         update_remaining_quantity(@stock_picking)
         if result[:success]
           if result[:action] == :created
@@ -329,9 +327,7 @@ module Stock
       if params[:demand_line_item_id].present?
         demand_line_item = DemandLineItem.find(params[:demand_line_item_id])
 
-        batch = Batch.where(product_id: demand_line_item.product_id)
-                     .order(expiration_date: :asc)
-                     .first
+        batch = Batch.where(product_id: demand_line_item.product_id).order(expiration_date: :asc).first
 
         # unless batch
         #   batch = Batch.where(product_id: demand_line_item.product_id)
@@ -339,12 +335,10 @@ module Stock
         #                .first
         # end
 
-        origin_location_id = if batch
+        origin_location_id = if batch && batch.transactions.present?
                                batch.transactions.last&.warehouse_id
                              else
-                               WarehousesProduct.where(product_id: demand_line_item.product_id)
-                                                .order(quantity: :desc)
-                                                .first&.warehouse_id
+                               WarehousesProduct.where(product_id: demand_line_item.product_id).order(quantity: :desc).first&.warehouse_id
                              end
         if StockPicking.exists?(product_id: demand_line_item.product_id, origin_document_id: @order.id, origin_document_type: 'Order')
           redirect_to order_path(@order.id), alert: t('.stock_picking_already_exists_for_this_demand_line_item')
@@ -377,9 +371,7 @@ module Stock
         @order.demand_line_items.each do |item|
           next if StockPicking.exists?(product_id: item.product_id, origin_document_id: @order.id, origin_document_type: 'Order')
 
-          batch = Batch.where(product_id: item.product_id)
-                       .order(expiration_date: :asc)
-                       .first
+          batch = Batch.where(product_id: item.product_id).order(expiration_date: :asc).first
 
           # unless batch
           #   batch = Batch.where(product_id: item.product_id)
@@ -387,14 +379,11 @@ module Stock
           #                .first
           # end
 
-          origin_location_id = if batch
+          origin_location_id = if batch && batch.transactions.present?
                                  batch.transactions.last&.warehouse_id
                                else
-                                 WarehousesProduct.where(product_id: item.product_id)
-                                                  .order(quantity: :desc)
-                                                  .first&.warehouse_id
+                                 WarehousesProduct.where(product_id: item.product_id).order(quantity: :desc).first&.warehouse_id
                                end
-
           @stock_picking = StockPicking.new(
             product_id: item.product_id,
             origin_document_type: 'Order',
@@ -419,27 +408,23 @@ module Stock
       @workorder = Workorder.find(params[:workorder_id])
 
       if @workorder.product.default_bom.nil? || @workorder.product.default_bom.associations.empty?
-        redirect_to request.referer, alert:  t(".this_workorder_doesn't_have_an_association")
-        return
+        return redirect_to request.referer, alert: t(".this_workorder_doesn't_have_an_association")
       end
 
       if params[:association_id].present?
         association = @workorder.product.default_bom.associations.find(params[:association_id])
 
-        batch = Batch.where(product_id: association.component_id)
-                     .order(expiration_date: :asc)
-                     .first
+        batch = Batch.where(product_id: association.component_id).order(expiration_date: :asc).first
+
         # unless batch
         #   batch = Batch.where(product_id: association.component_id)
         #                .order(created_at: :asc)
         #                .first
         # end
-        origin_location_id = if batch
+        origin_location_id = if batch && batch.transactions.present?
                                batch.transactions.last&.warehouse_id
                              else
-                               WarehousesProduct.where(product_id: association.component_id)
-                                                .order(quantity: :desc)
-                                                .first&.warehouse_id
+                               WarehousesProduct.where(product_id: association.component_id).order(quantity: :desc).first&.warehouse_id
                              end
 
         if StockPicking.exists?(product_id: association.component_id, origin_document_id: @workorder.id, origin_document_type: 'Workorder')
@@ -470,20 +455,16 @@ module Stock
         @workorder.product.default_bom.associations.each do |wassociation|
           next if StockPicking.exists?(product_id: wassociation.component_id, origin_document_id: @workorder.id, origin_document_type: 'Workorder')
 
-          batch = Batch.where(product_id: wassociation.component_id)
-                       .order(expiration_date: :asc)
-                       .first
+          batch = Batch.where(product_id: wassociation.component_id).order(expiration_date: :asc).first
           # unless batch
           #   batch = Batch.where(product_id: wassociation.component_id)
           #                .order(created_at: :asc)
           #                .first
           # end
-          origin_location_id = if batch
+          origin_location_id = if batch && batch.transactions.present?
                                  batch.transactions.last&.warehouse_id
                                else
-                                 WarehousesProduct.where(product_id: wassociation.component_id)
-                                                  .order(quantity: :desc)
-                                                  .first&.warehouse_id
+                                 WarehousesProduct.where(product_id: wassociation.component_id).order(quantity: :desc).first&.warehouse_id
                                end
           @stock_picking = StockPicking.new(
             product_id: wassociation.component_id,
@@ -513,9 +494,7 @@ module Stock
       if StockPicking.exists?(product_id: @production.product_id, origin_document_id: @production.id, origin_document_type: 'Production')
         redirect_to production_path(@production.id), alert: t('.stock_picking_already_exists_for_this_production')
       else
-        batch = Batch.where(product_id: @production.product_id)
-                     .order(expiration_date: :asc)
-                     .first
+        batch = Batch.where(product_id: @production.product_id).order(expiration_date: :asc).first
 
         # unless batch
         #   batch = Batch.where(product_id: @production.product_id)

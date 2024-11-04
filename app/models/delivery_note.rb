@@ -6,6 +6,7 @@ class DeliveryNote < ApplicationRecord
   belongs_to :order, optional: true
   has_many :transactions, as: :transactionable
   has_many :origin_documents, as: :origin_document, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_document
+  has_many :stock_pickings, as: :origin_document, dependent: :destroy, inverse_of: :origin_document
   has_many :origin_documents, as: :documentable, dependent: :destroy, inverse_of: :documentable
   accepts_nested_attributes_for :transactions
 

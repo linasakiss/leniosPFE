@@ -7,8 +7,8 @@
   <div class="panel-body md:grid-cols-2 lg-grid-cols-2 grid grid-cols-1 gap-4">
     <% @machines.each do | machine | %>
       <div class="bg-gray-100 rounded-lg shadow-lg md:w-full dark:bg-gray-900 z-10 mr-6 grid grid-rows-8">
-        <div class=" bg-blue-700 rounded-lg shadow-lg md:w-full h-12 dark:bg-gray-800 z-10 justify-center pt-3 text-center flex dark:text-l dark:font-bold row-span-2 text-xl font-bold">
-          <%= link_to machine.name, machine_path(machine), style: "color: white;"%>
+        <div class=" bg-gray-300 rounded-lg shadow-lg md:w-full h-12 dark:bg-gray-800 z-10 justify-center pt-3 text-center flex dark:text-l dark:font-bold row-span-2 text-xl font-bold">
+          <%= link_to machine.name, machine_path(machine), style: "color: blue;"%>
         </div>
         <div class="mt-2 gap-2 grid scroll-y h-32 row-span-4">
           <% if machine.workorders.empty? %>
@@ -19,7 +19,7 @@
           <% else %>
             <% machine.workorders.each do | wo |%>
               <div class="grid grid-cols-4 text-center w-full m-auto">
-                <span class="dark:bg-gray-700 bg-gray-400 w-2/3 pl-2 pr-2 text-white rounded-full h-6 ml-3 flex justify-center items-center overflow-hidden text-ellipsis whitespace-nowrap">
+                <span class="dark:bg-gray-700  bg-gray-400 w-2/3 pl-2 pr-2 text-white rounded-full h-6 ml-3 flex justify-center items-center overflow-hidden text-ellipsis whitespace-nowrap">
                   <%= link_to wo.product.name, product_path(wo.product), style: "color: white; max-width: 100%;" %>
                 </span>
                 <div class="col-span-2">

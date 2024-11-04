@@ -66,16 +66,18 @@
                     <%end%>
                   </div>
                 </div>
-              <% end %>
+              <% end %>  
+              <div class="mr-0  sm:mr-24">
               <% if @machine.add_global_production && @machine.workorders.in_production.count >= 2 %>
-                <%= link_to icon('add', 'vertical-mid-align')+ ' ' + t('.add_production'), new_global_production_operator_view_path(@machine), class: 'btn btn-small green accent-4 waves-effect waves-light', id:'add_production' %>
+                <%= link_to icon('add', 'vertical-mid-align')+ ' ' + t('.add_production'), new_global_production_operator_view_path(@machine), class: 'btn btn-small green accent-4 w-72  sm:w-80 waves-effect waves-light', id:'add_production' %>
               <% end %>
               <% if @machine.add_chrono_downtime %>
-                <%= link_to icon('timer', 'vertical-mid-align'), downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine)), class: 'btn-floating red accent-2 waves-effect waves-light ml-2 mr-2' %>
+                <%= link_to icon('timer', 'vertical-mid-align'), downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine)), class: 'btn-floating red accent-2 waves-effect waves-light sm:ml-1  ' %> 
               <% end %>
               <% if @machine.add_downtime %>
-                <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
+                <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'ml-1 btn btn-small red accent-2 waves-effect waves-light modal-trigger mr-12 w-72 sm:mr-0 sm:w-80', "data-target": "modal-downtimes" , id: 'add-downtime' %>
               <% end %>
+              </div>
             </div>
           <div class="production-dots mt-2 center">
             <% @machine.productions.active.recent.order(date: :asc).each do |production| %>

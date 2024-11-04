@@ -92,7 +92,7 @@ fr:
       category:
         name: Nom
       company:
-        StockPicking: sélection de stock
+        StockPicking: Prélèvement de stock
         address: Address
         allow_planned_downtime: Temps d'Arrêt planifiés à partir de la  Catégories de Temps d'Arrêt
         created_at: Crée le
@@ -883,7 +883,7 @@ fr:
     breadcrumb:
       Home: Accueil
       StockPickingProcess: Processus de sélection des stocks
-      StockPickings: Sélection des stocks
+      StockPickings: Prélèvement des stocks
       add_alert: Add alert
       add_packaging: Ajouter Embalage
       add_printer: Ajouter une imprimante
@@ -1105,6 +1105,7 @@ fr:
         no_subscription: Aucun Abonnement n'est actif.
         operator_view_increment_feature: Fonction d'incrémentation de production de la part de vue de l'opérateur
         production_report_validation_feature: Fonction de validation des rapports de production
+        stock_picking_view_feature: Fonction de prélèvement de stock
         submit_text: Valider
         workorder_iteration_feature: Fonction d'itération des ordres de travail
       update:
@@ -1164,6 +1165,7 @@ fr:
         back_link: Retour
       show:
         confim_delete: Êtes-vous sûr de vouloir supprimer ce bon de livraison?
+        create_stock_picking: Créer un prélèvement de stock
         date: Date
         delete_delivery_note: Supprimer Bon de Livraison
         download: 'Télécharger '
@@ -1741,7 +1743,7 @@ fr:
         history: Historique
         order: 'Commande : '
         quality_control_report: Rapport de contrôle qualité
-        stock_picking: Sélection des stocks
+        stock_picking: Prélèvement des stocks
       update:
         alert: Une Erreur a eu lieu
         notice: Le mouvement a été mis à jour avec success
@@ -2530,7 +2532,7 @@ fr:
         batches: Liste des Lots
         delivery_notes: Bon de Livraison
         stock_management: Gestion de stock
-        stock_pickings: Sélection des stock
+        stock_pickings: Liste de prélèvement des stocks
       supply_nav:
         purchase_orders: Commandes d'approvisonnement
         suppliers: Fournisseurs
@@ -2917,6 +2919,7 @@ fr:
         changes: Modifications depuis la création du rapport
         comment: 'Commentaire:'
         confirm_delete: Voulez-vous vraiment supprimer ce rapport définitivement?
+        create_stock_picking: Créer un prélèvement de stock
         delete_production: Supprimer La Production
         edit_production: Modifier La Production
         edit_production_report_validation: Modifier la validation du rapport de production
@@ -2994,7 +2997,6 @@ fr:
       add_production:
         success: Rapport de Production a été ajouté avec succés
       batch_operator_scanner_view:
-        back: Retour
         save: Sauvegarder
         view_stock_pickings: Voir les sélections des stock
       create:
@@ -3145,6 +3147,7 @@ fr:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
       workorder_component_inline:
+        create_stock_picking: Prélèvement de stock
         identify_batch: Identifier le Lot ?
       workorder_components:
         create_internal_workorder: Créer O.F
@@ -3330,6 +3333,7 @@ fr:
         add_production: Ajouter une Production
         articles: Articles
         consumed_articles: Articles consommés
+        create_stock_picking: Prélèvement de stock
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
         delivered_products: Articles Livrés
         deliveries: Livraisons
@@ -3563,6 +3567,7 @@ fr:
       quality_production: Qualité de la production
       quality_stock: Qualité des stocks
   quantity_cannot_exceed_batch_quantity: La quantité ne peut pas dépasser la quantité du lot (%{batch_quantity})
+  quantity_cannot_exceed_remaining_quantity: La quantité ne peut pas dépasser la quantité restante (%{remaining_quantity})
   required_quantity: Quantité requise
   roles:
     administrator: Administrateur
@@ -3602,8 +3607,8 @@ fr:
         success: l'imprimante a été mise à jour avec succès
     breadcrumb:
       Home: Accueil
-      StockPickingProcess: Processus de sélection des stocks
-      StockPickings: Sélection des stocks
+      StockPickingProcess: Processus de prélèvement des stocks
+      StockPickings: Prélèvement des stocks
     inventories:
       confirm:
         alert: Un Problème est survenue!
@@ -3665,8 +3670,17 @@ fr:
       create_transaction:
         success: Le Mouvement a été ajouté avec succés.
       index:
+        actions: Actions
         all_Users: Tous les utilisateurs
+        completed: Terminé
+        document: Document
+        no_stock_picking_available: Pas de prélèvements de stocks disponible
         no_transactions_created: Aucun mouvement créé
+        open: Ouvert
+        partial: Partiel
+        product: Produit
+        quantity: Quantité
+        status: Statut
         transaction_in: " Entrée"
         transaction_out: " Sortie"
         user_transaction: Transaction de l'utilisateur
@@ -3739,7 +3753,10 @@ fr:
       destroy:
         stock_picking_deleted_successfully: Le prélèvement de stock a été supprimé avec succès
       form:
+        back_to_the_list: Retour à la liste
+        batch: lot
         complete_the_process: Terminer le processus
+        delete: Supprimer
         delete_confirmation: Êtes-vous sûr de vouloir supprimer ce selection de stock ?
         destination_location_type: Type de lieu de destination
         destination_machine: Machine de destination
@@ -3747,13 +3764,66 @@ fr:
         origin_location_type: Type de lieu d'origine
         origin_machine: Machine d'origine
         origin_warehouse: Entrepôt d'origine
+        product: Produit
+        prohibited_this_stock_picking_from_being_saved: Interdit la sauvegarde de ce prélèvement de stock
+        quantity: Quantité
+        save: Sauvegarder
+        smart_scan: Scan intelligent
+      index:
+        complete_the_process: compléter le processus
+        list_of_stock_pickings: Liste des prélèvements de stocks
+        no_stock_picking_available: Aucun prélèvement de stock disponible
+        open_stock_pickings: prélèvements de stocks ouverts
+        origin_document: Document d'origine
+        partial_stock_pickings: prélèvements de stocks  partiels
+        product: Produit
+        status: Statut
+        stock_picking: prélèvement de stock
+        total_stock_pickings: Total des prélèvements de stocks
       new_transaction:
         back: Retour
+        batch: Lot
         complete_the_process: Terminer le processus
+        completed: Terminé
+        details_of_stock_picking: Détails de la prélèvement de stock
+        open: Ouvert
+        origin_document: Document d'origine
+        partial: Partiel
+        product: Produit
+        prohibited_this_transaction_from_being_saved: Interdit à cette transaction d'être sauvegardée
+        quantity: Quantité
+        remaining_quantity: Quantité restante
+        save: Sauvegarder
         select_batch: Sélectionner le lot
         select_product: Sélectionner le produit
         select_supplier: Sélectionner le fournisseur
         select_warehouse: Sélectionner l'entrepôt
+        smart_scan: Scan intelligent
+        unspecified: Non spécifié
+      overview:
+        actions: Actions
+        completed: Terminé
+        document: Document
+        list_of_stock_pickings: Liste des prélèvements de stocks
+        no_stock_picking_available: Aucun prélèvement de stock disponible
+        open: Ouvert
+        open_stock_pickings: prélèvements de stocks ouverts
+        partial: Partiel
+        partial_stock_pickings: prélèvements de stocks  partiels
+        product: Produit
+        status: Statut
+        stock_picking: prélèvement de stock
+        total_stock_pickings: Total des prélèvements de stocks
+      show:
+        completed: Terminé
+        details_of_stock_picking: Détails de la prélèvement de stock
+        open: Ouvert
+        origin_document: Document d'origine
+        partial: Partiel
+        product: Produit
+        quantity: Quantité
+        remaining_quantity: Quantité restante
+        unspecified: Non spécifié
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Le lot ou le produit scanné ne correspond pas au stock picking sélectionné. Veuillez vérifier vos entrées.
         stock_picking_and_transaction_updated_successfully: Le stock picking et la transaction ont été mis à jour avec succès

@@ -20,7 +20,6 @@ class Machine < ApplicationRecord
   has_many :scales, dependent: :nullify
   has_many :dashboard_panels, dependent: :destroy
   has_many :printers, as: :printed_by, dependent: :nullify, inverse_of: :printed_by
-  has_many :stock_picks, as: :destination_location, dependent: :destroy, inverse_of: :destination_location
   has_many :origin_stock_pickings, as: :origin_location, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_location
   has_many :destination_stock_pickings, as: :destination_location, class_name: 'StockPicking', dependent: :destroy, inverse_of: :destination_location
   has_many :destination_locations, as: :documentable, dependent: :destroy, inverse_of: :documentable

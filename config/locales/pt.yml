@@ -1105,6 +1105,7 @@ pt:
         no_subscription: Nenhuma assinatura está ativa.
         operator_view_increment_feature: Função de incremento da vista do operador
         production_report_validation_feature: Recurso de validação de relatório de produção
+        stock_picking_view_feature: Função de seleção de acções
         submit_text: Validar
         workorder_iteration_feature: Funcionalidade de iteração de ordens de trabalho
       update:
@@ -1164,6 +1165,7 @@ pt:
         back_link: Retornar
       show:
         confim_delete: Tem certeza de que deseja excluir esta guia de remessa?
+        create_stock_picking: Criar seleção de acções
         date: Encontro
         delete_delivery_note: Excluir nota de entrega
         download: Baixar
@@ -2530,7 +2532,7 @@ pt:
         batches: Lista de Lotes
         delivery_notes: Formulário de entrega
         stock_management: Gestão de inventário
-        stock_pickings: Seleção de acções
+        stock_pickings: Lista de seleção de acções
       supply_nav:
         purchase_orders: Encomendas de fornecimento
         suppliers: Fornecedores
@@ -2917,6 +2919,7 @@ pt:
         changes: Alterações desde a criação do relatório
         comment: 'Comentar: '
         confirm_delete: Tem certeza de que deseja excluir permanentemente este relatório?
+        create_stock_picking: Criar seleção de acções
         delete_production: Excluir produção
         edit_production: Modificar produção
         edit_production_report_validation: Editar Validar relatório de produção
@@ -2994,7 +2997,6 @@ pt:
       add_production:
         success: Relatório de produção adicionado com sucesso
       batch_operator_scanner_view:
-        back: Voltar
         save: Guardar a escala predefinida
         view_stock_pickings: Ver as escolhas de acções
       create:
@@ -3145,6 +3147,7 @@ pt:
           already_produced: Quantidade já produzida
           ordered_quantity: Quantidade encomendada
       workorder_component_inline:
+        create_stock_picking: Criar seleção de acções
         identify_batch: Identificar o lote?
       workorder_components:
         create_internal_workorder: Criar O.F.
@@ -3330,6 +3333,7 @@ pt:
         add_production: Adicionar produção
         articles: Itens
         consumed_articles: Artigos consumidos
+        create_stock_picking: Criar seleção de acções
         delete_confirmation: Tem certeza de que deseja excluir este pedido? todos os relatórios de produção e entrega serão excluídos
         delivered_products: Itens entregues
         deliveries: Entregas
@@ -3563,6 +3567,7 @@ pt:
       quality_production: Produção de qualidade
       quality_stock: Stock de qualidade
   quantity_cannot_exceed_batch_quantity: A quantidade não pode exceder a quantidade do lote (%{batch_quantity})
+  quantity_cannot_exceed_remaining_quantity: A quantidade não pode exceder a quantidade restante (%{remaining_quantity})
   required_quantity: Quantidade requerida
   roles:
     administrator: Administrador
@@ -3665,8 +3670,17 @@ pt:
       create_transaction:
         success: O movimento foi adicionado com sucesso.
       index:
+        actions: Acções
         all_Users: Todos os utilizadores
+        completed: Concluídas
+        document: Documento
+        no_stock_picking_available: Não há picking de ações disponível
         no_transactions_created: Nenhum movimento criado
+        open: Aberto
+        partial: Parcial
+        product: Produto
+        quantity: Quantidade
+        status: Estado
         transaction_in: " Iniciante"
         transaction_out: " Saída"
         user_transaction: Transação do utilizador
@@ -3739,7 +3753,10 @@ pt:
       destroy:
         stock_picking_deleted_successfully: Eliminação bem-sucedida da seleção de estoque
       form:
+        back_to_the_list: Voltar à lista
+        batch: Lote
         complete_the_process: Concluir o processo
+        delete: Eliminar
         delete_confirmation: Tem a certeza de que pretende remover esta seleção de acções?
         destination_location_type: Tipo de local de destino
         destination_machine: Máquina de destino
@@ -3747,13 +3764,66 @@ pt:
         origin_location_type: Tipo de local de origem
         origin_machine: Máquina de origem
         origin_warehouse: Armazém de origem
+        product: Produto
+        prohibited_this_stock_picking_from_being_saved: Proibiu que este picking de estoque fosse gravado
+        quantity: Quantidade
+        save: guardar
+        smart_scan: Digitalização inteligente
+      index:
+        complete_the_process: Concluir o processo
+        list_of_stock_pickings: Lista de pickings de estoque
+        no_stock_picking_available: Não há picking de ações disponível
+        open_stock_pickings: Abrir pickings de estoque
+        origin_document: Documento de origem
+        partial_stock_pickings: Pickings parciais de estoque
+        product: Produto
+        status: Status
+        stock_picking: Recolha de stock
+        total_stock_pickings: Total de pickings de estoque
       new_transaction:
         back: Voltar
+        batch: Lote
         complete_the_process: Concluir o processo
+        completed: Concluído
+        details_of_stock_picking: Detalhes da seleção de ações
+        open: Aberto
+        origin_document: Documento de origem
+        partial: Parcial
+        product: Produto
+        prohibited_this_transaction_from_being_saved: Proibiu esta transação de ser guardada
+        quantity: Quantidade
+        remaining_quantity: Quantidade restante
+        save: Guardar
         select_batch: Selecionar lote
         select_product: Selecionar produto
         select_supplier: Selecionar fornecedor
         select_warehouse: Selecionar armazém
+        smart_scan: Digitalização inteligente
+        unspecified: Não especificado
+      overview:
+        actions: Actions
+        completed: Concluído
+        document: Document
+        list_of_stock_pickings: Lista de pickings de estoque
+        no_stock_picking_available: Não há picking de ações disponível
+        open: Aberto
+        open_stock_pickings: Abrir pickings de estoque
+        partial: Parcial
+        partial_stock_pickings: Pickings parciais de estoque
+        product: Produto
+        status: Status
+        stock_picking: Recolha de stock
+        total_stock_pickings: Total de pickings de estoque
+      show:
+        completed: Concluído
+        details_of_stock_picking: Detalhes da seleção de ações
+        open: Aberto
+        origin_document: Documento de origem
+        partial: Parcial
+        product: Produto
+        quantity: Quantidade
+        remaining_quantity: Quantidade restante
+        unspecified: Não especificado
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: lote ou produto digitalizado não corresponde à saída de depósito selecionada, verifique as entradas
         stock_picking_and_transaction_updated_successfully: Recolha de stock e transação actualizadas com êxito

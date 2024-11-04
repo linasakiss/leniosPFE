@@ -6,7 +6,7 @@
 <%= form_for stock_picking, url: stock_stock_picking_path(stock_picking) do |f| %>
     <% if @stock_picking.errors.any? %>
       <div id="error_explanation">
-        <h2><%= pluralize(@stock_picking.errors.count, "error") %> prohibited this stock picking from being saved:</h2>
+        <h2><%= pluralize(@stock_picking.errors.count, "error") %> <% t('.prohibited_this_stock_picking_from_being_saved')%> :</h2>
         <ul>
           <% @stock_picking.errors.full_messages.each do |message| %>
             <li><%= message %></li>
@@ -21,26 +21,26 @@
       </div>
 
       <div id="smart-scanner" class="my-4 hidden">
-        <%= label_tag :smart_scan, 'Smart Scan', class: 'block text-sm font-medium text-gray-700' %>
+        <%= label_tag :smart_scan, t('.smart_scan'), class: 'block text-sm font-medium text-gray-700' %>
         <%= text_field_tag :smart_scan, nil, id: 'smart-scan-field', class: 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm', autofocus: true %>
       </div>
       <div class="panel-body text-center">
         <div class="center-align">
           <!-- Batch Selection -->
           <div class="input-field mb-4">
-            <p><%= f.label :batch_id %></p>
+            <p><%= f.label :batch_id , t('.batch')%></p>
             <%= f.collection_select :batch_id, Batch.all, :id, :name, { prompt: t('.Sélectionnez un lot') }, class: 'select2 browser-default', id: 'batches-select2', selected: @stock_picking.batch_id %>
           </div>
            <!-- Product -->
           <div class="input-field mb-4">
-            <p><%= f.label :product_id %></p>
+            <p><%= f.label :product_id , t('.product')%></p>
             <%= f.collection_select :product_id, Product.all, :id, :name, { prompt: t('.Sélectionnez un produit') }, class: 'select2 browser-default', id: 'scanner-product-select', selected: @stock_picking.product_id %>
           </div>      
           <%= hidden_field_tag :scanned_batch_id, nil, id: 'scanned_batch_id' %>
           <%= hidden_field_tag :scanned_product_id, nil, id: 'scanned_product_id' %>
           <!-- Quantity Field -->
           <div class="input-field mb-4">
-            <p><%= f.label :quantity %></p>
+            <p><%= f.label :quantity, t('.quantity') %></p>
             <%= f.number_field :quantity, id: 'stockquantity', value: @stock_picking.quantity, required: true, step: 0.001, min: 1, max: @available_quantity %> <!-- Allow float precision -->
             <p class="helper-text">Available in warehouse: <%= @available_quantity %></p>
           </div>
@@ -79,9 +79,9 @@
         </div>
         <% end %>
         <div class="actions mt-6">
-          <%= f.submit 'Save', class: 'btn submit-transction-form mr-2' %>
-          <%= link_to 'Retour à la liste', stock_stock_pickings_path, class: 'btn btn-secondary mr-2' %>
-          <%= link_to 'Supprimer', stock_stock_picking_path(@stock_picking), method: :delete, data: { confirm: t('.delete_confirmation') }, class: 'btn btn-danger text-white red accent-2' %>
+          <%= f.submit t('.save'), class: 'btn submit-transction-form mr-2' %>
+          <%= link_to t('.back_to_the_list'), stock_stock_pickings_path, class: 'btn btn-secondary mr-2' %>
+          <%= link_to t('.delete'), stock_stock_picking_path(@stock_picking), method: :delete, data: { confirm: t('.delete_confirmation') }, class: 'btn btn-danger text-white red accent-2' %>
         </div>
       </div> 
     <% end %>

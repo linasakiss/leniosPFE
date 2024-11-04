@@ -37,6 +37,7 @@ class Production < ApplicationRecord
   has_many :consumed_articles, dependent: :destroy
   has_many :quality_checks, dependent: :destroy
   has_many :origin_documents, as: :origin_document, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_document
+  has_many :stock_pickings, as: :origin_document, dependent: :destroy, inverse_of: :origin_document
   has_many :origin_documents, as: :documentable, dependent: :destroy, inverse_of: :documentable
   has_many :sub_productions, dependent: :destroy
 

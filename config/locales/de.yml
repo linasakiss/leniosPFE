@@ -1105,6 +1105,7 @@ de:
         no_subscription: Es ist kein Abonnement aktiv.
         operator_view_increment_feature: Funktion zur Erhöhung der Bedieneransicht
         production_report_validation_feature: Funktion zur Validierung von Produktionsberichten
+        stock_picking_view_feature: Funktion zur Aktienauswahl
         submit_text: Bestätigen
         workorder_iteration_feature: Iterationsfunktion für Arbeitsaufträge
       update:
@@ -1164,6 +1165,7 @@ de:
         back_link: Zurück
       show:
         confim_delete: Möchten Sie diesen Lieferschein wirklich löschen?
+        create_stock_picking: Stockpicking erstellen
         date: Datum
         delete_delivery_note: Lieferschein löschen
         download: Herunterladen
@@ -2530,7 +2532,7 @@ de:
         batches: Liste der Chargen
         delivery_notes: Lieferschein
         stock_management: Lagerverwaltung
-        stock_pickings: Auswahl der Aktien
+        stock_pickings: Kommissionierliste für den Bestand
       supply_nav:
         purchase_orders: tbd
         suppliers: Lieferanten
@@ -2917,6 +2919,7 @@ de:
         changes: Änderungen seit der Erstellung der Bericht
         comment: 'Kommentar: '
         confirm_delete: Möchten Sie diesen Bericht endgültig löschen?
+        create_stock_picking: Stockpicking erstellen
         delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
         edit_production_report_validation: Bearbeiten Produktionsbericht validieren
@@ -2994,7 +2997,6 @@ de:
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       batch_operator_scanner_view:
-        back: Zurück
         save: Speichern der Standardskala
         view_stock_pickings: Auswahl an Aktien ansehen
       create:
@@ -3145,6 +3147,7 @@ de:
           already_produced: Bereits produzierte Menge
           ordered_quantity: Bestellmenge
       workorder_component_inline:
+        create_stock_picking: Stockpicking erstellen
         identify_batch: Produktionslos identifizieren?
       workorder_components:
         create_internal_workorder: Internen Arbeitsauftrag erstellen
@@ -3330,6 +3333,7 @@ de:
         add_production: Produktionsbericht hinzufügen
         articles: Artikel
         consumed_articles: Verbrauchte Artikel
+        create_stock_picking: Stockpicking erstellen
         delete_confirmation: Möchten Sie diese Bestellung wirklich löschen? Alle Produktions- und Lieferberichte werden gelöscht
         delivered_products: Gelieferte Artikel
         deliveries: Lieferungen
@@ -3563,6 +3567,7 @@ de:
       quality_production: Qualität der Produktion
       quality_stock: Qualitätsbestand
   quantity_cannot_exceed_batch_quantity: Menge kann Chargenmenge nicht überschreiten (%{batch_quantity})
+  quantity_cannot_exceed_remaining_quantity: Menge kann Restmenge nicht überschreiten (%{remaining_quantity})
   required_quantity: Erforderliche Menge
   roles:
     administrator: Administrator
@@ -3665,8 +3670,17 @@ de:
       create_transaction:
         success: Bewegung wurde erfolgreich hinzugefügt.
       index:
+        actions: Acções
         all_Users: Alle Benutzer
+        completed: Concluídas
+        document: Documento
+        no_stock_picking_available: Não há picking de ações disponível
         no_transactions_created: Keine Bewegung erstellt
+        open: Aberto
+        partial: Parcial
+        product: Produto
+        quantity: Quantidade
+        status: Estado
         transaction_in: " Anlasser"
         transaction_out: " Ausgang"
         user_transaction: Benutzer-Transaktion
@@ -3739,7 +3753,10 @@ de:
       destroy:
         stock_picking_deleted_successfully: Kommissionierung erfolgreich gelöscht
       form:
+        back_to_the_list: Zurück zur Liste
+        batch: Batch
         complete_the_process: den Vorgang abschließen
+        delete: Löschen
         delete_confirmation: Sind Sie sicher, dass Sie diese Auswahl aus dem Bestand entfernen möchten?
         destination_location_type: Art des Zielortes
         destination_machine: Zielmaschine
@@ -3747,13 +3764,66 @@ de:
         origin_location_type: Art des Herkunftsorts
         origin_machine: Ursprungsmaschine
         origin_warehouse: Ursprungslager
+        product: Produkt
+        prohibited_this_stock_picking_from_being_saved: Verbietet das Speichern dieser Kommissionierung
+        quantity: Menge
+        save: Speichern
+        smart_scan: Intelligenter Scan
+      index:
+        complete_the_process: Schließen Sie den Prozess ab
+        list_of_stock_pickings: Liste der Auslagerungen
+        no_stock_picking_available: Keine Kommissionierung verfügbar
+        open_stock_pickings: Offene Auslagerungen
+        origin_document: Herkunftsbeleg
+        partial_stock_pickings: Teilauslagerungen
+        product: Produkt
+        status: Status
+        stock_picking: Kommissionierung
+        total_stock_pickings: Kommissionierungen insgesamt
       new_transaction:
         back: Zurück
+        batch: Batch
         complete_the_process: Beendet den Prozess
+        completed: Abgeschlossen
+        details_of_stock_picking: Details der Kommissionierung
+        open: Offen
+        origin_document: Herkunftsbeleg
+        partial: Teilweise
+        product: Produkt
+        prohibited_this_transaction_from_being_saved: Diese Transaktion darf nicht gespeichert werden
+        quantity: Menge
+        remaining_quantity: Verbleibende Menge
+        save: Speichern
         select_batch: Charge auswählen
         select_product: Produkt auswählen
         select_supplier: Lieferant auswählen
         select_warehouse: Lager auswählen
+        smart_scan: Intelligenter Scan
+        unspecified: Nicht spezifiziert
+      overview:
+        actions: Aktionen
+        completed: Abgeschlossen
+        document: Dokument
+        list_of_stock_pickings: Liste der Auslagerungen
+        no_stock_picking_available: Keine Kommissionierung verfügbar
+        open: Offen
+        open_stock_pickings: Offene Auslagerungen
+        partial: Teilweise
+        partial_stock_pickings: Teil-Kommissionierungen
+        product: Produkt
+        status: Status
+        stock_picking: Kommissionierung
+        total_stock_pickings: Kommissionierungen insgesamt
+      show:
+        completed: Abgeschlossen
+        details_of_stock_picking: Details zur Kommissionierung
+        open: Offen
+        origin_document: Herkunftsbeleg
+        partial: Teilweise
+        product: Produkt
+        quantity: Menge
+        remaining_quantity: Verbleibende Menge
+        unspecified: Nicht spezifiziert
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Die gescannte Charge oder das gescannte Produkt stimmt nicht mit der ausgewählten Auslagerung überein, bitte überprüfen Sie Ihre Eingaben
         stock_picking_and_transaction_updated_successfully: Kommissionierung und Transaktion wurden erfolgreich aktualisiert

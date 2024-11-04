@@ -216,10 +216,10 @@
       <% end %>
     </div>
   <div>
-      <%= link_to icon('keyboard_backspace'), to_pending_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating btn-small waves-effect waves-light grey tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
+      <%= link_to icon('keyboard_backspace'), to_pending_operator_view_path(workorder.machine, workorder), method: :put, class: 'btn-floating  waves-effect waves-light  tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.tooltip.cancel_production') %>
           <% if @machine.add_production %>
-            <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), class: 'ml-1 btn btn-small light-green waves-effect waves-light', id:'add_production' %>
-          <% end %>
+            <%= link_to icon('stop', 'vertical-mid-align') + t('.add_production'), new_production_operator_view_path(workorder.machine, workorder, origin_path: operator_view_path(workorder.machine)), class: 'ml-1 btn btn-small light-green waves-effect waves-light w-80', id:'add_production' %>
+          <% end %> 
       <!-- Modal Trigger -->
       <% if @current_company.workorder_iteration_feature == true %>
         <%= link_to icon('assignment'), workorder_iteration_manufacturing_workorder_path(workorder), data:{turbo: false} , class: 'btn-floating tooltipped modal-trigger', 'data-position': 'centre', "data-tooltip": t('.needed_material') %>

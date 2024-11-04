@@ -19,6 +19,7 @@ class Order < ApplicationRecord
   has_many :demand_line_items, -> { order('created_at') }, inverse_of: :order, dependent: :destroy
   has_one :portal_order, foreign_key: :supplier_order_uuid, primary_key: :uuid, inverse_of: :order, dependent: :nullify
   has_many :origin_documents, as: :origin_document, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_document
+  has_many :stock_pickings, as: :origin_document, dependent: :destroy, inverse_of: :origin_document
   has_many :origin_documents, as: :documentable, dependent: :destroy, inverse_of: :documentable
   validates :note, presence: true, if: -> { customer.blank? }
 

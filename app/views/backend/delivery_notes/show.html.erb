@@ -8,7 +8,7 @@
     <%= render 'partials/subnav_link', path: edit_delivery_note_path(@delivery_note), text: t('.edit_delivery_note'), icon_key: 'edit' %>
   </div>
   <% if @current_company.features['stock_picking_view_feature'] %>
-  <%= link_to icon('precision_manufacturing', 'left') + t('.Create Stock Picking '), create_automatic_from_deliverynote_stock_stock_pickings_path(delivery_note_id: @delivery_note.id),method: :post, class: 'btn green accent-4 ' %>
+  <%= link_to icon('precision_manufacturing', 'left') + t('.create_stock_picking'), create_automatic_from_deliverynote_stock_stock_pickings_path(delivery_note_id: @delivery_note.id),method: :post, class: 'btn green accent-4 ' %>
   <% end %>
   <div class="center-align">
     <%= render 'partials/subnav_link_delete', path: delivery_note_path(@delivery_note), message: { confirm: t('.confim_delete') }, text: t('.delete_delivery_note'), icon_key: 'delete' %>

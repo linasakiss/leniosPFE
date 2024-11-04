@@ -59,11 +59,11 @@
             <table class="w-full mb-4 table-fixed">
               <thead>
                 <tr>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg">Product</th>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg">Document</th>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg">Quantity</th>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg">Status</th>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg">Actions</th>
+                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.product') %> </th>
+                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.document') %> </th>
+                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.quantity') %> </th>
+                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.status') %> </th>
+                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.actions') %> </th>
                 </tr>
               </thead>
               <tbody>
@@ -74,11 +74,11 @@
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.quantity.round(3) %></td>
                     <td class="border px-2 py-2 text-xs text-center sm:text-lg">
                       <% if stock_picking.status == 'open' %>
-                        <span class="text-gray-500 text-center"><%= stock_picking.status %></span>
+                        <span class="text-gray-500 text-center"><%= t('.open') %></span>
                       <% elsif stock_picking.status == 'partial' %>
-                        <span class="text-green-500 text-center"><%= stock_picking.status %></span>
+                        <span class="text-green-500 text-center"><%= t('.partial') %></span>
                       <% elsif stock_picking.status == 'completed' %>
-                        <span class="text-red-500 text-center"><%= stock_picking.status %></span>
+                        <span class="text-red-500 text-center"><%= t('.completed')%></span>
                       <% else %>
                         <span class="text-white text-center"><%= stock_picking.status %></span>
                       <% end %>
@@ -107,7 +107,7 @@
           <% end %>
         <% else %>
           <div class="mt-4 mb-4 text-center">
-            <p>No Stock Pickings available.</p>
+        <p><%= t('.no_stock_picking_available') %></p>
           </div>
         <% end %>
       </div>

@@ -25,7 +25,7 @@
             <i class="material-icons">check</i>
           <% end %>
         <% else %>
-          <%= link_to icon('precision_manufacturing', 'left') + t('.Create Stock Picking '), create_automatic_from_production_stock_stock_pickings_path(production: @production.id), method: :post, class: 'btn blue accent-4 ' %>
+          <%= link_to icon('precision_manufacturing', 'left') + t('.create_stock_picking'), create_automatic_from_production_stock_stock_pickings_path(production: @production.id), method: :post, class: 'btn blue accent-4 ' %>
         <% end %>
   </div>
   <%end%>
