@@ -60,13 +60,14 @@ class Batch < ApplicationRecord
   end
 
   def self.filtred_params(params)
-    return (current_scope || self) if params.nil?
-
-    result = current_scope || self
-
+    result = all
     result = result.where(product_id: params[:product_id]) if params[:product_id].present?
-    result = result.where(supplier_id: params[:supplier_id]) if params[:supplier_id].present?
-    result = result.joins(:product, :supplier).where('products.name ILIKE :search OR suppliers.name ILIKE :search OR batches.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
+
+    if params[:search].present?
+      search_term = "%#{params[:search].strip}%"
+      result = result.joins(:product)
+                     .where('products.name ILIKE :search OR batches.number ILIKE :search OR CAST(batches.quantity AS TEXT) ILIKE :search', search: search_term)
+    end
 
     result
   end

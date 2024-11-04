@@ -4,7 +4,12 @@
 <% end %>
 
 <% content_for :subnav do %> 
+  <div>
+    <%= render 'partials/smart_scan_serach', path: batches_path %>
+  </div>
+  <div>
     <%= render 'partials/subnav_search', path: batches_path %>
+  </div>
 <% end %>
 
 <div class="row panel">
@@ -67,4 +72,3 @@
     </div>
   </div>
 </div>
-

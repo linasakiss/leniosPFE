@@ -1,0 +1,38 @@
+<div class="<%= local_assigns[:class] %>">
+  <%= form_tag local_assigns[:path], method: :get, autocomplete: 'off', id: 'smart-scan-form' do %>
+    <div class="print:hidden">
+      <div class="subnav-search input-field">
+        <i class="material-icons prefix">qr_code_scanner</i>
+        <%= text_field_tag :smart_scan, local_assigns[:value] || params[:smart_scan], id: 'smart-scan-input', type: 'text', class: "smart-scan-input", autofocus: true, oninput: 'handleSmartScan(event)' %>
+        <label for="smart-scan-input" class="white-text"><%= local_assigns[:label].present? ? t(".#{ local_assigns[:label] }") : t('.smart_scan') %></label>
+        <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<script>
+  function handleSmartScan(event) {
+    try {
+      const scanData = JSON.parse(event.target.value);
+      const form = document.getElementById('smart-scan-form');
+      const productIdInput = document.createElement('input');
+      const searchInput = document.createElement('input');
+
+      productIdInput.type = 'hidden';
+      productIdInput.name = 'product_id';
+      productIdInput.value = scanData.product_id || '';
+
+      searchInput.type = 'hidden';
+      searchInput.name = 'search';
+      searchInput.value = scanData.lot || scanData.qty || '';
+
+      form.appendChild(productIdInput);
+      form.appendChild(searchInput);
+
+      form.submit();
+    } catch (e) {
+      console.error("Invalid QR code input. Please scan a valid code.");
+    }
+  }
+</script>

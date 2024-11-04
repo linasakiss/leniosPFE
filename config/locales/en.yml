@@ -3385,6 +3385,8 @@ en:
       search: Search
     searchable_nav:
       choose_a: Choose An Item
+    smart_scan_serach:
+      smart_scan: Smart scan
     subnav_search:
       search: Search
   portal_core:
