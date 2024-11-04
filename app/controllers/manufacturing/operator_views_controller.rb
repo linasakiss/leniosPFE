@@ -290,12 +290,21 @@ module Manufacturing
       @production = Production.find(params[:production_id])
       duration = @production.duration + (Time.zone.now - @production.date) / 3600
       if @production.quantity_type == 'Packaging'
-        new_packaging_quantity = @production.packaging_quantity + 1
-        @production.update(packaging_quantity: new_packaging_quantity, quantity: new_packaging_quantity * @production.packaging.quantity, duration: duration, date: Time.zone.now)
+        new_packaging_quantity = params.dig(:workorder, :packaging_quantity).to_f
+        @production.update(
+          packaging_quantity: new_packaging_quantity,
+          quantity: new_packaging_quantity * @production.packaging.quantity,
+          duration: duration,
+          date: Time.zone.now
+        )
       elsif @production.quantity_type == 'Piece'
-        @production.update(quantity: @production.quantity + 1, date: Time.zone.now)
+        new_quantity = params.dig(:workorder, :quantity).to_f
+        @production.update(quantity: new_quantity, date: Time.zone.now)
       end
-      redirect_to operator_view_path
+      respond_to do |format|
+        format.json { render json: { success: true, new_quantity: @production.quantity, new_packaging_quantity: @production.packaging_quantity } }
+        format.html { redirect_to operator_view_path }
+      end
     end
 
     def update_production_decriment

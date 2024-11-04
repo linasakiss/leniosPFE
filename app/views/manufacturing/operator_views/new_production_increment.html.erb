@@ -17,7 +17,7 @@
 
         <% if @quantity_type == 'Packaging' %>
           <div class="col-span-1">
-            <%= f.collection_select :packaging_id, @packagings, :id, :name, { prompt: t('.choose_packaging') }, required: false, class: 'select2 browser-default w-full', id: 'packaging_select' %>
+            <%= f.collection_select :packaging_id, @packagings, :id, :name, { prompt: t('.choose_packaging') }, required: true, class: 'select2 browser-default w-full', id: 'packaging_select' %>
           </div>
         <% end %>
 
