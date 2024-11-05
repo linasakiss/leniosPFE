@@ -6,12 +6,12 @@
       <%= t('.total_quantity') %>
       <br>
       <br>
-    <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
-    <div class="flex justify-center m-4 p-4 ">
-      <div class="text-xl font-bold text_base text-white">
-        <p><%= t('.workorder_cost') %>: <%= number_with_delimiter(@workorder.cost) %> <%= @current_company.settings['default_currency'] %></p>
+      <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
+      <div class="flex justify-center m-4 p-4 ">
+        <div class="text-xl font-bold text_base text-white">
+          <p><%= t('.workorder_cost') %>: <%= number_with_delimiter(@workorder.cost) %> <%= @current_company.settings['default_currency'] %></p>
+        </div>
       </div>
-    </div>
     </div>
     <div id="smart-scanner" class="input-field my-1">
       <%= label_tag :smart_scan %>
@@ -28,11 +28,11 @@
         <% if @current_company.features['stock_picking_view_feature'] && @workorder.machine_id.present?%>
         <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green", style: 'float:right; margin-right: 10px;', title: t('.view_stock_pickings'), method: :post %>
         <%end%>
-         <%end%>
+      <%end%>
     </div>
 
     <ul class="collapsible">
-          <li class="active">
+      <li class="active">
         <a class="collapsible-header"> <%= icon('device_hub') %>  <%= t('.required_components') %></a>
         <div class="collapsible-body">
           <div class="p-0" id="planning-panel">
@@ -48,6 +48,8 @@
           </div>
         </div>
       </li>
+    </ul>
+    <ul class="collapsible">
       <li>
         <a class="collapsible-header"><i class="material-icons">content_copy</i><%= t('.duplicate_workorder') %></a>
         <div class="collapsible-body">
@@ -88,7 +90,6 @@
           <%= t('.nothing_consumed') %>
         <% end %>
       </div>
-    </div>
     </div>
   </div>
 </div>
