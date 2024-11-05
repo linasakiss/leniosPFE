@@ -35,7 +35,15 @@
             <%= f.hidden_field :order_id, value: @workorder.order.id %>
             <%= f.hidden_field :parent_uuid, value: parent_workorder.uuid %>
           </div>
+          <div class="flex justify-between">
+            <div class="input-field m-0">
+              <%= f.number_field :quantity, value: component_remaining_quantity, step: 0.001 %>
+              <%= f.label :quantity, class: 'active' %>
             </div>
+            <div>
+              <%= f.submit 'OK', class: 'btn-floating bg-blue-500' %>
+            </div>
+          </div>
           <% end %>
         <% end %>
       </div>

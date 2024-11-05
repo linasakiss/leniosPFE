@@ -51,6 +51,10 @@
     </div>-->
 
     <div class="panel-body" id="planning-panel">
+      <div id="smart-scanner" class="input-field my-1">
+        <%= label_tag :smart_scan %>
+        <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-plan-workorder' %>
+      </div>
       <%= render 'plan_workorder', parent_workorder: @workorder %>
     </div>
   </div>

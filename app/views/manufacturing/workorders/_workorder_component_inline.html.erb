@@ -46,6 +46,7 @@
     <% end %>
     
     <% if association.component.is_semi_finished %>
+      <% component_remaining_quantity = association.proportion.to_f * parent_workorder.remaining.to_f %>
       <div class="">
         <%= component :edit_me do %>
 
@@ -56,7 +57,14 @@
             <%= f.hidden_field :product_id, value: local_assigns[:association]&.component.id %>
             <%= f.hidden_field :order_id, value: @workorder.order.id %>
             <%= f.hidden_field :parent_uuid, value: parent_workorder.uuid %>
-          </div>
+            <div class="flex justify-between">
+              <div class="input-field m-0">
+                <%= f.number_field :quantity, value: component_remaining_quantity, step: 0.001 %>
+                <%= f.label :quantity, class: 'active' %>
+              </div>
+              <div>
+                <%= f.submit 'OK', class: 'btn-floating bg-blue-500' %>
+              </div>
             </div>
           <% end %>
         <% end %>

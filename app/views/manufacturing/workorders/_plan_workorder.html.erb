@@ -1,8 +1,4 @@
 <ul class="p-1">
-    <div id="smart-scanner" class="input-field my-1">
-      <%= label_tag :smart_scan %>
-      <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-plan-workorder' %>
-    </div>
   <% parent_workorder.children.each do |workorder|  %>
     <div class="collapsible p-2 overflow-x-auto">
       <div id="workorder-inline-<%= workorder.uuid %>">
@@ -16,7 +12,7 @@
   <% end %>
   <% parent_workorder.product.final_product_associations.order(created_at: :asc).where.not(component_id: parent_workorder.children.pluck(:product_id)).includes(component: {operations: { operations_machines: :machine }}).order('products.is_semi_finished').each do |association| %>
     <div id="workorder-component-inline-<%= association.id %>">
-      <%= render 'schedule_workorder_allocate', association: association, parent_workorder: parent_workorder %>
+      <%= render 'workorder_component_inline', association: association, parent_workorder: parent_workorder %>
     </div>
   <% end %>
 </ul>
