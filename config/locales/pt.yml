@@ -946,6 +946,7 @@ pt:
         index: Lista de tipos de parada
         new: Novo
       edit: Editar
+      edit_report_of: 'Editar relatório de '
       energy: Energia
       goals:
         history: Histórico
@@ -2874,6 +2875,14 @@ pt:
       edit:
         back: Para detalhes de produção
         panel_heading: Modificar saída
+      edit_quality_check_report:
+        back: atrás
+        conforme: conforme
+        max_value: 'Max. value: '
+        min_value: 'Min. value: '
+        non_conforme: não conforme
+        panel_heading: 'Editar relatório de '
+        total: Total
       energy:
         consumed_electricity: Total de eletricidade consumida
         consumed_electricity_cost: custo de eletricidade consumidaicity cost

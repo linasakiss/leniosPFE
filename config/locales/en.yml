@@ -946,6 +946,7 @@ en:
         index: List of Downtime Issues
         new: New
       edit: Edit
+      edit_report_of: 'Edit report of '
       energy: Energy
       goals:
         history: Historical
@@ -2874,6 +2875,14 @@ en:
       edit:
         back: To production details
         panel_heading: Edit Production
+      edit_quality_check_report:
+        back: Back
+        conforme: Conforme
+        max_value: 'Max. value: '
+        min_value: 'Min. value: '
+        non_conforme: Non conforme
+        panel_heading: 'Edit report of '
+        total: Total
       energy:
         consumed_electricity: Total Consumed Electricity
         consumed_electricity_cost: Consumed electricity cost

@@ -64,7 +64,10 @@
               <tr>
                 <td><%= defect_name %></td>
                 <td><%= data[:value_type] %></td>
-                <td><%= link_to icon('visibility'), quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %></td>
+                <td>
+                  <%= link_to icon('visibility'), quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %>
+                  <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %>
+                </td>
               </tr>
             <% end %>
           </tbody>

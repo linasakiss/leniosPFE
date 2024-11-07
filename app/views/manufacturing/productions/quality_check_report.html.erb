@@ -1,11 +1,14 @@
 <%= turbo_frame_tag 'quality_check_production_report_show' do %>
   <div class="panel-heading">
     <h4><%= t('.panel_heading') + @quality_defect.name %></h4>
+    <div class="action-box">
+      <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: @quality_defect), class: "btn-floating btn-small " %>
+    </div>
   </div>
 
   <div class="panel-body">
-    <table class="highlight centered responsive-table">
-      <% if @quality_defect.quality_defect_type == "conformity" %>
+    <% if @quality_defect.quality_defect_type == "conformity" %>
+      <table class="highlight centered responsive-table">
         <thead>
           <tr>
             <th><%= t('activerecord.attributes.report_quality_check.conformity') %></th>
@@ -27,7 +30,7 @@
       </table> 
       <div class="row align center" ><%= will_paginate @quality_checks_conformity %></div><br>
         <%= pie_chart @quality_checks_conformity_type, donut: true, title: "Conformity Distribution", height: '250px' %>
-      <% else %>
+    <% else %>
         <table>
           <thead>
             <tr>
@@ -51,8 +54,8 @@
           <br>
           <%= area_chart @quality_checks_value_type.map { |qc| [qc.created_at, qc.value] }.sort_by { |timestamp, _| timestamp }, title: "Value Type", height: '250px', min: @quality_checks_value_type&.map {|qc| qc.value}&.min&.floor, max: @quality_checks_value_type&.map {|qc| qc.value}&.max&.ceil %>
         <% end %>
-      <% end %>
-   </div>
+    <% end %>
+  </div>
   <%= link_to t('.back'), production_path(@production), class: 'ml-6' %>
   <br>
   <br>

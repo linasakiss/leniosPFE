@@ -946,6 +946,7 @@ de:
         index: Liste der Ursachen für Ausfallzeit
         new: Neu
       edit: Bearbeiten
+      edit_report_of: 'Bericht bearbeiten von '
       energy: Energie
       goals:
         history: Verlauf
@@ -2874,6 +2875,14 @@ de:
       edit:
         back: Zu den Details der Produktion
         panel_heading: Ändern Sie die Produktion
+      edit_quality_check_report:
+        back: Zurück
+        conforme: konform
+        max_value: 'Max. value: '
+        min_value: 'Min. value: '
+        non_conforme: nicht konform
+        panel_heading: 'Bericht bearbeiten von '
+        total: insgesamt
       energy:
         consumed_electricity: Insgesamt verbrauchte Elektrizität
         consumed_electricity_cost: verbrauchte Stromkosten

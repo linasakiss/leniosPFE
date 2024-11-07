@@ -171,6 +171,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     select 'Auto Control', from: 'operation[control_type]'
     click_on 'X'
     click_on 'Ajouter controle qualité'
+
     select @quality_defect.name, from: 'operation[operation_quality_controls_attributes][1][quality_defect_id]'
     fill_in 'operation[operation_quality_controls_attributes][1][v_min]', with: '5'
     fill_in 'operation[operation_quality_controls_attributes][1][v_max]', with: '100'
@@ -189,8 +190,8 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     expect(page).to have_text('operation_1')
     expect(page).to have_text(@quality_defect.name)
-    expect(page).to have_text('10.0 kg / 10')
+    expect(page).to have_text('10 kg / 10')
     expect(page).to have_text(@quality_defect_conformity.name)
-    expect(page).to have_text('5.0 / 1h 0m')
+    expect(page).to have_text('5 / 1h 0m')
   end
 end

@@ -946,6 +946,7 @@ fr:
         index: Liste des types d'arrêt
         new: Nouveau
       edit: Modifier
+      edit_report_of: 'Modifier Rapport de '
       energy: Energie
       goals:
         history: Historique
@@ -2874,6 +2875,14 @@ fr:
       edit:
         back: Vers details de la production
         panel_heading: Modifier la production
+      edit_quality_check_report:
+        back: Retour
+        conforme: Conforme
+        max_value: 'Max. value: '
+        min_value: 'Min. value: '
+        non_conforme: Non conforme
+        panel_heading: 'Modifier Rapport de '
+        total: Total
       energy:
         consumed_electricity: Total de l'électricité consommée
         consumed_electricity_cost: coût de l'électricité consommée

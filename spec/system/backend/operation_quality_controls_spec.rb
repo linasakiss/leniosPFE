@@ -12,9 +12,7 @@ RSpec.describe 'Operation Control Quality Management', type: :system, js: true d
     seed_bom(product: @product)
     seed_operation(product: @product)
     seed_operation_type_quality(product: @product)
-    seed_quality_defect
-    seed_operation_quality_controls(operation: @operation_quality, quality_defect: @quality_defect)
-    seed_operation_quality_controls(operation: @operation_quality, quality_defect: @quality_defect_conformity)
+    seed_operation_quality_controls(operation: @operation_quality)
     seed_workorder(machine_id: @machine.id, quantity: 10, product_id: @product.id, status: 'production')
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -27,12 +25,13 @@ RSpec.describe 'Operation Control Quality Management', type: :system, js: true d
     fill_in 'quality_check[value]', with: '10'
     click_button 'commit'
 
-    expect(page).to have_text(@quality_defect.name)
-    expect(page).to have_text('5.0 kg / 10.0')
+    expect(page).to have_text(@operation_quality_control_value.quality_defect.name)
+    expect(page).to have_text('5 kg / 10')
+    expect(page).to have_text('6 / 2h 0m')
     expect(page).to have_text('Total 1')
     click_on 'visibility', match: :first
 
-    expect(page).to have_text(@quality_defect.name)
+    expect(page).to have_text(@operation_quality_control_value.quality_defect.name)
     expect(page).to have_text('total 1')
     expect(page).to have_text('10')
     click_on 'Retour'
@@ -44,7 +43,7 @@ RSpec.describe 'Operation Control Quality Management', type: :system, js: true d
     last_visibility_element = find_all('.btn-floating i.material-icons', text: 'visibility').last
     last_visibility_element.click
     sleep 1
-    expect(page).to have_text(@quality_defect_conformity.name)
+    expect(page).to have_text(@operation_quality_control_conformity.quality_defect.name)
     expect(page).to have_text('total 2')
     expect(page).to have_text('test_note')
     expect(page).to have_text('TRUE')

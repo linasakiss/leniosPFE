@@ -1,11 +1,12 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy quality_check_report form_control_agent create_form_control_agent create_form_production_report_validation]
+    before_action :find_production, only: %i[show edit update destroy quality_check_report form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
     before_action :find_quality_check, only: %i[form_control_agent create_form_control_agent]
+    before_action :set_quality_check_report_data, only: %i[quality_check_report edit_quality_check_report]
 
     def index
       @productions =
@@ -16,17 +17,25 @@ module Manufacturing
         end
     end
 
-    def quality_check_report
-      @quality_defect = QualityDefect.find(params[:quality_defect_id])
+    def quality_check_report; end
 
-      @quality_checks_conformity = @production.quality_checks.where(value: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
-      @quality_checks_value = @production.quality_checks.where(conform: nil, quality_defect_id: @quality_defect.id, production_id: @production.id).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
-      @quality_checks_value_type = QualityCheck.where(production_id: @production).where.not(value: nil)
-      @quality_checks_conformity_type = QualityCheck.where(production_id: @production.id).group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
+    def edit_quality_check_report; end
 
-      quality_operation = Operation.where(operation_type: 'quality_control', product_id: @production.product_id, step: 0).first
-      quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: @production.operation_id).first
-      @operation_quality_control = OperationQualityControl.find_by(operation_id: quality_operation.id, quality_defect_id: @quality_defect)
+    def update_quality_check
+      quality_check = QualityCheck.find(params[:id])
+
+      case params[:action_type]
+      when 'reject'
+        quality_check.update(conform: false)
+      when 'validate'
+        quality_check.update(conform: true)
+      when 'update_note'
+        quality_check.update(note: params[:note])
+      when 'update_value'
+        quality_check.update(value: params[:value])
+      end
+
+      redirect_to request.referer
     end
 
     def form_control_agent; end
@@ -312,6 +321,30 @@ module Manufacturing
 
     def find_quality_check
       @quality_check = QualityCheck.where(production_id: @production)
+    end
+
+    def set_quality_check_report_data
+      @quality_defect = QualityDefect.find(params[:quality_defect_id])
+
+      quality_checks = @production.quality_checks.where(quality_defect_id: @quality_defect.id, production_id: @production.id)
+      @quality_checks_conformity = quality_checks.where(value: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @quality_checks_value = quality_checks.where(conform: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+
+      @quality_checks_value_type = QualityCheck.where(production_id: @production.id).where.not(value: nil)
+      @quality_checks_conformity_type = quality_checks.group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
+
+      quality_operation = Operation.where(operation_type: 'quality_control', product_id: @production.product_id, step: 0).first
+      quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: @production.operation_id).first
+      @operation_quality_control = OperationQualityControl.find_by(operation_id: quality_operation.id, quality_defect_id: @quality_defect)
+
+      @min_value = @operation_quality_control&.v_min
+      @max_value = @operation_quality_control&.v_max
+      if @min_value && @max_value
+        @conform_values_count = @quality_checks_value.where(value: @min_value..@max_value).count
+        @non_conform_values_count = @quality_checks_value.size - @conform_values_count
+      else
+        @conform_values_count = @non_conform_values_count = 0
+      end
     end
   end
 end
