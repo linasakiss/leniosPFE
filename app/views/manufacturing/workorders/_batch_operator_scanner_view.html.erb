@@ -88,8 +88,8 @@
 
     </div>
     <% if @workorder.machine.present? %>
-      <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder.machine), data: { turbo: false }, class: 'ml-4' %>
+      <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder.machine), data: { turbo: false }, class: 'btn btn-secondary mr-2 ml-2' %>
     <% else %>
-      <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), production_board_path, data: { turbo: false }, class: 'ml-4'%>
+      <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), production_board_path, data: { turbo: false }, class: 'btn btn-secondary mr-2 ml-2'%>
     <% end %>
   </div>

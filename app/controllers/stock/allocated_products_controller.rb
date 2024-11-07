@@ -8,17 +8,16 @@ module Stock
       @machine = @workorder.machine
       @scale = @machine&.scales&.first
       @scales = Scale.all
-
       @allocated_product = AllocatedProduct.new(allocated_product_params)
-
-      respond_to do |format|
-        if @allocated_product.save
+      if @allocated_product.save
+        respond_to do |format|
           format.html { redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder) }
           format.js { render js: 'window.location.reload();' }
           format.js { render js: "window.location = '#{schedule_workorder_manufacturing_workorder_path(@workorder)}'" }
-        else
-          format.js { head :unprocessable_entity }
         end
+      else
+        render turbo_stream: turbo_stream.update('new_production_operator_view_form', partial: 'manufacturing/workorders/batch_operator_scanner_view', locals: { workorder: @workorder,
+                                                                                                                                                                 errors: @allocated_product.errors.full_messages })
       end
     end
 

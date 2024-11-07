@@ -1,5 +1,6 @@
-<%= render partial: 'batch_operator_scanner_view', workorder: @workorder %>
-
+<%= turbo_frame_tag 'new_production_operator_view_form' do %>
+  <%= render partial: 'batch_operator_scanner_view', workorder: @workorder %>
+<% end %>
 <script>
   $(document).ready(function(){
     $('.tooltipped').tooltip();

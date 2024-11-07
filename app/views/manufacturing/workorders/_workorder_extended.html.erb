@@ -15,7 +15,7 @@
     </div>
     <div id="smart-scanner" class="input-field my-1">
       <%= label_tag :smart_scan %>
-      <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view' %>
+      <%= text_field_tag :smart_scan, '', id: 'smart-scan' %>
     </div>
     <div class="modal-body">
       <% if user_has_role_production_admin? && controller_name != 'orders'%>
@@ -104,4 +104,39 @@ $(document).ready(function(){
   $('.tooltipped').tooltip();
   $('.collapsible').collapsible();
 });
+
+const BatchsmartScanFieldPlanWorkorder = document.getElementById("smart-scan");
+
+  if (BatchsmartScanFieldPlanWorkorder) {
+    BatchsmartScanFieldPlanWorkorder.addEventListener("input", function() {
+      // Ensure input contains a valid JSON structure and prevent multiple scans
+      const inputValue = BatchsmartScanFieldPlanWorkorder.value;
+      if (inputValue.includes('{') && inputValue.includes('}')) {
+        BatchsmartScanFieldPlanWorkorder.disabled = true;  // Disable field to prevent further input
+      }
+
+      try {
+        // Attempt to parse the JSON input
+        const data = JSON.parse(inputValue);
+        const { lot: batch_number, product_id } = data;
+
+        // Locate and check the product checkbox
+        const checkbox = document.getElementById(`checkbox-product-${product_id}`);
+        if (checkbox) {
+          checkbox.checked = true;  // Check the checkbox
+          var target_div = $('#checkbox-product-' + product_id).data("target")
+          $('#' + target_div).toggleClass('hide');
+          $(".select2").select2();
+
+        }
+        select_field_value(('batch_allocated_product-' + product_id), batch_number);
+
+
+      } catch (e) {
+        console.error('Error parsing JSON input:', e.message);
+        // Optionally, re-enable the field if you want the user to attempt scanning again
+        BatchsmartScanFieldPlanWorkorder.disabled = false;
+      }
+    });
+  }
 </script>
