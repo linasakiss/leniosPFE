@@ -55,9 +55,9 @@
       <% end %>
 
       <% if @current_company.features['stock_picking_view_feature'] && @current_company.workorder_iteration_feature == true%>
-        <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-2 mt-2 mr-2 pr-2", title: t('.view_stock_pickings'), method: :post %>
+      <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-2 mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
       <%elsif @current_company.features['stock_picking_view_feature']%>
-      <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-auto mt-2 mr-2 pr-2", title: t('.view_stock_pickings'), method: :post %>
+      <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
       <% end %>
 
     </div>

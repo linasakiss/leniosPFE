@@ -1744,6 +1744,7 @@ pt:
         order: 'Encomendado:'
         quality_control_report: Relatório de controlo de qualidade
         stock_picking: Seleção de acções
+        stock_picking_created: Criação de uma bolsa de valores
       update:
         alert: ocorreu um erro
         notice: O movimento foi atualizado com sucesso
@@ -1865,6 +1866,7 @@ pt:
         search: Pesquisar
         stock_exit: Fora de estoque
         transfer_stock: Transferir para outro estoque
+        view_qr_code: Ver código qr
         warehouse_text: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
       update:
         alert: Ocorreu um erro Tente novamente
@@ -2932,6 +2934,7 @@ pt:
         production_cost: Custo de produção
         production_report_validation: Validar relatório de produção
         quantities_panel: Quantidade
+        stock_picking_created: Criação de uma bolsa de valores
         sub_productions: Subproduções
         validation_agent_name: 'Nome do agente de validação: '
         valide: Válido
@@ -2997,8 +3000,8 @@ pt:
       add_production:
         success: Relatório de produção adicionado com sucesso
       batch_operator_scanner_view:
+        create_all_stock_pickings: Criar todas as escolhas de stock
         save: Guardar a escala predefinida
-        view_stock_pickings: Ver as escolhas de acções
       create:
         notice: O.F Criado com sucesso!
       create_internal_order:
@@ -3149,6 +3152,7 @@ pt:
       workorder_component_inline:
         create_stock_picking: Criar seleção de acções
         identify_batch: Identificar o lote?
+        stock_picking_created: Criação de uma bolsa de valores
       workorder_components:
         create_internal_workorder: Criar O.F.
         thead:
@@ -3163,6 +3167,7 @@ pt:
         confirm: Tem certeza de excluir a ordem de produção?
         confirm_close_workorder: Tem certeza de que deseja fechar esta ordem de serviço?
         consumed_articles: Artigos Consumidos
+        create_all_stock_pickings: Criar todas as escolhas de stock
         duplicate: Duplicado
         duplicate_description: Para poder atribuir esta Ordem de Fabricação a vários Operadores/Máquinas. Por favor, defina a Quantidade, para gerar uma nova ordem de serviço para este Item.
         duplicate_workorder: Ordem de Serviço Duplicada
@@ -3170,7 +3175,6 @@ pt:
         nothing_consumed: Nada consumido
         required_components: Componentes necessários
         total_quantity: Quantidade total
-        view_stock_pickings: Ver as escolhas de acções
         workorder_cost: custo da ordem de serviço
       workorder_inline:
         choose_machine: Escolha a máquina
@@ -3333,6 +3337,7 @@ pt:
         add_production: Adicionar produção
         articles: Itens
         consumed_articles: Artigos consumidos
+        create_all_stock_pickings: Criar todas as escolhas de stock
         create_stock_picking: Criar seleção de acções
         delete_confirmation: Tem certeza de que deseja excluir este pedido? todos os relatórios de produção e entrega serão excluídos
         delivered_products: Itens entregues
@@ -3347,7 +3352,7 @@ pt:
         ordered_products: Itens Encomendas
         productions: Produções
         receptions: Recepções
-        view_stock_pickings: Ver as escolhas de acções
+        stock_picking_created: Criação de uma bolsa de valores
         workorders: Ordens de Fabricação
       order_table:
         delete_confirmation: Tem a certeza de que pretende apagar esta encomenda? Todos os relatórios de produção e de entrega serão apagados.

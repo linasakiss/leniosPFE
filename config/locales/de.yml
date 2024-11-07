@@ -1744,6 +1744,7 @@ de:
         order: 'Auftrag:'
         quality_control_report: Bericht über die Qualitätskontrolle
         stock_picking: Auswahl der Aktien
+        stock_picking_created: Stock Picking erstellt
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Die Lagerbewegung wurde erfolgreich geändert
@@ -1865,6 +1866,7 @@ de:
         search: Forschen
         stock_exit: Ausverkauft
         transfer_stock: Umbuchung in ein anderes Lager
+        view_qr_code: qr-code anzeigen
         warehouse_text: In diesem Lager wurde keine Bewegung erfasst. Beginnen Sie mit dem Hinzufügen eines Eintrags zum Lager.
       update:
         alert: Ein Fehler ist aufgetreten. Versuchen Sie es erneut
@@ -2932,6 +2934,7 @@ de:
         production_cost: Produktionskosten
         production_report_validation: Produktionsbericht validieren
         quantities_panel: Menge
+        stock_picking_created: Stock Picking erstellt
         sub_productions: Unterproduktionen
         validation_agent_name: 'Name des Validierungsagenten: '
         valide: Gültig
@@ -2997,8 +3000,8 @@ de:
       add_production:
         success: Der Produktionsbericht wurde erfolgreich hinzugefügt.
       batch_operator_scanner_view:
+        create_all_stock_pickings: Alle Kommissionen anlegen
         save: Speichern der Standardskala
-        view_stock_pickings: Auswahl an Aktien ansehen
       create:
         notice: Der Arbeitsauftrag wurde erfolgreich erstellt.
       create_internal_order:
@@ -3149,6 +3152,7 @@ de:
       workorder_component_inline:
         create_stock_picking: Stockpicking erstellen
         identify_batch: Produktionslos identifizieren?
+        stock_picking_created: Stock Picking erstellt
       workorder_components:
         create_internal_workorder: Internen Arbeitsauftrag erstellen
         thead:
@@ -3163,6 +3167,7 @@ de:
         confirm: Sind Sie sicher, dass Sie den Produktionsauftrag löschen wollen?
         confirm_close_workorder: Möchten Sie diesen Arbeitsauftrag wirklich schließen?
         consumed_articles: Verbrauchte Artikel
+        create_all_stock_pickings: Alle Kommissionen anlegen
         duplicate: Duplizieren
         duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu erstellen.
         duplicate_workorder: Arbeitsauftrag duplizieren
@@ -3170,7 +3175,6 @@ de:
         nothing_consumed: Nichts verbraucht
         required_components: Erforderliche Komponenten
         total_quantity: Gesamtmenge
-        view_stock_pickings: Auswahl an Aktien ansehen
         workorder_cost: Arbeitsauftragskosten
       workorder_inline:
         choose_machine: Maschine auswählen
@@ -3333,6 +3337,7 @@ de:
         add_production: Produktionsbericht hinzufügen
         articles: Artikel
         consumed_articles: Verbrauchte Artikel
+        create_all_stock_pickings: Alle Kommissionen anlegen
         create_stock_picking: Stockpicking erstellen
         delete_confirmation: Möchten Sie diese Bestellung wirklich löschen? Alle Produktions- und Lieferberichte werden gelöscht
         delivered_products: Gelieferte Artikel
@@ -3347,7 +3352,7 @@ de:
         ordered_products: Artikel bestellt
         productions: Produktionen
         receptions: Empfänge
-        view_stock_pickings: Auswahl an Aktien ansehen
+        stock_picking_created: Stock Picking erstellt
         workorders: Fertigungsaufträge
       order_table:
         delete_confirmation: Sind Sie sicher, dass Sie diese Bestellung löschen können? Alle Produktions- und Lieferberichte werden gelöscht.

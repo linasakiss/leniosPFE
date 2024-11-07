@@ -1744,6 +1744,7 @@ en:
         order: 'Order N.:'
         quality_control_report: Quality control report
         stock_picking: Stock picking
+        stock_picking_created: Stock picking created
       update:
         alert: An error has occurred
         notice: The movement has been updated successfully
@@ -1865,6 +1866,7 @@ en:
         search: To research
         stock_exit: Outbound Movement
         transfer_stock: Transfer to another stock
+        view_qr_code: View qr code
         warehouse_text: No movement is recorded on this warehouse. Start by adding a Stock entry.
       update:
         alert: An Error Occurred Try Again
@@ -2932,6 +2934,7 @@ en:
         production_cost: Production cost
         production_report_validation: Validate production report
         quantities_panel: Quantity
+        stock_picking_created: Stock picking created
         sub_productions: Sub productions
         validation_agent_name: Validation agent name
         valide: Valide
@@ -2997,8 +3000,8 @@ en:
       add_production:
         success: Production report successfully added
       batch_operator_scanner_view:
+        create_all_stock_pickings: Create all stock pickings
         save: Save Default Scale
-        view_stock_pickings: View stock pickings
       create:
         notice: M.O Created successfully!
       create_internal_order:
@@ -3149,6 +3152,7 @@ en:
       workorder_component_inline:
         create_stock_picking: Create stock picking
         identify_batch: Identify the Lot?
+        stock_picking_created: Stock picking created
       workorder_components:
         create_internal_workorder: Create M.O.
         thead:
@@ -3163,6 +3167,7 @@ en:
         confirm: Are you sure to delete the production order?
         confirm_close_workorder: Are you sure to Close this Workorder?
         consumed_articles: Consumed Articles
+        create_all_stock_pickings: Create all stock pickings
         duplicate: Duplicate
         duplicate_description: In order to be able to assign this Manufacturing Order to several Operators/Machines. Please define the Quantity, to generate a new work order for this Item.
         duplicate_workorder: Duplicate Work Order
@@ -3170,7 +3175,6 @@ en:
         nothing_consumed: Nothing Consumed
         required_components: Required components
         total_quantity: Total quantity
-        view_stock_pickings: View stock pickings
         workorder_cost: Workorder cost
       workorder_inline:
         choose_machine: Choose Machine
@@ -3333,6 +3337,7 @@ en:
         add_production: Add Production
         articles: Items
         consumed_articles: Consumed articles
+        create_all_stock_pickings: Create all stock pickings
         create_stock_picking: Create stock picking
         delete_confirmation: Are you sure to delete this order? all production and delivery reports will be deleted
         delivered_products: Items Delivered
@@ -3347,7 +3352,7 @@ en:
         ordered_products: Items ordered
         productions: Productions
         receptions: Receptions
-        view_stock_pickings: View stock pickings
+        stock_picking_created: Stock picking created
         workorders: Manufacturing Orders
       order_table:
         delete_confirmation: Are you sure you want to delete this order? All production and delivery reports will be deleted.

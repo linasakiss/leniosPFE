@@ -7,9 +7,9 @@
   <div class="panel-body md:grid-cols-2 lg-grid-cols-2 grid grid-cols-1 gap-4">
     <% @machines.each do | machine | %>
       <div class="bg-gray-100 rounded-lg shadow-lg md:w-full dark:bg-gray-900 z-10 mr-6 grid grid-rows-8">
-        <div class=" bg-gray-300 rounded-lg shadow-lg md:w-full h-12 dark:bg-gray-800 z-10 justify-center pt-3 text-center flex dark:text-l dark:font-bold row-span-2 text-xl font-bold">
-          <%= link_to machine.name, machine_path(machine), style: "color: blue;"%>
-        </div>
+      <div class="bg-gray-300 rounded-lg shadow-lg md:w-full h-12 dark:bg-gray-800 z-10 justify-center pt-3 text-center flex row-span-2 text-xl font-bold">
+        <%= link_to machine.name, machine_path(machine), class: "dark:text-white text-blue-600" %>
+      </div>
         <div class="mt-2 gap-2 grid scroll-y h-32 row-span-4">
           <% if machine.workorders.empty? %>
             <div class="text-center">

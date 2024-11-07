@@ -35,7 +35,7 @@
       <% if @current_company.features['stock_picking_view_feature'] && @workorder.machine_id.present? %>
       <div class="flex flex-col items-center justify-center">
         <% if StockPicking.exists?(product_id: association.component_id, origin_document_id: @workorder.id, origin_document_type: 'Workorder') %>
-          <%= content_tag :span, class: 'btn-floating green' do %>
+          <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created')do %>
             <i class="material-icons">check</i>
           <% end %>
         <% else %>

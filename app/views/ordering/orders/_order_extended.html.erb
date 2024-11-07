@@ -2,7 +2,7 @@
   <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2", style: 'float:left;' %>
   <%= link_to icon('location_on'), order.delivery_geolocation_maps_link, class: "btn-floating blue accent-2", style: 'float:right;', target: :_blank if user_has_role_admin? %>
   <% if @current_company.features['stock_picking_view_feature'] %>
-    <%= link_to icon('precision_manufacturing'), create_automatic_stock_stock_pickings_path(order_id: order.id), class: "btn-floating green", style: 'float:right; margin-right: 10px;', title: t('.view_stock_pickings'), method: :post %>
+    <%= link_to icon('precision_manufacturing'), create_automatic_stock_stock_pickings_path(order_id: order.id), class: "btn-floating green tooltipped", 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), style: 'float:right; margin-right: 10px;', method: :post %>
   <% end %>
 
 
@@ -64,14 +64,13 @@
             <td>
               <% if @current_company.features['stock_picking_view_feature'] %>
             <% if StockPicking.exists?(product_id: line_item.product_id, origin_document_id: order.id, origin_document_type: 'Order') %>
-              <%= content_tag :span, class: 'btn-floating green' do %>
-                <i class="material-icons">check</i>
-              <% end %>
+          <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created') do %>
+            <i class="material-icons">check</i>
+          <% end %>
             <% else %>
               <%= link_to t('.create_stock_picking'), create_automatic_stock_stock_pickings_path(order_id: order.id, demand_line_item_id: line_item.id), method: :post, class: 'btn', style:"background-color:##{ order.color }" %>
             <% end %>
             <% end %>
-
             </td>
           </tr>
         <% end %>
@@ -227,6 +226,7 @@
 <script type="text/javascript">
   $(document).ready(function(){
     $('.tabs').tabs();
+    $('.tooltipped').tooltip();
     $('.collapsible').collapsible({
       accordion: false
     });

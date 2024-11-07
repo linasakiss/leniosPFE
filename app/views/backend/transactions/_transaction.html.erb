@@ -56,9 +56,7 @@
             <% if @current_company.features['stock_picking_view_feature'] && @delivery_note&.id %>
               <li class="flex flex-col items-center justify-center">
                 <% if StockPicking.exists?(product_id: transaction.product_id, origin_document_id: @delivery_note.id, origin_document_type: 'DeliveryNote') %>
-                  <span>
-                    <i class="material-icons mt-3 text-green-500 text-3xl">check</i>
-                  </span>
+                  <i class="material-icons tooltipped text-green-500 text-3xl" data-position="centre" data-tooltip="<%= t('.stock_picking_created') %>" > check</i>
                 <% else %>
                   <%= link_to create_automatic_from_deliverynote_stock_stock_pickings_path(delivery_note_id: @delivery_note.id, transaction_id: transaction.id), method: :post, local: true, class: "flex items-center" do %>
                     <i class="material-icons text-green-500">precision_manufacturing</i>
@@ -83,4 +81,8 @@ function initializeDropdowns() {
 document.addEventListener('DOMContentLoaded', initializeDropdowns);
 document.addEventListener('turbo:load', initializeDropdowns);
 document.addEventListener('turbo:frame-render', initializeDropdowns);
+  $(document).ready(function(){
+    $('.tooltipped').tooltip();
+    $('.collapsible').collapsible();
+  });
 </script>

@@ -1744,6 +1744,7 @@ fr:
         order: 'Commande : '
         quality_control_report: Rapport de contrôle qualité
         stock_picking: Prélèvement des stocks
+        stock_picking_created: Prélèvement de stock créé
       update:
         alert: Une Erreur a eu lieu
         notice: Le mouvement a été mis à jour avec success
@@ -1865,6 +1866,7 @@ fr:
         search: Rechercher
         stock_exit: Sortie de stock
         transfer_stock: Transferer vers un autre stock
+        view_qr_code: Voir le code qr
         warehouse_text: Aucun mouvement n'est enregistree sur cet entrepôt. Commencer par ajouter une entrée en Stock.
       update:
         alert: Une Erreur a eu lieu Ressayer
@@ -2932,6 +2934,7 @@ fr:
         production_cost: Coût de production
         production_report_validation: Valider le rapport de production
         quantities_panel: Quantitée
+        stock_picking_created: Prélèvement de stock créé
         sub_productions: Sous-productions
         validation_agent_name: 'Nom de l''agent de validation :'
         valide: Valide
@@ -2997,8 +3000,8 @@ fr:
       add_production:
         success: Rapport de Production a été ajouté avec succés
       batch_operator_scanner_view:
+        create_all_stock_pickings: Créer tous les prélèvements de stocks
         save: Sauvegarder
-        view_stock_pickings: Voir les sélections des stock
       create:
         notice: O.F Créé avec succés!
       create_internal_order:
@@ -3149,6 +3152,7 @@ fr:
       workorder_component_inline:
         create_stock_picking: Prélèvement de stock
         identify_batch: Identifier le Lot ?
+        stock_picking_created: Prélèvement de stock créé
       workorder_components:
         create_internal_workorder: Créer O.F
         thead:
@@ -3163,6 +3167,7 @@ fr:
         confirm: Ete vous sur de supprimer L'ordre de fabrication ?
         confirm_close_workorder: Êtes-vous sûr de Fermer L'ordre de Fabrication ?
         consumed_articles: Articles consommés
+        create_all_stock_pickings: Créer tous les prélèvements de stocks
         duplicate: Dupliquer
         duplicate_description: Afin de pouvoir attribuer cet Order de fabrication à plusieur Opérateurs/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.
         duplicate_workorder: Dupliquer le Bon de travail
@@ -3170,7 +3175,6 @@ fr:
         nothing_consumed: Rien de consommé
         required_components: Composants requis
         total_quantity: Quantité totale
-        view_stock_pickings: Voir les sélections des stock
         workorder_cost: Coût d'ordre de production
       workorder_inline:
         choose_machine: Choisir Machine
@@ -3333,6 +3337,7 @@ fr:
         add_production: Ajouter une Production
         articles: Articles
         consumed_articles: Articles consommés
+        create_all_stock_pickings: Créer tous les prélèvements de stocks
         create_stock_picking: Prélèvement de stock
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
         delivered_products: Articles Livrés
@@ -3347,7 +3352,7 @@ fr:
         ordered_products: Articles commandés
         productions: Productions
         receptions: Réceptions
-        view_stock_pickings: Voir les sélections des stock
+        stock_picking_created: Prélèvement de stock créé
         workorders: Ordres de Fabrication
       order_table:
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
@@ -3740,7 +3745,7 @@ fr:
         stock_picking_already_exists_for_this_association: Le prélèvement des stocks existe déjà pour cette association
         stock_picking_already_exists_for_this_workorder: Le prélèvement des stocks existe déjà pour cette commande
         stock_picking_created_successfully: Le prélèvement de stock a été créé avec succès
-        this_workorder_doesn't_have_an_association: Esta ordem de serviço não tem uma associação
+        this_workorder_doesn't_have_an_association: Ce bon de travail n'a pas d'association
       create_transaction:
         batch_not_found_with_scanned_batch_id: Le lot n'a pas été trouvé avec le lot scanné
         quantity_cannot_exceed_batch_quantity: La quantité ne peut pas dépasser la quantité du lot (%{batch_quantity})

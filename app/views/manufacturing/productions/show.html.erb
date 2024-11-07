@@ -21,7 +21,7 @@
     <% if @current_company.features['stock_picking_view_feature'] %>
   <div class="center-align print:hidden">
           <% if StockPicking.exists?(product_id: @production.product_id, origin_document_id: @production.id, origin_document_type: 'Production') %>
-          <%= content_tag :span, class: 'btn-floating green' do %>
+          <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created')do %>
             <i class="material-icons">check</i>
           <% end %>
         <% else %>
