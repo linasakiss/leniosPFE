@@ -16,6 +16,7 @@ FactoryBot.define do
     f.quantity { 0 }
     f.stock_min { 200 }
     f.stock_max { 300 }
+    f.lead_time { 1 }
     f.is_final_product { true }
     f.reference { Faker::Invoice.creditor_reference }
     f.uuid { SecureRandom.uuid }

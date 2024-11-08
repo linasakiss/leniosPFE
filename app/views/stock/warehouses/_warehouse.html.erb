@@ -39,19 +39,17 @@
       <h3 class="py-4 mb-6 font-bold tracking-wide text-center text-gray-800 dark:text-white">
         <%= link_to warehouse.name, warehouse, class: 'text-gray-800' %>
         <% if warehouse.warehouse_areas.present? && active_alerts_count > 0 %>
-          <% if active_alerts_count > 0 %>
-              <span class="relative inline-flex">
-                <i class="material-icons tooltipped ml-2" data-position="top" data-tooltip="<%= "#{active_alerts_count} active alerts" %>">notifications</i>
-                <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full"><%= active_alerts_count %></span>
-              </span>
-          <% end %>
+          <span class="relative inline-flex">
+            <i class="material-icons tooltipped ml-2" data-position="top" data-tooltip="<%= "#{active_alerts_count} active alerts" %>">notifications</i>
+            <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full"><%= active_alerts_count %></span>
+          </span>
         <% elsif active_alerts_count > 0 %>
-            <a href="<%= stock_alerts_warehouse_path(warehouse.id) %>" class="relative inline-flex">
-              <span class="relative inline-flex">
-                <i class="material-icons tooltipped ml-2" data-position="top" data-tooltip="<%= "#{active_alerts_count} active alerts" %>">notifications</i>
-                <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full"><%= active_alerts_count %></span>
-              </span>
-            </a>
+          <a href="<%= stock_alerts_warehouse_path(warehouse.id) %>" class="relative inline-flex">
+            <span class="relative inline-flex">
+              <i class="material-icons tooltipped ml-2" data-position="top" data-tooltip="<%= "#{active_alerts_count} active alerts" %>">notifications</i>
+              <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full"><%= active_alerts_count %></span>
+            </span>
+          </a>
         <% end %>
       </h3>
       <p class="text-center -mt-5 mb-1"><%= warehouse.description %></p>
