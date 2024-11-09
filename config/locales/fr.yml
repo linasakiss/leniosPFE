@@ -3596,6 +3596,7 @@ fr:
     stock: Stock
     stock_admin: Admin Stock
     supply: Approvisonnement
+    quality_admin: Admin Qualité
   scale_weight: Poids de la balance
   shared:
     change_password:

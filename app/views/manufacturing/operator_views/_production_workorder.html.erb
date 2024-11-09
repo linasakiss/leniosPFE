@@ -60,7 +60,7 @@
       <h2 class="text-5xl my-1"><% if workorder.planned_quantity.blank? %><%= formatted_number workorder.remaining %><% else %> <%= formatted_number workorder.planned_quantity %> <% end %></h2>
     </div>
   </div>
-  <% @last_production = Production.where(machine_id: @machine.id, workorder_id: workorder.id).where('date > ?', Time.zone.now.beginning_of_day - 3.hour).where(status: 2)&.last %>
+  <% @last_production = @last_productions[workorder.id] %>
   <%= turbo_frame_tag 'new_production_increment', data: { controller: 'navigate' } do %>
     <% if @current_company.operator_view_increment_feature %> <!-- increment feature -->
       <% if @last_production %> <!-- increment production -->

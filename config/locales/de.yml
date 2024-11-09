@@ -3592,6 +3592,7 @@ de:
     orders_admin: Verwaltung der Bestellungen
     production: Produktion
     production_admin: Verwaltung der Produktion
+    quality_admin: Qualität Verwaltung
     read_only: Nur Lesezugriff
     stock: Lager
     stock_admin: Verwaltung der Läger

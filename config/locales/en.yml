@@ -3592,6 +3592,7 @@ en:
     orders_admin: Admin Orders
     production: Production
     production_admin: Production admin
+    quality_admin: Quality Admin
     read_only: Read only
     stock: Stock
     stock_admin: Admin Inventory

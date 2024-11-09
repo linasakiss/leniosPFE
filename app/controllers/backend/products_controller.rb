@@ -26,16 +26,7 @@ module Backend
       @product = Product.new(product_params)
       @turbo_frame = params[:turbo_frame]
       if @product.save
-        render turbo_stream: turbo_stream.replace(
-          'new_production_form',
-          partial: 'manufacturing/productions/form',
-          locals: {
-            product: @product,
-            machine_id: params[:machine_id],
-            turbo_frame: 'new_production_form',
-            url: '/productions/new'
-          }
-        )
+        redirect_to params[:redirect_path]
       else
         render :new_inplace
       end

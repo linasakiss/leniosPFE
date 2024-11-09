@@ -32,6 +32,9 @@ module Manufacturing
       @value_count = QualityCheck.where(note: nil, production_id: nil, control_type: '0')
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @oee = Oee::Calculation.new(@current_company, @machine, oee_params)
+
+      @last_productions = {}
+      @machine_workorders.in_production.each { |workorder| @last_productions[workorder.id] = workorder.last_production }
     end
 
     def downtimes_form

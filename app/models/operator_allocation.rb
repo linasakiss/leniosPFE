@@ -41,7 +41,7 @@ class OperatorAllocation < ApplicationRecord
   end
 
   def calculate_cost
-    ((to - from) / 3600.0) * operator.hourly_labor_cost
+    ((to - from) / 3600.0) * operator.hourly_labor_cost.to_f
   end
 
   def operators

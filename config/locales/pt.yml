@@ -3592,6 +3592,7 @@ pt:
     orders_admin: Encomendas de administrador
     production: Produção
     production_admin: Administrador de produção
+    quality_admin: Administrador de Qualidade
     read_only: Consulta (somente)
     stock: Ações
     stock_admin: Inventário do administrador
