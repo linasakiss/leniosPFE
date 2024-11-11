@@ -8,7 +8,7 @@
     <div class="col s6">
       <div class="panel-heading">
         <h4><%= t('.alerts_products_list') %>
-          <span class="badge">total <%= @min_max_warehouses_products.count + @dlc_warehouses_products.count %></span>
+          <span class="badge">total <%= @min_max_warehouses_products.count + @dlc_batches.count %></span>
         </h4>
       </div>
     </div>
@@ -60,10 +60,10 @@
   <div id="dlc_tab" class="col s3">
     <div class="panel-body">
       <div class="panel-heading">
-        <h4><%= t('.alerts_products_list_( DLC )') %><span class="badge">total <%= @dlc_warehouses_products.count %></span></h4>
+        <h4><%= t('.alerts_products_list_( DLC )') %><span class="badge">total <%= @dlc_batches.count %></span></h4>
       </div>
 
-      <% if @dlc_warehouses_products.any? %>
+      <% if @dlc_batches.any? %>
         <%= form_with(url: stock_alerts_warehouse_path(anchor: 'dlc_tab'), method: :get, local: true, id: "filter-form") do %>
           <div class="input-field">
             <%= select_tag :filter, options_for_select([[t('activerecord.attributes.alerts.all'), 'all'], [t('activerecord.attributes.alerts.expired'), 'expired'], [t('activerecord.attributes.alerts.not_expired'), 'not_expired']], params[:filter]), { class: 'browser-default' } %>
@@ -71,18 +71,18 @@
         <% end %>
 
         <div class="row align center">
-          <%= will_paginate @dlc_warehouses_products %>
+          <%= will_paginate @dlc_batches %>
         </div>
         <table class="highlight responsive-table">
           <%= render 'stock/warehouses/warehouses_alerts/dlc_alert_stock_header' %>
           <tbody>
-            <% @dlc_warehouses_products.each do |dlc_warehouse_product| %>
-              <%= render 'stock/warehouses/warehouses_alerts/dlc_warehouse_product', dlc_warehouse_product: dlc_warehouse_product %>
+            <% @dlc_batches.each do |dlc_batch| %>
+              <%= render 'stock/warehouses/warehouses_alerts/dlc_batch', dlc_batch: dlc_batch %>
             <% end %>
           </tbody>
         </table>
         <div class="row align center">
-          <%= will_paginate @dlc_warehouses_products %>
+          <%= will_paginate @dlc_batches %>
         </div>
       <% end %>
     </div>

@@ -1,11 +1,11 @@
-  <tr id="<%= dom_id(dlc_warehouse_product) %>" class="warehouse-product">
-    <td><%= dlc_warehouse_product.number %></td>
-    <td><%= link_to dlc_warehouse_product.product.name, products_navigator_path(dlc_warehouse_product.product) %></td>
-    <td><%= dlc_warehouse_product.quantity %></td>
-    <td><%= dlc_warehouse_product.transactions.first.created_at.strftime('%Y-%m-%d') %></td>
-    <td><%= dlc_warehouse_product.expiration_date.strftime('%Y-%m-%d') %></td>
+  <tr id="<%= dom_id(dlc_batch) %>" class="warehouse-product">
+    <td><%= dlc_batch.number %></td>
+    <td><%= link_to dlc_batch.product.name, products_navigator_path(dlc_batch.product) %></td>
+    <td><%= dlc_batch.quantity %></td>
+    <td><%= dlc_batch.transactions.first.created_at.strftime('%Y-%m-%d') %></td>
+    <td><%= dlc_batch.expiration_date.strftime('%Y-%m-%d') %></td>
     <td>
-      <% time_remaining = (dlc_warehouse_product.expiration_date.to_date - Time.current.to_date).to_i %>
+      <% time_remaining = (dlc_batch.expiration_date.to_date - Time.current.to_date).to_i %>
       <%= time_remaining > 0 ? "#{time_remaining} days" : t('activerecord.attributes.alerts.expired') %>
     </td>
     <td>
