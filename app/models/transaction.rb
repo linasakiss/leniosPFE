@@ -104,7 +104,8 @@ class Transaction < ApplicationRecord
         end
       end
     end
-    return unless warehouse_product_quantity <= 0 
+    return unless warehouse_product_quantity <= 0
+
     warehouse_product.update_columns(stock_max_alert_exists: false, stock_min_alert_exists: false, dlc_alert_exists: false)
   end
 

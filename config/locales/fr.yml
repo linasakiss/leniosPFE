@@ -3592,11 +3592,11 @@ fr:
     orders_admin: Admin Commandes
     production: Production
     production_admin: Admin Production
+    quality_admin: Admin Qualité
     read_only: Consultation (Seulement)
     stock: Stock
     stock_admin: Admin Stock
     supply: Approvisonnement
-    quality_admin: Admin Qualité
   scale_weight: Poids de la balance
   shared:
     change_password:

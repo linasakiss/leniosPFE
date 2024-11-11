@@ -7,7 +7,7 @@
       </div>
       <div class="input-field">
         <p><%= label_tag t('.transaction') %></p>
-        <%= select_tag 'transaction_id', options_for_select(@transactions.map { |transaction| ["#{transaction.transaction_type == 'in' ? 'IN' : 'OUT'} - #{transaction.quantity} (#{transaction.created_at.strftime('%d-%m-%Y %H:%M')})", transaction.id] }, params[:transaction_id]), prompt: t('.select_transaction'), class: 'select2 browser-default', required: true, onchange: 'this.form.submit();' %>
+        <%= select_tag 'transaction_id', options_for_select(@transactions.map { |transaction| ["#{transaction.batch&.number} - #{transaction.batch&.supplier&.name} - #{transaction.transaction_type == 'in' ? 'IN' : 'OUT'} - #{transaction.quantity} (#{transaction.created_at.strftime('%d-%m-%Y %H:%M')})", transaction.id] }, params[:transaction_id]), prompt: t('.select_transaction'), class: 'select2 browser-default', required: true, onchange: 'this.form.submit();' %>
       </div>
     </div>
   <% end %>
