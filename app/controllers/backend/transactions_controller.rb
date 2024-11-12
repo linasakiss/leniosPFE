@@ -1,7 +1,7 @@
 module Backend
   class TransactionsController < BackendController
     before_action :check_stock_permissions!
-    before_action :set_warehouse, only: %i[show index new create new_in_place edit new_quality_control update destroy history deleted_transaction deleted_transactions quality_check_warehouse]
+    before_action :set_warehouse, only: %i[show index new create new_in_place edit new_quality_control update destroy history deleted_transaction deleted_transactions quality_check_warehouse edit_quality_check_report_warehouse]
     before_action :set_transaction_by_product, only: [:show]
     before_action :set_transaction, only: %i[edit update destroy]
     before_action :set_transaction_data, only: %i[new_in_place new_quality_control edit]
@@ -9,6 +9,7 @@ module Backend
     before_action :decorate_transaction, only: %i[show edit update]
     before_action :decorate_batch, only: %i[edit update]
     before_action :set_paper_trail_whodunnit
+    before_action :set_quality_check_report_data, only: %i[quality_check_warehouse edit_quality_check_report_warehouse]
 
     def user_for_paper_trail
       current_user.email
@@ -84,16 +85,25 @@ module Backend
       @report_quality_check = QualityCheck.where(quality_defect_id: params[:quality_defect_id], checkable_type: 'Transaction', control_type: '0', checkable_id: params[:checkable_id], assigned: false).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
     end
 
-    def quality_check_warehouse
-      @transaction = Transaction.find(params[:transaction_id])
-      @quality_check = QualityCheck.where(checkable: @transaction, assigned: true, control_type: '0').order(created_at: :desc).paginate(page: params[:page], per_page: 50)
-      @operation = Operation.find_by(product_id: @transaction.product_id, operation_type: 'quality_control')
-      return if params[:defect_id].blank?
+    def quality_check_warehouse; end
 
-      @selected_defect = QualityDefect.find(params[:defect_id])
-      @operation_quality_control = OperationQualityControl.find_by(operation_id: @operation, quality_defect_id: params[:defect_id])
-      @quality_checks_value_type_chart = QualityCheck.where(assigned: true, checkable: @transaction, control_type: '0').where.not(value: nil)
-      @quality_checks_conformity_type_chart = QualityCheck.where(assigned: true, checkable: @transaction, control_type: '0').group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
+    def edit_quality_check_report_warehouse; end
+
+    def update_quality_check_warehouse
+      quality_check = QualityCheck.find(params[:id])
+
+      case params[:action_type]
+      when 'reject'
+        quality_check.update(conform: false)
+      when 'validate'
+        quality_check.update(conform: true)
+      when 'update_note'
+        quality_check.update(note: params[:note])
+      when 'update_value'
+        quality_check.update(value: params[:value])
+      end
+
+      redirect_to request.referer
     end
 
     def create
@@ -254,6 +264,27 @@ module Backend
 
     def batch_custom_properties
       CustomProperty.where(related_model: 'Batch').pluck(:internal_name)
+    end
+
+    def set_quality_check_report_data
+      @transaction = Transaction.find(params[:transaction_id])
+      @quality_check = QualityCheck.where(checkable: @transaction, assigned: true, control_type: '0').order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @operation = Operation.find_by(product_id: @transaction.product_id, operation_type: 'quality_control')
+      return if params[:defect_id].blank?
+
+      @selected_defect = QualityDefect.find(params[:defect_id])
+      @operation_quality_control = OperationQualityControl.find_by(operation_id: @operation, quality_defect_id: params[:defect_id])
+      @quality_checks_value_type_chart = QualityCheck.where(assigned: true, checkable: @transaction, control_type: '0').where.not(value: nil)
+      @quality_checks_conformity_type_chart = QualityCheck.where(assigned: true, checkable: @transaction, control_type: '0').group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
+
+      @min_value = @operation_quality_control&.v_min
+      @max_value = @operation_quality_control&.v_max
+      if @min_value && @max_value
+        @conform_values_count = @quality_checks_value_type_chart.where(value: @min_value..@max_value).count
+        @non_conform_values_count = @quality_checks_value_type_chart.size - @conform_values_count
+      else
+        @conform_values_count = @non_conform_values_count = 0
+      end
     end
   end
 end

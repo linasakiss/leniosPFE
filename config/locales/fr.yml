@@ -1693,6 +1693,14 @@ fr:
         back: retour
         edit: Modifier
         panel_heading: Modification de Transaction
+      edit_quality_check_report_warehouse:
+        back: Retour
+        conforme: Conforme
+        max_value: 'Max. value: '
+        min_value: 'Min. value: '
+        non_conforme: Non conforme
+        panel_heading: 'Modifier Rapport de '
+        total: Total
       forms:
         quality_control_transaction_form:
           all_part: Toutes les pièces
@@ -1731,7 +1739,9 @@ fr:
         back: Retour
         panel_heading: 'Rapport de '
       quality_check_warehouse:
+        close_report: Fermer Rapport
         conform: conformité
+        edit_report: Modifier Rapport
         panel_heading: 'Rapport de '
         quality_control: Contrôle qualité
         quality_defect_name: Nom Critères de contrôle qualité

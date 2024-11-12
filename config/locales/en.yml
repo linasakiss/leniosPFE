@@ -1693,6 +1693,14 @@ en:
         back: return
         edit: Edit
         panel_heading: Change of Transaction
+      edit_quality_check_report_warehouse:
+        back: Back
+        conforme: Conforme
+        max_value: 'Max. value: '
+        min_value: 'Min. value: '
+        non_conforme: Non conforme
+        panel_heading: 'Edit report of '
+        total: Total
       forms:
         quality_control_transaction_form:
           all_part: All part
@@ -1731,7 +1739,9 @@ en:
         back: Back
         panel_heading: 'Report of '
       quality_check_warehouse:
+        close_report: Close Report
         conform: Conformity
+        edit_report: Edit Report
         panel_heading: 'Report of '
         quality_control: Quality control
         quality_defect_name: Quality defect name

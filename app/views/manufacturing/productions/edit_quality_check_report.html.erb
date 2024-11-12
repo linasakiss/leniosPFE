@@ -105,7 +105,7 @@
           <tbody>
             <% @quality_checks_value.each do |quality_check_value| %>
             <tr class="rounded">
-                <td class="uppercase font-bold <%= (@min_value.present? && @max_value.present? && (quality_check_value.value >= @min_value) && (quality_check_value.value <= @max_value)) ? 'text-green-500 dark:text-green-300' : 'text-red-500 dark:text-red-300' %>">
+              <td class="uppercase font-bold <%= (@min_value.present? && @max_value.present? && (quality_check_value.value >= @min_value) && (quality_check_value.value <= @max_value)) ? 'text-green-500 dark:text-green-300' : 'text-red-500 dark:text-red-300' %>">
                 <span onclick="toggleInput(this)"><%= quality_check_value.value %></span>
                 <%= form_with url: update_quality_check_production_path(id: quality_check_value.id, action_type: 'update_value', quality_defect_id: @quality_defect.id), method: :post, local: true, remote: true, html: { style: "display:none;" } do |form| %>
                   <%= form.number_field :value, step: :any, value: quality_check_value.value, placeholder: "N/A", class: "note-input border-none bg-transparent", onkeydown: "submitOnEnter(event, this)" %>

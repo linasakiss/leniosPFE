@@ -11,10 +11,15 @@
       <% if @selected_defect.present? %>
        <div class="panel-heading !pb-0 z-0">
           <div class=" pb-0 center-align">
+            <div class="action-box">
+              <% if user_has_role_quality_admin? %>
+                <%= link_to icon('edit'), edit_quality_check_report_warehouse_warehouse_transactions_path(transaction_id: @transaction.id, defect_id: @selected_defect), class: 'btn-floating top-4 tooltipped', 'data-position': 'bottom', 'data-tooltip': t('.edit_report') %>
+              <% end %>
+              <%= link_to icon('close'), quality_check_warehouse_warehouse_transactions_path(transaction_id: @transaction.id), class: 'btn-floating red top-4 tooltipped', 'data-position': 'bottom', 'data-tooltip': t('.close_report'), method: :get %>
+            </div>
             <h4><%= t('.panel_heading') + @selected_defect.name %></h4>
-            <%= link_to icon('close'), quality_check_warehouse_warehouse_transactions_path(transaction_id: @transaction.id), class: 'btn-floating red right', method: :get %>
           </div>
-
+          <br><br>
           <ul class="tabs overflow-hidden">
             <li class="tab w-1/2">
               <a class="active" href="#table-view"><%= icon('table_rows', 'vertical-mid-align grey-text') %></a>
@@ -40,8 +45,8 @@
                 </thead>      
                 <tbody>
                     <% @quality_check.where(quality_defect_id: params[:defect_id]).each do |qc| %>
-                    <tr class="rounded <%= qc.conform ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
-                      <td class="uppercase font-bold text-white <%= qc.conform ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.conform %></td>
+                    <tr class="rounded">
+                      <td class="uppercase font-bold  <%= qc.conform ? 'text-green-500' : 'text-red-500' %>"><%= qc.conform %></td>
                       <td><%= qc.note.present? ? qc.note : "N/A" %></td>
                       <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
                       <td><%= qc.user.full_name%></td>
@@ -60,8 +65,8 @@
                 </thead>          
                 <tbody>
                   <% @quality_check.where(quality_defect_id: params[:defect_id]).each do |qc| %>
-                    <tr class="rounded <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max) ? 'border-2 border-green-500' : 'border-2 border-red-500' %>">
-                      <td class="uppercase font-bold text-white <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max)  ? 'bg-green-500' : 'bg-red-500' %>"><%= qc.value %></td>
+                    <tr class="rounded">
+                      <td class="uppercase font-bold <%= (qc.value >= @operation_quality_control&.v_min) && (qc.value <= @operation_quality_control&.v_max)  ? 'text-green-500' : 'text-red-500' %>"><%= qc.value %></td>
                       <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
                       <td><%= qc.user.full_name%></td>
                     </tr>
@@ -80,7 +85,6 @@
                 <%= area_chart @quality_checks_value_type_chart.map { |qc| [qc.created_at, qc.value] }.sort_by { |timestamp, _| timestamp }, title: "Value Type", height: '250px', min: @quality_checks_value_type_chart&.map {|qc| qc.value}&.min&.floor, max: @quality_checks_value_type_chart&.map {|qc| qc.value}&.max&.ceil %>
               <% end %>
             <% end %>
-
           </div>
         </div>
       <% end %>

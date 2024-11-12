@@ -1,9 +1,11 @@
 <%= turbo_frame_tag 'quality_check_production_report_show' do %>
   <div class="panel-heading">
     <h4><%= t('.panel_heading') + @quality_defect.name %></h4>
-    <div class="action-box">
-      <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: @quality_defect), class: "btn-floating btn-small " %>
-    </div>
+     <% if user_has_role_quality_admin? %>
+      <div class="action-box">
+        <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: @quality_defect), class: "btn-floating btn-small " %>
+      </div>
+    <% end %>
   </div>
 
   <div class="panel-body">

@@ -30,9 +30,11 @@
             </div>
           </div>
         <% elsif @quality_check.status.nil? %>
-          <div class="action-box">
-            <%= link_to icon('how_to_reg'), form_control_agent_production_path, class: 'btn-floating btn-small waves-effect waves-light light-green tooltipped', "data-position": "bottom", "data-tooltip": t('.quality_control_validation') %>
-          </div>
+          <% if user_has_role_quality_admin? %>
+            <div class="action-box">
+              <%= link_to icon('how_to_reg'), form_control_agent_production_path, class: 'btn-floating btn-small waves-effect waves-light light-green tooltipped', "data-position": "bottom", "data-tooltip": t('.quality_control_validation') %>
+            </div>
+          <% end %>  
         <% end %>
       <% end %>
     </div>
@@ -66,7 +68,9 @@
                 <td><%= data[:value_type] %></td>
                 <td>
                   <%= link_to icon('visibility'), quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %>
-                  <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %>
+                  <% if user_has_role_quality_admin? %>
+                    <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %>
+                  <% end %>           
                 </td>
               </tr>
             <% end %>

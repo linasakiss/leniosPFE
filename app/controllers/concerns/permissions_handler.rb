@@ -85,7 +85,7 @@ module PermissionsHandler
   end
 
   def user_has_role_quality_admin?
-    user_roles.include?(ROLES[0]) || user_roles.include?('production') || user_roles.include?('quality_admin')
+    user_roles.include?(ROLES[0]) || user_roles.include?('quality_admin')
   end
 
   def user_has_role_orders?

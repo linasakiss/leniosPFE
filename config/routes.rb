@@ -243,6 +243,8 @@ Rails.application.routes.draw do
             post 'create_quality', to: 'transactions#create_quality'
             get 'quality_check_report/:quality_defect_id', to: 'transactions#quality_check_report', as: :quality_check_report
             get 'quality_check_warehouse/:transaction_id', to: 'transactions#quality_check_warehouse', as: :quality_check_warehouse
+            get 'edit_quality_check_report_warehouse/:defect_id', to: 'transactions#edit_quality_check_report_warehouse', as: :edit_quality_check_report_warehouse
+            post :update_quality_check_warehouse
             get 'deleted_transactions', to: 'transactions#deleted_transactions', as: :deleted_transactions
             get 'deleted_transaction/:id', to: 'transactions#deleted_transaction', as: :deleted_transaction
           end

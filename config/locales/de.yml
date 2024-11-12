@@ -1693,6 +1693,14 @@ de:
         back: Zurück
         edit: Bearbeiten
         panel_heading: Transaktionsänderung
+      edit_quality_check_report_warehouse:
+        back: Zurück
+        conforme: konform
+        max_value: 'Max. value: '
+        min_value: 'Min. value: '
+        non_conforme: nicht konform
+        panel_heading: 'Bericht bearbeiten von '
+        total: insgesamt
       forms:
         quality_control_transaction_form:
           all_part: Alle Teile
@@ -1731,7 +1739,9 @@ de:
         back: Zurück
         panel_heading: 'Bericht übe '
       quality_check_warehouse:
+        close_report: Schließen bearbeiten
         conform: Conform
+        edit_report: Bericht bearbeiten
         panel_heading: 'Bericht über '
         quality_control: Qualitätskontrolle
         quality_defect_name: Kriterien für die Qualitätskontrolle
