@@ -1,13 +1,13 @@
-<%= turbo_frame_tag "quality_control_warehouse", data: { controller: 'navigate' } do %>
-  <%= form_with url: new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), method: :get, local: true, id: 'product_transaction_form' do %>
+<%= turbo_frame_tag "quality_control_warehoused", data: { controller: 'navigate' } do %>
+  <%= form_with url: new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), method: :get, local: true, id: 'product_transaction_form' do |f| %>
     <div class="grid grid-cols-2 gap-2">
       <div class="input-field">
         <p><%= label_tag t('.product') %></p>
-        <%= select_tag 'product_id', options_from_collection_for_select(@products.order(:name), :id, :name, params[:product_id]), prompt: t('.select_product'), class: 'select2 browser-default', required: true, onchange: 'clearTransactionAndSubmit();' %>
+        <%= f.collection_select :product_id, @products, :id, :name,{ prompt: t('.select_product'), selected: params[:product_id]}, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#in', url: new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), param_key: 'product_id' }%>
       </div>
       <div class="input-field">
         <p><%= label_tag t('.transaction') %></p>
-        <%= select_tag 'transaction_id', options_for_select(@transactions.map { |transaction| ["#{transaction.batch&.number} - #{transaction.batch&.supplier&.name} - #{transaction.transaction_type == 'in' ? 'IN' : 'OUT'} - #{transaction.quantity} (#{transaction.created_at.strftime('%d-%m-%Y %H:%M')})", transaction.id] }, params[:transaction_id]), prompt: t('.select_transaction'), class: 'select2 browser-default', required: true, onchange: 'this.form.submit();' %>
+        <%= f.collection_select :transaction_id, @transactions, :id, :name, { prompt: t('.select_transaction'), selected: params[:transaction_id] }, class: 'select2 browser-default', required: true, onchange: 'this.form.submit();' %>
       </div>
     </div>
   <% end %>
@@ -119,18 +119,4 @@
     <% end %>
     <%= link_to t('.back'), stock_warehouses_overview_path %>
   <% end %>
-  <script>
-    function clearTransactionAndSubmit() {
-      const form = document.getElementById('product_transaction_form');
-      const transactionSelect = form.querySelector('select[name="transaction_id"]');
 
-      if (transactionSelect) {
-        transactionSelect.selectedIndex = 0;
-        const transactionInput = form.querySelector('input[name="transaction_id"]');
-        if (transactionInput) {
-          transactionInput.value = '';
-        }
-      }
-      form.submit();
-    }
-  </script>

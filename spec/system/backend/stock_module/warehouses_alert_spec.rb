@@ -153,7 +153,7 @@ RSpec.describe 'Warehouses alert', type: :system, js: true do
 
     expect(page).to have_css('span.badge', text: 'total 1')
     expect(page).to have_text(@product.name)
-    expect(page).to have_text('2024-11-07', count: 2)
+    expect(page).to have_text(Time.zone.today, count: 2)
     expect(page).to have_text('Expiré')
     expect(page).to have_text('0')
     expect(page).to have_css('i.material-icons', text: 'error')

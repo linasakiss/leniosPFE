@@ -82,7 +82,7 @@ module QualityManagment
         @product = Product.find([params[:product_id]])
       end
       @products = Product.all
-      @transactions = Transaction.where(product_id: @product, warehouse_id: @warehouse)
+      @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
       @transaction = Transaction.find(params[:checkable]) if params[:checkable].present?
       Operation.where(product_id: @product, operation_type: 'quality_control').each do |op|
         @op_quality = op.operation_quality_controls

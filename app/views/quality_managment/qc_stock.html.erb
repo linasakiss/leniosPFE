@@ -19,7 +19,7 @@
                   <%= link_to product.name, product_path(product), style: "color: white; max-width: 100%;" %>
                 </span>
                 <div class="col-span-2">
-                  <span class="text-xl font-bold"><%= formatted_number WarehousesProduct.where(warehouse_id: wh.id).last.quantity %></span>
+                  <span class="text-xl font-bold"><%= formatted_number WarehousesProduct.where(warehouse_id: wh.id, product_id: product).last.quantity %></span>
                 </div>
                 <div class="col-span-1">
                   <span class="text-md font-bold"><%= formatted_number product.transactions.count%> <%= t('.transcations') %> </span>

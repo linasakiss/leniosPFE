@@ -291,7 +291,8 @@ module Manufacturing
         :global_waste,
         :bom_id,
         wastes_attributes: %i[id product_id quantity unit scrap_quantiy waste_type],
-        consumed_articles_attributes: %i[id product_id quantity unit]
+        consumed_articles_attributes: %i[id product_id quantity unit],
+        sub_productions_attributes: %i[id quantity defective_quantity]
       ).merge(
         duration: Production.parse_duration_to_float(params[:duration_hours].to_f, params[:duration_minutes].to_f),
         labor_time: Production.parse_duration_to_float(params[:labor_time_hours].to_f, params[:labor_time_minutes].to_f)

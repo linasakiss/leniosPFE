@@ -192,6 +192,10 @@ class Transaction < ApplicationRecord
     end
   end
 
+  def name
+    "#{batch&.number} - #{batch&.supplier&.name} - #{transaction_type.upcase} - #{quantity} - #{created_at.strftime('%d-%m-%Y %H:%M')}"
+  end
+
   def update_counts
     transaction do
       update_warehouse_product_relation
