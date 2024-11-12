@@ -413,6 +413,8 @@ module Manufacturing
     end
 
     def create_default_warehouse_transaction(batch, packaging)
+      return unless @current_company.add_default_warehouse_batch_transaction
+
       default_warehouse_id = @current_company.add_default_warehouse_batch_transaction_warehouse_id || packaging&.product&.default_warehouse_id
       return unless default_warehouse_id
 
