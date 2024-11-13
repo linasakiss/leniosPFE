@@ -2816,7 +2816,6 @@ fr:
         add_packaging: Ajouter Conditionnement
         add_packagings: Ajouter des Conditionnements
         add_production: " Ajouter une production"
-        all_part: Toute la partie
         back: Retour
         choose_collaborator: Choisir un collaborateur
         needed_material: Articles nécessaires
@@ -2826,16 +2825,17 @@ fr:
         tooltip:
           cancel_production: Annuler/Arrêter la Production
           view_attached_file: voir le fichier joint
-        total: 'Total '
         verify_production_details: Veuillez vérifier tous les détails de la production avant d'ajouter la quantité finale.
       quality_check_report:
         back: Retour
         no_quality_check_found: Aucun contrôle de qualité n'a été effectué
         panel_heading: 'Rapport du '
+      quality_control_workorder:
+        all_part: Toute la partie
+        total: 'Total '
       show:
         active_downtime: Durée du temps d'arrêt actif
         add_downtime: " Ajouter un arrêt"
-        add_production: Ajouter une production
         close: Fermer
         in_production: En Production
         new: Ajouter

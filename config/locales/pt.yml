@@ -2816,7 +2816,6 @@ pt:
         add_packaging: Adicionar Embalagem
         add_packagings: Adicionar embalagens
         add_production: " Adicionar produção"
-        all_part: toda a parte
         back: Voltar
         choose_collaborator: Escolha o colaborador
         needed_material: Itens necessários
@@ -2826,16 +2825,17 @@ pt:
         tooltip:
           cancel_production: Cancelar/Parar Produção
           view_attached_file: Veja o arquivo anexado
-        total: 'Total '
         verify_production_details: Verificar todos os pormenores de produção antes de adicionar a quantidade final.
       quality_check_report:
         back: Voltar
         no_quality_check_found: No quality check found
         panel_heading: 'Report of '
+      quality_control_workorder:
+        all_part: toda a parte
+        total: 'Total '
       show:
         active_downtime: Duração do tempo de inatividade ativo
         add_downtime: " Adicionar uma parada"
-        add_production: Adicionar produção
         close: Perto
         in_production: Em produção
         new: Adicionar

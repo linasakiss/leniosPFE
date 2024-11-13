@@ -20,11 +20,11 @@
         </div>
         <div class="panel-body !pt-0">
           <div class="flex flex-wrap justify-center">
-            <% @machine.current_operator_allocations&.each_slice(6) do |allocations| %>
+            <% @operator_allocations.each do |allocations| %>
               <div class="flex justify-between w-full">
                 <% allocations.each do |allocation| %>
                   <div class="w-1/6">
-                    <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to, value: icon('person'), format: :small  %>
+                    <%= component :info_caption, attribute: "#{allocation}", value: icon('person'), format: :small %>
                   </div>
                 <% end %>
               </div>
@@ -36,11 +36,10 @@
           <br>
           <div class="row">
             <div class="display-view">
-              <% @machine.workorders.in_production.each do |workorder| %>
-                <%= render 'production_workorder', workorder: workorder, user_id: workorder.user&.id %>
-              <% end %>
-              <% unless @machine.workorders.in_production.any? %>
-                <%= icon('block' ,'xlarge p-1 grey-text') %>
+              <% if @production_workorders.any? %>
+                <%= render partial: 'production_workorder', collection: @production_workorders, as: :workorder %>
+              <% else %>
+                <%= icon('block', 'xlarge p-1 grey-text') %>
               <% end %>
             </div>
           </div>
@@ -53,50 +52,44 @@
             </div>
           <% end %>
             <div class="row center-align !mb-0 p-1">
-              <br><br>
-              <% if DowntimeCategory.any? %>
-                <div class="w-full center-align downtimes">
-                  <div class="flex flex-wrap gap-2 justify-center -mt-4">
-                    <% if @machine.add_downtime_category %>
-                      <% @machine&.area&.downtime_categories&.each do |downtime_category| %>
-                        <div>
-                          <%= link_to icon('warning', 'vertical-mid-align') + ' ' + t('.new') + ' ' + downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn btn-small orange accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime-warning' %>
-                        </div>
-                      <% end %>
-                    <%end%>
-                  </div>
+            <br><br>
+            <% if @has_downtime_categories %>
+              <div class="w-full center-align downtimes">
+                <div class="flex flex-wrap gap-2 justify-center -mt-4">
+                  <% if @downtime_categories %>
+                    <% @downtime_categories.each do |downtime_category| %>
+                      <div>
+                        <%= link_to icon('warning', 'vertical-mid-align') + ' ' + t('.new') + ' ' + downtime_category.name, @new_downtime_category_path.call(downtime_category.id), remote: true, class: 'btn btn-small orange accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes", id: 'add-downtime-warning' %>
+                      </div>
+                    <% end %>
+                  <% end %>
                 </div>
-              <% end %>  
-              <div class="mr-0  sm:mr-24">
-              <% if @machine.add_global_production && @machine.workorders.in_production.count >= 2 %>
-                <%= link_to icon('add', 'vertical-mid-align')+ ' ' + t('.add_production'), new_global_production_operator_view_path(@machine), class: 'btn btn-small green accent-4 w-72  sm:w-80 waves-effect waves-light', id:'add_production' %>
-              <% end %>
-              <% if @machine.add_chrono_downtime %>
-                <%= link_to icon('timer', 'vertical-mid-align'), downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine)), class: 'btn-floating red accent-2 waves-effect waves-light sm:ml-1  ' %> 
-              <% end %>
-              <% if @machine.add_downtime %>
-                <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'ml-1 btn btn-small red accent-2 waves-effect waves-light modal-trigger mr-12 w-72 sm:mr-0 sm:w-80', "data-target": "modal-downtimes" , id: 'add-downtime' %>
-              <% end %>
               </div>
-            </div>
+            <% end %>
+            <% if @can_add_chrono_downtime %>
+              <%= link_to icon('timer', 'vertical-mid-align'), @downtimes_form_path, class: 'btn-floating red accent-2 waves-effect waves-light mr-2' %>
+            <% end %>
+            <% if @can_add_downtime %>
+              <%= link_to icon('trending_down', 'vertical-mid-align') + t('.add_downtime'), @new_machine_downtime_path, remote: true, class: 'btn btn-small red accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes", id: 'add-downtime' %>
+            <% end %>
+          </div>
           <div class="production-dots mt-2 center">
-            <% @machine.productions.active.recent.order(date: :asc).each do |production| %>
-              <% if production.type == 'global' %>
-                <span class="dot tooltipped bg-green-500" data-position="bottom"  data-tooltip="<%= " #{production.user.full_name} | #{production.product&.name} | #{formatted_number production.quantity} | #{production.human_readable_duration}" %>" ></span>
-              <% else %>
-                <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
-                  <span class="dot tooltipped bg-lime-500" data-position="bottom"  data-tooltip="<%= " #{production.user.full_name} | #{production.name} | #{formatted_number production.quantity} | #{production.human_readable_duration}" %>" ></span>
-                <% end %>
+            <% @recent_productions.each do |production| %>
+              <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
+                <span class="dot tooltipped bg-lime-500"
+                      data-position="bottom"
+                      data-tooltip="<%= "#{production.user.full_name} | #{production.name} | #{formatted_number(production.quantity)} | #{production.human_readable_duration}" %>">
+                </span>
               <% end %>
             <% end %>
           </div>
+
           <div class="downtime-dots mt-2 center">
-            <% @machine.downtimes.complete.recent.each do |downtime| %>
-              <% if downtime.downtime_category %>
-                <span class="dot-orange tooltipped" data-position="bottom"  data-tooltip="<%= "#{downtime.downtime_category.name} | #{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
-              <% else %>
-                <span class="dot tooltipped" data-position="bottom"  data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime&.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
-              <% end %>
+            <% @recent_downtimes.each do |downtime| %>
+              <span class="<%= downtime.downtime_category ? 'dot-orange' : 'dot' %> tooltipped"
+                    data-position="bottom"
+                    data-tooltip="<%= "#{downtime.downtime_category&.name} | #{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime.user&.full_name}" %>">
+              </span>
             <% end %>
           </div>
         </div>
@@ -110,9 +103,7 @@
         <h4><%= t('.pending') %></h4>
       </div>
       <div class="panel-body">
-        <% @machine.workorders.pending.each do |workorder| %>
-          <%= render 'pending_workorder', workorder: workorder %>
-        <% end %>
+        <%= render partial: 'pending_workorder', collection: @pending_workorders, as: :workorder %>
       </div>
     </div>
   </div>

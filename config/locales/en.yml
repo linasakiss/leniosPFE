@@ -2816,7 +2816,6 @@ en:
         add_packaging: Add packaging
         add_packagings: Add packagings
         add_production: Add production
-        all_part: All part
         back: Back
         choose_collaborator: Choose collaborator
         needed_material: Necessary items
@@ -2826,16 +2825,17 @@ en:
         tooltip:
           cancel_production: Cancel/Stop Production
           view_attached_file: see attached file
-        total: 'Total '
         verify_production_details: Please check all production details before adding the final quantity.
       quality_check_report:
         back: Back
         no_quality_check_found: No quality check found
         panel_heading: 'Report of '
+      quality_control_workorder:
+        all_part: All part
+        total: 'Total '
       show:
         active_downtime: Active downtime duration
         add_downtime: " Add a Downtime"
-        add_production: Add Global Production
         close: Close
         in_production: In production
         new: Add

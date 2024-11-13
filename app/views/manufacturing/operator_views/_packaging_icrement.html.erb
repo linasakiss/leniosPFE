@@ -1,33 +1,33 @@
 <div class=" gap-4 mt-1 p-4 flex justify-center items-center ">
 
-  <%= form_for(workorder, url: update_production_increment_operator_view_path(@machine, @last_production, origin: 'operator_view'), html: { method: :put, id: 'workorder_form' }) do |f| %>
-   <% if @quantity_type == 'Packaging' %>
+  <%= form_for(workorder, url: update_production_increment_operator_view_path(@machine, @last_production[workorder.id], origin: 'operator_view'), html: { method: :put, id: 'workorder_form' }) do |f| %>
+   <% if @quantity_type[workorder.id] == 'Packaging' %>
 
     <div class="input-field">
       <%= f.label t('.packaging_quantity') %>
-<%= f.number_field :packaging_quantity, value: @last_production.packaging_quantity.to_i, id: 'count_field', class: 'text-5xl' %>
+      <%= f.number_field :packaging_quantity, value: @last_production[workorder.id].packaging_quantity.to_i, id: 'count_field', class: 'text-5xl' %>
     </div>
-    <% elsif @quantity_type == 'Piece' %>
+    <% elsif @quantity_type[workorder.id] == 'Piece' %>
     <div class="input-field">
       <%= f.label t('activerecord.attributes.production.quantity') %>
-      <%= f.number_field :quantity, value: @last_production.quantity.to_i, id: 'count_field' %>
+      <%= f.number_field :quantity, value: @last_production[workorder.id].quantity.to_i, id: 'count_field' %>
     </div>
   <% end %>
 
-  
-  <div class="actions">
-    <%= link_to '-', update_production_decriment_operator_view_path(@machine, @last_production), method: :put, class: 'text-white bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded gap-x-8 ', data: { turbo: false } %>
-    
-    <%= f.submit '+', class: 'bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded gap-x-8', data: { turbo: false } %>
-  </div>
-<% end %>
+
+    <div class="actions">
+      <%= link_to '-', update_production_decriment_operator_view_path(@machine, @last_production[workorder.id]), method: :put, class: 'text-white bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded gap-x-8 ', data: { turbo: false } %>
+
+      <%= f.submit '+', class: 'bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded gap-x-8', data: { turbo: false } %>
+    </div>
+  <% end %>
 
 </div>
 <div class="">
-  <%= link_to icon('edit'), edit_production_operator_view_path(@machine, @last_production), remote: true, class: 'modal-trigger btn-floating blue accent-2 m-4', "data-target": "production-modal" %>
-  <%= link_to icon('check', 'text-green-500'), close_production_increment_operator_view_url(@machine,@last_production), method: :put, class: 'btn-floating green accent-4 m-4', "data-target": "production-modal" %>
-  <% packaging = @last_production.packaging %>
-  <%= link_to icon('inventory_2'), add_packaging_operator_view_path(@machine, packaging_id: packaging.id, production_ids: @last_production, back_url: operator_view_path(@machine)), method: :patch, class: 'btn-floating bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name, id: "packaging-#{packaging.id}" if packaging %>
+  <%= link_to icon('edit'), edit_production_operator_view_path(@machine, @last_production[workorder.id]), remote: true, class: 'modal-trigger btn-floating blue accent-2 m-4', "data-target": "production-modal" %>
+  <%= link_to icon('check', 'text-green-500'), close_production_increment_operator_view_url(@machine,@last_production[workorder.id]), method: :put, class: 'btn-floating green accent-4 m-4', "data-target": "production-modal" %>
+  <% packaging = @last_production[workorder.id].packaging %>
+  <%= link_to icon('inventory_2'), add_packaging_operator_view_path(@machine, packaging_id: packaging.id, production_ids:@last_production[workorder.id], back_url: operator_view_path(@machine)), method: :patch, class: 'btn-floating bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name, id: "packaging-#{packaging.id}" if packaging %>
 </div>
 
 <script>

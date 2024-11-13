@@ -2816,7 +2816,6 @@ de:
         add_packaging: Verpackung hinzufügen
         add_packagings: Verpackungen hinzufügen
         add_production: " Produktionsbericht hinzufügen"
-        all_part: Ganzer Teil
         back: Zurück
         choose_collaborator: Mitarbeiter wählen
         needed_material: Benötigtes Material
@@ -2826,16 +2825,17 @@ de:
         tooltip:
           cancel_production: Produktionsvorgang abbrechen
           view_attached_file: siehe angehängtes Dokument
-        total: 'Gesamt '
         verify_production_details: Bitte überprüfen Sie alle Produktionsangaben, bevor Sie die endgültige Menge hinzufügen.
       quality_check_report:
         back: zurück
         no_quality_check_found: Keine Qualitätsprüfung gefunden
         panel_heading: 'Bericht von '
+      quality_control_workorder:
+        all_part: Ganzer Teil
+        total: 'Gesamt '
       show:
         active_downtime: Dauer der aktiven Ausfallzeit
         add_downtime: " Ausfallzeit hinzufügen"
-        add_production: Produktion hinzufügen
         close: Schließen
         in_production: In Produktion
         new: Hinzufügen
