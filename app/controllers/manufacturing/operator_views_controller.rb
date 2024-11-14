@@ -35,30 +35,29 @@ module Manufacturing
       @production_workorders = @machine_workorders.in_production
       @pending_workorders = @machine_workorders.pending
       @production_workorders.each do |work|
-        operation = work.product.operations.select(:id, :step, :production_operation_id).where(operation_type: 'quality_control').includes(:operation_quality_controls)
-        step_zero_operation = operation.where(step: 0).last
-        if operation.any?
-          @op_qualities_by_workorder[work.id] = if step_zero_operation
-                                                  step_zero_operation.operation_quality_controls.includes(quality_defect: :quality_checks)
-                                                else
-                                                  operation.where(production_operation_id: work.current_operation_id).last.operation_quality_controls.includes(quality_defect: :quality_checks)
-                                                end
-
-          @op_qualities_by_workorder[work.id]&.each do |item|
-            item_id = item.quality_defect.id
-            workorder_id = work.id
-
-            if item.quality_defect.quality_defect_type == 'conformity'
-              @conforming_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(conform: true, production_id: nil, checkable: work, control_type: '0').count
-              @non_conforming_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(conform: false, production_id: nil, checkable: work, control_type: '0').count
-            end
-
-            if item.quality_defect.quality_defect_type == 'value'
-              @value_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(note: nil, production_id: nil, checkable: work, control_type: '0').count
+        step_zero_operation = work.product.operations.where(operation_type: 'quality_control', step: 0).last
+        if step_zero_operation
+          @op_qualities_by_workorder[work.id] = step_zero_operation.operation_quality_controls
+        else
+          work.product.operations.where(operation_type: 'quality_control').each do |operation_quality|
+            if operation_quality.production_operation_id == work.current_operation_id && !operation_quality.production_operation_id.nil?
+              @op_qualities_by_workorder[work.id] = operation_quality.operation_quality_controls
             end
           end
         end
+        @op_qualities_by_workorder[work.id]&.each do |item|
+          item_id = item.quality_defect.id
+          workorder_id = work.id
 
+          if item.quality_defect.quality_defect_type == 'conformity'
+            @conforming_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(conform: true, production_id: nil, checkable: work, control_type: '0').count
+            @non_conforming_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(conform: false, production_id: nil, checkable: work, control_type: '0').count
+          end
+
+          if item.quality_defect.quality_defect_type == 'value'
+            @value_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(note: nil, production_id: nil, checkable: work, control_type: '0').count
+          end
+        end
         @produced_percentage[work.id] = work.produced_quantity.percent_of(work.quantity).round
         @workorder_color_class[work.id] = workorder_status_to_color(work.status)
         @show_operations_progress_bar[work.id] = work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_f > 1 && !work.completed?
