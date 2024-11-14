@@ -73,23 +73,23 @@ class InventoryPdf < Prawn::Document
       buy_price = inventory.product.buy_price || 'N/A'
       sell_price = inventory.product.sell_price || 'N/A'
       if @buy_price.present? == false && @sell_price.present? == false
-        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", inventory.quantity, inventory.theoretical_stock_previous_async, inventory.difference_previous_async, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == false && sell_price != 'N/A'
-        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.theoretical_stock_previous_async, inventory.difference_previous_async, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == false && sell_price == 'N/A'
         @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", sell_price, inventory.quantity]
       elsif @sell_price.present? == false && buy_price != 'N/A'
-        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", inventory.quantity, inventory.theoretical_stock_previous_async, inventory.difference_previous_async, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @sell_price.present? == false && buy_price == 'N/A'
         @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", buy_price, inventory.quantity]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != 'N/A' && sell_price != 'N/A'
-        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.theoretical_stock_previous_async, inventory.difference_previous_async, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price != 'N/A' && sell_price == 'N/A'
-        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", sell_price.to_s, inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", "#{buy_price * inventory.quantity} (#{inventory.product.buy_price}) P.U", sell_price.to_s, inventory.quantity, inventory.theoretical_stock_previous_async, inventory.difference_previous_async, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == 'N/A' && sell_price != 'N/A'
-        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", buy_price.to_s, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.difference, inventory.product.quantity, "#{inventory.balance_accuracy}%", inventory.comment]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", buy_price.to_s, "#{sell_price * inventory.quantity} (#{inventory.product.sell_price}) P.U", inventory.quantity, inventory.difference_previous_async, inventory.theoretical_stock_previous_async, "#{inventory.balance_accuracy}%", inventory.comment]
       elsif @buy_price.present? == true && @sell_price.present? == true && buy_price == 'N/A' && sell_price == 'N/A'
-        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", buy_price.to_s, sell_price.to_s, inventory.quantity, inventory.product.quantity, inventory.difference, "#{inventory.balance_accuracy}%", inventory.comment]
+        @d << ["#{inventory.product.name}\n#{inventory.product.reference.presence || 'N/A'}", buy_price.to_s, sell_price.to_s, inventory.quantity, inventory.theoretical_stock_previous_async, inventory.difference_previous_async, "#{inventory.balance_accuracy}%", inventory.comment]
       end
     end
     move_down 200

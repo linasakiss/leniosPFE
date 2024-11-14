@@ -4,7 +4,7 @@
   <small class="text-gray-400"><%= inventory_item.product.reference.presence %></small>
 </td>
   <td><%= formatted_number(inventory_item.quantity) %></td>
-  <td><%= formatted_number(inventory_item.product.quantity)%></td>
+  <td><%= formatted_number(inventory_item.theoretical_stock)%></td>
   <td><%= inventory_item.difference %></td>
   <td><%= inventory_item.balance_accuracy %> %</td>
   <td>
