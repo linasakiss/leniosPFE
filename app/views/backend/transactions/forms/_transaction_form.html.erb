@@ -9,9 +9,8 @@
         </ul>
       </div>
     <% end %>
-
-    <%# Batch Feature below %>   
-  <%= turbo_frame_tag 'product_batch_filter' , data: { controller: 'navigate' } do %> 
+    <%# Batch Feature below %>
+  <%= turbo_frame_tag 'product_batch_filter' , data: { controller: 'navigate' } do %>
     <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 dark:bg-darkelement rounded-xl pt-2 mx-2' do %>
       <div class="row">
         <div class="mx-auto text-center">
@@ -70,14 +69,13 @@
           <% else %>
             <div id="batch-select">
               <div class="input-field px-8">
-                <%= collection_select :transaction, :batch_id, @batches, :id, :name, { prompt: t('.select_batch'), selected: @selected_batch  }, class: 'select2 browser-default w-full', data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), param_key: 'batch_id' }, id: 'batches-select2' %>
+                <%= collection_select :transaction, :batch_id,  @batches.sort_by { |batch|  [batch.transactions.any? ? 1 : 0, batch.transactions.first&.date] }, :id, :name, { prompt: t('.select_batch'), selected: @selected_batch  }, class: 'select2 browser-default w-full', data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), param_key: 'batch_id' }, id: 'batches-select2' %>
               </div>
             </div>
           <% end %>
         <% end %>
       </div>
     <% end %>
-
     <%# End Batch Feature %>
     <% if transaction_type == 'out' %>
       <% @products = @warehouse.products %>
@@ -87,7 +85,6 @@
           <%= f.collection_select :product_id, (@selected_batch_product ? [@selected_batch_product] : @products), :id, :name, { prompt: t('.select_product'), selected: @selected_batch_product ? @selected_batch_product.id : (params[:product_id] || @transaction.product_id) }, class: 'select2 browser-default', required: true,  id: 'product_select_id'%>
       </div>
   <% end %>
-
     <div class="input-field" >
       <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
       <%= f.label :quantity, t('.quantity') %>
@@ -121,14 +118,10 @@
             <%= f.label :numero_de_commande %>
             <%= f.collection_select :order_id , Order.where(step: ['stocked', 'production', 'pending', 'delivered']), :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] || @transaction.order_id }, class: 'select2 browser-default' %>
           <% end %>
-
         <% end %>
-
         <%= f.hidden_field :transactorable_id,  value: current_user.id %>
         <%= f.hidden_field :transactorable_type, value: "User" %>
-
       </p>
-
       <% if CustomProperty.where(related_model: 'Transaction').any? %>
         <ul class="collapsible">
           <li class="active">
@@ -144,9 +137,7 @@
         </ul>
     <% end %>
     </div>
-
     <br>
-    
     <div class="actions">
       <% if transaction_type == 'in' %>
         <%= button_tag icon('add_box', 'left') + t('.entry_in_stock'), class: 'btn' %>
@@ -156,18 +147,13 @@
         <%= button_tag icon('swap_horiz', 'left') + t('.transfer_to_another_stock'), class: 'btn amber lighten-2' %>
       <% end %>
     </div>
-
     <br>
-
     <% if action_name == 'edit' %>
       <div class="actions">
         <%= f.submit t('.submit_btn'), class: 'btn' %>
       </div>
     <% end %>
-
     <%= link_to t('.back'), request.referer %>
-
-
     <script type="text/javascript">
       $(document).ready(function(){
         $('.collapsible').collapsible({accordion: false});

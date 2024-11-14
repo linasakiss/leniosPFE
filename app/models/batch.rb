@@ -50,6 +50,7 @@ class Batch < ApplicationRecord
     batch_details['product_id'] = product.id
     batch_details['lot'] = number
     batch_details['qty'] = quantity
+    batch_details['production_date'] = production_date.strftime('%Y%m%d') if production_date
     batch_details
   end
 
@@ -85,7 +86,11 @@ class Batch < ApplicationRecord
   end
 
   def name
-    "#{number} - #{product.name} - #{supplier&.name} - A.Q: #{unallocated_quantity}"
+    "#{number} - #{product.name} - #{supplier&.name} - A.Q: #{unallocated_quantity} - #{humane_date}"
+  end
+
+  def humane_date
+    I18n.l(transactions.first.date, format: :short) if transactions.first&.date
   end
 
   def available_on_warehouses

@@ -47,6 +47,7 @@ module Backend
     def new_in_place
       @transaction = CustomPropertyDecorator.new(Transaction.new)
       @batches = Batch.available
+      @transaction_type = params[:type] || 'in'
       @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       return if params[:batch_id].blank?
