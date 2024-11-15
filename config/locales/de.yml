@@ -3193,6 +3193,7 @@ de:
         duplicate_workorder: Arbeitsauftrag duplizieren
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         nothing_consumed: Nichts verbraucht
+        productions: Produktionen
         required_components: Erforderliche Komponenten
         total_quantity: Gesamtmenge
         workorder_cost: Arbeitsauftragskosten

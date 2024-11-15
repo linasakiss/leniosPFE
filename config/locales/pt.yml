@@ -3193,6 +3193,7 @@ pt:
         duplicate_workorder: Ordem de Serviço Duplicada
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
         nothing_consumed: Nada consumido
+        productions: Produções
         required_components: Componentes necessários
         total_quantity: Quantidade total
         workorder_cost: custo da ordem de serviço

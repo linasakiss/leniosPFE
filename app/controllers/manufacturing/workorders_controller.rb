@@ -315,6 +315,7 @@ module Manufacturing
                       else
                         []
                       end
+      @productions = @workorder.productions
     end
 
     def edit_open_production

@@ -64,6 +64,7 @@
       </li>
     </ul>
 
+
     <div class="panel mt-10">
       <div class="panel-heading">
         <h4><%= t('.consumed_articles') %></h4>
@@ -92,6 +93,21 @@
       </div>
     </div>
   </div>
+</div>
+
+<div class="panel mt-10">
+  <div class="panel-heading">
+    <h4><%= t('.productions') %></h4>
+  </div>
+  <div class="panel-body">
+  <table class="responsive-table">
+    <%= render 'manufacturing/productions/header' %>
+      <% @productions.each do |production| %>
+        <%= render 'manufacturing/productions/production', production: production %>
+      <% end %>
+  </table>
+</div>
+
 </div>
 <% if controller_name =='workorders' %>
   <div class="modal-footer">
