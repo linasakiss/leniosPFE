@@ -273,7 +273,9 @@ class Product < ApplicationRecord
     end
 
     grouped_jobs_by_warehouse_product_id.each do |warehouse_product_id, jobs|
-      warehouse_product = WarehousesProduct.find(warehouse_product_id)
+      warehouse_product = WarehousesProduct.find_by(id: warehouse_product_id)
+      next unless warehouse_product
+
       warehouse_product.update(dlc_alert_exists: false)
       jobs.each do |job|
         handler_data = job.payload_object
