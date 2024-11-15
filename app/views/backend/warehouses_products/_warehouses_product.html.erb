@@ -1,6 +1,13 @@
 <tr id="<%= dom_id(warehouses_product)%>" class="warehouse-product">
-  <td><%= link_to warehouses_product.product.name, products_navigator_path(warehouses_product.product) %></td>
-  <td><%= warehouses_product.product.reference.presence || 'N/A' %></td>
+  <td>
+    <%= link_to warehouses_product.product.name, products_navigator_path(warehouses_product.product) %><br>
+    <small class="text-gray-600"> <%= warehouses_product.product.reference.presence || 'N/A' %> 
+  </td>
+  <td>
+    <%= form_with(model: @warehouses_product, url: warehouses_product, method: :patch, local: true) do |form| %>
+      <%= form.text_field :description, value: warehouses_product.description, style: 'border: none; outline: none; background: transparent;' %>
+    <% end %>
+  </td>
   <td><%= t('.raw_material') if warehouses_product.product.is_component %>
   <%= ' / ' if warehouses_product.product.is_final_product && warehouses_product.product.is_component %>
   <%= t('.final_product') if warehouses_product.product.is_final_product %></td>

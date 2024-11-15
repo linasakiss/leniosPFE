@@ -365,6 +365,7 @@ de:
         wastes: Abfall
       products:
         Type: Typ
+        description: Beschreibung
         expiration_date: Verfallsdatum
         name: Bezeichnung
         quantity: Menge
@@ -451,8 +452,8 @@ de:
         machine: Maschine / Station
         number: Nummer
       transaction:
-        created_at: Erstellt am
-        expires_at: läuft ab um
+        created_at: Eintrittsdatum
+        expired_on: Abgelaufen am
         inbound_quantity: Wareneingang / Empfang
         note: Hinweis / verbunden mit
         order: Bestellung / PO
@@ -3880,6 +3881,8 @@ de:
     warehouses_products:
       destroy:
         notice: Artikel wurde erfolgreich vom Lager entfernt
+      update:
+        update_notice: Produktaktualisierung im Lager erfolgreich
   supply:
     purchase_orders:
       blank:

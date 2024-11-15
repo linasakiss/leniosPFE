@@ -166,7 +166,8 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :warehouses_products, only: [:destroy]
+      resources :warehouses_products, only: %i[destroy update]
+
       resources :batches, only: %i[index show] do
         member do
           get 'print_qr'

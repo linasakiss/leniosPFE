@@ -365,6 +365,7 @@ pt:
         wastes: Desperdício
       products:
         Type: Gentil
+        description: Descrição
         expiration_date: Data de expiração
         name: Sobrenome
         quantity: Quantia
@@ -451,8 +452,8 @@ pt:
         machine: Máquina / estação
         number: Número
       transaction:
-        created_at: criou o
-        expires_at: expira em
+        created_at: Data de entrada
+        expired_on: Expirou em
         inbound_quantity: Entrada / Recepção
         note: Nota / conectado a
         order: Pedido / PO
@@ -3880,6 +3881,8 @@ pt:
     warehouses_products:
       destroy:
         notice: o item foi removido com sucesso deste depósito
+      update:
+        update_notice: Atualização de produtos de armazém com sucesso
   supply:
     purchase_orders:
       blank:

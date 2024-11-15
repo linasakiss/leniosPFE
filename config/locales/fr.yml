@@ -365,6 +365,7 @@ fr:
         wastes: Déchets
       products:
         Type: Type
+        description: Description
         expiration_date: Date d'expiration
         name: Nom
         quantity: Quantité
@@ -451,8 +452,8 @@ fr:
         machine: Machine / Station
         number: Nombre
       transaction:
-        created_at: crée le
-        expires_at: Expire à
+        created_at: Date d'entrée
+        expired_on: Expiré le
         inbound_quantity: Entrée / Réception
         note: Note / relié à
         order: Commande / OT
@@ -3880,6 +3881,8 @@ fr:
     warehouses_products:
       destroy:
         notice: l'article a été supprimé de cet entrepôt avec succes
+      update:
+        update_notice: Mise à jour réussie des produits de l'entrepôt
   supply:
     purchase_orders:
       blank:

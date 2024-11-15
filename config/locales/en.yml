@@ -365,6 +365,7 @@ en:
         wastes: Design / Global / Machine waste
       products:
         Type: Type
+        description: Description
         expiration_date: Expiration date
         name: Name
         quantity: Quantity
@@ -451,8 +452,8 @@ en:
         machine: Machine / station
         number: Number
       transaction:
-        created_at: Created at
-        expires_at: Expires at
+        created_at: Entry Date
+        expired_on: Expired On
         inbound_quantity: Entrance / Reception
         note: Note / connected to
         order: Order / PO
@@ -3880,6 +3881,8 @@ en:
     warehouses_products:
       destroy:
         notice: the item was successfully removed from this warehouse
+      update:
+        update_notice: Warehouse product update successfully
   supply:
     purchase_orders:
       blank:
