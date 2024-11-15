@@ -27,7 +27,7 @@ module Stock
     def show; end
 
     def print_qr
-      @printer = @batch.printer
+      @printer = @batch.printer || @batch.transactions&.first&.warehouse&.printer
       return render 'print_label' if @printer.local?
 
       print_with_api

@@ -414,8 +414,4 @@ class Workorder < ApplicationRecord
   def update_cost
     update_column(:cost, productions.sum(:cost))
   end
-
-  def last_production
-    machine.productions.where('date > ?', Time.zone.now.beginning_of_day - 3.hours).where(status: 2)&.last
-  end
 end

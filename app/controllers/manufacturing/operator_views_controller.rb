@@ -73,7 +73,7 @@ module Manufacturing
         if @current_company.operator_view_increment_feature
           @last_production[work.id] = Production.select(:id, :packaging_id, :quantity_type, :packaging_quantity, :quantity).where(machine_id: @machine.id, workorder_id: work.id).where('date > ?', Time.zone.now.beginning_of_day - 3.hours).where(status: 2).includes(:packaging).last
           @quantity_type[work.id] = @last_production[work.id]&.quantity_type
-          @remaining_quantity_alert[work.id] = (@quantity_type[work.id] == 'Packaging' && @last_production[work.id]&.packaging&.quantity.to_i >= work.remaining_quantity) || (@quantity_type[work.id] == 'Piece' && work.remaining_quantity == 1)
+          @remaining_quantity_alert[work.id] = (@quantity_type[work.id] == 'Packaging' && @last_production[work.id]&.packaging&.quantity.to_f >= work.remaining_quantity.to_f) || (@quantity_type[work.id] == 'Piece' && work.remaining_quantity.to_i == 1)
         end
 
         @to_pending_operator_view_path[work.id] = to_pending_operator_view_path(@machine, work)
