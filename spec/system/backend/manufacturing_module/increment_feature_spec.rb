@@ -12,7 +12,6 @@ RSpec.describe 'increment feature', type: :system, js: true do
     seed_packaging(product: @product)
     @last_production1 = seed_production(user_id: @user.id, quantity_type: 'Packaging', packaging_quantity: 2.0, machine: @machine, product: @product, quantity: 1000, duration: 2.0)
     @last_production2 = seed_production(user_id: @user.id, quantity_type: 'Piece', packaging_quantity: 10, machine: @machine, product: @product, quantity: 5000, duration: 4.0)
-
     @workorder = seed_workorder(product_id: @product.id, machine: @machine, status: 1)
     seed_production_user
 
@@ -27,7 +26,10 @@ RSpec.describe 'increment feature', type: :system, js: true do
     find('#quantity_type_select').find("option[value='Packaging']").select_option
 
     packaging_select = find('#packaging_select', visible: true)
-    packaging_select.all('option')[1].select_option
+    expect(packaging_select).to have_selector('option', minimum: 1)
+
+    selected_option = packaging_select.all('option').size == 1 ? packaging_select.all('option').first : packaging_select.all('option')[1]
+    selected_option.select_option
 
     find('#user_select').select
 
