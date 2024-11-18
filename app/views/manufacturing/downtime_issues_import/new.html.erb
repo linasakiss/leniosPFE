@@ -1,0 +1,43 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.downtime_issues.index'), downtime_issues_path %>
+  <%= bc_link t('backend.breadcrumb.downtime_issues.import_downtime_issues') %>
+<% end %>
+
+<div class="row">
+  <br>
+  <div class="col s12 m8 offset-m2">
+    <div class="panel mb-4">
+      <div class="panel-heading">
+        <h4> <%= t('import_downtime_issues.title') %> </h4>
+      </div>
+      <div class="panel-body">
+        <%= form_with scope: :downtime_issues_import, url: new_downtime_issues_import_path, class: 'my-4 text-center' do |f| %>
+        <style>
+          input[type="range"]::-webkit-slider-runnable-track {
+            background: linear-gradient(to right, purple 0%, red calc(var(--value) * 1%), green calc(var(--value) * 1%), #9999 100%);
+          }
+        </style>
+        <button type="button" id="import-downtime-issues-button" class="btn mt-4" onclick="importData()">
+          <%= t('.import') %>
+        </button>
+        
+        <% end %>
+      </div>
+    </div>
+    <%= link_to t('.back'), downtime_issues_path, class: 'dark:text-gray-300' %>
+  </div>
+</div>
+
+<script>
+  
+  function importData() {
+    useCsvPlugin({
+      importerKey: "04073529-0d0d-4c1a-a0a4-67e4109c4681",
+      user: { userId: "<%= current_user.uuid %>" },
+      metadata: { 
+        subdomain: "<%= @current_company&.subdomain || 'default_subdomain' %>"
+      }
+    });
+  }
+</script>

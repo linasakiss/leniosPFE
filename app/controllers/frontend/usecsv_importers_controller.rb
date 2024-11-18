@@ -13,7 +13,6 @@ module Frontend
         product['is_semi_finished'] = products_params.dig('metadata', 'is_semi_finished')
         product['is_final_product'] = products_params.dig('metadata', 'is_final_product')
 
-        # Handle category association
         category_name = product['category_name']
         product.delete('category_name')
         if category_name
@@ -80,26 +79,6 @@ module Frontend
       render json: {}, status: :ok
     end
 
-    def import_associations
-      associations_params['rows'].map do |product|
-        final_product = Product.find_or_initialize_by(reference: product['reference'])
-        final_product.name = product['name']
-        final_product.code = product['code']
-        final_product.is_final_product = true
-        final_product.save! if final_product.changed?
-
-        component = Product.find_or_initialize_by(reference: product['nomenclature_reference'])
-        component.name = product['nomenclature_name']
-        component.code = product['nomenclature_code']
-        component.save! if component.changed?
-        association = Association.find_or_initialize_by(final_product_id: final_product.id, component_id: component.id)
-        association.proportion = product['proportion'].to_f / product['total_proportion'] if product['total_proportion'].to_f.positive? && product['proportion'].to_f.positive?
-        association.unit = product['nomenclature_unit']
-        association.save! if association.changed?
-      end
-      render json: {}, status: :ok
-    end
-
     def import_machines
       machines = machines_params['rows'].map do |machine|
         machine['created_at'] = Time.zone.now
@@ -129,7 +108,90 @@ module Frontend
       render json: {}, status: :ok
     end
 
+    def import_downtime_issues
+      downtime_issues = downtime_issues_params['rows'].map do |downtime_issue|
+        downtime_issue['created_at'] = Time.zone.now
+        downtime_issue['updated_at'] = Time.zone.now
+
+        rate = downtime_issue['rate'].to_f
+        if rate.zero?
+          rate = 50.0
+        end
+        downtime_issue['rate'] = rate
+
+        downtime_issue
+      end
+
+      valid_downtime_issues = []
+      invalid_downtime_issues = []
+
+      downtime_issues.each do |downtime_issue|
+        downtime_issue_record = DowntimeIssue.new(downtime_issue)
+        if downtime_issue_record.valid?
+          valid_downtime_issues << downtime_issue
+        else
+          invalid_downtime_issues << downtime_issue
+        end
+      end
+
+      if valid_downtime_issues.present?
+        result = DowntimeIssue.insert_all(valid_downtime_issues)
+        logger.info result
+      end
+
+      render json: { success: true }, status: :ok
+    rescue StandardError => e
+      logger.error "Error importing downtime issues: #{e.message}"
+      render json: { error: e.message }, status: :unprocessable_entity
+    end
+
+    def import_associations
+      associations_params['rows'].map do |product|
+        final_product = Product.find_or_initialize_by(reference: product['reference'])
+        final_product.name = product['name']
+        final_product.code = product['code']
+        final_product.is_final_product = true
+
+        if product['category_name'].present?
+          category = ProductCategory.find_or_create_by(name: product['category_name'])
+          final_product.product_categories << category unless final_product.product_categories.include?(category)
+        end
+
+        final_product.save! if final_product.changed?
+
+        component = Product.find_or_initialize_by(reference: product['component_reference'])
+
+        component.name = product['component_name']
+        component.code = product['component_code']
+        component.unit = product['component_unit']
+        component.save! if component.changed?
+        bom = Bom.find_or_create_by(reference: product['bom_reference'], product_id: final_product.id)
+        bom.name = product['bom_name'] if product['bom_name']
+        bom.save
+        association = Association.find_or_initialize_by(bom_id: bom.id, final_product_id: final_product.id, component_id: component.id)
+        proportion = product['proportion'].to_f
+        total_proportion = product['total_proportion'].to_f
+        association.proportion = if total_proportion.positive? && proportion.positive?  
+                                   proportion / total_proportion
+                                 else
+                                   0
+                                 end
+        association.unit = product['association_unit']
+        association.save! if association.changed?
+      end
+
+      render json: {}, status: :ok
+    end
+
     private
+
+    def associations_params
+      params.require(:usecsv_importer).permit(rows: %i[name reference code unit category_name total_proportion proportion association_unit bom_reference bom_name component_name component_reference component_code component_unit '], user: {}, metadata: {})
+    end
+
+    def downtime_issues_params
+      params.require(:usecsv_importer).permit(rows: %i[name rate], user: {}, metadata: {})
+    end
 
     def products_params
       params.require(:usecsv_importer).permit(rows: %i[reference name code category_name], user: {}, metadata: {})
@@ -145,10 +207,6 @@ module Frontend
 
     def machines_params
       params.require(:usecsv_importer).permit(rows: %i[name description reference area], user: {}, metadata: {})
-    end
-
-    def associations_params
-      params.require(:usecsv_importer).permit(rows: %i[name reference code proportion nomenclature_name nomenclature_reference nomenclature_code total_proportion nomenclature_unit], user: {}, metadata: {})
     end
 
     def data

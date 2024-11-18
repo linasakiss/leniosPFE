@@ -37,7 +37,8 @@ Rails.application.routes.draw do
           post 'import_portal_order_items'
           post 'import_operators'
           post 'import_machines'
-          post 'import_assocaition'
+          post 'import_associations'
+          post 'import_downtime_issues'
         end
       end
     end
@@ -592,6 +593,7 @@ Rails.application.routes.draw do
 
       resources :operators_imports, only: %i[new]
       resources :machines_imports, only: %i[new]
+      resources :downtime_issues_import, only: %i[new]
 
       resources :operator_views, only: [:show], param: :machine_id do
         member do

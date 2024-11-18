@@ -15,7 +15,6 @@ module Backend
         end
       end
     end
-
     def edit
       # @downtime_issue = DowntimeIssue.new
     end

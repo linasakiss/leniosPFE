@@ -9,6 +9,8 @@
     <div class="center-align">
         <%= render 'partials/subnav_link', path: new_downtime_issue_path, text: t('.add_downtime_issue'), icon_key: 'add_circle_outline' %>
     </div>
+    <%= link_to icon('upload'), new_downtime_issues_import_path, class: "btn-floating waves-effect waves-light btn ml-2 tooltipped", "data-position": "bottom", "data-tooltip": t('.import_downtime_issues') %>
+  </div>
 <% end %>
 
 <%= render 'backend/downtime_issues/tabs_headers' %>
