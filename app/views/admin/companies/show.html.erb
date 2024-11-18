@@ -105,9 +105,15 @@
                     <dd>connected_factory</dd>
                 </dl>
             </div>
+            <div class="col s6">
+                <dl class="info-caption">
+                    <dt><%= bool_to_icon @company.receive_weekly_mails %></dt>
+                    <dd> receive_weekly_mails </dd>
+                </dl>
+            </div>
         </div>
 
-    </div>    
+    </div>
 </div>
 
 <div class="panel">
@@ -205,7 +211,7 @@
                 <i class="material-icons prefix">bookmark_border</i>
                 <%= form.label :company_subdomain, class: 'active' %>
                 <%= form.text_field :company_subdomain, required: true %>
-              </div> 
+              </div>
         </div>
           <div class="center-align ">
               <%= form.submit t('.delete'), class: 'btn red accent-2' %>

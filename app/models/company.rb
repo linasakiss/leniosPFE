@@ -126,6 +126,14 @@ class Company < ApplicationRecord
 
     # email_reception_for_stock_limits for stock max or stock min
     email_reception_for_stock_limits Boolean, default: false
+    receive_weekly_mails Boolean, default: false
+
+    # mail_preferences
+    production Boolean, default: false
+    stock Boolean, default: false
+    orders Boolean, default: false
+    supply Boolean, default: false
+    iot Boolean, default: false
   end
 
   store_attributes :features do

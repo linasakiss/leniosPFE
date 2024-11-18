@@ -102,11 +102,15 @@ en:
         energy_data_unit: Electrical energy data unit
         energy_kwh_cost: Energy kwh cost
         energy_meters_configuration: Energy Meters Configuration
+        iot_module: Iot module
         locale_lang: Language
         locked: Locked
+        mail_settings: Mail settings
         name: Name
+        orders_module: Orders module
         phone_number: Phone number
         production_customization: Production Form Customization
+        production_module: Production module
         reports_production_consumed_articles: Consumed articles
         reports_production_global_waste: Design / Global / Machine waste
         reports_production_labor_time: Labor Time
@@ -114,7 +118,9 @@ en:
         reports_production_non_conformity_weight: Non-Conforming Weight
         reports_production_total_weight: Total Weight
         reports_production_unit_weight: Unit Weight
+        stock_module: Stock module
         subdomain: Subdomain
+        supply_module: Supply module
         warehouse_configuration: Warehouse configuration
         workorder_iteration_feature: workorder_iteration_feature
       company_types:
@@ -3209,6 +3215,9 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
+  notify_company_info:
+    get_company_infos:
+      weekly_company_mail: Weekly company mail
   notify_stock_admin:
     stock_admin:
       batch_details: Batch details
