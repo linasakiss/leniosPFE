@@ -289,6 +289,9 @@ Rails.application.routes.draw do
         collection do
           get :warehouse_notification
         end
+        member do
+          patch :mark_as_read
+        end
       end
 
       resources :products do

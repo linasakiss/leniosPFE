@@ -586,6 +586,7 @@ ActiveRecord::Schema.define(version: 2024_11_14_160706) do
     t.string "message"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.boolean "read", default: false
     t.index ["origin_type", "origin_id"], name: "index_notifications_on_origin"
   end
 
@@ -1191,7 +1192,7 @@ ActiveRecord::Schema.define(version: 2024_11_14_160706) do
   create_table "transactions", id: :serial, force: :cascade do |t|
     t.float "quantity"
     t.integer "transaction_type"
-    t.integer "product_id", null: false
+    t.integer "product_id"
     t.integer "warehouse_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

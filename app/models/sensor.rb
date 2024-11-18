@@ -79,21 +79,36 @@ class Sensor < ApplicationRecord
   end
 
   def notify_users(alert)
-    return unless alert.activated.nil?
-    return if alert.activated? # Check if the alert has already been notified
+    if alert.activated.nil?
+      return if alert.activated? # Check if the alert has already been notified
 
-    alert.notified_user_ids.compact.each do |user_id|
-      user = User.find_by(id: user_id)
-      next unless user
+      alert.notified_user_ids.compact.each do |user_id|
+        user = User.find_by(id: user_id)
+        next unless user
 
-      # Create a new notification record
-      Notification.create(origin: alert, message: "#{name} is out of range")
+        # Create a new notification record
+        Notification.create(origin: alert, message: "#{name} is out of range")
 
-      # Send email notification
-      DeviseNotificationJob.new(NotifyUserMailer, :alert_notification, user, alert).perform
+        # Send email notification
+        DeviseNotificationJob.new(NotifyUserMailer, :alert_notification, user, alert).perform
+      end
+
+      # Mark the alert as notified after sending the email
+      alert.update(activated: true)
+    else
+      update_alert_if_notification_read(alert.id)
     end
+  end
 
-    # Mark the alert as notified after sending the email
-    alert.update(activated: true)
+  def update_alert_if_notification_read(alert_origin_id)
+    notification = Notification.find_by(origin_type: 'Alert', origin_id: alert_origin_id)
+
+    return unless notification.read == true
+
+    alert = Alert.find_by(id: alert_origin_id)
+    return unless alert
+
+    alert.update(activated: nil)
+    alert # Return the alert if it exists and is updated
   end
 end

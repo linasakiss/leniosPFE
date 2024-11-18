@@ -13,8 +13,15 @@
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.alerts') %><span class="badge">total <%= @alerts.count %></span></h4>
-    <div class="action-box">
-      <%= link_to icon('notifications'), notifications_path, class: "btn-floating" %>
+
+    <div class="action-box relative">
+      <%= link_to icon('notifications'), notifications_path, class: "mx-1 relative" %>
+      <% unread_count = Notification.where(read: [false, nil], origin_type: 'Alert').count %>
+      <% if unread_count.positive? %>
+        <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-0">
+          <%= unread_count %>
+        </span>
+      <% end %>
     </div>
   </div>
   <div class="panel-body" id="alerts-board">
