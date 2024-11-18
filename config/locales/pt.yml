@@ -1325,7 +1325,7 @@ pt:
       operation_dropdown:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
-        machine: Machine
+        production: produção
         quality_control: Quality control
       operations_association:
         back: Back
@@ -1561,14 +1561,14 @@ pt:
       product_card:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
-        machine: Machine
+        production: produção
         quality_control: Controle de qualidade
       product_component:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
         confirm_delete: Tem certeza?
         define_buy_price: Defina o preço de compra
-        machine: Machine
+        production: produção
         quality_control: Quality control
         tooltip:
           add_product_price: Adicione o preço de compra de %{product}

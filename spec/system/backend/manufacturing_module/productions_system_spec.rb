@@ -94,4 +94,78 @@ RSpec.describe 'add operation', type: :system, js: true do
       expect(Operation.last.name).to eq('operation1')
     end
   end
+
+  it 'enables me to add operation from production form' do
+    seed_products
+    seed_machine
+
+    visit products_navigator_path(@product)
+    # Adding operation machine
+    find('#product-structure-trigger').click
+
+    within "##{dom_id(@product)}" do
+      click_on '+ Opération'
+      click_on 'Machine'
+    end
+
+    fill_in 'operation[name]', with: 'operation 1'
+    find('#add-to-operations-machines').click
+    select @machine.name, from: 'operation_machine_id'
+    fill_in 'batch_size', with: '1000'
+    fill_in 'batch_duration', with: '1'
+    fill_in 'setup_time', with: '0.3'
+
+    click_on 'Créer un(e) Operation'
+    expect(page).to have_text('operation 1')
+    expect(page).to have_text(@machine.name)
+    expect(page).to have_text('1 000 / h')
+    expect(page).to have_text('0h 18m')
+
+    # Adding 1st operation association
+    find('#add_operation_assoction').click
+    find('#product_name').click
+    fill_in 'product_name', with: @product_2.name[0, 2]
+    find('.autocomplete-content').click
+
+    within '.actions' do
+      click_button 'commit'
+    end
+
+    sleep 2
+    seed_workorder(product: @product, machine: @machine, quantity: 2000, status: 1)
+    # Adding 2nd operation association
+    find('#add_operation_assoction').click
+    find('#product_name').click
+    fill_in 'product_name', with: @product_3.name[0, 2]
+    find('.autocomplete-content').click
+
+    within '.actions' do
+      click_button 'commit'
+    end
+    sleep 2
+    visit production_board_path
+    within find('.machines') do
+      find('#stop-suspend-production').click
+      find('#add-suspend-production').click
+    end
+
+    fill_in 'duration_hours', with: 2
+    fill_in 'production[quantity]', with: 150
+    fill_in 'production_sub_productions_attributes_0_quantity', with: 30
+    fill_in 'production_sub_productions_attributes_1_quantity', with: 120
+    click_on id: 'submit-production'
+    sleep 2
+    visit 'productions/1'
+
+    Apartment::Tenant.switch!(@current_company.subdomain.to_s)
+    expect(@product.operations.first.operation_associations.count).to eq(2)
+    expect(page).to have_text(@product_2.name)
+    expect(page).to have_text(@product_3.name)
+    expect(page).to have_text(@product.name)
+    expect(page).to have_text('150')
+    expect(page).to have_text('2 h 0 m')
+    @last_production = Production.last
+    expect(@last_production.sub_productions.first.quantity).to eq(30)
+    expect(@last_production.sub_productions.last.quantity).to eq(120)
+  end
 end

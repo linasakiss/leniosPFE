@@ -1325,7 +1325,7 @@ de:
       operation_dropdown:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Betrieb"
-        machine: Maschine
+        production: Produktion
         quality_control: Qualitätskontrolle
       operations_association:
         back: Zurück
@@ -1561,14 +1561,14 @@ de:
       product_card:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
-        machine: Maschine
+        production: Produktion
         quality_control: Qualitätskontrolle
       product_component:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
         confirm_delete: Sind Sie sich sicher?
         define_buy_price: Definieren Sie den Einkaufspreis
-        machine: Maschine
+        production: Produktion
         quality_control: Qualitätskontrolle
         tooltip:
           add_product_price: Fügen Sie den Einkaufspreis zu %{product} hinzu

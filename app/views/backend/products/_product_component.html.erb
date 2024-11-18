@@ -54,9 +54,9 @@
           <%= t('.add_operation') %>
         </a>
         <ul id='<%= dom_id association.component %>' class='dropdown-content overflow-hidden'>
-          <li> 
+          <li>
             <%=  link_to new_product_bom_operation_path(association.component, association.component.default_bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
-              <%= t('.machine')%>
+              <%= t('.production')%>
             <% end %>
           </li>
           <li>

@@ -23,7 +23,7 @@
         <ul id='<%= dom_id @bom %>' class='dropdown-content overflow-hidden'>
           <li>
             <%=  link_to new_product_bom_operation_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
-              <%= t('.machine')%>
+              <%= t('.production')%>
             <% end %>
           </li>
           <% unless Operation.where(product_id: product.id, step: 0, operation_type: 'quality_control').exists? %>

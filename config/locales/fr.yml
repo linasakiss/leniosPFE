@@ -1325,7 +1325,7 @@ fr:
       operation_dropdown:
         add_consumable: "+ consumable"
         add_operation: "+ operation"
-        machine: Machine
+        production: Production
         quality_control: Contrôle de la qualité
       operations_association:
         back: Retour
@@ -1561,14 +1561,14 @@ fr:
       product_card:
         add_consumable: "+ Consommable"
         add_operation: "+ Opération"
-        machine: Machine
+        production: Production
         quality_control: Contrôle de la qualité
       product_component:
         add_consumable: "+ Consommable"
         add_operation: "+ Opération"
         confirm_delete: Êtes vous sure?
         define_buy_price: Definisser le prix d'achat
-        machine: Machine
+        production: Production
         quality_control: Contrôle de la qualité
         tooltip:
           add_product_price: Ajouter le prix d'achat de %{product}
@@ -1590,7 +1590,7 @@ fr:
           information: Informations
           productions: Productions
           stock: Mouvements Stock
-          structure: Nomenclature
+          structure: Process
       product_picture:
         add_product_picture: Ajouter une image á l'article
       update:
