@@ -194,4 +194,43 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     expect(page).to have_text(@quality_defect_conformity.name)
     expect(page).to have_text('5 / 1h 0m')
   end
+
+  it 'enables me to create Operations machine and Operation-Associations' do
+    visit products_navigator_path(@product)
+
+    # Adding operation machine
+    find('#product-structure-trigger').click
+
+    within "##{dom_id(@product)}" do
+      click_on '+ Opération'
+      click_on 'Machine'
+    end
+
+    fill_in 'operation[name]', with: 'operation 1'
+    find('#add-to-operations-machines').click
+    select @machine.name, from: 'operation_machine_id'
+    fill_in 'batch_size', with: '1000'
+    fill_in 'batch_duration', with: '1'
+    fill_in 'setup_time', with: '0.3'
+
+    click_on 'Créer un(e) Operation'
+    expect(page).to have_text('operation 1')
+    expect(page).to have_text(@machine.name)
+    expect(page).to have_text('1 000 / h')
+    expect(page).to have_text('0h 18m')
+
+    # Adding operation association
+    find('#add_operation_assoction').click
+    find('#product_name').click
+    fill_in 'product_name', with: @product_2.name[0, 3]
+    find('.autocomplete-content').click
+
+    within '.actions' do
+      click_button 'commit'
+    end
+    Apartment::Tenant.switch!(@current_company.subdomain.to_s)
+    expect(page).to have_text(@product_2.name)
+    expect(@product.operations.first.operation_associations.count).to eq(1)
+    expect(@product.operations.first.operation_associations.first.product_id).to eq(@product_2.id)
+  end
 end
