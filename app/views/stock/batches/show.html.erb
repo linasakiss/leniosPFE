@@ -102,6 +102,12 @@
           </dl>
       </div>
       <div class="col s6 hide-on-small-only">
+      <dl class="info-caption">
+        <dt class=""><%= @batch&.created_at ? @batch.created_at.strftime("%d %b %H:%M") : 'N/A' %></dt>
+        <dd><%= t('activerecord.attributes.batch.created_at') %></dd>
+      </dl>
+    </div>
+      <div class="col s6 hide-on-small-only">
         <dl class="info-caption">
           <dt class=""><%= @batch&.expiration_date || 'N/A' %></dt>
           <dd><%= t('activerecord.attributes.batch.expiration_date') %></dd>

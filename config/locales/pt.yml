@@ -61,6 +61,7 @@ pt:
       batch:
         QR_code: Código QR
         bar_code: Código de barras
+        created_at: Data de criação 
         expiration_date: Data de validade
         history: histórico
         locked_quantity: Quantidade alocada
