@@ -684,7 +684,7 @@ class Production < ApplicationRecord
   end
 
   def calculate_machine_cost
-    (machine.share_per_product || 0) * quantity
+    (machine.share_per_hour || 0) * duration
   end
 
   def operator_allocations_cost

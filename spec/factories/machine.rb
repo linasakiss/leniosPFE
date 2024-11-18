@@ -4,7 +4,7 @@ FactoryBot.define do
     f.reference { Faker::Invoice.creditor_reference }
     f.name { Faker::Name.unique.first_name }
     f.description { Faker::Company.catch_phrase }
-    f.share_per_product { Faker::Number.binary(digits: 4) }
+    f.share_per_hour { Faker::Number.binary(digits: 4) }
     f.connected { true }
     f.settings do
       {

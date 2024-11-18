@@ -30,8 +30,8 @@
     <div class="input-field" >
         <i class="material-icons prefix">attach_money</i>
 
-        <%= f.label :share_per_product %>
-        <%= f.number_field :share_per_product,min: 0, step: :any%>
+        <%= f.label :share_per_hour %>
+        <%= f.number_field :share_per_hour,min: 0, step: :any%>
                <span class="absolute inset-y-0 right-3 pr-2 flex items-center text-gray-600">
           <%= @current_company.settings['default_currency'] || 'TND' %>
         </span>

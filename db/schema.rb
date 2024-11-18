@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_11_01_134313) do
-
+ActiveRecord::Schema.define(version: 2024_11_14_160706) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -565,7 +564,7 @@ ActiveRecord::Schema.define(version: 2024_11_01_134313) do
     t.integer "default_scale_id"
     t.float "longitude"
     t.float "latitude"
-    t.float "share_per_product"
+    t.float "share_per_hour"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
@@ -608,8 +607,8 @@ ActiveRecord::Schema.define(version: 2024_11_01_134313) do
     t.boolean "control_value"
     t.string "frequency_type"
     t.float "duration"
-    t.integer "quantity"
-    t.integer "sample_quantity"
+    t.float "quantity"
+    t.float "sample_quantity"
     t.string "unit"
     t.bigint "operation_id"
     t.bigint "quality_defect_id"
