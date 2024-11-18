@@ -77,6 +77,10 @@ class Workorder < ApplicationRecord
     update_column(:data, data.merge(remaining_quantity: remaining))
   end
 
+  def current_iteration
+    Iteration.find(current_iteration_id) if current_iteration_id
+  end
+
   def self.mrp
     all.map do |wo|
       merged_hash = {}

@@ -52,44 +52,44 @@
           <%= link_to icon('add_circle_outline'), assign_next_iteration_manufacturing_workorder_path(@workorder), method: :patch, class: "btn-floating bg-green-500 m-4 pulse" %>      
         </div>
       <% end %>
-      <% end %>
-
-      <% if @current_company.features['stock_picking_view_feature'] && @current_company.workorder_iteration_feature == true%>
-      <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-2 mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
-      <%elsif @current_company.features['stock_picking_view_feature']%>
-      <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
-      <% end %>
-
-    </div>
-
-    <div class="panel-body">
-      <% if @scale %>
-        <div id="smart-scanner" class="input-field my-1">
-          <%= label_tag :smart_scan %>
-          <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view', data: { iteration_id: @workorder.current_iteration_id }, autofocus: true %>
-        </div>
-      <%else%>
-        <div id="smart-scanner" class="input-field my-1">
-          <%= label_tag :smart_scan %>
-          <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view_without_scale', autofocus: true %>
-        </div>
-      <% end %>
-      <div class="p-0" id="planning-panel">
-        <% if @workorder.product.default_bom&.associations&.count&.zero? %>
-          <%= component :alert do %>
-            <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product), class: 'blue-text' %>
-          <% end %>
-        <% else %>
-          <% @workorder.product.default_bom&.associations&.order(order: :asc)&.includes(component: { operations: { operations_machines: :machine } })&.order('products.is_semi_finished')&.each do |association| %>
-            <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
-          <% end %>
-        <% end %>
-      </div>
-
-    </div>
-    <% if @workorder.machine.present? %>
-      <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder.machine), data: { turbo: false }, class: 'btn btn-secondary mr-2 ml-2' %>
-    <% else %>
-      <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), production_board_path, data: { turbo: false }, class: 'btn btn-secondary mr-2 ml-2'%>
     <% end %>
+
+    <% if @current_company.features['stock_picking_view_feature'] && @current_company.workorder_iteration_feature == true%>
+    <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-2 mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
+    <%elsif @current_company.features['stock_picking_view_feature']%>
+    <%= link_to icon('precision_manufacturing'), create_automatic_from_workorder_stock_stock_pickings_path(workorder_id: @workorder.id), class: "btn-floating green ml-auto mt-2 mr-2 pr-2 tooltipped" , 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), method: :post %>
+    <% end %>
+
   </div>
+
+  <div class="panel-body">
+    <% if @scale %>
+      <div id="smart-scanner" class="input-field my-1">
+        <%= label_tag :smart_scan %>
+        <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view', data: { iteration_id: @workorder.current_iteration_id }, autofocus: true %>
+      </div>
+    <%else%>
+      <div id="smart-scanner" class="input-field my-1">
+        <%= label_tag :smart_scan %>
+        <%= text_field_tag :smart_scan, '', id: 'smart-scan-field-operator_view_without_scale', autofocus: true %>
+      </div>
+    <% end %>
+    <div class="p-0" id="planning-panel">
+      <% if @workorder.product.default_bom&.associations&.count&.zero? %>
+        <%= component :alert do %>
+          <%= t('manufacturing.workorders.workorder_extended.no_components') %> : <%= link_to @workorder.product.name, products_navigator_path(@workorder.product), class: 'blue-text' %>
+        <% end %>
+      <% else %>
+        <% @workorder.product.default_bom&.associations&.order(order: :asc)&.includes(component: { operations: { operations_machines: :machine } })&.order('products.is_semi_finished')&.each do |association| %>
+          <%= render 'manufacturing/workorders/workorder_component_inline', association: association, parent_workorder: @workorder %>
+        <% end %>
+      <% end %>
+    </div>
+
+  </div>
+  <% if @workorder.machine.present? %>
+    <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), operator_view_path(@workorder.machine), data: { turbo: false }, class: 'btn btn-secondary mr-2 ml-2' %>
+  <% else %>
+    <%= link_to t('manufacturing.workorders.production_operator_scanner.back'), production_board_path, data: { turbo: false }, class: 'btn btn-secondary mr-2 ml-2'%>
+  <% end %>
+</div>

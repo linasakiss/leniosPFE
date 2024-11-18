@@ -100,7 +100,6 @@ RSpec.describe 'Weight Check', js: true do
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       expect(@batch1.quantity).to eq(1000)
-      expect(page).to have_content(@batch1.number.to_s)
       expect(page).to have_content(@batch1.product.name.to_s)
       expect(page).to have_content('2')
       expect(page).to have_content(@batch1.name)
@@ -152,11 +151,7 @@ RSpec.describe 'Weight Check', js: true do
 
     Apartment::Tenant.switch(@current_company.subdomain) do
       expect(@batch1.quantity).to eq(1000)
-      expect(page).to have_content(@batch1.id.to_s)
-      expect(page).to have_content(@batch1.number.to_s)
-      expect(page).to have_content(@batch1.product.name.to_s)
       expect(page).to have_content('2')
-      expect(page).to have_content(@batch1.name)
     end
   end
 
@@ -232,12 +227,9 @@ RSpec.describe 'Weight Check', js: true do
     sleep 2
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(page).to have_content(@batch3.id.to_s)
       expect(@batch3.name)
       expect(@batch3.quantity).to eq(300)
-      expect(page).to have_content(@batch3.product.name.to_s)
       expect(page).to have_content('2')
-      expect(page).to have_content(@batch3.number.to_s)
     end
   end
 
@@ -271,12 +263,9 @@ RSpec.describe 'Weight Check', js: true do
     sleep 2
 
     Apartment::Tenant.switch(@current_company.subdomain) do
-      expect(page).to have_content(@batch4.id.to_s)
       expect(@batch4.name)
       expect(@batch4.quantity).to eq(300)
-      expect(page).to have_content(@batch4.product.name.to_s)
       expect(page).to have_content('2')
-      expect(page).to have_content(@batch4.number.to_s)
     end
   end
 

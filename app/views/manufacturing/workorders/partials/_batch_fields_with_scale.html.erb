@@ -6,24 +6,26 @@
   <% end %>
   <% available_batches = Batch.available.where(product_id: association.component.id) %>
   <% parent_workorder.allocated_products.where(iteration_id: @workorder.current_iteration_id).for_product(association.component.id).order(id: :asc).each do |allocated_product| %>
-    <div class="p-4 m-2 mr-8">
-      <%= form_with model: allocated_product, local: false, class: 'grid grid-cols-4 gap-4'  do |f| %>
-        <%= f.hidden_field :association_id, value: association.id %>
-        <%= f.hidden_field :workorder_id, value: parent_workorder.id %>
-        <%= f.hidden_field :product_id, value: association.component.id %>
-        <div class="col-span-2">
-          <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch') }, class: 'select2 browser-default w-full border-2 border-indigo-300' %>
-        </div>
-        <div>
-          <%= f.number_field :quantity, step: 'any' %>
-        </div>
-        <div>
-          <%= f.submit t('.update'), class: 'btn !bg-none bg-slate-300', remote: true %>
+    <% unless  @workorder.current_iteration.allocated_products.where(product_id: local_assigns[:association]&.component&.id).any? %>
+      <div class="p-4 m-2 mr-8">
+        <%= form_with model: allocated_product, local: false, class: 'grid grid-cols-4 gap-4'  do |f| %>
+          <%= f.hidden_field :association_id, value: association.id %>
+          <%= f.hidden_field :workorder_id, value: parent_workorder.id %>
+          <%= f.hidden_field :product_id, value: association.component.id %>
+          <div class="col-span-2">
+            <%= f.collection_select :batch_id, available_batches, :id, :name, { prompt: t('.select_batch') }, class: 'select2 browser-default w-full border-2 border-indigo-300' %>
+          </div>
+          <div>
+            <%= f.number_field :quantity, step: 'any' %>
+          </div>
+          <div>
+            <%= f.submit t('.update'), class: 'btn !bg-none bg-slate-300', remote: true %>
 
-          <%= link_to icon('delete_forever'), allocated_product_path(allocated_product, source: 'scanner'), method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2 ml-4", remote: true %>
-        </div>
-      <% end %>
-    </div>
+            <%= link_to icon('delete_forever'), allocated_product_path(allocated_product, source: 'scanner'), method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn-floating red accent-2 ml-4", remote: true %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
   <% end %>
   <div class="bg-gray-100 dark:bg-darkelement p-4 m-2 mr-8 hidden" id="batch-product-<%= association.component.id %>">
     <% if @allocated_product&.errors&.any? %>
