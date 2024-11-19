@@ -171,7 +171,7 @@ module Frontend
         association = Association.find_or_initialize_by(bom_id: bom.id, final_product_id: final_product.id, component_id: component.id)
         proportion = product['proportion'].to_f
         total_proportion = product['total_proportion'].to_f
-        association.proportion = if total_proportion.positive? && proportion.positive?  
+        association.proportion = if total_proportion.positive? && proportion.positive?
                                    proportion / total_proportion
                                  else
                                    0
