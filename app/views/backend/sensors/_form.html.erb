@@ -71,10 +71,17 @@
                             <%= f.label  :choose_a_sensor_type %>
                             <%= f.select(:sensor_type ,Energy::SENSOR_TYPES, selected: @sensor.sensor_type) %>
                         </div>
-                        <div class="input-field mt-6" >
-                            <i class="material-icons prefix">reorder</i>
-                            <%= f.label t('.unit'), class: 'active' %>
-                            <%= f.text_field :unit %>
+                        <div>
+                            <%= f.label  :choose_a_sensor_unit %>
+                            <%= f.select :unit, options_for_select([['kWh', 'kWh'], ['Wh', 'Wh']]), class: 'browser-default' %>
+                        </div>
+                        <br>
+                        <div class="flex items-center space-x-2">
+                        <%= f.label t('.cost_per_unit'), class: 'mr-2' %>
+                        <%= f.text_field :cost_per_unit, value: @sensor.cost_per_unit, step: :any, min: 0, class: 'border rounded px-2 py-1' %>
+                        <span class="text-gray-600">
+                            <%= @current_company.default_currency || 'TND' %>
+                        </span>
                         </div>
                     <% else %>
                         <div class="input-field mt-6" >
@@ -82,7 +89,6 @@
                             <%= f.label t('.unit'), class: 'active' %>
                             <%= f.text_field :unit %>
                         </div>
-                        
                     <% end %>
 
                     

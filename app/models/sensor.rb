@@ -5,6 +5,7 @@ class Sensor < ApplicationRecord
 
   TYPES = %w[Sensor Counter Flow Energy].freeze
   SENSOR_TYPES = %w[general good_parts bad_parts all].freeze
+  scope :by_type, ->(type) { where(type: type) }
 
   belongs_to :machine
   has_many :alerts, as: :alertable, dependent: :nullify, inverse_of: :alertable
@@ -22,6 +23,7 @@ class Sensor < ApplicationRecord
 
   store_attributes :configs do
     unit String, default: ''
+    cost_per_unit Float, default: 0
   end
 
   def check_alerts_and_notify(value, timestamp)

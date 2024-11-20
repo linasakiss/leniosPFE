@@ -1650,6 +1650,7 @@ de:
         add_sensor: Sensor hinzufügen
         cancel: Stornieren
         conversion_coefficient: Konvertierungskoeffizient
+        cost_per_unit: Kosten pro Einheit
         counter_sensor_id: Counter
         downtime_deadband: Toten Banden in der Stoppzeit
         reference: Referenz

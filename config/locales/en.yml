@@ -1650,6 +1650,7 @@ en:
         add_sensor: Add sensor
         cancel: Cancel
         conversion_coefficient: Conversion coefficient
+        cost_per_unit: Cost per unit
         counter_sensor_id: Counter sensor
         downtime_deadband: Downtime deadband
         reference: Reference

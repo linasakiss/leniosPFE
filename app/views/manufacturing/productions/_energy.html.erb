@@ -9,12 +9,14 @@
     <%= component :info_caption, attribute: t('.consumed_electricity_cost'), value: "#{@production.consumed_electricity_cost} #{current_company.settings['default_currency'] || 'TND'}" if controller_name == 'productions' && action_name == 'show' %>
 
     <br><br>
-    <% @sorted_energy_consumptions_datapoints&.each do |name, datapoints| %>
-      <span class="text-2xl"> <%= formatted_number(datapoints&.map { |_key, value| value }.sum.round(3)) %> </span>
+    <% @sorted_energy_consumptions_datapoints&.values.each do |energy| %>
+    <%energy.each do |name,datapoints|%>
+      <span class="text-2xl"> <%= formatted_number(datapoints&.sum{|datapoint| datapoint[1]}.round(3)) %> </span>
       <%= datapoints[0][2] if datapoints[0] %>
       <br>
       <br>
       <%= area_chart datapoints, title: name.capitalize, height: '250px', points: false, discrete: true %>
+    <% end %>
     <br>
     <br>
     <br>

@@ -1650,6 +1650,7 @@ pt:
         add_sensor: Adicionar sensor
         cancel: Cancelar
         conversion_coefficient: Coeficiente de conversão
+        cost_per_unit: Custo por unidade
         counter_sensor_id: Counter
         downtime_deadband: Bandas mortas em tempo de parada
         reference: Referência

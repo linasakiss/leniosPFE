@@ -530,33 +530,50 @@ class Production < ApplicationRecord
     current_company = Company.find_by(subdomain: Apartment::Tenant.current)
     return unless current_company.connected_factory
 
+    energies_cost = {}
+    energies_consumption = {}
     ot_energy = Timeseries::OtEnergy.new(current_company.subdomain)
-    energy_datapoints = ot_energy.where_consommation(date - duration.hours, date, machine_id: machine_id)&.group_by { |point| point['name'] }
-    sorted_energy_datapoints = energy_datapoints&.each_with_object({}) do |object, hash|
-      hash[object[0]] = object[1].map { |energy_datapoint| [Time.zone.parse(energy_datapoint['_time']).to_s, energy_datapoint['_value'], energy_datapoint['unit']] }.sort_by { |timestamp, _value| timestamp }
-    end
-    unit = 'wh'
-    if current_company.energy_data_unit == 'kWh'
-      sorted_energy_datapoints = sorted_energy_datapoints.transform_values do |values|
-        values.map { |value| [value[0], value[1] / 1000.0, 'kWh'] }
+
+    machine.sensors.by_type('Energy').each do |sensor|
+      energy_datapoints = ot_energy.where_consommation(date - duration.hours, date, sensor_id: sensor.id)&.group_by { |point| point['name'] }
+
+      sorted_energy_datapoints = energy_datapoints&.each_with_object({}) do |(key, points), hash|
+        hash[key] = points.map { |datapoint| [Time.zone.parse(datapoint['_time']).to_s, datapoint['_value'], datapoint['unit']] }.sort_by { |timestamp, _| timestamp }
       end
-      unit = 'kWh'
+      # Determine unit conversion factor
+      unit_conversion = if sensor.unit == 'kWh' || (sensor.unit.blank? && current_company.energy_data_unit == 'kWh')
+                          1
+                        else
+                          1000 # For Wh to kWh conversion
+                        end
+
+      # Calculate consumption in kWh
+      converted_datapoints = sorted_energy_datapoints&.transform_values do |values|
+        values.map { |value| [value[0], value[1] / unit_conversion, 'kWh'] }
+      end
+      # Set consumption values with calculated differences
+      energies_consumption[sensor.reference] = converted_datapoints&.each_with_object({}) do |(key, values), hash|
+        hash[key] = values.each_with_index.map do |datapoint, index|
+          next if index.zero?
+
+          diff = values[index][1] - values[index - 1][1]
+          [datapoint[0], diff >= 0 ? diff : values[index][1], datapoint[2]]
+        end.compact
+      end
+
+      energies_cost[sensor.reference] = energies_consumption[sensor.reference].sum do |data_point|
+        energy_data = data_point[1]
+
+        total_energy = energy_data.sum { |point| point[1] || 0 } * (sensor.cost_per_unit || current_company.energy_kwh_cost)
+
+        total_energy
+      end
     end
-    update_column(:consumed_electricity_unit, unit)
-    sorted_energy_datapoints&.each_with_object({}) do |object, hash|
-      hash[object[0]] = object[1].each_with_index.map do |energy_datapoint, index|
-        if index.zero?
-          nil
-        else
-          diff = object[1][index][1] - object[1][index - 1][1]
-          if diff >= 0
-            [energy_datapoint[0], diff, energy_datapoint[2]]
-          else
-            [energy_datapoint[0], object[1][index][1], energy_datapoint[2]]
-          end
-        end
-      end.compact
-    end
+    # Update columns with calculated costs and units
+    total_cost = energies_cost.values.sum
+    update_column(:consumed_electricity_cost, total_cost)
+    update_column(:consumed_electricity_unit, 'kWh')
+    energies_consumption
   end
 
   def save_consumed_electricity
@@ -564,17 +581,14 @@ class Production < ApplicationRecord
     return unless current_company.connected_factory
 
     consumed_electricity ||= 0
-    calculate_consumed_electricity&.each do |_name, datapoints|
-      consumed_electricity += datapoints.map { |_key, value| value }.sum.round(3)
+
+    calculate_consumed_electricity&.values&.each do |data|
+      data.each do |_name, datapoints|
+        consumed_electricity += datapoints.map { |_key, value| value }.sum.round(3)
+      end
     end
-    consumed_electricity_cost = if consumed_electricity_unit == 'kWh'
-                                  consumed_electricity * current_company.settings['energy_kwh_cost']
-                                else
-                                  (consumed_electricity / 1000.0) * current_company.settings['energy_kwh_cost']
-                                end
     update_columns(
-      consumed_electricity: consumed_electricity,
-      consumed_electricity_cost: consumed_electricity_cost
+      consumed_electricity: consumed_electricity
     )
   end
 

@@ -89,7 +89,7 @@ module Backend
       when 'Flow'
         params.require(:flow).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :conversion_coefficient, :counter_sensor_id, :downtime_deadband)
       when 'Energy'
-        params.require(:energy).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :unit)
+        params.require(:energy).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :unit, :cost_per_unit)
       else
         # Default permitted attributes for the parent class
         params.require(:sensor).permit(:name, :reference, :machine_id, :uuid, :type, :sensor_type, :status, :unit)
