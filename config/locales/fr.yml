@@ -61,7 +61,7 @@ fr:
       batch:
         QR_code: Code QR
         bar_code: Code à Barre
-        created_at: Date de création 
+        created_at: Date de création
         expiration_date: Date d'expiration
         history: History
         locked_quantity: Qté Allouée
@@ -951,6 +951,7 @@ fr:
         index: Catégories de temps d'arrêt
       downtime_issues:
         edit: Modifier
+        import_downtime_issues: Importer Types d’arrêt
         index: Liste des types d'arrêt
         new: Nouveau
       edit: Modifier
@@ -1235,6 +1236,7 @@ fr:
         confirmation_message: Êtes-vous sûre de vouloir supprimer cette Catégorie?
         delete: Supprimer
         edit: Modifier
+        import_downtime_issues: Importer Types d’arrêt
         no_downtime_issue_found: Aucun Type d’arrêt Trouvé
         panel_heading: Liste des Types d'arrêt
       machine_nested:
@@ -2470,6 +2472,8 @@ fr:
         Terms_of_service: Condition d'utilisation
         apply_for_bivision: Déposer une demande pour utiliser
         bivision_power: Vos premiers pas vers l'industrie 4.0
+  import_downtime_issues:
+    title: Title
   importers:
     customers_import:
       load_imported_customers:
@@ -2653,6 +2657,10 @@ fr:
         no_downtime_issues: Aucun type d'arrêt pour cette catégorie de temps d'arrêt
       update:
         notice: La catégorie de temps d'arrêt a été mise à jour
+    downtime_issues_import:
+      new:
+        back: Back
+        import: Import
     downtimes:
       create:
         notice: Temps d'arrêt a été ajouté avec succès

@@ -61,7 +61,7 @@ de:
       batch:
         QR_code: QR-Code
         bar_code: Bar-Code
-        created_at: Datum der Erstellung 
+        created_at: Datum der Erstellung
         expiration_date: Ablaufdatum
         history: Geschichte
         locked_quantity: Zugeordnete Menge
@@ -951,6 +951,7 @@ de:
         index: Ausfallzeitkategorien
       downtime_issues:
         edit: Bearbeiten
+        import_downtime_issues: Import downtime issues
         index: Liste der Ursachen für Ausfallzeit
         new: Neu
       edit: Bearbeiten
@@ -1235,6 +1236,7 @@ de:
         confirmation_message: Wollen Sie diese Ursache für eine Ausfallzeit definitiv löschen?
         delete: Löschen
         edit: Bearbeiten
+        import_downtime_issues: Import downtime issues
         no_downtime_issue_found: Keine Ursache für Ausfallzeit hinterlegt.
         panel_heading: Liste der Ursache für Ausfallzeit
       machine_nested:
@@ -2470,6 +2472,8 @@ de:
         Terms_of_service: Nutzungsbedingungen
         apply_for_bivision: Senden Sie eine Anfrage, um die Platfrom zu nutzen
         bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
+  import_downtime_issues:
+    title: Title
   importers:
     customers_import:
       load_imported_customers:
@@ -2653,6 +2657,10 @@ de:
         no_downtime_issues: Keine Ausfallzeitprobleme für diese Ausfallzeitkategorie
       update:
         notice: Die Ausfallzeitkategorie wurde aktualisiert
+    downtime_issues_import:
+      new:
+        back: Back
+        import: Import
     downtimes:
       create:
         notice: Ausfallzeit wurde erfolgreich hinzugefügt

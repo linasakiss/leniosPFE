@@ -951,6 +951,7 @@ en:
         index: Downtime Categories
       downtime_issues:
         edit: Edit
+        import_downtime_issues: Probleme mit Ausfallzeiten beim Import
         index: List of Downtime Issues
         new: New
       edit: Edit
@@ -1235,6 +1236,7 @@ en:
         confirmation_message: Are you sure you want to delete this Category?
         delete: Delete
         edit: Edit
+        import_downtime_issues: Probleme mit Ausfallzeiten beim Import
         no_downtime_issue_found: No Downtime Issue Found
         panel_heading: List of Downtime Issues
       machine_nested:
@@ -2470,6 +2472,8 @@ en:
         Terms_of_service: Terms of use
         apply_for_bivision: Apply to use
         bivision_power: Your first steps towards Industry 4.0
+  import_downtime_issues:
+    title: Title
   importers:
     customers_import:
       load_imported_customers:
@@ -2653,6 +2657,10 @@ en:
         no_downtime_issues: No downtime Issues for this Dowtime Category
       update:
         notice: The Downtime Category has been updated
+    downtime_issues_import:
+      new:
+        back: Back
+        import: Import
     downtimes:
       create:
         notice: Downtime successfully added

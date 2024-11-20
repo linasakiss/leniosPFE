@@ -61,7 +61,7 @@ pt:
       batch:
         QR_code: Código QR
         bar_code: Código de barras
-        created_at: Data de criação 
+        created_at: Data de criação
         expiration_date: Data de validade
         history: histórico
         locked_quantity: Quantidade alocada
@@ -951,6 +951,7 @@ pt:
         index: Categorias de tempo de inatividade
       downtime_issues:
         edit: Editar
+        import_downtime_issues: Problemas de inatividade de importação
         index: Lista de tipos de parada
         new: Novo
       edit: Editar
@@ -1235,6 +1236,7 @@ pt:
         confirmation_message: Tem certeza de que deseja excluir esta categoria?
         delete: Deletar
         edit: Editar
+        import_downtime_issues: Problemas de inatividade de importação
         no_downtime_issue_found: Nenhum tipo de parada encontrado
         panel_heading: Lista de tipos de parada
       machine_nested:
@@ -2470,6 +2472,8 @@ pt:
         Terms_of_service: Termos de uso
         apply_for_bivision: Aplicar para usar
         bivision_power: Seus primeiros passos para a Indústria 4.0
+  import_downtime_issues:
+    title: Title
   importers:
     customers_import:
       load_imported_customers:
@@ -2653,6 +2657,10 @@ pt:
         no_downtime_issues: Sem problemas de tempo de inatividade para esta categoria de tempo de inatividade
       update:
         notice: A categoria de tempo de inatividade foi atualizada
+    downtime_issues_import:
+      new:
+        back: Back
+        import: Import
     downtimes:
       create:
         notice: Tempo de inatividade adicionado com sucesso
