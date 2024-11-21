@@ -78,6 +78,23 @@ RSpec.describe 'Operator View', type: :system, js: true do
     end
   end
 
+  it 'enables me to add global production' do
+    seed_workorders(product_id: @product.id, machine: @machine, status: 1)
+    visit operator_view_path(@machine.id)
+    find('#add_global_production').click
+    select @user.full_name, from: 'production_user_id'
+    fill_in 'duration_hours', with: '2'
+    fill_in 'production[sub_productions_attributes][0][quantity]', with: '20'
+    fill_in 'production[sub_productions_attributes][1][quantity]', with: '30'
+    find('.create-prod').click
+    expect(page).to have_text('La production globale a été ajoutée avec succès')
+    visit '/productions/1'
+    expect(page).to have_text(@workorder.product.name)
+    expect(page).to have_text(@workorder1.product.name)
+    expect(page).to have_text('20')
+    expect(page).to have_text('30')
+  end
+
   it 'enable user to create production with total_weight' do
     visit operator_view_path(@machine.id)
 

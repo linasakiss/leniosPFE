@@ -124,7 +124,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     within "##{dom_id(@product)}" do
       click_on '+ Opération'
-      click_on 'Machine'
+      click_on 'Production'
     end
 
     fill_in 'operation[name]', with: 'operation 1'
@@ -203,7 +203,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     within "##{dom_id(@product)}" do
       click_on '+ Opération'
-      click_on 'Machine'
+      click_on 'Production'
     end
 
     fill_in 'operation[name]', with: 'operation 1'

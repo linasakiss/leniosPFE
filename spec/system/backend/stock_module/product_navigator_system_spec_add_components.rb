@@ -18,7 +18,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     visit '/articles/overview'
     click_on @product.name
 
-    click_on 'Nomenclature'
+    click_on 'Process'
     find('#product-structure-trigger').click
     click_on 'Créer une nouvelle nomenclature'
     fill_in 'bom[name]', with: 'Bom 1'

@@ -102,7 +102,7 @@ RSpec.describe 'Weight Check', js: true do
       expect(@batch1.quantity).to eq(1000)
       expect(page).to have_content(@batch1.product.name.to_s)
       expect(page).to have_content('2')
-      expect(page).to have_content(@batch1.name)
+      expect(page).to have_content(@batch1.name.squish)
     end
   end
 

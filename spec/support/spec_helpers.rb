@@ -440,6 +440,13 @@ module SpecHelpers
     end
   end
 
+  def seed_workorders(params = {})
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @workorder = create(:workorder, params)
+      @workorder1 = create(:workorder, params)
+    end
+  end
+
   def seed_batch
     Apartment::Tenant.switch(@current_company.subdomain) do
       @batch = create(:batch)

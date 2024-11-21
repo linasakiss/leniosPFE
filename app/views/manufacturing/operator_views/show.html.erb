@@ -66,6 +66,9 @@
                 </div>
               </div>
             <% end %>
+            <% if @can_add_global_production %>
+              <%= link_to icon('add', 'vertical-mid-align')+ ' ' + t('.add_production'), new_global_production_operator_view_path(@machine), class: 'btn btn-small green accent-4 w-72  sm:w-80 waves-effect waves-light', id:'add_global_production' %>
+            <% end %>
             <% if @can_add_chrono_downtime %>
               <%= link_to icon('timer', 'vertical-mid-align'), @downtimes_form_path, class: 'btn-floating red accent-2 waves-effect waves-light mr-2' %>
             <% end %>

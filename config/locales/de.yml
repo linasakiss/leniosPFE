@@ -2853,6 +2853,7 @@ de:
       show:
         active_downtime: Dauer der aktiven Ausfallzeit
         add_downtime: " Ausfallzeit hinzufügen"
+        add_production: Globale Produktion hinzufügen
         close: Schließen
         in_production: In Produktion
         new: Hinzufügen

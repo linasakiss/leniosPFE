@@ -10,7 +10,7 @@ class InventoryItem < ApplicationRecord
   end
 
   def difference_previous_async
-    quantity - theoretical_stock_previous_async
+    quantity - theoretical_stock_previous_async if theoretical_stock_previous_async
   end
 
   def difference
@@ -22,7 +22,7 @@ class InventoryItem < ApplicationRecord
   end
 
   def theoretical_stock_previous_async
-    @theoretical_stock_previous_async = ((actual_warehouse_qauntity * 100) / balance_accuracy).ceil
+    @theoretical_stock_previous_async = ((actual_warehouse_qauntity * 100) / balance_accuracy).ceil if balance_accuracy
   end
 
   private

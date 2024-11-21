@@ -26,8 +26,8 @@ RSpec.describe 'Operation Control Quality Management', type: :system, js: true d
     click_button 'commit'
 
     expect(page).to have_text(@operation_quality_control_value.quality_defect.name)
-    expect(page).to have_text('5 kg / 10')
-    expect(page).to have_text('6 / 2h 0m')
+    expect(page).to have_text('5.0 kg / 10.0')
+    expect(page).to have_text('6.0 / 2h 0m')
     expect(page).to have_text('Total 1')
     click_on 'visibility', match: :first
 

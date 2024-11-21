@@ -24,14 +24,14 @@ RSpec.describe 'Products management', type: :system, js: true do
 
   it 'enables me to clone bom' do
     visit "/articles/#{@product.id}"
-    click_on 'Nomenclature'
+    click_on 'Process'
 
     click_on 'content_copy'
     find('#bom_clone_product_id').select @product.name
     find('#bom_clone_bom_id').select @bom.name
 
     click_button 'Cloner'
-    click_on 'Nomenclature'
+    click_on 'Process'
     find('#bom_id').select "clone - #{@bom.name}"
 
     expect(page).to have_text(@operation.name)

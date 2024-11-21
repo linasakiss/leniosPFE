@@ -15,7 +15,7 @@ RSpec.describe 'Boms', type: :system, js: true do
   it 'enables me to see status Boms active default' do
     Apartment::Tenant.switch!(@current_company.subdomain)
     visit "/products/#{@product.id}"
-    click_on 'Nomenclature'
+    click_on 'Process'
 
     find('#bom_id').select @bom.name
 
@@ -29,7 +29,7 @@ RSpec.describe 'Boms', type: :system, js: true do
     Apartment::Tenant.switch!(@current_company.subdomain)
     @bom.update(status: :draft)
     visit "/products/#{@product.id}"
-    click_on 'Nomenclature'
+    click_on 'Process'
 
     find('#bom_id').select @bom.name
 
@@ -43,7 +43,7 @@ RSpec.describe 'Boms', type: :system, js: true do
     Apartment::Tenant.switch!(@current_company.subdomain)
     @bom.update(status: :active)
     visit "/products/#{@product.id}"
-    click_on 'Nomenclature'
+    click_on 'Process'
 
     find('#bom_id').select @bom.name
 

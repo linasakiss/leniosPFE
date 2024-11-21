@@ -2790,7 +2790,7 @@ fr:
         stop: Reprise de Production
       global_production_form:
         add_new_production_report: Ajouter un nouveau rapport de production
-        add_production: Ajouter unde production
+        add_production: Ajouter une production
         back: Retour
         choose_collaborator: Choisir Opérateur / Équipe
         custom_properties: Propriétés personnalisées
@@ -2853,6 +2853,7 @@ fr:
       show:
         active_downtime: Durée du temps d'arrêt actif
         add_downtime: " Ajouter un arrêt"
+        add_production: Ajouter production global
         close: Fermer
         in_production: En Production
         new: Ajouter

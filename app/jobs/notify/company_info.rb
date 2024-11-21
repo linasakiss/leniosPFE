@@ -75,6 +75,7 @@ module Notify
         semi_finished_products: get_weekly_details(Product, is_semi_finished: true),
         components: get_weekly_details(Product, is_component: true),
         downtimes: get_weekly_details(Downtime),
+        products: get_weekly_details(Product),
         productions: get_weekly_details(Production),
         pending_workorders: get_weekly_details(Workorder, status: 'pending'),
         production_workorders: get_weekly_details(Workorder, status: 'production'),

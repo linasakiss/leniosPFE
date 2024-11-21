@@ -2853,6 +2853,7 @@ pt:
       show:
         active_downtime: Duração do tempo de inatividade ativo
         add_downtime: " Adicionar uma parada"
+        add_production: Adicionar produção global
         close: Perto
         in_production: Em produção
         new: Adicionar

@@ -72,7 +72,7 @@ RSpec.describe 'Products management', type: :system, js: true do
     Apartment::Tenant.switch!(@current_company.subdomain)
     visit "/products/#{@product.id}"
 
-    click_on 'Nomenclature'
+    click_on 'Process'
     find('#product-structure-trigger').click
 
     find('a.modal-trigger').click

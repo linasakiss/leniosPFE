@@ -24,7 +24,7 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
     click_on 'add'
 
     select_element = find('#batch-select')
-    select_element.select(@batch.name)
+    select_element.select(@batch.name.squish)
 
     click_on 'commit'
     expect(page).to have_content(@product.name)
@@ -33,7 +33,7 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
     click_on 'edit'
 
     select_element = find('#batch-select')
-    select_element.select(@batch.name)
+    select_element.select(@batch.name.squish)
     click_on 'commit'
 
     # Batch 1

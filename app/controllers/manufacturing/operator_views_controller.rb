@@ -110,6 +110,7 @@ module Manufacturing
 
       @can_add_chrono_downtime = @machine.add_chrono_downtime
       @can_add_downtime = @machine.add_downtime
+      @can_add_global_production = @machine.add_global_production && @machine.workorders.in_production.count >= 2
 
       @new_downtime_category_path = lambda do |downtime_category_id|
         new_downtime_category_downtime_path(downtime_category_id, machine_id: @machine.id, origin_path: operator_view_path(@machine))
