@@ -1216,12 +1216,15 @@ de:
       header:
         delete: LÖSCHEN
         download: Herunterladen
+        visibility: Sichtbarkeit
       index:
         add_document: Dokument hinzufügen
         panel_heading: Liste der Dokumente
       new:
         link: Zurück
         panel_heading: Dokument hinzufügen
+      preview_document_pdf:
+        no_file_attached: Keine Datei angehängt
     downtime_issues:
       create:
         notice: Ursache für Ausfallzeit wurde erfolgreich erstellt

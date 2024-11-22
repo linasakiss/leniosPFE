@@ -1,13 +1,25 @@
 <tr style="border-left: 5px">
-    <td class = "m-auto flex items-center">
-        <div class="grow">
+    <td class="m-auto flex items-center">
+      <div class="grow">
         <%= document.title %>
-        </div>
-    </td> 
-    <td>
-        <%= link_to icon('download'), rails_blob_url(document.file, disposition: "attachment"), class: "btn-floating blue accent-2" %>
-    </td>        
-    <td>
-        <%= link_to icon('delete'), document_category_document_path(@category, document), method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+      </div>
     </td>
-</tr>
+    <td>
+        <%= link_to icon('visibility'),preview_document_pdf_document_category_document_path(@category, document), 
+                    class: "modal-trigger btn-floating btn-small waves-effect waves-light light-green",
+                    "data-target": "preview_document_pdf_modal_#{document.id}" %>
+      </td>
+    <td>
+      <%= link_to icon('download'), rails_blob_url(document.file, disposition: "attachment"),
+                  class: "btn-floating btn-small waves-effect waves-light light-green" %>
+    </td>
+    <td>
+      <%= link_to icon('delete'), document_category_document_path(@category, document),
+                  method: :delete, data: { confirm: t('.confirmation_message') },
+                  class: "btn-floating btn-small waves-effect waves-light red accent-2" %>
+    </td>
+  </tr>
+  
+<div id="preview_document_pdf_modal_<%= document.id %>" class="modal">
+    <%= render 'preview_document_pdf', document: document %>
+</div> 

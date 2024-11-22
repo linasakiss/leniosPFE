@@ -1216,12 +1216,15 @@ pt:
       header:
         delete: EXCLUIR
         download: Download
+        visibility: visibilidade
       index:
         add_document: Adicionar documento
         panel_heading: Lista de documentos
       new:
         link: Retornar
         panel_heading: Adicionar documento
+      preview_document_pdf:
+        no_file_attached: Nenhum ficheiro anexado
     downtime_issues:
       create:
         notice: O tipo de parada foi criado com sucesso

@@ -272,7 +272,11 @@ Rails.application.routes.draw do
         member { get :quality_defect_type }
       end
       resources :document_categories do
-        resources :documents
+        resources :documents do
+          member do
+            get 'preview_document_pdf'
+          end
+        end
       end
       resources :downtime_issues
       resources :custom_properties

@@ -1,0 +1,9 @@
+  <div class="row modal-content">
+    <% if document.file.attached? %>
+      <iframe id="modal-iframe-<%= document.id %>" class="border rounded" width="100%" style="height: 75vh"
+              src="<%= url_for(document.file) %>">
+      </iframe>
+    <% else %>
+      <p><%= t('.no_file_attached', default: 'No file attached to this document.') %></p>
+    <% end %>
+  </div>

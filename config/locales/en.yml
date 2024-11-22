@@ -1216,12 +1216,15 @@ en:
       header:
         delete: Delete
         download: Download
+        visibility: Visibility
       index:
         add_document: Add document
         panel_heading: List of documents
       new:
         link: Return
         panel_heading: Add document
+      preview_document_pdf:
+        no_file_attached: No file attached
     downtime_issues:
       create:
         notice: The Downtime Issue was successfully created

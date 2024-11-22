@@ -32,6 +32,8 @@ module Backend
       end
     end
 
+    def preview_document_pdf; end
+
     private
 
     def set_document_category

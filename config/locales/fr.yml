@@ -1216,12 +1216,15 @@ fr:
       header:
         delete: Supprimer
         download: Télécharger
+        visibility: Visibilité
       index:
         add_document: Ajouter un document
         panel_heading: Liste des documents
       new:
         link: Retour
         panel_heading: Ajouter un document
+      preview_document_pdf:
+        no_file_attached: Pas de fichier joint
     downtime_issues:
       create:
         notice: Le type d’arrêt a été créé avec succès
