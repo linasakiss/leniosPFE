@@ -232,6 +232,7 @@ de:
       operation:
         control_types:
           select_a_control_type: Ein Steuerungstyp auswählen
+        duration: Dauer
         operation_name: Name der Operation
         quantity: Menge
         related_product: Zugehöriges Produkt
@@ -2054,9 +2055,12 @@ de:
           all_operators: Alle Betreiber
           all_products: Alle Produkte
           close: Schließen
+          duration_sum_per_operation: Dauer pro Vorgang (in H)
+          duration_sum_per_operation_h: Dauer pro Vorgang (in H)
           no_data: Keine Daten
           quantity_produced_per_operation: Produzierte Menge pro Vorgang
-          total_quantite: Gesamtmenge
+          quantity_produced_per_operation_pcs: Produzierte Menge pro Vorgang (in Stück)
+          total: Gesamt
         operation_productions:
           close: Schließen
       product_categories:
