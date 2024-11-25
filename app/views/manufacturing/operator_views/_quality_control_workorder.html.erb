@@ -85,7 +85,7 @@
             <%= t('.total') %><%= @value_count[workorder.id][item.quality_defect.id] %>
           </div>
           <div class="input-field ">
-            <%= quality_check_field.submit "submit", class: 'btn' %>
+            <%= quality_check_field.submit "submit", class: 'btn', data: { turbo: false } %>
           </div>
           <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
           <%= quality_check_field.hidden_field :checkable_id, value: workorder.id %>
