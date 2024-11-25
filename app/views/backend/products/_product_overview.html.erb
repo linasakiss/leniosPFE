@@ -28,7 +28,7 @@
         <% if user_has_role_admin? %>
           <div class="col s12">
             <%= turbo_frame_tag "new_bom-#{@product.id}", data: { controller: 'navigate' } do %>
-              <div class="panel mt-1 p-2 flex justify-between">
+              <div class="panel mt-1 p-2 grid grid-cols-2 justify-between">
                 <% @bom = @product.default_bom || @product.boms.undeleted_bom.first if @bom.nil? %>
                 <div>
                   <%= select_tag 'bom_id', options_from_collection_for_select(@product.boms.undeleted_bom.order(:created_at), :id, :name, @bom&.id ), prompt: false, class: 'browser-default', data: { action: 'change->navigate#to', url: products_navigator_path(@product), param_key: 'bom_id' } if @product.boms.undeleted_bom.any?%>
@@ -37,11 +37,15 @@
                 </div>
                 <% if @bom %>
                   <div class="col s12">
-                    <div class="status <%= @bom&.status %>"><%= t("activerecord.attributes.bom.status.#{@bom&.status}") %></div>
+                    <div class="flex right">
+                      <div class="status <%= @bom&.status %>"><%= t("activerecord.attributes.bom.status.#{@bom&.status}") %></div>
+                      <div>
+                        <a class="ml-4 dropdown-trigger cursor-pointer" href="#" data-target="dropdown-menu" >
+                          <i class="material-icons ">more_vert</i>
+                        </a>
+                      </div>
+                    </div>
                   </div>
-                  <a class="dropdown-trigger cursor-pointer" href="#" data-target="dropdown-menu" >
-                    <i class="material-icons ">more_vert</i>
-                  </a>
                   <ul id="dropdown-menu" class="dropdown-content bg-white !w-auto z-10 dropdown-menu-hidden divide-y whitespace-nowrap">
                     <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.edit'), edit_product_bom_path(@product, @bom), 'data-turbo-frame': "new_bom-#{@product.id}" %> </li>
                     <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"> <%= link_to t('.delete'), product_bom_path(@product, @bom), method: :delete, data: { confirm: t('.confirm_delete') } %> </li>

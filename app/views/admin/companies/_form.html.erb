@@ -122,6 +122,45 @@
       </div>
     </div>
 
+    <% if @company.receive_weekly_mails %>
+    <ul class="collapsible">
+      <li>
+        <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.mail_preferences') %></div>
+        <div class="collapsible-body">
+        <div class="panel">
+          <div class="panel-heading">
+            <h4><%= t('activerecord.attributes.company.mail_settings') %></h4>
+          </div>
+          <div class="panel-body">
+            <div class="grid grid-cols-3">
+              <label>
+                <%= f.check_box :production %>
+                <span><b><%= f.label :production, t('activerecord.attributes.company.production_module') %></b></span>
+              </label>
+              <label>
+                <%= f.check_box :stock%>
+                <span><b><%= f.label :stock, t('activerecord.attributes.company.stock_module') %></b></span>
+              </label>
+              <label>
+                <%= f.check_box :iot %>
+                <span><b><%= f.label :iot, t('activerecord.attributes.company.iot_module') %></b></span>
+              </label>
+              <label>
+                <%= f.check_box :supply %>
+                <span><b><%= f.label :supply, t('activerecord.attributes.company.supply_module') %></b></span>
+              </label>
+              <label>
+                <%= f.check_box :orders %>
+                <span><b><%= f.label :orders, t('activerecord.attributes.company.orders_module') %></b></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        </div>
+      </li>
+    </ul>
+    <% end %>
+
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>

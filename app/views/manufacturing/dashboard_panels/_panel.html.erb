@@ -14,7 +14,7 @@
       </div>
     <% end %>
   </div>
-  <div class="panel-body !pt-0">    
+  <div class="panel-body !pt-0">
     <%= render_async public_send(panel.path, params.permit(:since, :till, :current).merge(title: panel.title, machine_id: @machine.id)), interval: panel.interval %>
   </div>
 </div>

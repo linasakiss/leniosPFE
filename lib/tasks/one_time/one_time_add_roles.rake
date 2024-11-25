@@ -5,7 +5,7 @@ namespace :roles do
   task assign_adminitrators_to_company_users: :environment do
     Company.all.each do |company|
       Apartment::Tenant.switch(company.subdomain) do
-        User.all.each do |user|
+        User.undeleted_user.all.each do |user|
           user.add_role(:administrator)
         end
       end

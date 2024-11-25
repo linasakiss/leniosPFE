@@ -110,7 +110,7 @@ module OT
           workorder = Workorder.where(machine_id: @machine)[0]
           @last_production = Production.create!(
             workorder_id: workorder.id,
-            user_id: User.first,
+            user_id: User.undeleted_user.first,
             product_id: workorder.product_id,
             number: Production.number_from_id,
             date: @last_production_date,

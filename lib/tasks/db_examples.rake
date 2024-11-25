@@ -145,8 +145,8 @@ namespace :db_examples do
 
       ap '------------Creating  Productions------------'
 
-      production = Production.find_or_create_by(quantity: 5, duration: 3, product_id: prod.id, user_id: User.all.first.id, order_id: order.id, machine_id: machine_wood.id, date: Time.zone.now, defective_quantity: 1, workorder_id: w.id)
-      production2 = Production.find_or_create_by(quantity: 10, duration: 4, product_id: prod2.id, user_id: User.all.first.id, order_id: order2.id, machine_id: steel_machine.id, date: Time.zone.now, defective_quantity: 2, workorder_id: w2.id)
+      production = Production.find_or_create_by(quantity: 5, duration: 3, product_id: prod.id, user_id: User.undeleted_user.all.first.id, order_id: order.id, machine_id: machine_wood.id, date: Time.zone.now, defective_quantity: 1, workorder_id: w.id)
+      production2 = Production.find_or_create_by(quantity: 10, duration: 4, product_id: prod2.id, user_id: User.undeleted_user.all.first.id, order_id: order2.id, machine_id: steel_machine.id, date: Time.zone.now, defective_quantity: 2, workorder_id: w2.id)
       ap production
       ap production2
     end

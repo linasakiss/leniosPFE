@@ -33,7 +33,7 @@ RSpec.describe 'Boms', type: :system, js: true do
 
     find('#bom_id').select @bom.name
 
-    click_on 'Activer Nomenclature'
+    click_on 'Activer Process'
 
     expect(@bom.status).to eq('draft')
     expect(page).to have_text('Active')
@@ -47,9 +47,9 @@ RSpec.describe 'Boms', type: :system, js: true do
 
     find('#bom_id').select @bom.name
 
-    click_on 'Mettre Nomenclature par Défault'
+    click_on 'Mettre Process par Défault'
 
     expect(@bom.status).to eq('active')
-    expect(page).to have_text('Nomenclature par défaut')
+    expect(page).to have_text('Process par défaut')
   end
 end

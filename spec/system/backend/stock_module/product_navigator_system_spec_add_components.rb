@@ -20,7 +20,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     click_on 'Process'
     find('#product-structure-trigger').click
-    click_on 'Créer une nouvelle nomenclature'
+    click_on 'Créer une nouvelle Process'
     fill_in 'bom[name]', with: 'Bom 1'
     fill_in 'bom[reference]', with: 'MD95'
     click_on 'commit'

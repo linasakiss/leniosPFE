@@ -11,7 +11,7 @@ module Backend
 
     def new
       @alert = Alert.new
-      @users = User.all
+      @users = User.undeleted_user.all
     end
 
     def create
@@ -19,7 +19,7 @@ module Backend
       if @alert.save
         redirect_to alerts_path, notice: t('.Alerts were successfully created')
       else
-        @users = User.all
+        @users = User.undeleted_user.all
         @alert.errors.add(:notified_user_ids, t('.must be selected'))
         render :new
       end
@@ -34,7 +34,7 @@ module Backend
     end
 
     def edit
-      @users = User.all
+      @users = User.undeleted_user.all
       @alert.notified_user_ids ||= @alert.alertable.try(:id)
     end
 

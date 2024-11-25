@@ -85,10 +85,10 @@ fr:
         quantity: Qté
         supplier: fournisseur
       bom:
-        bom_deleted: Nomenclature Supprimée
+        bom_deleted: Process Supprimée
         status:
           acitve: Active
-          active_default: Nomenclature par défaut
+          active_default: Process par défaut
           draft: Brouillon
       category:
         name: Nom
@@ -332,7 +332,7 @@ fr:
         area: Zone
         availability: Disponibilité
         average_consumed_electricity: "%{unit} / %{reference}"
-        bom: Nomenclature
+        bom: Process
         capacity: Capacité (pcs/h)
         consommation_variables: Consommation
         created_at: Date de creation
@@ -716,6 +716,7 @@ fr:
         company_config: Configuration de l'entreprise
       form:
         company_details: Details de l'entreprise
+        mail_preferences: Préférences de courrier
       index:
         companies_list: Listes Des Sociétées
       new:
@@ -815,7 +816,7 @@ fr:
         define_premiere: Definisser la Matiere Premiere pour
         flat_description: Côcher si la consommation de cette matière ou consommable est forfaitaire. Une consommation forfaitaire et non proportionnelle, la qté ou la proportion pour cette composante sera consommé une seule fois par OF.
         global_waste_consumable_description: Cocher si cette matière doit être consommée si les déchets /rebuts globaux sont déclarés
-        new_bom: Nouvelle Nomenclature
+        new_bom: Nouveau Process
         non_conformity_consumable_description: Côcher si cette matière doit être consommée si le produit "%{product}" est déclaré non-conforme
         scrapable_description: Côcher si ce consommable peut présenter des chutes ou rebuts inévitable lors de la production
         submit_text: Ajouter Matiere Premiere
@@ -862,10 +863,10 @@ fr:
         add_batch_group: Ajouter un groupe de lots
     boms:
       bom:
-        activate: Activer Nomenclature
+        activate: Activer Process
         clone: Cloner
         product_fix_cost: Coût de réparation du produit
-        set_default: Mettre Nomenclature par Défault
+        set_default: Mettre Process par Défault
         set_to_draft: Passer au Brouillon
         title: Structure/Composition
         tooltip:
@@ -876,19 +877,19 @@ fr:
         choose_article: Choisir un article
       clone_select_form:
         choose_article: Choisir un article
-        choose_bom: Choisissez une nomenclature
+        choose_bom: Choisissez un Process
         clone: Cloner
       destroy:
-        bom_destroyed: La nomenclature a été supprimée avec succès
+        bom_destroyed: Le Process a été supprimée avec succès
       form:
         back: Retour
       new_clone:
         link: Retour
         tabs:
-          new_clone: Cloner d'un autre Bom
+          new_clone: Cloner d'un autre Process
           new_clone_select: Cloner vers un autre produit
       update:
-        bom_updated: La nomenclature a été modifiée avec succès
+        bom_updated: Le Process a été modifiée avec succès
     breadcrumb:
       Home: Accueil
       StockPickingProcess: Processus de sélection des stocks
@@ -1280,7 +1281,7 @@ fr:
       new:
         back: Retour
       show:
-        sync_finished_products_with_bom: Synchroniser les produits finis avec les nomenclatures
+        sync_finished_products_with_bom: Synchroniser les produits finis avec les Process
         sync_manufacturing_orders: Synchroniser les OFs
       update:
         notice: Intégration mise à jour avec succés
@@ -1588,13 +1589,13 @@ fr:
           delete_association: Supprimer cette association (composante)
           edit_association: Modifier cette association
       product_overview:
-        confirm_delete: Êtes-vous sûr de vouloir supprimer cette nomenclature ?
-        delete: Supprimer Nomenclature
+        confirm_delete: Êtes-vous sûr de vouloir supprimer ce Process ?
+        delete: Supprimer Process
         deleted_associations: Matières premières Supprimées
-        edit: Modifier Nomenclature
+        edit: Modifier Process
         history_associations: Historique des Associations
         latest_transaction: Dernièrs mouvements de stock
-        new_bom: Créer une nouvelle nomenclature
+        new_bom: Créer un Process
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
         no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
@@ -2391,8 +2392,8 @@ fr:
               point_4: Interface et API sécurisée
               title: Portails Clients individuels
             production_management:
-              description: Gérer les informations nécessaires à la production de vos produits et configurer efficacement vos processus, opérations et nomenclatures.
-              point_1: Nomenclature arborescente
+              description: Gérer les informations nécessaires à la production de vos produits et configurer efficacement vos processus, opérations et Process.
+              point_1: Process arborescente
               point_2: Multi Operations
               point_3: Capacités par ligne et machine
               point_4: Création/Importation des commandes
@@ -2445,7 +2446,7 @@ fr:
             point_2: Produits finis et semi finis
             point_3: Ingrédients, Composantes et Matière première
             point_4: Spécifications et Caractéristiques
-            title: Définissez la nomenclature <br> et les opérations de vos Produits
+            title: Définissez le Process <br> et les opérations de vos Produits
           process_production:
             point_1: Importation (ERP)/création des Ordres de fabrication
             point_2: Ordonnacement et dispatching
@@ -2832,7 +2833,7 @@ fr:
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
         packaging: Carton
         piece: Pièce
-        this_product_has_no_components_defined: Nomenclature du produit non définit
+        this_product_has_no_components_defined: Process du produit non définit
         update_production: Mettre à jour la Production
       production_workorder:
         add_batch: Ajouter un lot
@@ -2887,10 +2888,10 @@ fr:
         import: Importer
         title: Importer des opérateurs à partir d'un fichier externe
     partials:
-      energy_diagram: Diagramme Energitique
+      energy_diagram: Diagramme Energétique
       kpis: Gauges des indicateurs de performance
       machine_shape: Forme 3D
-      ratio: Ratio Energitique
+      ratio: Ratio Energétique
       sensors_values: Valeurs des capteurs
       workorders: Panel des Workorders
     productions:
@@ -3123,14 +3124,14 @@ fr:
           choose_unit: choisir l'unité
           choose_workrorder: Choisir l'O.F
           close: Fermer
-          this_product_has_no_components_defined: Ce produit n'a aucune composante / matière configurer en nomenclature
+          this_product_has_no_components_defined: Ce produit n'a aucune composante / matière configurer en Process
         open_records:
           add_downtime: Ajouter un arrêt
         production_edit_form:
           choose_unit: Choisir l'unité
           close: Fermer
           custom_properties: Champs personnalisés
-          this_product_has_no_components_defined: Ce produit n'a aucune composante / matière configurer en nomenclature
+          this_product_has_no_components_defined: Ce produit n'a aucune composante / matière configurer en Process
           update_production: Modifier production
       production_board:
         add_note: Ajouter un avis de production
@@ -3770,7 +3771,7 @@ fr:
         back: Retour
         error: Nous on empecher de uploader votre fichier , veuillez réessayer en selectionnant a nouveau le fichier
         import: Importer
-        import_with_bom: Importer avec des Nomenclatures
+        import_with_bom: Importer avec des Process
         title: Importer des Produits Depuis un Fichier externe
     stock_pickings:
       create:

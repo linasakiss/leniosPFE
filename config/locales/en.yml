@@ -716,6 +716,7 @@ en:
         company_config: Company Setup
       form:
         company_details: Company Details
+        mail_preferences: Mail Preferences
       index:
         companies_list: Company Lists
       new:
