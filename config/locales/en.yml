@@ -2726,6 +2726,8 @@ en:
       edit:
         back: Return
         panel_heading: Edit station
+      form:
+        share_per_hour: Cost per hour
       index:
         add_machine: Add machine
         import_machines: Import Machines by xls or csv file
@@ -3216,10 +3218,14 @@ en:
         duplicate: Duplicate
         duplicate_description: In order to be able to assign this Manufacturing Order to several Operators/Machines. Please define the Quantity, to generate a new work order for this Item.
         duplicate_workorder: Duplicate Work Order
+        energy_cost: Energy cost
+        labor_cost: Labor cost
+        machine_cost: Machine cost
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
         nothing_consumed: Nothing Consumed
         productions: Productions
         required_components: Required components
+        total: Total
         total_quantity: Total quantity
         workorder_cost: Workorder cost
       workorder_inline:

@@ -2726,6 +2726,8 @@ fr:
       edit:
         back: Retour
         panel_heading: Modifier la station
+      form:
+        share_per_hour: coût par heure
       index:
         add_machine: Ajouter une machine
         import_machines: Importer des machines par fichier xls ou csv
@@ -3216,10 +3218,14 @@ fr:
         duplicate: Dupliquer
         duplicate_description: Afin de pouvoir attribuer cet Order de fabrication à plusieur Opérateurs/Machines. Veuillez definir la Quantitée, pour générer un nouveau bon de travail pour cet Article.
         duplicate_workorder: Dupliquer le Bon de travail
+        energy_cost: Coût de l'énergie
+        labor_cost: Coût de la main-d'œuvre
+        machine_cost: Coût de la machine
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         nothing_consumed: Rien de consommé
         productions: Productions
         required_components: Composants requis
+        total: Total
         total_quantity: Quantité totale
         workorder_cost: Coût d'ordre de production
       workorder_inline:

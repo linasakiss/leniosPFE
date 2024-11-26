@@ -7,17 +7,60 @@
       <br>
       <br>
       <span class="text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg p-2"> <%=  @workorder.status%> </span>
-      <div class="flex justify-center m-4 p-4 ">
-        <div class="text-xl font-bold text_base text-white">
-          <p><%= t('.workorder_cost') %>: <%= number_with_delimiter(@workorder.cost) %> <%= @current_company.settings['default_currency'] %></p>
-        </div>
-      </div>
-    </div>
-    <div id="smart-scanner" class="input-field my-1">
-      <%= label_tag :smart_scan %>
-      <%= text_field_tag :smart_scan, '', id: 'smart-scan' %>
-    </div>
     <div class="modal-body">
+        <div id="smart-scanner" class="input-field my-1">
+          <%= label_tag :smart_scan %>
+          <%= text_field_tag :smart_scan, '', id: 'smart-scan' %>
+        </div>
+        <ul class="collapsible">
+          <li class="active">
+            <a class="collapsible-header bg-blue-700 text-white flex items-center p-4 rounded-t-lg">
+              <span class="material-icons mr-2">bar_chart</span> <%= t('.workorder_cost') %>
+            </a>
+            
+            <div class="collapsible-body bg-blue-50 p-6 rounded-b-lg shadow-lg">
+              <div class="">
+                <p class="text-lg font-medium text-blue-600 dark:text-blue-400 items-center">
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">attach_money</span>
+                  <%= t('.total') %>:
+                </p>
+                <p class="text-xl font-bold text-blue-900 dark:text-white">
+                  <%= @workorder.cost.round(2) %> <%= @current_company.settings['default_currency'] %>
+                </p>
+              </div>
+              <br>
+                
+              <div class="grid grid-cols-3 gap-6">
+                <div>
+                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 items-center">
+                    <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">build</span> <%= t('.machine_cost') %>:
+                  </p>
+                  <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                    <%= @workorder.total_machine_cost.round(2) %> <%= @current_company.settings['default_currency'] %>
+                  </p>
+                </div>
+                
+                <div>
+                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 items-center">
+                    <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">engineering</span> <%= t('.labor_cost') %>:
+                  </p>
+                  <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                    <%= @workorder.total_labor_cost.round(2) %> <%= @current_company.settings['default_currency'] %>
+                  </p>
+                </div>
+                
+                <div>
+                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 items-center">
+                    <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">bolt</span> <%= t('.energy_cost') %>:
+                  </p>
+                  <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                    <%= @workorder.total_consumed_electricity.round(2) %> <%= @current_company.settings['default_currency'] %>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
       <% if user_has_role_production_admin? && controller_name != 'orders'%>
         <% if @workorder.internal %>
           <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 absolute top-4 left-4", id: "delete" %>

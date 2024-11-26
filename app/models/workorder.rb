@@ -415,6 +415,18 @@ class Workorder < ApplicationRecord
     update_column(:current_iteration_id, iterations.order(id: :asc).first.id)
   end
 
+  def total_consumed_electricity
+    productions.sum(&:consumed_electricity_cost)
+  end
+
+  def total_labor_cost
+    productions.sum(&:operator_allocations_cost)
+  end
+
+  def total_machine_cost
+    productions.sum(&:calculate_machine_cost)
+  end
+
   def update_cost
     update_column(:cost, productions.sum(:cost))
   end

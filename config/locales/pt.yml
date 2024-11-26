@@ -2726,6 +2726,8 @@ pt:
       edit:
         back: Retornar
         panel_heading: Editar estação
+      form:
+        share_per_hour: custo por hora
       index:
         add_machine: Adicionar máquina
         import_machines: Importar máquinas por arquivo xls ou csv
@@ -3216,10 +3218,14 @@ pt:
         duplicate: Duplicado
         duplicate_description: Para poder atribuir esta Ordem de Fabricação a vários Operadores/Máquinas. Por favor, defina a Quantidade, para gerar uma nova ordem de serviço para este Item.
         duplicate_workorder: Ordem de Serviço Duplicada
+        energy_cost: Custo da energia
+        labor_cost: Custo da mão de obra
+        machine_cost: Custo da máquina
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
         nothing_consumed: Nada consumido
         productions: Produções
         required_components: Componentes necessários
+        total: Total
         total_quantity: Quantidade total
         workorder_cost: custo da ordem de serviço
       workorder_inline:
