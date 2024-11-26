@@ -7,123 +7,11 @@ module Manufacturing
     before_action :production_custom_properties, except: %i[edit_open_downtime update_open_downtime to_production to_pending]
 
     def show
-      @batch_group = BatchGroup.new
-      @op_qualities_by_workorder = {}
-      @produced_percentage = {}
-      @workorder_color_class = {}
-      @show_operations_progress_bar = {}
-      @image_url = {}
-      @planned_quantity = {}
-      @last_production = {}
-      @quantity_type = {}
-      @stopping_status = {}
-      @remaining_quantity_alert = {}
-      @current_operation = {}
-      @to_pending_operator_view_path = {}
-      @new_production_operator_view_path = {}
-      @workorder_iteration_path = {}
-      @add_batches_path = {}
-      @associations = {}
-      @preview_pdf_path = {}
-      @add_packaging_paths = {}
-      @conforming_count = Hash.new { |hash, key| hash[key] = {} }
-      @non_conforming_count = Hash.new { |hash, key| hash[key] = {} }
-      @value_count = Hash.new { |hash, key| hash[key] = {} }
-
-      @active_downtime = @machine.downtimes.find_by(status: :active)
-      @machine_workorders = Workorder.select(:id, :machine_id, :bom_id, :product_id, :order_id, :user_id, :planned_start_datetime, :planned_finish_datetime, :data, :produced_quantity, :quantity, :status).where(machine_id: @machine.id).includes(:order, :user, :bom, :product)
-      @production_workorders = @machine_workorders.in_production
-      @pending_workorders = @machine_workorders.pending
-      @production_workorders.each do |work|
-        step_zero_operation = work.product.operations.where(operation_type: 'quality_control', step: 0).last
-        if step_zero_operation
-          @op_qualities_by_workorder[work.id] = step_zero_operation.operation_quality_controls
-        else
-          work.product.operations.where(operation_type: 'quality_control').each do |operation_quality|
-            if operation_quality.production_operation_id == work.current_operation_id && !operation_quality.production_operation_id.nil?
-              @op_qualities_by_workorder[work.id] = operation_quality.operation_quality_controls
-            end
-          end
-        end
-        @op_qualities_by_workorder[work.id]&.each do |item|
-          item_id = item.quality_defect.id
-          workorder_id = work.id
-
-          if item.quality_defect.quality_defect_type == 'conformity'
-            @conforming_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(conform: true, production_id: nil, checkable: work, control_type: '0').count
-            @non_conforming_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(conform: false, production_id: nil, checkable: work, control_type: '0').count
-          end
-
-          if item.quality_defect.quality_defect_type == 'value'
-            @value_count[workorder_id][item_id] = item.quality_defect.quality_checks.where(note: nil, production_id: nil, checkable: work, control_type: '0').count
-          end
-        end
-        @produced_percentage[work.id] = work.produced_quantity.percent_of(work.quantity).round
-        @workorder_color_class[work.id] = workorder_status_to_color(work.status)
-        @show_operations_progress_bar[work.id] = work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_f > 1 && !work.completed?
-        @current_operation[work.id] = work.product.default_bom && work.product.default_bom.operations&.where&.not(operation_type: 'quality_control')&.count.to_f <= 1
-        @image_url[work.id] = if work.product.picture.attached?
-                                url_for(work.product.picture)
-                              else
-                                view_context.image_path('portal_core/not-found.png')
-                              end
-
-        @planned_quantity[work.id] = work.planned_quantity.presence || work.remaining
-        @stopping_status[work.id] = work.stopping?
-        if @current_company.operator_view_increment_feature
-          @last_production[work.id] = Production.select(:id, :packaging_id, :quantity_type, :packaging_quantity, :quantity).where(machine_id: @machine.id, workorder_id: work.id).where('date > ?', Time.zone.now.beginning_of_day - 3.hours).where(status: 2).includes(:packaging).last
-          @quantity_type[work.id] = @last_production[work.id]&.quantity_type
-          @remaining_quantity_alert[work.id] = (@quantity_type[work.id] == 'Packaging' && @last_production[work.id]&.packaging&.quantity.to_f >= work.remaining_quantity.to_f) || (@quantity_type[work.id] == 'Piece' && work.remaining_quantity.to_i == 1)
-        end
-
-        @to_pending_operator_view_path[work.id] = to_pending_operator_view_path(@machine, work)
-        @new_production_operator_view_path[work.id] = new_production_operator_view_path(@machine, work, origin_path: operator_view_path(@machine))
-        @workorder_iteration_path[work.id] = if @current_company.workorder_iteration_feature
-                                               workorder_iteration_manufacturing_workorder_path(work)
-                                             else
-                                               production_operator_scanner_manufacturing_workorder_path(work)
-                                             end
-        @add_batches_path[work.id] = add_batches_manufacturing_workorder_path(work, machine_id: @machine) if @current_company.tracaebility_feature
-
-        @bom = work.bom || work.product.default_bom
-        @associations[work.id] = @bom&.associations&.order(created_at: :asc)&.includes(:component)
-
-        # Paths for preview PDF and add packaging link
-        @preview_pdf_path[work.id] = preview_pdf_product_bom_operation_path(work.product, @bom, work.product.default_operation) if work.product.default_operation&.document&.attached?
-        @add_packaging_paths[work.id] = work.product.packagings.map do |packaging|
-          { id: packaging.id, name: packaging.name, path: add_packaging_manufacturing_workorder_path(work, packaging.id, machine_id: @machine.id) }
-        end
-      end
-
-      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
-      if @current_company.operator_view_production_performances
-        @oee = Rails.cache.fetch("oee_calculation_#{@machine.id}", expires_in: 5.minutes) do
-          Oee::Calculation.new(@current_company, @machine, oee_params)
-        end
-      end
-
-      @has_downtime_categories = DowntimeCategory.exists?
-
-      if @machine.add_downtime_category
-        @downtime_categories = @machine&.area&.downtime_categories
-      end
-
-      @can_add_chrono_downtime = @machine.add_chrono_downtime
-      @can_add_downtime = @machine.add_downtime
-      @can_add_global_production = @machine.add_global_production && @machine.workorders.in_production.count >= 2
-
-      @new_downtime_category_path = lambda do |downtime_category_id|
-        new_downtime_category_downtime_path(downtime_category_id, machine_id: @machine.id, origin_path: operator_view_path(@machine))
-      end
-
-      @downtimes_form_path = downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine))
-      @new_machine_downtime_path = new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine))
-      @recent_productions = @machine.productions.active.recent.order(date: :asc).includes(:user)
-      @recent_downtimes = @machine.downtimes.complete.recent.includes(:downtime_category, :downtime_issue, :user)
-
-      @operator_allocations = @machine.current_operator_allocations.includes(:operator).map do |allocation|
-        allocation.operator.full_name
-      end.each_slice(6).to_a
+      initialize_instance_variables
+      preload_machine_associations
+      prepare_workorder_data
+      prepare_operator_related_data
+      prepare_downtime_related_data
     end
 
     def downtimes_form
@@ -413,6 +301,167 @@ module Manufacturing
     end
 
     private
+
+    def initialize_instance_variables
+      @op_qualities_by_workorder = {}
+      @produced_percentage = {}
+      @workorder_color_class = {}
+      @show_operations_progress_bar = {}
+      @image_url = {}
+      @planned_quantity = {}
+      @last_production = {}
+      @quantity_type = {}
+      @stopping_status = {}
+      @remaining_quantity_alert = {}
+      @current_operation = {}
+      @to_pending_operator_view_path = {}
+      @new_production_operator_view_path = {}
+      @workorder_iteration_path = {}
+      @add_batches_path = {}
+      @preview_pdf_path = {}
+      @bom = {}
+      @conforming_count = Hash.new { |hash, key| hash[key] = {} }
+      @non_conforming_count = Hash.new { |hash, key| hash[key] = {} }
+      @value_count = Hash.new { |hash, key| hash[key] = {} }
+    end
+
+    def preload_machine_associations
+      @active_downtime = @machine.downtimes.find_by(status: :active)
+      @machine_workorders = Workorder.select(:id, :machine_id, :bom_id, :product_id, :order_id, :user_id, :planned_start_datetime, :planned_finish_datetime, :data, :produced_quantity, :quantity, :status).includes(:order, :user, :bom, :product, product: { operations: :operation_quality_controls }).where(machine_id: @machine.id)
+      @production_workorders = @machine_workorders.in_production
+      @pending_workorders = @machine_workorders.pending
+    end
+
+    def prepare_workorder_data
+      @production_workorders.each do |work|
+        prepare_workorder_quality_data(work)
+        extract_paths_for_workorder(work, @machine, work.product.default_bom)
+        prepare_workorder_visuals(work)
+        prepare_workorder_paths(work)
+        prepare_workorder_alerts(work)
+      end
+    end
+
+    def extract_paths_for_workorder(work, _machine, bom)
+      @preview_pdf_path[work.id] = preview_pdf_product_bom_operation_path(work.product, bom, work.product.default_operation) if work.product.default_operation&.document&.attached?
+    end
+
+    def prepare_workorder_quality_data(work)
+      workorder_operations = work.product.default_bom&.operations&.where(operation_type: 'quality_control')
+      return if workorder_operations.blank?
+
+      step_zero_operation = workorder_operations.find { |op| op.step.zero? }
+      if step_zero_operation
+        @op_qualities_by_workorder[work.id] = step_zero_operation.operation_quality_controls
+      else
+        workorder_operations.each do |operation_quality|
+          if operation_quality.production_operation_id == work.current_operation_id && !operation_quality.production_operation_id.nil?
+            @op_qualities_by_workorder[work.id] = operation_quality.operation_quality_controls
+          end
+        end
+      end
+
+      @op_qualities_by_workorder[work.id]&.each do |item|
+        quality_defect_counts(work, item)
+      end
+    end
+
+    def quality_defect_counts(work, item)
+      item_id = item.quality_defect.id
+      workorder_id = work.id
+
+      if item.quality_defect.quality_defect_type == 'conformity'
+        @conforming_count[workorder_id][item_id] = count_quality_checks(item, work, conform: true)
+        @non_conforming_count[workorder_id][item_id] = count_quality_checks(item, work, conform: false)
+      elsif item.quality_defect.quality_defect_type == 'value'
+        @value_count[workorder_id][item_id] = count_quality_checks(item, work, note: nil)
+      end
+    end
+
+    def count_quality_checks(item, work, conditions)
+      item.quality_defect.quality_checks.where(conditions.merge(production_id: nil, checkable: work, control_type: '0')).count
+    end
+
+    def prepare_workorder_paths(work)
+      @to_pending_operator_view_path[work.id] = to_pending_operator_view_path(@machine, work)
+      @new_production_operator_view_path[work.id] = new_production_operator_view_path(@machine, work, origin_path: operator_view_path(@machine))
+      @workorder_iteration_path[work.id] = if @current_company.workorder_iteration_feature
+                                             workorder_iteration_manufacturing_workorder_path(work)
+                                           else
+                                             production_operator_scanner_manufacturing_workorder_path(work)
+                                           end
+      @add_batches_path[work.id] = add_batches_manufacturing_workorder_path(work, machine_id: @machine.id) if @current_company.tracaebility_feature
+    end
+
+    def prepare_workorder_visuals(work)
+      @produced_percentage[work.id] = work.produced_quantity.percent_of(work.quantity).round
+      @workorder_color_class[work.id] = workorder_status_to_color(work.status)
+      @show_operations_progress_bar[work.id] = work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_f > 1 && !work.completed?
+      @current_operation[work.id] = work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_f <= 1
+      @image_url[work.id] = work.product.picture.attached? ? url_for(work.product.picture) : view_context.image_path('portal_core/not-found.png')
+      @bom[work.id] = work.bom || work.product.default_bom
+      return unless @show_operations_progress_bar[work.id]
+
+      @bom_operations = @bom.transform_values do |bom|
+        bom.operations.where.not(operation_type: 'quality_control').map do |operation|
+          {
+            id: operation.id,
+            name: operation.name,
+            produced_percentage: work.produced_operations.fetch(operation.id.to_s, 0).percent_of(work.quantity).round,
+            bg_color: work.quantity <= work.produced_operations.fetch(operation.id.to_s, 0) ? 'bg-gray-500' : "bg-#{workorder_status_to_color(work.status)}-400",
+            progress_width: work.produced_operations.fetch(operation.id.to_s, 0).percent_of(work.quantity),
+            is_current: operation.id == work.current_operation_id
+          }
+        end.reverse
+      end
+    end
+
+    def prepare_workorder_alerts(work)
+      @planned_quantity[work.id] = work.planned_quantity.presence || work.remaining
+      @stopping_status[work.id] = work.stopping?
+      prepare_remaining_quantity_alerts(work) if @current_company.operator_view_increment_feature
+    end
+
+    def prepare_remaining_quantity_alerts(work)
+      @last_production[work.id] = Production.where(machine_id: @machine.id, workorder_id: work.id, status: 2)
+                                            .where('date > ?', 3.hours.ago.beginning_of_day)
+                                            .last
+      @quantity_type[work.id] = @last_production[work.id]&.quantity_type
+      @remaining_quantity_alert[work.id] = (@quantity_type[work.id] == 'Packaging' && @last_production[work.id]&.packaging&.quantity.to_f >= work.remaining_quantity.to_f) ||
+                                           (@quantity_type[work.id] == 'Piece' && work.remaining_quantity.to_i == 1)
+    end
+
+    def prepare_operator_related_data
+      @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      prepare_oee_data if @current_company.operator_view_production_performances
+    end
+
+    def prepare_oee_data
+      @oee = Rails.cache.fetch("oee_calculation_#{@machine.id}", expires_in: 5.minutes) do
+        Oee::Calculation.new(@current_company, @machine, oee_params)
+      end
+    end
+
+    def prepare_downtime_related_data
+      @has_downtime_categories = DowntimeCategory.exists?
+      @can_add_global_production = @machine.add_global_production && @machine.workorders.in_production.count >= 2
+      @downtime_categories = @machine.area&.downtime_categories if @machine.add_downtime_category
+      @can_add_chrono_downtime = @machine.add_chrono_downtime
+      @can_add_downtime = @machine.add_downtime
+      @open_productions = @machine.productions&.open&.order(:date)
+      @open_downtimes = @machine.downtimes&.open&.order(end_datetime: :asc) if @open_productions.present?
+      @downtime_categories = @machine.area&.downtime_categories || @downtimes_categories if @open_productions.present?
+      prepare_downtime_paths
+    end
+
+    def prepare_downtime_paths
+      @new_downtime_category_path = ->(downtime_category_id) { new_downtime_category_downtime_path(downtime_category_id, machine_id: @machine.id, origin_path: operator_view_path(@machine)) } if @downtime_categories.present?
+      @downtimes_form_path = downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine))
+      @new_machine_downtime_path = new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine))
+      @recent_productions = @machine.productions.active.recent.order(date: :asc).includes(:user)
+      @recent_downtimes = @machine.downtimes.complete.recent.includes(:downtime_category, :downtime_issue, :user)
+      @operator_allocations = @machine.current_operator_allocations.includes(:operator).map(&:operator).map(&:full_name).each_slice(6).to_a
+    end
 
     def check_access
       return redirect_to production_board_path, alert: 'Permission Denied !' unless @current_company.manufacturing_operator_view_feature

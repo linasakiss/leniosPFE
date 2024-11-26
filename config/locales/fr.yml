@@ -2838,12 +2838,8 @@ fr:
         this_product_has_no_components_defined: Process du produit non définit
         update_production: Mettre à jour la Production
       production_workorder:
-        add_batch: Ajouter un lot
-        add_batch_group: Ajouter groupe de lots
         add_packaging: Ajouter Conditionnement
-        add_packagings: Ajouter des Conditionnements
         add_production: " Ajouter une production"
-        back: Retour
         choose_collaborator: Choisir un collaborateur
         needed_material: Articles nécessaires
         remaining_quantity_alert: Alerte pour la quantité restante

@@ -20,9 +20,9 @@
         </div>
         <div class="panel-body !pt-0">
           <div class="flex flex-wrap justify-center">
-            <% @operator_allocations.each do |allocations| %>
+            <% @operator_allocations&.each do |allocations| %>
               <div class="flex justify-between w-full">
-                <% allocations.each do |allocation| %>
+                <% allocations&.each do |allocation| %>
                   <div class="w-1/6">
                     <%= component :info_caption, attribute: "#{allocation}", value: icon('person'), format: :small %>
                   </div>
@@ -57,7 +57,7 @@
               <div class="w-full center-align downtimes">
                 <div class="flex flex-wrap gap-2 justify-center -mt-4">
                   <% if @downtime_categories %>
-                    <% @downtime_categories.each do |downtime_category| %>
+                    <% @downtime_categories&.each do |downtime_category| %>
                       <div>
                         <%= link_to icon('warning', 'vertical-mid-align') + ' ' + t('.new') + ' ' + downtime_category.name, @new_downtime_category_path.call(downtime_category.id), remote: true, class: 'btn btn-small orange accent-2 waves-effect waves-light modal-trigger', "data-target": "modal-downtimes", id: 'add-downtime-warning' %>
                       </div>
@@ -77,7 +77,7 @@
             <% end %>
           </div>
           <div class="production-dots mt-2 center">
-            <% @recent_productions.each do |production| %>
+            <% @recent_productions&.each do |production| %>
               <%= link_to edit_production_operator_view_path(@machine, production), remote: true, class: 'modal-trigger', "data-target": "production-modal" do %>
                 <span class="dot tooltipped bg-lime-500"
                       data-position="bottom"
@@ -88,7 +88,7 @@
           </div>
 
           <div class="downtime-dots mt-2 center">
-            <% @recent_downtimes.each do |downtime| %>
+            <% @recent_downtimes&.each do |downtime| %>
               <span class="<%= downtime.downtime_category ? 'dot-orange' : 'dot' %> tooltipped"
                     data-position="bottom"
                     data-tooltip="<%= "#{downtime.downtime_category&.name} | #{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime.user&.full_name}" %>">

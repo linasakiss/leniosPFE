@@ -2838,12 +2838,8 @@ de:
         this_product_has_no_components_defined: Stückliste / struktur undefiniert
         update_production: Produkion bearbeiten
       production_workorder:
-        add_batch: Eine Charge hinzufügen
-        add_batch_group: Chargengruppe hinzufügen
         add_packaging: Verpackung hinzufügen
-        add_packagings: Verpackungen hinzufügen
         add_production: " Produktionsbericht hinzufügen"
-        back: Zurück
         choose_collaborator: Mitarbeiter wählen
         needed_material: Benötigtes Material
         remaining_quantity_alert: Meldung der RestmengeMeldung der Restmenge

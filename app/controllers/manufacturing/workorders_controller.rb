@@ -81,8 +81,13 @@ module Manufacturing
     end
 
     def add_batches
-      @machine = Machine.includes(workorders: %i[product order]).find(params[:machine_id])
+      @machine = Machine.find(params[:machine_id])
       @batch_group = BatchGroup.new
+      @productions = Production.all.order(date: :desc)
+      @packagings = @workorder.product.packagings.select(:id, :name)
+      @batch_group.number ||= @batch_group.number_from_id
+      @batches = Batch.where(batch_group_id: [nil, @batch_group.id]).includes(:product, :supplier).select(:id, :number, :product_id, :supplier_id, :quantity, :locked_quantity, :production_date, :expiration_date)
+      @product_id = @batch_group.product_id || @workorder.product.id
 
       return if params[:production_ids].blank?
 

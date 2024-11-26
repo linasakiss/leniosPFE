@@ -2838,12 +2838,8 @@ en:
         this_product_has_no_components_defined: Product BoM Process / planning not defined
         update_production: Update Production
       production_workorder:
-        add_batch: Add batch
-        add_batch_group: Add batch group
         add_packaging: Add packaging
-        add_packagings: Add packagings
         add_production: Add production
-        back: Back
         choose_collaborator: Choose collaborator
         needed_material: Necessary items
         remaining_quantity_alert: Remaining quantity alert

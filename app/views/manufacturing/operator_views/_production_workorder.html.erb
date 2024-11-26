@@ -29,7 +29,7 @@
     <% if @show_operations_progress_bar[workorder.id] %>
       <div class="grid grid-cols-7">
         <div class="col-start-3 col-span-3">
-          <%= render 'manufacturing/workorders/partials/operations_progress_bar', workorder: workorder %>
+          <%= render 'operations_progress_bar', workorder: workorder %>
         </div>
       </div>
     <% else %>
@@ -45,6 +45,11 @@
       </div>
     <% end %>
   </div>
+  <% if @oee %>
+    <div class="grid md:grid-cols-6 px-2">
+        <%= render 'performance_kpis', workorder:  workorder %>
+    </div>
+  <% end %>
   <div class="grid grid-cols-2 mx-auto gap-2">
     <% if @image_url[workorder.id] %>
       <div class="product-card-image h-32" style="background-image:url('<%= @image_url[workorder.id] %>')"></div>
@@ -109,55 +114,7 @@
         <%= link_to icon('add'), @add_batches_path[workorder.id], class: 'btn-floating tooltipped', 'data-position': 'centre', "data-tooltip": t('.add_packaging') %>
       <% end %>
   </div>
-  <!-- Modal Structure -->
-  <div id="modal1" class="modal">
-    <div class="modal-content">
-      <div class="flex">
-        <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: workorder.product.name %>
-        <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: @bom&.name %>
-      </div>
-      <% @associations[workorder.id]&.each do |association| %>
-        <div class="grid grid-cols-1">
-          <div class="w-min inline-flex items-center bg-white dark:!bg-darkelement leading-none text-grey-900 rounded-full p-2.5 m-1.5 shadow text-teal text-sm">
-            <span class="w-max inline-flex text-white rounded-full h-6 px-3 justify-center items-center bg-red-500">
-              <%= formatted_number((association.proportion.to_f * workorder.remaining.to_f).round(3)) %> <%= association.unit %>
-            </span>
-            <span class="inline-flex px-2 truncate"><%= association.component.name %></span>
-          </div>
-        </div>
-      <% end %>
-    </div>
-    <div class="modal-footer">
-      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
-    </div>
-  </div>
   <% if @preview_pdf_path[workorder.id] %>
     <%= link_to icon('picture_as_pdf'), @preview_pdf_path[workorder.id], remote: true, class: 'btn-floating btn-flat btn text-accent-3 tooltipped modal-trigger', "data-target": "modal-operation-document", 'data-position': 'top', "data-tooltip": t('.tooltip.view_attached_file') %>
   <% end %>
-  <div id="modal2" class="modal">
-    <div class="panel">
-      <div class="panel-headding text-2xl pt-6">
-        <h4> <b> <%= t('.add_packagings') %> </b> </h4>
-      </div>
-      <div class="panel-body">
-        <div>
-          <span> <b> <%= t('.add_batch') %> : </b> </span>
-          <div>
-            <% @add_packaging_paths[workorder.id].each do |packaging| %>
-              <%= link_to icon('inventory_2'), packaging[:path], method: :patch, class: 'btn-floating bg-amber-300 tooltipped modal-trigger', "data-position": "top", "data-tooltip": t('.add_packaging') + ' ' + packaging[:name], id: "packaging-#{packaging[:id]}" %>
-            <% end %>
-          </div>
-        </div>
-        <div class="mt-6">
-          <div class=" text-center pt-4">
-            <h4> <b> <%= t('.add_batch_group') %> : </b> </h4>
-          </div>
-          <%= render 'backend/batch_groups/form', workorder: workorder %>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <a href="#!" class="modal-close waves-effect waves-green btn-flat"><%= t('.back') %></a>
-    </div>
-  </div>
 </div>

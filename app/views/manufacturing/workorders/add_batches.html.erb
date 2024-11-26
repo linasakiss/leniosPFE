@@ -11,11 +11,11 @@
         <%= turbo_frame_tag 'new_production_operator_view', data: { controller: 'navigate' } do %>
           <div class="row center">
             <%= form_with(model: @packaging_operator, url: add_packaging_operator_view_path(@machine.id), method: :patch, remote: true, html: { id: 'packaging_form' }) do |f| %>
-              <%= f.collection_select :production_ids, Production.all.order(date: :desc), :id, :details, { prompt: true, selected: @production_ids }, class: 'select2 browser-default w-48', required: true, multiple: true, data: { action: 'change->navigate#in', url: add_batches_manufacturing_workorder_path(@workorder, machine_id: @workorder.machine), param_key: 'production_ids' } %>
+              <%= f.collection_select :production_ids, @productions, :id, :details, { prompt: true, selected: @production_ids }, class: 'select2 browser-default w-48', required: true, multiple: true, data: { action: 'change->navigate#in', url: add_batches_manufacturing_workorder_path(@workorder, machine_id: @workorder.machine), param_key: 'production_ids' } %>
             <% end %>
             <br>
             <div id="packaging_icons">
-              <% @workorder.product.packagings.each do |packaging| %>
+              <% @packagings.each do |packaging| %>
                 <%= link_to icon('inventory_2'), add_packaging_operator_view_path(@machine, packaging_id: packaging.id, machine_id: @machine.id, production_ids: @production_ids), method: :patch, class: 'btn-floating bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name, id: "packaging-#{packaging.id}" %>
               <% end %>
             </div>

@@ -1,6 +1,6 @@
 <%= form_for [@batch_group] do |f| %>
   <% if @batch_group.errors.any? %>
-      <div id="error_explanation">
+      <div id="error_explanation" class="mb-4">
           <h2><%= pluralize(@batch_group.errors.count, "error") %> prohibited this app from being saved:</h2>
           <ul>
             <% @batch_group.errors.full_messages.each do |message| %>
@@ -14,22 +14,21 @@
       <div class="row">
         <div class="input-field col s6 xl3 offset-xl3">
           <i class="material-icons prefix grey-text">date_range</i>
-          <%= f.text_field :date, value: Time.now, id: 'datetime' %>
-          <%= f.label t('.date'), class: 'active' %>
+          <%= f.text_field :date, id: 'datetime', value: Time.now %>
+          <%= f.label :date, t('.date'), class: 'active' %>
         </div>
         <div class="input-field col s6 xl3">
             <i class="material-icons prefix grey-text">confirmation_number</i>
-            <%= f.text_field :number, value: @batch_group.number_from_id %>
-            <%= f.label t('.number'), class: 'active' %>
+            <%= f.text_field :number, value: @batch_group.number %>
+            <%= f.label :number, t('.number'), class: 'active' %>
         </div>
       </div>
       <div class="row">
         <div class="input-field col s6 xl3 offset-xl3">
-        <% product_id = @batch_group.product_id  ? @batch_group.product_id : workorder.product.id %>
-          <%= f.hidden_field :product_id, value: product_id %>
+          <%= f.hidden_field :product_id, value: @product_id %>
           <%= f.label t('.batches') %>
           <div id="batch-select"> 
-            <%= f.collection_select :batch_ids, Batch.where(batch_group_id: [nil, @batch_group.id]) , :id, :name, {}, prompt: true, multiple: 'true', class: 'select2 browser-default w-48' %>
+            <%= f.collection_select :batch_ids, @batches || [], :id, :name, {}, prompt: true, multiple: 'true', class: 'select2 browser-default w-48' %>
           </div>
         </div>
         <div class="input-field col s6 xl3 actions">

@@ -10,8 +10,8 @@ RSpec.describe 'Operation Control Quality Management', type: :system, js: true d
     seed_machine
     seed_product
     seed_bom(product: @product)
-    seed_operation(product: @product)
-    seed_operation_type_quality(product: @product)
+    seed_operation(bom: @product.default_bom, product: @product)
+    seed_operation_type_quality(bom: @product.default_bom, product: @product)
     seed_operation_quality_controls(operation: @operation_quality)
     seed_workorder(machine_id: @machine.id, quantity: 10, product_id: @product.id, status: 'production')
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"

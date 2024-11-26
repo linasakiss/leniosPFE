@@ -2838,12 +2838,8 @@ pt:
         this_product_has_no_components_defined: Nomenclatura do produto não definida
         update_production: Atualizar Produção
       production_workorder:
-        add_batch: Adicionar um lote
-        add_batch_group: Adicionar grupo de lotes
         add_packaging: Adicionar Embalagem
-        add_packagings: Adicionar embalagens
         add_production: " Adicionar produção"
-        back: Voltar
         choose_collaborator: Escolha o colaborador
         needed_material: Itens necessários
         remaining_quantity_alert: Alerta de quantidade restante

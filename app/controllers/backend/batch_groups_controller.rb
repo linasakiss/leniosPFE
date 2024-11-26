@@ -58,7 +58,10 @@ module Backend
     end
 
     def edit
-      @product = @batch_group.product
+      @batches = Batch.where(batch_group_id: [nil, @batch_group.id])
+                      .includes(:product, :supplier)
+                      .select(:id, :number, :product_id, :supplier_id, :quantity, :locked_quantity, :production_date, :expiration_date)
+      @product_id = @batch_group.product_id
     end
 
     def update
