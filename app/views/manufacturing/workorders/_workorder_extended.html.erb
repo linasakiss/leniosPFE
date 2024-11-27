@@ -25,7 +25,7 @@
                   <%= t('.total') %>:
                 </p>
                 <p class="text-xl font-bold text-blue-900 dark:text-white">
-                  <%= @workorder.cost.round(2) %> <%= @current_company.settings['default_currency'] %>
+                  <%= @workorder.cost&.round(2) %> <%= @current_company.settings['default_currency'] %>
                 </p>
               </div>
               <br>
@@ -36,7 +36,7 @@
                     <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">build</span> <%= t('.machine_cost') %>:
                   </p>
                   <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                    <%= @workorder.total_machine_cost.round(2) %> <%= @current_company.settings['default_currency'] %>
+                    <%= @workorder.total_machine_cost&.round(2) %> <%= @current_company.settings['default_currency'] %>
                   </p>
                 </div>
                 
@@ -45,7 +45,7 @@
                     <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">engineering</span> <%= t('.labor_cost') %>:
                   </p>
                   <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                    <%= @workorder.total_labor_cost.round(2) %> <%= @current_company.settings['default_currency'] %>
+                    <%= @workorder.total_labor_cost&.round(2) %> <%= @current_company.settings['default_currency'] %>
                   </p>
                 </div>
                 
@@ -54,7 +54,7 @@
                     <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">bolt</span> <%= t('.energy_cost') %>:
                   </p>
                   <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                    <%= @workorder.total_consumed_electricity.round(2) %> <%= @current_company.settings['default_currency'] %>
+                    <%= @workorder.total_consumed_electricity&.round(2) %> <%= @current_company.settings['default_currency'] %>
                   </p>
                 </div>
               </div>

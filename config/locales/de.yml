@@ -2968,8 +2968,11 @@ de:
         delete_production: Produktion entfernen
         edit_production: Produktion bearbeiten
         edit_production_report_validation: Bearbeiten Produktionsbericht validieren
+        energy_cost: Energiekosten
         history: Verlauf
+        labor_cost: Arbeitskosten
         last_operation: Letzte Operation
+        machine_cost: Arbeitskosten
         machine_panel: Maschine / Bediener / Team
         non_valide: Nicht valide
         panel_heading: Angaben zur Produktions-ID
@@ -2979,6 +2982,7 @@ de:
         quantities_panel: Menge
         stock_picking_created: Stock Picking erstellt
         sub_productions: Unterproduktionen
+        total: Gesamtkosten
         validation_agent_name: 'Name des Validierungsagenten: '
         valide: Gültig
       update:

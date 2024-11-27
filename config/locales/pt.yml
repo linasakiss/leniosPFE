@@ -2968,8 +2968,11 @@ pt:
         delete_production: Excluir produção
         edit_production: Modificar produção
         edit_production_report_validation: Editar Validar relatório de produção
+        energy_cost: Custo de energia
         history: Histórico
+        labor_cost: Custo de mão de obra
         last_operation: Última operação
+        machine_cost: Custo da máquina
         machine_panel: Máquina / Operador / Equipe
         non_valide: Não válido
         panel_heading: Nº do Relatório de Produção
@@ -2979,6 +2982,7 @@ pt:
         quantities_panel: Quantidade
         stock_picking_created: Criação de uma bolsa de valores
         sub_productions: Subproduções
+        total: Total
         validation_agent_name: 'Nome do agente de validação: '
         valide: Válido
       update:

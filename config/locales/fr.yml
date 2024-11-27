@@ -2968,8 +2968,11 @@ fr:
         delete_production: Supprimer La Production
         edit_production: Modifier La Production
         edit_production_report_validation: Modifier la validation du rapport de production
+        energy_cost: Coût de l'énergie
         history: Historique
+        labor_cost: Coût de la main-d'œuvre
         last_operation: Dernière opération
+        machine_cost: Coût de la machine
         machine_panel: Équipe / Temps Opératoire
         non_valide: Invalide
         panel_heading: Rapport de Production
@@ -2979,6 +2982,7 @@ fr:
         quantities_panel: Quantitée
         stock_picking_created: Prélèvement de stock créé
         sub_productions: Sous-productions
+        total: Total
         validation_agent_name: 'Nom de l''agent de validation :'
         valide: Valide
       update:
