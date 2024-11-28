@@ -27,6 +27,18 @@
       Voici les progrès de la semaine dernière. Veuillez les lire attentivement :
     </div>
 
+    <!-- Available Modules -->
+    <div class="message">
+      <strong>Modules disponibles :</strong>
+      <% available_modules = [] %>
+      <% available_modules << "Stock" if @current_company.stock %>
+      <% available_modules << "IoT" if @current_company.iot %>
+      <% available_modules << "Approvisionnement" if @current_company.supply %>
+      <% available_modules << "Commandes" if @current_company.orders %>
+      <% available_modules << "Production" if @current_company.production %>
+      <%= available_modules.join(", ") %>
+    </div>
+
     <!-- Recap of Last Week's Progress -->
     <div class="section">
       <h2>Résumé des progrès de la semaine dernière</h2>
@@ -52,7 +64,7 @@
         <h2>Données sur le stock</h2>
         <% @data[:stock].each do |key, value| %>
           <div class="item">
-            <span><strong><%= key.to_s.humanize(locale: :fr) %> :</strong></span>
+          <span><strong><%= key.to_s.humanize %>:</strong></span>
             <span>Cette semaine : <%= value[:this_week] %> | La semaine dernière : <%= value[:last_week] %></span>
           </div>
         <% end %>
@@ -65,7 +77,7 @@
         <h2>Données IoT</h2>
         <% @data[:iot].each do |key, value| %>
           <div class="item">
-            <span><strong><%= key.to_s.humanize(locale: :fr) %> :</strong></span>
+          <span><strong><%= key.to_s.humanize %>:</strong></span>
             <span>Cette semaine : <%= value[:this_week] %> | La semaine dernière : <%= value[:last_week] %></span>
           </div>
         <% end %>
@@ -78,7 +90,7 @@
         <h2>Données sur l'approvisionnement</h2>
         <% @data[:supply].each do |key, value| %>
           <div class="item">
-            <span><strong><%= key.to_s.humanize(locale: :fr) %> :</strong></span>
+          <span><strong><%= key.to_s.humanize %>:</strong></span>
             <span>Cette semaine : <%= value[:this_week] %> | La semaine dernière : <%= value[:last_week] %></span>
           </div>
         <% end %>
@@ -91,7 +103,7 @@
         <h2>Données sur les commandes</h2>
         <% @data[:orders].each do |key, value| %>
           <div class="item">
-            <span><strong><%= key.to_s.humanize(locale: :fr) %> :</strong></span>
+            <span><strong><%= key.to_s.humanize %>:</strong></span>
             <span>Cette semaine : <%= value[:this_week] %> | La semaine dernière : <%= value[:last_week] %></span>
           </div>
         <% end %>
@@ -99,12 +111,12 @@
     <% end %>
 
     <!-- Production Data -->
-    <% if @current_company.orders %>
+    <% if @current_company.production %>
       <div class="section">
         <h2>Données de production</h2>
         <% @data[:productions].each do |key, value| %>
           <div class="item">
-            <span><strong><%= key.to_s.humanize(locale: :fr) %> :</strong></span>
+          <span><strong><%= key.to_s.humanize %>:</strong></span>
             <span>Cette semaine : <%= value[:this_week] %> | La semaine dernière : <%= value[:last_week] %></span>
           </div>
         <% end %>
