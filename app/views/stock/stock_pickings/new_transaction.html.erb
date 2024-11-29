@@ -98,6 +98,7 @@
         <%= form_with model: [:stock_stock_pickings, @transaction] do |f| %>
           <%= f.hidden_field :stock_picking_id, value: @stock_picking.id %>
           <%= f.hidden_field :transaction_type, value: params[:transaction_type],id:'transaction_type' %>
+          <%= hidden_field_tag :source, params[:source] %>
 
           <% if @transaction.errors.any? %>
             <div id="error_explanation">
@@ -133,7 +134,7 @@
               <!-- Batch Selection -->
               <%= f.fields_for :batch, @transaction.batch || Batch.new do |batch_fields| %>
                 <% if params[:transaction_type] == 'in' %>
-                  <% if @stock_picking.origin_document_type == 'Production' %>
+                  <% if @stock_picking.origin_document_type == 'Production' || @stock_picking.origin_document_type == 'User' && @stock_picking.origin_location_type == 'Machine'%>
                     <div class="row mb-0">
                       <div class="col s12">
                         <div class="input-field" id="new_batch_number">
@@ -192,7 +193,18 @@
               <!-- Action Buttons -->
               <div class="actions mt-6">
                 <%= f.submit t('.save'), class: 'btn submit-transaction-form mr-2' %>
-                <%= link_to t('.back'), stock_operator_view_path, class: 'btn btn-secondary mr-2' %>
+                <% 
+                  source = params[:source]
+                  path = case source
+                        when 'terminaloperator'
+                          stock_operator_view_path
+                        when 'alerte'
+                          stock_picking_notifications_alerts_path
+                        else
+                          warehouse_notification_notifications_path
+                        end
+                %>
+                <%= link_to t('.back'), path, class: 'btn btn-secondary mr-2' %>             
               </div>
             </div>
           </div>

@@ -767,6 +767,16 @@ fr:
         sensors: Capteurs
         threshold: heure d'alerte
         users: Utilisateurs
+      stock_picking_notifications:
+        created_at: Créé à
+        message: Message
+        open: Ouvert
+        pending_stock_pickings: Prélèvements des stocks en attente
+        stock_picking: Prélèvement de stock
+        stock_picking_notifications: Notifications de prélèvements des stocks
+      tabs_headers:
+        alertes: Alertes
+        stock_pickings_notifications: Notifications de prélèvements des stocks
       update:
         Alert was successfully updated: L'alerte a été mise à jour avec succès
     apps:
@@ -986,6 +996,7 @@ fr:
         index: Stations
         new_panel: Ajouter panel
       new: Ajouter
+      notification_list: Liste des notifications
       notifications:
         index: Notifications
       oee: TRS
@@ -1295,6 +1306,16 @@ fr:
       tabs_headers:
         iot_notifications: Notifications Iot
         warehouse_notifications: Notifications d'entrepôt
+      warehouse_notification:
+        actions: Actions
+        document: Document
+        no_stock_picking_available: Pas de prélèvement de stock disponible
+        open: Ouvert
+        partial: Partiel
+        product: Produit
+        quantity: Quantité
+        status: Statut
+        stock_pickings: Prélèvements des stocks
     operation_quality_controls:
       create:
         add_quality_control: Ajouter controle qualité
@@ -3240,6 +3261,8 @@ fr:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepôt
+  notifications:
+    stock_picking_created: " Un prélèvement de stock  #%{id} a été crée pour %{origin_doc_type} %{origin_doc_id}."
   notify_company_info:
     get_company_infos:
       weekly_company_mail: Courrier hebdomadaire de l'entreprise
@@ -3670,6 +3693,7 @@ fr:
         success: l'imprimante a été mise à jour avec succès
     breadcrumb:
       Home: Accueil
+      NewStockPicking: Nouvelle prélèvement de stock
       StockPickingProcess: Processus de prélèvement des stocks
       StockPickings: Prélèvement des stocks
     inventories:
@@ -3780,6 +3804,10 @@ fr:
         import_with_bom: Importer avec des Process
         title: Importer des Produits Depuis un Fichier externe
     stock_pickings:
+      close_stockpicking:
+        stock_picking_closed_successfully: A seleção de ações foi encerrada com êxito
+        stock_picking_not_found: Le stock picking n'a pas été trouvé
+        unable_to_close_stock_picking: Impossible de fermer le stock picking
       create:
         stock_picking_created_successfully: Le prélèvement de stock a été créé avec succès
       create_automatic:
@@ -3819,8 +3847,6 @@ fr:
         back_to_the_list: Retour à la liste
         batch: lot
         complete_the_process: Terminer le processus
-        delete: Supprimer
-        delete_confirmation: Êtes-vous sûr de vouloir supprimer ce selection de stock ?
         destination_location_type: Type de lieu de destination
         destination_machine: Machine de destination
         destination_warehouse: Entrepôt de destination
@@ -3833,7 +3859,10 @@ fr:
         save: Sauvegarder
         smart_scan: Scan intelligent
       index:
+        add_stock_picking: Ajouter un stock picking
         complete_the_process: compléter le processus
+        delete: Delete
+        delete_confirmation: Delete confirmation
         list_of_stock_pickings: Liste des prélèvements de stocks
         no_stock_picking_available: Aucun prélèvement de stock disponible
         open_stock_pickings: prélèvements de stocks ouverts
@@ -3843,6 +3872,19 @@ fr:
         status: Statut
         stock_picking: prélèvement de stock
         total_stock_pickings: Total des prélèvements de stocks
+      new:
+        back: Retour
+        destination_location_type: Type d'emplacement de destination
+        destination_machine: Machine de destination
+        destination_warehouse: Entrepôt de destination
+        new_stock_picking: Nouveau prélèvement de stock
+        origin_location_type: Type d'emplacement d'origine
+        origin_machine: Machine d'origine
+        origin_warehouse: Entrepôt d'origine
+        product: Produit
+        prohibited_save: Sauvegarde interdite
+        quantity: Quantité
+        save: Enregistrer
       new_transaction:
         back: Retour
         batch: Lot
@@ -3865,7 +3907,9 @@ fr:
         unspecified: Non spécifié
       overview:
         actions: Actions
+        add_stock_picking: Ajouter un stock picking
         completed: Terminé
+        delete_confirmation: Confirmer la suppression
         document: Document
         list_of_stock_pickings: Liste des prélèvements de stocks
         no_stock_picking_available: Aucun prélèvement de stock disponible
@@ -3878,7 +3922,11 @@ fr:
         stock_picking: prélèvement de stock
         total_stock_pickings: Total des prélèvements de stocks
       show:
+        back: Retour
         completed: Terminé
+        confirm_close_stock_picking: Confirmer la fermeture du prélèvement de stock
+        delete: Supprimer
+        delete_confirmation: Confirmer la suppression
         details_of_stock_picking: Détails de la prélèvement de stock
         open: Ouvert
         origin_document: Document d'origine
@@ -3889,14 +3937,14 @@ fr:
         unspecified: Non spécifié
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Le lot ou le produit scanné ne correspond pas au stock picking sélectionné. Veuillez vérifier vos entrées.
-        stock_picking_and_transaction_updated_successfully: Le stock picking et la transaction ont été mis à jour avec succès
-        stock_picking_updated_and_transaction_created_successfully: Stock picking mis à jour et transaction créée avec succès
-        the_quantity_cannot_exceed_the_available_stock: La quantité ne peut pas dépasser le stock disponible (%{available_quantity})
+        stock_picking_updated_successfully: Stock picking updated successfully
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt
         export: Exporter
+        open: Ouvert
         operator_view: Terminal Operateur
+        pending_stock_pickings: Prélèvements des stocks en attente
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Cliquez pour ajouter une note ...
         quality_control_warehouse: Entrepôt de contrôle qualité
@@ -3963,7 +4011,7 @@ fr:
       new:
         back: Retour
       show:
-        all_warehouses: Tous les entrepôts
+        all_warehouses: Tous les entrepôtsNotification list
         confirm_delete: Êtes vous sûre de supprimer ce Fournisseur?
         delete_supplier: Supprimer Fournisseur
         panel_heading: Information Fournisseur

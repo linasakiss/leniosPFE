@@ -767,6 +767,16 @@ en:
         sensors: Sensors
         threshold: alert time
         users: Users
+      stock_picking_notifications:
+        created_at: Created at
+        message: Message
+        open: Open
+        pending_stock_pickings: Pending stock pickings
+        stock_picking: Stock picking
+        stock_picking_notifications: Stock picking notifications
+      tabs_headers:
+        alertes: Alertes
+        stock_pickings_notifications: Stock pickings notifications
       update:
         Alert was successfully updated: Alert was successfully updated
     apps:
@@ -986,6 +996,7 @@ en:
         index: Stations
         new_panel: New panel
       new: To add
+      notification_list: Notification list
       notifications:
         index: Notifications
       oee: OEE
@@ -1295,6 +1306,16 @@ en:
       tabs_headers:
         iot_notifications: Iot notifications
         warehouse_notifications: Warehouse notifications
+      warehouse_notification:
+        actions: Actions
+        document: Document
+        no_stock_picking_available: No stock picking available
+        open: Open
+        partial: Partial
+        product: Product
+        quantity: Quantity
+        status: Status
+        stock_pickings: Stock pickings
     operation_quality_controls:
       create:
         add_quality_control: Add quality control
@@ -3240,6 +3261,8 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
+  notifications:
+    stock_picking_created: 'Stock picking #%{id} has been created for %{origin_doc_type} %{origin_doc_id}. '
   notify_company_info:
     get_company_infos:
       weekly_company_mail: Weekly company mail
@@ -3670,6 +3693,7 @@ en:
         success: printer has been updated successfully
     breadcrumb:
       Home: Home
+      NewStockPicking: New stock picking
       StockPickingProcess: Stockpickingprocess
       StockPickings: Stockpickings
     inventories:
@@ -3780,6 +3804,10 @@ en:
         import_with_bom: Import With BOMs
         title: Import Products From an External File
     stock_pickings:
+      close_stockpicking:
+        stock_picking_closed_successfully: Stock picking closed successfully
+        stock_picking_not_found: Stock picking not found
+        unable_to_close_stock_picking: Unable to close stock picking
       create:
         stock_picking_created_successfully: Stock picking created successfully
       create_automatic:
@@ -3819,8 +3847,6 @@ en:
         back_to_the_list: Back
         batch: Batch
         complete_the_process: Complete the process
-        delete: Delete
-        delete_confirmation: Are you sure to delete this stock picking?
         destination_location_type: Destination location type
         destination_machine: Destination machine
         destination_warehouse: Destination warehouse
@@ -3833,7 +3859,10 @@ en:
         save: Save
         smart_scan: Smart scan
       index:
+        add_stock_picking: Add stock picking
         complete_the_process: Complete the process
+        delete: Delete
+        delete_confirmation: Delete confirmation
         list_of_stock_pickings: List of stock pickings
         no_stock_picking_available: No stock picking available
         open_stock_pickings: Open stock pickings
@@ -3843,6 +3872,19 @@ en:
         status: Status
         stock_picking: Stock picking
         total_stock_pickings: Total stock pickings
+      new:
+        back: Back
+        destination_location_type: Destination location type
+        destination_machine: Destination machine
+        destination_warehouse: Destination warehouse
+        new_stock_picking: New stock picking
+        origin_location_type: Origin location type
+        origin_machine: Origin machine
+        origin_warehouse: Origin warehouse
+        product: Product
+        prohibited_save: Prohibited save
+        quantity: Quantity
+        save: Save
       new_transaction:
         back: Back
         batch: Batch
@@ -3865,7 +3907,9 @@ en:
         unspecified: Unspecified
       overview:
         actions: Actions
+        add_stock_picking: Add stock picking
         completed: Completed
+        delete_confirmation: Delete confirmation
         document: Document
         list_of_stock_pickings: List of stock pickings
         no_stock_picking_available: No stock picking available
@@ -3878,7 +3922,11 @@ en:
         stock_picking: Stock picking
         total_stock_pickings: Total stock pickings
       show:
+        back: Back
         completed: Completed
+        confirm_close_stock_picking: Confirm close stock picking
+        delete: Delete
+        delete_confirmation: Delete confirmation
         details_of_stock_picking: Details of stock picking
         open: Open
         origin_document: Origin document
@@ -3889,14 +3937,14 @@ en:
         unspecified: Unspecified
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Scanned batch or product does not match the selected stock picking please check your inputs
-        stock_picking_and_transaction_updated_successfully: Stock picking and transaction updated successfully
-        stock_picking_updated_and_transaction_created_successfully: Stock picking updated and transaction created successfully
-        the_quantity_cannot_exceed_the_available_stock: The quantity cannot exceed the available stock (%{available_quantity})
+        stock_picking_updated_successfully: Stock picking updated successfully
     warehouses:
       overview:
         add_warehouse: add warehouse
         export: Export
+        open: Open
         operator_view: Terminal Operator
+        pending_stock_pickings: Pending stock pickings
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Click to add a note...
         quality_control_warehouse: Quality control warehouse

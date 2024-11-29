@@ -767,6 +767,16 @@ de:
         sensors: Sensoren
         threshold: Alarmzeit
         users: Benutzer
+      stock_picking_notifications:
+        created_at: Erstellt am
+        message: Meldung
+        open: Öffnen
+        pending_stock_pickings: Schwebende Kommissionierungen
+        stock_picking: Kommissionierung
+        stock_picking_notifications: Kommissionierungsbenachrichtigungen
+      tabs_headers:
+        alertes: Alertes
+        stock_pickings_notifications: Stockpicking-Benachrichtigungen
       update:
         Alert was successfully updated: Warnung wurde erfolgreich aktualisiert
     apps:
@@ -986,6 +996,7 @@ de:
         index: Stationen
         new_panel: Neues Feld
       new: Hinzufügen
+      notification_list: Liste der Benachrichtigungen
       notifications:
         index: Notifikationen
       oee: OEE
@@ -1295,6 +1306,16 @@ de:
       tabs_headers:
         iot_notifications: Iot-Benachrichtigungen
         warehouse_notifications: Lager-Benachrichtigungen
+      warehouse_notification:
+        actions: Aktionen
+        document: Dokument
+        no_stock_picking_available: Keine Kommissionierung verfügbar
+        open: Offen
+        partial: Teilweise
+        product: Produkt
+        quantity: Menge
+        status: Status
+        stock_pickings: Auslagerungen
     operation_quality_controls:
       create:
         add_quality_control: Qualitätskontrolle hinzufügen
@@ -3240,6 +3261,8 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
+  notifications:
+    stock_picking_created: 'Die Kommissionierung #%{id} wurde für %{origin_doc_type} %{origin_doc_id} erstellt'
   notify_company_info:
     get_company_infos:
       weekly_company_mail: Wöchentliche Firmenpost
@@ -3670,6 +3693,7 @@ de:
         success: Der Drucker wurde erfolgreich aktualisiert.
     breadcrumb:
       Home: Startseite
+      NewStockPicking: Neue Auswahl von Aktien
       StockPickingProcess: Stock Picking Prozess
       StockPickings: Stock Picking
     inventories:
@@ -3780,6 +3804,10 @@ de:
         import_with_bom: Mit Stücklisten importieren
         title: Artikel aus einer externen Datei importieren
     stock_pickings:
+      close_stockpicking:
+        stock_picking_closed_successfully: Kommissionierung erfolgreich abgeschlossen
+        stock_picking_not_found: Kommissionierung nicht gefunden
+        unable_to_close_stock_picking: Kommissionierung kann nicht geschlossen werden
       create:
         stock_picking_created_successfully: Kommissionierung erfolgreich erstellt
       create_automatic:
@@ -3819,8 +3847,6 @@ de:
         back_to_the_list: Zurück zur Liste
         batch: Batch
         complete_the_process: den Vorgang abschließen
-        delete: Löschen
-        delete_confirmation: Sind Sie sicher, dass Sie diese Auswahl aus dem Bestand entfernen möchten?
         destination_location_type: Art des Zielortes
         destination_machine: Zielmaschine
         destination_warehouse: Ziellager
@@ -3833,7 +3859,10 @@ de:
         save: Speichern
         smart_scan: Intelligenter Scan
       index:
+        add_stock_picking: Kommissionierung hinzufügen
         complete_the_process: Schließen Sie den Prozess ab
+        delete: Delete
+        delete_confirmation: Delete confirmation
         list_of_stock_pickings: Liste der Auslagerungen
         no_stock_picking_available: Keine Kommissionierung verfügbar
         open_stock_pickings: Offene Auslagerungen
@@ -3843,6 +3872,19 @@ de:
         status: Status
         stock_picking: Kommissionierung
         total_stock_pickings: Kommissionierungen insgesamt
+      new:
+        back: Zurück
+        destination_location_type: Art des Zielortes
+        destination_machine: Ziel-Maschine
+        destination_warehouse: Ziellager
+        new_stock_picking: Neue Kommissionierung
+        origin_location_type: Art des Herkunftsortes
+        origin_machine: Herkunftsmaschine
+        origin_warehouse: Ursprung Lager
+        product: Produkt
+        prohibited_save: Unzulässiges Speichern
+        quantity: Menge
+        save: Speichern
       new_transaction:
         back: Zurück
         batch: Batch
@@ -3865,7 +3907,9 @@ de:
         unspecified: Nicht spezifiziert
       overview:
         actions: Aktionen
+        add_stock_picking: Kommissionierung hinzufügen
         completed: Abgeschlossen
+        delete_confirmation: Bestätigung löschen
         document: Dokument
         list_of_stock_pickings: Liste der Auslagerungen
         no_stock_picking_available: Keine Kommissionierung verfügbar
@@ -3878,7 +3922,11 @@ de:
         stock_picking: Kommissionierung
         total_stock_pickings: Kommissionierungen insgesamt
       show:
+        back: Zurück
         completed: Abgeschlossen
+        confirm_close_stock_picking: Abschluss der Kommissionierung bestätigen
+        delete: Löschen
+        delete_confirmation: Bestätigung löschen
         details_of_stock_picking: Details zur Kommissionierung
         open: Offen
         origin_document: Herkunftsbeleg
@@ -3889,14 +3937,14 @@ de:
         unspecified: Nicht spezifiziert
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Die gescannte Charge oder das gescannte Produkt stimmt nicht mit der ausgewählten Auslagerung überein, bitte überprüfen Sie Ihre Eingaben
-        stock_picking_and_transaction_updated_successfully: Kommissionierung und Transaktion wurden erfolgreich aktualisiert
-        stock_picking_updated_and_transaction_created_successfully: Kommissionierung aktualisiert und Transaktion erfolgreich erstellt
-        the_quantity_cannot_exceed_the_available_stock: Die Menge kann den verfügbaren Bestand nicht überschreiten (%{available_quantity})
+        stock_picking_updated_successfully: Erfolgreich aktualisiertes Stockpicking
     warehouses:
       overview:
         add_warehouse: Lager hinzufügen
         export: Exportieren
+        open: Offen
         operator_view: Terminalbetreiber
+        pending_stock_pickings: Schwebende Kommissionierungen
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Hier Klicken um eine Notiz hinzufügen ...
         quality_control_warehouse: Lager für die Qualitätskontrolle

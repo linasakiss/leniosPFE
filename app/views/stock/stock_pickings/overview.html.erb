@@ -1,75 +1,81 @@
-<div class="panel"> 
-  <div class="panel-heading"> 
-    <h1 class="text-2xl font-semibold mb-4"><%= t('.list_of_stock_pickings') %></h1>
-  </div>
+<div class="panel">
+    <div class="panel-heading">
+        <h1 class="text-2xl font-semibold mb-4"><%= t('.list_of_stock_pickings') %></h1>
+    </div>
 
-  <% content_for :breadcrumb do %>
+    <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.Home'), root_path %>
     <%= bc_link t('backend.breadcrumb.StockPickings') %>
-  <% end %>
-
-  <!-- Information on Stock Pickings -->
-  <div class="panel center">
-    <h2 class="text-xl font-semibold mb-4 text-center"></h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 mb-4 flex items-center"> 
-      <p><%= t('.total_stock_pickings') %> <br> <%= @total_stock_pickings %></p>
-      <p><%= t('.open_stock_pickings') %> <br> <%= @open_stock_pickings %></p>
-      <p><%= t('.partial_stock_pickings') %> <br> <%= @partial_stock_pickings %></p>
+    <% end %>
+    <% content_for :subnav do %>
+    <div>
+        <%= render 'partials/panel_search', path: stock_pickings_overview_stock_stock_pickings_path %>
     </div>
-  </div>
+    <%= render 'partials/subnav_link', path: new_stock_stock_picking_path , text: t('.add_stock_picking'), icon_key: 'add_circle'%>
+    <% end %>
+    <!-- Information on Stock Pickings -->
+    <div class="panel center">
+        <h2 class="text-xl font-semibold mb-4 text-center"></h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 mb-4 flex items-center">
+            <p><%= t('.total_stock_pickings') %> <br> <%= @total_stock_pickings %></p>
+            <p><%= t('.open_stock_pickings') %> <br> <%= @open_stock_pickings %></p>
+            <p><%= t('.partial_stock_pickings') %> <br> <%= @partial_stock_pickings %></p>
+        </div>
+    </div>
 
-  <%= render 'partials/pages_toggle', 
+    <%= render 'partials/pages_toggle', 
              paths: [stock_stock_pickings_path, stock_pickings_overview_stock_stock_pickings_path], 
              icons: ['featured_video', 'format_list_bulleted'] %>
 
-  <!-- List of Stock Pickings -->
-  <div class="panel mt-4">
-    <% @stock_pickings = StockPicking.all.group_by(&:origin_document_type) %>
-    <% if @stock_pickings.present? %>
-      <% @stock_pickings.each do |origin_document_type, stock_pickings| %>
+    <!-- List of Stock Pickings -->
+    <div class="panel mt-4">
+        <% @stock_pickings = StockPicking.all.group_by(&:origin_document_type) %>
+        <% if @stock_pickings.present? %>
+        <% @stock_pickings.each do |origin_document_type, stock_pickings| %>
         <div class="mb-6">
-          <div class="overflow-x-auto"> 
-            <table class="w-full mb-4 table-fixed">
-              <thead>
-                <tr>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg">ID</th>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.product') %></th>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.document') %></th>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.status') %></th>
-                  <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.actions') %></th>
-                </tr>
-              </thead>
-              <tbody>
-                <% stock_pickings.each do |stock_picking| %>
-                  <tr>
-                    <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= t('.stock_picking') %> ## <%= stock_picking.id %></td>
-                    <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.product.name %></td>
-                    <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.origin_document_type || 'N/A' %> <%= stock_picking.origin_document_id %></td>
-                    <td class="border px-2 py-2 text-xs text-center sm:text-lg">
-                      <% if stock_picking.status == 'open' %>
-                        <span class="text-gray-500 text-center"><%= t('.open') %></span>
-                      <% elsif stock_picking.status == 'partial' %>
-                        <span class="text-green-500 text-center"><%= t('.partial') %></span>
-                      <% elsif stock_picking.status == 'completed' %>
-                        <span class="text-red-500 text-center"><%= t('.completed') %></span>
-                      <% else %>
-                        <span class="text-white text-center"><%= stock_picking.status %></span>
-                      <% end %>
-                    </td>
-                    <td class="border px-2 py-2 text-center text-xs sm:text-lg"> 
-                      <%= link_to icon('settings_suggest'), stock_stock_picking_path(stock_picking), class: 'btn btn-primary blue accent-3 mt-3' %>               
-                    </td>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
-          </div>
+            <div class="overflow-x-auto">
+                <table class="w-full mb-4 table-fixed">
+                    <thead>
+                        <tr>
+                            <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg">ID</th>
+                            <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.product') %></th>
+                            <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.document') %></th>
+                            <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.status') %></th>
+                            <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.actions') %></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% stock_pickings.each do |stock_picking| %>
+                        <tr>
+                            <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= t('.stock_picking') %> ## <%= stock_picking.id %></td>
+                            <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.product.name %></td>
+                            <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.origin_document_type || 'N/A' %> <%= stock_picking.origin_document_id %></td>
+                            <td class="border px-2 py-2 text-xs text-center sm:text-lg">
+                                <% if stock_picking.status == 'open' %>
+                                <span class="text-gray-500 text-center"><%= t('.open') %></span>
+                                <% elsif stock_picking.status == 'partial' %>
+                                <span class="text-green-500 text-center"><%= t('.partial') %></span>
+                                <% elsif stock_picking.status == 'completed' %>
+                                <span class="text-red-500 text-center"><%= t('.completed') %></span>
+                                <% else %>
+                                <span class="text-white text-center"><%= stock_picking.status %></span>
+                                <% end %>
+                            </td>
+                            <td class="border px-2 py-2 text-center text-xs sm:text-lg">
+                                <%= link_to icon('settings_suggest'), stock_stock_picking_path(stock_picking), class: 'btn btn-primary blue accent-3 mt-3' %>
+                                <%= link_to icon('delete'), stock_stock_picking_path(stock_picking), method: :delete, data: { confirm: t('.delete_confirmation') }, class: 'btn btn-danger red accent-2 mt-3' %>
+                            </td>
+                        </tr>
+                        <% end %>
+                    </tbody>
+                </table>
+            </div>
         </div>
-      <% end %>
-    <% else %>
-      <div class="mt-4 mb-4 text-center">
-        <p><%= t('.no_stock_picking_available') %></p>
-      </div>
-    <% end %>
-  </div>
+        <% end %>
+        <% else %>
+        <div class="mt-4 mb-4 text-center">
+            <p><%= t('.no_stock_picking_available') %></p>
+        </div>
+        <% end %>
+    </div>
 </div>

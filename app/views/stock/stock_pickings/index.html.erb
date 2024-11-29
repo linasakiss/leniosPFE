@@ -3,6 +3,13 @@
     <h1 class="text-2xl font-semibold mb-4"><%= t('.list_of_stock_pickings') %></h1>
   </div>
 
+    <% content_for :subnav do %>
+    <div>
+        <%= render 'partials/panel_search', path: stock_stock_pickings_path %>
+    </div>
+    <%= render 'partials/subnav_link', path: new_stock_stock_picking_path , text: t('.add_stock_picking'), icon_key: 'add_circle'%>
+    <% end %>
+
   <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.Home'), root_path %>
     <%= bc_link t('backend.breadcrumb.StockPickings') %>
@@ -38,6 +45,7 @@
                     <%= t('.status') %> : <%= stock_picking.status %> 
                   </p>
                   <%= link_to t('.complete_the_process'), stock_stock_picking_path(stock_picking), class: 'btn btn-primary blue accent-3 mt-3' %>
+                  <%= link_to t('.delete'), stock_stock_picking_path(stock_picking), method: :delete, data: { confirm: t('.delete_confirmation') }, class: 'btn btn-danger red accent-2 mt-3' %>
                 </li>
               </div>
             <% end %>

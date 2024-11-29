@@ -91,10 +91,16 @@
                         <% end %>
 
                         <% if stock_picking.origin_document_type == 'Production' %>
-                          <%= link_to icon(icon_name), stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'in'), class: 'btn rounded-full !bg-none !bg-blue-600 text-white' %>
+                          <%= link_to icon(icon_name), stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'in', source: 'terminaloperator'), class: 'btn rounded-full !bg-none !bg-blue-600 text-white' %>
+                        <% elsif stock_picking.origin_document_type == 'User' %>
+                          <% if stock_picking.origin_location_type == 'Machine' %>
+                            <%= link_to icon(icon_name), stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'in', source: 'terminaloperator'), class: 'btn rounded-full !bg-none !bg-blue-600 text-white' %>
+                          <% elsif stock_picking.origin_location_type == 'Warehouse' %>
+                            <%= link_to icon(icon_name), stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'out', source: 'terminaloperator'), class: 'btn rounded-full !bg-none bg-blue-600 text-white' %>
+                          <% end %>
                         <% else %>
-                          <%= link_to icon(icon_name), stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'out'), class: 'btn rounded-full !bg-none bg-blue-600 text-white' %>
-                        <% end %>                 
+                          <%= link_to icon(icon_name), stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'out', source: 'terminaloperator'), class: 'btn rounded-full !bg-none bg-blue-600 text-white' %>
+                        <% end %>
                       </td>
 
                   </tr>

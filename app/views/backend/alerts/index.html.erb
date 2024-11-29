@@ -1,76 +1,79 @@
 <% content_for :breadcrumb do %>
-  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-  <%= bc_link t('backend.breadcrumb.alert_list'),alerts_path  %>
+<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+<%= bc_link t('backend.breadcrumb.alert_list'),alerts_path  %>
 <% end %>
 
 <% content_for :subnav do %>
-  <div>
+<div>
     <%= render 'partials/panel_search', path: alerts_path %>
-  </div>
-  <%= render 'partials/subnav_link', path: new_alert_path , text: t('.add_alert'), icon_key: 'add_circle'%>
-<% end %>
-
-<div class="panel">
-  <div class="panel-heading">
-    <h4><%= t('.alerts') %><span class="badge">total <%= @alerts.count %></span></h4>
-
-    <div class="action-box relative">
-      <%= link_to icon('notifications'), notifications_path, class: "mx-1 relative" %>
-      <% unread_count = Notification.where(read: [false, nil], origin_type: 'Alert').count %>
-      <% if unread_count.positive? %>
-        <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-0">
-          <%= unread_count %>
-        </span>
-      <% end %>
-    </div>
-  </div>
-  <div class="panel-body" id="alerts-board">
-    <table class="responsive-table highlight">
-      <thead>
-        <tr>
-          <th><%= t('.min_value') %></th>
-          <th><%= t('.max_value') %></th>
-          <th><%= t('.alert_type') %></th>
-          <th><%= t('.threshold') %></th>
-          <th><%= t('.users') %></th>
-          <th><%= t('.sensors') %></th>
-          <th><%= t('.activated') %></th>
-          <th><%= t('.edit') %></th>
-          <th><%= t('.delete') %></th>
-        </tr>
-      </thead>
-      <tbody id="alerts-table-body">
-        <% @alerts.each do |alert| %>
-          <tr>
-            <td><%= alert.max_value%></td>
-            <td><%= alert.min_value %></td>
-            <td><%= alert.alert_type %></td>
-            <td><%= alert.threshold %></td>
-            <td>
-              <% User.where(id: alert.notified_user_ids).each do |user| %>
-                <%= user.email %><br>
-              <% end %>
-            </td>
-            <td><%= alert.alertable.name if alert.alertable_type == 'Sensor' %></td>
-            <td>
-              <% if alert.activated %>
-                <i class="material-icons"  style="color: green;" >check</i>
-              <% else %>
-                <i class="material-icons"  style="color: red;" >close</i>
-              <% end %>
-            </td>
-            <td>
-              <%= link_to icon('edit'), edit_alert_path(alert), class: "btn-floating blue accent-1" %>
-            </td>
-            <td>
-              <%= link_to icon('delete'), alert, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
 </div>
+<%= render 'partials/subnav_link', path: new_alert_path , text: t('.add_alert'), icon_key: 'add_circle'%>
+<% end %>
+<%= render 'tabs_headers'%>
+<div class="panel">
+    <div class="panel-heading">
+        <h4><%= t('.alerts') %><span class="badge">total <%= @alerts.count %></span></h4>
+
+        <div class="action-box relative">
+            <%= link_to icon('notifications'), notifications_path, class: "mx-1 relative" %>
+            <% unread_count = Notification.where(read: [false, nil], origin_type: 'Alert').count %>
+            <% if unread_count.positive? %>
+            <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-0">
+                <%= unread_count %>
+            </span>
+            <% end %>
+        </div>
+    </div>
+    <div class="panel-body" id="alerts-board">
+        <table class="responsive-table highlight">
+            <thead>
+                <tr>
+                    <th><%= t('.min_value') %></th>
+                    <th><%= t('.max_value') %></th>
+                    <th><%= t('.alert_type') %></th>
+                    <th><%= t('.threshold') %></th>
+                    <th><%= t('.users') %></th>
+                    <th><%= t('.sensors') %></th>
+                    <th><%= t('.activated') %></th>
+                    <th><%= t('.edit') %></th>
+                    <th><%= t('.delete') %></th>
+                </tr>
+            </thead>
+            <tbody id="alerts-table-body">
+                <% @alerts.each do |alert| %>
+                <tr>
+                    <td><%= alert.max_value%></td>
+                    <td><%= alert.min_value %></td>
+                    <td><%= alert.alert_type %></td>
+                    <td><%= alert.threshold %></td>
+                    <td>
+                        <% User.where(id: alert.notified_user_ids).each do |user| %>
+                        <%= user.email %><br>
+                        <% end %>
+                    </td>
+                    <td><%= alert.alertable.name if alert.alertable_type == 'Sensor' %></td>
+                    <td>
+                        <% if alert.activated %>
+                        <i class="material-icons" style="color: green;">check</i>
+                        <% else %>
+                        <i class="material-icons" style="color: red;">close</i>
+                        <% end %>
+                    </td>
+                    <td>
+                        <%= link_to icon('edit'), edit_alert_path(alert), class: "btn-floating blue accent-1" %>
+                    </td>
+                    <td>
+                        <%= link_to icon('delete'), alert, method: :delete, data: { confirm: t('.confirmation_message') }, class: "btn-floating red accent-2" %>
+                    </td>
+                </tr>
+                <% end %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
 <a class="btn-floating waves-effect waves-light fixed bottom-3 right-4" href="#alerts-board">
-  <%= icon('arrow_downward') %>
+    <%= icon('arrow_downward') %>
 </a>

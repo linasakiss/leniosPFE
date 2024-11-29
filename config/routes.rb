@@ -288,8 +288,11 @@ Rails.application.routes.draw do
         end
       end
 
-      resources :alerts
-
+      resources :alerts do
+        collection do
+          get :stock_picking_notifications
+        end
+      end
       resources :notifications do
         collection do
           get :warehouse_notification
@@ -728,6 +731,7 @@ Rails.application.routes.draw do
           post 'create_transaction_from_scan'
           get 'stock_pickings/overview', to: 'stock_pickings#overview', as: :stock_pickings_overview
           get 'stock_pickings/new_transaction', to: 'stock_pickings#new_transaction'
+          post 'stock/stock_pickings/:id/close', to: 'stock_pickings#close_stockpicking', as: :close_stockpicking
         end
       end
     end

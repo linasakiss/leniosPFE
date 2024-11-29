@@ -3,3 +3,67 @@
     <%= bc_link t('backend.breadcrumb.machines.index') %>
 <% end %>
 <%= render 'tabs_headers'%>
+    <% if @current_company.features['stock_picking_view_feature'] %>
+    <div class="panel">
+    <div class="panel-heading">
+    <% @stock_pickings = StockPicking.where.not(status: 'completed') %>
+    <h4><%= t('.stock_pickings') %><span class="badge">total <%= @stock_pickings.count %></span></h4>
+    </div>
+    <div class="panel-body h-1/2 w-full bg-gray-50 dark:bg-darkelement">
+      <% @stock_pickings = StockPicking.all.reject { |sp| sp.status == 'completed' }.group_by(&:origin_document_type) %>
+      <% if @stock_pickings.present? %>
+        <% @stock_pickings.each do |origin_document_type, stock_pickings| %>
+          <div class="mb-6">
+            <div class="overflow-x-auto"> 
+              <table class="w-full mb-4 table-fixed">
+                <thead>
+                  <tr>
+                    <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.product') %></th>
+                    <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.document') %></th>
+                    <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.quantity') %></th>
+                    <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.status') %></th>
+                    <th class="px-2 py-2 w-1/4 text-center text-xs sm:text-lg"><%= t('.actions') %></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% stock_pickings.each do |stock_picking| %>
+                    <tr>
+                      <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.product.name %></td>
+                      <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.origin_document_type || 'N/A' %> <%= stock_picking.origin_document_id %></td>
+                      <td class="border px-2 py-2 text-xs text-center sm:text-lg"><%= stock_picking.quantity.round(3) %></td>
+                      <td class="border px-2 py-2 text-xs text-center sm:text-lg">
+                        <% if stock_picking.status == 'open' %>
+                          <span class="text-gray-500 text-center"><%= t('.open') %></span>
+                        <% elsif stock_picking.status == 'partial' %>
+                          <span class="text-green-500 text-center"><%= t('.partial') %></span>
+                        <% else %>
+                          <span class="text-white text-center"><%= stock_picking.status %></span>
+                        <% end %>
+                      </td>
+                      <td class="border px-2 py-2 text-center text-xs sm:text-lg"> 
+                        <% if stock_picking.status == 'completed' %>
+                          <% icon_name = 'check' %>
+                        <% else %>
+                          <% icon_name = 'precision_manufacturing' %>
+                        <% end %>
+                        <% if stock_picking.origin_document_type == 'Production' %>
+                          <%= link_to icon(icon_name), stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'in'), class: 'btn rounded-full !bg-none !bg-blue-600 text-white' %>
+                        <% else %>
+                          <%= link_to icon(icon_name), stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'out'), class: 'btn rounded-full !bg-none bg-blue-600 text-white' %>
+                        <% end %>                 
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="mt-4 mb-4 text-center">
+          <p><%= t('.no_stock_picking_available') %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

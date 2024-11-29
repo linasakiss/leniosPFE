@@ -7,6 +7,10 @@ module Backend
       @alerts = Alert.all.filtred_params(params).order(:id)
     end
 
+    def stock_picking_notifications
+      @notifications = Notification.where(origin_type: 'StockPicking').order(created_at: :desc)
+    end
+
     def show; end
 
     def new

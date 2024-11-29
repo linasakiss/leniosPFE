@@ -1,50 +1,65 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-    <%= bc_link t('backend.breadcrumb.warehouses.stock_management') %>
+<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+<%= bc_link t('backend.breadcrumb.warehouses.stock_management') %>
 <% end %>
 
-<% content_for :subnav do %> 
-    <div class="grid grid-cols-1 lg:grid-cols-4 lg:contents">
-        <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
-        
-        <div class="center-align grid grid-cols-3 gap-3 ">
-            <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
-            <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
-            <div class="print:hidden">
-                <%= render 'partials/subnav_link', path: '#', text: t('.export'), icon_key: 'filter_list', class_name: 'filter-icon' %>
-            </div>
+<% content_for :subnav do %>
+
+<div class="grid grid-cols-1 lg:grid-cols-5 lg:contents">
+    <%= render 'partials/subnav_search', path: stock_warehouses_overview_path, class: 'col-span-2' %>
+    <div class=" gap-x-6 flex flex-wrap gap-y-3" >
+      <% if @current_company.features['stock_picking_view_feature']%>
+        <% unread_open = StockPicking.where(status: 'open').count %>
+        <% tooltip_text = "#{t('.pending_stock_pickings')}<br> #{t('.open')}: #{unread_open}" %>
+        <div class="action-box relative">
+            <%= link_to warehouse_notification_notifications_path, class: "mx-1 relative text-blue-500 hover:text-blue-700 tooltipped", 'data-position': 'bottom', "data-tooltip": tooltip_text do %>
+            <i class="material-icons text-4xl">notifications</i>
+            <% end %>
+            <% unread_count = StockPicking.where(status: 'open').count %>
+            <% if unread_count.positive? %>
+            <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-1 ">
+                <%= unread_count %>
+            </span>
+            <% end %>
         </div>
-    </div>   
+        <% end %>
+        <%= render 'partials/subnav_link', path: new_warehouse_path, text: t('.add_warehouse'), icon_key: 'add_circle_outline' %>
+        <%= render 'partials/subnav_link', path: stock_operator_view_path, text: t('.operator_view'), icon_key: 'settings_overscan' %>
+        <div class="print:hidden">
+            <%= render 'partials/subnav_link', path: '#', text: t('.export'), icon_key: 'filter_list', class_name: 'filter-icon' %>
+        </div>
+    </div>
+</div>
 <% end %>
 
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
 
-        <!-- Order Type Filter -->
+    <!-- Order Type Filter -->
     <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :xlsx) do %>
-    <div class='btn' href='#' >
-        <%=t('.export')%> XLSX 
+    <div class='btn' href='#'>
+        <%=t('.export')%> XLSX
     </div>
     <%end%>
 
     <%= link_to stock_generate_warehouse_products_xlsx_csv_path(format: :csv) do %>
-    <div class='btn' href='#' >
-        <%=t('.export')%> CSV   
+    <div class='btn' href='#'>
+        <%=t('.export')%> CSV
     </div>
     <%end%>
 
     <%= link_to stock_generate_warehouse_products_pdf_path do %>
-    <div class='btn' href='#' >
-        <%=t('.export')%> PDF   
+    <div class='btn' href='#'>
+        <%=t('.export')%> PDF
     </div>
     <%end%>
     <a class="btn-floating waves-effect waves-light red accent-2" href="/stock/warehouses/overview"><i class="material-icons">close</i></a>
-</div> 
+</div>
 
-    <%= turbo_frame_tag "new_in_place" do %>
+<%= turbo_frame_tag "new_in_place" do %>
 
-        <%= render 'warehouses_panel' %>
+<%= render 'warehouses_panel' %>
 
-    <% end %>
+<% end %>
 
 
 <!-- ADD this for (remote) modal transaction forms -->
@@ -54,9 +69,9 @@
 <!--  -->
 
 <script>
-    $(document).ready(function(){
+    $(document).ready(function() {
         $('.remote-modal').modal({
-            onCloseEnd: function(){
+            onCloseEnd: function() {
                 $('.modal').html("<%= j render 'shared/modal_loading' %>");
             }
         });

@@ -767,6 +767,16 @@ pt:
         sensors: Sensores
         threshold: hora de alerta
         users: Utilizadores
+      stock_picking_notifications:
+        created_at: Criado em
+        message: Mensagem
+        open: Aberto
+        pending_stock_pickings: Seleção de ações pendentes
+        stock_picking: Seleção de ações
+        stock_picking_notifications: Notificações de coleta de estoque
+      tabs_headers:
+        alertes: Alertas
+        stock_pickings_notifications: Notificações de coleta de estoque
       update:
         Alert was successfully updated: O alerta foi atualizado com êxito
     apps:
@@ -986,6 +996,7 @@ pt:
         index: Estações
         new_panel: Novo painel
       new: Adicionar
+      notification_list: Notification list
       notifications:
         index: Notificações
       oee: TRS
@@ -1295,6 +1306,16 @@ pt:
       tabs_headers:
         iot_notifications: Notificações Iot
         warehouse_notifications: Notificações de armazém
+      warehouse_notification:
+        actions: Ações
+        document: Documento
+        no_stock_picking_available: Nenhuma seleção de ações disponível
+        open: Aberto
+        partial: Parcial
+        product: Produto
+        quantity: Quantidade
+        status: Status
+        stock_pickings: Pickings de estoque
     operation_quality_controls:
       create:
         add_quality_control: Adicionar Controle de Qualidade
@@ -3240,6 +3261,8 @@ pt:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
+  notifications:
+    stock_picking_created: 'A seleção de acções #%{id} foi criada para %{origin_doc_type} %{origin_doc_id}.'
   notify_company_info:
     get_company_infos:
       weekly_company_mail: Correio semanal da empresa
@@ -3670,6 +3693,7 @@ pt:
         success: a impressora foi actualizada com êxito
     breadcrumb:
       Home: Página inicial
+      NewStockPicking: Retirada de stock novo
       StockPickingProcess: Processo de seleção de ações
       StockPickings: seleção de ações
     inventories:
@@ -3780,6 +3804,10 @@ pt:
         import_with_bom: Importar com BOMs
         title: Importar produtos de um arquivo externo
     stock_pickings:
+      close_stockpicking:
+        stock_picking_closed_successfully: A seleção de ações foi encerrada com êxito
+        stock_picking_not_found: A retirada de estoque não foi encontrada
+        unable_to_close_stock_picking: Não foi possível fechar a seleção de ações
       create:
         stock_picking_created_successfully: Picking de estoque criado com êxito
       create_automatic:
@@ -3819,8 +3847,6 @@ pt:
         back_to_the_list: Voltar à lista
         batch: Lote
         complete_the_process: Concluir o processo
-        delete: Eliminar
-        delete_confirmation: Tem a certeza de que pretende remover esta seleção de acções?
         destination_location_type: Tipo de local de destino
         destination_machine: Máquina de destino
         destination_warehouse: Depósito de destino
@@ -3833,7 +3859,10 @@ pt:
         save: guardar
         smart_scan: Digitalização inteligente
       index:
+        add_stock_picking: Adicionar seleção de ações
         complete_the_process: Concluir o processo
+        delete: Delete
+        delete_confirmation: Delete confirmation
         list_of_stock_pickings: Lista de pickings de estoque
         no_stock_picking_available: Não há picking de ações disponível
         open_stock_pickings: Abrir pickings de estoque
@@ -3843,6 +3872,19 @@ pt:
         status: Status
         stock_picking: Recolha de stock
         total_stock_pickings: Total de pickings de estoque
+      new:
+        back: Voltar
+        destination_location_type: Tipo de local de destino
+        destination_machine: Máquina de destino
+        destination_warehouse: Depósito de destino
+        new_stock_picking: Nova coleta de estoque
+        origin_location_type: Tipo de local de origem
+        origin_machine: Máquina de origem
+        origin_warehouse: Armazém de origem
+        product: Produto
+        prohibited_save: Gravação proibida
+        quantity: Quantidade
+        save: Salvar
       new_transaction:
         back: Voltar
         batch: Lote
@@ -3865,7 +3907,9 @@ pt:
         unspecified: Não especificado
       overview:
         actions: Actions
+        add_stock_picking: Adicionar seleção de ações
         completed: Concluído
+        delete_confirmation: Confirmar a supressão
         document: Document
         list_of_stock_pickings: Lista de pickings de estoque
         no_stock_picking_available: Não há picking de ações disponível
@@ -3878,7 +3922,11 @@ pt:
         stock_picking: Recolha de stock
         total_stock_pickings: Total de pickings de estoque
       show:
+        back: Voltar
         completed: Concluído
+        confirm_close_stock_picking: Confirmar encerramento do picking de estoque
+        delete: Excluir
+        delete_confirmation: Confirmar a supressão
         details_of_stock_picking: Detalhes da seleção de ações
         open: Aberto
         origin_document: Documento de origem
@@ -3889,14 +3937,14 @@ pt:
         unspecified: Não especificado
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: lote ou produto digitalizado não corresponde à saída de depósito selecionada, verifique as entradas
-        stock_picking_and_transaction_updated_successfully: Recolha de stock e transação actualizadas com êxito
-        stock_picking_updated_and_transaction_created_successfully: Picking de estoque atualizado e transação criada com êxito
-        the_quantity_cannot_exceed_the_available_stock: A quantidade não pode exceder o estoque disponível (%{available_quantity})
+        stock_picking_updated_successfully: Stock picking updated successfully
     warehouses:
       overview:
         add_warehouse: adicionar armazém
         export: Exportação
+        open: Aberto
         operator_view: Operador de Terminal
+        pending_stock_pickings: Pickings de ações pendentes
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Clique para adicionar uma nota...
         quality_control_warehouse: Armazém de controlo de qualidade

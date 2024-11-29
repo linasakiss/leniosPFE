@@ -1,0 +1,74 @@
+<% content_for :breadcrumb do %>
+<%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+<%= bc_link t('backend.breadcrumb.notification_list'),stock_picking_notifications_alerts_path  %>
+<% end %>
+<% content_for :subnav do %>
+<div>
+    <%= render 'partials/panel_search', path: stock_picking_notifications_alerts_path %>
+</div>
+<% end %>
+<%= render 'tabs_headers'%>
+<% if @current_company.features['stock_picking_view_feature'] %>
+<div class="panel">
+    <div class="panel-heading">
+        <h4>
+            <%= t('.stock_picking_notifications') %>
+            <span class="badge">total <%= Notification.where(read: [false, nil], origin_type: 'StockPicking').select { |n| StockPicking.find_by(id: n.origin_id)&.status == 'open'  }.count %></span>
+            <span class="badge bg-green">Partial <%= Notification.where(read: [false, nil], origin_type: 'StockPicking').select { |n| StockPicking.find_by(id: n.origin_id)&.status == 'partial' }.count %></span>
+        </h4>
+
+        <div class="action-box relative inline-flex">
+            <% unread_open = StockPicking.where(status: 'open').count %>
+            <% unread_partial = StockPicking.where(status: 'partial').count %>
+            <% tooltip_text = "#{t('.pending_stock_pickings')}<br> #{t('.open')}: #{unread_open}" %>
+            <%= link_to warehouse_notification_notifications_path, class: "relative inline-flex items-center tooltipped", 'data-position': 'bottom', "data-tooltip": tooltip_text do %>
+            <i class="material-icons text-blue-500 hover:text-blue-700 text-3xl">notifications</i>
+            <% unread_count = Notification.where(read: [false, nil], origin_type: 'StockPicking')
+                               .select { |n| 
+                                   stock_picking = StockPicking.find_by(id: n.origin_id)
+                                   stock_picking&.status.in?(%w[open])
+                               }.count %>
+            <% if unread_count.positive? %>
+            <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">
+                <%= unread_count %>
+            </span>
+            <% end %>
+            <% end %>
+        </div>
+    </div>
+
+    <div class="panel-body" id="notifications-stockpicking">
+        <table class="responsive-table highlight">
+            <thead>
+                <tr>
+                    <th><%= t('.message') %></th>
+                    <th><%= t('.created_at') %></th>
+                    <th><%= t('.stock_picking') %></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% @notifications.each do |notification| %>
+                <% stock_picking = StockPicking.find_by(id: notification.origin_id) %>
+                <% if stock_picking&.status == 'open' %>
+                <tr>
+                    <td><%= I18n.t('notifications.stock_picking_created', id: notification.origin.id, origin_doc_type: notification.origin.origin_document_type, origin_doc_id: notification.origin.origin_document_id) %></td>
+                    <td><%= notification.created_at.strftime('%Y-%m-%d %H:%M') %></td>
+                    <% if notification.origin.present? %>
+                    <td>
+                        <% if stock_picking.origin_document_type == 'Production' %>
+                        <%= link_to "Stock Picking ##{notification.origin.id}", stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'in', source: 'alerte') %>
+                        <% else %>
+                        <%= link_to "Stock Picking ##{notification.origin.id}", stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: stock_picking.id, transaction_type: 'out', source: 'alerte') %>
+                        <% end %>
+                    </td>
+                    <% else %>
+                    <td>-</td>
+                    <% end %>
+                </tr>
+                <% end %>
+                <% end %>
+            </tbody>
+        </table>
+    </div>
+</div>
+<% end %>
