@@ -28,18 +28,19 @@ Rails.application.routes.draw do
         resources :partner_requests, only: %i[new]
       end
     end
+  end
 
-    # usecsv importers
-    scope module: :frontend do
-      resources :usecsv_importers, only: %i[] do
-        collection do
-          post 'import_products'
-          post 'import_portal_order_items'
-          post 'import_operators'
-          post 'import_machines'
-          post 'import_associations'
-          post 'import_downtime_issues'
-        end
+  # usecsv importers
+  scope module: :frontend do
+    resources :usecsv_importers, only: %i[] do
+      collection do
+        post 'import_products'
+        post 'import_portal_order_items'
+        post 'import_operators'
+        post 'import_machines'
+        post 'import_associations'
+        post 'import_downtime_issues'
+        post 'import_productions'
       end
     end
   end
@@ -641,6 +642,7 @@ Rails.application.routes.draw do
       post 'add_global_downtime', to: 'downtimes#create_global'
       get 'machines/:machine_id/new_downtime', to: 'downtimes#new_downtime_workorder', as: :new_downtime_workorder
 
+      resources :productions_import, only: %i[new create]
       resources :productions do
         member do
           get 'history_production'

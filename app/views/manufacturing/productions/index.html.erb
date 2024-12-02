@@ -11,6 +11,11 @@
    <div class="print:hidden">
     <%= render 'partials/subnav_link', path: deleted_items_productions_path , text: t('.deleted_productions'), icon_key: 'delete'%>
   </div>
+  <div>
+    <button type="button" id="import-opeators-button" class="btn" onclick="importData()">
+      <%= icon('upload') %>
+    </button>
+  </div>
 <% end %>
 
 <div class="panel">
@@ -73,3 +78,14 @@
     <div class="row align center"><%= will_paginate @productions %> </div>
   </div>
 </div>
+<script>
+  function importData() {
+    useCsvPlugin({
+      importerKey: "ab6ee819-6386-4b9b-b8c3-2c0e83fcd4fd",
+      user: { userId: "<%= current_user.uuid %>" },
+      metadata: { 
+        subdomain: "<%= @current_company.subdomain %>"
+      }
+    });
+  }
+</script>

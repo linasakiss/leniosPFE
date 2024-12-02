@@ -22,7 +22,7 @@ class AddPasswordChangedToUsers < ActiveRecord::Migration[5.2]
   def assign_company_for_existing_users
     company = Company.find_by(subdomain: Apartment::Tenant.current)
 
-    User.undeleted_user.all.each do |user|
+    User.all.each do |user|
       user.update(company: company)
     end
   end

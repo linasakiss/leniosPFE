@@ -108,6 +108,41 @@ module Frontend
       render json: {}, status: :ok
     end
 
+    def import_productions
+      productions = productions_params['rows'].map do |production|
+        final_product = Product.find_or_initialize_by(reference: production['reference'])
+
+        {
+          number: production['number'],
+          user_id: production['user_id'],
+          product_id: final_product.id,
+          quantity: production['quantity'],
+          total_weight: production['total_weight'],
+          date: Time.zone.parse(production['date']),
+          duration: production['duration'],
+          machine_id: production['machine_id'],
+          order_id: production['order_id'],
+          created_at: Time.zone.now,
+          updated_at: Time.zone.now
+        }
+      end
+
+      valid_productions = []
+      invalid_productions = []
+
+      productions.each do |production|
+        if Production.new(production).valid?
+          valid_productions << production
+        else
+          invalid_productions << production
+        end
+      end
+
+      result = Production.insert_all(valid_productions) if valid_productions.present?
+      logger.info result
+      render json: {}, status: :ok
+    end
+
     def import_downtime_issues
       downtime_issues = downtime_issues_params['rows'].map do |downtime_issue|
         downtime_issue['created_at'] = Time.zone.now
@@ -215,6 +250,10 @@ module Frontend
 
     def security_check
       return head(:forbidden) unless headers['WEBHOOK_SECRET'] == '02d1d433-5ae2-4da5-9967-9bdaa7f1e5df'
+    end
+
+    def productions_params
+      params.require(:usecsv_importer).permit(rows: %i[number user_id quantity date total_weight duration machine_id order_id reference])
     end
 
     def switch_tenant_and_adminuser_check
