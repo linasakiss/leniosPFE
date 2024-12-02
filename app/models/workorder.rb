@@ -416,7 +416,7 @@ class Workorder < ApplicationRecord
   end
 
   def total_consumed_electricity
-    productions.sum(&:consumed_electricity_cost)
+    productions.sum { |production| production.consumed_electricity_cost.to_f }
   end
 
   def total_labor_cost
