@@ -3164,6 +3164,7 @@ pt:
         done: Finalizado
         in_production: Em produção
         note: Perceber
+        open_workorders: Ordens Pendentes
         production_notice: Nota de produção
         smart_planner: Planejador inteligente
         stock_preview: Visão geral do inventário

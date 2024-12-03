@@ -5,21 +5,63 @@
 
 
 <% content_for :subnav do %>
-  <div class="center-align flex gap-2">
-    <%= render 'partials/subnav_link', path: deleted_items_manufacturing_workorders_path, text: t('.deleted_workorder'), icon_key: 'delete'%>
-    <% if @current_company.manufacturing_smart_planner_feature %>
-      <%= render 'partials/subnav_link', path: smart_planner_index_path, text: t('.smart_planner'), icon_key: 'fiber_smart_record' %>
-    <% end %>
-    <%= render 'partials/subnav_link', path: board_aps_path, text: t('.aps_board'), icon_key: 'event_note' %>
-
-    <button href="#modal-note" class="h-10 px-5 text-white transition-colors duration-150 bg-indigo-600 rounded-2xl focus:shadow-outline hover:bg-indigo-800 modal-trigger" style="position:absolute; top: 10px; right: 20px;z-index:99">
-      <%= icon('speaker_notes', 'tiny vertical-mid-align') %>
-      <span class="mr-2 hidden md:inline-block"><%= t('.note') %></span>
-      <% unless @current_company.production_notice.blank? %>
-        <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">1</span>
-      <% end %>
-    </button>
+  <div class="flex gap-2" style="position:absolute; top: 5px; left: 20px;z-index:99">
+    <a class="dropdown-trigger cursor-pointer flex md:w-64 md:h-12  items-center" href="#" data-target="dropdown">
+      <i class="material-icons text-blue-500 text-xl mt-4  md:ml-10 small">more_vert</i>
+    </a>
+    <ul id="dropdown" class="dropdown-content" >
+      <li>
+        <%= link_to deleted_items_manufacturing_workorders_path, class: "flex items-center " do %>
+          <i class="material-icons text-blue-500">delete</i>
+          <span><%= t('.deleted_workorder') %></span>
+        <% end %>
+      </li>
+      <li>
+        <%= link_to smart_planner_index_path, class: "flex items-center " do %>
+          <i class="material-icons text-blue-500">fiber_smart_record</i>
+          <span><%= t('.smart_planner') %></span>
+        <% end %>
+      </li> 
+      <li>
+        <%= link_to board_aps_path, class: "flex items-center " do %>
+          <i class="material-icons text-blue-500">event_note</i>
+          <span><%= t('.aps_board') %></span>
+        <% end %>
+      </li>
+    </ul>
   </div>
+  <div id="desktop-tabs" class="hidden -mt-4 mb-2">
+    <ul class="text-base font-medium text-center text-gray-500  divide-x divide-gray-200 shadow flex dark:divide-gray-700 dark:text-gray-400">
+      <li>
+        <%= link_to icon('pending_actions', 'left') + t('.open_workorders'), '#open-workorders', class: "tab-link inline-block p-3 px-20 bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "open-workorders" %>
+      </li>
+      <li>
+        <%= link_to icon('check_box', 'left') + t('.done'), '#done-workorders', class: "tab-link inline-block p-3 px-20 bg-white text-gray-900 rounded-r-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "done-workorders" %>
+      </li>
+    </ul>
+  </div>
+
+  <div id="mobile-tabs" class="hidden -mt-4 mb-2">
+    <ul class="text-base font-medium text-center text-gray-500 rounded-lg divide-x divide-gray-200 shadow flex dark:divide-gray-700 dark:text-gray-400">
+      <li>
+        <%= link_to icon('pending_actions'), '#open-workorders', class: "tab-link inline-block p-3  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "open-workorders" %>
+      </li>
+      <li>
+        <%= link_to icon('conveyor_belt'), '#machines-board', class: "tab-link inline-block p-3  bg-white text-gray-900 focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "machines-board" %>
+      </li>
+      <li>
+        <%= link_to icon('check_box'), '#done-workorders', class: "tab-link inline-block p-3  bg-white text-gray-900 rounded-r-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "done-workorders" %>
+      </li>
+    </ul>
+  </div>
+
+  <button href="#modal-note" class="h-10 px-5 text-white transition-colors duration-150 bg-indigo-600 rounded-2xl focus:shadow-outline hover:bg-indigo-800 modal-trigger" style="position:absolute; top: 10px; right: 20px;z-index:99">
+    <%= icon('speaker_notes', 'tiny vertical-mid-align') %>
+    <span class="mr-2 hidden md:inline-block"><%= t('.note') %></span>
+    <% unless @current_company.production_notice.blank? %>
+      <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">1</span>
+    <% end %>
+  </button>
 <% end %>
 
 <%= turbo_stream_from 'sync_manfacturing_orders' %>
@@ -31,14 +73,17 @@
 <%= content_for :container_fluid do %> use container fluid <% end %>
 
 <div class="row">
-  <%= render 'open_workorders' %>
-  <div id="machines-board" class="machines col m5 l7 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
+  <div id="open-workorders" class="tab-content hidden">
+    <%= render 'open_workorders' %>
+  </div>
+
+  <div id="machines-board" class="machines tab-content col m12 l12 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
     <h5 class="header border-b border-gray-200 dark:border-gray-500 bg-gray-200 dark:bg-darkelement dark:text-gray-200 0 py-5">
-      <i class="material-icons vertical-mid-align">settings_applications</i> <%= t('.in_production') %>
+      <i class="material-icons vertical-mid-align">conveyor_belt</i> <%= t('.in_production') %>
       <small>( <%= l(Time.zone.now, format: :short) %> )</small>
       <div class="action-btn-left ">
         <%= link_to icon('home'), stock_warehouses_overview_path, remote: true, class: 'btn-floating blue tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
-        <%= component :fullscreen_button, class: 'absolute left-12  -top-1' %>
+        <%= component :fullscreen_button, class: 'absolute left-12  -top-10' %>
       </div>
       <div class="action-btn-right">
         <%= link_to icon('trending_down'), new_global_path(@machines, origin_path: production_board_path), remote: true, id: 'add-gloabal-downtime', class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-global_downtimes" %>
@@ -76,27 +121,15 @@
       <% end %>
     </div>
   </div>
-  <div class="panel done col s12 m3 l2 center-align full-height-scrollable-column">
-    <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> <%= t('.done') %></h5>
-    <div class="drop-column">
-      <%= render @closed_workorders %>
+  <div id="done-workorders" class="tab-content hidden">
+    <div class="panel done col s12 m12 l2 center-align full-height-scrollable-column">
+      <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> <%= t('.done') %></h5>
+      <div class="drop-column">
+        <%= render @closed_workorders %>
+      </div>
     </div>
   </div>
 </div>
-
-<a class="btn-floating waves-effect waves-light fixed bottom-3 right-4" href="#machines-board">
-  <%= icon('arrow_downward') %>
-</a>
-
-<!-- ADD this for (remote) modal Workorder extended -->
-<div id="modal-workorder" class="modal" >
-</div>
-
-<!-- ADD this for (remote) modal production forms -->
-<div id="production-modal" class="modal remote-modal">
-    <%= render 'shared/modal_loading' %>
-</div>
-
 
 <!-- ADD this for (remote) modal warehouses overview -->
 <div id="modal-warehouses" class="modal">
@@ -108,8 +141,6 @@
   </div>
 </div>
 
-
-
 <!-- ADD this for (remote) modal downtimes -->
 <div id="modal-downtimes" class="modal" style="min-height: 70%;">
   <div class="modal-content">
@@ -120,7 +151,6 @@
   </div>
 </div>
 
-
 <!-- ADD this for (remote) modal downtimes -->
 <div id="modal-global_downtimes" class="modal" style="min-height: 70%;">
   <div class="modal-content">
@@ -130,7 +160,6 @@
     <a href="#!" class="modal-close waves-effect waves-green btn-flat"> <%= t('.close') %></a>
   </div>
 </div>
-
 
 <!-- ADD this for modal production notice -->
 <div id="modal-note" class="modal">
@@ -166,3 +195,122 @@
 <div id="production-modal" class="modal remote-modal">
     <%= render 'shared/modal_loading' %>
 </div>
+
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', () => {
+    const isMobile = window.matchMedia("(max-width: 1000px)").matches;
+
+    const mobileTabs = document.getElementById('mobile-tabs');
+    const desktopTabs = document.getElementById('desktop-tabs');
+    const defaultSectionId = 'machines-board'; // Section par défaut
+
+    const updateURLParams = (activeSections) => {
+      const params = new URLSearchParams(window.location.search);
+      params.set('selected_sections', Array.from(activeSections).join(','));
+      history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+    };
+
+    if (isMobile) {
+      mobileTabs.classList.remove('hidden');
+      desktopTabs.classList.add('hidden');
+
+      const mobileTabLinks = mobileTabs.querySelectorAll('.tab-link');
+      const mobileContents = document.querySelectorAll('.tab-content');
+
+      mobileContents.forEach(content => content.classList.add('hidden'));
+      document.getElementById(defaultSectionId).classList.remove('hidden');
+
+      mobileTabLinks.forEach(link => {
+        const targetId = link.getAttribute('data-target');
+        if (targetId === defaultSectionId) {
+          link.classList.add('!bg-blue-600', '!text-white');
+        } else {
+          link.classList.remove('!bg-blue-600', '!text-white');
+        }
+      });
+
+      mobileTabLinks.forEach(tab => {
+        tab.addEventListener('click', (event) => {
+          event.preventDefault();
+          const targetId = tab.getAttribute('data-target');
+
+          mobileContents.forEach(content => content.classList.add('hidden'));
+
+          const targetContent = document.getElementById(targetId);
+          if (targetContent) targetContent.classList.remove('hidden');
+
+          mobileTabLinks.forEach(link => link.classList.remove('!bg-blue-600', '!text-white'));
+          tab.classList.add('!bg-blue-600', '!text-white');
+        });
+      });
+    } else {
+      desktopTabs.classList.remove('hidden');
+      mobileTabs.classList.add('hidden');
+
+      const tabs = document.querySelectorAll('.tab-link');
+      const contents = document.querySelectorAll('.tab-content');
+      const machinesBoard = document.getElementById('machines-board');
+      let activeSections = new Set(['open-workorders', 'machines-board', 'done-workorders']);
+
+      const updateMachinesBoardClass = () => {
+        if (activeSections.has('open-workorders') && activeSections.has('done-workorders') && activeSections.has('machines-board')) {
+          machinesBoard.classList.remove('l12', 'l9', 'l10');
+          machinesBoard.classList.add('l7');
+        }
+        else if (activeSections.has('done-workorders') && activeSections.has('machines-board')) {
+          machinesBoard.classList.remove('l12', 'l7', 'l10');
+          machinesBoard.classList.add('l10');
+        }
+        else if (activeSections.has('open-workorders') && activeSections.has('machines-board')) {
+          machinesBoard.classList.remove('l12', 'l7', 'l10'); 
+          machinesBoard.classList.add('l9'); 
+        }
+        else {
+          machinesBoard.classList.remove('l9', 'l7', 'l10'); 
+          machinesBoard.classList.add('l12'); 
+        }
+      };
+
+      const updateVisibleSections = () => {
+        contents.forEach(content => content.classList.add('hidden'));
+        activeSections.forEach(sectionId => {
+          const content = document.getElementById(sectionId);
+          if (content) content.classList.remove('hidden');
+        });
+
+        updateMachinesBoardClass();
+
+        tabs.forEach(tab => {
+          const targetId = tab.getAttribute('data-target');
+          if (activeSections.has(targetId)) {
+            tab.classList.add('!bg-blue-600', '!text-white');
+          } else {
+            tab.classList.remove('!bg-blue-600', '!text-white');
+          }
+        });
+
+        updateURLParams(activeSections);
+      };
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', (event) => {
+          event.preventDefault();
+          const targetId = tab.getAttribute('data-target');
+
+          activeSections.has(targetId) ? activeSections.delete(targetId) : activeSections.add(targetId);
+          updateVisibleSections();
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const selectedSections = params.get('selected_sections');
+      if (selectedSections) {
+        activeSections = new Set(selectedSections.split(','));
+      }
+
+      updateVisibleSections();
+    }
+
+    window.matchMedia("(max-width: 768px)").addEventListener('change', () => location.reload());
+  });
+</script>

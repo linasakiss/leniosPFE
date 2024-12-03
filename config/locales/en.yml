@@ -3164,6 +3164,7 @@ en:
         done: Completed
         in_production: In production
         note: Notice
+        open_workorders: Pending Orders
         production_notice: Production note
         smart_planner: Smart Planner
         stock_preview: Inventory Overview

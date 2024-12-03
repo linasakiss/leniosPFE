@@ -3164,6 +3164,7 @@ fr:
         done: Terminé
         in_production: En Production
         note: Note
+        open_workorders: Ordres en attente
         production_notice: Avis de production
         smart_planner: Smart Planner
         stock_preview: Aperçu sur les stocks
