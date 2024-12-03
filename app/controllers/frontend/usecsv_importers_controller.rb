@@ -111,16 +111,17 @@ module Frontend
     def import_productions
       productions = productions_params['rows'].map do |production|
         final_product = Product.find_or_initialize_by(reference: production['reference'])
+        machine = Machine.find_by(reference: production['machine_reference'])
 
         {
           number: production['number'],
           user_id: production['user_id'],
           product_id: final_product.id,
           quantity: production['quantity'],
+          machine_reference: machine.id,
           total_weight: production['total_weight'],
           date: Time.zone.parse(production['date']),
           duration: production['duration'],
-          machine_id: production['machine_id'],
           order_id: production['order_id'],
           created_at: Time.zone.now,
           updated_at: Time.zone.now
@@ -253,7 +254,7 @@ module Frontend
     end
 
     def productions_params
-      params.require(:usecsv_importer).permit(rows: %i[number user_id quantity date total_weight duration machine_id order_id reference])
+      params.require(:usecsv_importer).permit(rows: %i[number user_id quantity date total_weight duration machine_reference order_id reference])
     end
 
     def switch_tenant_and_adminuser_check
