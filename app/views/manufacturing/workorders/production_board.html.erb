@@ -131,6 +131,19 @@
   </div>
 </div>
 
+<a class="btn-floating waves-effect waves-light fixed bottom-3 right-4" href="#machines-board">
+  <%= icon('arrow_downward') %>
+</a>
+
+<!-- ADD this for (remote) modal Workorder extended -->
+<div id="modal-workorder" class="modal" >
+</div>
+
+<!-- ADD this for (remote) modal production forms -->
+<div id="production-modal" class="modal remote-modal">
+    <%= render 'shared/modal_loading' %>
+</div>
+
 <!-- ADD this for (remote) modal warehouses overview -->
 <div id="modal-warehouses" class="modal">
   <div class="modal-content">
