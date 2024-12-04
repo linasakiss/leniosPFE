@@ -18,8 +18,8 @@
             </div>
           <% else %>
             <% machine.workorders.each do | wo |%>
-              <div class="grid grid-cols-4 text-center w-full m-auto">
-                <span class="dark:bg-gray-700  bg-gray-400 w-2/3 pl-2 pr-2 text-white rounded-full h-6 ml-3 flex justify-center items-center overflow-hidden text-ellipsis whitespace-nowrap">
+              <div class="grid grid-cols-7 text-center w-full m-auto">
+                <span class="dark:bg-gray-700 col-span-3 bg-gray-400 pl-2 text-white rounded-full h-6 ml-3 justify-center items-center overflow-hidden text-ellipsis whitespace-nowrap">
                   <%= link_to wo.product.name, product_path(wo.product), style: "color: white; max-width: 100%;" %>
                 </span>
                 <div class="col-span-2">
@@ -27,7 +27,7 @@
                   /
                   <%= formatted_number wo.quantity %>
                 </div>
-                <div class="col-span-1">
+                <div class="col-span-2">
                   <span class="text-xs inline-block -mt-2 py-1 md:px-2 lg:px-2 sm:px-1 px-1 uppercase rounded-full text-<%= workorder_status_to_color(wo.status) %>-600 bg-<%= workorder_status_to_color(wo.status) %>-200">
                     <%= wo.status %>
                   </span>

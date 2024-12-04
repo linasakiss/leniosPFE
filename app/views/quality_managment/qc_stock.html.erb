@@ -14,14 +14,14 @@
         <div class="mt-2 gap-2 grid scroll-y h-32 row-span-4">
           <% if wh.products.any? %>
             <% wh.products.each do | product | %>
-              <div class="grid grid-cols-4 text-center w-full m-auto">
-                <span class="dark:bg-gray-700 bg-gray-400 w-2/3 pl-2 pr-2 text-white rounded-full h-6 ml-3 flex justify-center items-center overflow-hidden text-ellipsis whitespace-nowrap ">
+              <div class="grid grid-cols-7 text-center w-full m-auto">
+                <span class="dark:bg-gray-700 col-span-3 bg-gray-400 pl-2 text-white rounded-full h-6 ml-3 justify-center items-center overflow-hidden text-ellipsis whitespace-nowrap">
                   <%= link_to product.name, product_path(product), style: "color: white; max-width: 100%;" %>
                 </span>
                 <div class="col-span-2">
                   <span class="text-xl font-bold"><%= formatted_number WarehousesProduct.where(warehouse_id: wh.id, product_id: product).last.quantity %></span>
                 </div>
-                <div class="col-span-1">
+                <div class="col-span-2">
                   <span class="text-md font-bold"><%= formatted_number product.transactions.count%> <%= t('.transcations') %> </span>
                 </div>
               </div>
