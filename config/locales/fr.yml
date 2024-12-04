@@ -3191,6 +3191,7 @@ fr:
         back: Retour
       schedule_workorder:
         aps_board: Chronologie
+        no_default_bom: Ce produit n'a aucun activateur ni Process par défaut. Veuillez les configurer depuis la page produit
       schedule_workorder_allocate:
         identify_batch: Identify batch
       update:

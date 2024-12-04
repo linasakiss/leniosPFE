@@ -3191,6 +3191,7 @@ de:
         back: Zurück
       schedule_workorder:
         aps_board: Timeline
+        no_default_bom: Dieses Produkt hat keinen Aktivator oder Standard-Stückliste. Bitte legen Sie diese auf der Produktseite fest
       schedule_workorder_allocate:
         identify_batch: Identify batch
       update:

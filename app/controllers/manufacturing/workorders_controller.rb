@@ -149,6 +149,7 @@ module Manufacturing
     def schedule_workorder
       @new_workorder = Workorder.new
       @allocated_product = AllocatedProduct.new
+      @default_bom = @workorder.product.default_bom
     end
 
     def auto_generate_subworkorders

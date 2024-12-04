@@ -3191,6 +3191,7 @@ en:
         back: Back
       schedule_workorder:
         aps_board: timeline
+        no_default_bom: This product has no activator or default BOM. Please set them from the product page
       schedule_workorder_allocate:
         identify_batch: Identify batch
       update:

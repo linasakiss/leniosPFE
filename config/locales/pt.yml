@@ -3191,6 +3191,7 @@ pt:
         back: Voltar
       schedule_workorder:
         aps_board: Linha do tempo
+        no_default_bom: Este produto não possui ativador ou BOM padrão. Por favor, defina-os na página do produto
       schedule_workorder_allocate:
         identify_batch: Identify batch
       update:
