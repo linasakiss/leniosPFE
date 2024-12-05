@@ -116,15 +116,45 @@ module Manufacturing
       @machines = Machine.undeleted_machine.order(:sort).all
       @operation_machines = @machines
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
-      return if params[:operation_id].blank?
-
-      @operation = Operation.find(params[:operation_id])
-      @operation_machines = @operation.machines.undeleted_machine.presence || Machine.undeleted_machine
-      @workorder = Workorder.find(params[:format])
+      @areas = Area.includes(:machines).all
+      @unassigned_machines = Machine.undeleted_machine.where(area_id: nil).order(:sort)
+      @manufacturing_smart_planner_feature = @current_company.manufacturing_smart_planner_feature
+      @show_production_notice = @current_company.production_notice.present?
+      if params[:operation_id].present?
+        @operation = Operation.find(params[:operation_id])
+        @operation_machines = @operation.machines.undeleted_machine.presence || @machines
+        @workorder = Workorder.find(params[:format])
+      else
+        @operation_machines = @machines
+      end
     end
 
     def machine
-      @machine = Machine.includes(workorders: %i[product order]).find(params[:id])
+      @machine = Machine.includes(:productions, :area, workorders: { product: [:operations, { boms: :operations }], order: {} }, downtimes: %i[downtime_category downtime_issue user]).find(params[:id])
+      @workorders = @machine.workorders
+      @productions = @machine.productions
+      @downtimes = @machine.downtimes
+
+      @recent_productions = @productions.recent.or(@productions.open).order(date: :asc)
+      @active_productions = @productions.active
+      @open_productions = @productions.open
+      @open_downtimes = @downtimes.open.order(end_datetime: :asc)
+      @complete_downtimes = @downtimes.complete.recent
+
+      @show_sticky_bar = @open_productions.exists? || @open_downtimes.exists? || @recent_productions.exists?
+      @show_production_dropdown = @open_productions.size > 4 || @active_productions.size > 4
+      @show_downtime_dropdown = @open_downtimes.size > 4
+
+      @downtime_categories = @machine.area&.downtime_categories || DowntimeCategory.all
+
+      @manufacturing_operator_view_feature = @current_company.manufacturing_operator_view_feature
+
+      @downtime_tooltip_data = @complete_downtimes.map do |downtime|
+        {
+          color: downtime.downtime_category ? 'dot-orange' : 'dot',
+          tooltip: downtime.downtime_category ? "#{downtime.downtime_category.name} | #{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" : "#{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}"
+        }
+      end
 
       render partial: 'machine'
     end

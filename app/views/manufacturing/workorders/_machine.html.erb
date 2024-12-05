@@ -6,12 +6,11 @@
           <%= @machine.name %>
         </h5>
         <div class="leanios-dropdown downtime" >
-          <% downtime_categories = @machine.area.present? ? @machine.area.downtime_categories : @downtimes_categories %>
-          <% if downtime_categories&.any? %>
+          <% if @downtime_categories&.any? %>
             <div class="btn-floating waves-effect waves-light red left" ><%=  icon('trending_down') %></div>
               <div class="leanios-dropdown-content text-left dark:bg-darkelement">
                 <%= link_to t('.add_downtime'), new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine)), remote: true, class: 'btn !bg-none red accent w-max modal-trigger', "data-target": "modal-downtimes" , id: 'add-downtime' %>
-                <% downtime_categories.all.each_with_index do |downtime_category, index| %>
+                <% @downtime_categories.each do |downtime_category| %>
                   <%= link_to downtime_category.name, new_downtime_category_downtime_path(downtime_category.id, machine_id: @machine.id, origin_path: operator_view_path(@machine)), remote: true, class: 'btn !bg-none orange w-max flex accent modal-trigger text-ellipsis', "data-target": "modal-downtimes" , id: 'add-downtime' %>
                 <% end %>
               </div>
@@ -20,28 +19,27 @@
           <% end %>
         </div>
 
-        <%= link_to icon('airplay'), operator_view_path(@machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top", "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view'), data: { turbo: false }  if @current_company.manufacturing_operator_view_feature %>
+        <% if @manufacturing_operator_view_feature %>
+          <%= link_to icon('airplay'), operator_view_path(@machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top", "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view'), data: { turbo: false } %>
+        <% end %>
+
         <div class="downtime-dots">
           <div>
-            <% @machine.downtimes.complete.recent.each do |downtime| %>
-              <% if downtime.downtime_category %>
-                <span class="dot-orange tooltipped" data-tooltip="<%= "#{downtime.downtime_category.name} | #{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
-              <% else %>
-                <span class="dot tooltipped" data-tooltip="<%= "#{downtime.human_readable_duration} | #{downtime.downtime_issue&.safe_name} | #{downtime&.user&.full_name}" %>"></span>
-              <% end %>
+            <% @downtime_tooltip_data.each do |tooltip_data| %>
+              <span class="<%= tooltip_data[:color] %> tooltipped" data-tooltip="<%= tooltip_data[:tooltip] %>"></span>
             <% end %>
           </div>
         </div>
       </div>
       <div class="workorders relative overflow-visible">
         <%= render 'manufacturing/workorders/partials/open_records' %>
-        <% @machine.workorders.each do |wo| %>
+        <% @workorders.each do |wo| %>
           <%= turbo_stream_from  "#{@current_company.subdomain}/workorder/#{wo.id}/production_board" %>
           <div id="production_workorder-<%= wo.id %>">
             <%= render "manufacturing/workorders/workorder", workorder: wo %>
           </div>
         <% end %>
-        <% if @machine.workorders.blank? %>
+        <% if @workorders.blank? %>
           <div class="mt-4">
               <%= link_to t('.add_production'), new_production_path(board_source: 'true', machine_id: @machine), class: "btn btn-small text-white",data: { turbo_frame: "new_production_form" }  %>
               <br><br>
@@ -50,7 +48,7 @@
                 <br>
                 <%= t('.no_workorders') %>
               </div>
-          <div>
+          </div>
         <% end %>
       </div>
     </div>

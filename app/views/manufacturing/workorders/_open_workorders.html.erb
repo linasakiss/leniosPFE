@@ -13,8 +13,9 @@
           <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @open_workorders.pluck(:id)), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": "MRP", "data-position": "top" %>
         </div>
       </div>
-      <%= render @open_workorders %>
-      <% unless @open_workorders.any? %>
+      <% if @open_workorders.any? %>
+        <%= render @open_workorders %>
+      <% else %>
         <p class="text-holder">
           <%= t('.no_workorders') %><br>
           <b><%= link_to t('.new_order'), new_order_path %></b>
@@ -30,8 +31,9 @@
         <%= link_to icon('add_circle_outline'), new_internal_manufacturing_workorders_path, class: "btn-floating" %>
       </div>
     </div>
-    <%= render @open_internal_workorders %>
-    <% unless @open_internal_workorders.any? %>
+    <% if @open_internal_workorders.any? %>
+      <%= render @open_internal_workorders %>
+    <% else %>
       <p class="text-holder">
         <%= t('.no_internal_workorders') %><br>
         <b><%= link_to t('.new_internal_workorder'), new_internal_manufacturing_workorders_path %> </b>

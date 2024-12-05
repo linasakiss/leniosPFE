@@ -1,11 +1,11 @@
-<% if @machine.productions.open.any? || @machine.downtimes.open.any? || @machine.productions.recent.any? %>
+<% if @show_sticky_bar %>
   <div class="p-2 opacity-90 bg-gray-300 dark:bg-gray-900 sticky h-14 top-0 left-0 w-full z-10">
     <div class="absolute left-3 top-1">
-      <% if @machine.productions.open.count > 4 || @machine.productions.active.count > 4 %>
+      <% if @show_production_dropdown %>
         <div class="leanios-production-dropdown left">
           <div class="btn-floating animate-pulse btn-small opacity-100 !bg-none !bg-lime-500" style="margin-right: 5px;"> <%= icon('play_arrow') %> </div>
           <div class="leanios-production-dropdown-content text-left w-full top-4 p-2 text-white rounded-lg dark:bg-darkelement">
-            <% @machine.productions.recent.or(@machine.productions.open).order(date: :asc).each do |production| %>
+            <% @recent_productions.each do |production| %>
               <% if production.open? %>
                 <span class="rounded-full top-2 h-8 w-8 animate-ping absolute opacity-75 !bg-lime-500"></span>
                 <%= link_to icon('warning'), edit_open_production_manufacturing_workorders_path(production), remote: true, class: "btn-floating btn-small opacity-100 !bg-none !bg-lime-500 modal-trigger", "data-target": "modal-open-records" %>
@@ -16,7 +16,7 @@
           </div>
         </div>
       <% else %>
-        <% @machine.productions.recent.or(@machine.productions.open).order(date: :asc).each do |production| %>
+        <% @recent_productions.each do |production| %>
           <% if production.open? %>
             <span class="rounded-full top-2 h-8 w-8 animate-ping absolute opacity-75 !bg-lime-500"></span>
             <%= link_to icon('warning'), edit_open_production_manufacturing_workorders_path(production), remote: true, class: "btn-floating btn-small opacity-100 !bg-none !bg-lime-500 modal-trigger", "data-target": "modal-open-records" %>
@@ -27,18 +27,17 @@
       <% end %>
     </div>
 
-    <% if @machine.downtimes.open.count > 4 %>
+    <% if @show_downtime_dropdown %>
       <div class="leanios-downtime-dropdown right">
         <div class="btn-floating btn-small opacity-100 !bg-none !bg-red-500 animate-pulse" style="margin-right: 5px;"> <%= icon('stop') %> </div>
         <div class="leanios-downtime-dropdown-content right-6 top-12 p-2 text-white rounded-lg dark:bg-darkelement">
-          <% @machine.downtimes.open.order(end_datetime: :asc).each do |downtime| %>
-            <% downtime_categories = @machine.area.present? ? @machine.area.downtime_categories : @downtimes_categories %>
-            <% if downtime_categories&.any? %>
+          <% @open_downtimes.each do |downtime| %>
+            <% if @downtime_categories.any? %>
               <div class="leanios-dropdown right">
                 <div class="btn-floating btn-small opacity-100 !bg-none !bg-red-500 animate-pulse" style="margin-right: 5px;"> <%= icon('warning') %> </div>
                 <div class="leanios-dropdown-content right-6 top-12 p-2 text-white w-full rounded-lg dark:bg-darkelement ">
                   <%= link_to t('.add_downtime'), edit_open_downtime_manufacturing_workorders_path(downtime), remote: true, class: 'btn !bg-none red accent w-fit modal-trigger', "data-target": "modal-open-records" %>
-                  <% downtime_categories.all.each_with_index do |downtime_category, index| %>
+                  <% @downtime_categories.each do |downtime_category| %>
                     <%= link_to truncate(downtime_category.name, length: 25), edit_open_downtime_issue_manufacturing_workorders_path(downtime, downtime_category), remote: true, class: 'btn !bg-none orange w-fit accent modal-trigger', "data-target": "modal-open-records" %>
                   <% end %>
                 </div>
@@ -50,14 +49,13 @@
         </div>
       </div>
     <% else %>
-      <% @machine.downtimes.open.order(end_datetime: :asc).each do |downtime| %>
-        <% downtime_categories = @machine.area.present? ? @machine.area.downtime_categories : @downtimes_categories %>
-        <% if downtime_categories&.any? %>
+      <% @open_downtimes.each do |downtime| %>
+        <% if @downtime_categories.any? %>
           <div class="leanios-dropdown right">
             <div class="btn-floating btn-small opacity-100 !bg-none !bg-red-500 animate-pulse" style="margin-right: 5px;"> <%= icon('warning') %> </div>
             <div class="leanios-dropdown-content right-6 top-8 p-2 text-white rounded-lg dark:bg-darkelement">
               <%= link_to t('.add_downtime'), edit_open_downtime_manufacturing_workorders_path(downtime), remote: true, class: 'btn !bg-none red accent w-fit modal-trigger', "data-target": "modal-open-records" %>
-              <% downtime_categories.all.each_with_index do |downtime_category, index| %>
+              <% @downtime_categories.each do |downtime_category| %>
                 <%= link_to truncate(downtime_category.name, length: 25), edit_open_downtime_issue_manufacturing_workorders_path(downtime, downtime_category), remote: true, class: 'btn !bg-none orange w-fit accent modal-trigger', "data-target": "modal-open-records" %>
               <% end %>
             </div>

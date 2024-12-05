@@ -327,7 +327,7 @@ module Manufacturing
 
     def preload_machine_associations
       @active_downtime = @machine.downtimes.find_by(status: :active)
-      @machine_workorders = Workorder.select(:id, :machine_id, :bom_id, :product_id, :order_id, :user_id, :planned_start_datetime, :planned_finish_datetime, :data, :produced_quantity, :quantity, :status).includes(:order, :user, :bom, :product, product: { operations: :operation_quality_controls }).where(machine_id: @machine.id)
+      @machine_workorders = Workorder.select(:id, :machine_id, :bom_id, :product_id, :order_id, :user_id, :planned_start_datetime, :planned_finish_datetime, :data, :produced_quantity, :quantity, :status).includes(:order, :user, :bom, product: { operations: :operation_quality_controls }).where(machine_id: @machine.id)
       @production_workorders = @machine_workorders.in_production
       @pending_workorders = @machine_workorders.pending
     end

@@ -91,9 +91,9 @@
     </h5>
     <div id="fullScreenBoard">
       <%= turbo_frame_tag "new_production_form" do %>
-        <% if Area.any? %>
+        <% if @areas.any? %>
           <div class="col lg:contents !px-0">
-            <% Area.all.each do |area| %>
+            <% @areas.each do |area| %>
               <div class="flex flex-col items-center justify-center max-w-s  my-8 relative" id="<%= dom_id area %>">
                 <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
                   <div class="max-w  bg-white rounded-lg shadow-lg text-center  dark:bg-gray-900 z-10">   
@@ -113,7 +113,7 @@
         <% end %>
         <div class="flex flex-col items-center justify-center max-w-s px-4  my-8 relative">
           <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
-            <% Machine.undeleted_machine.where(area_id: nil).order(:sort).each do |machine| %>
+            <% @unassigned_machines.each do |machine| %>
               <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine), loading: :lazy %>
             <% end %>
           </div>
@@ -139,10 +139,6 @@
 <div id="modal-workorder" class="modal" >
 </div>
 
-<!-- ADD this for (remote) modal production forms -->
-<div id="production-modal" class="modal remote-modal">
-    <%= render 'shared/modal_loading' %>
-</div>
 
 <!-- ADD this for (remote) modal warehouses overview -->
 <div id="modal-warehouses" class="modal">
