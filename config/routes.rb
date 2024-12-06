@@ -177,6 +177,9 @@ Rails.application.routes.draw do
           get 'history'
           patch 'update_printer'
         end
+        collection do
+          get :find_batch_by_number
+        end
       end
       resources :allocated_products, only: %i[create update destroy]
     end

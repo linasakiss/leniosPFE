@@ -3,11 +3,37 @@
   <div class="print:hidden">
       <div class="subnav-search input-field">
             <i class="material-icons prefix">search</i>
-            <%= text_field_tag :search, local_assigns[:value] || params[:search], id: 'icon_prefix', type: 'text', class: "#{'datepicker' if local_assigns[:type] == :date}", autofocus: true, onkeyup: local_assigns[:onkeyup] %>
+            <%= text_field_tag :search, local_assigns[:value] || params[:search] || params[:smart_scan], id: 'icon_prefix', type: 'text', class: "#{'datepicker' if local_assigns[:type] == :date}", autofocus: true, oninput: 'handleSmartScan(event)', onkeyup: local_assigns[:onkeyup] %>
             <label for="icon_prefix white-text"><%= local_assigns[:label].present? ? t(".#{ local_assigns[:label] }") : t('.search') %></label>
             <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
       </div>
     </div>
   <% end %>
 </div>
+
+<script>
+  function handleSmartScan(event) {
+    try {
+      const scanData = JSON.parse(event.target.value);
+      const form = document.getElementById('search-form');
+      const productIdInput = document.createElement('input');
+      const searchInput = document.createElement('input');
+
+      productIdInput.type = 'hidden';
+      productIdInput.name = 'product_id';
+      productIdInput.value = scanData.product_id || '';
+
+      searchInput.type = 'hidden';
+      searchInput.name = 'search';
+      searchInput.value = scanData.lot || scanData.qty || '';
+
+      form.appendChild(productIdInput);
+      form.appendChild(searchInput);
+
+      form.submit();
+    } catch (e) {
+      console.error("Invalid QR code input. Please scan a valid code.");
+    }
+  }
+</script>
 

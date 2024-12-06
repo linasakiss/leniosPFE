@@ -322,6 +322,52 @@ function onScanSuccessSelectWarehouse(decodedText, decodedResult) {
   
 }
 
+function onSearchBatchByScan(decodedText, decodedResult) {
+  try {
+    // Log the decoded text to verify the data
+    console.log("Scanned data:", decodedText);
+
+    // Parse the QR scan data (assuming the data is in JSON format)
+    const scanData = JSON.parse(decodedText);
+
+    // Ensure that we have a lot number (or use product_id if available)
+    const lotNumber = scanData.lot || scanData.qty || '';
+    const productId = scanData.product_id || '';
+
+    // Ensure there is a valid lot number to search for
+    if (lotNumber) {
+      // Find the form element and prepare the hidden inputs
+      const form = document.getElementById('smart-scan-form');
+      const productIdInput = document.createElement('input');
+      const searchInput = document.createElement('input');
+
+      // Set the type and names for the hidden inputs
+      productIdInput.type = 'hidden';
+      productIdInput.name = 'product_id';
+      productIdInput.value = productId;
+
+      searchInput.type = 'hidden';
+      searchInput.name = 'search';
+      searchInput.value = lotNumber;
+
+      // Append the hidden inputs to the form
+      form.appendChild(productIdInput);
+      form.appendChild(searchInput);
+
+      // Submit the form
+      form.submit();
+    } else {
+      // Handle the case where no valid lot number is found
+      alert("Lot number not found in the scanned QR code.");
+    }
+
+  } catch (e) {
+    // Log any errors and alert the user
+    console.error("Invalid QR code input. Please scan a valid code.");
+    alert("Invalid QR code format. Please scan a valid code.");
+  }
+}
+
 function onScanSuccessDisplayInResult(decodedText, decodedResult) {
   // Handle on success condition with the decoded text or result.
   result =   document.querySelector(".result")

@@ -24,6 +24,20 @@ module Stock
       end
     end
 
+    def find_batch_by_number
+      # Log the parameter to debug the issue
+      Rails.logger.info("Searching for batch with lot number: #{params[:search]}")
+      @batch = Batch.find_by(number: params[:search])
+
+      respond_to do |format|
+        if @batch
+          format.json { render json: @batch }
+        else
+          format.json { render json: { error: 'Batch not found' }, status: :not_found }
+        end
+      end
+    end
+
     def show; end
 
     def print_qr

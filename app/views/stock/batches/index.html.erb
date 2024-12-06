@@ -3,12 +3,16 @@
     <%= bc_link t('backend.breadcrumb.batches.index') %>
 <% end %>
 
+<div class="flex items-center justify-center bg-gray-100" id="qrScanner" >
+  <%= component :qr_code_barcode_scanner, callback: 'onSearchBatchByScan', preload: true %>
+</div>
+
 <% content_for :subnav do %> 
   <div>
-    <%= render 'partials/smart_scan_serach', path: batches_path %>
-  </div>
-  <div>
     <%= render 'partials/subnav_search', path: batches_path %>
+  </div>
+  <div class="btn-floating" onclick="toggleScanner()" >
+    <i class="material-icons ">qr_code_scanner</i>  
   </div>
 <% end %>
 
@@ -72,3 +76,18 @@
     </div>
   </div>
 </div>
+
+<script>
+  // Initialize the scanner as hidden on page load
+  document.addEventListener("DOMContentLoaded", () => {
+    const scanner = document.getElementById('qrScanner');
+    if (scanner) {
+      scanner.classList.add('hidden');
+    }
+  });
+
+  function toggleScanner() {
+    const scanner = document.getElementById('qrScanner');
+    scanner.classList.toggle('hidden');
+  }
+</script>
