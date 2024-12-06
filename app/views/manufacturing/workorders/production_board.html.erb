@@ -31,26 +31,26 @@
     </ul>
   </div>
   <div id="desktop-tabs" class="hidden -mt-4 mb-2">
-    <ul class="text-base font-medium text-center text-gray-500  divide-x divide-gray-200 shadow flex dark:divide-gray-700 dark:text-gray-400">
+    <ul class="text-base font-medium text-center text-gray-500  divide-x divide-gray-200 shadow flex dark:divide-gray-500 dark:text-gray-400">
       <li>
-        <%= link_to icon('pending_actions', 'left') + t('.open_workorders'), '#open-workorders', class: "tab-link inline-block p-3 px-20 bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "open-workorders" %>
+        <%= link_to icon('pending_actions', 'left') + t('.open_workorders'), '#open-workorders', class: "tab-link inline-block p-3 px-20 bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-gray-700 dark:text-white font-bold", "data-target": "open-workorders" %>
       </li>
       <li>
-        <%= link_to icon('check_box', 'left') + t('.done'), '#done-workorders', class: "tab-link inline-block p-3 px-20 bg-white text-gray-900 rounded-r-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "done-workorders" %>
+        <%= link_to icon('check_box', 'left') + t('.done'), '#done-workorders', class: "tab-link inline-block p-3 px-20 bg-white text-gray-900 rounded-r-lg focus:outline-none dark:bg-gray-700 dark:text-white font-bold", "data-target": "done-workorders" %>
       </li>
     </ul>
   </div>
 
   <div id="mobile-tabs" class="hidden -mt-4 mb-2">
-    <ul class="text-base font-medium text-center text-gray-500 rounded-lg divide-x divide-gray-200 shadow flex dark:divide-gray-700 dark:text-gray-400">
+    <ul class="text-base font-medium text-center text-gray-500 rounded-lg divide-x divide-gray-200 shadow flex dark:divide-gray-500 dark:text-gray-400">
       <li>
-        <%= link_to icon('pending_actions'), '#open-workorders', class: "tab-link inline-block p-3  bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "open-workorders" %>
+        <%= link_to icon('pending_actions'), '#open-workorders', class: "tab-link inline-block py-3 px-4 bg-white text-gray-900 rounded-l-lg focus:outline-none dark:bg-gray-700 dark:text-white font-bold", "data-target": "open-workorders" %>
       </li>
       <li>
-        <%= link_to icon('conveyor_belt'), '#machines-board', class: "tab-link inline-block p-3  bg-white text-gray-900 focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "machines-board" %>
+        <%= link_to icon('conveyor_belt'), '#machines-board', class: "tab-link inline-block py-3 px-4 bg-white text-gray-900 focus:outline-none dark:bg-gray-700 dark:text-white font-bold", "data-target": "machines-board" %>
       </li>
       <li>
-        <%= link_to icon('check_box'), '#done-workorders', class: "tab-link inline-block p-3  bg-white text-gray-900 rounded-r-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold", "data-target": "done-workorders" %>
+        <%= link_to icon('check_box'), '#done-workorders', class: "tab-link inline-block py-3 px-4 bg-white text-gray-900 rounded-r-lg focus:outline-none dark:bg-gray-700 dark:text-white font-bold", "data-target": "done-workorders" %>
       </li>
     </ul>
   </div>
@@ -73,11 +73,11 @@
 <%= content_for :container_fluid do %> use container fluid <% end %>
 
 <div class="row">
-  <div id="open-workorders" class="tab-content hidden">
+  <div id="open-workorders" class="tab-content">
     <%= render 'open_workorders' %>
   </div>
 
-  <div id="machines-board" class="machines tab-content col m12 l12 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
+  <div id="machines-board" class="machines tab-content col l12 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
     <h5 class="header border-b border-gray-200 dark:border-gray-500 bg-gray-200 dark:bg-darkelement dark:text-gray-200 0 py-5">
       <i class="material-icons vertical-mid-align">conveyor_belt</i> <%= t('.in_production') %>
       <small>( <%= l(Time.zone.now, format: :short) %> )</small>
@@ -104,7 +104,7 @@
                   </div>
 
                   <% area.machines.order(:sort).each do |machine| %>
-                    <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine), loading: :lazy %>
+                    <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine) %>
                   <% end %>
                 </div>
               </div>
@@ -114,15 +114,15 @@
         <div class="flex flex-col items-center justify-center max-w-s px-4  my-8 relative">
           <div class="w-full  bg-gray-100 dark:bg-darkprimary bg-center bg-cover rounded-xl shadow-md overflow-y-auto p-5 z-0 dark:border dark:!border-darkborder">
             <% @unassigned_machines.each do |machine| %>
-              <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine), loading: :lazy %>
+              <%= turbo_frame_tag "machine_workorders-'#{machine.id}'", src: machine_production_board_path(machine) %>
             <% end %>
           </div>
         </div>
       <% end %>
     </div>
   </div>
-  <div id="done-workorders" class="tab-content hidden">
-    <div class="panel done col s12 m12 l2 center-align full-height-scrollable-column">
+  <div id="done-workorders" class="tab-content">
+    <div class="panel done col s12 l2 center-align full-height-scrollable-column">
       <h5 class="grey-text dotted-border-bottom"> <i class="material-icons vertical-mid-align">check_box</i> <%= t('.done') %></h5>
       <div class="drop-column">
         <%= render @closed_workorders %>
@@ -130,10 +130,6 @@
     </div>
   </div>
 </div>
-
-<a class="btn-floating waves-effect waves-light fixed bottom-3 right-4" href="#machines-board">
-  <%= icon('arrow_downward') %>
-</a>
 
 <!-- ADD this for (remote) modal Workorder extended -->
 <div id="modal-workorder" class="modal" >
@@ -207,11 +203,11 @@
 
 <script type="text/javascript">
   document.addEventListener('DOMContentLoaded', () => {
-    const isMobile = window.matchMedia("(max-width: 1000px)").matches;
+    const isMobile = window.matchMedia("(max-width: 995px)").matches;
 
     const mobileTabs = document.getElementById('mobile-tabs');
     const desktopTabs = document.getElementById('desktop-tabs');
-    const defaultSectionId = 'machines-board'; // Section par défaut
+    const defaultSectionId = 'machines-board';
 
     const updateURLParams = (activeSections) => {
       const params = new URLSearchParams(window.location.search);
@@ -320,6 +316,6 @@
       updateVisibleSections();
     }
 
-    window.matchMedia("(max-width: 768px)").addEventListener('change', () => location.reload());
+    window.matchMedia("(max-width: 995px)").addEventListener('change', () => location.reload());
   });
 </script>
