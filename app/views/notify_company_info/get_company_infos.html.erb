@@ -52,7 +52,7 @@
       <h2>Données générales</h2>
       <% @data[:general].each do |key, value| %>
         <div class="item">
-          <span><strong><%= key.to_s.humanize(locale: :fr) %> :</strong></span>
+          <span><strong><%= key.to_s.humanize %>:</strong></span>
           <span>Cette semaine : <%= value[:this_week] %> | La semaine dernière : <%= value[:last_week] %></span>
         </div>
       <% end %>
