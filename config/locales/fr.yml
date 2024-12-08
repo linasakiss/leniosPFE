@@ -3073,6 +3073,8 @@ fr:
       create:
         notice: O.F Créé avec succés!
       create_internal_order:
+        errors:
+          missing_default_bom: 'Les produits suivants manquent d''une nomenclature par défaut : %{products}.'
         internal_create_notice: Commande interne a été ajouté avec succèss
       destroy:
         alert: Une erreur s'est produite

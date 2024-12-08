@@ -3073,6 +3073,8 @@ de:
       create:
         notice: Der Arbeitsauftrag wurde erfolgreich erstellt.
       create_internal_order:
+        errors:
+          missing_default_bom: 'Den folgenden Produkten fehlt eine Standard-Stückliste: %{products}.'
         internal_create_notice: Bestellung erfolgreich erstellt!
       destroy:
         alert: Ein Fehler ist aufgetreten

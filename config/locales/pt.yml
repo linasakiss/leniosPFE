@@ -3073,6 +3073,8 @@ pt:
       create:
         notice: O.F Criado com sucesso!
       create_internal_order:
+        errors:
+          missing_default_bom: 'Os seguintes produtos não possuem uma lista técnica padrão: %{products}.'
         internal_create_notice: Pedido criado com sucesso!
       destroy:
         alert: ocorreu um erro

@@ -60,6 +60,18 @@ module Ordering
       @users = User.undeleted_user.order_operators
 
       @order.assign_attributes(order_params)
+
+      product_ids = order_params[:demand_line_items_attributes]&.values&.map { |demand_line_items_attribute| demand_line_items_attribute[:product_id] }
+      products_without_bom = Product.where(id: product_ids).reject(&:default_bom)
+
+      if products_without_bom.any?
+        product_names = products_without_bom.map(&:name).join(', ')
+        flash[:alert] = t('manufacturing.workorders.create_internal_order.errors.missing_default_bom', products: product_names)
+        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
+        render :new
+        return
+      end
+
       if @order.save
         @order.update(ordered_by: current_user) unless current_user.has_role?(:administrator)
         if @order.internal

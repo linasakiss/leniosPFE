@@ -3073,6 +3073,8 @@ en:
       create:
         notice: M.O Created successfully!
       create_internal_order:
+        errors:
+          missing_default_bom: 'The following products are missing a default BOM: %{products}.'
         internal_create_notice: Internal create notice
       destroy:
         alert: An error has occurred
