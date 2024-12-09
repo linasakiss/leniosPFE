@@ -187,8 +187,8 @@ ActiveRecord::Schema.define(version: 2024_11_14_160706) do
     t.string "printer_id"
     t.string "reference"
     t.jsonb "custom_properties", default: {}, null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", precision: 6
+    t.datetime "updated_at", precision: 6
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -536,7 +536,6 @@ ActiveRecord::Schema.define(version: 2024_11_14_160706) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "comment"
-    t.float "difference"
     t.index ["inventory_id"], name: "index_inventory_items_on_inventory_id"
     t.index ["product_id"], name: "index_inventory_items_on_product_id"
   end
@@ -1194,7 +1193,7 @@ ActiveRecord::Schema.define(version: 2024_11_14_160706) do
   create_table "transactions", id: :serial, force: :cascade do |t|
     t.float "quantity"
     t.integer "transaction_type"
-    t.integer "product_id"
+    t.integer "product_id", null: false
     t.integer "warehouse_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -1306,10 +1305,10 @@ ActiveRecord::Schema.define(version: 2024_11_14_160706) do
     t.float "quantity", default: 0.0
     t.float "min_quantity"
     t.float "max_quantity"
-    t.text "description"
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
+    t.text "description"
     t.index ["product_id"], name: "index_warehouses_products_on_product_id"
     t.index ["warehouse_id"], name: "index_warehouses_products_on_warehouse_id"
   end

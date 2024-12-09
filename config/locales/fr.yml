@@ -190,6 +190,7 @@ fr:
         planned: Planifié?
         user: Opérateur
       downtime_issue:
+        availability_rate: Affecte la disponibilité (%)
         name: Nom
         oee_type: Affecte le TRS/TRG
         oee_types:
@@ -390,7 +391,8 @@ fr:
         duration: Durée
         non_conform_quantity: Quantité non conforme
         non_conformity_rate: Taux de non conformité
-        product_type: Nom de Critére
+        product: Produit
+        product_warehouse: Produit | Entrepôt
         quantity_controlled: Quantité contrôlée
         total_operations: Total des opérations
       quality_defect:

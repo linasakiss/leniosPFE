@@ -190,6 +190,7 @@ en:
         planned: Planned?
         user: Operator
       downtime_issue:
+        availability_rate: Affects Availability (%)
         name: Name
         oee_type: Affects OEE
         oee_types:
@@ -390,7 +391,8 @@ en:
         duration: Duration
         non_conform_quantity: Non conform quantity
         non_conformity_rate: Non conformity rate
-        product_type: Criteria name
+        product: Product
+        product_warehouse: Product | Warehouse
         quantity_controlled: Quantity controlled
         total_operations: Total operations
       quality_defect:

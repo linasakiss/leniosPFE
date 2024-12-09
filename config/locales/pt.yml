@@ -190,6 +190,7 @@ pt:
         planned: Planejado?
         user: Operador
       downtime_issue:
+        availability_rate: Afeta a disponibilidade (%)
         name: Sobrenome
         oee_type: Afeta TRS/TRG
         oee_types:
@@ -390,7 +391,8 @@ pt:
         duration: Duração
         non_conform_quantity: Quantidade não conforme
         non_conformity_rate: Taxa de não conformidade
-        product_type: Tipo de Produto
+        product: Produto
+        product_warehouse: Produto | Armazém
         quantity_controlled: Quantidade controlada
         total_operations: Operações totais
       quality_defect:

@@ -1,8 +1,9 @@
 <tr>
-  <td><%= quality_check.dateTime.strftime("%Y-%m-%d %H:%M:%S") %></td>
+  <td><%= quality_check.production.presence ? link_to(quality_check.production.batch_number, quality_check.production) : 'N/A' %></td>
+  <td><%= quality_check.product.presence ? link_to(quality_check.product.name, products_navigator_path(quality_check.product)) : 'N/A' %></td>
   <td><%= quality_check.machine&.name %></td>
+  <td><%= quality_check.dateTime.strftime("%Y-%m-%d %H:%M:%S") %></td>
   <td><%= quality_check.user.full_name %></td>
-  <td><%= quality_check.product.name %></td>
   <td><%= quality_check.control_type == '0' ? t('.auto_control') : t('.quality_agent') %></td>
   <td><%= quality_check.note.presence || "N/A" %></td>
   <% if quality_check.conform.nil? %>
@@ -10,16 +11,16 @@
     <% if operation_quality_controls.any? %>
       <% operation_quality_control = operation_quality_controls.first %>
       <% if quality_check.value >= operation_quality_control.v_min && quality_check.value <= operation_quality_control.v_max %>
-            <td class="uppercase font-bold text-white bg-green-500"><%= quality_check.value %></td>
+            <td class="uppercase font-bold text-green-500"><%= quality_check.value %></td>
         <% else %>
-            <td class="uppercase font-bold text-white bg-red-500"><%= quality_check.value %></td>
+            <td class="uppercase font-bold text-red-500"><%= quality_check.value %></td>
       <% end %>
     <% else %>
       <%= quality_check.value %>
     <% end %>
   <% elsif quality_check.conform %>
-    <td class="uppercase font-bold text-white bg-green-500"><%= t('.conform') %></td>
+    <td class="uppercase font-bold text-green-500"><%= t('.conform') %></td>
   <% else %> 
-      <td class="uppercase font-bold text-white bg-red-500"><%= t('.no_conform') %></td>
+      <td class="uppercase font-bold text-red-500"><%= t('.no_conform') %></td>
   <% end %>
 </tr>

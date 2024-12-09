@@ -190,6 +190,7 @@ de:
         planned: Geplant?
         user: Bediener der Maschine
       downtime_issue:
+        availability_rate: Beeinflusst die Verfügbarkeit (%)
         name: Name
         oee_type: Beeinflusst OEE
         oee_types:
@@ -390,7 +391,8 @@ de:
         duration: Dauer
         non_conform_quantity: nicht konforme Menge
         non_conformity_rate: Nichtkonformitätsrate
-        product_type: Produktart
+        product: Produkt
+        product_warehouse: Produkt | Lager
         quantity_controlled: Mengengesteuert
         total_operations: Gesamtoperationen
       quality_defect:
