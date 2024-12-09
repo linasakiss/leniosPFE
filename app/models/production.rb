@@ -745,9 +745,9 @@ class Production < ApplicationRecord
 
   def calculate_quantity
     quantity_formula = Formula.find_by(formula_type: 'Quantity')&.formula
-    quantity = quantity_formula.present? ? instance_eval(quantity_formula) : quantity
-    quantity ||= sub_productions.sum(:quantity) if quantity.nil? && sub_productions.any?
-    update_column(:quantity, quantity) if quantity
+    new_quantity = quantity_formula.present? ? instance_eval(quantity_formula) : quantity
+    new_quantity ||= sub_productions.sum(:quantity) if new_quantity.nil? && sub_productions.any?
+    update_column(:quantity, new_quantity) if new_quantity
   end
 
   def find_operation_machine
