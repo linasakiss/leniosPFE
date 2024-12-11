@@ -82,6 +82,7 @@
     <% if @inventory.draft? %>
       <div class="action-box">
         <%= link_to icon('add'), new_warehouse_inventory_inventory_item_path(@warehouse, @inventory), class: "btn-floating" %>
+        <%= link_to icon('filter_list', 'left'), '#', class: 'waves-effect waves-light filter-icon btn-floating', id: 'filterButtonInventory' %>
       </div>
     <% end %>
   </div>
@@ -102,3 +103,31 @@
     <% end %>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const filterButton = document.getElementById('filterButtonInventory');
+    let filterActive = false;
+
+    filterButton.addEventListener('click', () => {
+      filterActive = !filterActive;
+      const rows = document.querySelectorAll('tr[data-negative]');
+
+      rows.forEach(row => {
+        if (filterActive) {
+          row.style.display = row.dataset.negative === 'true' ? '' : 'none';
+        } else {
+          row.style.display = '';
+        }
+      });
+
+      // Optional: Toggle button appearance to indicate active filter state
+      if (filterActive) {
+        filterButton.classList.add('bg-blue-500');
+      } else {
+        filterButton.classList.remove('bg-blue-500');
+      }
+    });
+  });
+</script>
+
