@@ -397,7 +397,7 @@ module Manufacturing
       @produced_percentage[work.id] = work.produced_quantity.percent_of(work.quantity).round
       @workorder_color_class[work.id] = workorder_status_to_color(work.status)
       @show_operations_progress_bar[work.id] = work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_f > 1 && !work.completed?
-      @current_operation[work.id] = work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_f <= 1
+      @current_operation[work.id] = work.product.default_bom && work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_i <= 1 && work.product.default_bom&.operations&.where(operation_type: 'quality_control', step: '0')&.empty?
       @image_url[work.id] = work.product.picture.attached? ? url_for(work.product.picture) : view_context.image_path('portal_core/not-found.png')
       @bom[work.id] = work.bom || work.product.default_bom
       return unless @show_operations_progress_bar[work.id]

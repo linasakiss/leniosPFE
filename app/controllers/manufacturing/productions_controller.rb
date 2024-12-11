@@ -334,7 +334,7 @@ module Manufacturing
       @quality_checks_value_type = QualityCheck.where(production_id: @production.id).where.not(value: nil)
       @quality_checks_conformity_type = quality_checks.group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }
 
-      quality_operation = Operation.where(operation_type: 'quality_control', product_id: @production.product_id, step: 0).first
+      quality_operation = Operation.where(operation_type: 'quality_control', bom_id: @production.bom_id, step: 0).first
       quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: @production.operation_id).first
       @operation_quality_control = OperationQualityControl.find_by(operation_id: quality_operation.id, quality_defect_id: @quality_defect)
 

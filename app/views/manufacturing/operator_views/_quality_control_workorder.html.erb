@@ -41,34 +41,34 @@
                   </button>
                 </div>
               </div>
-                <div class="input-field" >
-                  <%= quality_check_field.label :note, action:"active" %>
-                  <%= quality_check_field.text_field :note %>
+              <div class="input-field" >
+                <%= quality_check_field.label :note, action:"active" %>
+                <%= quality_check_field.text_field :note %>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <div style="text-align: center;">
+                  <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
+                  <br>
+                  <span><%= @conforming_count[workorder.id][item.quality_defect.id] %></span>
                 </div>
-                <div style="display: flex; justify-content: space-between;">
-                  <div style="text-align: center;">
-                    <%= quality_check_field.submit "C", name: "conform_button", class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
-                    <br>
-                    <span><%= @conforming_count[workorder.id][item.quality_defect.id] %></span>
-                  </div>
-                  <div style="text-align: center;">
-                    <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
-                    <br>
-                    <span><%= @non_conforming_count[workorder.id][item.quality_defect.id] %></span>
-                  </div>
+                <div style="text-align: center;">
+                  <%= quality_check_field.submit "NC", name: "nonconform_button", class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded", data: { turbo: false } %>
+                  <br>
+                  <span><%= @non_conforming_count[workorder.id][item.quality_defect.id] %></span>
                 </div>
-                <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
-                <%= quality_check_field.hidden_field :checkable_id, value: workorder.id %>
-                <%= quality_check_field.hidden_field :checkable_type, value: 'Workorder' %>
-                <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
-                <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
-                <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
-                  <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
-                          <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
-                        <% else %>
-                          <%= quality_check_field.hidden_field :operation_id, value: workorder.current_operation_id%>
-                        <% end %>
-                  <% end %>
+              </div>
+              <%= quality_check_field.hidden_field :user_id, value: workorder.user&.id %>
+              <%= quality_check_field.hidden_field :checkable_id, value: workorder.id %>
+              <%= quality_check_field.hidden_field :checkable_type, value: 'Workorder' %>
+              <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
+              <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
+              <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
+              <% if @current_operation[workorder.id] %>
+                <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
+              <% else %>
+                <%= quality_check_field.hidden_field :operation_id, value: workorder.current_operation_id%>
+              <% end %>
+            <% end %>
           </div>
         </div>
       <% elsif item.quality_defect.quality_defect_type == "value"%>
@@ -93,11 +93,11 @@
           <%= quality_check_field.hidden_field :machine_id, value: @machine.id%>
           <%= quality_check_field.hidden_field :product_id, value: workorder.product&.id%>
           <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
-          <% if (workorder.product.default_bom && workorder.product.default_bom.operations&.where.not(operation_type: "quality_control").count.to_f <= 1) %>
-                          <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
-                        <% else %>
-                          <%= quality_check_field.hidden_field :operation_id, value: workorder.current_operation_id%>
-                        <% end %>
+          <% if @current_operation[workorder.id] %>
+            <%= quality_check_field.hidden_field :operation_id, value: item.operation.id%>
+          <% else %>
+            <%= quality_check_field.hidden_field :operation_id, value: workorder.current_operation_id%>
+          <% end %>
         <% end %>
       <% end %>
     </div>
