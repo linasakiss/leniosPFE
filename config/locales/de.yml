@@ -3836,6 +3836,7 @@ de:
         this_workorder_doesn't_have_an_association: Dieser Arbeitsauftrag hat keine Assoziation
       create_transaction:
         batch_not_found_with_scanned_batch_id: Charge nicht mit gescannter Charge gefunden
+        product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Produkt stimmt nicht mit dem ausgewählten Auslagerungsprodukt überein, bitte überprüfen Sie Ihre Eingaben
         quantity_cannot_exceed_batch_quantity: Menge kann Chargenmenge nicht überschreiten (%{batch_quantity})
         scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Gescanntes Produkt stimmt nicht mit dem ausgewählten Auslagerungsprodukt überein, bitte überprüfen Sie Ihre Eingaben
         stock_picking_quantity_already_completed_cannot_create_more_transactions: Die bereits abgeschlossene Auslagerungsmenge kann keine weiteren Transaktionen mehr erzeugen.
@@ -3865,12 +3866,15 @@ de:
       index:
         add_stock_picking: Kommissionierung hinzufügen
         complete_the_process: Schließen Sie den Prozess ab
-        delete: Delete
-        delete_confirmation: Delete confirmation
+        completed: Abgeschlossen
+        delete: Löschen
+        delete_confirmation: Sind Sie sicher, dass Sie diese Kommissionierung löschen wollen?
         list_of_stock_pickings: Liste der Auslagerungen
         no_stock_picking_available: Keine Kommissionierung verfügbar
+        open: Offen
         open_stock_pickings: Offene Auslagerungen
         origin_document: Herkunftsbeleg
+        partial: Teilweise
         partial_stock_pickings: Teilauslagerungen
         product: Produkt
         status: Status
@@ -3913,7 +3917,7 @@ de:
         actions: Aktionen
         add_stock_picking: Kommissionierung hinzufügen
         completed: Abgeschlossen
-        delete_confirmation: Bestätigung löschen
+        delete_confirmation: Sind Sie sicher, dass Sie diese Kommissionierung löschen wollen?
         document: Dokument
         list_of_stock_pickings: Liste der Auslagerungen
         no_stock_picking_available: Keine Kommissionierung verfügbar
@@ -3930,7 +3934,7 @@ de:
         completed: Abgeschlossen
         confirm_close_stock_picking: Abschluss der Kommissionierung bestätigen
         delete: Löschen
-        delete_confirmation: Bestätigung löschen
+        delete_confirmation: Sind Sie sicher, dass Sie diese Kommissionierung löschen wollen?
         details_of_stock_picking: Details zur Kommissionierung
         open: Offen
         origin_document: Herkunftsbeleg

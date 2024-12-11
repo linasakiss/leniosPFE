@@ -3836,6 +3836,7 @@ pt:
         this_workorder_doesn't_have_an_association: Esta ordem de serviço não tem uma associação
       create_transaction:
         batch_not_found_with_scanned_batch_id: Lote não encontrado com lote digitalizado
+        product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: O produto não corresponde ao produto de recolha de stock selecionado, verifique as suas entradas
         quantity_cannot_exceed_batch_quantity: A quantidade não pode exceder a quantidade do lote (%{batch_quantity})
         scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: O produto digitalizado não corresponde ao produto de picking de estoque selecionado, verifique suas entradas
         stock_picking_quantity_already_completed_cannot_create_more_transactions: A quantidade de picking de estoque já concluída não pode criar mais transações
@@ -3865,12 +3866,15 @@ pt:
       index:
         add_stock_picking: Adicionar seleção de ações
         complete_the_process: Concluir o processo
-        delete: Delete
-        delete_confirmation: Delete confirmation
+        completed: Concluído
+        delete: Excluir
+        delete_confirmation: Tem certeza de que deseja excluir essa seleção de ações?
         list_of_stock_pickings: Lista de pickings de estoque
         no_stock_picking_available: Não há picking de ações disponível
+        open: Aberto
         open_stock_pickings: Abrir pickings de estoque
         origin_document: Documento de origem
+        partial: Parcial
         partial_stock_pickings: Pickings parciais de estoque
         product: Produto
         status: Status
@@ -3913,7 +3917,7 @@ pt:
         actions: Actions
         add_stock_picking: Adicionar seleção de ações
         completed: Concluído
-        delete_confirmation: Confirmar a supressão
+        delete_confirmation: Tem certeza de que deseja excluir essa seleção de ações?
         document: Document
         list_of_stock_pickings: Lista de pickings de estoque
         no_stock_picking_available: Não há picking de ações disponível
@@ -3930,7 +3934,7 @@ pt:
         completed: Concluído
         confirm_close_stock_picking: Confirmar encerramento do picking de estoque
         delete: Excluir
-        delete_confirmation: Confirmar a supressão
+        delete_confirmation: Tem certeza de que deseja excluir essa seleção de ações?
         details_of_stock_picking: Detalhes da seleção de ações
         open: Aberto
         origin_document: Documento de origem
@@ -3941,7 +3945,7 @@ pt:
         unspecified: Não especificado
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: lote ou produto digitalizado não corresponde à saída de depósito selecionada, verifique as entradas
-        stock_picking_updated_successfully: Stock picking updated successfully
+        stock_picking_updated_successfully: Seleção de acções actualizada com êxito
     warehouses:
       overview:
         add_warehouse: adicionar armazém

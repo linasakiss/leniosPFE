@@ -8,5 +8,6 @@ FactoryBot.define do
     f.scrapable { false }
     f.variable_consumption { false }
     f.unit { 'pcs' }
+    f.association :order
   end
 end

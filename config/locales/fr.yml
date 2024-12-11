@@ -3809,7 +3809,7 @@ fr:
         title: Importer des Produits Depuis un Fichier externe
     stock_pickings:
       close_stockpicking:
-        stock_picking_closed_successfully: A seleção de ações foi encerrada com êxito
+        stock_picking_closed_successfully: Le prélèvement de stock a été clôturée avec succès
         stock_picking_not_found: Le stock picking n'a pas été trouvé
         unable_to_close_stock_picking: Impossible de fermer le stock picking
       create:
@@ -3836,6 +3836,7 @@ fr:
         this_workorder_doesn't_have_an_association: Ce bon de travail n'a pas d'association
       create_transaction:
         batch_not_found_with_scanned_batch_id: Le lot n'a pas été trouvé avec le lot scanné
+        product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Le produit ne correspond pas au stock picking sélectionné, veuillez vérifier vos données.
         quantity_cannot_exceed_batch_quantity: La quantité ne peut pas dépasser la quantité du lot (%{batch_quantity})
         scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Le produit scanné ne correspond pas au produit de stock picking sélectionné. Veuillez vérifier vos entrées.
         stock_picking_quantity_already_completed_cannot_create_more_transactions: La quantité de stock picking déjà complétée ne peut pas créer d'autres transactions.
@@ -3863,14 +3864,17 @@ fr:
         save: Sauvegarder
         smart_scan: Scan intelligent
       index:
-        add_stock_picking: Ajouter un stock picking
+        add_stock_picking: Ajouter prélèvement de stock
         complete_the_process: compléter le processus
-        delete: Delete
-        delete_confirmation: Delete confirmation
+        completed: Terminé
+        delete: Supprimer
+        delete_confirmation: Etes vous Sure de supprimer cette prélèvement de stock ?
         list_of_stock_pickings: Liste des prélèvements de stocks
         no_stock_picking_available: Aucun prélèvement de stock disponible
+        open: Ouvert
         open_stock_pickings: prélèvements de stocks ouverts
         origin_document: Document d'origine
+        partial: Partiels
         partial_stock_pickings: prélèvements de stocks  partiels
         product: Produit
         status: Statut
@@ -3911,9 +3915,9 @@ fr:
         unspecified: Non spécifié
       overview:
         actions: Actions
-        add_stock_picking: Ajouter un stock picking
+        add_stock_picking: Ajouter prélèvement de stock
         completed: Terminé
-        delete_confirmation: Confirmer la suppression
+        delete_confirmation: Etes vous Sure de supprimer cette prélèvement de stock ?
         document: Document
         list_of_stock_pickings: Liste des prélèvements de stocks
         no_stock_picking_available: Aucun prélèvement de stock disponible
@@ -3930,7 +3934,7 @@ fr:
         completed: Terminé
         confirm_close_stock_picking: Confirmer la fermeture du prélèvement de stock
         delete: Supprimer
-        delete_confirmation: Confirmer la suppression
+        delete_confirmation: Etes vous Sure de supprimer cette prélèvement de stock ?
         details_of_stock_picking: Détails de la prélèvement de stock
         open: Ouvert
         origin_document: Document d'origine
@@ -3941,7 +3945,7 @@ fr:
         unspecified: Non spécifié
       update:
         scanned_batch_or_product_does_not_match_the_selected_stock_picking_Please_check_your_inputs: Le lot ou le produit scanné ne correspond pas au stock picking sélectionné. Veuillez vérifier vos entrées.
-        stock_picking_updated_successfully: Stock picking updated successfully
+        stock_picking_updated_successfully: Prélèvement de stock mis à jour avec succès
     warehouses:
       overview:
         add_warehouse: ajouter un entrepôt

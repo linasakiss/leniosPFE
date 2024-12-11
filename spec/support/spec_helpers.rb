@@ -483,4 +483,120 @@ module SpecHelpers
       @quality_defect_conformity = create(:quality_defect_conformity_type)
     end
   end
+
+  def seed_stock_picking_from_order
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      order = @orders.first || create(:order)
+      order.update!(step: 2)
+      @stock_picking_from_order = create(:stock_picking, :from_order, origin_document: order)
+    end
+  end
+
+  def seed_stock_picking_from_workorder
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @workorder = @order.workorders.create!(
+        product: @product, quantity: 30, user_id: @user.id, machine_id: @machine.id, status: :pending
+      )
+
+      components = Array.new(3) { create(:raw_material) }
+      associations = [
+        { component: components[0], proportion: 0.3, global_waste_consumable: true, non_conformity_consumable: true, wastable: false, variable_consumption: true },
+        { component: components[1], proportion: 0.3, global_waste_consumable: true, non_conformity_consumable: true, wastable: false, variable_consumption: false },
+        { component: components[2], proportion: 0.1, global_waste_consumable: false, non_conformity_consumable: false, wastable: true, variable_consumption: false }
+      ]
+
+      associations.each do |assoc|
+        @bom.associations << seed_association(
+          component_id: assoc[:component].id,
+          final_product_id: @product.id,
+          proportion: assoc[:proportion],
+          unit: 'kg',
+          global_waste_consumable: assoc[:global_waste_consumable],
+          non_conformity_consumable: assoc[:non_conformity_consumable],
+          wastable: assoc[:wastable],
+          variable_consumption: assoc[:variable_consumption]
+        )
+      end
+      @stock_pickings = components.map.with_index do |component, idx|
+        proportion = associations[idx][:proportion]
+        create(
+          :stock_picking_from_wo,
+          :from_workorder,
+          product: component,
+          origin_document: @workorder,
+          quantity: @workorder.quantity * proportion,
+          remaining_quantity: @workorder.quantity * proportion,
+          destination_location_id: @workorder.machine_id
+        )
+      end
+    end
+  end
+
+  def seed_stock_picking_from_production
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      production = create(:production, user: @user, machine: @machine, product: @product, workorder: @workorder)
+      @stock_picking_from_production = create(:stock_picking_from_production, origin_document: production, origin_location_id: production.machine_id)
+    end
+  end
+
+  def seed_delivery_note
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @delivery_note = create(:delivery_notes_transactions, transactions_count: 3) do |delivery_note|
+        delivery_note.transactions.each_with_index do |transaction, index|
+          transaction.update(
+            product_id: create(:product).id,
+            quantity: (200 + index * 50),
+            warehouse_id: delivery_note.warehouse.id,
+            transaction_type: 'out',
+            user_id: create(:user).id,
+            date: Time.current
+          )
+        end
+      end
+      @transaction1, @transaction2, @transaction3 = @delivery_note.transactions
+    end
+  end
+
+  def seed_stock_picking_from_delivery_note
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      @delivery_note = create(:delivery_notes_transactions, transactions_count: 3) do |delivery_note|
+        delivery_note.transactions.each_with_index do |transaction, index|
+          transaction.update!(
+            product_id: create(:product).id,
+            quantity: (200 + index * 50),
+            warehouse_id: delivery_note.warehouse.id,
+            transaction_type: 'out',
+            user_id: create(:user).id,
+            date: Time.current
+          )
+        end
+      end
+      @stock_pickings = @delivery_note.transactions.map do |trans|
+        StockPicking.create!(
+          product_id: trans.product_id,
+          origin_document_type: 'DeliveryNote',
+          origin_document_id: @delivery_note.id,
+          quantity: trans.quantity,
+          origin_location_type: 'Warehouse',
+          origin_location_id: @delivery_note.warehouse_id,
+          remaining_quantity: trans.quantity,
+          status: 'open'
+        )
+      end
+    end
+  end
+
+  def seed_stock_picking_for_user_from_warehouse
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      user = @user
+      @stock_picking_for_user_from_warehouse = create(:stock_pickings, :from_warehouse, :from_user, origin_document: user)
+    end
+  end
+
+  def seed_stock_picking_for_user_from_machine
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      user = @user
+      @stock_picking_for_user_from_machine = create(:stock_pickings, :from_machine, :from_user, origin_document: user)
+    end
+  end
 end

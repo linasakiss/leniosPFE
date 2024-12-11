@@ -88,7 +88,6 @@ module Stock
       @stock_picking = StockPicking.find(params[:transaction][:stock_picking_id])
       @products = Product.select(:id, :code, :name)
       @warehouses = Warehouse.undeleted_warehouse.without_parent
-      @batches = Batch.available
       @transaction = current_user.transactions.new(transaction_params)
 
       if @stock_picking.status == 'completed'
@@ -98,11 +97,7 @@ module Stock
       if params[:scanned_product_id].present?
         scanned_product_id = params[:scanned_product_id].to_s
         if scanned_product_id != @stock_picking.product_id.to_s
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
-            stock_picking_id: @stock_picking.id,
-            transaction_type: params[:transaction][:transaction_type]
-          ), alert: t('.scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs')
-
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs')
         end
       end
 
@@ -117,6 +112,12 @@ module Stock
         end
       end
 
+      if params[:transaction][:product_id].present?
+        product_id = params[:transaction][:product_id].to_s
+        if product_id != @stock_picking.product_id.to_s
+          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('.product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs')
+        end
+      end
       if params[:transaction][:transaction_type] == 'in'
         if params[:transaction][:quantity].to_f > @stock_picking.remaining_quantity
           return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
@@ -129,18 +130,14 @@ module Stock
         batch.product_id = @transaction.product_id
         batch.quantity = @transaction.quantity
 
-        if batch.valid?
-          batch.save!
-          @transaction.batch = batch
-          if @transaction.batch
-            @transaction.batch.product = @transaction.product
-          end
-        else
-          return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(
-            stock_picking_id: @stock_picking.id,
-            transaction_type: params[:transaction][:transaction_type]
-          ), alert: t('batch_creation_failed', errors: batch.errors.full_messages.join(', '))
+        return redirect_to stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction][:transaction_type]), alert: t('batch_creation_failed', errors: batch.errors.full_messages.join(', ')) unless batch.valid?
+
+        batch.save!
+        @transaction.batch = batch
+        if @transaction.batch
+          @transaction.batch.product = @transaction.product
         end
+
       end
 
       if params[:transaction][:transaction_type] == 'out'
@@ -261,8 +258,7 @@ module Stock
       end
 
       transaction_type = map_transaction_type(stock_picking.origin_document_type)
-      warehouse_id = map_warehouse(stock_picking.origin_location_id, stock_picking.origin_location_type, stock_picking.batch_id)
-
+      warehouse_id = map_warehouse(stock_picking.origin_location_id, stock_picking.origin_document_type, stock_picking.batch_id)
       existing_transaction = Transaction.find_by(stock_picking_id: stock_picking.id)
 
       if existing_transaction
@@ -291,12 +287,10 @@ module Stock
           transactorable_id: current_user.id,
           stock_picking_id: stock_picking.id
         )
-
         return { success: true, message: t('.transaction_successfully_created'), action: :created } if new_transaction.save
 
         Rails.logger.error("Transaction creation failed: #{new_transaction.errors.full_messages.join(', ')}")
         { success: false, message: "Failed to create transaction: #{new_transaction.errors.full_messages.join(', ')}" }
-
       end
     end
 
@@ -309,9 +303,9 @@ module Stock
       end
     end
 
-    def map_warehouse(origin_location_id, origin_location_type, batch_id)
-      if origin_location_type == 'Production'
-        Batch.find(batch_id).warehouse_id
+    def map_warehouse(origin_location_id, origin_document_type, _batch_id)
+      if origin_document_type == 'Production'
+        stock_picking_params[:destination_location_id]
       else
         origin_location_id
       end
@@ -320,6 +314,8 @@ module Stock
     def show
       @stock_picking = StockPicking.find(params[:id])
       @transactions_quantity = Transaction.where(stock_picking_id: @stock_picking.id).sum(:quantity)
+      @batch = Batch.where(product_id: @stock_picking.product_id)
+      @product = Product.where(id: @stock_picking.product_id)
     end
 
     def create

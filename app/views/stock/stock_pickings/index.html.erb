@@ -31,6 +31,7 @@
 
   <!-- Liste des Stock Pickings -->
   <div class="panel mt-4">
+    <% @stock_pickings = StockPicking.all.group_by(&:origin_document_type) %>
     <% if @stock_pickings.present? %>
       <% @stock_pickings.each do |origin_document_type, stock_pickings| %>
         <div class="w-full p-6 rounded-lg shadow-md mb-8 center">
@@ -42,7 +43,16 @@
                   <p>
                     <%= t('.product') %> : <%= stock_picking.product.name %> <br>
                     <%= t('.origin_document') %> : <%= stock_picking.origin_document_type || 'N/A' %> <%= stock_picking.origin_document_id %> <br> 
-                    <%= t('.status') %> : <%= stock_picking.status %> 
+                    <%= t('.status') %> :  
+                                <% if stock_picking.status == 'open' %>
+                                <span class="text-gray-400 text-center"><%= t('.open') %></span>
+                                <% elsif stock_picking.status == 'partial' %>
+                                <span class="text-green-500 text-center"><%= t('.partial') %></span>
+                                <% elsif stock_picking.status == 'completed' %>
+                                <span class="text-red-500 text-center"><%= t('.completed') %></span>
+                                <% else %>
+                                <span class="text-white text-center"><%= stock_picking.status %></span>
+                                <% end %>
                   </p>
                   <%= link_to t('.complete_the_process'), stock_stock_picking_path(stock_picking), class: 'btn btn-primary blue accent-3 mt-3' %>
                   <%= link_to t('.delete'), stock_stock_picking_path(stock_picking), method: :delete, data: { confirm: t('.delete_confirmation') }, class: 'btn btn-danger red accent-2 mt-3' %>

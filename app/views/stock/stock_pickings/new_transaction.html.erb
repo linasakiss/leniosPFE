@@ -12,28 +12,27 @@
   <% end %>
 
   <!-- Details Section -->
-  <div class="flex-grow overflow-auto h-1/2 p-6">
-      <% if @stock_picking.status == 'completed' %>
-        <div class="grid grid-cols-1 lg:grid-cols-1 gap-6 max-w-xl mx-auto"> <!-- Single column grid centered -->
+  <div class="flex-grow overflow-auto h-1/2 p-6" >
+      <% if @stock_picking.status == 'completed' || @stock_picking.origin_document_type == 'DeliveryNote'%>
+        <div class="grid grid-cols-1 lg:grid-cols-1 gap-6 max-w-xl mx-auto"> 
       <% else %>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6"> <!-- Two column grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6"> 
       <% end %>
-      <div class="shadow-md rounded-lg p-6 border border-blue-200">
-      <p class="mb-2 flex items-center">
-        <% if @stock_picking.status == 'open' %>
-          <span class="bg-gray-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= t('.open') %></span>
-        <% elsif @stock_picking.status == 'partial' %>
-          <span class="bg-green-500 mr-2 text-white text-center rounded-full px-3 py-1"><%= t('.partial') %></span>
-        <% elsif @stock_picking.status == 'completed' %>
-          <span class="bg-red-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= t('.completed') %></span>
-        <% else %>
-          <span class="bg-blue-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= @stock_picking.status %></span> 
-        <% end %>
-      </p>
-
+      <div class="shadow-md rounded-lg p-6 border border-blue-200" id="details-section">
+        <p class="mb-2 flex items-center">
+          <% if @stock_picking.status == 'open' %>
+            <span class="bg-gray-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= t('.open') %></span>
+          <% elsif @stock_picking.status == 'partial' %>
+            <span class="bg-green-500 mr-2 text-white text-center rounded-full px-3 py-1"><%= t('.partial') %></span>
+          <% elsif @stock_picking.status == 'completed' %>
+            <span class="bg-red-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= t('.completed') %></span>
+          <% else %>
+            <span class="bg-blue-600 mr-2 text-white text-center rounded-full px-3 py-1"><%= @stock_picking.status %></span> 
+          <% end %>
+        </p>
 
         <h1 class="text-2xl center font-semibold text-blue-600 mb-4"> <%= t('.details_of_stock_picking') %></h1>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <% product = Product.find(@stock_picking.product_id) %>
           <div class=" flex  items-center  justify-center mb-4">
             <% if product.picture.attached? %>
@@ -47,26 +46,37 @@
 
           <div class="mb-4 mt-4">
             <% if @stock_picking.origin_document_type == "Workorder" %>
-              <% origin_document = Workorder.find(@stock_picking.origin_document_id) %>
+              <% origin_document = Workorder.find_by(id: @stock_picking.origin_document_id) %>
               <p class="mb-4 text-xl flex flex-col items-center justify-center">
                 <strong class="text-blue-600 text-lg ml-4"><%= t('.origin_document') %>:</strong><br>
-                <%= origin_document.reference.presence || origin_document.beautiful_name %>
+                <%= origin_document&.reference.presence || origin_document&.beautiful_name || 
+                    "#{@stock_picking.origin_document_type} #{@stock_picking.origin_document_id}" %>
               </p>
             <% elsif @stock_picking.origin_document_type == "Production" %>
-              <% origin_document = Production.find(@stock_picking.origin_document_id) %>
+              <% origin_document = Production.find_by(id: @stock_picking.origin_document_id) %>
               <p class="mb-4 text-xl flex flex-col items-center justify-center">
                 <strong class="text-blue-600 text-lg ml-4"><%= t('.origin_document') %>:</strong><br>
-                <%= origin_document.workorder.reference.presence || origin_document.workorder.beautiful_name %>
-              </p>  
+                <%= origin_document&.workorder&.reference.presence || origin_document&.workorder&.beautiful_name || 
+                    "#{@stock_picking.origin_document_type} #{@stock_picking.origin_document_id}" %>
+              </p>
+            <% elsif @stock_picking.origin_document_type == "User" %>
+              <% origin_document = User.find_by(id: @stock_picking.origin_document_id) %>
+              <p class="mb-4 text-xl flex flex-col items-center justify-center">
+                <strong class="text-blue-600 text-lg ml-4"><%= t('.origin_document') %>:</strong><br>
+                <%= origin_document&.full_name || 
+                    "#{@stock_picking.origin_document_type} #{@stock_picking.origin_document_id}" %>
+              </p>
             <% else %>
               <p class="mb-4 text-xl flex flex-col items-center justify-center">
                 <strong class="text-blue-600 text-lg ml-4"><%= t('.origin_document') %>:</strong><br>
-                <%= @stock_picking.origin_document_type %> <%=@stock_picking.origin_document_id.to_s %>
-              </p> 
+                <%= "#{@stock_picking.origin_document_type} #{@stock_picking.origin_document_id}" %>
+              </p>
             <% end %>
-            <p class="mb-4 text-xl flex flex-col items-center  justify-center ">
-              <strong class="text-blue-600 text-lg "><%= t('.product') %> :</strong> <br>
-              <span class="mini text-xl dark:text-white "><%= @stock_picking.product&.name || "Non spécifié" %></span>
+            <p class="mb-4 text-xl flex flex-col items-center justify-center">
+              <strong class="text-blue-600 text-lg"><%= t('.product') %> :</strong><br>
+              <span class="mini text-xl dark:text-white">
+                <%= @stock_picking.product&.name || t('.unspecified') %>
+              </span>
             </p>
           </div>
           </div>
@@ -83,7 +93,7 @@
           </div>
           <p class="flex  mb-4  items-center  justify-center">
             <span class="flex items-center">
-              <span class="material-icons text-blue-600 text-4xl">arrow_forward</span> <!-- Adjusted size here -->
+              <span class="material-icons text-blue-600 text-4xl">arrow_forward</span> 
               <span class="ml-1"><%= @stock_picking.destination_location&.name || t('.unspecified') %></span>
             </span>
           </p>
@@ -93,8 +103,9 @@
         </div>
           <% end %>
       </div>
-      <% if @stock_picking.status != 'completed' %>
-      <div class="shadow-md rounded-lg p-6 border border-blue-200">
+        <!-- Form Section -->
+    <% if @stock_picking.status != 'completed' && @stock_picking.origin_document_type != 'DeliveryNote'  %>
+      <div class="shadow-md rounded-lg p-6 border border-blue-200" id="form-section">
         <%= form_with model: [:stock_stock_pickings, @transaction] do |f| %>
           <%= f.hidden_field :stock_picking_id, value: @stock_picking.id %>
           <%= f.hidden_field :transaction_type, value: params[:transaction_type],id:'transaction_type' %>
@@ -210,9 +221,7 @@
           </div>
         <% end %>
       </div>
-
-      <% end %>
-
+    <% end %>
     </div>
   </div>
 </div>

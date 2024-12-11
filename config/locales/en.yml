@@ -3836,6 +3836,7 @@ en:
         this_workorder_doesn't_have_an_association: This workorder doesn't have an association
       create_transaction:
         batch_not_found_with_scanned_batch_id: Batch not found with scanned batch
+        product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Product does not match the selected stock picking product please check your inputs
         quantity_cannot_exceed_batch_quantity: Quantity cannot exceed batch quantity (%{batch_quantity})
         scanned_product_does_not_match_the_selected_stock_picking_product_Please_check_your_inputs: Scanned product does not match the selected stock picking product please check your inputs
         stock_picking_quantity_already_completed_cannot_create_more_transactions: Stock picking quantity already completed cannot create more transactions
@@ -3865,12 +3866,15 @@ en:
       index:
         add_stock_picking: Add stock picking
         complete_the_process: Complete the process
+        completed: Completed
         delete: Delete
-        delete_confirmation: Delete confirmation
+        delete_confirmation: Are you sure you want to delete this stock picking ?
         list_of_stock_pickings: List of stock pickings
         no_stock_picking_available: No stock picking available
+        open: Open
         open_stock_pickings: Open stock pickings
         origin_document: Origin document
+        partial: Partial
         partial_stock_pickings: Partial stock pickings
         product: Product
         status: Status
@@ -3913,7 +3917,7 @@ en:
         actions: Actions
         add_stock_picking: Add stock picking
         completed: Completed
-        delete_confirmation: Delete confirmation
+        delete_confirmation: Are you sure you want to delete this stock picking ?
         document: Document
         list_of_stock_pickings: List of stock pickings
         no_stock_picking_available: No stock picking available
@@ -3930,7 +3934,7 @@ en:
         completed: Completed
         confirm_close_stock_picking: Confirm close stock picking
         delete: Delete
-        delete_confirmation: Delete confirmation
+        delete_confirmation: Are you sure you want to delete this stock picking ?
         details_of_stock_picking: Details of stock picking
         open: Open
         origin_document: Origin document

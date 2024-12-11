@@ -50,7 +50,7 @@
       <%= link_to icon('do_not_disturb_on', 'vertical-mid-align')  +  t('.transaction_out'), stock_operator_view_new_transaction_path(transaction_type: 'out'), class: 'btn btn-large rounded-full !bg-none  bg-red-600 text-white' %>
     </div>
     <% if @current_company.features['stock_picking_view_feature'] %>
-      <div class="panel-body h-1/2 w-full bg-gray-50 dark:bg-darkelement">
+      <div class="panel-body h-1/2 w-full bg-gray-50 dark:bg-darkelement" id="stockpickingOP">
         <% @stock_pickings = StockPicking.all.group_by(&:origin_document_type) %>
         <% if @stock_pickings.present? %>
           <% @stock_pickings.each do |origin_document_type, stock_pickings| %>

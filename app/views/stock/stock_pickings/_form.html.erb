@@ -1,121 +1,122 @@
-<div class="shadow-md rounded-lg p-6 border border-blue-200">
+<div class="shadow-md rounded-lg p-6 border border-blue-200" id="SPform">
 
-  <div class="bg-gray-100 relative">
-    <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectStockPicking', preload: true %>
-  </div>
-<%= form_for stock_picking, url: stock_stock_picking_path(stock_picking) do |f| %>
+    <div class="bg-gray-100 relative">
+        <%= component :qr_code_barcode_scanner, callback: 'onScanSuccessSelectStockPicking', preload: true %>
+    </div>
+    <%= form_for stock_picking, url: stock_stock_picking_path(stock_picking) do |f| %>
     <% if @stock_picking.errors.any? %>
-      <div id="error_explanation">
+    <div id="error_explanation">
         <h2><%= pluralize(@stock_picking.errors.count, "error") %> <% t('.prohibited_this_stock_picking_from_being_saved')%> :</h2>
         <ul>
-          <% @stock_picking.errors.full_messages.each do |message| %>
+            <% @stock_picking.errors.full_messages.each do |message| %>
             <li><%= message %></li>
-          <% end %>
+            <% end %>
         </ul>
-      </div>
-    <% end %> 
-
-    <div class="text-center">
-      <div class="panel-heading">
-        <h1 class="text-2xl center font-semibold text-blue-600 mb-6"><%= t('.complete_the_process') %></h1>
-      </div>
-
-      <div id="smart-scanner" class="my-4 hidden">
-        <%= label_tag :smart_scan, t('.smart_scan'), class: 'block text-sm font-medium text-gray-700' %>
-        <%= text_field_tag :smart_scan, nil, id: 'smart-scan-field', class: 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm', autofocus: true %>
-      </div>
-      <div class="panel-body text-center">
-        <div class="center-align">
-          <!-- Batch Selection -->
-          <div class="input-field mb-4">
-            <p><%= f.label :batch_id , t('.batch')%></p>
-            <%= f.collection_select :batch_id, Batch.all, :id, :name, { prompt: t('.Sélectionnez un lot') }, class: 'select2 browser-default', id: 'batches-select2', selected: @stock_picking.batch_id %>
-          </div>
-           <!-- Product -->
-          <div class="input-field mb-4">
-            <p><%= f.label :product_id , t('.product')%></p>
-            <%= f.collection_select :product_id, Product.all, :id, :name, { prompt: t('.Sélectionnez un produit') }, class: 'select2 browser-default', id: 'scanner-product-select', selected: @stock_picking.product_id %>
-          </div>      
-          <%= hidden_field_tag :scanned_batch_id, nil, id: 'scanned_batch_id' %>
-          <%= hidden_field_tag :scanned_product_id, nil, id: 'scanned_product_id' %>
-          <!-- Quantity Field -->
-          <div class="input-field mb-4">
-            <p><%= f.label :quantity, t('.quantity') %></p>
-            <%= f.number_field :quantity, id: 'stockquantity', value: @stock_picking.quantity, required: true, step: 0.001, min: 1, max: @available_quantity %> <!-- Allow float precision -->
-            <p class="helper-text">Available in warehouse: <%= @available_quantity %></p>
-          </div>
-          <!-- Origin Location Type -->
-          <div class="Select Type">
-            <%= f.label :origin_location_type, t('.origin_location_type'), for: "origin-choice-select" %>
-            <%= f.select :origin_location_type, options_for_select(["", "Machine", "Warehouse"], @stock_picking.origin_location_type), { prompt: true }, class: 'select2 browser-default', id: "origin-choice-select" , selected: @stock_picking.origin_location_type %>
-          </div>
-
-          <div id="origin_machine_id" class='<%= @stock_picking.origin_location_type == "Machine" ? '' : 'hide' %>'>
-            <%= f.label :origin_location_id, t('.origin_machine'), for: "origin_machine_select" %>
-            <%= f.collection_select :origin_location_id, Machine.undeleted_machine, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'origin_machine_select', selected: @stock_picking.origin_location_id  %>
-          </div>
-
-          <div id="origin_warehouse_id" class='<%= @stock_picking.origin_location_type == "Warehouse" ? '' : 'hide' %>'>
-            <%= f.label :origin_location_id, t('.origin_warehouse'), for: "origin_warehouse_select" %>
-            <%= f.collection_select :origin_location_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'origin_warehouse_select' %>
-          </div>
-
-          <!-- Destination Location Type -->
-        <% unless @stock_picking.origin_document_type == 'DeliveryNote' || @stock_picking.origin_document_type == 'Order' %>
-          <div class="Select Type">
-            <%= f.label :destination_location_type, t('.destination_location_type'), for: "destination-choice-select" %>
-            <%= f.select :destination_location_type, options_for_select(["", "Machine", "Warehouse"], @stock_picking.destination_location_type), { prompt: true }, class: 'select2 browser-default', id: "destination-choice-select" ,selected: @stock_picking.destination_location_type %>
-          </div>
-
-          <div id="destination_machine_id" class='<%= @stock_picking.destination_location_type == "Machine" ? '' : 'hide' %>'>
-            <%= f.label :destination_location_id, t('.destination_machine'), for: "destination_machine_select" %>
-            <%= f.collection_select :destination_location_id, Machine.undeleted_machine, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'destination_machine_select' %>
-          </div>
-
-          <div id="destination_warehouse_id" class='<%= @stock_picking.destination_location_type == "Warehouse" ? '' : 'hide' %>'>
-            <%= f.label :destination_location_id, t('.destination_warehouse'), for: "destination_warehouse_select" %>
-            <%= f.collection_select :destination_location_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'destination_warehouse_select' %>
-          </div>
-        </div>
-        <% end %>
-        <div class="actions mt-6">
-          <%= f.submit t('.save'), class: 'btn submit-transction-form mr-2' %>
-          <%= link_to t('.back_to_the_list'), stock_stock_pickings_path, class: 'btn btn-secondary mr-2' %>
-        </div>
-      </div> 
+    </div>
     <% end %>
 
-<script>
-$(document).ready(function() {
-  function toggleLocationFields(selectId, machineId, warehouseId) {
-    $(selectId).change(function() {
-      var selectedValue = $(this).val();
-      if (selectedValue == "Machine") {
-        $(machineId).removeClass('hide');
-        $(warehouseId).addClass('hide');
-        $(machineId + ' select').prop("disabled", false);
-        $(warehouseId + ' select').prop("disabled", true);
-      } else if (selectedValue == "Warehouse") {
-        $(machineId).addClass('hide');
-        $(warehouseId).removeClass('hide');
-        $(machineId + ' select').prop("disabled", true);
-        $(warehouseId + ' select').prop("disabled", false);
-      } else {
-        $(machineId).addClass('hide');
-        $(warehouseId).addClass('hide');
-        $(machineId + ' select').prop("disabled", true);
-        $(warehouseId + ' select').prop("disabled", true);
-      }
-      
-      if (selectedValue == "Warehouse") {
-        $(warehouseId + ' select').select2(); 
-      } else {
-        $('.select2').select2();
-      }
-    });
-  }
+    <div class="text-center">
+        <div class="panel-heading">
+            <h1 class="text-2xl center font-semibold text-blue-600 mb-6"><%= t('.complete_the_process') %></h1>
+        </div>
 
-  toggleLocationFields("#origin-choice-select", "#origin_machine_id", "#origin_warehouse_id");
-  toggleLocationFields("#destination-choice-select", "#destination_machine_id", "#destination_warehouse_id");
-});
-</script>
+        <div id="smart-scanner" class="my-4 hidden">
+            <%= label_tag :smart_scan, t('.smart_scan'), class: 'block text-sm font-medium text-gray-700' %>
+            <%= text_field_tag :smart_scan, nil, id: 'smart-scan-field', class: 'mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm', autofocus: true %>
+        </div>
+        <div class="panel-body text-center">
+            <div class="center-align">
+                <!-- Batch Selection -->
+                <div class="input-field mb-4">
+                    <p><%= f.label :batch_id , t('.batch')%></p>
+                    <%= f.collection_select :batch_id, @batch, :id, :name, { prompt: t('.Sélectionnez un lot') }, class: 'select2 browser-default', id: 'batches-select2', selected: @stock_picking.batch_id %>
+                </div>
+                <!-- Product -->
+                <div class="input-field mb-4">
+                    <p><%= f.label :product_id , t('.product')%></p>
+                    <%= f.collection_select :product_id, @product, :id, :name, { prompt: t('.Sélectionnez un produit') }, class: 'select2 browser-default', id: 'scanner-product-select', selected: @stock_picking.product_id %>
+                </div>
+                <%= hidden_field_tag :scanned_batch_id, nil, id: 'scanned_batch_id' %>
+                <%= hidden_field_tag :scanned_product_id, nil, id: 'scanned_product_id' %>
+                <!-- Quantity Field -->
+                <div class="input-field mb-4">
+                    <p><%= f.label :quantity, t('.quantity') %></p>
+                    <%= f.number_field :quantity, id: 'stockquantity', value: @stock_picking.quantity, required: true, step: 0.001, min: 1, max: @available_quantity %>
+                    <!-- Allow float precision -->
+                    <p class="helper-text">Available in warehouse: <%= @available_quantity %></p>
+                </div>
+                <!-- Origin Location Type -->
+                <div class="Select Type">
+                    <%= f.label :origin_location_type, t('.origin_location_type'), for: "origin-choice-select" %>
+                    <%= f.select :origin_location_type, options_for_select(["", "Machine", "Warehouse"], @stock_picking.origin_location_type), { prompt: true }, class: 'select2 browser-default', id: "origin-choice-select" , selected: @stock_picking.origin_location_type %>
+                </div>
+
+                <div id="origin_machine_id" class='<%= @stock_picking.origin_location_type == "Machine" ? '' : 'hide' %>'>
+                    <%= f.label :origin_location_id, t('.origin_machine'), for: "origin_machine_select" %>
+                    <%= f.collection_select :origin_location_id, Machine.undeleted_machine, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'origin_machine_select', selected: @stock_picking.origin_location_id  %>
+                </div>
+
+                <div id="origin_warehouse_id" class='<%= @stock_picking.origin_location_type == "Warehouse" ? '' : 'hide' %>'>
+                    <%= f.label :origin_location_id, t('.origin_warehouse'), for: "origin_warehouse_select" %>
+                    <%= f.collection_select :origin_location_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'origin_warehouse_select' %>
+                </div>
+
+                <!-- Destination Location Type -->
+                <% unless @stock_picking.origin_document_type == 'DeliveryNote' || @stock_picking.origin_document_type == 'Order' %>
+                <div class="Select Type">
+                    <%= f.label :destination_location_type, t('.destination_location_type'), for: "destination-choice-select" %>
+                    <%= f.select :destination_location_type, options_for_select(["", "Machine", "Warehouse"], @stock_picking.destination_location_type), { prompt: true }, class: 'select2 browser-default', id: "destination-choice-select" ,selected: @stock_picking.destination_location_type %>
+                </div>
+
+                <div id="destination_machine_id" class='<%= @stock_picking.destination_location_type == "Machine" ? '' : 'hide' %>'>
+                    <%= f.label :destination_location_id, t('.destination_machine'), for: "destination_machine_select" %>
+                    <%= f.collection_select :destination_location_id, Machine.undeleted_machine, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'destination_machine_select' %>
+                </div>
+
+                <div id="destination_warehouse_id" class='<%= @stock_picking.destination_location_type == "Warehouse" ? '' : 'hide' %>'>
+                    <%= f.label :destination_location_id, t('.destination_warehouse'), for: "destination_warehouse_select" %>
+                    <%= f.collection_select :destination_location_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: true }, class: 'select2 browser-default', id: 'destination_warehouse_select' %>
+                </div>
+            </div>
+            <% end %>
+            <div class="actions mt-6">
+                <%= f.submit t('.save'), class: 'btn submit-transction-form mr-2' %>
+                <%= link_to t('.back_to_the_list'), stock_stock_pickings_path, class: 'btn btn-secondary mr-2' %>
+            </div>
+        </div>
+        <% end %>
+
+        <script>
+            $(document).ready(function() {
+                function toggleLocationFields(selectId, machineId, warehouseId) {
+                    $(selectId).change(function() {
+                        var selectedValue = $(this).val();
+                        if (selectedValue == "Machine") {
+                            $(machineId).removeClass('hide');
+                            $(warehouseId).addClass('hide');
+                            $(machineId + ' select').prop("disabled", false);
+                            $(warehouseId + ' select').prop("disabled", true);
+                        } else if (selectedValue == "Warehouse") {
+                            $(machineId).addClass('hide');
+                            $(warehouseId).removeClass('hide');
+                            $(machineId + ' select').prop("disabled", true);
+                            $(warehouseId + ' select').prop("disabled", false);
+                        } else {
+                            $(machineId).addClass('hide');
+                            $(warehouseId).addClass('hide');
+                            $(machineId + ' select').prop("disabled", true);
+                            $(warehouseId + ' select').prop("disabled", true);
+                        }
+
+                        if (selectedValue == "Warehouse") {
+                            $(warehouseId + ' select').select2();
+                        } else {
+                            $('.select2').select2();
+                        }
+                    });
+                }
+
+                toggleLocationFields("#origin-choice-select", "#origin_machine_id", "#origin_warehouse_id");
+                toggleLocationFields("#destination-choice-select", "#destination_machine_id", "#destination_warehouse_id");
+            });
+        </script>

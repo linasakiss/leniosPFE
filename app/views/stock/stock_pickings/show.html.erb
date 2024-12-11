@@ -5,10 +5,10 @@
 <% end %>
 
 <% if @stock_picking.status == 'completed' %>
-<div class="grid grid-cols-1 lg:grid-cols-1 gap-6 max-w-xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-1 gap-6 max-w-xl mx-auto" id="info-panel">
     <!-- Single column grid centered -->
     <% else %>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="info-panel">
         <!-- Two column grid -->
         <% end %>
         <div class="shadow-md rounded-lg p-6 border border-blue-200">
@@ -40,32 +40,37 @@
 
                 <div class="mb-4 mt-4">
                     <% if @stock_picking.origin_document_type == "Workorder" %>
-                    <% origin_document = Workorder.find(@stock_picking.origin_document_id) %>
+                    <% origin_document = Workorder.find_by(id: @stock_picking.origin_document_id) %>
                     <p class="mb-4 text-xl flex flex-col items-center justify-center">
                         <strong class="text-blue-600 text-lg ml-4"><%= t('.origin_document') %>:</strong><br>
-                        <%= origin_document.reference.presence || origin_document.beautiful_name %>
+                        <%= origin_document&.reference.presence || origin_document&.beautiful_name || 
+                    "#{@stock_picking.origin_document_type} #{@stock_picking.origin_document_id}" %>
                     </p>
                     <% elsif @stock_picking.origin_document_type == "Production" %>
-                    <% origin_document = Production.find(@stock_picking.origin_document_id) %>
+                    <% origin_document = Production.find_by(id: @stock_picking.origin_document_id) %>
                     <p class="mb-4 text-xl flex flex-col items-center justify-center">
                         <strong class="text-blue-600 text-lg ml-4"><%= t('.origin_document') %>:</strong><br>
-                        <%= origin_document.workorder.reference.presence || origin_document.workorder.beautiful_name %>
+                        <%= origin_document&.workorder&.reference.presence || origin_document&.workorder&.beautiful_name || 
+                    "#{@stock_picking.origin_document_type} #{@stock_picking.origin_document_id}" %>
                     </p>
                     <% elsif @stock_picking.origin_document_type == "User" %>
-                    <% origin_document = User.find(@stock_picking.origin_document_id) %>
+                    <% origin_document = User.find_by(id: @stock_picking.origin_document_id) %>
                     <p class="mb-4 text-xl flex flex-col items-center justify-center">
                         <strong class="text-blue-600 text-lg ml-4"><%= t('.origin_document') %>:</strong><br>
-                        <%= origin_document.full_name %>
+                        <%= origin_document&.full_name || 
+                    "#{@stock_picking.origin_document_type} #{@stock_picking.origin_document_id}" %>
                     </p>
                     <% else %>
                     <p class="mb-4 text-xl flex flex-col items-center justify-center">
                         <strong class="text-blue-600 text-lg ml-4"><%= t('.origin_document') %>:</strong><br>
-                        <%= @stock_picking.origin_document_type %> <%=@stock_picking.origin_document_id.to_s %>
+                        <%= "#{@stock_picking.origin_document_type} #{@stock_picking.origin_document_id}" %>
                     </p>
                     <% end %>
-                    <p class="mb-4 text-xl flex flex-col items-center  justify-center ">
-                        <strong class="text-blue-600 text-lg "><%= t('.product') %> :</strong> <br>
-                        <span class="mini text-xl dark:text-white "><%= @stock_picking.product&.name || "Non spécifié" %></span>
+                    <p class="mb-4 text-xl flex flex-col items-center justify-center">
+                        <strong class="text-blue-600 text-lg"><%= t('.product') %> :</strong><br>
+                        <span class="mini text-xl dark:text-white">
+                            <%= @stock_picking.product&.name || t('.unspecified') %>
+                        </span>
                     </p>
                 </div>
             </div>
