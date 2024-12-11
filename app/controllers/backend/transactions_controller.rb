@@ -182,7 +182,7 @@ module Backend
     end
 
     def batch_params
-      params.require(:transaction).require(:batch_attributes).permit(:id, :number, :supplier_id, :expiration_date, :production_date, :product_id, *batch_custom_properties)
+      params.require(:transaction).require(:batch_attributes).permit(:id, :number, :supplier_id, :expiration_date, :unit_price, :production_date, :product_id, *batch_custom_properties)
     end
 
     def quality_check_params

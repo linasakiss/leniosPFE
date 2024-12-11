@@ -412,8 +412,7 @@ class Production < ApplicationRecord
     return unless (complete? || progress?) && product
 
     # Check this, not sure if this logic will be valid for all customers
-    quantity =
-      total_non_conformity_consumed_quantity = 0
+    total_non_conformity_consumed_quantity = 0
     total_global_waste_quantity = 0
     non_conformity_quantity = 0
     total_consumed_quantity_not_variable_consumption = 0
@@ -517,11 +516,10 @@ class Production < ApplicationRecord
         end
         # save consumed_article(production needs + sum all component wastes quantity)
         total_consumed_quantity = consumed_quantity + total_waste_quantity + scrap_quantity
-        consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit, cost: (total_consumed_quantity * price) }
-        consumed_article.save
+        consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit, cost: consumed_article.costs.blank? || consumed_article.costs == 0 ? (total_consumed_quantity * price) : consumed_article.costs }
+        consumed_article.save!
       end
     end
-
     save_consumed_electricity
     update_total_cost
   end
@@ -694,11 +692,19 @@ class Production < ApplicationRecord
   end
 
   def calculate_total_cost
-    (consumed_electricity_cost || 0) + calculate_machine_cost + operator_allocations_cost
+    (consumed_electricity_cost || 0) + calculate_machine_cost + operator_allocations_cost + raw_material_cost + downtime_machine_cost
   end
 
   def calculate_machine_cost
     (machine.share_per_hour || 0) * duration
+  end
+
+  def raw_material_cost
+    consumed_articles.sum(&:cost)
+  end
+
+  def downtime_machine_cost
+    downtimes.sum { |downtime| downtime.duration * downtime.machine.share_per_hour }
   end
 
   def operator_allocations_cost

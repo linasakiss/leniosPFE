@@ -71,6 +71,7 @@ en:
         production_date: Production date
         quantity: Qty
         supplier: vendor
+        unit_price: Unit price
       batch_group:
         QR_code: QR code
         bar_code: Barcode
@@ -135,9 +136,9 @@ en:
         stock: Stock
         supply: Supply
       consumed_article:
-        cost: Costs
+        cost: Total Cost
         product: Article
-        quantity: Quantity
+        quantity: Total Quantity
         report: Production Report
         scrap_rate: Waste rate
         unit: Unity
@@ -474,6 +475,7 @@ en:
         transactionable: Related to
         transactorable: User
         type: Type
+        unit_price: Unit price
         warehouse: Warehouse / Area
       user:
         confirmation_sent_at: Confirmation sent at
@@ -514,6 +516,7 @@ en:
         warehouse_areas: Zones / Sub-Warehouses
       waste:
         common: Material
+        cost: Cost
         global: Product / Machine
         non_conformity: Product Non Conformity
         product: Article
@@ -1762,6 +1765,7 @@ en:
           submit_btn: To confirm
           transfer_to_another_stock: Transfer to Another Stock
           transfert_note: Internal transfer to
+          unit_price: Unit price
       index:
         all_transactions: All movements
         close: close
@@ -2987,27 +2991,35 @@ en:
         changes: Changes since report creation
         comment: Comment
         confirm_delete: Are you sure you want to permanently delete this report?
+        cost_per_hour: Cost per hour
         create_stock_picking: Create stock picking
         delete_production: Delete Production
+        downtime_machine_cost: Downtime machine cost
         edit_production: Modify Production
         edit_production_report_validation: Edit production report validation
         energy_cost: Energy cost
+        hide_cost_details: Hide cost details
         history: History
         labor_cost: Labor cost
         last_operation: Last operation
         machine_cost: Machine cost
+        machine_hour_cost: Machine hour cost
         machine_panel: Machine / Operator / Team
         non_valide: Invalide
         panel_heading: Production Report No.
         performances_panel: Performance
         production_cost: Production cost
+        production_duration: Production duration
         production_report_validation: Validate production report
         quantities_panel: Quantity
+        raw_material_cost_without_waste: Raw material cost without waste
+        raw_material_waste_cost: Raw material waste cost
         stock_picking_created: Stock picking created
         sub_productions: Sub productions
         total: Total
         validation_agent_name: Validation agent name
         valide: Valide
+        view_cost_details: View cost details
       update:
         alert: A problem has occurred, the production has not been modified
         notice: Production has been changed successfully
@@ -3242,19 +3254,25 @@ en:
         confirm_close_workorder: Are you sure to Close this Workorder?
         consumed_articles: Consumed Articles
         create_all_stock_pickings: Create all stock pickings
+        downtime_machine_cost: Downtime machine cost
         duplicate: Duplicate
         duplicate_description: In order to be able to assign this Manufacturing Order to several Operators/Machines. Please define the Quantity, to generate a new work order for this Item.
         duplicate_workorder: Duplicate Work Order
         energy_cost: Energy cost
+        hide_cost_details: Hide cost details
         labor_cost: Labor cost
         machine_cost: Machine cost
+        machine_hour_cost: Machine hour cost
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
         nothing_consumed: Nothing Consumed
+        production_cost: Production cost
         productions: Productions
+        raw_material_cost: Raw material cost
+        raw_material_waste_cost: Raw material waste cost
         required_components: Required components
         total: Total
         total_quantity: Total quantity
-        workorder_cost: Workorder cost
+        view_cost_details: View cost details
       workorder_inline:
         choose_machine: Choose Machine
         choose_operator: Choose An Operator

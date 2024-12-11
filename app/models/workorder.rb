@@ -420,12 +420,23 @@ class Workorder < ApplicationRecord
   end
 
   def total_labor_cost
-    productions.sum(&:operator_allocations_cost)
+    productions.sum { |p| p.operator_allocations_cost.to_f }
   end
 
   def total_machine_cost
-    productions.sum(&:calculate_machine_cost)
+    productions.sum { |p| p.calculate_machine_cost.to_f }
   end
+
+  def total_consumed_articles_cost
+    productions.sum { |p| p.consumed_articles.sum(&:cost).to_f }
+  end
+
+  def total_downtime_cost
+    productions.sum { |production| production.downtimes.sum { |downtime| downtime.duration * downtime.machine.share_per_hour } }
+  end
+  # def total_waste_cost
+
+  # end
 
   def update_cost
     update_column(:cost, productions.sum(:cost))

@@ -71,6 +71,7 @@ pt:
         production_date: Data de produção
         quantity: Quantidade
         supplier: fornecedor
+        unit_price: Preço unitário
       batch_group:
         QR_code: Código QR
         bar_code: Código de barras
@@ -135,9 +136,9 @@ pt:
         stock: Ações
         supply: Fornecer
       consumed_article:
-        cost: Custos
+        cost: Custos total
         product: Artigo
-        quantity: Quantidade
+        quantity: Quantidade total
         report: relatório de produção
         scrap_rate: Taxa de desperdício
         unit: Unidade
@@ -474,6 +475,7 @@ pt:
         transactionable: Relacionado a
         transactorable: Do utilizador
         type: Gentil
+        unit_price: Preço unitário
         warehouse: Armazém / Área
       user:
         confirmation_sent_at: Data em que a confirmação foi enviada
@@ -514,6 +516,7 @@ pt:
         warehouse_areas: Zonas / Sub-Armazém
       waste:
         common: Matéria
+        cost: Cost
         global: Produto / Máquina
         non_conformity: Produto não conforme
         product: Artigo
@@ -1762,6 +1765,7 @@ pt:
           submit_btn: Confirmar
           transfer_to_another_stock: Transferência para outro estoque
           transfert_note: Transferência interna para
+          unit_price: Preço unitário
       index:
         all_transactions: Todos os movimentos
         close: perto
@@ -2987,27 +2991,35 @@ pt:
         changes: Alterações desde a criação do relatório
         comment: 'Comentar: '
         confirm_delete: Tem certeza de que deseja excluir permanentemente este relatório?
+        cost_per_hour: Custo por hora
         create_stock_picking: Criar seleção de acções
         delete_production: Excluir produção
+        downtime_machine_cost: Custo da máquina parada
         edit_production: Modificar produção
         edit_production_report_validation: Editar Validar relatório de produção
         energy_cost: Custo de energia
+        hide_cost_details: Ocultar detalhes de custos
         history: Histórico
         labor_cost: Custo de mão de obra
         last_operation: Última operação
         machine_cost: Custo da máquina
+        machine_hour_cost: Custo hora-máquina
         machine_panel: Máquina / Operador / Equipe
         non_valide: Não válido
         panel_heading: Nº do Relatório de Produção
         performances_panel: Desempenho
         production_cost: Custo de produção
+        production_duration: Duração da produção
         production_report_validation: Validar relatório de produção
         quantities_panel: Quantidade
+        raw_material_cost_without_waste: Custo da matéria-prima sem resíduos
+        raw_material_waste_cost: Custo dos resíduos de matérias-primas
         stock_picking_created: Criação de uma bolsa de valores
         sub_productions: Subproduções
         total: Total
         validation_agent_name: 'Nome do agente de validação: '
         valide: Válido
+        view_cost_details: Ver pormenores sobre os custos
       update:
         alert: Ocorreu um problema, a produção não foi modificada
         notice: A produção foi alterada com sucesso
@@ -3242,19 +3254,25 @@ pt:
         confirm_close_workorder: Tem certeza de que deseja fechar esta ordem de serviço?
         consumed_articles: Artigos Consumidos
         create_all_stock_pickings: Criar todas as escolhas de stock
+        downtime_machine_cost: Custo da máquina parada
         duplicate: Duplicado
         duplicate_description: Para poder atribuir esta Ordem de Fabricação a vários Operadores/Máquinas. Por favor, defina a Quantidade, para gerar uma nova ordem de serviço para este Item.
         duplicate_workorder: Ordem de Serviço Duplicada
         energy_cost: Custo da energia
+        hide_cost_details: Ocultar detalhes de custos
         labor_cost: Custo da mão de obra
         machine_cost: Custo da máquina
+        machine_hour_cost: Custo hora-máquina
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
         nothing_consumed: Nada consumido
+        production_cost: Custo de produção
         productions: Produções
+        raw_material_cost: Custo das matérias-primas
+        raw_material_waste_cost: Custo dos resíduos de matérias-primas
         required_components: Componentes necessários
         total: Total
         total_quantity: Quantidade total
-        workorder_cost: custo da ordem de serviço
+        view_cost_details: Ver pormenores sobre os custos
       workorder_inline:
         choose_machine: Escolha a máquina
         choose_operator: Escolher Operador

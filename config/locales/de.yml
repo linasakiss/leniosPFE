@@ -71,6 +71,7 @@ de:
         production_date: Herstellungsdatum
         quantity: Menge
         supplier: Lieferant
+        unit_price: Preis pro Einheit
       batch_group:
         QR_code: QR-Code
         bar_code: Bar-Code
@@ -135,9 +136,9 @@ de:
         stock: Lagerbestand
         supply: Einkauf
       consumed_article:
-        cost: Kosten
+        cost: Gesamtkosten
         product: Artikel
-        quantity: Menge
+        quantity: Gesamtkosten
         report: Produktionsbericht
         scrap_rate: Abfallrate
         unit: Einheit
@@ -474,6 +475,7 @@ de:
         transactionable: Veknüpft mit
         transactorable: Benutzer
         type: Typ
+        unit_price: Preis pro Einheit
         warehouse: Lager / Fläche
       user:
         confirmation_sent_at: Bestätigung gesendet am
@@ -514,6 +516,7 @@ de:
         warehouse_areas: Zonen / Unterlager
       waste:
         common: Rohrmaterisl
+        cost: Kosten
         global: Produkt / Maschine
         non_conformity: Produkt Nichtkonformität
         product: Artikel
@@ -1762,6 +1765,7 @@ de:
           submit_btn: Bestätigen
           transfer_to_another_stock: In eine andere Aktie übertragen
           transfert_note: Interner Warentransfer an
+          unit_price: Unit price
       index:
         all_transactions: Alle Bewegungen
         close: Schließen
@@ -2987,27 +2991,35 @@ de:
         changes: Änderungen seit der Erstellung der Bericht
         comment: 'Kommentar: '
         confirm_delete: Möchten Sie diesen Bericht endgültig löschen?
+        cost_per_hour: Kosten pro Stunde
         create_stock_picking: Stockpicking erstellen
         delete_production: Produktion entfernen
+        downtime_machine_cost: Kosten pro Maschinenstunde
         edit_production: Produktion bearbeiten
         edit_production_report_validation: Bearbeiten Produktionsbericht validieren
         energy_cost: Energiekosten
+        hide_cost_details: Kostendetails ausblenden
         history: Verlauf
         labor_cost: Arbeitskosten
         last_operation: Letzte Operation
         machine_cost: Arbeitskosten
+        machine_hour_cost: maschinen stunden kosten
         machine_panel: Maschine / Bediener / Team
         non_valide: Nicht valide
         panel_heading: Angaben zur Produktions-ID
         performances_panel: Leistung
         production_cost: Produktionskosten
+        production_duration: Dauer der Produktion
         production_report_validation: Produktionsbericht validieren
         quantities_panel: Menge
+        raw_material_cost_without_waste: Rohmaterialkosten ohne Abfall
+        raw_material_waste_cost: Kosten für Rohmaterialabfälle
         stock_picking_created: Stock Picking erstellt
         sub_productions: Unterproduktionen
         total: Gesamtkosten
         validation_agent_name: 'Name des Validierungsagenten: '
         valide: Gültig
+        view_cost_details: Details zu den Kosten anzeigen
       update:
         alert: Ein Problem ist aufgetreten, die Produktion wurde nicht geändert
         notice: Die Produktion wurde erfolgreich geändert
@@ -3242,19 +3254,25 @@ de:
         confirm_close_workorder: Möchten Sie diesen Arbeitsauftrag wirklich schließen?
         consumed_articles: Verbrauchte Artikel
         create_all_stock_pickings: Alle Kommissionen anlegen
+        downtime_machine_cost: Downtime machine cost
         duplicate: Duplizieren
         duplicate_description: Um diesen Auftrag mehreren Mitarbeitern / Maschinen zuordnen zu können. Bitte legen Sie die Menge fest, um einen neuen Arbeitsauftrag für diesen Artikel zu erstellen.
         duplicate_workorder: Arbeitsauftrag duplizieren
         energy_cost: Energiekosten
+        hide_cost_details: Kostendetails ausblenden
         labor_cost: Arbeitskosten
         machine_cost: Maschinenkosten
+        machine_hour_cost: Kosten pro Maschinenstunde
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         nothing_consumed: Nichts verbraucht
+        production_cost: Produktionskosten
         productions: Produktionen
+        raw_material_cost: Kosten für Rohmaterial
+        raw_material_waste_cost: Kosten für Rohmaterialabfälle
         required_components: Erforderliche Komponenten
         total: Insgesamt
         total_quantity: Gesamtmenge
-        workorder_cost: Arbeitsauftragskosten
+        view_cost_details: Details zu den Kosten anzeigen
       workorder_inline:
         choose_machine: Maschine auswählen
         choose_operator: Produktionsmitarbeiter auswählen

@@ -89,6 +89,10 @@ class ConsumedArticle < ApplicationRecord
     Transaction.create(transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
   end
 
+  def costs
+    production.warehouse_transactions.where(product: product).sum { |transaction| (transaction.batch.unit_price.to_f * quantity) }
+  end
+
   def update_transactions
     affected_transactions = production.warehouse_transactions.where(product: product).where.not(batch_id: nil).order(id: :asc)
     affected_transactions.each do |transaction|

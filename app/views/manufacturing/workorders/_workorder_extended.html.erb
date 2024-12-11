@@ -12,55 +12,133 @@
           <%= label_tag :smart_scan %>
           <%= text_field_tag :smart_scan, '', id: 'smart-scan' %>
         </div>
-        <ul class="collapsible">
-          <li class="active">
-            <a class="collapsible-header bg-blue-700 text-white flex items-center p-4 rounded-t-lg">
-              <span class="material-icons mr-2">bar_chart</span> <%= t('.workorder_cost') %>
-            </a>
-            
-            <div class="collapsible-body bg-blue-50 p-6 rounded-b-lg shadow-lg">
-              <div class="">
-                <p class="text-lg font-medium text-blue-600 dark:text-blue-400 items-center">
-                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">attach_money</span>
-                  <%= t('.total') %>:
-                </p>
-                <p class="text-xl font-bold text-blue-900 dark:text-white">
-                  <%= @workorder.cost&.round(2) %> <%= @current_company.settings['default_currency'] %>
-                </p>
-              </div>
-              <br>
-                
-              <div class="grid grid-cols-3 gap-6">
-                <div>
-                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 items-center">
-                    <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">build</span> <%= t('.machine_cost') %>:
-                  </p>
-                  <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                    <%= @workorder.total_machine_cost&.round(2) %> <%= @current_company.settings['default_currency'] %>
-                  </p>
-                </div>
-                
-                <div>
-                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 items-center">
-                    <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">engineering</span> <%= t('.labor_cost') %>:
-                  </p>
-                  <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                    <%= @workorder.total_labor_cost&.round(2) %> <%= @current_company.settings['default_currency'] %>
-                  </p>
-                </div>
-                
-                <div>
-                  <p class="text-sm font-medium text-blue-600 dark:text-blue-400 items-center">
-                    <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">bolt</span> <%= t('.energy_cost') %>:
-                  </p>
-                  <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                    <%= @workorder.total_consumed_electricity&.round(2) %> <%= @current_company.settings['default_currency'] %>
-                  </p>
-                </div>
-              </div>
+      <% if current_user.has_role?(:administrator) %>
+      <ul class="collapsible">
+        <li>
+          <button type="button" class="collapsible-header bg-gradient-to-r from-indigo-500 to-blue-500 text-white flex items-center p-4 rounded-t-lg w-full focus:outline-none">
+            <span class="material-icons mr-2">bar_chart</span> 
+            <%= t('.production_cost') %>
+          </button>
+          <div class="collapsible-body p-6 rounded-b-lg shadow-lg hidden">
+            <div class="flex justify-end mt-4 mr-2">
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" class="sr-only peer" onchange="toggleContent()">
+                <div class="w-11 h-6 bg-gray-200 rounded-full peer dark:bg-gray-700 peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 peer-checked:bg-blue-600 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:after:border-gray-600"></div>
+                <span class="ms-3 text-xs font-medium ml-2 text-gray-900 dark:text-gray-300 peer-checked:hidden">
+                  <%= t('.view_cost_details') %>
+                </span>
+                <span class="ms-3 text-xs font-medium ml-2 text-gray-900 dark:text-gray-300 hidden peer-checked:inline">
+                  <%= t('.hide_cost_details') %>
+                </span>
+              </label>
             </div>
-          </li>
-        </ul>
+            <div class="text-center">
+              <p class="text-lg font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">attach_money</span>
+                <%= t('.total') %>:
+              </p>
+              <p class="text-xl font-bold text-blue-900 dark:text-white">
+                <%= @workorder.cost&.round(2) %> <%= @current_company.settings['default_currency'] %>
+              </p>
+            </div>
+            <br>
+            <div class="grid grid-cols-3 gap-6 text-center">
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">precision_manufacturing</span> 
+                  <%= t('.machine_cost') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @workorder.total_machine_cost&.round(2) %> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">engineering</span> 
+                  <%= t('.labor_cost') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @workorder.total_labor_cost&.round(2) %> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+                <p id="labor-cost-details" class="hidden text-gray-300 text-sm">
+                  <% if @productions.present? %>
+                    <% has_operator_allocations = false %>
+                    <% @productions.each do |production| %>
+                      <% if production.operator_allocations.any? %>
+                        <% has_operator_allocations = true %>
+                        <% production.operator_allocations.each_with_index do |op_alloc, index| %>
+                          <% if index != 0 %> + <% end %>
+                          <%= op_alloc.calculate_cost || 0 %> (<%= op_alloc.operator&.full_name %>)
+                        <% end %>
+                      <% end %>
+                    <% end %>
+                    <% unless has_operator_allocations %>
+                      <%= t('.Unknown Operators') %>
+                    <% end %>
+                  <% else %>
+                    <%= t('.Unknown Operators') %>
+                  <% end %>
+                </p>  
+              </div>
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">bolt</span> 
+                  <%= t('.energy_cost') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @workorder.total_consumed_electricity&.round(2) %> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+              </div>
+            </div> 
+            <br> 
+            <div class='grid grid-cols-3 gap-6 text-center'>
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">build</span>
+                  <%= t('.downtime_machine_cost') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @workorder&.total_downtime_cost&.round(3)%> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+                <% @productions.each do |production|%>
+                  <% if production.downtimes.any?%>
+                    <p id="downtime-machine-cost-details" class="hidden text-gray-300 text-sm">
+                      <%production.downtimes.each_with_index do |downtime,index| %>
+                      <%if index != 0 %> + <% end %> ( <%= downtime.duration.round(3) %>(h) x <%= downtime.machine&.share_per_hour %> (<%= t('.machine_hour_cost')%>) )
+                      <%end%>
+                    </p>
+                  <%end%>
+                <%end%>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">warehouse</span>
+                  <%= t('.raw_material_cost') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @productions.sum { |production| production.consumed_articles.sum(&:cost) - production.wastes.sum(&:calculate_cost).to_f } %> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">delete</span>
+                  <%= t('.raw_material_waste_cost') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @productions.sum { |production| production.wastes.sum(&:calculate_cost).to_f.round(3) } %> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+              </div>
+            </div>     
+          </div>
+        </li>
+      </ul>
+      <% end %>  
       <% if user_has_role_production_admin? && controller_name != 'orders'%>
         <% if @workorder.internal %>
           <%= link_to icon('delete'), manufacturing_workorder_path(@workorder) , method: :delete, data: { confirm: t('.confirm') }, class: "btn-floating red accent-2 absolute top-4 left-4", id: "delete" %>
@@ -159,10 +237,17 @@
 <% end %>
 
 <script>
-$(document).ready(function(){
-  $('.tooltipped').tooltip();
-  $('.collapsible').collapsible();
-});
+  function toggleContent() {
+    const costDetails = document.querySelectorAll('#raw-cost-details,#downtime-machine-cost-details, #labor-cost-details, #energy-cost-details');
+    
+    costDetails.forEach(detail => {
+      detail.classList.toggle('hidden');
+    });
+  }
+  $(document).ready(function(){
+    $('.tooltipped').tooltip();
+    $('.collapsible').collapsible();
+  });
 
 const BatchsmartScanFieldPlanWorkorder = document.getElementById("smart-scan");
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_11_14_160706) do
+ActiveRecord::Schema.define(version: 2024_11_26_135417) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -189,6 +189,7 @@ ActiveRecord::Schema.define(version: 2024_11_14_160706) do
     t.jsonb "custom_properties", default: {}, null: false
     t.datetime "created_at", precision: 6
     t.datetime "updated_at", precision: 6
+    t.float "unit_price"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true

@@ -36,7 +36,6 @@
   </div>
 
 <% end %>
-<% if current_user.has_role?(:administrator) %>
   <div class="panel">
     <div class="panel-heading">
       <h4><%= t('.panel_heading') %> </h4>
@@ -75,17 +74,26 @@
       <% end %>
     </div>
     <div class="panel-body ">
+    <% if current_user.has_role?(:administrator) %>
       <ul class="collapsible">
-        <li class="active">
-          <button 
-            type="button" 
-            class="collapsible-header bg-blue-700 text-white flex items-center p-4 rounded-t-lg w-full focus:outline-none"
-          >
+        <li>
+          <button type="button" class="collapsible-header bg-gradient-to-r from-indigo-500 to-blue-500 text-white flex items-center p-4 rounded-t-lg w-full focus:outline-none">
             <span class="material-icons mr-2">bar_chart</span> 
             <%= t('.production_cost') %>
           </button>
-
-          <div class="collapsible-body bg-blue-50 p-6 rounded-b-lg shadow-lg hidden">
+          <div class="collapsible-body p-6 rounded-b-lg shadow-lg hidden">
+            <div class="flex justify-end mt-4 mr-2">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" value="" class="sr-only peer" onchange="toggleContent()">
+                <div class="relative w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
+                <span class="ms-3 text-xs font-medium ml-2 text-gray-900 dark:text-gray-300 peer-checked:hidden">
+                  <%= t('.view_cost_details') %>
+                </span>
+                <span class="ms-3 text-xs font-medium ml-2 text-gray-900 dark:text-gray-300 hidden peer-checked:inline">
+                  <%= t('.hide_cost_details') %>
+                </span>
+              </label>
+            </div>
             <div class="text-center">
               <p class="text-lg font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
                 <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">attach_money</span>
@@ -101,15 +109,17 @@
             <div class="grid grid-cols-3 gap-6 text-center">
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">build</span> 
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">precision_manufacturing</span> 
                   <%= t('.machine_cost') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
                   <%= @production.calculate_machine_cost&.round(2) %> 
                   <%= @current_company.settings['default_currency'] %>
                 </p>
+                <p id="machine-cost-details" class="hidden text-gray-300 text-sm">
+                  <%=@production.machine.share_per_hour %> (<%=t('.cost_per_hour')%>) x <%= @production.duration %> (<%= t('.production_duration')%>)
+                </p>
               </div>
-
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">engineering</span> 
@@ -119,8 +129,17 @@
                   <%= @production.operator_allocations_cost&.round(2) %> 
                   <%= @current_company.settings['default_currency'] %>
                 </p>
+                <p id="labor-cost-details" class="hidden text-gray-300 text-sm">
+                <% if @production.operator_allocations.any? %>
+                  <%@production.operator_allocations.each_with_index do |op_alloc, index|%>
+                   <% if index != 0 %> + <% end %> 
+                      <%= op_alloc.calculate_cost || 0 %> (<%= op_alloc.operator&.full_name %>)
+                   <%end%>
+                <% else %>
+                  <%= t('.Unknown Operator') %>
+                <%end%>
+                </p>  
               </div>
-
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
                   <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">bolt</span> 
@@ -130,11 +149,71 @@
                   <%= @production.consumed_electricity_cost&.round(2) %> 
                   <%= @current_company.settings['default_currency'] %>
                 </p>
+
+                <div id="energy-cost-details" class="hidden flex justify-center mt-4">
+                  <%= link_to '#section-id', class: 'scroll-down', title: 'energy consumption details' do %>
+                    <div class="animate-bounce bg-white dark:bg-slate-800 p-2 w-10 h-10 ring-1 ring-slate-900/5 dark:ring-slate-200/20 shadow-lg rounded-full">
+                      <svg class="w-6 h-6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                        <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                      </svg>
+                    </div>
+                  <% end %>
+                </div>
               </div>
             </div>
-          </div>
+            <br>
+            <div class='grid grid-cols-3 gap-6 text-center'>
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">build</span>
+                  <%= t('.downtime_machine_cost') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @production.downtime_machine_cost.round(3)%> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+               <% if @production.downtimes.any?%>
+                <p id="downtime-machine-cost-details" class="hidden text-gray-300 text-sm">
+                  <%@production.downtimes.each_with_index do |downtime,index| %>
+                   <%if index != 0 %> + <% end %> ( <%= downtime.duration %> (h) x <%= downtime.machine&.share_per_hour %> (<%= t('.machine_hour_cost')%>) )
+                   <%end%>
+                </p>
+               <%end%>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">warehouse</span>
+                  <%= t('.raw_material_cost_without_waste') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @production.consumed_articles.sum(&:cost) - @production.wastes.sum(&:calculate_cost).to_f %> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+                <div id="raw-cost-details" class="hidden flex justify-center mt-4">
+                  <%= link_to '#raw-material-id', class: 'scroll-down', title: 'raw material details' do %>
+                    <div class="animate-bounce bg-white dark:bg-slate-800 p-2 w-10 h-10 ring-1 ring-slate-900/5 dark:ring-slate-200/20 shadow-lg rounded-full">
+                      <svg class="w-6 h-6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                        <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                      </svg>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">delete</span>
+                  <%= t('.raw_material_waste_cost') %>:
+                </p>
+                <p class="text-lg text-blue-900 dark:text-white font-semibold">
+                  <%= @production.wastes.sum(&:calculate_cost).to_f.round(3) %> 
+                  <%= @current_company.settings['default_currency'] %>
+                </p>
+              </div>
+            </div>  
+            </div>
         </li>
       </ul>
+    <%end%>
       <div class="flex m-4 p-8">
         <div class="flex-none center-align">
           <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto">
@@ -174,7 +253,6 @@
       </div>
     </div>
   </div>
-<%end%>
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.quantities_panel') %></h4>
@@ -303,12 +381,15 @@
 
 <%= render 'quality_check'%>
 <%= render 'manufacturing/machines/downtimes' %>
-<%= render 'consumed_articles' %>
+<div id='raw-material-id' class="scroll-mt-16"><div>
+<%= render 'consumed_articles'%>
 <%= render 'wastes' %>
 <%= render 'flows' %>
 <%= render 'counters' %>
 <%= render 'sensors' if @current_company.connected_factory %>
-<%= render 'energy' if @current_company.connected_factory && @sorted_energy_consumptions_datapoints&.any? %>
+<div id='section-id' class="scroll-mt-20">
+  <%= render 'energy' if @current_company.connected_factory && @sorted_energy_consumptions_datapoints&.any? %>
+</div>
 
 <% if false %>
   <!-- Revoir code apres ajout des productions -->
@@ -355,3 +436,14 @@
 <div id="edit_form_production_report_validation_modal" class="modal">
   <%= render 'form_production_report_validation', title: t('.edit_production_report_validation') %>
 </div>
+
+<script>
+
+function toggleContent() {
+  const costDetails = document.querySelectorAll('#machine-cost-details,#raw-cost-details,#downtime-machine-cost-details, #labor-cost-details, #energy-cost-details');
+  
+  costDetails.forEach(detail => {
+    detail.classList.toggle('hidden');
+  });
+}
+</script>
