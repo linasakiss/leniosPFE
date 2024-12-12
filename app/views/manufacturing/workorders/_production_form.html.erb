@@ -171,7 +171,8 @@
                             <%= waste_fields.number_field :quantity, step: :any %>
                           </div>
                         <% end %>
-                        <% if waste_fields.object.reusable %>
+                         <% if waste_fields.object.reusable %>
+                          <%= waste_fields.hidden_field :waste_type, value: :reusable %>
                         <div class="flex-auto p-2 left-align">
                             <%= waste_fields.label :quantity %>
                             <%= waste_fields.number_field :quantity, step: :any %>
@@ -220,7 +221,7 @@
                       </div>
                     <% end %>
                   <% else %>
-                    <%= t('.this_product_has_no_components_defined') %>
+                  <%= t('.this_product_has_no_components_defined') %>
                   <% end %>
                 </div>
               </div>

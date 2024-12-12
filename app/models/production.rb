@@ -472,15 +472,14 @@ class Production < ApplicationRecord
 
         # When Association is reusable
         if association.reusable == true
-          waste_record = wastes.find_by(product: association.component)
-          waste_quantity = waste_record&.quantity || 0
+          reusable_waste_quantity = wastes.find_or_create_by(product: association.component, waste_type: :reusable)&.quantity || 0
           reusable_waste_warehouse = @current_company&.default_warehouse_reusable_waste || product.default_warehouse
-          if waste_quantity.positive?
+          if reusable_waste_quantity.positive?
             Transaction.create!(
               product: association.component,
               warehouse: reusable_waste_warehouse,
               transaction_type: 'in',
-              quantity: waste_quantity,
+              quantity: reusable_waste_quantity,
               transactorable: user
             )
           end

@@ -16,7 +16,6 @@
               <% end %>
               <th><%= t('activerecord.attributes.waste.unit') %></th>
               <th><%= t('activerecord.attributes.waste.type') %></th>
-              <th><%= t('activerecord.attributes.waste.reusable') %></th> 
             </tr>
           </thead>
           <tbody>
@@ -45,7 +44,6 @@
                 <td><%= waste.unit %></td>
                 <td><%= t("activerecord.attributes.waste.#{waste.waste_type}") %></td>
                 <td>
-                <%= waste.waste_type == 'reusable' ? '✓' : '✗' %>
                 </td>
               </tr>
             <% end %>
