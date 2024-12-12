@@ -704,7 +704,7 @@ class Production < ApplicationRecord
   end
 
   def downtime_machine_cost
-    downtimes.sum { |downtime| downtime.duration * downtime.machine.share_per_hour }
+    downtimes.sum { |downtime| downtime.duration.to_f * downtime.machine&.share_per_hour.to_f }
   end
 
   def operator_allocations_cost
