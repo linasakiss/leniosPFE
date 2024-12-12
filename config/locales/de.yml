@@ -3321,6 +3321,7 @@ de:
       stock_quantity: Vorratsmenge
       that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: dass die maximale Lagermenge für das folgende Produkt erreicht ist
       view_product_details: Details zum Produkt anzeigen
+      warehouse_name: Name der Einlage
       we_would_like_to_inform_you: Wir möchten Sie informieren
     min_stock:
       cordially: Herzlichst
@@ -3335,6 +3336,7 @@ de:
       stock_quantity: Vorratsmenge
       that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: dass die Mindestlagermenge für das folgende Produkt erreicht ist
       view_product_details: Details zum Produkt anzeigen
+      warehouse_name: Name der Einlage
       we_would_like_to_inform_you: Wir möchten Sie informieren
   notify_user_mailer:
     alert_notification:

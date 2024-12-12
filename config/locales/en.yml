@@ -3321,6 +3321,7 @@ en:
       stock_quantity: Stock quantity
       that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: That the stock maximum quantity for the following product has been reached
       view_product_details: View product details
+      warehouse_name: Warehouse name
       we_would_like_to_inform_you: We would like to inform you
     min_stock:
       cordially: Cordially
@@ -3335,6 +3336,7 @@ en:
       stock_quantity: Stock quantity
       that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: That the stock minimum quantity for the following product has been reached
       view_product_details: View product details
+      warehouse_name: Warehouse name
       we_would_like_to_inform_you: We would like to inform you
   notify_user_mailer:
     alert_notification:

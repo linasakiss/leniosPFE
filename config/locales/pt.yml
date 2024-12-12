@@ -3321,6 +3321,7 @@ pt:
       stock_quantity: Quantidade em stock
       that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: Que a quantidade máxima em stock do seguinte produto foi atingida
       view_product_details: Ver detalhes do produto
+      warehouse_name: Nome do depósito
       we_would_like_to_inform_you: Gostaríamos de o informar
     min_stock:
       cordially: Cordialmente
@@ -3335,6 +3336,7 @@ pt:
       stock_quantity: Quantidade em stock
       that_the_stock_maximum_quantity_for_the_following_product_has_been_reached: Que a quantidade mínima em stock para o seguinte produto foi atingida
       view_product_details: Ver detalhes do produto
+      warehouse_name: Nome do depósito
       we_would_like_to_inform_you: Gostaríamos de o informar
   notify_user_mailer:
     alert_notification:

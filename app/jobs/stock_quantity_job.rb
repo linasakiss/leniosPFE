@@ -1,6 +1,7 @@
 class StockQuantityJob
-  def initialize(warehouse_product_id, user_id, quantity, type, current_company_subdomain)
+  def initialize(warehouse_product_id, user_id, quantity, type, current_company_subdomain, warehouse)
     @warehouse_product_id = warehouse_product_id
+    @warehouse = warehouse
     @user_id = user_id
     @quantity = quantity
     @type = type
@@ -16,7 +17,7 @@ class StockQuantityJob
 
     return unless current_company.email_reception_for_stock_limits == true
 
-    Delayed::Job.enqueue(Notify::StockQuantityAchieved.new(@user_id, @type, @product.id))
+    Delayed::Job.enqueue(Notify::StockQuantityAchieved.new(@user_id, @type, @product.id, @warehouse))
   end
 
   def max_attempts

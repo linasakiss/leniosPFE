@@ -96,10 +96,10 @@ class Transaction < ApplicationRecord
           end
           if warehouse_product.stock_max_alert_exists != max_alert_changed && product.stock_max.present? && product.stock_max != 0
             type = 'max'
-            Delayed::Job.enqueue(StockQuantityJob.new(warehouse_product.id, user.id, max_alert_changed, type, current_company.subdomain))
+            Delayed::Job.enqueue(StockQuantityJob.new(warehouse_product.id, user.id, max_alert_changed, type, current_company.subdomain, warehouse))
           elsif warehouse_product.stock_min_alert_exists != min_alert_changed && product.stock_min.present? && product.stock_min != 0
             type = 'min'
-            Delayed::Job.enqueue(StockQuantityJob.new(warehouse_product.id, user.id, min_alert_changed, type, current_company.subdomain))
+            Delayed::Job.enqueue(StockQuantityJob.new(warehouse_product.id, user.id, min_alert_changed, type, current_company.subdomain, warehouse))
           end
         end
       end
