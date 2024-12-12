@@ -118,7 +118,7 @@ module Frontend
           user_id: production['user_id'],
           product_id: final_product.id,
           quantity: production['quantity'],
-          machine_reference: machine.id,
+          machine_id: machine.id,
           total_weight: production['total_weight'],
           date: Time.zone.parse(production['date']),
           duration: production['duration'],
