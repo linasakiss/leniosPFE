@@ -13,6 +13,7 @@
     <% end %>
   <% end %>
   <td>
+    <%= link_to icon('edit'),edit_order_path(order), class: "btn-floating" %>
     <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
     <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2"%>
   </td>
