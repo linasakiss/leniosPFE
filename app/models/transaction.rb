@@ -83,6 +83,12 @@ class Transaction < ApplicationRecord
   def check_alert_existence
     warehouse_product = WarehousesProduct.find_by(warehouse_id: warehouse.id, product_id: product.id)
     warehouse_product_quantity = warehouse_product&.quantity.to_f
+    if transaction_type == 'out' && !batch_id.nil? && !batch.expiration_date.nil? && batch.quantity <= 0
+      dlc_batches = warehouse.transactions.where(product_id: product.id).joins(:batch).where('batches.quantity > 0 AND batches.expiration_date <= ?', Time.zone.now + product.lead_time.months).distinct('batches.id')
+      if dlc_batches.empty?
+        warehouse_product.update_column(:dlc_alert_exists, false)
+      end
+    end
     if warehouse_product_quantity > product.stock_min && warehouse_product_quantity < product.stock_max
       warehouse_product.update_columns(stock_max_alert_exists: false, stock_min_alert_exists: false)
     else
@@ -90,7 +96,7 @@ class Transaction < ApplicationRecord
       min_alert_changed = product.stock_min >= warehouse_product_quantity unless product.stock_min.nil? || product.stock_min.zero? # the alert should be checked only if the user configure a min Threshold
       User.undeleted_user.all.find_each do |user|
         if (user.has_role?(:stock_admin) || user.has_role?(:administrator)) && !user.has_role?(:read_only)
-          if batch&.expiration_date.present? && product.lead_time.present?
+          if batch&.expiration_date.present? && product.lead_time.present? && batch.quantity.positive?
             alert_date = batch&.expiration_date&. - product.lead_time.month
             Delayed::Job.enqueue(DlcStockJob.new(warehouse_product.id, warehouse_product.product_id, batch.id, user.id), run_at: alert_date)
           end
