@@ -1036,6 +1036,7 @@ de:
         edit: Bearbeiten
         index: Artikelkategorien
         new: Neu
+      production_control_criteria: Kriterien der Produktionskontrolle
       productions:
         index: Produktionen
       products:
@@ -1064,7 +1065,8 @@ de:
       shifts:
         index: Positionen / Schichten
       smart_planner:
-        index: Smart Planner
+        index: Intelligenter Planer
+      stocks_control_criteria: Kriterien für die Kontrolle der Bestände
       suppliers:
         index: Lieferanten
       system_locks:
@@ -3632,6 +3634,31 @@ de:
       your_order: Ihre Bestellung
   printed_by_type: Verbunden mit
   quality_managment:
+    charts_production:
+      confirmitie_rate: Konfirmationsrate
+      conformities: Konformitäten
+      control_criteria: Kontrollkriterien
+      control_performed: Durchgeführte Kontrolle
+      list_of_products: Liste der Produkte
+      no_products_with_quality_defects_in_production: Keine Produkte mit Qualitätsmängeln in der Produktion
+      non_conformitie_rate: Nichtkonformitätsrate
+      non_conformities: Nicht-Konformitäten
+      product: Produkt
+      unknown_criteria: Unbekannte Kriterien
+      unknown_product: Unbekanntes Produkt
+    charts_stocks:
+      confirmitie_rate: Konfirmationsrate
+      conformities: Konformitäten
+      control_criteria: Kontrollkriterien
+      control_performed: Durchgeführte Kontrolle
+      list_of_products: Liste der Produkte
+      no_products_with_quality_defects_in_stock: No products with quality defects in stock
+      non_conformitie_rate: Nichtkonformitätsrate
+      non_conformities: Nicht-Konformitäten
+      product: Produkt
+      stocks_control_criteria: Kontrollkriterien für Bestände
+      unknown_criteria: Unbekannte Kriterien
+      unknown_product: Unbekanntes Produkt
     machine_details:
       in_production: In der Produktion
       pending: Anhängig
@@ -3639,6 +3666,12 @@ de:
       tooltip:
         already_produced: Bereits produziert
         ordered_quantity: Bestellte Menge
+    prod_chart:
+      back: Zurück
+      conform: Konform
+      no_data: Keine Daten
+      non_conform: Nicht konform
+      production_charts: Produktionsdiagramme
     production_workorder:
       all_part: Alle Teile
       back: Zurück
@@ -3665,6 +3698,12 @@ de:
       select_transaction: Transaktion auswählen
       total: Insgesamt
       transaction: Transaktion
+    stock_chart:
+      back: Zurück
+      conform: Konform
+      no_data: Keine Daten
+      non_conform: Nicht konform
+      stock_charts: Lagerkarten
     stock_new_quality_control:
       quality_control_warehouse: Lager für Qualitätskontrolle
     stock_quality_check_report:

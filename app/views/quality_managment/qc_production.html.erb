@@ -3,7 +3,11 @@
   <%= bc_link t('.qc_production') %>
 <% end %>
 <%= render 'tabs_header' %>
-<div class="panel">
+  <%= render 'partials/pages_toggle', 
+             paths: [quality_control_qc_production_path, quality_control_charts_production_path], 
+             icons: ['backup_table', 'insert_chart_outlined'] %>
+
+<div class="panel mt-4">
   <div class="panel-body md:grid-cols-2 lg-grid-cols-2 grid grid-cols-1 gap-4">
     <% @machines.each do | machine | %>
       <div class="bg-gray-100 rounded-lg shadow-lg md:w-full dark:bg-gray-900 z-10 mr-6 grid grid-rows-8">

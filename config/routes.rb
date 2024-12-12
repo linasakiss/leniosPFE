@@ -387,7 +387,11 @@ Rails.application.routes.draw do
       namespace :quality_control do
         get 'qc_production'
         get 'qc_stock'
+        get 'charts_production'
+        get 'charts_stocks'
       end
+      get 'quality_control/prod_chart/:product_id', to: 'quality_control#prod_chart', as: :prod_chart
+      get 'quality_control/stock_chart/:product_id', to: 'quality_control#stock_chart', as: :stock_chart
       resources :machine_details do
         collection do
           get 'quality_details/:machine_id', to: 'quality_control#machine_details', as: :quality_details

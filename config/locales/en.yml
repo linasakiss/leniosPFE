@@ -1036,6 +1036,7 @@ en:
         edit: Edit
         index: Item Categories
         new: New
+      production_control_criteria: Production control criteria
       productions:
         index: Productions
       products:
@@ -1065,6 +1066,7 @@ en:
         index: Positions / Shifts
       smart_planner:
         index: Smart Planner
+      stocks_control_criteria: Stocks control criteria
       suppliers:
         index: Suppliers
       system_locks:
@@ -3632,6 +3634,31 @@ en:
       your_order: Your order
   printed_by_type: Associated to
   quality_managment:
+    charts_production:
+      confirmitie_rate: Confirmitie rate
+      conformities: Conformities
+      control_criteria: Control criteria
+      control_performed: Control performed
+      list_of_products: List of products
+      no_products_with_quality_defects_in_production: No products with quality defects in production
+      non_conformitie_rate: Non conformitie rate
+      non_conformities: Non conformities
+      product: Product
+      unknown_criteria: Unknown criteria
+      unknown_product: Unknown product
+    charts_stocks:
+      confirmitie_rate: Confirmitie rate
+      conformities: Conformities
+      control_criteria: Control criteria
+      control_performed: Control performed
+      list_of_products: List of products
+      no_products_with_quality_defects_in_stock: No products with quality defects in stock
+      non_conformitie_rate: Non conformitie rate
+      non_conformities: Non conformities
+      product: Product
+      stocks_control_criteria: Stocks control criteria
+      unknown_criteria: Unknown criteria
+      unknown_product: Unknown product
     machine_details:
       in_production: In production
       pending: Pending
@@ -3639,6 +3666,12 @@ en:
       tooltip:
         already_produced: Already produced
         ordered_quantity: Ordered quantity
+    prod_chart:
+      back: Back
+      conform: Conform
+      no_data: No data
+      non_conform: Non conform
+      production_charts: Production charts
     production_workorder:
       all_part: All parts
       back: Back
@@ -3665,6 +3698,12 @@ en:
       select_transaction: Select transaction
       total: Total
       transaction: Transaction
+    stock_chart:
+      back: Back
+      conform: Conform
+      no_data: No data
+      non_conform: Non conform
+      stock_charts: Stock charts
     stock_new_quality_control:
       quality_control_warehouse: Quality control warehouse
     stock_quality_check_report:

@@ -10,6 +10,112 @@ module QualityManagment
       render 'qc_stock'
     end
 
+    def charts_production
+      @products = load_products('Workorder')
+      @products.each { |product| calculate_quality_data(product, 'Workorder') }
+    end
+
+    def prod_chart
+      load_chart_data('Workorder')
+    end
+
+    def charts_stocks
+      @products = load_products('Transaction')
+      @products.each { |product| calculate_quality_data(product, 'Transaction') }
+    end
+
+    def stock_chart
+      load_chart_data('Transaction')
+    end
+
+    def load_products(checkable_type)
+      product_ids = QualityCheck.where(checkable_type: checkable_type).distinct.pluck(:product_id)
+      Product.where(id: product_ids)
+    end
+
+    def load_chart_data(checkable_type)
+      @product = Product.find(params[:product_id])
+      all_checks = QualityCheck.where(checkable_type: checkable_type, product_id: @product.id)
+      product_defects = QualityDefect.where(id: all_checks.distinct.pluck(:quality_defect_id))
+      initialize_totals
+      @quality_data = product_defects.map do |defect|
+        quality_data = defect.calculate_quality_checks_with_filtered_checks(all_checks, checkable_type)
+        operation_quality_control = OperationQualityControl.find_by(quality_defect_id: defect.id)
+        update_totals(quality_data)
+        {
+          name: defect.name,
+          conform_quantity: quality_data[:conform_checks],
+          non_conform_quantity: quality_data[:non_conform_checks],
+          conform_rate: calculate_rate(quality_data[:conform_checks], quality_data[:total_checks]),
+          non_conform_rate: calculate_rate(quality_data[:non_conform_checks], quality_data[:total_checks]),
+          defect_values: defect_values(defect, all_checks),
+          v_min: operation_quality_control&.v_min,
+          v_max: operation_quality_control&.v_max
+        }
+      end
+      total_checks = @total_conform_checks + @total_non_conform_checks
+      @conform_checks_rate = calculate_rate(@total_conform_checks, total_checks)
+      @non_conform_checks_rate = calculate_rate(@total_non_conform_checks, total_checks)
+    end
+
+    def initialize_totals
+      @total_conform_checks = 0
+      @total_non_conform_checks = 0
+    end
+
+    def update_totals(quality_data)
+      @total_conform_checks += quality_data[:conform_checks]
+      @total_non_conform_checks += quality_data[:non_conform_checks]
+    end
+
+    def defect_values(defect, all_checks)
+      defect.quality_defect_type == 'value' ? all_checks.where(quality_defect_id: defect.id).pluck(:value) : []
+    end
+
+    def calculate_rate(part, total)
+      total.positive? ? (part.to_f * 100 / total.to_f).round(2) : 0
+    end
+
+    def calculate_quality_data(product, checkable_type)
+      all_checks = QualityCheck.where(checkable_type: checkable_type, product_id: product.id)
+      product_defects = QualityDefect.where(id: all_checks.distinct.pluck(:quality_defect_id))
+      initialize_totals
+      product_defects.each do |defect|
+        quality_data = defect.calculate_quality_checks_with_filtered_checks(all_checks, checkable_type)
+        update_totals(quality_data)
+        define_defect_methods(defect, quality_data)
+      end
+      define_product_methods(product, product_defects)
+    end
+
+    def define_defect_methods(defect, quality_data)
+      define_methods(defect, {
+                       total_checks: quality_data[:total_checks],
+                       conform_quantity: quality_data[:conform_checks],
+                       non_conform_quantity: quality_data[:non_conform_checks],
+                       non_conformity_rate: calculate_rate(quality_data[:non_conform_checks], quality_data[:total_checks]),
+                       conformity_rate: calculate_rate(quality_data[:conform_checks], quality_data[:total_checks])
+                     })
+    end
+
+    def define_product_methods(product, product_defects)
+      total_checks = @total_conform_checks + @total_non_conform_checks
+      define_methods(product, {
+                       total_checks: total_checks,
+                       total_conform_checks: @total_conform_checks,
+                       total_non_conform_checks: @total_non_conform_checks,
+                       conform_checks_rate: calculate_rate(@total_conform_checks, total_checks),
+                       non_conform_checks_rate: calculate_rate(@total_non_conform_checks, total_checks),
+                       quality_defects: product_defects
+                     })
+    end
+
+    def define_methods(obj, methods_hash)
+      methods_hash.each do |method_name, value|
+        obj.define_singleton_method(method_name) { value }
+      end
+    end
+
     def machine_details
       @machine = Machine.find(params[:machine_id])
       @machine_workorders = Workorder.where(machine_id: @machine.id)
