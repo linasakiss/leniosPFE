@@ -1,6 +1,7 @@
 <%= render 'total_bar' %>
-<div class="row print:grid grid-cols-1 gap-x-5 gap-y-1">
-  <div class="col s12 m6">
+<div class="grid grid-cols-2 gap-2 mb-0 mt-6 print:flex gap-x-5 gap-y-1">
+  <div class="col shadow-[0_4px_24px_0_rgba(34,41,47,0.1)]s12 m6 ">
+    
     <div class="panel mt-1">
       <div class="panel-heading">
         <h4><%= t('.produced_products') %> <span class="badge">total <%= @product_quantities.count %></span></h4>
@@ -53,11 +54,11 @@
       </div>
     </div>
   </div>
-  <div class="col s12 m6">
+  <div class="col shadow-[0_4px_24px_0_rgba(34,41,47,0.1)]rounded-xl s1 m6">
     <div class="panel mt-1">
       <div class="row">
         <div class="col s12 print:hidden">
-          <ul class="tabs">
+          <ul class="tabs rounded-xl">
             <li class="tab col s3"><a class="active" href="#donut-chart"><%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
             <li class="tab col s3"><a class="active" href="#bars-chart"><%= icon('insert_chart', 'vertical-mid-align grey-text') %></a></li>
             <li class="tab col s3"><a class="active" href="#duration-donut-chart"><%= icon('timer', 'vertical-mid-align grey-text') %> <%= icon('pie_chart', 'vertical-mid-align grey-text') %></a></li>
