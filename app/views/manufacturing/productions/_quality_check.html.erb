@@ -32,6 +32,7 @@
         <% elsif @quality_check.status.nil? %>
           <% if user_has_role_quality_admin? %>
             <div class="action-box">
+              <%= link_to icon('add'), add_quality_control_production_production_path, class: 'btn-floating btn-small waves-effect waves-light light-green tooltipped', "data-position": "bottom", "data-tooltip": t('.quality_control_validation') %>
               <%= link_to icon('how_to_reg'), form_control_agent_production_path, class: 'btn-floating btn-small waves-effect waves-light light-green tooltipped', "data-position": "bottom", "data-tooltip": t('.quality_control_validation') %>
             </div>
           <% end %>  

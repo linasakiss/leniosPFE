@@ -2922,6 +2922,10 @@ fr:
       sensors_values: Valeurs des capteurs
       workorders: Panel des Workorders
     productions:
+      add_quality_control_production:
+        add_quality_control_production: contrôle de la qualité production
+        all_part: Toute la partie
+        total: Total
       consumed_articles:
         nothing_consumed: Aucuns articles consommés
         title: Matière première / Composante consommées

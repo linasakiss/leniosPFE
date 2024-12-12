@@ -2922,6 +2922,10 @@ pt:
       sensors_values: Valores do sensor
       workorders: Painel de ordens de trabalho
     productions:
+      add_quality_control_production:
+        add_quality_control_production: Acontrolo de qualidade produção
+        all_part: Toda a parte
+        total: Total
       consumed_articles:
         nothing_consumed: Nenhum item consumido
         title: Matéria-prima / Componente consumido

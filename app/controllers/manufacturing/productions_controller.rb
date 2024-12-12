@@ -1,7 +1,7 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy quality_check_report form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report]
+    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
@@ -223,6 +223,24 @@ module Manufacturing
       # @production.wastes.destroy if bom.associations.where('wastable = true OR scrapable = true').blank? if we change the prodct and the old product boms has wastable associations and there are not removed from the from when changing the product
     end
 
+    def add_quality_control_production
+      Operation.where(product_id: @production.product_id, operation_type: 'quality_control').each do |operation_quality|
+        @operation_quality_controls = operation_quality.operation_quality_controls
+      end
+      @value_count_auto_control = QualityCheck.where(note: nil, production_id: @production, control_type: '0')
+      @conforming_count_auto_control = QualityCheck.where(conform: true, production_id: @production, control_type: '0')
+      @non_conforming_count_auto_control = QualityCheck.where(conform: false, production_id: @production, control_type: '0')
+    end
+
+    def create_quality_control_production
+      if params[:quality_check][:quantity].present?
+        process_multiple_quality_checks
+      else
+        process_single_quality_check
+      end
+      redirect_to add_quality_control_production_production_path
+    end
+
     def create
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
       @boms = []
@@ -316,8 +334,33 @@ module Manufacturing
       @custom_properties = CustomProperty.where(related_model: 'Production')
     end
 
+    def process_multiple_quality_checks
+      quantity = params[:quality_check][:quantity].to_i
+      quantity.times do
+        @quality_check = QualityCheck.new(quality_check_params)
+        set_conform_status
+        @quality_check.dateTime = Time.zone.now
+        @quality_check.save
+      end
+    end
+
+    def process_single_quality_check
+      @quality_check = QualityCheck.new(quality_check_params)
+      set_conform_status
+      @quality_check.dateTime = Time.zone.now
+      @quality_check.save
+    end
+
+    def set_conform_status
+      if params[:conform_button]
+        @quality_check.conform = true
+      elsif params[:nonconform_button]
+        @quality_check.conform = false
+      end
+    end
+
     def quality_check_params
-      params.require(:quality_check).permit(:control_agent, :comment)
+      params.require(:quality_check).permit(:note, :value, :conform, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id, :control_type, :control_agent, :comment, :production_id)
     end
 
     def find_quality_check

@@ -2922,6 +2922,10 @@ de:
       sensors_values: Werte der Sensoren
       workorders: Arbeitsaufträge Panel
     productions:
+      add_quality_control_production:
+        add_quality_control_production: Qualitätskontrolle Produktion
+        all_part: Alle Teile
+        total: Insgesamt
       consumed_articles:
         nothing_consumed: Kein Material verbraucht
         title: Verbrauchtes Material

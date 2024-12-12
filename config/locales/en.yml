@@ -2922,6 +2922,10 @@ en:
       sensors_values: Sensors values
       workorders: Workorders panel
     productions:
+      add_quality_control_production:
+        add_quality_control_production: Production Quality Control
+        all_part: All part
+        total: Total
       consumed_articles:
         nothing_consumed: No items consumed
         title: Raw material / Component consumed
