@@ -92,6 +92,8 @@ RSpec.describe 'Weight Check', js: true do
     sleep 2
     fill_in 'smart_scan', with: qr_details
 
+    find("#verify_weight_submit-#{@association1.component.id}").click
+
     expect(page).to have_content('Le poids dépasse la plage acceptable')
     expect(page).to have_button('Vérifier le poids')
     expect(page).to have_content('600')
@@ -132,6 +134,8 @@ RSpec.describe 'Weight Check', js: true do
     click_on 'next'
     sleep 2
     fill_in 'smart_scan', with: qr_details
+
+    find("#verify_weight_submit-#{@association1.component.id}").click
 
     expect(page).to have_content('Le poids dépasse la plage acceptable')
     expect(page).to have_button('Vérifier le poids')
@@ -224,6 +228,8 @@ RSpec.describe 'Weight Check', js: true do
     sleep 2
     fill_in 'smart_scan', with: qr_details
 
+    find("#verify_weight_submit-#{@association3.component.id}").click
+
     sleep 2
 
     Apartment::Tenant.switch(@current_company.subdomain) do
@@ -259,6 +265,8 @@ RSpec.describe 'Weight Check', js: true do
     click_on 'next'
     sleep 2
     fill_in 'smart_scan', with: qr_details
+
+    find("#verify_weight_submit-#{@association4.component.id}").click
 
     sleep 2
 

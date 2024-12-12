@@ -236,7 +236,6 @@ function batch_smart_scan_operator_view() {
               var scannedProductId = JSON.parse(BatchsmartScanField.value).product_id;
 
               document.getElementById('batch-product-' + scannedProductId).classList.remove('hidden');
-              document.getElementById('verify_weight_submit-' + scannedProductId).click();
             }
             console.log('Response:', responseData);
           })
