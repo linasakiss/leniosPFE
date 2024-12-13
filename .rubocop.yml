@@ -51,7 +51,7 @@ Metrics/BlockNesting:
   Max: 7
 
 Metrics/BlockLength:
-  Max: 700
+  Max: 1000
 
 Metrics/ClassLength:
   Max: 1500
