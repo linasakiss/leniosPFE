@@ -90,7 +90,7 @@ class ConsumedArticle < ApplicationRecord
   end
 
   def costs
-    production.warehouse_transactions.where(product: product).sum { |transaction| (transaction.batch.unit_price.to_f * quantity) }
+    production.warehouse_transactions.where(product: product).sum { |transaction| (transaction.batch&.unit_price.to_f * quantity) }
   end
 
   def update_transactions
