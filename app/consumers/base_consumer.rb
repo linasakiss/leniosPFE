@@ -1,6 +1,6 @@
 class BaseConsumer
   def initialize
-    @client = MQTT::Client.connect('143.244.206.51', 8883, ssl: true)
+    # @client = MQTT::Client.connect('143.244.206.51', 8883, ssl: true)
     Rails.logger.info "#{self.class} is Initialized"
   end
 
