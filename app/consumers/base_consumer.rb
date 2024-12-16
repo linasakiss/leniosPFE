@@ -5,20 +5,20 @@ class BaseConsumer
   end
 
   def run
-    @client.subscribe(topic)
+    # @client.subscribe(topic)
 
-    @client.get do |topic, message|
-      Rails.logger.info '-------'
-      Rails.logger.info "Received message on topic #{topic}: #{message}"
-      Rails.logger.info '-------'
+    # @client.get do |topic, message|
+    #   Rails.logger.info '-------'
+    #   Rails.logger.info "Received message on topic #{topic}: #{message}"
+    #   Rails.logger.info '-------'
 
-      subdomain = topic.split('/').first
-      @current_company = Company.find_by(subdomain: subdomain)
+    #   subdomain = topic.split('/').first
+    #   @current_company = Company.find_by(subdomain: subdomain)
 
-      Apartment::Tenant.switch(subdomain) do
-        execute_action(message)
-      end
-    end
+    #   Apartment::Tenant.switch(subdomain) do
+    #     execute_action(message)
+    #   end
+    # end
   end
 
   def topic
