@@ -110,7 +110,7 @@ class Product < ApplicationRecord
   end
 
   def min_sell_price(order_time)
-    prices.where(price_type: 1)&.where('created_at < ?', order_time)&.order(:created_at)&.first&.min_sell_price || 0.0
+    prices.select { |price| price.price_type == '1' && price.created_at < order_time }.min_by(&:created_at)&.min_sell_price || 0.0
   end
 
   # def self.max_producable_products_based_on_components_availability_and_schedule
@@ -126,7 +126,7 @@ class Product < ApplicationRecord
   end
 
   def product_name_with_min_sell_price
-    "#{name} (min: #{min_sell_price(@order_time)})"
+    "#{name} (min: #{min_sell_price(order_time)})"
   end
 
   def buy_price
