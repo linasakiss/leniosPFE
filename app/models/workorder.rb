@@ -432,11 +432,8 @@ class Workorder < ApplicationRecord
   end
 
   def total_downtime_cost
-    productions.sum { |production| production.downtimes.sum { |downtime| downtime.duration * downtime.machine.share_per_hour } }
+    productions.sum { |production| production.downtimes.sum { |downtime| downtime.duration * downtime.machine&.share_per_hour.to_f } }
   end
-  # def total_waste_cost
-
-  # end
 
   def update_cost
     update_column(:cost, productions.sum(:cost))
