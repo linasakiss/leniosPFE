@@ -50,7 +50,7 @@ module Backend
       @transaction_type = params[:type] || 'in'
       @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
       @warehouses = Warehouse.undeleted_warehouse.without_parent
-      @warehouse_batches = Batch.joins(:product).where(product_id: @warehouse.products.pluck(:id)).available
+      @warehouse_batches = Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id }).available
       return if params[:batch_id].blank?
 
       @selected_batch = Batch.find_by(id: params[:batch_id]).id
