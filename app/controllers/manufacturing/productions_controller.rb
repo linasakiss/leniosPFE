@@ -33,6 +33,8 @@ module Manufacturing
         quality_check.update(note: params[:note])
       when 'update_value'
         quality_check.update(value: params[:value])
+      when 'update_date_time'
+        quality_check.update(dateTime: params[:dateTime])
       end
 
       redirect_to request.referer
@@ -360,7 +362,7 @@ module Manufacturing
     end
 
     def quality_check_params
-      params.require(:quality_check).permit(:note, :value, :conform, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id, :control_type, :control_agent, :comment, :production_id)
+      params.require(:quality_check).permit(:dateTime, :note, :value, :conform, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id, :control_type, :control_agent, :comment, :production_id)
     end
 
     def find_quality_check

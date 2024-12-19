@@ -59,8 +59,14 @@
                     <%= form.hidden_field :quality_defect_id, value: @quality_defect.id %>
                   <% end %>
                 </td>
-
-                <td><%= quality_check_conformity.dateTime.strftime("%Y-%m-%d") %> / <%= quality_check_conformity.dateTime.strftime("%H:%M:%S") %></td>
+                <td>
+                  <span onclick="toggleInput(this)"><%= quality_check_conformity.dateTime.strftime("%d/%m/%Y %H:%M") %></span>
+                  <%= form_with url: update_quality_check_production_path(id: quality_check_conformity.id, action_type: 'update_date_time', quality_defect_id: @quality_defect.id), method: :post, local: true, remote: true, html: { style: "display:none;" } do |form| %>
+                    <%= form.datetime_local_field :dateTime, value: quality_check_conformity.dateTime.strftime("%Y-%m-%dT%H:%M"), class: 'datetime-input note-input border-none bg-transparent', onkeydown: "submitOnEnter(event, this)" %>
+                    <%= form.hidden_field :id, value: quality_check_conformity.id %>
+                    <%= form.hidden_field :quality_defect_id, value: @quality_defect.id %>
+                  <% end %>
+                </td>
                 <td><%= quality_check_conformity.user.full_name %></td>
                 <td>
                   <% if quality_check_conformity.conform? %>
@@ -113,7 +119,14 @@
                   <%= form.hidden_field :quality_defect_id, value: @quality_defect.id %>
                 <% end %>
               </td>
-              <td><%= quality_check_value.dateTime.strftime("%Y-%m-%d") %> / <%= quality_check_value.dateTime.strftime("%H:%M:%S") %></td>
+              <td>
+                <span onclick="toggleInput(this)"><%= quality_check_value.dateTime.strftime("%d/%m/%Y %H:%M") %></span>
+                <%= form_with url: update_quality_check_production_path(id: quality_check_value.id, action_type: 'update_date_time', quality_defect_id: @quality_defect.id), method: :post, local: true, remote: true, html: { style: "display:none;" } do |form| %>
+                  <%= form.datetime_local_field :dateTime, value: quality_check_value.dateTime.strftime("%Y-%m-%dT%H:%M"), class: 'datetime-input note-input border-none bg-transparent', onkeydown: "submitOnEnter(event, this)" %>
+                  <%= form.hidden_field :id, value: quality_check_value.id %>
+                  <%= form.hidden_field :quality_defect_id, value: @quality_defect.id %>
+                <% end %>
+              </td>
               <td><%= quality_check_value.user.full_name %></td>
             </tr>
             <% end %>
@@ -158,6 +171,4 @@
     target.style.display = 'none';
     isEditing = false;
   });
-
-
 </script>
