@@ -19,7 +19,7 @@
       <% end %>
       <%= link_to icon('settings_overscan'), stock_operator_view_path, class: 'btn-floating'%>
     </div>
-    <% if @batch&.printer %>
+    <% if Printer.any? %>
       <%= form_with url: update_printer_batch_path(@batch), method: :patch, local: true, class: "printer-selection-form" do %>
         <div class="leanios-dropdown">
           <div class="action-box">
