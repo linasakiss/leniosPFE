@@ -48,7 +48,11 @@ jobs:
     - name: PostgreSql
       run: |
         sudo apt update
-        sudo apt install postgresql-14 postgresql-contrib
+        sudo apt -y install wget gnupg2
+        wget -qO - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+        echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+        sudo apt update
+        sudo apt -y install postgresql-14 postgresql-contrib
         sudo systemctl stop postgresql
         sudo echo max_locks_per_transaction = 1024 | sudo tee -a /etc/postgresql/14/main/postgresql.conf
         sudo systemctl start postgresql
