@@ -373,10 +373,13 @@ Rails.application.routes.draw do
       resources :batch_groups do
         member do
           get 'history'
+          get :add_batch
+          patch :add_batch
         end
         collection do
           get 'deleted_batch_groups', to: 'batch_groups#deleted_batch_groups', as: :deleted_batch_groups
           get 'deleted_batch_group', to: 'batch_groups#deleted_batch_group', as: :deleted_batch_group
+          get 'new_batch_group'
         end
       end
       get 'generate_pdf', to: 'delivery_notes#generate_pdf'

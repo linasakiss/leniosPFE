@@ -85,3 +85,44 @@
     </div>
   </div>
 </div>
+
+<div class="panel">
+  <div class="panel-heading">
+  <%  if @batch_group.locked_quantity < @batch_group.quantity %>
+    <h4>Palette Reception</h4>
+    <%= link_to 'Create Palette', add_batch_batch_group_path(@batch_group), class: "btn" %>
+  <% end %>
+  </div>
+  <div class="panel-body center-align">
+    <% if @batches.present? %>
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.batch.number') %></th>
+            <th><%= t('activerecord.attributes.product.name') %></th>
+            <th><%= t('activerecord.attributes.batch.quantity') %></th>
+            <th><%= t('activerecord.attributes.batch.expiration_date') %></th>
+            <th><%= t('activerecord.attributes.batch.production_date') %></th>
+            <th><%= t('activerecord.attributes.supplier.name') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @batches.order(number: :asc).each do |batch| %>
+            <tr>
+              <td><%= link_to batch.number, batch %></td>
+              <td><%= link_to batch.product.name, batch.product %></td>
+              <td><%= batch.quantity %></td>
+              <td><%= batch.expiration_date %></td>
+              <td><%= batch.production_date %></td>
+              <td><%= batch.supplier&.name || 'N/A' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="row">
+        <%= t('.no_batch') %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -130,7 +130,7 @@ module Backend
       Transaction.transaction do
         if @transaction.save
           update_destination_warehouse if params[:destination_warehouse_id]
-          redirect_back(fallback_location: @warehouse, notice: t('.created'))
+          @transaction.batch&.batch_group ? (redirect_to @transaction.batch&.batch_group, notice: t('.created')) : redirect_back(fallback_location: @warehouse, notice: t('.created'))
         else
           redirect_to @warehouse, alert: t('.alert_unknown')
         end
@@ -178,11 +178,11 @@ module Backend
     end
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id expiration_date production_date product_id])
+      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id expiration_date production_date product_id batch_group_id])
     end
 
     def batch_params
-      params.require(:transaction).require(:batch_attributes).permit(:id, :number, :supplier_id, :expiration_date, :unit_price, :production_date, :product_id, *batch_custom_properties)
+      params.require(:transaction).require(:batch_attributes).permit(:id, :number, :supplier_id, :expiration_date, :unit_price, :production_date, :product_id, :batch_group_id, *batch_custom_properties)
     end
 
     def quality_check_params

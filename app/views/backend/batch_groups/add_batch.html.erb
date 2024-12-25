@@ -1,0 +1,50 @@
+<%= form_for [@warehouse, @transaction] do |f| %>
+  <% if @transaction.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@transaction.errors.count, "error") %> prohibited this product from being saved:</h2>
+      <ul>
+        <% @transaction.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="panel p-8">
+
+
+    <%= f.hidden_field :transactorable_id,  value: current_user.id %>
+    <%= f.hidden_field :transactorable_type, value: "User" %>
+    <%= f.hidden_field :transaction_type, value: :in %>
+    <%= f.hidden_field :product_id, value: @batch_group.product_id %>
+
+    <%= f.fields_for :batch, @transaction.batch || @batch_group.batches.new do |batch_fields| %>
+      <%= batch_fields.hidden_field :batch_group_id, value: @batch_group.id %>
+      <%= batch_fields.hidden_field :supplier_id, value: @batch_group.supplier_id %>
+      <%= batch_fields.hidden_field :product_id, value: @batch_group.product_id %>
+      <%= batch_fields.hidden_field :expiration_date, value: @batch_group.expiration_date %>
+      <%= batch_fields.hidden_field :production_date, value: @batch_group.production_date %>
+    <div class="col s6">
+      <div class="input-field" >
+        <i class="material-icons prefix">pin</i>
+        <%= batch_fields.label :number, class: 'active' %>
+        <%= batch_fields.text_field :number, value: batch_fields.object&.number || batch_fields.object.number_from_batch_group %>
+      </div>
+    </div>
+    <% end %>
+
+    <div class="input-field" >
+      <i class="material-icons prefix">add_box</i>
+      <%= f.label :quantity, t('activerecord.attributes.batch.quantity') %>
+      <%= f.number_field :quantity, required: true, step: 'any' %>
+    </div>
+    <div class="input-field" >
+      <i class="material-icons prefix">timer</i>
+      <%= f.label :date, t('.date') %>
+      <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
+    </div>
+    <div class="actions">
+      <%= button_tag icon('add_box', 'left') + t('.entry_in_stock'), class: 'btn' %>
+      <%= link_to "Back", :back %>
+    </div>
+  </div>
+<% end %>

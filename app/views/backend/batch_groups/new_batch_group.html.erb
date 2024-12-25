@@ -1,0 +1,6 @@
+<% content_for :breadcrumb do %>
+    <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+    <%= bc_link t('backend.breadcrumb.batch_groups.index'), batch_groups_path %>
+    <%= bc_link t('backend.breadcrumb.batch_groups.new_batch_group'), new_batch_group_batch_groups_path  %>
+<% end %>
+<%= render 'batch_group_form'%>

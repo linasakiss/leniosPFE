@@ -81,6 +81,14 @@ class Batch < ApplicationRecord
     (id || self.class.last&.id&.next || 1).to_s.rjust(7, '0')
   end
 
+  def number_from_batch_group
+    if batch_group
+      "#{batch_group&.number}-#{(batch_group.batches&.count&.next || 1).to_s.rjust(7, '0')}"
+    else
+      number_from_id
+    end
+  end
+
   def self.number_from_id
     (last&.id&.next || 1).to_s.rjust(7, '0')
   end

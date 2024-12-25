@@ -4,6 +4,7 @@ class BatchGroup < ApplicationRecord
   has_many :batches, dependent: :nullify
   belongs_to :product
   belongs_to :supplier, optional: true
+  belongs_to :warehouse, optional: true
 
   store :details, coder: JSON
 
@@ -52,6 +53,10 @@ class BatchGroup < ApplicationRecord
     result
   end
 
+  def locked_quantity
+    batches.sum(:quantity)
+  end
+
   def label
     current_company = Company.find_by(subdomain: Apartment::Tenant.current)
 
@@ -72,8 +77,9 @@ class BatchGroup < ApplicationRecord
 
   private
 
+  # to check for when create batch group form operator view !
   def update_total_quantity
-    total_quantity = batches.sum(:quantity)
-    update_columns(quantity: total_quantity, details: details.merge({ quantity: total_quantity }))
+    # total_quantity = batches.sum(:quantity)
+    # update_columns(quantity: total_quantity, details: details.merge({ quantity: total_quantity }))
   end
 end

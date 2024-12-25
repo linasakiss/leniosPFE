@@ -859,6 +859,15 @@ de:
       update:
         notice: Die Parameter wurden erfolgreich gespeichert!
     batch_groups:
+      add_batch:
+        date: Date
+        entry_in_stock: Entry in stock
+      batch_group_form:
+        add_batch_group: Add batch group
+        cancel: Cancel
+        select_product: Select product
+        select_supplier: Select supplier
+        select_warehouse: Select warehouse
       create:
         notice: Batch-Gruppe erfolgreich erstellt!
       destroy:
@@ -870,12 +879,15 @@ de:
         date: Datum
         number: Nummer
       index:
+        add_batch_group: Chargengruppe hinzufügen
         available_batch_group: Verfügbare Chargengruppe
         confirmation_message: Sind Sie sicher ?
         deleted_batch_group: Gelöschte Chargengruppe
         unavailable_batch_group: Nicht verfügbare Chargengruppe
       new:
         add_batch_group: Chargengruppe hinzufügen
+      show:
+        no_batch: Keine Charge
     boms:
       bom:
         activate: aktiv
@@ -927,6 +939,7 @@ de:
         deleted_items: Gelöschte Chargengruppe
         history: Verlauf
         index: Charge Gruppe
+        new_batch_group: Neue Chargengruppe
       batches:
         history: History
         index: Chargen
@@ -1936,6 +1949,8 @@ de:
         raw_material: Rohmaterial
         timelapse: dlc naher alert
   batch_creation_failed: Batch-Erstellung fehlgeschlagen
+  batch_group:
+    updated_successfully: Erfolgreich aktualisiert
   batch_not_found_with_batch_id: Charge nicht mit Charge gefunden
   bi:
     custom_bi:

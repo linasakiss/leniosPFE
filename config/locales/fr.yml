@@ -859,6 +859,15 @@ fr:
       update:
         notice: Les paramètres ont été sauvegardés avec succés!
     batch_groups:
+      add_batch:
+        date: Date
+        entry_in_stock: Entry in stock
+      batch_group_form:
+        add_batch_group: Add batch group
+        cancel: Cancel
+        select_product: Select product
+        select_supplier: Select supplier
+        select_warehouse: Select warehouse
       create:
         notice: Groupe de lots créé avec succès!
       destroy:
@@ -870,12 +879,15 @@ fr:
         date: Date
         number: Numéro
       index:
+        add_batch_group: Ajouter un groupe de lots
         available_batch_group: Groupe de lots disponibles
         confirmation_message: Êtes-vous sûr ?
         deleted_batch_group: Groupe de lots supprimé
         unavailable_batch_group: Groupe de lots indisponible
       new:
         add_batch_group: Ajouter un groupe de lots
+      show:
+        no_batch: No batch
     boms:
       bom:
         activate: Activer Process
@@ -927,6 +939,7 @@ fr:
         deleted_items: Groupe de lots supprimé
         history: Historique
         index: Groupe de lots
+        new_batch_group: Nouveau groupe de lots
       batches:
         history: Historique
         index: Lots
@@ -1936,6 +1949,8 @@ fr:
         raw_material: Matiere Premiere
         timelapse: Alerte sur DLC proche
   batch_creation_failed: La création d'un lot a échoué
+  batch_group:
+    updated_successfully: Mise à jour réussie
   batch_not_found_with_batch_id: Le lot n'a pas été trouvé avec le lot
   bi:
     custom_bi:

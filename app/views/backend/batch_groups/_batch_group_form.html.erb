@@ -1,0 +1,77 @@
+<%= form_for @batch_group do |f| %>
+  <% if @batch_group.errors.any? %>
+    <div id="error_explanation" class="mb-4">
+      <h2><%= pluralize(@batch_group.errors.count, "error") %> prohibited this app from being saved:</h2>
+      <ul>
+        <% @batch_group.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.add_batch_group') %></h4>
+    </div>
+    <div class="panel-body">
+      <div class="row mb-0">
+        <div class="col s4">
+          <div class="input-field" >
+            <i class="material-icons prefix">pin</i>
+            <%= f.label :number, class: 'active' %>
+            <%= f.text_field :number, value: f.object&.number || f.object.number_from_id %>
+          </div>
+        </div>
+        <div class="col s4">
+          <div class="input-field">
+            <%= f.collection_select :warehouse_id, Warehouse.undeleted_warehouse, :id, :name, { prompt: t('.select_warehouse'), selected: @batch_group.supplier_id }, class: 'select2 browser-default w-full' %>
+          </div>
+        </div>
+        <div class="col s4">
+          <div class="input-field">
+            <%= f.collection_select :supplier_id, Supplier.all, :id, :name, { prompt: t('.select_supplier'), selected: @batch_group.supplier_id }, class: 'select2 browser-default w-full' %>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col s12 m6">
+          <div class="input-field">
+            <i class="material-icons prefix">date_range</i>
+            <%= f.label :expiration_date %>
+            <%= f.text_field :expiration_date, class: 'datepicker' %>
+          </div>
+        </div>
+        <div class="col s12 m6">
+          <div class="input-field">
+            <i class="material-icons prefix">date_range</i>
+            <%= f.label :production_date %>
+            <%= f.text_field :production_date, class: 'datepicker' %>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col s12 m6">
+          <div class="input-field">
+            <%= f.collection_select :product_id, Product.all, :id, :name, { prompt: t('.select_product'), selected: @batch_group.product_id }, class: 'select2 browser-default w-full' %>
+          </div>
+        </div>
+        <div class="col s12 m6">
+          <div class="input-field">
+            <i class="material-icons prefix">production_quantity_limits</i>
+            <%= f.label :quantity %>
+            <%= f.number_field :quantity %>          
+          </div>
+        </div>
+
+      </div>
+      
+      <div class="center actions">
+        <%= f.submit class: 'btn' %>
+      </div>
+      <div class="center">
+        <%= link_to t('.cancel'), new_batch_group_batch_groups_path, class: "inline-block align-baseline font-bold text-sm text-blue-500 hover:text-blue-800 no-repeat" %>
+      </div>
+    </div>
+  </div>
+<% end %>

@@ -1,6 +1,6 @@
 module Backend
   class BatchGroupsController < BackendController
-    before_action :find_batch_group, only: %i[show destroy edit update]
+    before_action :find_batch_group, only: %i[show add_batch destroy edit update]
     before_action :set_paper_trail_whodunnit
 
     def user_for_paper_trail
@@ -37,7 +37,19 @@ module Backend
       @product = Product.find(params[:product_id])
     end
 
-    def show; end
+    def show
+      @batches = @batch_group.batches
+      @warehouses = Warehouse.all
+    end
+
+    def new_batch_group
+      @batch_group = BatchGroup.new
+    end
+
+    def add_batch
+      @warehouse = Warehouse.find_by(id: @batch_group.warehouse_id)
+      @transaction = Transaction.new(warehouse: @warehouse, transaction_type: 'in')
+    end
 
     def create
       @batch_group = BatchGroup.new(batch_group_params)
@@ -66,14 +78,16 @@ module Backend
 
     def update
       if @batch_group.update(batch_group_params)
-        redirect_to batch_groups_path
+        # Batch.where(id: params[:batch_group][:batch_ids]).update_all(batch_group_id: @batch_group.id)
+        redirect_to batch_group_path(@batch_group), notice: t('batch_group.updated_successfully')
       else
-        render :edit, status: :unprocessable_entity
+        @batches = Batch.where(batch_group_id: nil)
+        render :add_batch, status: :unprocessable_entity
       end
     end
 
     def batch_group_params
-      params.require(:batch_group).permit(:uuid, :number, :quantity, :locked_quantity, :supplier_id, :expiration_date, :production_date, :product_id, :details, :workorder_id, :packaging_id, batch_ids: [])
+      params.require(:batch_group).permit(:uuid, :number, :quantity, :locked_quantity, :supplier_id, :expiration_date, :production_date, :product_id, :details, :workorder_id, :packaging_id, :warehouse_id, batch_ids: [])
     end
 
     private

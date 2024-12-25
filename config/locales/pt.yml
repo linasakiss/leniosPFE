@@ -859,6 +859,15 @@ pt:
       update:
         notice: As configurações foram salvas com sucesso!
     batch_groups:
+      add_batch:
+        date: Date
+        entry_in_stock: Entry in stock
+      batch_group_form:
+        add_batch_group: Add batch group
+        cancel: Cancel
+        select_product: Select product
+        select_supplier: Select supplier
+        select_warehouse: Select warehouse
       create:
         notice: Grupo de lotes criado com êxito!
       destroy:
@@ -870,12 +879,15 @@ pt:
         date: Data
         number: Número
       index:
+        add_batch_group: Adicionar grupo de lotes
         available_batch_group: Grupo de lotes disponíveis
         confirmation_message: Tem a certeza?
         deleted_batch_group: Grupo de lotes eliminado
         unavailable_batch_group: Grupo de lotes indisponível
       new:
         add_batch_group: Adicionar grupo de lotes
+      show:
+        no_batch: No batch
     boms:
       bom:
         activate: ativa
@@ -927,6 +939,7 @@ pt:
         deleted_items: Grupo de lotes eliminado
         history: Histórico
         index: Grupo de lotes
+        new_batch_group: Novo grupo de lotes
       batches:
         history: History
         index: Lotes
@@ -1936,6 +1949,8 @@ pt:
         raw_material: Matéria-prima
         timelapse: dlc quase alerta
   batch_creation_failed: Falha na criação do lote
+  batch_group:
+    updated_successfully: Atualizado com sucesso
   batch_not_found_with_batch_id: O lote não foi encontrado com o lote
   bi:
     custom_bi:

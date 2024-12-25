@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_11_26_135417) do
+ActiveRecord::Schema.define(version: 2024_12_25_203013) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -164,11 +164,13 @@ ActiveRecord::Schema.define(version: 2024_11_26_135417) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "code"
+    t.bigint "warehouse_id"
     t.index ["batch_id"], name: "index_batch_groups_on_batch_id"
     t.index ["packaging_id"], name: "index_batch_groups_on_packaging_id"
     t.index ["product_id"], name: "index_batch_groups_on_product_id"
     t.index ["supplier_id"], name: "index_batch_groups_on_supplier_id"
     t.index ["uuid"], name: "index_batch_groups_on_uuid", unique: true
+    t.index ["warehouse_id"], name: "index_batch_groups_on_warehouse_id"
   end
 
   create_table "batches", force: :cascade do |t|
@@ -1380,6 +1382,7 @@ ActiveRecord::Schema.define(version: 2024_11_26_135417) do
   add_foreign_key "area_downtime_categories", "areas"
   add_foreign_key "area_downtime_categories", "downtime_categories"
   add_foreign_key "associations", "boms"
+  add_foreign_key "batch_groups", "warehouses"
   add_foreign_key "batches", "batch_groups"
   add_foreign_key "batches", "products"
   add_foreign_key "batches", "suppliers"

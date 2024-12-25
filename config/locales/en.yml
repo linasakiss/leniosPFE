@@ -859,6 +859,15 @@ en:
       update:
         notice: Settings have been saved successfully!
     batch_groups:
+      add_batch:
+        date: Date
+        entry_in_stock: Entry in stock
+      batch_group_form:
+        add_batch_group: Add batch group
+        cancel: Cancel
+        select_product: Select product
+        select_supplier: Select supplier
+        select_warehouse: Select warehouse
       create:
         notice: Batch Group Created Successfully!
       destroy:
@@ -870,12 +879,15 @@ en:
         date: Date
         number: Number
       index:
+        add_batch_group: Add batch
         available_batch_group: Available Batch Group
         confirmation_message: Are you sur ?
         deleted_batch_group: Deleted batch group
         unavailable_batch_group: Unavailable Batch Group
       new:
         add_batch_group: Add Batch Group
+      show:
+        no_batch: No batch
     boms:
       bom:
         activate: Activate BoM
@@ -927,6 +939,7 @@ en:
         deleted_items: Deleted items
         history: History
         index: Batch Group
+        new_batch_group: New batch group
       batches:
         history: History
         index: Batches
@@ -1936,6 +1949,8 @@ en:
         raw_material: Raw material
         timelapse: dlc near alert
   batch_creation_failed: Batch creation failed
+  batch_group:
+    updated_successfully: Updated successfully
   batch_not_found_with_batch_id: Batch not found with batch
   bi:
     custom_bi:
