@@ -1,7 +1,7 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report]
+    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report traceability]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
@@ -280,6 +280,12 @@ module Manufacturing
       else
         redirect_to @production, alert: t('.alert')
       end
+    end
+
+    def traceability
+      @batch = Batch.find(params[:batch_id])
+      @consumed_article = ConsumedArticle.find(params[:consumed_article_id])
+      @data = ConsumedArticle.recussion_batch params[:batch_id] if params[:batch_id]
     end
 
     private

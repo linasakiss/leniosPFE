@@ -72,13 +72,13 @@
      <div class="row">
       <div class="col m6 s12">
           <dl class="info-caption">
-            <dt><%= @batch_group&.production_date || 'N/A' %></dt>
+            <dt><%= @batch_group&.production_date ? I18n.l(@batch_group&.production_date, format: :short) : 'N/A' %></dt>
             <dd><%= t('activerecord.attributes.batch.production_date') %></dd>
           </dl>
       </div>
       <div class="col s6 hide-on-small-only">
         <dl class="info-caption">
-          <dt class=""><%= @batch_group&.expiration_date || 'N/A' %></dt>
+            <dt><%= @batch_group&.expiration_date ? I18n.l(@batch_group&.expiration_date, format: :short) : 'N/A' %></dt>
           <dd><%= t('activerecord.attributes.batch.expiration_date') %></dd>
         </dl>
       </div>
@@ -88,7 +88,7 @@
 
 <div class="panel">
   <div class="panel-heading">
-  <%  if @batch_group.locked_quantity < @batch_group.quantity %>
+  <% if @batch_group.locked_quantity < @batch_group.quantity %>
     <h4>Palette Reception</h4>
     <%= link_to 'Create Palette', add_batch_batch_group_path(@batch_group), class: "btn" %>
   <% end %>
@@ -112,8 +112,8 @@
               <td><%= link_to batch.number, batch %></td>
               <td><%= link_to batch.product.name, batch.product %></td>
               <td><%= batch.quantity %></td>
-              <td><%= batch.expiration_date %></td>
-              <td><%= batch.production_date %></td>
+              <td><%= I18n.l(batch.expiration_date, format: :short) if batch.expiration_date %></td>
+              <td><%= I18n.l(batch.production_date, format: :short) if batch.production_date %></td>
               <td><%= batch.supplier&.name || 'N/A' %></td>
             </tr>
           <% end %>

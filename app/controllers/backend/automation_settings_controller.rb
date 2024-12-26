@@ -20,7 +20,8 @@ module Backend
         :add_default_warehouse_batch_transaction,
         :add_default_warehouse_batch_transaction_warehouse_id,
         :default_reusable_waste_warehouse_id,
-        :default_warehouse_reusable_waste
+        :default_warehouse_reusable_waste,
+        :production_auto_sync_sub_productions_products_stock
       )
     end
   end

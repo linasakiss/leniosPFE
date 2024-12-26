@@ -1,0 +1,7 @@
+<% batch.productions.each do |production| %>
+	<% production.consumed_articles.each do |consumed_article| %>
+		<% production.warehouse_transactions.where(product: consumed_article.product).each do |transaction| %>
+			<%= link_to "Lot # #{ transaction&.batch&.number }", batch_path(transaction&.batch), class: 'ml-1' %> </span>
+		<% end %>
+	<% end %>
+<% end %>

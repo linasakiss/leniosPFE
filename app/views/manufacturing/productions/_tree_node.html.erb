@@ -1,0 +1,54 @@
+<div class="tree-node my-4">
+  <% data.each do |child| %>
+    <% if child.is_a?(Hash) %>
+      <% child.each do |batch_id, quantity| %>
+
+        <% batch = Batch.find(batch_id) %>
+        <!-- Parent Batch Node -->
+        <div class="node bg-blue-50 text-blue-700 rounded-lg px-5 py-3 shadow-md">
+          <div class="batch-info mb-4">
+            <span class="text-lg font-bold">Palette Number:</span> <%= link_to batch.number, batch_path(batch) %>
+            <span class="ml-4 text-base font-semibold">Quantity:</span> <%= quantity %>
+                  <span class="ml-4 text-lg font-semibold text-gray-700">Product:</span> <%= batch.product.name %>
+
+          </div>
+
+          <!-- Transactions -->
+          <div class="transactions grid grid-cols-2 gap-4">
+            <!-- Transactions In -->
+            <div class="transactions-in bg-gray-200 text-green-700 rounded-lg p-4 shadow">
+              <h4 class="font-bold mb-2">Transactions In</h4>
+              <% batch.transactions.select { |t| t.transaction_type == 'in' }.each do |transaction| %>
+                <div class="transaction-item mb-2">
+                  <i class="bi bi-arrow-down"></i>
+                    <span class="font-semibold text-black">From:</span> <%= transaction.transactionable ? (link_to transaction.transactionable&.number, production_path(transaction.transactionable)) : (link_to 'Stock IN Transaction', batch_path(transaction.batch))  %> | 
+                  <%= transaction.quantity %>
+                  
+                </div>
+              <% end %>
+            </div>
+
+            <!-- Transactions Out -->
+            <div class="transactions-out bg-gray-300 text-yellow-700 rounded-lg p-4 shadow">
+              <h4 class="font-bold mb-2">Transactions Out</h4>
+              <% batch.transactions.select { |t| t.transaction_type == 'out' }.each do |transaction| %>
+                <div class="transaction-item mb-2">
+                  <i class="bi bi-arrow-up"></i>
+                  <span class="font-semibold">To:</span> <%= transaction.transactionable ? (link_to transaction.transactionable&.number, production_path(transaction.transactionable)) : (link_to 'Stock IN Transaction', batch_path(transaction.batch))  %> | 
+                  <%= transaction.quantity %>
+                  <span class="ml-4 text-lg font-semibold text-gray-700">Product:</span> <%= batch.product.name %>
+
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% elsif child.is_a?(Array) %>
+      <!-- Recursive Children -->
+      <div class="children border-l-4 border-gray-400 ml-6 pl-4">
+        <%= render partial: 'tree_node', locals: { data: child } %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

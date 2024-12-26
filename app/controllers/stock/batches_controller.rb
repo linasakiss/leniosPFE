@@ -38,7 +38,9 @@ module Stock
       end
     end
 
-    def show; end
+    def show
+      @data = ConsumedArticle.recussion_batch(@batch.id)
+    end
 
     def print_qr
       @printer = @batch.printer || @batch.transactions&.first&.warehouse&.printer

@@ -601,6 +601,7 @@ class Production < ApplicationRecord
     return unless complete? || progress?
 
     create_final_product_transactions if user.company.production_auto_sync_final_products_stock
+    create_sub_productions_transactions if user.company.production_auto_sync_sub_productions_products_stock
   end
 
   def remove_related_transactions
@@ -642,8 +643,21 @@ class Production < ApplicationRecord
   end
 
   def create_final_product_transactions
+    return if sub_productions.any?
+
+    transaction_batch = Batch.new(quantity: quantity, product_id: product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_ids: [id], production_date: date || Time.zone.now)
+
     target_warehouse_id = product&.default_warehouse_id || user.company.production_auto_sync_final_products_default_warehouse_id
-    Transaction.create(transaction_type: :in, product: product, quantity: quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id)
+    Transaction.create(transaction_type: :in, product: product, quantity: quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id, batch: transaction_batch)
+  end
+
+  def create_sub_productions_transactions
+    sub_productions.each do |sub_production|
+      transaction_batch = Batch.new(quantity: sub_production.quantity, product_id: sub_production.product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_ids: [id], production_date: date || Time.zone.now)
+
+      target_warehouse_id = sub_production.product&.default_warehouse_id || user.company.production_auto_sync_final_products_default_warehouse_id
+      Transaction.create!(transaction_type: :in, product: sub_production.product, quantity: sub_production.quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id, batch: transaction_batch)
+    end
   end
 
   def delete_final_product_transactions
@@ -658,9 +672,9 @@ class Production < ApplicationRecord
   end
 
   def reset_finished_products_transactions
-    return unless warehouse_transactions.where(transaction_type: :in).count > 0
+    return unless warehouse_transactions.where(transaction_type: :in, product: product).count > 0
 
-    transaction = warehouse_transactions.where(transaction_type: :in).first
+    transaction = warehouse_transactions.where(transaction_type: :in, product: product).first
     transaction.update(quantity: quantity)
   end
 
@@ -751,7 +765,7 @@ class Production < ApplicationRecord
   def calculate_quantity
     quantity_formula = Formula.find_by(formula_type: 'Quantity')&.formula
     new_quantity = quantity_formula.present? ? instance_eval(quantity_formula) : quantity
-    new_quantity ||= sub_productions.sum(:quantity) if new_quantity.nil? && sub_productions.any?
+    new_quantity ||= sub_productions.sum(:quantity) if quantity.nil? && sub_productions.any?
     update_column(:quantity, new_quantity) if new_quantity
   end
 

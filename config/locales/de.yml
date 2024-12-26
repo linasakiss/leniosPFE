@@ -856,6 +856,7 @@ de:
         production_auto_sync_final_products_stock: Die <b>Fertigprodukte</b> automatisch zum Lager hinzufügen bei der Erstellung des Produktionsberichtes
         production_auto_sync_raw_material_default_warehouse_id: Wählen Sie das Lager, von denen die Rohstoffe/Komponenten abgezogen werden sollen.
         production_auto_sync_raw_material_stock: Die <b>Rohstoffe/Komponenten</b> automatisch dem Lager entnehmen bei Erstellung des Produktionsberichtes
+        production_auto_sync_sub_productions_products_stock: Automatische Synchronisierung von Produkten aus Unterproduktionen mit dem Lagerbestand
       update:
         notice: Die Parameter wurden erfolgreich gespeichert!
     batch_groups:

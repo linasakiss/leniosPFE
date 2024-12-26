@@ -5,6 +5,7 @@ class Transaction < ApplicationRecord
   scope :ordred, -> { order('date DESC NULLS LAST') }
   scope :inbound, -> { where(transaction_type: :in) }
   scope :outbound, -> { where(transaction_type: :out) }
+  scope :productions, -> { where(transaction_type: :out, transactionable_type: 'Production') }
 
   store :meta_params, coder: JSON
   belongs_to :warehouse

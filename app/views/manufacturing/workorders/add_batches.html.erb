@@ -12,6 +12,7 @@
           <div class="row center">
             <%= form_with(model: @packaging_operator, url: add_packaging_operator_view_path(@machine.id), method: :patch, remote: true, html: { id: 'packaging_form' }) do |f| %>
               <%= f.collection_select :production_ids, @productions, :id, :details, { prompt: true, selected: @production_ids }, class: 'select2 browser-default w-48', required: true, multiple: true, data: { action: 'change->navigate#in', url: add_batches_manufacturing_workorder_path(@workorder, machine_id: @workorder.machine), param_key: 'production_ids' } %>
+              <%= f.submit 'Create Batch', class:'btn' %>
             <% end %>
             <br>
             <div id="packaging_icons">

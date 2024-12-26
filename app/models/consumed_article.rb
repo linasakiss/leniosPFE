@@ -65,12 +65,12 @@ class ConsumedArticle < ApplicationRecord
     # Create transactions for allocated products
 
     allocated_products&.order(id: :asc)&.each do |allocated_product|
-      break if transaction_quantity_created >= quantity
+      break if transaction_quantity_created >= quantity.to_f
 
       transaction_quantity = quantity > allocated_product.quantity ? allocated_product.quantity : quantity
 
       allocated_product.batch.available_on_warehouses.each do |warehouse| # Find avialable Batches on warehouses
-        break if transaction_quantity_created >= quantity
+        break if transaction_quantity_created >= quantity.to_f
 
         transaction_quantity = transaction_quantity > warehouse.available_batch_quantity ? warehouse.available_batch_quantity : transaction_quantity
         Transaction.create(batch_id: allocated_product.batch.id, transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: warehouse.id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
@@ -110,5 +110,47 @@ class ConsumedArticle < ApplicationRecord
     return unless super
 
     (super * 100).round(2)
+  end
+
+  def batches
+    hash = {}
+    production.warehouse_transactions.where(product: product).find_each do |transaction|
+      hash[transaction.batch.id] = transaction.quantity if transaction.batch
+    end
+    hash
+  end
+
+  def self.recussion_batch(batch_id)
+    batch_origin = []
+
+    batch = Batch.find(batch_id)
+    # hash = {batch_id => batch.transactions.inbound.where(product: batch.product).sum(:quantity)}
+
+    batch.transactions.inbound.each do |transaction|
+      next unless transaction.transactionable
+
+      transaction.transactionable.consumed_articles.map(&:batches).each do |btch|
+        btch.each do |btch_id, qty|
+          batch_origin << { btch_id => qty }
+          batch_origin.concat(recussion_batch(btch_id))
+        end
+      end
+      # else
+      # Collect hash3 values
+      # hash3 << {transaction.batch.id => transaction.batch.transactions.inbound.where(product: batch.product).sum(:quantity)}
+    end
+
+    [batch_origin]
+  end
+
+  def all_consumption_recursion
+    production.warehouse_transactions.where(product: product).map do |transaction|
+      hash = { transaction.batch => transaction.quantity }
+      transaction.batch&.transactions&.productions&.each do |trans|
+        trans.transactionable.consumed_articles.each do |conso|
+          conso.all_consumption_recursion << hash
+        end
+      end
+    end
   end
 end

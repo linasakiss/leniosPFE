@@ -81,6 +81,7 @@ module Backend
         :operator_view_production_performances,
         :energy_data_unit,
         :energy_kwh_cost,
+        :production_auto_sync_sub_productions_products_stock,
         :allow_planned_downtime,
         :operator_view_increment_feature,
         :workorder_iteration_feature,

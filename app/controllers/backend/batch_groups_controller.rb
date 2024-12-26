@@ -53,7 +53,7 @@ module Backend
 
     def create
       @batch_group = BatchGroup.new(batch_group_params)
-      @batch_group.update(number: @batch_group.number_from_id, details: { product_name: @batch_group.product.name, number: @batch_group.number_from_id, quantity: @batch_group.quantity })
+      # @batch_group.update(number: @batch_group.number_from_id, details: { product_name: @batch_group.product.name, number: @batch_group.number_from_id, quantity: @batch_group.quantity })
       if @batch_group.save
         redirect_to batch_groups_path, notice: t('.notice')
       else

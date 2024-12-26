@@ -178,6 +178,47 @@
       </tbody>
     </table>
   </div>
+  <div class="tree ml-4">
+    <% @data.each do |node| %>
+      <% if node.is_a?(Hash) %>
+        <% node.each do |batch_id, quantity| %>
+          <% batch = Batch.find(batch_id) %>
+          <!-- Top-level batch -->
+          <div class="node my-4">
+            <div class="bg-blue-100 text-blue-800 rounded-lg px-6 py-4 shadow-lg relative">
+              <span class="text-xl font-bold">Batch Number:</span> <%= batch.number %>
+              <span class="ml-4 text-lg font-semibold text-gray-700">Quantity:</span> <%= quantity %>
+
+              <!-- Transactions for the batch -->
+              <div class="transactions mt-3">
+                <% batch.transactions.each do |transaction| %>
+                  <% tr = transaction.transaction_type.upcase %>
+                  <% if transaction.transactionable_type == 'Production' %>
+                    <div class="bg-green-100 text-green-800 rounded px-3 py-1 inline-block mt-2">
+                      <i class="bi bi-gear"></i>
+                      <span class="font-semibold">Production <%= tr %>:</span> 
+                      <%= transaction.transactionable.number %> | <%= transaction.transactionable.date %>
+                    </div>
+                  <% else %>
+                    <div class="bg-yellow-100 text-yellow-800 rounded px-3 py-1 inline-block mt-2">
+                      <i class="bi bi-box"></i>
+                      <span class="font-semibold">Stock Transaction <%= tr %>:</span> 
+                      <%= transaction.batch.number %> | <%= transaction.quantity %>
+                    </div>
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% elsif node.is_a?(Array) %>
+        <!-- Recursive children -->
+        <div class="children border-l-4 border-gray-400 ml-6 pl-4">
+          <%= render partial: 'tree_node', locals: { data: node } %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
 </div>
 
 

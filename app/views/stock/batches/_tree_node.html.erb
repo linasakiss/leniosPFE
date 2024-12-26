@@ -1,0 +1,39 @@
+<div class="tree-node my-4">
+  <% data.each do |child| %>
+    <% if child.is_a?(Hash) %>
+      <% child.each do |batch_id, quantity| %>
+        <% batch = Batch.find(batch_id) %>
+        <!-- Child batch -->
+        <div class="node bg-green-50 text-green-700 rounded-lg px-5 py-3 shadow-md relative">
+          <span class="text-lg font-bold">Batch Number:</span> <%= batch.number %>
+          <span class="ml-4 text-base font-semibold">Quantity:</span> <%= quantity %>
+
+          <!-- Transactions -->
+          <div class="transactions mt-2">
+            <% batch.transactions.each do |transaction| %>
+              <% tr = transaction.transaction_type.upcase %>
+              <% if transaction.transactionable_type == 'Production' %>
+                <div class="bg-green-200 text-green-800 rounded px-2 py-1 inline-block">
+                  <i class="bi bi-gear"></i>
+                  <span class="font-semibold">Production <%= tr %>:</span> 
+                  <%= transaction.transactionable.number %> | <%= transaction.transactionable.date %>
+                </div>
+              <% else %>
+                <div class="bg-yellow-200 text-yellow-800 rounded px-2 py-1 inline-block">
+                  <i class="bi bi-box"></i>
+                  <span class="font-semibold">Stock Transaction <%= tr %>:</span> 
+                  <%= transaction.batch.number %> | <%= transaction.quantity %>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% elsif child.is_a?(Array) %>
+      <!-- Recursive children -->
+      <div class="children border-l-4 border-gray-400 ml-6 pl-4">
+        <%= render partial: 'tree_node', locals: { data: child } %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

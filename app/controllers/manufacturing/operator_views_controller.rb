@@ -48,14 +48,18 @@ module Manufacturing
     end
 
     def add_packaging
-      packaging = Packaging.find(params[:packaging_id])
+      packaging = Packaging.find(params[:packaging_id]) if params[:packaging_id]
       machine = Machine.find(params[:machine_id])
       printer = machine&.printers&.first
       production_ids = params[:production_ids]
-      production = Production.find_by(id: production_ids)
-      @batch = Batch.new(quantity: packaging.quantity, product_id: packaging.product.id, number: Batch.number_from_id, printer_id: printer&.id, production_ids: production_ids, production_date: production&.date)
+      productions = Production.where(id: production_ids)
+      quantity = productions&.sum(:quantity) || packaging&.quantity
+      product_id = productions&.last&.product_id || productions&.pluck(:product_id)&.compact&.last || productions&.last&.bom&.product_id || packaging&.product&.id
+      @batch = Batch.new(quantity: quantity, product_id: product_id, number: Batch.number_from_id, printer_id: printer&.id, production_ids: production_ids, production_date: productions&.last&.date)
       if @batch.save!
-        create_default_warehouse_transaction(@batch, packaging)
+        productions.each do |production|
+          create_default_warehouse_transaction(@batch, packaging, production)
+        end
         if params[:back_url]
           redirect_to print_qr_batch_path(@batch, back_url: params[:back_url]), notice: t('.notice')
         else
@@ -550,10 +554,10 @@ module Manufacturing
       params.require(:quality_check).permit(:note, :value, :conform, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id, :control_type)
     end
 
-    def create_default_warehouse_transaction(batch, packaging)
+    def create_default_warehouse_transaction(batch, packaging = nil, production = nil)
       return unless @current_company.add_default_warehouse_batch_transaction
 
-      default_warehouse_id = @current_company.add_default_warehouse_batch_transaction_warehouse_id || packaging&.product&.default_warehouse_id
+      default_warehouse_id = @current_company.add_default_warehouse_batch_transaction_warehouse_id || production&.product&.default_warehouse_id || production&.bom&.product&.default_warehouse_id || packaging&.product&.default_warehouse_id
       return unless default_warehouse_id
 
       default_warehouse = Warehouse.find(default_warehouse_id)
@@ -563,6 +567,7 @@ module Manufacturing
         quantity: batch.quantity,
         transaction_type: 'in',
         transactorable: current_user,
+        transactionable: production,
         batch: batch,
         date: Time.zone.now,
         note: "Incoming inventory from packaging batch ##{batch.number}"

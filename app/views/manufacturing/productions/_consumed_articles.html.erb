@@ -28,6 +28,7 @@
                     <span class="inline-flex px-2"><%= transaction.warehouse.name %> |
                     <% if transaction.batch %>
                       <%= link_to "Lot # #{ transaction&.batch&.number }", batch_path(transaction&.batch), class: 'ml-1' %> </span>
+                      <%= link_to "Traceability Lot # #{ transaction&.batch&.number }", traceability_production_path(@production, batch_id: transaction.batch.id, consumed_article_id: consumed_article.id), class: 'ml-1' %> </span>
                     <% else %>
                       N/A
                     <% end %>

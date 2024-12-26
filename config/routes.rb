@@ -665,6 +665,7 @@ Rails.application.routes.draw do
           get 'add_quality_control_production', to: 'productions#add_quality_control_production', as: :add_quality_control_production
           post 'create_quality_control_production', to: 'productions#create_quality_control_production', as: :create_quality_control_production
           post :update_quality_check
+          get :traceability
         end
 
         collection do

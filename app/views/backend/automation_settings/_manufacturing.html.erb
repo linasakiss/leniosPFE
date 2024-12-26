@@ -23,6 +23,16 @@
       </div>
     <% end %>
     <br>
+    <%= component :interactive_jumbotron_panel, active: @current_company.production_auto_sync_sub_productions_products_stock  do %>
+      <div class="row">
+        <div class="col s9">
+          <%= t('backend.automation_settings.settings.production_auto_sync_sub_productions_products_stock').html_safe %>
+        </div>
+        <div class="col s3">
+          <%= component :switch, form: f, object: @current_company, field_key: :production_auto_sync_sub_productions_products_stock %>
+        </div>
+      </div>
+    <% end %>
     <%= component :interactive_jumbotron_panel, active: @current_company.production_auto_sync_raw_material_stock do %>
       <div class="row">
         <div class="col s9">
@@ -63,7 +73,7 @@
       </div>
     <% end %>
 
-        <%= component :interactive_jumbotron_panel, active: @current_company.default_warehouse_reusable_waste  do %>
+    <%= component :interactive_jumbotron_panel, active: @current_company.default_warehouse_reusable_waste  do %>
       <div class="row">
         <div class="col s9">
           <%= t('backend.automation_settings.settings.default_warehouse_reusable_waste').html_safe %>
