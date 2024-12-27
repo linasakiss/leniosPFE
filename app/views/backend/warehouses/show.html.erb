@@ -86,7 +86,7 @@
       </div>
     </div>
   </div>
-  <% unless  @warehouses.any? %>
+  <% unless  @warehouse_data.any? %>
     <div class="w-full pr-0">
       <div class="panel">
         <div class="panel-body">
@@ -133,7 +133,7 @@
   <% end %>
 </div>
 
-  <% if  @warehouses.any? %>
+  <% if  @warehouse_data.any? %>
     <div class="row">
       <div class="panel">
         <div class="panel-heading">
@@ -150,7 +150,7 @@
     </div>
   <% end %>
 
-<% unless  @warehouses.any? %>
+<% unless  @warehouse_data.any? %>
   <%= render 'backend/warehouses/products', warehouse: @warehouse %>
 
   <div class="panel">

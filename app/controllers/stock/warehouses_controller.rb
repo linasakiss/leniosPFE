@@ -40,9 +40,9 @@ module Stock
         {
           product_name: product.name,
           quantity: total_quantity,
-          stock_max_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_max_alert_exists },
-          stock_min_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_min_alert_exists },
-          dlc_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.dlc_alert_exists }
+          stock_max_alert: product.stock_max.positive? ? warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_max_alert_exists } : false,
+          stock_min_alert: product.stock_min.positive? ? warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_min_alert_exists } : false,
+          dlc_alert: product.lead_time.positive? ? warehouses_products.any? { |wp| wp.product_id == product.id && wp.dlc_alert_exists } : false
         }
       end
     end

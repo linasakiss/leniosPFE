@@ -12,20 +12,11 @@ module Backend
       @transaction = @warehouse.transactions.new
       @warehouses_products = @warehouse.warehouses_products.includes(:product).order(quantity: :desc).paginate(per_page: 100, page: params[:page])
       @transactions = @warehouse.transactions.ordred.limit(5)
-      @warehouses = @warehouse.warehouse_areas
       @warehouse_data = generate_warehouse_data
     end
 
     def generate_warehouse_data
-      @warehouses = @warehouse.warehouse_areas
-                              .includes(
-                                :warehouses_products,
-                                :products,
-                                warehouse_areas: {
-                                  warehouses_products: :product
-                                }
-                              )
-                              .order(id: :asc)
+      @warehouses = @warehouse.warehouse_areas.filtred_params(params).includes({ warehouses_products: :product }, :products, warehouse_areas: { warehouses_products: :product }).order(id: :asc)
 
       @warehouses.map do |warehouse|
         warehouses_products = warehouse_warehouses_products(warehouse)
@@ -51,13 +42,13 @@ module Backend
         wps.sum(&:quantity)
       end
 
-      product_quantities.map do |product, total_quantity|
+      product_quantities.select { |_product, total_quantity| total_quantity.positive? }.map do |product, total_quantity|
         {
           product_name: product.name,
           quantity: total_quantity,
-          stock_max_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_max_alert_exists },
-          stock_min_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_min_alert_exists },
-          dlc_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.dlc_alert_exists }
+          stock_max_alert: product.stock_max.positive? ? warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_max_alert_exists } : false,
+          stock_min_alert: product.stock_min.positive? ? warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_min_alert_exists } : false,
+          dlc_alert: product.lead_time.positive? ? warehouses_products.any? { |wp| wp.product_id == product.id && wp.dlc_alert_exists } : false
         }
       end
     end
