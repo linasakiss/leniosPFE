@@ -424,6 +424,7 @@ pt:
         name: Designação
         shift_deleted: Cargo eliminado
         to: Para
+      sub_product: subproduto
       subscription:
         end_date: Data de validade
         start_date: Data de ativação
@@ -3001,6 +3002,7 @@ pt:
         back: Retornar
         panel_heading: Adicionar produção
       quality_check:
+        actions: Actions
         comment: 'Comentário:'
         conform: Conformity
         control_agent_name: 'Nome do agente de controlo:'

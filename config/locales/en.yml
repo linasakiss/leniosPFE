@@ -424,6 +424,7 @@ en:
         name: Designation
         shift_deleted: Shift deleted
         to: To
+      sub_product: Sub product
       subscription:
         end_date: Expiration date
         start_date: Activation date
@@ -3001,6 +3002,7 @@ en:
         back: Return
         panel_heading: Add Production
       quality_check:
+        actions: Actions
         comment: 'Comment:'
         conform: Conformity
         control_agent_name: 'Control agent name:'

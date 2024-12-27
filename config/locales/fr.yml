@@ -424,6 +424,7 @@ fr:
         name: Désignation
         shift_deleted: Poste supprimé
         to: à
+      sub_product: sous-produit
       subscription:
         end_date: Date D'expiration
         start_date: Date d'activation
@@ -3001,6 +3002,7 @@ fr:
         back: Retour
         panel_heading: Ajouter une Production
       quality_check:
+        actions: Actions
         comment: 'Commentaire:'
         conform: Conformity
         control_agent_name: 'Control agent name:'

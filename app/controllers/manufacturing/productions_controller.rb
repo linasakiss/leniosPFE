@@ -377,8 +377,11 @@ module Manufacturing
 
     def set_quality_check_report_data
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
-
-      quality_checks = @production.quality_checks.where(quality_defect_id: @quality_defect.id, production_id: @production.id)
+      quality_checks = if params[:sub_prod]
+                         @production.quality_checks.where(quality_defect_id: @quality_defect.id, production_id: @production.id, product_id: SubProduction.find(params[:sub_prod]).product)
+                       else
+                         @production.quality_checks.where(quality_defect_id: @quality_defect.id, production_id: @production.id)
+                       end
       @quality_checks_conformity = quality_checks.where(value: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
       @quality_checks_value = quality_checks.where(conform: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
 

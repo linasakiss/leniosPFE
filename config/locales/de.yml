@@ -424,6 +424,7 @@ de:
         name: Bezeichnung
         shift_deleted: Schicht gelöscht
         to: Zu
+      sub_product: Unterprodukt
       subscription:
         end_date: Ablaufdatum
         start_date: Aktivierungsdatum
@@ -3001,6 +3002,7 @@ de:
         back: Zurück
         panel_heading: Fügen Sie eine Produktion hinzu
       quality_check:
+        actions: Actions
         comment: 'wie:'
         conform: Konformität
         control_agent_name: 'Name des Kontrollmittels:'

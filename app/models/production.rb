@@ -795,6 +795,10 @@ class Production < ApplicationRecord
   def assign_quality_defects
     if product_id
       QualityCheck.where(machine_id: machine_id, product_id: product_id, checkable_id: workorder_id, production_id: nil, control_type: '0').update_all(production_id: id)
+    elsif sub_productions.any?
+      sub_productions.each do |sub_production|
+        QualityCheck.where(machine_id: machine_id, product_id: sub_production.product_id, checkable_id: sub_production.workorder_id, production_id: nil, control_type: '0').update_all(production_id: id)
+      end
     else
       QualityCheck.where(machine_id: machine_id, checkable_id: workorder_id, operation_id: operation_id, production_id: nil, control_type: '0').update_all(production_id: id)
     end

@@ -45,35 +45,67 @@
         <table class="highlight responsive-table">
           <thead>
             <tr>
+              <% if @sub_productions.any? %>
+                <th><%= t('activerecord.attributes.sub_product') %></th>
+              <% end %>
               <th><%= t('activerecord.attributes.waste.quality_defect') %></th>
-              <th><%= t('activerecord.attributes.waste.type') %></th>              
+              <th><%= t('activerecord.attributes.waste.type') %></th>
+              <th><%= t('.actions') %></th>
             </tr>
           </thead>
           <tbody>
-            <% defect_types = {} %>
-            <% @production.quality_checks.each do |quality_check| %>
-              <% defect_name = quality_check.quality_defect.name %>
-              <% value_type = quality_check.value.nil? ? t('.conform') : t('.value') %>
-              <% defect_id = quality_check.quality_defect.id %>
-              
-              <% if defect_types[defect_name].nil? %>
-                <% defect_types[defect_name] = { value_type: value_type, defect_ids: [defect_id] } %>
-              <% else %>
-                <% defect_types[defect_name][:defect_ids] << defect_id unless defect_types[defect_name][:defect_ids].include?(defect_id) %>
-              <% end %>
-            <% end %>
             
-            <% defect_types.each do |defect_name, data| %>
-              <tr>
-                <td><%= defect_name %></td>
-                <td><%= data[:value_type] %></td>
-                <td>
-                  <%= link_to icon('visibility'), quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %>
-                  <% if user_has_role_quality_admin? %>
-                    <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green " %>
-                  <% end %>           
-                </td>
-              </tr>
+            <% if @sub_productions.any? %>
+              <% @sub_productions.each do |sub_prod| %>
+                <% defect_types = {} %>
+                <% @production.quality_checks.where(product: sub_prod.product).each do |quality_check| %>
+                  <% defect_name = quality_check.quality_defect.name %>
+                  <% value_type = quality_check.value.nil? ? t('.conform') : t('.value') %>
+                  <% defect_id = quality_check.quality_defect.id %>
+                  <% if defect_types[defect_name].nil? %>
+                    <% defect_types[defect_name] = { value_type: value_type, defect_ids: [defect_id] } %>
+                  <% else %>
+                    <% defect_types[defect_name][:defect_ids] << defect_id unless defect_types[defect_name][:defect_ids].include?(defect_id) %>
+                  <% end %>
+                <% end %>
+                <% defect_types.each do |defect_name, data| %>
+                  <tr>
+                    <td><%= sub_prod.product.name %></td>
+                    <td><%= defect_name %></td>
+                    <td><%= data[:value_type] %></td>
+                    <td>
+                      <%= link_to icon('visibility'), quality_check_report_production_path(quality_defect_id: data[:defect_ids], sub_prod: sub_prod), class: "btn-floating btn-small waves-effect waves-light light-green" %>
+                      <% if user_has_role_quality_admin? %>
+                        <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: data[:defect_ids], sub_prod: sub_prod), class: "btn-floating btn-small waves-effect waves-light light-green" %>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              <% end %>
+            <% else %>
+            <% defect_types = {} %>
+              <% @production.quality_checks.each do |quality_check| %>
+                <% defect_name = quality_check.quality_defect.name %>
+                <% value_type = quality_check.value.nil? ? t('.conform') : t('.value') %>
+                <% defect_id = quality_check.quality_defect.id %>
+                <% if defect_types[defect_name].nil? %>
+                  <% defect_types[defect_name] = { value_type: value_type, defect_ids: [defect_id] } %>
+                <% else %>
+                  <% defect_types[defect_name][:defect_ids] << defect_id unless defect_types[defect_name][:defect_ids].include?(defect_id) %>
+                <% end %>
+              <% end %>
+              <% defect_types.each do |defect_name, data| %>
+                <tr>
+                  <td><%= defect_name %></td>
+                  <td><%= data[:value_type] %></td>
+                  <td>
+                    <%= link_to icon('visibility'), quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green" %>
+                    <% if user_has_role_quality_admin? %>
+                      <%= link_to icon('edit'), edit_quality_check_report_production_path(quality_defect_id: data[:defect_ids]), class: "btn-floating btn-small waves-effect waves-light light-green" %>
+                    <% end %>
+                  </td>
+                </tr>
+              <% end %>
             <% end %>
           </tbody>
         </table>
