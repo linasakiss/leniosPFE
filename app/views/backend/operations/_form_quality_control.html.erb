@@ -14,9 +14,7 @@
       <%= f.label t('.name'), class: 'active' %>
       <%= f.text_field :name, required: true %>
     </div>
-    <div class="input-field">
-      <%= f.collection_select(:control_type, Operation.control_types.map {|control_type| [t("activerecord.attributes.operation.control_types.#{control_type.first}"), control_type.first]}, :last, :first, { prompt: t("activerecord.attributes.operation.control_types.select_a_control_type") }, { required: true, class: 'browser-default'}) %>
-    </div>
+   
   </div>
 
   <ul class="collapsible expandable" >

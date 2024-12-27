@@ -168,24 +168,22 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     fill_in 'operation[name]', with: 'operation_1'
-    select 'Auto Control', from: 'operation[control_type]'
-    click_on 'X'
-    click_on 'Ajouter controle qualité'
-
-    select @quality_defect.name, from: 'operation[operation_quality_controls_attributes][1][quality_defect_id]'
-    fill_in 'operation[operation_quality_controls_attributes][1][v_min]', with: '5'
-    fill_in 'operation[operation_quality_controls_attributes][1][v_max]', with: '100'
+    select @quality_defect.name, from: 'operation[operation_quality_controls_attributes][0][quality_defect_id]'
+    fill_in 'operation[operation_quality_controls_attributes][0][v_min]', with: '5'
+    fill_in 'operation[operation_quality_controls_attributes][0][v_max]', with: '100'
     find('.select-dropdown.dropdown-trigger', match: :first).click
     find('ul.dropdown-content li', text: 'Temps', visible: true).click
-    fill_in 'operation[operation_quality_controls_attributes][1][duration]', with: '1'
-    fill_in 'operation[operation_quality_controls_attributes][1][sample_quantity]', with: '5'
+    fill_in 'operation[operation_quality_controls_attributes][0][duration]', with: '1'
+    fill_in 'operation[operation_quality_controls_attributes][0][sample_quantity]', with: '5'
+    check 'Auto Control', allow_label_click: true
     click_on 'Ajouter controle qualité'
 
-    select @quality_defect_conformity.name, from: 'operation[operation_quality_controls_attributes][2][quality_defect_id]'
-    fill_in 'operation[operation_quality_controls_attributes][2][quantity]', with: '10'
+    select @quality_defect_conformity.name, from: 'operation[operation_quality_controls_attributes][1][quality_defect_id]'
+    fill_in 'operation[operation_quality_controls_attributes][1][quantity]', with: '10'
     all('.select-dropdown.dropdown-trigger').last.click
     find('ul.dropdown-content li', text: 'kg', visible: true).click
-    fill_in 'operation[operation_quality_controls_attributes][2][sample_quantity]', with: '10'
+    fill_in 'operation[operation_quality_controls_attributes][1][sample_quantity]', with: '10'
+    all('label', text: 'Auto Control')[1].click
     click_on 'Créer un(e) Operation'
 
     expect(page).to have_text('operation_1')

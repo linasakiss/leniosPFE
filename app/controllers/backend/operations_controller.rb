@@ -62,6 +62,7 @@ module Backend
 
         operation_quality_control = @operation.operation_quality_controls.build(attributes.except(:_destroy))
         operation_quality_control.frequency_type = attributes[:frequency_type]
+        operation_quality_control.control_type = attributes[:control_type] ||= []
         operation_quality_control.assign_attributes(attributes.except(:_destroy))
       end
 
@@ -146,7 +147,11 @@ module Backend
     end
 
     def operation_params
-      params.require(:operation).permit(:name, :document, :operation_type, :product_id, :step, :control_type, operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy, :reference], operation_quality_controls_attributes: %i[id type v_min v_max quality_defect_id control_value frequency_type duration quantity sample_quantity unit _destroy])
+      params.require(:operation).permit(
+        :name, :document, :operation_type, :product_id, :step,
+        operations_machines_attributes: [:id, :machine_id, :quantity, :batch_size, :batch_duration, :setup_time, :recurring_setup_time, *custom_properties, :_destroy, :reference],
+        operation_quality_controls_attributes: [:id, :type, :v_min, :v_max, :quality_defect_id, :control_value, :frequency_type, :duration, :quantity, :sample_quantity, :unit, :_destroy, { control_type: [] }]
+      )
     end
 
     def operation_association_params

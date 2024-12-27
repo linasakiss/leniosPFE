@@ -619,6 +619,7 @@ ActiveRecord::Schema.define(version: 2024_12_25_203013) do
     t.bigint "quality_defect_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "control_type", default: [], array: true
     t.index ["operation_id"], name: "index_operation_quality_controls_on_operation_id"
     t.index ["quality_defect_id"], name: "index_operation_quality_controls_on_quality_defect_id"
   end
@@ -631,7 +632,6 @@ ActiveRecord::Schema.define(version: 2024_12_25_203013) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "bom_id"
-    t.string "control_type"
     t.integer "production_operation_id"
     t.integer "production_quality_id"
     t.index ["bom_id"], name: "index_operations_on_bom_id"

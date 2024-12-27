@@ -8,6 +8,7 @@ FactoryBot.define do
     f.quantity { 10 }
     f.unit { 'kg' }
     f.sample_quantity { 5 }
+    f.control_type { [0, 1] }
   end
 
   factory :operation_quality_control_conformity, class: 'OperationQualityControl' do |f|
@@ -16,5 +17,6 @@ FactoryBot.define do
     f.frequency_type { '2' }
     f.duration { 2 }
     f.sample_quantity { 6 }
+    f.control_type { [0, 1] }
   end
 end
