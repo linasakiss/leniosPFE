@@ -74,7 +74,7 @@
           <% else %>
             <div id="batch-select">
               <div class="input-field px-8">
-                <%= collection_select :transaction, :batch_id,  @warehouse_batches.sort_by { |warehouse_batch|  [warehouse_batch.transactions.any? ? 1 : 0, warehouse_batch.transactions.first&.date] }, :id, :name, { prompt: t('.select_batch'), selected: @selected_batch  }, class: 'select2 browser-default w-full', data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), param_key: 'batch_id' }, id: 'batches-select2' %>
+                <%= collection_select :transaction, :batch_id,  @warehouse_batches&.sort_by { |warehouse_batch|  [warehouse_batch.transactions.any? ? 1 : 0, warehouse_batch.transactions.first&.date] }, :id, :name, { prompt: t('.select_batch'), selected: @selected_batch  }, class: 'select2 browser-default w-full', data: { action: 'change->navigate#to', url: new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), param_key: 'batch_id' }, id: 'batches-select2' if @warehouse_batches %>
               </div>
             </div>
           <% end %>
