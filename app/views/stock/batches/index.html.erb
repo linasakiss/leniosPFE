@@ -29,7 +29,11 @@
         <table class="highlight responsive-table">
           <thead>
             <tr>
-              <th><%= t('activerecord.attributes.batch.number') %></th>
+              <% if @current_company.batch.blank? %>
+                <th><%= t('activerecord.attributes.batch.number') %></th>
+              <% else %>
+                <th><%= @current_company.batch %><th>
+              <% end %>
               <th><%= t('activerecord.attributes.batch.product') %></th>
               <th><%= t('activerecord.attributes.batch.quantity') %></th>
               <th><%= t('activerecord.attributes.batch.unit_price') %></th>
@@ -58,7 +62,11 @@
         <table class="highlight responsive-table">
           <thead>
             <tr>
-              <th><%= t('activerecord.attributes.batch.number') %></th>
+              <% if @current_company.batch.blank? %>
+                <th><%= t('activerecord.attributes.batch.number') %></th>
+              <% else %>
+                <th><%= @current_company.batch %><th>
+              <% end %>
               <th><%= t('activerecord.attributes.batch.product') %></th>
               <th><%= t('activerecord.attributes.batch.quantity') %></th>
               <th><%= t('activerecord.attributes.batch.unit_price') %></th>

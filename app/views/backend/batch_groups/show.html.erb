@@ -1,12 +1,20 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.batch_groups.index'), batch_groups_path %>
-    <%= bc_link @batch_group.number %>
+    <% if @current_company.batch_group.blank? %>
+        <%= bc_link @batch_group.number %>
+    <% else %>
+      <%= bc_link @current_company.batch_group %>
+    <% end %>
 <% end %>
 
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('activerecord.models.batch') %> <%= @batch_group.number %></h4>
+    <% if @current_company.batch_group.blank? %>
+      <h4><%= t('activerecord.models.batch') %> <%= @batch_group.number %></h4>
+    <% else %>
+      <h4><%= @current_company.batch_group %></h4>
+    <% end %>
     <div class="action-box">
       <%= link_to icon('settings_overscan'), stock_operator_view_path, class: 'btn-floating'%>
       <% if Quermes.active.last %>
@@ -73,13 +81,21 @@
       <div class="col m6 s12">
           <dl class="info-caption">
             <dt><%= @batch_group&.production_date ? I18n.l(@batch_group&.production_date, format: :short) : 'N/A' %></dt>
-            <dd><%= t('activerecord.attributes.batch.production_date') %></dd>
+            <% if @current_company.production_date_batch_group.blank? %>
+              <dd><%= t('activerecord.attributes.batch.production_date') %></dd>
+            <% else %>
+              <dd><%= @current_company.production_date_batch_group %></dd>
+            <% end %>
           </dl>
       </div>
       <div class="col s6 hide-on-small-only">
         <dl class="info-caption">
-            <dt><%= @batch_group&.expiration_date ? I18n.l(@batch_group&.expiration_date, format: :short) : 'N/A' %></dt>
-          <dd><%= t('activerecord.attributes.batch.expiration_date') %></dd>
+          <dt><%= @batch_group&.expiration_date ? I18n.l(@batch_group&.expiration_date, format: :short) : 'N/A' %></dt>
+          <% if @current_company.expiration_date_batch_group.blank? %>
+            <dd><%= t('activerecord.attributes.batch.expiration_date') %></dd>
+          <% else %>
+            <dd><%= @current_company.expiration_date_batch_group %></dd>
+          <% end %>
         </dl>
       </div>
     </div>

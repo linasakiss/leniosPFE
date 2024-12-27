@@ -1,12 +1,20 @@
 <% content_for :breadcrumb do %>
     <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
     <%= bc_link t('backend.breadcrumb.batches.index'), batches_path %>
-    <%= bc_link @batch.number %>
+    <% if @current_company.batch.blank? %>
+      <%= bc_link @batch.number %>
+    <% else %>
+      <%= bc_link @current_company.batch %>
+    <% end %>
 <% end %>
 
 <div class="panel">
   <div class="panel-heading relative" >
-    <h4 class= "pl-6"><%= t('activerecord.models.batch') %> <%= @batch.number %></h4>
+    <% if @current_company.batch.blank? %>
+      <h4 class= "pl-6"><%= t('activerecord.models.batch') %> <%= @batch.number %></h4>
+    <% else %>
+      <h4 class= "pl-6" ><%= @current_company.batch %></h4>
+    <% end %>
     <div class="action-box">
       <%= link_to icon('history'), history_batch_path(@batch.id), class: "btn-floating", id: "history_button_#{@batch.id}" %>
       <% if Quermes.active.last %>
@@ -98,7 +106,11 @@
       <div class="col m6 s12">
           <dl class="info-caption">
             <dt><%= @batch&.translated_production_date || 'N/A' %></dt>
-            <dd><%= t('activerecord.attributes.batch.production_date') %></dd>
+            <% if @current_company.production_date.blank? %>
+              <dd><%= t('activerecord.attributes.batch.production_date') %></dd>
+            <% else %>
+              <dd><%= @current_company.production_date %></dd>
+            <% end %>
           </dl>
       </div>
       <div class="col s6 hide-on-small-only">
@@ -110,7 +122,11 @@
       <div class="col s6 hide-on-small-only">
         <dl class="info-caption">
           <dt class=""><%= @batch&.expiration_date || 'N/A' %></dt>
-          <dd><%= t('activerecord.attributes.batch.expiration_date') %></dd>
+          <% if @current_company.expiration_date.blank? %>
+            <dd><%= t('activerecord.attributes.batch.expiration_date') %></dd>
+          <% else %>
+            <dd><%= @current_company.expiration_date %></dd>
+          <% end %>
         </dl>
       </div>
       <div class="col s6 hide-on-small-only">

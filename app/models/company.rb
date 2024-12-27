@@ -165,6 +165,12 @@ class Company < ApplicationRecord
     defective_weight_kg String, default: ''
     global_waste String, default: ''
     areas String, default: ''
+    batch String, default: ''
+    expiration_date String, default: ''
+    production_date String, default: ''
+    batch_group String, default: ''
+    expiration_date_batch_group String, default: ''
+    production_date_batch_group String, default: ''
   end
 
   def current_active_subscription
