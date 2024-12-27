@@ -230,9 +230,38 @@
 </div>
 
 </div>
+
 <% if controller_name =='workorders' %>
   <div class="modal-footer">
     <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+  </div>
+<% end %>
+
+<% if @sub_productions %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.sub_productions') %></h4>
+    </div>
+    <div class="panel-body">
+      <table class="highlight responsive-table">
+        <%= render 'manufacturing/productions/sub_productions_header' %>
+        <tbody>
+          <% @sub_productions.each do | sub_prod | %>
+            <% product = Product.find(sub_prod.product_id) %>
+            <tr>
+              <td><%= link_to product.name, products_navigator_path(product)  %></td>
+              <td><%= I18n.l(sub_prod.production.started_at, format: :short) %></td>
+              <td><%= sub_prod.production.translated_date %></td>
+              <td><%= sub_prod.quantity.round(2) %></td>
+              <td><%= sub_prod.defective_quantity.round(2) %></td>
+              <td><%= sub_prod.unit || 'N/A' %></td>
+              <td><%= sub_prod.production.user&.full_name %></td>
+              <td><%= sub_prod.production&.machine.try(:name) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
   </div>
 <% end %>
 

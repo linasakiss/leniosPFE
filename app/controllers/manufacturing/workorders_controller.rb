@@ -370,6 +370,7 @@ module Manufacturing
                         []
                       end
       @productions = @workorder.productions
+      @sub_productions = @productions.flat_map(&:sub_productions)
     end
 
     def edit_open_production

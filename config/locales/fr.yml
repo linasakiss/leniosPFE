@@ -3301,6 +3301,7 @@ fr:
         raw_material_cost: Coût des matières premières
         raw_material_waste_cost: Coût des déchets de matières premières
         required_components: Composants requis
+        sub_productions: Sous-productions
         total: Total
         total_quantity: Quantité totale
         view_cost_details: Voir les détails des coûts

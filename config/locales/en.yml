@@ -3301,6 +3301,7 @@ en:
         raw_material_cost: Raw material cost
         raw_material_waste_cost: Raw material waste cost
         required_components: Required components
+        sub_productions: Sub productions
         total: Total
         total_quantity: Total quantity
         view_cost_details: View cost details

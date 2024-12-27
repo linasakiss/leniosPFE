@@ -3301,6 +3301,7 @@ pt:
         raw_material_cost: Custo das matérias-primas
         raw_material_waste_cost: Custo dos resíduos de matérias-primas
         required_components: Componentes necessários
+        sub_productions: Subproduções
         total: Total
         total_quantity: Quantidade total
         view_cost_details: Ver pormenores sobre os custos

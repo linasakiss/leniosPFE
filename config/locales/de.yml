@@ -3301,6 +3301,7 @@ de:
         raw_material_cost: Kosten für Rohmaterial
         raw_material_waste_cost: Kosten für Rohmaterialabfälle
         required_components: Erforderliche Komponenten
+        sub_productions: Unterproduktionen
         total: Insgesamt
         total_quantity: Gesamtmenge
         view_cost_details: Details zu den Kosten anzeigen
