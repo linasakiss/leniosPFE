@@ -4,8 +4,8 @@
   <br>
   <div class="panel-body row is-flex">
     <br>
-    <% if @warehouses.any? %>
-      <%= render partial: 'stock/warehouses/warehouse', collection: @warehouses %>
+    <% if @warehouse_data.any? %>
+      <%= render partial: 'stock/warehouses/warehouse', collection: @warehouse_data, as: :warehouse %>
     <% else %>
       <div class="panel">
         <div class="panel-body center-align">

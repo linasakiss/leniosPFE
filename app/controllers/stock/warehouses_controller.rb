@@ -3,10 +3,54 @@ require 'will_paginate/array'
 module Stock
   class WarehousesController < StockController
     def overview
-      @warehouses = Warehouse.undeleted_warehouse.where(parent_id: nil).filtred_params(params).order(id: :asc).includes(:warehouses_products)
+      @warehouse_data = generate_warehouse_data
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
       workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(machine_id: nil)
       @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.where.not(status: 4).where(status: 0)
+    end
+
+    def generate_warehouse_data
+      @warehouses = Warehouse.undeleted_warehouse.where(parent_id: nil).filtred_params(params).includes({ warehouses_products: :product }, :products, warehouse_areas: { warehouses_products: :product }).order(id: :asc)
+
+      @warehouses.map do |warehouse|
+        warehouses_products = warehouse_warehouses_products(warehouse)
+        {
+          warehouse: warehouse,
+          is_warehouse_area: warehouse.warehouse_areas.any?,
+          products: fetch_products_with_alerts(warehouses_products),
+          alert_counts: count_alerts(warehouses_products)
+        }
+      end
+    end
+
+    def warehouse_warehouses_products(warehouse)
+      if warehouse.warehouse_areas.any?
+        warehouse.warehouse_areas.flat_map(&:warehouses_products)
+      else
+        warehouse.warehouses_products
+      end
+    end
+
+    def fetch_products_with_alerts(warehouses_products)
+      product_quantities = warehouses_products.group_by(&:product).transform_values do |wps|
+        wps.sum(&:quantity)
+      end
+
+      product_quantities.select { |_product, total_quantity| total_quantity.positive? }.map do |product, total_quantity|
+        {
+          product_name: product.name,
+          quantity: total_quantity,
+          stock_max_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_max_alert_exists },
+          stock_min_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.stock_min_alert_exists },
+          dlc_alert: warehouses_products.any? { |wp| wp.product_id == product.id && wp.dlc_alert_exists }
+        }
+      end
+    end
+
+    def count_alerts(warehouses_products)
+      {
+        alert_count: warehouses_products.count(&:stock_max_alert_exists) + warehouses_products.count(&:stock_min_alert_exists) + warehouses_products.count(&:dlc_alert_exists)
+      }
     end
 
     def alerts
