@@ -6,7 +6,7 @@ module QualityManagment
     end
 
     def qc_stock
-      @warehouses = Warehouse.undeleted_warehouse.where(parent_id: nil).filtred_params(params).order(id: :asc)
+      @warehouses = Warehouse.undeleted_warehouse.filtred_params(params).order(id: :asc)
       render 'qc_stock'
     end
 
