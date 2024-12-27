@@ -11,7 +11,9 @@
                 <dd><%= t('.total_quantity') %></dd>
             </dl>
         </div>
+        <% warehouses_without_parent = Warehouse.without_parent %>
         <% product.warehouses_products.each do |warehouse_product| %>
+           <% if warehouses_without_parent.include?(warehouse_product.warehouse) %>
             <div class="col m4 s6">
                 <dl class="info-caption">
                 <i class="material-icons small">home</i><br>
@@ -19,6 +21,7 @@
                 <dd><%= warehouse_product.warehouse&.name %></dd>
                 </dl>
             </div>
+          <% end %>
         <% end %>
     </div>
     <a class='dropdown-trigger-stock btn light-green' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons left'>add_box</i><%= t('.in_stock') %></a>
@@ -39,7 +42,7 @@
 <!-- Dropdown Structure -->
 
 <ul id='in-product-<%= product.id %>' class='dropdown-content'>
-  <% Warehouse.undeleted_warehouse.each do |warehouse| %>
+  <% Warehouse.undeleted_warehouse.without_parent.each do |warehouse| %>
     <li>
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
@@ -50,7 +53,7 @@
 </ul>
 
 <ul id='out-product-<%= product.id %>' class='dropdown-content'>
-  <% Warehouse.undeleted_warehouse.each do |warehouse| %>
+  <% Warehouse.undeleted_warehouse.without_parent.each do |warehouse| %>
     <li>
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
