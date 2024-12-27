@@ -1,6 +1,7 @@
 <% if transaction.quantity %>
   <tr>
     <td><%= link_to transaction.product.try(:name), products_navigator_path(transaction.product) %></td>
+    <td><%= transaction.batch.present? ? link_to(transaction.batch.number, batch_path(transaction.batch)) : "N/A" %></td>
     <td><%= l(transaction.date, format: :short, default: '--') %></td>
     <td><%= formatted_number transaction.quantity %></td>
     <td><%= transaction_type_icon(transaction.transaction_type) %></td>
