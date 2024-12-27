@@ -172,8 +172,8 @@
     </ul>
     <ul class="collapsible">
       <li>
-        <a class="collapsible-header"><i class="material-icons">content_copy</i><%= t('.duplicate_workorder') %></a>
-        <div class="collapsible-body">
+        <a class="collapsible-header" id="collapsible_duplicate" ><i class="material-icons">content_copy</i><%= t('.duplicate_workorder') %></a>
+        <div class="collapsible-body" >
           <div class="p-6">
             <span><%= t('.duplicate_description') %></span>
             <%= form_for @workorder, url: duplicate_manufacturing_workorder_path(@workorder) do |f| %>
