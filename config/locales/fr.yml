@@ -527,15 +527,19 @@ fr:
         type: Type
         unit: Unité
       workorder:
+        client: Client
+        duedate: date
         estimated_finish_datetime: Date fin. est.
         estimated_remaining_duration: Durée est.
         machine: Ligne / Station
+        number: Numéro
         planned_quantity: Qté. planifiée
         produced_quantity: Quantitée produite
         product: Article
         quantity: Qté.
         quantity_in_stock: Qté. en stock
         quantity_to_produce: Qté. à produire
+        status: Statut
     errors:
       model:
         product:
@@ -3115,6 +3119,8 @@ fr:
       destroy:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
+      index:
+        liste_workorders: Liste des ordres de fabrication
       machine:
         add_downtime: Temps d'arret
         add_production: Ajouter une production

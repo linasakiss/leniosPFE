@@ -10,6 +10,13 @@ module Manufacturing
       current_user.email
     end
 
+    def index
+      @search = params[:search]
+
+      @open_internal_workorders = Workorder.internal.filtred_params(params)
+      @open_external_workorders = Workorder.external.filtred_params(params)
+    end
+
     def production_operator_scanner
       @workorder = Workorder.find(params[:id])
       @packaging = Packaging.find_by(product_id: @workorder.product_id)

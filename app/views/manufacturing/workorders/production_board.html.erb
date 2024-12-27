@@ -83,10 +83,10 @@
       <small>( <%= l(Time.zone.now, format: :short) %> )</small>
       <div class="action-btn-left ">
         <%= link_to icon('home'), stock_warehouses_overview_path, remote: true, class: 'btn-floating blue tooltipped modal-trigger', "data-position": 'top', "data-tooltip": t('.stock_preview'), "data-target": "modal-warehouses" %>
-        <%= component :fullscreen_button, class: 'absolute left-12  -top-10' %>
       </div>
-      <div class="action-btn-right">
-        <%= link_to icon('trending_down'), new_global_path(@machines, origin_path: production_board_path), remote: true, id: 'add-gloabal-downtime', class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-global_downtimes" %>
+      <div class="action-btn-right flex">
+        <%= render 'partials/pages_toggle', paths: [workorders_path], icons: ['format_list_bulleted'] %>
+              <%= link_to icon('trending_down'), new_global_path(@machines, origin_path: production_board_path), remote: true, id: 'add-gloabal-downtime', class: 'btn-floating waves-effect waves-light red left downtime tooltipped modal-trigger ml-4', "data-position": "top",  "data-tooltip": t('manufacturing.workorders.production_board.tooltip.add_downtime'), "data-target": "modal-global_downtimes" %>
       </div>
     </h5>
     <div id="fullScreenBoard">

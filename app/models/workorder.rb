@@ -5,6 +5,7 @@ class Workorder < ApplicationRecord
   store :data, coder: JSON
 
   has_paper_trail
+  belongs_to :customer, optional: true
 
   belongs_to :company, optional: true
   belongs_to :order, optional: true
@@ -140,10 +141,11 @@ class Workorder < ApplicationRecord
 
   def self.filtred_params(params)
     result = current_scope || self
+    # result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
 
     return result if params.nil?
 
-    # result = result.joins(:product, :machine).where('products.name ILIKE :search OR machines.name ILIKE :search OR productions.number ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
+    result = result.includes(:product, :machine, :user, :order, order: :customer).where('products.name ILIKE :search OR machines.name ILIKE :search OR users.firstname ILIKE :search OR users.lastname ILIKE :search OR customers.name ILIKE :search OR CAST(orders.number AS VARCHAR) ILIKE :search  ', search: "%#{params[:search]}%").references(:product, :machine, :user, :order) if params[:search].present?
 
     result = result.includes(:order).where('orders.duedate >= ?', params[:since]) if params[:since]
 

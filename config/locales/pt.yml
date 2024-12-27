@@ -527,15 +527,19 @@ pt:
         type: Tipo
         unit: Unidade
       workorder:
+        client: Cliente
+        duedate: Atraso de entrega
         estimated_finish_datetime: Data final. é.
         estimated_remaining_duration: A duração é.
         machine: Linha / Estação
+        number: Número
         planned_quantity: Qtd. planejado
         produced_quantity: Quantidade produzida
         product: Artigo
         quantity: Qtd.
         quantity_in_stock: Qtd. em estoque
         quantity_to_produce: Qtd. para produzir
+        status: Status
     errors:
       model:
         product:
@@ -3115,6 +3119,8 @@ pt:
       destroy:
         alert: ocorreu um erro
         notice: A ordem de produção foi excluída com sucesso
+      index:
+        liste_workorders: Lista de ordens de produção
       machine:
         add_downtime: Intervalo
         add_production: Adicionar produção

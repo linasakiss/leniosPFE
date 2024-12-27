@@ -527,15 +527,19 @@ en:
         type: Type
         unit: Unity
       workorder:
+        client: Client
+        duedate: Duedate
         estimated_finish_datetime: End date. is.
         estimated_remaining_duration: Duration is.
         machine: Line / Station
+        number: Number
         planned_quantity: Qty. planned
         produced_quantity: Quantity produced
         product: Article
         quantity: Qty.
         quantity_in_stock: Qty. in stock
         quantity_to_produce: Qty. to produce
+        status: Status
     errors:
       model:
         product:
@@ -3115,6 +3119,8 @@ en:
       destroy:
         alert: An error has occurred
         notice: Production Order has been successfully deleted
+      index:
+        liste_workorders: Liste of workorders
       machine:
         add_downtime: Downtime
         add_production: Add production

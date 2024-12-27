@@ -722,6 +722,8 @@ Rails.application.routes.draw do
         end
       end
 
+      get 'workorders', to: 'workorders#index', as: :workorders
+
       get 'production/board/machine/:id', to: 'workorders#machine', as: :machine_production_board
       get 'production/board', to: 'workorders#production_board'
       get 'production_details/board', to: 'aps#production_board_details'

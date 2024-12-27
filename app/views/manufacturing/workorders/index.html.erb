@@ -1,0 +1,67 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.workorders.board') %>
+<% end %>
+
+<div class="panel">
+  <div class="container px-6">
+    <div class="panel-heading flex justify-between items-center mb-6">
+      <h4>
+        <%= t('.liste_workorders') %>
+      </h4>
+      <%= render 'partials/pages_toggle', paths: [production_board_path, workorders_path], icons: ['featured_video', 'format_list_bulleted'] %>
+      <%= render 'partials/panel_search', path: workorders_path(tab: params[:tab]), search: params[:search] %>
+    </div>
+  </div>
+
+  <div class="panel-body">
+    <div class="flex justify-center space-x-6 mb-8 overflow-x-auto">
+      <% current_tab = params[:tab] || 'internal' %>
+      <% tabs = { 'internal' => @open_internal_workorders.count, 'external' => @open_external_workorders.count } %>
+      <% tabs.each do |tab, count| %>
+        <%= link_to workorders_path(tab: tab == 'internal' ? nil : tab, search: params[:search]), class: "px-6 py-3  ml-4 rounded-lg text-sm font-medium transition-all duration-200 #{current_tab == tab ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600 hover:bg-blue-50 hover:text-blue-600'}" do %>
+          <div class="flex items-center space-x-2">
+            <span><%= t(tab) %></span>
+            <span class="bg-blue-500 text-white rounded-full px-3 py-1 text-xs font-semibold">
+              <%= count %>
+            </span>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <div class="overflow-x-auto rounded-lg shadow-lg">
+      <table class="min-w-full">
+        <%= render 'header' %>
+        <tbody class="divide-y">
+          <% workorders = current_tab == 'internal' ? @open_internal_workorders : @open_external_workorders %>
+          <% if workorders.any? %>
+            <% workorders.each do |workorder| %>
+              <tr>
+                <td class="px-6 py-4 text-sm"><%= workorder&.order&.customized_number %></td>
+                <td class="px-6 py-4 text-sm"><%= workorder.product.name %></td>
+                <td class="px-6 py-4 text-sm"><%= workorder&.user&.full_name %></td>
+                <td class="px-6 py-4 text-sm"><%= workorder.quantity %></td>
+                <td class="px-6 py-4 text-sm"><%= workorder.duedate.strftime("%B %d, %Y") if workorder.duedate.present? %></td>
+                <td class="px-6 py-4 text-sm"><%= workorder.machine.try(:name) %></td>
+                <td class="px-6 py-4 text-sm">
+                  <span class="inline-block rounded-xl text-sm px-3 py-3 font-semibold
+                    <%= 
+                      case workorder.status
+                      when 'pending' then 'bg-orange-500 text-white'
+                      when 'production' then 'bg-blue-500 text-white'
+                      when 'completed' then 'bg-green-500 text-white'
+                      else 'bg-gray-500 text-white'
+                      end
+                    %>">
+                    <%= workorder.status %>
+                  </span>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
