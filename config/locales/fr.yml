@@ -538,6 +538,7 @@ fr:
         product: Article
         quantity: Qté.
         quantity_in_stock: Qté. en stock
+        quantity_produced_in_stock: Quantité produite en stock
         quantity_to_produce: Qté. à produire
         status: Statut
     errors:

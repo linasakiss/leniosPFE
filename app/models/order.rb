@@ -102,6 +102,17 @@ class Order < ApplicationRecord
     workorder_productions.where(product: product).sum(:quantity)
   end
 
+  def line_item_stocked
+    demand_line_items.each_with_object({}) do |line_item, hash|
+      stocked_quantity = line_item.product.productions.joins(:warehouse_transactions).where(warehouse_transactions: { transaction_type: :in }, order_id: id).sum('warehouse_transactions.quantity')
+      hash[line_item.id] = stocked_quantity
+    end
+  end
+
+  def total_stocked
+    line_item_stocked.values.sum
+  end
+
   def self.smart_find(identifier)
     case identifier.to_s.downcase
     when /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/

@@ -39,6 +39,8 @@ module Ordering
       @productions = Production.where(workorder_id: @order.workorders.external.map(&:id)) unless @productions.any?
       @transactions = @order.transactions.ordred.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 1, products: { is_final_product: true })
       @receptions = @order.transactions.ordred.includes(:product, :user, :warehouse).where(transaction_type: 0, products: { is_component: true })
+      @line_item_stocked = @order.line_item_stocked
+      @total_stocked = @order.total_stocked
     end
 
     def new

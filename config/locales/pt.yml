@@ -538,6 +538,7 @@ pt:
         product: Artigo
         quantity: Qtd.
         quantity_in_stock: Qtd. em estoque
+        quantity_produced_in_stock: Quantidade produzida em stock
         quantity_to_produce: Qtd. para produzir
         status: Status
     errors:
