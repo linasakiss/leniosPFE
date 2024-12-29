@@ -49,22 +49,24 @@
         formnovalidate: true, 
         data: { turbo_frame: "quality_control_#{f.index}" }, class:"btn-floating btn-small grey-text font-bold" %>
     </div>
-<div>
-<div>
-  <label>
-    <%= f.hidden_field :control_type, multiple: true, value: '' %>
-    <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:auto_control], nil %>
-    <span><b>Auto Control</b></span>
-  </label>
-</div>
-<div>
-  <label>
-    <%= f.hidden_field :control_type, multiple: true, value: '' %>
+<div class=" col flex flex-row s12">
+ <div class="space-y-2 ">
+    <div>
+      <label>
+        <%= f.hidden_field :control_type, multiple: true, value: '' %>
+        <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:auto_control], nil %>
+        <span><b>Auto Control</b></span>
+      </label>
+    </div>
+    <div>
+      <label>
+        <%= f.hidden_field :control_type, multiple: true, value: '' %>
 
-    <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:quality_agent], nil %>
-    <span><b>Quality Agent</b></span>
-  </label>
-</div>
+        <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:quality_agent], nil %>
+        <span><b>Quality Agent</b></span>
+      </label>
+    </div>
+  </div>
 </div>
 <% end %>
 

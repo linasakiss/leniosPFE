@@ -23,7 +23,9 @@
       <div class="collapsible-body p-4" >
         <div id="operation_quality_controls">
           <%= f.fields_for :operation_quality_controls do |quality_controls_form| %>
+          <div class="mb-4">
             <%= render 'nested_quality_control_form', f: quality_controls_form %>
+            </div>
           <% end %>
         </div>
         <%= f.submit t('.add_quality_control'), 
