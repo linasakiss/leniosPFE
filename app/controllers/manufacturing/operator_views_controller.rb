@@ -331,16 +331,23 @@ module Manufacturing
 
     def preload_machine_associations
       @active_downtime = @machine.downtimes.find_by(status: :active)
-      @machine_workorders = Workorder.select(:id, :machine_id, :bom_id, :product_id, :order_id, :user_id, :planned_start_datetime, :planned_finish_datetime, :data, :produced_quantity, :quantity, :status).includes(:order, :user, :bom, product: { operations: :operation_quality_controls }).where(machine_id: @machine.id)
-      @production_workorders = @machine_workorders.in_production
-      @pending_workorders = @machine_workorders.pending
+      @machine_workorders = Workorder.includes(:order, :user, product: [:operations, { boms: { operations: :operation_quality_controls } }]).where(machine_id: @machine.id)
+      @production_workorders = @machine_workorders.select do |workorder|
+        %w[production stopping].include?(workorder.status)
+      end
+
+      @pending_workorders = @machine_workorders.select do |workorder|
+        workorder.status == 'pending'
+      end
     end
 
     def prepare_workorder_data
       @production_workorders.each do |work|
-        prepare_workorder_quality_data(work)
-        extract_paths_for_workorder(work, @machine, work.product.default_bom)
-        prepare_workorder_visuals(work)
+        valid_boms = work.product.boms.select { |bom| bom.deleted == false }
+        default_bom = valid_boms.find { |bom| bom.status == 'active_default' } || valid_boms.find { |bom| bom.status == 'active' }
+        prepare_workorder_quality_data(work, default_bom)
+        extract_paths_for_workorder(work, @machine, default_bom)
+        prepare_workorder_visuals(work, default_bom)
         prepare_workorder_paths(work)
         prepare_workorder_alerts(work)
       end
@@ -350,8 +357,8 @@ module Manufacturing
       @preview_pdf_path[work.id] = preview_pdf_product_bom_operation_path(work.product, bom, work.product.default_operation) if work.product.default_operation&.document&.attached?
     end
 
-    def prepare_workorder_quality_data(work)
-      workorder_operations = work.product.default_bom&.operations&.where(operation_type: 'quality_control')
+    def prepare_workorder_quality_data(work, default_bom)
+      workorder_operations = default_bom&.operations&.select { |operation| operation.operation_type == 'quality_control' }
       return if workorder_operations.blank?
 
       step_zero_operation = workorder_operations.find { |op| op.step.zero? }
@@ -397,17 +404,20 @@ module Manufacturing
       @add_batches_path[work.id] = add_batches_manufacturing_workorder_path(work, machine_id: @machine.id) if @current_company.tracaebility_feature
     end
 
-    def prepare_workorder_visuals(work)
+    def prepare_workorder_visuals(work, default_bom)
       @produced_percentage[work.id] = work.produced_quantity.percent_of(work.quantity).round
       @workorder_color_class[work.id] = workorder_status_to_color(work.status)
-      @show_operations_progress_bar[work.id] = work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_f > 1 && !work.completed?
-      @current_operation[work.id] = work.product.default_bom && work.product.default_bom&.operations&.where&.not(operation_type: 'quality_control')&.count.to_i <= 1 && work.product.default_bom&.operations&.where(operation_type: 'quality_control', step: '0')&.empty?
+      operations_count = default_bom&.operations&.reject { |op| op.operation_type == 'quality_control' }&.count.to_f || 0
+      @show_operations_progress_bar[work.id] = operations_count > 1 && !work.completed?
+      quality_control_ops = default_bom&.operations&.select { |op| op.operation_type == 'quality_control' && op.step == '0' } || []
+      @current_operation[work.id] = default_bom && operations_count <= 1 && quality_control_ops.empty?
       @image_url[work.id] = work.product.picture.attached? ? url_for(work.product.picture) : view_context.image_path('portal_core/not-found.png')
-      @bom[work.id] = work.bom || work.product.default_bom
+      @bom[work.id] = work.bom || default_bom
       return unless @show_operations_progress_bar[work.id]
 
       @bom_operations = @bom.transform_values do |bom|
-        bom.operations.where.not(operation_type: 'quality_control').map do |operation|
+        operations = bom.operations&.reject { |op| op.operation_type == 'quality_control' } || []
+        operations.map do |operation|
           {
             id: operation.id,
             name: operation.name,
