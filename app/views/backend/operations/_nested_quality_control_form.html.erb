@@ -1,5 +1,5 @@
 <%= turbo_frame_tag "quality_control_#{f.index}" do %>
-  <div class="row operation-quality-input jumbotron">
+  <div class="row operation-quality-input jumbotron relative ">
     <div class="input-field col s12 m2">
       <%= f.collection_select :quality_defect_id, QualityDefect.all, :id, :name, { prompt: t('.choose_quality_defect') }, { required: true, class: 'browser-default quality-defect-select', data: { index: f.index }, id: "quality_defect_select_#{f.index}" } %>
     </div>
@@ -21,13 +21,13 @@
     <%=  %>
 
     <div name="duration-partie">
-      <div class="input-field col s12 m2">
+      <div class="input-field col s12 m1">
         <%= f.label t('.duration'), class: 'active' %>
         <%= f.number_field :duration, step: :any %>
       </div>
     </div>
     <div name="quantity-partie">
-      <div class="input-field col s12 m2">
+      <div class="input-field col s12 m1">
         <%= f.label t('.quantity'), class: 'active' %>
         <%= f.number_field :quantity, step: :any %>
       </div>
@@ -37,37 +37,42 @@
       </div>
     </div>
 
-    <div class="input-field col m2" name="sample-quantity-partie">
-      <%= f.label t('.sample_quantity'), class: 'active' %>
-      <%= f.number_field :sample_quantity, step: :any %>
-    </div>
-
-    <div class="input-field col s12 m1">
-      <%= f.submit "X", 
-        formaction: operation_quality_control_path(f.index, f.object.id, bom_id: @bom.id), 
-        formmethod: :delete, 
-        formnovalidate: true, 
-        data: { turbo_frame: "quality_control_#{f.index}" }, class:"btn-floating btn-small grey-text font-bold" %>
-    </div>
-<div class=" col flex flex-row s12">
- <div class="space-y-2 ">
-    <div>
-      <label>
-        <%= f.hidden_field :control_type, multiple: true, value: '' %>
-        <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:auto_control], nil %>
-        <span><b>Auto Control</b></span>
-      </label>
-    </div>
-    <div>
-      <label>
-        <%= f.hidden_field :control_type, multiple: true, value: '' %>
-
-        <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:quality_agent], nil %>
-        <span><b>Quality Agent</b></span>
-      </label>
-    </div>
-  </div>
+<div class="input-field s12 col m2" name="sample-quantity-partie">
+  <%= f.label t('.sample_quantity'), class: 'active' %>
+  <%= f.number_field :sample_quantity, step: :any, class: '', style: 'margin-top: 7px; ' %>
 </div>
+
+   
+  
+      <div class=" s12 col m2 ">
+        <div >
+          <label>
+            <%= f.hidden_field :control_type, multiple: true, value: '' %>
+            <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:auto_control], nil %>
+            <span><b>Auto Control</b></span>
+          </label>
+        </div>
+        <div >
+          <label>
+            <%= f.hidden_field :control_type, multiple: true, value: '' %>
+
+            <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:quality_agent], nil %>
+            <span><b>Quality Agent</b></span>
+          </label>
+        </div>
+      </div>
+      <div class=" absolute right-4 ">
+        <%= f.submit "X", 
+          formaction: operation_quality_control_path(f.index, f.object.id, bom_id: @bom.id), 
+          formmethod: :delete, 
+          formnovalidate: true, 
+          data: { turbo_frame: "quality_control_#{f.index}" }, class:"btn-floating btn-small grey-text font-bold" %>
+      </div>
+    
+  </div>
+  
+
+
 <% end %>
 
 <script>
