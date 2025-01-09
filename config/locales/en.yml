@@ -3851,7 +3851,6 @@ en:
         success: Movement was successfully added.
       index:
         actions: Actions
-        all_Users: All users
         completed: Completed
         document: Document
         no_stock_picking_available: No stock picking available

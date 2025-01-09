@@ -3851,7 +3851,6 @@ fr:
         success: Le Mouvement a été ajouté avec succés.
       index:
         actions: Actions
-        all_Users: Tous les utilisateurs
         completed: Terminé
         document: Document
         no_stock_picking_available: Pas de prélèvements de stocks disponible
