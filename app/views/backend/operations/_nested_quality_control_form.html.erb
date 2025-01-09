@@ -37,42 +37,33 @@
       </div>
     </div>
 
-<div class="input-field s12 col m2" name="sample-quantity-partie">
-  <%= f.label t('.sample_quantity'), class: 'active' %>
-  <%= f.number_field :sample_quantity, step: :any, class: '', style: 'margin-top: 7px; ' %>
-</div>
+    <div class="input-field s12 col m2" name="sample-quantity-partie">
+      <%= f.label t('.sample_quantity'), class: 'active' %>
+      <%= f.number_field :sample_quantity, step: :any %>
+    </div>
 
-   
-  
-      <div class=" s12 col m2 ">
-        <div >
-          <label>
-            <%= f.hidden_field :control_type, multiple: true, value: '' %>
-            <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:auto_control], nil %>
-            <span><b>Auto Control</b></span>
-          </label>
-        </div>
-        <div >
-          <label>
-            <%= f.hidden_field :control_type, multiple: true, value: '' %>
-
-            <%= f.check_box :control_type, { multiple: true}, OperationQualityControl::CONTROL_TYPES[:quality_agent], nil %>
-            <span><b>Quality Agent</b></span>
-          </label>
-        </div>
+    <div class="s12 col m2">
+      <div>
+        <label>
+          <%= f.check_box :control_type, { multiple: true}, 0, nil %>
+          <span><b><%= t('.auto_control') %></b></span>
+        </label>
       </div>
-      <div class=" absolute right-4 ">
-        <%= f.submit "X", 
-          formaction: operation_quality_control_path(f.index, f.object.id, bom_id: @bom.id), 
-          formmethod: :delete, 
-          formnovalidate: true, 
-          data: { turbo_frame: "quality_control_#{f.index}" }, class:"btn-floating btn-small grey-text font-bold" %>
+      <div>
+        <label>
+          <%= f.check_box :control_type, { multiple: true}, 1, nil %>
+          <span><b><%= t('.quality_agent') %></b></span>
+        </label>
       </div>
-    
+    </div>
+    <div class="absolute right-4 ">
+      <%= f.submit "X", 
+        formaction: operation_quality_control_path(f.index, f.object.id, bom_id: @bom.id), 
+        formmethod: :delete, 
+        formnovalidate: true, 
+        data: { turbo_frame: "quality_control_#{f.index}" }, class:"btn-floating btn-small font-bold" %>
+    </div>
   </div>
-  
-
-
 <% end %>
 
 <script>

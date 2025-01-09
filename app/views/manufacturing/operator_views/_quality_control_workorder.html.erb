@@ -1,5 +1,4 @@
-<% if item.quality_defect.production? && item.control_type.include?(OperationQualityControl::CONTROL_TYPES[:quality_agent])%>
-  
+<% if item.quality_defect.production? && item.control_type?(:auto_control)%>
   <div class="panel">
     <div class="panel-heading">
       <div class="flex">

@@ -1365,9 +1365,11 @@ pt:
         choose_machine: Escolher máquina
       nested_quality_control_form:
         all_part: Toda a parte
+        auto_control: Controlo automático
         choose_quality_defect: Escolher Critérios de controlo da qualidade
         duration: Duração
         frequency_type: Tipo de frequência
+        quality_agent: Agente de controlo de qualidade
         quantity: Quantidade
         sample_quantity: Quantidade de amostra
         time: Tempo

@@ -3,10 +3,7 @@ class OperationQualityControl < ApplicationRecord
   belongs_to :operation
   belongs_to :quality_defect, optional: true
 
-  CONTROL_TYPES = {
-    auto_control: 0,
-    quality_agent: 1
-  }.freeze
+  CONTROL_TYPES = { auto_control: 0, quality_agent: 1 }.freeze
 
   def control_type?(type)
     control_type.include?(CONTROL_TYPES[type])
