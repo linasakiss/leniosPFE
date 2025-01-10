@@ -2910,6 +2910,7 @@ fr:
         all_part: Toute la partie
         total: 'Total '
       show:
+        absent: Absent
         active_downtime: Durée du temps d'arrêt actif
         add_downtime: " Ajouter un arrêt"
         add_production: Ajouter production global
@@ -3019,6 +3020,7 @@ fr:
       sensors:
         title: Capteurs
       show:
+        absent: Absent
         changes: Modifications depuis la création du rapport
         comment: 'Commentaire:'
         confirm_delete: Voulez-vous vraiment supprimer ce rapport définitivement?

@@ -2910,6 +2910,7 @@ de:
         all_part: Ganzer Teil
         total: 'Gesamt '
       show:
+        absent: Abwesend
         active_downtime: Dauer der aktiven Ausfallzeit
         add_downtime: " Ausfallzeit hinzufügen"
         add_production: Globale Produktion hinzufügen
@@ -3019,6 +3020,7 @@ de:
       sensors:
         title: Sensoren
       show:
+        absent: Abwesend
         changes: Änderungen seit der Erstellung der Bericht
         comment: 'Kommentar: '
         confirm_delete: Möchten Sie diesen Bericht endgültig löschen?

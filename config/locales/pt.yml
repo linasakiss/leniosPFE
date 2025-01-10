@@ -254,7 +254,7 @@ pt:
         number: Número de registro
         operator_deleted: Operador excluído
       operator_allocation:
-        absent: Absent?
+        absent: Ausente?
         from: De
         function: Função
         machine: Máquina / estação
@@ -2910,6 +2910,7 @@ pt:
         all_part: toda a parte
         total: 'Total '
       show:
+        absent: Ausente
         active_downtime: Duração do tempo de inatividade ativo
         add_downtime: " Adicionar uma parada"
         add_production: Adicionar produção global
@@ -3019,6 +3020,7 @@ pt:
       sensors:
         title: Sensores
       show:
+        absent: Ausente
         changes: Alterações desde a criação do relatório
         comment: 'Comentar: '
         confirm_delete: Tem certeza de que deseja excluir permanentemente este relatório?

@@ -297,7 +297,11 @@
         <hr>
         <div class="flex mt-1">
           <% @production.operator_allocations&.each do |allocation| %>
-            <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to, value: icon('person'), format: :small %>
+            <% if allocation.absent %>
+              <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to + "<br>" + allocation.function.name + "<br>" + t('.absent'), value: icon('person'), format: :small, class: "text-red-500" %>            
+            <% else %>
+              <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to + "<br>" + allocation.function.name, value: icon('person'), format: :small %>            
+            <% end %>
           <% end %>
         </div>
       </div>

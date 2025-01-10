@@ -12,6 +12,7 @@ module Manufacturing
       prepare_workorder_data
       prepare_operator_related_data
       prepare_downtime_related_data
+      prepare_operator_allocation_data
     end
 
     def downtimes_form
@@ -474,7 +475,10 @@ module Manufacturing
       @new_machine_downtime_path = new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine))
       @recent_productions = @machine.productions.active.recent.order(date: :asc).includes(:user)
       @recent_downtimes = @machine.downtimes.complete.recent.includes(:downtime_category, :downtime_issue, :user)
-      @operator_allocations = @machine.current_operator_allocations.includes(:operator).map(&:operator).map(&:full_name).each_slice(6).to_a
+    end
+
+    def prepare_operator_allocation_data
+      @operator_allocations = @machine.current_operator_allocations.includes(:operator).each_slice(6).to_a
     end
 
     def check_access

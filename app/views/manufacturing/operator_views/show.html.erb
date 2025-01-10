@@ -24,7 +24,11 @@
               <div class="flex justify-between w-full">
                 <% allocations&.each do |allocation| %>
                   <div class="w-1/6">
-                    <%= component :info_caption, attribute: "#{allocation}", value: icon('person'), format: :small %>
+                    <% if allocation.absent %>
+                      <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + t('.absent') + "<br>" + allocation.function.name, value: icon('person'), format: :small, class: 'text-red-500'%>
+                    <% else %>
+                      <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to + "<br>" + allocation.function.name, value: icon('person'), format: :small %>            
+                    <% end %>
                   </div>
                 <% end %>
               </div>

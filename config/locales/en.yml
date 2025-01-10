@@ -2910,6 +2910,7 @@ en:
         all_part: All part
         total: 'Total '
       show:
+        absent: Absent
         active_downtime: Active downtime duration
         add_downtime: " Add a Downtime"
         add_production: Add global production
@@ -3019,6 +3020,7 @@ en:
       sensors:
         title: Sensors
       show:
+        absent: Absent
         changes: Changes since report creation
         comment: Comment
         confirm_delete: Are you sure you want to permanently delete this report?
