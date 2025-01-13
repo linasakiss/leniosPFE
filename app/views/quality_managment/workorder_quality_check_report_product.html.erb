@@ -1,0 +1,76 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('.qc_production'), quality_control_qc_production_path %>
+  <%= bc_link t('.qc_production_report') %>
+<% end %>
+
+<%= render 'tabs_header' %>
+<div class="flex">
+  <div class="panel mr-3">
+    <div class="panel-heading">
+      <h4><%= t('.choose_article') %></h4>
+    </div>
+    <div class="panel-body" style="overflow:auto;height:68vh;width:27vh;">
+      <ul class="highlight responsive-table">
+        <% @products.each do |product| %>
+          <% is_selected = @selected_product&.id == product.id %>
+          <li class="<%= is_selected ? 'bg-blue-200' : 'hover:bg-gray-200' %> block p-4 border-b border-gray-300">
+            <%= link_to quality_control_workorder_quality_check_report_product_path(selected_product_id: product.id), class: "w-full h-full block" do %>
+              <strong class="text-secondary"><%= product.name %></strong><br>
+              <small class="text-gray-400"><%= product.reference %></small>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+  <div class="panel w-full" id="workorders-list">
+    <%= turbo_frame_tag 'quality_check_report_workorder' do %>
+      <% if @selected_product %>
+        <div class="panel-heading">
+          <h4><%= t('.liste_workorder') %> <%= @selected_product.name %></h4>
+          <div class="action-box">
+            <a class="btn-floating waves-effect waves-light print:hidden" onclick="toggle('search-workorders')"><i class="material-icons">search</i></a>
+          </div>
+          <div class="input-field search-workorders hide">
+            <i class="material-icons prefix">search</i>
+            <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'workorders-list', 'workorder-search-element')", autocomplete: "off" } %>
+            <%= label_tag :search %>
+          </div>
+        </div>
+        <div class="panel-body">
+          <table class="highlight responsive-table">
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.production_quality_check.order') %></th>
+                <th><%= t('activerecord.attributes.production_quality_check.produced_quantity_quantity') %></th>
+                <th><%= t('activerecord.attributes.production_quality_check.status') %></th>
+                <th><%= t('activerecord.attributes.production_quality_check.machine') %></th>
+              </tr>
+            </thead>
+            <tbody class="workorder-search-element">
+              <% @product_workorder_by_quality_checks.each do |workorder| %>
+                <tr>
+                  <td><%= workorder.order.customized_number %></td>
+                  <td>
+                    <%= content_tag(:span, workorder.produced_quantity.to_i, class: "font-semibold") %> / <%= workorder.quantity.to_i %>
+                  </td>
+                  <td class="text-xs font-medium inline-block mt-3 p-2 uppercase rounded-full text-<%= workorder_status_to_color(workorder.status) %>-700 bg-<%= workorder_status_to_color(workorder.status) %>-200">
+                    <%= workorder.status %>
+                  </td>
+                   <td> <%= workorder&.machine&.name || 'N/A'%></td>
+                  <td>
+                    <%= link_to icon('fact_check'), quality_control_quality_check_report_workorder_path(selected_product_id: @selected_product, selected_workorder_id: workorder.id), class: 'btn-floating btn-small' %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table> 
+        </div>
+      <% else %>
+        <strong class="text-gray-500 flex items-center justify-center text-center mt-10 text-xl "><%= t('.please_select_item') %></strong>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+

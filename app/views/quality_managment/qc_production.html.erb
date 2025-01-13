@@ -3,9 +3,6 @@
   <%= bc_link t('.qc_production') %>
 <% end %>
 <%= render 'tabs_header' %>
-  <%= render 'partials/pages_toggle', 
-             paths: [quality_control_qc_production_path, quality_control_charts_production_path], 
-             icons: ['backup_table', 'insert_chart_outlined'] %>
 
 <div class="panel mt-4">
   <div class="panel-body md:grid-cols-2 lg-grid-cols-2 grid grid-cols-1 gap-4">
@@ -42,7 +39,7 @@
         </div>
         <% if machine.workorders.any? %>
           <div class="m-auto mt-2 w-fit row-span-2 mb-2">
-            <%= link_to icon('checklist'), quality_details_machine_details_path(machine), class: "btn-floatin btn"  %>
+            <%= link_to icon('add_moderator', 'left') + t('.add_quality_check'), quality_details_machine_details_path(machine), class: "btn-floatin btn"  %>
           </div>
         <% end %>
       </div>

@@ -1,0 +1,116 @@
+<%= turbo_frame_tag 'quality_check_report_transaction' do %>
+  <% if @quality_defect %>
+    <div class="panel-heading">
+      <h4><%= t('.report_of') + @quality_defect.name %></h4>
+    </div>
+    <% if @quality_defect.quality_defect_type == "conformity" %>
+      <ul class="tabs overflow-hidden">
+        <li class="tab w-1/3">
+          <a class="active" href="#tab-liste"><%= icon('list', 'vertical-mid-align grey-text') %></a>
+        </li>
+        <li class="tab w-1/3">
+          <a href="#tab-chart-1"><%= icon('insert_chart', 'vertical-mid-align grey-text') %></a>
+        </li>
+        <li class="tab w-1/3">
+          <a href="#tab-chart-2"><%= icon('tune', 'vertical-mid-align grey-text') %> <%= icon('percent', 'vertical-mid-align grey-text') %></a>
+        </li>
+      </ul>
+    <% elsif @quality_defect.quality_defect_type == "value"%>
+      <ul class="tabs overflow-hidden">
+        <li class="tab w-1/4">
+          <a class="active" href="#tab-liste"><%= icon('list', 'vertical-mid-align grey-text') %></a>
+        </li>
+        <li class="tab w-1/4">
+          <a href="#tab-chart-3"><%= icon('legend_toggle', 'vertical-mid-align grey-text') %></a>
+        </li> 
+        <li class="tab w-1/4">
+          <a href="#tab-chart-1"><%= icon('insert_chart', 'vertical-mid-align grey-text') %></a>
+        </li>
+        <li class="tab w-1/4">
+          <a href="#tab-chart-2"><%= icon('tune', 'vertical-mid-align grey-text') %> <%= icon('percent', 'vertical-mid-align grey-text') %></a>
+        </li>
+      </ul>
+    <% end %>
+    <div class="panel-body">
+      <div id="tab-liste" class="tab-content">
+        <table class="highlight centered responsive-table">
+          <% if @quality_defect.quality_defect_type == "conformity" %>
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.report_quality_check.conformity') %></th>
+                <th><%= t('activerecord.attributes.report_quality_check.note') %></th>
+                <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+                <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @transaction.quality_checks.where(quality_defect_id: @quality_defect.id, control_type: '1', assigned: true).each do |qc| %>
+                <tr>
+                  <td class="uppercase font-bold <%= qc.conform ? 'text-green-500' : 'text-red-500' %>"><%= qc.conform %></td>
+                  <td><%= qc.note.present? ? qc.note : "N/A" %></td>
+                  <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
+                  <td><%= qc.user.full_name%></td>
+                </tr>
+              <% end %>
+            </tbody>
+          <% else %>
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.report_quality_check.value') %></th>
+                <th><%= t('activerecord.attributes.report_quality_check.date_time') %></th>
+                <th><%= t('activerecord.attributes.report_quality_check.user_name') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <%  @transaction.quality_checks.where(quality_defect_id: @quality_defect.id, control_type: '1', assigned: true).each do |qc| %>
+                <tr>
+                  <td class="uppercase font-bold <%= (@operation_quality_control&.v_min.present? && @operation_quality_control&.v_max.present? && (qc.value.to_f >= @operation_quality_control.v_min) && (qc.value.to_f <= @operation_quality_control.v_max)) ? 'text-green-500' : 'text-red-500' %>"><%= qc.value.to_f %></td>              <td><%= qc.dateTime.strftime("%Y-%m-%d")%> / <%= qc.dateTime.strftime("%H:%M:%S")%></td>
+                  <td><%= qc.user.full_name%></td>
+                </tr>
+              <% end %>
+            </tbody>
+          <% end %>
+        </table>
+      </div>
+      <%= render 'stock_chart' %>
+      <div class="mt-5">
+        <%= link_to t('.back'), quality_control_quality_check_report_transaction_path(selected_transaction_id: @transaction.id) %>
+      </div>
+    </div>
+  <% else %>
+    <div class="panel-heading">
+      <h4><%= t('.list_defaut_quality') %></h4>
+    </div>
+    <div class="panel-body">
+        <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th><%= t('activerecord.attributes.quality_check.defect_name') %></th>
+            <th><%= t('activerecord.attributes.production_quality_check.type') %></th>
+            <th><%= t('activerecord.attributes.production_quality_check.total') %></th>
+            <th><%= t('activerecord.attributes.production_quality_check.conform') %></th>
+            <th><%= t('activerecord.attributes.production_quality_check.no_conform') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @quality_defect_details_by_transaction.each do |defect| %>
+            <tr>
+              <td><%= defect[:name] %></td>
+              <td><%= defect[:defect_type] %></td>
+              <td><%= defect[:total_defect_check] %></td>
+              <td><%= defect[:conform_count] %></td>
+              <td><%= defect[:no_conform_count] %></td>
+              <td>
+                <%= link_to icon('visibility'), quality_control_quality_check_report_transaction_path(selected_quality_defect: defect[:name], selected_transaction_id: @transaction.id), class: 'btn-floating btn-small' %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+      <div class="mt-5">
+        <%= link_to t('.back'), request.referer %>
+      </div>
+    </div>
+  <% end %>
+<% end %>
+ 

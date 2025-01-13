@@ -373,6 +373,15 @@ de:
         unit_weight_with_unit: Gewichtseinheit (in g)
         user: Benutzer
         wastes: Abfall
+      production_quality_check:
+        conform: Konforme Menge
+        machine: Maschine
+        no_conform: Nicht konforme Menge
+        order: Bestellinformation
+        produced_quantity_quantity: Produzierte Menge / Menge
+        status: Status
+        total: Gesamt
+        type: Kriterienart
       products:
         Type: Typ
         description: Beschreibung
@@ -396,6 +405,8 @@ de:
         product_warehouse: Produkt | Lager
         quantity_controlled: Mengengesteuert
         total_operations: Gesamtoperationen
+      quality_check:
+        defect_name: Name des Qualitätsmangels
       quality_defect:
         quality_defect_types:
           conformity: Konform / Nicht konform
@@ -409,6 +420,8 @@ de:
         date_time: Datum / Time
         note: Notiz
         user_name: Benutzername
+        v_max: Wert Max.
+        v_min: Wert Min.
         value: Wert
       sensor:
         all_parts_count: Letzter Wert aller Teile
@@ -464,6 +477,7 @@ de:
         machine: Maschine / Station
         number: Nummer
       transaction:
+        batch_no: Batch Nummer
         created_at: Eintrittsdatum
         expired_on: Abgelaufen am
         inbound_quantity: Wareneingang / Empfang
@@ -1056,7 +1070,6 @@ de:
         edit: Bearbeiten
         index: Artikelkategorien
         new: Neu
-      production_control_criteria: Kriterien der Produktionskontrolle
       productions:
         index: Produktionen
       products:
@@ -1086,7 +1099,6 @@ de:
         index: Positionen / Schichten
       smart_planner:
         index: Intelligenter Planer
-      stocks_control_criteria: Kriterien für die Kontrolle der Bestände
       suppliers:
         index: Lieferanten
       system_locks:
@@ -3670,31 +3682,6 @@ de:
       your_order: Ihre Bestellung
   printed_by_type: Verbunden mit
   quality_managment:
-    charts_production:
-      confirmitie_rate: Konfirmationsrate
-      conformities: Konformitäten
-      control_criteria: Kontrollkriterien
-      control_performed: Durchgeführte Kontrolle
-      list_of_products: Liste der Produkte
-      no_products_with_quality_defects_in_production: Keine Produkte mit Qualitätsmängeln in der Produktion
-      non_conformitie_rate: Nichtkonformitätsrate
-      non_conformities: Nicht-Konformitäten
-      product: Produkt
-      unknown_criteria: Unbekannte Kriterien
-      unknown_product: Unbekanntes Produkt
-    charts_stocks:
-      confirmitie_rate: Konfirmationsrate
-      conformities: Konformitäten
-      control_criteria: Kontrollkriterien
-      control_performed: Durchgeführte Kontrolle
-      list_of_products: Liste der Produkte
-      no_products_with_quality_defects_in_stock: No products with quality defects in stock
-      non_conformitie_rate: Nichtkonformitätsrate
-      non_conformities: Nicht-Konformitäten
-      product: Produkt
-      stocks_control_criteria: Kontrollkriterien für Bestände
-      unknown_criteria: Unbekannte Kriterien
-      unknown_product: Unbekanntes Produkt
     machine_details:
       in_production: In der Produktion
       pending: Anhängig
@@ -3702,12 +3689,8 @@ de:
       tooltip:
         already_produced: Bereits produziert
         ordered_quantity: Bestellte Menge
-    prod_chart:
-      back: Zurück
-      conform: Konform
-      no_data: Keine Daten
-      non_conform: Nicht konform
-      production_charts: Produktionsdiagramme
+    production_chart:
+      no_data: No data
     production_workorder:
       all_part: Alle Teile
       back: Zurück
@@ -3716,15 +3699,25 @@ de:
         view_attached_file: Angehängte Datei anzeigen
       total: Insgesamt
     qc_production:
+      add_quality_check: Qualitätskontrolle hinzufügen
       no_workorders: Keine Arbeitsaufträge
       qc_production: Qualitätskontrolle Produktion
     qc_stock:
+      add_quality_check: Qualitätskontrolle hinzufügen
       no_products: Keine Produkte
       qc_stock: Qualitätskontrolle der Bestände
       transcations: Übergänge
     quality_check_report:
       back: Zurück
       panel_heading: Überschrift des Panels
+    quality_check_report_transaction:
+      back: Zurück
+      list_defaut_quality: Liste der Qualitätsmängel
+      report_of: 'Bericht von '
+    quality_check_report_workorder:
+      back: Zurück
+      list_defaut_quality: Liste der Qualitätsmängel
+      report_of: 'Bericht von '
     quality_control_stock_form:
       all_part: Alle Teile
       back: Zurück
@@ -3735,11 +3728,7 @@ de:
       total: Insgesamt
       transaction: Transaktion
     stock_chart:
-      back: Zurück
-      conform: Konform
       no_data: Keine Daten
-      non_conform: Nicht konform
-      stock_charts: Lagerkarten
     stock_new_quality_control:
       quality_control_warehouse: Lager für Qualitätskontrolle
     stock_quality_check_report:
@@ -3748,6 +3737,18 @@ de:
     tabs_header:
       quality_production: Qualität der Produktion
       quality_stock: Qualitätsbestand
+    transaction_quality_check_report_product:
+      choose_article: Einen Artikel auswählen
+      liste_transaction: Liste der zugehörigen Transaktionen
+      please_select_item: Bitte wählen Sie einen Artikel aus
+      qc_stock: Lagerqualitätskontrolle
+      qc_stock_report: Bericht zur Lagerqualitätskontrolle
+    workorder_quality_check_report_product:
+      choose_article: Einen Artikel auswählen
+      liste_workorder: Liste der zugehörigen Arbeitsaufträge
+      please_select_item: Bitte wählen Sie einen Artikel aus
+      qc_production: Produktionsqualitätskontrolle
+      qc_production_report: Bericht zur Produktionsqualitätskontrolle
   quantity_cannot_exceed_batch_quantity: Menge kann Chargenmenge nicht überschreiten (%{batch_quantity})
   quantity_cannot_exceed_remaining_quantity: Menge kann Restmenge nicht überschreiten (%{remaining_quantity})
   required_quantity: Erforderliche Menge

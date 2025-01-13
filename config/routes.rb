@@ -390,6 +390,10 @@ Rails.application.routes.draw do
       namespace :quality_control do
         get 'qc_production'
         get 'qc_stock'
+        get 'workorder_quality_check_report_product'
+        get 'transaction_quality_check_report_product'
+        get 'quality_check_report_workorder'
+        get 'quality_check_report_transaction'
         get 'charts_production'
         get 'charts_stocks'
       end

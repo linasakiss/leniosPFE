@@ -1,0 +1,74 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('.qc_stock'), quality_control_qc_stock_path %>
+  <%= bc_link t('.qc_stock_report') %>
+<% end %>
+
+<%= render 'tabs_header' %>
+
+<div class="flex">
+  <div class="panel mr-3">
+    <div class="panel-heading">
+      <h4><%= t('.choose_article') %></h4>
+    </div>
+    <div class="panel-body" style="overflow:auto;height:68vh;width:27vh;">
+      <ul class="highlight responsive-table">
+        <% @products.each do |product| %>
+          <% is_selected = @selected_product&.id == product.id %>
+          <li class="<%= is_selected ? 'bg-blue-200' : 'hover:bg-gray-200' %> block p-4 border-b border-gray-300">
+            <%= link_to quality_control_transaction_quality_check_report_product_path(selected_product_id: product.id), class: "w-full h-full block" do %>
+              <strong class="text-secondary"><%= product.name %></strong><br>
+              <small class="text-gray-400"><%= product.reference %></small>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+  <div class="panel w-full" id="transactions-list">
+    <%= turbo_frame_tag 'quality_check_report_transaction' do %>
+      <% if @selected_product %>
+        <div class="panel-heading">
+          <h4><%= t('.liste_transaction') %> <%= @selected_product.name %></h4>
+          <div class="action-box">
+            <a class="btn-floating waves-effect waves-light print:hidden" onclick="toggle('search-transactions')"><i class="material-icons">search</i></a>
+          </div>
+          <div class="input-field search-transactions hide">
+            <i class="material-icons prefix">search</i>
+            <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'transactions-list', 'transaction-search-element')", autocomplete: "off" } %>
+            <%= label_tag :search %>
+          </div>
+        </div>
+        <div class="panel-body">
+          <table class="highlight responsive-table">
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.transaction.batch_no') %></th>
+                <th><%= t('activerecord.attributes.transaction.warehouse') %></th>
+                <th><%= t('activerecord.attributes.transaction.created_at') %></th>
+                <th><%= t('activerecord.attributes.transaction.type') %></th>
+                <th><%= t('activerecord.attributes.transaction.quantity') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @product_transaction_by_quality_checks.each do |transaction| %>
+                <tr class="transaction-search-element">
+                  <td><%= transaction.batch&.number || 'N/A'%></td>
+                  <td><%= transaction.warehouse.name %></td>
+                  <td><%= l(transaction.date, format: :short, default: '--') %></td>
+                  <td><%= transaction_type_icon(transaction.transaction_type)%></td>
+                  <td><%= formatted_number transaction.quantity %></td>
+                  <td>
+                    <%= link_to icon('fact_check'), quality_control_quality_check_report_transaction_path(selected_product_id: @selected_product, selected_transaction_id: transaction.id), class: 'btn-floating btn-small' %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <strong class="text-gray-500 flex items-center justify-center text-center mt-10 text-xl "><%= t('.please_select_item') %></strong>
+      <% end %>
+    <% end %>
+  </div>
+</div>

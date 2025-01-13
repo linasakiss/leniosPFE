@@ -1,5 +1,8 @@
 module QualityManagment
   class QualityControlController < QualityManagmentController
+    before_action :set_quality_defect, only: %i[quality_check_report_workorder quality_check_report_transaction]
+    before_action :set_operation_quality_control, only: %i[quality_check_report_workorder quality_check_report_transaction]
+
     def qc_production
       @machines = Machine.undeleted_machine.order(name: :asc).all
       render 'qc_production'
@@ -10,110 +13,100 @@ module QualityManagment
       render 'qc_stock'
     end
 
-    def charts_production
-      @products = load_products('Workorder')
-      @products.each { |product| calculate_quality_data(product, 'Workorder') }
+    def workorder_quality_check_report_product
+      @products = load_products('Workorder', control_type: '1', assigned: true)
+      @selected_product = Product.find_by(id: params[:selected_product_id])
+      @product_workorder_by_quality_checks = fetch_quality_checks('Workorder', @selected_product)
     end
 
-    def prod_chart
-      load_chart_data('Workorder')
-    end
+    def quality_check_report_workorder
+      @workorder = fetch_entity_with_checks(Workorder, params[:selected_workorder_id])
+      @quality_defect_details_by_workorder = generate_quality_defect_details(@workorder)
 
-    def charts_stocks
-      @products = load_products('Transaction')
-      @products.each { |product| calculate_quality_data(product, 'Transaction') }
-    end
+      if @quality_defect&.quality_defect_type == 'value'
+        v_min = @operation_quality_control&.v_min
+        v_max = @operation_quality_control&.v_max
 
-    def stock_chart
-      load_chart_data('Transaction')
-    end
-
-    def load_products(checkable_type)
-      product_ids = QualityCheck.where(checkable_type: checkable_type).distinct.pluck(:product_id)
-      Product.where(id: product_ids)
-    end
-
-    def load_chart_data(checkable_type)
-      @product = Product.find(params[:product_id])
-      all_checks = QualityCheck.where(checkable_type: checkable_type, product_id: @product.id)
-      product_defects = QualityDefect.where(id: all_checks.distinct.pluck(:quality_defect_id))
-      initialize_totals
-      @quality_data = product_defects.map do |defect|
-        quality_data = defect.calculate_quality_checks_with_filtered_checks(all_checks, checkable_type)
-        operation_quality_control = OperationQualityControl.find_by(quality_defect_id: defect.id)
-        update_totals(quality_data)
-        {
-          name: defect.name,
-          conform_quantity: quality_data[:conform_checks],
-          non_conform_quantity: quality_data[:non_conform_checks],
-          conform_rate: calculate_rate(quality_data[:conform_checks], quality_data[:total_checks]),
-          non_conform_rate: calculate_rate(quality_data[:non_conform_checks], quality_data[:total_checks]),
-          defect_values: defect_values(defect, all_checks),
-          v_min: operation_quality_control&.v_min,
-          v_max: operation_quality_control&.v_max
-        }
+        @chart_data_2 = @workorder.quality_checks.where(quality_defect_id: @quality_defect.id, control_type: '1', assigned: true).map do |check|
+          {
+            date: check.dateTime.strftime('%Y-%m-%d %H:%M:%S'), # Date pour l'axe des x
+            value: check.value.to_f, # Valeur pour le défaut
+            v_min: v_min,
+            v_max: v_max
+          }
+        end
       end
-      total_checks = @total_conform_checks + @total_non_conform_checks
-      @conform_checks_rate = calculate_rate(@total_conform_checks, total_checks)
-      @non_conform_checks_rate = calculate_rate(@total_non_conform_checks, total_checks)
+
+      return unless @quality_defect
+
+      selected_defect_details = @quality_defect_details_by_workorder.find do |detail|
+        detail[:name] == @quality_defect.name
+      end
+
+      return unless selected_defect_details
+
+      @chart_data = {
+        'Conformes' => selected_defect_details[:conform_count],
+        'Non conformes' => selected_defect_details[:no_conform_count]
+      }
+
+      @selected_defect_chart_data = [
+        { name: 'Conforme', data: { @quality_defect.name => selected_defect_details[:conform_rate] } },
+        { name: 'Non-Conforme', data: { @quality_defect.name => selected_defect_details[:no_conform_rate] } }
+      ]
     end
 
-    def initialize_totals
-      @total_conform_checks = 0
-      @total_non_conform_checks = 0
+    def transaction_quality_check_report_product
+      @products = load_products('Transaction', control_type: '1', assigned: true)
+      @selected_product = Product.find_by(id: params[:selected_product_id])
+      @product_transaction_by_quality_checks = fetch_quality_checks('Transaction', @selected_product)
     end
 
-    def update_totals(quality_data)
-      @total_conform_checks += quality_data[:conform_checks]
-      @total_non_conform_checks += quality_data[:non_conform_checks]
+    def quality_check_report_transaction
+      @transaction = fetch_entity_with_checks(Transaction, params[:selected_transaction_id])
+      @quality_defect_details_by_transaction = generate_quality_defect_details(@transaction)
+
+      if @quality_defect&.quality_defect_type == 'value'
+        v_min = @operation_quality_control&.v_min
+        v_max = @operation_quality_control&.v_max
+
+        @chart_data_2 = @transaction.quality_checks.where(quality_defect_id: @quality_defect.id, control_type: '1', assigned: true).map do |check|
+          {
+            date: check.dateTime.strftime('%Y-%m-%d %H:%M:%S'), # Date pour l'axe des x
+            value: check.value.to_f, # Valeur pour le défaut
+            v_min: v_min,
+            v_max: v_max
+          }
+        end
+      end
+
+      return unless @quality_defect
+
+      selected_defect_details = @quality_defect_details_by_transaction.find do |detail|
+        detail[:name] == @quality_defect.name
+      end
+
+      return unless selected_defect_details
+
+      @chart_data = {
+        'Conformes' => selected_defect_details[:conform_count],
+        'Non conformes' => selected_defect_details[:no_conform_count]
+      }
+
+      @selected_defect_chart_data = [
+        { name: 'Conforme', data: { @quality_defect.name => selected_defect_details[:conform_rate] } },
+        { name: 'Non-Conforme', data: { @quality_defect.name => selected_defect_details[:no_conform_rate] } }
+      ]
     end
 
-    def defect_values(defect, all_checks)
-      defect.quality_defect_type == 'value' ? all_checks.where(quality_defect_id: defect.id).pluck(:value) : []
+    def load_products(checkable_type, control_type: nil, assigned: nil)
+      filters = { checkable_type: checkable_type, control_type: control_type, assigned: assigned }.compact
+      product_ids = QualityCheck.where(filters).distinct.pluck(:product_id)
+      Product.where(id: product_ids)
     end
 
     def calculate_rate(part, total)
       total.positive? ? (part.to_f * 100 / total.to_f).round(2) : 0
-    end
-
-    def calculate_quality_data(product, checkable_type)
-      all_checks = QualityCheck.where(checkable_type: checkable_type, product_id: product.id)
-      product_defects = QualityDefect.where(id: all_checks.distinct.pluck(:quality_defect_id))
-      initialize_totals
-      product_defects.each do |defect|
-        quality_data = defect.calculate_quality_checks_with_filtered_checks(all_checks, checkable_type)
-        update_totals(quality_data)
-        define_defect_methods(defect, quality_data)
-      end
-      define_product_methods(product, product_defects)
-    end
-
-    def define_defect_methods(defect, quality_data)
-      define_methods(defect, {
-                       total_checks: quality_data[:total_checks],
-                       conform_quantity: quality_data[:conform_checks],
-                       non_conform_quantity: quality_data[:non_conform_checks],
-                       non_conformity_rate: calculate_rate(quality_data[:non_conform_checks], quality_data[:total_checks]),
-                       conformity_rate: calculate_rate(quality_data[:conform_checks], quality_data[:total_checks])
-                     })
-    end
-
-    def define_product_methods(product, product_defects)
-      total_checks = @total_conform_checks + @total_non_conform_checks
-      define_methods(product, {
-                       total_checks: total_checks,
-                       total_conform_checks: @total_conform_checks,
-                       total_non_conform_checks: @total_non_conform_checks,
-                       conform_checks_rate: calculate_rate(@total_conform_checks, total_checks),
-                       non_conform_checks_rate: calculate_rate(@total_non_conform_checks, total_checks),
-                       quality_defects: product_defects
-                     })
-    end
-
-    def define_methods(obj, methods_hash)
-      methods_hash.each do |method_name, value|
-        obj.define_singleton_method(method_name) { value }
-      end
     end
 
     def machine_details
@@ -225,6 +218,66 @@ module QualityManagment
 
     def quality_check_params
       params.require(:quality_check).permit(:note, :value, :conform, :machine_id, :product_id, :quality_defect_id, :user_id, :operation_id, :checkable_type, :checkable_id, :control_type)
+    end
+
+    private
+
+    def set_quality_defect
+      @quality_defect = QualityDefect.find_by(name: params[:quality_defect_name] || params[:selected_quality_defect])
+    end
+
+    def set_operation_quality_control
+      @operation_quality_control = OperationQualityControl.find_by(quality_defect_id: @quality_defect&.id)
+    end
+
+    def fetch_quality_checks(checkable_type, product)
+      checkable_type.constantize.includes(:quality_checks).where(
+        quality_checks: {
+          product_id: product,
+          checkable_type: checkable_type,
+          control_type: '1',
+          assigned: true
+        }
+      ).distinct
+    end
+
+    def fetch_entity_with_checks(entity_class, entity_id)
+      entity_class.includes(:quality_checks).where(quality_checks: { control_type: '1', checkable_type: entity_class.name, assigned: true }).find_by(id: entity_id)
+    end
+
+    def generate_quality_defect_details(entity)
+      return [] unless entity
+
+      v_min = @operation_quality_control&.v_min
+      v_max = @operation_quality_control&.v_max
+
+      entity.quality_checks.group_by { |qc| qc.quality_defect.name }.map do |name, checks|
+        defect_type = checks.first.quality_defect&.quality_defect_type
+
+        total_defect_check = checks.size
+        conform_count = 0
+        no_conform_count = 0
+
+        checks.each do |check|
+          if defect_type == 'conformity'
+            check.conform ? conform_count += 1 : no_conform_count += 1
+          elsif v_min && v_max
+            v_min <= check.value && check.value <= v_max ? conform_count += 1 : no_conform_count += 1
+          else
+            no_conform_count += 1
+          end
+        end
+
+        {
+          name: name,
+          defect_type: defect_type,
+          total_defect_check: total_defect_check,
+          conform_count: conform_count,
+          no_conform_count: no_conform_count,
+          conform_rate: calculate_rate(conform_count, total_defect_check),
+          no_conform_rate: calculate_rate(no_conform_count, total_defect_check)
+        }
+      end
     end
   end
 end

@@ -373,6 +373,15 @@ en:
         unit_weight_with_unit: unit weight (in g)
         user: Operator
         wastes: Design / Global / Machine waste
+      production_quality_check:
+        conform: Conform Qty
+        machine: Machine
+        no_conform: No Conform Qty
+        order: Order Info.
+        produced_quantity_quantity: Produced Qty / Qty
+        status: Status
+        total: Total
+        type: Criteria type
       products:
         Type: Type
         description: Description
@@ -396,6 +405,8 @@ en:
         product_warehouse: Product | Warehouse
         quantity_controlled: Quantity controlled
         total_operations: Total operations
+      quality_check:
+        defect_name: Quality defect name
       quality_defect:
         quality_defect_types:
           conformity: Conform / Non conform
@@ -409,6 +420,8 @@ en:
         date_time: Date / Time
         note: Note
         user_name: User name
+        v_max: Valur Max.
+        v_min: Valur Min.
         value: Value
       sensor:
         all_parts_count: Last All Parts Value
@@ -464,6 +477,7 @@ en:
         machine: Machine / station
         number: Number
       transaction:
+        batch_no: Batch number
         created_at: Entry Date
         expired_on: Expired On
         inbound_quantity: Entrance / Reception
@@ -1056,7 +1070,6 @@ en:
         edit: Edit
         index: Item Categories
         new: New
-      production_control_criteria: Production control criteria
       productions:
         index: Productions
       products:
@@ -1086,7 +1099,6 @@ en:
         index: Positions / Shifts
       smart_planner:
         index: Smart Planner
-      stocks_control_criteria: Stocks control criteria
       suppliers:
         index: Suppliers
       system_locks:
@@ -3670,31 +3682,6 @@ en:
       your_order: Your order
   printed_by_type: Associated to
   quality_managment:
-    charts_production:
-      confirmitie_rate: Confirmitie rate
-      conformities: Conformities
-      control_criteria: Control criteria
-      control_performed: Control performed
-      list_of_products: List of products
-      no_products_with_quality_defects_in_production: No products with quality defects in production
-      non_conformitie_rate: Non conformitie rate
-      non_conformities: Non conformities
-      product: Product
-      unknown_criteria: Unknown criteria
-      unknown_product: Unknown product
-    charts_stocks:
-      confirmitie_rate: Confirmitie rate
-      conformities: Conformities
-      control_criteria: Control criteria
-      control_performed: Control performed
-      list_of_products: List of products
-      no_products_with_quality_defects_in_stock: No products with quality defects in stock
-      non_conformitie_rate: Non conformitie rate
-      non_conformities: Non conformities
-      product: Product
-      stocks_control_criteria: Stocks control criteria
-      unknown_criteria: Unknown criteria
-      unknown_product: Unknown product
     machine_details:
       in_production: In production
       pending: Pending
@@ -3702,12 +3689,8 @@ en:
       tooltip:
         already_produced: Already produced
         ordered_quantity: Ordered quantity
-    prod_chart:
-      back: Back
-      conform: Conform
+    production_chart:
       no_data: No data
-      non_conform: Non conform
-      production_charts: Production charts
     production_workorder:
       all_part: All parts
       back: Back
@@ -3716,15 +3699,25 @@ en:
         view_attached_file: View attached file
       total: Total
     qc_production:
+      add_quality_check: Add Quality control
       no_workorders: No workorders for this machine
       qc_production: Production Quality Control
     qc_stock:
+      add_quality_check: Add Quality control
       no_products: No products for this warehouse
       qc_stock: Stock Quality Control
       transcations: transaction(s)
     quality_check_report:
       back: Back
       panel_heading: Panel heading
+    quality_check_report_transaction:
+      back: Back
+      list_defaut_quality: List of Quality defects
+      report_of: 'Report of '
+    quality_check_report_workorder:
+      back: Back
+      list_defaut_quality: List of Quality defects
+      report_of: 'Report of '
     quality_control_stock_form:
       all_part: All parts
       back: Back
@@ -3735,11 +3728,7 @@ en:
       total: Total
       transaction: Transaction
     stock_chart:
-      back: Back
-      conform: Conform
       no_data: No data
-      non_conform: Non conform
-      stock_charts: Stock charts
     stock_new_quality_control:
       quality_control_warehouse: Quality control warehouse
     stock_quality_check_report:
@@ -3748,6 +3737,18 @@ en:
     tabs_header:
       quality_production: Production Quality
       quality_stock: Stock Quality
+    transaction_quality_check_report_product:
+      choose_article: Choose An Item
+      liste_transaction: Liste of transactions Related to
+      please_select_item: Please select an item
+      qc_stock: Stock Quality Control
+      qc_stock_report: Stock Quality Control Report
+    workorder_quality_check_report_product:
+      choose_article: Choose An Item
+      liste_workorder: Liste of workorders Related to
+      please_select_item: Please select an item
+      qc_production: Production Quality Control
+      qc_production_report: Production Quality Control Report
   quantity_cannot_exceed_batch_quantity: Quantity cannot exceed batch quantity (%{batch_quantity})
   quantity_cannot_exceed_remaining_quantity: Quantity cannot exceed remaining quantity (%{remaining_quantity})
   required_quantity: Required quantity

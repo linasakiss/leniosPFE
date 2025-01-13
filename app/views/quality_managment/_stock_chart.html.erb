@@ -1,0 +1,20 @@
+<div id="tab-chart-1" class="tab-content">
+  <%= column_chart @chart_data, height: "400px", colors: ["#4CAF50", "#F44336"], messages: { empty: t('.no_data') } %>
+</div>
+<div id="tab-chart-2" class="tab-content">
+  <%= bar_chart @selected_defect_chart_data, suffix: "%", height: "400px", stacked: true, colors: ['#4CAF50', '#F44336'], messages: { empty: t('.no_data') }, download: { filename: 'selected_defect_chart' }, id: 'selected_defect_chart'%>
+</div>
+<div id="tab-chart-3" class="tab-content">
+  <% if @quality_defect.quality_defect_type == "value" %>
+    <%= line_chart [
+      { name: t('activerecord.attributes.report_quality_check.value'), data: @chart_data_2.map { |d| [d[:date], d[:value]] } },
+      { name: t('activerecord.attributes.report_quality_check.v_min'), data: @chart_data_2.map { |d| [d[:date], d[:v_min]] } },
+      { name: t('activerecord.attributes.report_quality_check.v_max'), data: @chart_data_2.map { |d| [d[:date], d[:v_max]] } }
+    ],
+    xtitle: t('activerecord.attributes.report_quality_check.date_time'),
+    ytitle: t('activerecord.attributes.report_quality_check.value'),
+    points: true,
+    height: "500px",
+    colors: ["blue", "red", "green"], messages: { empty: t('.no_data') } %> <!-- Définir les couleurs ici -->
+  <% end %>
+</div>
