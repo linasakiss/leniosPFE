@@ -50,7 +50,7 @@ class WarehouseQuantityPdf < Prawn::Document
     end
     @warehouses_products.each do |warehouse_product|
       if warehouse_product.quantity.positive?
-        @d << [warehouse_product.product.reference, warehouse_product.product.name, warehouse_product.warehouse.parent&.name || 'NAN', warehouse_product.warehouse.name, warehouse_product.warehouse.id, warehouse_product.product.quantity]
+        @d << [warehouse_product.product.reference, warehouse_product.product.name, warehouse_product.warehouse.parent&.name || 'NAN', warehouse_product.warehouse.name, warehouse_product.warehouse.id, warehouse_product.quantity]
       end
     end
     move_down 200

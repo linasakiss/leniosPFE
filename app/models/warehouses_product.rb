@@ -24,7 +24,7 @@ class WarehousesProduct < ApplicationRecord
       [I18n.t('activerecord.pdfs.warehouse_products_pdf.warehouse_id'), warehouse.id],
       [I18n.t('activerecord.pdfs.warehouse_products_pdf.warehouse_name'), warehouse.name],
       [I18n.t('activerecord.pdfs.warehouse_products_pdf.warehouse_parent_name'), warehouse.parent&.name],
-      [I18n.t('activerecord.pdfs.warehouse_products_pdf.quantity'), product.quantity]
+      [I18n.t('activerecord.pdfs.warehouse_products_pdf.quantity'), quantity]
     ]
   end
 end
