@@ -1080,7 +1080,6 @@ pt:
         edit: Editar
         index: Categorias de itens
         new: Novo
-      production_control_criteria: Critérios de controlo da produção
       production_cost:
         production_cost: Custo de produção
       productions:
