@@ -105,7 +105,7 @@ class Machine < ApplicationRecord
     end
 
     if current_company.energy_data_unit == 'kWh'
-      sorted_energy_datapoints = sorted_energy_datapoints.transform_values do |values|
+      sorted_energy_datapoints = sorted_energy_datapoints&.transform_values do |values|
         values.map { |value| [value[0], value[1] / 1000.0, 'kWh'] }
       end
     end

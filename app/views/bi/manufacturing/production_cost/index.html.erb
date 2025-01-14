@@ -1,0 +1,16 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.production_cost.production_cost') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_production_cost_index_path, compare_feature: false %>
+<% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id, :id) %>
+<%= render 'main_report' %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').css('width', '95%');
+    $('.container').css('max-width', '2000px');
+  });
+</script>

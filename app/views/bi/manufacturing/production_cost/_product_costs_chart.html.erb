@@ -1,0 +1,18 @@
+<div class="col s12">  
+  <%= line_chart @unit_costs_by_product.map { |product, data| 
+        { name: product.name, data: data } 
+    },
+    title: t('.products_costs_report')+" per #{params[:grouping]}",
+    xtitle: t('.period'),
+    ytitle: t('.product_cost'),
+    download: true, 
+    prefix: @current_company.settings['default_currency'],
+    thousands: ",",
+    precision: 3,
+    empty: "No data",
+    library: { backgroundColor: "#f5f5f5"},
+    legend: "bottom",
+    download: {filename: "product cost variation per #{params[:grouping]}"} 
+  %>
+
+</div>

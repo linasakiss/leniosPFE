@@ -129,14 +129,14 @@
                   <%= @production.operator_allocations_cost&.round(2) %> 
                   <%= @current_company.settings['default_currency'] %>
                 </p>
-                <p id="labor-cost-details" class="hidden text-gray-300 text-sm">
+                <p id="labor-cost-details" class="hidden text-sm text-blue-900 dark:text-white font-semibold">
                 <% if @production.operator_allocations.any? %>
                   <%@production.operator_allocations.each_with_index do |op_alloc, index|%>
                    <% if index != 0 %> + <% end %> 
                       <%= op_alloc.calculate_cost || 0 %> (<%= op_alloc.operator&.full_name %>)
                    <%end%>
                 <% else %>
-                  <%= t('.Unknown Operator') %>
+                  <%= t('.no_operator_assigned') %>
                 <%end%>
                 </p>  
               </div>

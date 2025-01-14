@@ -474,6 +474,7 @@ Rails.application.routes.draw do
       end
 
       namespace :manufacturing do
+        resources :production_cost, only: [:index]
         resources :products, only: [:index] do
           collection do
             get 'semi_finished'
@@ -507,7 +508,6 @@ Rails.application.routes.draw do
           end
           member { get :quality_defects }
         end
-
         resources :energy do
           collection do
             get :general_counter_energy, controller: :energy

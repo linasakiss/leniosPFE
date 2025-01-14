@@ -543,18 +543,28 @@ fr:
         unit: Unité
       workorder:
         client: Client
+        cost: Coût
+        due_date: date d'échéance
         duedate: date
         estimated_finish_datetime: Date fin. est.
         estimated_remaining_duration: Durée est.
         machine: Ligne / Station
+        name: Nom
         number: Numéro
         planned_quantity: Qté. planifiée
         produced_quantity: Quantitée produite
         product: Article
+        production:
+          count: Somme
         quantity: Qté.
         quantity_in_stock: Qté. en stock
         quantity_produced_in_stock: Quantité produite en stock
         quantity_to_produce: Qté. à produire
+        status: Status
+        total:
+          cost: Coût
+      workorders:
+        count: Décompte des ordres de fabrication
         status: Statut
     errors:
       model:
@@ -1070,6 +1080,9 @@ fr:
         edit: Modifier
         index: Catégories D'articles
         new: Nouveau
+      production_control_criteria: Critères de contrôle de la production
+      production_cost:
+        production_cost: Coût de production
       productions:
         index: Productions
       products:
@@ -2136,6 +2149,19 @@ fr:
           categories_link: Vers la gestion des catégories
           no_final_product_categories: Vous n'avez pas encore ajouter des categories (produits finis).
           products_categories_percentage: Qté des articles conforme produits par catégorie (en %)
+      production_cost:
+        main_report:
+          Day: Day
+          Week: Week
+          grouping: Groupement
+          month: Month
+          no_data: Pas de données
+          select_time_interval: Sélectionner l'intervalle de temps
+          workorders_cost: coût de l'ordre de fabrication
+        product_costs_chart:
+          period: Période
+          product_cost: Coût du produit
+          products_costs_report: Rapport sur les coûts des produits
       products:
         index:
           all_machines: Toutes les Machines
@@ -2193,6 +2219,7 @@ fr:
           ooe: TRG
           operations: Opérations
           product_categories: Catégorie/Famille d'articles
+          production_cost: Coût de production
           products: Articles finis
           quality: Qualité
           semi_finished: Semi finis
@@ -3050,6 +3077,7 @@ fr:
         machine_cost: Coût de la machine
         machine_hour_cost: Coût de l'heure machine
         machine_panel: Équipe / Temps Opératoire
+        no_operator_assigned: Aucun opérateur n'a été désigné
         non_valide: Invalide
         panel_heading: Rapport de Production
         performances_panel: Performances
@@ -3311,6 +3339,7 @@ fr:
         machine_cost: Coût de la machine
         machine_hour_cost: Coût de l'heure machine
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
+        no_operator_assigned: Aucun opérateur n'a été désigné
         nothing_consumed: Rien de consommé
         production_cost: Coût de production
         productions: Productions

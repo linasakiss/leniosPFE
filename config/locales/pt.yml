@@ -531,7 +531,7 @@ pt:
         warehouse_areas: Zonas / Sub-Armazém
       waste:
         common: Matéria
-        cost: Cost
+        cost: do custo
         global: Produto / Máquina
         non_conformity: Produto não conforme
         product: Artigo
@@ -543,18 +543,28 @@ pt:
         unit: Unidade
       workorder:
         client: Cliente
+        cost: do custo
+        due_date: data de vencimento
         duedate: Atraso de entrega
         estimated_finish_datetime: Data final. é.
         estimated_remaining_duration: A duração é.
         machine: Linha / Estação
+        name: Nome
         number: Número
         planned_quantity: Qtd. planejado
         produced_quantity: Quantidade produzida
         product: Artigo
+        production:
+          count: Contagem
         quantity: Qtd.
         quantity_in_stock: Qtd. em estoque
         quantity_produced_in_stock: Quantidade produzida em stock
         quantity_to_produce: Qtd. para produzir
+        status: Status
+        total:
+          cost: do custo
+      workorders:
+        count: Contagem de ordens de trabalho
         status: Status
     errors:
       model:
@@ -1070,6 +1080,9 @@ pt:
         edit: Editar
         index: Categorias de itens
         new: Novo
+      production_control_criteria: Critérios de controlo da produção
+      production_cost:
+        production_cost: Custo de produção
       productions:
         index: Produções
       products:
@@ -2136,6 +2149,19 @@ pt:
           categories_link: Em direção ao gerenciamento de categorias
           no_final_product_categories: Você ainda não adicionou categorias (produtos acabados).
           products_categories_percentage: Qtde de itens em conformidade produzidos por categoria (em %)
+      production_cost:
+        main_report:
+          Day: Day
+          Week: Week
+          grouping: Agrupamento
+          month: Month
+          no_data: Sem dados
+          select_time_interval: Selecionar intervalo de tempo
+          workorders_cost: Custo das ordens de trabalho
+        product_costs_chart:
+          period: Período
+          product_cost: Custo do produto
+          products_costs_report: Relatório de custos de produtos
       products:
         index:
           all_machines: Todas as máquinas
@@ -2193,6 +2219,7 @@ pt:
           ooe: TRG
           operations: Operações
           product_categories: Categoria/Família de artigos
+          production_cost: Custo do produto
           products: Itens concluídos
           quality: Qualidade
           semi_finished: Semi acabado
@@ -3050,6 +3077,7 @@ pt:
         machine_cost: Custo da máquina
         machine_hour_cost: Custo hora-máquina
         machine_panel: Máquina / Operador / Equipe
+        no_operator_assigned: Nenhum operador atribuído
         non_valide: Não válido
         panel_heading: Nº do Relatório de Produção
         performances_panel: Desempenho
@@ -3311,6 +3339,7 @@ pt:
         machine_cost: Custo da máquina
         machine_hour_cost: Custo hora-máquina
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
+        no_operator_assigned: Nenhum operador atribuído
         nothing_consumed: Nada consumido
         production_cost: Custo de produção
         productions: Produções

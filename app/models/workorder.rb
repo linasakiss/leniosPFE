@@ -146,10 +146,8 @@ class Workorder < ApplicationRecord
     return result if params.nil?
 
     result = result.includes(:product, :machine, :user, :order, order: :customer).where('products.name ILIKE :search OR machines.name ILIKE :search OR users.firstname ILIKE :search OR users.lastname ILIKE :search OR customers.name ILIKE :search OR CAST(orders.number AS VARCHAR) ILIKE :search  ', search: "%#{params[:search]}%").references(:product, :machine, :user, :order) if params[:search].present?
-
-    result = result.includes(:order).where('orders.duedate >= ?', params[:since]) if params[:since]
-
-    result = result.includes(:order).where('orders.duedate <= ?', params[:till]) if params[:till]
+    result = result.joins(:order).where('orders.duedate >= ?', params[:since]) if params[:since]
+    result = result.joins(:order).where('orders.duedate <= ?', params[:till]) if params[:till]
 
     result = result.where(user_id: params[:user_id]) if params[:user_id]
 

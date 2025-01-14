@@ -543,18 +543,28 @@ de:
         unit: Einheit
       workorder:
         client: Client
+        cost: Kosten
+        due_date: Fälligkeitsdatum
         duedate: Lieferdatum
         estimated_finish_datetime: Geschätztes Enddatum
         estimated_remaining_duration: Geschätzte Dauer
         machine: Pro. Linie / Arbeitsstation
+        name: Name
         number: Nummer
         planned_quantity: Menge geplannt
         produced_quantity: Menge produziert
         product: Artikel
+        production:
+          count: zählen
         quantity: Menge
         quantity_in_stock: Menge auf Lager
         quantity_produced_in_stock: Produzierte Menge auf Lager
         quantity_to_produce: Zu produzierende Menge
+        status: Status
+        total:
+          cost: Kosten
+      workorders:
+        count: Contagem de ordens de trabalho
         status: Status
     errors:
       model:
@@ -1070,6 +1080,9 @@ de:
         edit: Bearbeiten
         index: Artikelkategorien
         new: Neu
+      production_control_criteria: Kriterien der Produktionskontrolle
+      production_cost:
+        production_cost: Produktionskosten
       productions:
         index: Produktionen
       products:
@@ -2136,6 +2149,19 @@ de:
           categories_link: Zu Kategorien
           no_final_product_categories: Sie haben noch keine Kategorien (Fertigprodukte) hinzugefügt.
           products_categories_percentage: Stückzahl der konformen Produkte nach Kategorien (in %)
+      production_cost:
+        main_report:
+          Day: Day
+          Week: Week
+          grouping: Gruppierung
+          month: Month
+          no_data: Keine Daten
+          select_time_interval: Zeitintervall wählen
+          workorders_cost: Kosten für Arbeitsaufträge
+        product_costs_chart:
+          period: Zeitraum
+          product_cost: Produktkosten
+          products_costs_report: Bericht über die Produktkosten
       products:
         index:
           all_machines: Alle Maschinen / Anlagen
@@ -2193,6 +2219,7 @@ de:
           ooe: OOE
           operations: Vorgänge
           product_categories: Produktkategorien
+          production_cost: Produktionskosten
           products: Produkte
           quality: Qualität
           semi_finished: Halbfabrikate
@@ -3050,6 +3077,7 @@ de:
         machine_cost: Arbeitskosten
         machine_hour_cost: maschinen stunden kosten
         machine_panel: Maschine / Bediener / Team
+        no_operator_assigned: Kein Bediener zugewiesen
         non_valide: Nicht valide
         panel_heading: Angaben zur Produktions-ID
         performances_panel: Leistung
@@ -3311,6 +3339,7 @@ de:
         machine_cost: Maschinenkosten
         machine_hour_cost: Kosten pro Maschinenstunde
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
+        no_operator_assigned: Kein Bediener zugewiesen
         nothing_consumed: Nichts verbraucht
         production_cost: Produktionskosten
         productions: Produktionen

@@ -543,18 +543,28 @@ en:
         unit: Unity
       workorder:
         client: Client
+        cost: Cost
+        due_date: Due date
         duedate: Duedate
         estimated_finish_datetime: End date. is.
         estimated_remaining_duration: Duration is.
         machine: Line / Station
+        name: Name
         number: Number
         planned_quantity: Qty. planned
         produced_quantity: Quantity produced
         product: Article
+        production:
+          count: Count
         quantity: Qty.
         quantity_in_stock: Qty. in stock
         quantity_produced_in_stock: Quantity produced in stock
         quantity_to_produce: Qty. to produce
+        status: Status
+        total:
+          cost: Cost
+      workorders:
+        count: Workorders Count
         status: Status
     errors:
       model:
@@ -1070,6 +1080,9 @@ en:
         edit: Edit
         index: Item Categories
         new: New
+      production_control_criteria: Production control criteria
+      production_cost:
+        production_cost: Production cost
       productions:
         index: Productions
       products:
@@ -2136,6 +2149,19 @@ en:
           categories_link: Towards category management
           no_final_product_categories: You have not yet added categories (finished products).
           products_categories_percentage: Qty of compliant items produced by category (in %)
+      production_cost:
+        main_report:
+          Day: Day
+          Week: Week
+          grouping: Grouping
+          month: Month
+          no_data: No data
+          select_time_interval: Select time interval
+          workorders_cost: Workorders cost
+        product_costs_chart:
+          period: Period
+          product_cost: Product cost
+          products_costs_report: Products unit cost report
       products:
         index:
           all_machines: All Machines
@@ -2193,6 +2219,7 @@ en:
           ooe: OOE
           operations: Operations
           product_categories: Category/Family of articles
+          production_cost: Production cost
           products: Finished items
           quality: Quality
           semi_finished: Semi finished
@@ -3050,6 +3077,7 @@ en:
         machine_cost: Machine cost
         machine_hour_cost: Machine hour cost
         machine_panel: Machine / Operator / Team
+        no_operator_assigned: No operator assigned
         non_valide: Invalide
         panel_heading: Production Report No.
         performances_panel: Performance
@@ -3311,6 +3339,7 @@ en:
         machine_cost: Machine cost
         machine_hour_cost: Machine hour cost
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
+        no_operator_assigned: No operator assigned
         nothing_consumed: Nothing Consumed
         production_cost: Production cost
         productions: Productions

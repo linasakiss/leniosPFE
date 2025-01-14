@@ -515,8 +515,15 @@ class Production < ApplicationRecord
         end
         # save consumed_article(production needs + sum all component wastes quantity)
         total_consumed_quantity = consumed_quantity + total_waste_quantity + scrap_quantity
-        consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit, cost: consumed_article.costs.blank? || consumed_article.costs == 0 ? (total_consumed_quantity * price) : consumed_article.costs }
+        consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit }
         consumed_article.save!
+        if price > 0 || warehouse_transactions.any?
+          allocated_batches_cost = consumed_article.costs
+          allocated_batch_quantities = warehouse_transactions.where(product: consumed_article.product).sum(&:quantity)
+          unallocated_consumed_article_cost = (total_consumed_quantity - allocated_batch_quantities).to_f * price
+          cost = allocated_batches_cost + unallocated_consumed_article_cost
+          consumed_article.update_column(:cost, cost)
+        end
       end
     end
     save_consumed_electricity
@@ -702,6 +709,7 @@ class Production < ApplicationRecord
 
   def update_total_cost
     update_column(:cost, calculate_total_cost)
+    workorder&.update_cost
   end
 
   def calculate_total_cost
