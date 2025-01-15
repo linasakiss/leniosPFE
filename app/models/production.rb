@@ -721,7 +721,7 @@ class Production < ApplicationRecord
   end
 
   def raw_material_cost
-    consumed_articles.sum(&:cost)
+    consumed_articles.sum { |consumed_article| consumed_article.cost&.to_f }
   end
 
   def downtime_machine_cost

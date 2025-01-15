@@ -632,6 +632,7 @@ ActiveRecord::Schema.define(version: 2024_12_25_203013) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "bom_id"
+    t.string "control_type"
     t.integer "production_operation_id"
     t.integer "production_quality_id"
     t.index ["bom_id"], name: "index_operations_on_bom_id"
@@ -1003,11 +1004,11 @@ ActiveRecord::Schema.define(version: 2024_12_25_203013) do
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "operation_id"
+    t.bigint "machine_id"
     t.string "control_agent"
     t.string "comment"
     t.integer "status"
-    t.bigint "operation_id"
-    t.bigint "machine_id"
     t.string "checkable_type"
     t.bigint "checkable_id"
     t.boolean "assigned", default: false
@@ -1196,7 +1197,7 @@ ActiveRecord::Schema.define(version: 2024_12_25_203013) do
   create_table "transactions", id: :serial, force: :cascade do |t|
     t.float "quantity"
     t.integer "transaction_type"
-    t.integer "product_id"
+    t.integer "product_id", null: false
     t.integer "warehouse_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
