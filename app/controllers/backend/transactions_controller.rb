@@ -178,7 +178,7 @@ module Backend
     end
 
     def transaction_params
-      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id expiration_date production_date product_id batch_group_id])
+      params.require(:transaction).permit(:product_id, :user_id, :quantity, :transaction_type, :note, :order_id, :date, :batch_sync_link, :transactorable_id, *custom_properties, :transactorable_type, batch_attributes: %i[id number supplier_id unit_price expiration_date production_date product_id batch_group_id])
     end
 
     def batch_params
