@@ -6,9 +6,9 @@ module Manufacturing
 
     def board
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
-      workorders = Workorder.includes({ order: :customer }, { product: :picture_attachment }, :machine).where(machine_id: nil)
+      workorders = Workorder.includes({ order: :customer }, :user, :product).where(machine_id: nil)
       @open_workorders = workorders.where(orders: { step: displayed_steps }, parent_uuid: nil).order('orders.duedate').reject(&:complete?)
-      @machines = Machine.undeleted_machine.order(:sort).all
+      @machines = Machine.undeleted_machine.includes(workorders: [{ order: :customer }, :user, :product]).order(:sort).all
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
     end
 
@@ -40,7 +40,7 @@ module Manufacturing
     end
 
     def machine_lane
-      @machine = Machine.undeleted_machine.find(params[:id])
+      @machine = Machine.undeleted_machine.includes(:workorders).find(params[:id])
 
       render partial: 'machine_lane'
     end

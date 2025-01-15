@@ -7,13 +7,11 @@ module Stock
     def show
       @pure_product = Product.find params[:id]
       @products = Product.all
-      @product = Product.includes(operations: %i[operation_associations operations_machines document_attachment operation_quality_controls], productions: [:machine, :user, { order: :customer }], transactions: %i[batch quality_checks warehouse transactorable order delivery_note]).find(params[:id])
+      @product = Product.find params[:id]
       @association = Association.new
       @warehouses = Warehouse.undeleted_warehouse
       @production = @product.productions.new
       @bom = Bom.find(params[:bom_id]) if params[:bom_id].present?
-      @transactions = @product.transactions.last(20).reverse
-      @productions = @product.productions.last(20)
     end
 
     private

@@ -1,7 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration]
+    before_action :set_workorder, only: %i[auto_generate_subworkorders production_operator_scanner schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate new_production_modal destroy close_workorder add_batches workorder_iteration assign_next_iteration]
 
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
@@ -112,14 +112,18 @@ module Manufacturing
       return redirect_to operator_page_path if current_user.has_role? :production
 
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
-      workorders = Workorder.includes({ order: :customer }, :machine, :user, { product: :picture_attachment }).where(machine_id: nil)
-      @open_workorders = workorders.select { |workorder| !workorder.internal? && displayed_steps.include?(workorder.order.step) && workorder.status == 'pending' }.sort_by { |workorder| workorder.order.duedate }
-      @open_internal_workorders = workorders.select { |workorder| workorder.internal? && workorder.status == 'pending' }.sort_by { |workorder| workorder.order.duedate }
-      @closed_workorders = workorders.select { |workorder| workorder.status == 'completed' && workorder.updated_at >= 2.weeks.ago }.sort_by(&:updated_at).take(15)
+      workorders = Workorder.includes({ order: :customer }, :machine, :user, :product).where(machine_id: nil)
+      @open_workorders = workorders.where(orders: { step: displayed_steps }).order('orders.duedate').external.where.not(status: 4).where(status: 0)
+      @open_internal_workorders = workorders.order('orders.duedate').internal.where.not(status: 4).where(status: 0)
+      @closed_workorders = workorders
+                           .where(machine: nil)
+                           .where('workorders.updated_at  >= ?', 2.weeks.ago)
+                           .order(updated_at: :desc)
+                           .where(status: 4).first(15)
       @machines = Machine.undeleted_machine.order(:sort).all
       @operation_machines = @machines
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
-      @areas = Area.all
+      @areas = Area.includes(:machines).all
       @unassigned_machines = Machine.undeleted_machine.where(area_id: nil).order(:sort)
       @manufacturing_smart_planner_feature = @current_company.manufacturing_smart_planner_feature
       @show_production_notice = @current_company.production_notice.present?
@@ -289,7 +293,6 @@ module Manufacturing
       @origin_path = params[:origin_path]
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
 
-      @workorder = Workorder.includes(:product).find(params[:id])
       @boms = @workorder.product&.boms&.active_bom
       selected_bom =  if @workorder.bom
                         @workorder.bom

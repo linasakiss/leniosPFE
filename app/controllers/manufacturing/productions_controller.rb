@@ -11,9 +11,9 @@ module Manufacturing
     def index
       @productions =
         if current_user.has_role? :production
-          Production.includes(:product, { operation: :product }, :quality_checks, :user, :machine, :workorder, { sub_productions: :product }, { order: :customer }).where(user: current_user).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
+          Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(user: current_user).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
         else
-          Production.includes(:product, { operation: :product }, :quality_checks, :user, :machine, :workorder, { sub_productions: :product }, { order: :customer }).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
+          Production.includes(:product, :user, :machine, order: :customer, workorder: :order).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
         end
     end
 
@@ -76,7 +76,7 @@ module Manufacturing
     def deleted_production
       version = PaperTrail::Version.find(params[:version_id])
       @production = version.reify
-      @versions = @production.versions.includes(:item)
+      @versions = @production.versions
     end
 
     def history_production
@@ -90,7 +90,7 @@ module Manufacturing
       sensor_references = @production.machine.sensors.pluck(:reference)
       @sensors = ot_sensor.where_production(@production, id: sensor_references)&.group_by { |point| point['id'] } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
-      @productions = Production.includes(:product, :user, :machine, order: :customer).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
+      @productions = Production.includes(:product, :user, :machine, order: :customer, workorder: :order).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
       @quality_check = QualityCheck.find_by(production_id: @production)
       @sub_productions = @production.sub_productions
       @full_name_validation_agent = User.find_by(id: @production.validation_agent_id)&.full_name
@@ -227,7 +227,7 @@ module Manufacturing
 
     def add_quality_control_production
       Operation.where(product_id: @production.product_id, operation_type: 'quality_control').each do |operation_quality|
-        @operation_quality_controls = operation_quality.operation_quality_controls.includes(:quality_defect)
+        @operation_quality_controls = operation_quality.operation_quality_controls
       end
       @value_count_auto_control = QualityCheck.where(note: nil, production_id: @production, control_type: '0')
       @conforming_count_auto_control = QualityCheck.where(conform: true, production_id: @production, control_type: '0')

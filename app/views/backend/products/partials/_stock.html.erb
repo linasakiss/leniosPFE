@@ -11,8 +11,8 @@
                 <dd><%= t('.total_quantity') %></dd>
             </dl>
         </div>
-        <% warehouses_without_parent = Warehouse.includes(:warehouse_areas).without_parent %>
-        <% product.warehouses_products.includes(:warehouse).each do |warehouse_product| %>
+        <% warehouses_without_parent = Warehouse.without_parent %>
+        <% product.warehouses_products.each do |warehouse_product| %>
            <% if warehouses_without_parent.include?(warehouse_product.warehouse) %>
             <div class="col m4 s6">
                 <dl class="info-caption">
