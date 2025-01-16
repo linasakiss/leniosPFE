@@ -504,7 +504,7 @@ class Production < ApplicationRecord
               consumed_quantity = total_weight - total_consumed_quantity_not_variable_consumption
               consumed_quantity = 0 if consumed_quantity.negative?
             else
-              consumed_quantity = association.proportion * quantity
+              consumed_quantity = consumed_article.quantity || (association.proportion * quantity)
             end
           end
 

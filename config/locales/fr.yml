@@ -351,8 +351,8 @@ fr:
         number: N° Lot
         operation: Opération
         order: Commande
-        packaging: Carton
-        packaging_quantity: Quantité par carton
+        packaging: Palette
+        packaging_quantity: Quantité par Palette
         parent_product: Produit
         performance: Performance
         piece: Pièce
@@ -364,7 +364,7 @@ fr:
         raw_product: Produit
         shift: Poste de travail
         start_date: Date Début
-        total_packaging_quantity: Quantité des cartons
+        total_packaging_quantity: Quantité des Palettes
         total_qty: Qté totale
         total_weight: poids total
         total_weight_with_unit: poids total (en kg)
@@ -2896,7 +2896,7 @@ fr:
         choose_collaborator: Choisir Opérateur / Équipe
         custom_properties: Propriétés personnalisées
       new_production_increment:
-        choose_packaging: Choisir le carton
+        choose_packaging: Choisir la palette
         start_production: Lancer la production
       open_downtime_form:
         choose_collaborator: Choisir Opérateur / Équipe
@@ -2910,21 +2910,21 @@ fr:
         close: fermer
       packaging_icrement:
         add_packaging: Ajouter Conditionnement
-        packaging_quantity: Nbr de carton
+        packaging_quantity: Nbr de Palette
       pending_workorder:
         tooltip:
           already_produced: Quantitée déjà produite
           ordered_quantity: Quantitée commandée
           start_production: Commencer la production
       production_form:
-        choose_packaging: Choisir le carton
+        choose_packaging: Choisir le Palette
         choose_quantity_unit: Choisir l'unité de quantité
         choose_unit: choisir l'unité
         custom_properties: Champs personnalisés
         defective_quantity: Qté. Non Conforme
         defective_weight_kg: Poids Non Conforme (en kg)
         global_waste: Déchets ou Rebut Produit / Machine (en kg)
-        packaging: Carton
+        packaging: Palette
         piece: Pièce
         this_product_has_no_components_defined: Process du produit non définit
         update_production: Mettre à jour la Production
