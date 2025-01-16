@@ -109,7 +109,7 @@ module Backend
     end
 
     def create
-      @transaction = CustomPropertyDecorator.new(@warehouse.transactions.new)
+      @transaction = CustomPropertyDecorator.new(@warehouse.transactions.includes(:product, batch: [:product, :batch_group, { warehouse: :printers }]).new)
       @transaction.assign_attributes(transaction_params)
       @transaction.transactorable = @transactorable
       @transaction.date = Time.zone.now if transaction_params[:date].blank?

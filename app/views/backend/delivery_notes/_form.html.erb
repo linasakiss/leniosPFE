@@ -27,7 +27,7 @@
             </div>
             <div class="input-field col s4" id="order_select">
                 <%= f.label :commande %>
-                <%= f.collection_select(:order_id, Order.where.not(step: 'archived'), :id, :customized_number, { prompt: t('.choose_order'), selected: params[:order_id] || @delivery_note.order_id }, class: 'select2 browser-default') %>
+                <%= f.collection_select(:order_id, Order.includes(:customer).where.not(step: 'archived'), :id, :customized_number, { prompt: t('.choose_order'), selected: params[:order_id] || @delivery_note.order_id }, class: 'select2 browser-default') %>
             </div>
         </div>
     </div>

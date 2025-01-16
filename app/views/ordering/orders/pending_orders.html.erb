@@ -1,5 +1,5 @@
 <%= turbo_frame_tag "pending_orders_portal" do %>
   <div class="pending-cards orders-cards drop-column sortable sortable-pending">
-    <%= render @pending_orders %>
+    <%= render @pending_orders.includes(:portal_order, :ordered_by) %>
   </div>
 <% end %>

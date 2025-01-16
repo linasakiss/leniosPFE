@@ -73,11 +73,11 @@
             <h4><%= t('.latest_transaction') %></h4>
           </div>
           <div class="panel-body">
-            <% if @product.transactions.any? %>
+            <% if @transactions&.any? %>
               <table class="highlight responsive-table">
                 <%= render 'backend/transactions/header', show_warehouse: true %>
                 <tbody>
-                  <%= render partial: 'backend/transactions/transaction', collection: @product.transactions.includes(:product, :warehouse, :user, :transactionable).last(20).reverse, locals: { show_warehouse: true } %>
+                  <%= render partial: 'backend/transactions/transaction', collection: @transactions, locals: { show_warehouse: true } %>
                 </tbody>
               </table>
               <br>
@@ -99,11 +99,11 @@
             <h4><%= t('.panel_heading') %></h4>
           </div>
           <div class="panel-body">
-            <% if @product.productions.any? %>
+            <% if @productions&.any? %>
               <table class="highlight responsive-table">
                 <%= render 'manufacturing/productions/header' %>
                 <tbody>
-                  <%= render partial: 'backend/productions/production', collection: @product.productions.includes(:order, :machine, :user, :product).last(20)  %>
+                  <%= render partial: 'backend/productions/production', collection: @productions  %>
                 </tbody>
               </table>
               <br>
