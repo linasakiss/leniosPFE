@@ -258,6 +258,7 @@ module Manufacturing
     def create_production_increment
       @production = CustomPropertyDecorator.new(Production.new)
       @production.assign_attributes(production_params)
+      @production.operation = @production.workorder&.current_operation if @production.workorder&.current_operation
       @production.save
       redirect_to operator_view_path
     end
