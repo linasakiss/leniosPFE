@@ -34,7 +34,7 @@ class Waste < ApplicationRecord
   end
 
   def calculate_cost
-    production.warehouse_transactions.where(product: product).sum { |t| t.batch.unit_price.to_f * quantity.to_f }.nonzero? || product.buy_price.to_f * quantity.to_f
+    production.warehouse_transactions.where(product: product).sum { |t| t.batch&.unit_price.to_f * quantity.to_f }.nonzero? || product.buy_price.to_f * quantity.to_f
   end
 
   def on_create_integrations_callbacks
