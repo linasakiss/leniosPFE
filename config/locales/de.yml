@@ -2193,10 +2193,15 @@ de:
           control_performed: Durchgeführte Kontrollen
           control_types: Arten der Kontrolle
           list_of_criteria: Liste der Kriterien
+          no_data: Keine Daten
           non_confomity_percentage: Nichtkonformitäten Prozentsatz
           non_conformities: Nichtkonformitäten
           non_conformities_rate: Nichtkonformitäten rate
           quality_agent: Agent für Qualitätssicherung
+          show_chart: Show chart
+          valeur: Wert
+          valeur_maximale: Wert maxi.
+          valeur_minimale: Wert mini.
         quality_check:
           auto_control: Automatische Kontrolle
           conform: Konformitäten
@@ -2311,10 +2316,15 @@ de:
           control_performed: Durchgeführte Kontrolle
           control_types: Arten der Kontrolle
           list_of_criteria: Liste der Kriterien
+          no_data: Keine Daten
           non_confomity_percentage: Prozentsatz der Nichtkonformität
           non_conformities: Keine Konformitäten
           non_conformities_rate: Quote der Nichtkonformitäten
           quality_agent: Agent für Qualitätssicherung
+          show_chart: Show chart
+          valeur: Wert
+          valeur_maximale: Wert maxi.
+          valeur_minimale: Wert mini.
         quality_check:
           auto_control: Automatische Kontrolle
           conform: Konformität

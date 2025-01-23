@@ -102,6 +102,7 @@
                 <% else %>
                   N/A
                 <% end %>
+                <%= link_to icon('equalizer'), bi_stock_qualities_path(quality_defect_selected: defect.id, since: params[:since], till: params[:till], user_id: params[:user_id], machine_id: params[:machine_id], product_id: params[:product_id], control_type: params[:control_type]), class:"btn-floating btn-small right tooltipped", 'data-position': 'bottom', 'data-tooltip': t('.show_chart')%>
               </td>
             </tr>
           <% end %>
@@ -109,14 +110,47 @@
       </table>
     </div>
   </div>
-  <div class="panel"><div class="panel-heading">
+  <% if params[:quality_defect_selected] %>
+    <div class="panel">
+      <% if @selected_defect.quality_defect_type == "value" %>
+        <ul class="tabs overflow-hidden">
+          <li class="tab w-1/2">
+            <a href="#tab-chart-1"><%= icon('tune', 'vertical-mid-align grey-text') %> <%= icon('percent', 'vertical-mid-align grey-text') %></a>
+          </li>
+          <li class="tab w-1/2">
+            <a href="#tab-chart-2"><%= icon('legend_toggle', 'vertical-mid-align grey-text') %></a>
+          </li> 
+        </ul>
+        <div class="panel-body">
+          <div id="tab-chart-1" class="tab-content">
+            <%= bar_chart @chart_data, stacked: true, suffix: "%", colors: ['#4CAF50', '#F44336'], messages: { empty: t('.no_data') } %>   
+          </div>
+
+          <div id="tab-chart-2" class="tab-content">
+            <%= line_chart [
+              { name: t('.valeur'), data: @chart_data_2.map { |d| [d[:date], d[:value]] } },
+              { name: t('.valeur_minimale'), data: @chart_data_2.map { |d| [d[:date], d[:v_min]] } },
+              { name: t('.valeur_maximale'), data: @chart_data_2.map { |d| [d[:date], d[:v_max]] } }], colors: ["blue", "red", "green"], messages: { empty: t('.no_data') }  %>
+          </div>
+        </div>
+      <% else %>
+        <div class="panel-body">
+          <%= bar_chart @chart_data, stacked: true, suffix: "%", colors: ['#4CAF50', '#F44336'], messages: { empty: t('.no_data') } %>   
+        </div>
+      <% end %>
+      <%= link_to t('.close'), bi_stock_qualities_path(params.permit.except(:quality_defect_selected)), class: 'ml-6' %>
+    </div>
+  <% else %>
+    <div class="panel">
+      <div class="panel-heading">
         <h4><%= t('.non_confomity_percentage') %></h4>
         <%= component :leanios_logo, class: 'absolute top-2 right-4' %>
       </div>
       <div class="panel-body overflow-y-auto">
         <%= render 'bi/manufacturing/quality/charts' %>
       </div>
-  </div>
+    </div>
+  <% end %>
 </div>
 
 <div id="criteria-modal" class="modal">

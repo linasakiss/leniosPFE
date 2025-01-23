@@ -2193,10 +2193,15 @@ en:
           control_performed: Control performed
           control_types: Control types
           list_of_criteria: List of control criteria
+          no_data: No data
           non_confomity_percentage: No confomity criteria percentage
           non_conformities: No conformities
           non_conformities_rate: No conformities rate
           quality_agent: Quality agent
+          show_chart: Show chart
+          valeur: Value
+          valeur_maximale: Value maxi.
+          valeur_minimale: Value mini.
         quality_check:
           auto_control: Auto control
           conform: Conform
@@ -2311,10 +2316,15 @@ en:
           control_performed: Controls performed
           control_types: Control types
           list_of_criteria: List of criteria
+          no_data: No data
           non_confomity_percentage: No confomity percentage
           non_conformities: No conformities
           non_conformities_rate: No conformities rate
           quality_agent: Quality agent
+          show_chart: Show chart
+          valeur: Value
+          valeur_maximale: Value maxi.
+          valeur_minimale: Value mini.
         quality_check:
           auto_control: Auto control
           conform: Conform

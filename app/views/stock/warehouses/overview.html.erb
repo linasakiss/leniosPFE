@@ -29,7 +29,7 @@
             <%= render 'partials/subnav_link', path: '#', text: t('.export'), icon_key: 'filter_list', class_name: 'filter-icon' %>
         </div>
         <div class="action-box">
-            <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @open_workorders.pluck(:id)), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": "MRP", "data-position": "top" %>
+            <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @open_workorders.pluck(:id), page_param: "warehouse_overview"), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": "MRP", "data-position": "top" %>
         </div>
     </div>
 </div>
