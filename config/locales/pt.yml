@@ -232,12 +232,22 @@ pt:
         name: Designação
         reference: Referência
       operation:
+        absent: Ausente
         control_types:
           select_a_control_type: Seleccione um tipo de controle
         duration: Duração
+        from: De
+        function: Função
         operation_name: Nome da operação
+        operator_name: Nome do operador
+        present: Presente
+        product: Produto
+        quantite: Quantidade
         quantity: Quantidade
+        rate: Taxa
         related_product: Produto relacionado
+        shift: Cargo
+        to: Para
       operations_machine:
         batch_duration: Duração (em H)
         batch_size: Quantidade
@@ -2141,6 +2151,37 @@ pt:
           total: Total
         operation_productions:
           close: Fechar
+      operator_allocations:
+        absence_pie_chart:
+          absence: Absent (in H)
+        charts:
+          all_functions: All functions
+          all_operators: All operators
+          all_shifts: All shifts
+          daily_presence_chart: Daily presence chart
+          operator_presence_absence_chart: Operator Present / Absent (in H)
+          taux_de_presence_par_operateur: Taux de presence par operateur (%)
+        daily_presence_chart:
+          no_data: No data
+        index:
+          all_functions: All functions
+          all_operators: All operators
+          all_shifts: All shifts
+          no_data: No data
+        operator_allocation:
+          absent: Absent
+          back: Back
+          no_production_data: No production data
+        operator_presence_absence_chart:
+          no_data: No data
+        operator_presence_rate_chart:
+          no_data: No data
+        prepare_chart_data:
+          absence: Absence
+          presence: Presence
+          taux_de_presence: Taux de presence
+        presence_pie_chart:
+          presence: Present (in H)
       product_categories:
         index:
           all_machines: Todas as máquinas
@@ -2222,6 +2263,7 @@ pt:
           oee: TRS
           ooe: TRG
           operations: Operações
+          operators: Operadores
           product_categories: Categoria/Família de artigos
           production_cost: Custo do produto
           products: Itens concluídos

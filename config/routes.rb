@@ -487,6 +487,10 @@ Rails.application.routes.draw do
             get 'productions'
           end
         end
+        resources :operator_allocations, only: [:index] do
+          get 'charts', on: :collection, to: 'operator_allocations#charts', as: :charts
+          get 'operator_allocation/:operator_id', on: :collection, to: 'operator_allocations#operator_allocation', as: :operator_allocation
+        end
         resources :operations, only: [:index] do
           collection do
             get 'productions/:operation_id', to: 'operations#operation_productions', as: :operation_productions

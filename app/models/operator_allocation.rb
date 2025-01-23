@@ -28,6 +28,12 @@ class OperatorAllocation < ApplicationRecord
 
     result = result.where('operator_allocations.to <= ?', params[:till] + company.working_day_hours_shifting.hours) if params[:till]
 
+    result = result.where(operator_id: params[:operator_id]) if params[:operator_id]
+
+    result = result.where(shift_id: params[:shift_id]) if params[:shift_id]
+
+    result = result.where(function_id: params[:function_id]) if params[:function_id]
+
     result
   end
 

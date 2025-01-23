@@ -2,7 +2,7 @@
   <div class="panel">
     <div class="panel-heading">
       <div class="flex">
-        <div class="justify-center flex-none rounded-full -ml-2" style="background-color:<%= item.quality_defect.color %>;"></div>
+        <div class="justify-center flex-none rounded-full -ml-5" style="background-color:<%= item.quality_defect.color %>;"> </div>
         <h4 class="justify-self-center flex-grow"><%= item.quality_defect.name %></h4>
         <div class="justify-self-end pr-2">
           <%= link_to icon('visibility'), quality_check_report_operator_view_path(@machine.id, item.quality_defect.id, checkable: workorder, operation_id: item.operation.id), class: "btn-floating btn-small waves-effect waves-light light-green -mt-2 -mr-2" %>

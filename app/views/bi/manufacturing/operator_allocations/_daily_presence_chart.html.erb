@@ -1,0 +1,1 @@
+<%= line_chart @daily_presence_chart_data, suffix: "H", messages: { empty: t('.no_data').html_safe }, library: { legend: { position: 'bottom' } }, download: { filename: chart_file_name } %>

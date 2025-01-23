@@ -232,12 +232,22 @@ de:
         name: Bezeichnung
         reference: Referenz
       operation:
+        absent: Abwesend
         control_types:
           select_a_control_type: Ein Steuerungstyp auswählen
         duration: Dauer
+        from: Von
+        function: Funktion
         operation_name: Name der Operation
+        operator_name: Name des Bedieners
+        present: Anwesend
+        product: Produkt
+        quantite: Menge
         quantity: Menge
+        rate: Satz
         related_product: Zugehöriges Produkt
+        shift: Schicht
+        to: Zu
       operations_machine:
         batch_duration: Dauer min.
         batch_size: Anzahl
@@ -2141,6 +2151,37 @@ de:
           total: Gesamt
         operation_productions:
           close: Schließen
+      operator_allocations:
+        absence_pie_chart:
+          absence: Absent (in H)
+        charts:
+          all_functions: All functions
+          all_operators: All operators
+          all_shifts: All shifts
+          daily_presence_chart: Daily presence chart
+          operator_presence_absence_chart: Operator Present / Absent (in H)
+          taux_de_presence_par_operateur: Taux de presence par operateur (%)
+        daily_presence_chart:
+          no_data: No data
+        index:
+          all_functions: All functions
+          all_operators: All operators
+          all_shifts: All shifts
+          no_data: No data
+        operator_allocation:
+          absent: Absent
+          back: Back
+          no_production_data: No production data
+        operator_presence_absence_chart:
+          no_data: No data
+        operator_presence_rate_chart:
+          no_data: No data
+        prepare_chart_data:
+          absence: Absence
+          presence: Presence
+          taux_de_presence: Taux de presence
+        presence_pie_chart:
+          presence: Present (in H)
       product_categories:
         index:
           all_machines: Alle Maschinen / Anlagen
@@ -2222,6 +2263,7 @@ de:
           oee: OEE
           ooe: OOE
           operations: Vorgänge
+          operators: Maschinenbediener
           product_categories: Produktkategorien
           production_cost: Produktionskosten
           products: Produkte

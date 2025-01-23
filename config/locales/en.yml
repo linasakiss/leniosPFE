@@ -232,12 +232,22 @@ en:
         name: Designation
         reference: Reference
       operation:
+        absent: Absent
         control_types:
           select_a_control_type: Select a control type
         duration: Duration
+        from: From
+        function: Function
         operation_name: Operation name
+        operator_name: Operator name
+        present: Present
+        product: Product
+        quantite: Qty
         quantity: Quantity
+        rate: Rate
         related_product: Related product
+        shift: Shift
+        to: To
       operations_machine:
         batch_duration: Duration (in H)
         batch_size: Qty
@@ -2141,6 +2151,37 @@ en:
           total: Total
         operation_productions:
           close: Close
+      operator_allocations:
+        absence_pie_chart:
+          absence: Absent (in H)
+        charts:
+          all_functions: All functions
+          all_operators: All operators
+          all_shifts: All shifts
+          daily_presence_chart: Daily Presence (in H)
+          operator_presence_absence_chart: Operator Presence / Absent (in H)
+          taux_de_presence_par_operateur: Presence rate by operator (%)
+        daily_presence_chart:
+          no_data: No data
+        index:
+          all_functions: All functions
+          all_operators: All operators
+          all_shifts: All shifts
+          no_data: No data
+        operator_allocation:
+          absent: Absent
+          back: Back
+          no_production_data: No production data
+        operator_presence_absence_chart:
+          no_data: No data
+        operator_presence_rate_chart:
+          no_data: No data
+        prepare_chart_data:
+          absence: Absent
+          presence: Present
+          taux_de_presence: Presence rate
+        presence_pie_chart:
+          presence: Present (in H)
       product_categories:
         index:
           all_machines: All machines
@@ -2222,6 +2263,7 @@ en:
           oee: OEE
           ooe: OOE
           operations: Operations
+          operators: Operators
           product_categories: Category/Family of articles
           production_cost: Production cost
           products: Finished items

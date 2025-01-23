@@ -1,0 +1,123 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.operators.index') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: charts_bi_manufacturing_operator_allocations_path %>
+
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:operator_id].present? || params[:function_id].present? || params[:shift_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :shift_id, :operator_id, :function_id) %>
+  <!-- Operators Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='operators-dropdown'>
+    <% if params['operator_id'].present? %>
+      <%= Operator.undeleted_operator.find(params[:operator_id]).full_name %>
+    <% else %>
+      <%= t('.all_operators') %>
+    <% end %>
+  </a>
+
+  <ul id='operators-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_operators'), charts_bi_manufacturing_operator_allocations_path(permitted_filter_params.except(:operator_id)) %></li>
+    <% Operator.undeleted_operator.each do |operator| %>
+      <li><%= link_to operator.full_name, charts_bi_manufacturing_operator_allocations_path(permitted_filter_params.merge(operator_id: operator.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Operators Filter -->
+
+  <!-- Functions Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='functions-dropdown'>
+    <% if params['function_id'].present? %>
+      <%= Function.undeleted_function.find(params[:function_id]).name %>
+    <% else %>
+      <%= t('.all_functions') %>
+    <% end %>
+  </a>
+
+  <ul id='functions-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_functions'), charts_bi_manufacturing_operator_allocations_path(permitted_filter_params.except(:function_id)) %></li>
+    <% Function.undeleted_function.each do |function| %>
+      <li><%= link_to function.name, charts_bi_manufacturing_operator_allocations_path(permitted_filter_params.merge(function_id: function.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Functions Filter -->
+
+  <!-- Shifts Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='shifts-dropdown'>
+    <% if params['shift_id'].present? %>
+      <%= Shift.undeleted_shift.find(params[:shift_id]).name %>
+    <% else %>
+      <%= t('.all_shifts') %>
+    <% end %>
+  </a>
+
+  <ul id='shifts-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_shifts'), charts_bi_manufacturing_operator_allocations_path(permitted_filter_params.except(:shift_id)) %></li>
+    <% Shift.undeleted_shift.each do |shift| %>
+      <li><%= link_to shift.name, charts_bi_manufacturing_operator_allocations_path(permitted_filter_params.merge(shift_id: shift.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Shifts Filter -->
+  <%= link_to icon('close'), charts_bi_manufacturing_operator_allocations_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+<div class="mt-8">
+  <%= render 'partials/pages_toggle', paths: [bi_manufacturing_operator_allocations_path, charts_bi_manufacturing_operator_allocations_path], icons: ['table_view', 'analytics'] %>
+</div>
+
+<div class="panel mt-5">
+  <div class="panel-heading">
+    <h4><%= t('.taux_de_presence_par_operateur') %></h4>
+  </div>
+  <div class="panel-body">
+    <%= render 'operator_presence_rate_chart' %>
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4><%= t('.operator_presence_absence_chart') %></h4>
+    <ul class="tabs overflow-hidden">
+      <li class="tab w-1/2">
+        <a class="active" href="#tab-column-chart"><%= icon('full_stacked_bar_chart', 'vertical-mid-align grey-text') %></a>
+      </li>
+      <li class="tab w-1/2">
+        <a href="#tab-pie-chart"><%= icon('donut_large', 'vertical-mid-align grey-text') %></a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel-body">
+    <div id="tab-column-chart" class="tab-content">
+      <%= render 'operator_presence_absence_chart' %>
+    </div>
+
+    <div id="tab-pie-chart" class="tab-content">
+      <div class="flex">
+        <div class="w-1/2">
+          <%= render 'presence_pie_chart' %>
+        </div>
+        <div class="w-1/2">
+          <%= render 'absence_pie_chart' %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4><%= t('.daily_presence_chart') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= render  'daily_presence_chart' %>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').css('width', '95%');
+    $('.container').css('max-width', '2000px');
+  });
+</script>

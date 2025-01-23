@@ -1,2 +1,4 @@
 <%= line_chart @daily_production , id: 'daily_production_bi', download: { filename: chart_file_name }, height: '24vh' %>
 <%= column_chart @downtimes, id: 'daily_downtimes', download: { filename: chart_file_name }, height: '25vh', stacked: true, title: t('.downtimes_title'), legend: "bottom" %>
+
+

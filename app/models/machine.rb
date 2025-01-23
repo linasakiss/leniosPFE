@@ -28,6 +28,7 @@ class Machine < ApplicationRecord
   has_many :machines_operators, dependent: :destroy
   has_many :operators, through: :machines_operators, inverse_of: :machines
   has_many :operator_allocations, dependent: :nullify
+  has_many :operator_allocations_machines, dependent: :nullify
 
   has_many :origin_stock_pickings, as: :origin_location, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_location
   has_many :destination_stock_pickings, as: :destination_location, class_name: 'StockPicking', dependent: :destroy, inverse_of: :destination_location

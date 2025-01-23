@@ -1,0 +1,54 @@
+<%= turbo_frame_tag 'operator_allocation_details' do %> 
+  <div class="bg-blue-500 text-sky-50 text-center text-lg rounded-lg font-bold py-1">
+    <%= @operator.full_name %>
+  </div>
+  <table class="highlight responsive-table">
+    <thead>
+      <tr>
+        <th><%= t('activerecord.attributes.operation.function') %></th>
+        <th><%= t('activerecord.attributes.operation.shift') %></th>
+        <th><%= t('activerecord.attributes.operation.from') %></th>
+        <th><%= t('activerecord.attributes.operation.to') %></th>
+        <th><%= t('activerecord.attributes.operation.product') %></th>
+        <th><%= t('activerecord.attributes.operation.quantite') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @allocations.each do |allocation| %>
+        <tr>
+          <td><%= allocation.function.name %></td>
+          <td><%= allocation.shift.name %></td>
+          <td><%= allocation.from.strftime("%Y-%m-%d %H:%M") %></td>
+          <td><%= allocation.to.strftime("%Y-%m-%d %H:%M") %></td>
+          <% if allocation.absent? %>
+            <td class="text-center text-red-500 font-semibold text-base" colspan="2"><%= t('.absent') %></td>
+          <% else %>
+            <% relevant_productions = @productions.select do |prod|
+              prod.shift_id == allocation.shift_id &&
+              prod.date >= allocation.from &&
+              prod.date <= allocation.to
+            end %>
+            
+            <% if relevant_productions.any? %>
+              <% relevant_productions.each do |prod| %>
+                <div>
+                  <td><%= prod.bom.product.name %></td> 
+                  <td><%= prod.quantity %></td>
+                </div>
+              <% end %>
+            <% else %>
+              <td class="text-center font-semibold text-base" colspan="2">
+                <%= t('.no_production_data') %>            
+              </td>
+            <% end %>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<div class="align center" ><%= will_paginate @allocations %></div>
+<%= link_to t('.back'), request.referer, data: { turbo: false} %>
+
+
+<% end %>
+ 

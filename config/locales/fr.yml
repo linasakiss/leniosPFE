@@ -232,12 +232,22 @@ fr:
         name: Désignation
         reference: Référence
       operation:
+        absent: Absent
         control_types:
           select_a_control_type: Sélectionner un type de contrôle
         duration: Durée
+        from: De
+        function: Fonction
         operation_name: Nom de l'opération
+        operator_name: Nom de l'opérateur
+        present: Présent
+        product: Produit
+        quantite: Qté
         quantity: Quantité
+        rate: Taux
         related_product: Produit associé
+        shift: Poste de travail
+        to: Jusqu'à
       operations_machine:
         batch_duration: Durée (en H)
         batch_size: Qté
@@ -2141,6 +2151,37 @@ fr:
           total: Totale
         operation_productions:
           close: Fermer
+      operator_allocations:
+        absence_pie_chart:
+          absence: Absent (en H)
+        charts:
+          all_functions: Toutes les fonctions
+          all_operators: Tous les opérateurs
+          all_shifts: Tous les Postes
+          daily_presence_chart: Présence quotidienne (en H)
+          operator_presence_absence_chart: Opérateur Présent / Absent (en H)
+          taux_de_presence_par_operateur: Taux de présence par opérateur (%)
+        daily_presence_chart:
+          no_data: Pas de données
+        index:
+          all_functions: Toutes les fonctions
+          all_operators: Tous les opérateurs
+          all_shifts: Tous les Postes
+          no_data: Pas de données
+        operator_allocation:
+          absent: Absent
+          back: Retour
+          no_production_data: Pas de production
+        operator_presence_absence_chart:
+          no_data: Pas de données
+        operator_presence_rate_chart:
+          no_data: Pas de données
+        prepare_chart_data:
+          absence: Absence
+          presence: Presence
+          taux_de_presence: Taux de présence
+        presence_pie_chart:
+          presence: Présence (en H)
       product_categories:
         index:
           all_machines: Toutes les Machines
@@ -2222,6 +2263,7 @@ fr:
           oee: TRS
           ooe: TRG
           operations: Opérations
+          operators: Opérateurs
           product_categories: Catégorie/Famille d'articles
           production_cost: Coût de production
           products: Articles finis

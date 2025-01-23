@@ -1,0 +1,127 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.operators.index') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_operator_allocations_path %>
+<div class="row mb-1 mt-1 filters <%= 'hide' unless params[:operator_id].present? || params[:function_id].present? || params[:shift_id].present? %>">
+  <% permitted_filter_params = params.permit(:since, :till, :shift_id, :operator_id, :function_id) %>
+  <!-- Operators Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='operators-dropdown'>
+    <% if params['operator_id'].present? %>
+      <%= Operator.undeleted_operator.find(params[:operator_id]).full_name %>
+    <% else %>
+      <%= t('.all_operators') %>
+    <% end %>
+  </a>
+
+  <ul id='operators-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_operators'), bi_manufacturing_operator_allocations_path(permitted_filter_params.except(:operator_id)) %></li>
+    <% Operator.undeleted_operator.each do |operator| %>
+      <li><%= link_to operator.full_name, bi_manufacturing_operator_allocations_path(permitted_filter_params.merge(operator_id: operator.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Operators Filter -->
+
+  <!-- Functions Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='functions-dropdown'>
+    <% if params['function_id'].present? %>
+      <%= Function.undeleted_function.find(params[:function_id]).name %>
+    <% else %>
+      <%= t('.all_functions') %>
+    <% end %>
+  </a>
+
+  <ul id='functions-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_functions'), bi_manufacturing_operator_allocations_path(permitted_filter_params.except(:function_id)) %></li>
+    <% Function.undeleted_function.each do |function| %>
+      <li><%= link_to function.name, bi_manufacturing_operator_allocations_path(permitted_filter_params.merge(function_id: function.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Functions Filter -->
+
+  <!-- Shifts Filter -->
+  <a class='dropdown-trigger btn' href='#' data-target='shifts-dropdown'>
+    <% if params['shift_id'].present? %>
+      <%= Shift.undeleted_shift.find(params[:shift_id]).name %>
+    <% else %>
+      <%= t('.all_shifts') %>
+    <% end %>
+  </a>
+
+  <ul id='shifts-dropdown' class='dropdown-content'>
+    <li><%= link_to t('.all_shifts'), bi_manufacturing_operator_allocations_path(permitted_filter_params.except(:shift_id)) %></li>
+    <% Shift.undeleted_shift.each do |shift| %>
+      <li><%= link_to shift.name, bi_manufacturing_operator_allocations_path(permitted_filter_params.merge(shift_id: shift.id)) %></li>
+    <% end %>
+  </ul>
+  <!-- End Shifts Filter -->
+  <%= link_to icon('close'), bi_manufacturing_operator_allocations_path(since: params[:since], till: params[:till]), class:'btn-floating waves-effect waves-light red accent-2' %>
+</div>
+
+<div class="mt-8">
+  <%= render 'partials/pages_toggle', paths: [bi_manufacturing_operator_allocations_path, charts_bi_manufacturing_operator_allocations_path], icons: ['table_view', 'analytics'] %>
+</div>
+
+<% @machines_with_allocations.each do |area, machines| %>
+  <div class="panel mt-5">
+    <div class="panel-heading text-center">
+      <h4><%= area&.name %></h4>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mx-4">
+      <% machines.each do |machine_data| %>
+        <div class="panel mb-5">
+          <div class="panel-heading text-center">
+            <h4><%= machine_data[:machine].name %></h4>
+          </div>
+
+          <div class="panel-body">
+            <% if machine_data[:operator_allocations].any? %>
+              <%= turbo_frame_tag 'operator_allocation_details' do %> 
+                <table class="highlight responsive-table">
+                  <thead>
+                    <tr>
+                      <th><%= t('activerecord.attributes.operation.operator_name') %></th>
+                      <th colspan="2" class="text-center"><%= t('activerecord.attributes.operation.duration') %></th>
+                      <th class="text-center"><%= t('activerecord.attributes.operation.rate') %></th>
+                    </tr>
+                    <tr>
+                      <th></th>
+                      <th class="text-center"><%= t('activerecord.attributes.operation.present') %></th>
+                      <th class="text-center"><%= t('activerecord.attributes.operation.absent') %></th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <% machine_data[:operator_allocations].each do |operator, durations| %>
+                      <tr>
+                        <td><%= link_to operator.full_name, operator_allocation_bi_manufacturing_operator_allocations_path(operator_id: operator, machine_id: machine_data[:machine], since: params[:since], till: params[:till]) %></td>
+                        <td class="text-center"><%= float_to_duration durations[:total_duration] - durations[:absent_duration] %> </td>
+                        <td class="text-center"><%= float_to_duration durations[:absent_duration] %> </td>
+                        <% percentage = ((durations[:total_duration] - durations[:absent_duration]) / durations[:total_duration]) * 100 %>
+                        <td class="text-center"><%=  number_to_percentage(percentage, precision: percentage.to_i == percentage ? 0 : 2) %></td>                      
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              <% end %>
+            <% else %>
+              <div class="flex justify-center pt-6 text-gray-500">
+                <%= t('.no_data')%>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').css('width', '95%');
+    $('.container').css('max-width', '2000px');
+  });
+</script>
