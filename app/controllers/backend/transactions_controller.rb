@@ -58,7 +58,7 @@ module Backend
     end
 
     def new_quality_control
-      @products = Product.all
+      @products = @warehouse.products
       @transactions = Transaction.where(product_id: params[:product_id], warehouse_id: @warehouse)
       @transaction = Transaction.find(params[:checkable]) if params[:checkable].present?
 
@@ -130,7 +130,12 @@ module Backend
       Transaction.transaction do
         if @transaction.save
           update_destination_warehouse if params[:destination_warehouse_id]
-          @transaction.batch&.batch_group ? (redirect_to @transaction.batch&.batch_group, notice: t('.created')) : redirect_back(fallback_location: @warehouse, notice: t('.created'))
+
+          if @transaction.batch&.batch_group
+            redirect_to @transaction.batch&.batch_group, notice: t('.created') and return
+          end
+
+          redirect_to @warehouse, notice: t('.created')
         else
           redirect_to @warehouse, alert: t('.alert_unknown')
         end

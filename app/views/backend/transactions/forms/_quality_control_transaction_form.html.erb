@@ -1,6 +1,29 @@
 <%= turbo_frame_tag "quality_control_warehoused", data: { controller: 'navigate' } do %>
   <%= form_with url: new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), method: :get, local: true, id: 'product_transaction_form' do |f| %>
-    <div class="grid grid-cols-2 gap-2">
+
+    <div class="flex flex-col space-y-2 ">
+      <div>
+        <%= link_to new_in_place_warehouse_transactions_path(
+                  warehouse_id: @warehouse.id, 
+                  product_id: params[:product_id], 
+                  type: 'in', 
+                ), class: 'text-xs left', data: { position: "bottom" } do %>
+          +in
+        <% end %>
+      </div>
+      <div>
+        <%= link_to new_in_place_warehouse_transactions_path(
+                  warehouse_id: @warehouse.id, 
+                  product_id: params[:product_id], 
+                  type: 'out', 
+                ), class: 'text-xs left', data: { position: "bottom"} do %>
+          -out
+        <% end %>
+      </div>
+    </div>
+
+
+    <div class="grid grid-cols-2 gap-2">  
       <div class="input-field">
         <p><%= label_tag t('.product') %></p>
         <%= f.collection_select :product_id, @products, :id, :name,{ prompt: t('.select_product'), selected: params[:product_id]}, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#in', url: new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), param_key: 'product_id' }%>
