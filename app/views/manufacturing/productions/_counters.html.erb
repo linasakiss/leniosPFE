@@ -8,11 +8,11 @@
         <% data = counter_point[:data]&.sort_by { |d| d['_time'] } %>
         <% if data.present? %>
           <div class="grid grid-cols-2">
-            <% machine = @production.machine.operations_machines.last %>
+            <% operation_machine = @production.machine.operations_machines.last %>
             <% total_speed = data.sum { |d| d['speed'] }.to_f %>
             <% average_speed = total_speed / data.size %>
             <%= component :info_caption, attribute: t('.average_speed'), value: average_speed.round(2) %>
-            <%= component :info_caption, attribute: t('.machine_speed_average'), value: (machine.batch_size / (machine.batch_duration * 60 ).to_i).round(2) %>
+            <%= component :info_caption, attribute: t('.machine_speed_average'), value: (operation_machine.batch_size / (operation_machine.batch_duration * 60).to_i).round(2) if operation_machine %>
           </div>
           <br>
           <br>
