@@ -3849,6 +3849,7 @@ de:
     stock_admin: Verwaltung der Läger
     supply: Einkauf
   scale_weight: Gewicht der Waage
+  select_status: Status auswählen
   shared:
     change_password:
       change_later: Später ändern

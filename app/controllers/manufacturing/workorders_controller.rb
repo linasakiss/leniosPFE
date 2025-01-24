@@ -11,10 +11,24 @@ module Manufacturing
     end
 
     def index
-      @search = params[:search]
+      if params[:status].blank?
+        @open_internal_workorders = Workorder.internal
+                                             .filtred_params(search: params[:search])
+                                             .paginate(page: params[:page], per_page: 10)
+        @open_external_workorders = Workorder.external
+                                             .filtred_params(search: params[:search])
+                                             .paginate(page: params[:page], per_page: 10)
+      else
+        @search = params[:search]
+        @status = params[:status]
+        @open_internal_workorders = Workorder.internal
+                                             .filtred_params(params)
+                                             .paginate(page: params[:page], per_page: 10)
 
-      @open_internal_workorders = Workorder.internal.filtred_params(params)
-      @open_external_workorders = Workorder.external.filtred_params(params)
+        @open_external_workorders = Workorder.external
+                                             .filtred_params(params)
+                                             .paginate(page: params[:page], per_page: 10)
+      end
     end
 
     def production_operator_scanner

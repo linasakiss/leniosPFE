@@ -3849,6 +3849,7 @@ fr:
     stock_admin: Admin Stock
     supply: Approvisonnement
   scale_weight: Poids de la balance
+  select_status: Sélectionner le statut
   shared:
     change_password:
       change_later: Changer plus tard

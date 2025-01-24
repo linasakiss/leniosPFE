@@ -3849,6 +3849,7 @@ en:
     stock_admin: Admin Inventory
     supply: Supply
   scale_weight: Scale weight
+  select_status: Select status
   shared:
     change_password:
       change_later: Change later

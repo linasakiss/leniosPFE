@@ -3849,6 +3849,7 @@ pt:
     stock_admin: Inventário do administrador
     supply: Fornecer
   scale_weight: Peso da balança
+  select_status: Selecionar o estado
   shared:
     change_password:
       change_later: Alterar mais tarde
