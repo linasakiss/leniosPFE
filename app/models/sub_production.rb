@@ -17,7 +17,7 @@ class SubProduction < ApplicationRecord
 
     total_produced_quantity = workorder.sub_productions.where(product_id: product_id).sum(:quantity)
     if total_produced_quantity >= workorder.quantity
-      workorder.update_columns(machine: nil, status: 4, produced_quantity: total_produced_quantity)
+      workorder.update_columns(machine_id: nil, status: 4, produced_quantity: total_produced_quantity)
     else
       workorder.update_column(:produced_quantity, total_produced_quantity)
       workorder.update_columns(machine_id: machine_id, status: 0) if workorder.status == 'completed'
