@@ -16,6 +16,8 @@ module Backend
     def create
       @product_category = ProductCategory.new(product_category_params)
       @product_category.name.strip if @product_category.name.present?
+      @product_category.product_ids = params[:product_category][:product_ids] # Assurez-vous que cela est bien défini
+
       respond_to do |format|
         if @product_category.save
           format.html { redirect_to product_categories_path, notice: t('.notice') }
@@ -29,6 +31,8 @@ module Backend
 
     def update
       @product_category.name.strip if @product_category.name.present?
+      @product_category.product_ids = params[:product_category][:product_ids] # Pour lier les produits mis à jour
+
       respond_to do |format|
         if @product_category.update(product_category_params)
           format.html { redirect_to product_categories_path, notice: t('.updated') }
