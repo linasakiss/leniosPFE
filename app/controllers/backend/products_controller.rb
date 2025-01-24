@@ -2,7 +2,7 @@ module Backend
   class ProductsController < BackendController
     before_action :set_paper_trail_whodunnit
     before_action :check_admin_permissions!, only: %i[destroy destroy_characteristic]
-    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture estimation history_associations]
+    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture destroy_picture estimation history_associations]
     before_action :decorate_product, only: %i[show edit update]
 
     def index
@@ -137,6 +137,11 @@ module Backend
       Utils::Images::Processing.resize(image, 1200, 1200)
       @product.update(picture_params)
       redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@product.id), notice: t('.notice'))
+    end
+
+    def destroy_picture
+      @product.picture.purge
+      redirect_to_back(anchor: '#product-structure', fallback_location: products_navigator_path(@product.id), notice: t('.picture_deleted'))
     end
 
     def estimation

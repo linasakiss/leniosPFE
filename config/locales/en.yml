@@ -1564,6 +1564,8 @@ en:
         product_destroyed: the item was successfully destroyed
       destroy_characteristic:
         product_updated: Item feature was successfully deleted.
+      destroy_picture:
+        picture_deleted: Product picture deleted
       edit:
         Back: Return
         edit_product: Product modification
@@ -1691,6 +1693,8 @@ en:
           structure: BoM / Process planning
       product_picture:
         add_product_picture: Add an image to the article
+        delete_confirmation: Are you sure you want to delete this product picture?
+        delete_product_picture: Delete product picture
       update:
         product_updated: the article has been updated successfully
       update_picture:

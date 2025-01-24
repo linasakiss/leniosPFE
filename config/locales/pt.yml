@@ -1564,6 +1564,8 @@ pt:
         product_destroyed: o item foi destruído com sucesso
       destroy_characteristic:
         product_updated: O recurso do item foi excluído com sucesso.
+      destroy_picture:
+        picture_deleted: Imagem do produto apagada
       edit:
         Back: Retornar
         edit_product: Modificação do produto
@@ -1691,6 +1693,8 @@ pt:
           structure: Nomenclatura
       product_picture:
         add_product_picture: Adicione uma imagem ao artigo
+        delete_confirmation: Tem a certeza que pretende eliminar esta imagem do produto?
+        delete_product_picture: Apagar imagem do produto
       update:
         product_updated: O artigo foi atualizado com sucesso
       update_picture:

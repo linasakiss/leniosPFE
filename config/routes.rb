@@ -353,6 +353,7 @@ Rails.application.routes.draw do
           get 'price_history'
           delete 'destroy_characteristic'
           patch 'update_picture', constraints: { format: :js }
+          delete :destroy_picture
           get 'estimation'
           get 'history_associations'
         end

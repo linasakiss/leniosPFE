@@ -4,14 +4,20 @@
 <% end %>
 
 <% unless local_assigns[:hide_btn] == true %>
-  <%= form_with url: update_picture_product_path(product), method: :patch, scope: :product, id: "edit-picture-form", local: false do |f| %>
-    <div class="file-field input-field">
+  <div class="file-field input-field" style="display: flex;">
+    <% if product.picture.attached? %>
+      <div class="btn-floating tooltipped" data-position="right" data-tooltip="<%= t('.delete_product_picture') %>">
+        <%= link_to icon('delete'), destroy_picture_product_path(product), method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating", style: 'float:left;' %>
+      </div>
+    <% end %>
+    
+    <%= form_with url: update_picture_product_path(product), method: :patch, scope: :product, id: "edit-picture-form", local: false do |f| %>
       <div class="btn-floating tooltipped halfway-fab <%= 'fix-add-picture-button-position' if product.picture.attached? %>" data-position= "right" data-tooltip= "<%= t('.add_product_picture') %>">
         <%= icon('add_a_photo', 'tiny white-text') %>
         <%= f.file_field :picture, accept:'image/*', class: 'picture-field', id: 'input_picture_field' %>
       </div>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 <% end %>
 
 <script>

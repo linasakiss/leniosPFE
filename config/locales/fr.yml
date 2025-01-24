@@ -1564,6 +1564,8 @@ fr:
         product_destroyed: l'article a été détruit avec succès
       destroy_characteristic:
         product_updated: Caractéristique de l'article a été supprimer avec succès.
+      destroy_picture:
+        picture_deleted: Image du produit a été supprimer avec succès.
       edit:
         Back: Retour
         edit_product: Modification du produit
@@ -1691,6 +1693,8 @@ fr:
           structure: Process
       product_picture:
         add_product_picture: Ajouter une image á l'article
+        delete_confirmation: Êtes-vous sûr de vouloir supprimer cette image du produit ?
+        delete_product_picture: Supprimer l'image du produit
       update:
         product_updated: l'article a été mis a jour avec succès
       update_picture:
