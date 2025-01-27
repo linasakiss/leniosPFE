@@ -13,14 +13,14 @@ module Api
               next unless sensor.alerts&.any?
 
               value = point[:v].to_f
-              t = point[:t].present? ? Time.zone.parse(point[:t]) : Time.zone.now
+              t = point[:t].present? ? Time.zone.at(point[:t]) : Time.zone.now
               sensor.check_alerts_and_notify(value, t)
             end
             render json: true, status: :ok
           elsif sensor
             if sensor.alerts&.any?
               value = point_params[:v].to_f
-              t = point_params[:t].present? ? Time.zone.parse(point_params[:t]) : Time.zone.now
+              t = point_params[:t].present? ? Time.zone.at(point_params[:t]) : Time.zone.now
               sensor.check_alerts_and_notify(value, t)
             end
             render json: true, status: :ok
