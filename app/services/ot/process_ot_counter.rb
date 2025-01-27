@@ -611,14 +611,18 @@ module OT
 
     def check_shift_change(point)
       point_timestamp = Time.zone.parse(point['_time'])
-
       point_time_of_day = Tod::TimeOfDay.new(point_timestamp.hour, point_timestamp.min)
 
       Shift.undeleted_shift.each do |shift|
         shift_start_time = shift.tod_from
         shift_end_time = shift.tod_to
 
-        if point_time_of_day.between?(shift_start_time, shift_end_time)
+        if shift_start_time > shift_end_time
+          if point_time_of_day >= shift_start_time || point_time_of_day < shift_end_time
+            return shift.id
+          end
+        elsif point_time_of_day.between?(shift_start_time, shift_end_time)
+
           return shift.id
         end
       end
