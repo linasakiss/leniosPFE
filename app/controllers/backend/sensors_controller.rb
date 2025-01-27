@@ -9,12 +9,17 @@ module Backend
     def show
       @sensor = Sensor.find(params[:id])
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
-      @sensors = ot_sensor.where_data(date_since, date_till, id: @sensor.reference) if @current_company.connected_factory
+      @sensors = ot_sensor.where_data(date_since, date_till, id: @sensor.reference)
       @sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(date_since, date_till, sensor_id: @sensor.id)
       ot_flow = Timeseries::OtFlow.new(@current_company.subdomain)
-      @flow_points = ot_flow.where_data(date_since, date_till, id: @sensor.reference) if @current_company.connected_factory
+      @flow_points = ot_flow.where_data(date_since, date_till, id: @sensor.reference)
       ot_counter = Timeseries::OtCount.new(@current_company.subdomain)
       @counter_points = ot_counter.where_data(date_since, date_till)&.group_by { |data_point| data_point['sensor_id'] }&.transform_values { |data_points| calculate_speeds(data_points) }
+      alert = @sensor.alerts&.first
+      return unless alert
+
+      @min_alert = alert.min_value
+      @max_alert = alert.max_value
     end
 
     def calculate_speeds(data_points)

@@ -32,6 +32,13 @@
                 <% elsif sensor.type == 'Flow' %>
                   <%= icon('seed') %>
                 <% end %>
+                <% active_alerts = sensor.active_alerts&.count%>
+                <% if active_alerts.positive? %>
+                  <%= icon('notifications', 'bg-white text-red-600') %>
+                  <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-0">
+                    <%= active_alerts %>
+                  </span>
+                <% end %>
               </div>
                 <span class="card-title"><%=link_to sensor.name, sensor_url(sensor)%></span>
                 <p><%= t('.machine_id') %>: <%= sensor.machine_id %> | <%= sensor.machine&.name %> </p>

@@ -90,7 +90,7 @@ class Transaction < ApplicationRecord
         warehouse_product.update_column(:dlc_alert_exists, false)
       end
     end
-    if (warehouse_product_quantity > product.stock_min && (product.stock_max === 0 || warehouse_product_quantity < product.stock_max))
+    if warehouse_product_quantity > product.stock_min && (product.stock_max.zero? || warehouse_product_quantity < product.stock_max)
       warehouse_product.update_columns(stock_max_alert_exists: false, stock_min_alert_exists: false)
     else
       max_alert_changed = product.stock_max <= warehouse_product_quantity unless product.stock_max.nil? || product.stock_max.zero? # the alert should be checked only if the user configure a max Threshold

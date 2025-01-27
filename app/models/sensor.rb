@@ -9,8 +9,7 @@ class Sensor < ApplicationRecord
 
   belongs_to :machine
   has_many :alerts, as: :alertable, dependent: :nullify, inverse_of: :alertable
-  has_many :notifications, as: :origin, dependent: :destroy, inverse_of: :origin
-
+  has_many :notifications, through: :alerts
   validates :name, presence: true
   validates :type, presence: true, inclusion: { in: TYPES }
   validates :machine_id, presence: true, numericality: { only_integer: true }
@@ -53,6 +52,10 @@ class Sensor < ApplicationRecord
     else
       find_by(reference: identifier.to_s)
     end
+  end
+
+  def active_alerts
+    notifications.where.not(read: true)
   end
 
   private

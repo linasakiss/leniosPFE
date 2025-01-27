@@ -3,6 +3,17 @@
     <h4><%= t('.title') %> </h4>
   </div>
   <div class="panel-body center-align">
-      <%= area_chart @sensors&.map { |point| [Time.zone.parse(point['_time']).to_s, point['_value']]}&.sort_by{ |timestamp, value| timestamp}, title: @sensor.name, height: '250px', points: false, discrete: false, min: @sensors&.map {|point| point['_value']}&.min&.floor, max: @sensors&.map {|point| point['_value']}&.max&.ceil %>
+    <%= line_chart [
+        { name: 'Sensor Values', data: @sensors&.map { |point| [Time.zone.parse(point['_time']).to_s, point['_value']] }&.sort_by { |timestamp, value| timestamp }, color: "#3498db" }, # Vibrant blue for sensor values
+        { name: 'Maximum Value', data: @sensors&.map { |point| [Time.zone.parse(point['_time']).to_s, @max_alert] }, color: "#e74c3c", dashed: true, points: false }, # Dashed red for max
+        { name: 'Minimum Value', data: @sensors&.map { |point| [Time.zone.parse(point['_time']).to_s, @min_alert] }, color: "#2ecc71", dashed: true, points: false } # Dashed green for min
+      ],
+      title: "#{@sensor.name} - Data Report",
+      height: '300px',
+      curve: true,
+      discrete: false,
+      xtitle: "Time",
+      ytitle: "Values"
+    %>
   </div>
 </div>
