@@ -1757,7 +1757,8 @@ fr:
         type: Type
       index:
         add_sensor: Ajouter un capteur
-        machine_id: Id de la machine
+        machine: Machine
+        name: Nom
         sensors: Capteurs
         view_details: Voir les details
       sensor_charts:

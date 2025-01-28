@@ -87,8 +87,7 @@ module Manufacturing
     def show
       @downtimes = @production.downtimes.paginate(page: params[:page], per_page: 100)
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
-      sensor_references = @production.machine.sensors.pluck(:reference)
-      @sensors = ot_sensor.where_production(@production, id: sensor_references)&.group_by { |point| point['id'] } if @current_company.connected_factory
+      @sensors = @production.machine.sensors.map { |sensor| ot_sensor.where_production(@production, id: sensor.reference)&.group_by { |point| point['id'] }&.compact } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
       @productions = Production.includes(:product, :user, :machine, order: :customer).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
       @quality_check = QualityCheck.find_by(production_id: @production)

@@ -7,7 +7,7 @@
   <div>
     <%= render 'partials/panel_search', path: sensors_path %>
   </div>
-  <%= render 'partials/subnav_link', path: new_sensor_path , text: t('.add_sensor'), icon_key: 'add_circle'%>
+  <%= render 'partials/subnav_link', path: new_sensor_path, text: t('.add_sensor'), icon_key: 'add_circle' %>
 <% end %>
 
 <%= render 'backend/sensors/sensors_tabs' %>
@@ -16,47 +16,57 @@
     <div class="panel-heading">
       <h4><%= t('.sensors') %> <span class="badge">total <%= @sensors.count %></span></h4>
     </div>
-    <div class="panel-body" id="sensors-board">
-      <div class="row">
-        <% @sensors.each do |sensor| %>
-          <div class="col s12 m6 l4">
-            <div class="card">
-              <div class="card-content relative">
-                <div class="absolute right-3 text-blue-600">
-                  <% if sensor.type == 'Energy' %>
-                    <%= icon('bolt') %>
-                  <% elsif sensor.type == 'Counter' %>
-                    <%= icon('add') %>
-                  <% elsif sensor.type == 'Sensor' %>
-                    <%= icon('sensors') %>
-                  <% elsif sensor.type == 'Flow' %>
-                    <%= icon('seed') %>
-                  <% end %>
-                  <% active_alerts = sensor.active_alerts&.count%>
-                  <% if active_alerts.positive? %>
-                    <%= icon('notifications', 'bg-white text-red-600') %>
-                    <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-0">
-                      <%= active_alerts %>
-                    </span>
-                  <% end %>
-                </div>
-                <p>
-                  <%= t('.machine_id') %>: 
-                  <%= sensor.machine_id %> | 
-                  <span class="truncate block w-full overflow-hidden whitespace-nowrap text-ellipsis" title="<%= sensor.machine&.name %>">
-                    <%= sensor.machine&.name %>
-                  </span>
-                </p>
-              </div>
-              <div class="card-action">
-                <%= link_to t('.view_details'), sensor_path(sensor) %> 
-              </div>
+  <div class="panel-body" id="sensors-board">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @sensors.each do |sensor| %>
+        <div class="bg-gray-100 shadow-lg rounded-lg flex flex-col h-full">
+          <!-- Card Content -->
+          <div class="relative p-4 flex-1">
+            <!-- Sensor Type and Alerts -->
+            <div class="absolute top-3 right-3 text-blue-600">
+              <% if sensor.type == 'Energy' %>
+                <%= icon('bolt') %>
+              <% elsif sensor.type == 'Counter' %>
+                <%= icon('add') %>
+              <% elsif sensor.type == 'Sensor' %>
+                <%= icon('sensors') %>
+              <% elsif sensor.type == 'Flow' %>
+                <%= icon('seed') %>
+              <% end %>
+              <% active_alerts = sensor.active_alerts&.count %>
+              <% if active_alerts.positive? %>
+                <%= icon('notifications', 'bg-white text-red-600') %>
+                <span class="absolute top-0 right-0 bg-red-500 text-white rounded-full text-xs px-1 py-0">
+                  <%= active_alerts %>
+                </span>
+              <% end %>
             </div>
+            <!-- Sensor Info -->
+            <p class="text-lg font-medium text-gray-800">
+              <%= t('.name') %>: 
+              <span class="text-blue-600"><%= sensor.name %></span>
+            </p>
+            <p class="mt-2 text-gray-700">
+              <span class="font-medium text-gray-800"><%= t('.machine') %></span>: 
+              <span 
+                class="truncate block w-full overflow-hidden whitespace-nowrap text-ellipsis text-gray-600" 
+                title="<%= sensor.machine&.name %>"
+              >
+                <%= sensor.machine&.name || 'N/A' %>
+              </span>
+            </p>
           </div>
-        <% end %>
-      </div>
+          <!-- Card Action -->
+          <div class="p-4 border-t">
+            <%= link_to t('.view_details'), sensor_path(sensor), class: "text-blue-600 hover:underline" %>
+          </div>
+        </div>
+      <% end %>
     </div>
+  </div>
 </div>  
-<a class="btn-floating waves-effect waves-light fixed bottom-3 right-4" href="#sensors-board">
-  <%= icon('arrow_downward') %>
+
+<!-- Floating Button -->
+<a class="fixed bottom-3 right-4 bg-blue-600 text-white rounded-full p-4 shadow-lg hover:bg-blue-700" href="#sensors-board">
+  <%= icon('arrow_downward', class: 'text-xl') %>
 </a>
