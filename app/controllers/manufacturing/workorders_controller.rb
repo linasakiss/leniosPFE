@@ -12,20 +12,20 @@ module Manufacturing
 
     def index
       if params[:status].blank?
-        @open_internal_workorders = Workorder.internal
+        @open_internal_workorders = Workorder.includes( :product, :user, :machine, order: :customer).internal
                                              .filtred_params(search: params[:search])
                                              .paginate(page: params[:page], per_page: 10)
-        @open_external_workorders = Workorder.external
+        @open_external_workorders = Workorder.includes( :product, :user, :machine, order: :customer).external
                                              .filtred_params(search: params[:search])
                                              .paginate(page: params[:page], per_page: 10)
       else
         @search = params[:search]
         @status = params[:status]
-        @open_internal_workorders = Workorder.internal
+        @open_internal_workorders = Workorder.includes( :product, :user, :machine, order: :customer).internal
                                              .filtred_params(params)
                                              .paginate(page: params[:page], per_page: 10)
 
-        @open_external_workorders = Workorder.external
+        @open_external_workorders = Workorder.includes( :product, :user, :machine, order: :customer).external
                                              .filtred_params(params)
                                              .paginate(page: params[:page], per_page: 10)
       end
@@ -156,7 +156,7 @@ module Manufacturing
       @active_productions = @productions.active
       @open_productions = @productions.open
       @open_downtimes = @downtimes.open.order(end_datetime: :asc)
-      @complete_downtimes = @downtimes.complete.recent
+      @complete_downtimes = @downtimes.includes(:downtime_category, :downtime_issue, :user).complete.recent
 
       @show_sticky_bar = @open_productions.exists? || @open_downtimes.exists? || @recent_productions.exists?
       @show_production_dropdown = @open_productions.size > 4 || @active_productions.size > 4

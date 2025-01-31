@@ -49,7 +49,7 @@ class Warehouse < ApplicationRecord
   end
 
   def self.without_parent
-    all.reject { |warehouse| warehouse.warehouse_areas.any? }
+    all.includes(:warehouse_areas).reject { |warehouse| warehouse.warehouse_areas.any? }
   end
 
   def validate_payload(product_params)

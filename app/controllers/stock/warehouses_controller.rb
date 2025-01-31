@@ -10,7 +10,7 @@ module Stock
     end
 
     def generate_warehouse_data
-      @warehouses = Warehouse.undeleted_warehouse.where(parent_id: nil).filtred_params(params).includes({ warehouses_products: :product }, :products, warehouse_areas: { warehouses_products: :product }).order(id: :asc)
+      @warehouses = Warehouse.undeleted_warehouse.where(parent_id: nil).filtred_params(params).includes({ warehouses_products: :product }, warehouse_areas: { warehouses_products: :product }).order(id: :asc)
 
       @warehouses.map do |warehouse|
         warehouses_products = warehouse_warehouses_products(warehouse)

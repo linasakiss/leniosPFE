@@ -1,7 +1,7 @@
 module Stock
   class OperatorViewController < StockController
     def index
-      @transactions = current_user.transactions.includes(:product, :warehouse).order(date: :desc).first(10)
+      @transactions = current_user.transactions.includes(:product, :warehouse, :order).order(date: :desc).first(10)
     end
 
     def new_transaction
