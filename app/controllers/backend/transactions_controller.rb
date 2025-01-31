@@ -145,6 +145,7 @@ module Backend
     def edit
       @products = Product.all
       @batches = Batch.available
+      @warehouse_batches = Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
     end
 
     def update

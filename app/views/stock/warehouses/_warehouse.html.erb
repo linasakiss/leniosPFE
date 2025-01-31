@@ -1,17 +1,18 @@
+<% @warehouse = warehouse[:warehouse] %>
 <div class="col s12 m6 warehouse-product">
-  <div class="flex flex-col items-center justify-center max-w-s px-4 mx-auto my-8 relative" id="<%= dom_id warehouse[:warehouse] %>">
+  <div class="flex flex-col items-center justify-center max-w-s px-4 mx-auto my-8 relative" id="<%= dom_id @warehouse %>">
     <% unless warehouse[:is_warehouse_area] %>
       <div class="flex flex-row absolute -top-8">
-        <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse[:warehouse].id, type: 'in'), class: 'm-1 btn-floating light-green btn tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_inbound_transaction') do %>
+        <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'in'), class: 'm-1 btn-floating light-green btn tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_inbound_transaction') do %>
           <i class="material-icons">add_box</i>
         <% end %>
-        <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: warehouse[:warehouse].id, type: 'out'), class: 'm-1 btn-floating red accent-2 tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_outbound_transaction') do %>
+        <%= link_to new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'out'), class: 'm-1 btn-floating red accent-2 tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_outbound_transaction') do %>
           <i class="material-icons">indeterminate_check_box</i>
         <% end %>
-        <%= link_to new_delivery_note_path(warehouse_id: warehouse[:warehouse].id), class: 'm-1 btn-floating tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_delivery_note') do %>
+        <%= link_to new_delivery_note_path(warehouse_id: @warehouse.id), class: 'm-1 btn-floating tooltipped', "data-position": "bottom", "data-tooltip": t('.tooltip.add_delivery_note') do %>
           <i class="material-icons">local_shipping</i>
         <% end %>
-        <%= link_to new_quality_control_warehouse_transactions_path(warehouse_id: warehouse[:warehouse].id), class: 'm-1 btn-floating orange tooltipped', "data-position": "bottom", "data-tooltip": t('.quality_control_warehouse'), data: { turbo: false} do %>
+        <%= link_to new_quality_control_warehouse_transactions_path(warehouse_id: @warehouse.id), class: 'm-1 btn-floating orange tooltipped', "data-position": "bottom", "data-tooltip": t('.quality_control_warehouse'), data: { turbo: false} do %>
           <i class="material-icons">verified_user</i>
         <% end %>
       </div> 
@@ -24,14 +25,14 @@
     </div>
     <div class="w-96 -mt-10 overflow-hidden bg-white rounded-lg shadow-lg md:w-72 dark:bg-gray-900 z-10">
       <h3 class="py-4 mb-6 font-bold tracking-wide text-center text-gray-800 dark:text-white">
-        <%= link_to warehouse[:warehouse].name, warehouse[:warehouse], class: 'text-gray-800' %>
+        <%= link_to @warehouse.name, @warehouse, class: 'text-gray-800' %>
         <% if warehouse[:is_warehouse_area] && warehouse[:alert_counts][:alert_count] > 0 %>
           <span class="relative inline-flex">
             <i class="material-icons tooltipped ml-2" data-position="top" data-tooltip="<%= "#{warehouse[:alert_counts][:alert_count]} active alerts" %>">notifications</i>
             <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full"><%= warehouse[:alert_counts][:alert_count] %></span>
           </span>
         <% elsif warehouse[:alert_counts][:alert_count].to_i > 0 %>
-          <a href="<%= stock_alerts_warehouse_path(warehouse[:warehouse].id) %>" class="relative inline-flex">
+          <a href="<%= stock_alerts_warehouse_path(@warehouse.id) %>" class="relative inline-flex">
             <span class="relative inline-flex">
               <i class="material-icons tooltipped ml-2" data-position="top" data-tooltip="<%= "#{warehouse[:alert_counts][:alert_count]} active alerts" %>">notifications</i>
               <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1 py-0.5 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full"><%= warehouse[:alert_counts][:alert_count] %></span>
@@ -39,9 +40,9 @@
           </a>
         <% end %>
       </h3>
-      <p class="text-center -mt-5 mb-1"><%= warehouse[:warehouse].description %></p>
+      <p class="text-center -mt-5 mb-1"><%= @warehouse.description %></p>
       <div class="flex items-center justify-between px-3 py-2 bg-gray-200 dark:bg-gray-700">
-        <%= best_in_place warehouse[:warehouse], :note, as: :input, place_holder: t('.on_the_spot_edit_warehouse_note_tooltip') %>
+        <%= best_in_place @warehouse, :note, as: :input, place_holder: t('.on_the_spot_edit_warehouse_note_tooltip') %>
       </div>
     </div>
   </div>
