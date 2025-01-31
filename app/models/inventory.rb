@@ -64,7 +64,15 @@ class Inventory < ApplicationRecord
   end
 
   def update_inventory_accuracy
-    avg = inventory_items.average(:balance_accuracy)
-    update_column(:balance_accuracy, avg)
+    total_difference = inventory_items.sum { |item| item.difference.abs }
+    total_actual_quantity = inventory_items.sum(&:theoretical_stock)
+
+    accuracy = if total_actual_quantity.zero?
+                 0
+               else
+                 100 - ((total_difference / total_actual_quantity) * 100)
+               end
+
+    update_column(:balance_accuracy, accuracy.round(2))
   end
 end

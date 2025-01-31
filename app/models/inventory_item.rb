@@ -22,14 +22,20 @@ class InventoryItem < ApplicationRecord
   end
 
   def theoretical_stock_previous_async
-    @theoretical_stock_previous_async = ((actual_warehouse_qauntity * 100) / balance_accuracy).ceil if balance_accuracy
+    @theoretical_stock_previous_async = if balance_accuracy && balance_accuracy != 0
+                                          ((actual_warehouse_qauntity * 100) / balance_accuracy).ceil
+                                        else
+                                          actual_warehouse_qauntity
+                                        end
   end
 
   private
 
   def calculate_accuracy
-    return 0 if actual_warehouse_qauntity.zero?
-
+    if actual_warehouse_qauntity.zero?
+      update_column(:balance_accuracy, 0)
+      return 0
+    end
     update_column(:balance_accuracy, (quantity / actual_warehouse_qauntity * 100).round(2))
   end
 
