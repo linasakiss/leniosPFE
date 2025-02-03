@@ -3596,7 +3596,9 @@ de:
         stock_picking_created: Stock Picking erstellt
         workorders: Fertigungsaufträge
       order_table:
+        archive: Archivieren
         delete_confirmation: Sind Sie sicher, dass Sie diese Bestellung löschen können? Alle Produktions- und Lieferberichte werden gelöscht.
+        unarchive: Unarchivieren
       orders_with_portal:
         portal: Portal
         waiting: Ausstehend

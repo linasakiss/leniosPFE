@@ -1,30 +1,37 @@
-
-<tr onclick="window.location='<%= order_path order %>';">
-  <td>#<%= order.beautiful_number %></td>
-  <td><%= order&.customer&.name&.capitalize %></td>
-  <td class="step_name_<%= order.id %>"><%= order&.step&.capitalize %></td>
-  <td><%= l(order&.duedate, format: "%d %b, %Y") %></td>
-  <td><%= order&.note %></td>
-  <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
+<tr>
+    <td onclick="window.location='<%= order_path order %>';">#<%= order.beautiful_number %></td>
+    <td><%= order&.customer&.name&.capitalize %></td>
+    <td class="step_name_<%= order.id %>"><%= order&.step&.capitalize %></td>
+    <td><%= l(order&.duedate, format: "%d %b, %Y") %></td>
+    <td><%= order&.note %></td>
+    <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
     <% if order.custom_properties.blank? || order.custom_properties[custom_property.internal_name].blank? %>
-      <td><%= 'N/A' %></td>
+    <td><%= 'N/A' %></td>
     <% else %>
-      <td><%= order.custom_properties[custom_property.internal_name] %></td>
+    <td><%= order.custom_properties[custom_property.internal_name] %></td>
     <% end %>
-  <% end %>
-  <td>
-    <%= link_to icon('edit'),edit_order_path(order), class: "btn-floating" %>
-    <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
-    <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2"%>
-  </td>
-  <td>
-    <% if order.step == "archived" %>
-      <%= link_to set_to_delivered_order_path(order), method: :put, remote: true, class: "unarchive_#{order.id}" do %>
-        <span class="waves-effect waves-light btn-small">
-          Unarchive
+    <% end %>
+    <td>
+        <%= link_to icon('edit'),edit_order_path(order), class: "btn-floating" %>
+        <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
+        <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2"%>
+    </td>
+    <td>
+        <% if order.step == "archived" %>
+        <%= link_to set_to_delivered_order_path(order), method: :put, remote: true, class: "unarchive_#{order.id}" do %>
+        <span class="waves-effect waves-light btn-small w-44">
+            <i class="material-icons left">unarchive</i>
+            <%= t('.unarchive') %> </span>
+        <% end %>
+        <% elsif order.step == "delivered"  %>
+        <%= link_to set_to_archived_order_path(order), method: :put, remote: true, class: "archive_#{order.id}" do %>
+        <span class="waves-effect waves-light btn-small w-44">
+            <i class="material-icons left">archive</i>
+            <%= t('.archive') %>
         </span>
-      <% end %>
-    <% end %>
-  </td>
+        <% end %>
+        <% end %>
+
+    </td>
 
 </tr>

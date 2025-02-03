@@ -3596,7 +3596,9 @@ fr:
         stock_picking_created: Prélèvement de stock créé
         workorders: Ordres de Fabrication
       order_table:
+        archive: Archiver
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
+        unarchive: Désarchiver
       orders_with_portal:
         portal: Portail
         waiting: En Attente

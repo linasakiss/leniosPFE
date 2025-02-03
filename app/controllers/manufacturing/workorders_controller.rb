@@ -12,20 +12,20 @@ module Manufacturing
 
     def index
       if params[:status].blank?
-        @open_internal_workorders = Workorder.includes( :product, :user, :machine, order: :customer).internal
+        @open_internal_workorders = Workorder.includes(:product, :user, :machine, order: :customer).internal
                                              .filtred_params(search: params[:search])
                                              .paginate(page: params[:page], per_page: 10)
-        @open_external_workorders = Workorder.includes( :product, :user, :machine, order: :customer).external
+        @open_external_workorders = Workorder.includes(:product, :user, :machine, order: :customer).external
                                              .filtred_params(search: params[:search])
                                              .paginate(page: params[:page], per_page: 10)
       else
         @search = params[:search]
         @status = params[:status]
-        @open_internal_workorders = Workorder.includes( :product, :user, :machine, order: :customer).internal
+        @open_internal_workorders = Workorder.includes(:product, :user, :machine, order: :customer).internal
                                              .filtred_params(params)
                                              .paginate(page: params[:page], per_page: 10)
 
-        @open_external_workorders = Workorder.includes( :product, :user, :machine, order: :customer).external
+        @open_external_workorders = Workorder.includes(:product, :user, :machine, order: :customer).external
                                              .filtred_params(params)
                                              .paginate(page: params[:page], per_page: 10)
       end

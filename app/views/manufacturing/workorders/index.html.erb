@@ -78,11 +78,13 @@
           <% end %>
         </tbody>
       </table>
-      <div class="mt-6 flex justify-center">
-        <%= will_paginate @open_internal_workorders %>
-      </div>
-
-
+        <div class="mt-6 flex justify-center">
+            <% if params[:tab] == 'external' %>
+            <%= will_paginate @open_external_workorders, params: { status: params[:status] } %>
+            <% else %>
+            <%= will_paginate @open_internal_workorders, params: { status: params[:status] } %>
+            <% end %>
+        </div>
     </div>
   </div>
 </div>

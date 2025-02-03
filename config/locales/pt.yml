@@ -3596,7 +3596,9 @@ pt:
         stock_picking_created: Criação de uma bolsa de valores
         workorders: Ordens de Fabricação
       order_table:
+        archive: Arquivo
         delete_confirmation: Tem a certeza de que pretende apagar esta encomenda? Todos os relatórios de produção e de entrega serão apagados.
+        unarchive: Desarquivar
       orders_with_portal:
         portal: Portão
         waiting: Pendente

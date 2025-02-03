@@ -11,7 +11,7 @@ module Backend
     def show
       @transaction = @warehouse.transactions.new
       @warehouses_products = @warehouse.warehouses_products.includes(:product).order(quantity: :desc).paginate(per_page: 100, page: params[:page])
-      @transactions = @warehouse.transactions.includes(:quality_checks,:batch,:product,:transactorable,:order,:delivery_note,).ordred.limit(5)
+      @transactions = @warehouse.transactions.includes(:quality_checks, :batch, :product, :transactorable, :order, :delivery_note).ordred.limit(5)
       @warehouse_data = generate_warehouse_data
     end
 

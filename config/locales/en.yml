@@ -3596,7 +3596,9 @@ en:
         stock_picking_created: Stock picking created
         workorders: Manufacturing Orders
       order_table:
+        archive: Archive
         delete_confirmation: Are you sure you want to delete this order? All production and delivery reports will be deleted.
+        unarchive: Unarchive
       orders_with_portal:
         portal: Portals
         waiting: Pending

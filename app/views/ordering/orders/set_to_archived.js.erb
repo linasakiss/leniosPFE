@@ -1,3 +1,4 @@
 $(document).ready(function(){
-  $('.card-<%= @order.id%>').hide();
+  $('.card-<%= @order.id %>').hide();
+  window.location.href = "<%= request.referer %>";
 });
