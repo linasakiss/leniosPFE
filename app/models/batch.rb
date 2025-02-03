@@ -94,7 +94,8 @@ class Batch < ApplicationRecord
   end
 
   def name
-    "#{number} - #{product.name} - #{supplier&.name} - A.Q: #{unallocated_quantity} - #{humane_date}"
+    warehouse_name = transactions.inbound&.first&.warehouse&.name
+    "#{number} - #{warehouse_name} - #{product.name} - #{supplier&.name} - A.Q: #{unallocated_quantity} - #{humane_date}"
   end
 
   def humane_date

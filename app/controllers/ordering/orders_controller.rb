@@ -68,9 +68,8 @@ module Ordering
 
       if products_without_bom.any?
         product_names = products_without_bom.map(&:name).join(', ')
-        flash[:alert] = t('manufacturing.workorders.create_internal_order.errors.missing_default_bom', products: product_names)
-        render :new
-        return
+        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true) # Ensure products are loaded
+        render :new, alert: t('manufacturing.workorders.create_internal_order.errors.missing_default_bom', products: product_names)
       end
 
       if @order.save
@@ -81,6 +80,7 @@ module Ordering
           redirect_to board_orders_path, notice: t('users.sessions.order_notice3')
         end
       else
+        @products ||= Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true) # Ensure products are loaded
         render :new, alert: t('users.sessions.order_alert')
       end
     end

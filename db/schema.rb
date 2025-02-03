@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2024_12_25_203013) do
+ActiveRecord::Schema.define(version: 2025_02_03_101654) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -1369,6 +1369,9 @@ ActiveRecord::Schema.define(version: 2024_12_25_203013) do
     t.index ["order_id"], name: "index_workorders_on_order_id"
     t.index ["parent_uuid"], name: "index_workorders_on_parent_uuid"
     t.index ["product_id"], name: "index_workorders_on_product_id"
+    t.index ["status", "updated_at"], name: "index_workorders_on_status_and_updated_at"
+    t.index ["status"], name: "index_workorders_on_status"
+    t.index ["updated_at"], name: "index_workorders_on_updated_at"
     t.index ["user_id"], name: "index_workorders_on_user_id"
     t.index ["uuid"], name: "index_workorders_on_uuid", unique: true
   end

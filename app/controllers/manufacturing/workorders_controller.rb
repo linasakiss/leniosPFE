@@ -129,7 +129,9 @@ module Manufacturing
       workorders = Workorder.includes({ order: :customer }, :machine, :user, { product: :picture_attachment }).where(machine_id: nil)
       @open_workorders = workorders.select { |workorder| !workorder.internal? && displayed_steps.include?(workorder.order.step) && workorder.status == 'pending' }.sort_by { |workorder| workorder.order.duedate }
       @open_internal_workorders = workorders.select { |workorder| workorder.internal? && workorder.status == 'pending' }.sort_by { |workorder| workorder.order.duedate }
-      @closed_workorders = workorders.select { |workorder| workorder.status == 'completed' && workorder.updated_at >= 2.weeks.ago }.sort_by(&:updated_at).take(15)
+      @closed_workorders = Workorder.where('status = ? AND updated_at >= ?', 4, 2.weeks.ago)
+                                    .order(updated_at: :desc)
+                                    .limit(15)
       @machines = Machine.undeleted_machine.order(:sort).all
       @operation_machines = @machines
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
