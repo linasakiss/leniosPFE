@@ -1,8 +1,8 @@
 <% content_for :breadcrumb do %>
   <%= bc_link 'Dashboard', root_path %>
   <%= bc_link 'Productions', productions_path %>
-  <%= bc_link @production.batch_number %>
-  <%= bc_link 'quality_control', add_quality_control_production_production_path %>
+  <%= bc_link @production.batch_number, production_path(@production) %>
+  <%= bc_link t('.add_quality_control') %>
 <% end %>
 
 <div class="panel">
@@ -12,7 +12,7 @@
   <div class="panel-body">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 p-2 ">
       <% @operation_quality_controls.each do |item| %>
-          <% if item.quality_defect.production? && item.control_type?(:quality_agent) %>
+          <% if item.quality_defect.production? && item.control_type?(:auto_control) %>
             <div class="bg-gray-200 dark:bg-gray-700 rounded-lg shadow-xl">
               <div class="panel-heading">
                 <div class="flex">
@@ -21,7 +21,7 @@
                   <div class="justify-self-end pr-2">
                   </div>
                 </div>
-                <div class="bg-blue-700/25 dark:bg-gray-00 shadow-md text-slate-950 font-medium py-1 mr-6 rounded justify-self-center mt-6">
+                <div class="bg-blue-700/25 dark:bg-gray-00 shadow-md text-slate-950 font-medium py-1 mr-6 rounded text-center mt-6">
                   <% if item&.frequency_type == "2" %>
                     <%= item.sample_quantity %> / <%= float_to_duration(item.duration) %>
                   <% elsif item&.frequency_type == "1" %>
@@ -113,9 +113,7 @@
         <% end %>
         <% end %>
       </div>
-      <div class="ml-6">
-        <%= link_to "Back", :back %>
-      </div>
+      <%= link_to t('.back'), production_path(@production), class: 'ml-6' %>
     </div>
   </div>
 </div>

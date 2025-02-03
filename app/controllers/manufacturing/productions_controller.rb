@@ -93,6 +93,9 @@ module Manufacturing
       @quality_check = QualityCheck.find_by(production_id: @production)
       @sub_productions = @production.sub_productions
       @full_name_validation_agent = User.find_by(id: @production.validation_agent_id)&.full_name
+      quality_operation = Operation.where(operation_type: 'quality_control', bom_id: @production.bom_id, step: 0).first
+      quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: @production.operation_id).first
+      @op_quality_control = OperationQualityControl.where(operation_id: quality_operation&.id)
       return unless @current_company.connected_factory
 
       ot_flow = Timeseries::OtFlow.new(@current_company.subdomain)
@@ -225,9 +228,10 @@ module Manufacturing
     end
 
     def add_quality_control_production
-      Operation.where(product_id: @production.product_id, operation_type: 'quality_control').each do |operation_quality|
-        @operation_quality_controls = operation_quality.operation_quality_controls.includes(:quality_defect)
-      end
+      quality_operation = Operation.where(operation_type: 'quality_control', bom_id: @production.bom_id, step: 0).first
+      quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: @production.operation_id).first
+      @operation_quality_controls = OperationQualityControl.where(operation_id: quality_operation&.id)
+
       @value_count_auto_control = QualityCheck.where(note: nil, production_id: @production, control_type: '0')
       @conforming_count_auto_control = QualityCheck.where(conform: true, production_id: @production, control_type: '0')
       @non_conforming_count_auto_control = QualityCheck.where(conform: false, production_id: @production, control_type: '0')

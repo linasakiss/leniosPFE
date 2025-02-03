@@ -112,4 +112,20 @@
       </div>
     <% end %>
   </div>
+  <% else %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.title') %> </h4>
+
+      <% if user_has_role_quality_admin? && @op_quality_control.present? %>
+        <div class="action-box">
+          <%= link_to icon('add'), add_quality_control_production_production_path, class: 'btn-floating btn-small waves-effect waves-light light-green tooltipped', "data-position": "bottom", "data-tooltip": t('.add_quality_control') %>
+        </div>
+      <% end %>
+
+    </div>
+    <div class="panel-body center-align">
+      <p><%= t('.no_quality_checks') %></p>
+  </div>
+</div>
 <% end %>

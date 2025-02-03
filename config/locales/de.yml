@@ -3043,8 +3043,10 @@ de:
       workorders: Arbeitsaufträge Panel
     productions:
       add_quality_control_production:
+        add_quality_control: Qualitätskontrolle hinzufügen
         add_quality_control_production: Qualitätskontrolle Produktion
         all_part: Alle Teile
+        back: Zurück
         total: Insgesamt
       consumed_articles:
         nothing_consumed: Kein Material verbraucht
@@ -3101,9 +3103,11 @@ de:
         panel_heading: Fügen Sie eine Produktion hinzu
       quality_check:
         actions: Actions
+        add_quality_control: Qualitätskontrolle hinzufügen
         comment: 'wie:'
         conform: Konformität
         control_agent_name: 'Name des Kontrollmittels:'
+        no_quality_checks: Keine Qualitätskontrollen
         quality_control_validation: Validierung der Qualitätskontrolle
         rapport_non_valide: ungültiger Qualitätsbericht
         rapport_valide: gültiger Qualitätsbericht

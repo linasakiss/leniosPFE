@@ -3043,8 +3043,10 @@ en:
       workorders: Workorders panel
     productions:
       add_quality_control_production:
+        add_quality_control: Add quality control
         add_quality_control_production: Production Quality Control
         all_part: All part
+        back: Back
         total: Total
       consumed_articles:
         nothing_consumed: No items consumed
@@ -3101,9 +3103,11 @@ en:
         panel_heading: Add Production
       quality_check:
         actions: Actions
+        add_quality_control: Add quality control
         comment: 'Comment:'
         conform: Conformity
         control_agent_name: 'Control agent name:'
+        no_quality_checks: No quality checks
         quality_control_validation: Quality control validation
         rapport_non_valide: Quality report invalid
         rapport_valide: Quality report valid
