@@ -42,8 +42,8 @@
             <tbody id="alerts-table-body">
                 <% @alerts.each do |alert| %>
                 <tr>
-                    <td><%= alert.max_value%></td>
-                    <td><%= alert.min_value %></td>
+                    <td><%= alert.min_value%></td>
+                    <td><%= alert.max_value %></td>
                     <td><%= alert.alert_type %></td>
                     <td><%= alert.threshold %></td>
                     <td>
