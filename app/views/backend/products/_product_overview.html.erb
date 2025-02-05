@@ -103,12 +103,12 @@
               <table class="highlight responsive-table">
                 <%= render 'manufacturing/productions/header' %>
                 <tbody>
-                  <%= render partial: 'backend/productions/production', collection: @productions  %>
+                  <%= render partial: 'backend/productions/production', collection: @productions %>
                 </tbody>
               </table>
               <br>
               <div class="row center-align">
-                  <%= link_to t('.production_list'), productions_path(@machine), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+                  <%= link_to t('.production_list'), productions_path(@machine, product_id: @product.id), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
               </div>
               <br>
             <% else %>

@@ -36,6 +36,7 @@ module Backend
       @pure_product = Product.find(params[:id])
       @association = Association.new
       @production = @product.productions.new
+      @productions = @product.productions.last(20)
     end
 
     def user_for_paper_trail
