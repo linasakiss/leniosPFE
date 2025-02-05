@@ -98,7 +98,7 @@
       <h4><%= t('.stop_this_production') %></h4>
     </div>
   <% end %>
-  <% if @op_qualities_by_workorder[workorder.id]  %>
+      <% if @op_qualities_by_workorder[workorder.id]  %>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 p-2 ">
       <%= render partial: 'quality_control_workorder', collection: @op_qualities_by_workorder[workorder.id], as: :item, locals: { workorder: workorder } %>
     </div>

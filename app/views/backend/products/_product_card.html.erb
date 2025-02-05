@@ -26,7 +26,7 @@
               <%= t('.production')%>
             <% end %>
           </li>
-          <% unless Operation.where(product_id: product.id, step: 0, operation_type: 'quality_control').exists? %>
+          <% unless Operation.where(bom_id: @bom.id, product_id: product.id, step: 0, operation_type: 'quality_control').exists? %>
             <li>
               <%=  link_to new_operation_quality_control_product_bom_operations_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-orange-500 hover:bg-orange-600 py-5 !text-white text-center" do %>
                 <%= t('.quality_control')%>

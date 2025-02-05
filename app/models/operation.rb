@@ -85,15 +85,15 @@ class Operation < ApplicationRecord
       set_quality_operation_id
       update_association_operation
     else
-      next_quality_control_operation = Operation.where(product_id: product_id).where(operation_type: 'quality_control').where(step: step + 1).last
+      next_quality_control_operation = bom.operations.where(product_id: product_id).where(operation_type: 'quality_control').where(step: step + 1).last
       if next_quality_control_operation
         update(production_quality_id: next_quality_control_operation.id)
         next_quality_control_operation.update(production_operation_id: id)
       end
 
-      previous_non_quality_operation = Operation.where(product_id: product_id)
-                                                .where.not(operation_type: 'quality_control')
-                                                .where(step: step - 1).last
+      previous_non_quality_operation = bom.operations.where(product_id: product_id)
+                                          .where.not(operation_type: 'quality_control')
+                                          .where(step: step - 1).last
       previous_non_quality_operation&.update_columns(production_quality_id: nil)
     end
   end
@@ -101,9 +101,9 @@ class Operation < ApplicationRecord
   def set_quality_operation_id
     return unless step.positive?
 
-    last_association_operation = Operation.where(product_id: product_id)
-                                          .where.not(operation_type: 'quality_control')
-                                          .where(step: step - 1).last
+    last_association_operation = bom.operations.where(product_id: product_id)
+                                    .where.not(operation_type: 'quality_control')
+                                    .where(step: step - 1).last
 
     return unless last_association_operation
 
@@ -134,7 +134,7 @@ class Operation < ApplicationRecord
   end
 
   def handle_non_quality_control_operation_destroy
-    quality_control_operation = Operation.find_by(id: production_quality_id)
+    quality_control_operation = bom.operations.find_by(id: production_quality_id)
     quality_control_operation.update_columns(production_operation_id: nil)
     update(production_quality_id: nil)
     quality_control_operation&.destroy
