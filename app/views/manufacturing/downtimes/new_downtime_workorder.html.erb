@@ -3,7 +3,7 @@
   <div class="panel-body center-align">
     <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @machine&.name %> </b></small><br>
       <div class="row mt-3">
-        <b><%= DowntimeCategory.find(params[:downtime_category_id]).name if params[:downtime_category_id].present? %> </b>
+        <b><%= @downtime_category&.name %> </b>
         <%= form_for [@machine, @downtime], url: machine_downtimes_path(@machine) do |f| %>
         <div class="col s12 l8 offset-l2">
           <div class="row">
@@ -21,7 +21,7 @@
           
           <br><br>
           <%= f.label t('manufacturing.downtimes.form.choose_workorder'), class: "text-xl" %>
-          <%= f.collection_select :workorder_ids, Workorder.all, :id, :beautiful_name,  {}, { multiple: true, class: 'select2 browser-default' } %>          
+          <%= f.collection_select :workorder_ids, @workorders, :id, :beautiful_name,  {}, { multiple: true, class: 'select2 browser-default' } %>          
            <div class="input-field" >
             <i class="material-icons prefix">note</i>
 

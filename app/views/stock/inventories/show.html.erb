@@ -93,7 +93,7 @@
           <%= render 'stock/inventory_items/header' %>
         </thead>
         <tbody>
-          <%= render @inventory.inventory_items %>
+          <%= render @inventory.inventory_items.includes(:product) %>
         </tbody>
       </div>
     <% else %>

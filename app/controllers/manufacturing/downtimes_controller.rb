@@ -129,6 +129,7 @@ module Manufacturing
 
     def new_downtime_workorder
       @downtime = @machine.downtimes.new
+      @workorders = Workorder.all.includes(:product, order: :customer)
       @downtime_category = DowntimeCategory.find(params[:downtime_category_id]) if params[:downtime_category_id]
       @downtime_issues = if DowntimeCategory.any?
                            if params[:downtime_category_id].present?

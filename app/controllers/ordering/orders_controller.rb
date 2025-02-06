@@ -48,6 +48,8 @@ module Ordering
       @workorders = @order.workorders.new
       @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
       @users = User.undeleted_user.order_operators
+      @customers = Customer.all
+      @custom_properties = CustomProperty.where(related_model: 'Order')
     end
 
     def new_internal
@@ -90,6 +92,8 @@ module Ordering
       @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
       @workorders = @order.clean_workorders
       @users = User.undeleted_user.order_operators
+      @customers = Customer.all
+      @custom_properties = CustomProperty.where(related_model: 'Order')
     end
 
     def update
@@ -172,7 +176,7 @@ module Ordering
     end
 
     def set_order
-      @order = Order.includes(demand_line_items: :product).find(params[:id])
+      @order = Order.includes(:demand_line_items).find(params[:id])
     end
   end
 end

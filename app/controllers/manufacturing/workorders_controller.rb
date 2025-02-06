@@ -104,7 +104,7 @@ module Manufacturing
     def add_batches
       @machine = Machine.find(params[:machine_id])
       @batch_group = BatchGroup.new
-      @productions = Production.all.order(date: :desc)
+      @productions = Production.all.includes(:product, operation: :product).order(date: :desc)
       @packagings = @workorder.product.packagings.select(:id, :name)
       @batch_group.number ||= @batch_group.number_from_id
       @batches = Batch.where(batch_group_id: [nil, @batch_group.id]).includes(:product, :supplier).select(:id, :number, :product_id, :supplier_id, :quantity, :locked_quantity, :production_date, :expiration_date)
@@ -468,7 +468,7 @@ module Manufacturing
     private
 
     def set_workorder
-      @workorder = Workorder.includes(:order, product: :final_product_associations).find(params[:id])
+      @workorder = Workorder.includes(product: :final_product_associations).find(params[:id])
     end
 
     def workorder_params
