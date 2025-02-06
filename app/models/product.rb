@@ -235,6 +235,9 @@ class Product < ApplicationRecord
         operation.operations_machines.each do |operationmachine|
           op.operations_machines.create!(operationmachine.attributes.except('id', 'created_at', 'updated_at', 'operation_id', 'bom_id'))
         end
+        operation.operation_quality_controls.each do |operationqualitycontrol|
+          op.operation_quality_controls.create!(operationqualitycontrol.attributes.except('id', 'created_at', 'updated_at', 'operation_id', 'bom_id'))
+        end
       end
     end
   end
