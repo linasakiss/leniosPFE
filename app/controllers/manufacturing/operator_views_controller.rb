@@ -465,7 +465,7 @@ module Manufacturing
       @can_add_chrono_downtime = @machine.add_chrono_downtime
       @can_add_downtime = @machine.add_downtime
       @open_productions = @machine.productions&.open&.order(:date)
-      @open_downtimes = @machine.downtimes&.open&.order(end_datetime: :asc) if @open_productions.present?
+      @open_downtimes = @machine.downtimes&.open&.order(end_datetime: :asc)
       @downtime_categories = @machine.area&.downtime_categories || @downtimes_categories if @open_productions.present?
       prepare_downtime_paths
     end
