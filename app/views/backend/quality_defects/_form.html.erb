@@ -29,12 +29,14 @@
     <%= f.color_field :color, value: @quality_defect.color %>
   </div>
 
+  <% btn_key = if action_name == 'new' || session[:previous_action] == 'create' 
+                'btn_new'
+              else
+                'btn_edit'
+              end %>
+
   <div class="actions">
-    <% if action_name == 'new' %>
-      <%= f.submit t('.btn_new'), class: 'btn' %>
-    <% elsif action_name == 'edit'%>
-      <%= f.submit t('.btn_edit'), class: 'btn' %>
-    <% end %>
+    <%= f.submit t(".#{btn_key}"), class: 'btn' %>
   </div>
   <br>
 <% end %>

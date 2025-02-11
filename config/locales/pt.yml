@@ -546,7 +546,7 @@ pt:
         non_conformity: Produto não conforme
         product: Artigo
         quality_defect: Critérios de controlo da qualidade
-        quantity: Quantidade reutilizável
+        quantity: Qtd.
         reusable: Reutilizável
         scrap_quantity: Qtd. Cair
         type: Tipo

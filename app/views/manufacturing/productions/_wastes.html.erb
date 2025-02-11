@@ -10,10 +10,10 @@
             <tr>
               <th><%= t('activerecord.attributes.waste.product') %></th>
               <th><%= t('activerecord.attributes.waste.quantity') %></th>
-              <th><%= t('activerecord.attributes.waste.cost') %></th>
               <% unless @production.wastes.all?(&:blank?) %>
                 <th><%= t('activerecord.attributes.waste.scrap_quantity') %></th>
               <% end %>
+              <th><%= t('activerecord.attributes.waste.cost') %></th>
               <th><%= t('activerecord.attributes.waste.unit') %></th>
               <th><%= t('activerecord.attributes.waste.type') %></th>
             </tr>
@@ -37,14 +37,12 @@
                 <% end %>
               </td>
                 <td><%= formatted_number waste.quantity.to_f.round(5) %></td>
-                <td><%= formatted_number waste.calculate_cost.to_f.round(3) %></td>
                 <% unless @production.wastes.all?(&:blank?) %>
-                  <td><%= formatted_number waste.scrap_quantity if waste.scrap_quantity %></td>
+                  <td><%= formatted_number(waste.scrap_quantity || 0) %></td>
                 <% end %>
+                <td><%= formatted_number waste.calculate_cost.to_f.round(3) %></td>
                 <td><%= waste.unit %></td>
                 <td><%= t("activerecord.attributes.waste.#{waste.waste_type}") %></td>
-                <td>
-                </td>
               </tr>
             <% end %>
           </tbody>

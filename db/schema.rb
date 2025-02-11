@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_02_03_101654) do
+ActiveRecord::Schema.define(version: 2025_02_11_105521) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -1028,6 +1028,7 @@ ActiveRecord::Schema.define(version: 2025_02_03_101654) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "criteria_type"
+    t.index ["name"], name: "index_quality_defects_on_name", unique: true
   end
 
   create_table "roles", force: :cascade do |t|

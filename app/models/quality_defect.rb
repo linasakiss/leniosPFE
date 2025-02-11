@@ -1,5 +1,5 @@
 class QualityDefect < ApplicationRecord
-  validates :name, presence: true
+  validates :name, presence: true, uniqueness: true
   validates :quality_defect_type, presence: true
   validates :color, presence: true
 
