@@ -4,10 +4,21 @@
   </div>
   <div class="panel-body center-align">
     
-    <% @sensors&.each do |sensor_data| %>
-      <% sensor_data&.each do |sensor_reference, points| %>
-        <%= area_chart points.map { |point| [Time.zone.parse(point['_time']).to_s, point['_value']]}.sort_by{ |timestamp, value| timestamp}, title: Sensor.find_by(reference: sensor_reference)&.name, height: '250px', points: false, discrete: false,  min: points&.map {|point| point['_value']}&.min&.floor, max: points&.map {|point| point['_value']}&.max&.ceil if points.any? %>
-      <% end %>
-    <% end %>
+<% sensors = Sensor.where(reference: @sensors.flatten.map(&:keys).flatten).includes(:alerts) %>
+<% sensor_map = sensors.index_by(&:reference) %>
+
+<% sensors = Sensor.where(reference: @sensors.flatten.map(&:keys).flatten).includes(:alerts) %>
+<% sensor_map = sensors.index_by(&:reference) %>
+
+<% sensors = Sensor.where(reference: @sensors.flatten.map(&:keys).flatten).includes(:alerts) %>
+<% sensor_map = sensors.index_by(&:reference) %>
+<% @sensors&.each do |sensor_data| %>
+  <% sensor_data&.each do |sensor_reference, points| %>
+    <% sensor = sensor_map[sensor_reference] %>
+    <% alert = sensor.alerts.first %>
+    <%= render "backend/sensors/sensor_charts/sensor", points: points, sensor: sensor, max_value: alert&.max_value, min_value: alert&.min_value %>
+  <% end %>
+<% end %>
+
   </div>
 </div>

@@ -4,16 +4,31 @@
   </div>
   <div class="panel-body center-align">
     <%= line_chart [
-        { name: 'Sensor Values', data: @sensors&.map { |point| [Time.zone.parse(point['_time']).to_s, point['_value']] }&.sort_by { |timestamp, value| timestamp }, color: "#3498db" }, # Vibrant blue for sensor values
-        { name: 'Maximum Value', data: @sensors&.map { |point| [Time.zone.parse(point['_time']).to_s, @max_alert] }, color: "#e74c3c", dashed: true, points: false }, # Dashed red for max
-        { name: 'Minimum Value', data: @sensors&.map { |point| [Time.zone.parse(point['_time']).to_s, @min_alert] }, color: "#2ecc71", dashed: true, points: false } # Dashed green for min
+        { name: 'Sensor Values', data: points&.map { |point| [Time.zone.parse(point['_time']), point['_value']] }&.sort_by { |timestamp, value| timestamp }, color: "#3498db", points: false }, # Vibrant blue for sensor values
+        { name: 'Maximum Value', data: points&.map { |point| [Time.zone.parse(point['_time']), max_value] }, color: "#e74c3c", dashed: true, points: false }, # Dashed red for max
+        { name: 'Minimum Value', data: points&.map { |point| [Time.zone.parse(point['_time']), min_value] }, color: "#2ecc71", dashed: true, points: false } # Dashed green for min
       ],
-      title: "#{@sensor.name} - Data Report",
+      title: "#{sensor.name}",
       height: '300px',
       curve: true,
       discrete: false,
       xtitle: "Time",
-      ytitle: "Values"
+      ytitle: "Values",
+      library: {
+      scales: {
+          x: {
+            type: 'time',
+            time: {
+              displayFormats: {
+                hour: 'HH:mm',
+                minute: 'HH:mm',
+                second: 'HH:mm:ss'
+              },
+              tooltipFormat: 'yyyy-MM-dd HH:mm:ss'
+            }
+          }
+        }
+      }
     %>
   </div>
 </div>

@@ -9,7 +9,7 @@ module Backend
     def show
       @sensor = Sensor.find(params[:id])
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
-      @sensors = ot_sensor.where_data(date_since, date_till, id: @sensor.reference) if @current_company.connected_factory
+      @sensor_data = ot_sensor.where_data(date_since, date_till, id: @sensor.reference) if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = Machine.new.calculate_consumed_electricity(date_since, date_till, sensor_id: @sensor.id)
       ot_flow = Timeseries::OtFlow.new(@current_company.subdomain)
       @flow_points = ot_flow.where_data(date_since, date_till, id: @sensor.reference) if @current_company.connected_factory
