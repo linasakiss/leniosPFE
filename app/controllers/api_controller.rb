@@ -1,6 +1,7 @@
 class ApiController < ApplicationController
   include Authentication
 
+  skip_before_action :verify_authenticity_token
   before_action :set_tenant_in_slack_notification
   before_action :find_company
   before_action :set_default_format
