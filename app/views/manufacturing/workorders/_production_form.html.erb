@@ -162,7 +162,7 @@
                       <div class="flex">
                         <div class="flex-auto p-2 pl-4 left-align">
                           <%= waste_fields.label :product %>
-                          <%= waste_fields.collection_select :product_id, @workorder.product.components, :id, :name, disabled: true %>
+                          <%= waste_fields.collection_select :product_id, @workorder.product.components.distinct, :id, :name, disabled: true %>
                           <%= waste_fields.hidden_field :product_id %>
                         </div>
                         <% if waste_fields.object.wastable %>
