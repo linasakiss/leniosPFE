@@ -18,8 +18,8 @@ module Backend
       alert = @sensor.alerts&.first
       return unless alert
 
-      @min_alert = alert.min_value
-      @max_alert = alert.max_value
+      @min_value = alert.min_value
+      @max_value = alert.max_value
     end
 
     def calculate_speeds(data_points)
