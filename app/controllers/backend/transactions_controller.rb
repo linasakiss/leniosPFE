@@ -53,7 +53,7 @@ module Backend
       @warehouse_batches = Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
       return if params[:batch_id].blank?
 
-      @selected_batch = Batch.find_by(id: params[:batch_id]).id
+      @selected_batch = params[:batch_id]
       @selected_batch_product = Batch.find_by(id: params[:batch_id]).product
     end
 
