@@ -25,7 +25,9 @@ class QualityDefect < ApplicationRecord
     non_conform_checks = relevant_checks.where(checkable_type: checkable_type, conform: false).count
 
     relevant_checks.where.not(value: nil).find_each do |qc|
-      operation_quality_controls = OperationQualityControl.where(operation_id: qc.operation_id, quality_defect_id: qc.quality_defect_id)
+      quality_operation = Operation.where(operation_type: 'quality_control', bom_id: qc.production.bom_id, step: 0).first
+      quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: qc.operation_id).first
+      operation_quality_controls = OperationQualityControl.where(operation_id: quality_operation.id, quality_defect_id: qc.quality_defect_id)
 
       operation_quality_controls.each do |oqc|
         if qc.value >= oqc.v_min && qc.value <= oqc.v_max

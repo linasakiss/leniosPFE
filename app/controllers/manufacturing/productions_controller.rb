@@ -385,8 +385,8 @@ module Manufacturing
                        else
                          @production.quality_checks.where(quality_defect_id: @quality_defect.id, production_id: @production.id)
                        end
-      @quality_checks_conformity = quality_checks.where(value: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
-      @quality_checks_value = quality_checks.where(conform: nil).order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @quality_checks_conformity = quality_checks.where(value: nil).order(dateTime: :desc).paginate(page: params[:page], per_page: 50)
+      @quality_checks_value = quality_checks.where(conform: nil).order(dateTime: :desc).paginate(page: params[:page], per_page: 50)
 
       @quality_checks_value_type = QualityCheck.where(production_id: @production.id).where.not(value: nil)
       @quality_checks_conformity_type = quality_checks.group(:conform).count.transform_keys { |k| k ? 'Conforme' : 'Non-Conforme' }

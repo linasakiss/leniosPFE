@@ -130,12 +130,7 @@ module Backend
       Transaction.transaction do
         if @transaction.save
           update_destination_warehouse if params[:destination_warehouse_id]
-
-          if @transaction.batch&.batch_group
-            redirect_to @transaction.batch&.batch_group, notice: t('.created') and return
-          end
-
-          redirect_to @warehouse, notice: t('.created')
+          @transaction.batch&.batch_group ? (redirect_to @transaction.batch&.batch_group, notice: t('.created')) : redirect_back(fallback_location: @warehouse, notice: t('.created'))
         else
           redirect_to @warehouse, alert: t('.alert_unknown')
         end

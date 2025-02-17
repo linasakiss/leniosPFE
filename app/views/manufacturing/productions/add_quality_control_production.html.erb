@@ -76,7 +76,7 @@
                         <%= quality_check_field.hidden_field :checkable_id, value: @production.workorder.id %>
                         <%= quality_check_field.hidden_field :checkable_type, value: 'Workorder' %>
                         <%= quality_check_field.hidden_field :machine_id, value: @production.machine.id%>
-                        <%= quality_check_field.hidden_field :product_id, value: @production.product&.id%>
+                        <%= quality_check_field.hidden_field :product_id, value: @production.bom.product&.id%>
                         <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
                         <%= quality_check_field.hidden_field :production_id, value: @production.id%>
 
@@ -103,7 +103,7 @@
                     <%= quality_check_field.hidden_field :checkable_id, value: @production.workorder.id %>
                     <%= quality_check_field.hidden_field :checkable_type, value: 'Workorder' %>
                     <%= quality_check_field.hidden_field :machine_id, value: @production.machine.id%>
-                    <%= quality_check_field.hidden_field :product_id, value: @production.product&.id%>
+                    <%= quality_check_field.hidden_field :product_id, value: @production.bom.product&.id%>
                     <%= quality_check_field.hidden_field :quality_defect_id, value: item.quality_defect.id%>
                     <%= quality_check_field.hidden_field :production_id, value: @production.id%>
                   <% end %>
