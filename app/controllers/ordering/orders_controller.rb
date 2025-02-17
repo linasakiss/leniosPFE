@@ -100,8 +100,10 @@ module Ordering
       if @order.update(order_params)
         redirect_to orders_path, notice: t('users.sessions.order_notice4')
       else
+        @users = User.undeleted_user.order_operators
+        @customers = Customer.all
         @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
-        render :new, alert: t('users.sessions.order_alert')
+        render :edit, alert: t('users.sessions.order_alert')
       end
     end
 
