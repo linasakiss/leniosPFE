@@ -277,6 +277,7 @@ module OT
     def process_good_parts(sensor, point_value, point)
       good_parts_count = sensor.good_parts_count
       counter_diff = point_value - good_parts_count
+
       if counter_diff.negative?
         handle_negative_counter_good_parts(sensor, point)
       else
@@ -676,7 +677,21 @@ module OT
     end
 
     def handle_negative_counter_good_parts(sensor, point)
-      sensor.update_column(:ot_data, sensor.ot_data.merge(good_parts_count: 0))
+      @last_production_date = Time.zone.parse(point['_time'])
+      @last_production = Production.create!(
+        number: Production.number_from_id,
+        date: @last_production_date,
+        quantity: point['_value'].to_i,
+        defective_quantity: 0,
+        duration: 0.001,
+        machine_id: point['machine_id'].to_i,
+        status: :open,
+        good_parts_last_counter_value: point['_value'].to_i,
+        total_qty: point['_value'].to_i,
+        shift_id: @this_shift
+      )
+
+      sensor.update_column(:ot_data, sensor.ot_data.merge(good_parts_count: point['_value'].to_i))
 
       speed_point = 0
       delete_point_and_mark_processed(point, speed_point)
