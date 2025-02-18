@@ -1,12 +1,29 @@
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.title') %> </h4>
+    <h4><%= t('.title') %></h4>
   </div>
   <div class="panel-body center-align">
-    <%= line_chart [
-        { name: 'Sensor Values', data: points&.map { |point| [Time.zone.parse(point['_time']), point['_value']] }&.sort_by { |timestamp, value| timestamp }, color: "#3498db", points: false }, # Vibrant blue for sensor values
-        { name: 'Maximum Value', data: points&.map { |point| [Time.zone.parse(point['_time']), max_value] }, color: "#e74c3c", dashed: true, points: false }, # Dashed red for max
-        { name: 'Minimum Value', data: points&.map { |point| [Time.zone.parse(point['_time']), min_value] }, color: "#2ecc71", dashed: true, points: false } # Dashed green for min
+    <%= area_chart [
+        { 
+          name: 'Sensor Values', 
+          data: points&.map { |point| [Time.zone.parse(point['_time']), point['_value']] }&.sort_by { |timestamp, _| timestamp }, 
+          color: "#3498db", 
+          points: false 
+        },
+        { 
+          name: 'Maximum Value', 
+          data: points&.map { |point| [Time.zone.parse(point['_time']), max_value] }, 
+          color: "#e74c3c", 
+          points: false,
+          dataset: { fill: false }
+        },
+        { 
+          name: 'Minimum Value', 
+          data: points&.map { |point| [Time.zone.parse(point['_time']), min_value] }, 
+          color: "#2ecc71", 
+          points: false,
+          dataset: { fill: false }
+        }
       ],
       title: "#{sensor.name}",
       height: '300px',
@@ -15,7 +32,7 @@
       xtitle: "Time",
       ytitle: "Values",
       library: {
-      scales: {
+        scales: {
           x: {
             type: 'time',
             time: {

@@ -29,20 +29,25 @@
             <%= f.number_field :max_value, class: 'block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm', placeholder: 'max' %>
           </div>
         </div>
-        <div class="mt-8">
-          <%= f.select :alert_type, options_for_select(['Min', 'Max', 'Min_Max']), {}, id: 'alert', class: 'w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md' , selected: @alert.alert_type%>
-        </div>
-        <div class="mt-8">
-          <%= f.number_field :threshold, class: 'block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm', placeholder: 'threshold' %>
-        <div>
-        <div class="mt-8">
-          <%= f.label :notified_user_ids, 'Select Users' %>
-          <%= f.collection_select :notified_user_ids, @users, :id, :email, {}, { multiple: true, class: 'w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md' } %>
-        </div>
-        <div class="mt-8">
-          <%= f.hidden_field :alertable_type, value: 'Sensor' %>
-          <%= f.label :alertable_id, 'Select Sensor' %>
-          <%= f.collection_select :alertable_id, Sensor.all, :id, :name, {}, { class: 'w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md' } %>
+        <div class="flex flex-col items-center mt-8 space-y-6">
+
+          <div class="w-1/2">
+            <%= f.select :alert_type, options_for_select(['Min_Max', 'Min', 'Max']), {}, id: 'alert', class: 'select2 browser-default w-64 px-3 py-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md' , selected: @alert.alert_type%>
+          </div>
+          <div class="w-1/2">
+            <%= f.number_field :threshold, class: 'block w-64 py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm', placeholder: 'threshold' %>
+          <div>
+        
+          <div class="w-full max-w-md">
+            <%= f.label :notified_user_ids, 'Select Users', class: 'block text-gray-700 font-medium mb-1 text-center' %>
+            <%= f.collection_select :notified_user_ids, @users, :id, :email, {}, { multiple: true, class: 'select2 browser-default w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md' } %>
+          </div>
+
+          <div class="w-full max-w-md">
+            <%= f.hidden_field :alertable_type, value: 'Sensor' %>
+            <%= f.label :alertable_id, 'Select Sensor', class: 'block text-gray-700 font-medium mb-1 text-center' %>
+            <%= f.collection_select :alertable_id, Sensor.all, :id, :name, {}, { class: 'select2 browser-default w-full px-3 py-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md' } %>
+          </div>
         </div>
 
         <div class="actions">
