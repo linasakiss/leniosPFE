@@ -17,7 +17,7 @@
       </div>
     </div>
   <% else %>
-    <%= link_to icon('warning'), edit_open_downtime_manufacturing_workorders_path(downtime), remote: true, class: 'btn-floating btn-small opacity-100 !bg-none !bg-red-500 animate-pulse modal-trigger', "data-target": "modal-open-records" %>
+    <%= link_to icon('warning'), edit_open_downtime_manufacturing_workorders_path(downtime, op_view_source: 'true'), remote: true, class: 'btn-floating btn-small opacity-100 !bg-none !bg-red-500 animate-pulse modal-trigger', "data-target": "modal-open-records" %>
   <% end %>
 <% end %>
 
