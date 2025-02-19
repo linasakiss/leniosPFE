@@ -3,7 +3,7 @@ module Manufacturing
     before_action :find_shift, only: %i[edit update destroy]
 
     def index
-      @operators = Operator.undeleted_operator
+      @operators = Operator.undeleted_operator.includes(:function, :machines)
     end
 
     def new

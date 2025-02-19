@@ -17,13 +17,13 @@ module PortalCore
 
       def history
         @portal = @current_company.portals.find_by(uuid: params[:uuid])
-        @versions = @portal.versions.reverse
+        @versions = @portal.versions.includes(:item).reverse
       end
 
       def deleted_portal
         version = PaperTrail::Version.find(params[:version_id])
         @portal = version.reify
-        @versions = @portal.versions
+        @versions = @portal.versions.includes(:item)
       end
 
       def index

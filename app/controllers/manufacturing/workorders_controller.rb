@@ -98,7 +98,7 @@ module Manufacturing
 
     def history_workorder
       @workorder = Workorder.find(params[:id])
-      @versions = @workorder.versions.reverse
+      @versions = @workorder.versions.includes(:item).reverse
     end
 
     def add_batches
@@ -119,14 +119,14 @@ module Manufacturing
     def deleted_workorder
       version = PaperTrail::Version.find(params[:version_id])
       @workorder = version.reify
-      @versions = @workorder.versions
+      @versions = @workorder.versions.includes(:item)
     end
 
     def production_board
       return redirect_to operator_page_path if current_user.has_role? :production
 
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
-      workorders = Workorder.includes({ order: :customer }, :machine, :user, { product: :picture_attachment }).where(machine_id: nil)
+      workorders = Workorder.includes({ order: :customer }, :machine, :user, :bom, { product: :picture_attachment }).where(machine_id: nil)
       @open_workorders = workorders.select { |workorder| !workorder.internal? && displayed_steps.include?(workorder.order.step) && workorder.status == 'pending' }.sort_by { |workorder| workorder.order.duedate }
       @open_internal_workorders = workorders.select { |workorder| workorder.internal? && workorder.status == 'pending' }.sort_by { |workorder| workorder.order.duedate }
       @closed_workorders = Workorder.where('status = ? AND updated_at >= ?', 4, 2.weeks.ago)
@@ -337,7 +337,7 @@ module Manufacturing
 
       if @current_operation
         @current_operation&.operation_associations&.each { |operation_association| @production.sub_productions << SubProduction.new(product_id: operation_association.product_id, quantity: 0, operation_id: operation_association.operation_id, unit: operation_association.unit) }
-        @sub_production_products = @current_operation.operation_associations.map(&:product)
+        @sub_production_products = @current_operation.operation_associations.includes(:product).map(&:product)
         @sub_production_units = @current_operation.operation_associations.map(&:unit)
       end
 

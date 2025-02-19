@@ -9,7 +9,7 @@ module Admin
     end
 
     def index
-      @subscription = Subscription.all
+      @subscription = Subscription.includes(:company, :subscription_type).all
     end
 
     def create

@@ -81,7 +81,7 @@ module Manufacturing
 
     def history_production
       @production = Production.find(params[:id])
-      @versions = @production.versions.reverse
+      @versions = @production.versions.includes(:item).reverse
     end
 
     def show

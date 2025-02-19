@@ -186,7 +186,7 @@
                   <%= t('.raw_material_cost_without_waste') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                  <%= ((@production&.raw_material_cost || 0) - (@production&.wastes&.sum { |waste| waste.calculate_cost || 0 }.to_f)) %> 
+                  <%= ((@production&.raw_material_cost || 0) - (@production&.wastes&.includes(:product).sum { |waste| waste.calculate_cost || 0 }.to_f)) %> 
                   <%= @current_company.settings['default_currency'] %>
                 </p>
                 <div id="raw-cost-details" class="hidden flex justify-center mt-4">

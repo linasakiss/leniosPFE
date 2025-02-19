@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_02_12_104142) do
+ActiveRecord::Schema.define(version: 2025_02_18_095950) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -1297,6 +1297,7 @@ ActiveRecord::Schema.define(version: 2025_02_12_104142) do
     t.bigint "parent_id"
     t.string "code"
     t.string "reference"
+    t.integer "warehouses_products_count", default: 0
     t.index ["code"], name: "index_warehouses_on_code"
     t.index ["company_id"], name: "index_warehouses_on_company_id"
     t.index ["parent_id"], name: "index_warehouses_on_parent_id"

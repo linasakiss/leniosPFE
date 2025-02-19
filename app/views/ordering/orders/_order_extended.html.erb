@@ -52,7 +52,7 @@
           <td><strong><%= formatted_number(total_produced = order.demand_line_items.map { |line_item| line_item.workorders.sum(:produced_quantity) }.sum) %></strong></td>
           <td><strong><%= formatted_number(ordered_total  - total_produced) %></strong></td>
         </tr>
-        <% order.demand_line_items.each do |line_item| %>
+        <% order.demand_line_items.includes(:product).each do |line_item| %>
           <tr>
             <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
             <td><%= formatted_number line_item.quantity %></td>

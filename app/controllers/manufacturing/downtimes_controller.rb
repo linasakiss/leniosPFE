@@ -18,14 +18,14 @@ module Manufacturing
     def history_downtimes
       @machine = @downtime.machine
       @downtime = Downtime.find(params[:id])
-      @versions = @downtime.versions.reverse
+      @versions = @downtime.versions.includes(:item).reverse
     end
 
     def deleted_downtime
       version = PaperTrail::Version.find(params[:version_id])
       @downtime = version.reify
       @machine = @downtime.machine
-      @versions = @downtime.versions
+      @versions = @downtime.versions.includes(:item)
     end
 
     def new

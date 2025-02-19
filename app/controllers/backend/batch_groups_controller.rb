@@ -13,13 +13,13 @@ module Backend
 
     def history
       @batch_group = BatchGroup.find(params[:id])
-      @versions = @batch_group.versions.reverse
+      @versions = @batch_group.versions.includes(:item).reverse
     end
 
     def deleted_batch_group
       version = PaperTrail::Version.find(params[:version_id])
       @batch_group = version.reify
-      @versions = @batch_group.versions
+      @versions = @batch_group.versions.includes(:item)
     end
 
     def index

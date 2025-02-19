@@ -3,7 +3,7 @@ module Manufacturing
     before_action :find_team, only: %i[edit update destroy show]
 
     def index
-      @teams = Team.all
+      @teams = Team.all.includes(:shift, :area)
     end
 
     def new

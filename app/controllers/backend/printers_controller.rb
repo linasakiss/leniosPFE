@@ -1,7 +1,7 @@
 module Backend
   class PrintersController < BackendController
     def index
-      @printers = Printer.all.filtred_params(params)
+      @printers = Printer.includes(:printed_by).all.filtred_params(params)
     end
 
     def new

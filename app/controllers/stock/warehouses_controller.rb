@@ -49,7 +49,9 @@ module Stock
 
     def count_alerts(warehouses_products)
       {
-        alert_count: warehouses_products.count(&:stock_max_alert_exists) + warehouses_products.count(&:stock_min_alert_exists) + warehouses_products.count(&:dlc_alert_exists)
+        alert_count: warehouses_products.sum { |wp| wp.stock_max_alert_exists ? 1 : 0 } +
+          warehouses_products.sum { |wp| wp.stock_min_alert_exists ? 1 : 0 } +
+          warehouses_products.sum { |wp| wp.dlc_alert_exists ? 1 : 0 }
       }
     end
 

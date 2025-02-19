@@ -9,7 +9,7 @@ module Stock
 
     def history
       @batch = Batch.find(params[:id])
-      @versions = @batch.versions.reverse
+      @versions = @batch.versions.includes(:item).reverse
     end
 
     def index

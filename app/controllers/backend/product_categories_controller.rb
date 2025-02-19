@@ -4,7 +4,7 @@ module Backend
     before_action :set_product_category, only: %i[show edit update destroy]
 
     def index
-      @product_categories = ProductCategory.filtred_params(params).order(created_at: :asc).paginate(page: params[:page], per_page: 500)
+      @product_categories = ProductCategory.includes(:picture_attachment).filtred_params(params).order(created_at: :asc).paginate(page: params[:page], per_page: 500)
     end
 
     def new

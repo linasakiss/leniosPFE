@@ -1,7 +1,7 @@
 # app/models/warehouses_product.rb
 class WarehousesProduct < ApplicationRecord
   include SpreadsheetArchitect
-  belongs_to :warehouse
+  belongs_to :warehouse, counter_cache: true
   belongs_to :product
 
   after_commit :reset_and_calculate_global_stock, on: :destroy

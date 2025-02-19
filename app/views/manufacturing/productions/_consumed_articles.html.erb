@@ -16,7 +16,7 @@
           </tr>
         </thead>
         <tbody>
-          <% @production.consumed_articles.each do |consumed_article| %>
+          <% @production.consumed_articles.includes(:product).each do |consumed_article| %>
             <tr>
               <td>
                 <%= link_to consumed_article.product.try(:name), products_navigator_path(consumed_article.product) %>

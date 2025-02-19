@@ -108,7 +108,7 @@ module Ordering
     end
 
     def history
-      @versions = @order.versions.reverse
+      @versions = @order.versions.includes(:item).reverse
     end
 
     def deleted_orders
@@ -119,7 +119,7 @@ module Ordering
     def deleted_order
       version = PaperTrail::Version.find(params[:version_id])
       @portal_order = version.reify
-      @versions = @portal_order.versions
+      @versions = @portal_order.versions.includes(:item)
     end
 
     def destroy

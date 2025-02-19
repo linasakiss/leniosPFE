@@ -134,6 +134,7 @@ gem 'json'
 gem 'mqtt'
 
 group :development, :test do
+  gem 'bullet'
   gem 'byebug', platform: :mri
   gem 'dotenv-rails'
   gem 'faker'

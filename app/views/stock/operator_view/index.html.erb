@@ -33,7 +33,7 @@
     </div>
     <% if @current_company.features['stock_picking_view_feature'] %>
       <div class="panel-body h-1/2 w-full bg-gray-50 dark:bg-darkelement" id="stockpickingOP">
-        <% @stock_pickings = StockPicking.all.group_by(&:origin_document_type) %>
+        <% @stock_pickings = StockPicking.all.includes(:product).group_by(&:origin_document_type) %>
         <% if @stock_pickings.present? %>
           <% @stock_pickings.each do |origin_document_type, stock_pickings| %>
             <div class="mb-6">

@@ -38,7 +38,7 @@
             </tr>
           </thead>
           <tbody class="sortable">
-            <% @team.team_resources.each do |resource| %>
+            <% @team.team_resources.includes(:function, :machines).each do |resource| %>
               <tr>
                 <td><%= resource.function&.name %></td>
                 <td><%= resource.number %></td>

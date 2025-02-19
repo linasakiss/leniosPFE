@@ -103,7 +103,7 @@ class Order < ApplicationRecord
   end
 
   def line_item_stocked
-    demand_line_items.each_with_object({}) do |line_item, hash|
+    demand_line_items.includes(:product, :workorders).each_with_object({}) do |line_item, hash|
       stocked_quantity = line_item.product.productions.joins(:warehouse_transactions).where(warehouse_transactions: { transaction_type: :in }, order_id: id).sum('warehouse_transactions.quantity')
       hash[line_item.id] = stocked_quantity
     end

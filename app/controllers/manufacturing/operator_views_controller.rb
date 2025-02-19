@@ -45,7 +45,7 @@ module Manufacturing
       @quality_defect = QualityDefect.find(params[:quality_defect_id])
       @operation_quality_control = OperationQualityControl.find_by(operation_id: params[:operation_id], quality_defect_id: @quality_defect)
       @product_name = Workorder.find(params[:checkable]).product.name
-      @report_quality_check = QualityCheck.where(machine_id: params[:machine_id], checkable: params[:checkable], quality_defect_id: params[:quality_defect_id], production_id: nil, control_type: '0').order(created_at: :desc).paginate(page: params[:page], per_page: 50)
+      @report_quality_check = QualityCheck.where(machine_id: params[:machine_id], checkable: params[:checkable], quality_defect_id: params[:quality_defect_id], production_id: nil, control_type: '0').order(created_at: :desc).includes(:user).paginate(page: params[:page], per_page: 50)
     end
 
     def add_packaging
@@ -112,7 +112,7 @@ module Manufacturing
     end
 
     def new_global_production
-      @workorders = @machine.workorders.where(status: 'production')
+      @workorders = @machine.workorders.where(status: 'production').includes(:product, :order)
       @production = CustomPropertyDecorator.new(Production.new)
       @origin_path = params[:origin_path]
       @machines = Machine.undeleted_machine
@@ -333,7 +333,7 @@ module Manufacturing
 
     def preload_machine_associations
       @active_downtime = @machine.downtimes.find_by(status: :active)
-      @machine_workorders = Workorder.includes({ order: :customer }, :user, product: [:picture_attachment, :operations, { boms: { operations: :operation_quality_controls } }]).where(machine_id: @machine.id)
+      @machine_workorders = Workorder.includes({ order: :customer }, :user, :bom, :machine, product: [:picture_attachment, { operations: :document_attachment }, { boms: { operations: :operation_quality_controls } }]).where(machine_id: @machine.id)
       @production_workorders = @machine_workorders.select do |workorder|
         %w[production stopping].include?(workorder.status)
       end
@@ -365,11 +365,11 @@ module Manufacturing
 
       step_zero_operation = workorder_operations.find { |op| op.step.zero? }
       if step_zero_operation
-        @op_qualities_by_workorder[work.id] = step_zero_operation.operation_quality_controls
+        @op_qualities_by_workorder[work.id] = step_zero_operation.operation_quality_controls.includes(:quality_defect)
       else
         workorder_operations.each do |operation_quality|
           if operation_quality.production_operation_id == work.current_operation_id && !operation_quality.production_operation_id.nil?
-            @op_qualities_by_workorder[work.id] = operation_quality.operation_quality_controls
+            @op_qualities_by_workorder[work.id] = operation_quality.operation_quality_controls.includes(:quality_defect)
           end
         end
       end
@@ -439,9 +439,7 @@ module Manufacturing
     end
 
     def prepare_remaining_quantity_alerts(work)
-      @last_production[work.id] = Production.where(machine_id: @machine.id, workorder_id: work.id, status: 2)
-                                            .where('date > ?', 3.hours.ago.beginning_of_day)
-                                            .last
+      @last_production[work.id] = Production.where(machine_id: @machine.id, workorder_id: work.id, status: 2).where('date > ?', 3.hours.ago.beginning_of_day).last
       @quantity_type[work.id] = @last_production[work.id]&.quantity_type
       @remaining_quantity_alert[work.id] = (@quantity_type[work.id] == 'Packaging' && @last_production[work.id]&.packaging&.quantity.to_f >= work.remaining_quantity.to_f) ||
                                            (@quantity_type[work.id] == 'Piece' && work.remaining_quantity.to_i == 1)
@@ -474,7 +472,7 @@ module Manufacturing
       @new_downtime_category_path = ->(downtime_category_id) { new_downtime_category_downtime_path(downtime_category_id, machine_id: @machine.id, origin_path: operator_view_path(@machine)) } if @downtime_categories.present?
       @downtimes_form_path = downtimes_form_operator_view_path(@machine, origin_path: operator_view_path(@machine))
       @new_machine_downtime_path = new_machine_downtime_path(@machine, origin_path: operator_view_path(@machine))
-      @recent_productions = @machine.productions.active.recent.order(date: :asc).includes(:user)
+      @recent_productions = @machine.productions.active.recent.order(date: :asc).includes(:user, :operation, :product)
       @recent_downtimes = @machine.downtimes.complete.recent.includes(:downtime_category, :downtime_issue, :user)
     end
 

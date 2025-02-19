@@ -23,14 +23,14 @@ module Backend
     def history
       @transaction = Transaction.find(params[:id])
       @product = Product.find(@transaction.product.id)
-      @versions = @transaction.versions.reverse
+      @versions = @transaction.versions.includes(:item).reverse
     end
 
     def deleted_transaction
       @product = Product.find(params[:id])
       version = PaperTrail::Version.find(params[:version_id])
       @transaction = version.reify
-      @versions = @transaction.versions
+      @versions = @transaction.versions.includes(:item)
     end
 
     def index

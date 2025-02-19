@@ -13,11 +13,11 @@ module Backend
     end
 
     def history
-      @versions = @user.versions.reverse
+      @versions = @user.versions.includes(:item).reverse
     end
 
     def deleted_user
-      @versions = @user.versions
+      @versions = @user.versions.includes(:item)
     end
 
     def new
@@ -74,8 +74,8 @@ module Backend
     end
 
     def index
-      @users = User.undeleted_user.active.filtred_params(params).order('created_at DESC')
-      @pending_users = User.undeleted_user.pending.filtred_params(params).order('created_at DESC')
+      @users = User.undeleted_user.active.includes(:roles, :avatar_attachment).filtred_params(params).order('created_at DESC')
+      @pending_users = User.undeleted_user.pending.includes(:portal_users).filtred_params(params).order('created_at DESC')
     end
 
     def show; end

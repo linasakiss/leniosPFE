@@ -48,5 +48,12 @@ Rails.application.configure do
   # Raises error for missing translations
   # config.action_view.raise_on_missing_translations = true
 
+  config.after_initialize do
+    Bullet.enable = true
+    Bullet.bullet_logger = true
+    Bullet.raise = true # Raise an error if N+1 query is detected
+    Bullet.unused_eager_loading_enable = false
+  end
+
   I18n.available_locales = BIVISION_AVAILABLE_LANGUAGES.push(:en)
 end

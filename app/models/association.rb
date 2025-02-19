@@ -58,8 +58,8 @@ class Association < ApplicationRecord
   end
 
   def check_and_update_type
-    component.update(is_component: false) if self.class.where(component_id: component_id).count == 1
-    component.update(is_final_product: false) if self.class.where(final_product_id: final_product_id).count == 1
+    component.includes(:allocated_products).update(is_component: false) if self.class.where(component_id: component_id).count == 1
+    component.includes(:allocated_products).update(is_final_product: false) if self.class.where(final_product_id: final_product_id).count == 1
   end
 
   def unlogic_association?

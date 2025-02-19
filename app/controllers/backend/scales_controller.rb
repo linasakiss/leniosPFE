@@ -3,7 +3,7 @@ module Backend
     before_action :find_scale, only: %i[destroy edit update]
 
     def index
-      @scales = Scale.all.filtred_params(params)
+      @scales = Scale.includes(:machine).all.filtred_params(params)
     end
 
     def new

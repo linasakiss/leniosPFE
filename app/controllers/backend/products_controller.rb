@@ -52,12 +52,12 @@ module Backend
     def deleted_product
       version = PaperTrail::Version.find(params[:version_id])
       @product = version.reify
-      @versions = @product.versions
+      @versions = @product.versions.includes(:item)
     end
 
     def history_product
       @product = Product.find(params[:id])
-      @versions = @product.versions.reverse
+      @versions = @product.versions.includes(:item).reverse
     end
 
     def new

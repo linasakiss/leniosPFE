@@ -3,7 +3,7 @@ module Backend
     before_action :set_since_till_params, :set_machines
 
     def index
-      @sensors = Sensor.all.filtred_params(params).order(:id)
+      @sensors = Sensor.includes(:machine).all.filtred_params(params).order(:id)
     end
 
     def show

@@ -15,13 +15,13 @@ module PortalCore
 
       def history
         @portal_product = PortalProduct.find(params[:id])
-        @versions = @portal_product.versions.reverse
+        @versions = @portal_product.versions.includes(:item).reverse
       end
 
       def deleted_portal_product
         version = PaperTrail::Version.find(params[:version_id])
         @portal_product = version.reify
-        @versions = @portal_product.versions
+        @versions = @portal_product.versions.includes(:item)
         @product = Product.find(params[:id])
       end
 

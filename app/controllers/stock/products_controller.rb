@@ -6,7 +6,7 @@ module Stock
 
     def show
       @pure_product = Product.find params[:id]
-      @products = Product.all
+      @products = Product.includes(:picture_attachment, :prices, :operations).all
       @product = Product.includes(operations: %i[operation_associations operations_machines document_attachment operation_quality_controls], productions: [:machine, :user, { order: :customer }], transactions: %i[batch quality_checks warehouse transactorable order delivery_note]).find(params[:id])
       @association = Association.new
       @warehouses = Warehouse.undeleted_warehouse
