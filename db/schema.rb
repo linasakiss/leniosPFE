@@ -10,7 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_02_18_095950) do
+ActiveRecord::Schema.define(version: 2025_02_19_102050) do
+
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -147,6 +148,8 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.integer "order"
     t.boolean "reusable"
     t.index ["bom_id"], name: "index_associations_on_bom_id"
+    t.index ["component_id"], name: "index_associations_on_component_id"
+    t.index ["final_product_id"], name: "index_associations_on_final_product_id"
   end
 
   create_table "batch_groups", force: :cascade do |t|
@@ -195,6 +198,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
+    t.index ["printer_id"], name: "index_batches_on_printer_id"
     t.index ["product_id"], name: "index_batches_on_product_id"
     t.index ["supplier_id"], name: "index_batches_on_supplier_id"
     t.index ["uuid"], name: "index_batches_on_uuid"
@@ -250,6 +254,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
   create_table "company_users", id: :serial, force: :cascade do |t|
     t.integer "user_id"
     t.integer "company_id"
+    t.index ["company_id", "user_id"], name: "index_company_users_on_company_id_and_user_id"
     t.index ["company_id"], name: "index_company_users_on_company_id"
     t.index ["user_id"], name: "index_company_users_on_user_id"
   end
@@ -309,6 +314,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.integer "machine_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.index ["machine_id"], name: "index_dashboard_panels_on_machine_id"
   end
 
   create_table "dashboards", force: :cascade do |t|
@@ -343,7 +349,10 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.uuid "uuid", default: -> { "uuid_generate_v4()" }, null: false
+    t.index ["company_id"], name: "index_delivery_notes_on_company_id"
+    t.index ["order_id"], name: "index_delivery_notes_on_order_id"
     t.index ["uuid"], name: "index_delivery_notes_on_uuid", unique: true
+    t.index ["warehouse_id"], name: "index_delivery_notes_on_warehouse_id"
   end
 
   create_table "demand_line_items", force: :cascade do |t|
@@ -437,6 +446,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"
     t.index ["machine_id"], name: "index_downtimes_on_machine_id"
+    t.index ["parent_downtime_id"], name: "index_downtimes_on_parent_downtime_id"
     t.index ["planned"], name: "index_downtimes_on_planned"
     t.index ["shift_id"], name: "index_downtimes_on_shift_id"
     t.index ["user_id"], name: "index_downtimes_on_user_id"
@@ -510,6 +520,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "flow_parameters", default: "{}", null: false
+    t.index ["id", "type"], name: "index_integrations_on_id_and_type"
   end
 
   create_table "inventories", force: :cascade do |t|
@@ -569,6 +580,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.float "longitude"
     t.float "latitude"
     t.float "share_per_hour"
+    t.index ["area_id"], name: "index_machines_on_area_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
     t.index ["reference"], name: "index_machines_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
@@ -760,6 +772,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.integer "dashboard_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.index ["dashboard_id"], name: "index_panels_on_dashboard_id"
   end
 
   create_table "partner_requests", force: :cascade do |t|
@@ -978,6 +991,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
     t.index ["customer_reference"], name: "index_products_on_customer_reference"
     t.index ["default_warehouse_id"], name: "index_products_on_default_warehouse_id"
+    t.index ["foreign_portal_id"], name: "index_products_on_foreign_portal_id"
     t.index ["product_category_id"], name: "index_products_on_product_category_id"
     t.index ["reference"], name: "index_products_on_reference", unique: true, where: "((reference IS NOT NULL) AND ((reference)::text <> ''::text))"
     t.index ["uuid"], name: "index_products_on_uuid", unique: true
@@ -990,6 +1004,9 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.bigint "company_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["product_category_uuid", "product_uuid"], name: "idx_prod_cats_on_category_uuid_and_product_uuid"
+    t.index ["product_category_uuid"], name: "index_products_categories_on_product_category_uuid"
+    t.index ["product_uuid"], name: "index_products_categories_on_product_uuid"
     t.index ["uuid"], name: "index_products_categories_on_uuid"
   end
 
@@ -1017,6 +1034,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.index ["machine_id"], name: "index_quality_checks_on_machine_id"
     t.index ["operation_id"], name: "index_quality_checks_on_operation_id"
     t.index ["product_id"], name: "index_quality_checks_on_product_id"
+    t.index ["production_id"], name: "index_quality_checks_on_production_id"
     t.index ["quality_defect_id"], name: "index_quality_checks_on_quality_defect_id"
     t.index ["user_id"], name: "index_quality_checks_on_user_id"
   end
@@ -1063,6 +1081,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "ot_data", default: {}, null: false
     t.jsonb "configs", default: "{}", null: false
+    t.index ["id", "type"], name: "index_sensors_on_id_and_type"
     t.index ["machine_id"], name: "index_sensors_on_machine_id"
     t.index ["reference"], name: "index_sensors_on_reference"
   end
@@ -1219,6 +1238,8 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.string "reference"
     t.jsonb "custom_properties", default: {}, null: false
     t.bigint "stock_picking_id"
+    t.index ["batch_id"], name: "index_transactions_on_batch_id"
+    t.index ["delivery_note_id"], name: "index_transactions_on_delivery_note_id"
     t.index ["inventory_id"], name: "index_transactions_on_inventory_id"
     t.index ["order_id"], name: "index_transactions_on_order_id"
     t.index ["product_id"], name: "index_transactions_on_product_id"
@@ -1226,7 +1247,9 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.index ["stock_picking_id"], name: "index_transactions_on_stock_picking_id"
     t.index ["transactionable_type", "transactionable_id"], name: "index_transactionable_type_and_transactionable_id"
     t.index ["transactorable_type", "transactorable_id"], name: "index_transactions_on_transactorable_type_and_transactorable_id"
+    t.index ["user_id"], name: "index_transactions_on_user_id"
     t.index ["uuid"], name: "index_transactions_on_uuid", unique: true
+    t.index ["warehouse_id"], name: "index_transactions_on_warehouse_id"
   end
 
   create_table "users", id: :serial, force: :cascade do |t|
@@ -1259,6 +1282,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.bigint "company_id"
     t.jsonb "preferences", default: {}, null: false
     t.boolean "deleted", default: false
+    t.index ["company_id"], name: "index_users_on_company_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -1366,6 +1390,7 @@ ActiveRecord::Schema.define(version: 2025_02_18_095950) do
     t.float "cost"
     t.index ["bom_id"], name: "index_workorders_on_bom_id"
     t.index ["company_id"], name: "index_workorders_on_company_id"
+    t.index ["demand_line_item_id"], name: "index_workorders_on_demand_line_item_id"
     t.index ["internal"], name: "index_workorders_on_internal"
     t.index ["machine_id"], name: "index_workorders_on_machine_id"
     t.index ["order_id"], name: "index_workorders_on_order_id"
