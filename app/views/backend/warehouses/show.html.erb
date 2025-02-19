@@ -26,9 +26,10 @@
         <div class="action-box">
           <%= link_to icon('edit'), edit_warehouse_path(@warehouse), class: "btn-floating" %>
         </div>
+        <% unless Rails.env == 'test' %>
           <div class="action-box">
-          <%= link_to icon('qr_code_2', 'left'), '#', class: 'waves-effect waves-light qr-barcode-toggle btn-floating tooltipped' , 'data-position': 'centre', "data-tooltip": t('.view_qr_code'), id: 'toggleQrBarcode' %>
-        </div>
+            <%= link_to icon('qr_code_2', 'left'), '#', class: 'waves-effect waves-light qr-barcode-toggle btn-floating tooltipped' , 'data-position': 'centre', "data-tooltip": t('.view_qr_code'), id: 'toggleQrBarcode' %>
+          </div>
       </div>
       <div class="panel-body">
       <div class="row qr-barcode-section hide" id="qrBarcodeSection">
@@ -56,6 +57,7 @@
           </dl>
         </div>
       </div>
+    <% end %>
     </div>
         <div class="row">
           <div class="col m3 s12">

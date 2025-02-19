@@ -47,7 +47,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
   end
 
   it 'enables me to add in/out transactions' do
-    visit '/articles/overview'
+    visit overview_products_navigator_index_path
     click_on @product.name
 
     find(id: 'tab-transactions').click
@@ -59,6 +59,10 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     click_button 'Entrée en stock'
 
     expect(page).to have_text(@product.name)
+    visit overview_products_navigator_index_path
+    sleep(4)
+    click_on @product.name
+    sleep(4)
     find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))
     expect(page).to have_text(@warehouse.name)
@@ -73,6 +77,10 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     click_button 'Sortie de stock'
 
     expect(page).to have_text(@product.name)
+    visit overview_products_navigator_index_path
+    sleep(4)
+    click_on @product.name
+    sleep(4)
     find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))
     expect(page).to have_text(30)
@@ -175,7 +183,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     find('ul.dropdown-content li', text: 'Temps', visible: true).click
     fill_in 'operation[operation_quality_controls_attributes][0][duration]', with: '1'
     fill_in 'operation[operation_quality_controls_attributes][0][sample_quantity]', with: '5'
-    check 'Auto Control', allow_label_click: true
+    check 'Contrôle automatique', allow_label_click: true
     click_on 'Ajouter controle qualité'
 
     select @quality_defect_conformity.name, from: 'operation[operation_quality_controls_attributes][1][quality_defect_id]'
@@ -183,7 +191,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     all('.select-dropdown.dropdown-trigger').last.click
     find('ul.dropdown-content li', text: 'kg', visible: true).click
     fill_in 'operation[operation_quality_controls_attributes][1][sample_quantity]', with: '10'
-    all('label', text: 'Auto Control')[1].click
+    all('label', text: 'Contrôle automatique')[1].click
     click_on 'Créer un(e) Operation'
 
     expect(page).to have_text('operation_1')

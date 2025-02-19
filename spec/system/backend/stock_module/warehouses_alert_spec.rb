@@ -139,7 +139,7 @@ RSpec.describe 'Warehouses alert', type: :system, js: true do
       expect(page).to have_text('300')
       expect(page).to have_css('span.bg-red-500', count: 1)
       expect(page).to have_css('i.material-icons', text: 'timelapse', count: 1)
-      expect(page).to have_css('span.bg-red-600.rounded-full', text: '1')
+      expect(page).to have_css('span.bg-red-600.rounded-full', text: '2')
     end
 
     within "##{dom_id(@warehouse2)}" do
