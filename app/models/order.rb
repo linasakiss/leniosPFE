@@ -50,9 +50,9 @@ class Order < ApplicationRecord
     return unless portal_order
 
     if step == 'stocked'
-      portal_order.update(stocked: true)
+      portal_order.update_column(:stocked, true)
     else
-      portal_order.update(stocked: false)
+      portal_order.update_column(:stocked, false)
     end
   end
 

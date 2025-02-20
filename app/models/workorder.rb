@@ -252,7 +252,7 @@ class Workorder < ApplicationRecord
   end
 
   def self.delete_all_estimated_finish_datetime!
-    all.find_each { |wo| wo.update_column(:estimated_finish_datetime, nil) }
+    update_all(estimated_finish_datetime: nil)
   end
 
   def user_name

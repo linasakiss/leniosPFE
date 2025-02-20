@@ -370,7 +370,7 @@ module Manufacturing
                       else
                         []
                       end
-      @productions = @workorder.productions
+      @productions = @workorder.productions.includes(:sub_productions, :machine, :consumed_articles, :wastes, :product, :user)
       @sub_productions = @productions.flat_map(&:sub_productions)
     end
 

@@ -78,12 +78,16 @@ module Manufacturing
     end
 
     def update_open_production
-      @production.update(production_params)
-      @production.product_id = @production.workorder.product.id
-      @production.user = current_user
-      @production.complete!
-      @production.save
-      redirect_to operator_view_path(@machine), notice: t('.success')
+      Production.transaction do
+        @production.assign_attributes(production_params)
+        @production.product_id = @production.workorder.product_id
+        @production.user = current_user
+        @production.complete!
+
+        if @production.save
+          redirect_to operator_view_path(@machine), notice: t('.success')
+        end
+      end
     end
 
     def edit_open_downtime
@@ -333,14 +337,8 @@ module Manufacturing
 
     def preload_machine_associations
       @active_downtime = @machine.downtimes.find_by(status: :active)
-      @machine_workorders = Workorder.includes({ order: :customer }, :user, :bom, :machine, product: [:picture_attachment, { operations: :document_attachment }, { boms: { operations: :operation_quality_controls } }]).where(machine_id: @machine.id)
-      @production_workorders = @machine_workorders.select do |workorder|
-        %w[production stopping].include?(workorder.status)
-      end
-
-      @pending_workorders = @machine_workorders.select do |workorder|
-        workorder.status == 'pending'
-      end
+      @production_workorders = Workorder.includes(:bom, :user, :order, product: [:picture_attachment, :operations, { boms: { operations: { operation_quality_controls: :quality_defect } } }]).where(machine_id: @machine.id, status: %w[production stopping])
+      @pending_workorders = Workorder.includes(:user, { order: :customer }, :product, :machine).where(machine_id: @machine.id, status: 'pending')
     end
 
     def prepare_workorder_data

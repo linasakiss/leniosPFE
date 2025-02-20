@@ -5,7 +5,7 @@ module Manufacturing
     before_action :max_range
 
     def index
-      @producable_products = Product.finished.limit(50)
+      @producable_products = Product.includes(:picture_attachment).finished.limit(50)
       @machines = Machine.undeleted_machine
     end
 
@@ -16,6 +16,8 @@ module Manufacturing
     def show
       # @product.calculate_max_producable_quantities
       @components = @product.components
+      @planned_workorders = @product.planned_workorders.includes(:machine)
+      @unplanned_pending_workroders = @product.unplanned_pending_workroders
     end
 
     def update_workorder

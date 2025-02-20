@@ -16,10 +16,13 @@ module Backend
 
     def create
       @delivery_note = DeliveryNote.new(delivery_note_params)
+      warehouse_value = warehouse
+      current_time = Time.zone.now
+
       @delivery_note.transactions.each do |transaction|
         transaction.order = @delivery_note.order
-        transaction.warehouse = warehouse
-        transaction.date = Time.zone.now
+        transaction.warehouse = warehouse_value
+        transaction.date = current_time
         transaction.transactorable_type = 'User'
         transaction.transactorable_id = transaction.user_id
       end

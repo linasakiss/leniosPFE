@@ -11,15 +11,15 @@ module Ordering
     end
 
     def pending_orders
-      @pending_orders = orders.includes(:customer, :productions).order(sort: :asc, duedate: :asc).where(step: 'pending')
+      @pending_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc, duedate: :asc).where(step: 'pending')
     end
 
     def production_orders
-      @production_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'production')
+      @production_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'production')
     end
 
     def delivered_orders
-      @delivered_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'delivered')
+      @delivered_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'delivered')
     end
 
     def index
@@ -29,7 +29,7 @@ module Ordering
     end
 
     def board
-      @stock_orders = orders.includes({ workorders: :product }, :customer, :productions).order(sort: :asc).where(step: 'stocked')
+      @stock_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'stocked')
     end
 
     def show
