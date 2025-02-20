@@ -70,7 +70,7 @@
   <% end %>
   <div class="product-operations">
       <% if association.component.operations.any? %>
-        <% association.component.operations.where(bom_id: association.component.default_bom.id).order(step: :asc).each do |operation| %>
+        <% association.component.operations.includes(:operations_machines, :document_attachment, :bom, :operation_quality_controls).where(bom_id: association.component.default_bom.id).order(step: :asc).each do |operation| %>
           <%= render 'backend/operations/operation', operation: operation, product: association.component, bom: association.component.default_bom %>
         <% end %>
       <% end %>
