@@ -43,7 +43,7 @@ module Manufacturing
     def form_control_agent; end
 
     def create_form_control_agent
-      if @quality_check.update(quality_check_params)
+      if @quality_check.update_all(quality_check_params.to_h)
         if params[:validate_button]
           @quality_check.update(status: 1)
         elsif params[:reject_button]

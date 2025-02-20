@@ -6,7 +6,7 @@ module Backend
     before_action :set_products, only: %w[new create edit update show]
 
     def index
-      @delivery_notes = DeliveryNote.filtred_params(params).includes(:order, :warehouse).order(number: :desc).paginate(page: params[:page], per_page: 100)
+      @delivery_notes = DeliveryNote.filtred_params(params).includes(:warehouse, order: :customer).order(number: :desc).paginate(page: params[:page], per_page: 100)
     end
 
     def new
@@ -35,7 +35,9 @@ module Backend
       end
     end
 
-    def show;  end
+    def show
+      @transactions = @delivery_note.transactions.includes(:quality_checks, :order, :delivery_note, :warehouse, :product, :batch, :transactorable)
+    end
 
     def generate_pdf
       file_name = "#{t('activerecord.models.delivery_note')}_#{@delivery_note.beautiful_number}.pdf"

@@ -10,7 +10,7 @@ module Manufacturing
     end
 
     def overview
-      @producable_products = Product.finished
+      @producable_products = Product.finished.includes(:picture_attachment)
     end
 
     def show

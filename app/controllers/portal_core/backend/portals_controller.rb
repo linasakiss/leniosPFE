@@ -27,7 +27,7 @@ module PortalCore
       end
 
       def index
-        @portals = @current_company.portals.filtred_params(params[:search])
+        @portals = @current_company.portals.includes(:customer, :supplier_customer).filtred_params(params[:search])
       end
 
       def new

@@ -58,7 +58,8 @@ module Stock
     def alerts
       @warehouse = Warehouse.undeleted_warehouse.find(params[:warehouse_id])
       @min_max_warehouses_products = @warehouse.warehouses_products.where('warehouses_products.stock_max_alert_exists = ? OR warehouses_products.stock_min_alert_exists = ?', true, true).includes(:product).order(quantity: :desc).paginate(per_page: 100, page: params[:page])
-      dlc_batches = @warehouse.transactions.select { |tr| tr.batch.present? && tr.batch.quantity.positive? && tr.warehouse.warehouses_products.find_by(product: tr.product)&.quantity&.positive? && tr.batch.expiration_date.present? && tr.batch.expiration_date <= Time.zone.now + tr.product.lead_time.months }.map(&:batch).uniq
+      dlc_batches = @warehouse.transactions.includes(:batch, :product).select { |tr| tr.batch.present? && tr.batch.quantity.positive? && tr.warehouse.warehouses_products.find_by(product: tr.product)&.quantity&.positive? && tr.batch.expiration_date.present? && tr.batch.expiration_date <= Time.zone.now + tr.product.lead_time.months }.map(&:batch).uniq
+
       case params[:filter]
       when 'expired'
         dlc_batches = dlc_batches.select { |batch| batch.expiration_date < Time.current }

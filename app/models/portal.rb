@@ -17,7 +17,7 @@ class Portal < ApplicationRecord
     pps = portal_products.filtered_params(params, subdomain).order(id: :asc)
     pps_uuids = pps.pluck(:product_uuid)
     Apartment::Tenant.switch(supplier.subdomain) do
-      Product.where(uuid: pps_uuids).each_with_index do |product, _i|
+      Product.where(uuid: pps_uuids).includes(:picture_attachment).each_with_index do |product, _i|
         pp = pps.find { |pp| pp.product_uuid == product.uuid }
         result << OpenStruct.new.tap do |portal_product|
           portal_product.id = pp.id

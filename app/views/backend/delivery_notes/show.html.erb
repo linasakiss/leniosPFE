@@ -63,7 +63,7 @@
      <table class="highlight responsive-table ">
       <%= render 'backend/transactions/header' ,show_warehouse: true%>
       <tbody>
-        <%= render partial: "backend/transactions/transaction", collection: @delivery_note.transactions, locals: { show_warehouse: true } %>
+        <%= render partial: "backend/transactions/transaction", collection: @transactions, locals: { show_warehouse: true } %>
       </tbody>
     </table>
   </div>

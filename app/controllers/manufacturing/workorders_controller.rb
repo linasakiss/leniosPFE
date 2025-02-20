@@ -11,24 +11,12 @@ module Manufacturing
     end
 
     def index
-      if params[:status].blank?
-        @open_internal_workorders = Workorder.includes(:product, :user, :machine, order: :customer).internal
-                                             .filtred_params(search: params[:search])
-                                             .paginate(page: params[:page], per_page: 10)
-        @open_external_workorders = Workorder.includes(:product, :user, :machine, order: :customer).external
-                                             .filtred_params(search: params[:search])
-                                             .paginate(page: params[:page], per_page: 10)
-      else
-        @search = params[:search]
-        @status = params[:status]
-        @open_internal_workorders = Workorder.includes(:product, :user, :machine, order: :customer).internal
-                                             .filtred_params(params)
-                                             .paginate(page: params[:page], per_page: 10)
+      workorders = Workorder.includes(:product, :machine, order: :customer)
+      filters = params[:status].present? ? params : { search: params[:search] }
 
-        @open_external_workorders = Workorder.includes(:product, :user, :machine, order: :customer).external
-                                             .filtred_params(params)
-                                             .paginate(page: params[:page], per_page: 10)
-      end
+      @open_internal_workorders = workorders.internal.filtred_params(filters).paginate(page: params[:page], per_page: 10)
+
+      @open_external_workorders = workorders.external.filtred_params(filters).paginate(page: params[:page], per_page: 10)
     end
 
     def production_operator_scanner
@@ -236,7 +224,7 @@ module Manufacturing
     def new_internal
       @order = CustomPropertyDecorator.new(Order.new(internal: true))
       @workorders = @order.workorders.new(internal: true)
-      @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
+      @products = Product.where('is_final_product = ? OR is_semi_finished = ?', true, true)
       @path = create_internal_order_manufacturing_workorders_path
     end
 
@@ -250,7 +238,7 @@ module Manufacturing
       if products_without_bom.any?
         product_names = products_without_bom.map(&:name).join(', ')
         flash[:alert] = t('manufacturing.workorders.create_internal_order.errors.missing_default_bom', products: product_names)
-        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
+        @products = Product.where('is_final_product = ? OR is_semi_finished = ?', true, true)
         @path = create_internal_order_manufacturing_workorders_path
         render :new_internal
         return
@@ -263,7 +251,7 @@ module Manufacturing
           redirect_to board_orders_path, notice: t('users.sessions.order_notice3')
         end
       else
-        @products = Product.includes(:prices).where('is_final_product = ? OR is_semi_finished = ?', true, true)
+        @products = Product.where('is_final_product = ? OR is_semi_finished = ?', true, true)
         @path = create_internal_order_manufacturing_workorders_path
         render :new_internal
       end
