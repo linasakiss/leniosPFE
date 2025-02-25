@@ -1,28 +1,28 @@
 <div class="panel">
   <div class="panel-heading">
-      <h4><%= t('.stock_management') %></h4>
+    <h4><%= t('.stock_management') %></h4>
   </div>
   <div class="panel-body center-align" id="stock-panel-body">
     <div class="row">
-        <div class="col m4 s6">
+      <div class="col m4 s6">
+        <dl class="info-caption">
+          <i class="material-icons small">filter_none</i><br>
+          <dt class="orange-indicator"><%= formatted_number product.quantity %></dt>
+          <dd><%= t('.total_quantity') %></dd>
+        </dl>
+      </div>
+      <% warehouses_without_parent = Warehouse.without_parent %>
+      <% product.warehouses_products.includes(:warehouse).each do |warehouse_product| %>
+        <% if warehouses_without_parent.include?(warehouse_product.warehouse) %>
+          <div class="col m4 s6">
             <dl class="info-caption">
-                <i class="material-icons small">filter_none</i><br>
-                <dt class="orange-indicator"><%= formatted_number product.quantity %></dt>
-                <dd><%= t('.total_quantity') %></dd>
+              <i class="material-icons small">home</i><br>
+              <dt><%= formatted_number warehouse_product.quantity %></dt>
+              <dd><%= warehouse_product.warehouse&.name %></dd>
             </dl>
-        </div>
-        <% warehouses_without_parent = Warehouse.without_parent %>
-        <% product.warehouses_products.includes(:warehouse).each do |warehouse_product| %>
-           <% if warehouses_without_parent.include?(warehouse_product.warehouse) %>
-            <div class="col m4 s6">
-                <dl class="info-caption">
-                <i class="material-icons small">home</i><br>
-                <dt><%= formatted_number warehouse_product.quantity %></dt>
-                <dd><%= warehouse_product.warehouse&.name %></dd>
-                </dl>
-            </div>
-          <% end %>
+          </div>
         <% end %>
+      <% end %>
     </div>
     <a class='dropdown-trigger-stock btn light-green' href='#' data-target='in-product-<%= product.id %>'><i class='material-icons left'>add_box</i><%= t('.in_stock') %></a>
     <a class='dropdown-trigger-stock btn red accent-2' href='#' data-target='out-product-<%= product.id %>'><i class='material-icons left'>indeterminate_check_box</i><%= t('.out_stock') %></a>  </div>
@@ -30,17 +30,13 @@
   <div class="row">
     <div class="col s12 pl-2 pr-2">
       <dl class="info-caption p-4">
-
-          <%= best_in_place_if user_has_role_admin?, product, :default_warehouse_id, :as => :select, :collection => Warehouse.undeleted_warehouse.pluck(:id, :name), inner_class: 'browser-default' %>
-
-          <dd><%=  t('activerecord.attributes.product.default_warehouse') %></dd>
+        <%= best_in_place_if user_has_role_admin?, product, :default_warehouse_id, :as => :select, :collection => Warehouse.undeleted_warehouse.pluck(:id, :name), inner_class: 'browser-default' %>
+        <dd><%=  t('activerecord.attributes.product.default_warehouse') %></dd>
       </dl>
     </div>
   </div>
 </div>
-
 <!-- Dropdown Structure -->
-
 <ul id='in-product-<%= product.id %>' class='dropdown-content'>
   <% Warehouse.undeleted_warehouse.without_parent.each do |warehouse| %>
     <li>
@@ -51,9 +47,8 @@
     </li>
   <% end %>
 </ul>
-
 <ul id='out-product-<%= product.id %>' class='dropdown-content'>
-  <% Warehouse.undeleted_warehouse.without_parent.each do |warehouse| %>
+  <% @product.warehouses.undeleted_warehouse.without_parent.each do |warehouse| %>
     <li>
       <%= link_to warehouse.name, new_in_place_warehouse_transactions_path(
         warehouse_id: warehouse.id,
