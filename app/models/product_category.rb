@@ -12,6 +12,8 @@ class ProductCategory < ApplicationRecord
 
   accepts_nested_attributes_for :products, allow_destroy: true
 
+  after_initialize :set_uuid, if: :new_record?
+
   after_commit :add_color, on: :create
 
   def self.filtred_params(params)
@@ -40,5 +42,9 @@ class ProductCategory < ApplicationRecord
     end
 
     generator.create_hex
+  end
+
+  def set_uuid
+    self.uuid ||= SecureRandom.uuid
   end
 end
