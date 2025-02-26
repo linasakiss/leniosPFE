@@ -3478,6 +3478,7 @@ de:
       alert_type: Art der Warnung
       an_alert_has_been_triggered_for_a_sensor_with_the_following_details: Für einen Sensor mit den folgenden Details wurde ein Alarm ausgelöst
       cordially: Herzlichst
+      current_value: Aktueller Wert
       dear: Liebe
       leanios: Leanios
       max_value: Maximaler Wert

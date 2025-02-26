@@ -3478,6 +3478,7 @@ fr:
       alert_type: Type d'alerte
       an_alert_has_been_triggered_for_a_sensor_with_the_following_details: Une alerte a été déclenchée pour un capteur dont les coordonnées sont les suivantes
       cordially: Cordialement
+      current_value: Valeur Actuelle
       dear: Bonjour
       leanios: Leanios
       max_value: Valeur maximale

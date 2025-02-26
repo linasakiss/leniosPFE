@@ -514,7 +514,7 @@ class Production < ApplicationRecord
           total_consumed_quantity_not_variable_consumption += consumed_quantity if association.non_conformity_consumable == true
         end
         # save consumed_article(production needs + sum all component wastes quantity)
-        total_consumed_quantity = consumed_quantity + total_waste_quantity + scrap_quantity
+        total_consumed_quantity = consumed_quantity.to_f + total_waste_quantity.to_f + scrap_quantity.to_f
         consumed_article.attributes = { quantity: total_consumed_quantity, scrap_rate: (total_waste_quantity / total_consumed_quantity), unit: association.unit }
         consumed_article.save!
         if price > 0 || warehouse_transactions.any?

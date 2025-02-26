@@ -31,7 +31,7 @@ class Sensor < ApplicationRecord
       points_out_of_range = check_points_out_of_range(value, timestamp, alert)
 
       # Notify users only if all points in the 10-minute window are out of range
-      notify_users(alert) if points_out_of_range
+      notify_users(alert, value) if points_out_of_range
     end
   end
 
@@ -60,19 +60,17 @@ class Sensor < ApplicationRecord
 
   private
 
-  def check_points_out_of_range(_current_value, timestamp, alert)
+  def check_points_out_of_range(current_value, timestamp, alert)
     influx_model = Timeseries::InfluxModel.new(@company_subdomain)
-
     # Define the time window based on the 'timestamp' sent by the sensor
     threshold = alert.threshold.minutes
     since = timestamp - threshold
     till = timestamp
 
     points = influx_model.where_data(since, till, { 'id' => id }) || []
-
     # Ensure that all points in the window are out of range, using `out_of_range?` method
     points.all? do |point|
-      value = point[:v].to_f
+      value = current_value || point[:v].to_f
       out_of_range?(value, alert)
     end
   end
@@ -80,10 +78,19 @@ class Sensor < ApplicationRecord
   # Check if a single point is out of range based on alert thresholds
   # Must be either above max_value or below min_value to be considered out of range
   def out_of_range?(value, alert)
-    value > alert.max_value || value < alert.min_value
+    case alert.alert_type
+    when 'Max'
+      value > alert.max_value
+    when 'Min'
+      value < alert.min_value
+    when 'Min_Max'
+      value > alert.max_value || value < alert.min_value
+    else
+      false
+    end
   end
 
-  def notify_users(alert)
+  def notify_users(alert, value)
     if alert.activated.nil?
       return if alert.activated? # Check if the alert has already been notified
 
@@ -92,10 +99,10 @@ class Sensor < ApplicationRecord
         next unless user
 
         # Create a new notification record
-        Notification.create(origin: alert, message: "#{name} is out of range")
+        Notification.create(origin: alert, message: "#{name} is out of range (Value: #{value})")
 
         # Send email notification
-        DeviseNotificationJob.new(NotifyUserMailer, :alert_notification, user, alert).perform
+        DeviseNotificationJob.new(NotifyUserMailer, :alert_notification, user, alert, value).perform
       end
 
       # Mark the alert as notified after sending the email

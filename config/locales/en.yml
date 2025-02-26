@@ -3478,6 +3478,7 @@ en:
       alert_type: Alert type
       an_alert_has_been_triggered_for_a_sensor_with_the_following_details: An alert has been triggered for a sensor with the following details
       cordially: Cordially
+      current_value: Current value
       dear: Dear
       leanios: Leanios
       max_value: Max value

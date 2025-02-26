@@ -5,9 +5,10 @@ class NotifyUserMailer < ApplicationMailer
     mail to: @administrator.email, subject: t('.new_user_pending').to_s
   end
 
-  def alert_notification(user, alert)
+  def alert_notification(user, alert, value)
     @user = user
     @alert = alert
+    @value = value
     mail(to: @user.email, subject: 'Sensor Alert Notification')
   end
 end
