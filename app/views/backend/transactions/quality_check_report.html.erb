@@ -45,5 +45,5 @@
       </table>
   </div>
   <div class="row align center" ><%= will_paginate @report_quality_check %></div>
-  <%= link_to t('.back'), new_quality_control_warehouse_transactions_path(product_id: params[:product_id], transaction_id: params[:transaction_id]) %>
+  <%= link_to t('.back'), new_quality_control_warehouse_transactions_path(product_id: params[:product_id], transaction_id: params[:checkable_id]) %>
 <% end %>
