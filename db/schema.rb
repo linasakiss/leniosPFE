@@ -12,7 +12,6 @@
 
 ActiveRecord::Schema.define(version: 2025_02_19_102050) do
 
-
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
   enable_extension "plpgsql"
