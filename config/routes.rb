@@ -329,8 +329,11 @@ Rails.application.routes.draw do
             member do
               get 'preview_pdf'
               get 'edit_operation_quality_control'
-              get 'create_operation_association'
-              post 'new_operation_association'
+              get 'new_operation_association'
+              post 'create_operation_association'
+              get 'edit_operation_association/:id', to: 'operations#edit_operation_association', as: :edit_operation_association
+              patch 'update_operation_association/:id', to: 'operations#update_operation_association', as: :update_operation_association
+              delete 'destroy_operation_association/:id/', to: 'operations#destroy_operation_association', as: :destroy_operation_association
             end
             collection do
               get 'new_operation_quality_control'

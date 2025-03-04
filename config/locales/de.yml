@@ -1441,8 +1441,12 @@ de:
       create:
         add_quality_control: Qualitätskontrolle hinzufügen
     operations:
+      create_operation_association:
+        notice: Operation erfolgreich mit dem Produkt verknüpft
       destroy:
         notice: Vorgang wurde erfolgreich gelöscht
+      destroy_operation_association:
+        notice: Die Betriebszuordnung wurde erfolgreich gelöscht
       form:
         back: Zurück
         instructions: Anweisungen
@@ -1470,8 +1474,6 @@ de:
         unity: Einheit
         valeur_max: Wert Max
         valeur_min: Wert Min
-      new_operation_association:
-        notice: Operation Association erfolgreich angelegt
       operation:
         all_part: Allteil
         confirm_delete: Sind Sie sicher, dass Sie diesen Vorgang löschen wollen?
@@ -1490,6 +1492,8 @@ de:
         submit_text: Einreichen
       update:
         notice: Vorgang erfolgreich aktualisiert
+      update_operation_association:
+        notice: Die Betriebszuordnung wurde erfolgreich aktualisiert
     packagings:
       create:
         notice: Die Verpackung wurde erfolgreich hinzugefügt
@@ -2482,6 +2486,9 @@ de:
       personal_breaks: Personalmangel
       raw_material: Mangel an Rohmaterial
   edit: Bearbeiten
+  errors:
+    messages:
+      operation_association_unique: Dieses Produkt ist bereits mit dieser Operation verknüpft
   frontend:
     pages:
       cookies_consent:

@@ -613,6 +613,7 @@ ActiveRecord::Schema.define(version: 2025_02_19_102050) do
     t.bigint "product_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.index ["operation_id", "product_id"], name: "index_operation_associations_on_operation_id_and_product_id", unique: true
     t.index ["operation_id"], name: "index_operation_associations_on_operation_id"
     t.index ["product_id"], name: "index_operation_associations_on_product_id"
   end

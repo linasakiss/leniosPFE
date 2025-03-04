@@ -44,30 +44,39 @@
     <% if @bom.operations&.any? %>
       <%@bom.operations.where(product_id: product.id).order(id: :asc).each do |operation| %>
         <% if operation.operation_associations.any? %>
-        <div class="grid grid-cols-2 gap-4 panel">
-          <span class="col-span-1 mt-2">
-            <table class="ml-2 pr-4 panel rounded-lg">
-              <thead>
-                <tr>
-                  <th><%=t('activerecord.attributes.product.name')%></th>
-                  <th><%=t('activerecord.attributes.association.proportion')%></th>
-                  <th><%=t('activerecord.attributes.association.unit')%></th>
-                </tr>
-              </thead>
-              <tbody>
-              <% operation.operation_associations.each do |op_association| %>
-                <tr>
-                  <% operation_product = Product.find(op_association.product_id) %>
-                  <td><%= link_to operation_product.name, products_navigator_path(operation_product)   %></td>
-                  <td><%= op_association.proportion %></td>
-                  <td><%= op_association.unit %></td>
-                </tr>
-              <% end %>
-              <tbody>
-            </table>
-          </span>
-          <span> <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %> </span>
-        </div>
+            <div class="grid grid-cols-2 gap-4 panel">
+              <div class="overflow-y-auto max-h-96">
+                <table class="w-full border-collapse">
+                  <thead class="bg-gray-200 sticky top-0">
+                    <tr>
+                      <th class="p-2 border">Product Name</th>
+                      <th class="p-2 border">Proportion</th>
+                      <th class="p-2 border">Unit</th>
+                      <th class="p-2 border">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% operation.operation_associations.each do |op_association| %>
+                      <% operation_product = Product.find(op_association.product_id) %>
+                      <tr id="product-<%= operation_product.id %>" class="text-center">
+                        <td class="p-2 border">
+                          <%= link_to operation_product.name, products_navigator_path(operation_product) %>
+                        </td>
+                        <td class="p-2 border"><%= op_association.proportion %></td>
+                        <td class="p-2 border"><%= op_association.unit %></td>
+                        <td class="p-2 border">
+                          <%= link_to "Edit", edit_operation_association_product_bom_operation_path(operation_product.id, @bom.id, op_association.operation), class: "text-blue-500 hover:underline" %>
+                          <%= link_to "Destroy", destroy_operation_association_product_bom_operation_path(operation_product.id, @bom.id, op_association.operation), method: :delete, data: { confirm: "Are you sure?" }, class: "text-red-500 hover:underline ml-2" %>
+                        </td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+              <div>
+                <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %>
+              </div>
+            </div>
         <% else %>
           <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %>
         <% end %>

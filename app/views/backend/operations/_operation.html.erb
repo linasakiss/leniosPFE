@@ -90,9 +90,9 @@
             <%= link_to edit_product_bom_operation_path(operation.product,  bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat  btn-small float-right edit teal accent-4 text-accent tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
               <i class="material-icons">edit</i>
             <% end %>
-            <%= link_to create_operation_association_product_bom_operation_path(operation.product, bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), id: 'add_operation_assoction',class: 'absolute left top-2 btn-floating btn-flat  btn-small float-right orange teal accent-2 text-accent tooltipped' , "data-position": "top", "data-tooltip": t('.tooltip.add_operation_association') do %>
-              <i class="material-icons">earbuds</i>
-            <% end %>
+              <%= link_to new_operation_association_product_bom_operation_path(operation.product, bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), id: 'add_operation_assoction',class: 'absolute left top-2 btn-floating btn-flat  btn-small float-right orange teal accent-2 text-accent tooltipped' , "data-position": "top", "data-tooltip": t('.tooltip.add_operation_association') do %>
+                <i class="material-icons">earbuds</i>
+              <% end %>
             <%= link_to product_bom_operation_path(operation.product,  bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('.confirm_delete'), turbo: false }, method: :delete , class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
               <i class="material-icons">delete</i>
             <% end %>

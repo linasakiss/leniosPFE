@@ -1,4 +1,9 @@
 <div class="tree">
+    <% flash.each do |type, message| %>
+      <div class="alert alert-<%= type %>">
+        <%= message %>
+      </div>
+    <% end %>
     <% if params[:message] %>
       <div class="alert alert-<%= type %>">
         <%= message %>
@@ -17,5 +22,6 @@
     </li>
   </ul>
 </div>
+
 
 

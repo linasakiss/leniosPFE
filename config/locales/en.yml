@@ -1441,8 +1441,12 @@ en:
       create:
         add_quality_control: Add quality control
     operations:
+      create_operation_association:
+        notice: Operation successfully associated with the product.
       destroy:
         notice: Operation has been successfully deleted
+      destroy_operation_association:
+        notice: Operation association was successfully deleted
       form:
         back: Back
         instructions: Instructions
@@ -1470,8 +1474,6 @@ en:
         unity: Unity
         valeur_max: Max Value
         valeur_min: Min Value
-      new_operation_association:
-        notice: Operation Association Created Successfully
       operation:
         all_part: All part
         confirm_delete: Are you sure you want to delete this operation ?
@@ -1490,6 +1492,8 @@ en:
         submit_text: Submit
       update:
         notice: Operation updated successfully
+      update_operation_association:
+        notice: Operation association was successfully updated
     packagings:
       create:
         notice: Packaging has been successfully added
@@ -2482,6 +2486,9 @@ en:
       personal_breaks: Lack of staff
       raw_material: Unavailable Raw material
   edit: edit
+  errors:
+    messages:
+      operation_association_unique: This operation is already associated with the selected product
   frontend:
     pages:
       cookies_consent:

@@ -1441,8 +1441,12 @@ fr:
       create:
         add_quality_control: Ajouter controle qualité
     operations:
+      create_operation_association:
+        notice: L'opération a été associée avec succès au produit
       destroy:
         notice: Opération supprimée avec succés
+      destroy_operation_association:
+        notice: L'association d'opération a été supprimée avec succès
       form:
         back: Retour
         instructions: Instructions
@@ -1470,8 +1474,6 @@ fr:
         unity: Unité
         valeur_max: Valeur max
         valeur_min: Valeur min
-      new_operation_association:
-        notice: Opération Association Créée avec succès
       operation:
         all_part: Toute la partie
         confirm_delete: Voulez-vous vraiment supprimer cette opération?
@@ -1490,6 +1492,8 @@ fr:
         submit_text: Soumettre
       update:
         notice: Opération mise à jour avec succés
+      update_operation_association:
+        notice: L'association d'opération a été mise à jour avec succès
     packagings:
       create:
         notice: Conditionnement a été ajoutée avec succés
@@ -2482,6 +2486,9 @@ fr:
       personal_breaks: Manque d'effectif
       raw_material: Arrêt Matière première
   edit: modifier
+  errors:
+    messages:
+      operation_association_unique: Ce produit est déjà associé à cette opération
   frontend:
     pages:
       cookies_consent:

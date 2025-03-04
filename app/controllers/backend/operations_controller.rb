@@ -1,56 +1,83 @@
 module Backend
   class OperationsController < BackendController
-    before_action :set_product, only: %i[new create edit edit_operation_quality_control update destroy new_inplace inplace_create]
-    before_action :set_operation, only: %i[edit edit_operation_quality_control update preview_pdf destroy new_operation_association create_operation_association]
-
+    before_action :set_product, only: %i[update destroy new_inplace inplace_create]
+    before_action :set_operation, only: %i[edit edit_operation_quality_control update preview_pdf destroy new_operation_association
+                                           create_operation_association edit_operation_association update_operation_association destroy_operation_association]
+    before_action :set_bom, only: %i[create_operation_association update_operation_association destroy_operation_association]
+    before_action :set_product_and_bom, only: %i[edit_operation_quality_control new_operation_quality_control new_operation_association edit_operation_association new edit create]
     access_control do
       allow logged_in, only: %i[index preview_pdf]
-      allow :administrator, only: %i[new_operation_quality_control new edit edit_operation_quality_control create update destroy new_inplace inplace_create new_operation_association create_operation_association]
+      allow :administrator, only: %i[new_operation_quality_control new edit edit_operation_quality_control create update destroy new_inplace inplace_create new_operation_association create_operation_association edit_operation_association update_operation_association destroy_operation_association]
     end
 
     def new_operation_quality_control
-      @bom = Bom.find(params[:bom_id])
-      @product = Product.find(params[:product_id])
-
       @operation = @bom.operations.new(operation_quality_controls: [OperationQualityControl.new])
     end
 
-    def edit_operation_quality_control
-      @bom = Bom.find(params[:bom_id])
+    def edit_operation_quality_control; end
+
+    def new_operation_association
+      @association = Association.new(final_product_id: @product.id, bom_id: @bom.id, component_id: @product.id)
+      @operation_association = OperationAssociation.new
     end
 
     def create_operation_association
-      @product = Product.find(params[:product_id])
-      @bom = Bom.find(params[:bom_id])
-      @association = Association.new(final_product_id: @product.id, bom_id: @bom.id, component_id: @product.id)
-    end
-
-    def new_operation_association
-      @product = Product.find(params[:product_id])
+      @product = Product.find_or_create_by(name: params[:product_name])
+      @operation = Operation.find_by(id: params[:id])
       @association = Association.find_or_initialize_by(final_product_id: @product.id, bom_id: params.dig(:association, :bom_id))
-      @operation_association = OperationAssociation.new(operation_association_params.merge(operation_id: @operation.id))
+      @operation_association = OperationAssociation.new(
+        operation_association_params.merge(
+          operation_id: @operation.id,
+          product_id: @product.id
+        )
+      )
 
-      return unless @operation_association.save
-
-      respond_to do |format|
-        format.html { redirect_to "#{products_navigator_path(params[:product_id], bom_id: params[:bom_id])}#product-structure", notice: t('.notice') }
-        format.json { head :no_content }
+      if @operation_association.save
+        redirect_to "#{products_navigator_path(params[:product_id], bom_id: params[:bom_id])}#product-structure", notice: t('.notice')
+      else
+        flash.now[:alert] = @operation_association.errors.full_messages.to_sentence
+        render :new_operation_association, status: :unprocessable_entity
       end
     end
 
+    def edit_operation_association
+      @operation_association = OperationAssociation.find_by(operation_id: params[:id], product_id: params[:product_id])
+    end
+
+    def update_operation_association
+      @operation_association = OperationAssociation.find_by(operation: @operation, product_id: params[:operation_association][:product_id])
+
+      if @operation_association.update(operation_association_params)
+        redirect_to products_navigator_path(
+          @operation.product.id,
+          bom_id: @bom.id,
+          anchor: 'product-structure'
+        ), notice: t('.notice'), status: :see_other
+      else
+        format.html { render :edit_operation_association, status: :unprocessable_entity }
+      end
+    end
+
+    def destroy_operation_association
+      @operation_association = OperationAssociation.find_by(operation: @operation, product_id: params[:product_id])
+      @operation_association.destroy
+
+      redirect_to products_navigator_path(
+        @operation.product.id,
+        bom_id: @bom.id,
+        anchor: 'product-structure'
+      ), notice: t('.notice'), status: :see_other
+    end
+
     def new
-      @bom = Bom.find(params[:bom_id])
       @operation = @bom.operations.new
     end
 
-    def edit
-      @bom = Bom.find(params[:bom_id])
-    end
+    def edit; end
 
     def preview_pdf; end
 
     def create
-      @bom = Bom.find(params[:bom_id])
       @operation = @bom.operations.new(operation_params.except(:operations_machines_attributes, :operation_quality_controls_attributes))
       operation_params[:operations_machines_attributes]&.each do |_key, attributes|
         operations_machine = CustomPropertyDecorator.new(@operation.operations_machines.new)
@@ -144,6 +171,15 @@ module Backend
 
     def set_product
       @product = Product.find(params[:product_id])
+    end
+
+    def set_bom
+      @bom = Bom.find(params[:bom_id])
+    end
+
+    def set_product_and_bom
+      set_product
+      set_bom
     end
 
     def operation_params
