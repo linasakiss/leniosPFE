@@ -51,7 +51,12 @@ module Backend
       @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
       @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
       @warehouses = Warehouse.undeleted_warehouse.without_parent
-      @warehouse_batches = Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+      @warehouse_batches = if params[:product_id]
+                             Batch.joins(:transactions).where(product_id: params[:product_id]).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+                           else
+                             Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+                           end
+
       return if params[:batch_id].blank?
 
       @selected_batch = params[:batch_id]
