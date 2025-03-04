@@ -49,11 +49,7 @@ class Order < ApplicationRecord
   def update_portal_order
     return unless portal_order
 
-    if step == 'stocked'
-      portal_order.update_column(:stocked, true)
-    else
-      portal_order.update_column(:stocked, false)
-    end
+    portal_order.update_column(:data, portal_order.data.merge(stocked: (step == 'stocked')))
   end
 
   def user_geolocation_maps_link
