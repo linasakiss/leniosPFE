@@ -34,6 +34,11 @@
       <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
     <% end %>
   </div>
+  <%= link_to generate_production_pdf_production_path do %>
+    <div class='btn' href='#'>
+        <%= icon('file_download') %>
+    </div>
+  <% end %>
 
 <% end %>
   <div class="panel">
@@ -78,7 +83,7 @@
       <ul class="collapsible">
         <li>
           <button type="button" class="collapsible-header bg-gradient-to-r from-indigo-500 to-blue-500 text-white flex items-center p-4 rounded-t-lg w-full focus:outline-none">
-            <span class="material-icons mr-2">bar_chart</span> 
+            <span class="material-icons mr-2">bar_chart</span>
             <%= t('.production_cost') %>
           </button>
           <div class="collapsible-body p-6 rounded-b-lg shadow-lg hidden">
@@ -109,11 +114,11 @@
             <div class="grid grid-cols-3 gap-6 text-center">
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">precision_manufacturing</span> 
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">precision_manufacturing</span>
                   <%= t('.machine_cost') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                  <%= @production.calculate_machine_cost&.round(2) %> 
+                  <%= @production.calculate_machine_cost&.round(2) %>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
                 <p id="machine-cost-details" class="hidden text-gray-300 text-sm">
@@ -122,31 +127,31 @@
               </div>
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">engineering</span> 
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">engineering</span>
                   <%= t('.labor_cost') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                  <%= @production.operator_allocations_cost&.round(2) %> 
+                  <%= @production.operator_allocations_cost&.round(2) %>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
                 <p id="labor-cost-details" class="hidden text-sm text-blue-900 dark:text-white font-semibold">
                 <% if @production.operator_allocations.any? %>
                   <%@production.operator_allocations.each_with_index do |op_alloc, index|%>
-                   <% if index != 0 %> + <% end %> 
+                   <% if index != 0 %> + <% end %>
                       <%= op_alloc.calculate_cost || 0 %> (<%= op_alloc.operator&.full_name %>)
                    <%end%>
                 <% else %>
                   <%= t('.no_operator_assigned') %>
                 <%end%>
-                </p>  
+                </p>
               </div>
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">bolt</span> 
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">bolt</span>
                   <%= t('.energy_cost') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                  <%= @production.consumed_electricity_cost&.round(2) %> 
+                  <%= @production.consumed_electricity_cost&.round(2) %>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
 
@@ -169,7 +174,7 @@
                   <%= t('.downtime_machine_cost') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                  <%= @production.downtime_machine_cost.round(3)%> 
+                  <%= @production.downtime_machine_cost.round(3)%>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
                <% if @production.downtimes.any?%>
@@ -205,11 +210,11 @@
                   <%= t('.raw_material_waste_cost') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                  <%= @production.wastes.sum(&:calculate_cost).to_f.round(3) %> 
+                  <%= @production.wastes.sum(&:calculate_cost).to_f.round(3) %>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
               </div>
-            </div>  
+            </div>
             </div>
         </li>
       </ul>
@@ -298,9 +303,9 @@
         <div class="flex mt-1">
           <% @production.operator_allocations&.each do |allocation| %>
             <% if allocation.absent %>
-              <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to + "<br>" + allocation.function.name + "<br>" + t('.absent'), value: icon('person'), format: :small, class: "text-red-500" %>            
+              <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to + "<br>" + allocation.function.name + "<br>" + t('.absent'), value: icon('person'), format: :small, class: "text-red-500" %>
             <% else %>
-              <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to + "<br>" + allocation.function.name, value: icon('person'), format: :small %>            
+              <%= component :info_caption, attribute: allocation.operator.full_name + "<br>" + allocation.display_from_to + "<br>" + allocation.function.name, value: icon('person'), format: :small %>
             <% end %>
           <% end %>
         </div>
@@ -445,7 +450,7 @@
 
 function toggleContent() {
   const costDetails = document.querySelectorAll('#machine-cost-details,#raw-cost-details,#downtime-machine-cost-details, #labor-cost-details, #energy-cost-details');
-  
+
   costDetails.forEach(detail => {
     detail.classList.toggle('hidden');
   });

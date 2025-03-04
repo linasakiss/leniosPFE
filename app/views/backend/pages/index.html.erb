@@ -56,7 +56,7 @@
       <%= link_to board_purchase_orders_path do %>
         <div class="card bivision-border hoverable module-card video-bg-color">
           <div class="card-image bivision-border">
-            <%= video_tag 'animations/supply_small.mp4',skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
+            <%= image_tag 'frontend/testcomp.gif', width: '300%' %>
           </div>
           <span class="card-title"><%= t('.supply') %></span>
           <p class="subtitle"><%= t('.supply_management')%></p>
@@ -70,8 +70,7 @@
     <%= link_to sensors_path do %>
       <div class="card bivision-border hoverable module-card video-bg-color">
         <div class="card-image bivision-border">
-          <%= video_tag 'animations/supply_small.mp4', skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
-
+        <%= video_tag 'animations/supply_small.mp4',skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
         </div>
           <span class="card-title"><%= t('.iot') %></span>
         <p class="subtitle"><%= t('.iot_management')%></p>
@@ -100,7 +99,7 @@
       <%= link_to quality_control_qc_production_path do %>
         <div class="card bivision-border hoverable module-card video-bg-color">
           <div class="card-image video-bg-color bivision-border">
-            <%= video_tag 'animations/Team.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
+            <%= image_tag 'frontend/testphone.gif', width: '300%' %>
           </div>
           <span class="card-title"><%= t('.quality_control') %></span>
           <p class="subtitle"><%= t('.quality_managment') %></p>

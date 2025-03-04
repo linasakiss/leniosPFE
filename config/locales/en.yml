@@ -136,6 +136,7 @@ en:
         stock: Stock
         supply: Supply
       consumed_article:
+        batch: Batch
         cost: Total Cost
         product: Article
         quantity: Total Quantity
@@ -716,6 +717,65 @@ en:
         total_quantity: Total Quantity
         total_sell_price: Total selling price
         warehouse_name: Name Warehouse
+      production_pdf:
+        Current_operation: Current operation
+        absent: Absent
+        batch_number: Batch number
+        consumed_articles: Consumed articles
+        details: Details
+        downtime_machine_cost: Downtime machine cost
+        downtimes: Downtimes
+        duration: Duration
+        end_time: End time
+        energy_cost: Energy cost
+        hours: Hours
+        issue: Issue
+        labor_cost: Labor cost
+        labor_time: Labor time
+        last_operation: Last operation
+        machine: Machine
+        machine_and_shift: Machine and shift
+        machine_cost: Machine cost
+        machine_name: Machine name
+        non_conforme_quantity: Non conforme quantity
+        non_conforme_weight: Non conforme weight
+        not_planned: Not planned
+        operator: Operator
+        operator_allocations: Operator allocations
+        order: Order
+        planned: Planned
+        planned_downtime: Planned downtime
+        product: Product
+        product_name: Product name
+        production_costs: Production costs
+        production_details: Production details
+        quantity: Quantity
+        quantity_conforme: Quantity conforme
+        quantity_pallets: Quantity pallets
+        quantity_per_pallet: Quantity per pallet
+        raw_material_cost_without_waste: Raw material cost without waste
+        raw_material_waste_cost: Raw material waste cost
+        responsible: Responsible
+        scrap: Scrap
+        shift: Shift
+        start_time: Start time
+        started_at: Started at
+        sub_prod_date: Sub prod date
+        sub_prod_defective_quantity: Sub prod defective quantity
+        sub_prod_machine: Sub prod machine
+        sub_prod_name: Sub prod name
+        sub_prod_operator: Sub prod operator
+        sub_prod_quantity: Sub prod quantity
+        sub_prod_translated_date: Sub prod translated date
+        sub_prod_unit: Sub prod unit
+        sub_productions: Sub productions
+        total_weight: Total weight
+        translated_date: Translated date
+        unit_weight: Unit weight
+        validation_agent: Validation agent
+        wastes: Wastes
+        workorder: Workorder
+        workorder_number: Workorder number
       warehouse_products_pdf:
         product_name: Article designation
         product_reference: product reference

@@ -38,7 +38,7 @@
               <td><%= formatted_number(consumed_article.quantity&.round(5)) %></td>
               <td><%= formatted_number(consumed_article&.cost&.round(3) || 0) %></td>
               <td><%= consumed_article.unit %></td>
-              <td><%= consumed_article.scrap_rate %> %</td> 
+              <td><%= consumed_article.scrap_rate %> %</td>
               <% if consumed_article.product.productions.size < 2 %>
                 <% consumed_article.product.productions.each do |cons_pro| %>
                   <td><%= link_to icon('visibility'), production_path(cons_pro), class: "btn-floating" %></td>

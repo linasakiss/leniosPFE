@@ -1,7 +1,7 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report traceability]
+    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report generate_pdf form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report traceability]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
@@ -244,6 +244,16 @@ module Manufacturing
         process_single_quality_check
       end
       redirect_to add_quality_control_production_production_path
+    end
+
+    def generate_pdf
+      file_name = "Production-#{Time.zone.now}.pdf"
+      pdf = ProductionPdf.new(@current_company, @production)
+      send_data pdf.render,
+                filename: file_name,
+                type: 'application/pdf',
+                disposition: 'inline',
+                production: @production
     end
 
     def create

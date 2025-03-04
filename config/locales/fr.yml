@@ -136,6 +136,7 @@ fr:
         stock: Stock
         supply: Approvisonnement
       consumed_article:
+        batch: lot
         cost: Couts total
         product: Article
         quantity: Quantitée total
@@ -716,6 +717,65 @@ fr:
         total_quantity: Quantitée Totale
         total_sell_price: prix de vente Total
         warehouse_name: Nom Entrepôt
+      production_pdf:
+        Current_operation: Opération en cours
+        absent: Absent
+        batch_number: Numéro de lot
+        consumed_articles: Articles consommés
+        details: Détails
+        downtime_machine_cost: Coût de l'arrêt de la machine
+        downtimes: Arrêts
+        duration: Durée (Min)
+        end_time: Date et heure de fin
+        energy_cost: Coût de l'énergie
+        hours: Heures
+        issue: Raison
+        labor_cost: Coût de la main-d'œuvre
+        labor_time: Durée main-d'œuvre
+        last_operation: Dernière opération
+        machine: Machine
+        machine_and_shift: Machine et poste
+        machine_cost: Coût de la machine
+        machine_name: Nom de la machine
+        non_conforme_quantity: Quantité non conforme
+        non_conforme_weight: Poids non conforme
+        not_planned: Non planifié
+        operator: Opérateur
+        operator_allocations: Allocations des opérateurs
+        order: Commande
+        planned: Planifié
+        planned_downtime: Arrêt planifié
+        product: Produit
+        product_name: Nom du produit
+        production_costs: Coûts de production
+        production_details: Détails de production
+        quantity: Quantité
+        quantity_conforme: Quantité conforme
+        quantity_pallets: Nombre de palettes
+        quantity_per_pallet: Quantité par palette
+        raw_material_cost_without_waste: Coût des matières premières sans déchets
+        raw_material_waste_cost: Coût des déchets de matières premières
+        responsible: Responsable
+        scrap: Rebut
+        shift: Poste
+        start_time: Heure de début
+        started_at: Commencé à
+        sub_prod_date: Date sous-production
+        sub_prod_defective_quantity: Quantité défectueuse sous-production
+        sub_prod_machine: Machine sous-production
+        sub_prod_name: Nom sous-production
+        sub_prod_operator: Opérateur sous-production
+        sub_prod_quantity: Quantité sous-production
+        sub_prod_translated_date: Date traduite sous-production
+        sub_prod_unit: Unité sous-production
+        sub_productions: Sous-productions
+        total_weight: Poids total
+        translated_date: Date traduite
+        unit_weight: Poids unitaire
+        validation_agent: Agent de validation
+        wastes: Déchets
+        workorder: Ordre de travail
+        workorder_number: Numéro de l'ordre de travail
       warehouse_products_pdf:
         product_name: Désignation Article
         product_reference: Référence Article

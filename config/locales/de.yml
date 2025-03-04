@@ -136,6 +136,7 @@ de:
         stock: Lagerbestand
         supply: Einkauf
       consumed_article:
+        batch: Batch
         cost: Gesamtkosten
         product: Artikel
         quantity: Gesamtkosten
@@ -716,6 +717,65 @@ de:
         total_quantity: Gesamtmenge
         total_sell_price: Gesamtverkaufspreis
         warehouse_name: Lagername
+      production_pdf:
+        Current_operation: Aktuelle Operation
+        absent: Abwesend
+        batch_number: Chargennummer
+        consumed_articles: Verbrauchte Artikel
+        details: Details
+        downtime_machine_cost: Maschinenstillstandskosten
+        downtimes: Stillstandszeiten
+        duration: Dauer
+        end_time: Endzeit
+        energy_cost: Energiekosten
+        hours: Stunden
+        issue: Problem
+        labor_cost: Arbeitskosten
+        labor_time: Arbeitszeit
+        last_operation: Letzte Operation
+        machine: Maschine
+        machine_and_shift: Maschine und Schicht
+        machine_cost: Maschinenkosten
+        machine_name: Maschinenname
+        non_conforme_quantity: Nicht konforme Menge
+        non_conforme_weight: Nicht konformes Gewicht
+        not_planned: Nicht geplant
+        operator: Bediener
+        operator_allocations: Bedienerzuweisungen
+        order: Auftrag
+        planned: Geplant
+        planned_downtime: Geplanter Stillstand
+        product: Produkt
+        product_name: Produktname
+        production_costs: Produktionskosten
+        production_details: Produktionsdetails
+        quantity: Menge
+        quantity_conforme: Konforme Menge
+        quantity_pallets: Anzahl Paletten
+        quantity_per_pallet: Menge pro Palette
+        raw_material_cost_without_waste: Rohstoffkosten ohne Abfall
+        raw_material_waste_cost: Rohstoffabfallkosten
+        responsible: Verantwortlicher
+        scrap: Ausschuss
+        shift: Schicht
+        start_time: Startzeit
+        started_at: Gestartet um
+        sub_prod_date: Unterproduktion Datum
+        sub_prod_defective_quantity: Unterproduktion fehlerhafte Menge
+        sub_prod_machine: Unterproduktion Maschine
+        sub_prod_name: Unterproduktion Name
+        sub_prod_operator: Unterproduktion Bediener
+        sub_prod_quantity: Unterproduktion Menge
+        sub_prod_translated_date: Unterproduktion übersetztes Datum
+        sub_prod_unit: Unterproduktion Einheit
+        sub_productions: Unterproduktionen
+        total_weight: Gesamtgewicht
+        translated_date: Übersetztes Datum
+        unit_weight: Stückgewicht
+        validation_agent: Validierungsagent
+        wastes: Abfälle
+        workorder: Arbeitsauftrag
+        workorder_number: Arbeitsauftragsnummer
       warehouse_products_pdf:
         product_name: Artikelbezeichnung
         product_reference: Artikelreferenz

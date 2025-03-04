@@ -136,6 +136,7 @@ pt:
         stock: Ações
         supply: Fornecer
       consumed_article:
+        batch: lote
         cost: Custos total
         product: Artigo
         quantity: Quantidade total
@@ -716,6 +717,65 @@ pt:
         total_quantity: Quantidade total
         total_sell_price: Preço total de venda
         warehouse_name: Nome do Armazém
+      production_pdf:
+        Current_operation: Operação atual
+        absent: Ausente
+        batch_number: Número de Lote
+        consumed_articles: Artigos consumidos
+        details: Detalhes
+        downtime_machine_cost: Custo do tempo de paragem da máquina
+        downtimes: Tempos de inatividade
+        duration: Duração
+        end_time: Fim dos tempos
+        energy_cost: Custo de energia
+        hours: Horas
+        issue: Problema
+        labor_cost: Custo de mão-de-obra
+        labor_time: Tempo de trabalho
+        last_operation: Última operação
+        machine: Máquina
+        machine_and_shift: Máquina e turno
+        machine_cost: Custo da máquina
+        machine_name: Nome da máquina
+        non_conforme_quantity: Quantidade não conforme
+        non_conforme_weight: Peso não conforme
+        not_planned: Não planeado
+        operator: Operador
+        operator_allocations: Atribuições de operadores
+        order: Encomenda
+        planned: Planejado
+        planned_downtime: Tempo de inatividade planeado
+        product: Produto
+        product_name: Nome do produto
+        production_costs: Custos de produção
+        production_details: Detalhes da produção
+        quantity: Quantidade
+        quantity_conforme: Quantidade conforme
+        quantity_pallets: Paletes de quantidade
+        quantity_per_pallet: Quantidade por palete
+        raw_material_cost_without_waste: Custo da matéria-prima sem desperdício
+        raw_material_waste_cost: Custo do desperdício de matéria-prima
+        responsible: Responsável
+        scrap: Pedaço
+        shift: Turno
+        start_time: Hora de início
+        started_at: Começou em
+        sub_prod_date: Data de subprodução
+        sub_prod_defective_quantity: Quantidade defeituosa de sub produção
+        sub_prod_machine: Máquina de sub produção
+        sub_prod_name: Nome do subproduto
+        sub_prod_operator: Operador de sub produção
+        sub_prod_quantity: Quantidade de sub produção
+        sub_prod_translated_date: Data de tradução da sub produção
+        sub_prod_unit: Subunidade de produção
+        sub_productions: Subproduções
+        total_weight: Peso total
+        translated_date: Data da tradução
+        unit_weight: Peso unitário
+        validation_agent: Agente de validação
+        wastes: Resíduos
+        workorder: Ordem de serviço
+        workorder_number: Número da ordem de serviço
       warehouse_products_pdf:
         product_name: Designação do artigo
         product_reference: Referência do artigo
