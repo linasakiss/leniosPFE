@@ -151,6 +151,8 @@ class Workorder < ApplicationRecord
 
     result = result.where(user_id: params[:user_id]) if params[:user_id]
 
+    result = result.where(machine_id: params[:machine_id]) if params[:machine_id]
+
     result = result.includes(:product).where(products: { name: params[:product_name] }) if params[:product_name]
 
     result = result.where(product_id: params[:product_id]) if params[:product_id]

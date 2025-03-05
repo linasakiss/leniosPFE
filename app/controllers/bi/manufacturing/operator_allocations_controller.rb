@@ -4,7 +4,7 @@ module Bi
       def index
         filtered_operator_allocations = OperatorAllocation.filtered_params(params)
 
-        @machines_with_allocations = Machine.includes(:area, operator_allocations_machines: { operator_allocation: :operator }).where(operator_allocations: { id: filtered_operator_allocations }).group_by(&:area).transform_values do |machines|
+        @machines_with_allocations = Machine.undeleted_machine.includes(:area, operator_allocations_machines: { operator_allocation: :operator }).where(operator_allocations: { id: filtered_operator_allocations }).group_by(&:area).transform_values do |machines|
           machines.map do |machine|
             machine_data = {
               machine: machine,
@@ -52,7 +52,7 @@ module Bi
         absence_pie_data = {}
         presence_rate_data = []
 
-        daily_allocations = OperatorAllocation.filtered_params(params).where(from: params[:since].beginning_of_day..params[:till].end_of_day).group_by_day(:from, format: '%Y-%m-%d').group(:operator_id).sum(:duration)
+        daily_allocations = OperatorAllocation.filtered_params(params).where(from: params[:since].beginning_of_day..params[:till].end_of_day, absent: false).group_by_day(:from, format: '%Y-%m-%d').group(:operator_id).sum(:duration)
 
         allocations_by_operator.each do |operator_id, operator_allocations|
           operator = operator_allocations.first.operator
@@ -60,7 +60,7 @@ module Bi
 
           presence_data << {
             name: operator.full_name,
-            data: { t('.presence') => durations[:present], t('.absence') => durations[:absent] }
+            data: { I18n.t('operator_allocations_controller.presence') => durations[:present], I18n.t('operator_allocations_controller.absence') => durations[:absent] }
           }
 
           presence_pie_data[operator.full_name] = durations[:present]
@@ -68,7 +68,7 @@ module Bi
 
           presence_rate_data << {
             name: operator.full_name || "Opérateur ##{operator_id}",
-            data: { t('.taux_de_presence') => durations[:rate] }
+            data: { I18n.t('operator_allocations_controller.taux_de_presence') => durations[:rate] }
           }
         end
 

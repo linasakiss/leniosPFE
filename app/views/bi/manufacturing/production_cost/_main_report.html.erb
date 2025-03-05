@@ -5,16 +5,22 @@
     <div id="modal-workorder" class="modal" >
     </div>
     <div class="panel mt-1">
-      <div class="panel-heading">
-        <h4><%= t('.workorders_cost') %> <span class="badge">total <%= @workorders&.sum(:cost)&.round(3) %> <%= @current_company.settings['default_currency'] %> </td></span></h4>
-        <div class="action-box">
-          <a class="btn-floating waves-effect waves-light print:hidden" onclick="toggle('search-workorders')"><i class="material-icons">search</i></a>
-       
-          </div>
-        <div class="input-field m-1 pr-2 search-workorders hide">
-          <i class="material-icons prefix">search</i>
-          <%= text_field_tag :search, nil, { onkeyup: "ux_search(this, 'workorders-list', 'workorder-search-element')", autocomplete: "off" } %>
-          <%= label_tag :search %>
+      <div class="panel-heading grid grid-cols-2 gap-2">
+        <h4>
+          <%= t('.workorders_cost') %>
+          <span class="badge">
+            total <%= @workorders&.sum(:cost)&.round(3) %> <%= @current_company.settings['default_currency'] %>
+          </span>
+        </h4>
+        
+        <div class="flex ml-auto items-center -mt-4">
+          <i class="material-icons mt-1 mr-1">search</i>
+          <%= form_tag bi_manufacturing_production_cost_index_path, method: :get, autocomplete: 'off', id: 'seach-form' do %>
+            <div class="input-field">
+              <%= text_field_tag :search, params[:search], id: 'search', type: 'search' %>
+              <%= label_tag :search %>
+            </div>
+          <% end %>
         </div>
       </div>
 
@@ -35,7 +41,6 @@
                   <td>
                     <% workorder_name = workorder.product&.name %>
                     <%= link_to workorder_name, manufacturing_workorder_path(workorder,origin: 'bi_production_cost'),remote: true, class: 'modal-trigger'%>
-
                     <br>
                   </td>
                   <td><%= formatted_number(workorder.quantity) %></td>
@@ -45,6 +50,9 @@
               <% end %>
             </tbody>
           </table>
+          <div class="align center">
+            <%= will_paginate @workorders%>
+          </div>
         <% else %>
           <%= t('.no_data').html_safe %>
         <% end %>

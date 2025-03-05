@@ -3,7 +3,10 @@ module Bi
     class ProductionCostController < BiController
       include BiHelper
       def index
-        @workorders = Workorder.includes(:product).filtred_params(params)
+        since = params[:since]
+        till = params[:till]
+
+        @workorders = Workorder.joins(:productions).where(status: 4, productions: { date: since..till }).includes(:product).filtred_params(params.except('till', 'since')).paginate(page: params[:page], per_page: 10)
         @workorders_grouped = @workorders.order(:duedate).group_by(&:product)
 
         grouping = params[:grouping] || 'month'

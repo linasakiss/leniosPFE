@@ -2245,10 +2245,6 @@ en:
           no_data: No data
         operator_presence_rate_chart:
           no_data: No data
-        prepare_chart_data:
-          absence: Absent
-          presence: Present
-          taux_de_presence: Presence rate
         presence_pie_chart:
           presence: Present (in H)
       product_categories:
@@ -2259,6 +2255,10 @@ en:
           no_final_product_categories: You have not yet added categories (finished products).
           products_categories_percentage: Qty of compliant items produced by category (in %)
       production_cost:
+        index:
+          all_machines: All machines
+          all_operators: All operators
+          all_products: All products
         main_report:
           Day: Day
           Week: Week
@@ -3565,6 +3565,10 @@ en:
       prg_two_two: asked us to notify you.
       the_user: The user
       to_join: to join your Leanios account.
+  operator_allocations_controller:
+    absence: Absent
+    presence: Present
+    taux_de_presence: Presence rate
   ordering:
     customers:
       create:

@@ -63,65 +63,73 @@
 <div class="mt-8">
   <%= render 'partials/pages_toggle', paths: [bi_manufacturing_operator_allocations_path, charts_bi_manufacturing_operator_allocations_path], icons: ['table_view', 'analytics'] %>
 </div>
+<% if @machines_with_allocations.any? %>
+  <% @machines_with_allocations.each do |area, machines| %>
+    <div class="panel mt-5">
+      <div class="panel-heading text-center">
+        <h4><%= area&.name %></h4>
+      </div>
 
-<% @machines_with_allocations.each do |area, machines| %>
-  <div class="panel mt-5">
-    <div class="panel-heading text-center">
-      <h4><%= area&.name %></h4>
-    </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mx-4">
+        <% machines.each do |machine_data| %>
+          <div class="panel mb-5">
+            <div class="panel-heading text-center">
+              <h4><%= machine_data[:machine].name %></h4>
+            </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mx-4">
-      <% machines.each do |machine_data| %>
-        <div class="panel mb-5">
-          <div class="panel-heading text-center">
-            <h4><%= machine_data[:machine].name %></h4>
-          </div>
-
-          <div class="panel-body">
-            <% if machine_data[:operator_allocations].any? %>
-              <%= turbo_frame_tag 'operator_allocation_details' do %> 
-                <table class="highlight responsive-table">
-                  <thead>
-                    <tr>
-                      <th><%= t('activerecord.attributes.operation.operator_name') %></th>
-                      <th colspan="2" class="text-center"><%= t('activerecord.attributes.operation.duration') %></th>
-                      <th class="text-center"><%= t('activerecord.attributes.operation.rate') %></th>
-                    </tr>
-                    <tr>
-                      <th></th>
-                      <th class="text-center"><%= t('activerecord.attributes.operation.present') %></th>
-                      <th class="text-center"><%= t('activerecord.attributes.operation.absent') %></th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    <% machine_data[:operator_allocations].each do |operator, durations| %>
+            <div class="panel-body">
+              <% if machine_data[:operator_allocations].any? %>
+                <%= turbo_frame_tag 'operator_allocation_details' do %> 
+                  <table class="highlight responsive-table">
+                    <thead>
                       <tr>
-                        <td><%= link_to operator.full_name, operator_allocation_bi_manufacturing_operator_allocations_path(operator_id: operator, machine_id: machine_data[:machine], since: params[:since], till: params[:till]) %></td>
-                        <td class="text-center"><%= float_to_duration durations[:total_duration] - durations[:absent_duration] %> </td>
-                        <td class="text-center"><%= float_to_duration durations[:absent_duration] %> </td>
-                        <% percentage = ((durations[:total_duration] - durations[:absent_duration]) / durations[:total_duration]) * 100 %>
-                        <td class="text-center"><%=  number_to_percentage(percentage, precision: percentage.to_i == percentage ? 0 : 2) %></td>                      
+                        <th><%= t('activerecord.attributes.operation.operator_name') %></th>
+                        <th colspan="2" class="text-center"><%= t('activerecord.attributes.operation.duration') %></th>
+                        <th class="text-center"><%= t('activerecord.attributes.operation.rate') %></th>
                       </tr>
-                    <% end %>
-                  </tbody>
-                </table>
+                      <tr>
+                        <th></th>
+                        <th class="text-center"><%= t('activerecord.attributes.operation.present') %></th>
+                        <th class="text-center"><%= t('activerecord.attributes.operation.absent') %></th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      <% machine_data[:operator_allocations].each do |operator, durations| %>
+                        <tr>
+                          <td><%= link_to operator.full_name, operator_allocation_bi_manufacturing_operator_allocations_path(operator_id: operator, machine_id: machine_data[:machine], since: params[:since], till: params[:till]) %></td>
+                          <td class="text-center"><%= float_to_duration durations[:total_duration] - durations[:absent_duration] %> </td>
+                          <td class="text-center"><%= float_to_duration durations[:absent_duration] %> </td>
+                          <% percentage = ((durations[:total_duration] - durations[:absent_duration]) / durations[:total_duration]) * 100 %>
+                          <td class="text-center"><%=  number_to_percentage(percentage, precision: percentage.to_i == percentage ? 0 : 2) %></td>                      
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                <% end %>
+              <% else %>
+                <div class="flex justify-center pt-6 text-gray-500">
+                  <%= t('.no_data')%>
+                </div>
               <% end %>
-            <% else %>
-              <div class="flex justify-center pt-6 text-gray-500">
-                <%= t('.no_data')%>
-              </div>
-            <% end %>
+            </div>
           </div>
-        </div>
-      <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %> 
+<% else %>
+  <div class="panel mt-5">
+    <div class="flex justify-center py-20 text-gray-500">
+      <%= t('.no_data')%>
     </div>
   </div>
 <% end %>
 
+
 <script type="text/javascript">
   $(document).ready(function(){
-    $('.container').css('width', '95%');
+    $('.container').css('width', '100%');
     $('.container').css('max-width', '2000px');
   });
 </script>
