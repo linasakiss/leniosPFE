@@ -104,7 +104,7 @@
 
 <div class="panel">
   <div class="panel-heading">
-  <% if @batch_group.locked_quantity < @batch_group.quantity %>
+  <% if @batch_group.locked_quantity.to_f < @batch_group.quantity.to_f %>
     <h4>Palette Reception</h4>
     <%= link_to 'Create Palette', add_batch_batch_group_path(@batch_group), class: "btn" %>
   <% end %>

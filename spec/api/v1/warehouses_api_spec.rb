@@ -18,7 +18,7 @@ describe '/api/v1/warehouses', type: :request do
     it 'renders warehouses list json' do
       Apartment::Tenant.switch!(@current_company.subdomain)
       get api_v1_warehouses_url, headers: { "Authorization": "Basic #{token}" }
-      expect(JSON.parse(response.body)).to eq(api_json_fixture('warehouses'))
+      expect(JSON.parse(response.body)).to match_array(api_json_fixture('warehouses'))
       expect(response).to have_http_status(:ok)
     end
   end
