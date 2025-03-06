@@ -565,8 +565,8 @@ class Production < ApplicationRecord
         end.compact
       end
 
-      energies_cost[sensor.reference] = energies_consumption[sensor.reference].sum do |data_point|
-        energy_data = data_point[1]
+      energies_cost[sensor.reference] = (energies_consumption[sensor.reference] || []).sum do |data_point|
+        energy_data = data_point[1] || []
 
         total_energy = energy_data.sum { |point| point[1] || 0 } * (sensor.cost_per_unit || current_company.energy_kwh_cost)
 
