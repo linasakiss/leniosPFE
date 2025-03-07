@@ -32,6 +32,7 @@
         <%= f.hidden_field :quantity, value: 0 %>
         <%= f.hidden_field :machine_id, value: @workorder&.machine&.id %>
         <%= f.hidden_field :order_id, value: @workorder&.order&.id %>
+        <%= f.hidden_field :number, value: Production.new.number_from_id %>
 
         <div class="actions">
           <%= f.submit t('.start_production'), class: 'btn', data: { turbo: false } %>
