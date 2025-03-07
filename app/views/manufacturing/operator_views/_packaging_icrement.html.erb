@@ -26,8 +26,8 @@
 <div class="">
   <%= link_to icon('edit'), edit_production_operator_view_path(@machine, @last_production[workorder.id]), remote: true, class: 'modal-trigger btn-floating blue accent-2 m-4', "data-target": "production-modal" %>
   <%= link_to icon('check', 'text-green-500'), close_production_increment_operator_view_url(@machine,@last_production[workorder.id]), method: :put, class: 'btn-floating green accent-4 m-4', "data-target": "production-modal" %>
-  <% packaging = @last_production[workorder.id].packaging %>
-  <%= link_to icon('inventory_2'), add_packaging_operator_view_path(@machine, packaging_id: packaging.id, production_ids:@last_production[workorder.id], back_url: operator_view_path(@machine)), method: :patch, class: 'btn-floating bg-amber-300 tooltipped modal-trigger', "data-position": "top",  "data-tooltip": t('.add_packaging') + ' ' + packaging.name, id: "packaging-#{packaging.id}" if packaging %>
+  <% batch = @last_production[workorder.id].batch %>
+  <%= link_to icon('print'), print_qr_batch_path(batch), class: 'btn-floating bg-amber-300  modal-trigger' if batch %>
 </div>
 
 <script>
