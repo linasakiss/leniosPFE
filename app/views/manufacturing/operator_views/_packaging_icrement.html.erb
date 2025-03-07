@@ -1,18 +1,17 @@
-<div class=" gap-4 mt-1 p-4 flex justify-center items-center ">
-
+<div class="mt-1 p-4 flex justify-center items-center">
   <%= form_for(workorder, url: update_production_increment_operator_view_path(@machine, @last_production[workorder.id], origin: 'operator_view'), html: { method: :put, id: 'workorder_form' }) do |f| %>
-   <% if @quantity_type[workorder.id] == 'Packaging' %>
+    <% if @quantity_type[workorder.id] == 'Packaging' %>
 
-    <div class="input-field">
-      <%= f.label t('.packaging_quantity') %>
-      <%= f.number_field :packaging_quantity, value: @last_production[workorder.id].packaging_quantity.to_i, id: 'count_field', class: 'text-5xl' %>
-    </div>
+      <div class="input-field">
+        <%= f.label t('.packaging_quantity') %>
+        <%= f.number_field :packaging_quantity, value: @last_production[workorder.id].packaging_quantity.to_i, id: 'count_field', class: 'text-5xl' %>
+      </div>
     <% elsif @quantity_type[workorder.id] == 'Piece' %>
-    <div class="input-field">
-      <%= f.label t('activerecord.attributes.production.quantity') %>
-      <%= f.number_field :quantity, value: @last_production[workorder.id].quantity.to_i, id: 'count_field' %>
-    </div>
-  <% end %>
+      <div class="input-field">
+        <%= f.label t('activerecord.attributes.production.quantity') %>
+        <%= f.number_field :quantity, value: @last_production[workorder.id].quantity.to_i, id: 'count_field' %>
+      </div>
+    <% end %>
 
 
     <div class="actions">

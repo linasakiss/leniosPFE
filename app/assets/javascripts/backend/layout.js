@@ -149,6 +149,14 @@ $(document).ready(function(){
     });
   }
 
+  function batch_scan_input_field_focus(){
+    var SmartScanBatchInputField = document.getElementById('smart-scan-field-operator_view');
+    if (SmartScanBatchInputField) {
+      SmartScanBatchInputField.readOnly = true;
+      SmartScanBatchInputField.focus();
+      setTimeout(function(){document.getElementById('smart-scan-field-operator_view').readOnly = false;}, 1000);
+    }
+  }
   $('#allocate-').click();
 
 
