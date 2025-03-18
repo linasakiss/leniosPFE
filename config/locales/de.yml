@@ -148,6 +148,7 @@ de:
         label: Label
         related_model: Objekt
         related_models:
+          association: Verknüpfung
           batch: Charge
           operations_machine: Operations machine
           operationsmachine: Betriebsmaschine

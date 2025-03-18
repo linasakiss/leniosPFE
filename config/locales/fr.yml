@@ -148,6 +148,7 @@ fr:
         label: Designation
         related_model: Objet relié
         related_models:
+          association: Association
           batch: lot
           operations_machine: Operations machine
           operationsmachine: Máquina de operações

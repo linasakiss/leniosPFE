@@ -3,7 +3,7 @@ class CustomProperty < ApplicationRecord
   validates :label, uniqueness: true
 
   CUSTOM_PROPERTY_TYPES = [nil, 'integer', 'float', 'string', 'text_area', 'datetime', 'boolean'].freeze
-  RELATED_MODELS = %w[Order Product Production OperationsMachine Operator_Allocation Transaction Batch].freeze
+  RELATED_MODELS = %w[Order Product Production OperationsMachine Operator_Allocation Transaction Batch Association].freeze
 
   before_create :update_internal_name
   after_save :update_area_settings, if: :related_to_production?

@@ -240,20 +240,17 @@ module Manufacturing
         flash[:alert] = t('manufacturing.workorders.create_internal_order.errors.missing_default_bom', products: product_names)
         @products = Product.where('is_final_product = ? OR is_semi_finished = ?', true, true)
         @path = create_internal_order_manufacturing_workorders_path
-        render :new_internal
-        return
+        render :new_internal and return
       end
       if @order.save
         @order.update(ordered_by: current_user) unless current_user.has_role?(:administrator)
-        if @order.internal
-          redirect_to production_board_path, notice: t('.internal_create_notice')
-        else
-          redirect_to board_orders_path, notice: t('users.sessions.order_notice3')
-        end
+        redirect_to production_board_path, notice: t('.internal_create_notice') and return if @order.internal
+
+        redirect_to board_orders_path, notice: t('users.sessions.order_notice3') and return
       else
         @products = Product.where('is_final_product = ? OR is_semi_finished = ?', true, true)
         @path = create_internal_order_manufacturing_workorders_path
-        render :new_internal
+        render :new_internal and return
       end
     end
 

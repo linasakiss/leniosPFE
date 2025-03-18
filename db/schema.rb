@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_02_19_102050) do
+ActiveRecord::Schema.define(version: 2025_03_18_101204) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -146,6 +146,7 @@ ActiveRecord::Schema.define(version: 2025_02_19_102050) do
     t.float "tolerance", default: 0.0
     t.integer "order"
     t.boolean "reusable"
+    t.jsonb "custom_properties", default: {}, null: false
     t.index ["bom_id"], name: "index_associations_on_bom_id"
     t.index ["component_id"], name: "index_associations_on_component_id"
     t.index ["final_product_id"], name: "index_associations_on_final_product_id"
@@ -975,7 +976,6 @@ ActiveRecord::Schema.define(version: 2025_02_19_102050) do
     t.string "code"
     t.hstore "custom_fields"
     t.bigint "foreign_portal_id"
-    t.bigint "product_category_id"
     t.boolean "is_semi_finished"
     t.bigint "default_warehouse_id"
     t.float "weight"
@@ -986,6 +986,7 @@ ActiveRecord::Schema.define(version: 2025_02_19_102050) do
     t.boolean "stock_min_alert_exists", default: false
     t.boolean "stock_max_alert_exists", default: false
     t.boolean "dlc_alert_exists", default: false
+    t.bigint "product_category_id"
     t.index ["code"], name: "index_products_on_code"
     t.index ["company_id"], name: "index_products_on_company_id"
     t.index ["custom_fields"], name: "index_products_on_custom_fields"
@@ -1021,11 +1022,11 @@ ActiveRecord::Schema.define(version: 2025_02_19_102050) do
     t.bigint "user_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "operation_id"
-    t.bigint "machine_id"
     t.string "control_agent"
     t.string "comment"
     t.integer "status"
+    t.bigint "operation_id"
+    t.bigint "machine_id"
     t.string "checkable_type"
     t.bigint "checkable_id"
     t.boolean "assigned", default: false
@@ -1217,7 +1218,7 @@ ActiveRecord::Schema.define(version: 2025_02_19_102050) do
   create_table "transactions", id: :serial, force: :cascade do |t|
     t.float "quantity"
     t.integer "transaction_type"
-    t.integer "product_id", null: false
+    t.integer "product_id"
     t.integer "warehouse_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
