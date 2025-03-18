@@ -33,6 +33,14 @@
         <% end %>
       </small>
     </div>
+    <% association.custom_properties&.each do |key, value| %>
+        <div class="card-content center-align">
+          <small>
+            <strong> <%= key %> : </strong>
+            <%= value.blank? ? 'N/A' : value%>
+          </small>
+        </div>
+      <% end %>
     <div class="card-action center-align">
       x
       <span class="flow-text"><%= association.proportion.display_normal %>

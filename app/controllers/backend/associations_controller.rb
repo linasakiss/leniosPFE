@@ -3,6 +3,7 @@ module Backend
     before_action :set_association, only: %i[edit update destroy]
     before_action :set_paper_trail_whodunnit
     before_action :set_product, only: %i[deleted_associations history_association new]
+    before_action :decorate_association, only: %i[edit update]
 
     access_control do
       allow :administrator, only: %i[new edit create update destroy history_association deleted_associations deleted_association]
@@ -32,7 +33,7 @@ module Backend
 
     def new
       @bom = Bom.find(params[:bom_id]) if params[:bom_id]
-      @association = Association.new
+      @association = CustomPropertyDecorator.new(Association.new)
     end
 
     def edit
@@ -44,7 +45,8 @@ module Backend
       return redirect_to products_navigator_path(association_params[:final_product_id], anchor: 'product-structure'), alert: t('.alert_product') if params[:product].blank?
 
       component = Product.find_or_create_by!(name: params[:product].strip)
-      @association = Association.new(association_params)
+      @association = CustomPropertyDecorator.new(Association.new)
+      @association.assign_attributes(association_params)
       @association.component = component
       return redirect_to products_navigator_path(association_params[:final_product_id], bom_id: @association.bom.id, anchor: 'product-structure'), alert: t('.alert_association_unlogical') if @association.unlogic_association?
 
@@ -92,7 +94,15 @@ module Backend
     end
 
     def association_params
-      params.require(:association).permit(:component_id, :final_product_id, :bom_id, :proportion, :unit, :wastable, :variable_consumption, :scrapable, :flat, :non_conformity_consumable, :global_waste_consumable, :tolerance, :order, :reusable)
+      params.require(:association).permit(:component_id, :final_product_id, :bom_id, :proportion, :unit, :wastable, :variable_consumption, :scrapable, :flat, :non_conformity_consumable, :global_waste_consumable, :tolerance, :order, :reusable, *custom_properties)
+    end
+
+    def decorate_association
+      @association = CustomPropertyDecorator.new(@association)
+    end
+
+    def custom_properties
+      CustomProperty.where(related_model: 'Association').pluck(:internal_name)
     end
   end
 end

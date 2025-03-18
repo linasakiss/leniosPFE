@@ -148,6 +148,7 @@ en:
         label: Designation
         related_model: Related object
         related_models:
+          association: Association
           batch: Batch
           operations_machine: Operations machine
           operationsmachine: Operations machine

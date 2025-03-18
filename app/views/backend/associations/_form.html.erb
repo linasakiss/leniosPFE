@@ -144,6 +144,13 @@
 				<%= f.label :order, class: 'active' %>
 				<%= f.number_field :order, value: f.object.order %>
 			</div>
+			<% if CustomProperty.where(related_model: 'Association').any? %>
+                <% CustomProperty.where(related_model: 'Association').each do |field| %>
+                  <div class="input-field col s3">
+                      <%= custom_field_input(f, field) %>
+                  </div>
+                <% end %>
+            <% end %>
 		</div>
 		<div class="row">
 			<div id="proprtion-1-2" class="waves-effect waves-orange btn-flat" onclick="set_proportion(0.5)">1/2</div>
