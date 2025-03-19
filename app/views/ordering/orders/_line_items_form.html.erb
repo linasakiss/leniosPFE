@@ -3,20 +3,23 @@
     <div class="input-field">
       <div class="row">
         <% order_time = @order.persisted? ? @order.created_at : Time.zone.now %>
-        <div class="col s5">
-          <%= demand_line_item_field.label :product %> 
-          <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
-        </div>
-        <div class="col s3">
-            <%= demand_line_item_field.label :unit_sell_price %>
-            <%= demand_line_item_field.number_field :unit_sell_price, step: :any  %>
+        <%= turbo_frame_tag order_form do %>
+          <div class="col s5">
+            <%= demand_line_item_field.label :product %> 
+            <%= link_to t('activerecord.attributes.product.new'), new_inplace_products_path(turbo_frame: order_form, redirect_path: new_order_path), class: 'text-xs right' %>
+            <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, { class: 'head-select browser-default' } %>
           </div>
-        <div class="col s3">
-          <%= demand_line_item_field.label :quantity %>
-          <%= demand_line_item_field.number_field :quantity %>
-        </div>
-        <br><br>
-        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
+          <div class="col s3">
+              <%= demand_line_item_field.label :unit_sell_price %>
+              <%= demand_line_item_field.number_field :unit_sell_price, step: :any  %>
+            </div>
+          <div class="col s3">
+            <%= demand_line_item_field.label :quantity %>
+            <%= demand_line_item_field.number_field :quantity %>
+          </div>
+          <br><br>
+          <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text' %>
+        <% end %>
       </div>
     </div>
   <% end %>
@@ -26,24 +29,27 @@
     <div class="input-field">
       <div class="row">
         <% order_time = @order.persisted? ? @order.created_at : Time.zone.now %>
-        <div class="col s5">
-          <%= demand_line_item_field.label :product %>
-          <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, class: 'browser-default select2' %>
-        </div>
-        <div class="col s3">
-          <%= demand_line_item_field.label :unit_sell_price %>
-          <%= demand_line_item_field.number_field :unit_sell_price, step: :any, required: true %>
-        </div>
-        <div class="col s3">
-          <%= demand_line_item_field.label :quantity  %>
-          <%= demand_line_item_field.number_field :quantity %>
-          <% if @order.internal %>
-            <%= demand_line_item_field.hidden_field :internal, value: true %>
-          <% end %>
-          <%= demand_line_item_field.check_box :_destroy, checked: false, class: 'destroy_demand_line_item' %>
-        </div>
-        <br><br>
-        <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text num-remove' %>
+        <%= turbo_frame_tag order_form do %>
+          <div class="col s5">
+            <%= demand_line_item_field.label :product %>
+            <%= link_to t('activerecord.attributes.product.new'), new_inplace_products_path(turbo_frame: order_form, redirect_path: new_order_path), class: 'text-xs right' %>
+            <%= demand_line_item_field.collection_select :product_id, @products.each { |product| product.order_time = order_time }, :id, :product_name_with_min_sell_price, { prompt: t('.choose_product') }, class: 'browser-default select2' %>
+          </div>
+          <div class="col s3">
+            <%= demand_line_item_field.label :unit_sell_price %>
+            <%= demand_line_item_field.number_field :unit_sell_price, step: :any, required: true %>
+          </div>
+          <div class="col s3">
+            <%= demand_line_item_field.label :quantity  %>
+            <%= demand_line_item_field.number_field :quantity %>
+            <% if @order.internal %>
+              <%= demand_line_item_field.hidden_field :internal, value: true %>
+            <% end %>
+            <%= demand_line_item_field.check_box :_destroy, checked: false, class: 'destroy_demand_line_item' %>
+          </div>
+          <br><br>
+          <%= link_to icon('clear'), '#', :class => 'numerous-remove grey-text num-remove' %>
+        <% end %>
       </div>
     </div>
   <% end %>
