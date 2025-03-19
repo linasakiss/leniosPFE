@@ -21,17 +21,20 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
     visit automation_settings_path
 
     check 'company[production_auto_sync_final_products_stock]', allow_label_click: true
+    find('.select-dropdown.dropdown-trigger').click
+    find('li', text: @warehouse.name).click
 
     check 'company[production_auto_sync_raw_material_stock]', allow_label_click: true
+    find('#raw_material_default_warehouse_id').click
+    find('li', text: @warehouse.name).click
 
-    sleep(1)
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, bom_id: @bom.id, quantity: 100, duration: 2.0)
 
-    Apartment::Tenant.switch(@current_company.subdomain) do
-      Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, bom_id: @bom.id, quantity: 100, duration: 2.0)
-    end
+    expect(Production.count).to be > 0
+    expect(Production.last.quantity).to eq(100)
 
-    visit warehouse_path(@warehouse.id)
-    sleep(2)
+    visit warehouse_path(@warehouse)
     expect(page).to have_text('100', wait: 3) # production quantity
     expect(page).to have_text('-1 000', wait: 3) # raw materials quantity
   end

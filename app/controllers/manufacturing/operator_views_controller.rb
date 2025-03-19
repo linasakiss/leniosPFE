@@ -358,7 +358,7 @@ module Manufacturing
     end
 
     def prepare_workorder_quality_data(work, default_bom)
-      workorder_operations = default_bom&.operations&.select { |operation| operation.operation_type == 'quality_control' }
+      workorder_operations = default_bom&.operations&.includes(:document_attachment)&.select { |operation| operation.operation_type == 'quality_control' }
       return if workorder_operations.blank?
 
       step_zero_operation = workorder_operations.find { |op| op.step.zero? }

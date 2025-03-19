@@ -21,6 +21,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
+    visit warehouses_path
+    click_link @warehouse.name
 
     expect(page).to have_text('inbound transaction test')
     within '#last-transactions' do
@@ -34,6 +36,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '9'
     fill_in 'transaction[note]', with: 'inbound transaction test 2'
     click_button 'Entrée en stock'
+    visit warehouses_path
+    click_link @warehouse.name
 
     expect(page).to have_text('inbound transaction test 2')
 
@@ -55,6 +59,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '30'
     fill_in 'transaction[note]', with: 'outbound transaction test'
     click_button 'Sortie de stock'
+    visit warehouses_path
+    click_link @warehouse.name
 
     expect(page).to have_text('outbound transaction test')
 
@@ -77,6 +83,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '22'
     fill_in 'transaction[note]', with: 'outbound transaction test 2'
     click_button 'Sortie de stock'
+    visit warehouses_path
+    click_link @warehouse.name
 
     expect(page).to have_text('outbound transaction test 2')
     within '#warehouses-products' do
@@ -114,7 +122,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '40'
     click_button 'Confirmer'
-    visit "/warehouses/#{@warehouse.id}"
+    visit warehouses_path
+    click_link @warehouse.name
 
     within '#warehouses-products' do
       expect(page).to have_text('97') # Product quantity
@@ -136,6 +145,8 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
+    visit warehouses_path
+    click_link @warehouse.name
 
     expect(page).to have_text('inbound transaction test')
     within '#last-transactions' do
@@ -163,13 +174,15 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     sign_in @user
     Apartment::Tenant.switch!(@current_company.subdomain)
     visit "/warehouses/#{@warehouse.id}"
-    sleep(0.5)
+
     click_on 'Entrée en stock'
     find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
-    sleep(0.5)
+    visit warehouses_path
+    click_link @warehouse.name
+
     expect(page).to have_text('inbound transaction test')
     within '#last-transactions' do
       expect(page).to have_text('121', count: 2)

@@ -60,9 +60,9 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     expect(page).to have_text(@product.name)
     visit overview_products_navigator_index_path
-    sleep(4)
+    sleep(2)
     click_on @product.name
-    sleep(4)
+    sleep(2)
     find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))
     expect(page).to have_text(@warehouse.name)
@@ -78,9 +78,9 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     expect(page).to have_text(@product.name)
     visit overview_products_navigator_index_path
-    sleep(4)
+    sleep(2)
     click_on @product.name
-    sleep(4)
+    sleep(2)
     find(id: 'tab-transactions').click
     expect(page).to have_text(formatted_number(@product.quantity))
     expect(page).to have_text(30)
@@ -166,6 +166,8 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     click_on 'Ajouter Matiere Premiere'
 
+    5.times { find('body').send_keys(:page_down) }
+
     expect(page).to have_text('component-a-1')
     expect(page).to have_text('0.5')
 
@@ -194,6 +196,8 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     all('label', text: 'Contrôle automatique')[1].click
     click_on 'Créer un(e) Operation'
 
+    find('body').send_keys(:end)
+
     expect(page).to have_text('operation_1')
     expect(page).to have_text(@quality_defect.name)
     expect(page).to have_text('10 kg / 10')
@@ -220,13 +224,17 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     fill_in 'setup_time', with: '0.3'
 
     click_on 'Créer un(e) Operation'
+    scroll_to find('body')
     expect(page).to have_text('operation 1')
     expect(page).to have_text(@machine.name)
     expect(page).to have_text('1 000 / h')
     expect(page).to have_text('0h 18m')
 
+    element = find('#add_operation_assoction', visible: true)
+    scroll_to(element)
+    element.click
+
     # Adding operation association
-    find('#add_operation_assoction').click
     find('#product_name').click
     fill_in 'product_name', with: @product_2.name[0, 3]
     find('.autocomplete-content').click
@@ -234,6 +242,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     within '.actions' do
       click_button 'commit'
     end
+    scroll_to find('body')
     Apartment::Tenant.switch!(@current_company.subdomain.to_s)
     expect(page).to have_text(@product_2.name)
     expect(@product.operations.first.operation_associations.count).to eq(1)
