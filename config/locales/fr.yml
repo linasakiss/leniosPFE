@@ -3034,7 +3034,6 @@ fr:
         add_downtime: Ajouter un arrêt
         close: fermer
       packaging_icrement:
-        add_packaging: Ajouter Conditionnement
         packaging_quantity: Nbr de Palette
       pending_workorder:
         tooltip:

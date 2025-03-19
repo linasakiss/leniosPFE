@@ -3034,7 +3034,6 @@ de:
         add_downtime: Ausfallzeit hinzufügen
         close: Schließen
       packaging_icrement:
-        add_packaging: Verpackung hinzufügen
         packaging_quantity: Anzahl der Verpackungen
       pending_workorder:
         tooltip:

@@ -3034,7 +3034,6 @@ en:
         add_downtime: Add a Downtime
         close: close
       packaging_icrement:
-        add_packaging: Add packaging
         packaging_quantity: Packaging count
       pending_workorder:
         tooltip:

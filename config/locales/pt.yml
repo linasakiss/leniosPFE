@@ -3034,7 +3034,6 @@ pt:
         add_downtime: Adicionar uma parada
         close: perto
       packaging_icrement:
-        add_packaging: Adicionar Embalagem
         packaging_quantity: Contagem de embalagens
       pending_workorder:
         tooltip:
