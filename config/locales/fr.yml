@@ -233,6 +233,12 @@ fr:
         downtime_threshold: Seuil des temps d'arrets (en Minutes)
         name: Désignation
         reference: Référence
+      material:
+        article_name: Nom de l'article
+        material_name: Nom du matériau
+        name: Nom
+        required_quantity: Quantité requise
+        total_quantity: Quantité totale
       operation:
         absent: Absent
         control_types:
@@ -3665,7 +3671,9 @@ fr:
         ordered_products: Articles commandés
         productions: Productions
         receptions: Réceptions
+        required_material: Required material
         stock_picking_created: Prélèvement de stock créé
+        total_required_materials: Total des matériaux requis
         workorders: Ordres de Fabrication
       order_table:
         archive: Archiver

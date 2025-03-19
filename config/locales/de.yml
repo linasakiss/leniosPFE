@@ -233,6 +233,12 @@ de:
         downtime_threshold: Stopp-Schwelle (in Minuten)
         name: Bezeichnung
         reference: Referenz
+      material:
+        article_name: Name des Artikels
+        material_name: Name des Materials
+        name: Name
+        required_quantity: Erforderliche Menge
+        total_quantity: Gesamtmenge
       operation:
         absent: Abwesend
         control_types:
@@ -3665,7 +3671,9 @@ de:
         ordered_products: Artikel bestellt
         productions: Produktionen
         receptions: Empfänge
+        required_material: Erforderliches Material
         stock_picking_created: Stock Picking erstellt
+        total_required_materials: Erforderliche Materialien insgesamt
         workorders: Fertigungsaufträge
       order_table:
         archive: Archivieren

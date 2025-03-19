@@ -233,6 +233,12 @@ en:
         downtime_threshold: Downtime Threshold (in Minutes)
         name: Designation
         reference: Reference
+      material:
+        article_name: Article name
+        material_name: Material name
+        name: Name
+        required_quantity: Required quantity
+        total_quantity: Total quantity
       operation:
         absent: Absent
         control_types:
@@ -3665,7 +3671,9 @@ en:
         ordered_products: Items ordered
         productions: Productions
         receptions: Receptions
+        required_material: Required material
         stock_picking_created: Stock picking created
+        total_required_materials: Total required materials
         workorders: Manufacturing Orders
       order_table:
         archive: Archive
