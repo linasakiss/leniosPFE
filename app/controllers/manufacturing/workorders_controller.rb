@@ -137,7 +137,7 @@ module Manufacturing
     end
 
     def machine
-      @machine = Machine.includes(:area, :productions, :downtimes, downtimes: %i[downtime_category downtime_issue user], workorders: { product: [:operations, { boms: :operations }], order: {} }).find(params[:id])
+      @machine = Machine.includes(:area, workorders: [{ product: [:picture_attachment] }, { order: :customer }, :bom, :user]).find(params[:id])
       @workorders = @machine.workorders
       @productions = @machine.productions
       @downtimes = @machine.downtimes
