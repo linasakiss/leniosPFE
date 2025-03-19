@@ -337,7 +337,7 @@ module Manufacturing
 
     def preload_machine_associations
       @active_downtime = @machine.downtimes.find_by(status: :active)
-      @production_workorders = Workorder.includes(:bom, :user, :order, product: [:picture_attachment, {operations: :document_attachment}, { boms: :operations }]).where(machine_id: @machine.id, status: %w[production stopping])
+      @production_workorders = Workorder.includes(:bom, :user, :order, product: [:picture_attachment, { operations: :document_attachment }, { boms: :operations }]).where(machine_id: @machine.id, status: %w[production stopping])
       @pending_workorders = Workorder.includes(:user, { order: :customer }, :product, :machine).where(machine_id: @machine.id, status: 'pending')
     end
 
