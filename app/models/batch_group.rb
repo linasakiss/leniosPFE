@@ -16,7 +16,7 @@ class BatchGroup < ApplicationRecord
   has_one_attached :qr_code
   has_one_attached :barcode
 
-  after_create :update_total_quantity
+  before_save :update_total_quantity, if: -> { quantity.nil? }
   after_commit :generate_qr_code_and_bar_code, on: :create
 
   def save_qr_details_and_generate_codes
@@ -77,9 +77,9 @@ class BatchGroup < ApplicationRecord
 
   private
 
-  # to check for when create batch group form operator view !
+  # when create batch group form operator view
   def update_total_quantity
-    # total_quantity = batches.sum(:quantity)
-    # update_columns(quantity: total_quantity, details: details.merge({ quantity: total_quantity }))
+    total_quantity = batches.sum(&:quantity)
+    self.quantity = total_quantity
   end
 end

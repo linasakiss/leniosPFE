@@ -32,8 +32,8 @@ RSpec.describe 'Testing Batches and allocated products feature', type: :system d
     Apartment::Tenant.switch(@current_company.subdomain) do
       @components = Array.new(2) { |index| create(:raw_material, name: "component-#{index + 1}") }
 
-      @association1 = seed_association(component_id: @components.first.id, final_product_id: @product.id, proportion: 2, wastable: false, variable_consumption: false, unit: 'pcs')
-      @association2 = seed_association(component_id: @components.last.id, final_product_id: @product.id, proportion: 10, wastable: false, variable_consumption: false, unit: 'pcs')
+      @association1 = seed_association(component_id: @components.first.id, bom_id: @product.id, proportion: 2, wastable: false, variable_consumption: false, unit: 'pcs')
+      @association2 = seed_association(component_id: @components.last.id, bom_id: @product.id, proportion: 10, wastable: false, variable_consumption: false, unit: 'pcs')
     end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
@@ -94,7 +94,6 @@ RSpec.describe 'Testing Batches and allocated products feature', type: :system d
     Apartment::Tenant.switch! @current_company.subdomain
     @workorder.update_column(:machine_id, @machine.id)
     visit schedule_workorder_manufacturing_workorder_path(@workorder)
-
     expect(page).to have_text(@association1.component.name)
     expect(page).to have_text('200') # total requested quantity for component 1
     expect(page).to have_text(@association2.component.name)

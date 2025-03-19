@@ -17,11 +17,14 @@ describe '/api/v1/ot_sensor', type: :request do
     it 'post single point without id' do
       mock_influx_client
       params = {
-        "t": '1234567891',
-        "v": 180
+        "values": [
+          {
+            "t": '1234567891',
+            "v": 180
+          }
+        ]
       }
       post api_v1_create_ot_sensor_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
-
       expect(response.status).to eq(422)
       expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[:uuid]} should have a machine id or a sensor_id"])
     end
@@ -30,9 +33,9 @@ describe '/api/v1/ot_sensor', type: :request do
       mock_influx_client
 
       post api_v1_create_ot_sensor_points_url, params: {
-        "id": @sensor.reference,
-        "t": '1234567891',
-        "v": 180
+        "values": [
+          { "id": @sensor.reference, "t": '1234567891', "v": 180 }
+        ]
       }, as: :json, headers: { "Authorization": "Basic #{token}" }
 
       expect(response.status).to eq(200)
@@ -42,36 +45,40 @@ describe '/api/v1/ot_sensor', type: :request do
     it 'post multipoints without id' do
       mock_influx_client
 
-      params = [
-        {
-          "t": '1234567891',
-          "v": 180
-        },
-        {
-          "t": '1234567891',
-          "v": 50
-        }
-      ]
+      params = {
+        "values": [
+          {
+            "t": '1234567891',
+            "v": 180
+          },
+          {
+            "t": '1234567891',
+            "v": 50
+          }
+        ]
+      }
       post api_v1_create_ot_sensor_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
 
       expect(response.status).to eq(422)
-      expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[0][:id]} should have a machine id or a sensor_id", "Point with uuid = #{params[1][:id]} should have a machine id or a sensor_id"])
+      expect(JSON.parse(response.body)).to eq('errors' => ["Point with uuid = #{params[:values][0][:id]} should have a machine id or a sensor_id", "Point with uuid = #{params[:values][1][:id]} should have a machine id or a sensor_id"])
     end
 
     it 'post multipoints with all mondatory attributes' do
       mock_influx_client
-      params = [
-        {
-          "id": @sensor.reference,
-          "t": '1234567891',
-          "v": 180
-        },
-        {
-          "id": @sensor.reference,
-          "t": '1234567891',
-          "v": 180
-        }
-      ]
+      params = {
+        "values": [
+          {
+            "id": @sensor.reference,
+            "t": '1234567891',
+            "v": 180
+          },
+          {
+            "id": @sensor.reference,
+            "t": '1234567891',
+            "v": 180
+          }
+        ]
+      }
       post api_v1_create_ot_sensor_points_url, params: params, as: :json, headers: { "Authorization": "Basic #{token}" }
 
       expect(response.status).to eq(200)

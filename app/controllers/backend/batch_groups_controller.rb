@@ -26,7 +26,7 @@ module Backend
       @batch_groups = BatchGroup.all
       respond_to do |format|
         format.html do
-          @batch_groups = @batch_groups.paginate(page: params[:page], per_page: 100)
+          @batch_groups = @batch_groups.available.paginate(page: params[:page], per_page: 100)
           @unavailable_batch_groups = Batch.unavailable.filtred_params(params).paginate(page: params[:page], per_page: 100)
         end
       end
