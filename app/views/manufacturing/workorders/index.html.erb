@@ -48,7 +48,11 @@
                     <% if workorders.any? %>
                     <% workorders.each do |workorder| %>
                     <tr>
-                        <td class="px-6 py-4 text-sm"><%= workorder&.order&.customized_number %></td>
+                        <td class="px-6 py-4 text-sm">
+													<%= link_to manufacturing_workorder_path(workorder, format: :js), remote: true, class: 'loading-trigger flex w-full pr-0 max-w-full flex-grow flex-1' do %>
+														<%= workorder&.order&.customized_number %>
+													<% end %>
+												</td>
                         <td class="px-6 py-4 text-sm"><%= workorder.product.name %></td>
                         <td class="px-6 py-4 text-sm"><%= workorder&.order&.customer&.name %></td>
                         <td class="px-6 py-4 text-sm"><%= workorder.quantity %></td>
@@ -82,3 +86,6 @@
         </div>
     </div>
 </div>
+<div id="modal-workorder" class="modal" >
+</div>
+
