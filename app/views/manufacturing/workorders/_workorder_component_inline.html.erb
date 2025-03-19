@@ -21,6 +21,16 @@
             <input name="assign-batch" type="checkbox"id="checkbox-product-<%= association.component&.id%>" data-target="allocated-products-<%= association.id %>" class="checkbox-toggle-div" <%= 'checked' if parent_workorder.allocated_products.for_product(association.component.id).any? %>/>
             <span class="my-2"><%= t('.identify_batch') %></span>
           </label>
+          <% if local_assigns[:association].custom_properties.present? %>
+            <% local_assigns[:association].custom_properties.each do |key, value| %>
+              <div class="ml-6 my-1">
+                <small>
+                  <strong><%= key %>:</strong>
+                  <%= value.blank? ? 'N/A' : value %>
+                </small>
+              </div>
+            <% end %>
+          <% end %>
         </div>
         <div class="flex justify-between items-center">
           <div class="flex flex-col text-center mr-4">
