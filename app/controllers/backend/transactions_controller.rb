@@ -153,7 +153,13 @@ module Backend
       transaction_type = @transaction.transaction_type
 
       if @transaction.update(transaction_params.merge(transaction_type: transaction_type))
-        @transaction.batch&.update_column(:product_id, @transaction.product.id)
+        if @transaction.batch
+          batch = @transaction.batch
+          batch.update_column(:product_id, @transaction.product.id)
+          batch.update(batch_params)
+          batch_quantity = batch.transactions.where(transaction_type: :in).sum(:quantity) - batch.transactions.where(transaction_type: :out).sum(:quantity)
+          batch.update_column(:quantity, batch_quantity)
+        end
         return redirect_to @transaction.delivery_note if @transaction.delivery_note
 
         redirect_to @warehouse, notice: t('.notice')
