@@ -37,7 +37,7 @@ module Backend
       @association = Association.new
       @production = @product.productions.new
       @productions = @product.productions.last(20)
-      @transactions = @product.transactions.last(20).reverse
+      @transactions = @product.transactions.includes(:quality_checks, :batch, :transactorable, :order, :delivery_note, :warehouse).last(20).reverse
     end
 
     def user_for_paper_trail

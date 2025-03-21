@@ -337,7 +337,7 @@ module Manufacturing
 
     def preload_machine_associations
       @active_downtime = @machine.downtimes.find_by(status: :active)
-      @production_workorders = Workorder.includes(:bom, :user, :order, product: [:picture_attachment, :operations, { boms: { operations: { operation_quality_controls: :quality_defect } } }]).where(machine_id: @machine.id, status: %w[production stopping])
+      @production_workorders = Workorder.includes(:bom, :user, :order, product: [:picture_attachment, { operations: :document_attachment }, { boms: :operations }]).where(machine_id: @machine.id, status: %w[production stopping])
       @pending_workorders = Workorder.includes(:user, { order: :customer }, :product, :machine).where(machine_id: @machine.id, status: 'pending')
     end
 
@@ -358,7 +358,7 @@ module Manufacturing
     end
 
     def prepare_workorder_quality_data(work, default_bom)
-      workorder_operations = default_bom&.operations&.select { |operation| operation.operation_type == 'quality_control' }
+      workorder_operations = default_bom&.operations&.includes(:document_attachment)&.select { |operation| operation.operation_type == 'quality_control' }
       return if workorder_operations.blank?
 
       step_zero_operation = workorder_operations.find { |op| op.step.zero? }

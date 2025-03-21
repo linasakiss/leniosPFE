@@ -14,23 +14,26 @@
 <script>
   function handleSmartScan(event) {
     try {
-      const scanData = JSON.parse(event.target.value);
-      const form = document.getElementById('search-form');
-      const productIdInput = document.createElement('input');
-      const searchInput = document.createElement('input');
+      const scanData = JSON.parse(event.target.value.trim());
 
-      productIdInput.type = 'hidden';
-      productIdInput.name = 'product_id';
-      productIdInput.value = scanData.product_id || '';
+      if (scanData.product_id || scanData.lot || scanData.qty) {
+        const form = document.getElementById('search-form');
+        const productIdInput = document.createElement('input');
+        const searchInput = document.createElement('input');
 
-      searchInput.type = 'hidden';
-      searchInput.name = 'search';
-      searchInput.value = scanData.lot || scanData.qty || '';
+        productIdInput.type = 'hidden';
+        productIdInput.name = 'product_id';
+        productIdInput.value = scanData.product_id || '';
 
-      form.appendChild(productIdInput);
-      form.appendChild(searchInput);
+        searchInput.type = 'hidden';
+        searchInput.name = 'search';
+        searchInput.value = scanData.lot || scanData.qty || '';
 
-      form.submit();
+        form.appendChild(productIdInput);
+        form.appendChild(searchInput);
+
+        form.submit();
+      }
     } catch (e) {
       console.error("Invalid QR code input. Please scan a valid code.");
     }

@@ -74,6 +74,8 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '500'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
+    visit warehouses_path
+    click_link @warehouse.name
 
     expect(page).to have_text('inbound transaction test')
     expect(page).to have_text('500')

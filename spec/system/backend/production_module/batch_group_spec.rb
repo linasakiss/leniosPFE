@@ -26,7 +26,8 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
     select_element = find('#batch-select')
     select_element.select(@batch.name.squish)
 
-    click_on 'commit'
+    # Add batch group button
+    find('.submit-transction-form').click
     expect(page).to have_content(@product.name)
     expect(page).to have_content(@batch.quantity.to_i)
 

@@ -38,43 +38,105 @@
 <div class="card-content">
   <%# ORDERED / OVERVIEW  %>
   <div id="tab-<%= order.id %>-1">
-    <div class="row">
-      <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
-      <%= link_to icon('edit', 'left') + t('.edit_order'), edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
-    </div>
-        <table class="responsive-table centered">
-        <%= render 'ordering/workorders/header' %>
-        <tr>
-          <td><strong>Total</strong></td>
-          <td><strong><%= formatted_number(ordered_total = order.demand_line_items.sum(:quantity)) %></strong></td>
-          <td><strong><%= formatted_number(order.demand_line_items.map { |line_item| line_item.product.quantity }.sum) %></strong></td>
-          <td><strong><%= formatted_number(@total_stocked) %></strong></td>
-          <td><strong><%= formatted_number(total_produced = order.demand_line_items.map { |line_item| line_item.workorders.sum(:produced_quantity) }.sum) %></strong></td>
-          <td><strong><%= formatted_number(ordered_total  - total_produced) %></strong></td>
-        </tr>
-        <% order.demand_line_items.includes(:product).each do |line_item| %>
-          <tr>
-            <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
-            <td><%= formatted_number line_item.quantity %></td>
-            <td><%= formatted_number(line_item.product.quantity) %></td>
-            <td><%= formatted_number(@line_item_stocked[line_item.id]) %></td>
-            <td><%= formatted_number line_item.workorders.sum(:produced_quantity) %></td>
-            <td><%= formatted_number line_item.workorders.sum(&:remaining) %></td>
-            <td>
-              <% if @current_company.features['stock_picking_view_feature'] && order.step =="stocked"  %>
-            <% if StockPicking.exists?(product_id: line_item.product_id, origin_document_id: order.id, origin_document_type: 'Order') %>
-          <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created') do %>
-            <i class="material-icons">check</i>
-          <% end %>
-            <% else %>
-              <%= link_to t('.create_stock_picking'), create_automatic_stock_stock_pickings_path(order_id: order.id, demand_line_item_id: line_item.id), method: :post, class: 'btn', style:"background-color:##{ order.color }" %>
+    <ul class="collapsible expandable">
+      <li class="active">
+        <div class="collapsible-header"><%= icon('local_offer') %> <%= t('.ordered_products') %></div>
+        <div class="collapsible-body">
+          <div class="row">
+            <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
+            <%= link_to icon('edit', 'left') + t('.edit_order'), edit_order_path(order), class: 'btn', style:"background-color:##{ order.color }" %>
+          </div>
+          <table class="responsive-table centered">
+            <%= render 'ordering/workorders/header' %>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong><%= formatted_number(ordered_total = order.demand_line_items.sum(:quantity)) %></strong></td>
+              <td><strong><%= formatted_number(order.demand_line_items.map { |line_item| line_item.product.quantity }.sum) %></strong></td>
+              <td><strong><%= formatted_number(@total_stocked) %></strong></td>
+              <td><strong><%= formatted_number(total_produced = order.demand_line_items.map { |line_item| line_item.workorders.sum(:produced_quantity) }.sum) %></strong></td>
+              <td><strong><%= formatted_number(ordered_total  - total_produced) %></strong></td>
+            </tr>
+            <% order.demand_line_items.includes(:product).each do |line_item| %>
+              <tr>
+                <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
+                <td><%= formatted_number line_item.quantity %></td>
+                <td><%= formatted_number(line_item.product.quantity) %></td>
+                <td><%= formatted_number(@line_item_stocked[line_item.id]) %></td>
+                <td><%= formatted_number line_item.workorders.sum(:produced_quantity) %></td>
+                <td><%= formatted_number line_item.workorders.sum(&:remaining) %></td>
+                <td>
+                  <% if @current_company.features['stock_picking_view_feature'] && order.step =="stocked"  %>
+                    <% if StockPicking.exists?(product_id: line_item.product_id, origin_document_id: order.id, origin_document_type: 'Order') %>
+                      <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created') do %>
+                        <i class="material-icons">check</i>
+                      <% end %>
+                    <% else %>
+                      <%= link_to t('.create_stock_picking'), create_automatic_stock_stock_pickings_path(order_id: order.id, demand_line_item_id: line_item.id), method: :post, class: 'btn', style:"background-color:##{ order.color }" %>
+                    <% end %>
+                  <% end %>
+                </td>
+              </tr>
             <% end %>
-            <% end %>
-            </td>
-          </tr>
-        <% end %>
-      </table>
-
+          </table>
+        </div>
+      </li>
+      <li>
+        <div class="collapsible-header"><%= icon('category') %> <%= t('.required_material') %></div>
+        <div class="collapsible-body">
+            <table class="responsive-table centered">
+              <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.material.article_name') %></th>
+                <th><%= t('activerecord.attributes.material.material_name') %></th>
+                <th><%= t('activerecord.attributes.material.total_quantity') %></th>
+              </tr>
+              </thead>
+              <tbody>
+              <% materials = Hash.new { |hash, key| hash[key] = Hash.new(0) } %>
+              <% total_materials = Hash.new(0) %>
+              <% order.demand_line_items.each do |line_item| %>
+                <% line_item.product.default_bom.associations.each do |association| %>
+                <% materials[line_item.product.name][association.component.name] += line_item.quantity * association.proportion %>
+                <% total_materials[association.component.name] += line_item.quantity * association.proportion %>
+                <% end %>
+              <% end %>
+              <% materials.each do |article_name, components| %>
+                <% rowspan = components.size %>
+                <% first_row = true %>
+                <% components.each do |name, total_quantity| %>
+                <tr>
+                  <% if first_row %>
+                  <td rowspan="<%= rowspan %>"><%= article_name %></td>
+                  <% first_row = false %>
+                  <% end %>
+                  <td><%= name %></td>
+                  <td><%= total_quantity %></td>
+                </tr>
+                <% end %>
+              <% end %>
+              </tbody>
+            </table>
+            <br>
+            <h5><b><%= t('.total_required_materials') %></b></h5>
+            <table class="responsive-table centered">
+              <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.material.material_name') %></th>
+                <th><%= t('activerecord.attributes.material.total_quantity') %></th>
+              </tr>
+              </thead>
+              <tbody>
+              <% total_materials.each do |name, total_quantity| %>
+                <tr>
+                <td><%= name %></td>
+                <td><%= total_quantity %></td>
+                </tr>
+              <% end %>
+              </tbody>
+            </table>
+        </div>
+      </li>
+    </ul>
   </div>
 
   <%# RECEPTIONS %>

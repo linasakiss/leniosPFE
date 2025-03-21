@@ -1,9 +1,7 @@
 <% content_for :breadcrumb do %>
-    <%= bc_link t('backend.breadcrumb.dashboard') + ' ' + @current_company.name  %>
+  <%= bc_link t('backend.breadcrumb.dashboard') + ' ' + @current_company.name  %>
 <% end %>
-
 <br class="hide-on-small-only">
-
 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
   <% if @current_company.company_type.stock && user_has_role_stock? %>
     <div class="col s12 m6 xl4">
@@ -18,7 +16,6 @@
       <% end %>
     </div>
   <% end %>
-
   <% if @current_company.company_type.ordering  && user_has_role_orders? %>
     <div class="col s12 m6 xl4">
       <%= link_to board_orders_path do %>
@@ -35,28 +32,25 @@
       <% end %>
     </div>
   <% end %>
-
   <% if @current_company.company_type.manufacturing && user_has_role_production? %>
     <div class="col s12 m6 xl4">
-        <%= link_to production_board_path do %>
-          <div class="card bivision-border hoverable module-card video-bg-color">
-            <div class="card-image bivision-border">
-              <%= video_tag 'animations/production_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
-
-            </div>
-            <span class="card-title"><%= t('.manufacturing') %></span>
-            <p class="subtitle"><%=  t('.manufacturing_management') %></p>
+      <%= link_to production_board_path do %>
+        <div class="card bivision-border hoverable module-card video-bg-color">
+          <div class="card-image bivision-border">
+            <%= video_tag 'animations/production_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
           </div>
-        <% end %>
+          <span class="card-title"><%= t('.manufacturing') %></span>
+          <p class="subtitle"><%=  t('.manufacturing_management') %></p>
+        </div>
+      <% end %>
     </div>
   <% end %>
-
   <% if @current_company.company_type.supply && user_has_role_supply? %>
     <div class="col s12 m6 xl4">
       <%= link_to board_purchase_orders_path do %>
         <div class="card bivision-border hoverable module-card video-bg-color">
           <div class="card-image bivision-border">
-            <%= image_tag 'frontend/testcomp.gif', width: '300%' %>
+            <%= image_tag 'frontend/testcomp.gif',  width: '300%', style: "border-radius: .75rem;" %>
           </div>
           <span class="card-title"><%= t('.supply') %></span>
           <p class="subtitle"><%= t('.supply_management')%></p>
@@ -64,28 +58,25 @@
       <% end %>
     </div>
   <% end %>
-
   <% if @current_company.company_type.iot && current_user.has_role?(:administrator) %>
     <div class="col s12 m6 xl4">
-    <%= link_to sensors_path do %>
-      <div class="card bivision-border hoverable module-card video-bg-color">
-        <div class="card-image bivision-border">
-        <%= video_tag 'animations/supply_small.mp4',skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
-        </div>
+      <%= link_to sensors_path do %>
+        <div class="card bivision-border hoverable module-card video-bg-color">
+          <div class="card-image bivision-border">
+            <%= video_tag 'animations/supply_small.mp4',skip_pipeline: true,  autoplay: true, muted: true, loop: true, width: '100%' %>
+          </div>
           <span class="card-title"><%= t('.iot') %></span>
-        <p class="subtitle"><%= t('.iot_management')%></p>
-      </div>
-     <% end %>
+          <p class="subtitle"><%= t('.iot_management')%></p>
+        </div>
+      <% end %>
     </div>
   <% end %>
-
   <% if @current_company.company_type.portals && current_user.has_role?(:administrator) %>
     <div class="col s12 m6 xl4">
       <%= link_to portals_path do %>
         <div class="card bivision-border hoverable module-card video-bg-color">
           <div class="card-image bivision-border">
             <%= video_tag 'animations/portals_small.mp4', skip_pipeline: true, autoplay: true, muted: true, loop: true, width: '100%' %>
-
           </div>
           <span class="card-title"><%= t('.portals') %></span>
           <p class="subtitle"><%= t('.portals_management') %></p>
@@ -93,13 +84,12 @@
       <% end %>
     </div>
   <% end %>
-
   <% if @current_company.company_type.quality_control && user_has_role_quality_admin? %>
     <div class="col s12 m6 xl4">
       <%= link_to quality_control_qc_production_path do %>
         <div class="card bivision-border hoverable module-card video-bg-color">
           <div class="card-image video-bg-color bivision-border">
-            <%= image_tag 'frontend/testphone.gif', width: '300%' %>
+            <%= image_tag 'frontend/testphone.gif', width: '300%', style: "border-radius: .75rem;" %>
           </div>
           <span class="card-title"><%= t('.quality_control') %></span>
           <p class="subtitle"><%= t('.quality_managment') %></p>
@@ -107,13 +97,11 @@
       <% end %>
     </div>
   <% end %>
-
   <% if @current_company.company_type.customer? %>
     <div class="col s12 m6 xl8">
       <%= render 'foreign_portals' %>
     </div>
   <% end %>
-
   <% unless @current_company.company_type.customer? %>
     <div class="col s12 m6 xl4">
       <%= link_to bi_path(current: true) do%>

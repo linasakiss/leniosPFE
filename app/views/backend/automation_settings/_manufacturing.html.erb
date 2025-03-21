@@ -47,7 +47,7 @@
         <div class="col s7 mt-1">
           <%= t('backend.automation_settings.settings.production_auto_sync_raw_material_default_warehouse_id') %>
         </div>
-        <div class="col s5">
+        <div class="col s5" id="raw_material_default_warehouse_id">
           <%= f.collection_select :production_auto_sync_raw_material_default_warehouse_id, Warehouse.undeleted_warehouse, :id, :name %>
         </div>
       </div>

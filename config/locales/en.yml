@@ -233,6 +233,12 @@ en:
         downtime_threshold: Downtime Threshold (in Minutes)
         name: Designation
         reference: Reference
+      material:
+        article_name: Article name
+        material_name: Material name
+        name: Name
+        required_quantity: Required quantity
+        total_quantity: Total quantity
       operation:
         absent: Absent
         control_types:
@@ -3021,7 +3027,7 @@ en:
         choose_collaborator: Choose collaborator
         custom_properties: Custom properties
       new_production_increment:
-        choose_packaging: Choose packaging
+        choose_packaging: Choose Cardboard / Pallet
         start_production: Start production
       open_downtime_form:
         choose_collaborator: Choose Operator / Team
@@ -3034,22 +3040,21 @@ en:
         add_downtime: Add a Downtime
         close: close
       packaging_icrement:
-        add_packaging: Add packaging
-        packaging_quantity: Packaging count
+        packaging_quantity: Cardboard / Pallet count
       pending_workorder:
         tooltip:
           already_produced: Quantity already produced
           ordered_quantity: Ordered Qty
           start_production: start production
       production_form:
-        choose_packaging: Choose packaging
+        choose_packaging: Choose Cardboard / Pallet
         choose_quantity_unit: Choose quantity unit
         choose_unit: choose unit
         custom_properties: Custom fields
         defective_quantity: Qty Non-Conforming
         defective_weight_kg: Non-conforming Weight (in kg)
         global_waste: Product / Machine Waste or Scrap (in kg)
-        packaging: Packaging
+        packaging: Cardboard / Pallet
         piece: Piece
         this_product_has_no_components_defined: Product BoM Process / planning not defined
         update_production: Update Production
@@ -3666,7 +3671,9 @@ en:
         ordered_products: Items ordered
         productions: Productions
         receptions: Receptions
+        required_material: Required material
         stock_picking_created: Stock picking created
+        total_required_materials: Total required materials
         workorders: Manufacturing Orders
       order_table:
         archive: Archive

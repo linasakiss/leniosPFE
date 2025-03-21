@@ -233,6 +233,12 @@ pt:
         downtime_threshold: Limite de tempo de inatividade (em minutos)
         name: Designação
         reference: Referência
+      material:
+        article_name: Nome do artigo
+        material_name: Nome do material
+        name: Nome
+        required_quantity: Quantidade requerida
+        total_quantity: Quantidade total
       operation:
         absent: Ausente
         control_types:
@@ -3034,7 +3040,6 @@ pt:
         add_downtime: Adicionar uma parada
         close: perto
       packaging_icrement:
-        add_packaging: Adicionar Embalagem
         packaging_quantity: Contagem de embalagens
       pending_workorder:
         tooltip:
@@ -3666,7 +3671,9 @@ pt:
         ordered_products: Itens Encomendas
         productions: Produções
         receptions: Recepções
+        required_material: Required material
         stock_picking_created: Criação de uma bolsa de valores
+        total_required_materials: Total de materiais necessários
         workorders: Ordens de Fabricação
       order_table:
         archive: Arquivo
