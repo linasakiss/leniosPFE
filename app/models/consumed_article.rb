@@ -58,7 +58,7 @@ class ConsumedArticle < ApplicationRecord
 
   def create_transactions
     allocated_products = production.workorder&.allocated_products&.for_product(product.id)
-    return unless production.user.company.production_auto_sync_raw_material_stock || allocated_products&.any?
+    return unless production.current_company.production_auto_sync_raw_material_stock || allocated_products&.any?
 
     transaction_quantity_created = 0
 
@@ -80,12 +80,12 @@ class ConsumedArticle < ApplicationRecord
       transaction_quantity >= allocated_product.quantity ? allocated_product.destroy : allocated_product.update(quantity: allocated_product.quantity - transaction_quantity)
     end
 
-    return unless production.user.company.production_auto_sync_raw_material_stock
+    return unless production.current_company.production_auto_sync_raw_material_stock
 
     transaction_quantity = quantity.to_f - transaction_quantity_created
     return if transaction_quantity.zero?
 
-    target_warehouse_id = product.default_warehouse_id || production.user.company.production_auto_sync_raw_material_default_warehouse_id
+    target_warehouse_id = product.default_warehouse_id || production.current_company.production_auto_sync_raw_material_default_warehouse_id
     Transaction.create(transaction_type: :out, product: product, quantity: transaction_quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: production_id, user_id: production.user.id, date: production.date || Time.zone.now, transactorable_type: 'User', transactorable_id: production.user.id)
   end
 

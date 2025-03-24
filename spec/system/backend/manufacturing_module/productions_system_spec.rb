@@ -132,7 +132,7 @@ RSpec.describe 'add operation', type: :system, js: true do
     end
 
     sleep 2
-    seed_workorder(product: @product, machine: @machine, quantity: 2000, status: 1)
+
     # Adding 2nd operation association
     find('#add_operation_assoction').click
     find('#product_name').click
@@ -142,7 +142,11 @@ RSpec.describe 'add operation', type: :system, js: true do
     within '.actions' do
       click_button 'commit'
     end
+
+    sleep 1
+    seed_workorder(product: @product, machine: @machine, quantity: 2000, status: 1)
     sleep 2
+    sign_in @user
     visit production_board_path
     within find('.machines') do
       find('#stop-suspend-production').click
@@ -158,6 +162,7 @@ RSpec.describe 'add operation', type: :system, js: true do
     visit 'productions/1'
 
     Apartment::Tenant.switch!(@current_company.subdomain.to_s)
+    sign_in @user
     expect(@product.operations.first.operation_associations.count).to eq(2)
     expect(page).to have_text(@product_2.name)
     expect(page).to have_text(@product_3.name)

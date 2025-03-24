@@ -4,7 +4,7 @@
     <small><%= t('activerecord.attributes.production.machine') %> : <b> <%= @workorder&.machine&.name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @workorder&.user&.full_name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @workorder&.product&.name %> </b></small><br>
-    <%= form_for @production, url: form_url, html: { method: :put } do |f| %>
+    <%= form_for @production, url: form_url, html: { method: :put, data: { turbo: false } } do |f| %>
       <% @area = @workorder.machine&.area %>
       <% @reference = @area ?  @area : @current_company %>
       <small><%= t('activerecord.attributes.production.area') %> : <b> <%= @reference.name %> </b></small><br>
@@ -22,7 +22,7 @@
       </div>
 
       <%= turbo_frame_tag 'new_production_operator_view', data: { controller: 'navigate' } do %>
-        <% if @production.bom&.operations&.where.not(operation_type: "quality_control").any? %>
+        <% if @production.bom&.operations&.where&.not(operation_type: "quality_control").any? %>
           <div class="container row mt-2">
             <div class="col s6 xl6 offset-xl3 offset-s3 <%= 'hide' if @production.bom&.operations&.where.not(operation_type: "quality_control").count == 1 %>">
               <%= f.label :operation %>

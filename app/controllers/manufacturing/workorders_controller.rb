@@ -114,19 +114,45 @@ module Manufacturing
       return redirect_to operator_page_path if current_user.has_role? :production
 
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
-      workorders = Workorder.includes({ order: :customer }, :machine, :user, :bom, { product: :picture_attachment }).where(machine_id: nil)
-      @open_workorders = workorders.select { |workorder| !workorder.internal? && displayed_steps.include?(workorder.order.step) && workorder.status == 'pending' }.sort_by { |workorder| workorder.order.duedate }
-      @open_internal_workorders = workorders.select { |workorder| workorder.internal? && workorder.status == 'pending' }.sort_by { |workorder| workorder.order.duedate }
-      @closed_workorders = Workorder.where('status = ? AND updated_at >= ?', 4, 2.weeks.ago)
-                                    .order(updated_at: :desc)
+
+      # Pre load all necessary associations and filter in SQL
+      workorders = Workorder.includes(
+        { order: :customer },
+        :machine,
+        :user,
+        :bom,
+        { product: %i[boms picture_attachment] }
+      ).where(machine_id: nil)
+
+      # Filter workorders at the database level
+      @open_workorders = workorders
+                         .joins(:order) # Explicitly join the orders table
+                         .where.not(internal: true)
+                         .where(status: 'pending')
+                         .where(order: { step: displayed_steps })
+                         .order(duedate: :asc)
+
+      @open_internal_workorders = workorders
+                                  .where(internal: true)
+                                  .where(status: 'pending')
+                                  .order(duedate: :asc)
+
+      # Fetch the closed workorders with filtering and ordering
+      @closed_workorders = Workorder.where(status: 4)
+                                    .where('updated_at >= ?', 2.weeks.ago)
+                                    .order(updated_at: :asc)
                                     .limit(15)
-      @machines = Machine.undeleted_machine.order(:sort).all
+
+      # Fetch machines, users, areas, and unassigned machines
+      @machines = Machine.undeleted_machine.order(:sort)
       @operation_machines = @machines
       @users = User.undeleted_user.with_any_role(:production, :production_admin)
       @areas = Area.all
       @unassigned_machines = Machine.undeleted_machine.where(area_id: nil).order(:sort)
+
       @manufacturing_smart_planner_feature = @current_company.manufacturing_smart_planner_feature
       @show_production_notice = @current_company.production_notice.present?
+
       if params[:operation_id].present?
         @operation = Operation.find(params[:operation_id])
         @operation_machines = @operation.machines.undeleted_machine.presence || @machines
@@ -369,6 +395,9 @@ module Manufacturing
                       end
       @productions = @workorder.productions.includes(:sub_productions, :machine, :consumed_articles, :wastes, :product, :user)
       @sub_productions = @productions.flat_map(&:sub_productions)
+      respond_to do |format|
+        format.turbo_stream
+      end
     end
 
     def edit_open_production

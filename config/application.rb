@@ -21,7 +21,7 @@ class Application < Rails::Application
   config.autoload_paths += Dir[Rails.root.join('app', 'models', 'integrated_apps')]
 
   config.load_defaults 5.0
-  config.time_zone = 'Casablanca'
+  config.time_zone = 'Africa/Tunis'
 
   config.generators do |g|
     g.helper false

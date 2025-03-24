@@ -15,7 +15,7 @@
       # <%= @production.batch_number %>
     </div>
   <% end %> 
-  <%= form_with model: @production, url: create_form_production_report_validation_production_path(@production), method: :post do |f| %>
+  <%= form_with model: @production, url: create_form_production_report_validation_production_path(@production), method: :post, data: { turbo: false } do |f| %>
       <div class="input-field col s12 m5">
         <%= f.label t('.comment') %>
         <%= f.text_field :comment %>

@@ -74,6 +74,8 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '500'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
+
+    sign_in @user
     visit warehouses_path
     click_link @warehouse.name
 
@@ -84,8 +86,11 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
 
     inventory_number = find('#inventory_number').value
 
-    click_button "Créer un(e) Ajustements d'inventaire"
-    visit "/warehouses/#{@warehouse.id}"
+    find("input[type='submit']").click
+
+    sign_in @user
+    visit warehouse_path(@warehouse)
+
     click_on inventory_number
 
     click_on 'add'

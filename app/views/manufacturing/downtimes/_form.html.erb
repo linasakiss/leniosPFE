@@ -4,7 +4,7 @@
 
     <div class="row mt-3">
       <b><%= @downtime_category&.name %> </b>
-      <%= form_for [@machine, @downtime] do |f| %>
+      <%= form_for [@machine, @downtime] ,html: { data: { turbo: false }} do |f| %>
       <div class="col s12 l8 offset-l2">
         <div class="row">
           <div class="input-field col s12">

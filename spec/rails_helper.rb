@@ -73,7 +73,7 @@ RSpec.configure do |config|
 
   # run retry only on features
   config.around :each, :js do |ex|
-    ex.run_with_retry retry: 4
+    ex.run_with_retry retry: 2
   end
 
   # callback to be run between retries
@@ -125,7 +125,6 @@ RSpec.configure do |config|
     DatabaseCleaner.cleaning do
       Delayed::Worker.delay_jobs = false
       example.run
-      Delayed::Worker.delay_jobs = true
     end
   end
 

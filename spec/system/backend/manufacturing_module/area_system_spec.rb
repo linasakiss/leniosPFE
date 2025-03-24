@@ -104,6 +104,7 @@ RSpec.describe 'Area Management', type: :system, js: true do
       @user.add_role(:production_admin)
       @user.save
     end
+    sign_in @user
     visit operator_view_path(@machine.id)
 
     find('#add_production').click
@@ -121,12 +122,16 @@ RSpec.describe 'Area Management', type: :system, js: true do
     seed_product
     seed_workorder(machine_id: @machine.id, quantity: 10, product_id: @product.id, status: 'production')
     Apartment::Tenant.switch(@current_company.subdomain) do
+      expect(Workorder.last.quantity).to eq(10)
       @user.add_role(:production_admin)
       @user.save
     end
+    sign_in @user
+    Apartment::Tenant.switch!(@current_company.subdomain)
 
     visit '/areas'
     click_link 'edit'
+
     fill_in 'area[name]', with: @area.name
     select @machine.name, from: 'area_machine_ids'
     uncheck 'area_reports_production_global_waste', allow_label_click: true

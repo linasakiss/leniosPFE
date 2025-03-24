@@ -6,7 +6,7 @@ import "controllers"
 
 
 
-Turbo.session.drive = false
+Turbo.session.drive = false;
 
 
 

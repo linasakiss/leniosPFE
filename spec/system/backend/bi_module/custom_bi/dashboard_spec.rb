@@ -8,6 +8,10 @@ RSpec.describe 'Dashboard', type: :system, js: true do
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
+  before(:each) do
+    @dashboard = seed_dashboard
+  end
+
   it 'displays error messages for invalid inputs' do
     visit new_bi_custom_bi_dashboard_path(@dashboard)
     click_button 'commit'
@@ -25,12 +29,8 @@ RSpec.describe 'Dashboard', type: :system, js: true do
     expect(page).to have_content('Dashboard 1')
   end
 
-  before(:each) do
-    @dashboard = seed_dashboard
-  end
-
   it 'edit the dashboards', js: true do
-    visit bi_custom_bi_dashboards_path(@dashboard)
+    visit bi_custom_bi_dashboards_path
     click_link 'edit'
     fill_in 'dashboard_name', with: 'Dashboard 2'
     click_button 'commit'
@@ -39,10 +39,11 @@ RSpec.describe 'Dashboard', type: :system, js: true do
   end
 
   it 'delete the dashboards', js: true do
-    visit bi_custom_bi_dashboards_path(@dashboard)
+    visit bi_custom_bi_dashboards_path
     accept_alert do
       click_on 'delete'
     end
+
     expect(page).to have_content('Tableau de bord supprimé')
   end
 end

@@ -5,7 +5,7 @@
 
     <div class="row mt-3">
       <b><%= DowntimeCategory.find(params[:downtime_category_id]).name if params[:downtime_category_id].present? %></b>
-      <%= form_for [@machine, @downtime], html: { id: 'new_downtime_form' }, method: :put, url: submit_downtime_timer_form_operator_view_path(@machine) do |f| %>
+      <%= form_for [@machine, @downtime], html: { id: 'new_downtime_form', data: { turbo: false } }, method: :put, url: submit_downtime_timer_form_operator_view_path(@machine) do |f| %>
         <%= f.hidden_field :form_source, value: 'new_production_operator_view_form' %>
         <div class="col s12 l8 offset-l2">
           <div class="row">

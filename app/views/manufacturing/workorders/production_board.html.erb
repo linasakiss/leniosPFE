@@ -74,7 +74,10 @@
 
 <div class="row">
   <div id="open-workorders" class="tab-content">
+
+
     <%= render 'open_workorders' %>
+
   </div>
 
   <div id="machines-board" class="machines tab-content col l12 s12 center-align full-height-scrollable-column bg-gray-200 dark:bg-darksecondary rounded-xl" >
@@ -132,7 +135,11 @@
 </div>
 
 <!-- ADD this for (remote) modal Workorder extended -->
-<div id="modal-workorder" class="modal" >
+<div class="modal" id="modal-workorder">
+  <div class="modal-content" id="modal-workorder-content">
+
+  </div>
+  
 </div>
 
 
@@ -201,8 +208,11 @@
     <%= render 'shared/modal_loading' %>
 </div>
 
+
 <script type="text/javascript">
+
   document.addEventListener('DOMContentLoaded', () => {
+    Turbo.session.drive = true;
     const isMobile = window.matchMedia("(max-width: 995px)").matches;
 
     const mobileTabs = document.getElementById('mobile-tabs');

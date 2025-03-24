@@ -58,7 +58,7 @@
             </tr>
             <% order.demand_line_items.includes(:product).each do |line_item| %>
               <tr>
-                <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
+                <td><%= icon('device_hub', 'vertical-mid-align mr-1 text-sm') if line_item.product.components.any? %><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
                 <td><%= formatted_number line_item.quantity %></td>
                 <td><%= formatted_number(line_item.product.quantity) %></td>
                 <td><%= formatted_number(@line_item_stocked[line_item.id]) %></td>
@@ -120,16 +120,16 @@
             <h5><b><%= t('.total_required_materials') %></b></h5>
             <table class="responsive-table centered">
               <thead>
-              <tr>
-                <th><%= t('activerecord.attributes.material.material_name') %></th>
-                <th><%= t('activerecord.attributes.material.total_quantity') %></th>
-              </tr>
-              </thead>
+                <tr>
+                  <th><%= t('activerecord.attributes.material.material_name') %></th>
+                  <th><%= t('activerecord.attributes.material.total_quantity') %></th>
+                </tr>
+                </thead>
               <tbody>
               <% total_materials.each do |name, total_quantity| %>
                 <tr>
-                <td><%= name %></td>
-                <td><%= total_quantity %></td>
+                  <td><%= name %></td>
+                  <td><%= total_quantity %></td>
                 </tr>
               <% end %>
               </tbody>
