@@ -408,7 +408,7 @@ class Workorder < ApplicationRecord
   end
 
   def close_workorder_integrations_callbacks
-    return unless Make.active.exists?
+    return true unless Make.active.exists?
 
     Make.on_close_workorder_update_callbacks(self)
   end
@@ -445,5 +445,12 @@ class Workorder < ApplicationRecord
 
   def update_cost
     update_column(:cost, productions.sum(:cost))
+  end
+
+  def close_workorder(new_quantity = nil)
+    update_attributes = { status: 4, machine_id: nil, updated_at: Time.zone.now }
+    update_attributes[:quantity] = new_quantity if new_quantity
+    update_columns(update_attributes)
+    close_workorder_integrations_callbacks
   end
 end

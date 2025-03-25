@@ -140,7 +140,7 @@ module Manufacturing
       # Fetch the closed workorders with filtering and ordering
       @closed_workorders = Workorder.where(status: 4)
                                     .where('updated_at >= ?', 2.weeks.ago)
-                                    .order(updated_at: :asc)
+                                    .order(updated_at: :desc)
                                     .limit(15)
 
       # Fetch machines, users, areas, and unassigned machines
@@ -473,9 +473,8 @@ module Manufacturing
     end
 
     def close_workorder
-      return unless @workorder.update(status: 4, machine_id: nil)
+      return unless @workorder.close_workorder
 
-      @workorder.close_workorder_integrations_callbacks
       redirect_to production_board_path
     end
 
