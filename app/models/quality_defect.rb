@@ -19,7 +19,7 @@ class QualityDefect < ApplicationRecord
   end
 
   def calculate_quality_checks_with_filtered_checks(filtered_checks, checkable_type)
-    relevant_checks = filtered_checks.where(quality_defect_id: id)
+    relevant_checks = filtered_checks.where(quality_defect_id: id).where.not(production_id: nil)
 
     conform_checks = relevant_checks.where(checkable_type: checkable_type, conform: true).count
     non_conform_checks = relevant_checks.where(checkable_type: checkable_type, conform: false).count
