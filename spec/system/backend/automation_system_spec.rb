@@ -15,6 +15,8 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
       @bom.associations << seed_association(component_id: @component.id, final_product_id: @product.id, proportion: 10, wastable: true, variable_consumption: false, unit: 'pcs')
     end
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    Delayed::Worker.delay_jobs = false
   end
 
   it 'enables me to test automation settings _transactions_ for production' do
@@ -29,11 +31,16 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
     find('li', text: @warehouse.name).click
 
     Apartment::Tenant.switch!(@current_company.subdomain)
-    Production.create(user_id: @user.id, machine: @machine, product_id: @product.id, bom_id: @bom.id, quantity: 100, duration: 2.0)
+
+    Production.create!(user_id: @user.id, machine: @machine, product_id: @product.id, bom_id: @bom.id, quantity: 100, duration: 2.0)
 
     expect(Production.count).to be > 0
+
     expect(Production.last.quantity).to eq(100)
 
+    sign_in @user
+
+    Apartment::Tenant.switch! @current_company.subdomain
     visit warehouse_path(@warehouse)
     expect(page).to have_text('100', wait: 3) # production quantity
     expect(page).to have_text('-1 000', wait: 3) # raw materials quantity

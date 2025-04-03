@@ -52,7 +52,7 @@
 
 <!-- SideNAV-->
 <% unless controller_name == 'sessions' || controller_name == 'passwords'  %>
-  <ul id="slide-out" class="sidenav">
+  <ul id="slide-out" class="sidenav" data-turbo="false">
     <li>
       <div class="user-view relative">
         <div class="background" style="background-image: url(<%= image_path 'logo.png' %>)">

@@ -54,7 +54,14 @@ module Bi
       end
 
       def quality_defects
-        @quality_checks = QualityCheck.where(quality_defect_id: params[:id], checkable_type: 'Workorder').merge(QualityCheck.filtred_params(params)).order(created_at: :desc)
+        @quality_checks = QualityCheck.where(quality_defect_id: params[:id], checkable_type: 'Workorder').where.not(production_id: nil).merge(QualityCheck.filtred_params(params)).includes(:production, :product, :machine, :user, :operation).order(created_at: :desc)
+
+        bom_ids = @quality_checks.map { |qc| qc.production&.bom_id }.compact.uniq
+        operation_ids = @quality_checks.map { |qc| qc.production&.operation_id }.compact.uniq
+
+        @quality_operations = Operation.where(operation_type: 'quality_control').where(bom_id: bom_ids).or(Operation.where(operation_type: 'quality_control', production_operation_id: operation_ids)).pluck(:id, :bom_id, :production_operation_id).to_h { |id, bom_id, prod_op_id| [bom_id || prod_op_id, id] }
+
+        @operation_quality_controls = OperationQualityControl.where(operation_id: @quality_operations.values, quality_defect_id: @quality_checks.pluck(:quality_defect_id)).index_by { |oqc| [oqc.operation_id, oqc.quality_defect_id] }
       end
     end
   end

@@ -81,7 +81,7 @@ class Production < ApplicationRecord
   before_destroy :update_workorder_produced_quantity_callback, :on_destroy_integrations_callbacks
 
   def current_company
-    Company.find_by(subdomain: Apartment::Tenant.current)
+    current_company ||= Company.find_by(subdomain: Apartment::Tenant.current)
   end
 
   after_update_commit do
@@ -146,7 +146,7 @@ class Production < ApplicationRecord
   end
 
   def downtimes
-    company = Company.find_by(subdomain: Apartment::Tenant.current)
+    company = current_company
     Downtime.includes(:workorders).where(user_id: user_id, machine_id: machine_id, shift_id: shift_id, workorders: { id: workorder_id }).where('end_datetime >= ? AND end_datetime <= ?', date.beginning_of_day + company.working_day_hours_shifting.hours, date.end_of_day + company.working_day_hours_shifting.hours).order(end_datetime: :desc)
   end
 
@@ -343,7 +343,13 @@ class Production < ApplicationRecord
   end
 
   def number_from_id
-    (id || self.class.last&.id&.next || 1).to_s.rjust(7, '0')
+    last_number = number || self.class.last&.number
+    if last_number
+      new_number = last_number.gsub(/\D/, '').to_i + 1
+      new_number.to_s.rjust(7, '0')
+    else
+      (id || self.class.last&.id&.next || 1).to_s.rjust(7, '0')
+    end
   end
 
   def self.number_from_id
@@ -531,7 +537,6 @@ class Production < ApplicationRecord
   end
 
   def calculate_consumed_electricity
-    current_company = Company.find_by(subdomain: Apartment::Tenant.current)
     return unless current_company.connected_factory
 
     energies_cost = {}
@@ -581,7 +586,6 @@ class Production < ApplicationRecord
   end
 
   def save_consumed_electricity
-    current_company = Company.find_by(subdomain: Apartment::Tenant.current)
     return unless current_company.connected_factory
 
     consumed_electricity ||= 0
@@ -605,10 +609,13 @@ class Production < ApplicationRecord
   end
 
   def apply_company_automation_settings
+    Rails.logger.info 'Txxx xxxx xxxxxx'
     return unless complete? || progress?
 
-    create_final_product_transactions if user.company.production_auto_sync_final_products_stock
-    create_sub_productions_transactions if user.company.production_auto_sync_sub_productions_products_stock
+    Rails.logger.info 'Triggering Final product transaction'
+
+    create_final_product_transactions if current_company.production_auto_sync_final_products_stock
+    create_sub_productions_transactions if current_company.production_auto_sync_sub_productions_products_stock
   end
 
   def remove_related_transactions
@@ -652,17 +659,19 @@ class Production < ApplicationRecord
   def create_final_product_transactions
     return if sub_productions.any?
 
+    Rails.logger.info 'Creating Final product transaction'
+
     transaction_batch = Batch.new(quantity: quantity, product_id: product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_ids: [id], production_date: date || Time.zone.now)
 
-    target_warehouse_id = product&.default_warehouse_id || user.company.production_auto_sync_final_products_default_warehouse_id
-    Transaction.create(transaction_type: :in, product: product, quantity: quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id, batch: transaction_batch)
+    target_warehouse_id = product&.default_warehouse_id || current_company.production_auto_sync_final_products_default_warehouse_id
+    Transaction.create!(transaction_type: :in, product: product, quantity: quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id, batch: transaction_batch)
   end
 
   def create_sub_productions_transactions
     sub_productions.each do |sub_production|
       transaction_batch = Batch.new(quantity: sub_production.quantity, product_id: sub_production.product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_ids: [id], production_date: date || Time.zone.now)
 
-      target_warehouse_id = sub_production.product&.default_warehouse_id || user.company.production_auto_sync_final_products_default_warehouse_id
+      target_warehouse_id = sub_production.product&.default_warehouse_id || current_company.production_auto_sync_final_products_default_warehouse_id
       Transaction.create!(transaction_type: :in, product: sub_production.product, quantity: sub_production.quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id, batch: transaction_batch)
     end
   end

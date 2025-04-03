@@ -19,14 +19,14 @@ class QualityDefect < ApplicationRecord
   end
 
   def calculate_quality_checks_with_filtered_checks(filtered_checks, checkable_type)
-    relevant_checks = filtered_checks.where(quality_defect_id: id)
+    relevant_checks = filtered_checks.where(quality_defect_id: id).where.not(production_id: nil)
 
     conform_checks = relevant_checks.where(checkable_type: checkable_type, conform: true).count
     non_conform_checks = relevant_checks.where(checkable_type: checkable_type, conform: false).count
 
     relevant_checks.where.not(value: nil).find_each do |qc|
       quality_operation = Operation.where(operation_type: 'quality_control', bom_id: qc.production.bom_id, step: 0).first
-      quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: qc.operation_id).first
+      quality_operation ||= Operation.where(operation_type: 'quality_control', production_operation_id: qc.production.operation_id).first
       operation_quality_controls = OperationQualityControl.where(operation_id: quality_operation&.id, quality_defect_id: qc.quality_defect_id)
 
       operation_quality_controls.each do |oqc|

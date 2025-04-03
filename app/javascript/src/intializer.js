@@ -9,7 +9,10 @@ document.addEventListener("turbo:frame-render", function (e) {
   $('.collapsible').collapsible({accordion: false});
   $('.tooltipped').tooltip();
   $('.datepicker').datepicker();
-  MaterialDateTimePicker.create($('#datetime'));
+  if ($('#datetime').length) {
+    MaterialDateTimePicker.create($('#datetime'));
+  }
+  
  
 
   $('.tooltipped').tooltip();
@@ -59,7 +62,9 @@ $('.collapsible').collapsible();
   $('#allocate-').click();
 
   $('.datepicker').datepicker();
-  MaterialDateTimePicker.create($('#datetime'));
+  if ($('#datetime').length) {
+    MaterialDateTimePicker.create($('#datetime'));
+  }
   $('input[name="transaction[batch_sync_link]"]').click(function(){
     $('.batch-fields').toggleClass('hide');
     $('.select2').select2({
@@ -97,7 +102,9 @@ document.addEventListener("turbo:load", function() {
   $('.tabs').tabs();
 
   $('.datepicker').datepicker();
-  MaterialDateTimePicker.create($('#datetime'));
+  if ($('#datetime').length) {
+    MaterialDateTimePicker.create($('#datetime'));
+  }
 
   $('#property').change(function(){
     var key = $(this).val();
@@ -147,15 +154,61 @@ $("i.edit-chracteristic").click(function(){
 
   $('.collapsible').collapsible();
 
-$('.datepicker').datepicker();
-MaterialDateTimePicker.create($('#datetime'));
+  $('.datepicker').datepicker();
+  if ($('#datetime').length) {
+    MaterialDateTimePicker.create($('#datetime'));
+  }
 });
 
+document.addEventListener("turbo:render", function(event) {
+  var elems = document.querySelectorAll('.sidenav');
+  M.Sidenav.init(elems, {});
+  console.log('Turbooooooooo!')
+});
 
 document.addEventListener("turbo:frame-load", function (e) {
-MaterialDateTimePicker.create($('#datetime'));
+  if ($('#datetime').length) {
+    MaterialDateTimePicker.create($('#datetime'));
+  }
+  
 
+  // var BatchsmartScanFieldPlanWorkorder = document.getElementById("smart-scan");
+
+  // if (BatchsmartScanFieldPlanWorkorder) {
+  //   BatchsmartScanFieldPlanWorkorder.addEventListener("input", function() {
+  //     // Ensure input contains a valid JSON structure and prevent multiple scans
+  //     var inputValue = BatchsmartScanFieldPlanWorkorder.value;
+  //     if (inputValue.includes('{') && inputValue.includes('}')) {
+  //       BatchsmartScanFieldPlanWorkorder.disabled = true;  // Disable field to prevent further input
+  //     }
+
+  //     try {
+  //       // Attempt to parse the JSON input
+  //       var data = JSON.parse(inputValue);
+  //       var { lot: batch_number, product_id } = data;
+
+  //       // Locate and check the product checkbox
+  //       var checkbox = document.getElementById(`checkbox-product-${product_id}`);
+  //       if (checkbox) {
+  //         checkbox.checked = true;  // Check the checkbox
+  //         var target_div = $('#checkbox-product-' + product_id).data("target")
+  //         $('#' + target_div).toggleClass('hide');
+  //         $(".select2").select2();
+
+  //       }
+  //       select_field_value(('batch_allocated_product-' + product_id), batch_number);
+
+
+  //     } catch (e) {
+  //       console.error('Error parsing JSON input:', e.message);
+  //       // Optionally, re-enable the field if you want the user to attempt scanning again
+  //       BatchsmartScanFieldPlanWorkorder.disabled = false;
+  //     }
+  //   });
+  // }
 });
+
+
 
 function select_field_value(field_id, value) {
   var field = $("#" + field_id);

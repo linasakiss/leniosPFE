@@ -1,5 +1,5 @@
 <%= turbo_frame_tag "new_production_form" do %>
-  <%= form_for @production do |f| %>
+  <%= form_for @production, html: {data: { turbo: false }} do |f| %>
     <% if @production.errors.any? %>
       <div id="error_explanation center-align">
         <h2><% number = @production.errors.count == 1 ? 'one' : 'other' %><%= t("activerecord.errors.template.header.#{number}") %>

@@ -19,23 +19,23 @@
 </ul>
 
 <script>
-const BatchsmartScanFieldPlanWorkorder = document.getElementById("smart-scan-field-plan-workorder");
+var BatchsmartScanFieldPlanWorkorder = document.getElementById("smart-scan-field-plan-workorder");
 
   if (BatchsmartScanFieldPlanWorkorder) {
     BatchsmartScanFieldPlanWorkorder.addEventListener("input", function() {
       // Ensure input contains a valid JSON structure and prevent multiple scans
-      const inputValue = BatchsmartScanFieldPlanWorkorder.value;
+      var inputValue = BatchsmartScanFieldPlanWorkorder.value;
       if (inputValue.includes('{') && inputValue.includes('}')) {
         BatchsmartScanFieldPlanWorkorder.disabled = true;  // Disable field to prevent further input
       }
       
       try {
         // Attempt to parse the JSON input
-        const data = JSON.parse(inputValue);
-        const { lot: batch_number, product_id } = data;
+        var data = JSON.parse(inputValue);
+        var { lot: batch_number, product_id } = data;
 
         // Locate and check the product checkbox
-        const checkbox = document.getElementById(`checkbox-product-${product_id}`);
+        var checkbox = document.getElementById(`checkbox-product-${product_id}`);
         if (checkbox) {
           checkbox.checked = true;  // Check the checkbox
           var target_div = $('#checkbox-product-' + product_id).data("target")

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html style="zoom: 90%;">
   <head>
     <title>Leanios - Digital Manufacturing made simple</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9,7 +9,7 @@
     <% if request.subdomain.present? %>
       <meta name="robots" content="noindex, nofollow">
     <% end %>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta property="og:image" content="<%= image_url('logo-square.png') %>"/>
 
     <%= stylesheet_link_tag 'backend', media: 'all' %>
@@ -76,6 +76,7 @@
           });
       }
     </script>
+
 
     <%= render 'layouts/i18n_scripts' %>
 

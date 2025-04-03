@@ -1,4 +1,4 @@
-<div class="modal-content">
+<div class="modal-content" id="modal-workorder-content">
   <div class="container center-align">
     <div class="modal-header">
       <h4><%= @workorder.product&.name %></h4>
@@ -220,59 +220,73 @@
         <% end %>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="panel mt-10">
-  <div class="panel-heading">
-    <h4><%= t('.productions') %></h4>
-  </div>
-  <div class="panel-body">
-  <table class="responsive-table">
-    <%= render 'manufacturing/productions/header' %>
-      <% @productions.each do |production| %>
-        <%= render 'manufacturing/productions/production', production: production %>
-      <% end %>
-  </table>
-</div>
-
-</div>
-
-<% if controller_name =='workorders' %>
-  <div class="modal-footer">
-    <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
-  </div>
-<% end %>
-
-<% if @sub_productions %>
-  <div class="panel">
-    <div class="panel-heading">
-      <h4><%= t('.sub_productions') %></h4>
-    </div>
-    <div class="panel-body">
-      <table class="highlight responsive-table">
-        <%= render 'manufacturing/productions/sub_productions_header' %>
-        <tbody>
-          <% @sub_productions.each do | sub_prod | %>
-            <% product = Product.find(sub_prod.product_id) %>
-            <tr>
-              <td><%= link_to product.name, products_navigator_path(product)  %></td>
-              <td><%= I18n.l(sub_prod.production.started_at, format: :short) %></td>
-              <td><%= sub_prod.production.translated_date %></td>
-              <td><%= sub_prod.quantity.round(2) %></td>
-              <td><%= sub_prod.defective_quantity.round(2) %></td>
-              <td><%= sub_prod.unit || 'N/A' %></td>
-              <td><%= sub_prod.production.user&.full_name %></td>
-              <td><%= sub_prod.production&.machine.try(:name) %></td>
-            </tr>
+    <div class="panel mt-10">
+      <div class="panel-heading">
+        <h4><%= t('.productions') %></h4>
+      </div>
+      <div class="panel-body">
+      <table class="responsive-table">
+        <%= render 'manufacturing/productions/header' %>
+          <% @productions.each do |production| %>
+            <%= render 'manufacturing/productions/production', production: production %>
           <% end %>
-        </tbody>
       </table>
     </div>
+
+    </div>
+
+
+    <% if @sub_productions.any? %>
+      <div class="panel">
+        <div class="panel-heading">
+          <h4><%= t('.sub_productions') %></h4>
+        </div>
+        <div class="panel-body">
+          <table class="highlight responsive-table">
+            <%= render 'manufacturing/productions/sub_productions_header' %>
+            <tbody>
+              <% @sub_productions.each do | sub_prod | %>
+                <% product = Product.find(sub_prod.product_id) %>
+                <tr>
+                  <td><%= link_to product.name, products_navigator_path(product)  %></td>
+                  <td><%= I18n.l(sub_prod.production.started_at, format: :short) %></td>
+                  <td><%= sub_prod.production.translated_date %></td>
+                  <td><%= sub_prod.quantity.round(2) %></td>
+                  <td><%= sub_prod.defective_quantity.round(2) %></td>
+                  <td><%= sub_prod.unit || 'N/A' %></td>
+                  <td><%= sub_prod.production.user&.full_name %></td>
+                  <td><%= sub_prod.production&.machine.try(:name) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    <% end %>
+
   </div>
-<% end %>
+  <% if controller_name =='workorders' %>
+    <div class="modal-footer">
+      <a class="modal-close waves-effect waves-red btn-flat"><%= t('.close')%></a>
+    </div>
+  <% end %>
+</div>
+
+
 
 <script>
+  $('#modal-workorder').modal('open');
+  $('#loading-bar').addClass('hide');
+  $('.collapsible').collapsible();
+
+  // checkbox toggle div
+  $('.checkbox-toggle-div').change(function(){
+      var target_div = $(this).data("target")
+      $('#' + target_div).toggleClass('hide');
+      $(".select2").select2();
+  })
+
+  
   function toggleContent() {
     const costDetails = document.querySelectorAll('#raw-cost-details,#downtime-machine-cost-details, #labor-cost-details, #energy-cost-details');
     
@@ -280,28 +294,25 @@
       detail.classList.toggle('hidden');
     });
   }
-  $(document).ready(function(){
-    $('.tooltipped').tooltip();
-    $('.collapsible').collapsible();
-  });
 
-const BatchsmartScanFieldPlanWorkorder = document.getElementById("smart-scan");
+
+var BatchsmartScanFieldPlanWorkorder = document.getElementById("smart-scan");
 
   if (BatchsmartScanFieldPlanWorkorder) {
     BatchsmartScanFieldPlanWorkorder.addEventListener("input", function() {
       // Ensure input contains a valid JSON structure and prevent multiple scans
-      const inputValue = BatchsmartScanFieldPlanWorkorder.value;
+      var inputValue = BatchsmartScanFieldPlanWorkorder.value;
       if (inputValue.includes('{') && inputValue.includes('}')) {
         BatchsmartScanFieldPlanWorkorder.disabled = true;  // Disable field to prevent further input
       }
 
       try {
         // Attempt to parse the JSON input
-        const data = JSON.parse(inputValue);
-        const { lot: batch_number, product_id } = data;
+        var data = JSON.parse(inputValue);
+        var { lot: batch_number, product_id } = data;
 
         // Locate and check the product checkbox
-        const checkbox = document.getElementById(`checkbox-product-${product_id}`);
+        var checkbox = document.getElementById(`checkbox-product-${product_id}`);
         if (checkbox) {
           checkbox.checked = true;  // Check the checkbox
           var target_div = $('#checkbox-product-' + product_id).data("target")

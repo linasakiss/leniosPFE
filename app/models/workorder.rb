@@ -50,15 +50,17 @@ class Workorder < ApplicationRecord
   end
 
   after_update_commit do
-    broadcast_update_to("#{current_company.subdomain}/workorder/#{id}/production_board", partial: 'manufacturing/workorders/workorder', target: "production_workorder-#{id}", locals: {
-                          workorder: self,
-                          current_company: current_company,
-                          users: User.undeleted_user.with_any_role(:production, :production_admin),
-                          machines: Machine.undeleted_machine.order(:sort).all,
-                          last_remaining_quantity: attribute_before_last_save(:data)['remaining_quantity'],
-                          last_produced_quantity: attribute_before_last_save(:produced_quantity)
-                        })
-    broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/partials/workorder', target: "workorder-#{id}", locals: { workorder: self, last_produced_quantity: attribute_before_last_save(:produced_quantity) })
+    unless saved_change_to_attribute?(:machine_id)
+      broadcast_update_to("#{current_company.subdomain}/workorder/#{id}/production_board", partial: 'manufacturing/workorders/workorder', target: "production_workorder-#{id}", locals: {
+                            workorder: self,
+                            current_company: current_company,
+                            users: User.undeleted_user.with_any_role(:production, :production_admin),
+                            machines: Machine.undeleted_machine.order(:sort).all,
+                            last_remaining_quantity: attribute_before_last_save(:data)['remaining_quantity'],
+                            last_produced_quantity: attribute_before_last_save(:produced_quantity)
+                          })
+      broadcast_update_to("#{current_company.subdomain}/workorder/#{id}", partial: 'manufacturing/machines/partials/workorder', target: "workorder-#{id}", locals: { workorder: self, last_produced_quantity: attribute_before_last_save(:produced_quantity) })
+    end
   end
 
   after_create :estimate_finish_datetime_creation_callback, :generate_color
@@ -406,7 +408,7 @@ class Workorder < ApplicationRecord
   end
 
   def close_workorder_integrations_callbacks
-    return unless Make.active.exists?
+    return true unless Make.active.exists?
 
     Make.on_close_workorder_update_callbacks(self)
   end
@@ -443,5 +445,12 @@ class Workorder < ApplicationRecord
 
   def update_cost
     update_column(:cost, productions.sum(:cost))
+  end
+
+  def close_workorder(new_quantity = nil)
+    update_attributes = { status: 4, machine_id: nil, updated_at: Time.zone.now }
+    update_attributes[:quantity] = new_quantity if new_quantity
+    update_columns(update_attributes)
+    close_workorder_integrations_callbacks
   end
 end

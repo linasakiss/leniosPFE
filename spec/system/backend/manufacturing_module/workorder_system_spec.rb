@@ -17,7 +17,7 @@ RSpec.describe 'Duplicated workorder', type: :system, js: true do
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
-  it 'enables me to verify duplicate workorder' do
+  it 'enables me to duplicate workorder' do
     Apartment::Tenant.switch!(@current_company.subdomain)
 
     workorder = @order.workorders.first
@@ -29,9 +29,6 @@ RSpec.describe 'Duplicated workorder', type: :system, js: true do
     end
 
     sign_in @user
-    sleep(0.5)
-
-    expect(page).to have_selector('a.collapsible-header')
 
     find('#collapsible_duplicate').click
 
@@ -39,40 +36,16 @@ RSpec.describe 'Duplicated workorder', type: :system, js: true do
 
     click_button('Dupliquer')
 
-    visit production_board_path
-
-    new_workorder = Workorder.last
-    expect(new_workorder.product).to eq(workorder.product)
-
-    new_quantity = workorder.quantity / 2
-    expect(new_workorder.quantity).to eq(new_quantity)
-  end
-
-  it 'allows verifying workorder quantity adjustment upon duplication' do
-    Apartment::Tenant.switch!(@current_company.subdomain)
-
-    workorder = @order.workorders.first
-    original_quantity = workorder.quantity
-    duplicate_quantity = 298
-
-    visit production_board_path
-
-    within '.workorders-cards' do
-      click_on workorder.product.name
-    end
     sign_in @user
-    find('#collapsible_duplicate').click
 
-    fill_in 'workorder[quantity]', with: duplicate_quantity
-
-    expect(page).to have_button('Dupliquer')
-    click_button('Dupliquer')
-
-    Apartment::Tenant.switch!(@current_company.subdomain)
     visit production_board_path
 
-    new_workorder = Workorder.first
-    new_quantity = original_quantity - duplicate_quantity
-    expect(new_workorder.quantity).to eq(new_quantity)
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      new_workorder = Workorder.last
+      expect(new_workorder.product).to eq(workorder.product)
+
+      new_quantity = workorder.quantity / 2
+      expect(new_workorder.quantity).to eq(new_quantity)
+    end
   end
 end

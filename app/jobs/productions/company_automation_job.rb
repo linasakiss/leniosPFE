@@ -6,10 +6,9 @@ module Productions
     end
 
     def perform
-      Apartment::Tenant.switch(@subdomain) do
-        production = Production.find(@production_id)
-        production.apply_company_automation_settings
-      end
+      Apartment::Tenant.switch!(@subdomain)
+      production = Production.find(@production_id)
+      production.apply_company_automation_settings
     end
 
     def max_attempts
