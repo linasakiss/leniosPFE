@@ -1,49 +1,57 @@
-<div class="product-card" id="<%= dom_id(product) %>">
+<div class="product-card grid grid-col-1 relative" id="<%= dom_id(product) %>">
   <%= render partial: 'backend/products/estimate', bom: @bom unless local_assigns[:without_component] %>
-  <div class="card mb-0">
-    <div class="card-image">
-      <%= render 'backend/products/product_picture', product: product %>
-    </div>
-    <div class="card-content center-align whitespace-normal">
-      <span class="card-title block break-words"><%= product.name %></span>
-      <small><%= t('activerecord.attributes.product.name') %></small>
+  <div class="border-2 rounded-xl p-4 mb-2 mx-auto w-full">
+    <div class="grid grid-cols-5">
+      <div class="col-span-1 relative">
+        <%= render 'backend/products/product_picture', product: product %>
+      </div>
+      <div class="card-content col-span-4 center-align whitespace-normal">
+        <span class="card-title block break-words"><%= product.name %></span>
+        <small><%= t('activerecord.attributes.product.name') %></small>
+      </div>
     </div>
   </div>
   <% if user_has_role_admin? %>
     <% unless local_assigns[:without_component] %>
-      <div class="grid grid-cols-<%= @bom.operations&.where(product_id: product.id)&.any?  ? '1 ' : '2 ' %> gap-2 h-10 my-6 text-white ">
+      <div class="relative flex flex-wrap gap-2 w-fit my-2 mx-auto">
+        <div class="absolute -top-4 h-16 left-1/2 w-px bg-gray-400 -z-50"></div>
         <% unless @bom.operations&.where(product_id: product.id)&.any? %>
-          <%= link_to new_product_association_path(product.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase modal-trigger" do %>
-            <%= t('.add_consumable')%>
+          <%= link_to new_product_association_path(product.id, bom_id: @bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview),
+                      class: "add-component !w-fit max-auto bg-white dark:bg-gray-900 !text-green-700 hover:!text-white border border-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-xs px-2 py-2 text-center me-2 mb-2 dark:border-green-500 dark:text-green-500 dark:hover:text-white dark:hover:bg-green-600 dark:focus:ring-green-800" do %>
+            <%= t('.add_consumable') %>
           <% end %>
         <% end %>
-        <a class='dropdown-trigger bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase' href='#' data-target='<%= dom_id @bom %>'>
-          <%= t('.add_operation') %>
-        </a>
-        <ul id='<%= dom_id @bom %>' class='dropdown-content overflow-hidden'>
-          <li>
-            <%=  link_to new_product_bom_operation_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
-              <%= t('.production')%>
-            <% end %>
-          </li>
-          <% unless Operation.where(bom_id: @bom.id, product_id: product.id, step: 0, operation_type: 'quality_control').exists? %>
-            <li>
-              <%=  link_to new_operation_quality_control_product_bom_operations_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id,step: 0), class: "bg-orange-500 hover:bg-orange-600 py-5 !text-white text-center" do %>
-                <%= t('.quality_control')%>
-              <% end %>
-            </li>
+
+        <%= component :dropdown,
+            css_class: 'mx-auto text-center group z-50 relative',
+            trigger_css_class: '!w-fit mx-auto bg-white dark:bg-gray-900 text-purple-700 hover:text-white border border-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-xs px-2 py-2 text-center me-2 dark:border-purple-400 dark:text-purple-400 dark:hover:text-white dark:hover:bg-purple-500 dark:focus:ring-purple-900',
+            trigger_content: t('.add_operation'),
+            icon: false do %>
+          <%= link_to new_product_bom_operation_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0),
+            class: 'block text-blue-500 hover:text-blue-600 hover:bg-gray-50 text-center px-4 py-3',
+            role: 'menuitem' do %>
+            <%= icon('build', 'text-blue-500 hover:text-blue-600 text-lg mr-2 vertical-mid-align') %>
+            <%= t('backend.products.product_card.production') %>
           <% end %>
-        </ul>
+
+          <% unless Operation.where(bom_id: @bom.id, product_id: product.id, step: 0, operation_type: 'quality_control').exists? %>
+            <%= link_to new_operation_quality_control_product_bom_operations_path(product, @bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0),
+              class: 'block !text-orange-500 !hover:text-orange-600 hover:bg-gray-50 text-center px-4 py-3',
+              role: 'menuitem' do %>
+              <%= icon('policy', 'text-orange-500 hover:text-orange-600 text-lg mr-2 vertical-mid-align') %>
+              <%= t('.quality_control') %>
+            <% end %>
+          <% end %>
+        <% end %>
       </div>
     <% end %>
   <% end %>
 
   <% unless local_assigns[:without_component] %>
-
-  <div class="product-operations">
-    <% if @bom.operations&.any? %>
-      <%@bom.operations.where(product_id: product.id).order(id: :asc).each do |operation| %>
-        <% if operation.operation_associations.any? %>
+    <div class="product-operations grid grid-cols-1">
+      <% if @bom.operations&.any? %>
+        <%@bom.operations.where(product_id: product.id).order(id: :asc).each do |operation| %>
+          <% if operation.operation_associations.any? %>
             <div class="grid grid-cols-2 gap-4 panel">
               <div class="overflow-y-auto max-h-96">
                 <table class="w-full border-collapse">
@@ -77,11 +85,11 @@
                 <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %>
               </div>
             </div>
-        <% else %>
-          <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %>
+          <% else %>
+            <%= render 'backend/operations/operation', product: product, operation: operation, bom: nil %>
+          <% end %>
         <% end %>
       <% end %>
-    <% end %>
-  </div>
+    </div>
   <% end %>
 </div>

@@ -10,7 +10,7 @@
       </div>
     <% end %>
 	<ul class="tree-ul zoom-target">
-    <li class="tree-li">
+    <li class="tree-li mb-28">
       <%= render 'backend/products/product_card', product: @product, bom: bom %>
       <ul class="tree-ul">
         <% @bom.associations.order(created_at: :asc).includes(:component).each do |association| %>
