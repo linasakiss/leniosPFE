@@ -2,17 +2,19 @@ module Stock
   class StockPickingsController < StockController
     before_action :authenticate_user!
     def index
-      @stock_pickings = StockPicking.includes(:product, :origin_location, :destination_location, :origin_document).group_by(&:origin_document)
-      @total_stock_pickings = StockPicking.count
-      @open_stock_pickings = StockPicking.where(status: 'open').count
-      @partial_stock_pickings = StockPicking.where(status: 'partial').count
+      @stock_pickings = StockPicking.includes(:product).order(id: :desc).filtered_params(params).group_by(&:origin_document)
+      @stock_picking = StockPicking.includes(:product).order(id: :desc).filtered_params(params)
+      @total_stock_pickings = @stock_picking.count
+      @open_stock_pickings = @stock_picking.where(status: 'open').count
+      @partial_stock_pickings = @stock_picking.where(status: 'partial').count
     end
 
     def overview
-      @stock_pickings = StockPicking.includes(:product, :origin_location, :destination_location, :origin_document).group_by(&:origin_document)
-      @total_stock_pickings = StockPicking.count
-      @open_stock_pickings = StockPicking.where(status: 'open').count
-      @partial_stock_pickings = StockPicking.where(status: 'partial').count
+      @stock_pickings = StockPicking.includes(:product).order(id: :desc).filtered_params(params).group_by(&:origin_document)
+      @stock_picking = StockPicking.includes(:product).order(id: :desc).filtered_params(params)
+      @total_stock_pickings = @stock_picking.count
+      @open_stock_pickings = @stock_picking.where(status: 'open').count
+      @partial_stock_pickings = @stock_picking.where(status: 'partial').count
     end
 
     def smart_scan
