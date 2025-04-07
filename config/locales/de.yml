@@ -744,6 +744,7 @@ de:
         machine_and_shift: Maschine und Schicht
         machine_cost: Maschinenkosten
         machine_name: Maschinenname
+        multiple: Mehrere
         non_conforme_quantity: Nicht konforme Menge
         non_conforme_weight: Nicht konformes Gewicht
         not_planned: Nicht geplant
@@ -767,6 +768,7 @@ de:
         shift: Schicht
         start_time: Startzeit
         started_at: Gestartet um
+        stock_temporaire: Temporärer Bestand | N/A
         sub_prod_date: Unterproduktion Datum
         sub_prod_defective_quantity: Unterproduktion fehlerhafte Menge
         sub_prod_machine: Unterproduktion Maschine

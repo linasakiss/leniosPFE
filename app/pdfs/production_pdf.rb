@@ -8,8 +8,12 @@ class ProductionPdf < Prawn::Document
     @label_size = 12
     @caption_size = 10
     @text_size = 11
+    @production_path = "/productions/#{production.id}"
+    @product_path = "/articles/#{production.product.id}"
+    @batche_path = '/batches/'
     title(production)
-    other_info(production)
+    body(production)
+    footer
   end
 
   def title(production)
@@ -19,21 +23,18 @@ class ProductionPdf < Prawn::Document
     table_data = [
       [
         { image: Rails.root.join('app/assets/images/logo.png'), image_width: 50, image_height: 50 },
-        "Production - #{production.number}\n" \
-          "#{production.product ? I18n.t('activerecord.pdfs.production_pdf.product') : I18n.t('activerecord.pdfs.production_pdf.Current_operation')}: #{production.product || production.operation&.name}\n" \
-          "Date: #{production.date}"
+        sub_table(production)
       ]
     ]
 
-    table(table_data, column_widths: [60, bounds.width - 70], cell_style: { borders: [] })
+    table(table_data, column_widths: [70, bounds.width - 70], cell_style: { borders: [], inline_format: true })
 
     move_down 5
     stroke_horizontal_rule
     move_down 5
   end
 
-  def other_info(production)
-    move_down 20
+  def details_section(production)
     table_data = [
       [I18n.t('activerecord.pdfs.production_pdf.workorder'), production.workorder&.number || '-'],
       (production.order ? [I18n.t('activerecord.pdfs.production_pdf.order'), production.order.beautiful_number || '-'] : nil),
@@ -55,7 +56,9 @@ class ProductionPdf < Prawn::Document
       column(0).align = :left
       column(1).align = :right
     end
-    move_down 20
+  end
+
+  def production_costs_section(production)
     text I18n.t('activerecord.pdfs.production_pdf.production_costs'), size: @header_size, style: :bold
     move_down 10
     cost_data = [
@@ -73,7 +76,9 @@ class ProductionPdf < Prawn::Document
       column(0).align = :left
       column(1).align = :right
     end
-    move_down 20
+  end
+
+  def production_details_section(production)
     table_data = [
       [I18n.t('activerecord.pdfs.production_pdf.quantity'), production.total_quantity || '0'],
       [I18n.t('activerecord.pdfs.production_pdf.quantity_conforme'), production.quantity || '0'],
@@ -96,8 +101,9 @@ class ProductionPdf < Prawn::Document
       column(0).align = :left
       column(1).align = :right
     end
+  end
 
-    move_down 20
+  def machine_and_shift_section(production)
     text I18n.t('activerecord.pdfs.production_pdf.machine_and_shift'), size: @header_size, style: :bold
     move_down 10
 
@@ -116,175 +122,208 @@ class ProductionPdf < Prawn::Document
       column(0).align = :left
       column(1).align = :right
     end
+  end
 
+  def operator_allocations_section(production)
+    text I18n.t('activerecord.pdfs.production_pdf.operator_allocations'), size: @header_size, style: :bold
+    move_down 10
+
+    operator_allocation_data = production.operator_allocations.map do |allocation|
+      if allocation.absent
+        [allocation.operator.full_name, "#{allocation.display_from_to} - #{allocation.function.name}", I18n.t('activerecord.pdfs.production_pdf.absent')]
+      else
+        [allocation.operator.full_name, "#{allocation.display_from_to} - #{allocation.function.name}", '']
+      end
+    end
+
+    table(operator_allocation_data, width: bounds.width) do
+      row(0..-1).borders = [:bottom]
+      row(0..-1).border_width = 0.5
+      column(0).font_style = :bold
+      column(0).align = :left
+      column(1).align = :left
+      column(2).align = :center
+    end
+  end
+
+  def last_operation_section(production)
+    text I18n.t('activerecord.pdfs.production_pdf.last_operation'), size: @header_size, style: :bold
+    move_down 10
+
+    production_data = [
+      [I18n.t('activerecord.pdfs.production_pdf.batch_number'), production.batch_number],
+      [I18n.t('activerecord.pdfs.production_pdf.product_name'), production.product&.name || production.operation&.product&.name || '-'],
+      [I18n.t('activerecord.pdfs.production_pdf.started_at'), I18n.l(production.started_at, format: :short)],
+      [I18n.t('activerecord.pdfs.production_pdf.translated_date'), production.translated_date],
+      [I18n.t('activerecord.pdfs.production_pdf.quantity'), production.quantity.round(2)],
+      [I18n.t('activerecord.pdfs.production_pdf.total_weight'), production.total_weight&.round(4)],
+      [I18n.t('activerecord.pdfs.production_pdf.duration'), production.human_readable_duration],
+      [I18n.t('activerecord.pdfs.production_pdf.operator'), production.user&.full_name],
+      [I18n.t('activerecord.pdfs.production_pdf.workorder_number'), production&.order&.customized_number || production&.workorder&.order&.customized_number],
+      [I18n.t('activerecord.pdfs.production_pdf.machine_name'), production&.machine.try(:name)]
+    ]
+
+    table(production_data, width: bounds.width) do
+      row(0..-1).borders = [:bottom]
+      row(0..-1).border_width = 0.5
+      column(0).font_style = :bold
+      column(0).align = :left
+      column(1).align = :right
+    end
+  end
+
+  def sub_productions_section(production)
+    text I18n.t('activerecord.pdfs.production_pdf.sub_productions'), size: @header_size, style: :bold
+    move_down 10
+
+    sub_production_data = production.sub_productions.map do |sub_prod|
+      [
+        sub_prod.product&.name || '-',
+        I18n.l(sub_prod.production.started_at, format: :short) || '-',
+        sub_prod.production.translated_date || '-',
+        sub_prod.quantity.round(2) || '-',
+        sub_prod.defective_quantity.round(2) || '-',
+        sub_prod.unit || '-',
+        sub_prod.production.user&.full_name || '-',
+        sub_prod.production.machine.try(:name) || '-'
+      ]
+    end
+
+    table([[
+      I18n.t('activerecord.pdfs.production_pdf.sub_prod_name'),
+      I18n.t('activerecord.pdfs.production_pdf.sub_prod_date'),
+      I18n.t('activerecord.pdfs.production_pdf.sub_prod_translated_date'),
+      I18n.t('activerecord.pdfs.production_pdf.sub_prod_quantity'),
+      I18n.t('activerecord.pdfs.production_pdf.sub_prod_defective_quantity'),
+      I18n.t('activerecord.pdfs.production_pdf.sub_prod_unit'),
+      I18n.t('activerecord.pdfs.production_pdf.sub_prod_operator'),
+      I18n.t('activerecord.pdfs.production_pdf.sub_prod_machine')
+    ]] + sub_production_data, width: bounds.width) do
+      row(0).font_style = :bold
+      row(0).background_color = 'DDDDDD'
+      row(0..-1).borders = [:bottom]
+      row(0..-1).border_width = 0.5
+      column(0).font_style = :bold
+      column(0).align = :left # Labels aligned to the left
+      columns(1..-1).align = :right # Values aligned to the right
+    end
+  end
+
+  def downtimes_section(production)
+    text I18n.t('activerecord.pdfs.production_pdf.downtimes'), size: @header_size, style: :bold
+    move_down 10
+
+    downtime_data = production.downtimes.map do |downtime|
+      [
+        downtime.downtime_issue.slug || '-',
+        I18n.l(downtime.started_at, format: :short) || '-',
+        I18n.l(downtime.end_datetime, format: :short) || '-',
+        (downtime.planned ? I18n.t('activerecord.pdfs.production_pdf.planned_downtime') : I18n.t('activerecord.pdfs.production_pdf.not_planned')).to_s,
+        "#{downtime.duration.to_i} #{I18n.t('activerecord.pdfs.production_pdf.hours')}" || '-',
+        downtime.machine&.name || '-'
+      ]
+    end
+
+    table([[
+      I18n.t('activerecord.pdfs.production_pdf.issue'),
+      I18n.t('activerecord.pdfs.production_pdf.start_time'),
+      I18n.t('activerecord.pdfs.production_pdf.end_time'),
+      I18n.t('activerecord.pdfs.production_pdf.planned'),
+      I18n.t('activerecord.pdfs.production_pdf.duration'),
+      I18n.t('activerecord.pdfs.production_pdf.machine')
+    ]] + downtime_data, width: bounds.width) do
+      row(0).font_style = :bold
+      row(0).background_color = 'DDDDDD'
+      row(0..-1).borders = [:bottom]
+      row(0..-1).border_width = 0.5
+      column(0).font_style = :bold
+      column(0).align = :left
+      columns(1..-1).align = :right
+    end
+  end
+
+  def consumed_articles_section(production)
+    text I18n.t('activerecord.pdfs.production_pdf.consumed_articles'), size: @header_size, style: :bold
+    move_down 10
+
+    consumed_articles_data = production.consumed_articles.map do |consumed_article|
+      [
+        consumed_article.product.try(:name) || '-',
+        consumed_article.quantity&.round(5) || '0',
+        consumed_article.cost&.round(3) || '0',
+        consumed_article.unit || '-',
+        "#{consumed_article.scrap_rate} %" || '-',
+        if consumed_article.product.productions.size < 2
+          batch = consumed_article.product.productions&.first&.batch
+          if batch
+            "<font name='Helvetica'><color rgb='0000FF'><u><a href='#{@batche_path}#{batch.id}'>#{batch.number}</a></u></color></font>"
+          else
+            I18n.t('activerecord.pdfs.production_pdf.stock_temporaire')
+          end
+        else
+          I18n.t('activerecord.pdfs.production_pdf.multiple')
+        end
+      ]
+    end
+
+    table([
+      [
+        I18n.t('activerecord.attributes.consumed_article.product'),
+        I18n.t('activerecord.attributes.consumed_article.quantity'),
+        I18n.t('activerecord.attributes.consumed_article.cost'),
+        I18n.t('activerecord.attributes.consumed_article.unit'),
+        I18n.t('activerecord.attributes.consumed_article.scrap_rate'),
+        I18n.t('activerecord.attributes.consumed_article.batch')
+      ]
+    ] + consumed_articles_data, width: bounds.width, cell_style: { inline_format: true }) do
+      row(0).font_style = :bold
+      row(0).background_color = 'DDDDDD'
+      row(0..-1).borders = [:bottom]
+      row(0..-1).border_width = 0.5
+      column(0).font_style = :bold
+      column(0).align = :left
+      columns(1..-1).align = :right
+    end
+  end
+
+  def body(production)
+    move_down 20
+    details_section(production)
+    move_down 20
+    production_costs_section(production)
+    move_down 20
+    production_details_section(production)
+    move_down 20
+    machine_and_shift_section(production)
     move_down 20
 
     if production.operator_allocations.any?
-      text I18n.t('activerecord.pdfs.production_pdf.operator_allocations'), size: @header_size, style: :bold
-      move_down 10
-
-      operator_allocation_data = production.operator_allocations.map do |allocation|
-        if allocation.absent
-          [allocation.operator.full_name, "#{allocation.display_from_to} - #{allocation.function.name}", I18n.t('activerecord.pdfs.production_pdf.absent')]
-        else
-          [allocation.operator.full_name, "#{allocation.display_from_to} - #{allocation.function.name}", '']
-        end
-      end
-
-      table(operator_allocation_data, width: bounds.width) do
-        row(0..-1).borders = [:bottom]
-        row(0..-1).border_width = 0.5
-        column(0).font_style = :bold
-        column(0).align = :left
-        column(1).align = :left
-        column(2).align = :center
-      end
+      operator_allocations_section(production)
       move_down 20
     end
 
     if production.bom&.operations&.any?
-      text I18n.t('activerecord.pdfs.production_pdf.last_operation'), size: @header_size, style: :bold
-      move_down 10
-
-      production_data = [
-        [I18n.t('activerecord.pdfs.production_pdf.batch_number'), production.batch_number],
-        [I18n.t('activerecord.pdfs.production_pdf.product_name'), production.product&.name || production.operation&.product&.name || '-'],
-        [I18n.t('activerecord.pdfs.production_pdf.started_at'), I18n.l(production.started_at, format: :short)],
-        [I18n.t('activerecord.pdfs.production_pdf.translated_date'), production.translated_date],
-        [I18n.t('activerecord.pdfs.production_pdf.quantity'), production.quantity.round(2)],
-        [I18n.t('activerecord.pdfs.production_pdf.total_weight'), production.total_weight&.round(4)],
-        [I18n.t('activerecord.pdfs.production_pdf.duration'), production.human_readable_duration],
-        [I18n.t('activerecord.pdfs.production_pdf.operator'), production.user&.full_name],
-        [I18n.t('activerecord.pdfs.production_pdf.workorder_number'), production&.order&.customized_number || production&.workorder&.order&.customized_number],
-        [I18n.t('activerecord.pdfs.production_pdf.machine_name'), production&.machine.try(:name)]
-      ]
-
-      table(production_data, width: bounds.width) do
-        row(0..-1).borders = [:bottom]
-        row(0..-1).border_width = 0.5
-        column(0).font_style = :bold
-        column(0).align = :left
-        column(1).align = :right
-      end
+      last_operation_section(production)
       move_down 20
     end
     if production.sub_productions.any?
-      text I18n.t('activerecord.pdfs.production_pdf.sub_productions'), size: @header_size, style: :bold
-      move_down 10
-
-      sub_production_data = production.sub_productions.map do |sub_prod|
-        [
-          sub_prod.product&.name || '-',
-          I18n.l(sub_prod.production.started_at, format: :short) || '-',
-          sub_prod.production.translated_date || '-',
-          sub_prod.quantity.round(2) || '-',
-          sub_prod.defective_quantity.round(2) || '-',
-          sub_prod.unit || '-',
-          sub_prod.production.user&.full_name || '-',
-          sub_prod.production.machine.try(:name) || '-'
-        ]
-      end
-
-      table([[
-        I18n.t('activerecord.pdfs.production_pdf.sub_prod_name'),
-        I18n.t('activerecord.pdfs.production_pdf.sub_prod_date'),
-        I18n.t('activerecord.pdfs.production_pdf.sub_prod_translated_date'),
-        I18n.t('activerecord.pdfs.production_pdf.sub_prod_quantity'),
-        I18n.t('activerecord.pdfs.production_pdf.sub_prod_defective_quantity'),
-        I18n.t('activerecord.pdfs.production_pdf.sub_prod_unit'),
-        I18n.t('activerecord.pdfs.production_pdf.sub_prod_operator'),
-        I18n.t('activerecord.pdfs.production_pdf.sub_prod_machine')
-      ]] + sub_production_data, width: bounds.width) do
-        row(0).font_style = :bold
-        row(0).background_color = 'DDDDDD'
-        row(0..-1).borders = [:bottom]
-        row(0..-1).border_width = 0.5
-        column(0).font_style = :bold
-        column(0).align = :left # Labels aligned to the left
-        columns(1..-1).align = :right # Values aligned to the right
-      end
+      sub_productions_section(production)
       move_down 20
     end
 
     if production.downtimes.any?
-      text I18n.t('activerecord.pdfs.production_pdf.downtimes'), size: @header_size, style: :bold
-      move_down 10
-
-      downtime_data = production.downtimes.map do |downtime|
-        [
-          downtime.downtime_issue.slug || '-',
-          I18n.l(downtime.started_at, format: :short) || '-',
-          I18n.l(downtime.end_datetime, format: :short) || '-',
-          (downtime.planned ? I18n.t('activerecord.pdfs.production_pdf.planned_downtime') : I18n.t('activerecord.pdfs.production_pdf.not_planned')).to_s,
-          "#{downtime.duration.to_i} #{I18n.t('activerecord.pdfs.production_pdf.hours')}" || '-',
-          downtime.machine&.name || '-'
-        ]
-      end
-
-      table([[
-        I18n.t('activerecord.pdfs.production_pdf.issue'),
-        I18n.t('activerecord.pdfs.production_pdf.start_time'),
-        I18n.t('activerecord.pdfs.production_pdf.end_time'),
-        I18n.t('activerecord.pdfs.production_pdf.planned'),
-        I18n.t('activerecord.pdfs.production_pdf.duration'),
-        I18n.t('activerecord.pdfs.production_pdf.machine')
-      ]] + downtime_data, width: bounds.width) do
-        row(0).font_style = :bold
-        row(0).background_color = 'DDDDDD'
-        row(0..-1).borders = [:bottom]
-        row(0..-1).border_width = 0.5
-        column(0).font_style = :bold
-        column(0).align = :left
-        columns(1..-1).align = :right
-      end
+      downtimes_section(production)
       move_down 20
     end
 
     if production.consumed_articles.any?
-      text I18n.t('activerecord.pdfs.production_pdf.consumed_articles'), size: @header_size, style: :bold
-      move_down 10
-
-      consumed_articles_data = production.consumed_articles.map do |consumed_article|
-        [
-          consumed_article.product.try(:name) || '-',
-          consumed_article.quantity&.round(5) || '0',
-          consumed_article.cost&.round(3) || '0',
-          consumed_article.unit || '-',
-          "#{consumed_article.scrap_rate} %" || '-',
-          if consumed_article.product.productions.size < 2
-            (consumed_article.product.productions.map(&:batch_number).join(', ') || '-')
-          else
-            'Multiple'
-          end
-        ]
-      end
-
-      table([
-        [
-          I18n.t('activerecord.attributes.consumed_article.product'),
-          I18n.t('activerecord.attributes.consumed_article.quantity'),
-          I18n.t('activerecord.attributes.consumed_article.cost'),
-          I18n.t('activerecord.attributes.consumed_article.unit'),
-          I18n.t('activerecord.attributes.consumed_article.scrap_rate'),
-          I18n.t('activerecord.attributes.consumed_article.batch')
-        ]
-      ] + consumed_articles_data, width: bounds.width) do
-        row(0).font_style = :bold
-        row(0).background_color = 'DDDDDD'
-        row(0..-1).borders = [:bottom]
-        row(0..-1).border_width = 0.5
-        column(0).font_style = :bold
-        column(0).align = :left
-        columns(1..-1).align = :right
-      end
+      consumed_articles_section(production)
       move_down 20
     end
-    production_wastes(production)
-
-    footer
+    production_wastes_section(production)
   end
 
-  def production_wastes(production)
+  def production_wastes_section(production)
     return unless production.wastes.any?
 
     text I18n.t('activerecord.pdfs.production_pdf.wastes'), size: @header_size, style: :bold
@@ -317,6 +356,20 @@ class ProductionPdf < Prawn::Document
       columns(1..-1).align = :right
     end
     move_down 20
+  end
+
+  def sub_table(production)
+    data = [
+      ["<font name='Helvetica'><color rgb='0000FF'><u><a href='#{@production_path}'>Production - #{production.number}</a></u></color></font>"],
+      ["<a href='#{@product_path}'><font name='Helvetica'><color rgb='0000FF'><u>#{production.product ? I18n.t('activerecord.pdfs.production_pdf.product') : I18n.t('activerecord.pdfs.production_pdf.Current_operation')}: " \
+      "#{production.product&.name || production.operation&.name}</u></color></font></a>"],
+      ["Date: #{production.date}"]
+    ]
+
+    make_table(data, column_widths: [bounds.width - 80], cell_style: { borders: [], inline_format: true }) do
+      row(0).font_style = :bold
+      row(1).font_style = :bold
+    end
   end
 
   def line_items(length)

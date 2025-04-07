@@ -744,6 +744,7 @@ en:
         machine_and_shift: Machine and shift
         machine_cost: Machine cost
         machine_name: Machine name
+        multiple: Multiple
         non_conforme_quantity: Non conforme quantity
         non_conforme_weight: Non conforme weight
         not_planned: Not planned
@@ -767,6 +768,7 @@ en:
         shift: Shift
         start_time: Start time
         started_at: Started at
+        stock_temporaire: Temporary Stock | N/A
         sub_prod_date: Sub prod date
         sub_prod_defective_quantity: Sub prod defective quantity
         sub_prod_machine: Sub prod machine
