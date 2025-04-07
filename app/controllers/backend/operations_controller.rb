@@ -129,11 +129,7 @@ module Backend
     end
 
     def destroy
-      next_operations = Operation.where(product_id: @operation.product_id).where('step > ?', @operation.step)
       if @operation.destroy
-        next_operations.each do |op|
-          op.update!(step: op.step - 1)
-        end
         respond_to do |format|
           format.html { redirect_to "#{products_navigator_path(params[:parent_product_id], bom_id: params[:parent_bom_id])}#product-structure", notice: t('.notice') }
           format.json { head :no_content }
