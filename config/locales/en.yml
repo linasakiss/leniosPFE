@@ -744,6 +744,7 @@ en:
         machine_and_shift: Machine and shift
         machine_cost: Machine cost
         machine_name: Machine name
+        multiple: Multiple
         non_conforme_quantity: Non conforme quantity
         non_conforme_weight: Non conforme weight
         not_planned: Not planned
@@ -767,6 +768,7 @@ en:
         shift: Shift
         start_time: Start time
         started_at: Started at
+        stock_temporaire: Temporary Stock | N/A
         sub_prod_date: Sub prod date
         sub_prod_defective_quantity: Sub prod defective quantity
         sub_prod_machine: Sub prod machine
@@ -1003,7 +1005,6 @@ en:
         product_fix_cost: Product Fix Cost
         set_default: Set Default BoM
         set_to_draft: Set to Draft
-        title: Structure / Composition
         tooltip:
           define_component_prices: 'Set Component Purchase Prices by pressing: $'
         zoom_in: Zoom in
@@ -1485,13 +1486,11 @@ en:
         all_part: All part
         confirm_delete: Are you sure you want to delete this operation ?
         tooltip:
-          add_operation_association: Add operation association
+          add_operation_association: Add Secondary Product
           delete_operation: Delete the operation
           edit_operation: Edit operation
           view_attached_file: Show document
       operation_dropdown:
-        add_consumable: "+ consumable"
-        add_operation: "+ operation"
         production: Production
         quality_control: Quality control
       operations_association:
@@ -1738,12 +1737,9 @@ en:
         add_consumable: "+ Consumable"
         add_operation: "+ Operation"
         confirm_delete: Are you sure?
-        define_buy_price: Define the purchase price
-        production: Production
         quality_control: Quality control
         tooltip:
-          add_product_price: Add the purchase price of %{product}
-          delete_association: Delete this association (component)
+          delete_association: Delete this association
           edit_association: Edit this association
       product_overview:
         confirm_delete: Are you sure you want to delete this Bill Of Material ?
@@ -1756,6 +1752,7 @@ en:
         no_movement_warehouse: No movement is recorded on this warehouse. Start by adding a Stock entry.
         no_production: " No production is recorded for this Item"
         panel_heading: Latest Productions
+        process_title: Process Planing / BoM
         production_list: List of all Productions
         tabs:
           information: Information
@@ -1763,7 +1760,6 @@ en:
           stock: Inventory Movements
           structure: BoM / Process planning
       product_picture:
-        add_product_picture: Add an image to the article
         delete_confirmation: Are you sure you want to delete this product picture?
         delete_product_picture: Delete product picture
       update:

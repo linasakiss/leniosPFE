@@ -19,6 +19,7 @@ class Operation < ApplicationRecord
   before_destroy :handle_destroy
   after_commit :update_operation_associations, on: [:create]
   after_commit :reorder_operations, on: %i[create update]
+  after_commit :reorder_operations_on_destroy, on: :destroy
 
   after_commit :on_create_integrations_callbacks, on: [:create]
   after_commit :on_update_integrations_callbacks, on: [:update]
@@ -51,6 +52,12 @@ class Operation < ApplicationRecord
 
     bom.operations.where(product_id: product.id).where('step >= ?', step).where.not(id: id).find_each do |op|
       op.update_column(:step, op.step + 1)
+    end
+  end
+
+  def reorder_operations_on_destroy
+    bom.operations.where(product_id: product.id).where('step >= ?', step).find_each do |op|
+      op.update_column(:step, op.step - 1)
     end
   end
 

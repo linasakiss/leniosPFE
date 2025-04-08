@@ -11,6 +11,16 @@ class StockPicking < ApplicationRecord
   enum status: { open: 0, partial: 1, completed: 2 }
 
   after_create :notify_users
+  def self.filtered_params(params)
+    result = current_scope || self
+
+    return result if params.nil?
+
+    # Ensure the product table is joined correctly
+    result = result.joins(:product).where('products.name ILIKE :search', search: "%#{params[:search].strip}%") if params[:search].present?
+
+    result
+  end
 
   private
 

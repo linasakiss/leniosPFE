@@ -70,10 +70,19 @@
 
 <script type="text/javascript">
 document.addEventListener("turbo:load", function() {
-  document.querySelector('.packaging_property').addEventListener('input', function() {
-    var key = this.value;
-    this.closest('.properties-field').querySelector('.value').name = 'packaging[properties][' + key + ']';
-  });
+  var packagingProperty = document.querySelector('.packaging_property');
+  if (packagingProperty) {
+    packagingProperty.addEventListener('input', function() {
+      var key = this.value;
+      var closestField = this.closest('.properties-field');
+      if (closestField) {
+        var valueElem = closestField.querySelector('.value');
+        if (valueElem) {
+          valueElem.name = 'packaging[properties][' + key + ']';
+        }
+      }
+    });
+  }
 
   document.querySelectorAll(".add-properties-btn").forEach(function(btn) {
     btn.addEventListener('click', function() {
