@@ -231,6 +231,7 @@ pt:
         connected: Conectado?
         description: Descrição
         downtime_threshold: Limite de tempo de inatividade (em minutos)
+        micro_downtime_threshold: Limite de tempo de inatividade (em minutos)
         name: Designação
         reference: Referência
       material:
@@ -3362,6 +3363,7 @@ pt:
           choose_collaborator: Escolha Operador/Equipe
           choose_downtime_issue: Escolha o tipo de parada
           close: Perto
+          micro_downtime: Desligamento micro
           planned_downtime: desligamento planejado?
         open_downtime_issue_edit_form:
           choose_collaborator: Escolha Operador/Equipe

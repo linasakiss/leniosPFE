@@ -66,7 +66,7 @@
         
       <% end %>
       <div class="col s12  ">
-         <% @current_downtime = Downtime.where(machine_id: @machine.id, status: 'active').last %>
+         <% @current_downtime = Downtime.normal_downtime.where(machine_id: @machine.id, status: 'active').last %>
           <% if @current_downtime.present? %>
             <%= link_to t('.delete_Downtime'), machine_downtime_path(@machine, @current_downtime, path: 'operator_view'), method: :delete, data: { confirm: 'Are you sure you want to delete this downtime?' }, class: "btn btn-small red accent-2 waves-effect waves-light modal-trigger" %>
           <% end %>

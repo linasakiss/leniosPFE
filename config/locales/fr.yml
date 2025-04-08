@@ -231,6 +231,7 @@ fr:
         connected: Connectée ?
         description: Description
         downtime_threshold: Seuil des temps d'arrets (en Minutes)
+        micro_downtime_threshold: Seuil des temps d'arrets (en Minutes)
         name: Désignation
         reference: Référence
       material:
@@ -3362,6 +3363,7 @@ fr:
           choose_collaborator: Choisir Opérateur / Equipe
           choose_downtime_issue: Choisir Type d'arrêt
           close: Fermer
+          micro_downtime: Micro Temps d'arrêt
           planned_downtime: arrêt planifié ?
         open_downtime_issue_edit_form:
           choose_collaborator: Choisir Opérateur / Equipe

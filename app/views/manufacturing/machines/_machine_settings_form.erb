@@ -10,6 +10,12 @@
         <%= f.number_field :downtime_threshold %>
       </div>
     </div>
+    <div class="grid grid-cols-1 <%= 'hide' unless @machine.connected %> mb-0">
+      <div class="input-field">
+        <%= f.label :micro_downtime_threshold, class: 'active' %>
+        <%= f.number_field :micro_downtime_threshold %>
+      </div>
+    </div>
   <% end %>
 
   <div class="col s6">

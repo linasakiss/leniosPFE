@@ -231,6 +231,7 @@ de:
         connected: Angeschlossen
         description: Beschreibung
         downtime_threshold: Stopp-Schwelle (in Minuten)
+        micro_downtime_threshold: Mikrostopp-Schwelle (in Minuten)
         name: Bezeichnung
         reference: Referenz
       material:
@@ -3362,6 +3363,7 @@ de:
           choose_collaborator: Team / Maschienenbediener auswählen
           choose_downtime_issue: Ausfallzeit Typ auswählen
           close: Schließen
+          micro_downtime: Mikro-Ausfallzeit
           planned_downtime: geplannte Ausfallzeit?
         open_downtime_issue_edit_form:
           choose_collaborator: Team / Maschienenbediener auswählen

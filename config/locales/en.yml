@@ -231,6 +231,7 @@ en:
         connected: Connected?
         description: Description
         downtime_threshold: Downtime Threshold (in Minutes)
+        micro_downtime_threshold: Micro Downtime Threshold (in Minutes)
         name: Designation
         reference: Reference
       material:
@@ -3362,6 +3363,7 @@ en:
           choose_collaborator: Choose Operator / Team
           choose_downtime_issue: Choose Downtime Issue
           close: Close
+          micro_downtime: Micro downtime
           planned_downtime: planned shutdown?
         open_downtime_issue_edit_form:
           choose_collaborator: Choose Operator / Team
