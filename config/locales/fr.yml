@@ -1002,9 +1002,10 @@ fr:
       bom:
         activate: Activer Process
         clone: Cloner
-        product_fix_cost: Coût MP produit
+        product_fix_cost: Coût de réparation du produit
         set_default: Mettre Process par Défault
         set_to_draft: Passer au Brouillon
+        title: Structure/Composition
         tooltip:
           define_component_prices: Définissez les prix d'achat des composants en appuyant sur : $
         zoom_in: Agrandir
@@ -1486,13 +1487,15 @@ fr:
         all_part: Toute la partie
         confirm_delete: Voulez-vous vraiment supprimer cette opération?
         tooltip:
-          add_operation_association: Ajouter un sous-produit
+          add_operation_association: Ajouter une association d'opérations
           delete_operation: Supprimer l'opération
           edit_operation: Modifier l'opération
           view_attached_file: Afficher le document
       operation_dropdown:
+        add_consumable: "+ consumable"
+        add_operation: "+ operation"
         production: Production
-        quality_control: Contrôle Qualité
+        quality_control: Contrôle de la qualité
       operations_association:
         back: Retour
         submit_text: Soumettre
@@ -1732,14 +1735,17 @@ fr:
         add_consumable: "+ Consommable"
         add_operation: "+ Opération"
         production: Production
-        quality_control: Contrôle Qualité
+        quality_control: Contrôle de la qualité
       product_component:
         add_consumable: "+ Consommable"
         add_operation: "+ Opération"
         confirm_delete: Êtes vous sure?
-        quality_control: Contrôle Qualité
+        define_buy_price: Definisser le prix d'achat
+        production: Production
+        quality_control: Contrôle de la qualité
         tooltip:
-          delete_association: Supprimer cette association
+          add_product_price: Ajouter le prix d'achat de %{product}
+          delete_association: Supprimer cette association (composante)
           edit_association: Modifier cette association
       product_overview:
         confirm_delete: Êtes-vous sûr de vouloir supprimer ce Process ?
@@ -1752,7 +1758,6 @@ fr:
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
         no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
-        process_title: Planification du Processus / Nomenclature
         production_list: Liste de toutes les Productions
         tabs:
           information: Informations
@@ -1760,6 +1765,7 @@ fr:
           stock: Mouvements Stock
           structure: Process
       product_picture:
+        add_product_picture: Ajouter une image á l'article
         delete_confirmation: Êtes-vous sûr de vouloir supprimer cette image du produit ?
         delete_product_picture: Supprimer l'image du produit
       update:
@@ -3113,7 +3119,7 @@ fr:
     productions:
       add_quality_control_production:
         add_quality_control: Ajouter contrôle qualité
-        add_quality_control_production: Contrôle Qualité production
+        add_quality_control_production: contrôle de la qualité production
         all_part: Toute la partie
         back: Retour
         total: Total
@@ -3180,7 +3186,7 @@ fr:
         quality_control_validation: Validation du contrôle qualité
         rapport_non_valide: Rapport qualité Invalide
         rapport_valide: Rapport qualité valide
-        title: Contrôle Qualité
+        title: Contrôle de la qualité
         value: Valeur
       quality_check_report:
         back: Retour

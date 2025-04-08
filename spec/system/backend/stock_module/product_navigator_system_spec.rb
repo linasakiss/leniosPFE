@@ -174,7 +174,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     # adding operation quality control
     within "##{dom_id(@product)}" do
       click_on '+ Opération'
-      click_on 'Contrôle Qualité'
+      click_on 'Contrôle de la qualité'
     end
 
     fill_in 'operation[name]', with: 'operation_1'

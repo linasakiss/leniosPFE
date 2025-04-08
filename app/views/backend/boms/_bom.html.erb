@@ -1,50 +1,56 @@
-
-
-<div class="panel-body align-center relative">
-    <div class="absolute top-2 right-2">
-        <%= link_to icon('content_copy'), new_clone_product_bom_path(bom.product, bom), data: { turbo: false }, class: 'btn-floating tooltipped waves-effect waves-light deep-purple darken-2', 'data-position': 'centre', "data-tooltip": t('.clone') %>
-        <%= link_to icon('zoom_in'), 'javascript:void(0)', class: 'zoom btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_in') %>
-        <%= link_to icon('zoom_out'), 'javascript:void(0)', class: 'zoom-out btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_out') %>
+<div class="panel" id="product-structure">
+    <div class="panel-heading">
+        <h4><%= t('.title') %>
+            <%= component :tooltip , message: "" %>
+        </h4>
     </div>
-
-
-    <div class="row scroll-x">
-        <%= render 'backend/products/product_tree', quantity: 50, bom: @bom %>
-    </div>
-
-    <% if user_has_role_admin? %>
-        <%= hidden_field_tag :origin, :association %>
-        <div class="row center-align">
-            <%if @bom.status == "draft" %>
-                <%= link_to t('.activate'), activate_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-teal-500 hover:bg-teal-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}"}, id: "activate_bom" %>
-            <% else %>
-            <div >
-
-                <%= link_to t('.set_default'), set_default_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-cyan-500 hover:bg-cyan-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" }, id: "set_default_boms" unless @bom.status == 'active_default' %>
+    <div class="panel-body align-center">
+        <div>
+            <%= link_to icon('content_copy'), new_clone_product_bom_path(bom.product, bom), data: { turbo: false }, class: 'btn-floating tooltipped waves-effect waves-light deep-purple darken-2', 'data-position': 'centre', "data-tooltip": t('.clone') %>
+            <%= link_to icon('zoom_in'), 'javascript:void(0)', class: 'zoom btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_in') %>
+            <%= link_to icon('zoom_out'), 'javascript:void(0)', class: 'zoom-out btn-floating tooltipped waves-effect waves-light', 'data-position': 'centre', "data-tooltip": t('.zoom_out') %>
         </div>
-        <br>
-            <div >
 
-                <%= link_to t('.set_to_draft'), set_to_draft_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-gray-500 hover:bg-gray-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" }, id: "set_draft_boms"  %>
+
+        <div class="row scroll-x">
+            <%= render 'backend/products/product_tree', quantity: 50, bom: @bom %>
         </div>
-            <% end %>
-        </div>
-    <% end %>
-    <% if bom.product.components.any? %>
-        <div class="result center-align">
-            <dl class="info-caption">
-                <% if bom.product.components_total_price.is_a? String %>
-                    <%= component :alert do %>
-                        <%= component :tooltip, message: t('.tooltip.define_component_prices') %>
-                        <%= bom.product.components_total_price %>
-                    <% end %>
+
+        <% if user_has_role_admin? %>
+            <%= hidden_field_tag :origin, :association %>
+            <div class="row center-align">
+                <%if @bom.status == "draft" %>
+                    <%= link_to t('.activate'), activate_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-teal-500 hover:bg-teal-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}"}, id: "activate_bom" %>
                 <% else %>
-                    <dt class="orange-indicator">
-                        <%= bom.product.components_total_price %>
-                    </dt>
+                <div >
+
+                    <%= link_to t('.set_default'), set_default_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-cyan-500 hover:bg-cyan-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" }, id: "set_default_boms" unless @bom.status == 'active_default' %>
+            </div>
+            <br>
+                <div >
+
+                    <%= link_to t('.set_to_draft'), set_to_draft_product_bom_path(@product, bom, parent_product_id: @product, parent_bom_id: @bom), class: "bg-gray-500 hover:bg-gray-600 !text-white py-2 px-4 rounded uppercase", data: { turbo_frame: "new_bom-#{@product.id}" }, id: "set_draft_boms"  %>
+            </div>
                 <% end %>
-                <dd><%= t('.product_fix_cost') %></dd>
-            </dl>
-        </div>
-        <br>
-    <% end %>
+            </div>
+        <% end %>
+        <% if bom.product.components.any? %>
+            <div class="result center-align">
+                <dl class="info-caption">
+                    <% if bom.product.components_total_price.is_a? String %>
+                        <%= component :alert do %>
+                            <%= component :tooltip, message: t('.tooltip.define_component_prices') %>
+                            <%= bom.product.components_total_price %>
+                        <% end %>
+                    <% else %>
+                        <dt class="orange-indicator">
+                            <%= bom.product.components_total_price %>
+                        </dt>
+                    <% end %>
+                    <dd><%= t('.product_fix_cost') %></dd>
+                </dl>
+            </div>
+            <br>
+        <% end %>
+    </div>
+</div>

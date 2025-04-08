@@ -17,13 +17,11 @@
         border-radius: $bivision-border-radius;
         margin-bottom: 8px;
         padding: 6px;
-        min-width: 100px;
-        max-width: 240px;
+        max-width: 330px;
     }
 
     .card-title{
         margin-bottom: -2px !important;
-        font-size: 16px;
     }
 
 
@@ -40,7 +38,6 @@
 }
 
 .product-component{
-    max-width: 270px;
     position: relative;
     z-index: 5;
     margin: auto;
@@ -70,7 +67,7 @@
 }
 
 .product-card-image{
-    min-height: 42px;
+    height: 220px;
     width: 100%;
     background-repeat: no-repeat;
     background-size: contain;
