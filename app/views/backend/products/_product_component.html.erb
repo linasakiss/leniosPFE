@@ -1,87 +1,89 @@
+<div class="product-component !z-auto" id="component-<%= association.id%>">
+  <div class="border-2 rounded-xl p-2 mb-4 mx-auto max-w-32 bg-gray-50 dark:bg-gray-800">
+    <% if user_has_role_admin? %>
+      <%= component :dropdown, css_class: 'absolute right-0 top-2' do %>
+        <%= link_to t('backend.products.product_component.tooltip.edit_association'), edit_product_association_path(@product, association, parent_product_id: @product, parent_bom_id: @bom), class: 'block px-4 py-2 text-sm !text-gray-600 hover:bg-gray-100', id: "deleted-#{association.component.id}", 'data-turbo-frame': "new" %>
+        <%= link_to t('backend.products.product_component.tooltip.delete_association'), product_association_path(@product, association, parent_product_id: @product, parent_bom_id: @bom), data: { turbo_confirm: t('backend.products.product_component.confirm_delete'), turbo_method: :delete }, class: 'block px-4 py-2 text-sm !text-red-700 hover:bg-gray-100', id: "deleted-#{association.component.id}", 'data-turbo-frame': "new" %>
+      <% end %>
+    <% end %>
 
-<div class="product-component" style="min-width: 226px;" id="component-<%= association.id%>">
-  <div class="card mb-0 mt-2">
-    <div class="card-image" style="max-height: 220px;">
-      <%= render 'backend/products/product_picture', product: association.component %>
-      <% if user_has_role_admin? %>
-      <%= link_to product_association_path(@product, association, parent_product_id: @product, parent_bom_id: @bom), data: { turbo_confirm: t('.confirm_delete'), turbo_method: :delete }, class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab red text-accent-3 tooltipped', style: 'left: 30px;top:-20px', "data-position": "top", "data-tooltip": t('.tooltip.delete_association'), id: "deleted-#{association.component.id}",'data-turbo-frame': "new" do%>
-               <i class="material-icons">delete</i>
-        <% end %>
-      <% end %>
-      <%= link_to prices_buy_new_product_path(product_id: association.component), remote: true, class: 'btn-floating btn-small halfway-fab amber accent-3 tooltipped', style: 'left: 8px;bottom:-82px', "data-position": "top", "data-tooltip": t('.tooltip.add_product_price', product: association.component.name) do %>
-        <i class="material-icons">attach_money</i>
-      <% end %>
-      <% if user_has_role_admin? %>
-        <%= link_to edit_product_association_path(@product, association, parent_product_id: @product, parent_bom_id: @bom), class: 'btn-floating waves-effect waves-teal btn-flat  btn-small halfway-fab center teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_association') do %>
-          <i class="material-icons">edit</i>
-        <% end %>
-      <% end %>
-    </div>
+    <div class="grid grid-cols-5">
+      <div class="col-span-1 relative">
+        <%= render 'backend/products/product_picture', product: association.component %>
+        
+      </div>
 
-    <div class="card-content center-align">
-      <h3 class="p-2">
-        <p>
-          <%= link_to association.component.name, products_navigator_path(association.component), class: 'font-bold', data: { turbo: false} %>
-          <%= icon('delete_sweep', 'vertical-mid-align') if  association.wastable %>
-        </p>
-      </h3>
-      <small>
-        <% if association.component.prices.any? %>
-          <b>Prix achat:</b> <%= association.component.buy_price %> <%= @current_company.default_currency %>
-        <% else %>
-          <%= t('.define_buy_price') %>
+      <div class="card-content center-align col-span-4 center-align whitespace-normal">
+        <h3 class="p-2">
+          <p>
+            <%= link_to association.component.name, products_navigator_path(association.component), class: 'font-bold', data: { turbo: false} %>
+            <%= icon('delete_sweep', 'vertical-mid-align text-gray-500 text-xl') if  association.wastable %>
+          </p>
+        </h3>
+        <% association.custom_properties&.each do |key, value| %>
+          <div class="text-center center-align">
+            <small>
+              <strong> <%= key %> : </strong>
+              <%= value.blank? ? 'N/A' : value%>
+            </small>
+          </div>
         <% end %>
-      </small>
+      </div>
     </div>
-    <% association.custom_properties&.each do |key, value| %>
-        <div class="card-content center-align">
-          <small>
-            <strong> <%= key %> : </strong>
-            <%= value.blank? ? 'N/A' : value%>
-          </small>
-        </div>
-      <% end %>
-    <div class="card-action center-align">
-      x
-      <span class="flow-text"><%= association.proportion.display_normal %>
-        <div class="small-note" style="display: -webkit-inline-box;">
-          <%= association.unit %>
-        </div>
-      </span>
+    <div class="grid grid-cols-1">
+      <div class="text-center border-t border-gray-300 center-align w-full mt-1">
+        x
+        <span class="flow-text"><%= association.proportion.display_normal %>
+          <div class="small-note" style="display: -webkit-inline-box;">
+            <%= association.unit %>
+          </div>
+        </span>
+      </div>
     </div>
   </div>
+
   <% if user_has_role_admin? %>
     <% unless local_assigns[:without_component] %>
-      <div class="grid grid-cols-<%= association.component.operations.any? ? '1 ' : '2 ' %> gap-2 h-10 my-6 text-white ">
+      <div class="relative flex flex-wrap gap-1 w-fit my-2 mx-auto z-auto">
+        <div class="absolute -top-4 h-4 left-1/2 w-px bg-gray-400 z-auto"></div>
         <% unless association.component.operations.any?  %>
-          <%= link_to new_product_association_path(association.component.id, bom_id: association.component.default_bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview), class: "add-component bg-lime-500 hover:bg-lime-600 !text-white py-2 px-4 rounded uppercase" do %>
-            <%= t('.add_consumable')%>
+          <%= link_to new_product_association_path( association.component.id, bom_id: association.component.default_bom.id, parent_product_id: @product.id, parent_bom_id: @bom.id, origin: :overview),
+            class: "add-component !w-fit max-auto bg-white dark:bg-gray-900 !text-green-700 hover:!text-white border border-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-xs px-2 py-2 text-center me-2 mb-2 dark:border-green-500 dark:text-green-500 dark:hover:text-white dark:hover:bg-green-600 dark:focus:ring-green-800" do %>
+            <%= t('.add_consumable') %>
           <% end %>
         <% end %>
-        <a class='dropdown-trigger  bg-indigo-600 hover:bg-indigo-700 !text-white py-2 px-4 rounded uppercase' href='#' data-target='<%= dom_id association.component %>'>
-          <%= t('.add_operation') %>
-        </a>
-        <ul id='<%= dom_id association.component %>' class='dropdown-content overflow-hidden'>
-          <li>
-            <%=  link_to new_product_bom_operation_path(association.component, association.component.default_bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0), class: "bg-blue-500 hover:bg-blue-600 !text-white text-center" do %>
-              <%= t('.production')%>
-            <% end %>
-          </li>
-          <li>
-            <%=  link_to new_operation_quality_control_product_bom_operations_path(association.component, association.component.default_bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0), class: "bg-orange-500 hover:bg-orange-600 py-5 !text-white text-center" do %>
-              <%= t('.quality_control')%>
-            <% end %>
-          </li>
-        </ul>
+
+        <%= component :dropdown,
+            css_class: 'mx-auto text-center group z-auto relative',
+            trigger_css_class: '!w-fit mx-auto bg-white dark:bg-gray-900 text-purple-700 hover:text-white border border-purple-700 hover:bg-purple-800 focus:ring-4 focus:outline-none focus:ring-purple-300 font-medium rounded-lg text-xs px-2 py-2 text-center me-2 dark:border-purple-400 dark:text-purple-400 dark:hover:text-white dark:hover:bg-purple-500 dark:focus:ring-purple-900',
+            trigger_content: t('.add_operation'),
+            icon: false do %>
+          <%= link_to new_product_bom_operation_path(association.component, association.component.default_bom, parent_product_id: @product.id, parent_bom_id: @bom.id, step: 0),
+            class: 'block text-blue-500 hover:text-blue-600 hover:bg-gray-50 text-center px-4 py-3',
+            role: 'menuitem' do %>
+            <%= icon('build', 'text-blue-500 hover:text-blue-600 text-lg mr-2 vertical-mid-align') %>
+            <%= t('backend.products.product_card.production') %>
+          <% end %>
+
+          
+          <%= link_to new_operation_quality_control_product_bom_operations_path(association.component, association.component.default_bom,parent_product_id: @product.id,parent_bom_id: @bom.id,step: 0),
+            class: 'block !text-orange-500 !hover:text-orange-600 hover:bg-gray-50 text-center px-4 py-3 z-auto',
+            role: 'menuitem' do %>
+            <%= icon('policy', 'text-orange-500 hover:text-orange-600 text-lg mr-2 vertical-mid-align') %>
+            <%= t('.quality_control') %>
+          <% end %>
+ 
+        <% end %>
       </div>
     <% end %>
   <% end %>
-  <div class="product-operations">
-      <% if association.component.operations.any? %>
-        <% association.component.operations.includes(:operations_machines, :document_attachment, :bom, :operation_quality_controls).where(bom_id: association.component.default_bom.id).order(step: :asc).each do |operation| %>
-          <%= render 'backend/operations/operation', operation: operation, product: association.component, bom: association.component.default_bom %>
-        <% end %>
+  <div class="relative product-operations grid grid-cols-1">
+    <div class="absolute -top-2 h-full left-1/2 w-px bg-gray-400"></div>
+    <% if association.component.operations.any? %>
+      <% association.component.operations.includes(:operations_machines, :document_attachment, :bom, :operation_quality_controls).where(bom_id: association.component.default_bom.id).order(step: :asc).each do |operation| %>
+        <%= render 'backend/operations/operation', operation: operation, product: association.component, bom: association.component.default_bom %>
       <% end %>
+    <% end %>
   </div>
 </div>
 <ul class="tree-ul">

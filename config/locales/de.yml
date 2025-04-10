@@ -1004,10 +1004,9 @@ de:
       bom:
         activate: aktiv
         clone: Klon
-        product_fix_cost: Produktreparaturkosten
+        product_fix_cost: Produktkosten
         set_default: Standardstückliste
         set_to_draft: Zum Entwurf wechseln
-        title: Struktur / Zusammensetzung
         tooltip:
           define_component_prices: 'Legen Sie die Kaufpreise für Komponenten fest, indem Sie auf Folgendes drücken: $'
         zoom_in: Hineinzoomen
@@ -1489,13 +1488,11 @@ de:
         all_part: Allteil
         confirm_delete: Sind Sie sicher, dass Sie diesen Vorgang löschen wollen?
         tooltip:
-          add_operation_association: Operationsassoziation hinzufügen
+          add_operation_association: Zusätzlicher Produkt hinzufügen
           delete_operation: Löschen der Operation
           edit_operation: Vorgang bearbeiten
           view_attached_file: Dokument anhängen
       operation_dropdown:
-        add_consumable: "+ Verbrauchsmaterial"
-        add_operation: "+ Betrieb"
         production: Produktion
         quality_control: Qualitätskontrolle
       operations_association:
@@ -1742,12 +1739,9 @@ de:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
         confirm_delete: Sind Sie sich sicher?
-        define_buy_price: Definieren Sie den Einkaufspreis
-        production: Produktion
         quality_control: Qualitätskontrolle
         tooltip:
-          add_product_price: Fügen Sie den Einkaufspreis zu %{product} hinzu
-          delete_association: Diese Produktzuordnung löschen (Komponente)
+          delete_association: Diese Produktzuordnung löschen
           edit_association: Aktualisieren Sie die Produktzuordnung.
       product_overview:
         confirm_delete: Sind Sie sicher, dass Sie diese Stückliste löschen möchten ?
@@ -1768,7 +1762,6 @@ de:
           stock: Lagerbewegungen
           structure: Struktur
       product_picture:
-        add_product_picture: Fügen Sie dem Artikel ein Bild hinzu
         delete_confirmation: Möchten Sie dieses Produktbild wirklich löschen?
         delete_product_picture: Produktbild löschen
       update:

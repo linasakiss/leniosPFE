@@ -1004,10 +1004,9 @@ pt:
       bom:
         activate: ativa
         clone: Clone
-        product_fix_cost: Custo de correção do produto
+        product_fix_cost: Custo fixo do produto (matéria-prima)
         set_default: Bom padrão
         set_to_draft: mudar para rascunho
-        title: Estrutura/Composição
         tooltip:
           define_component_prices: 'Defina os preços de compra dos componentes pressionando: $'
         zoom_in: Mais Zoom
@@ -1494,8 +1493,6 @@ pt:
           edit_operation: Editar operação
           view_attached_file: Mostrar documento
       operation_dropdown:
-        add_consumable: "+ Consumível"
-        add_operation: "+ Operação"
         production: produção
         quality_control: Quality control
       operations_association:
@@ -1742,12 +1739,9 @@ pt:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
         confirm_delete: Tem certeza?
-        define_buy_price: Defina o preço de compra
-        production: produção
         quality_control: Quality control
         tooltip:
-          add_product_price: Adicione o preço de compra de %{product}
-          delete_association: Excluir esta associação (componente)
+          delete_association: Excluir esta associação
           edit_association: Modificar esta associação
       product_overview:
         confirm_delete: Tem a certeza de que pretende eliminar esta lista de materiais?
@@ -1760,7 +1754,7 @@ pt:
         no_movement_warehouse: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
         no_production: " Nenhuma produção é registrada para este item"
         panel_heading: Últimas produções
-        process_title: Planeamento do processo/Nomenclatura
+        process_title: Planeamento do processo / Nomenclatura
         production_list: Lista de todas as produções
         tabs:
           information: Em formação
@@ -1768,7 +1762,6 @@ pt:
           stock: Movimentos de ações
           structure: Nomenclatura
       product_picture:
-        add_product_picture: Adicione uma imagem ao artigo
         delete_confirmation: Tem a certeza que pretende eliminar esta imagem do produto?
         delete_product_picture: Apagar imagem do produto
       update:
