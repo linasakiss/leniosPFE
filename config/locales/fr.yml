@@ -1760,6 +1760,7 @@ fr:
         no_movement_warehouse: Aucun mouvement n'est enregistree sur cet entrepot. Commencer par ajouter une entrée en Stock.
         no_production: " Aucune production n'est enregistrée pour cette Article"
         panel_heading: Dernières Productions
+        process_title: Process planning / Nomenclature
         production_list: Liste de toutes les Productions
         tabs:
           information: Informations

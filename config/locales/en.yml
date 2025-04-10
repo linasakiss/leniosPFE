@@ -1760,6 +1760,7 @@ en:
         no_movement_warehouse: No movement is recorded on this warehouse. Start by adding a Stock entry.
         no_production: " No production is recorded for this Item"
         panel_heading: Latest Productions
+        process_title: Planeamento do processo / Nomenclatura
         production_list: List of all Productions
         tabs:
           information: Information

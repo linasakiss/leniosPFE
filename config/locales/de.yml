@@ -1760,6 +1760,7 @@ de:
         no_movement_warehouse: In diesem Lager wird keine Bewegung aufgezeichnet. Beginnen Sie mit dem Hinzufügen eines Eintrags im Lager.
         no_production: Zu diesem Artikel ist keine Produktion erfasst
         panel_heading: Neueste Produktionen
+        process_title: Prozessplanung / Nomenklatur
         production_list: Liste aller Produktionen
         tabs:
           information: Informationen
