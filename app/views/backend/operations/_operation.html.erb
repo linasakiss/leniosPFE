@@ -10,15 +10,20 @@
       <% end %>
     </div>
   <% end %>
-
-  <ul class="collapsible">
-    <li class="<%= 'active' if operation.operation_quality_controls.any? %>">
-      <div class="collapsible-header relative lg-indigo-100 border !border-orange-500">
-        <i class="material-icons">policy</i>
-        <%= operation.name %> (<%= operation.step %>)
-        <% if user_has_role_admin? %>
-          <%= link_to edit_operation_quality_control_product_bom_operation_path(operation.product, bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'absolute right-2 top-2 btn-floating btn-flat btn-small float-right edit teal accent-4 text-accent-3 tooltipped', "data-position": "top", "data-tooltip": t('.tooltip.edit_operation') do %>
-            <i class="material-icons">edit</i>
+    <ul class="collapsible !shadow-none">
+      <li >
+        <div class="collapsible-header relative border !border-orange-500 !p-2 !shadow-none flex justify-between bg-orange-50">
+          <div>
+            <%= icon('policy', 'text-orange-500') %>
+          </div>
+          <div class="<%= 'border-b-2 border-orange-500' if operation.operation_quality_controls.any? %>">
+            <%= operation.name %> <span class="bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-md ml-2 dark:bg-blue-900 dark:text-blue-300"><%= operation.step %></span>
+          </div>
+          <% if user_has_role_admin? %>
+            <%= component :dropdown, css_class: '' do %>
+              <%= link_to t('backend.operations.operation.tooltip.edit_operation'), edit_operation_quality_control_product_bom_operation_path(operation.product,  bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), class: 'block px-4 py-2 text-sm !text-gray-600 hover:bg-gray-100', id: "edit-operation-#{operation.id}" %>
+              <%= link_to t('backend.operations.operation.tooltip.delete_operation'), product_bom_operation_path(operation.product,  bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('backend.operations.operation.confirm_delete'), turbo: false }, method: :delete, id: "delete-operation-#{operation.id}", class: 'block px-4 py-2 text-sm !text-red-700 hover:bg-gray-100'   %>
+            <% end %>
           <% end %>
           <%= link_to product_bom_operation_path(operation.product, bom || @bom, operation, parent_product_id: @product.id, parent_bom_id: @bom.id), data: { confirm: t('.confirm_delete'), turbo: false }, method: :delete, class: 'absolute right-12 top-2 btn-floating btn-flat !bg-none bg-red-400 btn-small float-right accent-4 tooltipped', "data-target": "modal-operation", "data-position": "top", "data-tooltip": t('.tooltip.delete_operation') do %>
             <i class="material-icons">delete</i>

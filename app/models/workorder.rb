@@ -148,18 +148,24 @@ class Workorder < ApplicationRecord
     return result if params.nil?
 
     result = result.includes(:product, :machine, :user, :order, order: :customer).where('products.name ILIKE :search OR machines.name ILIKE :search OR users.firstname ILIKE :search OR users.lastname ILIKE :search OR customers.name ILIKE :search OR CAST(orders.number AS VARCHAR) ILIKE :search  ', search: "%#{params[:search]}%").references(:product, :machine, :user, :order) if params[:search].present?
-    result = result.joins(:order).where('orders.duedate >= ?', params[:since]) if params[:since]
-    result = result.joins(:order).where('orders.duedate <= ?', params[:till]) if params[:till]
+    result = result.joins(:order).where('orders.duedate >= ?', params[:since]) if params[:since].present?
+    result = result.joins(:order).where('orders.duedate <= ?', params[:till]) if params[:till].present?
 
-    result = result.where(user_id: params[:user_id]) if params[:user_id]
+    result = result.where(user_id: params[:user_id]) if params[:user_id].present?
 
-    result = result.where(machine_id: params[:machine_id]) if params[:machine_id]
+    result = result.where(machine_id: params[:machine_id]) if params[:machine_id].present?
 
-    result = result.includes(:product).where(products: { name: params[:product_name] }) if params[:product_name]
+    result = result.includes(:product).where(products: { name: params[:product_name] }) if params[:product_name].present?
 
-    result = result.where(product_id: params[:product_id]) if params[:product_id]
+    result = result.where(product_id: params[:product_id]) if params[:product_id].present?
 
-    result = result.where(status: params[:status]) if params[:status]
+    result = result.where(status: params[:status]) if params[:status].present?
+
+    if params[:area_id].present?
+      machine_ids = Area.find(params[:area_id]).machines.map(&:id)
+      product_ids = OperationsMachine.where(machine_id: machine_ids).map { |op_machine| op_machine.operation.product.id }
+      result = result.where(product_id: product_ids)
+    end
 
     result
   end
@@ -283,7 +289,7 @@ class Workorder < ApplicationRecord
   def to_pending!
     transaction do
       cached_machine = machine
-      update_column(:machine_id, nil)
+      update_columns(machine_id: nil, updated_at: Time.zone.now)
       cached_machine.re_estimte_workorders_finish_datetimes!
       pending!
     end

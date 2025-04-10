@@ -195,14 +195,18 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     fill_in 'operation[operation_quality_controls_attributes][1][sample_quantity]', with: '10'
     all('label', text: 'Contrôle automatique')[1].click
     click_on 'Créer un(e) Operation'
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
 
-    find('body').send_keys(:end)
-
-    expect(page).to have_text('operation_1')
-    expect(page).to have_text(@quality_defect.name)
-    expect(page).to have_text('10 kg / 10')
-    expect(page).to have_text(@quality_defect_conformity.name)
-    expect(page).to have_text('5 / 1h 0m')
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      find('body').send_keys(:end)
+      expect(page).to have_text('operation_1')
+      expect(page).to have_text(@quality_defect.name)
+      expect(page).to have_text('10 kg / 10')
+      expect(page).to have_text(@quality_defect_conformity.name)
+      expect(page).to have_text('5 / 1h 0m')
+    end
   end
 
   it 'enables me to create Operations machine and Operation-Associations' do

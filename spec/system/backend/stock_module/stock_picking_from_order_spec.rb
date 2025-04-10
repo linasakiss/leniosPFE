@@ -46,7 +46,12 @@ RSpec.describe 'StockPickingsFromOrder', type: :system, js: true do
     all("select[name*='product_id']")[1].select @products[1].name
     all("input[name*='quantity']")[1].fill_in(with: 1000)
     click_on 'commit'
-    visit order_path(order)
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit order_path(order)
+    end
     click_link 'precision_manufacturing'
     expect(page).to have_text('Le prélèvement de stock a été créé avec succès')
 
@@ -108,7 +113,12 @@ RSpec.describe 'StockPickingsFromOrder', type: :system, js: true do
     all("input[name*='quantity']")[1].fill_in(with: 1000)
     click_on 'commit'
 
-    visit order_path(order)
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit order_path(order)
+    end
     click_link 'precision_manufacturing'
     expect(page).to have_text('Le prélèvement de stock a été créé avec succès')
     visit order_path(order)
@@ -139,7 +149,12 @@ RSpec.describe 'StockPickingsFromOrder', type: :system, js: true do
     all("input[name*='quantity']")[1].fill_in(with: 1000)
     click_on 'commit'
 
-    visit order_path(order)
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit order_path(order)
+    end
     first(:link, 'Prélèvement de stock').click
     expect(page).to have_text('Le prélèvement de stock a été créé avec succès')
     expect(page).to have_link('Prélèvement de stock')
@@ -171,7 +186,12 @@ RSpec.describe 'StockPickingsFromOrder', type: :system, js: true do
       expect(page).to have_text('0.0 / 3411.0')
       expect(page).to have_text('Non spécifié')
     end
-    visit order_path(order)
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit order_path(order)
+    end
     first(:link, 'Prélèvement de stock').click
     expect(page).to have_text('Le prélèvement de stock a été créé avec succès')
     expect(page).to have_css('i.material-icons', text: 'check', count: 2)

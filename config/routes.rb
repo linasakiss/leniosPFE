@@ -696,6 +696,7 @@ Rails.application.routes.draw do
         end
 
         member do
+          get 'workorder_list_action', to: 'workorders#workorder_list_action'
           get 'new_production_modal', format: :js
           get 'schedule_workorder'
           get 'history_workorder'

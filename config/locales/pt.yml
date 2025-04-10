@@ -561,6 +561,7 @@ pt:
         type: Tipo
         unit: Unidade
       workorder:
+        actions: Actions
         client: Cliente
         cost: do custo
         due_date: data de vencimento
@@ -1759,6 +1760,7 @@ pt:
         no_movement_warehouse: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
         no_production: " Nenhuma produção é registrada para este item"
         panel_heading: Últimas produções
+        process_title: Planeamento do processo/Nomenclatura
         production_list: Lista de todas as produções
         tabs:
           information: Em formação
@@ -2706,6 +2708,9 @@ pt:
         Terms_of_service: Termos de uso
         apply_for_bivision: Aplicar para usar
         bivision_power: Seus primeiros passos para a Indústria 4.0
+  globals:
+    select_area: Selecionar zona
+    select_status: Selecionar o estado
   import_downtime_issues:
     title: Title
   importers:
@@ -3496,6 +3501,12 @@ pt:
         iteration_number: Número de iteração
         next: Seguinte
         no_iterations_yet: Ainda não há iterações
+      workorder_list_action:
+        choose_collaborator: Choose collaborator
+        choose_machine: Choose machine
+        launch: Launch
+        to_production: To production
+        to_waiting: To waiting
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
@@ -3940,7 +3951,6 @@ pt:
     stock_admin: Inventário do administrador
     supply: Fornecer
   scale_weight: Peso da balança
-  select_status: Selecionar o estado
   shared:
     change_password:
       change_later: Alterar mais tarde

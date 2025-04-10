@@ -24,75 +24,33 @@
           </div>
         </div>
       </div>
-      <div id="product-structure" class="col s12 panel-body">
-        <% if user_has_role_admin? %>
-          <div class="col s12">
-            <%= turbo_frame_tag "new_bom-#{@product.id}", data: { controller: 'navigate' } do %>
-              <div class="panel mt-1 p-2 grid grid-cols-2 justify-between">
-                <% @bom = @product.default_bom || @product.boms.undeleted_bom.first if @bom.nil? %>
-                <div>
-                  <%= select_tag 'bom_id', options_from_collection_for_select(@product.boms.undeleted_bom.order(:created_at), :id, :name, @bom&.id ), prompt: false, class: 'browser-default', data: { action: 'change->navigate#to', url: products_navigator_path(@product), param_key: 'bom_id' } if @product.boms.undeleted_bom.any?%>
-                  <br/>
-                  <%= link_to icon('add', 'vertical-mid-align') + t('.new_bom'), new_product_bom_path(@product, origin: :overview), class: 'ml-1 btn btn-small light-green waves-effect waves-light ', id: "new_bom", 'data-turbo-frame': "new_bom-#{@product.id}" %>
-                </div>
-                <% if @bom %>
-                  <div class="col s12">
-                    <div class="flex right">
-                      <div class="status <%= @bom&.status %>"><%= t("activerecord.attributes.bom.status.#{@bom&.status}") %></div>
-                      <div>
-                        <a class="ml-4 dropdown-trigger cursor-pointer" href="#" data-target="dropdown-menu" >
-                          <i class="material-icons ">more_vert</i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  <ul id="dropdown-menu" class="dropdown-content bg-white !w-auto z-10 dropdown-menu-hidden divide-y whitespace-nowrap">
-                    <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.edit'), edit_product_bom_path(@product, @bom), 'data-turbo-frame': "new_bom-#{@product.id}" %> </li>
-                    <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"> <%= link_to t('.delete'), product_bom_path(@product, @bom), method: :delete, data: { confirm: t('.confirm_delete') } %> </li>
-                    <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.history_associations'), history_associations_product_path(@product.id) %></li>
-                    <li class="hover:bg-gray-100 overflow-hidden whitespace-nowrap"><%= link_to t('.deleted_associations'), deleted_items_associations_url(@product, @bom) %> </li>
-                  </ul>
-                <% end %>
-              </div>
-              <%= turbo_frame_tag "new" do %>
-                <div id="new-bom" class="col s12">
-                  <div class="panel-body">
-                    <%= render '/backend/boms/bom', bom: @bom if @bom %>
+      <%= turbo_frame_tag "new_in_place" do %>
+        <div id="test3" class="col s12 panel-body">
+          <%= render 'backend/products/partials/stock', product: @product %>
+          <div class="panel">
+            <div class="panel-heading">
+              <h4><%= t('.latest_transaction') %></h4>
+            </div>
+            <div class="panel-body">
+              <% if @transactions&.any? %>
+                <table class="highlight responsive-table">
+                  <%= render 'backend/transactions/header', show_warehouse: true %>
+                  <tbody>
+                    <%= render partial: 'backend/transactions/transaction', collection: @transactions, locals: { show_warehouse: true } %>
+                  </tbody>
+                </table>
+                <br>
+              <% else %>
+                <div class="row">
+                  <div class="col s12 center-align">
+                    <%= t('.no_movement_warehouse')%>
                   </div>
                 </div>
               <% end %>
-            <% end %>
-          </div>
-        <% end %>
-      </div>
-    <%= turbo_frame_tag "new_in_place" do %>
-      <div id="test3" class="col s12 panel-body">
-        <%= render 'backend/products/partials/stock', product: @product %>
-        <div class="panel">
-          <div class="panel-heading">
-            <h4><%= t('.latest_transaction') %></h4>
-          </div>
-          <div class="panel-body">
-            <% if @transactions&.any? %>
-              <table class="highlight responsive-table">
-                <%= render 'backend/transactions/header', show_warehouse: true %>
-                <tbody>
-                  <%= render partial: 'backend/transactions/transaction', collection: @transactions, locals: { show_warehouse: true } %>
-                </tbody>
-              </table>
-              <br>
-            <% else %>
-              <div class="row">
-                <div class="col s12 center-align">
-                  <%= t('.no_movement_warehouse')%>
-                </div>
-              </div>
-            <% end %>
+            </div>
           </div>
         </div>
-      </div>
-    <% end %>
-
+      <% end %>
       <div id="test4" class="col s12 panel-body">
         <div class="panel">
           <div class="panel-heading">
@@ -121,6 +79,70 @@
           </div>
         </div>
       </div>
+      <div id="product-structure" class="col s12">
+        <div class="panel mt-0 p-2 justify-between relative">
+          <div class="panel-heading">
+            <h4><%= t('backend.products.product_overview.process_title') %></h4>
+          </div>
+          <div class="panel-body">
+            <%= turbo_frame_tag "new_bom-#{@product.id}", data: { controller: 'navigate' } do %>
+              <% if user_has_role_admin? %>
+                <% @bom = @product.default_bom || @product.boms.undeleted_bom.first if @bom.nil? %>
+                <div class ="grid grid-cols-2 gap-2">
+                  <%= select_tag 'bom_id', options_from_collection_for_select(@product.boms.undeleted_bom.order(:created_at), :id, :name, @bom&.id ), prompt: false, class: 'browser-default', data: { action: 'change->navigate#to', url: products_navigator_path(@product), param_key: 'bom_id' } if @product.boms.undeleted_bom.any?%>
+        
+                  <%= link_to icon('add', 'vertical-mid-align') + t('.new_bom'), new_product_bom_path(@product, origin: :overview), class: '!text-white bg-purple-700 hover:bg-purple-800 focus:outline-none focus:ring-4 focus:ring-purple-300 font-medium rounded-full text-sm px-5 py-2.5 text-center mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900 w-fit', id: "new_bom", 'data-turbo-frame': "new_bom-#{@product.id}" %>
+                </div>
+                <% if @bom %>
+                
+                  <div class="absolute right-2 top-2 flex flex-wrap">
+                    <div class="status <%= @bom&.status %>">
+                      <%= t("activerecord.attributes.bom.status.#{@bom&.status}") %>
+                    </div>
+
+                    <%= component :dropdown,
+                        css_class: 'relative inline-block text-left group z-40 ml-4',
+                        trigger_css_class: 'cursor-pointer',
+                        trigger_content: '',
+                        icon: 'more_vert',
+                        position: 'right' do %>
+                      <%= link_to t('backend.products.product_overview.edit'),
+                          edit_product_bom_path(@product, @bom),
+                          'data-turbo-frame': "new_bom-#{@product.id}",
+                          class: "block hover:bg-gray-100 overflow-hidden whitespace-nowrap px-4 py-2",
+                          role: "menuitem" %>
+                      <%= link_to t('backend.products.product_overview.delete'),
+                        product_bom_path(@product, @bom),
+                        method: :delete,
+                        data: { confirm: t('backend.products.product_overview.confirm_delete') },
+                        class: "block hover:bg-gray-100 overflow-hidden whitespace-nowrap px-4 py-2 !text-red-600",
+                        role: "menuitem" %>
+                        </hr class="border border-t-violet-100">
+                      <%= link_to t('backend.products.product_overview.history_associations'),
+                        history_associations_product_path(@product.id),
+                        class: "block hover:bg-gray-100 overflow-hidden whitespace-nowrap px-4 py-2",
+                        role: "menuitem" %>
+                      <%= link_to t('backend.products.product_overview.deleted_associations'),
+                        deleted_items_associations_url(@product, @bom),
+                        class: "block hover:bg-gray-100 overflow-hidden whitespace-nowrap px-4 py-2" %>
+                    <% end %>
+                  </div>
+                <% end %>
+              
+              <% end %>
+            
+          
+              <%= turbo_frame_tag "new" do %>
+                <div id="new-bom" class="col s12">
+
+                  <%= render '/backend/boms/bom', bom: @bom if @bom %>
+                </div>
+              <% end %>
+            <% end %> 
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>

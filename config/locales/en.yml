@@ -561,6 +561,7 @@ en:
         type: Type
         unit: Unity
       workorder:
+        actions: Actions
         client: Client
         cost: Cost
         due_date: Due date
@@ -2706,6 +2707,9 @@ en:
         Terms_of_service: Terms of use
         apply_for_bivision: Apply to use
         bivision_power: Your first steps towards Industry 4.0
+  globals:
+    select_area: Choose Area
+    select_status: Choose Status
   import_downtime_issues:
     title: Title
   importers:
@@ -3496,6 +3500,12 @@ en:
         iteration_number: Iteration number
         next: Next
         no_iterations_yet: No iterations yet
+      workorder_list_action:
+        choose_collaborator: Choose collaborator
+        choose_machine: Choose machine
+        launch: Launch
+        to_production: To production
+        to_waiting: Pending
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
@@ -3940,7 +3950,6 @@ en:
     stock_admin: Admin Inventory
     supply: Supply
   scale_weight: Scale weight
-  select_status: Select status
   shared:
     change_password:
       change_later: Change later

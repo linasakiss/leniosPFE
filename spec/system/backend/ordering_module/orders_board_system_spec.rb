@@ -29,8 +29,9 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       click_on 'commit'
     end
 
-    sign_in @user
-
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
     # Expectations by first order
     expect(page).to have_text('Commande a été ajoutée avec succès')
 
@@ -53,7 +54,9 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     # Second Order
 
     visit new_order_path
-    sign_in @user
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
 
     select @customers[1].name, from: 'order[customer_id]'
     select @order_user.full_name, from: 'order[ordered_by_id]'
@@ -64,13 +67,16 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     within '.actions' do
       click_on 'commit'
     end
-    sign_in @user
-
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
     # Expectations by second Order
     expect(page).to have_text('Commande a été ajoutée avec succès')
 
     visit board_orders_path
-    sign_in @user
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
 
     within '.pending-cards' do
       Apartment::Tenant.switch!(@current_company.subdomain)
@@ -92,8 +98,13 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     @order = seed_order(@customers[0])
 
     visit board_orders_path
-
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
     click_on(class: "extend-order-#{@order.id}")
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
     click_on 'edit'
     sleep(3)
     expect(page.current_path).to eq edit_order_path(@order)
@@ -104,124 +115,177 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     2.times { @orders << seed_order(@customers[0]) }
 
     visit board_orders_path
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
 
-    within '.pending-cards' do
+    sleep 0.8
+    scroll_to(find('.pending-cards'), align: :top)
+    within find('.pending-cards') do
       expect(page).to have_text(@customers[0].name)
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_css(".card-#{@orders[1].id}")
     end
 
-    within '.production-cards' do
+    sleep 0.8
+    scroll_to(find('.production-cards'), align: :top)
+    within find('.production-cards') do
       expect(page).to have_no_css('.card')
     end
 
     Capybara.page.current_window.resize_to(600, 1120)
 
-    within ".card-#{@orders[0].id}" do
+    sleep 0.8
+    scroll_to(".card-#{@orders[0].id}", align: :top)
+    within find(".card-#{@orders[0].id}") do
       click_on 'arrow_forward'
     end
 
-    within '.production-cards' do
+    sleep 0.8
+    scroll_to(find('.production-cards'), align: :top)
+    within find('.production-cards') do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within ".card-#{@orders[0].id}" do
+    sleep 0.8
+    scroll_to(find(".card-#{@orders[0].id}"), align: :top)
+    within find(".card-#{@orders[0].id}") do
       click_on 'arrow_forward'
     end
 
-    within '.stocked-cards' do
+    sleep 0.8
+    scroll_to(find('.stocked-cards'), align: :top)
+    within find('.stocked-cards') do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.production-cards' do
+    sleep 0.8
+    scroll_to(find('.production-cards'), align: :top)
+    within find('.production-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within ".card-#{@orders[0].id}" do
+    sleep 0.8
+    scroll_to(find(".card-#{@orders[0].id}"), align: :top)
+    within find(".card-#{@orders[0].id}") do
       click_on 'arrow_forward'
     end
 
-    within '.delivered-cards' do
+    sleep 0.8
+    scroll_to(find('.delivered-cards'), align: :top)
+    within find('.delivered-cards') do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.stocked-cards' do
+    sleep 0.8
+    scroll_to(find('.stocked-cards'), align: :top)
+    within find('.stocked-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.production-cards' do
+    sleep 0.8
+    scroll_to(find('.production-cards'), align: :top)
+    within find('.production-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within ".card-#{@orders[0].id}" do
+    sleep 0.8
+    scroll_to(find(".card-#{@orders[0].id}"), align: :top)
+    within find(".card-#{@orders[0].id}") do
       click_on 'home'
     end
 
-    within '.delivered-cards' do
+    sleep 0.8
+    scroll_to(find('.delivered-cards'), align: :top)
+    within find('.delivered-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.stocked-cards' do
+    sleep 0.8
+    scroll_to(find('.stocked-cards'), align: :top)
+    within find('.stocked-cards') do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.production-cards' do
+    sleep 0.8
+    scroll_to(find('.production-cards'), align: :top)
+    within find('.production-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within ".card-#{@orders[0].id}" do
+    sleep 0.8
+    scroll_to(find(".card-#{@orders[0].id}"), align: :top)
+    within find(".card-#{@orders[0].id}") do
       click_on 'settings_applications'
     end
 
-    within '.delivered-cards' do
+    sleep 0.8
+    scroll_to(find('.delivered-cards'), align: :top)
+    within find('.delivered-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.stocked-cards' do
+    sleep 0.8
+    scroll_to(find('.stocked-cards'), align: :top)
+    within find('.stocked-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.production-cards' do
+    sleep 0.8
+    scroll_to(find('.production-cards'), align: :top)
+    within find('.production-cards') do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.pending-cards' do
+    sleep 0.8
+    scroll_to(find('.pending-cards'), align: :top)
+    within find('.pending-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_css(".card-#{@orders[1].id}")
     end
 
-    within ".card-#{@orders[0].id}" do
+    sleep 0.8
+    scroll_to(find(".card-#{@orders[0].id}"), align: :top)
+    within find(".card-#{@orders[0].id}") do
       click_on 'access_time'
     end
 
-    within '.delivered-cards' do
+    sleep 0.8
+    scroll_to(find('.delivered-cards'), align: :top)
+    within find('.delivered-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.stocked-cards' do
+    sleep 0.8
+    scroll_to(find('.stocked-cards'), align: :top)
+    within find('.stocked-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.production-cards' do
+    sleep 0.8
+    scroll_to(find('.production-cards'), align: :top)
+    within find('.production-cards') do
       expect(page).to have_no_css(".card-#{@orders[0].id}")
       expect(page).to have_no_css(".card-#{@orders[1].id}")
     end
 
-    within '.pending-cards' do
+    sleep 0.8
+    scroll_to(find('.pending-cards'), align: :top)
+    within find('.pending-cards') do
       expect(page).to have_css(".card-#{@orders[0].id}")
       expect(page).to have_css(".card-#{@orders[1].id}")
     end

@@ -1,7 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration]
+    before_action :set_workorder, only: %i[workorder_list_action auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration]
 
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
@@ -11,12 +11,18 @@ module Manufacturing
     end
 
     def index
+      if params[:set_production_board_display]
+        current_user.update(production_board_display: params[:set_production_board_display])
+      elsif current_user.production_board_display == 'board'
+        redirect_to production_board_path
+      end
+
       workorders = Workorder.includes(:product, :machine, order: :customer)
-      filters = params[:status].present? ? params : { search: params[:search] }
+      filters = params
 
-      @open_internal_workorders = workorders.internal.filtred_params(filters).paginate(page: params[:page], per_page: 10)
+      @open_internal_workorders = workorders.internal.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 25)
 
-      @open_external_workorders = workorders.external.filtred_params(filters).paginate(page: params[:page], per_page: 10)
+      @open_external_workorders = workorders.external.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 25)
     end
 
     def production_operator_scanner
@@ -79,6 +85,13 @@ module Manufacturing
       redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder)
     end
 
+    def workorder_list_action
+      @users = User.undeleted_user.with_any_role(:production, :production_admin)
+      @machines = Machine.undeleted_machine.order(:sort)
+      @operation_machines = @machines
+      @default_bom = @workorder.product.default_bom
+    end
+
     def deleted_workorders
       @deleted_workorders = PaperTrail::Version.where(item_type: 'Workorder', event: 'destroy')
       @workorders = @deleted_workorders.map(&:reify)
@@ -112,6 +125,12 @@ module Manufacturing
 
     def production_board
       return redirect_to operator_page_path if current_user.has_role? :production
+
+      if params[:set_production_board_display]
+        current_user.update(production_board_display: params[:set_production_board_display])
+      elsif current_user.production_board_display == 'list'
+        redirect_to workorders_path
+      end
 
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
 

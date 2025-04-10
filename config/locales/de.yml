@@ -561,6 +561,7 @@ de:
         type: Type
         unit: Einheit
       workorder:
+        actions: Actions
         client: Client
         cost: Kosten
         due_date: Fälligkeitsdatum
@@ -2706,6 +2707,9 @@ de:
         Terms_of_service: Nutzungsbedingungen
         apply_for_bivision: Senden Sie eine Anfrage, um die Platfrom zu nutzen
         bivision_power: Demonstrieren Sie Ihre Innovationskraft und digitales Management.
+  globals:
+    select_area: Zone Auswählen
+    select_status: Status Auswählen
   import_downtime_issues:
     title: Title
   importers:
@@ -3496,6 +3500,12 @@ de:
         iteration_number: Iterationszahls
         next: Nächste
         no_iterations_yet: Noch keine Iterationen
+      workorder_list_action:
+        choose_collaborator: Choose collaborator
+        choose_machine: Choose machine
+        launch: Launch
+        to_production: To production
+        to_waiting: To waiting
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
@@ -3940,7 +3950,6 @@ de:
     stock_admin: Verwaltung der Läger
     supply: Einkauf
   scale_weight: Gewicht der Waage
-  select_status: Status auswählen
   shared:
     change_password:
       change_later: Später ändern
