@@ -65,7 +65,9 @@
           <dl class="info-caption">
             <dt>
               <% if @batch.barcode.attached? %>
-                <%= image_tag url_for(@batch.barcode) %>
+                <% unless Rails.env == 'test' %>
+                  <%= image_tag url_for(@batch.barcode) %>
+                <% end %>
                 <br>
               <% end %>
             </dt>

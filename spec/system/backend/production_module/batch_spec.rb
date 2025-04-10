@@ -12,10 +12,10 @@ RSpec.describe 'Batch management ', type: :system, js: true do
   end
 
   it 'Add batch' do
-    sign_in @user
     Apartment::Tenant.switch!(@current_company.subdomain)
     visit production_board_path(@workorder)
-
+    sign_in @user
+    sleep(1)
     click_on 'airplay'
     click_on 'play_arrow'
     click_on 'add'
@@ -25,11 +25,11 @@ RSpec.describe 'Batch management ', type: :system, js: true do
   end
 
   it 'enable to see history batch' do
-    sign_in @user
     Apartment::Tenant.switch!(@current_company.subdomain)
     seed_batch
 
     visit batches_path
+    sign_in @user
 
     click_on 'history'
 

@@ -126,7 +126,7 @@ describe '/api/v1/workorders', type: :request do
         expect(@workorder.status).to eq('completed')
         expect(@workorder.quantity).to eq(@workorder.produced_quantity)
         expect(@workorder.machine_id).to eq(nil)
-        expect(JSON.parse(response.body)).to eq(true)
+        expect(JSON.parse(response.body)).to eq(api_json_fixture('closed_workorder'))
         expect(response).to have_http_status(:ok)
       end
     end

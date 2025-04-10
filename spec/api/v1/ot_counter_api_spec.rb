@@ -715,15 +715,15 @@ describe '/api/v1/ot_counter', type: :request do
       ot_count_client = ::OT::ProcessOtCounter.new(@current_company.subdomain, @machine.id)
       ot_count_client.call if @machine.connected == true
       Apartment::Tenant.switch!(@current_company.subdomain)
-      expect(Production.count).to eq(3)
+      expect(Production.count).to eq(4)
 
-      expect(Production.first.quantity).to eq(35)
+      expect(Production.first.quantity).to eq(5.0)
       expect(Production.first.shift_id).to eq(1)
 
-      expect(Production.second.quantity).to eq(20)
-      expect(Production.second.shift_id).to eq(2)
+      expect(Production.second.quantity).to eq(30.0)
+      expect(Production.second.shift_id).to eq(1)
 
-      expect(Production.last.quantity).to eq(70)
+      expect(Production.last.quantity).to eq(70.0)
       expect(Production.last.shift_id).to eq(3)
     end
 

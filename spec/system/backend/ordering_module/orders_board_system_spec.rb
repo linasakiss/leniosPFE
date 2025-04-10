@@ -78,6 +78,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
       sign_in @user
     end
 
+    sleep(1)
     within '.pending-cards' do
       Apartment::Tenant.switch!(@current_company.subdomain)
       expect(Order.last.customer.name).to eq(@customers[1].name)
@@ -98,9 +99,12 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     @order = seed_order(@customers[0])
 
     visit board_orders_path
+
+    sleep(1)
     unless page.has_selector?('nav .user-profile', visible: true)
       sign_in @user
     end
+
     click_on(class: "extend-order-#{@order.id}")
     unless page.has_selector?('nav .user-profile', visible: true)
       sign_in @user

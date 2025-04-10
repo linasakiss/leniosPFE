@@ -1,0 +1,20 @@
+{
+  "id": <%= @workorder.id.to_json %>,
+  "user_id": <%= @workorder.user.id.to_json %>,
+  "machine_ref": <%= nil.to_json %>,
+  "quantity": <%= @workorder.quantity.to_json %>,
+  "duedate": <%= @workorder.order.duedate.to_json %>,
+  "name": <%= @workorder.order.note.to_json %>,
+  "number": <%= @workorder.number.to_json %>,
+  "planned_finish_datetime": <%= @workorder.planned_finish_datetime.to_json %>,
+  "produced_quantity": <%= @workorder.produced_quantity.to_json %>,
+  "product_name": <%= @workorder.product.name.to_json %>,
+  "product_ref": <%= @workorder.product.reference.to_json %>,
+  "order_ref": <%= @workorder.order.reference.to_json %>,
+  "status": <%= @workorder.status.to_json %>,
+  "reference": <%= @workorder.reference.to_json %>,
+  "conforming_consumed_article": <%= nil.to_json %>,
+  "wastes": <%= nil.to_json %>,
+  "operating_time": <%= nil.to_json %>,
+  "downtimes": <%= nil.to_json %>
+}

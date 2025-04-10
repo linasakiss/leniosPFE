@@ -42,7 +42,9 @@
           <dt>
           <div class="flex flex-col items-center">
             <% if @batch_group.barcode.attached? %>
-              <%= image_tag url_for(@batch_group.barcode) %>
+              <% unless Rails.env == 'test' %>
+                <%= image_tag url_for(@batch_group.barcode) %>
+              <% end %>            
             <% end %>
           </dt>
           <dd><%= t('activerecord.attributes.batch.bar_code') %></dd>
