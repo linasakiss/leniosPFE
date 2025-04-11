@@ -244,7 +244,7 @@ module Manufacturing
       referer = URI.parse(request.referer || '')
 
       if referer.path == '/workorders' || referer.query&.include?('set_production_board_display=list')
-        redirect_to production_board_path
+        redirect_to production_board_path(status: params[:status], area_id: params[:area_id])
       else
         redirect_to operator_view_path
       end

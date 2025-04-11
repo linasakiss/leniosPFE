@@ -14,7 +14,7 @@ module Manufacturing
       if params[:set_production_board_display]
         current_user.update(production_board_display: params[:set_production_board_display])
       elsif current_user.production_board_display == 'board'
-        redirect_to production_board_path
+        redirect_to production_board_path(status: params[:status], area_id: params[:area_id])
       end
 
       workorders = Workorder.includes(:product, :machine, order: :customer)
@@ -129,7 +129,7 @@ module Manufacturing
       if params[:set_production_board_display]
         current_user.update(production_board_display: params[:set_production_board_display])
       elsif current_user.production_board_display == 'list'
-        redirect_to workorders_path
+        redirect_to workorders_path(status: params[:status], area_id: params[:area_id])
       end
 
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
@@ -243,7 +243,7 @@ module Manufacturing
       respond_to do |format|
         format.html do
           if workorder_params[:machine_id].empty?
-            redirect_to production_board_path, alert: t('.select_machine_to_start_production')
+            redirect_to production_board_path(status: params[:status], area_id: params[:area_id]), alert: t('.select_machine_to_start_production')
           else
             @workorder.update(workorder_params)
             unless params[:origin] == 'operator_view'
@@ -254,7 +254,7 @@ module Manufacturing
             if params[:origin] == 'operator_view'
               redirect_to operator_view_path(workorder_params[:machine_id])
             else
-              redirect_to production_board_path
+              redirect_to production_board_path(status: params[:status], area_id: params[:area_id])
             end
           end
         end
@@ -383,14 +383,15 @@ module Manufacturing
     end
 
     def set_workorder_to_waiting
-      return redirect_to production_board_path unless @workorder.machine
+      return redirect_to production_board_path(status: params[:status], area_id: params[:area_id]) unless @workorder.machine
 
       if @workorder.production?
         @workorder.stopping!
       else
         @workorder.to_pending!
       end
-      redirect_to production_board_path
+
+      redirect_to production_board_path(status: params[:status], area_id: params[:area_id])
     end
 
     def duplicate
