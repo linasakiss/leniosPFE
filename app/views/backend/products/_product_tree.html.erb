@@ -13,7 +13,7 @@
     <li class="tree-li mb-28">
       <%= render 'backend/products/product_card', product: @product, bom: bom %>
       <ul class="tree-ul">
-        <% @bom.associations.order(created_at: :asc).includes(:component).each do |association| %>
+        <% @bom.associations.order(created_at: :asc).includes(component: [:operations, picture_attachment: :blob]).each do |association| %>
           <li class="tree-li">
             <%= render 'backend/products/product_component', association: association %>
           </li>

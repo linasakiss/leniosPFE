@@ -204,7 +204,7 @@ class Product < ApplicationRecord
   def components_total_price
     total = 0
     begin
-      default_bom.associations.each do |association|
+      default_bom.associations.includes(:component).find_each do |association|
         total += association.component.try(:buy_price) * association.proportion
       end
       total.round(3)

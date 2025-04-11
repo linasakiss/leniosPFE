@@ -14,12 +14,14 @@
     <% if show_warehouse %>
       <td> <%= transaction.warehouse.try(:name) %> </td>
     <% end %>
-    <% CustomProperty.where(related_model: 'Transaction').each do |custom_property| %>
-    <% if transaction.custom_properties.blank? || transaction.custom_properties[custom_property.internal_name].blank? %>
-      <td><%= 'N/A' %></td>
-    <% else %>
-      <td><%= transaction.custom_properties[custom_property.internal_name] %></td>
-    <% end %>
+    <% if CustomProperty.where(related_model: 'Transaction').any? %>
+      <% CustomProperty.where(related_model: 'Transaction').each do |custom_property| %>
+        <% if transaction.custom_properties.blank? || transaction.custom_properties[custom_property.internal_name].blank? %>
+          <td><%= 'N/A' %></td>
+        <% else %>
+          <td><%= transaction.custom_properties[custom_property.internal_name] %></td>
+        <% end %>
+      <% end %>
     <% end %>
     <td>
       <% if transaction.warehouse %>
@@ -47,7 +49,7 @@
                 <span><%= t('.history') %></span>
               <% end %>
             </li>
-            <% if QualityCheck.where(checkable: transaction, assigned: true).present? %>
+            <% if transaction.quality_checks.where(assigned: true).any? %>
               <li>
                 <%= link_to quality_check_warehouse_warehouse_transactions_path(transaction_id: transaction.id, warehouse_id: transaction.warehouse.id), class: "flex items-center" do %>
                   <i class="material-icons text-orange-500">fact_check</i>

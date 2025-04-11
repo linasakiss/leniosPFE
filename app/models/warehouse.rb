@@ -49,7 +49,7 @@ class Warehouse < ApplicationRecord
   end
 
   def self.without_parent
-    all.includes(:warehouse_areas).reject { |warehouse| warehouse.warehouse_areas.any? }
+    Warehouse.left_joins(:warehouse_areas).where(warehouse_areas: { id: nil })
   end
 
   def validate_payload(product_params)

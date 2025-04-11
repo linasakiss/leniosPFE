@@ -33,10 +33,9 @@ module Backend
     end
 
     def show
-      @pure_product = Product.find(params[:id])
       @association = Association.new
       @production = @product.productions.new
-      @productions = @product.productions.last(20)
+      @productions = @product.productions.includes(:user, :machine, order: :customer).last(20)
       @transactions = @product.transactions.includes(:quality_checks, :batch, :transactorable, :order, :delivery_note, :warehouse).last(20).reverse
     end
 
