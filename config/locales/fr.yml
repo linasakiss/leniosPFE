@@ -583,6 +583,12 @@ fr:
         status: Status
         total:
           cost: Coût
+        type_status:
+          completed: Terminée
+          paused: Pause
+          pending: Attente
+          production: Production
+          stopping: Arrêt
       workorders:
         count: Décompte des ordres de fabrication
         status: Statut

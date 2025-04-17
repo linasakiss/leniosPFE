@@ -583,6 +583,12 @@ pt:
         status: Status
         total:
           cost: do custo
+        type_status:
+          completed: Concluído
+          paused: Pausado
+          pending: Aguardando
+          production: Produção
+          stopping: Parando
       workorders:
         count: Contagem de ordens de trabalho
         status: Status

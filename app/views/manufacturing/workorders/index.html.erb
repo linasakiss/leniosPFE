@@ -15,7 +15,7 @@
         <div class="flex justify-center space-x-4 mb-0">
             <%= form_with url: workorders_path, method: :get, local: true, class: "flex items-center space-x-4", id: "filter-form" do |form| %>
                 <%= form.select :status, 
-                    options_for_select(Workorder.statuses.except("paused").keys.map { |status| [t("workorder.statuses.#{status}"), status] }, params[:status]),
+                    options_for_select(Workorder.statuses.except("paused").keys.map { |status| [t("activerecord.attributes.workorder.type_status.#{status}"), status] }, params[:status]),
                     { prompt: t('globals.select_status') },
                     class: "px-4 py-2 rounded-lg bg-gray-200 text-gray-600",
                     onchange: "this.form.submit();" %>
@@ -37,7 +37,7 @@
             <%= link_to workorders_path({ tab: (tab == 'internal' ? nil : tab) }.merge(filter_params)), 
       class: "px-6 py-3 ml-4 rounded-lg text-sm font-medium transition-all duration-200 #{current_tab == tab ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600 hover:bg-blue-50 hover:text-blue-600'}" do %>
             <div class="flex items-center space-x-2">
-                <span><%= t(tab) %></span>
+                <span class="<%= 'text-white' if current_tab == tab %>"><%= t(tab) %></span>
                 <span class="bg-blue-500 text-white rounded-full px-3 py-1 text-xs font-semibold">
                     <%= count %>
                 </span>

@@ -583,6 +583,12 @@ en:
         status: Status
         total:
           cost: Cost
+        type_status:
+          completed: Completed
+          paused: Paused
+          pending: Pending
+          production: Production
+          stopping: Stopping
       workorders:
         count: Workorders Count
         status: Status
