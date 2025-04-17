@@ -3669,6 +3669,7 @@ de:
         add_delivery_note: Lieferschein hinzufügen
         add_production: Produktionsbericht hinzufügen
         articles: Artikel
+        blue_light_notice: Das markierte Material ist halbfertig
         consumed_articles: Verbrauchte Artikel
         create_all_stock_pickings: Alle Kommissionen anlegen
         create_stock_picking: Stockpicking erstellen

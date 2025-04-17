@@ -3669,6 +3669,7 @@ pt:
         add_delivery_note: Adicionar uma nota de entrega
         add_production: Adicionar produção
         articles: Itens
+        blue_light_notice: O material destacado é semiacabado
         consumed_articles: Artigos consumidos
         create_all_stock_pickings: Criar todas as escolhas de stock
         create_stock_picking: Criar seleção de acções

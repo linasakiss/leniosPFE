@@ -3669,6 +3669,7 @@ en:
         add_delivery_note: Add a delivery note
         add_production: Add Production
         articles: Items
+        blue_light_notice: The highlighted material is semi-finished
         consumed_articles: Consumed articles
         create_all_stock_pickings: Create all stock pickings
         create_stock_picking: Create stock picking

@@ -3669,6 +3669,7 @@ fr:
         add_delivery_note: Ajouter Un bon de livraison
         add_production: Ajouter une Production
         articles: Articles
+        blue_light_notice: Le matériau surligné est semi-fini
         consumed_articles: Articles consommés
         create_all_stock_pickings: Créer tous les prélèvements de stocks
         create_stock_picking: Prélèvement de stock

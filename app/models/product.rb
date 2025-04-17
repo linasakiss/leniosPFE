@@ -314,4 +314,8 @@ class Product < ApplicationRecord
       end
     end
   end
+
+  def semi_finished?
+    default_bom.associations.any?
+  end
 end

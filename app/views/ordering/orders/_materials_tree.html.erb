@@ -1,0 +1,16 @@
+<% materials.each do |component| %>
+  <tr>
+    <td style="padding-left: <%= (level * 20).to_s %>px; <%= component_style(component) %>">
+      <% if level > 0 %>
+        <%= '└ ' %>
+      <% end %>
+      <%= component[:name] %>
+    </td>
+    <td><%= component[:quantity] %></td>
+  </tr>
+
+  <% if component[:children].any? %>
+    <%= render 'materials_tree', materials: component[:children], level: level + 1 %>
+  <% end %>
+
+<% end %>
