@@ -14,8 +14,7 @@ module OT
       raise 'machine_not_found' unless @machine
 
       @last_production = Production.where(machine_id: @machine_id).order(date: :asc).last
-      @last_downtime = Downtime.where(machine_id: @machine_id).where.not(status: :micro).order(end_datetime: :asc).last
-      # @last_micro_downtime = Downtime.where(machine_id: @machine_id, status: :micro).order(end_datetime: :asc).last
+      @last_downtime = Downtime.where(machine_id: @machine_id).order(end_datetime: :asc).last
       @last_production_counter = @last_production&.good_parts_last_counter_value || 0
       @last_production_defective_quantity = @last_production&.bad_parts_last_counter_value || 0
       @all_parts_quantity = @last_production&.total_qty || 0
@@ -144,10 +143,7 @@ module OT
       else
         @last_downtime_date = Time.zone.parse(@good_parts_data[1]['_time'])
         @last_downtime_duration = time_diff
-        # check to create downtime or micro
-        is_micro = @machine.micro_downtime_threshold_in_hours && @machine.micro_downtime_threshold_in_hours > time_diff
-        @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(@good_parts_data[1]['_time']), machine_id: @good_parts_data[1]['machine_id'], status: :open,
-                                         micro: is_micro, shift_id: current_shift)
+        @last_downtime = Downtime.create(duration: time_diff, end_datetime: Time.zone.parse(@good_parts_data[1]['_time']), machine_id: @good_parts_data[1]['machine_id'], status: :open, shift_id: current_shift)
         speed_point = 0
       end
       update_point_status(sensor, speed_point)
@@ -197,14 +193,11 @@ module OT
       else
         @last_downtime_date = Time.zone.parse(@bad_parts_data[1]['_time'])
         @last_downtime_duration = time_diff
-        # check to create downtime or micro
-        is_micro = @machine.micro_downtime_threshold_in_hours && @machine.micro_downtime_threshold_in_hours > time_diff
         @last_downtime = Downtime.create(
           duration: time_diff,
           end_datetime: Time.zone.parse(@bad_parts_data[1]['_time']),
           machine_id: @bad_parts_data[1]['machine_id'],
           status: :open,
-          micro: is_micro,
           shift_id: current_shift
         )
         speed_point = 0
@@ -236,14 +229,11 @@ module OT
       else
         @last_downtime_date = Time.zone.parse(@all_parts_data[1]['_time'])
         @last_downtime_duration = time_diff
-        # check to create downtime or micro
-        is_micro = @machine.micro_downtime_threshold_in_hours && @machine.micro_downtime_threshold_in_hours > time_diff
         @last_downtime = Downtime.create(
           duration: time_diff,
           end_datetime: Time.zone.parse(@all_parts_data[1]['_time']),
           machine_id: @all_parts_data[1]['machine_id'],
           status: :open,
-          micro: is_micro,
           shift_id: current_shift
         )
         speed_point = 0
@@ -317,10 +307,7 @@ module OT
       if time_diff >= @machine.downtime_threshold_in_hours
         @last_downtime_date = Time.zone.parse(point['_time']) - 1.second
         @last_downtime_duration = time_diff
-        # check to create downtime or micro
-        is_micro = @machine.micro_downtime_threshold_in_hours && @machine.micro_downtime_threshold_in_hours > time_diff
-        @last_downtime = Downtime.create(duration: @last_downtime_duration, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open,
-                                         micro: is_micro, shift_id: @this_shift)
+        @last_downtime = Downtime.create(duration: @last_downtime_duration, end_datetime: @last_downtime_date, machine_id: point['machine_id'], status: :open, shift_id: @this_shift)
 
         # create a production of quantity = counter_diff date = point[date]
         @last_production_date = Time.zone.parse(point['_time'])
@@ -531,14 +518,11 @@ module OT
       # create downtime
       @last_downtime_date = Time.zone.parse(point['_time']) - 1.second
       @last_downtime_duration = time_diff
-      # check to create downtime or micro
-      is_micro = @machine.micro_downtime_threshold_in_hours && @machine.micro_downtime_threshold_in_hours > time_diff
       @last_downtime = Downtime.create(
         duration: @last_downtime_duration,
         end_datetime: @last_downtime_date,
         machine_id: point['machine_id'],
         status: :open,
-        micro: is_micro,
         shift_id: @this_shift
       )
 
@@ -670,14 +654,11 @@ module OT
     def check_counter_diff_zero(point, time_diff)
       if @last_production_date >= @last_downtime_date # last record is a production
         if time_diff >= @machine.downtime_threshold_in_hours # treshhold exceeded
-          # check to create downtime or micro
-          is_micro = @machine.micro_downtime_threshold_in_hours && @machine.micro_downtime_threshold_in_hours > time_diff
           @last_downtime = Downtime.create(
             duration: time_diff,
             end_datetime: Time.zone.parse(point['_time']),
             machine_id: point['machine_id'],
             status: :open,
-            micro: is_micro,
             shift_id: @this_shift
           )
         end
@@ -732,7 +713,6 @@ module OT
 
     def handle_downtime_update(sensor, point, point_value, counter_diff)
       hourly_time_diff = (Time.zone.parse(point['_time']) - @last_downtime_date).to_f / 3600
-      # check to update downtime or micro
       if counter_diff.zero?	# If still a downtime
         @last_downtime_duration = @last_downtime.duration + hourly_time_diff
         @last_downtime_date = Time.zone.parse(point['_time'])
