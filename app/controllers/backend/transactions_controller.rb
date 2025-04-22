@@ -48,21 +48,26 @@ module Backend
 
     def new_in_place
       @transaction = CustomPropertyDecorator.new(Transaction.new)
-      @batches = Batch.available
       @transaction_type = params[:type] || 'in'
-      @products = params[:type] == 'transfert' ? @warehouse.products : Product.all
+
+      @products = if params[:product_id].present?
+                    Product.where(id: params[:product_id])
+                  elsif params[:type] == 'in'
+                    Product.all
+                  else
+                    @warehouse.products
+                  end
+
       @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
-      @warehouses = Warehouse.undeleted_warehouse.without_parent
-      @warehouse_batches = if params[:product_id]
-                             Batch.joins(:transactions).where(product_id: params[:product_id]).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
-                           else
-                             Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
-                           end
+      @warehouse_batches = Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
+      @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
 
       return if params[:batch_id].blank?
 
       @selected_batch = params[:batch_id]
-      @selected_batch_product = Batch.find_by(id: params[:batch_id]).product
+      batch = Batch.find_by(id: params[:batch_id])
+      @selected_batch_product = batch&.product
+      @warehouse_batches = @warehouse_batches.where(product_id: batch&.product)
     end
 
     def new_quality_control
