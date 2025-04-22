@@ -35,15 +35,13 @@ RSpec.describe 'Customize Operator View', type: :system, js: true do
   it 'enable me to have_checked_field add a downtime ' do
     Apartment::Tenant.switch!(@current_company.subdomain)
     @machine_2 = seed_machine(settings: { add_production: false, add_downtime: false, add_chrono_downtime: false, add_downtime_category: false })
-
     visit machines_path
     click_on @machine_2.name
 
     find('#add_downtime_checkbox').click
-    Apartment::Tenant.switch!(@current_company.subdomain)
 
     seed_workorder(machine_id: @machine_2.id, status: 1)
-
+    sleep 0.5
     visit operator_view_path(@machine_2.id)
     expect(page).to have_text('AJOUTER UN ARRÊT')
   end

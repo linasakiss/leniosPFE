@@ -13,12 +13,12 @@ RSpec.describe 'Portal System', type: :system, js: true do
 
   it 'enables me to create a portal' do
     visit '/portals'
-    click_link 'add_circle_outline'
+    find('#new-portal').click
 
     click_button 'commit'
     expect(page).to have_text('Pas de client selectionné')
 
-    click_link 'add_circle_outline'
+    find('#new-portal').click
 
     select @customer.name, from: 'portal[supplier_customer_id]'
     click_button 'commit'
@@ -27,7 +27,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
 
     # #Adding products
     within '.partial_products' do
-      click_link 'add_circle_outline'
+      find('#new-product').click
       select @product.name, from: 'portal_product[product_uuid]'
       click_on "Ajouter l'article au portail"
       expect(page).to have_text(@product.name)
@@ -37,7 +37,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
 
     ## Adding users
     within '.partial_users' do
-      click_link 'add_circle_outline'
+      find('#new-user').click
       fill_in 'portal_user[email]', with: 'portaluser@gmail.com'
       click_on 'Ajouter comme utilisateur à ce portail'
       expect(page).to have_text('portaluser@gmail.com')
@@ -88,7 +88,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
 
   it 'enables me to see history portals' do
     visit '/portals'
-    click_link 'add_circle_outline'
+    find('#new-portal').click
     select @customer.name, from: 'portal[supplier_customer_id]'
     click_button 'commit'
     expect(page).to have_text(@customer.name)
@@ -108,40 +108,40 @@ RSpec.describe 'Portal System', type: :system, js: true do
     @portal = Portal.create(customer_id: customer.id, supplier_id: supplier.id)
     visit '/portals'
 
-    click_link 'add_circle_outline'
+    find('#new-portal').click
     select @customer.name, from: 'portal[supplier_customer_id]'
     fill_in 'portal[minimum_delivery_days]', with: 10
     check('portal_interactive', allow_label_click: true)
     check('portal_show_global_status', allow_label_click: true)
     check('portal_show_stock', allow_label_click: true)
     click_button 'commit'
-
+    sleep 0.5
     visit '/portals'
 
     accept_alert do
-      click_on 'delete'
+      first('.record-delete', visible: true).click
     end
 
-    click_on 'Portails supprimés'
+    find('#deleted-portals').click
     expect(page).to have_text(@customer.name)
     expect(page).to have_text('destroy')
 
     click_on 'history'
 
     expect(page).to have_text('Supprimé')
-    expect(page).to have_text(@customer.name)
+    expect(page).to have_text(@customer.name) # displayed only in breadcrumbs
     expect(page).to have_text(10)
     expect(@portal.show_global_status).to eq(true)
   end
 
   it 'Delete portal user' do
     visit '/portals'
-    click_link 'add_circle_outline'
+    find('#new-portal').click
 
     click_button 'commit'
     expect(page).to have_text('Pas de client selectionné')
 
-    click_link 'add_circle_outline'
+    find('#new-portal').click
 
     select @customer.name, from: 'portal[supplier_customer_id]'
     click_button 'commit'
@@ -149,7 +149,7 @@ RSpec.describe 'Portal System', type: :system, js: true do
     expect(page).to have_text(15)
 
     within '.partial_users' do
-      click_link 'add_circle_outline'
+      find('#new-user').click
       fill_in 'portal_user[email]', with: 'portaluser@gmail.com'
       click_on 'Ajouter comme utilisateur à ce portail'
       accept_alert do
@@ -161,9 +161,11 @@ RSpec.describe 'Portal System', type: :system, js: true do
     click_link 'delete_portal_user'
 
     click_link 'history'
+    Capybara.page.current_window.resize_to(1400, 1990)
     expect(page).to have_text('portaluser@gmail.com')
     expect(page).to have_text(@user.email)
     expect(page).to have_text('Créée')
     expect(page).to have_text('Supprimé')
+    Capybara.page.current_window.resize_to(600, 1120)
   end
 end

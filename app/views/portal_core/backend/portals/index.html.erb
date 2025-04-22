@@ -8,14 +8,14 @@
   <div class="center-align">
     <%= render 'partials/subnav_link', path: new_portal_path, text: t('.add_portails'), icon_key: 'add_circle_outline' %>
   </div>
-  <%= render 'partials/subnav_link', path: deleted_portals_portals_path , text: t('.deleted_portals'), icon_key: 'delete' %>
+  <%= render 'partials/subnav_link', path: deleted_portals_portals_path , text: t('.deleted_portals'), icon_key: 'delete', id: 'deleted-portals' %>
   <% end %>
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.panel_heading') %> <span class="badge">total <%= @portals.count %></span></h4>
 
     <div class="action-box">
-        <%= link_to icon('add_circle_outline'), new_portal_path, class: "btn-floating #{ 'pulse' unless @portals.any? }" %>
+        <%= link_to icon('add_circle_outline'), new_portal_path, id: "new-portal", class: "btn-floating #{ 'pulse' unless @portals.any? }" %>
     </div>
   </div>
   <div class="panel-body">

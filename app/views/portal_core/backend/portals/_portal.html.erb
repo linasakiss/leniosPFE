@@ -5,7 +5,7 @@
     <td><%= portal_link(portal) %></td>
     <td><%= link_to icon('visibility'), preview_portal_path(portal.uuid), class: 'btn-floating' %></td>
     <td>
-      <%= link_to icon('delete'), portal_path(uuid: portal.uuid), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn-floating' %>
+      <%= link_to icon('delete'), portal_path(uuid: portal.uuid), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn-floating record-delete' %>
       <%= link_to icon('history'), history_portal_path(uuid: portal.uuid), class: "btn-floating blue" %>
     </td>
   </tr>

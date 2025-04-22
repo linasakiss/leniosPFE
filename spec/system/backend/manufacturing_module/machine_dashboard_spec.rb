@@ -12,8 +12,7 @@ RSpec.describe 'Machine dashboard spec', type: :system, js: true do
 
   it 'enables me to view machine dashboard page' do
     visit dashboard_machine_path(@machine)
-
-    sleep(1)
+    sleep 0.5
     expect(page).to have_text(@dashboard_panel.title)
   end
 

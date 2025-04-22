@@ -2,7 +2,7 @@
   <div class="panel-heading">
     <h4><%= t('.portal_users_list') %></h4>
     <div class="action-box">
-      <%= link_to icon('add_circle_outline'), new_portal_user_path(portal_uuid: @portal.uuid), remote: true, class: "btn-floating #{ 'pulse' unless @portal_users.any? }" %>
+      <%= link_to icon('add_circle_outline'), new_portal_user_path(portal_uuid: @portal.uuid), id: "new-user", remote: true, class: "btn-floating #{ 'pulse' unless @portal_users.any? }" %>
       <%= link_to icon('delete'), deleted_portal_users_portal_users_path(portal_uuid: @portal.uuid),  class: "btn-floating", id:"delete_portal_user" %>
     </div>
   </div>

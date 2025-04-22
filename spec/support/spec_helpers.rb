@@ -87,6 +87,13 @@ module SpecHelpers
     end
   end
 
+  def manual_sign_in
+    fill_in 'user_email', with: @user.email
+    fill_in 'user_password', with: @user.password
+    click_button 'commit'
+    sleep 1
+  end
+
   def setup_admin_account_and_sign_in
     setup_admin_account
     Apartment::Tenant.switch(@current_company.subdomain) do

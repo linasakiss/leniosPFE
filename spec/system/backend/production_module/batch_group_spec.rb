@@ -31,7 +31,8 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
 
     # Add batch group button
     find('.submit-transction-form').click
-    sleep(0.5)
+    sleep 0.5
+
     expect(page).to have_content(@product.name)
     expect(page).to have_content(@batch.quantity.to_i)
 
@@ -92,8 +93,7 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
     accept_alert do
       click_link "delete-#{@batch_group.id}"
     end
-
-    click_link 'Groupe de lots supprimé'
+    find('#delete_button').click
 
     click_link 'Voir Historique'
 
