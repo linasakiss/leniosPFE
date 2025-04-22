@@ -14,8 +14,8 @@
     <% if show_warehouse %>
       <td> <%= transaction.warehouse.try(:name) %> </td>
     <% end %>
-    <% if transaction_custom_props.present? %>
-      <% transaction_custom_props.each do |custom_property| %>
+    <% if @transaction_custom_props.present? %>
+      <% @transaction_custom_props.each do |custom_property| %>
         <% value = transaction.custom_properties[custom_property.internal_name] rescue nil %>
         <td><%= value.presence || 'N/A' %></td>
       <% end %>

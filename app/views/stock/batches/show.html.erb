@@ -156,9 +156,9 @@
   <div class="panel-body">
   <% if @transactions&.any? %>
     <table class="highlight responsive-table">
-      <%= render 'backend/transactions/header' ,show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
+      <%= render 'backend/transactions/header' ,show_warehouse: true %>
       <tbody>
-        <%= render partial: 'backend/transactions/transaction', collection: @transactions, locals: { show_warehouse: true, transaction_custom_props: @transaction_custom_props } %>
+        <%= render partial: 'backend/transactions/transaction', collection: @transactions, locals: { show_warehouse: true } %>
       </tbody>
     </table>
   <% end %>

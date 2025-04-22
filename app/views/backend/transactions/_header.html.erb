@@ -14,8 +14,8 @@
     <% if show_warehouse %>
       <th> <%= t('activerecord.models.warehouse')%></th>
     <% end %>
-    <% if transaction_custom_props.present? %>
-      <% transaction_custom_props.each do |custom_property| %>
+    <% if @transaction_custom_props.present? %>
+      <% @transaction_custom_props.each do |custom_property| %>
         <th><%=  custom_property.label.capitalize %></th>
       <% end %>
     <% end %>
