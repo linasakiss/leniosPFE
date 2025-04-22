@@ -26,7 +26,6 @@
           <a class="dropdown-trigger cursor-pointer w-12 h-12 flex justify-center items-center" href="#" data-target="dropdown-<%= transaction.id %>">
             <i class="material-icons text-blue-500 text-xl small">more_vert</i>
           </a>
-
           <ul id="dropdown-<%= transaction.id %>" class="dropdown-content">
             <li>
               <%= link_to edit_warehouse_transaction_path(transaction.warehouse, transaction), class: "flex items-center" do %>
