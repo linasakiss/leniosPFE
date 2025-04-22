@@ -40,6 +40,9 @@ module Stock
 
     def show
       @data = ConsumedArticle.recussion_batch(@batch.id)
+      @transactions = @batch.transactions.includes(:product, :user, :quality_checks, :transactorable, :delivery_note, :warehouse, order: [:customer]).order(date: :desc)
+      @transactions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
+      @transaction_custom_props = CustomProperty.where(related_model: 'Transaction').to_a
     end
 
     def print_qr

@@ -84,14 +84,14 @@
             <h4><%= t('.last_transactions') %></h4>
         </div>
         <div class="panel-body">
+        <% if @transactions&.any? %>
             <table class="highlight responsive-table">
-            <%= render 'backend/transactions/header', show_warehouse: true %>
+            <%= render 'backend/transactions/header', show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
             <tbody>
-                <% if @user.transactions.any? %>
-                    <%= render @user.transactions.includes(:product, :warehouse).last(10), show_warehouse: true %>
-                <% end %>
+                <%= render partial: 'backend/transactions/transaction', collection: @transactions, show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
             </tbody>
             </table>
+            <% end %>
             <br>
             <div class="row center-align">
             </div>

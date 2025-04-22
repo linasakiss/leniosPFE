@@ -29,14 +29,16 @@
 		<h4><%= t('.panel_heading') %> <span class="badge">total <%= @transactions.count %></span></h4>
 	</div>
 	<div class="panel-body">
+	<% if @transactions&.any? %>
 		<table class="highlight responsive-table">
-			<%= render 'header' ,show_warehouse: true%>
+			<%= render 'header', show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
 			<tbody>
-				<%= render @transactions, show_warehouse: true %>
+				<%= render @transactions, show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
 			<div class="row align center" > <%= will_paginate @transactions %>  </div>
 			</tbody>
 		</table>
 		<div class="row align center"><%= will_paginate @transactions %> </div>
+	<% end %>
 	</div>
 </div>
 

@@ -154,12 +154,14 @@
     <h4><%= t('.batch_transactions') %></h4>
   </div>
   <div class="panel-body">
+  <% if @transactions&.any? %>
     <table class="highlight responsive-table">
-      <%= render 'backend/transactions/header' ,show_warehouse: true %>
+      <%= render 'backend/transactions/header' ,show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
       <tbody>
-        <%= render partial: 'backend/transactions/transaction', collection: @batch.transactions.order(date: :desc), locals: { show_warehouse: true } %>
+        <%= render partial: 'backend/transactions/transaction', collection: @transactions, locals: { show_warehouse: true, transaction_custom_props: @transaction_custom_props } %>
       </tbody>
     </table>
+  <% end %>
   </div>
 </div>
 

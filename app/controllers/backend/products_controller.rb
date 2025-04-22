@@ -36,7 +36,9 @@ module Backend
       @association = Association.new
       @production = @product.productions.new
       @productions = @product.productions.includes(:user, :machine, order: :customer).last(20)
-      @transactions = @product.transactions.includes(:quality_checks, :batch, :transactorable, :order, :delivery_note, :warehouse).last(20).reverse
+      @transactions = @product.transactions.includes(:product, :user, :quality_checks, :batch, :transactorable, :delivery_note, :warehouse, order: [:customer]).last(20).reverse
+      @transactions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
+      @transaction_custom_props = CustomProperty.where(related_model: 'Transaction').to_a
     end
 
     def user_for_paper_trail

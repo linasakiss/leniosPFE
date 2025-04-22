@@ -140,25 +140,23 @@ module Manufacturing
         :machine,
         :user,
         :bom,
-        { product: %i[boms picture_attachment] }
-      ).where(machine_id: nil)
+        { product: [:boms, { picture_attachment: :blob }] }
+      ).where(machine_id: nil, status: 'pending')
 
       # Filter workorders at the database level
       @open_workorders = workorders
                          .joins(:order) # Explicitly join the orders table
                          .where.not(internal: true)
-                         .where(status: 'pending')
                          .where(order: { step: displayed_steps })
                          .order(duedate: :asc)
 
       @open_internal_workorders = workorders
                                   .where(internal: true)
-                                  .where(status: 'pending')
                                   .order(duedate: :asc)
 
       # Fetch the closed workorders with filtering and ordering
       @closed_workorders = Workorder.where(status: 4)
-                                    .where('updated_at >= ?', 2.weeks.ago)
+                                    .where(updated_at: 2.weeks.ago..Time.current)
                                     .order(updated_at: :desc)
                                     .limit(15)
 

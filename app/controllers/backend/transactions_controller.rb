@@ -34,7 +34,9 @@ module Backend
     end
 
     def index
-      @transactions = @warehouse.transactions.includes(:product, :user, :warehouse, :delivery_note, order: [:customer]).ordred.filtred_params(params).paginate(page: params[:page], per_page: 100)
+      @transactions = @warehouse.transactions.includes(:product, :user, :warehouse, :batch, :transactorable, :quality_checks, :delivery_note, order: [:customer]).ordred.filtred_params(params).paginate(page: params[:page], per_page: 100)
+      @transactions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
+      @transaction_custom_props = CustomProperty.where(related_model: 'Transaction').to_a
     end
 
     def show; end

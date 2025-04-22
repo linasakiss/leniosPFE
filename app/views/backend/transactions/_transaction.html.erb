@@ -14,17 +14,14 @@
     <% if show_warehouse %>
       <td> <%= transaction.warehouse.try(:name) %> </td>
     <% end %>
-    <% if CustomProperty.where(related_model: 'Transaction').any? %>
-      <% CustomProperty.where(related_model: 'Transaction').each do |custom_property| %>
-        <% if transaction.custom_properties.blank? || transaction.custom_properties[custom_property.internal_name].blank? %>
-          <td><%= 'N/A' %></td>
-        <% else %>
-          <td><%= transaction.custom_properties[custom_property.internal_name] %></td>
-        <% end %>
+    <% if transaction_custom_props.present? %>
+      <% transaction_custom_props.each do |custom_property| %>
+        <% value = transaction.custom_properties[custom_property.internal_name] rescue nil %>
+        <td><%= value.presence || 'N/A' %></td>
       <% end %>
     <% end %>
     <td>
-      <% if transaction.warehouse %>
+      <% if show_warehouse %>
         <div class="flex justify-center items-center">
           <a class="dropdown-trigger cursor-pointer w-12 h-12 flex justify-center items-center" href="#" data-target="dropdown-<%= transaction.id %>">
             <i class="material-icons text-blue-500 text-xl small">more_vert</i>
@@ -49,7 +46,7 @@
                 <span><%= t('.history') %></span>
               <% end %>
             </li>
-            <% if transaction.quality_checks.where(assigned: true).any? %>
+            <% if transaction.quality_checks.any? %>
               <li>
                 <%= link_to quality_check_warehouse_warehouse_transactions_path(transaction_id: transaction.id, warehouse_id: transaction.warehouse.id), class: "flex items-center" do %>
                   <i class="material-icons text-orange-500">fact_check</i>

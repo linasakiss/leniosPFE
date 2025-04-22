@@ -72,11 +72,11 @@
         <h4>Transactions Créés</h4>
     </div>
     <div class="panel-body">
-      <% if @user.transactions.count != 0 %>
+      <% if @transactions&.any? %>
         <table class="highlight responsive-table">
-          <%= render 'backend/transactions/header', show_warehouse: true %>
+          <%= render 'backend/transactions/header', show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
           <tbody>
-                <%= render partial: 'backend/transactions/transaction', collection: @user.transactions, locals: { show_warehouse: true } %>
+                <%= render partial: 'backend/transactions/transaction', collection: @user.transactions, locals: { show_warehouse: true, transaction_custom_props: @transaction_custom_props } %>
           </tbody>
         </table>
       <% else %>

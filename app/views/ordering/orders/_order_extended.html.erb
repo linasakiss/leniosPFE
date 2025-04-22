@@ -164,10 +164,10 @@
   <% if @receptions.any? %>
     <div id="tab-<%= order.id %>-4">
       <table class="responsive-table centered">
-        <%= render 'backend/transactions/header', show_warehouse: true %>
+        <%= render 'backend/transactions/header', show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
 
         <% @receptions.each do |transaction| %>
-          <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true %>
+          <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
         <% end %>
       </table>
     </div>
@@ -260,10 +260,10 @@
         <div class="collapsible-body">
           <% if order.partially_delivered? %>
             <table class="responsive-table">
-              <%= render 'backend/transactions/header', show_warehouse: true %>
+              <%= render 'backend/transactions/header', show_warehouse: true, transaction_custom_props: @transaction_custom_props %>
 
                 <% @transactions.each do |transaction| %>
-                  <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
+                  <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product, transaction_custom_props: @transaction_custom_props %>
                 <% end %>
             </table>
           <% else %>
