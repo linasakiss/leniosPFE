@@ -3678,6 +3678,7 @@ en:
         deliveries: Deliveries
         downtimes: Downtimes
         edit_order: Edit order
+        no_bom_notice: No bill of materials defined for this product
         no_deliveries: No delivery has already been made for this order.
         no_downtimes: No downtimes have already been made for this order.
         no_item_order: No Item ordered

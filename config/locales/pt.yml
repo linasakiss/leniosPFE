@@ -3678,6 +3678,7 @@ pt:
         deliveries: Entregas
         downtimes: Tempo de inatividade
         edit_order: Editar pedido
+        no_bom_notice: sem lista de materiais
         no_deliveries: Nenhuma entrega já foi feita para este pedido.
         no_downtimes: Nenhum tempo de inatividade já foi feito para este pedido.
         no_item_order: Nenhum item pedido

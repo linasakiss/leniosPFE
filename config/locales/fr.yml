@@ -3678,6 +3678,7 @@ fr:
         deliveries: Livraisons
         downtimes: Temps d’arrêt
         edit_order: Modifier la commande
+        no_bom_notice: Pas de nomenclature défini
         no_deliveries: Aucune Livraison n'a été deja faite pour cette commande.
         no_downtimes: Aucune downtimes n'a été deja faite pour cette commande.
         no_item_order: Aucun Article commandé

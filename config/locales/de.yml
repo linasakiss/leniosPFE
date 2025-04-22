@@ -3678,6 +3678,7 @@ de:
         deliveries: Lieferungen
         downtimes: Ausfallzeiten
         edit_order: Bestellung ändern
+        no_bom_notice: Kein Stückliste Hinweis
         no_deliveries: Für diese Bestellung liegt noch keine Lieferung vor.
         no_downtimes: Für diesen Auftrag wurden noch keine Ausfallzeiten vorgenommen.
         no_item_order: Kein Artikel bestellt
