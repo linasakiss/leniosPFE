@@ -4146,7 +4146,6 @@ de:
         smart_scan: Intelligenter Scan
       index:
         add_stock_picking: Kommissionierung hinzufügen
-        complete_the_process: Schließen Sie den Prozess ab
         completed: Abgeschlossen
         delete: Löschen
         delete_confirmation: Sind Sie sicher, dass Sie diese Kommissionierung löschen wollen?
@@ -4157,6 +4156,7 @@ de:
         origin_document: Herkunftsbeleg
         partial: Teilweise
         partial_stock_pickings: Teilauslagerungen
+        process: Prozess
         product: Produkt
         status: Status
         stock_picking: Kommissionierung

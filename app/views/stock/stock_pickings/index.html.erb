@@ -57,7 +57,7 @@
                                   <span class="text-white text-center"><%= stock_picking.status %></span>
                                   <% end %>
                     </p>
-                    <%= link_to t('.complete_the_process'), stock_stock_picking_path(stock_picking), class: 'btn btn-primary blue accent-3 mt-3' %>
+                    <%= link_to t('.process'), stock_stock_picking_path(stock_picking), class: 'btn btn-primary blue accent-3 mt-3' %>
                     <%= link_to t('.delete'), stock_stock_picking_path(stock_picking), method: :delete, data: { confirm: t('.delete_confirmation') }, class: 'btn btn-danger red accent-2 mt-3' %>
                   </li>
                 </div>

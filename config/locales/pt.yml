@@ -4146,7 +4146,6 @@ pt:
         smart_scan: Digitalização inteligente
       index:
         add_stock_picking: Adicionar seleção de ações
-        complete_the_process: Concluir o processo
         completed: Concluído
         delete: Excluir
         delete_confirmation: Tem certeza de que deseja excluir essa seleção de ações?
@@ -4157,6 +4156,7 @@ pt:
         origin_document: Documento de origem
         partial: Parcial
         partial_stock_pickings: Pickings parciais de estoque
+        process: Processo
         product: Produto
         status: Status
         stock_picking: Recolha de stock

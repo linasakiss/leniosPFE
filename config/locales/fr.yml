@@ -4146,7 +4146,6 @@ fr:
         smart_scan: Scan intelligent
       index:
         add_stock_picking: Ajouter prélèvement de stock
-        complete_the_process: compléter le processus
         completed: Terminé
         delete: Supprimer
         delete_confirmation: Etes vous Sure de supprimer cette prélèvement de stock ?
@@ -4157,6 +4156,7 @@ fr:
         origin_document: Document d'origine
         partial: Partiels
         partial_stock_pickings: prélèvements de stocks  partiels
+        process: Processus
         product: Produit
         status: Statut
         stock_picking: prélèvement de stock
