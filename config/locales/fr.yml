@@ -974,6 +974,7 @@ fr:
         production_auto_sync_raw_material_default_warehouse_id: Choisir L'entrepôt par default ou les composantes / matière première seront déduites
         production_auto_sync_raw_material_stock: Retirer automatiquement les <b>matière première / composantes</b> du stock lors de l'ajout d'un rapport de production
         production_auto_sync_sub_productions_products_stock: Synchronisation automatique des sous-produits avec le stock
+        order_step_sync_based_on_workorder_status: Synchronisation automatique de status de la commande basé sur le statut de l'ordre de fabrication
       update:
         notice: Les paramètres ont été sauvegardés avec succés!
     batch_groups:

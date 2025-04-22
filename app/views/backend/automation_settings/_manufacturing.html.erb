@@ -33,6 +33,16 @@
         </div>
       </div>
     <% end %>
+    <%= component :interactive_jumbotron_panel, active: @current_company.order_step_sync_based_on_workorder_status  do %>
+      <div class="row">
+        <div class="col s9">
+          <%= t('backend.automation_settings.settings.order_step_sync_based_on_workorder_status').html_safe %>
+        </div>
+        <div class="col s3">
+          <%= component :switch, form: f, object: @current_company, field_key: :order_step_sync_based_on_workorder_status %>
+        </div>
+      </div>
+    <% end %>
     <%= component :interactive_jumbotron_panel, active: @current_company.production_auto_sync_raw_material_stock do %>
       <div class="row">
         <div class="col s9">
