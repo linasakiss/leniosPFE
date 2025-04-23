@@ -60,17 +60,16 @@ module Timeseries
     end
 
     def save_data(data, write_api)
-      return unless valid?(data)
+      return unless data.is_a?(Array) ? data.each { |point| valid?(point) } : valid?(data)
 
-      write_api.write(data: formatted_data(data), bucket: @company_subdomain, org: @org) if errors.empty?
+      formatted_json_data = data.is_a?(Array) ? data.map { |point| formatted_data(point) } : formatted_data(data)
+      write_api.write(data: formatted_json_data, bucket: @company_subdomain, org: @org) if errors.empty?
     end
 
     def create(json_data)
       write_api = @client.create_write_api
       if json_data.is_a?(Array)
-        json_data.each do |data|
-          save_data(data, write_api)
-        end
+        save_data(json_data, write_api)
       elsif json_data['_json'].is_a?(Array)
         json_data['_json'].each do |data|
           save_data(data, write_api)
