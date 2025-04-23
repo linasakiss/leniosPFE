@@ -21,7 +21,6 @@ class Order < ApplicationRecord
   has_many :origin_documents, as: :origin_document, class_name: 'StockPicking', dependent: :destroy, inverse_of: :origin_document
   has_many :stock_pickings, as: :origin_document, dependent: :destroy, inverse_of: :origin_document
   has_many :origin_documents, as: :documentable, dependent: :destroy, inverse_of: :documentable
-  has_many :delivery_notes, dependent: :nullify
   validates :note, presence: true, if: -> { customer.blank? }
 
   accepts_nested_attributes_for :workorders, reject_if: :all_blank, allow_destroy: true

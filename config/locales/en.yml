@@ -974,7 +974,6 @@ en:
         production_auto_sync_raw_material_default_warehouse_id: Choose the default warehouse where the components / raw materials will be deducted
         production_auto_sync_raw_material_stock: Automatically remove <b>raw material / components</b> from stock when adding a production report
         production_auto_sync_sub_productions_products_stock: Auto sync sub productions products to stock
-        order_step_sync_based_on_workorder_status: Automatic synchronization of order status based on the production order status
       update:
         notice: Settings have been saved successfully!
     batch_groups:
