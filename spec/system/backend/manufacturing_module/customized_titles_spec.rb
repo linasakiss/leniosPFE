@@ -19,6 +19,8 @@ RSpec.describe 'customized titles', type: :system, js: true do
     expect(page).to have_content('Configuration mise à jour avec succès')
 
     visit production_board_path(@workorder)
+    Apartment::Tenant.switch!(@current_company.subdomain)
+    sleep(1)
     click_on 'airplay'
 
     click_on 'play_arrow'

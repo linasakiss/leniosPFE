@@ -186,7 +186,7 @@
                   <% else %>
                     <div class="input-field mb-4">
                       <p><%= f.label :batch_id , t('.batch')%></p>
-                      <%= f.collection_select :batch_id, @batches, :id, :name, { prompt: t('.select_batch') }, class: 'select2 browser-default', id: 'batches-select2', required: true %>
+                      <%= f.collection_select :batch_id, @batches, :id, :name, { prompt: t('.select_batch') }, class: 'select2 browser-default', id: 'batches-select2', required: true, data: { action: 'change->navigate#to', url: stock_pickings_new_transaction_stock_stock_pickings_path(stock_picking_id: @stock_picking.id, transaction_type: params[:transaction_type]), param_key: 'batch_id' } %>
                     </div>
                   <% end %>
               <% end %>

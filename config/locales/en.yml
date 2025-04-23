@@ -231,6 +231,7 @@ en:
         connected: Connected?
         description: Description
         downtime_threshold: Downtime Threshold (in Minutes)
+        micro_downtime_threshold: Micro Downtime Threshold (in Minutes)
         name: Designation
         reference: Reference
       material:
@@ -560,6 +561,7 @@ en:
         type: Type
         unit: Unity
       workorder:
+        actions: Actions
         client: Client
         cost: Cost
         due_date: Due date
@@ -581,6 +583,12 @@ en:
         status: Status
         total:
           cost: Cost
+        type_status:
+          completed: Completed
+          paused: Paused
+          pending: Pending
+          production: Production
+          stopping: Stopping
       workorders:
         count: Workorders Count
         status: Status
@@ -2699,6 +2707,9 @@ en:
         Terms_of_service: Terms of use
         apply_for_bivision: Apply to use
         bivision_power: Your first steps towards Industry 4.0
+  globals:
+    select_area: Choose Area
+    select_status: Choose Status
   import_downtime_issues:
     title: Title
   importers:
@@ -3356,6 +3367,7 @@ en:
           choose_collaborator: Choose Operator / Team
           choose_downtime_issue: Choose Downtime Issue
           close: Close
+          micro_downtime: Micro downtime
           planned_downtime: planned shutdown?
         open_downtime_issue_edit_form:
           choose_collaborator: Choose Operator / Team
@@ -3488,6 +3500,12 @@ en:
         iteration_number: Iteration number
         next: Next
         no_iterations_yet: No iterations yet
+      workorder_list_action:
+        choose_collaborator: Choose collaborator
+        choose_machine: Choose machine
+        launch: Launch
+        to_production: To production
+        to_waiting: Pending
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
@@ -3651,6 +3669,7 @@ en:
         add_delivery_note: Add a delivery note
         add_production: Add Production
         articles: Items
+        blue_light_notice: The highlighted material is semi-finished
         consumed_articles: Consumed articles
         create_all_stock_pickings: Create all stock pickings
         create_stock_picking: Create stock picking
@@ -3659,6 +3678,7 @@ en:
         deliveries: Deliveries
         downtimes: Downtimes
         edit_order: Edit order
+        no_bom_notice: No bill of materials defined for this product
         no_deliveries: No delivery has already been made for this order.
         no_downtimes: No downtimes have already been made for this order.
         no_item_order: No Item ordered
@@ -3932,7 +3952,6 @@ en:
     stock_admin: Admin Inventory
     supply: Supply
   scale_weight: Scale weight
-  select_status: Select status
   shared:
     change_password:
       change_later: Change later
@@ -4126,7 +4145,6 @@ en:
         smart_scan: Smart scan
       index:
         add_stock_picking: Add stock picking
-        complete_the_process: Complete the process
         completed: Completed
         delete: Delete
         delete_confirmation: Are you sure you want to delete this stock picking ?
@@ -4137,6 +4155,7 @@ en:
         origin_document: Origin document
         partial: Partial
         partial_stock_pickings: Partial stock pickings
+        process: Process
         product: Product
         status: Status
         stock_picking: Stock picking

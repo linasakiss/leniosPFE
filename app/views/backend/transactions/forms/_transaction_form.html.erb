@@ -81,10 +81,6 @@
         <% end %>
       </div>
     <% end %>
-    <%# End Batch Feature %>
-    <% if transaction_type == 'out' %>
-      <% @products = @warehouse.products %>
-    <% end  %>
       <div class="input-field">
           <p><%= f.label :article %></p>
           <%= f.collection_select :product_id, (@selected_batch_product ? [@selected_batch_product] : @products), :id, :name, { prompt: t('.select_product'), selected: @selected_batch_product ? @selected_batch_product.id : (params[:product_id] || @transaction.product_id) }, class: 'select2 browser-default', required: true,  id: 'product_select_id'%>

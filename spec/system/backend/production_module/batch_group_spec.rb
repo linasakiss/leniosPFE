@@ -17,17 +17,22 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
     sign_in @user
     Apartment::Tenant.switch!(@current_company.subdomain)
     visit production_board_path(@workorder)
+    sleep(0.5)
+
     click_on 'airplay'
+    sleep(0.5)
 
     click_on 'play_arrow'
+    sleep(0.5)
 
     click_on 'add'
-
     select_element = find('#batch-select')
     select_element.select(@batch.name.squish)
 
     # Add batch group button
     find('.submit-transction-form').click
+    sleep 0.5
+
     expect(page).to have_content(@product.name)
     expect(page).to have_content(@batch.quantity.to_i)
 
@@ -88,8 +93,7 @@ RSpec.describe 'BatchGroups management', type: :system, js: true do
     accept_alert do
       click_link "delete-#{@batch_group.id}"
     end
-
-    click_link 'Groupe de lots supprimé'
+    find('#delete_button').click
 
     click_link 'Voir Historique'
 

@@ -231,6 +231,7 @@ fr:
         connected: Connectée ?
         description: Description
         downtime_threshold: Seuil des temps d'arrets (en Minutes)
+        micro_downtime_threshold: Seuil des temps d'arrets (en Minutes)
         name: Désignation
         reference: Référence
       material:
@@ -560,6 +561,7 @@ fr:
         type: Type
         unit: Unité
       workorder:
+        actions: Actions
         client: Client
         cost: Coût
         due_date: date d'échéance
@@ -581,6 +583,12 @@ fr:
         status: Status
         total:
           cost: Coût
+        type_status:
+          completed: Terminée
+          paused: Pause
+          pending: Attente
+          production: Production
+          stopping: Arrêt
       workorders:
         count: Décompte des ordres de fabrication
         status: Statut
@@ -2699,6 +2707,9 @@ fr:
         Terms_of_service: Condition d'utilisation
         apply_for_bivision: Déposer une demande pour utiliser
         bivision_power: Vos premiers pas vers l'industrie 4.0
+  globals:
+    select_area: Choisir une zone
+    select_status: Choisir un statut
   import_downtime_issues:
     title: Title
   importers:
@@ -3356,6 +3367,7 @@ fr:
           choose_collaborator: Choisir Opérateur / Equipe
           choose_downtime_issue: Choisir Type d'arrêt
           close: Fermer
+          micro_downtime: Micro Temps d'arrêt
           planned_downtime: arrêt planifié ?
         open_downtime_issue_edit_form:
           choose_collaborator: Choisir Opérateur / Equipe
@@ -3488,6 +3500,12 @@ fr:
         iteration_number: Nombres des itérations
         next: Suivant
         no_iterations_yet: Pas encore d'itérations
+      workorder_list_action:
+        choose_collaborator: Choisissez un Collaborateur
+        choose_machine: Choisir machine
+        launch: Lancer
+        to_production: En production
+        to_waiting: En Attente
   model:
     warehouses_product:
       product_deleted_from_warehouse: Article supprimé de cet entrepôt
@@ -3651,6 +3669,7 @@ fr:
         add_delivery_note: Ajouter Un bon de livraison
         add_production: Ajouter une Production
         articles: Articles
+        blue_light_notice: Le matériau surligné est semi-fini
         consumed_articles: Articles consommés
         create_all_stock_pickings: Créer tous les prélèvements de stocks
         create_stock_picking: Prélèvement de stock
@@ -3659,6 +3678,7 @@ fr:
         deliveries: Livraisons
         downtimes: Temps d’arrêt
         edit_order: Modifier la commande
+        no_bom_notice: Pas de nomenclature défini
         no_deliveries: Aucune Livraison n'a été deja faite pour cette commande.
         no_downtimes: Aucune downtimes n'a été deja faite pour cette commande.
         no_item_order: Aucun Article commandé
@@ -3932,7 +3952,6 @@ fr:
     stock_admin: Admin Stock
     supply: Approvisonnement
   scale_weight: Poids de la balance
-  select_status: Sélectionner le statut
   shared:
     change_password:
       change_later: Changer plus tard
@@ -4126,7 +4145,6 @@ fr:
         smart_scan: Scan intelligent
       index:
         add_stock_picking: Ajouter prélèvement de stock
-        complete_the_process: compléter le processus
         completed: Terminé
         delete: Supprimer
         delete_confirmation: Etes vous Sure de supprimer cette prélèvement de stock ?
@@ -4137,6 +4155,7 @@ fr:
         origin_document: Document d'origine
         partial: Partiels
         partial_stock_pickings: prélèvements de stocks  partiels
+        process: Processus
         product: Produit
         status: Statut
         stock_picking: prélèvement de stock

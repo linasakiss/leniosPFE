@@ -2,7 +2,7 @@
   <div class="panel-heading">
     <h4><%= t('.portal_products_list') %></h4>
     <div class="action-box">
-        <%= link_to icon('add_circle_outline'), new_portal_product_path(portal_uuid: @portal.uuid), remote: true, class: "btn-floating #{ 'pulse' unless @portal_products.any? }" %>
+        <%= link_to icon('add_circle_outline'), new_portal_product_path(portal_uuid: @portal.uuid), id: "new-product", remote: true, class: "btn-floating #{ 'pulse' unless @portal_products.any? }" %>
         <%= link_to icon('delete'), deleted_products_portal_products_path(portal_uuid: @portal.uuid),  class: "btn-floating" %>
     </div>
   </div>

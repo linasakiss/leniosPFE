@@ -353,7 +353,13 @@ class Production < ApplicationRecord
   end
 
   def self.number_from_id
-    (last&.id&.next || 1).to_s.rjust(7, '0')
+    last_number = last&.number
+    if last_number
+      new_number = last_number.gsub(/\D/, '').to_i + 1
+      new_number.to_s.rjust(7, '0')
+    else
+      (last&.id&.next || 1).to_s.rjust(7, '0')
+    end
   end
 
   def self.parse_duration_to_float(hh, mm)

@@ -24,7 +24,10 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     # Saving inventory draft
     click_button "Créer un(e) Ajustements d'inventaire"
 
-    visit "/warehouses/#{@warehouse.id}"
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
     click_on inventory_number
 
     # adding another inventory item
@@ -75,9 +78,13 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
 
-    sign_in @user
-    visit warehouses_path
-    click_link @warehouse.name
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     expect(page).to have_text('inbound transaction test')
     expect(page).to have_text('500')
@@ -88,8 +95,13 @@ RSpec.describe 'Inventory System Management', type: :system, js: true do
 
     find("input[type='submit']").click
 
-    sign_in @user
-    visit warehouse_path(@warehouse)
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     click_on inventory_number
 

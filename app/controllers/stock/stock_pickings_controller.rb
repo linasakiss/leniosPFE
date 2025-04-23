@@ -67,7 +67,7 @@ module Stock
     def new_transaction
       @stock_picking = StockPicking.find(params[:stock_picking_id])
       @transaction = Transaction.new
-      @products = Product.select(:id, :code, :name)
+      @products = Product.where(id: @stock_picking.product_id).select(:id, :code, :name)
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       @batches = Batch.available
       @transactions_quantity = Transaction.where(stock_picking_id: @stock_picking.id).sum(:quantity)
@@ -84,11 +84,22 @@ module Stock
         @transaction.product_id ||= @stock_picking.product_id
         @batches = Product.find(@transaction.product_id).batches.available if @transaction.product_id
       end
+
+      if params[:batch_id]
+        batch = Batch.find(params[:batch_id])
+        @transaction.batch = batch
+        inbound_transaction = batch.transactions.inbound.first
+        @transaction.warehouse_id = inbound_transaction&.warehouse_id
+        @batches = batch.product.batches.available if batch.product
+      else
+        @transaction.product_id ||= @stock_picking.product_id
+        @batches = Product.find(@transaction.product_id).batches.available if @transaction.product_id
+      end
     end
 
     def create_transaction
       @stock_picking = StockPicking.find(params[:transaction][:stock_picking_id])
-      @products = Product.select(:id, :code, :name)
+      @products = Product.where(id: @stock_picking.product_id).select(:id, :code, :name)
       @warehouses = Warehouse.undeleted_warehouse.without_parent
       @transaction = current_user.transactions.new(transaction_params)
 

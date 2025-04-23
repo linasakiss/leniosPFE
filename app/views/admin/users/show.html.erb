@@ -72,7 +72,7 @@
         <h4>Transactions Créés</h4>
     </div>
     <div class="panel-body">
-      <% if @user.transactions.count != 0 %>
+      <% if @transactions&.any? %>
         <table class="highlight responsive-table">
           <%= render 'backend/transactions/header', show_warehouse: true %>
           <tbody>

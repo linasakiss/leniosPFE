@@ -121,11 +121,11 @@ module Bi
       average_production = daily_production.map { |k, _v| [k, (daily_production.values.sum / daily_production.values.count).round] }
       @daily_production = [{ name: t('.daily_production'), data: daily_production }, { name: t('.average_production'), data: average_production }]
 
-      downtimes = Downtime.group_by_day(:end_datetime).filtred_params(params).sum(:duration)
+      downtimes = Downtime.normal_downtime.group_by_day(:end_datetime).filtred_params(params).sum(:duration)
 
       @downtimes = DowntimeIssue.joins(:downtimes).where(downtimes: { end_datetime: ((params[:since])..(params[:till])) }).uniq.map do |downtime_issue|
         data = downtimes.map do |k, _v|
-          [l(k, format: :short), Downtime.where(end_datetime: ((k.beginning_of_day)..(k.end_of_day))).where(downtime_issue: downtime_issue).sum(:duration)]
+          [l(k, format: :short), Downtime.normal_downtime.where(end_datetime: ((k.beginning_of_day)..(k.end_of_day))).where(downtime_issue: downtime_issue).sum(:duration)]
         end
         {
           name: downtime_issue.safe_name,
@@ -199,7 +199,7 @@ module Bi
     end
 
     def topdowntime
-      downtimes = Downtime.joins(:downtime_issue).filtred_params(params).group('downtime_issues.id').sum(:duration)
+      downtimes = Downtime.normal_downtime.joins(:downtime_issue).filtred_params(params).group('downtime_issues.id').sum(:duration)
       sorted_downtimes = downtimes.sort_by { |_k, v| v }[0..9].reverse.to_h
 
       @chart = Machine.undeleted_machine.map do |machine|

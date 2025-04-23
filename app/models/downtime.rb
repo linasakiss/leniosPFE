@@ -22,13 +22,16 @@ class Downtime < ApplicationRecord
   validates :user, presence: true, if: -> { complete? }
   validates :downtime_issue, presence: true, if: -> { complete? }
 
-  scope :recent, -> { where('end_datetime >= ?', Time.zone.today.beginning_of_day) }
-  scope :unplanned, -> { where(planned: false) }
-  scope :planned, -> { where(planned: true) }
-  scope :unplanned_affecting_availabilty, -> { includes(:downtime_issue).where(planned: false, downtime_issues: { rate: 0..100 }) }
+  scope :normal_downtime, -> { where(micro: false) } # not micro downtime
+  scope :recent, -> { normal_downtime.where('end_datetime >= ?', Time.zone.today.beginning_of_day) }
+  scope :unplanned, -> { normal_downtime.where(planned: false) }
+  scope :planned, -> { normal_downtime. where(planned: true) }
+  scope :unplanned_affecting_availabilty, -> { normal_downtime.includes(:downtime_issue).where(planned: false, downtime_issues: { rate: 0..100 }) }
+  scope :micro, -> { where(micro: true) }
+  scope :micro_and_open, -> { where(micro: true, status: :open) }
 
   after_create :associate_workorders
-  after_commit :update_planned, :assign_shift, :calculate_planned_duration, on: %i[create update]
+  after_commit :update_planned, :assign_shift, :calculate_planned_duration, :check_downtime_status, on: %i[create update]
 
   has_paper_trail
 
@@ -44,7 +47,7 @@ class Downtime < ApplicationRecord
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
-
+    result = result.normal_downtime
     if params[:since] || params[:till]
       company = Company.find_by(subdomain: Apartment::Tenant.current)
 
@@ -104,5 +107,9 @@ class Downtime < ApplicationRecord
     hours = total_minutes / 60
     minutes = total_minutes % 60
     "#{hours} h #{minutes} m"
+  end
+
+  def check_downtime_status
+    update_column(status, :open) if micro? && machine.micro_downtime_threshold_in_hours && duration >= machine.downtime_threshold_in_hours.to_f
   end
 end

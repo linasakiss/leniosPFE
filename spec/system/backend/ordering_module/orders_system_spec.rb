@@ -18,7 +18,8 @@ RSpec.describe 'Orders Management', type: :system, js: true do
   end
 
   it 'enables me to list orders' do
-    visit '/orders'
+    visit orders_path
+    sign_in @user
 
     @orders.each do |order|
       expect(page).to have_text(order.customer.name.capitalize)
@@ -32,6 +33,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     note = Faker::Company.catch_phrase
 
     visit order_path(order)
+    sign_in @user
 
     expect(page).to have_text(@customers[0].name)
     expect(page).to have_text(order.beautiful_number)
@@ -52,6 +54,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     expect(page).to have_text('Commande a été modifiée avec succès')
 
     visit order_path(order)
+    sign_in @user
 
     expect(page).to have_text(@customers[1].name)
     expect(page).to have_text(@order_user.full_name)
@@ -67,7 +70,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     order = @orders[0]
 
     visit order_path(order)
-
+    sign_in @user
     click_on 'delete'
     accept_alert
 
@@ -93,6 +96,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     click_on 'commit'
 
     visit order_path(order)
+    sign_in @user
 
     click_link 'history'
     expect(page).to have_text(new_note)
@@ -130,7 +134,8 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     Apartment::Tenant.switch! @current_company.subdomain
 
     visit customers_path
-
+    sign_in @user
+    sleep 1
     expect(page).to have_text('company1')
   end
 end

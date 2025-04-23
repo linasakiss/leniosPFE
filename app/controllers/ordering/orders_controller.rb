@@ -35,12 +35,67 @@ module Ordering
     def show
       @order.copy_clean_workorders_in_demand_line_items!
       @productions = @order.productions.includes(:product, :user, :machine, order: :customer)
-      @downtimes = Downtime.includes(:workorders).where(workorders: { id: @order.workorder_ids })
+      @downtimes = Downtime.normal_downtime.includes(:workorders).where(workorders: { id: @order.workorder_ids })
       @productions = Production.where(workorder_id: @order.workorders.external.map(&:id)) unless @productions.any?
-      @transactions = @order.transactions.ordred.includes(:product, :user, :order, :delivery_note, :warehouse).where(transaction_type: 1, products: { is_final_product: true })
-      @receptions = @order.transactions.ordred.includes(:product, :user, :warehouse).where(transaction_type: 0, products: { is_component: true })
+      @transactions = @order.transactions.ordred.includes(:product, :user, :quality_checks, :batch, :transactorable, :delivery_note, :warehouse, order: [:customer]).where(transaction_type: 1, products: { is_final_product: true })
+      @receptions = @order.transactions.ordred.includes(:product, :user, :quality_checks, :batch, :transactorable, :delivery_note, :warehouse, order: [:customer]).where(transaction_type: 0, products: { is_component: true })
+      @transactions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
+      @receptions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
+      @transaction_custom_props = CustomProperty.where(related_model: 'Transaction').to_a
       @line_item_stocked = @order.line_item_stocked
       @total_stocked = @order.total_stocked
+      @materials, @total_materials = prepare_materials_data(@order)
+    end
+
+    def prepare_materials_data(order)
+      materials = Hash.new { |hash, key| hash[key] = { components: [], row_count: 0 } }
+      total_materials = Hash.new(0)
+
+      order.demand_line_items.each do |line_item|
+        line_item.product.default_bom.associations.each do |association|
+          queue = [{
+            component: association.component,
+            quantity: line_item.quantity * association.proportion,
+            semi_finished: association.component.semi_finished?,
+            parent: nil
+          }]
+
+          until queue.empty?
+            current = queue.shift
+
+            material_entry = {
+              name: current[:component].name,
+              quantity: current[:quantity],
+              semi_finished: current[:semi_finished],
+              children: []
+            }
+
+            if current[:parent].nil?
+              materials[line_item.product.name][:components] << material_entry
+            else
+              parent_entry = find_parent(materials[line_item.product.name][:components], current[:parent])
+              parent_entry[:children] << material_entry if parent_entry
+            end
+
+            total_materials[current[:component].name] += current[:quantity]
+
+            next unless current[:semi_finished]
+
+            current[:component].default_bom.associations.each do |sub_association|
+              queue.push({
+                           component: sub_association.component,
+                           quantity: current[:quantity] * sub_association.proportion,
+                           semi_finished: sub_association.component.semi_finished?,
+                           parent: current[:component].name
+                         })
+            end
+          end
+        end
+
+        materials[line_item.product.name][:row_count] = calculate_total_rows(materials[line_item.product.name][:components])
+      end
+
+      [materials, total_materials]
     end
 
     def new
@@ -156,6 +211,22 @@ module Ordering
     end
 
     private
+
+    def calculate_total_rows(components)
+      components.sum do |component|
+        1 + calculate_total_rows(component[:children]) # 1 for the current material, plus the total for its children
+      end
+    end
+
+    def find_parent(components, parent_name)
+      components.each do |component|
+        return component if component[:name] == parent_name
+
+        found = find_parent(component[:children], parent_name)
+        return found if found
+      end
+      nil
+    end
 
     def order_params
       params.require(:order).permit(:customer_id, :duedate, :note, :internal, *custom_properties, :user_geolocation, :delivery_geolocation, :ordered_by_id, :ordered_by_type, demand_line_items_attributes: %i[id product_id quantity _destroy unit_sell_price], workorders_attributes: %i[id product_id internal quantity _destroy])

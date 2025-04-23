@@ -24,6 +24,61 @@
           </div>
         </div>
       </div>
+      <%= turbo_frame_tag "new_in_place" do %>
+        <div id="test3" class="col s12 panel-body">
+          <%= render 'backend/products/partials/stock', product: @product %>
+          <div class="panel">
+            <div class="panel-heading">
+              <h4><%= t('.latest_transaction') %></h4>
+            </div>
+            <div class="panel-body">
+              <% if @transactions&.any? %>
+                <table class="highlight responsive-table">
+                  <%= render 'backend/transactions/header', show_warehouse: true %>
+                  <tbody>
+                    <%= render partial: 'backend/transactions/transaction', collection: @transactions, locals: { show_warehouse: true } %>
+                  </tbody>
+                </table>
+                <br>
+              <% else %>
+                <div class="row">
+                  <div class="col s12 center-align">
+                    <%= t('.no_movement_warehouse')%>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+      <div id="test4" class="col s12 panel-body">
+        <div class="panel">
+          <div class="panel-heading">
+            <h4><%= t('.panel_heading') %></h4>
+          </div>
+          <div class="panel-body">
+            <% if @productions&.any? %>
+              <table class="highlight responsive-table">
+                <%= render 'manufacturing/productions/header' %>
+                <tbody>
+                  <%= render partial: 'backend/productions/production', collection: @productions %>
+                </tbody>
+              </table>
+              <br>
+              <div class="row center-align">
+                  <%= link_to t('.production_list'), productions_path(@machine, product_id: @product.id), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+              </div>
+              <br>
+            <% else %>
+              <div class="row">
+                <div class="col s12 center-align">
+                  <%= t('.no_production') %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
       <div id="product-structure" class="col s12">
         <div class="panel mt-0 p-2 justify-between relative">
           <div class="panel-heading">
@@ -87,61 +142,7 @@
           </div>
         </div>
       </div>
-      <%= turbo_frame_tag "new_in_place" do %>
-        <div id="test3" class="col s12 panel-body">
-          <%= render 'backend/products/partials/stock', product: @product %>
-          <div class="panel">
-            <div class="panel-heading">
-              <h4><%= t('.latest_transaction') %></h4>
-            </div>
-            <div class="panel-body">
-              <% if @transactions&.any? %>
-                <table class="highlight responsive-table">
-                  <%= render 'backend/transactions/header', show_warehouse: true %>
-                  <tbody>
-                    <%= render partial: 'backend/transactions/transaction', collection: @transactions, locals: { show_warehouse: true } %>
-                  </tbody>
-                </table>
-                <br>
-              <% else %>
-                <div class="row">
-                  <div class="col s12 center-align">
-                    <%= t('.no_movement_warehouse')%>
-                  </div>
-                </div>
-              <% end %>
-            </div>
-          </div>
-        </div>
-      <% end %>
-      <div id="test4" class="col s12 panel-body">
-        <div class="panel">
-          <div class="panel-heading">
-            <h4><%= t('.panel_heading') %></h4>
-          </div>
-          <div class="panel-body">
-            <% if @productions&.any? %>
-              <table class="highlight responsive-table">
-                <%= render 'manufacturing/productions/header' %>
-                <tbody>
-                  <%= render partial: 'backend/productions/production', collection: @productions %>
-                </tbody>
-              </table>
-              <br>
-              <div class="row center-align">
-                  <%= link_to t('.production_list'), productions_path(@machine, product_id: @product.id), class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
-              </div>
-              <br>
-            <% else %>
-              <div class="row">
-                <div class="col s12 center-align">
-                  <%= t('.no_production') %>
-                </div>
-              </div>
-            <% end %>
-          </div>
-        </div>
-      </div>
+
     </div>
   </div>
 </div>

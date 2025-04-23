@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_03_18_101204) do
+ActiveRecord::Schema.define(version: 2025_04_08_142458) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -442,6 +442,7 @@ ActiveRecord::Schema.define(version: 2025_03_18_101204) do
     t.integer "parent_downtime_id"
     t.integer "child_downtime_id"
     t.bigint "shift_id"
+    t.boolean "micro", default: false
     t.index ["downtime_category_id"], name: "index_downtimes_on_downtime_category_id"
     t.index ["downtime_issue_id"], name: "index_downtimes_on_downtime_issue_id"
     t.index ["end_datetime"], name: "index_downtimes_on_end_datetime"

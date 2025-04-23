@@ -142,7 +142,7 @@
               </div>
               <div class="input-field">
                 <i class="material-icons prefix">settings_applications</i>
-                <% machines = workorder.product&.operations&.where.not(operation_type: "quality_control").flat_map(&:operations_machines).map(&:machine).any? ? workorder.product&.operations&.where.not(operation_type: "quality_control").flat_map(&:operations_machines).map(&:machine) : @machines %>
+                <% machines = workorder.product&.operations&.where.not(operation_type: "quality_control")&.includes(:operations_machines => :machine)&.flat_map(&:operations_machines).map(&:machine).any? ? workorder.product&.operations&.where.not(operation_type: "quality_control")&.includes(:operations_machines => :machine)&.flat_map(&:operations_machines).map(&:machine) : @machines %>
                 <%= f.collection_select :machine_id,  machines , :id, :name, prompt: t('.choose_machine'), selected: workorder.machine_id %>
               </div>
               <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
@@ -172,7 +172,7 @@
               </div>
               <div class="input-field">
                 <i class="material-icons prefix">settings_applications</i>
-                <%= f.collection_select :machine_id, (params[:operation_id].presence ? @operation_machines : (workorder.current_operation&.machines.presence || Machine.undeleted_machine)), :id, :name, { prompt: t('.choose_machine') }, required: true %>
+                <%= f.collection_select :machine_id, (params[:operation_id].presence ? @operation_machines : (workorder.current_operation&.machines&.undeleted_machine.presence || Machine.undeleted_machine)), :id, :name, { prompt: t('.choose_machine') }, required: true %>
               </div>
             <% end %>
             <%= f.submit "#{ 're' if workorder.complete? }" + t('.launch'), class: 'waves-effect waves-light btn-small light-green loading-trigger' %>
@@ -189,4 +189,3 @@
     </div>
   </div>
 <% end %>
-

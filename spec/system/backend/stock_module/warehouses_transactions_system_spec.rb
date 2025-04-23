@@ -21,8 +21,13 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
-    visit warehouses_path
-    click_link @warehouse.name
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     expect(page).to have_text('inbound transaction test')
     within '#last-transactions' do
@@ -36,8 +41,13 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '9'
     fill_in 'transaction[note]', with: 'inbound transaction test 2'
     click_button 'Entrée en stock'
-    visit warehouses_path
-    click_link @warehouse.name
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     expect(page).to have_text('inbound transaction test 2')
 
@@ -59,8 +69,13 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '30'
     fill_in 'transaction[note]', with: 'outbound transaction test'
     click_button 'Sortie de stock'
-    visit warehouses_path
-    click_link @warehouse.name
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     expect(page).to have_text('outbound transaction test')
 
@@ -83,8 +98,13 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '22'
     fill_in 'transaction[note]', with: 'outbound transaction test 2'
     click_button 'Sortie de stock'
-    visit warehouses_path
-    click_link @warehouse.name
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     expect(page).to have_text('outbound transaction test 2')
     within '#warehouses-products' do
@@ -122,8 +142,13 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     find('#product_select_id').select(@product.name)
     fill_in 'transaction[quantity]', with: '40'
     click_button 'Confirmer'
-    visit warehouses_path
-    click_link @warehouse.name
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     within '#warehouses-products' do
       expect(page).to have_text('97') # Product quantity
@@ -145,8 +170,13 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
-    visit warehouses_path
-    click_link @warehouse.name
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     expect(page).to have_text('inbound transaction test')
     within '#last-transactions' do
@@ -155,7 +185,6 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
 
     visit edit_warehouse_transaction_path(warehouse_id: 1, id: 1)
     find('#product_select_id').select(@product.name)
-
     fill_in 'transaction[quantity]', with: '150'
     fill_in 'transaction[note]', with: 'outbound transaction test'
     click_button 'Confirmer'
@@ -180,8 +209,13 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
-    visit warehouses_path
-    click_link @warehouse.name
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouses_path
+      click_link @warehouse.name
+    end
 
     expect(page).to have_text('inbound transaction test')
     within '#last-transactions' do
@@ -211,7 +245,9 @@ RSpec.describe 'Warehouse Transactions management', type: :system, js: true do
     fill_in 'transaction[quantity]', with: '121'
     fill_in 'transaction[note]', with: 'inbound transaction test'
     click_button 'Entrée en stock'
-
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
     Apartment::Tenant.switch(@current_company.subdomain) do
       within "#warehouses_product_#{WarehousesProduct.last.id}" do
         click_on 'delete'

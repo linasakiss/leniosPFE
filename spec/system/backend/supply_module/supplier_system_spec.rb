@@ -11,7 +11,8 @@ RSpec.describe 'Supplier management', type: :system, js: true do
 
   it 'enables me to create a supplier' do
     visit '/suppliers'
-    click_link 'add_circle_outline'
+    expect(page).to have_selector('#new-supplier', visible: true)
+    find('#new-supplier').click
 
     fill_in 'supplier[name]', with: 'Bepack'
     fill_in 'supplier[contact_name]', with: 'ines belkhiria'

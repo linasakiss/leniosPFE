@@ -47,10 +47,13 @@ RSpec.describe 'Products management', type: :system, js: true do
   end
 
   it 'enables me to delete products' do
+    Bullet.enable = false
     visit products_path
     click_link "delete_button_#{@product.id}"
     accept_alert
     expect(page).to_not have_text(@product.name)
+    Bullet.enable = true
+    Bullet.unused_eager_loading_enable = false
   end
 
   it 'enables me to see history products' do

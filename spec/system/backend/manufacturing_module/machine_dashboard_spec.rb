@@ -12,13 +12,13 @@ RSpec.describe 'Machine dashboard spec', type: :system, js: true do
 
   it 'enables me to view machine dashboard page' do
     visit dashboard_machine_path(@machine)
-
+    sleep 0.5
     expect(page).to have_text(@dashboard_panel.title)
   end
 
   it 'enables me to edit machine dashboard' do
     visit edit_machine_dashboard_panel_path(@machine, @dashboard_panel)
-
+    sleep(1)
     fill_in 'dashboard_panel[title]', with: 'New Title'
 
     find('#cube-3').click

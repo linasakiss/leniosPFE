@@ -25,7 +25,7 @@ module Bi
       end
 
       def downtimes
-        @downtimes = Downtime.includes(:machine, :user, :downtime_issue).where(downtime_issue_id: params[:downtime_issue_id], machine_id: params[:machine_id]).filtred_params(params)
+        @downtimes = Downtime.normal_downtime.includes(:machine, :user, :downtime_issue).where(downtime_issue_id: params[:downtime_issue_id], machine_id: params[:machine_id]).filtred_params(params)
       end
 
       def productions

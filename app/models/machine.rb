@@ -47,6 +47,7 @@ class Machine < ApplicationRecord
 
   store_attributes :settings do
     downtime_threshold Integer, default: 15
+    micro_downtime_threshold Integer, default: 0
     color String, default: ''
     ot_counter_job_enqued Boolean, default: false
     add_production Boolean, default: true
@@ -81,6 +82,14 @@ class Machine < ApplicationRecord
 
   def downtime_threshold_in_hours
     (downtime_threshold.to_f / 60)
+  end
+
+  def micro_downtime_threshold_in_hours
+    micro_threshold = micro_downtime_threshold.to_f
+
+    return nil if micro_threshold.zero?
+
+    micro_threshold / 60
   end
 
   def self.filtred_params(params)

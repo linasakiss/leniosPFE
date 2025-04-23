@@ -5,34 +5,39 @@
 
 <div class="panel">
     <div class="container px-6">
-        <div class="panel-heading flex justify-between items-center mb-6">
+        <div class="panel-heading flex justify-between items-center mb-2">
             <h4>
                 <%= t('.liste_workorders') %>
             </h4>
-            <%= render 'partials/pages_toggle', paths: [production_board_path, workorders_path], icons: ['featured_video', 'format_list_bulleted'] %>
+            <%= render 'partials/pages_toggle', paths: [production_board_path(set_production_board_display: 'board'), workorders_path(set_production_board_display: 'list')], icons: ['featured_video', 'format_list_bulleted'] %>
             <%= render 'partials/panel_search', path: workorders_path(tab: params[:tab]), search: params[:search] %>
         </div>
-        <div class="flex justify-center space-x-4 mb-6">
+        <div class="flex justify-center space-x-4 mb-0">
             <%= form_with url: workorders_path, method: :get, local: true, class: "flex items-center space-x-4", id: "filter-form" do |form| %>
-            <%= form.select :status, 
-            options_for_select(Workorder.statuses.except("paused").keys.map { |status| [t("workorder.statuses.#{status}"), status] }, params[:status]),
-            { prompt: t('select_status') },
-            class: "px-4 py-2 rounded-lg bg-gray-200 text-gray-600",
-            onchange: "this.form.submit();" %>
+                <%= form.select :status, 
+                    options_for_select(Workorder.statuses.except("paused").keys.map { |status| [t("activerecord.attributes.workorder.type_status.#{status}"), status] }, params[:status]),
+                    { prompt: t('globals.select_status') },
+                    class: "px-4 py-2 rounded-lg bg-gray-200 text-gray-600",
+                    onchange: "this.form.submit();" %>
+                <%= form.select :area_id, 
+                    options_for_select(Area.all.map { |area| [area.name, area.id] }, params[:area_id]),
+                    { prompt: t('globals.select_area') },
+                    class: "px-4 py-2 rounded-lg bg-gray-200 text-gray-600",
+                    onchange: "this.form.submit();" %>
             <% end %>
         </div>
     </div>
     <div class="panel-body">
-        <div class="flex justify-center space-x-6 mb-8 overflow-x-auto">
+        <div class="flex justify-center space-x-6 mb-4 overflow-x-auto">
             <% current_tab = params[:tab] || 'internal' %>
             <% tabs = { 'internal' => @open_internal_workorders.count, 'external' => @open_external_workorders.count } %>
-            <% filter_params = params.permit(:status, :other_filters, :search).to_h %>
+            <% filter_params = params.permit(:status, :other_filters, :search, :area_id).to_h %>
 
             <% tabs.each do |tab, count| %>
             <%= link_to workorders_path({ tab: (tab == 'internal' ? nil : tab) }.merge(filter_params)), 
       class: "px-6 py-3 ml-4 rounded-lg text-sm font-medium transition-all duration-200 #{current_tab == tab ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600 hover:bg-blue-50 hover:text-blue-600'}" do %>
             <div class="flex items-center space-x-2">
-                <span><%= t(tab) %></span>
+                <span class="<%= 'text-white' if current_tab == tab %>"><%= t(tab) %></span>
                 <span class="bg-blue-500 text-white rounded-full px-3 py-1 text-xs font-semibold">
                     <%= count %>
                 </span>
@@ -43,39 +48,22 @@
         <div class="overflow-x-auto rounded-lg shadow-lg">
             <table class="min-w-full">
                 <%= render 'header' %>
-                <tbody class="divide-y">
-                    <% workorders = current_tab == 'internal' ? @open_internal_workorders : @open_external_workorders %>
-                    <% if workorders.any? %>
-                    <% workorders.each do |workorder| %>
-                    <tr>
-                        <td class="px-6 py-4 text-sm">
-													<%= link_to manufacturing_workorder_path(workorder, format: :js), remote: true, class: 'loading-trigger flex w-full pr-0 max-w-full flex-grow flex-1' do %>
-														<%= workorder&.order&.customized_number %>
-													<% end %>
-												</td>
-                        <td class="px-6 py-4 text-sm"><%= workorder.product.name %></td>
-                        <td class="px-6 py-4 text-sm"><%= workorder&.order&.customer&.name %></td>
-                        <td class="px-6 py-4 text-sm"><%= workorder.quantity %></td>
-                        <td class="px-6 py-4 text-sm"><%= workorder.duedate.strftime("%B %d, %Y") if workorder.duedate.present? %></td>
-                        <td class="px-6 py-4 text-sm"><%= workorder.machine.try(:name) %></td>
-                        <td class="px-6 py-4 text-sm">
-                            <span class="inline-block rounded-xl text-sm px-3 py-3 font-semibold
-                    <%= 
-                      case workorder.status
-                      when 'pending' then 'bg-orange-500 text-white'
-                      when 'production' then 'bg-blue-500 text-white'
-                      when 'completed' then 'bg-green-500 text-white'
-                      else 'bg-gray-500 text-white'
-                      end
-                    %>">
-                                <%= workorder.status %>
-                            </span>
-                        </td>
-                    </tr>
-                    <% end %>
-                    <% end %>
-                </tbody>
             </table>
+            <% workorders = current_tab == 'internal' ? @open_internal_workorders : @open_external_workorders %>
+
+            <% if workorders.any? %>
+                <div class="space-y-4">
+                    <% workorders.each do |workorder| %>
+                    
+                        <%= render 'workorder_list_element', workorder: workorder %>
+                    <% end %>
+                </div>
+            <% else %>
+                <div class="text-center py-8 text-gray-500">
+                    No workorders found.
+                </div>
+            <% end %>
+
             <div class="mt-6 flex justify-center">
                 <% if params[:tab] == 'external' %>
                 <%= will_paginate @open_external_workorders, params: { status: params[:status] } %>
@@ -86,6 +74,10 @@
         </div>
     </div>
 </div>
-<div id="modal-workorder" class="modal" >
-</div>
+<!-- ADD this for (remote) modal Workorder extended -->
+<div class="modal" id="modal-workorder">
+  <div class="modal-content" id="modal-workorder-content">
 
+  </div>
+  
+</div>

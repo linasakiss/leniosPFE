@@ -83,57 +83,77 @@
       <li>
         <div class="collapsible-header"><%= icon('category') %> <%= t('.required_material') %></div>
         <div class="collapsible-body">
+          <% if @materials.blank? && @total_materials.blank? %>
+            <p class="bg-yellow-100 text-yellow-700 p-4 border-l-4 border-yellow-500">
+              <%= t('.no_bom_notice') %>
+            </p>
+          <% else %>
+            <p class="bg-blue-100 text-blue-700 p-4 border-l-4 border-blue-500 flex items-center">
+              <%= t('.blue_light_notice') %>
+            </p>
+            
             <table class="responsive-table centered">
               <thead>
-              <tr>
-                <th><%= t('activerecord.attributes.material.article_name') %></th>
-                <th><%= t('activerecord.attributes.material.material_name') %></th>
-                <th><%= t('activerecord.attributes.material.total_quantity') %></th>
-              </tr>
+                <tr>
+                  <th><%= t('activerecord.attributes.material.article_name') %></th>
+                  <th><%= t('activerecord.attributes.material.material_name') %></th>
+                  <th><%= t('activerecord.attributes.material.total_quantity') %></th>
+                </tr>
               </thead>
               <tbody>
-              <% materials = Hash.new { |hash, key| hash[key] = Hash.new(0) } %>
-              <% total_materials = Hash.new(0) %>
-              <% order.demand_line_items.each do |line_item| %>
-                <% line_item.product.default_bom.associations.each do |association| %>
-                <% materials[line_item.product.name][association.component.name] += line_item.quantity * association.proportion %>
-                <% total_materials[association.component.name] += line_item.quantity * association.proportion %>
-                <% end %>
-              <% end %>
-              <% materials.each do |article_name, components| %>
-                <% rowspan = components.size %>
-                <% first_row = true %>
-                <% components.each do |name, total_quantity| %>
+          <% @materials&.each do |article_name, data| %>
+            <% next if data.blank? %>
+            <% components = data&.dig(:components) || [] %>
+            <% if components&.first.present? %>
+              <tr>
+                <td rowspan="<%= data[:row_count] || 1 %>"><%= article_name %></td>
+                <td style="<%= component_style(components.first) %>">
+            <%= components.first[:name] %>
+                </td>
+                <td style="<%= component_style(components.first) %>">
+            <%= components.first[:quantity] %>
+                </td>
+              </tr>
+              
+              <%= render 'materials_tree', materials: components.first[:children] || [], level: 1 %>
+              
+              <% components[1..-1]&.each do |component| %>
+                <% next if component.blank? %>
                 <tr>
-                  <% if first_row %>
-                  <td rowspan="<%= rowspan %>"><%= article_name %></td>
-                  <% first_row = false %>
-                  <% end %>
-                  <td><%= name %></td>
-                  <td><%= total_quantity %></td>
+            <td style="<%= component_style(component) %>">
+              <%= component[:name] %>
+            </td>
+            <td style="<%= component_style(component) %>">
+              <%= component[:quantity] %>
+            </td>
                 </tr>
-                <% end %>
+                <%= render 'materials_tree', materials: component[:children] || [], level: 1 %>
               <% end %>
+            <% end %>
+          <% end %>
               </tbody>
             </table>
+
             <br>
             <h5><b><%= t('.total_required_materials') %></b></h5>
             <table class="responsive-table centered">
               <thead>
-                <tr>
-                  <th><%= t('activerecord.attributes.material.material_name') %></th>
-                  <th><%= t('activerecord.attributes.material.total_quantity') %></th>
-                </tr>
-                </thead>
+          <tr>
+            <th><%= t('activerecord.attributes.material.material_name') %></th>
+            <th><%= t('activerecord.attributes.material.total_quantity') %></th>
+          </tr>
+              </thead>
               <tbody>
-              <% total_materials.each do |name, total_quantity| %>
-                <tr>
-                  <td><%= name %></td>
-                  <td><%= total_quantity %></td>
-                </tr>
-              <% end %>
+          <% @total_materials&.each do |name, quantity| %>
+            <% next if name.blank? || quantity.blank? %>
+            <tr>
+              <td><%= name %></td>
+              <td><%= quantity %></td>
+            </tr>
+          <% end %>
               </tbody>
             </table>
+          <% end %>
         </div>
       </li>
     </ul>

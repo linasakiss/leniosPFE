@@ -6,7 +6,7 @@
 <% content_for :subnav do %> 
   <%= render 'partials/subnav_search', path: batch_groups_path %>
   <div class="center-align flex gap-2">
-    <%= render 'partials/subnav_link', path: deleted_batch_groups_batch_groups_path, text: t('.deleted_batch_group'), icon_key: 'delete'%>
+    <%= render 'partials/subnav_link', path: deleted_batch_groups_batch_groups_path, text: t('.deleted_batch_group'), icon_key: 'delete', id: 'delete_button'%>
   </div>
   <%= render 'partials/subnav_link', path: new_batch_group_batch_groups_path , text: t('.add_batch_group'), icon_key: 'add_circle'%>
 <% end %>

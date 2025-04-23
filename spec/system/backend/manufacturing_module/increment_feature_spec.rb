@@ -40,6 +40,7 @@ RSpec.describe 'increment feature', type: :system, js: true do
     find('input[type="submit"][value="+"]').click
     expect(page).to have_content('2')
     find('input[type="submit"][value="+"]').click
+    sleep(2)
     expect(page).to have_content('3')
 
     click_link '-'

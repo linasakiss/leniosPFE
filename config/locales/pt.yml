@@ -231,6 +231,7 @@ pt:
         connected: Conectado?
         description: Descrição
         downtime_threshold: Limite de tempo de inatividade (em minutos)
+        micro_downtime_threshold: Limite de tempo de inatividade (em minutos)
         name: Designação
         reference: Referência
       material:
@@ -560,6 +561,7 @@ pt:
         type: Tipo
         unit: Unidade
       workorder:
+        actions: Actions
         client: Cliente
         cost: do custo
         due_date: data de vencimento
@@ -581,6 +583,12 @@ pt:
         status: Status
         total:
           cost: do custo
+        type_status:
+          completed: Concluído
+          paused: Pausado
+          pending: Aguardando
+          production: Produção
+          stopping: Parando
       workorders:
         count: Contagem de ordens de trabalho
         status: Status
@@ -2699,6 +2707,9 @@ pt:
         Terms_of_service: Termos de uso
         apply_for_bivision: Aplicar para usar
         bivision_power: Seus primeiros passos para a Indústria 4.0
+  globals:
+    select_area: Selecionar zona
+    select_status: Selecionar o estado
   import_downtime_issues:
     title: Title
   importers:
@@ -3356,6 +3367,7 @@ pt:
           choose_collaborator: Escolha Operador/Equipe
           choose_downtime_issue: Escolha o tipo de parada
           close: Perto
+          micro_downtime: Desligamento micro
           planned_downtime: desligamento planejado?
         open_downtime_issue_edit_form:
           choose_collaborator: Escolha Operador/Equipe
@@ -3488,6 +3500,12 @@ pt:
         iteration_number: Número de iteração
         next: Seguinte
         no_iterations_yet: Ainda não há iterações
+      workorder_list_action:
+        choose_collaborator: Choose collaborator
+        choose_machine: Choose machine
+        launch: Launch
+        to_production: To production
+        to_waiting: To waiting
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
@@ -3651,6 +3669,7 @@ pt:
         add_delivery_note: Adicionar uma nota de entrega
         add_production: Adicionar produção
         articles: Itens
+        blue_light_notice: O material destacado é semiacabado
         consumed_articles: Artigos consumidos
         create_all_stock_pickings: Criar todas as escolhas de stock
         create_stock_picking: Criar seleção de acções
@@ -3659,6 +3678,7 @@ pt:
         deliveries: Entregas
         downtimes: Tempo de inatividade
         edit_order: Editar pedido
+        no_bom_notice: sem lista de materiais
         no_deliveries: Nenhuma entrega já foi feita para este pedido.
         no_downtimes: Nenhum tempo de inatividade já foi feito para este pedido.
         no_item_order: Nenhum item pedido
@@ -3932,7 +3952,6 @@ pt:
     stock_admin: Inventário do administrador
     supply: Fornecer
   scale_weight: Peso da balança
-  select_status: Selecionar o estado
   shared:
     change_password:
       change_later: Alterar mais tarde
@@ -4126,7 +4145,6 @@ pt:
         smart_scan: Digitalização inteligente
       index:
         add_stock_picking: Adicionar seleção de ações
-        complete_the_process: Concluir o processo
         completed: Concluído
         delete: Excluir
         delete_confirmation: Tem certeza de que deseja excluir essa seleção de ações?
@@ -4137,6 +4155,7 @@ pt:
         origin_document: Documento de origem
         partial: Parcial
         partial_stock_pickings: Pickings parciais de estoque
+        process: Processo
         product: Produto
         status: Status
         stock_picking: Recolha de stock

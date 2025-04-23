@@ -48,7 +48,11 @@ module Admin
       @users = @company.employees.order('created_at DESC')
     end
 
-    def show; end
+    def show
+      @transactions = @user.transactions.includes(:product, :user, :quality_checks, :batch, :transactorable, :delivery_note, :warehouse, order: [:customer]).ordred.paginate(page: params[:page], per_page: 100)
+      @transactions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
+      @transaction_custom_props = CustomProperty.where(related_model: 'Transaction').to_a
+    end
 
     private
 

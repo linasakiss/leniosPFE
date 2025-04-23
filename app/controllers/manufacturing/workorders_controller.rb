@@ -1,7 +1,7 @@
 module Manufacturing
   class WorkordersController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :set_workorder, only: %i[auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration]
+    before_action :set_workorder, only: %i[workorder_list_action auto_generate_subworkorders schedule_workorder create update set_workorder_to_waiting set_workorder_to_stopping show duplicate destroy close_workorder add_batches workorder_iteration assign_next_iteration]
 
     before_action :find_production, only: %i[edit_production update_production]
     before_action :production_custom_properties, only: %i[new_producton_modal edit_open_production update_open_production edit_production update_production]
@@ -11,12 +11,18 @@ module Manufacturing
     end
 
     def index
+      if params[:set_production_board_display]
+        current_user.update(production_board_display: params[:set_production_board_display])
+      elsif current_user.production_board_display == 'board'
+        redirect_to production_board_path(status: params[:status], area_id: params[:area_id])
+      end
+
       workorders = Workorder.includes(:product, :machine, order: :customer)
-      filters = params[:status].present? ? params : { search: params[:search] }
+      filters = params
 
-      @open_internal_workorders = workorders.internal.filtred_params(filters).paginate(page: params[:page], per_page: 10)
+      @open_internal_workorders = workorders.internal.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 25)
 
-      @open_external_workorders = workorders.external.filtred_params(filters).paginate(page: params[:page], per_page: 10)
+      @open_external_workorders = workorders.external.filtred_params(filters).order(status: :asc, duedate: :desc).paginate(page: params[:page], per_page: 25)
     end
 
     def production_operator_scanner
@@ -79,6 +85,13 @@ module Manufacturing
       redirect_to production_operator_scanner_manufacturing_workorder_path(@workorder)
     end
 
+    def workorder_list_action
+      @users = User.undeleted_user.with_any_role(:production, :production_admin)
+      @machines = Machine.undeleted_machine.order(:sort)
+      @operation_machines = @machines
+      @default_bom = @workorder.product.default_bom
+    end
+
     def deleted_workorders
       @deleted_workorders = PaperTrail::Version.where(item_type: 'Workorder', event: 'destroy')
       @workorders = @deleted_workorders.map(&:reify)
@@ -113,6 +126,12 @@ module Manufacturing
     def production_board
       return redirect_to operator_page_path if current_user.has_role? :production
 
+      if params[:set_production_board_display]
+        current_user.update(production_board_display: params[:set_production_board_display])
+      elsif current_user.production_board_display == 'list'
+        redirect_to workorders_path(status: params[:status], area_id: params[:area_id])
+      end
+
       displayed_steps = @current_company.production_display_pending_orders_in_production_board ? %w[pending production] : %w[production]
 
       # Pre load all necessary associations and filter in SQL
@@ -121,25 +140,23 @@ module Manufacturing
         :machine,
         :user,
         :bom,
-        { product: %i[boms picture_attachment] }
-      ).where(machine_id: nil)
+        { product: [:boms, { picture_attachment: :blob }] }
+      ).where(machine_id: nil, status: 'pending')
 
       # Filter workorders at the database level
       @open_workorders = workorders
                          .joins(:order) # Explicitly join the orders table
                          .where.not(internal: true)
-                         .where(status: 'pending')
                          .where(order: { step: displayed_steps })
                          .order(duedate: :asc)
 
       @open_internal_workorders = workorders
                                   .where(internal: true)
-                                  .where(status: 'pending')
                                   .order(duedate: :asc)
 
       # Fetch the closed workorders with filtering and ordering
       @closed_workorders = Workorder.where(status: 4)
-                                    .where('updated_at >= ?', 2.weeks.ago)
+                                    .where(updated_at: 2.weeks.ago..Time.current)
                                     .order(updated_at: :desc)
                                     .limit(15)
 
@@ -224,7 +241,7 @@ module Manufacturing
       respond_to do |format|
         format.html do
           if workorder_params[:machine_id].empty?
-            redirect_to production_board_path, alert: t('.select_machine_to_start_production')
+            redirect_to production_board_path(status: params[:status], area_id: params[:area_id]), alert: t('.select_machine_to_start_production')
           else
             @workorder.update(workorder_params)
             unless params[:origin] == 'operator_view'
@@ -235,7 +252,7 @@ module Manufacturing
             if params[:origin] == 'operator_view'
               redirect_to operator_view_path(workorder_params[:machine_id])
             else
-              redirect_to production_board_path
+              redirect_to production_board_path(status: params[:status], area_id: params[:area_id])
             end
           end
         end
@@ -364,14 +381,15 @@ module Manufacturing
     end
 
     def set_workorder_to_waiting
-      return redirect_to production_board_path unless @workorder.machine
+      return redirect_to production_board_path(status: params[:status], area_id: params[:area_id]) unless @workorder.machine
 
       if @workorder.production?
         @workorder.stopping!
       else
         @workorder.to_pending!
       end
-      redirect_to production_board_path
+
+      redirect_to production_board_path(status: params[:status], area_id: params[:area_id])
     end
 
     def duplicate

@@ -17,7 +17,7 @@
         <h4><%= t('.panel_heading') %> <span class="badge">total <%= @suppliers.count %></span></h4>
 
         <div class="action-box">
-            <%= link_to icon('add_circle_outline'), new_supplier_path, class: "btn-floating #{ 'pulse' unless Supplier.any? }" %>
+            <%= link_to icon('add_circle_outline'), new_supplier_path, id:"new-supplier", class: "btn-floating #{ 'pulse' unless Supplier.any? }" %>
         </div>
     </div>
     <div class="panel-body">

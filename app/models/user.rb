@@ -47,6 +47,7 @@ class User < ApplicationRecord
 
   store_attributes :preferences do
     language String, default: 'en'
+    production_board_display String, default: 'board'
   end
 
   def self.produced_quantity_per_user(company, params)

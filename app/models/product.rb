@@ -204,7 +204,7 @@ class Product < ApplicationRecord
   def components_total_price
     total = 0
     begin
-      default_bom.associations.each do |association|
+      default_bom.associations.includes(:component).find_each do |association|
         total += association.component.try(:buy_price) * association.proportion
       end
       total.round(3)
@@ -313,5 +313,9 @@ class Product < ApplicationRecord
         warehouse_product.update_columns(stock_max_alert_exists: false)
       end
     end
+  end
+
+  def semi_finished?
+    default_bom.associations.any?
   end
 end
