@@ -1,5 +1,5 @@
 <% content_for :subnav do %>
-  <div>
+  <div class="hidden sm:block">
     <%= form_tag local_assigns[:search_path], method: :get , autocomplete: 'off', id: 'filters-form', class: 'mb-0' do %>
       <div class="grid grid-cols-2">
         <div class="subnav-search input-field pl-0">
@@ -36,8 +36,41 @@
       <% end %>
     <% end %>
   </div>
+  <div class="block sm:hidden" >
+    <%= form_tag local_assigns[:search_path], method: :get , autocomplete: 'off', id: 'filters-form', class: 'mb-0 w-[90%]' do %>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="subnav-search input-field pl-0">
+          <%= text_field_tag :since, params[:since].strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
+          <label for="icon_prefix white-text"><%= t('.since') %></label>
+          <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+        </div>
+        <div class="subnav-search input-field pl-1">
+          <%= text_field_tag :till, params[:till].strftime('%v') || Time.zone.today, id: 'icon_prefix', class: "datepicker" %>
+          <label for="icon_prefix white-text"><%= t('.till') %></label>
+          <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+        </div>
+      </div>  
+
+      <% if local_assigns[:compare_feature] %>
+        <div class="compare-fields">
+          <div class="grid grid-cols-2">
+            <div class="subnav-search input-field pl-0">
+              <%= text_field_tag :compared_since, params[:compared_since]&.strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
+              <label for="icon_prefix white-text"><%= t('.since') %></label>
+              <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+            </div>
+            <div class="subnav-search input-field pl-1 ">
+              <%= text_field_tag :compared_till, params[:compared_till]&.strftime('%v'), id: 'icon_prefix', class: "datepicker" %>
+              <label for="icon_prefix white-text"><%= t('.till') %></label>
+              <%= link_to icon('close', 'suffix'), local_assigns[:path] %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
   <% if local_assigns[:compare_feature] %>
-     <%= render 'partials/subnav_link', path: '#', text: 'Compare', icon_key: 'compare_arrows', class_name: 'print:hidden btn-small compare-fields-trigger' %>
+     <%= render 'partials/subnav_link', path: '#', text: 'Compare', icon_key: 'compare_arrows', class_name: 'print:hidden btn-small compare-fields-trigger mr-2' %>
   <% end %>    
 
   <%= render 'partials/subnav_link', path: '#', text: 'Filters', icon_key: 'filter_list', class_name: 'print:hidden filter-icon btn-small btn-secondary' %>
