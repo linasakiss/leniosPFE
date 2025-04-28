@@ -1745,7 +1745,9 @@ fr:
         add_consumable: "+ Consommable"
         add_operation: "+ Opération"
         confirm_delete: Êtes vous sure?
+        missing_bom_options: Options de nomenclature manquantes
         quality_control: Contrôle Qualité
+        select_or_create_bom: Sélectionner ou créer une nomenclature
         tooltip:
           delete_association: Supprimer cette association
           edit_association: Modifier cette association

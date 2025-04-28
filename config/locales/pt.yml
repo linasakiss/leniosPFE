@@ -1745,7 +1745,9 @@ pt:
         add_consumable: "+ Consumível"
         add_operation: "+ Operação"
         confirm_delete: Tem certeza?
+        missing_bom_options: Opções de lista de materiais ausentes
         quality_control: Quality control
+        select_or_create_bom: Selecionar ou criar uma lista de materiais
         tooltip:
           delete_association: Excluir esta associação
           edit_association: Modificar esta associação

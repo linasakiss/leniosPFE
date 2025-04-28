@@ -1745,7 +1745,9 @@ de:
         add_consumable: "+ Verbrauchsmaterial"
         add_operation: "+ Vorgang"
         confirm_delete: Sind Sie sich sicher?
+        missing_bom_options: Fehlende Stücklistenoptionen
         quality_control: Qualitätskontrolle
+        select_or_create_bom: Stückliste auswählen oder erstellen
         tooltip:
           delete_association: Diese Produktzuordnung löschen
           edit_association: Aktualisieren Sie die Produktzuordnung.
