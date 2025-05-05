@@ -38,12 +38,15 @@ RSpec.describe 'test for automation settings', type: :system, js: true do
 
     expect(Production.last.quantity).to eq(100)
 
-    sign_in @user
+    unless page.has_selector?('nav .user-profile', visible: true)
+      sign_in @user
+    end
 
-    Apartment::Tenant.switch! @current_company.subdomain
-    visit warehouse_path(@warehouse)
-    expect(page).to have_text('100', wait: 3) # production quantity
-    expect(page).to have_text('-1 000', wait: 3) # raw materials quantity
+    Apartment::Tenant.switch(@current_company.subdomain) do
+      visit warehouse_path(@warehouse)
+      expect(page).to have_text('100', wait: 3) # production quantity
+      expect(page).to have_text('-1 000', wait: 3) # raw materials quantity
+    end
   end
 
   it 'enables me to edit the production_quantity' do
