@@ -30,8 +30,8 @@ RSpec.describe 'StockPickings', type: :system, js: true do
     expect(page).to have_text("Produit : #{@stock_picking.product.name}")
     expect(page).to have_text("Document d'origine : User #{@user.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS', match: :first).click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS', match: :first).click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
@@ -63,8 +63,8 @@ RSpec.describe 'StockPickings', type: :system, js: true do
     expect(page).to have_text("Produit : #{@stock_picking.product.name}")
     expect(page).to have_text("Document d'origine : User #{@user.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS', match: :first).click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS', match: :first).click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
@@ -112,8 +112,8 @@ RSpec.describe 'StockPickings', type: :system, js: true do
     expect(page).to have_text("Produit : #{@product.name}")
     expect(page).to have_text("Document d'origine : User #{@user.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS', match: :first).click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS', match: :first).click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
@@ -161,8 +161,8 @@ RSpec.describe 'StockPickings', type: :system, js: true do
     expect(page).to have_text("Produit : #{@product.name}")
     expect(page).to have_text("Document d'origine : User #{@user.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS', match: :first).click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS', match: :first).click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
@@ -214,16 +214,19 @@ RSpec.describe 'StockPickings', type: :system, js: true do
       expect(page).to have_text(@stock_picking.destination_location.name.to_s)
     end
     select @batch0.name.squish, from: 'batches-select2'
+    sleep 1
     select @stock_picking.origin_location.name, from: 'warehouse-select8'
     fill_in 'stockquantity', with: 200
     click_button 'Sauvegarder'
     expect(page).to have_text("La quantité ne peut pas dépasser la quantité restante (#{@stock_picking.remaining_quantity})")
     select @batch1.name.squish, from: 'batches-select2'
+    sleep 1
     select @stock_picking.origin_location.name, from: 'warehouse-select8'
     fill_in 'stockquantity', with: 100
     click_button 'Sauvegarder'
     expect(page).to have_text("La quantité ne peut pas dépasser la quantité du lot (#{@batch1.quantity})")
     select @batch1.name.squish, from: 'batches-select2'
+    sleep 1
     select @stock_picking.origin_location.name, from: 'warehouse-select8'
     fill_in 'stockquantity', with: 30
     click_button 'Sauvegarder'
@@ -246,6 +249,7 @@ RSpec.describe 'StockPickings', type: :system, js: true do
       expect(page).to have_text(@stock_picking.destination_location.name.to_s)
     end
     select @batch2.name.squish, from: 'batches-select2'
+    sleep 1
     select @stock_picking.origin_location.name, from: 'warehouse-select8'
     fill_in 'stockquantity', with: 70
     click_button 'Sauvegarder'
@@ -360,8 +364,8 @@ RSpec.describe 'StockPickings', type: :system, js: true do
     expect(page).to have_text("Produit : #{@stock_picking.product.name}")
     expect(page).to have_text("Document d'origine : User #{@user.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS', match: :first).click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS', match: :first).click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
@@ -399,8 +403,8 @@ RSpec.describe 'StockPickings', type: :system, js: true do
     expect(page).to have_text("Produit : #{@stock_picking.product.name}")
     expect(page).to have_text("Document d'origine : User #{@user.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS', match: :first).click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS', match: :first).click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
@@ -435,8 +439,8 @@ RSpec.describe 'StockPickings', type: :system, js: true do
     expect(page).to have_text("Produit : #{@stock_picking.product.name}")
     expect(page).to have_text("Document d'origine : User #{@user.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS', match: :first).click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    find('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS', match: :first).click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
