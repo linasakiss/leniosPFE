@@ -304,7 +304,6 @@ RSpec.describe 'Weight Check', js: true do
     sleep 2
     fill_in 'smart_scan', with: qr_details
 
-    sleep 2
     expect(page).not_to have_content('Order Not Respected!')
   end
 end
