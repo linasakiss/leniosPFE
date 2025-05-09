@@ -154,6 +154,7 @@ group :development do
   gem 'listen', '~> 3.0.5'
   gem 'pry'
   gem 'rack-mini-profiler', '~> 3.3'
+  gem 'rack', '>= 2.2.14'
   gem 'rb-readline'
   gem 'solargraph'
   gem 'spring'
