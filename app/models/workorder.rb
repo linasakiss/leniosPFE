@@ -162,9 +162,14 @@ class Workorder < ApplicationRecord
     result = result.where(status: params[:status]) if params[:status].present?
 
     if params[:area_id].present?
-      machine_ids = Area.find(params[:area_id]).machines.map(&:id)
+      area = Area.find(params[:area_id])
+      machine_ids = area.machine_ids
       product_ids = OperationsMachine.where(machine_id: machine_ids).map { |op_machine| op_machine.operation.product.id }
-      result = result.where(product_id: product_ids)
+      result = if product_ids.any?
+                 result.where(product_id: product_ids)
+               else
+                 Workorder.where(machine_id: machine_ids)
+               end
     end
 
     result

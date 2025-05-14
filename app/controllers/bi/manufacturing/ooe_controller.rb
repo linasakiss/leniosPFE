@@ -7,6 +7,7 @@ module Bi
         @machine_qualities = {}
         @machine_availabilities = {}
         @machine_ooes = {}
+        @areas = Area.includes(:machines).order(name: :asc).all
 
         @machines.order(:sort).each do |machine|
           ooe = Ooe::Calculation.new(@current_company, machine, params)
