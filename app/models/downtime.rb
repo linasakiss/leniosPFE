@@ -110,6 +110,6 @@ class Downtime < ApplicationRecord
   end
 
   def check_downtime_status
-    update_column(status, :open) if micro? && machine.micro_downtime_threshold_in_hours && duration >= machine.downtime_threshold_in_hours.to_f
+    update_column(:micro, false) if micro? && machine.downtime_threshold_in_hours && duration >= machine.downtime_threshold_in_hours.to_f
   end
 end

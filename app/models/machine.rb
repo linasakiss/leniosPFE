@@ -47,7 +47,7 @@ class Machine < ApplicationRecord
 
   store_attributes :settings do
     downtime_threshold Integer, default: 15
-    micro_downtime_threshold Integer, default: 0
+    micro_downtime_threshold Float, default: 0
     color String, default: ''
     ot_counter_job_enqued Boolean, default: false
     add_production Boolean, default: true
