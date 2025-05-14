@@ -151,7 +151,11 @@ class Production < ApplicationRecord
   end
 
   def operator_allocations
-    OperatorAllocation.joins(:operator_allocations_machines)&.where(operator_allocations_machines: { machine_id: machine.id }).distinct&.where('operator_allocations.from <= ? AND operator_allocations.to >= ?', date, date)
+    if machine&.operator_allocations_machines
+      machine.operator_allocations_machines.map(&:operator_allocation).select { |oa| oa.from <= date && oa.to >= date }.uniq
+    else
+      OperatorAllocation.joins(:operator_allocations_machines).where(operator_allocations_machines: { machine_id: machine.id }).where('operator_allocations.from <= ? AND operator_allocations.to >= ?', date, date).distinct
+    end
   end
 
   def assign_workorder_to_next_machine

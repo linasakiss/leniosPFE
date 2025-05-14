@@ -411,8 +411,32 @@ module Manufacturing
                       else
                         []
                       end
-      @productions = @workorder.productions.includes(:sub_productions, :machine, :consumed_articles, :wastes, :product, :user)
+
+      @productions = @workorder.productions.includes(:sub_productions, :consumed_articles, :wastes, :product, :user, machine: { operator_allocations_machines: { operator_allocation: :operator } })
       @sub_productions = @productions.flat_map(&:sub_productions)
+
+      shift_offset = @current_company.working_day_hours_shifting.hours
+      downtimes = Downtime.joins(:machine, :workorders)
+                          .where(workorders: { id: @workorder.id })
+                          .where(user_id: @productions.map(&:user_id), machine_id: @productions.map(&:machine_id), shift_id: @productions.map(&:shift_id))
+                          .where(end_datetime: @productions.flat_map { |p| (p.date.beginning_of_day + shift_offset)..(p.date.end_of_day + shift_offset) })
+                          .select('downtimes.*, machines.share_per_hour AS machine_share_per_hour')
+                          .includes(:machine)
+
+      @downtimes_by_production = downtimes.group_by do |dt|
+        @productions.find do |p|
+          p.user_id == dt.user_id &&
+            p.machine_id == dt.machine_id &&
+            p.shift_id.to_s == dt.shift_id.to_s &&
+            dt.end_datetime >= (p.date.beginning_of_day + shift_offset) &&
+            dt.end_datetime <= (p.date.end_of_day + shift_offset)
+        end.id
+      end
+
+      @downtime_costs_by_production = @downtimes_by_production.transform_values do |dts|
+        dts.sum { |dt| dt.duration * dt.machine_share_per_hour.to_f }
+      end
+
       respond_to do |format|
         format.turbo_stream
       end
