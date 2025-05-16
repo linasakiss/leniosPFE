@@ -2203,6 +2203,7 @@ en:
         index:
           all_operators: All Operators
           availability: Availablity
+          average_oee: Average OEE
           oee: OEE
           performance: Performance
           quality: Quality
@@ -2217,6 +2218,7 @@ en:
         index:
           all_operators: All Operators
           availability: Availablity
+          average_ooe: Average OOE
           ooe: OOE
           performance: Performance
           quality: Quality
@@ -2993,6 +2995,7 @@ en:
         panel_heading: Workstation / Machine / Line
         since: Since
         till: Until
+        timeline: Timeline
       tabs_headers:
         areas: Areas
         machines: Stations

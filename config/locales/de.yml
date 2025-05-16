@@ -2203,6 +2203,7 @@ de:
         index:
           all_operators: Alle Maschinenbediener
           availability: Verfügbarkeit
+          average_oee: Durchschnitt OEE
           oee: OEE
           performance: Leistung
           quality: Qualität
@@ -2217,6 +2218,7 @@ de:
         index:
           all_operators: Alle Maschinenbediener
           availability: Verfügbarkeit
+          average_ooe: Durchschnitt OEE
           ooe: OOE
           performance: Leistung
           quality: Qualität
@@ -2993,6 +2995,7 @@ de:
         panel_heading: Station / Kette
         since: Schon seit
         till: Bis
+        timeline: Zeitleiste
       tabs_headers:
         areas: Bereiche
         machines: Maschinen

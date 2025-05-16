@@ -47,7 +47,7 @@ class Downtime < ApplicationRecord
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
-    result = result.normal_downtime
+    result = result.normal_downtime unless result == micro
     if params[:since] || params[:till]
       company = Company.find_by(subdomain: Apartment::Tenant.current)
 

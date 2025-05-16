@@ -165,11 +165,7 @@ class Workorder < ApplicationRecord
       area = Area.find(params[:area_id])
       machine_ids = area.machine_ids
       product_ids = OperationsMachine.where(machine_id: machine_ids).map { |op_machine| op_machine.operation.product.id }
-      result = if product_ids.any?
-                 result.where(product_id: product_ids)
-               else
-                 Workorder.where(machine_id: machine_ids)
-               end
+      result = Workorder.where(machine_id: machine_ids).or(Workorder.where(product_id: product_ids)).distinct
     end
 
     result

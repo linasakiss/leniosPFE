@@ -2203,6 +2203,7 @@ pt:
         index:
           all_operators: Todos os Operadores
           availability: Disponibilidade
+          average_oee: Média OEE
           oee: TRS
           performance: atuação
           quality: Qualidade
@@ -2217,6 +2218,7 @@ pt:
         index:
           all_operators: Todos os Operadores
           availability: Disponibilidade
+          average_ooe: Média OOE
           ooe: TRG
           performance: atuação
           quality: Qualidade
@@ -2993,6 +2995,7 @@ pt:
         panel_heading: Estação / Canal
         since: Desde
         till: Até
+        timeline: Cronologia
       tabs_headers:
         areas: Áreas
         machines: Máquinas

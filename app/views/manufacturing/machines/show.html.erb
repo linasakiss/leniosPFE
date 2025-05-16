@@ -93,6 +93,118 @@
 
 <%= render 'downtimes' %>
 
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.timeline') %></h4>
+  </div>
+  <div class="panel-body">
+    <%= content_for :head do %>
+      <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <% end %>
+
+  
+    <div id="timeline-chart" style="width: 100%; height: 150px;"></div>
+
+<script>
+  document.addEventListener('turbo:load', function() {
+    const events = <%= raw @events.to_json %>;
+
+    const colorMapping = {
+      'production': '#499525',
+      'micro-downtime': '#F97316',
+      'downtime': '#FF0000'
+    };
+
+    const chartData = events.map(event => ({
+      x: 'Operational Timeline',
+      y: [
+        new Date(event.start).getTime(),
+        new Date(event.end).getTime()
+      ],
+      fillColor: colorMapping[event.type],
+      meta: event
+    }));
+
+    const options = {
+      chart: {
+        id: 'machine-timeline',
+        type: 'rangeBar',
+        height: 150,
+        toolbar: {
+          show: true,
+          tools: { zoom: true, pan: true }
+        }
+      },
+      series: [{ name: 'Events', data: chartData }],
+      plotOptions: {
+        bar: {
+          horizontal: true,
+          barHeight: '80%',
+          distributed: false, // Important: don't distribute bars
+          rangeBarGroupRows: true // ✅ Stack all bars on the same line
+        }
+      },
+      xaxis: {
+        type: 'datetime',
+        labels: {
+          datetimeUTC: false
+        }
+      },
+      yaxis: { show: false },
+      grid: { show: false },
+      tooltip: {
+        custom: ({ dataPointIndex, w }) => {
+          const event = w.globals.initialSeries[0].data[dataPointIndex].meta;
+          return `
+            <div class="tooltip">
+              <strong>${event.type.replace('-', ' ').toUpperCase()}</strong>
+              <div>Start: ${new Date(event.start).toLocaleString()}</div>
+              <div>End: ${new Date(event.end).toLocaleString()}</div>
+              <div>Duration: ${event.duration.toFixed(2)} hours</div>
+            </div>
+          `;
+        }
+      },
+      fill: {
+        type: 'solid'
+      },
+      colors: chartData.map(d => d.fillColor), // Dynamically use color per bar
+      legend: {
+        show: true
+      }
+    };
+
+    if (window.timelineChart) {
+      window.timelineChart.destroy();
+    }
+
+    const chart = new ApexCharts(document.querySelector("#timeline-chart"), options);
+    chart.render();
+
+    window.timelineChart = chart;
+  });
+</script>
+
+<style>
+  .tooltip {
+    background: white;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .timeline-stats {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+  }
+</style>
+
+  </div>
+</div>
+
 <%= render 'manufacturing/productions/flows' if @current_company.connected_factory %>
 <%= render 'manufacturing/productions/sensors' if @current_company.connected_factory %>
 <%= render 'manufacturing/productions/counters' if @current_company.connected_factory %>

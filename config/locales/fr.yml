@@ -2203,6 +2203,7 @@ fr:
         index:
           all_operators: Tous les Opérateurs
           availability: Disponibilité
+          average_oee: Moyenne TRS
           oee: TRS
           performance: Performance
           quality: Qualité
@@ -2217,6 +2218,7 @@ fr:
         index:
           all_operators: Tous les opérateurs
           availability: Disponibilité
+          average_ooe: Moyenne TRG
           ooe: TRG
           performance: Performance
           quality: Qualité
@@ -2993,6 +2995,7 @@ fr:
         panel_heading: Station / Chaine
         since: Depuis
         till: Jusqu'à
+        timeline: Chronologie
       tabs_headers:
         areas: Opérations de fabrication / Zones
         machines: Machines
