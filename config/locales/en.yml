@@ -2380,6 +2380,8 @@ en:
         average_production: Average Production
         daily_production: Daily Production
         downtimes_title: Downtimes (in H)
+      daily_productions_per_machine:
+        filter_description: Filter description
       monthly_goal_rate:
         last_year: Last year
       ordered_produced_delivered:

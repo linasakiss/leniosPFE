@@ -2380,6 +2380,8 @@ pt:
         average_production: Produção média
         daily_production: Produção diária
         downtimes_title: Paradas (em H)
+      daily_productions_per_machine:
+        filter_description: Descrição do filtro
       monthly_goal_rate:
         last_year: Ano passado
       ordered_produced_delivered:

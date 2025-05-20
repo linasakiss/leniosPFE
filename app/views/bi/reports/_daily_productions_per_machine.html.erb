@@ -1,1 +1,31 @@
+<%= turbo_frame_tag "daily_productions_per_machine_chart" do %>
+
+
+<div class="action-box print:hidden">
+  <%= link_to icon('filter_list'), 'javascript:void(0);',
+              class: "btn-floating btn-small bg-amber-300 left-[94%] toggle-div",
+              data: { target: 'machine-filter' } %>
+</div>
+
+
+<div class="text-center mb-4 p-4 rounded-xl bg-indigo-50 dark:bg-darkelement hide"
+     id="machine-filter">
+  <%= t('.filter_description', default: 'Filtrer la production par machine') %>
+
+  <%= form_with url: bi_reports_daily_productions_per_machine_path,
+                method: :post,
+                data: { turbo_frame: "daily_productions_per_machine_chart" } do %>
+    <div class="field max-w-lg mx-auto mt-2">
+      <%= label_tag :machine_ids, "Sélectionnez les machines :" %><br>
+      <%= select_tag :machine_ids,
+                     options_from_collection_for_select(Machine.undeleted_machine, :id, :name, params[:machine_ids]),
+                     multiple: true,
+                     class: 'form-control' %>
+      <%= submit_tag "Filtrer", class: 'btn btn-primary mt-2' %>
+    </div>
+  <% end %>
+</div>
+
 <%= line_chart @daily_productions , id: 'daily_productions_per_machine', height: '30vh', download: { filename: chart_file_name }, legend: 'bottom' %>
+<% end %>
+

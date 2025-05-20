@@ -2380,6 +2380,8 @@ de:
         average_production: Durchschnittliche Produktion
         daily_production: Tägliche Produktion
         downtimes_title: Haltestellen (in H)
+      daily_productions_per_machine:
+        filter_description: Beschreibung des Filters
       monthly_goal_rate:
         last_year: Letztes Jahr
       ordered_produced_delivered:

@@ -447,6 +447,7 @@ Rails.application.routes.draw do
         get 'topdowntime'
         get 'energy'
         get 'daily_orders_value'
+        post 'daily_productions_per_machine'
       end
 
       resources :goals, except: [:show] do

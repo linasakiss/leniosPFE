@@ -190,9 +190,24 @@ module Bi
     end
 
     def daily_productions_per_machine
-      @daily_productions = Machine.undeleted_machine.map do |machine|
-        { name: machine.name,
-          data: machine.productions.joins(:product).where('products.is_final_product = ?', 'true').group_by_day(:date).filtred_params(params).sum(:quantity) }
+      machine_ids = params[:machine_ids]&.reject(&:blank?)
+
+      selected_machines = if machine_ids.present?
+                            Machine.undeleted_machine.where(id: machine_ids)
+                          else
+                            Machine.undeleted_machine
+                          end
+
+      @daily_productions = selected_machines.map do |machine|
+        {
+          name: machine.name,
+          data: machine.productions
+                       .joins(:product)
+                       .where(products: { is_final_product: true })
+                       .group_by_day(:date)
+                       .filtred_params(params)
+                       .sum(:quantity)
+        }
       end
 
       render partial: 'daily_productions_per_machine'
