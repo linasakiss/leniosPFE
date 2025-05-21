@@ -122,9 +122,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     2.times { @orders << seed_order(@customers[0]) }
 
     visit board_orders_path
-    unless page.has_selector?('nav .user-profile', visible: true)
-      sign_in @user
-    end
+    sign_in @user
 
     sleep 0.8
     scroll_to(find('.pending-cards'), align: :top)

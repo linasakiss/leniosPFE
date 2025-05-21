@@ -1,5 +1,4 @@
-<!-- app/views/shared/_dropdown.html.erb -->
-<div class="<%= local_assigns[:css_class] || 'relative' %> inline-block text-left group z-auto">
+<div <%= "id=#{local_assigns[:id]}" if local_assigns.key?(:id) && !local_assigns[:id].nil? %> class="<%= local_assigns[:css_class] || 'relative' %> inline-block text-left group z-auto">
   <!-- Dropdown trigger button -->
   <button type="button" class="inline-flex justify-center w-full z-0 text-gray-400 <%= local_assigns[:trigger_css_class] %>">
     <%= local_assigns[:trigger_content] %>
