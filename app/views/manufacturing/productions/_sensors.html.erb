@@ -3,14 +3,8 @@
     <h4><%= t('.title') %> </h4>
   </div>
   <div class="panel-body center-align">
-    
-<% sensors = Sensor.where(reference: @sensors.flatten.map(&:keys).flatten).includes(:alerts) %>
-<% sensor_map = sensors.index_by(&:reference) %>
 
-<% sensors = Sensor.where(reference: @sensors.flatten.map(&:keys).flatten).includes(:alerts) %>
-<% sensor_map = sensors.index_by(&:reference) %>
-
-<% sensors = Sensor.where(reference: @sensors.flatten.map(&:keys).flatten).includes(:alerts) %>
+<% sensors = Sensor.where(reference: @sensors.flatten.compact.map(&:keys).flatten).includes(:alerts) %>
 <% sensor_map = sensors.index_by(&:reference) %>
 <% @sensors&.each do |sensor_data| %>
   <% sensor_data&.each do |sensor_reference, points| %>
