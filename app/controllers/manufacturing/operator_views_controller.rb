@@ -191,6 +191,10 @@ module Manufacturing
 
     def submit_downtime_timer_form
       @downtime = @machine.downtimes.where(status: :active).last
+      unless @downtime
+        return redirect_to operator_view_path(@machine), alert: t('.no_active_downtime')
+      end
+
       @downtime.update(downtime_params)
       hours, minutes = params[:downtime][:duration]&.split(':')&.map(&:to_i)
       if hours && minutes

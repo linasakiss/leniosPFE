@@ -3101,6 +3101,7 @@ fr:
         new: Ajouter
         pending: En Attente
       submit_downtime_timer_form:
+        no_active_downtime: Aucun temps d'arrêt actif trouvé pour cette machine
         notice: Le temps d'arrêt a été ajouté avec succès
       update_open_downtime:
         success: Le temps d'arrêt a été modifié avec succès

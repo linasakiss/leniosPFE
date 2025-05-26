@@ -3101,6 +3101,7 @@ en:
         new: Add
         pending: Pending
       submit_downtime_timer_form:
+        no_active_downtime: No active downtime found for this machine
         notice: Downtime has been added successfully
       update_open_downtime:
         success: Downtime has been changed successfully

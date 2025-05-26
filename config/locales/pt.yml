@@ -3101,6 +3101,7 @@ pt:
         new: Adicionar
         pending: Pendente
       submit_downtime_timer_form:
+        no_active_downtime: Nenhum tempo de inatividade ativo encontrado para esta máquina
         notice: O tempo de inatividade foi criado com sucesso
       update_open_downtime:
         success: O tempo de inatividade foi alterado com êxito
