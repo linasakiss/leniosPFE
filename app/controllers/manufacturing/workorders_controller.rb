@@ -430,7 +430,7 @@ module Manufacturing
             p.shift_id.to_s == dt.shift_id.to_s &&
             dt.end_datetime >= (p.date.beginning_of_day + shift_offset) &&
             dt.end_datetime <= (p.date.end_of_day + shift_offset)
-        end.id
+        end&.id
       end
 
       @downtime_costs_by_production = @downtimes_by_production.transform_values do |dts|
