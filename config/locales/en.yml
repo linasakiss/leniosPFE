@@ -1894,6 +1894,7 @@ en:
           total: Total
           transaction: Transaction
         transaction_form:
+          add_supplier: Add supplier
           back: Back
           choose_order: choose an order
           custom_properties: Custom properties

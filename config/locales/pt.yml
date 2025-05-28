@@ -1894,6 +1894,7 @@ pt:
           total: Total
           transaction: Transação
         transaction_form:
+          add_supplier: Adicionar fornecedor
           back: Retornar
           choose_order: escolha o pedido
           custom_properties: Custom properties

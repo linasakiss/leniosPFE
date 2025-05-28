@@ -41,6 +41,29 @@ module Supply
       end
     end
 
+    def new_inplace
+      @warehouse_id = params[:warehouse_id]
+      @product_id = params[:product_id]
+      @supplier = Supplier.new
+    end
+
+    def inplace_create
+      @supplier = Supplier.new(supplier_params)
+      @selected_batch = true
+      @product_id = params[:product_id]
+      @warehouse_id = params[:warehouse_id]
+
+      if @supplier.save
+        if @product_id
+          redirect_to new_in_place_warehouse_transactions_path(@warehouse_id, product_id: @product_id, selected_batch: @selected_batch)
+        else
+          redirect_to new_in_place_warehouse_transactions_path(@warehouse_id, selected_batch: @selected_batch)
+        end
+      else
+        render :new_inplace
+      end
+    end
+
     private
 
     def supplier_params

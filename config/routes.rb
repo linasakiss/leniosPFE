@@ -564,7 +564,12 @@ Rails.application.routes.draw do
 
     # Supply Module
     scope module: :supply do
-      resources :suppliers
+      resources :suppliers do
+        collection do
+          get 'new_inplace'
+          post 'inplace_create'
+        end
+      end
       resources :purchase_orders, only: [], param: :uuid do
         collection do
           get 'board'

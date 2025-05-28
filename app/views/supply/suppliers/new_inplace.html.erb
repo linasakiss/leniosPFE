@@ -1,0 +1,18 @@
+<%= turbo_frame_tag 'new_in_place_supplier' do %>
+  <%= form_with model: @supplier, url: inplace_create_suppliers_path do |f| %>
+    <div class="grid grid-cols-5 gap-2">
+      <div class="input-field col-span-3">
+        <i class="material-icons prefix" style="visibility: hidden;"></i>
+        <%= f.label :name, class: 'active' %>
+        <%= f.text_field :name %>
+        <span class="text-xs red-text"><%= @supplier.errors.full_messages_for(:name).join(', ') %></span>
+      </div>
+
+      <div class="actions">
+        <%= hidden_field_tag :warehouse_id, @warehouse_id  if @warehouse_id %>
+        <%= hidden_field_tag :product_id, @product_id if @product_id %>
+        <%= f.submit 'OK', class: 'btn-floating btn-small mt-6 left-1/3', id: 'OK' %>      
+      </div>
+    </div>
+  <% end %>
+<% end %>

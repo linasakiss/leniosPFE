@@ -59,6 +59,7 @@ module Backend
                   end
 
       @orders = Order.where(step: %w[stocked production pending delivered]).includes(:customer)
+      @product = Product.find(params[:product_id]) if params[:product_id].present?
       @warehouse_batches = Batch.joins(:transactions).where(transactions: { warehouse_id: @warehouse.id, transaction_type: :in }).available
       @warehouse_batches = @warehouse_batches.where(product_id: params[:product_id]) if params[:product_id].present?
 
