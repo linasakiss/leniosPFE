@@ -59,7 +59,11 @@ module Admin
       render json: Transaction.unscoped.group_by_month(:created_at).count.chart_json
     end
 
-    def edit; end
+    def edit
+      @users = Apartment::Tenant.switch(@company.subdomain) do
+        User.where(company_id: @company.id)
+      end
+    end
 
     def update
       if @company.update(company_params)
@@ -101,7 +105,8 @@ module Admin
                                       :stock,
                                       :orders,
                                       :supply,
-                                      :iot)
+                                      :iot,
+                                      user_email: [])
     end
 
     def company_destroy_params

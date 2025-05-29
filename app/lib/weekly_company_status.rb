@@ -7,8 +7,8 @@ class WeeklyCompanyStatus
   queue 'COMPANY_WEEKLY_STATUS'
 
   def perform
-    Company.all.each do |company|
-      Notify::CompanyInfo.new(company).perform_now
+    Company.where(receive_weekly_mails: true).find_each do |company|
+      Delayed::Job.enqueue(Notify::CompanyInfo.new(company))
     end
   end
 end
