@@ -504,11 +504,21 @@ Rails.application.routes.draw do
         resources :wastes, only: [:index]
         resources :product_categories, only: [:index]
         resources :oee, only: [:index] do
-          get 'oee_time', on: :collection
-          get 'machines/:id', on: :collection, to: 'oee#oee_machine', as: :oee_machine
+          collection do
+            match '/', to: 'oee#index', via: %i[get post], as: :index
+            get 'oee_time'
+          end
+
+          member do
+            get 'machines/:id', to: 'oee#oee_machine', as: :machine
+          end
         end
+
         resources :ooe, only: [:index] do
-          get 'ooe_time', on: :collection
+          collection do
+            match '/', to: 'ooe#index', via: %i[get post], as: :index
+            get 'ooe_time'
+          end
         end
         resources :quality, only: [:index] do
           collection do

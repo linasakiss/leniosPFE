@@ -2205,6 +2205,7 @@ fr:
           all_operators: Tous les Opérateurs
           availability: Disponibilité
           average_oee: Moyenne TRS
+          choose_machine: Choisir une machine
           oee: TRS
           performance: Performance
           quality: Qualité
@@ -2220,6 +2221,7 @@ fr:
           all_operators: Tous les opérateurs
           availability: Disponibilité
           average_ooe: Moyenne TRG
+          choose_machine: Choisir une machine
           ooe: TRG
           performance: Performance
           quality: Qualité

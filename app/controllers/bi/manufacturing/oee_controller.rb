@@ -2,22 +2,35 @@ module Bi
   module Manufacturing
     class OeeController < BiController
       def index
-        @machines = Machine.undeleted_machine.order(name: :asc).all
+        selected_machine_ids = Array.wrap(params[:machine_ids]).reject(&:blank?)
+        selected_area_id = params[:area_id].presence
+
+        if selected_area_id
+          # Machines filtrées dans une zone spécifique
+          area = Area.includes(:machines).find_by(id: selected_area_id)
+          @areas = [area].compact
+          @machines = if selected_machine_ids.any?
+                        area.machines.undeleted_machine.where(id: selected_machine_ids)
+                      else
+                        area.machines.undeleted_machine.order(name: :asc)
+                      end
+        else
+          # Aucun filtre par zone => on affiche toutes les zones et toutes les machines
+          @areas = Area.includes(:machines).order(name: :asc)
+          @machines = Machine.undeleted_machine.order(name: :asc)
+        end
+
         @machine_performances = {}
         @machine_qualities = {}
         @machine_availabilities = {}
         @machine_oees = {}
-        @areas = Area.includes(:machines).order(name: :asc).all
 
         @machines.each do |machine|
           oee = Oee::Calculation.new(@current_company, machine, params)
           @machine_performances[machine.name] = oee.performance
           @machine_qualities[machine.name] = oee.quality
           @machine_availabilities[machine.name] = oee.availability
-          @machine_oees[machine.name] = oee.oee
-          if @machine_oees[machine.name] > 100
-            @machine_oees[machine.name] = 100
-          end
+          @machine_oees[machine.name] = [oee.oee, 100].min
         end
       end
 

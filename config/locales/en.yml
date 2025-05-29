@@ -2205,6 +2205,7 @@ en:
           all_operators: All Operators
           availability: Availablity
           average_oee: Average OEE
+          choose_machine: Choose Machine
           oee: OEE
           performance: Performance
           quality: Quality
@@ -2220,6 +2221,7 @@ en:
           all_operators: All Operators
           availability: Availablity
           average_ooe: Average OOE
+          choose_machine: Choose Machine
           ooe: OOE
           performance: Performance
           quality: Quality

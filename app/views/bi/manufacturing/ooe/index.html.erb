@@ -9,7 +9,7 @@
 <div class="space-y-6 mt-6 filters <%= 'hide' unless params[:user_id].present? %>" id="fullScreenBoard">
   <% permitted_filter_params = params.permit(:since, :till, :user_id, :compared_since, :compared_till) %>
 
-  <!-- Users Filter -->
+  <!-- Filtre opérateur -->
   <a class="dropdown-trigger btn" href="#" data-target="users-dropdown">
     <% if params[:user_id].present? %>
       <%= User.undeleted_user.find(params[:user_id]).full_name %>
@@ -17,18 +17,12 @@
       <%= t('.all_operators') %>
     <% end %>
   </a>
+
   <ul id="users-dropdown" class="dropdown-content">
-    <li>
-      <%= link_to t('.all_operators'),
-                  bi_manufacturing_ooe_index_path(permitted_filter_params.except(:user_id)) %>
-    </li>
-    <% User.undeleted_user
-           .with_any_role(:production, :production_admin, :administrator)
-           .each do |user| %>
+    <li><%= link_to t('.all_operators'), bi_manufacturing_ooe_index_path(permitted_filter_params.except(:user_id)) %></li>
+    <% User.undeleted_user.with_any_role(:production, :production_admin, :administrator).each do |user| %>
       <li>
-        <%= link_to user.full_name,
-                    bi_manufacturing_ooe_index_path(permitted_filter_params.merge(user_id: user.id)),
-                    class: 'dropdown-button' %>
+        <%= link_to user.full_name, bi_manufacturing_ooe_index_path(permitted_filter_params.merge(user_id: user.id)), class: 'dropdown-button' %>
       </li>
     <% end %>
   </ul>
@@ -36,10 +30,46 @@
 
 <% @areas.each do |area| %>
   <% if area.machines.any? %>
-    <div class="bg-white shadow rounded-2xl p-8 mb-6">
-      <h2 class="text-2xl font-bold text-center text-blue-700 mb-4">
-        <%= area.name %>
-        <div class="text-center mt-2 text-base text-gray-700">
+    <% unique_filter_id = "machine-filter-#{area.id}" %>
+
+    <div class="panel p-8 mt-6">
+      <div class="flex justify-between items-center mb-4">
+        <div class="w-1/3"></div>
+
+        <h2 class="text-2xl font-bold text-blue-700 text-center w-1/3">
+          <%= area.name %>
+        </h2>
+
+        <div class="w-1/3 flex justify-end items-center relative">
+          <div class="action-box print:hidden">
+            <%= link_to icon('filter_list'), 'javascript:void(0);',
+                        class: "btn-floating btn-small bg-amber-300 toggle-div",
+                        data: { target: unique_filter_id } %>
+          </div>
+        </div>
+      </div>
+
+      <%= turbo_frame_tag "ooe_machine_filter_#{area.id}" do %>
+        <!-- Filtre machine -->
+
+        <div class="text-center mb-10 p-2 rounded-lg bg-indigo-50 dark:bg-darkelement hide text-sm" id="<%= unique_filter_id %>">
+          <%= form_with url: bi_manufacturing_ooe_index_path,
+                        method: :post,
+                        data: { turbo_frame: "oee_machine_filter_#{area.id}" } do %>
+            <%= hidden_field_tag :area_id, area.id %>
+            <div class="field max-w-xs mx-auto mt-1">
+              <%= label_tag :machine_ids, t('.choose_machine'), class: 'block mb-1 text-gray-700 text-xs' %>
+              <%= select_tag :machine_ids,
+                  options_from_collection_for_select(area.machines.undeleted_machine, :id, :name, params[:machine_ids]),
+                  multiple: true,
+                  class: 'form-control text-sm py-1 px-2 h-8' %>
+              <%= submit_tag "Filtrer", class: 'btn btn-sm btn-primary mt-1' %>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Moyenne OOE -->
+        <div class="text-center text-base text-gray-500 -mt-4">
           <span class="mr-1 font-semibold">
             <%= t('.average_ooe') %>:
           </span>
@@ -47,68 +77,68 @@
             <%= number_with_precision(@machine_ooes.values.sum.to_f / (@machine_ooes.values.size.nonzero? || 1), precision: 2) %>%
           </span>
         </div>
-      </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
-        <% area.machines.each do |machine| %>
-          <% name         = machine.name %>
-          <% performance  = @machine_performances[name] %>
-          <% quality      = @machine_qualities[name] %>
-          <% availability = @machine_availabilities[name] %>
-          <% ooe          = @machine_ooes[name] %>
+        <!-- Cartes machines -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4">
+          <% @machines.select { |m| m.area_id == area.id }.each do |machine| %>
+            <% name         = machine.name %>
+            <% performance  = @machine_performances[name] %>
+            <% quality      = @machine_qualities[name] %>
+            <% availability = @machine_availabilities[name] %>
+            <% ooe          = @machine_ooes[name] %>
 
-          <div class="bg-gray-50 rounded-xl p-3 shadow-md hover:shadow-lg transition duration-300">
-            <div class="text-center font-semibold text-gray-800 mb-2">
-              <%= name %>
-            </div>
-
-            <div class="grid grid-cols-3 text-xs text-gray-600 mb-2 text-center">
-              <div>
-                <div class="font-bold text-blue-600 text-lg">
-                  <%= performance %>%
-                </div>
-                <div><%= t('.performance') %></div>
+            <div class="bg-gray-50 rounded-xl p-3 shadow-md hover:shadow-lg transition duration-300">
+              <div class="text-center font-semibold text-gray-800 mb-2">
+                <%= name %>
               </div>
-              <div>
-                <div class="font-bold text-green-600 text-lg">
-                  <%= quality.round(2) %>%
-                </div>
-                <div><%= t('.quality') %></div>
-              </div>
-              <div>
-                <div class="font-bold text-yellow-600 text-lg">
-                  <%= availability %>%
-                </div>
-                <div><%= t('.availability') %></div>
-              </div>
-            </div>
 
-            <div class="h-48">
-              <%= column_chart(
-                    {
-                      "#{t('.performance')}": performance,
-                      "#{t('.quality')}":      quality,
-                      "#{t('.availability')}": availability
-                    },
-                    height: "18vh",
-                    max: 100,
-                    colors: ['#1976d2'],
-                    download: { filename: chart_file_name }
-                  ) %>
-            </div>
-
-            <div class="mt-2 text-sm text-gray-700">
-              <%= t('.ooe') %>:
-              <span class="font-bold text-indigo-600 text-lg"><%= ooe %>%</span>
-              <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
-                <div class="bg-indigo-600 h-2 rounded-full"
-                    style="width: <%= ooe %>%">
+              <div class="grid grid-cols-3 text-xs text-gray-600 mb-2 text-center">
+                <div>
+                  <div class="font-bold text-blue-600 text-lg">
+                    <%= performance %>%
+                  </div>
+                  <div><%= t('.performance') %></div>
+                </div>
+                <div>
+                  <div class="font-bold text-green-600 text-lg">
+                    <%= quality.present? ? "#{quality.round(2)}%" : "N/A" %>
+                  </div>
+                  <div><%= t('.quality') %></div>
+                </div>
+                <div>
+                  <div class="font-bold text-yellow-600 text-lg">
+                    <%= availability %>%
+                  </div>
+                  <div><%= t('.availability') %></div>
                 </div>
               </div>
+
+              <div class="h-48">
+                <%= column_chart(
+                      {
+                        "#{t('.performance')}": performance,
+                        "#{t('.quality')}": quality,
+                        "#{t('.availability')}": availability
+                      },
+                      height: "18vh",
+                      max: 100,
+                      colors: ['#1976d2'],
+                      download: { filename: chart_file_name },
+                      id: "chart-#{area.id}-#{machine.id}"
+                    ) %>
+              </div>
+
+              <div class="mt-2 text-sm text-gray-700">
+                <%= t('.ooe') %>:
+                <span class="font-bold text-indigo-600 text-lg"><%= ooe %>%</span>
+                <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                  <div class="bg-indigo-600 h-2 rounded-full" style="width: <%= ooe %>%"></div>
+                </div>
+              </div>
             </div>
-          </div>
-        <% end %>
-      </div>
+          <% end %>
+        </div>
+      <% end %>
     </div>
   <% end %>
 <% end %>

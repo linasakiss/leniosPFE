@@ -2205,6 +2205,7 @@ de:
           all_operators: Alle Maschinenbediener
           availability: Verfügbarkeit
           average_oee: Durchschnitt OEE
+          choose_machine: Maschine auswählen
           oee: OEE
           performance: Leistung
           quality: Qualität
@@ -2220,6 +2221,7 @@ de:
           all_operators: Alle Maschinenbediener
           availability: Verfügbarkeit
           average_ooe: Durchschnitt OEE
+          choose_machine: Maschine auswählen
           ooe: OOE
           performance: Leistung
           quality: Qualität

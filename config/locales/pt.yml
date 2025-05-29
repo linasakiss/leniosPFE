@@ -2205,6 +2205,7 @@ pt:
           all_operators: Todos os Operadores
           availability: Disponibilidade
           average_oee: Média OEE
+          choose_machine: Máquina de Coro
           oee: TRS
           performance: atuação
           quality: Qualidade
@@ -2220,6 +2221,7 @@ pt:
           all_operators: Todos os Operadores
           availability: Disponibilidade
           average_ooe: Média OOE
+          choose_machine: Máquina de Coro
           ooe: TRG
           performance: atuação
           quality: Qualidade
