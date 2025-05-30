@@ -10,7 +10,7 @@ module Bi
     def history
       params[:selected_year] = Time.zone.now.year unless params[:selected_year]
       params[:goal_type] = 'production_quantity' unless params[:goal_type]
-      goals = Goal.where(goalable_type: 'ProductCategory', goal_timeframe: :monthly, goal_type: params[:goal_type], year: params[:selected_year]).includes(:goalable)
+      goals = Goal.where(goalable_type: 'ProductCategory', goal_timeframe: :monthly, goal_type: params[:goal_type], year: params[:selected_year]).preload(:goalable)
 
       @monthly_goals = goals.group_by(&:goalable).transform_values do |goals_array|
         goals_array.group_by(&:month)
@@ -58,7 +58,7 @@ module Bi
     end
 
     def cumulative_goal_rate
-      goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year, goal_type: params[:goal_type]).includes(:goalable)
+      goals = Goal.where(goal_timeframe: :monthly, year: Time.zone.now.year, goal_type: params[:goal_type]).preload(:goalable)
       @cumulative_goals_target = goals.sum(:target)
       @cumulative_goals_achievement = goals.sum(:current_achievement)
       @last_year_achievement = 0
