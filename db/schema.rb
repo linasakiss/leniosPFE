@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_04_08_142458) do
+ActiveRecord::Schema.define(version: 2025_06_03_135954) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -581,6 +581,8 @@ ActiveRecord::Schema.define(version: 2025_04_08_142458) do
     t.float "longitude"
     t.float "latitude"
     t.float "share_per_hour"
+    t.float "oee"
+    t.float "ooe"
     t.index ["area_id"], name: "index_machines_on_area_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true

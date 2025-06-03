@@ -3596,6 +3596,11 @@ de:
       prg_two_two: hat uns gebeten, Sie zu benachrichtigen.
       the_user: Der Benutzer
       to_join: um Ihrem Leanios-Konto beizutreten.
+  objectives:
+    oee:
+      title: "OEE (%) – Gesamtanlageneffektivität"
+    ooe:
+      title: "OOE (%) – Gesamte Betriebseffektivität"
   operator_allocations_controller:
     absence: Absent
     presence: Present

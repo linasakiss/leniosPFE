@@ -172,7 +172,9 @@ module Manufacturing
         :add_chrono_downtime,
         :add_downtime_category,
         :add_global_production,
-        :share_per_hour
+        :share_per_hour,
+        :oee,
+        :ooe
       )
     end
 

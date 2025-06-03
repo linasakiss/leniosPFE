@@ -36,6 +36,8 @@ class Machine < ApplicationRecord
   validates :name, presence: true
   validates :name, uniqueness: true
   validates :reference, uniqueness: { allow_blank: true }
+  validates :oee, :ooe, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 },
+                        allow_nil: true
 
   set_sortable :sort, without_updating_timestamps: true
 

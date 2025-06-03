@@ -3596,6 +3596,11 @@ fr:
       prg_two_two: nous a demandé de vous notifier.
       the_user: L’utilisateur
       to_join: pour rejoindre votre compte Leanios.
+  objectives:
+    oee:
+      title: "OEE (%) – Efficacité Globale des Équipements"
+    ooe:
+      title: "OOE (%) – Efficacité Globale des Opérations"
   operator_allocations_controller:
     absence: Absence
     presence: Presence
