@@ -5,13 +5,12 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
-    Apartment::Tenant.switch(@current_company.subdomain.to_s) do
-      seed_warehouse
-      seed_products
-      seed_warehouse_products
-      seed_machine
-      seed_quality_defect
-    end
+    Apartment::Tenant.switch!(@current_company.subdomain.to_s)
+    seed_warehouse
+    seed_products
+    seed_warehouse_products
+    seed_machine
+    seed_quality_defect
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -48,6 +47,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
   it 'enables me to add in/out transactions' do
     visit overview_products_navigator_index_path
+    sign_in @user
     click_on @product.name
 
     find(id: 'tab-transactions').click
@@ -207,6 +207,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     Apartment::Tenant.switch(@current_company.subdomain) do
+      sign_in @user
       current_operation = Operation.last
 
       find("##{current_operation.name.parameterize}").click
@@ -264,7 +265,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     scroll_to find('body')
     Apartment::Tenant.switch!(@current_company.subdomain.to_s)
     expect(page).to have_text(@product_2.name)
-    expect(@product.operations.first.operation_associations.count).to eq(1)
+    expect(@product.operations.first&.operation_associations&.count).to eq(1)
     expect(@product.operations.first.operation_associations.first.product_id).to eq(@product_2.id)
   end
 end

@@ -131,10 +131,7 @@ RSpec.describe 'Orders Management', type: :system, js: true do
     fill_in 'customer[name]', with: 'company1'
 
     click_on 'OK'
-    Apartment::Tenant.switch! @current_company.subdomain
-
     visit customers_path
-    sign_in @user
     sleep 1
     expect(page).to have_text('company1')
   end
