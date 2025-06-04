@@ -1,0 +1,39 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
+  <%= bc_link t('backend.breadcrumb.area') %>
+<% end %>
+
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_area_chart_index_path %>
+<div class="w-full p-4">
+  <div class="grid grid-cols-1 md:grid-cols-<%= @areas.size %> gap-4">
+    <% @areas.each do |area| %>
+      <div class="w-full">
+        <ul class="text-base font-medium text-center text-gray-500 rounded-lg divide-gray-200 shadow dark:divide-gray-700 dark:text-gray-400">
+          <li class="w-full">
+            <% selected_area_id = params[:area_id].present? ? params[:area_id].to_i : @areas.first&.id %>
+            <%= link_to area.name, bi_manufacturing_area_chart_index_path(area_id: area.id, since: params[:since], till: params[:till]), data: { turbo_frame: "area_charts" }, class: "inline-block p-4 w-full bg-white text-gray-900 rounded-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold #{'!bg-blue-600 !text-white' if selected_area_id == area.id}}" %>
+          </li>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<%= turbo_frame_tag "area_charts" do %>
+  <% if @area.present? %>
+    <%= render "bi/manufacturing/areas/area_machine", area: @area %>
+  <% else %>
+    <p>Select an area to view charts.</p>
+  <% end %>
+<% end %>
+
+
+<%= component :fullscreen_button, class: 'fixed' %>
+<script type="text/javascript">
+  $(document).ready(function(){
+    $('.container').css('width', '100%');
+    $('.container').css('max-width', '2000px');
+    $('.tabs').tabs('updateTabIndicator');
+  });
+</script>

@@ -1048,6 +1048,7 @@ pt:
         edit: Editar
         index: Lista de aplicativos
         new: Novo aplicativo
+      area: Áreas
       areas: Operações de fabrico / Áreas
       association:
         history: Histórico
@@ -2177,6 +2178,12 @@ pt:
       update:
         notice: Objetivo atualizado com sucesso
     manufacturing:
+      areas:
+        area_machine:
+          no_data: Sem dados
+          oee: OEE
+          oee_ooe_machine: OEE e OOE por Máquinas / Área (em %)
+          ooe: OOE
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consumo de energia de
@@ -2346,6 +2353,7 @@ pt:
       shared:
         navigation:
           energy: Energia
+          machine_area: Machine area
           machines: Maquinário / Linhas
           oee: TRS
           ooe: TRG

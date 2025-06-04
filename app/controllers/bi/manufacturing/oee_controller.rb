@@ -6,7 +6,6 @@ module Bi
         selected_area_id = params[:area_id].presence
 
         if selected_area_id
-          # Machines filtrées dans une zone spécifique
           area = Area.includes(:machines).find_by(id: selected_area_id)
           @areas = [area].compact
           @machines = if selected_machine_ids.any?
@@ -15,7 +14,6 @@ module Bi
                         area.machines.undeleted_machine.order(name: :asc)
                       end
         else
-          # Aucun filtre par zone => on affiche toutes les zones et toutes les machines
           @areas = Area.includes(:machines).order(name: :asc)
           @machines = Machine.undeleted_machine.order(name: :asc)
         end

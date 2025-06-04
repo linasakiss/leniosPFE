@@ -1048,6 +1048,7 @@ de:
         edit: Bearbeiten
         index: Liste der Anwendungen
         new: Neue Anwendung
+      area: Bereiche
       areas: Fabrikationsvorgänge / Bereiche
       association:
         history: Verlauf
@@ -2177,6 +2178,12 @@ de:
       update:
         notice: Ziel wurde erfolgreich bearbeitet
     manufacturing:
+      areas:
+        area_machine:
+          no_data: Keine Daten
+          oee: OEE
+          oee_ooe_machine: OEE & OOE pro Maschines / Bereich (in %)
+          ooe: OOE
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energieverbrauch von
@@ -2346,6 +2353,7 @@ de:
       shared:
         navigation:
           energy: Energie
+          machine_area: Maschinen / Bereiche
           machines: Maschinen / Anlagen
           oee: OEE
           ooe: OOE

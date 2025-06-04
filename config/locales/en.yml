@@ -1048,6 +1048,7 @@ en:
         edit: Edit
         index: List of apps
         new: New app
+      area: Areas
       areas: Manufacturing operations / Areas
       association:
         history: History
@@ -2177,6 +2178,12 @@ en:
       update:
         notice: Objective updated successfully
     manufacturing:
+      areas:
+        area_machine:
+          no_data: No data
+          oee: OEE
+          oee_ooe_machine: OEE & OOE per Machines / Area (in %)
+          ooe: OOE
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energy Consumption of
@@ -2346,6 +2353,7 @@ en:
       shared:
         navigation:
           energy: Energy
+          machine_area: Machines / Areas
           machines: Machines / Lines / Workstation
           oee: OEE
           ooe: OOE

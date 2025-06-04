@@ -1,0 +1,14 @@
+<div class="panel mt-3">
+
+
+  <div class="panel-heading">
+    <h4 ><%= t('.oee_ooe_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+      <%= column_chart [
+        { name: t('.oee'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE]] } },
+        { name: t('.ooe'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE]] } }
+      ], suffix: "%", stacked: false,  messages: { empty: t('.no_data').html_safe }, download: { filename: t('.oee_ooe_machine') } %>
+  </div>
+</div>

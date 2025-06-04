@@ -1048,6 +1048,7 @@ fr:
         edit: Modifier
         index: Liste des applications
         new: Nouvelle application
+      area: Zones
       areas: Opérations de fabrication / Zones
       association:
         history: Historique
@@ -2177,6 +2178,12 @@ fr:
       update:
         notice: Objectif mis à jour avec succés
     manufacturing:
+      areas:
+        area_machine:
+          no_data: Pas de données
+          oee: TRS
+          oee_ooe_machine: TRS & TRG par Machines / Zone (en %)
+          ooe: TRG
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consommation d'énergie de
@@ -2346,6 +2353,7 @@ fr:
       shared:
         navigation:
           energy: Energie
+          machine_area: Machines / Zones
           machines: Machines / Lignes
           oee: TRS
           ooe: TRG
