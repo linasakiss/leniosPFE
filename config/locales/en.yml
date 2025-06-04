@@ -3606,9 +3606,9 @@ en:
       to_join: to join your Leanios account.
   objectives:
     oee:
-      title: "OEE (%) – Overall Equipment Effectiveness"
+      title: OEE (%) – Overall Equipment Effectiveness
     ooe:
-      title: "OOE (%) – Overall Operations Effectiveness"
+      title: OOE (%) – Overall Operations Effectiveness
   operator_allocations_controller:
     absence: Absent
     presence: Present

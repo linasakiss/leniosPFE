@@ -3606,9 +3606,9 @@ pt:
       to_join: para aderir à sua conta Leanios.
   objectives:
     oee:
-      title: "OEE (%) – Eficiência Global do Equipamento"
+      title: OEE (%) – Eficiência Global do Equipamento
     ooe:
-      title: "OOE (%) – Eficiência Global das Operações"
+      title: OOE (%) – Eficiência Global das Operações
   operator_allocations_controller:
     absence: Absence
     presence: Presence

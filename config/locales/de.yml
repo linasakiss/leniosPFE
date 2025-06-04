@@ -3606,9 +3606,9 @@ de:
       to_join: um Ihrem Leanios-Konto beizutreten.
   objectives:
     oee:
-      title: "OEE (%) – Gesamtanlageneffektivität"
+      title: OEE (%) – Gesamtanlageneffektivität
     ooe:
-      title: "OOE (%) – Gesamte Betriebseffektivität"
+      title: OOE (%) – Gesamte Betriebseffektivität
   operator_allocations_controller:
     absence: Absent
     presence: Present

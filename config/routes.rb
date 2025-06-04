@@ -503,6 +503,7 @@ Rails.application.routes.draw do
         end
         resources :wastes, only: [:index]
         resources :product_categories, only: [:index]
+        resources :areas, path: 'area_charts', only: [:index], as: :area_chart
         resources :oee, only: [:index] do
           collection do
             match '/', to: 'oee#index', via: %i[get post], as: :index
