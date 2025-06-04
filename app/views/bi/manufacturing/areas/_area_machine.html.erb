@@ -1,6 +1,4 @@
 <div class="panel mt-3">
-
-
   <div class="panel-heading">
     <h4 ><%= t('.oee_ooe_machine') %></h4>
   </div>
@@ -12,3 +10,40 @@
       ], suffix: "%", stacked: false,  messages: { empty: t('.no_data').html_safe }, download: { filename: t('.oee_ooe_machine') } %>
   </div>
 </div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.quality_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.quality'), data: @machine_qualities.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#e74c3c"], messages: { empty: t('.no_quality_data').html_safe }, download: { filename: t('.quality_machine') } %>
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.performance_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.performance'), data: @machine_performances.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#27ae60"], messages: { empty: t('.no_performance_data').html_safe }, download: { filename: t('.performance_machine') } %>
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.availability_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.availability'), data: @machine_availabilities.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#29066b"], messages: { empty: t('.no_availability_data').html_safe }, download: { filename: t('.availability_machine') } %>
+  </div>
+</div>
+

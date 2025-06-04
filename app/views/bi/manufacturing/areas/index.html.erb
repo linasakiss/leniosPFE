@@ -12,7 +12,7 @@
         <ul class="text-base font-medium text-center text-gray-500 rounded-lg divide-gray-200 shadow dark:divide-gray-700 dark:text-gray-400">
           <li class="w-full">
             <% selected_area_id = params[:area_id].present? ? params[:area_id].to_i : @areas.first&.id %>
-            <%= link_to area.name, bi_manufacturing_area_chart_index_path(area_id: area.id, since: params[:since], till: params[:till]), data: { turbo_frame: "area_charts" }, class: "inline-block p-4 w-full bg-white text-gray-900 rounded-lg focus:outline-none dark:bg-darkelement dark:text-white font-bold #{'!bg-blue-600 !text-white' if selected_area_id == area.id}}" %>
+            <%= link_to area.name, bi_manufacturing_area_chart_index_path(area_id: area.id, since: params[:since], till: params[:till]), data: { turbo_frame: "area_charts" }, class: "inline-block p-4 w-full rounded-lg focus:outline-none font-bold #{selected_area_id == area.id ? '!bg-blue-600 text-white' : 'bg-white text-black dark:bg-darkelement dark:text-white'}" %>
           </li>
         </ul>
       </div>

@@ -2180,10 +2180,19 @@ fr:
     manufacturing:
       areas:
         area_machine:
+          availability: Disponibilité
+          availability_machine: Disponibilité machine par Machines / Zone (en %)
+          no_availability_data: No Disponibilité data
           no_data: Pas de données
+          no_performance_data: Pas de données
+          no_quality_data: Pas de données
           oee: TRS
           oee_ooe_machine: TRS & TRG par Machines / Zone (en %)
           ooe: TRG
+          performance: Performance
+          performance_machine: Performance machine par Machines / Zone (en %)
+          quality: Qualité
+          quality_machine: Qualité machine par Machines / Zone (en %)
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consommation d'énergie de

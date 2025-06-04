@@ -7,6 +7,9 @@ module Bi
 
         @machines = @area.present? ? Machine.undeleted_machine.where(area: @area).order(:name) : []
         @machine_oee_ooe_data = []
+        @machine_qualities = {}
+        @machine_performances = {}
+        @machine_availabilities = {}
 
         @machines.each do |machine|
           oee = Oee::Calculation.new(@current_company, machine, params)
@@ -17,6 +20,9 @@ module Bi
             OEE: [oee.oee, 100].min,
             OOE: [ooe.ooe, 100].min
           }
+          @machine_qualities[machine.name] = oee.quality.round(2)
+          @machine_performances[machine.name] = oee.performance
+          @machine_availabilities[machine.name] = oee.availability
         end
       end
 

@@ -2180,10 +2180,19 @@ en:
     manufacturing:
       areas:
         area_machine:
+          availability: Availability
+          availability_machine: Availability per Machines / Area (in %)
+          no_availability_data: No availability data
           no_data: No data
+          no_performance_data: No performance data
+          no_quality_data: No quality data
           oee: OEE
           oee_ooe_machine: OEE & OOE per Machines / Area (in %)
           ooe: OOE
+          performance: Performance
+          performance_machine: Performance per Machines / Area (in %)
+          quality: Quality
+          quality_machine: Quality per Machines / Area (in %)
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energy Consumption of
