@@ -2118,12 +2118,13 @@ pt:
           add_panel: Editar o painel
           back: Retornar
         form:
-          choose_length: Escolher o comprimento do painel
           choose_panel: Escolha o painel
           error: Erro
           error_msg: proibiu este painel de ser salvo
           panel_length: Comprimento do painel
+          platform_dashboards: Dashboards da plataforma
           title: título
+          user-created_dashboards: Dashboards criados pelo usuário
         new:
           add_panel: adicionar um painel
           back: volte

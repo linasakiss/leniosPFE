@@ -2118,12 +2118,13 @@ en:
           add_panel: Edit Panel
           back: back
         form:
-          choose_length: Choose Panel length
           choose_panel: Choose a Panel
           error: Error
           error_msg: prohibited this panel from being saved
           panel_length: Panel Length
+          platform_dashboards: Platform dashboards
           title: Title
+          user-created_dashboards: User-created dashboards
         new:
           add_panel: add a panel
           back: Return

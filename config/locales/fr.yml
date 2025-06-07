@@ -2118,12 +2118,13 @@ fr:
           add_panel: Editer Panel
           back: Retour
         form:
-          choose_length: Choisir la longueur du panel
           choose_panel: Choisir le Panel
           error: Erreur
           error_msg: a empêché l'enregistrement de ce Panel
           panel_length: Longueur du panel
+          platform_dashboards: Dashboards de la plateforme
           title: Titre
+          user-created_dashboards: Dashboards créés par l'utilisateur
         new:
           add_panel: Ajouter un panel
           back: Retour
