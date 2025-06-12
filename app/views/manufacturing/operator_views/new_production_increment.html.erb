@@ -4,7 +4,7 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4 w-full ">
         <% if @workorder.product.packagings.any? %>
           <div class="col-span-1">
-            <%= f.collection_select :quantity_type, [['Packaging', t('manufacturing.operator_views.production_form.packaging')], ['Piece', t('manufacturing.operator_views.production_form.piece')]], :first, :last, { prompt: t('manufacturing.operator_views.production_form.choose_quantity_unit'), selected: @quantity_type }, { class: 'select2 browser-default w-full', id: 'quantity_type_select', data: { action: 'change->navigate#to', url: new_production_increment_operator_view_path(@machine, @workorder), param_key: 'quantity_type' } } %>
+            <%= f.collection_select :quantity_type, [['Packaging', t('manufacturing.operator_views.production_form.packaging')], ['Piece', t('manufacturing.operator_views.production_form.piece')]], :first, :last, { prompt: t('manufacturing.operator_views.production_form.choose_quantity_unit'), selected: @quantity_type }, { class: 'select2 browser-default w-full', required: true, id: 'quantity_type_select', data: { action: 'change->navigate#to', url: new_production_increment_operator_view_path(@machine, @workorder), param_key: 'quantity_type' } } %>
           </div>
         <% else %>
           <%= f.hidden_field :quantity_type, value: 'Piece' %>

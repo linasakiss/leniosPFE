@@ -448,7 +448,7 @@ module Manufacturing
     end
 
     def prepare_remaining_quantity_alerts(work)
-      @last_production[work.id] = Production.where(machine_id: @machine.id, workorder_id: work.id, status: 2).where('date > ?', 3.hours.ago.beginning_of_day).last
+      @last_production[work.id] = Production.where(machine_id: @machine.id, workorder_id: work.id, status: 2).where('date > ?', Time.zone.today.beginning_of_day - 3.hours).last
       @quantity_type[work.id] = @last_production[work.id]&.quantity_type
       @remaining_quantity_alert[work.id] = (@quantity_type[work.id] == 'Packaging' && @last_production[work.id]&.packaging&.quantity.to_f >= work.remaining_quantity.to_f) ||
                                            (@quantity_type[work.id] == 'Piece' && work.remaining_quantity.to_i == 1)
