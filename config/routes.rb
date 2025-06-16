@@ -800,6 +800,7 @@ Rails.application.routes.draw do
         resources :transactions
         resources :warehouses do
           resources :transactions, only: [:show]
+          patch :update_warehouses_product_quantity, on: :collection
         end
         resources :orders do
           resources :workorders
@@ -814,7 +815,6 @@ Rails.application.routes.draw do
           end
         end
         patch 'warehouses/:warehouse_id/update_product_quantity/:id', to: 'warehouses#update_product_quantity', as: :update_product_quantity_warehouse
-        patch 'warehouses/:warehouse_id/update_warehouses_product_quantity/:id', to: 'warehouses#update_warehouses_product_quantity', as: :update_warehouses_product_quantity_warehouse
         resources :suppliers
         resources :operators do
           post :create_operators, on: :collection

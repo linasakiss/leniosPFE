@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_06_03_135954) do
+ActiveRecord::Schema.define(version: 2025_06_16_162853) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -200,6 +200,7 @@ ActiveRecord::Schema.define(version: 2025_06_03_135954) do
     t.index ["number"], name: "index_batches_on_number", unique: true
     t.index ["printer_id"], name: "index_batches_on_printer_id"
     t.index ["product_id"], name: "index_batches_on_product_id"
+    t.index ["reference"], name: "index_batches_on_reference", unique: true, where: "((reference)::text <> ''::text)"
     t.index ["supplier_id"], name: "index_batches_on_supplier_id"
     t.index ["uuid"], name: "index_batches_on_uuid"
   end
@@ -1333,6 +1334,16 @@ ActiveRecord::Schema.define(version: 2025_06_03_135954) do
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end
 
+  create_table "warehouses_batches", force: :cascade do |t|
+    t.bigint "warehouse_id"
+    t.bigint "batch_id"
+    t.float "quantity", default: 0.0
+    t.float "locked_quantity", default: 0.0
+    t.float "available_quantity", default: 0.0
+    t.index ["batch_id"], name: "index_warehouses_batches_on_batch_id"
+    t.index ["warehouse_id"], name: "index_warehouses_batches_on_warehouse_id"
+  end
+
   create_table "warehouses_products", force: :cascade do |t|
     t.bigint "warehouse_id"
     t.bigint "product_id"
@@ -1508,6 +1519,8 @@ ActiveRecord::Schema.define(version: 2025_06_03_135954) do
   add_foreign_key "transactions", "products"
   add_foreign_key "transactions", "stock_pickings"
   add_foreign_key "warehouses", "companies"
+  add_foreign_key "warehouses_batches", "batches"
+  add_foreign_key "warehouses_batches", "warehouses"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
   add_foreign_key "wastes", "productions"
