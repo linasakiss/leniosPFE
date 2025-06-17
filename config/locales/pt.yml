@@ -2197,6 +2197,11 @@ pt:
           performance_machine: atuação or Máquinas / Área (em %)
           quality: Qualidade
           quality_machine: Qualidade or Máquinas / Área (em %)
+        downtime_chart:
+          downtime_by_issue: Tempo de inatividade por problema
+          duration_hours: Duração horas
+          machine: Máquina
+          no_downtime_data: Sem dados de tempo de inatividade
         index:
           no_area: Nenhuma área
       energy:

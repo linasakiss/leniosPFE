@@ -2197,6 +2197,11 @@ de:
           performance_machine: Leistung pro Maschines / Bereich (in %)
           quality: Qualität
           quality_machine: Qualität pro Maschines / Bereich (in %)
+        downtime_chart:
+          downtime_by_issue: Ausfallzeit nach Problem
+          duration_hours: Ausfallzeit in Stunden
+          machine: Maschine
+          no_downtime_data: Keine Ausfallzeitdaten
         index:
           no_area: Kein Gebiet verfügbar
       energy:

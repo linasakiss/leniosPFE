@@ -26,6 +26,7 @@ module Bi
           @machine_availabilities[machine.name] = oee.availability
           @machine_occupency[machine.name] = oee.occupency
         end
+        @downtime_data = downtime_duration_by_machine_and_category(@machines)
       end
 
       def area_machine
@@ -34,6 +35,46 @@ module Bi
         respond_to do |format|
           format.turbo_stream { render partial: 'bi/manufacturing/area/area_machine', locals: { area: @area } }
           format.html
+        end
+      end
+
+      private
+
+      def downtime_duration_by_machine_and_category(machines)
+        downtimes = fetch_downtimes(machines)
+        group_downtimes_by_machine(downtimes)
+      end
+
+      def fetch_downtimes(machines)
+        Downtime
+          .includes(:machine, :downtime_issue, :downtime_category)
+          .where(machine_id: machines.map(&:id))
+          .normal_downtime
+      end
+
+      def group_downtimes_by_machine(downtimes)
+        result = {}
+
+        downtimes.group_by(&:machine).each do |machine, dts|
+          result[machine.name] ||= {}
+          group_downtimes_by_category(machine, dts, result)
+        end
+
+        result
+      end
+
+      def group_downtimes_by_category(machine, downtimes, result)
+        downtimes.group_by(&:downtime_category).each do |category, dts_by_cat|
+          result[machine.name][category&.name || 'Uncategorized'] ||= {}
+          group_downtimes_by_issue(category, dts_by_cat, result[machine.name])
+        end
+      end
+
+      def group_downtimes_by_issue(category, downtimes, machine_result)
+        downtimes.group_by(&:downtime_issue).each do |issue, dts_by_issue|
+          issue_name = issue&.name || issue&.slug || 'Unknown issue'
+          machine_result[category&.name || 'Uncategorized'][issue_name] =
+            dts_by_issue.sum(&:duration).round(2)
         end
       end
     end
