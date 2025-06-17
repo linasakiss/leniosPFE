@@ -2185,8 +2185,11 @@ en:
           availability_machine: Availability per Machines / Area (in %)
           no_availability_data: No availability data
           no_data: No data
+          no_occupency_data: No occupency data
           no_performance_data: No performance data
           no_quality_data: No quality data
+          occupency: Occupency
+          occupency_machine: Occupency per Machines / Area (in %)
           oee: OEE
           oee_ooe_machine: OEE & OOE per Machines / Area (in %)
           ooe: OOE
@@ -2194,6 +2197,8 @@ en:
           performance_machine: Performance per Machines / Area (in %)
           quality: Quality
           quality_machine: Quality per Machines / Area (in %)
+        index:
+          no_area: No area available to display
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energy Consumption of

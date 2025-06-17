@@ -10,6 +10,7 @@ module Bi
         @machine_qualities = {}
         @machine_performances = {}
         @machine_availabilities = {}
+        @machine_occupency = {}
 
         @machines.each do |machine|
           oee = Oee::Calculation.new(@current_company, machine, params)
@@ -23,6 +24,7 @@ module Bi
           @machine_qualities[machine.name] = oee.quality.round(2)
           @machine_performances[machine.name] = oee.performance
           @machine_availabilities[machine.name] = oee.availability
+          @machine_occupency[machine.name] = oee.occupency
         end
       end
 

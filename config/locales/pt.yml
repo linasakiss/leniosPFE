@@ -2185,8 +2185,11 @@ pt:
           availability_machine: Disponibilidade or Máquinas / Área (em %)
           no_availability_data: Sem dados
           no_data: Sem dados
+          no_occupency_data: Não há dados de ocupação
           no_performance_data: Sem dados
           no_quality_data: Sem dados
+          occupency: Ocupação
+          occupency_machine: Exploração por Máquinas / Zona (em %)
           oee: OEE
           oee_ooe_machine: OEE e OOE por Máquinas / Área (em %)
           ooe: OOE
@@ -2194,6 +2197,8 @@ pt:
           performance_machine: atuação or Máquinas / Área (em %)
           quality: Qualidade
           quality_machine: Qualidade or Máquinas / Área (em %)
+        index:
+          no_area: Nenhuma área
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consumo de energia de

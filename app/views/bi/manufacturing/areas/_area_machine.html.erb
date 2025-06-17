@@ -47,3 +47,14 @@
   </div>
 </div>
 
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.occupency_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.occupency'), data: @machine_occupency.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#eabd3b"], messages: { empty: t('.no_occupency_data').html_safe }, download: { filename: t('.occupency_machine') } %>
+  </div>
+</div>

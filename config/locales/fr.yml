@@ -2182,18 +2182,23 @@ fr:
       areas:
         area_machine:
           availability: Disponibilité
-          availability_machine: Disponibilité machine par Machines / Zone (en %)
-          no_availability_data: No Disponibilité data
+          availability_machine: Disponibilité par Machines / Zone (en %)
+          no_availability_data: Pas de données
           no_data: Pas de données
+          no_occupency_data: Pas de données
           no_performance_data: Pas de données
           no_quality_data: Pas de données
+          occupency: Exploitation
+          occupency_machine: Exploitation par Machines / Zone (en %)
           oee: TRS
           oee_ooe_machine: TRS & TRG par Machines / Zone (en %)
           ooe: TRG
           performance: Performance
-          performance_machine: Performance machine par Machines / Zone (en %)
+          performance_machine: Performance par Machines / Zone (en %)
           quality: Qualité
-          quality_machine: Qualité machine par Machines / Zone (en %)
+          quality_machine: Qualité par Machines / Zone (en %)
+        index:
+          no_area: Aucune zone disponible
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consommation d'énergie de

@@ -23,6 +23,10 @@ module Oee
       ((performance * quality * availability) / 10000).round(2)
     end
 
+    def occupency
+      (performance / availability).round(2)
+    end
+
     private
 
     def planned_opening_time

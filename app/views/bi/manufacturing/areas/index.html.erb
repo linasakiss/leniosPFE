@@ -24,7 +24,7 @@
   <% if @area.present? %>
     <%= render "bi/manufacturing/areas/area_machine", area: @area %>
   <% else %>
-    <p>Select an area to view charts.</p>
+    <p> <%= t('.no_area') %> </p>
   <% end %>
 <% end %>
 

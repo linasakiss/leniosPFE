@@ -2185,8 +2185,11 @@ de:
           availability_machine: Verfügbarkeit pro Maschines / Bereich (in %)
           no_availability_data: Keine Daten
           no_data: Keine Daten
+          no_occupency_data: Keine Belegungsdaten
           no_performance_data: Keine Daten
           no_quality_data: Keine Daten
+          occupency: Belegung
+          occupency_machine: Betrieb nach Maschinen / Zone (in %)
           oee: OEE
           oee_ooe_machine: OEE & OOE pro Maschines / Bereich (in %)
           ooe: OOE
@@ -2194,6 +2197,8 @@ de:
           performance_machine: Leistung pro Maschines / Bereich (in %)
           quality: Qualität
           quality_machine: Qualität pro Maschines / Bereich (in %)
+        index:
+          no_area: Kein Gebiet verfügbar
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energieverbrauch von
