@@ -13,6 +13,7 @@ class Production < ApplicationRecord
     all_parts_last_counter_value Integer, default: 0
     good_parts_initial_value Integer, default: 0
     type String, default: ''
+    notice String, default: ''
   end
 
   enum status: { complete: 0, open: 1, progress: 2 }
@@ -62,7 +63,7 @@ class Production < ApplicationRecord
   before_save :clean_up_production,
               :store_old_workorder_id
 
-  after_create :check_date, :assign_number, :enqueue_company_automation_execution
+  after_create :check_date, :assign_number, :enqueue_company_automation_execution, :assign_current_note
 
   after_save :assign_workorder,
              :calculate_quantity,
@@ -392,6 +393,10 @@ class Production < ApplicationRecord
     return unless Shift.any?
 
     update_column(:shift_id, Shift.which_shift?(date).id) unless Shift.which_shift?(date).nil?
+  end
+
+  def assign_current_note
+    update_column(:ot_data, ot_data.merge(notice: current_company.production_notice))
   end
 
   def translated_date

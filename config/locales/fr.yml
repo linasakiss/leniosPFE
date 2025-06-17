@@ -367,6 +367,7 @@ fr:
         labor_productivity_rate: Taux de productivité de la MOD
         labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
+        notice: Avis de production
         number: N° Lot
         operation: Opération
         order: Commande

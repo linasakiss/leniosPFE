@@ -367,6 +367,7 @@ de:
         labor_productivity_rate: Arbeitsproduktivitätsrate
         labor_time: Arbeitszeit
         machine: Station / Kette
+        notice: Aviso de produção
         number: Losnummer
         operation: Betrieb
         order: Bestellung

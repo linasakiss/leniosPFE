@@ -367,6 +367,7 @@ pt:
         labor_productivity_rate: Taxa de produtividade laboral
         labor_time: Duração do Trabalho
         machine: Máquina / Linha
+        notice: Produktionshinweis
         number: Lote N º.
         operation: Operação
         order: Encomendado
