@@ -34,7 +34,7 @@
       <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
     <% end %>
   </div>
-  <%= link_to generate_production_pdf_production_path do %>
+  <%= link_to generate_production_pdf_production_path, target:'_blank' do %>
     <div class='btn' href='#'>
         <%= icon('file_download') %>
     </div>

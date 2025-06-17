@@ -584,6 +584,9 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
     t.float "share_per_hour"
     t.float "oee"
     t.float "ooe"
+    t.float "opening_time"
+    t.float "planned_time"
+    t.float "non_conformity_threshold"
     t.index ["area_id"], name: "index_machines_on_area_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true
@@ -1334,16 +1337,6 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
   end
 
-  create_table "warehouses_batches", force: :cascade do |t|
-    t.bigint "warehouse_id"
-    t.bigint "batch_id"
-    t.float "quantity", default: 0.0
-    t.float "locked_quantity", default: 0.0
-    t.float "available_quantity", default: 0.0
-    t.index ["batch_id"], name: "index_warehouses_batches_on_batch_id"
-    t.index ["warehouse_id"], name: "index_warehouses_batches_on_warehouse_id"
-  end
-
   create_table "warehouses_products", force: :cascade do |t|
     t.bigint "warehouse_id"
     t.bigint "product_id"
@@ -1519,8 +1512,6 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
   add_foreign_key "transactions", "products"
   add_foreign_key "transactions", "stock_pickings"
   add_foreign_key "warehouses", "companies"
-  add_foreign_key "warehouses_batches", "batches"
-  add_foreign_key "warehouses_batches", "warehouses"
   add_foreign_key "warehouses_products", "products"
   add_foreign_key "warehouses_products", "warehouses"
   add_foreign_key "wastes", "productions"
