@@ -996,7 +996,7 @@ module OT
         if counter_diff.zero?
           @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: last_point_date, machine_id: point['machine_id'], status: :open, shift_id: @this_shift)
         elsif counter_diff.positive?
-          if hourly_time_diff >= @machine.downtime_threshold_in_hours || time_diff >= @machine.micro_downtime_threshold_in_hours
+          if hourly_time_diff >= @machine.downtime_threshold_in_hours || hourly_time_diff >= @machine.micro_downtime_threshold_in_hours
             @last_downtime = Downtime.create(duration: hourly_time_diff, end_datetime: last_point_date, machine_id: point['machine_id'], status: :open, shift_id: @this_shift)
           end
           if @machine.workorders.count == 1
