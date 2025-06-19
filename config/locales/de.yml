@@ -2193,7 +2193,9 @@ de:
           occupency_machine: Betrieb nach Maschinen / Zone (in %)
           oee: OEE
           oee_ooe_machine: OEE & OOE pro Maschines / Bereich (in %)
+          oee_target: OEE-Ziel
           ooe: OOE
+          ooe_target: OOE-Ziel
           performance: Leistung
           performance_machine: Leistung pro Maschines / Bereich (in %)
           quality: Qualität

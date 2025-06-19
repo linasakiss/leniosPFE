@@ -4,10 +4,12 @@
   </div>
 
   <div class="panel-body">
-      <%= column_chart [
-        { name: t('.oee'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE]] } },
-        { name: t('.ooe'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE]] } }
-      ], suffix: "%", stacked: false,  messages: { empty: t('.no_data').html_safe }, download: { filename: t('.oee_ooe_machine') } %>
+    <%= column_chart [
+      { name: t('.oee'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE]] } },
+      { name: t('.ooe'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE]] } },
+      { name: t('.oee_target'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE_target]] }, color: "#A52A2A", library: { type: 'line', borderWidth: 4} },
+      { name: t('.ooe_target'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE_target]] }, color: "#B8860B", library: { type: 'line', borderWidth: 4} }
+    ], suffix: "%", stacked: false, messages: { empty: t('.no_data').html_safe }, download: { filename: t('.oee_ooe_machine') } %>
   </div>
 </div>
 <%= render "downtime_chart" %>

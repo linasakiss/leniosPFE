@@ -88,7 +88,7 @@
           <% availability = @machine_availabilities[name] %>
           <% oee = @machine_oees[name] %>
 
-          <div class="panel p-3 hover:shadow-lg transition duration-300">
+          <div class="panel px-3 py-5 hover:shadow-lg transition duration-300">
             <div class="text-center font-semibold text-gray-800 mb-2">
               <%= name %>
             </div>
@@ -124,10 +124,18 @@
             <div class="mt-2 text-sm text-gray-700">
               <%= t('.oee') %>: 
               <span class="font-bold text-indigo-600 text-lg"><%= oee %>%</span>
-              <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+              <div class="relative w-full bg-gray-200 rounded-full h-2 mt-1">
                 <div class="bg-indigo-600 h-2 rounded-full" style="width: <%= oee %>%"></div>
+                
+                <% if machine.oee.present? && machine.oee > 0 %>
+                  <div class="absolute border-l-4 border-red-500 h-4 -top-1" style="left: <%= machine.oee %>%"></div>
+                  <div class="absolute text-gray-500 text-xs top-3" style="left: calc(<%= machine.oee %>% - 10px)">
+                    <%= machine.oee %>%
+                  </div>
+                <% end %>
               </div>
             </div>
+
           </div>
         <% end %>
       </div>

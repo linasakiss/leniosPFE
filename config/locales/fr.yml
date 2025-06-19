@@ -2193,7 +2193,9 @@ fr:
           occupency_machine: Exploitation par Machines / Zone (en %)
           oee: TRS
           oee_ooe_machine: TRS & TRG par Machines / Zone (en %)
+          oee_target: Objectif TRS
           ooe: TRG
+          ooe_target: Objectif TRG
           performance: Performance
           performance_machine: Performance par Machines / Zone (en %)
           quality: Qualité

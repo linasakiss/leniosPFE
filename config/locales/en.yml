@@ -2193,7 +2193,9 @@ en:
           occupency_machine: Occupency per Machines / Area (in %)
           oee: OEE
           oee_ooe_machine: OEE & OOE per Machines / Area (in %)
+          oee_target: OEE target
           ooe: OOE
+          ooe_target: OOE target
           performance: Performance
           performance_machine: Performance per Machines / Area (in %)
           quality: Quality

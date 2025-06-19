@@ -2193,7 +2193,9 @@ pt:
           occupency_machine: Exploração por Máquinas / Zona (em %)
           oee: OEE
           oee_ooe_machine: OEE e OOE por Máquinas / Área (em %)
+          oee_target: Meta de OEE
           ooe: OOE
+          ooe_target: Meta de OOE
           performance: atuação
           performance_machine: atuação or Máquinas / Área (em %)
           quality: Qualidade

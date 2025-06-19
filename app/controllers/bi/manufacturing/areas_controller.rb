@@ -19,7 +19,9 @@ module Bi
           @machine_oee_ooe_data << {
             name: machine.name,
             OEE: [oee.oee, 100].min,
-            OOE: [ooe.ooe, 100].min
+            OOE: [ooe.ooe, 100].min,
+            OEE_target: machine.oee.to_f,
+            OOE_target: machine.ooe.to_f
           }
           @machine_qualities[machine.name] = oee.quality.round(2)
           @machine_performances[machine.name] = oee.performance
