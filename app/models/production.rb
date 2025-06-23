@@ -763,7 +763,9 @@ class Production < ApplicationRecord
       productivity = instance_eval(productivity_formula)
     else
       operation_machine = find_operation_machine
-      productivity = operation_machine ? quantity / (operation_machine.capacity * duration) : nil
+      productivity = if operation_machine&.capacity && quantity && duration && duration != 0
+                       quantity.to_f / (operation_machine.capacity * duration)
+                     end
     end
 
     update_column(:productivity, (productivity.to_f * 100).round(2)) if productivity
