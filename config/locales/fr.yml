@@ -572,6 +572,7 @@ fr:
         machine: Ligne / Station
         name: Nom
         number: Numéro
+        operator_view: Vue de l'opérateur
         planned_quantity: Qté. planifiée
         produced_quantity: Quantitée produite
         product: Article

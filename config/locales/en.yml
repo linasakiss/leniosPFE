@@ -572,6 +572,7 @@ en:
         machine: Line / Station
         name: Name
         number: Number
+        operator_view: Operator view
         planned_quantity: Qty. planned
         produced_quantity: Quantity produced
         product: Article

@@ -572,6 +572,7 @@ de:
         machine: Pro. Linie / Arbeitsstation
         name: Name
         number: Nummer
+        operator_view: Bedieneransicht
         planned_quantity: Menge geplannt
         produced_quantity: Menge produziert
         product: Artikel
