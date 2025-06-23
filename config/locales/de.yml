@@ -2815,7 +2815,7 @@ de:
       settings_nav:
         automation_settings: Automatisierung
         custom_properties: Personnalsierte Felder
-        document_categories: Dokumentkategorien
+        documentation: Dokumentation
         downtime_issues: Ursache für Ausfallzeit | Kategorien
         product_categories: Artikelkategorien
         quality_defects: Kriterien für die Qualitätskontrolle

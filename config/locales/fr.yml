@@ -2816,7 +2816,7 @@ fr:
       settings_nav:
         automation_settings: Automatisation
         custom_properties: Champs personnalisés
-        document_categories: Catégories des documents
+        documentation: Documentation
         downtime_issues: Types | Catégories d'arrêt
         product_categories: Catégories d'articles
         quality_defects: Critères de contrôle qualité

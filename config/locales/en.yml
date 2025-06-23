@@ -2815,7 +2815,7 @@ en:
       settings_nav:
         automation_settings: Automation
         custom_properties: Custom fields
-        document_categories: Document categories
+        documentation: Documentation
         downtime_issues: Downtime issues | Categories
         product_categories: Items Categories
         quality_defects: Quality control criteria
