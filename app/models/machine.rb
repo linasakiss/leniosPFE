@@ -38,7 +38,9 @@ class Machine < ApplicationRecord
   validates :reference, uniqueness: { allow_blank: true }
   validates :oee, :ooe, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 },
                         allow_nil: true
-
+  validates :opening_time, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :planned_time, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :non_conformity_threshold, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 }, allow_nil: true
   set_sortable :sort, without_updating_timestamps: true
 
   scope :undeleted_machine, -> { where(deleted: false) }

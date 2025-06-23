@@ -3003,7 +3003,10 @@ fr:
         back: Retour
         panel_heading: Modifier la station
       form:
-        share_per_hour: coût par heure
+        non_conformity_threshold: Seuil de non-conformité
+        opening_time: Heure d'ouverture (en minutes)
+        planned_time: Temps planifié (en minutes)
+        share_per_hour: Coût par heure
       index:
         add_machine: Ajouter une machine
         import_machines: Importer des machines par fichier xls ou csv

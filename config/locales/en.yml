@@ -3002,6 +3002,9 @@ en:
         back: Return
         panel_heading: Edit station
       form:
+        non_conformity_threshold: Non conformity threshold
+        opening_time: Opening time (in Minutes)
+        planned_time: Planned time (in Minutes)
         share_per_hour: Cost per hour
       index:
         add_machine: Add machine

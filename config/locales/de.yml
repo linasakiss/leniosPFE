@@ -3002,6 +3002,9 @@ de:
         back: Zurück
         panel_heading: Station bearbeiten
       form:
+        non_conformity_threshold: Nichtkonformitätsschwelle
+        opening_time: Öffnungszeit (in Minuten)
+        planned_time: Geplante Zeit (in Minuten)
         share_per_hour: Kosten pro Stunde
       index:
         add_machine: Anlage hinzufügen
