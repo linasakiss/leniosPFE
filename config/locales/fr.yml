@@ -2192,6 +2192,9 @@ fr:
           no_occupency_data: Pas de données
           no_performance_data: Pas de données
           no_quality_data: Pas de données
+          non_conform_qualities: Qualités non conformes
+          non_conform_qualities_machine: Qualités non conformes par machine / zone (en %)
+          non_conform_target: Objectif de non-conformité
           occupency: Exploitation
           occupency_machine: Exploitation par Machines / Zone (en %)
           oee: TRS

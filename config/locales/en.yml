@@ -2192,6 +2192,9 @@ en:
           no_occupency_data: No occupency data
           no_performance_data: No performance data
           no_quality_data: No quality data
+          non_conform_qualities: No conformities Quality
+          non_conform_qualities_machine: No conformities Quality per Machines / Area (in %)
+          non_conform_target: No conformities target
           occupency: Occupency
           occupency_machine: Occupency per Machines / Area (in %)
           oee: OEE

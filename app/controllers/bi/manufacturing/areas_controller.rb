@@ -10,6 +10,7 @@ module Bi
         @machine_qualities = {}
         @machine_performances = {}
         @machine_availabilities = {}
+        @machine_non_conform_qualities_rate = {}
         @machine_occupency = {}
 
         @machines.each do |machine|
@@ -26,6 +27,11 @@ module Bi
           @machine_qualities[machine.name] = oee.quality.round(2)
           @machine_performances[machine.name] = oee.performance
           @machine_availabilities[machine.name] = oee.availability
+
+          @machine_non_conform_qualities_rate[machine.name] = {
+            value: (100 - oee.quality.round(2)).round(2),
+            target: machine.non_conformity_threshold.to_f
+          }
           @machine_occupency[machine.name] = oee.occupency
         end
         @downtime_data = downtime_duration_by_machine_and_category(@machines)

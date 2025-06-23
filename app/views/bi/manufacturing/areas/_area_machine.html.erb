@@ -27,6 +27,20 @@
 
 <div class="panel mt-3">
   <div class="panel-heading">
+    <h4 ><%= t('.non_conform_qualities_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.non_conform_qualities'), data: @machine_non_conform_qualities_rate.map { |name, valeur| [name, valeur[:value]] }, type: "column", color: "#ec548c" },
+      { name: t('.non_conform_target'), data: @machine_non_conform_qualities_rate.map { |name, target| [name, target[:target]] }, color: "#176ba0", library: { type: 'line', borderWidth: 4} }
+    ], suffix: "%", stacked: false, messages: { empty: t('.no_data').html_safe }, download: { filename: t('.non_conform_qualities_machine') } %>
+
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
     <h4 ><%= t('.performance_machine') %></h4>
   </div>
 

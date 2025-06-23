@@ -2192,6 +2192,9 @@ pt:
           no_occupency_data: Não há dados de ocupação
           no_performance_data: Sem dados
           no_quality_data: Sem dados
+          non_conform_qualities: Qualidades não conformes
+          non_conform_qualities_machine: Qualidades não conformes por máquina / área (em %)
+          non_conform_target: Meta de não conformidade
           occupency: Ocupação
           occupency_machine: Exploração por Máquinas / Zona (em %)
           oee: OEE

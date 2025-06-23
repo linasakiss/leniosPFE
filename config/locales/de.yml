@@ -2192,6 +2192,9 @@ de:
           no_occupency_data: Keine Belegungsdaten
           no_performance_data: Keine Daten
           no_quality_data: Keine Daten
+          non_conform_qualities: Nicht konforme Qualitäten
+          non_conform_qualities_machine: Nicht konforme Qualitäten pro Maschine / Bereich (in %)
+          non_conform_target: Ziel der Nichtkonformität
           occupency: Belegung
           occupency_machine: Betrieb nach Maschinen / Zone (in %)
           oee: OEE
