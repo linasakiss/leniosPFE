@@ -53,7 +53,8 @@
                 <% end %>
               </li>
             <% end %>
-            <% if @company.features['stock_picking_view_feature'] && @delivery_note&.id %>
+            <% @current_company ||= @company %>
+            <% if @current_company.features['stock_picking_view_feature'] && @delivery_note&.id %>
               <li class="flex flex-col items-center justify-center">
                 <% if StockPicking.exists?(product_id: transaction.product_id, origin_document_id: @delivery_note.id, origin_document_type: 'DeliveryNote') %>
                   <i class="material-icons tooltipped text-green-500 text-3xl" data-position="centre" data-tooltip="<%= t('.stock_picking_created') %>" > check</i>
