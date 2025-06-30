@@ -1,0 +1,76 @@
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.oee_ooe_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.oee'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE]] } },
+      { name: t('.ooe'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE]] } },
+      { name: t('.oee_target'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE_target]] }, color: "#A52A2A", library: { type: 'line', borderWidth: 4} },
+      { name: t('.ooe_target'), data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE_target]] }, color: "#B8860B", library: { type: 'line', borderWidth: 4} }
+    ], suffix: "%", stacked: false, messages: { empty: t('.no_data').html_safe }, download: { filename: t('.oee_ooe_machine') } %>
+  </div>
+</div>
+<%= render "downtime_chart" %>
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.quality_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.quality'), data: @machine_qualities.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#e74c3c"], messages: { empty: t('.no_quality_data').html_safe }, download: { filename: t('.quality_machine') } %>
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.non_conform_qualities_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.non_conform_qualities'), data: @machine_non_conform_qualities_rate.map { |name, valeur| [name, valeur[:value]] }, type: "column", color: "#ec548c" },
+      { name: t('.non_conform_target'), data: @machine_non_conform_qualities_rate.map { |name, target| [name, target[:target]] }, color: "#176ba0", library: { type: 'line', borderWidth: 4} }
+    ], suffix: "%", stacked: false, messages: { empty: t('.no_data').html_safe }, download: { filename: t('.non_conform_qualities_machine') } %>
+
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.performance_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.performance'), data: @machine_performances.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#27ae60"], messages: { empty: t('.no_performance_data').html_safe }, download: { filename: t('.performance_machine') } %>
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.availability_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.availability'), data: @machine_availabilities.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#29066b"], messages: { empty: t('.no_availability_data').html_safe }, download: { filename: t('.availability_machine') } %>
+  </div>
+</div>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.occupency_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.occupency'), data: @machine_occupency.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#eabd3b"], messages: { empty: t('.no_occupency_data').html_safe }, download: { filename: t('.occupency_machine') } %>
+  </div>
+</div>

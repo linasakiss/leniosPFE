@@ -47,8 +47,8 @@ RSpec.describe 'StockPickingsFromProduction', type: :system, js: true do
     expect(page).to have_text("Produit : #{@production.product.name}")
     expect(page).to have_text("Document d'origine : Production #{@production.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS').first.click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS').first.click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
@@ -84,8 +84,8 @@ RSpec.describe 'StockPickingsFromProduction', type: :system, js: true do
     expect(page).to have_text("Produit : #{@stock_picking_from_production.product.name}")
     expect(page).to have_text("Document d'origine : Production #{@stock_picking_from_production.origin_document_id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
-    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS').first.click
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
+    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS').first.click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')

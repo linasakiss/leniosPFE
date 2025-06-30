@@ -75,10 +75,10 @@
       <div class="input-field">
         <%= turbo_frame_tag f do %>
           <p> <%= f.label :product %></p>
-          <%= link_to t('activerecord.attributes.product.new'),new_inplace_products_path(turbo_frame: f, redirect_path:  params[:board_source] ? production_board_path : new_production_path ), class: 'text-xs right test_click', id:'add_product' %>
+          <%= link_to t('activerecord.attributes.product.new'),new_inplace_products_path(turbo_frame: f, redirect_path:  params[:board_source] ? production_board_path : new_production_path ), data: { turbo: true }, class: 'text-xs right test_click', id:'add_product' %>
           <%= f.collection_select :product_id, Product.all, :id, :name, {prompt: true}, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'product_id',board_source: params['board_source']}, selected: @product %>
           <% if @product %>
-            <%= link_to t('.add_operation'), new_inplace_product_bom_operations_path(turbo_frame: f, redirect_path: params[:board_source] ? production_board_path : new_production_path, bom_id: @product.default_bom, product_id: @product), class: 'text-xs right test_click', id: 'add_operation' %>
+            <%= link_to t('.add_operation'), new_inplace_product_bom_operations_path(turbo_frame: f, redirect_path: params[:board_source] ? production_board_path : new_production_path, bom_id: @product.default_bom, product_id: @product), data: { turbo: true }, class: 'text-xs right test_click', id: 'add_operation' %>
           <% end %>
         <% end %>
       </div>

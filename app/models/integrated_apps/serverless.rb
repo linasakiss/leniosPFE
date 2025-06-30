@@ -6,6 +6,7 @@ class Serverless < Integration
     operation_updated_web_hook_url String, default: ''
     production_created_web_hook_url String, default: ''
     production_updated_web_hook_url String, default: ''
+    production_destroyed_web_hook_url String, default: ''
     waste_created_web_hook_url String, default: ''
     waste_updated_web_hook_url String, default: ''
     operating_time_created_web_hook_url String, default: ''

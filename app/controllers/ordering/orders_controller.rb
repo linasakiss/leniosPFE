@@ -37,8 +37,8 @@ module Ordering
       @productions = @order.productions.includes(:product, :user, :machine, order: :customer)
       @downtimes = Downtime.normal_downtime.includes(:workorders).where(workorders: { id: @order.workorder_ids })
       @productions = Production.where(workorder_id: @order.workorders.external.map(&:id)) unless @productions.any?
-      @transactions = @order.transactions.ordred.includes(:product, :user, :quality_checks, :batch, :transactorable, :delivery_note, :warehouse, order: [:customer]).where(transaction_type: 1, products: { is_final_product: true })
-      @receptions = @order.transactions.ordred.includes(:product, :user, :quality_checks, :batch, :transactorable, :delivery_note, :warehouse, order: [:customer]).where(transaction_type: 0, products: { is_component: true })
+      @transactions = @order.transactions.ordred.includes(:product, :user, :quality_checks, :batch, :delivery_note, :warehouse, order: [:customer]).where(transaction_type: 1, products: { is_final_product: true })
+      @receptions = @order.transactions.ordred.includes(:product, :user, :quality_checks, :batch, :delivery_note, :warehouse, order: [:customer]).where(transaction_type: 0, products: { is_component: true })
       @transactions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
       @receptions.each { |t| t.quality_checks = t.quality_checks.select(&:assigned?) }
       @transaction_custom_props = CustomProperty.where(related_model: 'Transaction').to_a

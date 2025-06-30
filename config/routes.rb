@@ -447,6 +447,7 @@ Rails.application.routes.draw do
         get 'topdowntime'
         get 'energy'
         get 'daily_orders_value'
+        post 'daily_productions_per_machine'
       end
 
       resources :goals, except: [:show] do
@@ -502,12 +503,23 @@ Rails.application.routes.draw do
         end
         resources :wastes, only: [:index]
         resources :product_categories, only: [:index]
+        resources :areas, path: 'area_charts', only: [:index], as: :area_chart
         resources :oee, only: [:index] do
-          get 'oee_time', on: :collection
-          get 'machines/:id', on: :collection, to: 'oee#oee_machine', as: :oee_machine
+          collection do
+            match '/', to: 'oee#index', via: %i[get post], as: :index
+            get 'oee_time'
+          end
+
+          member do
+            get 'machines/:id', to: 'oee#oee_machine', as: :machine
+          end
         end
+
         resources :ooe, only: [:index] do
-          get 'ooe_time', on: :collection
+          collection do
+            match '/', to: 'ooe#index', via: %i[get post], as: :index
+            get 'ooe_time'
+          end
         end
         resources :quality, only: [:index] do
           collection do
@@ -563,7 +575,12 @@ Rails.application.routes.draw do
 
     # Supply Module
     scope module: :supply do
-      resources :suppliers
+      resources :suppliers do
+        collection do
+          get 'new_inplace'
+          post 'inplace_create'
+        end
+      end
       resources :purchase_orders, only: [], param: :uuid do
         collection do
           get 'board'
@@ -783,6 +800,7 @@ Rails.application.routes.draw do
         resources :transactions
         resources :warehouses do
           resources :transactions, only: [:show]
+          patch :update_warehouses_product_quantity, on: :collection
         end
         resources :orders do
           resources :workorders
@@ -797,7 +815,6 @@ Rails.application.routes.draw do
           end
         end
         patch 'warehouses/:warehouse_id/update_product_quantity/:id', to: 'warehouses#update_product_quantity', as: :update_product_quantity_warehouse
-        patch 'warehouses/:warehouse_id/update_warehouses_product_quantity/:id', to: 'warehouses#update_warehouses_product_quantity', as: :update_warehouses_product_quantity_warehouse
         resources :suppliers
         resources :operators do
           post :create_operators, on: :collection

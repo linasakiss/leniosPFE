@@ -73,8 +73,8 @@
         </div>
         <div class="col s6 mt-6">
           <label>
-            <%= f.check_box :receive_weekly_mails %>
-            <span> <b>  <%= f.label :receive_weekly_mails %> </b>   </span>
+            <%= f.check_box :receive_weekly_mails, { id: 'receive_weekly_mails_checkbox' }, '1', '0' %>
+            <span><b><%= f.label :receive_weekly_mails %></b></span>
           </label>
         </div>
       </div>
@@ -105,7 +105,58 @@
         </div>
       </li>
     </ul>
-    <br>
+    <div id="mail-preferences-section" style="<%= @company.receive_weekly_mails ? '' : 'display:none;' %>">
+      <ul class="collapsible">
+        <li>
+          <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.mail_preferences') %></div>
+          <div class="collapsible-body">
+            <div class="w-full flex flex-col items-center justify-center space-x-6 space-y-1">
+              <div class="w-full flex justify-center my-4">
+                <div class="w-full max-w-md">
+                  <% Apartment::Tenant.switch(@company.subdomain) do %>
+                    <%= f.label :user_email, 'Select Users', class: 'block text-center dark:text-white text-gray-700 font-medium mb-2' %>
+
+                    <%= f.collection_select :user_email, @users, :email, :email, { include_blank: false }, {
+                      multiple: true,
+                      class: 'select2 browser-default w-[22vw] h-48 px-4 py-2 border border-gray-300 focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md'
+                    } %>
+                  <% end %>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-heading">
+                  <h4><%= t('activerecord.attributes.company.mail_settings') %></h4>
+                </div>
+                <div class="panel-body">
+                  <div class="grid grid-cols-3 space-x-4">
+                    <label>
+                      <%= f.check_box :production %>
+                      <span><b><%= f.label :production, t('activerecord.attributes.company.production_module') %></b></span>
+                    </label>
+                    <label>
+                      <%= f.check_box :stock%>
+                      <span><b><%= f.label :stock, t('activerecord.attributes.company.stock_module') %></b></span>
+                    </label>
+                    <label>
+                      <%= f.check_box :iot %>
+                      <span><b><%= f.label :iot, t('activerecord.attributes.company.iot_module') %></b></span>
+                    </label>
+                    <label>
+                      <%= f.check_box :supply %>
+                      <span><b><%= f.label :supply, t('activerecord.attributes.company.supply_module') %></b></span>
+                    </label>
+                    <label>
+                      <%= f.check_box :orders %>
+                      <span><b><%= f.label :orders, t('activerecord.attributes.company.orders_module') %></b></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
 
     <div class="row center-align mt-6">
       <div class="col s6">
@@ -122,47 +173,26 @@
       </div>
     </div>
 
-    <% if @company.receive_weekly_mails %>
-    <ul class="collapsible">
-      <li>
-        <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.mail_preferences') %></div>
-        <div class="collapsible-body">
-        <div class="panel">
-          <div class="panel-heading">
-            <h4><%= t('activerecord.attributes.company.mail_settings') %></h4>
-          </div>
-          <div class="panel-body">
-            <div class="grid grid-cols-3">
-              <label>
-                <%= f.check_box :production %>
-                <span><b><%= f.label :production, t('activerecord.attributes.company.production_module') %></b></span>
-              </label>
-              <label>
-                <%= f.check_box :stock%>
-                <span><b><%= f.label :stock, t('activerecord.attributes.company.stock_module') %></b></span>
-              </label>
-              <label>
-                <%= f.check_box :iot %>
-                <span><b><%= f.label :iot, t('activerecord.attributes.company.iot_module') %></b></span>
-              </label>
-              <label>
-                <%= f.check_box :supply %>
-                <span><b><%= f.label :supply, t('activerecord.attributes.company.supply_module') %></b></span>
-              </label>
-              <label>
-                <%= f.check_box :orders %>
-                <span><b><%= f.label :orders, t('activerecord.attributes.company.orders_module') %></b></span>
-              </label>
-            </div>
-          </div>
-        </div>
-        </div>
-      </li>
-    </ul>
-    <% end %>
-
     <div class="actions">
         <%= f.submit class: 'btn' %>
     </div>
     <br>
 <% end %>
+
+
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    const checkbox = document.getElementById("receive_weekly_mails_checkbox");
+    const preferencesSection = document.getElementById("mail-preferences-section");
+
+    if (!checkbox || !preferencesSection) return;
+
+    function togglePreferences() {
+      preferencesSection.style.display = checkbox.checked ? "" : "none";
+    }
+
+    checkbox.addEventListener("change", togglePreferences);
+    togglePreferences();
+  });
+</script>
+

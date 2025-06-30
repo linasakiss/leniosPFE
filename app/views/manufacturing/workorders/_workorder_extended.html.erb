@@ -103,17 +103,18 @@
                   <%= t('.downtime_machine_cost') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                  <%= @workorder&.total_downtime_cost&.round(3)%> 
+                  <%= number_with_precision(@downtime_costs_by_production.values.sum, precision: 3) %>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
-                <% @productions.each do |production|%>
-                  <% if production.downtimes.any?%>
+                <% @productions.each do |production| %>
+                  <% downtime_cost = @downtime_costs_by_production[production.id].to_f %>
+                  <% next if downtime_cost.zero? %>
+
                     <p id="downtime-machine-cost-details" class="hidden text-gray-300 text-sm">
-                      <%production.downtimes.each_with_index do |downtime,index| %>
+                    <% @downtimes_by_production[production.id].each_with_index do |downtime,index| %>
                       <%if index != 0 %> + <% end %> ( <%= downtime.duration.round(3) %>(h) x <%= downtime.machine&.share_per_hour %> (<%= t('.machine_hour_cost')%>) )
-                      <%end%>
+                    <%end%>
                     </p>
-                  <%end%>
                 <%end%>
               </div>
               <div>

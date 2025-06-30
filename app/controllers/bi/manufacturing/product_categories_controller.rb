@@ -8,13 +8,26 @@ module Bi
         @categories_products_labor_time = {}
         @categories_products_defective_quantity = {}
         @categories_products_defective_weight = {}
+        @categories_products_non_conformity_rate = {}
 
         @colors = {}
         @categories_products.each do |category|
           products_ids = category.products.pluck(:id)
-          @categories_products_quantity[category.name] = Production.joins(:product).filtred_params(params).where(product_id: products_ids).group('products.name').sum(:quantity)
-          @categories_products_defective_quantity[category.name] = Production.joins(:product).filtred_params(params).where(product_id: products_ids).group('products.name').sum(:defective_quantity)
-          @categories_products_defective_weight[category.name] = Production.joins(:product).filtred_params(params).where(product_id: products_ids).group('products.name').sum(:defective_weight)
+          productions = Production.joins(:product).filtred_params(params).where(product_id: products_ids)
+
+          quantity_by_product = productions.group('products.name').sum(:quantity)
+          defective_quantity_by_product = productions.group('products.name').sum(:defective_quantity)
+
+          @categories_products_quantity[category.name] = quantity_by_product
+          @categories_products_defective_quantity[category.name] = defective_quantity_by_product
+
+          @categories_products_non_conformity_rate[category.name] = {}
+          quantity_by_product.each do |product_name, quantity|
+            defective = defective_quantity_by_product[product_name] || 0
+            rate = quantity.positive? ? (defective.to_f / quantity) * 100 : 0
+            @categories_products_non_conformity_rate[category.name][product_name] = rate.round(2)
+          end
+
           @colors[category.name] = category.color
         end
         query_compared_period
@@ -28,14 +41,26 @@ module Bi
         @compared_categories_products_labor_time = {}
         @compared_categories_products_defective_quantity = {}
         @compared_categories_products_defective_weight = {}
+        @compared_categories_products_non_conformity_rate = {}
 
         return if params[:compared_since].blank? || params[:compared_till].blank?
 
         @categories_products.each do |category|
           products_ids = category.products.pluck(:id)
-          @compared_categories_products_quantity[category.name] = Production.joins(:product).filtred_params(compared_params).where(product_id: products_ids).group('products.name').sum(:quantity)
-          @compared_categories_products_defective_quantity[category.name] = Production.joins(:product).filtred_params(params).where(product_id: products_ids).group('products.name').sum(:defective_quantity)
-          @compared_categories_products_defective_weight[category.name] = Production.joins(:product).filtred_params(params).where(product_id: products_ids).group('products.name').sum(:defective_weight)
+          productions = Production.joins(:product).filtred_params(compared_params).where(product_id: products_ids)
+
+          quantity_by_product = productions.group('products.name').sum(:quantity)
+          defective_quantity_by_product = productions.group('products.name').sum(:defective_quantity)
+
+          @compared_categories_products_quantity[category.name] = quantity_by_product
+          @compared_categories_products_defective_quantity[category.name] = defective_quantity_by_product
+
+          @compared_categories_products_non_conformity_rate[category.name] = {}
+          quantity_by_product.each do |product_name, quantity|
+            defective = defective_quantity_by_product[product_name] || 0
+            rate = quantity.positive? ? (defective.to_f / quantity) * 100 : 0
+            @compared_categories_products_non_conformity_rate[category.name][product_name] = rate.round(2)
+          end
         end
       end
 

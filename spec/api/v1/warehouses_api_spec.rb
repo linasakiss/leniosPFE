@@ -132,7 +132,11 @@ describe '/api/v1/warehouses', type: :request do
   context ' #update warehouses product quantity using quantity' do
     it 'increase in quantity' do
       Apartment::Tenant.switch!(@current_company.subdomain)
-      patch api_v1_update_warehouses_product_quantity_warehouse_url(@warehouse.reference, @product.reference), params: {
+      patch update_warehouses_product_quantity_api_v1_warehouses_url, params: {
+        "warehouse_ref": @warehouse.reference,
+        "product_ref": @product.reference,
+        "batch_number": 'VC-250',
+        "batch_ref": 'MP-0012',
         "quantity": 600
       }, as: :json, headers: { "Authorization": "Basic #{token}" }
       expect(response).to have_http_status(:ok)

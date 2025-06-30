@@ -21,7 +21,7 @@
       <% end %>
     <% end %>
     <td>
-      <% if show_warehouse %>
+      <% if transaction.warehouse %>
         <div class="flex justify-center items-center">
           <a class="dropdown-trigger cursor-pointer w-12 h-12 flex justify-center items-center" href="#" data-target="dropdown-<%= transaction.id %>">
             <i class="material-icons text-blue-500 text-xl small">more_vert</i>
@@ -53,6 +53,7 @@
                 <% end %>
               </li>
             <% end %>
+            <% @current_company ||= @company %>
             <% if @current_company.features['stock_picking_view_feature'] && @delivery_note&.id %>
               <li class="flex flex-col items-center justify-center">
                 <% if StockPicking.exists?(product_id: transaction.product_id, origin_document_id: @delivery_note.id, origin_document_type: 'DeliveryNote') %>

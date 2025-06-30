@@ -36,7 +36,11 @@ class Machine < ApplicationRecord
   validates :name, presence: true
   validates :name, uniqueness: true
   validates :reference, uniqueness: { allow_blank: true }
-
+  validates :oee, :ooe, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 },
+                        allow_nil: true
+  validates :opening_time, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :planned_time, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :non_conformity_threshold, numericality: { greater_than_or_equal_to: 0, less_than_or_equal_to: 100 }, allow_nil: true
   set_sortable :sort, without_updating_timestamps: true
 
   scope :undeleted_machine, -> { where(deleted: false) }
@@ -47,7 +51,7 @@ class Machine < ApplicationRecord
 
   store_attributes :settings do
     downtime_threshold Integer, default: 15
-    micro_downtime_threshold Integer, default: 0
+    micro_downtime_threshold Float, default: 0
     color String, default: ''
     ot_counter_job_enqued Boolean, default: false
     add_production Boolean, default: true

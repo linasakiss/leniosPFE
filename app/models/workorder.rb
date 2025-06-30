@@ -162,9 +162,10 @@ class Workorder < ApplicationRecord
     result = result.where(status: params[:status]) if params[:status].present?
 
     if params[:area_id].present?
-      machine_ids = Area.find(params[:area_id]).machines.map(&:id)
+      area = Area.find(params[:area_id])
+      machine_ids = area.machine_ids
       product_ids = OperationsMachine.where(machine_id: machine_ids).map { |op_machine| op_machine.operation.product.id }
-      result = result.where(product_id: product_ids)
+      result = Workorder.where(machine_id: machine_ids).or(Workorder.where(product_id: product_ids)).distinct
     end
 
     result
@@ -437,11 +438,13 @@ class Workorder < ApplicationRecord
   end
 
   def total_labor_cost
-    productions.sum { |p| p.operator_allocations_cost.to_f }
+    productions.includes(machine: { operator_allocations_machines: { operator_allocation: :operator } }).sum do |production|
+      production.operator_allocations_cost.to_f
+    end
   end
 
   def total_machine_cost
-    productions.sum { |p| p.calculate_machine_cost.to_f }
+    productions.includes(:machine).sum { |p| p.calculate_machine_cost.to_f }
   end
 
   def total_consumed_articles_cost

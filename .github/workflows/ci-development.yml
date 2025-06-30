@@ -78,9 +78,13 @@ jobs:
         echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
         sudo apt-get install -y ttf-mscorefonts-installer
         sudo fc-cache -f -v
-    - name: Run tests
+    - name: Run sensitive backend system specs
       run: |
-        RAILS_ENV=test bundle exec rake parallel:spec
+        RAILS_ENV=test bundle exec rspec spec/system/backend/sensitive
+    - name: Run remaining tests
+      run: |
+        RAILS_ENV=test bundle exec rake "parallel:spec[--exclude-pattern spec/system/backend/sensitive/**/*_spec.rb]"
+
     - name: Upload rspec screenshots
       if: always()
       uses: actions/upload-artifact@v4

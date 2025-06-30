@@ -80,7 +80,7 @@
     </div>
 
 		<br>
-    <div data-controller="toggle" class="mb-4 pointer-events-auto w-full rounded-lg bg-white dark:bg-darkelement p-4 text-[0.8125rem] leading-5 shadow-xl shadow-black/5 hover:bg-slate-50 ring-2 ring-indigo-600">
+    <div data-controller="toggle" id="association-type" class="mb-4 pointer-events-auto w-full rounded-lg bg-white dark:bg-darkelement p-4 text-[0.8125rem] leading-5 shadow-xl shadow-black/5 hover:bg-slate-50 ring-2 ring-indigo-600">
       <a data-action="click->toggle#toggle" class="flex justify-between mb-2">
           <div class="font-medium !text-lg "><%= t('.association_type') %></div>
           <%= icon('arrow_drop_down') %>
@@ -111,7 +111,7 @@
       </div>
 		</div>
 
-		<div data-controller="toggle"  class="pointer-events-auto w-full rounded-lg bg-white dark:bg-darkelement p-4 text-[0.8125rem] leading-5 shadow-xl shadow-black/5 hover:bg-slate-50 ring-2 ring-indigo-600">
+		<div data-controller="toggle" id="association-wastes" class="pointer-events-auto w-full rounded-lg bg-white dark:bg-darkelement p-4 text-[0.8125rem] leading-5 shadow-xl shadow-black/5 hover:bg-slate-50 ring-2 ring-indigo-600">
 			<a class="flex justify-between mb-2" data-action="click->toggle#toggle">
 				<div class="font-medium !text-lg"><%= t('.wastes') %></div>
         <%= icon('arrow_drop_down') %>

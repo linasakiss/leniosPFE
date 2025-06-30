@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_04_08_142458) do
+ActiveRecord::Schema.define(version: 2025_06_16_162853) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -200,6 +200,7 @@ ActiveRecord::Schema.define(version: 2025_04_08_142458) do
     t.index ["number"], name: "index_batches_on_number", unique: true
     t.index ["printer_id"], name: "index_batches_on_printer_id"
     t.index ["product_id"], name: "index_batches_on_product_id"
+    t.index ["reference"], name: "index_batches_on_reference", unique: true, where: "((reference)::text <> ''::text)"
     t.index ["supplier_id"], name: "index_batches_on_supplier_id"
     t.index ["uuid"], name: "index_batches_on_uuid"
   end
@@ -581,6 +582,11 @@ ActiveRecord::Schema.define(version: 2025_04_08_142458) do
     t.float "longitude"
     t.float "latitude"
     t.float "share_per_hour"
+    t.float "oee"
+    t.float "ooe"
+    t.float "opening_time"
+    t.float "planned_time"
+    t.float "non_conformity_threshold"
     t.index ["area_id"], name: "index_machines_on_area_id"
     t.index ["company_id"], name: "index_machines_on_company_id"
     t.index ["name"], name: "index_machines_on_name", unique: true

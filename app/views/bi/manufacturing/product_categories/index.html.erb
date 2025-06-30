@@ -63,22 +63,38 @@
                       <th><%= t('activerecord.attributes.production.product') %></th>
                       <th><%= t('activerecord.attributes.production.quantity') %></th>
                       <th><%= t('activerecord.attributes.production.defective_quantity') %> </th>
-                      <th><%= t('activerecord.attributes.production.defective_weight') %> </th>
+                      <th><%= t('activerecord.attributes.product_categories.non_conformity_rate') %> </th>
+
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td><strong>Total</strong></td>
-                      <td><strong><%= bi_compare(product_quantities.values.sum.round, @compared_categories_products_quantity[category.name]&.values&.sum&.round(0)) %></strong></td>
-                      <td><strong><%= bi_compare(@categories_products_defective_quantity[category.name].values.sum.round, @compared_categories_products_defective_quantity[category.name]&.values&.sum&.round(2), defective_quantity: true ) %></strong></td>
-                      <td><strong><%= bi_compare(@categories_products_defective_weight[category.name].values.sum.round, @compared_categories_products_defective_weight[category.name]&.values&.sum&.round(2), defective_weight: true ) %></strong></td>
+                      <td> <%= bi_compare(product_quantities.values.sum.round, @compared_categories_products_quantity[category.name]&.values&.sum&.round(0))%></strong></td>
+                      <td><strong><%= bi_compare(@categories_products_defective_quantity[category.name].values.sum.round, @compared_categories_products_defective_quantity[category.name]&.values&.sum&.round(2),defective_quantity: true)%></strong></td>
+                      <%#= bi_compare(@categories_products_defective_weight[category.name].values.sum.round, @compared_categories_products_defective_weight[category.name]&.values&.sum&.round(2), defective_weight: true ) %>
+
+                      <td>
+                        <strong>
+                          <% total_quantity = @categories_products_quantity[category.name].values.sum %>
+                          <% total_defective = @categories_products_defective_quantity[category.name].values.sum %>
+                          <% compared_quantity = @compared_categories_products_quantity[category.name]&.values&.sum || 0 %>
+                          <% compared_defective = @compared_categories_products_defective_quantity[category.name]&.values&.sum || 0 %>
+
+                          <% total_rate = total_quantity > 0 ? (total_defective.to_f / total_quantity) * 100 : 0 %>
+                          <% compared_total_rate = compared_quantity > 0 ? (compared_defective.to_f / compared_quantity) * 100 : 0 %>
+
+                          <%= bi_compare(total_rate.round(2), compared_total_rate.round(2), rate: true) %>
+                        </strong>
+                      </td>
                     </tr>
                     <% product_quantities.each do |product, quantity| %>
                       <tr>
                         <td><%= product %></td>
                         <td><%= bi_compare(quantity.round, @compared_categories_products_quantity.dig(category.name, product)&.round) %></td>
                         <td><%= bi_compare(@categories_products_defective_quantity[category.name][product].round, @compared_categories_products_defective_quantity.dig(category.name, product)&.round, defective_quantity: true) %></td>
-                        <td><%= bi_compare(@categories_products_defective_weight[category.name][product].round, @compared_categories_products_defective_weight.dig(category.name, product)&.round, defective_weight: true) %></td>
+                        <%#= bi_compare(@categories_products_defective_weight[category.name][product].round, @compared_categories_products_defective_weight.dig(category.name, product)&.round, defective_weight: true) %>
+                        <td><%= bi_compare(@categories_products_non_conformity_rate[category.name][product]&.round(2), @compared_categories_products_non_conformity_rate.dig(category.name, product)&.round(2), rate: true) %></td>
                       </tr>
                     <% end %>
                   </tbody>

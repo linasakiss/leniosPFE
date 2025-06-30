@@ -35,6 +35,8 @@ RSpec.describe 'Products management', type: :system, js: true do
     find('#bom_id').select "clone - #{@bom.name}"
 
     expect(page).to have_text(@operation.name)
+
+    find('.collapsible-header.bg-blue-50', text: @operation.name).click
     within('.collapsible') do
       within('li.active') do
         expect(page).to have_text("#{formatted_number(@operationmachine.batch_size)} / h 0h 0m")
@@ -43,6 +45,7 @@ RSpec.describe 'Products management', type: :system, js: true do
     end
 
     Apartment::Tenant.switch! @current_company.subdomain
+    find('.collapsible-header.bg-blue-50', text: @operation.name).click
     @bom.associations.each do |association|
       expect(page).to have_text(association.component.name)
       expect(page).to have_text(association.proportion)

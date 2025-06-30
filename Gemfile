@@ -153,6 +153,7 @@ group :development do
   # gem 'i18n-debug'
   gem 'listen', '~> 3.0.5'
   gem 'pry'
+  gem 'rack', '>= 2.2.14'
   gem 'rack-mini-profiler', '~> 3.3'
   gem 'rb-readline'
   gem 'solargraph'

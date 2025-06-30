@@ -89,13 +89,13 @@ RSpec.describe 'add operation', type: :system, js: true do
     fill_in 'operation[name]', with: 'operation1'
 
     click_on 'OK'
-    @operation = Operation.last
-    Apartment::Tenant.switch! @current_company.subdomain do
-      expect(Operation.last.name).to eq('operation1')
-    end
+    sleep 0.5
+    Apartment::Tenant.switch! @current_company.subdomain
+    expect(Operation.last.name).to eq('operation1')
   end
 
   it 'enables me to add operation from production form' do
+    Apartment::Tenant.switch! @current_company.subdomain
     seed_products
     seed_machine
 
@@ -116,13 +116,18 @@ RSpec.describe 'add operation', type: :system, js: true do
     fill_in 'setup_time', with: '0.3'
 
     click_on 'Créer un(e) Operation'
+    sleep 1
+    Apartment::Tenant.switch! @current_company.subdomain
+    current_operation = Operation.first
+    find("##{'operation 1'.parameterize}").click
+
     expect(page).to have_text('operation 1')
     expect(page).to have_text(@machine.name)
     expect(page).to have_text('1 000 / h')
     expect(page).to have_text('0h 18m')
-
     # Adding 1st operation association
-    find('#add_operation_assoction').click
+    find("#operation-dropdown-#{current_operation.id}").hover
+    find("#add-operation-product-#{current_operation.id}").click
     find('#product_name').click
     fill_in 'product_name', with: @product_2.name[0, 2]
     find('.autocomplete-content').click
@@ -134,7 +139,8 @@ RSpec.describe 'add operation', type: :system, js: true do
     sleep 2
 
     # Adding 2nd operation association
-    find('#add_operation_assoction').click
+    find("#operation-dropdown-#{current_operation.id}").hover
+    find("#add-operation-product-#{current_operation.id}").click
     find('#product_name').click
     fill_in 'product_name', with: @product_3.name[0, 2]
     find('.autocomplete-content').click

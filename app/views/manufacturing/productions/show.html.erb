@@ -34,7 +34,7 @@
       <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
     <% end %>
   </div>
-  <%= link_to generate_production_pdf_production_path do %>
+  <%= link_to generate_production_pdf_production_path, target:'_blank' do %>
     <div class='btn' href='#'>
         <%= icon('file_download') %>
     </div>
@@ -242,7 +242,6 @@
           <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: @production.bom ? @production.bom&.name : 'N/A' %>
           <%= component :info_caption, attribute: t('activerecord.attributes.production.operation'), value: @production.operation ? @production.operation&.name : 'N/A' %>
           <%= component :info_caption, attribute: t('activerecord.attributes.production.packaging'), value: @production.packaging&.name if @production.packaging %>
-
         <% if @custom_properties.any? %>
           <% @custom_properties.each do |custom_property| %>
             <% if @production.machine.area.present? %>
@@ -254,8 +253,8 @@
             <% end %>
           <% end %>
         <% end %>
-
       </div>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.notice'), value: @production.notice.presence || 'N/A' %>
     </div>
   </div>
 <div class="panel">

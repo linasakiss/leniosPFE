@@ -47,7 +47,7 @@ class Downtime < ApplicationRecord
     return (current_scope || self) if params.nil?
 
     result = current_scope || self
-    result = result.normal_downtime
+    result = result.normal_downtime unless result == micro
     if params[:since] || params[:till]
       company = Company.find_by(subdomain: Apartment::Tenant.current)
 
@@ -110,6 +110,6 @@ class Downtime < ApplicationRecord
   end
 
   def check_downtime_status
-    update_column(status, :open) if micro? && machine.micro_downtime_threshold_in_hours && duration >= machine.downtime_threshold_in_hours.to_f
+    update_column(:micro, false) if micro? && machine.downtime_threshold_in_hours && duration >= machine.downtime_threshold_in_hours.to_f
   end
 end

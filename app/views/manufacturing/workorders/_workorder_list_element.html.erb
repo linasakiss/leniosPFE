@@ -42,5 +42,10 @@
       <%= render 'workorder_actions', workorder: workorder %>
     </div>
 
+    <div class="mt-4 md:mt-0 md:ml- md:w-16">
+      <% if workorder.machine %>
+        <%= link_to icon('airplay'), operator_view_path(workorder.machine), class: 'btn-floating waves-effect waves-light operator-button tooltipped modal-trigger', "data-position": "top", "data-tooltip": t('manufacturing.workorders.production_board.tooltip.operator_view'), data: { turbo: false } %>
+      <% end %>
+    </div> 
   </div>
 <% end %>

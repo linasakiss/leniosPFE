@@ -341,6 +341,8 @@ en:
         type: Type
         weight: Weight (in KG)
         workorders: WOs
+      product_categories:
+        non_conformity_rate: No-conformity rate (in %)
       product_category:
         final_product: Finished product
         name: Name
@@ -367,6 +369,7 @@ en:
         labor_productivity_rate: labor productivity rate
         labor_time: Labor Time
         machine: Machine / Line
+        notice: Production notice
         number: Prod. No.
         operation: Operation
         order: Ordered
@@ -571,6 +574,7 @@ en:
         machine: Line / Station
         name: Name
         number: Number
+        operator_view: Operator view
         planned_quantity: Qty. planned
         produced_quantity: Quantity produced
         product: Article
@@ -1048,6 +1052,7 @@ en:
         edit: Edit
         index: List of apps
         new: New app
+      area: Areas
       areas: Manufacturing operations / Areas
       association:
         history: History
@@ -1745,7 +1750,9 @@ en:
         add_consumable: "+ Consumable"
         add_operation: "+ Operation"
         confirm_delete: Are you sure?
+        missing_bom_options: Missing bom options
         quality_control: Quality control
+        select_or_create_bom: Select or create bom
         tooltip:
           delete_association: Delete this association
           edit_association: Edit this association
@@ -1892,6 +1899,7 @@ en:
           total: Total
           transaction: Transaction
         transaction_form:
+          add_supplier: Add supplier
           back: Back
           choose_order: choose an order
           custom_properties: Custom properties
@@ -2114,12 +2122,13 @@ en:
           add_panel: Edit Panel
           back: back
         form:
-          choose_length: Choose Panel length
           choose_panel: Choose a Panel
           error: Error
           error_msg: prohibited this panel from being saved
           panel_length: Panel Length
+          platform_dashboards: Platform dashboards
           title: Title
+          user-created_dashboards: User-created dashboards
         new:
           add_panel: add a panel
           back: Return
@@ -2174,6 +2183,36 @@ en:
       update:
         notice: Objective updated successfully
     manufacturing:
+      areas:
+        area_machine:
+          availability: Availability
+          availability_machine: Availability per Machines / Area (in %)
+          no_availability_data: No availability data
+          no_data: No data
+          no_occupency_data: No occupency data
+          no_performance_data: No performance data
+          no_quality_data: No quality data
+          non_conform_qualities: No conformities Quality
+          non_conform_qualities_machine: No conformities Quality per Machines / Area (in %)
+          non_conform_target: No conformities target
+          occupency: Occupency
+          occupency_machine: Occupency per Machines / Area (in %)
+          oee: OEE
+          oee_ooe_machine: OEE & OOE per Machines / Area (in %)
+          oee_target: OEE target
+          ooe: OOE
+          ooe_target: OOE target
+          performance: Performance
+          performance_machine: Performance per Machines / Area (in %)
+          quality: Quality
+          quality_machine: Quality per Machines / Area (in %)
+        downtime_chart:
+          downtime_by_issue: Downtime by issue
+          duration_hours: Duration hours
+          machine: Machine
+          no_downtime_data: No downtime data
+        index:
+          no_area: No area available to display
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energy Consumption of
@@ -2201,6 +2240,8 @@ en:
         index:
           all_operators: All Operators
           availability: Availablity
+          average_oee: Average OEE
+          choose_machine: Choose Machine
           oee: OEE
           performance: Performance
           quality: Quality
@@ -2215,6 +2256,8 @@ en:
         index:
           all_operators: All Operators
           availability: Availablity
+          average_ooe: Average OOE
+          choose_machine: Choose Machine
           ooe: OOE
           performance: Performance
           quality: Quality
@@ -2339,6 +2382,7 @@ en:
       shared:
         navigation:
           energy: Energy
+          machine_area: Machines / Areas
           machines: Machines / Lines / Workstation
           oee: OEE
           ooe: OOE
@@ -2376,6 +2420,8 @@ en:
         average_production: Average Production
         daily_production: Daily Production
         downtimes_title: Downtimes (in H)
+      daily_productions_per_machine:
+        filter_description: Filter description
       monthly_goal_rate:
         last_year: Last year
       ordered_produced_delivered:
@@ -2775,7 +2821,7 @@ en:
       settings_nav:
         automation_settings: Automation
         custom_properties: Custom fields
-        document_categories: Document categories
+        documentation: Documentation
         downtime_issues: Downtime issues | Categories
         product_categories: Items Categories
         quality_defects: Quality control criteria
@@ -2956,6 +3002,9 @@ en:
         back: Return
         panel_heading: Edit station
       form:
+        non_conformity_threshold: Non conformity threshold
+        opening_time: Opening time (in Minutes)
+        planned_time: Planned time (in Minutes)
         share_per_hour: Cost per hour
       index:
         add_machine: Add machine
@@ -2991,6 +3040,7 @@ en:
         panel_heading: Workstation / Machine / Line
         since: Since
         till: Until
+        timeline: Timeline
       tabs_headers:
         areas: Areas
         machines: Stations
@@ -3094,6 +3144,7 @@ en:
         new: Add
         pending: Pending
       submit_downtime_timer_form:
+        no_active_downtime: No active downtime found for this machine
         notice: Downtime has been added successfully
       update_open_downtime:
         success: Downtime has been changed successfully
@@ -3585,6 +3636,11 @@ en:
       prg_two_two: asked us to notify you.
       the_user: The user
       to_join: to join your Leanios account.
+  objectives:
+    oee:
+      title: OEE (%) – Overall Equipment Effectiveness
+    ooe:
+      title: OOE (%) – Overall Operations Effectiveness
   operator_allocations_controller:
     absence: Absent
     presence: Present

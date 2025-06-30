@@ -80,6 +80,36 @@ module Manufacturing
       ot_sensor = Timeseries::OtSensor.new(@current_company.subdomain)
       @sensors = @machine.sensors.map { |sensor| ot_sensor.where_data(params[:since], params[:till], id: sensor.reference)&.group_by { |point| point['id'] }&.compact } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = @machine.calculate_consumed_electricity(params[:since], params[:till], machine_id: @machine.id)
+      @events = []
+
+      @machine.productions.filtred_params(params).each do |production|
+        @events << {
+          type: 'production',
+          start: production.started_at,
+          end: production.date,
+          duration: ((production.date - production.started_at) / 3600).round(2)
+        }
+      end
+
+      @machine.downtimes.micro.filtred_params(params).each do |downtime|
+        @events << {
+          type: 'micro-downtime',
+          start: downtime.end_datetime - downtime.duration.hours,
+          end: downtime.end_datetime,
+          duration: downtime.duration
+        }
+      end
+
+      @machine.downtimes.normal_downtime.filtred_params(params).each do |downtime|
+        @events << {
+          type: 'downtime',
+          start: downtime.end_datetime - downtime.duration.hours,
+          end: downtime.end_datetime,
+          duration: downtime.duration
+        }
+      end
+
+      @events.sort_by! { |e| e[:start] }
 
       return unless @current_company.connected_factory
 
@@ -142,7 +172,9 @@ module Manufacturing
         :add_chrono_downtime,
         :add_downtime_category,
         :add_global_production,
-        :share_per_hour
+        :share_per_hour,
+        :oee,
+        :ooe
       )
     end
 

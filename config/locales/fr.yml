@@ -341,6 +341,8 @@ fr:
         type: Type
         weight: Poids (en KG)
         workorders: OFs
+      product_categories:
+        non_conformity_rate: Taux de non-conformité (en %)
       product_category:
         final_product: Produits finis
         name: Name
@@ -367,6 +369,7 @@ fr:
         labor_productivity_rate: Taux de productivité de la MOD
         labor_time: Durée Main D'oeuvre
         machine: Machine / Ligne
+        notice: Avis de production
         number: N° Lot
         operation: Opération
         order: Commande
@@ -571,6 +574,7 @@ fr:
         machine: Ligne / Station
         name: Nom
         number: Numéro
+        operator_view: Vue de l'opérateur
         planned_quantity: Qté. planifiée
         produced_quantity: Quantitée produite
         product: Article
@@ -1048,6 +1052,7 @@ fr:
         edit: Modifier
         index: Liste des applications
         new: Nouvelle application
+      area: Zones
       areas: Opérations de fabrication / Zones
       association:
         history: Historique
@@ -1745,7 +1750,9 @@ fr:
         add_consumable: "+ Consommable"
         add_operation: "+ Opération"
         confirm_delete: Êtes vous sure?
+        missing_bom_options: Options de nomenclature manquantes
         quality_control: Contrôle Qualité
+        select_or_create_bom: Sélectionner ou créer une nomenclature
         tooltip:
           delete_association: Supprimer cette association
           edit_association: Modifier cette association
@@ -1892,6 +1899,7 @@ fr:
           total: Total
           transaction: Transaction
         transaction_form:
+          add_supplier: Ajouter un fournisseur
           back: Retour
           choose_order: choisir la commande
           custom_properties: Custom properties
@@ -2114,12 +2122,13 @@ fr:
           add_panel: Editer Panel
           back: Retour
         form:
-          choose_length: Choisir la longueur du panel
           choose_panel: Choisir le Panel
           error: Erreur
           error_msg: a empêché l'enregistrement de ce Panel
           panel_length: Longueur du panel
+          platform_dashboards: Dashboards de la plateforme
           title: Titre
+          user-created_dashboards: Dashboards créés par l'utilisateur
         new:
           add_panel: Ajouter un panel
           back: Retour
@@ -2174,6 +2183,37 @@ fr:
       update:
         notice: Objectif mis à jour avec succés
     manufacturing:
+      areas:
+        area_machine:
+          availability: Disponibilité
+          availability_machine: Disponibilité par Machines / Zone (en %)
+          no_availability_data: Pas de données
+          no_data: Pas de données
+          no_occupency_data: Pas de données
+          no_performance_data: Pas de données
+          no_quality_data: Pas de données
+          non_conform_qualities: Qualités non conformes
+          non_conform_qualities_machine: Qualités non conformes par machine / zone (en %)
+          non_conform_target: Objectif de non-conformité
+          occupency: Exploitation
+          occupency_machine: Exploitation par Machines / Zone (en %)
+          oee: TRS
+          oee_ooe_machine: TRS & TRG par Machines / Zone (en %)
+          oee_target: Objectif TRS
+          ooe: TRG
+          ooe_target: Objectif TRG
+          performance: Performance
+          performance_machine: Performance par Machines / Zone (en %)
+          quality: Qualité
+          quality_machine: Qualité machine par Machines / Zone (en %)
+        downtime_chart:
+          downtime_by_issue: Temps d'arrêt par problème
+          duration_hours: Durée heures
+          machine: Machine
+          no_downtime_data: Aucune donnée de temps d'arrêt
+          quality_machine: Qualité par Machines / Zone (en %)
+        index:
+          no_area: Aucune zone disponible
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consommation d'énergie de
@@ -2201,6 +2241,8 @@ fr:
         index:
           all_operators: Tous les Opérateurs
           availability: Disponibilité
+          average_oee: Moyenne TRS
+          choose_machine: Choisir une machine
           oee: TRS
           performance: Performance
           quality: Qualité
@@ -2215,6 +2257,8 @@ fr:
         index:
           all_operators: Tous les opérateurs
           availability: Disponibilité
+          average_ooe: Moyenne TRG
+          choose_machine: Choisir une machine
           ooe: TRG
           performance: Performance
           quality: Qualité
@@ -2339,6 +2383,7 @@ fr:
       shared:
         navigation:
           energy: Energie
+          machine_area: Machines / Zones
           machines: Machines / Lignes
           oee: TRS
           ooe: TRG
@@ -2376,6 +2421,8 @@ fr:
         average_production: Production Moyenne
         daily_production: Production journaliere
         downtimes_title: Arrêts (en H)
+      daily_productions_per_machine:
+        filter_description: Filter description
       monthly_goal_rate:
         last_year: l'année dernière
       ordered_produced_delivered:
@@ -2775,7 +2822,7 @@ fr:
       settings_nav:
         automation_settings: Automatisation
         custom_properties: Champs personnalisés
-        document_categories: Catégories des documents
+        documentation: Documentation
         downtime_issues: Types | Catégories d'arrêt
         product_categories: Catégories d'articles
         quality_defects: Critères de contrôle qualité
@@ -2956,7 +3003,10 @@ fr:
         back: Retour
         panel_heading: Modifier la station
       form:
-        share_per_hour: coût par heure
+        non_conformity_threshold: Seuil de non-conformité
+        opening_time: Heure d'ouverture (en minutes)
+        planned_time: Temps planifié (en minutes)
+        share_per_hour: Coût par heure
       index:
         add_machine: Ajouter une machine
         import_machines: Importer des machines par fichier xls ou csv
@@ -2991,6 +3041,7 @@ fr:
         panel_heading: Station / Chaine
         since: Depuis
         till: Jusqu'à
+        timeline: Chronologie
       tabs_headers:
         areas: Opérations de fabrication / Zones
         machines: Machines
@@ -3094,6 +3145,7 @@ fr:
         new: Ajouter
         pending: En Attente
       submit_downtime_timer_form:
+        no_active_downtime: Aucun temps d'arrêt actif trouvé pour cette machine
         notice: Le temps d'arrêt a été ajouté avec succès
       update_open_downtime:
         success: Le temps d'arrêt a été modifié avec succès
@@ -3585,6 +3637,11 @@ fr:
       prg_two_two: nous a demandé de vous notifier.
       the_user: L’utilisateur
       to_join: pour rejoindre votre compte Leanios.
+  objectives:
+    oee:
+      title: OEE (%) – Efficacité Globale des Équipements
+    ooe:
+      title: OOE (%) – Efficacité Globale des Opérations
   operator_allocations_controller:
     absence: Absence
     presence: Presence

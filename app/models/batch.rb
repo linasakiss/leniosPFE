@@ -3,6 +3,7 @@ class Batch < ApplicationRecord
 
   validates :number, uniqueness: true
   validates :number, presence: true
+  validates :reference, uniqueness: true, unless: -> { reference.blank? }
 
   has_many :transactions, dependent: :nullify
   has_many :allocated_products, dependent: :destroy

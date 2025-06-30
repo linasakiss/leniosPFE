@@ -78,8 +78,7 @@ RSpec.describe 'Products management', type: :system, js: true do
     click_on 'Process'
     find('#product-structure-trigger').click
 
-    find('a.modal-trigger').click
-
+    find('.add-component').click
     fill_in 'product', with: 'component-a-1'
     fill_in 'association[proportion]', with: '0.5'
 
@@ -87,7 +86,12 @@ RSpec.describe 'Products management', type: :system, js: true do
     wait_for_ajax
     sleep(0.5)
 
-    click_on 'delete'
+    Apartment::Tenant.switch! @current_company.subdomain
+    component = Product.find_by(name: 'component-a-1')
+    current_association = Association.find_by(bom_id: @product.default_bom.id, component_id: component.id, final_product_id: @product.id, proportion: 0.5)
+
+    find("#association-dropdown-#{current_association.id}").hover
+    find("#delete-association-#{current_association.id}").click
     accept_alert
 
     click_on 'more_vert'

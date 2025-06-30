@@ -104,7 +104,7 @@ Rails/FilePath:
   Exclude:
     - 'config/application.rb'
     - 'config/environments/development.rb'
-    - 'spec/system/backend/stock_module/product_navigator_system_spec.rb'
+    - 'spec/system/backend/sensitive/product_navigator_system_spec.rb'
     - 'spec/system/backend/users_system_spec.rb'
 
 # Offense count: 1

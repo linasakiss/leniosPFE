@@ -1,0 +1,47 @@
+  <div class="column-box" id="cube-1" onclick="selectColumn(1, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-2" onclick="selectColumn(2, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-3" onclick="selectColumn(3, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-4" onclick="selectColumn(4, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-5" onclick="selectColumn(5, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-6" onclick="selectColumn(6, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-7" onclick="selectColumn(7, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-8" onclick="selectColumn(8, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-9" onclick="selectColumn(9, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-10" onclick="selectColumn(10, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-11" onclick="selectColumn(11, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+  <div class="column-box" id="cube-12" onclick="selectColumn(12, event)" style="width: 30px; height: 30px; border: 0px solid #000; color: black; text-align: center; line-height: 30px; cursor: pointer; background-color: LightSteelBlue; border-radius: 20%;"></div>
+
+<script>
+  function initializeSelectedColumns() {
+    var selectedColumnsInput = document.getElementById("selected-columns");
+    if (!selectedColumnsInput) return;
+
+    var selectedColumns = selectedColumnsInput.value.replace("col-span-", "");
+    var allBoxes = document.querySelectorAll(".column-box");
+
+    allBoxes.forEach(function(box) {
+      box.style.backgroundColor = 'LightSteelBlue';
+    });
+
+    for (var i = 1; i <= parseInt(selectedColumns); i++) {
+      allBoxes[i - 1].style.backgroundColor = '#3b5fff';
+    }
+  }
+
+  function selectColumn(column, event) {
+    var selectedColumnsInput = document.getElementById("selected-columns");
+
+    var allBoxes = document.querySelectorAll(".column-box");
+    allBoxes.forEach(function(box) {
+      box.style.backgroundColor = 'LightSteelBlue';
+    });
+
+    for (var i = 0; i < column; i++) {
+      allBoxes[i].style.backgroundColor = '#3b5fff';
+    }
+
+    selectedColumnsInput.value = "col-span-" + column.toString();
+  }
+
+  initializeSelectedColumns();
+</script>

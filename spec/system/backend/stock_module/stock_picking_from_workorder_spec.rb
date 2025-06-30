@@ -93,21 +93,21 @@ RSpec.describe 'StockPickingsFromWorkorder', type: :system, js: true do
       expect(page).to have_text("Produit : #{stock_picking.product.name}")
       expect(page).to have_text("Document d'origine : Workorder #{@workorder.id}")
       expect(page).to have_text('Statut : Ouvert')
-      expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
+      expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
     end
-    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS').first.click
+    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS').first.click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
       expect(page).to have_text("Document d'origine:")
       expect(page).to have_text(@workorder.reference.to_s)
       expect(page).to have_text('Produit :')
-      expect(page).to have_text(@stock_pickings[0].product.name.to_s)
+      expect(page).to have_text(@stock_pickings[2].product.name.to_s)
       expect(page).to have_text('Quantité restante:')
-      expect(page).to have_text(@stock_pickings[0].remaining_quantity.to_s)
+      expect(page).to have_text(@stock_pickings[2].remaining_quantity.to_s)
       expect(page).to have_text('Quantité:')
-      expect(page).to have_text("0.0 / #{@stock_pickings[0].quantity}")
-      expect(page).to have_text(@stock_pickings[0].destination_location.to_s)
+      expect(page).to have_text("0.0 / #{@stock_pickings[2].quantity}")
+      expect(page).to have_text(@stock_pickings[2].destination_location.to_s)
     end
   end
 
@@ -129,32 +129,32 @@ RSpec.describe 'StockPickingsFromWorkorder', type: :system, js: true do
     expect(page).to have_text("Produit : #{@component1.name}")
     expect(page).to have_text("Document d'origine : Workorder #{@workorder.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
 
     expect(page).to have_text('prélèvement de stock ##2')
     expect(page).to have_text("Produit : #{@component2.name}")
     expect(page).to have_text("Document d'origine : Workorder #{@workorder.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
 
     expect(page).to have_text('prélèvement de stock ##3')
     expect(page).to have_text("Produit : #{@component3.name}")
     expect(page).to have_text("Document d'origine : Workorder #{@workorder.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
 
-    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS').first.click
+    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS').first.click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
       expect(page).to have_text("Document d'origine:")
       expect(page).to have_text(@workorder.reference.to_s)
       expect(page).to have_text('Produit :')
-      expect(page).to have_text(@component1.name.to_s)
+      expect(page).to have_text(@component3.name.to_s)
       expect(page).to have_text('Quantité restante:')
-      expect(page).to have_text((@workorder.quantity * @association1.proportion).to_s)
+      expect(page).to have_text((@workorder.quantity * @association3.proportion).to_s)
       expect(page).to have_text('Quantité:')
-      expect(page).to have_text("0.0 / #{@workorder.quantity * @association1.proportion}")
+      expect(page).to have_text("0.0 / #{@workorder.quantity * @association3.proportion}")
       expect(page).to have_text(@workorder.machine.name.to_s)
     end
 
@@ -191,9 +191,9 @@ RSpec.describe 'StockPickingsFromWorkorder', type: :system, js: true do
     expect(page).to have_text("Produit : #{@component1.name}")
     expect(page).to have_text("Document d'origine : Workorder #{@workorder.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
 
-    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS').first.click
+    all('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS').first.click
     within '#info-panel' do
       expect(page).to have_text('Ouvert')
       expect(page).to have_text('Détails de la prélèvement de stock')
@@ -225,12 +225,12 @@ RSpec.describe 'StockPickingsFromWorkorder', type: :system, js: true do
     expect(page).to have_text("Produit : #{@component1.name}")
     expect(page).to have_text("Document d'origine : Workorder #{@workorder.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
     expect(page).to have_text('prélèvement de stock ##2')
     expect(page).to have_text("Produit : #{@component2.name}")
     expect(page).to have_text("Document d'origine : Workorder #{@workorder.id}")
     expect(page).to have_text('Statut : Ouvert')
-    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'COMPLÉTER LE PROCESSUS')
+    expect(page).to have_css('a.btn.btn-primary.blue.accent-3.mt-3', text: 'PROCESSUS')
     visit production_operator_scanner_manufacturing_workorder_path(@workorder)
     expect(page).to have_link('Prélèvement de stock', count: 1)
     first(:link, 'Prélèvement de stock').click
@@ -281,16 +281,19 @@ RSpec.describe 'StockPickingsFromWorkorder', type: :system, js: true do
       expect(page).to have_text(@stock_pickings[0].destination_location.to_s)
     end
     select @batch0.name.squish, from: 'batches-select2'
+    sleep(1)
     select @stock_pickings[0].origin_location.name, from: 'warehouse-select8'
     fill_in 'stockquantity', with: 20
     click_button 'Sauvegarder'
     expect(page).to have_text("La quantité ne peut pas dépasser la quantité restante (#{@stock_pickings[0].remaining_quantity})")
     select @batch1.name.squish, from: 'batches-select2'
+    sleep(1)
     select @stock_pickings[0].origin_location.name, from: 'warehouse-select8'
     fill_in 'stockquantity', with: 9
     click_button 'Sauvegarder'
     expect(page).to have_text("La quantité ne peut pas dépasser la quantité du lot (#{@batch1.quantity})")
     select @batch1.name.squish, from: 'batches-select2'
+    sleep(1)
     select @stock_pickings[0].origin_location.name, from: 'warehouse-select8'
     fill_in 'stockquantity', with: 3
     click_button 'Sauvegarder'
@@ -313,6 +316,7 @@ RSpec.describe 'StockPickingsFromWorkorder', type: :system, js: true do
       expect(page).to have_text(@stock_pickings[0].destination_location.to_s)
     end
     select @batch2.name.squish, from: 'batches-select2'
+    sleep(1)
     select @stock_pickings[0].origin_location.name, from: 'warehouse-select8'
     fill_in 'stockquantity', with: 6
     click_button 'Sauvegarder'

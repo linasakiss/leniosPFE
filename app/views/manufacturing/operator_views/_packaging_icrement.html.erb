@@ -1,4 +1,4 @@
-<div class="mt-1 p-4 flex justify-center items-center">
+<div class="mt-1 p-4 flex flex-col justify-center items-center bg-gray-50 rounded-lg shadow-md">
   <%= form_for(workorder, url: update_production_increment_operator_view_path(@machine, @last_production[workorder.id], origin: 'operator_view'), html: { method: :put, id: 'workorder_form' }) do |f| %>
     <% if @quantity_type[workorder.id] == 'Packaging' %>
 
@@ -14,7 +14,7 @@
     <% end %>
 
 
-    <div class="actions">
+    <div class="actions flex justify-between items-center w-full max-w-md mx-auto my-4">
       <%= link_to '-', update_production_decriment_operator_view_path(@machine, @last_production[workorder.id]), method: :put, class: 'text-white bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded gap-x-8 ', data: { turbo: false } %>
 
       <%= f.submit '+', class: 'bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded gap-x-8', data: { turbo: false } %>

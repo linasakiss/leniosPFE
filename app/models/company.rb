@@ -130,6 +130,7 @@ class Company < ApplicationRecord
     receive_weekly_mails Boolean, default: false
 
     # mail_preferences
+    user_email Array, default: []
     production Boolean, default: false
     stock Boolean, default: false
     orders Boolean, default: false

@@ -5,13 +5,12 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
   before do
     setup_account_and_sign_in
-    Apartment::Tenant.switch(@current_company.subdomain.to_s) do
-      seed_warehouse
-      seed_products
-      seed_warehouse_products
-      seed_machine
-      seed_quality_defect
-    end
+    Apartment::Tenant.switch!(@current_company.subdomain.to_s)
+    seed_warehouse
+    seed_products
+    seed_warehouse_products
+    seed_machine
+    seed_quality_defect
     Capybara.app_host = "http://#{@current_company.subdomain}.lvh.me"
   end
 
@@ -48,6 +47,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
   it 'enables me to add in/out transactions' do
     visit overview_products_navigator_index_path
+    sign_in @user
     click_on @product.name
 
     find(id: 'tab-transactions').click
@@ -144,6 +144,12 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     click_on 'Créer un(e) Operation'
     expect(page).to have_text('operation 1')
+
+    Apartment::Tenant.switch! @current_company.subdomain
+    current_operation = Operation.first
+
+    find("##{'operation 1'.parameterize}").click
+
     expect(page).to have_text(@machine.name)
     expect(page).to have_text('1 000 / h')
     expect(page).to have_text('0h 18m')
@@ -157,6 +163,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     fill_in 'product', with: 'component-a-1'
+    find('#association-wastes').click
     find('label[for="association_wastable"]').click
 
     find('#proprtion-1-2').click
@@ -173,8 +180,8 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
 
     # adding operation quality control
     within "##{dom_id(@product)}" do
-      click_on '+ Opération'
-      click_on 'Contrôle Qualité'
+      find("#product-operation-dropdown-#{@product.id}").hover
+      find("#product-new-operation-quality-control-#{@product.id}").click
     end
 
     fill_in 'operation[name]', with: 'operation_1'
@@ -200,6 +207,10 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     end
 
     Apartment::Tenant.switch(@current_company.subdomain) do
+      sign_in @user
+      current_operation = Operation.last
+
+      find("##{current_operation.name.parameterize}").click
       find('body').send_keys(:end)
       expect(page).to have_text('operation_1')
       expect(page).to have_text(@quality_defect.name)
@@ -230,13 +241,18 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     click_on 'Créer un(e) Operation'
     scroll_to find('body')
     expect(page).to have_text('operation 1')
+
+    Apartment::Tenant.switch! @current_company.subdomain
+    current_operation = Operation.find_by(name: 'operation 1')
+
+    find("##{'operation 1'.parameterize}").click
+
     expect(page).to have_text(@machine.name)
     expect(page).to have_text('1 000 / h')
     expect(page).to have_text('0h 18m')
 
-    element = find('#add_operation_assoction', visible: true)
-    scroll_to(element)
-    element.click
+    find("#operation-dropdown-#{current_operation.id}").hover
+    find("#add-operation-product-#{current_operation.id}").click
 
     # Adding operation association
     find('#product_name').click
@@ -249,7 +265,7 @@ RSpec.describe 'Product Navigator System ', type: :system, js: true do
     scroll_to find('body')
     Apartment::Tenant.switch!(@current_company.subdomain.to_s)
     expect(page).to have_text(@product_2.name)
-    expect(@product.operations.first.operation_associations.count).to eq(1)
+    expect(@product.operations.first&.operation_associations&.count).to eq(1)
     expect(@product.operations.first.operation_associations.first.product_id).to eq(@product_2.id)
   end
 end

@@ -16,6 +16,8 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
   end
 
   it 'enables me to create orders' do
+    # Missing signin
+
     visit new_order_path
 
     # First Order
@@ -70,6 +72,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     unless page.has_selector?('nav .user-profile', visible: true)
       sign_in @user
     end
+
     # Expectations by second Order
     expect(page).to have_text('Commande a été ajoutée avec succès')
 
@@ -119,9 +122,7 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
     2.times { @orders << seed_order(@customers[0]) }
 
     visit board_orders_path
-    unless page.has_selector?('nav .user-profile', visible: true)
-      sign_in @user
-    end
+    sign_in @user
 
     sleep 0.8
     scroll_to(find('.pending-cards'), align: :top)
@@ -297,6 +298,8 @@ RSpec.describe 'Orders board Feature', type: :system, js: true do
   end
 
   it 'enable me to create order with custom_property' do
+    Capybara.page.current_window.resize_to(1400, 1990)
+
     seed_customer
     seed_product
     seed_custom_properties('Order')

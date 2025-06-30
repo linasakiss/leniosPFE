@@ -13,6 +13,7 @@ class Production < ApplicationRecord
     all_parts_last_counter_value Integer, default: 0
     good_parts_initial_value Integer, default: 0
     type String, default: ''
+    notice String, default: ''
   end
 
   enum status: { complete: 0, open: 1, progress: 2 }
@@ -62,7 +63,7 @@ class Production < ApplicationRecord
   before_save :clean_up_production,
               :store_old_workorder_id
 
-  after_create :check_date, :assign_number, :enqueue_company_automation_execution
+  after_create :check_date, :assign_number, :enqueue_company_automation_execution, :assign_current_note
 
   after_save :assign_workorder,
              :calculate_quantity,
@@ -151,7 +152,11 @@ class Production < ApplicationRecord
   end
 
   def operator_allocations
-    OperatorAllocation.joins(:operator_allocations_machines)&.where(operator_allocations_machines: { machine_id: machine.id }).distinct&.where('operator_allocations.from <= ? AND operator_allocations.to >= ?', date, date)
+    if machine&.operator_allocations_machines
+      machine.operator_allocations_machines.map(&:operator_allocation).select { |oa| oa.from <= date && oa.to >= date }.uniq
+    else
+      OperatorAllocation.joins(:operator_allocations_machines).where(operator_allocations_machines: { machine_id: machine.id }).where('operator_allocations.from <= ? AND operator_allocations.to >= ?', date, date).distinct
+    end
   end
 
   def assign_workorder_to_next_machine
@@ -283,12 +288,8 @@ class Production < ApplicationRecord
   end
 
   def consumed_articles_without_waste
-    consumed_articles.includes(:product).group('products.id', 'products.name', 'products.reference').sum(:quantity).map do |k, v|
-      waste_qty = wastes.where(product_id: k[0]).sum(:quantity)
-      consumed_article_unit = wastes.pluck(:unit)&.first
-      diff = v - waste_qty
-      diff = diff.negative? ? 0 : diff
-      [k[2], diff, consumed_article_unit, k[1]]
+    consumed_articles.includes(:product).map do |consumed_article|
+      warehouse_transactions.where(product: consumed_article.product).map { |transaction| [consumed_article.product&.reference, transaction.quantity, transaction.batch&.number, transaction.warehouse&.name] }
     end
   end
 
@@ -388,6 +389,10 @@ class Production < ApplicationRecord
     return unless Shift.any?
 
     update_column(:shift_id, Shift.which_shift?(date).id) unless Shift.which_shift?(date).nil?
+  end
+
+  def assign_current_note
+    update_column(:ot_data, ot_data.merge(notice: current_company.production_notice))
   end
 
   def translated_date
@@ -667,15 +672,16 @@ class Production < ApplicationRecord
 
     Rails.logger.info 'Creating Final product transaction'
 
-    transaction_batch = Batch.new(quantity: quantity, product_id: product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_ids: [id], production_date: date || Time.zone.now)
-
+    transaction_batch = Batch.create(quantity: quantity, product_id: product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_date: date || Time.zone.now)
+    update_column(:batch_id, transaction_batch.id) if transaction_batch
     target_warehouse_id = product&.default_warehouse_id || current_company.production_auto_sync_final_products_default_warehouse_id
     Transaction.create!(transaction_type: :in, product: product, quantity: quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id, batch: transaction_batch)
   end
 
   def create_sub_productions_transactions
     sub_productions.each do |sub_production|
-      transaction_batch = Batch.new(quantity: sub_production.quantity, product_id: sub_production.product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_ids: [id], production_date: date || Time.zone.now)
+      transaction_batch = Batch.new(quantity: sub_production.quantity, product_id: sub_production.product_id, number: Batch.number_from_id, printer_id: machine.printers.first&.id, production_date: date || Time.zone.now)
+      update_column(:batch_id, transaction_batch.id) if transaction_batch
 
       target_warehouse_id = sub_production.product&.default_warehouse_id || current_company.production_auto_sync_final_products_default_warehouse_id
       Transaction.create!(transaction_type: :in, product: sub_production.product, quantity: sub_production.quantity, warehouse_id: target_warehouse_id, transactionable_type: 'Production', transactionable_id: id, user_id: user.id, date: date || Time.zone.now, transactorable_type: 'User', transactorable_id: user.id, batch: transaction_batch)
@@ -753,7 +759,9 @@ class Production < ApplicationRecord
       productivity = instance_eval(productivity_formula)
     else
       operation_machine = find_operation_machine
-      productivity = operation_machine ? quantity / (operation_machine.capacity * duration) : nil
+      productivity = if operation_machine&.capacity && quantity && duration && duration != 0
+                       quantity.to_f / (operation_machine.capacity * duration)
+                     end
     end
 
     update_column(:productivity, (productivity.to_f * 100).round(2)) if productivity
