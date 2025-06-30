@@ -2211,7 +2211,6 @@ fr:
           duration_hours: Durée heures
           machine: Machine
           no_downtime_data: Aucune donnée de temps d'arrêt
-          quality_machine: Qualité par Machines / Zone (en %)
         index:
           no_area: Aucune zone disponible
       energy:
