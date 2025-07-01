@@ -61,7 +61,7 @@ module Admin
 
     def edit
       @users = Apartment::Tenant.switch(@company.subdomain) do
-        User.where(company_id: @company.id)
+        User.undeleted_user.where(company_id: @company.id) || []
       end
     end
 
