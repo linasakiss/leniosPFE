@@ -1,7 +1,7 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report generate_pdf form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report traceability]
+    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report generate_pdf generate_excel form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report traceability]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
@@ -254,6 +254,13 @@ module Manufacturing
                 type: 'application/pdf',
                 disposition: 'inline',
                 production: @production
+    end
+
+    def generate_excel
+      xlsx_data = ::ProductionXlsx.new(@production).generate
+      send_data xlsx_data,
+                filename: "Production-#{Time.zone.now}.xlsx",
+                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     end
 
     def create

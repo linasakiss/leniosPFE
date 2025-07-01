@@ -3275,6 +3275,7 @@ de:
         edit_production: Produktion bearbeiten
         edit_production_report_validation: Bearbeiten Produktionsbericht validieren
         energy_cost: Energiekosten
+        export_excel: Export Excel
         hide_cost_details: Kostendetails ausblenden
         history: Verlauf
         labor_cost: Arbeitskosten

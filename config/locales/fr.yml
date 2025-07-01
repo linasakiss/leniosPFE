@@ -3275,6 +3275,7 @@ fr:
         edit_production: Modifier La Production
         edit_production_report_validation: Modifier la validation du rapport de production
         energy_cost: Coût de l'énergie
+        export_excel: Export excel
         hide_cost_details: Cacher les détails des coûts
         history: Historique
         labor_cost: Coût de la main-d'œuvre

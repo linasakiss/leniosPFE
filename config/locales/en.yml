@@ -3275,6 +3275,7 @@ en:
         edit_production: Modify Production
         edit_production_report_validation: Edit production report validation
         energy_cost: Energy cost
+        export_excel: Export excel
         hide_cost_details: Hide cost details
         history: History
         labor_cost: Labor cost

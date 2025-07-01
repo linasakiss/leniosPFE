@@ -690,6 +690,7 @@ Rails.application.routes.draw do
         member do
           get 'history_production'
           get 'generate_production_pdf', to: 'productions#generate_pdf'
+          get 'generate_production_excel', to: 'productions#generate_excel'
           get 'quality_check_report/:quality_defect_id', to: 'productions#quality_check_report', as: :quality_check_report
           get 'form_control_agent', to: 'productions#form_control_agent', as: :form_control_agent
           get 'form_production_report_validation'
