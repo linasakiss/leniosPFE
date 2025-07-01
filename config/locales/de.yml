@@ -379,6 +379,7 @@ de:
         performance: Leistung
         piece: Stück
         product: Artikel
+        product_category: Artikelkategorie
         productivity: Produktivität
         quality: Qualität
         quantity: Menge (konform)
@@ -713,12 +714,21 @@ de:
       warehouse: Lager
       workorder: Arbeitauftrag
     pdfs:
+      categories_products_pdf:
+        legend: Stückzahl der konformen Artikel nach Kategorien (in %)
+        no_chart_data: Keine Diagrammdaten
+        no_products_in_category: Keine Produkte in dieser Kategorie
+        products_categories_percentage: Prozentsatz der Produktkategorien
+        title: Titel
       delivery_note_pdf:
         delivery_note_number: Lieferscheinnummer
         order_number: Bestellnummer
         product_designation: Artikelbezeichnung
         quantity: Menge
         total_quantity: Gesamtmenge
+      general:
+        generated_at: Erstellt am
+        total: Gesamt
       inventory_pdf:
         buy_price: Kaufpreis
         comment: Comment
@@ -797,6 +807,10 @@ de:
         wastes: Abfälle
         workorder: Arbeitsauftrag
         workorder_number: Arbeitsauftragsnummer
+      productions_list_pdf:
+        all_dates: Alle Daten
+        from: Von
+        to: Bis
       warehouse_products_pdf:
         product_name: Artikelbezeichnung
         product_reference: Artikelreferenz

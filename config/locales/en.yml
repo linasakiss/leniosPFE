@@ -379,6 +379,7 @@ en:
         performance: Performance
         piece: Piece
         product: Article
+        product_category: Product category
         productivity: Productivity
         quality: Quality
         quantity: Qty Compliant
@@ -713,12 +714,21 @@ en:
       warehouse: Warehouse
       workorder: M.O.
     pdfs:
+      categories_products_pdf:
+        legend: Qty of compliant items produced by category (in %)
+        no_chart_data: No chart data
+        no_products_in_category: No products in category
+        products_categories_percentage: Products categories percentage
+        title: Title
       delivery_note_pdf:
         delivery_note_number: Delivery note number
         order_number: Order number
         product_designation: Item designation
         quantity: Quantity
         total_quantity: Total Quantity
+      general:
+        generated_at: Generated at
+        total: Total
       inventory_pdf:
         buy_price: purchase price
         comment: Comment
@@ -797,6 +807,10 @@ en:
         wastes: Wastes
         workorder: Workorder
         workorder_number: Workorder number
+      productions_list_pdf:
+        all_dates: All dates
+        from: From
+        to: To
       warehouse_products_pdf:
         product_name: Article designation
         product_reference: product reference

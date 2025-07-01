@@ -379,6 +379,7 @@ pt:
         performance: Taxa de desempenho
         piece: Pedaço
         product: Artigo
+        product_category: Categoria do item
         productivity: Produtividade
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
@@ -713,12 +714,21 @@ pt:
       warehouse: Armazém
       workorder: DO.
     pdfs:
+      categories_products_pdf:
+        legend: Qtde de itens em conformidade produzidos por categoria (em %)
+        no_chart_data: Sem dados do gráfico
+        no_products_in_category: Nenhum item na categoria
+        products_categories_percentage: Percentagem de itens por categoria
+        title: Lista de produções por categoria de item
       delivery_note_pdf:
         delivery_note_number: Número da nota de entrega
         order_number: Número do pedido
         product_designation: Designação do item
         quantity: Quantidade
         total_quantity: Quantidade total
+      general:
+        generated_at: Gerado em
+        total: Total
       inventory_pdf:
         buy_price: preço de compra
         comment: Comment
@@ -797,6 +807,10 @@ pt:
         wastes: Resíduos
         workorder: Ordem de serviço
         workorder_number: Número da ordem de serviço
+      productions_list_pdf:
+        all_dates: Todas as datas
+        from: De
+        to: Até
       warehouse_products_pdf:
         product_name: Designação do artigo
         product_reference: Referência do artigo

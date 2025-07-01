@@ -379,6 +379,7 @@ fr:
         performance: Performance
         piece: Pièce
         product: Article
+        product_category: Catégorie d'article
         productivity: Productivité
         quality: Qualité
         quantity: Qté Conforme
@@ -713,12 +714,21 @@ fr:
       warehouse: Entrepôt
       workorder: O.F
     pdfs:
+      categories_products_pdf:
+        legend: Qté des articles conformes produits par catégories (en %)
+        no_chart_data: Pas de données du graphique
+        no_products_in_category: Aucun produit dans la catégorie
+        products_categories_percentage: Pourcentage des catégories de produits
+        title: Titre
       delivery_note_pdf:
         delivery_note_number: Numéro Bon de Livraison
         order_number: Numéro De Commande
         product_designation: Désignation de l'article
         quantity: Quantitée
         total_quantity: Quantitée Totale
+      general:
+        generated_at: Généré le
+        total: Total
       inventory_pdf:
         buy_price: prix d'achat
         comment: Comment
@@ -797,6 +807,10 @@ fr:
         wastes: Déchets
         workorder: Ordre de travail
         workorder_number: Numéro de l'ordre de travail
+      productions_list_pdf:
+        all_dates: Toutes les dates
+        from: De
+        to: À
       warehouse_products_pdf:
         product_name: Désignation Article
         product_reference: Référence Article

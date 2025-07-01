@@ -502,7 +502,11 @@ Rails.application.routes.draw do
           end
         end
         resources :wastes, only: [:index]
-        resources :product_categories, only: [:index]
+        resources :product_categories, only: [:index] do
+          collection do
+            get :generate_pdf
+          end
+        end
         resources :areas, path: 'area_charts', only: [:index], as: :area_chart
         resources :oee, only: [:index] do
           collection do
