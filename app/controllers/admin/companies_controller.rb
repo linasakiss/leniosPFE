@@ -7,6 +7,9 @@ module Admin
 
     def new
       @company = Company.new
+      @users = Apartment::Tenant.switch(@company.subdomain) do
+        User.undeleted_user.where(company_id: @company.id) || []
+      end
     end
 
     def index
