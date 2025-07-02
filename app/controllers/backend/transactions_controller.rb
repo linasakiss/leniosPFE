@@ -159,7 +159,6 @@ module Backend
 
     def update
       transaction_type = @transaction.transaction_type
-
       if @transaction.update(transaction_params.merge(transaction_type: transaction_type))
         if @transaction.batch
           batch = @transaction.batch
@@ -170,7 +169,8 @@ module Backend
         end
         return redirect_to @transaction.delivery_note if @transaction.delivery_note
 
-        redirect_to @warehouse, notice: t('.notice')
+        redirect_to(params[:return_to].presence || @warehouse, notice: t('.notice'))
+
       else
         @products = Product.all
         @batches = Batch.available
