@@ -2221,7 +2221,7 @@ fr:
           quality: Qualité
           quality_machine: Qualité machine par Machines / Zone (en %)
         downtime_chart:
-          downtime_by_issue: Temps d'arrêt par type
+          downtime_by_issue: Types d'arrêts par machine
           duration_hours: Durée heures
           machine: Machine
           no_downtime_data: Aucune donnée de temps d'arrêt

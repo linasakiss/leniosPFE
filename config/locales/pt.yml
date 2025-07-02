@@ -2221,7 +2221,7 @@ pt:
           quality: Qualidade
           quality_machine: Qualidade or Máquinas / Área (em %)
         downtime_chart:
-          downtime_by_issue: Tempo de inatividade por problema
+          downtime_by_issue: Problemas de tempo de inatividade da máquina
           duration_hours: Duração horas
           machine: Máquina
           no_downtime_data: Sem dados de tempo de inatividade

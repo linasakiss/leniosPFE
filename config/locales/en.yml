@@ -2221,7 +2221,7 @@ en:
           quality: Quality
           quality_machine: Quality per Machines / Area (in %)
         downtime_chart:
-          downtime_by_issue: Downtime by issue
+          downtime_by_issue: Downtime issues by machine
           duration_hours: Duration hours
           machine: Machine
           no_downtime_data: No downtime data
