@@ -37,42 +37,53 @@
         </span>
     </div>
     <br>
-    <h5 class="section-title">Performance Objectives</h5>
+  <ul class="collapsible">
+  <li>
+    <div class="collapsible-header">
+      <i class="material-icons">tune</i>
+    <%= t('.machine_performance_settings') %>
+    </div>
+    <div class="collapsible-body">
+    <h5 class="section-title"><%= t('.performance_objectives') %></h5>
 
-    <div class="input-field">
+      <div class="input-field">
         <i class="material-icons prefix">precision_manufacturing</i>
         <%= f.label :oee, t('objectives.oee.title') %>
         <%= f.number_field :oee, min: 0, max: 100, step: :any, placeholder: '0..100', class: 'validate', style: 'padding-right: 2.5rem;' %>
         <span class="absolute right-3 pr-3" style="margin-top: -2.5rem; position: relative; float: right; color: gray;">%</span>
-    </div>
+      </div>
 
-    <div class="input-field">
+      <div class="input-field">
         <i class="material-icons prefix">workflow</i>
         <%= f.label :ooe, t('objectives.ooe.title') %>
         <%= f.number_field :ooe, min: 0, max: 100, step: :any, placeholder: '0..100', class: 'validate', style: 'padding-right: 2.5rem;' %>
         <span class="absolute right-3 pr-3" style="margin-top: -2.5rem; position: relative; float: right; color: gray;">%</span>
+      </div>
+
+      <h5 class="section-title"><%= t('.machine_configuration') %></h5>
+
+      <div class="input-field">
+        <i class="material-icons prefix">schedule</i>
+        <%= f.label :opening_time, t('.opening_time', default: 'Opening Time (minutes)') %>
+        <%= f.number_field :opening_time, min: 0, class: 'validate', step: :any, placeholder: 'e.g. 480' %>
+      </div>
+
+      <div class="input-field">
+        <i class="material-icons prefix">event</i>
+        <%= f.label :planned_time, t('.planned_time', default: 'Planned Time (minutes)') %>
+        <%= f.number_field :planned_time, min: 0, class: 'validate', step: :any, placeholder: 'e.g. 20.0' %>
+      </div>
+
+      <div class="input-field">
+        <i class="material-icons prefix">warning</i>
+        <%= f.label :non_conformity_threshold, t('.non_conformity_threshold', default: 'Non-Conformity Threshold (%)') %>
+        <%= f.number_field :non_conformity_threshold, min: 0, max: 100, class: 'validate', step: :any, placeholder: '0..100' %>
+        <span class="absolute right-3 pr-3" style="margin-top: -2.5rem; position: relative; float: right; color: gray;">%</span>
+      </div>
     </div>
+  </li>
+</ul>
 
-    <h5 class="section-title">Machine Configuration</h5>
-
-        <div class="input-field">
-            <i class="material-icons prefix">schedule</i>
-            <%= f.label :opening_time, t('.opening_time', default: 'Opening Time (minutes)') %>
-            <%= f.number_field :opening_time, min: 0, class: 'validate', step: :any, placeholder: 'e.g. 480' %>
-        </div>
-
-        <div class="input-field">
-            <i class="material-icons prefix">event</i>
-            <%= f.label :planned_time, t('.planned_time', default: 'Planned Time (minutes)') %>
-            <%= f.number_field :planned_time, min: 0, class: 'validate', step: :any, placeholder: 'e.g. 20.0' %>
-        </div>
-
-        <div class="input-field">
-            <i class="material-icons prefix">warning</i>
-            <%= f.label :non_conformity_threshold, t('.non_conformity_threshold', default: 'Non-Conformity Threshold (%)') %>
-            <%= f.number_field :non_conformity_threshold, min: 0, max: 100, class: 'validate', step: :any, placeholder: '0..100' %>
-            <span class="absolute right-3 pr-3" style="margin-top: -2.5rem; position: relative; float: right; color: gray;">%</span>
-        </div>
 
     <div class="actions">
         <%= f.submit class: 'btn' %>

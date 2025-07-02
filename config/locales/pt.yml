@@ -2232,6 +2232,7 @@ pt:
           duration_hours: Duração horas
           machine: Máquina
           no_downtime_data: Sem dados de tempo de inatividade
+          quality_machine: Qualidade or Máquinas / Área (em %)
         index:
           no_area: Nenhuma área
       energy:
@@ -3023,8 +3024,11 @@ pt:
         back: Retornar
         panel_heading: Editar estação
       form:
+        machine_configuration: Configuração da máquina
+        machine_performance_settings: Configurações de desempenho da máquina
         non_conformity_threshold: Limite de não conformidade
         opening_time: Hora de abertura
+        performance_objectives: Objetivos de desempenho
         planned_time: Tempo planejado
         share_per_hour: Custo por hora
       index:

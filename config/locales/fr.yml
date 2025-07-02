@@ -3024,8 +3024,11 @@ fr:
         back: Retour
         panel_heading: Modifier la station
       form:
+        machine_configuration: Configuration de la machine
+        machine_performance_settings: Paramètres de performance de la machine
         non_conformity_threshold: Seuil de non-conformité
         opening_time: Heure d'ouverture (en minutes)
+        performance_objectives: Objectifs de performance
         planned_time: Temps planifié (en minutes)
         share_per_hour: Coût par heure
       index:

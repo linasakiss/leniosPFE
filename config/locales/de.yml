@@ -2232,6 +2232,7 @@ de:
           duration_hours: Ausfallzeit in Stunden
           machine: Maschine
           no_downtime_data: Keine Ausfallzeitdaten
+          quality_machine: Qualität pro Maschinen / Bereich (in %)
         index:
           no_area: Kein Gebiet verfügbar
       energy:
@@ -3023,8 +3024,11 @@ de:
         back: Zurück
         panel_heading: Station bearbeiten
       form:
+        machine_configuration: Maschinenkonfiguration
+        machine_performance_settings: Maschinenleistungsparameter
         non_conformity_threshold: Nichtkonformitätsschwelle
         opening_time: Öffnungszeit (in Minuten)
+        performance_objectives: Leistungsziele
         planned_time: Geplante Zeit (in Minuten)
         share_per_hour: Kosten pro Stunde
       index:

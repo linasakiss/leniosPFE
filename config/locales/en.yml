@@ -2232,7 +2232,7 @@ en:
           duration_hours: Duration hours
           machine: Machine
           no_downtime_data: No downtime data
-
+          quality_machine: Qualité par Machines / Zone (en %)
         index:
           no_area: No area available to display
       energy:
@@ -3024,8 +3024,11 @@ en:
         back: Return
         panel_heading: Edit station
       form:
+        machine_configuration: Machine configuration
+        machine_performance_settings: Machine performance settings
         non_conformity_threshold: Non conformity threshold
         opening_time: Opening time (in Minutes)
+        performance_objectives: Performance objectives
         planned_time: Planned time (in Minutes)
         share_per_hour: Cost per hour
       index:
