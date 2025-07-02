@@ -1,0 +1,18 @@
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4><%= t('.downtime_by_category') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <% category_names = @category_downtime_chart_data.values.flat_map(&:keys).uniq %>
+
+    <%= column_chart category_names.map { |category_name|
+      {
+        name: category_name,
+        data: @category_downtime_chart_data.each_with_object({}) do |(machine_name, cat_data), series|
+          series[machine_name] = cat_data[category_name] || 0
+        end
+      }
+    }, suffix: "h", stacked: false, download: { filename: "Downtime by Category" }, height: "400px" %>
+  </div>
+</div>

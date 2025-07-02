@@ -2225,6 +2225,14 @@ en:
           duration_hours: Duration hours
           machine: Machine
           no_downtime_data: No downtime data
+        downtime_chart_by_category:
+          downtime_by_category: Downtime by category
+        downtime_chart_by_issue:
+          downtime_by_issue: Downtime by issue
+          duration_hours: Duration hours
+          machine: Machine
+          no_downtime_data: No downtime data
+
         index:
           no_area: No area available to display
       energy:

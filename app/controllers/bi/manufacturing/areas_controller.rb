@@ -35,6 +35,8 @@ module Bi
           @machine_occupency[machine.name] = oee.occupency
         end
         @downtime_data = downtime_duration_by_machine_and_category(@machines)
+        @category_downtime_chart_data = flatten_to_category_duration(@downtime_data)
+
       end
 
       def area_machine
@@ -85,6 +87,13 @@ module Bi
             dts_by_issue.sum(&:duration).round(2)
         end
       end
+
+      def flatten_to_category_duration(data)
+        data.transform_values do |category_data|
+          category_data.transform_values(&:values).transform_values { |arr| arr.sum.round(2) }
+        end
+      end
+
     end
   end
 end

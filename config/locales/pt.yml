@@ -2225,6 +2225,13 @@ pt:
           duration_hours: Duração horas
           machine: Máquina
           no_downtime_data: Sem dados de tempo de inatividade
+        downtime_chart_by_category:
+          downtime_by_category: Tempo de inatividade por categoria
+        downtime_chart_by_issue:
+          downtime_by_issue: Tempo de inatividade por problema
+          duration_hours: Duração horas
+          machine: Máquina
+          no_downtime_data: Sem dados de tempo de inatividade
         index:
           no_area: Nenhuma área
       energy:

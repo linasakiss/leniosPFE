@@ -2225,6 +2225,13 @@ de:
           duration_hours: Ausfallzeit in Stunden
           machine: Maschine
           no_downtime_data: Keine Ausfallzeitdaten
+        downtime_chart_by_category:
+          downtime_by_category: Ausfallzeiten nach Kategorie
+        downtime_chart_by_issue:
+          downtime_by_issue: Ausfallzeiten nach Problem
+          duration_hours: Ausfallzeit in Stunden
+          machine: Maschine
+          no_downtime_data: Keine Ausfallzeitdaten
         index:
           no_area: Kein Gebiet verfügbar
       energy:
