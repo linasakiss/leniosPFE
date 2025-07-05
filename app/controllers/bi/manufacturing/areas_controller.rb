@@ -36,7 +36,6 @@ module Bi
         end
         @downtime_data = downtime_duration_by_machine_and_category(@machines)
         @category_downtime_chart_data = flatten_to_category_duration(@downtime_data)
-
       end
 
       def area_machine
@@ -93,7 +92,6 @@ module Bi
           category_data.transform_values(&:values).transform_values { |arr| arr.sum.round(2) }
         end
       end
-
     end
   end
 end
