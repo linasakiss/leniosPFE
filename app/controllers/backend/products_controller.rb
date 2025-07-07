@@ -116,6 +116,7 @@ module Backend
     end
 
     def destroy
+      @product = Product.includes(:boms,boms: [:associations, :operations],component_associations: :allocated_products,final_product_associations: :allocated_products).find(params[:id])
       respond_to do |format|
         if @product.destroy
           format.html { redirect_to products_url, notice: t('.product_destroyed') }
