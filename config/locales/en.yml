@@ -729,6 +729,18 @@ en:
         product_designation: Item designation
         quantity: Quantity
         total_quantity: Total Quantity
+      energy_pdf:
+        average_consumed_electricity: Avg Consumed Electricity
+        average_consumed_electricity_per_piece: Avg Consumed Electricity per Piece
+        consumed_electricity: Consumed Electricity
+        date: Date
+        general_counter_energy_title: General Counter Energy
+        meter_name: Meter name
+        no_data: No data available for this section.
+        ratio_daily_consumed_electricity_title: Ratio Daily Consumed Electricity
+        title: Energy Consumption Report
+        total_consumed_electricity: Total Consumed Electricity
+        total_produced_quantity: Total Produced Quantity
       general:
         generated_at: Generated at
         total: Total

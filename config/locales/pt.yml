@@ -729,6 +729,18 @@ pt:
         product_designation: Designação do item
         quantity: Quantidade
         total_quantity: Quantidade total
+      energy_pdf:
+        average_consumed_electricity: Consumo médio de eletricidade
+        average_consumed_electricity_per_piece: Consumo médio de eletricidade por peça
+        consumed_electricity: Eletricidade consumida
+        date: Data
+        general_counter_energy_title: Título do contador geral de energia
+        meter_name: Nome do medidor
+        no_data: Nenhum dado disponível para esta seção.
+        ratio_daily_consumed_electricity_title: Proporção do consumo diário de eletricidade
+        title: Relatório de consumo de energia
+        total_consumed_electricity: Total de eletricidade consumida
+        total_produced_quantity: Quantidade total produzida
       general:
         generated_at: Gerado em
         total: Total

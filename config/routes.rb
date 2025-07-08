@@ -540,6 +540,7 @@ Rails.application.routes.draw do
         end
         resources :energy do
           collection do
+            get :export_pdf
             get :general_counter_energy, controller: :energy
             get :sensor_energy, controller: :energy
             get :daily_general_counter_energy, controller: :energy

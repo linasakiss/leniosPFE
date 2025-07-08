@@ -729,6 +729,18 @@ de:
         product_designation: Artikelbezeichnung
         quantity: Menge
         total_quantity: Gesamtmenge
+      energy_pdf:
+        average_consumed_electricity: Durchschnittlich verbrauchte Elektrizität
+        average_consumed_electricity_per_piece: Durchschnittlich verbrauchte Elektrizität pro Stück
+        consumed_electricity: Verbrauchte Elektrizität
+        date: Datum
+        general_counter_energy_title: Titel des Hauptenergiezählers
+        meter_name: Zählername
+        no_data: Keine Daten für diesen Abschnitt verfügbar.
+        ratio_daily_consumed_electricity_title: Verhältnis des täglichen Stromverbrauchs
+        title: Energieverbrauchsbericht
+        total_consumed_electricity: Gesamtverbrauchte Elektrizität
+        total_produced_quantity: Gesamtproduzierte Menge
       general:
         generated_at: Erstellt am
         total: Gesamt

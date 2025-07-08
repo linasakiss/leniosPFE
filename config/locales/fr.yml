@@ -729,6 +729,18 @@ fr:
         product_designation: Désignation de l'article
         quantity: Quantitée
         total_quantity: Quantitée Totale
+      energy_pdf:
+        average_consumed_electricity: Consommation moyenne d'électricité
+        average_consumed_electricity_per_piece: Consommation moyenne d'électricité par pièce
+        consumed_electricity: Électricité consommée
+        date: Date
+        general_counter_energy_title: Énergie Compteur Général
+        meter_name: Nom du compteur
+        no_data: Aucune donnée disponible pour cette section.
+        ratio_daily_consumed_electricity_title: Ratio de la consommation quotidienne d'électricité
+        title: Rapport de consommation d'énergie
+        total_consumed_electricity: Total d'électricité consommée
+        total_produced_quantity: Quantité totale produite
       general:
         generated_at: Généré le
         total: Total
