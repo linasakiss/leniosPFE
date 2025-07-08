@@ -3820,6 +3820,10 @@ en:
       choose_a: Choose An Item
     subnav_search:
       search: Search
+  pdfs:
+    operators:
+      machine: Machine
+      zone: Zone
   portal_core:
     backend:
       orders:

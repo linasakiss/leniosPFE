@@ -4,7 +4,10 @@
   <%= bc_link t('backend.breadcrumb.operators.index') %>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_operator_allocations_path %>
+<%= render 'bi/manufacturing/shared/navigation',
+            search_path: bi_manufacturing_operator_allocations_path,
+            pdf_path: pdf_bi_manufacturing_operator_allocations_path(format: :pdf, since: params[:since], till: params[:till]),
+            compare_feature: false %>
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:operator_id].present? || params[:function_id].present? || params[:shift_id].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :shift_id, :operator_id, :function_id) %>
   <!-- Operators Filter -->
