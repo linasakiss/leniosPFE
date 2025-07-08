@@ -1,18 +1,17 @@
 <div class="panel">
   <div class="panel-heading">
-    <h4><%= t('.title') %></h4>  
+    <h4><%= t('.title') %></h4>
   </div>
   <div class="panel-body">
     <%= component :interactive_jumbotron_panel, active: @current_company.production_auto_sync_final_products_stock do %>
       <div class="row">
         <div class="col s9">
-          <%= t('backend.automation_settings.settings.production_auto_sync_final_products_stock').html_safe %>  
+          <%= t('backend.automation_settings.settings.production_auto_sync_final_products_stock').html_safe %>
         </div>
         <div class="col s3">
           <%= component :switch, form: f, object: @current_company, field_key: :production_auto_sync_final_products_stock %>
         </div>
       </div>
-
       <div class="row <%= 'hide' unless @current_company.production_auto_sync_final_products_stock %> mb-0">
         <div class="col s7 mt-1">
           <%= t('backend.automation_settings.settings.production_auto_sync_final_products_default_warehouse_id') %>
@@ -33,6 +32,16 @@
         </div>
       </div>
     <% end %>
+    <%= component :interactive_jumbotron_panel, active: @current_company.order_step_sync_based_on_workorder_status  do %>
+      <div class="row">
+        <div class="col s9">
+          <%= t('backend.automation_settings.settings.order_step_sync_based_on_workorder_status').html_safe %>
+        </div>
+        <div class="col s3">
+          <%= component :switch, form: f, object: @current_company, field_key: :order_step_sync_based_on_workorder_status %>
+        </div>
+      </div>
+    <% end %>
     <%= component :interactive_jumbotron_panel, active: @current_company.production_auto_sync_raw_material_stock do %>
       <div class="row">
         <div class="col s9">
@@ -42,7 +51,6 @@
           <%= component :switch, form: f, object: @current_company, field_key: :production_auto_sync_raw_material_stock %>
         </div>
       </div>
-    
       <div class="row <%= 'hide' unless @current_company.production_auto_sync_raw_material_stock %> mb-0">
         <div class="col s7 mt-1">
           <%= t('backend.automation_settings.settings.production_auto_sync_raw_material_default_warehouse_id') %>
@@ -62,7 +70,6 @@
           <%= component :switch, form: f, object: @current_company, field_key: :add_default_warehouse_batch_transaction %>
         </div>
       </div>
-    
       <div class="row <%= 'hide' unless @current_company.add_default_warehouse_batch_transaction %> mb-0">
         <div class="col s7 mt-1">
           <%= t('backend.automation_settings.settings.add_default_warehouse_batch_transaction_warehouse_id') %>
@@ -72,7 +79,6 @@
         </div>
       </div>
     <% end %>
-
     <%= component :interactive_jumbotron_panel, active: @current_company.default_warehouse_reusable_waste  do %>
       <div class="row">
         <div class="col s9">
@@ -82,7 +88,6 @@
           <%= component :switch, form: f, object: @current_company, field_key: :default_warehouse_reusable_waste %>
         </div>
       </div>
-    
       <div class="row <%= 'hide' unless @current_company.default_warehouse_reusable_waste %> mb-0">
         <div class="col s7 mt-1">
           <%= t('backend.automation_settings.settings.default_warehouse_reusable_waste_warehouse') %>

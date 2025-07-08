@@ -68,6 +68,7 @@ class Company < ApplicationRecord
     default_warehouse_reusable_waste Boolean, default: false
     production_auto_sync_sub_productions_products_stock Boolean, default: false
     default_reusable_waste_warehouse_id Integer
+    order_step_sync_based_on_workorder_status Boolean, default: false
 
     # Orders / Production Board
     production_display_pending_orders_in_production_board Boolean, default: true

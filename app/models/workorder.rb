@@ -43,8 +43,25 @@ class Workorder < ApplicationRecord
   after_commit :update_bom_id, :update_aps_callbacks, :on_update_integrations_callbacks, :check_status, on: [:update]
   after_commit :update_duedate_workorder, on: %i[create]
   after_update_commit :update_remaining_quantity, :update_cost
-  before_destroy :on_destroy_integrations_callbacks
+  after_update_commit :update_order_step, if: -> { current_company.order_step_sync_based_on_workorder_status }
 
+  def update_order_step
+    return unless order
+
+    workorders_statuses = order.workorders.pluck(:status).map { |v| Workorder.statuses[v] }
+    if workorders_statuses.any? { |status| [1, 2, 3].include?(status) }
+      order.update_column(:step, 1)
+    elsif workorders_statuses.all?(0)
+      order.update_column(:step, 0)
+    elsif workorders_statuses.all?(4) && order.step != 4
+      if quantity_delivered_exceeds_order_quantity(order)
+        order.update_column(:step, 3)
+      else
+        order.update_column(:step, 2)
+      end
+    end
+  end
+  
   def current_company
     Company.find_by(subdomain: Apartment::Tenant.current)
   end
@@ -465,4 +482,23 @@ class Workorder < ApplicationRecord
     update_columns(update_attributes)
     close_workorder_integrations_callbacks
   end
+
+
+  private
+
+  def quantity_delivered_exceeds_order_quantity(order)
+    quantity_delivered_map = Hash.new(0)
+    order.delivery_notes.each do |delivery_note|
+      delivery_note.transactions.each do |transaction|
+        quantity_delivered_map[transaction.product_id] += transaction.quantity
+      end
+    end
+    order.demand_line_items.group_by(&:product_id).each do |product_id, items|
+      ordered_quantity = items.sum(&:quantity)
+      delivered_quantity = quantity_delivered_map[product_id]
+      return false if delivered_quantity < ordered_quantity
+    end
+    true
+  end
+  
 end
