@@ -159,6 +159,68 @@ module Bi
                   disposition: 'inline'
       end
 
+      def export_xlsx
+        general_counter_datapoints = calculate_consumed_electricity(machine_id: 0)
+        general_counter_consumed_electricity = general_counter_datapoints&.values&.flatten(1)&.map { |_key, value, _id| value }&.sum&.round(3) || 0
+        sum_quantity_general = Production.new.produced_quantity_between(params[:since], params[:till]).sum(:quantity)
+        average_consumed_electricity_general = sum_quantity_general.zero? ? 0 : general_counter_consumed_electricity.to_f / sum_quantity_general
+
+        general_counter_data = {
+          general_counter_consumed_electricity: general_counter_consumed_electricity,
+          sum_quantity: sum_quantity_general,
+          average_consumed_electricity: average_consumed_electricity_general,
+          reference: t('activerecord.attributes.production.piece')
+        }
+
+        ratio_daily_datapoints = calculate_consumed_electricity(machine_id: 0)
+        average_daily_consumed_electricity_ratio = {}
+        ratio_daily_datapoints&.each do |_k, v|
+          daily_data = v.group_by { |data| DateTime.parse(data[0]).strftime('%Y-%m-%d') }
+          daily_data.each do |date, consumption_data|
+            quantity = Production.new.produced_quantity_between(date.to_date.beginning_of_day, date.to_date.end_of_day).sum(:quantity)
+            total_consumed_electricity = consumption_data.sum { |item| item[1] }
+            avg_value = total_consumed_electricity.zero? || quantity.zero? ? 0 : total_consumed_electricity / quantity
+            average_daily_consumed_electricity_ratio[date] = avg_value
+          end
+        end
+        ratio_daily_data = {
+          average_daily_consumed_electricity: average_daily_consumed_electricity_ratio
+        }
+
+        energy_sensors = Energy.where.not(sensor_type: 'general')
+        sensor_energies_data = []
+        energy_sensors.each do |energy_sensor|
+          sensor_datapoints = calculate_consumed_electricity(sensor_id: energy_sensor.id)
+          total_sensor_consumed_electricity = sensor_datapoints&.values&.flatten(1)&.map { |_key, value, _id| value }&.sum&.round(3) || 0
+
+          daily_energy_consumption_sensor = sensor_datapoints&.map do |k, v|
+            { k => v.group_by { |data| [DateTime.parse(data[0]).strftime('%Y-%m-%d'), data[2]] }.transform_values { |data_per_day| data_per_day.sum { |item| item[1] } }.map { |key, value| [key[0], value, key[1]] } }
+          end
+
+          daily_energy_grouped_sensor = daily_energy_consumption_sensor&.each_with_index&.map do |energy_data, index|
+            energy_data.keys.map { |date| [date, daily_energy_consumption_sensor[index][date]] }
+          end&.flatten(1)&.to_h
+
+          sensor_energies_data << {
+            sensor_name: energy_sensor.name,
+            total_consumed_electricity: total_sensor_consumed_electricity,
+            daily_energy_grouped: daily_energy_grouped_sensor
+          }
+        end
+
+        all_energy_data = {
+          general_counter: general_counter_data,
+          ratio_daily_consumed_electricity: ratio_daily_data,
+          sensor_energies: sensor_energies_data
+        }
+
+        xlsx = EnergyXlsx.new(all_energy_data)
+        send_data xlsx.generate,
+                  filename: "energy_report_#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.xlsx",
+                  type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                  disposition: 'attachment'
+      end
+
       private
 
       def find_formula

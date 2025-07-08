@@ -732,14 +732,6 @@ en:
         product_designation: Item designation
         quantity: Quantity
         total_quantity: Total Quantity
-      finished_products_pdf:
-        no_chart_data: No chart data
-        article_durations: duration of product items
-        article_quantities_percentage: Quantity of items produced in %
-        no_chart_data: No chart data
-        no_data: No data
-        produced_products: Lists of articles produced
-        title: Production reporting
       energy_pdf:
         average_consumed_electricity: Avg Consumed Electricity
         average_consumed_electricity_per_piece: Avg Consumed Electricity per Piece
@@ -752,11 +744,17 @@ en:
         title: Energy Consumption Report
         total_consumed_electricity: Total Consumed Electricity
         total_produced_quantity: Total Produced Quantity
+      finished_products_pdf:
+        article_durations: duration of product items
+        article_quantities_percentage: Quantity of items produced in %
+        no_chart_data: No chart data
+        no_data: No data
+        produced_products: Lists of articles produced
+        title: Production reporting
       general:
         generated_at: Generated at
         legend: Legend
         total: Total
-        legend: Legend
       inventory_pdf:
         buy_price: purchase price
         comment: Comment
@@ -1065,7 +1063,6 @@ en:
         available_batch_group: Available Batch Group
         confirmation_message: Are you sur ?
         deleted_batch_group: Deleted batch group
-        unavailable_batch_group: Unavailable Batch Group
       new:
         add_batch_group: Add Batch Group
       show:
@@ -2449,6 +2446,7 @@ en:
       shared:
         navigation:
           energy: Energy
+          export: Export
           machine_area: Machines / Areas
           machines: Machines / Lines / Workstation
           oee: OEE

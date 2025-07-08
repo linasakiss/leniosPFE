@@ -490,6 +490,7 @@ Rails.application.routes.draw do
             get 'productions'
             get :finished_products_pdf
             get :semi_finished_products_pdf
+            get :semi_finished_products_xlsx
           end
         end
         resources :machines, only: [:index] do
@@ -507,11 +508,13 @@ Rails.application.routes.draw do
         resources :operations, only: [:index] do
           collection do
             get 'productions/:operation_id', to: 'operations#operation_productions', as: :operation_productions
+            get :export_xlsx
           end
         end
         resources :wastes, only: [:index] do
           collection do
             get :generate_pdf
+            get :generate_xlsx
           end
         end
         resources :product_categories, only: [:index] do
@@ -547,6 +550,7 @@ Rails.application.routes.draw do
         resources :energy do
           collection do
             get :export_pdf
+            get :export_xlsx
             get :general_counter_energy, controller: :energy
             get :sensor_energy, controller: :energy
             get :daily_general_counter_energy, controller: :energy

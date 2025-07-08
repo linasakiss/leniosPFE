@@ -732,14 +732,6 @@ pt:
         product_designation: Designação do item
         quantity: Quantidade
         total_quantity: Quantidade total
-      finished_products_pdf:
-        no_chart_data: Sem dados do gráfico
-        article_durations: Duração dos artigos produzidos
-        article_quantities_percentage: Percentagem das quantidades de artigos produzidos
-        no_chart_data: Sem dados do gráfico
-        no_data: Sem dados
-        produced_products: Artigos produzidos
-        title: Relatório de produção
       energy_pdf:
         average_consumed_electricity: Consumo médio de eletricidade
         average_consumed_electricity_per_piece: Consumo médio de eletricidade por peça
@@ -752,11 +744,17 @@ pt:
         title: Relatório de consumo de energia
         total_consumed_electricity: Total de eletricidade consumida
         total_produced_quantity: Quantidade total produzida
+      finished_products_pdf:
+        article_durations: Duração dos artigos produzidos
+        article_quantities_percentage: Percentagem das quantidades de artigos produzidos
+        no_chart_data: Sem dados do gráfico
+        no_data: Sem dados
+        produced_products: Artigos produzidos
+        title: Relatório de produção
       general:
         generated_at: Gerado em
         legend: Legenda
         total: Total
-        legend: Legenda
       inventory_pdf:
         buy_price: preço de compra
         comment: Comentário
@@ -1065,7 +1063,6 @@ pt:
         available_batch_group: Grupo de lotes disponíveis
         confirmation_message: Tem a certeza?
         deleted_batch_group: Grupo de lotes eliminado
-        unavailable_batch_group: Grupo de lotes indisponível
       new:
         add_batch_group: Adicionar grupo de lotes
       show:
@@ -2449,6 +2446,7 @@ pt:
       shared:
         navigation:
           energy: Energia
+          export: Exportar
           machine_area: Machine area
           machines: Maquinário / Linhas
           oee: TRS

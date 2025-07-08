@@ -732,14 +732,6 @@ de:
         product_designation: Artikelbezeichnung
         quantity: Menge
         total_quantity: Gesamtmenge
-      finished_products_pdf:
-        no_chart_data: Keine Diagrammdaten
-        article_durations: Artikeldauern
-        article_quantities_percentage: Anteil der Artikelmengen (in %)
-        no_chart_data: Keine Diagrammdaten
-        no_data: Keine Daten
-        produced_products: Produzierte Artikel
-        title: Produktionsbericht
       energy_pdf:
         average_consumed_electricity: Durchschnittlich verbrauchte Elektrizität
         average_consumed_electricity_per_piece: Durchschnittlich verbrauchte Elektrizität pro Stück
@@ -752,11 +744,17 @@ de:
         title: Energieverbrauchsbericht
         total_consumed_electricity: Gesamtverbrauchte Elektrizität
         total_produced_quantity: Gesamtproduzierte Menge
+      finished_products_pdf:
+        article_durations: Artikeldauern
+        article_quantities_percentage: Anteil der Artikelmengen (in %)
+        no_chart_data: Keine Diagrammdaten
+        no_data: Keine Daten
+        produced_products: Produzierte Artikel
+        title: Produktionsbericht
       general:
         generated_at: Erstellt am
         legend: Legende
         total: Gesamt
-        legend: Legende
       inventory_pdf:
         buy_price: Kaufpreis
         comment: Comment
@@ -1065,7 +1063,6 @@ de:
         available_batch_group: Verfügbare Chargengruppe
         confirmation_message: Sind Sie sicher ?
         deleted_batch_group: Gelöschte Chargengruppe
-        unavailable_batch_group: Nicht verfügbare Chargengruppe
       new:
         add_batch_group: Chargengruppe hinzufügen
       show:
@@ -2449,6 +2446,7 @@ de:
       shared:
         navigation:
           energy: Energie
+          export: Exportieren
           machine_area: Maschinen / Bereiche
           machines: Maschinen / Anlagen
           oee: OEE

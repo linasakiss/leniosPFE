@@ -71,7 +71,8 @@ module Bi
           'operator_allocations',
           ("from-#{params[:since]}" if params[:since].present?),
           ("to-#{params[:till]}" if params[:till].present?)
-        ].compact.join('_') + '.pdf'
+        ].compact.join('_')
+        filename = "#{filename}.pdf"
 
         send_data pdf.render, filename: filename, type: 'application/pdf', disposition: 'inline'
       end
