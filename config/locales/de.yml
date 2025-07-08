@@ -845,6 +845,8 @@ de:
         all_dates: Alle Daten
         from: Von
         to: Bis
+      quality_pdf:
+        title: BI-Qualitätsbericht
       semi_finished_pdf:
         legend: Legende
         no_chart_data: Keine Diagrammdaten

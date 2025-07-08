@@ -845,6 +845,8 @@ fr:
         all_dates: Toutes les dates
         from: De
         to: À
+      quality_pdf:
+        title: Rapport de qualité BI
       semi_finished_pdf:
         legend: Légende
         no_chart_data: Pas de données du graphique

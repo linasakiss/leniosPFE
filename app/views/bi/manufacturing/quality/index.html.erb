@@ -3,7 +3,7 @@
   <%= bc_link t('backend.breadcrumb.bi'), bi_path(since: params[:since], till: params[:till]) %>
   <%= bc_link t('backend.breadcrumb.quality') %>
 <% end %>
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_quality_index_path %>
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_quality_index_path, pdf_path: generate_pdf_bi_manufacturing_quality_index_path(format: "pdf", since: params[:since], till: params[:till]) %>
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? || params[:product_id].present? || params[:control_type].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id, :product_id, :control_type) %>

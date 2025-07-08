@@ -845,6 +845,8 @@ en:
         all_dates: All dates
         from: From
         to: To
+      quality_pdf:
+        title: BI Quality Report
       semi_finished_pdf:
         legend: Legend
         no_chart_data: No chart data

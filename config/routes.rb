@@ -542,6 +542,7 @@ Rails.application.routes.draw do
         end
         resources :quality, only: [:index] do
           collection do
+            get :generate_pdf
             get :criteria
             get :defect_quality_checks
           end
