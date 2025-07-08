@@ -1,10 +1,12 @@
 module Ooe
   class Calculation
-    def initialize(current_company, machine, filter_params = {}, compare = false)
+    def initialize(current_company, machine, filter_params = {}, downtimes: [], productions: [], compare: false)
       @current_company = current_company
       @machine = machine
       @filter_params = filter_params
       @compare = compare
+      @downtimes = downtimes
+      @productions = productions
     end
 
     def performance
@@ -35,7 +37,7 @@ module Ooe
     end
 
     def available_time
-      operating_time - @machine.downtimes.filtred_params(@filter_params).sum(:duration)
+      operating_time - @downtimes.sum { |d| d.duration.to_f }
     end
 
     def beginning_of_month?(date)
@@ -61,15 +63,11 @@ module Ooe
     end
 
     def productions_performance_quality_rates
-      @productions_performance_quality_rates ||= @machine.productions.filtred_params(@filter_params).pluck(:performance, :duration, :quality, :quantity)
-    end
-
-    def productions_total_duration
-      @productions_total_duration ||= productions_performance_quality_rates.map { |rate| rate[1].to_f }.sum
+      @productions.map { |p| [p.performance, p.duration, p.quality, p.quantity] }
     end
 
     def productions_total_quantity
-      @productions_total_quantity ||= productions_performance_quality_rates.map { |rate| rate[3].to_f }.sum
+      productions_performance_quality_rates.sum { |rate| rate[3].to_f }
     end
   end
 end

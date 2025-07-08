@@ -60,7 +60,7 @@
             <div class="field max-w-xs mx-auto mt-1">
               <%= label_tag :machine_ids, t('.choose_machine'), class: 'block mb-1 text-gray-700 text-xs' %>
               <%= select_tag :machine_ids,
-                  options_from_collection_for_select(area.machines.undeleted_machine, :id, :name, params[:machine_ids]),
+                  options_from_collection_for_select(area.machines, :id, :name, params[:machine_ids]),
                   multiple: true,
                   class: 'form-control text-sm py-1 px-2 h-8' %>
               <%= submit_tag "Filtrer", class: 'btn btn-sm btn-primary mt-1' %>

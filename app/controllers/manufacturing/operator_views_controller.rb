@@ -466,7 +466,7 @@ module Manufacturing
 
     def prepare_oee_data
       @oee = Rails.cache.fetch("oee_calculation_#{@machine.id}", expires_in: 5.minutes) do
-        Oee::Calculation.new(@current_company, @machine, oee_params)
+        Oee::Calculation.new(@current_company, @machine, oee_params, productions: @machine.productions, downtimes: @machine.downtimes)
       end
     end
 
