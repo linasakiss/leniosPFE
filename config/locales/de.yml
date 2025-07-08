@@ -3196,7 +3196,12 @@ de:
         add_packaging: Verpackung hinzufügen
         add_production: " Produktionsbericht hinzufügen"
         choose_collaborator: Mitarbeiter wählen
+        date_time: Datum/Uhrzeit
+        last_increment_by: Letzte Erhöhung um
         needed_material: Benötigtes Material
+        no_previous_increment: Keine vorherige Erhöhung
+        packaging_quantity: Verpackungsmenge
+        quantity_produced: Produzierte Menge
         remaining_quantity_alert: Meldung der RestmengeMeldung der Restmenge
         start_production: Start der Inkrementproduktion
         stop_this_production: Produktionsvorgang stoppen

@@ -341,6 +341,7 @@ module Manufacturing
       @add_batches_path = {}
       @preview_pdf_path = {}
       @bom = {}
+      @last_increment = {}
       @conforming_count = Hash.new { |hash, key| hash[key] = {} }
       @non_conforming_count = Hash.new { |hash, key| hash[key] = {} }
       @value_count = Hash.new { |hash, key| hash[key] = {} }
@@ -450,6 +451,10 @@ module Manufacturing
     def prepare_remaining_quantity_alerts(work)
       @last_production[work.id] = Production.where(machine_id: @machine.id, workorder_id: work.id, status: 2).where('date > ?', Time.zone.today.beginning_of_day - 3.hours).last
       @quantity_type[work.id] = @last_production[work.id]&.quantity_type
+      @last_increment[work.id] = {
+        packaging: work.productions.where(quantity_type: 'Packaging', status: 0).order(created_at: :desc).first,
+        piece: work.productions.where(quantity_type: 'Piece', status: 0).order(created_at: :desc).first
+      }
       @remaining_quantity_alert[work.id] = (@quantity_type[work.id] == 'Packaging' && @last_production[work.id]&.packaging&.quantity.to_f >= work.remaining_quantity.to_f) ||
                                            (@quantity_type[work.id] == 'Piece' && work.remaining_quantity.to_i == 1)
     end

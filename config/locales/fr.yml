@@ -3196,7 +3196,12 @@ fr:
         add_packaging: Ajouter Conditionnement
         add_production: " Ajouter une production"
         choose_collaborator: Choisir un collaborateur
+        date_time: Date et heure
+        last_increment_by: Dernier incrément par
         needed_material: Articles nécessaires
+        no_previous_increment: Aucun incrément précédent
+        packaging_quantity: Quantité d'emballage
+        quantity_produced: Quantité produite
         remaining_quantity_alert: Alerte pour la quantité restante
         start_production: Incrémenter Production
         stop_this_production: Arrêter cette production
