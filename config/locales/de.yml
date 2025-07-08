@@ -385,6 +385,7 @@ de:
         quantity: Menge (konform)
         quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
         raw_product: Artikel
+        reference: Referenz
         shift: Schicht
         start_date: Datum Beginn
         total_packaging_quantity: Verpackungsmenge
@@ -811,6 +812,13 @@ de:
         all_dates: Alle Daten
         from: Von
         to: Bis
+      semi_finished_pdf:
+        legend: Legende
+        no_chart_data: Keine Diagrammdaten
+        no_products: Keine Halbfertigprodukte gefunden.
+        products_quantities_percentage: Mengenanteil der Produkte
+        products_table_title: Halbfertigprodukte
+        title: Bericht über Halbfertigprodukte
       warehouse_products_pdf:
         product_name: Artikelbezeichnung
         product_reference: Artikelreferenz
@@ -2232,7 +2240,6 @@ de:
           duration_hours: Ausfallzeit in Stunden
           machine: Maschine
           no_downtime_data: Keine Ausfallzeitdaten
-          quality_machine: Qualität pro Maschinen / Bereich (in %)
         index:
           no_area: Kein Gebiet verfügbar
       energy:

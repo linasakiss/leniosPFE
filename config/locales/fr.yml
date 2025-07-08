@@ -385,6 +385,7 @@ fr:
         quantity: Qté Conforme
         quantity_validation: La quantité ne peut pas être une banque & sans formule de quantité !
         raw_product: Produit
+        reference: Reference
         shift: Poste de travail
         start_date: Date Début
         total_packaging_quantity: Quantité des Palettes
@@ -811,6 +812,13 @@ fr:
         all_dates: Toutes les dates
         from: De
         to: À
+      semi_finished_pdf:
+        legend: Légende
+        no_chart_data: Pas de données du graphique
+        no_products: Aucun produit semi-fini trouvé.
+        products_quantities_percentage: Pourcentage des quantités de produits
+        products_table_title: Produits semi-finis
+        title: Rapport sur les produits semi-finis
       warehouse_products_pdf:
         product_name: Désignation Article
         product_reference: Référence Article
@@ -2232,7 +2240,6 @@ fr:
           duration_hours: Durée heures
           machine: Machine
           no_downtime_data: Aucune donnée de temps d'arrêt
-          quality_machine: Qualité par Machines / Zone (en %)
         index:
           no_area: Aucune zone disponible
       energy:
@@ -3758,7 +3765,7 @@ fr:
         delete_confirmation: Etes vous Sure de supprimer cette commande? tous les rapports de productions et livraisons seront supprimer
         delivered_products: Articles Livrés
         deliveries: Livraisons
-        downtimes: Temps d’arrêt
+        downtimes: Temps d'arrêt
         edit_order: Modifier la commande
         no_bom_notice: Pas de nomenclature défini
         no_deliveries: Aucune Livraison n'a été deja faite pour cette commande.

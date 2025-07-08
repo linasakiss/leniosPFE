@@ -385,6 +385,7 @@ pt:
         quantity: Em conformidade com a quantidade
         quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
         raw_product: Article
+        reference: Reference
         shift: Camada
         start_date: Data de início
         total_packaging_quantity: Quantidade de embalagens
@@ -811,6 +812,13 @@ pt:
         all_dates: Todas as datas
         from: De
         to: Até
+      semi_finished_pdf:
+        legend: Legenda
+        no_chart_data: Sem dados do gráfico
+        no_products: Nenhum produto semiacabado encontrado.
+        products_quantities_percentage: Percentual das quantidades dos produtos
+        products_table_title: Produtos semiacabados
+        title: Relatório de produtos semiacabados
       warehouse_products_pdf:
         product_name: Designação do artigo
         product_reference: Referência do artigo
@@ -2232,7 +2240,6 @@ pt:
           duration_hours: Duração horas
           machine: Máquina
           no_downtime_data: Sem dados de tempo de inatividade
-          quality_machine: Qualidade or Máquinas / Área (em %)
         index:
           no_area: Nenhuma área
       energy:

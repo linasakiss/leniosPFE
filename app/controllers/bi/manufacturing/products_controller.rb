@@ -32,6 +32,36 @@ module Bi
         query_compared_period(false)
       end
 
+      def semi_finished_products_pdf
+        @productions = Production.joins(:product).where(products: { is_semi_finished: true }).filtred_params(params)
+        @sub_productions = SubProduction.joins(:product).where(products: { is_semi_finished: true }).filtred_params(params)
+        @productions_product_quantities = @productions.group('products.name', 'products.reference').sum(:quantity)
+        @sub_productions_product_quantities = @sub_productions.group('products.name', 'products.reference').sum(:quantity)
+        @product_quantities = @productions_product_quantities.merge(@sub_productions_product_quantities) { |_key, production_quantities, sub_production_quantities| production_quantities + sub_production_quantities }
+
+        @productions_product_durations = @productions.group('products.name').sum(:duration)
+        @sub_productions_duration = @sub_productions.each_with_object(Hash.new(0)) { |sub, acc| acc[sub.product.name] += sub.duration }
+        @product_durations = @productions_product_durations.merge(@sub_productions_duration) { |_key, productions_duration, sub_productions_duration| productions_duration + sub_productions_duration }
+        @product_quantities_percentage = hash_to_percentage(@product_quantities)
+        query_compared_period(false)
+
+        since_date = params[:since]
+        till_date = params[:till]
+
+        pdf = SemiFinishedPdf.new(
+          @product_quantities,
+          @product_durations,
+          @product_quantities_percentage,
+          since_date,
+          till_date
+        )
+
+        send_data pdf.render,
+                  filename: "semi_finished_products_report_#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.pdf",
+                  type: 'application/pdf',
+                  disposition: 'inline'
+      end
+
       def productions
         if params[:product_name]
           product = Product.find_by(name: params[:product_name])

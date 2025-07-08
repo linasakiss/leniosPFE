@@ -385,6 +385,7 @@ en:
         quantity: Qty Compliant
         quantity_validation: Quantity Validation
         raw_product: Article
+        reference: Reference
         shift: Shift
         start_date: Start Date
         total_packaging_quantity: Total packagings quantity
@@ -811,6 +812,13 @@ en:
         all_dates: All dates
         from: From
         to: To
+      semi_finished_pdf:
+        legend: Legend
+        no_chart_data: No chart data
+        no_products: No semi-finished products found.
+        products_quantities_percentage: Products Quantities Percentage
+        products_table_title: Semi-Finished Products
+        title: Semi-Finished Products Report
       warehouse_products_pdf:
         product_name: Article designation
         product_reference: product reference
@@ -2232,7 +2240,6 @@ en:
           duration_hours: Duration hours
           machine: Machine
           no_downtime_data: No downtime data
-          quality_machine: Qualité par Machines / Zone (en %)
         index:
           no_area: No area available to display
       energy:

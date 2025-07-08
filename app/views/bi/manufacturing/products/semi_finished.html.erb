@@ -4,7 +4,7 @@
   <%= bc_link t('backend.breadcrumb.products.semi_finished') %>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: semi_finished_bi_manufacturing_products_path , compare_feature: true  %>
+<%= render 'bi/manufacturing/shared/navigation', search_path: semi_finished_bi_manufacturing_products_path, pdf_path: semi_finished_products_pdf_bi_manufacturing_products_path(format: "pdf", since: params[:since], till: params[:till]), compare_feature: true  %>
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id) %>
