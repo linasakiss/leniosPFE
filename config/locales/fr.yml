@@ -743,6 +743,7 @@ fr:
         total_produced_quantity: Quantité totale produite
       general:
         generated_at: Généré le
+        legend: Légende
         total: Total
       inventory_pdf:
         buy_price: prix d'achat
@@ -761,6 +762,14 @@ fr:
         total_quantity: Quantitée Totale
         total_sell_price: prix de vente Total
         warehouse_name: Nom Entrepôt
+      production_cost_pdf:
+        no_chart_data: Pas de données du graphique
+        no_data: Pas de données
+        period: Période
+        product_cost: Coût du produit
+        products_costs_report: Rapport sur les coûts des produits
+        title: Rapport sur le coût de production
+        workorders_cost: Coût des ordres de fabrication
       production_pdf:
         Current_operation: Opération en cours
         absent: Absent

@@ -479,7 +479,11 @@ Rails.application.routes.draw do
       end
 
       namespace :manufacturing do
-        resources :production_cost, only: [:index]
+        resources :production_cost, only: [:index] do
+          collection do
+            get :export_pdf
+          end
+        end
         resources :products, only: [:index] do
           collection do
             get 'semi_finished'

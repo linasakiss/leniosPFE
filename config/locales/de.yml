@@ -743,6 +743,7 @@ de:
         total_produced_quantity: Gesamtproduzierte Menge
       general:
         generated_at: Erstellt am
+        legend: Legende
         total: Gesamt
       inventory_pdf:
         buy_price: Kaufpreis
@@ -761,6 +762,14 @@ de:
         total_quantity: Gesamtmenge
         total_sell_price: Gesamtverkaufspreis
         warehouse_name: Lagername
+      production_cost_pdf:
+        no_chart_data: Keine Diagrammdaten
+        no_data: Keine Daten
+        period: Zeitraum
+        product_cost: Produktkosten
+        products_costs_report: Bericht über die Produktkosten
+        title: Bericht über die Produktionskosten
+        workorders_cost: Kosten der Arbeitsaufträge
       production_pdf:
         Current_operation: Aktuelle Operation
         absent: Abwesend

@@ -743,6 +743,7 @@ en:
         total_produced_quantity: Total Produced Quantity
       general:
         generated_at: Generated at
+        legend: Legend
         total: Total
       inventory_pdf:
         buy_price: purchase price
@@ -761,6 +762,14 @@ en:
         total_quantity: Total Quantity
         total_sell_price: Total selling price
         warehouse_name: Name Warehouse
+      production_cost_pdf:
+        no_chart_data: No chart data
+        no_data: No data
+        period: Period
+        product_cost: Product cost
+        products_costs_report: Products costs report
+        title: Production Cost Report
+        workorders_cost: Workorders cost
       production_pdf:
         Current_operation: Current operation
         absent: Absent
