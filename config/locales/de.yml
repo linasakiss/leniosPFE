@@ -191,6 +191,7 @@ de:
         machine: Produktionslinie / Maschine
         note: Notiz
         planned: Geplant?
+        reason: Grund
         user: Bediener der Maschine
       downtime_issue:
         availability_rate: Beeinflusst die Verfügbarkeit (%)
@@ -691,12 +692,14 @@ de:
       customer: Kunde
       delivery_note: Lieferschein
       demand_line_item: Artikel bestellt
-      downtime: Ausfallzeit
+      downtime: Temps d'arrêt
       downtime_category: Kategorie der Auszeit
       downtime_issue: Art der Ausfallzeit
       function: Funktion
       goal: Ziel
       inventory: Bestandsanpassungen
+      machine:
+        one: Eine Maschine
       operator: Operator
       order: Bestellung
       portal: Portal
@@ -730,6 +733,7 @@ de:
         quantity: Menge
         total_quantity: Gesamtmenge
       finished_products_pdf:
+        no_chart_data: Keine Diagrammdaten
         article_durations: Artikeldauern
         article_quantities_percentage: Anteil der Artikelmengen (in %)
         no_chart_data: Keine Diagrammdaten

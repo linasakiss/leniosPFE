@@ -191,6 +191,7 @@ pt:
         machine: Linha / Máquina
         note: Perceber
         planned: Planejado?
+        reason: Razão
         user: Operador
       downtime_issue:
         availability_rate: Afeta a disponibilidade (%)
@@ -690,13 +691,15 @@ pt:
       company_type: Tipo de Empresa
       customer: Cliente
       delivery_note: Formulário de entrega
-      demand_line_item: Iten de linha de demanda
-      downtime: Intervalo
+      demand_line_item: Item de linha de demanda
+      downtime: Tempo de inatividade
       downtime_category: Categoria de tempo de inatividade
       downtime_issue: Tipo de parada
       function: Função
       goal: Objetivo
       inventory: Ajustamentos de inventário
+      machine:
+        one: Uma máquina
       operator: Operador
       order: Encomendado
       portal: Portão
@@ -730,6 +733,7 @@ pt:
         quantity: Quantidade
         total_quantity: Quantidade total
       finished_products_pdf:
+        no_chart_data: Sem dados do gráfico
         article_durations: Duração dos artigos produzidos
         article_quantities_percentage: Percentagem das quantidades de artigos produzidos
         no_chart_data: Sem dados do gráfico
@@ -755,7 +759,7 @@ pt:
         legend: Legenda
       inventory_pdf:
         buy_price: preço de compra
-        comment: Comment
+        comment: Comentário
         date: Encontro
         ecart: Ecart
         inventory: Inventário

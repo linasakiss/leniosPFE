@@ -191,6 +191,7 @@ fr:
         machine: Ligne / Machine
         note: Notice
         planned: Planifié?
+        reason: Raison
         user: Opérateur
       downtime_issue:
         availability_rate: Affecte la disponibilité (%)
@@ -691,12 +692,14 @@ fr:
       customer: Client
       delivery_note: Bon de Livraison
       demand_line_item: Article commandé
-      downtime: Temps d’arrêt
+      downtime: Temps d'arrêt
       downtime_category: Catégorie de temps d'arrêt
       downtime_issue: Type d’arrêt
       function: Fonction
       goal: Objectif
       inventory: Ajustements d'inventaire
+      machine:
+        one: Une machine
       operator: Opérateur
       order: Commande
       portal: Portail
@@ -730,6 +733,7 @@ fr:
         quantity: Quantitée
         total_quantity: Quantitée Totale
       finished_products_pdf:
+        no_chart_data: Pas de données du graphique
         article_durations: Durée des articles produits
         article_quantities_percentage: Pourcentage des quantités d'articles produits
         no_chart_data: Pas de données du graphique

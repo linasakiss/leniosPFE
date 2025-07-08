@@ -191,6 +191,7 @@ en:
         machine: Line / Machine
         note: Notice
         planned: Planned?
+        reason: Reason
         user: Operator
       downtime_issue:
         availability_rate: Affects Availability (%)
@@ -690,13 +691,15 @@ en:
       company_type: type of company
       customer: Customer
       delivery_note: Delivery Note
-      demand_line_item: Demand Line Iitem
+      demand_line_item: Demand Line Item
       downtime: Downtime
       downtime_category: Downtime Category
       downtime_issue: Downtime Issue
       function: Function
       goal: Objective
       inventory: Inventory Adjustments
+      machine:
+        one: One
       operator: Operator
       order: Order
       portal: A Customer Portal
@@ -730,6 +733,7 @@ en:
         quantity: Quantity
         total_quantity: Total Quantity
       finished_products_pdf:
+        no_chart_data: No chart data
         article_durations: duration of product items
         article_quantities_percentage: Quantity of items produced in %
         no_chart_data: No chart data

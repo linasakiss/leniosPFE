@@ -496,6 +496,7 @@ Rails.application.routes.draw do
           collection do
             get 'downtimes'
             get 'productions'
+            get :machines_pdf, defaults: { format: :pdf }
           end
         end
         resources :operator_allocations, only: [:index] do
