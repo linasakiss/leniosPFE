@@ -729,6 +729,13 @@ de:
         product_designation: Artikelbezeichnung
         quantity: Menge
         total_quantity: Gesamtmenge
+      finished_products_pdf:
+        article_durations: Artikeldauern
+        article_quantities_percentage: Anteil der Artikelmengen (in %)
+        no_chart_data: Keine Diagrammdaten
+        no_data: Keine Daten
+        produced_products: Produzierte Artikel
+        title: Produktionsbericht
       energy_pdf:
         average_consumed_electricity: Durchschnittlich verbrauchte Elektrizität
         average_consumed_electricity_per_piece: Durchschnittlich verbrauchte Elektrizität pro Stück
@@ -745,6 +752,7 @@ de:
         generated_at: Erstellt am
         legend: Legende
         total: Gesamt
+        legend: Legende
       inventory_pdf:
         buy_price: Kaufpreis
         comment: Comment

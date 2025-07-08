@@ -488,6 +488,7 @@ Rails.application.routes.draw do
           collection do
             get 'semi_finished'
             get 'productions'
+            get :finished_products_pdf
             get :semi_finished_products_pdf
           end
         end

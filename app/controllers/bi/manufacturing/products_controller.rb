@@ -72,6 +72,36 @@ module Bi
         @productions = Production.joins(:product).where(products: { is_final_product: true }).filtred_params(params) if params[:final_product]
       end
 
+      def finished_products_pdf
+        productions = Production.joins(:product).where(products: { is_final_product: true }).filtred_params(params)
+        sub_productions = SubProduction.joins(:product).where(products: { is_final_product: true }).filtred_params(params)
+        productions_product_quantities = productions.group('products.name', 'products.reference').sum(:quantity)
+        sub_productions_product_quantities = sub_productions.group('products.name', 'products.reference').sum(:quantity)
+        product_quantities = productions_product_quantities.merge(sub_productions_product_quantities) { |_key, production_quantities, sub_production_quantities| production_quantities + sub_production_quantities }
+
+        productions_product_durations = productions.group('products.name').sum(:duration)
+        sum_sub_productions_duration = sub_productions.each_with_object(Hash.new(0)) { |sub, acc| acc[sub.product.name] += sub.duration }
+        product_durations = productions_product_durations.merge(sum_sub_productions_duration) { |_key, productions_duration, sub_productions_duration| productions_duration + sub_productions_duration }
+        product_quantities_percentage = hash_to_percentage(product_quantities)
+
+        since_date = params[:since].present? ? params[:since].to_date : nil
+        till_date  = params[:till].present?  ? params[:till].to_date  : nil
+
+        pdf = FinishedProductsPdf.new(
+          current_company,
+          product_quantities,
+          product_durations,
+          product_quantities_percentage,
+          since_date,
+          till_date
+        )
+
+        send_data pdf.render,
+                  filename: "finished_products_report_#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.pdf",
+                  type: 'application/pdf',
+                  disposition: 'inline'
+      end
+
       private
 
       def query_compared_period(is_final_product)
