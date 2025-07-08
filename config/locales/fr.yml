@@ -1039,12 +1039,12 @@ fr:
         add_default_warehouse_batch_transaction_warehouse_id: Choisir L'entrepôt par default ou les articles produits seront ajouter
         default_warehouse_reusable_waste: Entrepôt par défaut de déchets réutilisables
         default_warehouse_reusable_waste_warehouse: Choisissez l'entrepôt par défaut où les <b>matière première / composants</b> réutilisables seront ajoutés automatiquement.
+        order_step_sync_based_on_workorder_status: Automatic synchronization of order status based on the production order status
         production_auto_sync_final_products_default_warehouse_id: Choisir L'entrepôt par default ou les articles produits seront ajouter
         production_auto_sync_final_products_stock: Ajouter automatiquement les <b>articles finis</b> au stock lors de l'ajout d'un rapport de production
         production_auto_sync_raw_material_default_warehouse_id: Choisir L'entrepôt par default ou les composantes / matière première seront déduites
         production_auto_sync_raw_material_stock: Retirer automatiquement les <b>matière première / composantes</b> du stock lors de l'ajout d'un rapport de production
         production_auto_sync_sub_productions_products_stock: Synchronisation automatique des sous-produits avec le stock
-        order_step_sync_based_on_workorder_status: Automatic synchronization of order status based on the production order status
       update:
         notice: Les paramètres ont été sauvegardés avec succés!
     batch_groups:
@@ -3310,7 +3310,6 @@ fr:
       index:
         add_production: Ajouter une Production
         deleted_productions: Productions Supprimées
-        download: Télécharger
         panel_heading: Liste des Productions
       new:
         back: Retour

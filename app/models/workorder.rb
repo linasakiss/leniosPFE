@@ -61,7 +61,7 @@ class Workorder < ApplicationRecord
       end
     end
   end
-  
+
   def current_company
     Company.find_by(subdomain: Apartment::Tenant.current)
   end
@@ -483,7 +483,6 @@ class Workorder < ApplicationRecord
     close_workorder_integrations_callbacks
   end
 
-
   private
 
   def quantity_delivered_exceeds_order_quantity(order)
@@ -500,5 +499,4 @@ class Workorder < ApplicationRecord
     end
     true
   end
-  
 end

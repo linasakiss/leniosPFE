@@ -23,7 +23,7 @@ module Backend
         :default_warehouse_reusable_waste,
         :production_auto_sync_sub_productions_products_stock,
         :order_step_sync_based_on_workorder_status
-        )
+      )
     end
   end
 end

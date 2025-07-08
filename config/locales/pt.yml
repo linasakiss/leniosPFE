@@ -1039,12 +1039,12 @@ pt:
         add_default_warehouse_batch_transaction_warehouse_id: Escolha o armazém padrão onde os itens produzidos serão adicionados
         default_warehouse_reusable_waste: Armazém por defeito para resíduos reutilizáveis
         default_warehouse_reusable_waste_warehouse: Selecionar o armazém predefinido onde as <b>matérias-primas/componentes reutilizáveis</b> serão adicionadas automaticamente
+        order_step_sync_based_on_workorder_status: Sincronização automática do status do pedido com base no status da ordem de produção
         production_auto_sync_final_products_default_warehouse_id: Escolha o armazém padrão onde os itens produzidos serão adicionados
         production_auto_sync_final_products_stock: Adicione automaticamente <b>itens acabados</b> ao estoque ao adicionar um relatório de produção
         production_auto_sync_raw_material_default_warehouse_id: Escolha o armazém padrão onde serão deduzidos os componentes/matérias-primas
         production_auto_sync_raw_material_stock: Remova automaticamente <b>matéria-prima/componentes</b> do estoque ao adicionar um relatório de produção
         production_auto_sync_sub_productions_products_stock: Sincronização automática de produtos de subprodução com o stock
-        order_step_sync_based_on_workorder_status: Sincronização automática do status do pedido com base no status da ordem de produção
       update:
         notice: As configurações foram salvas com sucesso!
     batch_groups:
@@ -3310,7 +3310,6 @@ pt:
       index:
         add_production: Adicionar produção
         deleted_productions: Dupressão da produção
-        download: Download
         panel_heading: Lista de Produções
       new:
         back: Retornar

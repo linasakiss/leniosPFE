@@ -1039,12 +1039,12 @@ de:
         add_default_warehouse_batch_transaction_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
         default_warehouse_reusable_waste: Standardlager für wiederverwendbare Abfälle
         default_warehouse_reusable_waste_warehouse: Wählen Sie das Standardlager aus, zu dem die wiederverwendbaren <b>Rohstoffe/Komponenten</b> automatisch hinzugefügt werden sollen
+        order_step_sync_based_on_workorder_status: Automatische Synchronisierung des Bestellstatus basierend auf dem Fertigungsauftragsstatus
         production_auto_sync_final_products_default_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
         production_auto_sync_final_products_stock: Die <b>Fertigprodukte</b> automatisch zum Lager hinzufügen bei der Erstellung des Produktionsberichtes
         production_auto_sync_raw_material_default_warehouse_id: Wählen Sie das Lager, von denen die Rohstoffe/Komponenten abgezogen werden sollen.
         production_auto_sync_raw_material_stock: Die <b>Rohstoffe/Komponenten</b> automatisch dem Lager entnehmen bei Erstellung des Produktionsberichtes
         production_auto_sync_sub_productions_products_stock: Automatische Synchronisierung von Produkten aus Unterproduktionen mit dem Lagerbestand
-        order_step_sync_based_on_workorder_status: Automatische Synchronisierung des Bestellstatus basierend auf dem Fertigungsauftragsstatus
       update:
         notice: Die Parameter wurden erfolgreich gespeichert!
     batch_groups:
@@ -3310,7 +3310,6 @@ de:
       index:
         add_production: Produktion hinzufügen
         deleted_productions: Gelöschte Produktionen
-        download: Herunterladen
         panel_heading: Liste der Produktionen
       new:
         back: Zurück

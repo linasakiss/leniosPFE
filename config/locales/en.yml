@@ -1039,12 +1039,12 @@ en:
         add_default_warehouse_batch_transaction_warehouse_id: Choose the default warehouse where the produced items will be added
         default_warehouse_reusable_waste: Default warehouse for reusable waste
         default_warehouse_reusable_waste_warehouse: Choose the default warehouse where the reusable <b>raw material / components</b> will be added automatically
+        order_step_sync_based_on_workorder_status: Automatic synchronization of order status based on the production order status
         production_auto_sync_final_products_default_warehouse_id: Choose the default warehouse where the produced items will be added
         production_auto_sync_final_products_stock: Automatically add <b>finished items</b> to stock when adding a production report
         production_auto_sync_raw_material_default_warehouse_id: Choose the default warehouse where the components / raw materials will be deducted
         production_auto_sync_raw_material_stock: Automatically remove <b>raw material / components</b> from stock when adding a production report
         production_auto_sync_sub_productions_products_stock: Auto sync sub productions products to stock
-        order_step_sync_based_on_workorder_status: Automatic synchronization of order status based on the production order status
       update:
         notice: Settings have been saved successfully!
     batch_groups:
@@ -3310,7 +3310,6 @@ en:
       index:
         add_production: Add Production
         deleted_productions: Deleted Productions
-        download: Download
         panel_heading: List of Productions
       new:
         back: Return

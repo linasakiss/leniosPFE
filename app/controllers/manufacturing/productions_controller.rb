@@ -9,12 +9,33 @@ module Manufacturing
     before_action :set_quality_check_report_data, only: %i[quality_check_report edit_quality_check_report]
 
     def index
-      @productions =
-        if current_user.has_role? :production
-          Production.includes(:product, { operation: :product }, :quality_checks, :user, :machine, :workorder, { sub_productions: :product }, { order: :customer }).where(user: current_user).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
-        else
-          Production.includes(:product, { operation: :product }, :quality_checks, :user, :machine, :workorder, { sub_productions: :product }, { order: :customer }).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
-        end
+      current_tab = params[:tab].presence || session[:productions_tab] || 'all'
+      current_tab = 'all' if current_tab == 'all'
+      session[:productions_tab] = current_tab
+
+      @productions = Production.includes(:product, { operation: :product }, :quality_checks, :user, :machine, :workorder, { sub_productions: :product }, { order: :customer }).order(id: :desc).filtred_params(params)
+
+      @productions = @productions.where(user: current_user) if current_user.has_role?(:production)
+
+      @productions = case current_tab
+                     when 'internal'
+                       @productions.joins(:workorder).where(workorders: { internal: true })
+                     when 'external'
+                       @productions.joins(:workorder).where(workorders: { internal: false })
+                     else
+                       @productions.left_joins(:workorder)
+                     end
+
+      # Pagination
+      @productions = @productions.paginate(page: params[:page], per_page: 100)
+
+      # Compteurs onglets (sans filtres, juste pour l’affichage)
+      @open_internal_productions_workorders = Production.joins(:workorder).where(workorders: { internal: true })
+      @open_external_productions_workorders = Production.joins(:workorder).where(workorders: { internal: false })
+      @all_productions_count = Production.count
+
+      # Onglet actif partagé avec la vue
+      @current_tab = current_tab
     end
 
     def quality_check_report; end

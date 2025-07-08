@@ -66,13 +66,12 @@ module Bi
 
         pdf = OperatorsPdf.new(machines_with_allocations, view_context, @current_company)
 
-        filename = [
+        filename = "#{[
           @current_company&.name&.parameterize,
           'operator_allocations',
           ("from-#{params[:since]}" if params[:since].present?),
           ("to-#{params[:till]}" if params[:till].present?)
-        ].compact.join('_')
-        filename = "#{filename}.pdf"
+        ].compact.join('_')}.pdf"
 
         send_data pdf.render, filename: filename, type: 'application/pdf', disposition: 'inline'
       end
