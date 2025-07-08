@@ -350,7 +350,7 @@ en:
         raw_material: Raw material
       production:
         Notice: Notice
-        Operator: Operator
+        Operator: Team Leader
         allocated_time: Allocated time
         area: Area
         availability: Availability
@@ -394,7 +394,7 @@ en:
         unit: Unit
         unit_weight: unit weight
         unit_weight_with_unit: unit weight (in g)
-        user: Operator
+        user: Team Leader
         wastes: Design / Global / Machine waste
       production_quality_check:
         conform: Conform Qty
@@ -417,7 +417,7 @@ en:
       quality:
         Machine: Machine
         Notice: Notice
-        Operator: Operator
+        Operator: Team Leader
         conform_quantity: Conform quantity
         control_operations: Control operations
         control_type: Control type
@@ -770,8 +770,8 @@ en:
         non_conforme_quantity: Non conforme quantity
         non_conforme_weight: Non conforme weight
         not_planned: Not planned
-        operator: Operator
-        operator_allocations: Operator allocations
+        operator: Team Leader
+        operator_allocations: Team Leader allocations
         order: Order
         planned: Planned
         planned_downtime: Planned downtime
@@ -795,7 +795,7 @@ en:
         sub_prod_defective_quantity: Sub prod defective quantity
         sub_prod_machine: Sub prod machine
         sub_prod_name: Sub prod name
-        sub_prod_operator: Sub prod operator
+        sub_prod_operator: Sub prod Team Leader
         sub_prod_quantity: Sub prod quantity
         sub_prod_translated_date: Sub prod translated date
         sub_prod_unit: Sub prod unit
@@ -1260,7 +1260,7 @@ en:
         ordered_produced_delivered: Qty. Ordered / Planned / Produced / Delivered
         orders_title: Orders / Sales
         production_per_family: Production by item family
-        production_per_operator: Production by Team / Operator
+        production_per_operator: Production by Team / Team Leader
         production_title: BI Production
         title: Daily production per Line / Machine
         topdowntime: Main downtimes
@@ -2250,7 +2250,7 @@ en:
           ratio_daily_consumed_electricity_per_productions: Daily consumption ratio
       machines:
         index:
-          all_operators: All Operators
+          all_operators: All Team Leaders
           close: Close
           downtimes: Stops
           production_machine_percentage: Qty of compliant items produced per machine / line (in %)
@@ -2877,7 +2877,7 @@ en:
         planned_time: Planned duration
         put_waiting: Hold
       pending_workorder:
-        choose_collaborator: Choose Operator / Team
+        choose_collaborator: Choose Team Leader / Team
         choose_machine: Choose Machine
         start: Start
       pending_workorders:
@@ -3079,7 +3079,7 @@ en:
         title: Import Machines from External File
     operator_allocations:
       index:
-        allocate_operators: Team Allocation & Operators
+        allocate_operators: Team Allocation & Team Leaders
         new_allocation: 'Add allocation :'
     operator_views:
       add_global_production:
@@ -3112,11 +3112,11 @@ en:
         choose_packaging: Choose Cardboard / Pallet
         start_production: Start production
       open_downtime_form:
-        choose_collaborator: Choose Operator / Team
+        choose_collaborator: Choose Team Leader / Team
         choose_downtime_issue: Choose the Downtime Issue
         planned_downtime: Planned shutdown?
       open_production_form:
-        choose_operator: Choose the operator / Team
+        choose_operator: Choose the Team Leader / Team
         choose_workrorder: Choose the MO
       open_productions_and_downtimes:
         add_downtime: Add a Downtime
@@ -3441,18 +3441,18 @@ en:
           updated: Updated
           user: User
         open_downtime_edit_form:
-          choose_collaborator: Choose Operator / Team
+          choose_collaborator: Choose Team Leader / Team
           choose_downtime_issue: Choose Downtime Issue
           close: Close
           micro_downtime: Micro downtime
           planned_downtime: planned shutdown?
         open_downtime_issue_edit_form:
-          choose_collaborator: Choose Operator / Team
+          choose_collaborator: Choose Team Leader / Team
           choose_downtime_issue: Choose downtime issue
           close: Close
           planned_downtime: planned shutdown?
         open_production_edit_form:
-          choose_operator: Choose Operator / Team
+          choose_operator: Choose Team Leader / Team
           choose_unit: Choose unit
           choose_workrorder: Choose the OF
           close: Close
@@ -3485,7 +3485,7 @@ en:
         add_new_production_report: Add a Production report
         add_production: Add Production
         back: Back
-        choose_collaborator: Choose Operator / Team
+        choose_collaborator: Choose Team Leader / Team
         choose_next_machine: Choose next machine
         choose_next_operation: Choose next operation
         choose_packaging: Choose packaging
@@ -3516,7 +3516,7 @@ en:
         success: Production has been updated successfully
       workorder:
         add_production: Add production
-        choose_collaborator: Choose an employee
+        choose_collaborator: Choose a team leader
         choose_machine: Choose machine
         choose_operation: Choose operation
         deadline: Duedate
@@ -3557,7 +3557,7 @@ en:
         machine_cost: Machine cost
         machine_hour_cost: Machine hour cost
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
-        no_operator_assigned: No operator assigned
+        no_operator_assigned: No Team Leader assigned
         nothing_consumed: Nothing Consumed
         production_cost: Production cost
         productions: Productions
@@ -3570,7 +3570,7 @@ en:
         view_cost_details: View cost details
       workorder_inline:
         choose_machine: Choose Machine
-        choose_operator: Choose An Operator
+        choose_operator: Choose An Team Leader
       workorder_iteration:
         continue: Continue
         current_iteration: Current iteration

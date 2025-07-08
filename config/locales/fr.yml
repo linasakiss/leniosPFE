@@ -350,7 +350,7 @@ fr:
         raw_material: Matière première
       production:
         Notice: Notice
-        Operator: Operateur
+        Operator: Responsable Production
         allocated_time: Temps alloué
         area: Zone
         availability: Disponibilité
@@ -417,7 +417,7 @@ fr:
       quality:
         Machine: Machine
         Notice: Notice
-        Operator: Operateur
+        Operator: Responsable Production
         conform_quantity: Quantité conforme
         control_operations: Des contrôles effectués
         control_type: Type de contrôle
@@ -3116,7 +3116,7 @@ fr:
         choose_downtime_issue: Choisir le type d'arrêt
         planned_downtime: Arrêt planifié ?
       open_production_form:
-        choose_operator: Choisir l'operateur / Equipe
+        choose_operator: Choisir l'Responsable Production / Equipe
         choose_workrorder: Choisir l'O.F
       open_productions_and_downtimes:
         add_downtime: Ajouter un arrêt
@@ -3428,7 +3428,7 @@ fr:
           event: Événement
           history: Historique
           name: Nom / Numéro
-          user: Utilisateur
+          user: Responsable Production
           view_history: Voir Historique
         history:
           created: Créée
@@ -3439,7 +3439,7 @@ fr:
           status: Etat
           to: À
           updated: Mise à jour
-          user: Utilisateur
+          user: Responsable Production
         open_downtime_edit_form:
           choose_collaborator: Choisir Opérateur / Equipe
           choose_downtime_issue: Choisir Type d'arrêt
@@ -3516,7 +3516,7 @@ fr:
         success: Production a été mise à jour avec succés
       workorder:
         add_production: Ajouter production
-        choose_collaborator: Choisir un employé
+        choose_collaborator: Choisir un Responsable Production
         choose_machine: Choisir une machine
         choose_operation: Choisir l'opération
         deadline: Delais
@@ -4313,7 +4313,7 @@ fr:
         add_warehouse: ajouter un entrepôt
         export: Exporter
         open: Ouvert
-        operator_view: Terminal Operateur
+        operator_view: Terminal Responsable Production
         pending_stock_pickings: Prélèvements des stocks en attente
       warehouse:
         on_the_spot_edit_warehouse_note_tooltip: Cliquez pour ajouter une note ...

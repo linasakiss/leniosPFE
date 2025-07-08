@@ -345,7 +345,7 @@
   <% end %>
   </div>
 </div>
-<% if @sub_productions %>
+<% if !@sub_productions.empty? %>
   <div class="panel">
     <div class="panel-heading">
       <h4><%= t('.sub_productions') %></h4>
