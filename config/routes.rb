@@ -503,7 +503,11 @@ Rails.application.routes.draw do
             get 'productions/:operation_id', to: 'operations#operation_productions', as: :operation_productions
           end
         end
-        resources :wastes, only: [:index]
+        resources :wastes, only: [:index] do
+          collection do
+            get :generate_pdf
+          end
+        end
         resources :product_categories, only: [:index] do
           collection do
             get :generate_pdf

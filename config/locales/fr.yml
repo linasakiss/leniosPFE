@@ -358,6 +358,7 @@ fr:
         bom: Process
         capacity: Capacité (pcs/h)
         consommation_variables: Consommation
+        consumed_quantity: Quantité consommée
         created_at: Date de creation
         date: Date Fin
         defective_quantity: Qté. Non Conforme
@@ -396,6 +397,7 @@ fr:
         unit_weight: poids unitaire
         unit_weight_with_unit: poids unitaire (en g)
         user: Opérateur
+        waste_quantity: Quantité de déchets
         wastes: Déchets
       production_quality_check:
         conform: Qté conforme
@@ -830,6 +832,9 @@ fr:
         warehouses_count: Nombre des Entrepôts
         warehouses_list: Listes Entrepôts
         warehouses_overview: Aperçu Articles Entrepôts
+      waste_pdf:
+        no_products_in_category: Aucun produit dans cette catégorie
+        title: Rapport sur les déchets
   admin:
     adminusers:
       create:

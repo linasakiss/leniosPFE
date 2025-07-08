@@ -358,6 +358,7 @@ de:
         bom: Nomenklatur
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
+        consumed_quantity: Verbrauchte Menge
         created_at: Datum
         date: EndDatum
         defective_quantity: Menge / Gewicht (nicht konform)
@@ -396,6 +397,7 @@ de:
         unit_weight: Gewichtseinheit
         unit_weight_with_unit: Gewichtseinheit (in g)
         user: Benutzer
+        waste_quantity: Abfallmenge
         wastes: Abfall
       production_quality_check:
         conform: Konforme Menge
@@ -830,6 +832,9 @@ de:
         warehouses_count: Anzahl der Lager
         warehouses_list: Listet Lager auf
         warehouses_overview: Übersicht Artikel Lager
+      waste_pdf:
+        no_products_in_category: Keine Produkte in dieser Kategorie
+        title: Abfallbericht
   admin:
     adminusers:
       create:

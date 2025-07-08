@@ -358,6 +358,7 @@ en:
         bom: BoM
         capacity: Capacity (pcs/h)
         consommation_variables: Consumption
+        consumed_quantity: Consumed Quantity
         created_at: Beginning Date
         date: End Date
         defective_quantity: Qty. Non-Conforming
@@ -396,6 +397,7 @@ en:
         unit_weight: unit weight
         unit_weight_with_unit: unit weight (in g)
         user: Team Leader
+        waste_quantity: Waste Quantity
         wastes: Design / Global / Machine waste
       production_quality_check:
         conform: Conform Qty
@@ -830,6 +832,9 @@ en:
         warehouses_count: Number of Warehouses
         warehouses_list: List Of Warehouses
         warehouses_overview: Overview Items Warehouses
+      waste_pdf:
+        no_products_in_category: No products in this category
+        title: Waste Report
   admin:
     adminusers:
       create:

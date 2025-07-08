@@ -4,7 +4,7 @@
   <%= bc_link t('bi.manufacturing.shared.navigation.waste') %>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_wastes_path %>
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_wastes_path, pdf_path: generate_pdf_bi_manufacturing_wastes_path(format: "pdf", since: params[:since], till: params[:till]) %>
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? %>">
 
