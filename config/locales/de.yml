@@ -784,11 +784,13 @@ de:
         Current_operation: Aktuelle Operation
         absent: Abwesend
         batch_number: Chargennummer
+        commande: Bestellung
         consumed_articles: Verbrauchte Artikel
         details: Details
         downtime_machine_cost: Maschinenstillstandskosten
         downtimes: Stillstandszeiten
         duration: Dauer
+        end_date: Enddatum
         end_time: Endzeit
         energy_cost: Energiekosten
         hours: Stunden
@@ -822,6 +824,7 @@ de:
         responsible: Verantwortlicher
         scrap: Ausschuss
         shift: Schicht
+        start_date: Startdatum
         start_time: Startzeit
         started_at: Gestartet um
         stock_temporaire: Temporärer Bestand | N/A
@@ -844,6 +847,9 @@ de:
       productions_list_pdf:
         all_dates: Alle Daten
         from: Von
+        nothing_consumed: Kein Material verbraucht
+        raw_materials: Rohstoffe
+        title: Titel
         to: Bis
       quality_pdf:
         title: BI-Qualitätsbericht
@@ -3298,6 +3304,7 @@ de:
       index:
         add_production: Produktion hinzufügen
         deleted_productions: Gelöschte Produktionen
+        download: Herunterladen
         panel_heading: Liste der Produktionen
       new:
         back: Zurück

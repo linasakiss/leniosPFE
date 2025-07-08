@@ -784,11 +784,13 @@ en:
         Current_operation: Current operation
         absent: Absent
         batch_number: Batch number
+        commande: Commande
         consumed_articles: Consumed articles
         details: Details
         downtime_machine_cost: Downtime machine cost
         downtimes: Downtimes
         duration: Duration
+        end_date: End date
         end_time: End time
         energy_cost: Energy cost
         hours: Hours
@@ -822,6 +824,7 @@ en:
         responsible: Responsible
         scrap: Scrap
         shift: Shift
+        start_date: Start date
         start_time: Start time
         started_at: Started at
         stock_temporaire: Temporary Stock | N/A
@@ -844,6 +847,9 @@ en:
       productions_list_pdf:
         all_dates: All dates
         from: From
+        nothing_consumed: Nothing consumed
+        raw_materials: Raw materials
+        title: Title
         to: To
       quality_pdf:
         title: BI Quality Report
@@ -3298,6 +3304,7 @@ en:
       index:
         add_production: Add Production
         deleted_productions: Deleted Productions
+        download: Download
         panel_heading: List of Productions
       new:
         back: Return

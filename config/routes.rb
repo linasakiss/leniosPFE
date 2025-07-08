@@ -722,6 +722,7 @@ Rails.application.routes.draw do
         end
 
         collection do
+          get :generate_list_pdf
           get 'new_production_product/:product_id', to: 'productions#new_production_product'
           get 'deleted_productions', to: 'productions#deleted_productions', as: 'deleted_items'
           get 'deleted_production', to: 'productions#deleted_production', as: 'deleted_item'

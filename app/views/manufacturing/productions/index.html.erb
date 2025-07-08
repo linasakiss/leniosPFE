@@ -24,9 +24,15 @@
       <div class="col s12 m6">
         <h4><%= t('.panel_heading') %> <span class="badge">total <%= @productions.count %></span></h4>
       </div>
-      <div class="col s12 m6">
+      <div class="col s12 m4">
         <%= render 'partials/panel_search', path: productions_path %>
       </div>
+      <div class="col s12 m2">
+        <dl class="info-caption">
+          <dt class=""><%= link_to icon('picture_as_pdf', 'pdf_image_size'), generate_list_pdf_productions_path(format: "pdf", since: params[:since], till: params[:till]), target: '_blank' %></dt>
+          <dd><%= t('.download') %></dd>
+        </dl>
+      </div> 
     </div>
   </div>
   <div class="panel-body pt-0">

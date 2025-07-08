@@ -256,6 +256,16 @@ module Manufacturing
                 production: @production
     end
 
+    def generate_list_pdf
+      @productions = Production.includes(:product, :machine, :order, :consumed_articles).filtred_params(params)
+      file_name = "ListProduction-#{Time.zone.now.strftime('%Y-%m-%d_%H-%M-%S')}.pdf"
+      pdf = ProductionsListPdf.new(@current_company, @productions, params[:since], params[:till])
+      send_data pdf.render,
+                filename: file_name,
+                type: 'application/pdf',
+                disposition: 'inline'
+    end
+
     def generate_excel
       xlsx_data = ::ProductionXlsx.new(@production).generate
       send_data xlsx_data,

@@ -784,11 +784,13 @@ fr:
         Current_operation: Opération en cours
         absent: Absent
         batch_number: Numéro de lot
+        commande: Commande
         consumed_articles: Articles consommés
         details: Détails
         downtime_machine_cost: Coût de l'arrêt de la machine
         downtimes: Arrêts
         duration: Durée (Min)
+        end_date: Date fin
         end_time: Date et heure de fin
         energy_cost: Coût de l'énergie
         hours: Heures
@@ -822,6 +824,7 @@ fr:
         responsible: Responsable
         scrap: Rebut
         shift: Poste
+        start_date: Date début
         start_time: Heure de début
         started_at: Commencé à
         stock_temporaire: Stock Temporaire | N/A
@@ -843,8 +846,11 @@ fr:
         workorder_number: Numéro de l'ordre de travail
       productions_list_pdf:
         all_dates: Toutes les dates
-        from: De
-        to: À
+        from: A partir de
+        nothing_consumed: Rien consommé
+        raw_materials: Raw materials
+        title: Liste des productions
+        to: Jusqu'à le
       quality_pdf:
         title: Rapport de qualité BI
       semi_finished_pdf:
@@ -3298,6 +3304,7 @@ fr:
       index:
         add_production: Ajouter une Production
         deleted_productions: Productions Supprimées
+        download: Télécharger
         panel_heading: Liste des Productions
       new:
         back: Retour

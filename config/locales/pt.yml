@@ -784,11 +784,13 @@ pt:
         Current_operation: Operação atual
         absent: Ausente
         batch_number: Número de Lote
+        commande: Pedido
         consumed_articles: Artigos consumidos
         details: Detalhes
         downtime_machine_cost: Custo do tempo de paragem da máquina
         downtimes: Tempos de inatividade
         duration: Duração
+        end_date: Data de término
         end_time: Fim dos tempos
         energy_cost: Custo de energia
         hours: Horas
@@ -822,6 +824,7 @@ pt:
         responsible: Responsável
         scrap: Pedaço
         shift: Turno
+        start_date: Data de início
         start_time: Hora de início
         started_at: Começou em
         stock_temporaire: Estoque Temporário | N/A
@@ -844,6 +847,9 @@ pt:
       productions_list_pdf:
         all_dates: Todas as datas
         from: De
+        nothing_consumed: Nada consumido
+        raw_materials: Matérias-primas
+        title: Título
         to: Até
       quality_pdf:
         title: Relatório de qualidade do BI
@@ -3298,6 +3304,7 @@ pt:
       index:
         add_production: Adicionar produção
         deleted_productions: Dupressão da produção
+        download: Download
         panel_heading: Lista de Produções
       new:
         back: Retornar
