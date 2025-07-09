@@ -3643,6 +3643,7 @@ pt:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
+  mrp_for_pending_orders: MRP para pedidos pendentes
   notifications:
     stock_picking_created: 'A seleção de acções #%{id} foi criada para %{origin_doc_type} %{origin_doc_id}.'
   notify_company_info:

@@ -3643,6 +3643,7 @@ en:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removed from this warehouse
+  mrp_for_pending_orders: MRP for pending orders
   notifications:
     stock_picking_created: 'Stock picking #%{id} has been created for %{origin_doc_type} %{origin_doc_id}. '
   notify_company_info:

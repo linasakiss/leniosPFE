@@ -1,6 +1,24 @@
 <% content_for :breadcrumb do %>
   <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
-  <%= bc_link t(params[:page_param] == "warehouse_overview" ? 'backend.breadcrumb.warehouses.stock_management' : 'backend.breadcrumb.workorders.board'), params[:page_param] == "warehouse_overview" ? stock_warehouses_overview_path : production_board_path %>
+  <%= bc_link(t(
+      case params[:page_param]
+      when 'warehouse_overview'
+        'backend.breadcrumb.warehouses.stock_management'
+      when 'orders_path'
+        'backend.breadcrumb.orders.index'
+      else
+        'backend.breadcrumb.workorders.board'
+      end
+    ),
+    case params[:page_param]
+    when 'warehouse_overview'
+      stock_warehouses_overview_path
+    when 'orders_path'
+      orders_path
+    else
+      production_board_path
+    end
+  ) %>
   <%= bc_link 'MRP' %>
 <% end %>
 <div class="panel">

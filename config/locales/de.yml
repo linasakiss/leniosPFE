@@ -3643,6 +3643,7 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
+  mrp_for_pending_orders: MRP für ausstehende Bestellungen
   notifications:
     stock_picking_created: 'Die Kommissionierung #%{id} wurde für %{origin_doc_type} %{origin_doc_id} erstellt'
   notify_company_info:
