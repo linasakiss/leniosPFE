@@ -14,8 +14,8 @@ module Bi
         @machine_occupency = {}
 
         @machines.each do |machine|
-          oee = Oee::Calculation.new(@current_company, machine, params)
-          ooe = Ooe::Calculation.new(@current_company, machine, params)
+          oee = Oee::Calculation.new(@current_company, machine, area_params)
+          ooe = Ooe::Calculation.new(@current_company, machine, area_params)
 
           @machine_oee_ooe_data << {
             name: machine.name,
@@ -91,6 +91,10 @@ module Bi
         data.transform_values do |category_data|
           category_data.transform_values(&:values).transform_values { |arr| arr.sum.round(2) }
         end
+      end
+
+      def area_params
+        params.permit(:since, :till).to_h
       end
     end
   end
