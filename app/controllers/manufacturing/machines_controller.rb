@@ -174,7 +174,10 @@ module Manufacturing
         :add_global_production,
         :share_per_hour,
         :oee,
-        :ooe
+        :ooe,
+        :opening_time,
+        :planned_time,
+        :non_conformity_threshold
       )
     end
 
