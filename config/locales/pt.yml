@@ -579,6 +579,7 @@ pt:
         machine: Linha / Estação
         name: Nome
         number: Número
+        operation: Operação atual
         operator_view: Visão do operador
         planned_quantity: Qtd. planejado
         produced_quantity: Quantidade produzida

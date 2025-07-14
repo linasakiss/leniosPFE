@@ -427,8 +427,8 @@ module Manufacturing
       @bom[work.id] = work.bom || default_bom
       return unless @show_operations_progress_bar[work.id]
 
-      @bom_operations = @bom.transform_values do |bom|
-        operations = bom.operations&.reject { |op| op.operation_type == 'quality_control' } || []
+      @bom_operations = @bom.transform_values do |_bom|
+        operations = work.current_operation&.neighbor_operations&.reject { |op| op.operation_type == 'quality_control' } || []
         operations.map do |operation|
           {
             id: operation.id,

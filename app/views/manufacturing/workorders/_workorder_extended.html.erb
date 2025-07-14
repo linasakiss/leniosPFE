@@ -14,6 +14,10 @@
           <%= text_field_tag :smart_scan, '', id: 'smart-scan' %>
         </div>
       <% end %>
+      <% bom = workorder.bom || workorder.product.default_bom %>
+
+      <%= render 'manufacturing/workorders/partials/operations_progress_bar', workorder:  @workorder, operations: bom&.operations %>
+
       <% if current_user.has_role?(:administrator) %>
       <ul class="collapsible">
         <li>

@@ -84,6 +84,7 @@ $('.collapsible').collapsible();
 
 document.addEventListener("turbo:load", function() {
   $(".select2").select2();
+  $('.modal').modal();
   $('select').formSelect();
   $('.collapsible').collapsible({accordion: false});
   $('.collapsible').collapsible();
@@ -164,12 +165,14 @@ document.addEventListener("turbo:render", function(event) {
   var elems = document.querySelectorAll('.sidenav');
   M.Sidenav.init(elems, {});
   console.log('Turbooooooooo!')
+  $('.modal').modal();
 });
 
 document.addEventListener("turbo:frame-load", function (e) {
   if ($('#datetime').length) {
     MaterialDateTimePicker.create($('#datetime'));
   }
+  $('.modal').modal();
   
 
   // var BatchsmartScanFieldPlanWorkorder = document.getElementById("smart-scan");

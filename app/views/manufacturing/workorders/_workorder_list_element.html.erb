@@ -20,6 +20,11 @@
            <%= formatted_number(workorder.produced_quantity) %> / <%= formatted_number(workorder.quantity) %> 
         </div>
 
+        <!-- Operation -->
+        <div class="text-sm text-gray-600 md:w-48 flex-initial">
+          <%= workorder.current_operation&.name %>  
+        </div>
+
         <!-- Due date -->
         <div class="text-sm text-gray-600 w-full md:w-24">
             <%= workorder.duedate.strftime("%B %d, %Y") if workorder.duedate.present? %>
