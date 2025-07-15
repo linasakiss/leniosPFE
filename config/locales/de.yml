@@ -2251,42 +2251,41 @@ de:
         notice: Ziel wurde erfolgreich bearbeitet
     manufacturing:
       areas:
-        area_machine:
+        availability_chart:
           availability: Verfügbarkeit
           availability_machine: Verfügbarkeit pro Maschines / Bereich (in %)
           no_availability_data: Keine Daten
-          no_data: Keine Daten
-          no_occupency_data: Keine Belegungsdaten
-          no_performance_data: Keine Daten
-          no_quality_data: Keine Daten
-          non_conform_qualities: Nicht konforme Qualitäten
-          non_conform_qualities_machine: Nicht konforme Qualitäten pro Maschine / Bereich (in %)
-          non_conform_target: Ziel der Nichtkonformität
-          occupency: Belegung
-          occupency_machine: Betrieb nach Maschinen / Zone (in %)
-          oee: OEE
-          oee_ooe_machine: OEE & OOE pro Maschines / Bereich (in %)
-          oee_target: OEE-Ziel
-          ooe: OOE
-          ooe_target: OOE-Ziel
-          performance: Leistung
-          performance_machine: Leistung pro Maschines / Bereich (in %)
-          quality: Qualität
-          quality_machine: Qualität pro Maschines / Bereich (in %)
-        downtime_chart:
-          downtime_by_issue: Ausfallzeitenprobleme nach Maschine
-          duration_hours: Ausfallzeit in Stunden
-          machine: Maschine
-          no_downtime_data: Keine Ausfallzeitdaten
         downtime_chart_by_category:
           downtime_by_category: Ausfallzeiten nach Kategorie
         downtime_chart_by_issue:
           downtime_by_issue: Ausfallzeiten nach Problem
-          duration_hours: Ausfallzeit in Stunden
-          machine: Maschine
           no_downtime_data: Keine Ausfallzeitdaten
         index:
           no_area: Kein Gebiet verfügbar
+        non_conform_qualities_chart:
+          no_data: Keine Daten verfügbar
+          non_conform_qualities: Qualitätsabweichungen
+          non_conform_qualities_machine: Qualitätsabweichungen pro Maschine / Bereich (in %)
+          non_conform_target: Zielwert für Abweichungen
+        occupency_chart:
+          no_occupency_data: Keine Belegungsdaten verfügbar
+          occupency: Belegung
+          occupency_machine: Belegung pro Maschine / Bereich (in %)
+        oee_ooe_chart:
+          no_data: Keine Daten verfügbar
+          oee: GAE (Gesamtanlageneffektivität)
+          oee_ooe_machine: GAE & OOE pro Maschine / Bereich (in %)
+          oee_target: Zielwert GAE
+          ooe: OOE (Overall Operational Efficiency)
+          ooe_target: Zielwert OOE
+        performance_chart:
+          no_performance_data: Keine Leistungsdaten verfügbar
+          performance: Leistung
+          performance_machine: Leistung pro Maschine / Bereich (in %)
+        quality_chart:
+          no_quality_data: Keine Qualitätsdaten verfügbar
+          quality: Qualität
+          quality_machine: Qualität pro Maschine / Bereich (in %)
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energieverbrauch von

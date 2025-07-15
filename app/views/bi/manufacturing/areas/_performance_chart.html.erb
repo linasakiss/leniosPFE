@@ -1,0 +1,11 @@
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.performance_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.performance'), data: @machine_performances.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#27ae60"], messages: { empty: t('.no_performance_data').html_safe }, download: { filename: t('.performance_machine') } %>
+  </div>
+</div>

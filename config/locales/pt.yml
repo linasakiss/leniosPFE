@@ -2251,42 +2251,41 @@ pt:
         notice: Objetivo atualizado com sucesso
     manufacturing:
       areas:
-        area_machine:
+        availability_chart:
           availability: Disponibilidade
           availability_machine: Disponibilidade or Máquinas / Área (em %)
           no_availability_data: Sem dados
-          no_data: Sem dados
-          no_occupency_data: Não há dados de ocupação
-          no_performance_data: Sem dados
-          no_quality_data: Sem dados
-          non_conform_qualities: Qualidades não conformes
-          non_conform_qualities_machine: Qualidades não conformes por máquina / área (em %)
-          non_conform_target: Meta de não conformidade
-          occupency: Ocupação
-          occupency_machine: Exploração por Máquinas / Zona (em %)
-          oee: OEE
-          oee_ooe_machine: OEE e OOE por Máquinas / Área (em %)
-          oee_target: Meta de OEE
-          ooe: OOE
-          ooe_target: Meta de OOE
-          performance: atuação
-          performance_machine: atuação or Máquinas / Área (em %)
-          quality: Qualidade
-          quality_machine: Qualidade or Máquinas / Área (em %)
-        downtime_chart:
-          downtime_by_issue: Problemas de tempo de inatividade da máquina
-          duration_hours: Duração horas
-          machine: Máquina
-          no_downtime_data: Sem dados de tempo de inatividade
         downtime_chart_by_category:
           downtime_by_category: Tempo de inatividade por categoria
         downtime_chart_by_issue:
           downtime_by_issue: Tempo de inatividade por problema
-          duration_hours: Duração horas
-          machine: Máquina
           no_downtime_data: Sem dados de tempo de inatividade
         index:
           no_area: Nenhuma área
+        non_conform_qualities_chart:
+          no_data: Sem dados
+          non_conform_qualities: Não conformidades de qualidade
+          non_conform_qualities_machine: Não conformidades por máquina / área (em %)
+          non_conform_target: Meta de não conformidade
+        occupency_chart:
+          no_occupency_data: Sem dados de ocupação
+          occupency: Ocupação
+          occupency_machine: Ocupação por máquina / área (em %)
+        oee_ooe_chart:
+          no_data: Sem dados
+          oee: OEE
+          oee_ooe_machine: OEE & OOE por máquina / área (em %)
+          oee_target: Meta de OEE
+          ooe: OOE
+          ooe_target: Meta de OOE
+        performance_chart:
+          no_performance_data: Sem dados de desempenho
+          performance: Desempenho
+          performance_machine: Desempenho por máquina / área (em %)
+        quality_chart:
+          no_quality_data: Sem dados de qualidade
+          quality: Qualidade
+          quality_machine: Qualidade por máquina / área (em %)
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consumo de energia de

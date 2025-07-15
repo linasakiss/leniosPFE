@@ -22,8 +22,6 @@
   <div class="panel-body">
     <%= column_chart chart_data,
     stacked: false,
-    xtitle: t('.machine'),
-    ytitle: t('.duration_hours'),
     suffix: "h",
     download: { filename: t('.downtime_by_issue') },
     messages: { empty: t('.no_downtime_data') } %>

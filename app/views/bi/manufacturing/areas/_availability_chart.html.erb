@@ -1,0 +1,11 @@
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.availability_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.availability'), data: @machine_availabilities.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#29066b"], messages: { empty: t('.no_availability_data').html_safe }, download: { filename: t('.availability_machine') } %>
+  </div>
+</div>

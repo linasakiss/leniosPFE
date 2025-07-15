@@ -1,0 +1,14 @@
+<% unless @machine_non_conform_qualities_rate.values.all? { |v| v[:target].to_f.zero? } %>
+  <div class="panel mt-3">
+    <div class="panel-heading">
+      <h4><%= t('.non_conform_qualities_machine') %></h4>
+    </div>
+
+    <div class="panel-body">
+      <%= column_chart [
+        { name: t('.non_conform_qualities'), data: @machine_non_conform_qualities_rate.map { |name, valeur| [name, valeur[:value]] }, type: "column", color: "#f89ac0" },
+        { name: t('.non_conform_target'), data: @machine_non_conform_qualities_rate.map { |name, target| [name, target[:target]] }, color: "#6b5b95", library: { type: 'line', borderWidth: 4 } }
+      ], suffix: "%", stacked: false, messages: { empty: t('.no_data').html_safe }, download: { filename: t('.non_conform_qualities_machine') } %>
+    </div>
+  </div>
+<% end %>

@@ -2251,42 +2251,41 @@ fr:
         notice: Objectif mis à jour avec succés
     manufacturing:
       areas:
-        area_machine:
+        availability_chart:
           availability: Disponibilité
           availability_machine: Disponibilité par Machines / Zone (en %)
           no_availability_data: Pas de données
-          no_data: Pas de données
-          no_occupency_data: Pas de données
-          no_performance_data: Pas de données
-          no_quality_data: Pas de données
-          non_conform_qualities: Qualités non conformes
-          non_conform_qualities_machine: Qualités non conformes par machine / zone (en %)
-          non_conform_target: Objectif de non-conformité
-          occupency: Exploitation
-          occupency_machine: Exploitation par Machines / Zone (en %)
-          oee: TRS
-          oee_ooe_machine: TRS & TRG par Machines / Zone (en %)
-          oee_target: Objectif TRS
-          ooe: TRG
-          ooe_target: Objectif TRG
-          performance: Performance
-          performance_machine: Performance par Machines / Zone (en %)
-          quality: Qualité
-          quality_machine: Qualité machine par Machines / Zone (en %)
-        downtime_chart:
-          downtime_by_issue: Types d'arrêts par machine
-          duration_hours: Durée heures
-          machine: Machine
-          no_downtime_data: Aucune donnée de temps d'arrêt
         downtime_chart_by_category:
           downtime_by_category: Temps d'arrêt par catégorie
         downtime_chart_by_issue:
           downtime_by_issue: Temps d'arrêt par problème
-          duration_hours: Durée heures
-          machine: Machine
           no_downtime_data: Aucune donnée de temps d'arrêt
         index:
           no_area: Aucune zone disponible
+        non_conform_qualities_chart:
+          no_data: Pas de données
+          non_conform_qualities: Non-conformités qualité
+          non_conform_qualities_machine: Non-conformités qualité par machine / zone (en %)
+          non_conform_target: Objectif de non-conformités
+        occupency_chart:
+          no_occupency_data: Pas de données
+          occupency: Occupation
+          occupency_machine: Occupation par machine / zone (en %)
+        oee_ooe_chart:
+          no_data: Pas de données
+          oee: TRG (Taux de Rendement Global)
+          oee_ooe_machine: TRG & TRE par machine / zone (en %)
+          oee_target: Objectif TRG
+          ooe: TRE (Taux de Rendement Économique)
+          ooe_target: Objectif TRE
+        performance_chart:
+          no_performance_data: Pas de données
+          performance: Performance
+          performance_machine: Performance par machine / zone (en %)
+        quality_chart:
+          no_quality_data: Pas de données
+          quality: Qualité
+          quality_machine: Qualité par machine / zone (en %)
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consommation d'énergie de

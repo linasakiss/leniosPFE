@@ -2251,42 +2251,41 @@ en:
         notice: Objective updated successfully
     manufacturing:
       areas:
-        area_machine:
+        availability_chart:
           availability: Availability
           availability_machine: Availability per Machines / Area (in %)
           no_availability_data: No availability data
+        downtime_chart_by_category:
+          downtime_by_category: Downtime by category
+        downtime_chart_by_issue:
+          downtime_by_issue: Downtime by issue
+          no_downtime_data: No downtime data
+        index:
+          no_area: No area available to display
+        non_conform_qualities_chart:
           no_data: No data
+          non_conform_qualities: Non conformities Quality
+          non_conform_qualities_machine: Non conformities Quality per Machines / Area (in %)
+          non_conform_target: Non conformities target
+        occupency_chart:
           no_occupency_data: No occupency data
-          no_performance_data: No performance data
-          no_quality_data: No quality data
-          non_conform_qualities: No conformities Quality
-          non_conform_qualities_machine: No conformities Quality per Machines / Area (in %)
-          non_conform_target: No conformities target
           occupency: Occupency
           occupency_machine: Occupency per Machines / Area (in %)
+        oee_ooe_chart:
+          no_data: No data
           oee: OEE
           oee_ooe_machine: OEE & OOE per Machines / Area (in %)
           oee_target: OEE target
           ooe: OOE
           ooe_target: OOE target
+        performance_chart:
+          no_performance_data: No performance data
           performance: Performance
           performance_machine: Performance per Machines / Area (in %)
+        quality_chart:
+          no_quality_data: No quality data
           quality: Quality
           quality_machine: Quality per Machines / Area (in %)
-        downtime_chart:
-          downtime_by_issue: Downtime issues by machine
-          duration_hours: Duration hours
-          machine: Machine
-          no_downtime_data: No downtime data
-        downtime_chart_by_category:
-          downtime_by_category: Downtime by category
-        downtime_chart_by_issue:
-          downtime_by_issue: Downtime by issue
-          duration_hours: Duration hours
-          machine: Machine
-          no_downtime_data: No downtime data
-        index:
-          no_area: No area available to display
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energy Consumption of
