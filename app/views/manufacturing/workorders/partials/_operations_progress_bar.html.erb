@@ -2,8 +2,8 @@
 	<div class="flex pb-3">
 		<% bom = workorder.bom || workorder.product.default_bom %>
 		<% if bom%>
-		<% operations ||= workorder.current_operation.neighbor_operations %>
-			<% operations&.where.not(operation_type: "quality_control").reverse&.each do |operation| %>
+		<% operations ||= workorder.current_operation&.neighbor_operations %>
+			<% operations&.where&.not(operation_type: "quality_control")&.reverse&.each do |operation| %>
 				<div class="w-1/3 align-center items-center align-middle content-center flex">
 					<div class="w-full bg-gray-200 rounded items-center align-middle align-center ">
 						<div class="bg-<%= workorder_status_to_color(workorder.status) %>-500 dark:bg-<%= workorder_status_to_color(workorder.status) %>-500 text-xs leading-none py-1 text-center text-grey-darkest rounded " style="width: <%= workorder.produced_operations.fetch(operation.id.to_s, 0).percent_of(workorder.quantity) %>%"></div>
@@ -45,7 +45,7 @@
 		<% if bom %>
 			<table style="width: 100%; text-align: center;">
 			<tr>
-				<% operations&.where.not(operation_type: "quality_control").reverse&.each do |operation| %>
+				<% operations&.where&.not(operation_type: "quality_control")&.reverse&.each do |operation| %>
 				<td>
 					<% if operation.id == workorder.current_operation_id %>
 					<strong><%= operation.name %></strong>
