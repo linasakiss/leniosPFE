@@ -3199,7 +3199,7 @@ en:
         date_time: Date time
         last_increment_by: Last increment by
         needed_material: Necessary items
-        no_previous_increment: No previous increment
+        no_previous_increment: No previous production
         packaging_quantity: Packaging quantity
         quantity_produced: Quantity produced
         remaining_quantity_alert: Remaining quantity alert

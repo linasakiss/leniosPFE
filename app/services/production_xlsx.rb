@@ -7,7 +7,7 @@ class ProductionXlsx
 
   def generate
     SpreadsheetArchitect.to_xlsx(
-      headers: [], # We define headers manually in the data
+      headers: [],
       data: full_data
     )
   end

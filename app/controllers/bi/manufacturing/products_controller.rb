@@ -131,6 +131,45 @@ module Bi
                   disposition: 'inline'
       end
 
+      def finished_products_xlsx
+        productions = Production.joins(:product).where(products: { is_final_product: true }).filtred_params(params)
+        sub_productions = SubProduction.joins(:product).where(products: { is_final_product: true }).filtred_params(params)
+
+        productions_product_quantities = productions.group('products.name', 'products.reference').sum(:quantity)
+        sub_productions_product_quantities = sub_productions.group('products.name', 'products.reference').sum(:quantity)
+        product_quantities = productions_product_quantities.merge(sub_productions_product_quantities) { |_key, a, b| a + b }
+
+        productions_product_durations = productions.group('products.name').sum(:duration)
+        sub_productions_duration = sub_productions.each_with_object(Hash.new(0)) { |sub, acc| acc[sub.product.name] += sub.duration }
+        product_durations = productions_product_durations.merge(sub_productions_duration) { |_key, a, b| a + b }
+
+        product_quantities_percentage = hash_to_percentage(product_quantities)
+
+        total_qty = product_quantities.values.sum
+        total_duration = product_durations.values.sum
+
+        xlsx = FinishedProductsXlsx.new(
+          data: {
+            product_quantities: product_quantities,
+            product_durations: product_durations,
+            product_quantities_percentage: product_quantities_percentage
+          },
+          period: {
+            since: params[:since],
+            till: params[:till]
+          },
+          totals: {
+            qty: total_qty,
+            duration: total_duration
+          }
+        )
+
+        send_data xlsx.generate,
+                  filename: "finished_products_report_#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.xlsx",
+                  type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                  disposition: 'attachment'
+      end
+
       private
 
       def query_compared_period(is_final_product)

@@ -4,7 +4,12 @@
   <%= bc_link t('backend.breadcrumb.products.index') %>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_products_path, pdf_path: finished_products_pdf_bi_manufacturing_products_path(format: "pdf", since: params[:since], till: params[:till]), compare_feature: true %>
+<%= render 'bi/manufacturing/shared/navigation',
+  search_path: bi_manufacturing_products_path,
+  xlsx_export_path: finished_products_xlsx_bi_manufacturing_products_path(format: :xlsx, since: params[:since], till: params[:till]),
+  pdf_path: finished_products_pdf_bi_manufacturing_products_path(format: :pdf, since: params[:since], till: params[:till]),
+  compare_feature: true %>
+
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:user_id].present? || params[:machine_id].present? || params[:id].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :machine_id, :user_id, :id ) %>

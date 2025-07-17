@@ -491,6 +491,7 @@ Rails.application.routes.draw do
             get :finished_products_pdf
             get :semi_finished_products_pdf
             get :semi_finished_products_xlsx
+            get :finished_products_xlsx
           end
         end
         resources :machines, only: [:index] do

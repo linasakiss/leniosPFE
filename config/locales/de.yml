@@ -3199,7 +3199,7 @@ de:
         date_time: Datum/Uhrzeit
         last_increment_by: Letzte Erhöhung um
         needed_material: Benötigtes Material
-        no_previous_increment: Keine vorherige Erhöhung
+        no_previous_increment: Keine vorherige Produktion
         packaging_quantity: Verpackungsmenge
         quantity_produced: Produzierte Menge
         remaining_quantity_alert: Meldung der RestmengeMeldung der Restmenge

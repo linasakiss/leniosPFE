@@ -3199,7 +3199,7 @@ pt:
         date_time: Data e hora
         last_increment_by: Último incremento em
         needed_material: Itens necessários
-        no_previous_increment: Nenhum incremento anterior
+        no_previous_increment: Nenhuma produção anterior
         packaging_quantity: Quantidade da embalagem
         quantity_produced: Quantidade produzida
         remaining_quantity_alert: Alerta de quantidade restante
