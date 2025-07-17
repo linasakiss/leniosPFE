@@ -505,6 +505,7 @@ Rails.application.routes.draw do
           get 'charts', on: :collection, to: 'operator_allocations#charts', as: :charts
           get 'operator_allocation/:operator_id', on: :collection, to: 'operator_allocations#operator_allocation', as: :operator_allocation
           get 'pdf', on: :collection, to: 'operator_allocations#pdf', as: :pdf
+          get 'export_xlsx', on: :collection, to: 'operator_allocations#export_xlsx', as: :export_xlsx
         end
         resources :operations, only: [:index] do
           collection do
@@ -521,6 +522,7 @@ Rails.application.routes.draw do
         resources :product_categories, only: [:index] do
           collection do
             get :generate_pdf
+            get :generate_xlsx
           end
         end
         resources :areas, path: 'area_charts', only: [:index], as: :area_chart
@@ -544,6 +546,7 @@ Rails.application.routes.draw do
         resources :quality, only: [:index] do
           collection do
             get :generate_pdf
+            get :export_xlsx
             get :criteria
             get :defect_quality_checks
           end
