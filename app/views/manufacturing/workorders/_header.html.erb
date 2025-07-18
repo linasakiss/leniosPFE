@@ -1,13 +1,11 @@
-<thead>
-  <tr>
-    <th class="pr-24 md:w-56"><%= t('activerecord.attributes.workorder.number') %></th>
-    <th class="pr-20 md:pl-16"><%= t('activerecord.attributes.workorder.product') %></th>
-    <th class="md:w-32 md:pl-24"><%= t('activerecord.attributes.workorder.quantity') %></th>
-    <th class="md:w-32 md:pl-24"><%= t('activerecord.attributes.workorder.operation') %></th>
-    <th class="md:w-32 md:pl-40"><%= t('activerecord.attributes.workorder.duedate') %></th>
-    <th class="md:w-36 md:pl-28"> <%= t('activerecord.attributes.workorder.machine') %></th>
-    <th class="md:w-28 md:pl-32"><%= t('activerecord.attributes.workorder.status') %></th>
-    <th class="md:pl-10"><%= t('activerecord.attributes.workorder.actions') %></th>
-    <th class="md:pl-10"><%= t('activerecord.attributes.workorder.operator_view') %></th>
-  </tr>
-</thead>
+<div class="grid grid-cols-12 gap-2 bg-gray-100 text-gray-700 py-3 px-4 rounded-t-lg">
+  <div class="col-span-1 font-medium"><%= t('activerecord.attributes.workorder.number') %></div>
+  <div class="col-span-2 font-medium"><%= t('activerecord.attributes.workorder.product') %></div>
+  <div class="col-span-1 font-medium"><%= t('activerecord.attributes.workorder.quantity') %></div>
+  <div class="col-span-2 font-medium"><%= t('activerecord.attributes.workorder.operation') %></div>
+  <div class="col-span-1 font-medium"><%= t('activerecord.attributes.workorder.duedate') %></div>
+  <div class="col-span-1 font-medium"><%= t('activerecord.attributes.workorder.machine') %></div>
+  <div class="col-span-1 font-medium"><%= t('activerecord.attributes.workorder.status') %></div>
+  <div class="col-span-1 font-medium"><%= t('activerecord.attributes.workorder.actions') %></div>
+  <div class="col-span-1 font-medium"><%= t('activerecord.attributes.workorder.operator_view') %></div>
+</div>

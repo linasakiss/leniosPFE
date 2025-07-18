@@ -29,6 +29,7 @@ module Ordering
     end
 
     def board
+      @orders = orders.includes(:customer).filtred_params(params).order(id: :desc).paginate(page: params[:page], per_page: 100)
       @stock_orders = orders.includes(:customer, :productions, :portal_order, :ordered_by).order(sort: :asc).where(step: 'stocked')
     end
 
