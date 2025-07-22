@@ -128,7 +128,7 @@ module Backend
       @transaction.transactorable = @transactorable
       @transaction.date = Time.zone.now if transaction_params[:date].blank?
       return redirect_to @warehouse, alert: t('.alert') if @transaction.product.blank?
-
+    
       if @transaction.transaction_type == 'in'
         if @transaction.batch
           CustomPropertyDecorator.new(@transaction.batch)
@@ -140,11 +140,19 @@ module Backend
       else
         @transaction.batch_id = params[:transaction][:batch_id]
       end
-
+    
+      if @transaction.batch&.quality_check_validated == false
+        return redirect_to @warehouse, alert: t('.batch_failed_quality_check')
+      end
+    
       Transaction.transaction do
         if @transaction.save
           update_destination_warehouse if params[:destination_warehouse_id]
-          @transaction.batch&.batch_group ? (redirect_to @transaction.batch&.batch_group, notice: t('.created')) : redirect_back(fallback_location: @warehouse, notice: t('.created'))
+          if @transaction.batch&.batch_group
+            redirect_to @transaction.batch.batch_group, notice: t('.created')
+          else
+            redirect_back fallback_location: @warehouse, notice: t('.created')
+          end
         else
           redirect_to @warehouse, alert: t('.alert_unknown')
         end

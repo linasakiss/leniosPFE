@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_06_16_162853) do
+ActiveRecord::Schema.define(version: 2025_07_22_075347) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -195,6 +195,8 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
     t.datetime "created_at", precision: 6
     t.datetime "updated_at", precision: 6
     t.float "unit_price"
+    t.datetime "next_quality_check_date"
+    t.boolean "quality_check_validated"
     t.index ["batch_group_id"], name: "index_batches_on_batch_group_id"
     t.index ["foreign_number"], name: "index_batches_on_foreign_number"
     t.index ["number"], name: "index_batches_on_number", unique: true
@@ -522,6 +524,7 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "flow_parameters", default: "{}", null: false
+    t.jsonb "connection_features", default: {}, null: false
     t.index ["id", "type"], name: "index_integrations_on_id_and_type"
   end
 
@@ -552,6 +555,7 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "comment"
+    t.string "reference"
     t.index ["inventory_id"], name: "index_inventory_items_on_inventory_id"
     t.index ["product_id"], name: "index_inventory_items_on_product_id"
   end
@@ -1330,8 +1334,11 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
     t.string "code"
     t.string "reference"
     t.integer "warehouses_products_count", default: 0
+    t.integer "foreign_id"
+    t.jsonb "picking_type_mapping", default: {}
     t.index ["code"], name: "index_warehouses_on_code"
     t.index ["company_id"], name: "index_warehouses_on_company_id"
+    t.index ["foreign_id"], name: "index_warehouses_on_foreign_id", unique: true
     t.index ["parent_id"], name: "index_warehouses_on_parent_id"
     t.index ["reference"], name: "index_warehouses_on_reference"
     t.index ["uuid"], name: "index_warehouses_on_uuid", unique: true
