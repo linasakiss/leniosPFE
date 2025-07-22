@@ -1,7 +1,7 @@
 <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
   <div class="col s4 left-align">
       <%= waste_fields.label :product %>
-      <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
+      <%= waste_fields.collection_select :product_id, @production.product&.components, :id, :name, disabled: true %>
       <%= waste_fields.hidden_field :product_id %>
   </div>
   <% if waste_fields.object.wastable %>

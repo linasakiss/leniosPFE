@@ -376,7 +376,7 @@ module Manufacturing
       bom ||= selected_bom
       return unless bom
 
-      bom.associations.where('wastable = true OR scrapable = true OR reusable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable, reusable: association.reusable) }
+      bom.associations.where('wastable = true OR scrapable = true OR reusable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable) }
       bom.associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
     end
 

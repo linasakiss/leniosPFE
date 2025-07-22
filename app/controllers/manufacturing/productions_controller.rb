@@ -197,7 +197,7 @@ module Manufacturing
       return unless bom
 
       @production.wastes = bom&.associations&.where('wastable = true OR scrapable = true OR reusable = true')&.map do |association|
-        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable, reusable: association.reusable)
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable)
       end
 
       return if @product.blank?
@@ -210,7 +210,7 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(Production.new)
       product = Product.find(params[:product_id])
       @production.wastes = product.final_product_associations.where('wastable = true OR scrapable = true OR reusable = true').map do |association|
-        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable, reusable: association.reusable)
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable)
       end
       respond_to do |format|
         format.turbo_stream
@@ -243,7 +243,7 @@ module Manufacturing
       @boms = product.boms
 
       @production.wastes = bom.associations.where('wastable = true OR scrapable = true OR reusable = true').map do |association|
-        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable, reusable: association.reusable)
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable)
       end
       # @production.wastes.destroy if bom.associations.where('wastable = true OR scrapable = true').blank? if we change the prodct and the old product boms has wastable associations and there are not removed from the from when changing the product
     end
