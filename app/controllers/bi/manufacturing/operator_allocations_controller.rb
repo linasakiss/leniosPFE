@@ -30,6 +30,98 @@ module Bi
         end
       end
 
+      def pdf
+        filtered_operator_allocations = OperatorAllocation.filtered_params(params)
+
+        machines_with_allocations = Machine.undeleted_machine
+                                           .includes(:area, operator_allocations_machines: { operator_allocation: :operator })
+                                           .where(operator_allocations: { id: filtered_operator_allocations })
+                                           .group_by(&:area)
+                                           .transform_values do |machines|
+          machines.map do |machine|
+            machine_data = {
+              machine: machine,
+              operator_allocations: machine.operator_allocations_machines.map do |oam|
+                allocation = oam.operator_allocation
+                {
+                  operator: allocation.operator,
+                  total_duration: allocation.duration || 0,
+                  absent_duration: allocation.absent ? allocation.duration || 0 : 0
+                }
+              end
+            }
+
+            grouped_allocations = machine_data[:operator_allocations].group_by { |data| data[:operator] }
+            machine_data[:operator_allocations] = grouped_allocations.transform_values do |allocations|
+              {
+                total_duration: allocations.sum { |a| a[:total_duration] },
+                absent_duration: allocations.sum { |a| a[:absent_duration] }
+              }
+            end
+            machine_data
+          end
+        end
+
+        @current_company = Company.first # or current_user.company
+
+        pdf = OperatorsPdf.new(machines_with_allocations, view_context, @current_company)
+
+        filename = "#{[
+          @current_company&.name&.parameterize,
+          'operator_allocations',
+          ("from-#{params[:since]}" if params[:since].present?),
+          ("to-#{params[:till]}" if params[:till].present?)
+        ].compact.join('_')}.pdf"
+
+        send_data pdf.render, filename: filename, type: 'application/pdf', disposition: 'inline'
+      end
+
+      def export_xlsx
+        filtered_operator_allocations = OperatorAllocation.filtered_params(params)
+
+        machines_with_allocations = Machine.undeleted_machine
+                                           .includes(:area, operator_allocations_machines: { operator_allocation: :operator })
+                                           .where(operator_allocations: { id: filtered_operator_allocations })
+                                           .group_by(&:area)
+                                           .transform_values do |machines|
+          machines.map do |machine|
+            machine_data = {
+              machine: machine,
+              operator_allocations: machine.operator_allocations_machines.map do |oam|
+                allocation = oam.operator_allocation
+                {
+                  operator: allocation.operator,
+                  total_duration: allocation.duration || 0,
+                  absent_duration: allocation.absent ? allocation.duration || 0 : 0
+                }
+              end
+            }
+
+            grouped_allocations = machine_data[:operator_allocations].group_by { |data| data[:operator] }
+            machine_data[:operator_allocations] = grouped_allocations.transform_values do |allocations|
+              {
+                total_duration: allocations.sum { |a| a[:total_duration] },
+                absent_duration: allocations.sum { |a| a[:absent_duration] }
+              }
+            end
+            machine_data
+          end
+        end
+
+        @current_company = Company.first # or current_user.company
+
+        xlsx = OperatorsXlsx.new(machines_with_allocations, @current_company)
+
+        filename = "#{[
+          @current_company&.name&.parameterize,
+          'operator_allocations',
+          ("from-#{params[:since]}" if params[:since].present?),
+          ("to-#{params[:till]}" if params[:till].present?)
+        ].compact.join('_')}.xlsx"
+
+        send_data xlsx.generate, filename: filename, type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', disposition: 'attachment'
+      end
+
       def operator_allocation
         @operator = Operator.where(operators: { deleted: false }).find(params[:operator_id])
         @allocations = OperatorAllocation.includes(:operator_allocations_machines, :operator).where(operator_allocations_machines: { machine_id: params[:machine_id] }).where(operator_id: @operator.id).references(:operator_allocations_machines).filtered_params(params).order(from: :desc).paginate(page: params[:page], per_page: 5)

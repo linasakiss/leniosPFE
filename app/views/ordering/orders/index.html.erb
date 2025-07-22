@@ -9,13 +9,15 @@
     <div class="print:hidden">
       <%= render 'partials/subnav_link', path: '#', text: t('.filter'), icon_key: 'filter_list', class_name: 'filter-icon' %>
     </div>
+    <div class="action-box">
+      <%= link_to icon('assignment'), mrp_aps_path(workorder_ids: @orders.where(step: 'pending').flat_map(&:workorder_ids).compact, page_param: 'orders_path'), class: 'btn-floating bg-amber-400 tooltipped', "data-tooltip": t('mrp_for_pending_orders'), "data-position": "top" %>
+    </div>
     <div class="center-align print:hidden flex">
       <%= render 'partials/subnav_link', path: new_order_path, text: t('.add_order'), icon_key: 'add_circle_outline' %>
       <%= render 'partials/subnav_link', path: deleted_orders_orders_path(@id), text: t('.destroyed_order'), icon_key: 'delete' %>
     </div>
     <%= render 'partials/subnav_link', path: new_orders_import_path, text: t('.import_orders'), icon_key: 'download' %>
 <% end %>
-
 <div class="row filters <%= 'hide' if params.keys.count < 3 %>">
       <!-- Order Type Filter -->
   <a class='dropdown-trigger btn' href='#' data-target='dropdown1'>

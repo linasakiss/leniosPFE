@@ -14,8 +14,7 @@
 <div class="row panel">
   <div class="col s12">
     <ul class="tabs">
-      <li class="tab col s6"><a class="active" href="#avaialable_batch_groups"><%= t('.available_batch_group') %> <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800">total <%= @batch_groups.count %></span></a> </li>
-      <li class="tab col s6"><a href="#unavaialable_batch_groups"><%= t('.unavailable_batch_group') %> <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800">total <%= @unavailable_batch_groups.count %></span></a></li>
+      <li class="tab col s12"><a class="active" href="#avaialable_batch_groups"><%= t('.available_batch_group') %> <span class="bg-blue-100 text-blue-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded dark:bg-blue-200 dark:text-blue-800">total <%= @batch_groups.count %></span></a> </li>
     </ul>
   </div>
   <div id="avaialable_batch_groups" class="col s12">
@@ -55,35 +54,6 @@
           </tbody>
         </table>
         <div class="row align center"><%= will_paginate @batch_groups %> </div>
-      </div>
-    </div>
-  </div>
-  <div id="unavaialable_batch_groups" class="col s12">
-    <div class="panel">
-      <div class="panel-body">
-        <table class="highlight responsive-table">
-          <thead>
-            <tr>
-              <% if @current_company.batch_group.blank? %>
-                <th><%= t('activerecord.attributes.batch_group.number') %></th>
-              <% else %>
-                <th><%= @current_company.batch_group %><th>
-              <% end %>
-              <th><%= t('activerecord.attributes.batch_group.product') %></th>
-              <th><%= t('activerecord.attributes.batch_group.quantity') %></th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @unavailable_batch_groups.each do |batch_group| %>
-                <tr>
-                  <td><%= link_to batch_group.number, batch_group %></td>
-                  <td><%= batch_group.product.name %></td>
-                  <td><%= formatted_number batch_group.quantity %></td>
-                </tr>
-              <% end %>
-          </tbody>
-        </table>
-        <div class="row align center"><%= will_paginate @unavailable_batch_groups %> </div>
       </div>
     </div>
   </div>

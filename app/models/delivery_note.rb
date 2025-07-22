@@ -12,8 +12,13 @@ class DeliveryNote < ApplicationRecord
 
   validates :number, uniqueness: true
 
+  after_commit :callback_update_order_step, on: %i[create update]
   after_commit :check_date, on: :create
   after_commit :assign_number, on: :create
+
+  def current_company
+    Company.find_by(subdomain: Apartment::Tenant.current)
+  end
 
   def assign_number
     self.number = self.class.find_number if number.blank?
@@ -33,6 +38,13 @@ class DeliveryNote < ApplicationRecord
 
   def self.find_number
     DeliveryNote.maximum(:number).to_i + 1
+  end
+
+  def callback_update_order_step
+    return unless order
+    return unless current_company.order_step_sync_based_on_workorder_status
+
+    order.workorders.first&.update_order_step
   end
 
   def self.filtred_params(params)

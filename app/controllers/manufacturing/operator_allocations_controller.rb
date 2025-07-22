@@ -46,6 +46,7 @@ module Manufacturing
       if @operator_allocation.update(operator_allocation_params)
         @operator_allocation.from = @operator_allocation.from_on_date(params[:operator_allocation][:date])
         @operator_allocation.to = @operator_allocation.to_on_date(params[:operator_allocation][:date])
+        @operator_allocation.to = @operator_allocation.to + 1.day if (@operator_allocation.to - @operator_allocation.from).negative?
         @operator_allocation.save
         redirect_to operator_allocations_path(shift_id: @operator_allocation.shift_id, area_id: (@operator_allocation.area_id || params[:operator_allocation][:area_id]), date: params[:operator_allocation][:date])
       else

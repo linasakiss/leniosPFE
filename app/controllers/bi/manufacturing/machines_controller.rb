@@ -20,6 +20,39 @@ module Bi
         query_compared_period
       end
 
+      def machines_pdf
+        # Initialize the same data as in `index`
+        @machines = Machine.undeleted_machine.includes(:downtimes, :productions)
+        @machines_products_quantity = {}
+        @machines_products_duration = {}
+        @machines_products_labor_time = {}
+        @machines_productions_quantity = {}
+        @machine_downtimes = {}
+
+        @machines.each do |machine|
+          load_machine_production_data(machine, params, :normal)
+        end
+
+        @machines_productions_quantity_percentage = hash_to_percentage(@machines_productions_quantity)
+        @allocated_operators_duration = OperatorAllocation.where(absent: false).filtered_params(params).sum(:duration)
+
+        # Now pass everything to the PDF
+        pdf = MachinesPdf.new(
+          current_company: current_company,
+          machines: @machines,
+          machines_products_quantity: @machines_products_quantity,
+          machines_products_duration: @machines_products_duration,
+          machines_products_labor_time: @machines_products_labor_time,
+          machine_downtimes: @machine_downtimes,
+          machines_productions_quantity_percentage: @machines_productions_quantity_percentage,
+          allocated_operators_duration: @allocated_operators_duration,
+          since_date: params[:since],
+          till_date: params[:till]
+        )
+
+        send_data pdf.render, filename: "machines_report_#{Time.zone.now.strftime('%Y%m%d%H%M%S')}.pdf", type: 'application/pdf', disposition: 'inline'
+      end
+
       def downtimes
         @downtimes = Downtime.normal_downtime.includes(:machine, :user, :downtime_issue).where(downtime_issue_id: params[:downtime_issue_id], machine_id: params[:machine_id]).filtred_params(params)
       end

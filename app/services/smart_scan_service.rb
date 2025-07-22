@@ -23,12 +23,18 @@ class SmartScanService
   end
 
   def json?
-    return false unless @value.include?('{') && @value.include?('}')
+    return false unless @value&.include?('{') && @value&.include?('}')
 
     parsed_json
     true
   rescue JSON::ParserError
     false
+  end
+
+  def warehouse_id?
+    return false if @value.nil?
+
+    @value.is_a?(String) || @value.is_a?(Numeric)
   end
 
   def parsed_json

@@ -1,22 +1,32 @@
 module Oee
   class Calculation
-    def initialize(current_company, machine, filter_params = {}, compare = false)
+    def initialize(current_company, machine, filter_params = {}, downtimes: [], productions: [], compare: false)
       @current_company = current_company
       @machine = machine
       @filter_params = filter_params
       @compare = compare
+      @downtimes = downtimes
+      @productions = productions
     end
 
     def performance
-      @performance ||= (productions_performance_quality_rates.map { |rate| rate[0].to_f * rate[1].to_f }.sum / performance_available_time).round(2)
+      return 0.0 if performance_available_time.zero?
+
+      total = productions_performance_quality_rates.sum { |rate| rate[0].to_f * rate[1].to_f }
+      (total / performance_available_time).round(2)
     end
 
     def quality
-      @quality ||= productions_total_quantity.zero? ? 0.0 : (productions_performance_quality_rates.map { |rate| rate[2].to_f * rate[3].to_f }.sum / productions_total_quantity)
+      return 0.0 if productions_total_quantity.zero?
+
+      total = productions_performance_quality_rates.sum { |rate| rate[2].to_f * rate[3].to_f }
+      (total / productions_total_quantity).round(2)
     end
 
     def availability
-      @availability ||= ((available_time / planned_opening_time) * 100).round(2)
+      return 0.0 if planned_opening_time.zero?
+
+      ((available_time / planned_opening_time) * 100).round(2)
     end
 
     def oee
@@ -31,15 +41,20 @@ module Oee
 
     def planned_opening_time
       tot = @compare ? total_opening_time(@filter_params[:compared_since], @filter_params[:compared_till]) : total_opening_time(@filter_params[:since], @filter_params[:till])
-      tot - @machine.downtimes.planned.filtred_params(@filter_params).sum(:duration)
+
+      planned_downtimes = @downtimes.select(&:planned)
+      tot - planned_downtimes.map(&:duration).compact.sum(&:to_f)
     end
 
     def available_time
-      planned_opening_time - @machine.downtimes.unplanned_affecting_availabilty.filtred_params(@filter_params).sum { |downtime| downtime.duration * (100 - downtime.downtime_issue.rate) / 100 }
+      affecting_downtimes = @downtimes.select { |d| !d.planned? && d.downtime_issue.rate && (0..100).cover?(d.downtime_issue.rate) && d.downtime_issue.rate < 100 }
+      reduction = affecting_downtimes.sum { |d| d.duration * (100 - d.downtime_issue.rate) / 100.0 }
+      planned_opening_time - reduction
     end
 
     def performance_available_time
-      planned_opening_time - @machine.downtimes.unplanned.filtred_params(@filter_params).sum(:duration)
+      unplanned_downtimes = @downtimes.reject(&:planned)
+      planned_opening_time - unplanned_downtimes.map(&:duration).compact.sum(&:to_f)
     end
 
     def beginning_of_month?(date)
@@ -64,15 +79,11 @@ module Oee
     end
 
     def productions_performance_quality_rates
-      @productions_performance_quality_rates ||= @machine.productions.filtred_params(@filter_params).pluck(:performance, :duration, :quality, :quantity)
-    end
-
-    def productions_total_duration
-      @productions_total_duration ||= productions_performance_quality_rates.map { |rate| rate[1].to_f }.sum
+      @productions.map { |p| [p.performance, p.duration, p.quality, p.quantity] }
     end
 
     def productions_total_quantity
-      @productions_total_quantity ||= productions_performance_quality_rates.map { |rate| rate[3].to_f }.sum
+      productions_performance_quality_rates.sum { |rate| rate[3].to_f }
     end
   end
 end

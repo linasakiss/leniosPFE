@@ -1,0 +1,11 @@
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.quality_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      { name: t('.quality'), data: @machine_qualities.map { |name, value| [name, value] } }
+    ], suffix: "%", stacked: false, colors: ["#e74c3c"], messages: { empty: t('.no_quality_data').html_safe }, download: { filename: t('.quality_machine') } %>
+  </div>
+</div>

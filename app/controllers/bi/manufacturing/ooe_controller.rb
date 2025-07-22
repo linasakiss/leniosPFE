@@ -17,6 +17,13 @@ module Bi
           @areas = Area.includes(:machines).order(name: :asc)
           @machines = Machine.undeleted_machine.order(name: :asc)
         end
+        machine_ids = @machines.map(&:id)
+
+        downtimes = Downtime.where(machine_id: machine_ids).filtred_params(@filter_params)
+        productions = Production.where(machine_id: machine_ids).filtred_params(@filter_params)
+
+        downtimes_by_machine = downtimes.group_by(&:machine_id)
+        productions_by_machine = productions.group_by(&:machine_id)
 
         @machine_performances = {}
         @machine_qualities = {}
@@ -24,7 +31,7 @@ module Bi
         @machine_ooes = {}
 
         @machines.each do |machine|
-          ooe = Ooe::Calculation.new(@current_company, machine, params)
+          ooe = Ooe::Calculation.new(@current_company, machine, params, downtimes: downtimes_by_machine[machine.id] || [], productions: productions_by_machine[machine.id] || [])
           @machine_performances[machine.name] = ooe.performance
           @machine_qualities[machine.name] = ooe.quality
           @machine_availabilities[machine.name] = ooe.availability

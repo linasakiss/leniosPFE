@@ -74,6 +74,31 @@
   <% end %>    
 
   <%= render 'partials/subnav_link', path: '#', text: 'Filters', icon_key: 'filter_list', class_name: 'print:hidden filter-icon btn-small btn-secondary' %>
+  <div class="leanios-dropdown">
+    <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-blue-700 to-blue-800 rounded-lg flex items-center">
+      <i class="material-icons mr-1" style="font-size: 20px; vertical-align: middle;">file_upload</i>
+      <%= t('.export') %>
+    </div>
+      <div class="leanios-dropdown-content absolute right-6 top-10 p-2 text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg">      
+        <div class="flex flex-col gap-2">
+          <% if defined?(xlsx_export_path) && xlsx_export_path.present? %>
+            <%= link_to xlsx_export_path do %>
+              <div class='flex items-center justify-center  rounded-xl h-10 w-full bg-gradient-to-r from-blue-400 to-blue-500' href='#'>
+                XLSX
+              </div>  
+            <% end %>
+          <% end %>
+          <% if defined?(pdf_path) && pdf_path.present? %>
+            <%= link_to pdf_path, target: "_blank" do %>
+              <div class='flex items-center justify-center  rounded-xl h-10 w-full bg-gradient-to-r from-blue-400 to-blue-500'>
+                PDF
+              </div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
 <% end %>
 
 

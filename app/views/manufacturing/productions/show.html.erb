@@ -39,7 +39,12 @@
         <%= icon('file_download') %>
     </div>
   <% end %>
-
+  
+  <%= link_to generate_production_excel_production_path do %>
+    <div class='btn' style="margin-left: 10px;" title="<%= t('.export_excel') %>" href='#'>
+        <%= icon('table_chart') %>
+    </div>
+  <% end %>
 <% end %>
   <div class="panel">
     <div class="panel-heading">
@@ -340,7 +345,7 @@
   <% end %>
   </div>
 </div>
-<% if @sub_productions %>
+<% if !@sub_productions.empty? %>
   <div class="panel">
     <div class="panel-heading">
       <h4><%= t('.sub_productions') %></h4>

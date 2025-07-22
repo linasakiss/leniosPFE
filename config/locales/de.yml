@@ -191,6 +191,7 @@ de:
         machine: Produktionslinie / Maschine
         note: Notiz
         planned: Geplant?
+        reason: Grund
         user: Bediener der Maschine
       downtime_issue:
         availability_rate: Beeinflusst die Verfügbarkeit (%)
@@ -358,6 +359,7 @@ de:
         bom: Nomenklatur
         capacity: Kapazität (Anzahl / Std)
         consommation_variables: Variabler Verbrauch
+        consumed_quantity: Verbrauchte Menge
         created_at: Datum
         date: EndDatum
         defective_quantity: Menge / Gewicht (nicht konform)
@@ -379,11 +381,13 @@ de:
         performance: Leistung
         piece: Stück
         product: Artikel
+        product_category: Artikelkategorie
         productivity: Produktivität
         quality: Qualität
         quantity: Menge (konform)
         quantity_validation: Menge kann keine Bank sein & ohne Mengenformel!
         raw_product: Artikel
+        reference: Referenz
         shift: Schicht
         start_date: Datum Beginn
         total_packaging_quantity: Verpackungsmenge
@@ -394,6 +398,7 @@ de:
         unit_weight: Gewichtseinheit
         unit_weight_with_unit: Gewichtseinheit (in g)
         user: Benutzer
+        waste_quantity: Abfallmenge
         wastes: Abfall
       production_quality_check:
         conform: Konforme Menge
@@ -574,6 +579,7 @@ de:
         machine: Pro. Linie / Arbeitsstation
         name: Name
         number: Nummer
+        operation: Aktuelle Operation
         operator_view: Bedieneransicht
         planned_quantity: Menge geplannt
         produced_quantity: Menge produziert
@@ -687,12 +693,14 @@ de:
       customer: Kunde
       delivery_note: Lieferschein
       demand_line_item: Artikel bestellt
-      downtime: Ausfallzeit
+      downtime: Temps d'arrêt
       downtime_category: Kategorie der Auszeit
       downtime_issue: Art der Ausfallzeit
       function: Funktion
       goal: Ziel
       inventory: Bestandsanpassungen
+      machine:
+        one: Eine Maschine
       operator: Operator
       order: Bestellung
       portal: Portal
@@ -713,12 +721,41 @@ de:
       warehouse: Lager
       workorder: Arbeitauftrag
     pdfs:
+      categories_products_pdf:
+        legend: Stückzahl der konformen Artikel nach Kategorien (in %)
+        no_chart_data: Keine Diagrammdaten
+        no_products_in_category: Keine Produkte in dieser Kategorie
+        products_categories_percentage: Prozentsatz der Produktkategorien
+        title: Titel
       delivery_note_pdf:
         delivery_note_number: Lieferscheinnummer
         order_number: Bestellnummer
         product_designation: Artikelbezeichnung
         quantity: Menge
         total_quantity: Gesamtmenge
+      energy_pdf:
+        average_consumed_electricity: Durchschnittlich verbrauchte Elektrizität
+        average_consumed_electricity_per_piece: Durchschnittlich verbrauchte Elektrizität pro Stück
+        consumed_electricity: Verbrauchte Elektrizität
+        date: Datum
+        general_counter_energy_title: Titel des Hauptenergiezählers
+        meter_name: Zählername
+        no_data: Keine Daten für diesen Abschnitt verfügbar.
+        ratio_daily_consumed_electricity_title: Verhältnis des täglichen Stromverbrauchs
+        title: Energieverbrauchsbericht
+        total_consumed_electricity: Gesamtverbrauchte Elektrizität
+        total_produced_quantity: Gesamtproduzierte Menge
+      finished_products_pdf:
+        article_durations: Artikeldauern
+        article_quantities_percentage: Anteil der Artikelmengen (in %)
+        no_chart_data: Keine Diagrammdaten
+        no_data: Keine Daten
+        produced_products: Produzierte Artikel
+        title: Produktionsbericht
+      general:
+        generated_at: Erstellt am
+        legend: Legende
+        total: Gesamt
       inventory_pdf:
         buy_price: Kaufpreis
         comment: Comment
@@ -736,15 +773,25 @@ de:
         total_quantity: Gesamtmenge
         total_sell_price: Gesamtverkaufspreis
         warehouse_name: Lagername
+      production_cost_pdf:
+        no_chart_data: Keine Diagrammdaten
+        no_data: Keine Daten
+        period: Zeitraum
+        product_cost: Produktkosten
+        products_costs_report: Bericht über die Produktkosten
+        title: Bericht über die Produktionskosten
+        workorders_cost: Kosten der Arbeitsaufträge
       production_pdf:
         Current_operation: Aktuelle Operation
         absent: Abwesend
         batch_number: Chargennummer
+        commande: Bestellung
         consumed_articles: Verbrauchte Artikel
         details: Details
         downtime_machine_cost: Maschinenstillstandskosten
         downtimes: Stillstandszeiten
         duration: Dauer
+        end_date: Enddatum
         end_time: Endzeit
         energy_cost: Energiekosten
         hours: Stunden
@@ -778,6 +825,7 @@ de:
         responsible: Verantwortlicher
         scrap: Ausschuss
         shift: Schicht
+        start_date: Startdatum
         start_time: Startzeit
         started_at: Gestartet um
         stock_temporaire: Temporärer Bestand | N/A
@@ -797,6 +845,22 @@ de:
         wastes: Abfälle
         workorder: Arbeitsauftrag
         workorder_number: Arbeitsauftragsnummer
+      productions_list_pdf:
+        all_dates: Alle Daten
+        from: Von
+        nothing_consumed: Kein Material verbraucht
+        raw_materials: Rohstoffe
+        title: Titel
+        to: Bis
+      quality_pdf:
+        title: BI-Qualitätsbericht
+      semi_finished_pdf:
+        legend: Legende
+        no_chart_data: Keine Diagrammdaten
+        no_products: Keine Halbfertigprodukte gefunden.
+        products_quantities_percentage: Mengenanteil der Produkte
+        products_table_title: Halbfertigprodukte
+        title: Bericht über Halbfertigprodukte
       warehouse_products_pdf:
         product_name: Artikelbezeichnung
         product_reference: Artikelreferenz
@@ -808,6 +872,9 @@ de:
         warehouses_count: Anzahl der Lager
         warehouses_list: Listet Lager auf
         warehouses_overview: Übersicht Artikel Lager
+      waste_pdf:
+        no_products_in_category: Keine Produkte in dieser Kategorie
+        title: Abfallbericht
   admin:
     adminusers:
       create:
@@ -973,6 +1040,7 @@ de:
         add_default_warehouse_batch_transaction_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
         default_warehouse_reusable_waste: Standardlager für wiederverwendbare Abfälle
         default_warehouse_reusable_waste_warehouse: Wählen Sie das Standardlager aus, zu dem die wiederverwendbaren <b>Rohstoffe/Komponenten</b> automatisch hinzugefügt werden sollen
+        order_step_sync_based_on_workorder_status: Automatische Synchronisierung des Bestellstatus basierend auf dem Fertigungsauftragsstatus
         production_auto_sync_final_products_default_warehouse_id: Wählen Sie das Lager, zu denen die produzierten Artikeln hinzugefügt werden sollen.
         production_auto_sync_final_products_stock: Die <b>Fertigprodukte</b> automatisch zum Lager hinzufügen bei der Erstellung des Produktionsberichtes
         production_auto_sync_raw_material_default_warehouse_id: Wählen Sie das Lager, von denen die Rohstoffe/Komponenten abgezogen werden sollen.
@@ -1005,7 +1073,6 @@ de:
         available_batch_group: Verfügbare Chargengruppe
         confirmation_message: Sind Sie sicher ?
         deleted_batch_group: Gelöschte Chargengruppe
-        unavailable_batch_group: Nicht verfügbare Chargengruppe
       new:
         add_batch_group: Chargengruppe hinzufügen
       show:
@@ -2184,35 +2251,41 @@ de:
         notice: Ziel wurde erfolgreich bearbeitet
     manufacturing:
       areas:
-        area_machine:
+        availability_chart:
           availability: Verfügbarkeit
           availability_machine: Verfügbarkeit pro Maschines / Bereich (in %)
           no_availability_data: Keine Daten
-          no_data: Keine Daten
-          no_occupency_data: Keine Belegungsdaten
-          no_performance_data: Keine Daten
-          no_quality_data: Keine Daten
-          non_conform_qualities: Nicht konforme Qualitäten
-          non_conform_qualities_machine: Nicht konforme Qualitäten pro Maschine / Bereich (in %)
-          non_conform_target: Ziel der Nichtkonformität
-          occupency: Belegung
-          occupency_machine: Betrieb nach Maschinen / Zone (in %)
-          oee: OEE
-          oee_ooe_machine: OEE & OOE pro Maschines / Bereich (in %)
-          oee_target: OEE-Ziel
-          ooe: OOE
-          ooe_target: OOE-Ziel
-          performance: Leistung
-          performance_machine: Leistung pro Maschines / Bereich (in %)
-          quality: Qualität
-          quality_machine: Qualität pro Maschines / Bereich (in %)
-        downtime_chart:
-          downtime_by_issue: Ausfallzeit nach Problem
-          duration_hours: Ausfallzeit in Stunden
-          machine: Maschine
+        downtime_chart_by_category:
+          downtime_by_category: Ausfallzeiten nach Kategorie
+        downtime_chart_by_issue:
+          downtime_by_issue: Ausfallzeiten nach Problem
           no_downtime_data: Keine Ausfallzeitdaten
         index:
           no_area: Kein Gebiet verfügbar
+        non_conform_qualities_chart:
+          no_data: Keine Daten verfügbar
+          non_conform_qualities: Qualitätsabweichungen
+          non_conform_qualities_machine: Qualitätsabweichungen pro Maschine / Bereich (in %)
+          non_conform_target: Zielwert für Abweichungen
+        occupency_chart:
+          no_occupency_data: Keine Belegungsdaten verfügbar
+          occupency: Belegung
+          occupency_machine: Belegung pro Maschine / Bereich (in %)
+        oee_ooe_chart:
+          no_data: Keine Daten verfügbar
+          oee: GAE (Gesamtanlageneffektivität)
+          oee_ooe_machine: GAE & OOE pro Maschine / Bereich (in %)
+          oee_target: Zielwert GAE
+          ooe: OOE (Overall Operational Efficiency)
+          ooe_target: Zielwert OOE
+        performance_chart:
+          no_performance_data: Keine Leistungsdaten verfügbar
+          performance: Leistung
+          performance_machine: Leistung pro Maschine / Bereich (in %)
+        quality_chart:
+          no_quality_data: Keine Qualitätsdaten verfügbar
+          quality: Qualität
+          quality_machine: Qualität pro Maschine / Bereich (in %)
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Energieverbrauch von
@@ -2382,6 +2455,7 @@ de:
       shared:
         navigation:
           energy: Energie
+          export: Exportieren
           machine_area: Maschinen / Bereiche
           machines: Maschinen / Anlagen
           oee: OEE
@@ -3002,8 +3076,11 @@ de:
         back: Zurück
         panel_heading: Station bearbeiten
       form:
+        machine_configuration: Maschinenkonfiguration
+        machine_performance_settings: Maschinenleistungsparameter
         non_conformity_threshold: Nichtkonformitätsschwelle
         opening_time: Öffnungszeit (in Minuten)
+        performance_objectives: Leistungsziele
         planned_time: Geplante Zeit (in Minuten)
         share_per_hour: Kosten pro Stunde
       index:
@@ -3119,7 +3196,12 @@ de:
         add_packaging: Verpackung hinzufügen
         add_production: " Produktionsbericht hinzufügen"
         choose_collaborator: Mitarbeiter wählen
+        date_time: Datum/Uhrzeit
+        last_increment_by: Letzte Erhöhung um
         needed_material: Benötigtes Material
+        no_previous_increment: Keine vorherige Produktion
+        packaging_quantity: Verpackungsmenge
+        quantity_produced: Produzierte Menge
         remaining_quantity_alert: Meldung der RestmengeMeldung der Restmenge
         start_production: Start der Inkrementproduktion
         stop_this_production: Produktionsvorgang stoppen
@@ -3261,6 +3343,7 @@ de:
         edit_production: Produktion bearbeiten
         edit_production_report_validation: Bearbeiten Produktionsbericht validieren
         energy_cost: Energiekosten
+        export_excel: Export Excel
         hide_cost_details: Kostendetails ausblenden
         history: Verlauf
         labor_cost: Arbeitskosten
@@ -3560,6 +3643,7 @@ de:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Artikel vom Lager entfernt
+  mrp_for_pending_orders: MRP für ausstehende Bestellungen
   notifications:
     stock_picking_created: 'Die Kommissionierung #%{id} wurde für %{origin_doc_type} %{origin_doc_id} erstellt'
   notify_company_info:
@@ -3787,6 +3871,10 @@ de:
       choose_a: Wählen Sie einen Artikel
     subnav_search:
       search: Suchen
+  pdfs:
+    operators:
+      machine: Maschine
+      zone: Zone
   portal_core:
     backend:
       orders:

@@ -7,6 +7,9 @@ module Admin
 
     def new
       @company = Company.new
+      @users = Apartment::Tenant.switch(@company.subdomain) do
+        User.undeleted_user.where(company_id: @company.id) || []
+      end
     end
 
     def index
@@ -61,7 +64,7 @@ module Admin
 
     def edit
       @users = Apartment::Tenant.switch(@company.subdomain) do
-        User.where(company_id: @company.id)
+        User.undeleted_user.where(company_id: @company.id) || []
       end
     end
 
@@ -94,6 +97,7 @@ module Admin
       params.require(:company).permit(:company_type_id, :name, :description, :subdomain, :locale_lang, :email, :phone_number, :address,
                                       :manufacturing_operator_view_feature,
                                       :manufacturing_smart_planner_feature,
+                                      :out_of_shift_feature,
                                       :connected_factory,
                                       :receive_weekly_mails,
                                       :default_currency,

@@ -395,7 +395,7 @@ module Manufacturing
     def duplicate
       order = @workorder.order
       order.transaction do
-        new_workorder = order.workorders.create(@workorder.attributes.slice!('id', 'machine_id', 'quantity', 'uuid').merge(quantity: workorder_params[:quantity]))
+        new_workorder = order.workorders.create(@workorder.attributes.slice!('id', 'machine_id', 'quantity', 'uuid').merge(quantity: workorder_params[:quantity], status: :pending))
         rest = @workorder.quantity - new_workorder.quantity
         @workorder.update(quantity: rest)
       end

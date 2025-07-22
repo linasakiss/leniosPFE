@@ -69,6 +69,10 @@ class Operation < ApplicationRecord
     step.zero?
   end
 
+  def neighbor_operations
+    bom.operations&.where(step: (step - 2..step + 1))
+  end
+
   def on_update_integrations_callbacks
     return unless Make.active.any? || Serverless.active.exists?
 

@@ -148,6 +148,7 @@ module Manufacturing
     def destroy
       if @machine.soft_delete
         redirect_to machines_path, notice: t('.notice')
+        @machine.workorders.update_all(machine_id: nil)
       else
         redirect_to @machine, alert: t('.alert')
       end
@@ -174,7 +175,10 @@ module Manufacturing
         :add_global_production,
         :share_per_hour,
         :oee,
-        :ooe
+        :ooe,
+        :opening_time,
+        :planned_time,
+        :non_conformity_threshold
       )
     end
 

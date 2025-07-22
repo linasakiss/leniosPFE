@@ -75,14 +75,43 @@
         <% if @last_production[workorder.id] %>
           <% if @quantity_type[workorder.id] == 'Packaging' %>
             <div class="flex justify-center items-center">
-              <div class="dark:bg-gray-700 bg-gray-200 w-max p-4 w-full md:w-auto grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded">
+              <div class="dark:bg-gray-700 bg-gray-200 w-max p-4 w-full md:w-auto grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded relative">
+                <div class="absolute top-2 left-2 z-20 group">
+                  <span class="border border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400 rounded-full w-8 h-8 flex items-center justify-center text-xl cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                    <%= icon('info') %>
+                  </span>
+                  <div class="absolute left-10 top-0 z-50 hidden group-hover:block bg-white dark:bg-gray-800 text-black dark:text-gray-200 text-sm rounded shadow-lg p-3 w-64 border border-gray-200 dark:border-gray-700 transition-opacity duration-200 ease-in-out opacity-0 group-hover:opacity-100">
+                    <% if @last_increment[workorder.id][:packaging]%>
+                      <p><strong><%= t('.last_increment_by') %>:</strong> <%= @last_increment[workorder.id][:packaging].user&.full_name || 'N/A' %></p>
+                      <p><strong><%= t('.date_time') %>:</strong> <%= l(@last_increment[workorder.id][:packaging].created_at, format: :long) %></p>
+                      <p><strong><%= t('.packaging_quantity') %>:</strong> <%= @last_increment[workorder.id][:packaging].packaging_quantity %></p>
+                      <p><strong><%= t('.quantity_produced') %>:</strong> <%= @last_increment[workorder.id][:packaging].quantity %></p>
+                    <% else %>
+                      <p><%= t('.no_previous_increment') %></p>
+                    <% end %>
+                  </div>
+                </div>
                 <%= component :info_caption, attribute: t('packaging_name'), value: @last_production[workorder.id].packaging&.name || 'N/A' %>
                 <%= render 'packaging_icrement', workorder: workorder %>
               </div>
             </div>
           <% elsif @quantity_type[workorder.id] == 'Piece' %>
             <div class="flex justify-center items-center">
-              <div class="dark:bg-gray-700 bg-gray-200 md:grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded">
+              <div class="dark:bg-gray-700 bg-gray-200 md:grid gap-4 md:grid-cols-3 items-center justify-items-center md:justify-items-start rounded relative">
+                <div class="absolute top-2 left-2 z-20 group">
+                  <span class="border border-gray-400 dark:border-gray-600 text-gray-600 dark:text-gray-400 rounded-full w-8 h-8 flex items-center justify-center text-xl cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                    <%= icon('info') %>
+                  </span>
+                  <div class="absolute left-10 top-0 z-50 hidden group-hover:block bg-white dark:bg-gray-800 text-black dark:text-gray-200 text-sm rounded shadow-lg p-3 w-64 border border-gray-200 dark:border-gray-700 transition-opacity duration-200 ease-in-out opacity-0 group-hover:opacity-100">
+                    <% if @last_increment[workorder.id][:piece] %>
+                      <p><strong><%= t('.last_increment_by') %>:</strong> <%= @last_increment[workorder.id][:piece].user&.full_name || 'N/A' %></p>
+                      <p><strong><%= t('.date_time') %>:</strong> <%= l(@last_increment[workorder.id][:piece].created_at, format: :long) %></p>
+                      <p><strong><%= t('.quantity_produced') %>:</strong> <%= @last_increment[workorder.id][:piece].quantity %></p>
+                    <% else %>
+                      <p><%= t('.no_previous_increment') %></p>
+                    <% end %>
+                  </div>
+                </div>
                 <span class="text-2xl dark:text-white text-gray-800"><%= t('activerecord.attributes.production.piece') %></span>
                 <%= render 'packaging_icrement', workorder: workorder %>
               </div>

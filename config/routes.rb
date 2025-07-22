@@ -479,30 +479,52 @@ Rails.application.routes.draw do
       end
 
       namespace :manufacturing do
-        resources :production_cost, only: [:index]
+        resources :production_cost, only: [:index] do
+          collection do
+            get :export_pdf
+          end
+        end
         resources :products, only: [:index] do
           collection do
             get 'semi_finished'
             get 'productions'
+            get :finished_products_pdf
+            get :semi_finished_products_pdf
+            get :semi_finished_products_xlsx
+            get :finished_products_xlsx
           end
         end
         resources :machines, only: [:index] do
           collection do
             get 'downtimes'
             get 'productions'
+            get :machines_pdf, defaults: { format: :pdf }
           end
         end
         resources :operator_allocations, only: [:index] do
           get 'charts', on: :collection, to: 'operator_allocations#charts', as: :charts
           get 'operator_allocation/:operator_id', on: :collection, to: 'operator_allocations#operator_allocation', as: :operator_allocation
+          get 'pdf', on: :collection, to: 'operator_allocations#pdf', as: :pdf
+          get 'export_xlsx', on: :collection, to: 'operator_allocations#export_xlsx', as: :export_xlsx
         end
         resources :operations, only: [:index] do
           collection do
             get 'productions/:operation_id', to: 'operations#operation_productions', as: :operation_productions
+            get :export_xlsx
           end
         end
-        resources :wastes, only: [:index]
-        resources :product_categories, only: [:index]
+        resources :wastes, only: [:index] do
+          collection do
+            get :generate_pdf
+            get :generate_xlsx
+          end
+        end
+        resources :product_categories, only: [:index] do
+          collection do
+            get :generate_pdf
+            get :generate_xlsx
+          end
+        end
         resources :areas, path: 'area_charts', only: [:index], as: :area_chart
         resources :oee, only: [:index] do
           collection do
@@ -523,6 +545,8 @@ Rails.application.routes.draw do
         end
         resources :quality, only: [:index] do
           collection do
+            get :generate_pdf
+            get :export_xlsx
             get :criteria
             get :defect_quality_checks
           end
@@ -530,6 +554,8 @@ Rails.application.routes.draw do
         end
         resources :energy do
           collection do
+            get :export_pdf
+            get :export_xlsx
             get :general_counter_energy, controller: :energy
             get :sensor_energy, controller: :energy
             get :daily_general_counter_energy, controller: :energy
@@ -686,6 +712,7 @@ Rails.application.routes.draw do
         member do
           get 'history_production'
           get 'generate_production_pdf', to: 'productions#generate_pdf'
+          get 'generate_production_excel', to: 'productions#generate_excel'
           get 'quality_check_report/:quality_defect_id', to: 'productions#quality_check_report', as: :quality_check_report
           get 'form_control_agent', to: 'productions#form_control_agent', as: :form_control_agent
           get 'form_production_report_validation'
@@ -699,6 +726,7 @@ Rails.application.routes.draw do
         end
 
         collection do
+          get :generate_list_pdf
           get 'new_production_product/:product_id', to: 'productions#new_production_product'
           get 'deleted_productions', to: 'productions#deleted_productions', as: 'deleted_items'
           get 'deleted_production', to: 'productions#deleted_production', as: 'deleted_item'

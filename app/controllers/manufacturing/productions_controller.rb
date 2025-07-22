@@ -1,7 +1,7 @@
 module Manufacturing
   class ProductionsController < ManufacturingController
     before_action :set_paper_trail_whodunnit
-    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report generate_pdf form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report traceability]
+    before_action :find_production, only: %i[show edit update destroy add_quality_control_production quality_check_report generate_pdf generate_excel form_control_agent create_form_control_agent create_form_production_report_validation edit_quality_check_report traceability]
     before_action :set_since_till_params
     before_action :decorate_production, only: %i[show edit update]
     before_action :production_custom_properties, only: %i[new create show edit update]
@@ -9,12 +9,33 @@ module Manufacturing
     before_action :set_quality_check_report_data, only: %i[quality_check_report edit_quality_check_report]
 
     def index
-      @productions =
-        if current_user.has_role? :production
-          Production.includes(:product, { operation: :product }, :quality_checks, :user, :machine, :workorder, { sub_productions: :product }, { order: :customer }).where(user: current_user).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
-        else
-          Production.includes(:product, { operation: :product }, :quality_checks, :user, :machine, :workorder, { sub_productions: :product }, { order: :customer }).order(id: :desc).filtred_params(params).paginate(page: params[:page], per_page: 100)
-        end
+      current_tab = params[:tab].presence || session[:productions_tab] || 'all'
+      current_tab = 'all' if current_tab == 'all'
+      session[:productions_tab] = current_tab
+
+      @productions = Production.includes(:product, { operation: :product }, :quality_checks, :user, :machine, :workorder, { sub_productions: :product }, { order: :customer }).order(id: :desc).filtred_params(params)
+
+      @productions = @productions.where(user: current_user) if current_user.has_role?(:production)
+
+      @productions = case current_tab
+                     when 'internal'
+                       @productions.joins(:workorder).where(workorders: { internal: true })
+                     when 'external'
+                       @productions.joins(:workorder).where(workorders: { internal: false })
+                     else
+                       @productions.left_joins(:workorder)
+                     end
+
+      # Pagination
+      @productions = @productions.paginate(page: params[:page], per_page: 100)
+
+      # Compteurs onglets (sans filtres, juste pour l’affichage)
+      @open_internal_productions_workorders = Production.joins(:workorder).where(workorders: { internal: true })
+      @open_external_productions_workorders = Production.joins(:workorder).where(workorders: { internal: false })
+      @all_productions_count = Production.count
+
+      # Onglet actif partagé avec la vue
+      @current_tab = current_tab
     end
 
     def quality_check_report; end
@@ -254,6 +275,23 @@ module Manufacturing
                 type: 'application/pdf',
                 disposition: 'inline',
                 production: @production
+    end
+
+    def generate_list_pdf
+      @productions = Production.includes(:product, :machine, :order, :consumed_articles).filtred_params(params)
+      file_name = "ListProduction-#{Time.zone.now.strftime('%Y-%m-%d_%H-%M-%S')}.pdf"
+      pdf = ProductionsListPdf.new(@current_company, @productions, params[:since], params[:till])
+      send_data pdf.render,
+                filename: file_name,
+                type: 'application/pdf',
+                disposition: 'inline'
+    end
+
+    def generate_excel
+      xlsx_data = ::ProductionXlsx.new(@production).generate
+      send_data xlsx_data,
+                filename: "Production-#{Time.zone.now}.xlsx",
+                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     end
 
     def create

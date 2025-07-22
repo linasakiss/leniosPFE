@@ -191,6 +191,7 @@ pt:
         machine: Linha / Máquina
         note: Perceber
         planned: Planejado?
+        reason: Razão
         user: Operador
       downtime_issue:
         availability_rate: Afeta a disponibilidade (%)
@@ -358,6 +359,7 @@ pt:
         bom: Nomenclatura
         capacity: Capacidade (pcs/h)
         consommation_variables: Consumo
+        consumed_quantity: Quantidade consumida
         created_at: Encontro
         date: Encontro
         defective_quantity: Qtd. Impróprio
@@ -379,11 +381,13 @@ pt:
         performance: Taxa de desempenho
         piece: Pedaço
         product: Artigo
+        product_category: Categoria do item
         productivity: Produtividade
         quality: Taxa de qualidade
         quantity: Em conformidade com a quantidade
         quantity_validation: A quantidade não pode ser um banco & sem uma fórmula de quantidade!
         raw_product: Article
+        reference: Reference
         shift: Camada
         start_date: Data de início
         total_packaging_quantity: Quantidade de embalagens
@@ -394,6 +398,7 @@ pt:
         unit_weight: peso unitário
         unit_weight_with_unit: peso unitário (em g)
         user: Operador
+        waste_quantity: Quantidade de resíduos
         wastes: Desperdício
       production_quality_check:
         conform: Quantidade conforme
@@ -574,6 +579,7 @@ pt:
         machine: Linha / Estação
         name: Nome
         number: Número
+        operation: Operação atual
         operator_view: Visão do operador
         planned_quantity: Qtd. planejado
         produced_quantity: Quantidade produzida
@@ -686,13 +692,15 @@ pt:
       company_type: Tipo de Empresa
       customer: Cliente
       delivery_note: Formulário de entrega
-      demand_line_item: Iten de linha de demanda
-      downtime: Intervalo
+      demand_line_item: Item de linha de demanda
+      downtime: Tempo de inatividade
       downtime_category: Categoria de tempo de inatividade
       downtime_issue: Tipo de parada
       function: Função
       goal: Objetivo
       inventory: Ajustamentos de inventário
+      machine:
+        one: Uma máquina
       operator: Operador
       order: Encomendado
       portal: Portão
@@ -713,15 +721,44 @@ pt:
       warehouse: Armazém
       workorder: DO.
     pdfs:
+      categories_products_pdf:
+        legend: Qtde de itens em conformidade produzidos por categoria (em %)
+        no_chart_data: Sem dados do gráfico
+        no_products_in_category: Nenhum item na categoria
+        products_categories_percentage: Percentagem de itens por categoria
+        title: Lista de produções por categoria de item
       delivery_note_pdf:
         delivery_note_number: Número da nota de entrega
         order_number: Número do pedido
         product_designation: Designação do item
         quantity: Quantidade
         total_quantity: Quantidade total
+      energy_pdf:
+        average_consumed_electricity: Consumo médio de eletricidade
+        average_consumed_electricity_per_piece: Consumo médio de eletricidade por peça
+        consumed_electricity: Eletricidade consumida
+        date: Data
+        general_counter_energy_title: Título do contador geral de energia
+        meter_name: Nome do medidor
+        no_data: Nenhum dado disponível para esta seção.
+        ratio_daily_consumed_electricity_title: Proporção do consumo diário de eletricidade
+        title: Relatório de consumo de energia
+        total_consumed_electricity: Total de eletricidade consumida
+        total_produced_quantity: Quantidade total produzida
+      finished_products_pdf:
+        article_durations: Duração dos artigos produzidos
+        article_quantities_percentage: Percentagem das quantidades de artigos produzidos
+        no_chart_data: Sem dados do gráfico
+        no_data: Sem dados
+        produced_products: Artigos produzidos
+        title: Relatório de produção
+      general:
+        generated_at: Gerado em
+        legend: Legenda
+        total: Total
       inventory_pdf:
         buy_price: preço de compra
-        comment: Comment
+        comment: Comentário
         date: Encontro
         ecart: Ecart
         inventory: Inventário
@@ -736,15 +773,25 @@ pt:
         total_quantity: Quantidade total
         total_sell_price: Preço total de venda
         warehouse_name: Nome do Armazém
+      production_cost_pdf:
+        no_chart_data: Sem dados do gráfico
+        no_data: Sem dados
+        period: Período
+        product_cost: Custo do produto
+        products_costs_report: Relatório sobre os custos dos produtos
+        title: Relatório sobre o custo de produção
+        workorders_cost: Custo das ordens de fabricação
       production_pdf:
         Current_operation: Operação atual
         absent: Ausente
         batch_number: Número de Lote
+        commande: Pedido
         consumed_articles: Artigos consumidos
         details: Detalhes
         downtime_machine_cost: Custo do tempo de paragem da máquina
         downtimes: Tempos de inatividade
         duration: Duração
+        end_date: Data de término
         end_time: Fim dos tempos
         energy_cost: Custo de energia
         hours: Horas
@@ -778,6 +825,7 @@ pt:
         responsible: Responsável
         scrap: Pedaço
         shift: Turno
+        start_date: Data de início
         start_time: Hora de início
         started_at: Começou em
         stock_temporaire: Estoque Temporário | N/A
@@ -797,6 +845,22 @@ pt:
         wastes: Resíduos
         workorder: Ordem de serviço
         workorder_number: Número da ordem de serviço
+      productions_list_pdf:
+        all_dates: Todas as datas
+        from: De
+        nothing_consumed: Nada consumido
+        raw_materials: Matérias-primas
+        title: Título
+        to: Até
+      quality_pdf:
+        title: Relatório de qualidade do BI
+      semi_finished_pdf:
+        legend: Legenda
+        no_chart_data: Sem dados do gráfico
+        no_products: Nenhum produto semiacabado encontrado.
+        products_quantities_percentage: Percentual das quantidades dos produtos
+        products_table_title: Produtos semiacabados
+        title: Relatório de produtos semiacabados
       warehouse_products_pdf:
         product_name: Designação do artigo
         product_reference: Referência do artigo
@@ -808,6 +872,9 @@ pt:
         warehouses_count: Número de armazéns
         warehouses_list: Listas Armazéns
         warehouses_overview: Visão geral Armazéns de itens
+      waste_pdf:
+        no_products_in_category: Nenhum produto nesta categoria
+        title: Relatório de resíduos
   admin:
     adminusers:
       create:
@@ -973,6 +1040,7 @@ pt:
         add_default_warehouse_batch_transaction_warehouse_id: Escolha o armazém padrão onde os itens produzidos serão adicionados
         default_warehouse_reusable_waste: Armazém por defeito para resíduos reutilizáveis
         default_warehouse_reusable_waste_warehouse: Selecionar o armazém predefinido onde as <b>matérias-primas/componentes reutilizáveis</b> serão adicionadas automaticamente
+        order_step_sync_based_on_workorder_status: Sincronização automática do status do pedido com base no status da ordem de produção
         production_auto_sync_final_products_default_warehouse_id: Escolha o armazém padrão onde os itens produzidos serão adicionados
         production_auto_sync_final_products_stock: Adicione automaticamente <b>itens acabados</b> ao estoque ao adicionar um relatório de produção
         production_auto_sync_raw_material_default_warehouse_id: Escolha o armazém padrão onde serão deduzidos os componentes/matérias-primas
@@ -1005,7 +1073,6 @@ pt:
         available_batch_group: Grupo de lotes disponíveis
         confirmation_message: Tem a certeza?
         deleted_batch_group: Grupo de lotes eliminado
-        unavailable_batch_group: Grupo de lotes indisponível
       new:
         add_batch_group: Adicionar grupo de lotes
       show:
@@ -2184,35 +2251,41 @@ pt:
         notice: Objetivo atualizado com sucesso
     manufacturing:
       areas:
-        area_machine:
+        availability_chart:
           availability: Disponibilidade
           availability_machine: Disponibilidade or Máquinas / Área (em %)
           no_availability_data: Sem dados
-          no_data: Sem dados
-          no_occupency_data: Não há dados de ocupação
-          no_performance_data: Sem dados
-          no_quality_data: Sem dados
-          non_conform_qualities: Qualidades não conformes
-          non_conform_qualities_machine: Qualidades não conformes por máquina / área (em %)
-          non_conform_target: Meta de não conformidade
-          occupency: Ocupação
-          occupency_machine: Exploração por Máquinas / Zona (em %)
-          oee: OEE
-          oee_ooe_machine: OEE e OOE por Máquinas / Área (em %)
-          oee_target: Meta de OEE
-          ooe: OOE
-          ooe_target: Meta de OOE
-          performance: atuação
-          performance_machine: atuação or Máquinas / Área (em %)
-          quality: Qualidade
-          quality_machine: Qualidade or Máquinas / Área (em %)
-        downtime_chart:
+        downtime_chart_by_category:
+          downtime_by_category: Tempo de inatividade por categoria
+        downtime_chart_by_issue:
           downtime_by_issue: Tempo de inatividade por problema
-          duration_hours: Duração horas
-          machine: Máquina
           no_downtime_data: Sem dados de tempo de inatividade
         index:
           no_area: Nenhuma área
+        non_conform_qualities_chart:
+          no_data: Sem dados
+          non_conform_qualities: Não conformidades de qualidade
+          non_conform_qualities_machine: Não conformidades por máquina / área (em %)
+          non_conform_target: Meta de não conformidade
+        occupency_chart:
+          no_occupency_data: Sem dados de ocupação
+          occupency: Ocupação
+          occupency_machine: Ocupação por máquina / área (em %)
+        oee_ooe_chart:
+          no_data: Sem dados
+          oee: OEE
+          oee_ooe_machine: OEE & OOE por máquina / área (em %)
+          oee_target: Meta de OEE
+          ooe: OOE
+          ooe_target: Meta de OOE
+        performance_chart:
+          no_performance_data: Sem dados de desempenho
+          performance: Desempenho
+          performance_machine: Desempenho por máquina / área (em %)
+        quality_chart:
+          no_quality_data: Sem dados de qualidade
+          quality: Qualidade
+          quality_machine: Qualidade por máquina / área (em %)
       energy:
         daily_energy_sensor:
           daily_energy_sensor: Consumo de energia de
@@ -2382,6 +2455,7 @@ pt:
       shared:
         navigation:
           energy: Energia
+          export: Exportar
           machine_area: Machine area
           machines: Maquinário / Linhas
           oee: TRS
@@ -3002,8 +3076,11 @@ pt:
         back: Retornar
         panel_heading: Editar estação
       form:
+        machine_configuration: Configuração da máquina
+        machine_performance_settings: Configurações de desempenho da máquina
         non_conformity_threshold: Limite de não conformidade
         opening_time: Hora de abertura
+        performance_objectives: Objetivos de desempenho
         planned_time: Tempo planejado
         share_per_hour: Custo por hora
       index:
@@ -3119,7 +3196,12 @@ pt:
         add_packaging: Adicionar Embalagem
         add_production: " Adicionar produção"
         choose_collaborator: Escolha o colaborador
+        date_time: Data e hora
+        last_increment_by: Último incremento em
         needed_material: Itens necessários
+        no_previous_increment: Nenhuma produção anterior
+        packaging_quantity: Quantidade da embalagem
+        quantity_produced: Quantidade produzida
         remaining_quantity_alert: Alerta de quantidade restante
         start_production: Iniciar incremento de produção
         stop_this_production: Pare esta produção
@@ -3261,6 +3343,7 @@ pt:
         edit_production: Modificar produção
         edit_production_report_validation: Editar Validar relatório de produção
         energy_cost: Custo de energia
+        export_excel: Exportar Excel
         hide_cost_details: Ocultar detalhes de custos
         history: Histórico
         labor_cost: Custo de mão de obra
@@ -3560,6 +3643,7 @@ pt:
   model:
     warehouses_product:
       product_deleted_from_warehouse: Item removido deste depósito
+  mrp_for_pending_orders: MRP para pedidos pendentes
   notifications:
     stock_picking_created: 'A seleção de acções #%{id} foi criada para %{origin_doc_type} %{origin_doc_id}.'
   notify_company_info:
@@ -3787,6 +3871,10 @@ pt:
       choose_a: Escolha um item
     subnav_search:
       search: Pesquisar
+  pdfs:
+    operators:
+      machine: Máquina
+      zone: Zona
   portal_core:
     backend:
       orders:

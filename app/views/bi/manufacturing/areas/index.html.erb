@@ -4,7 +4,8 @@
   <%= bc_link t('backend.breadcrumb.area') %>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_area_chart_index_path %>
+<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_area_chart_index_path%>
+
 <div class="w-full p-4">
   <div class="grid grid-cols-1 md:grid-cols-<%= @areas.size %> gap-4">
     <% @areas.each do |area| %>
@@ -30,6 +31,7 @@
 
 
 <%= component :fullscreen_button, class: 'fixed' %>
+
 <script type="text/javascript">
   $(document).ready(function(){
     $('.container').css('width', '100%');

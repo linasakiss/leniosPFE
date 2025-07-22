@@ -4,7 +4,10 @@
   <%= bc_link t('backend.breadcrumb.energy')%>
 <% end %>
 
-<%= render 'bi/manufacturing/shared/navigation', search_path: bi_manufacturing_energy_index_path %>
+<%= render 'bi/manufacturing/shared/navigation',
+      search_path: bi_manufacturing_energy_index_path,
+      xlsx_export_path: export_xlsx_bi_manufacturing_energy_index_path(format: :xlsx, since: params[:since], till: params[:till]),
+      pdf_path: export_pdf_bi_manufacturing_energy_index_path(format: :pdf, since: params[:since], till: params[:till]) %>
 
 <div class="row mb-1 mt-1 filters <%= 'hide' unless params[:energy_id].present? %>">
   <% permitted_filter_params = params.permit(:since, :till, :energy_id) %>

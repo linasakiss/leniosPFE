@@ -1,0 +1,38 @@
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4 ><%= t('.oee_ooe_machine') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart [
+      {
+        name: t('.oee'),
+        data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE]] },
+        color: "#1f77b4"
+      },
+      {
+        name: t('.ooe'),
+        data: @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE]] },
+        color: "#2ca02c"
+      },
+      (
+        oee_target_data = @machine_oee_ooe_data.map { |d| [d[:name], d[:OEE_target]] }
+        oee_target_data.any? { |_, v| v.to_f > 0 } ? {
+          name: t('.oee_target'),
+          data: oee_target_data,
+          color: "#ff7f0e",
+          library: { type: 'line', borderWidth: 4 }
+        } : nil
+      ),
+      (
+        ooe_target_data = @machine_oee_ooe_data.map { |d| [d[:name], d[:OOE_target]] }
+        ooe_target_data.any? { |_, v| v.to_f > 0 } ? {
+          name: t('.ooe_target'),
+          data: ooe_target_data,
+          color: "#d62728",
+          library: { type: 'line', borderWidth: 4 }
+        } : nil
+      )
+    ].compact, suffix: "%", stacked: false, messages: { empty: t('.no_data').html_safe }, download: { filename: t('.oee_ooe_machine') } %>
+  </div>
+</div>

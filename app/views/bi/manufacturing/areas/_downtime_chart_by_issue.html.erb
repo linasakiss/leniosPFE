@@ -1,0 +1,29 @@
+<% all_issues = @downtime_data.values.flat_map do |categories|
+  categories.values.flat_map(&:keys)
+   end.uniq.sort %>
+
+<% chart_data = all_issues.map.with_index do |issue, index|
+  data = @downtime_data.each_with_object({}) do |(machine_name, categories), hash|
+    total = categories.values.sum { |issues| issues[issue] || 0 }
+    hash[machine_name] = total.round(2)
+  end
+
+  {
+    name: issue,
+    data: data,
+  }
+   end %>
+
+<div class="panel mt-3">
+  <div class="panel-heading">
+    <h4><%= t('.downtime_by_issue') %></h4>
+  </div>
+
+  <div class="panel-body">
+    <%= column_chart chart_data,
+    stacked: false,
+    suffix: "h",
+    download: { filename: t('.downtime_by_issue') },
+    messages: { empty: t('.no_downtime_data') } %>
+  </div>
+</div>
