@@ -37,7 +37,11 @@ class Association < ApplicationRecord
   end
 
   def unallocated_component_quantity(workorder)
-    (workorder.remaining.to_f * proportion.to_f) - workorder.allocated_products.for_product(component.id).sum(:quantity)
+    if flat
+      proportion.to_f - workorder.allocated_products.for_product(component.id).sum(:quantity)
+    else
+      (workorder.remaining.to_f * proportion.to_f) - workorder.allocated_products.for_product(component.id).sum(:quantity)
+    end
   end
 
   def update_type
