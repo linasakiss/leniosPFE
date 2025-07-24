@@ -602,7 +602,7 @@ class Production < ApplicationRecord
     consumed_electricity ||= 0
 
     calculate_consumed_electricity&.values&.each do |data|
-      data.each do |_name, datapoints|
+      data&.each do |_name, datapoints|
         consumed_electricity += datapoints.map { |_key, value| value }.sum.round(3)
       end
     end
@@ -663,6 +663,7 @@ class Production < ApplicationRecord
   def productivity_incl_downtimes
     return 'N/A' unless productivity
 
+    # downtime.downtime_issue.rate downtime rate affecting availability
     downtimes_duration_affecting_productivity = downtimes.unplanned_affecting_availabilty.sum { |downtime| downtime.duration * (100 - downtime.downtime_issue.rate) / 100 }
     (productivity * duration / (duration + downtimes_duration_affecting_productivity)).round(2)
   end

@@ -34,7 +34,7 @@ class BackendController < ApplicationController
   end
 
   def user_roles
-    @user_roles ||= current_user.roles.pluck(:name)
+    @user_roles ||= current_user&.roles&.pluck(:name)
   end
 
   def redirect_locked_company

@@ -56,6 +56,10 @@ class Serverless < Integration
     Faraday.post(operating_time_updated_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if operating_time_updated_web_hook_url.present?
   end
 
+  def on_production_destroy_callbacks(object)
+    Faraday.post(production_destroyed_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if production_destroyed_web_hook_url.present?
+  end
+
   def on_waste_create_callbacks(object)
     Faraday.post(waste_created_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: WasteSerializer }).to_json, headers) if waste_created_web_hook_url.present?
   end
@@ -71,8 +75,6 @@ class Serverless < Integration
   def on_bom_create_callbacks(object); end
 
   def on_association_create_callbacks(object); end
-
-  def on_production_destroy_callbacks(object); end
 
   def on_workorder_create_callbacks(object); end
 

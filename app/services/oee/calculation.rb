@@ -47,14 +47,13 @@ module Oee
     end
 
     def available_time
-      affecting_downtimes = @downtimes.select { |d| !d.planned? && d.downtime_issue.rate && (0..100).cover?(d.downtime_issue.rate) && d.downtime_issue.rate < 100 }
-      reduction = affecting_downtimes.sum { |d| d.duration * (100 - d.downtime_issue.rate) / 100.0 }
+      affecting_downtimes = @downtimes.select { |d| !d.planned? && (rate = d.downtime_issue&.rate) && (0..100).cover?(rate) && rate.to_i < 100 }
+      reduction = affecting_downtimes.sum { |d| d.duration * (100 - d.downtime_issue&.rate) / 100.0 }
       planned_opening_time - reduction
     end
 
     def performance_available_time
-      unplanned_downtimes = @downtimes.reject(&:planned)
-      planned_opening_time - unplanned_downtimes.map(&:duration).compact.sum(&:to_f)
+      planned_opening_time - @machine.downtimes.unplanned.filtred_params(@filter_params).sum(:duration)
     end
 
     def beginning_of_month?(date)

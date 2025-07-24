@@ -49,6 +49,6 @@ class ProductionSerializer < ActiveModel::Serializer
 
   def warehouse
     company = Company.find_by(subdomain: Apartment::Tenant.current)
-    Warehouse.undeleted_warehouse.find_by(id: company.production_auto_sync_raw_material_default_warehouse_id)
+    Warehouse.undeleted_warehouse.find_by(id: product.default_warehouse_id || company.production_auto_sync_final_products_stock)
   end
 end
