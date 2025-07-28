@@ -26,7 +26,7 @@ class Serverless < Integration
 
   def on_destroy_callbacks(object)
     method_name = "on_#{object['class'].underscore}_destroy_callbacks"
-    public_send(method_name, object) if respond_to?(method_name)
+    public_send(method_name, object['attributes']) if respond_to?(method_name)
   end
 
   def headers
@@ -60,7 +60,7 @@ class Serverless < Integration
   end
 
   def on_production_destroy_callbacks(object)
-    Faraday.post(production_destroyed_web_hook_url, ActiveModelSerializers::SerializableResource.new(object, { serializer: ProductionSerializer }).to_json, headers) if production_destroyed_web_hook_url.present?
+    Faraday.post(production_destroyed_web_hook_url, object, headers) if production_destroyed_web_hook_url.present?
   end
 
   def on_waste_create_callbacks(object)
