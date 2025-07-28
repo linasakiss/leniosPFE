@@ -24,7 +24,10 @@ class Serverless < Integration
     public_send(method_name, object) if respond_to?(method_name)
   end
 
-  def on_destroy_callbacks(object); end
+  def on_destroy_callbacks(object)
+    method_name = "on_#{object.class.to_s.downcase}_destroy_callbacks"
+    public_send(method_name, object) if respond_to?(method_name)
+  end
 
   def headers
     { 'Authorization' => authorization.to_s, 'Content-Type' => 'application/json' }
