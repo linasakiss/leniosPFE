@@ -14,6 +14,7 @@ class Bom < ApplicationRecord
 
   enum status: { draft: 0, active: 1, active_default: 2 }
 
+  # Unused until now; the `clone_bom` method is defined in the Product model
   def clone_bom(old_bom)
     old_bom.associations.each do |association|
       associations.create(association.except('id', 'created_at', 'updated_at', 'final_product_id', 'bom_id'))
