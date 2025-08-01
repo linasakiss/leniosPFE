@@ -351,7 +351,7 @@ module Manufacturing
         @production.product = product
         @production.bom = bom
         @production.user = @user
-        @boms = product.boms
+        @boms = product.boms.active_bom
       end
 
       @current_operation = @workorder.current_operation

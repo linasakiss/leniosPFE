@@ -162,7 +162,7 @@ module Manufacturing
         @production.product = product
         @production.bom = bom
         @production.user = @user
-        @boms = product.boms
+        @boms = product.boms.active_bom
       end
 
       if params[:operation_id]

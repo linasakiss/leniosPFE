@@ -226,7 +226,12 @@ class Product < ApplicationRecord
   # Clones specific BOM and associates it with this product
   def clone_bom(old_bom, bom_name = nil, bom_reference = nil)
     bom_name ||= old_bom.name
-    new_bom = boms.create(name: bom_name, reference: bom_reference)
+    new_bom_status = :active
+    if boms.count == 1 && boms.first.associations.count < 1 && boms.first.operations.count < 1
+      boms.first.destroy
+      new_bom_status = :active_default
+    end
+    new_bom = boms.create(name: bom_name, reference: bom_reference, status: new_bom_status)
     old_bom.associations.each do |association|
       new_bom.associations.create!(association.attributes.except('id', 'created_at', 'updated_at', 'final_product_id', 'bom_id').merge(final_product_id: id))
     end
