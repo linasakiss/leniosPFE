@@ -802,7 +802,6 @@ pt:
         issue: Problema
         labor_cost: Custo de mão-de-obra
         labor_time: Tempo de trabalho
-        last_operation: Última operação
         machine: Máquina
         machine_and_shift: Máquina e turno
         machine_cost: Custo da máquina
@@ -816,6 +815,7 @@ pt:
         order: Encomenda
         planned: Planejado
         planned_downtime: Tempo de inatividade planeado
+        previous_operations: operações anteriores
         product: Produto
         product_name: Nome do produto
         production_costs: Custos de produção
@@ -3351,7 +3351,6 @@ pt:
         hide_cost_details: Ocultar detalhes de custos
         history: Histórico
         labor_cost: Custo de mão de obra
-        last_operation: Última operação
         machine_cost: Custo da máquina
         machine_hour_cost: Custo hora-máquina
         machine_panel: Máquina / Operador / Equipe
@@ -3359,6 +3358,7 @@ pt:
         non_valide: Não válido
         panel_heading: Nº do Relatório de Produção
         performances_panel: Desempenho
+        previous_operations: Operações anteriores
         production_cost: Custo de produção
         production_duration: Duração da produção
         production_report_validation: Validar relatório de produção

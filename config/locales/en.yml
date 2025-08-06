@@ -802,7 +802,6 @@ en:
         issue: Issue
         labor_cost: Labor cost
         labor_time: Labor time
-        last_operation: Last operation
         machine: Machine
         machine_and_shift: Machine and shift
         machine_cost: Machine cost
@@ -816,6 +815,7 @@ en:
         order: Order
         planned: Planned
         planned_downtime: Planned downtime
+        previous_operations: previous operations
         product: Product
         product_name: Product name
         production_costs: Production costs
@@ -3351,7 +3351,6 @@ en:
         hide_cost_details: Hide cost details
         history: History
         labor_cost: Labor cost
-        last_operation: Last operation
         machine_cost: Machine cost
         machine_hour_cost: Machine hour cost
         machine_panel: Machine / Operator / Team
@@ -3359,6 +3358,7 @@ en:
         non_valide: Invalide
         panel_heading: Production Report No.
         performances_panel: Performance
+        previous_operations: Previous operations
         production_cost: Production cost
         production_duration: Production duration
         production_report_validation: Validate production report

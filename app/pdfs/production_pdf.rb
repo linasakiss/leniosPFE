@@ -1,5 +1,5 @@
 class ProductionPdf < Prawn::Document
-  def initialize(current_company, production)
+  def initialize(current_company, production, previous_productions = [])
     super(page_size: 'A4', page_layout: :portrait, margin: [50, 50, 50, 70])
     @current_company = current_company
     @current_date = Time.zone.now.strftime('%FT%R')
@@ -9,8 +9,13 @@ class ProductionPdf < Prawn::Document
     @caption_size = 10
     @text_size = 11
     @production_path = "/productions/#{production.id}"
-    @product_path = "/articles/#{production.product.id}"
+    @product_path = if production.product
+                      "/articles/#{production.product.id}"
+                    else
+                      (production.operation&.product ? "/articles/#{production.operation.product.id}" : '#')
+                    end
     @batche_path = '/batches/'
+    @previous_productions = previous_productions
     title(production)
     body(production)
     footer
@@ -146,29 +151,32 @@ class ProductionPdf < Prawn::Document
     end
   end
 
-  def last_operation_section(production)
-    text I18n.t('activerecord.pdfs.production_pdf.last_operation'), size: @header_size, style: :bold
+  def last_operation_section(previous_productions)
+    return if previous_productions.blank?
+
+    text I18n.t('activerecord.pdfs.production_pdf.previous_operations'), size: @header_size, style: :bold
     move_down 10
 
-    production_data = [
-      [I18n.t('activerecord.pdfs.production_pdf.batch_number'), production.batch_number],
-      [I18n.t('activerecord.pdfs.production_pdf.product_name'), production.product&.name || production.operation&.product&.name || '-'],
-      [I18n.t('activerecord.pdfs.production_pdf.started_at'), I18n.l(production.started_at, format: :short)],
-      [I18n.t('activerecord.pdfs.production_pdf.translated_date'), production.translated_date],
-      [I18n.t('activerecord.pdfs.production_pdf.quantity'), production.quantity.round(2)],
-      [I18n.t('activerecord.pdfs.production_pdf.total_weight'), production.total_weight&.round(4)],
-      [I18n.t('activerecord.pdfs.production_pdf.duration'), production.human_readable_duration],
-      [I18n.t('activerecord.pdfs.production_pdf.operator'), production.user&.full_name],
-      [I18n.t('activerecord.pdfs.production_pdf.workorder_number'), production&.order&.customized_number || production&.workorder&.order&.customized_number],
-      [I18n.t('activerecord.pdfs.production_pdf.machine_name'), production&.machine.try(:name)]
-    ]
+    previous_productions.each do |prod|
+      rows = [
+        [I18n.t('activerecord.pdfs.production_pdf.batch_number'), prod.batch_number],
+        [I18n.t('activerecord.pdfs.production_pdf.product_name'), "#{prod.product&.name || prod.operation&.product&.name} - #{prod.operation&.name}"],
+        [I18n.t('activerecord.pdfs.production_pdf.started_at'), I18n.l(prod.started_at, format: :short)],
+        [I18n.t('activerecord.pdfs.production_pdf.translated_date'), prod.translated_date],
+        [I18n.t('activerecord.pdfs.production_pdf.quantity'), prod.quantity],
+        [I18n.t('activerecord.pdfs.production_pdf.total_weight'), prod.total_weight&.round(4)],
+        [I18n.t('activerecord.pdfs.production_pdf.duration'), prod.human_readable_duration],
+        [I18n.t('activerecord.pdfs.production_pdf.operator'), prod.user&.full_name],
+        [I18n.t('activerecord.pdfs.production_pdf.workorder_number'), prod.order&.customized_number || prod.workorder&.order&.customized_number],
+        [I18n.t('activerecord.pdfs.production_pdf.machine_name'), prod.machine&.name]
+      ]
 
-    table(production_data, width: bounds.width) do
-      row(0..-1).borders = [:bottom]
-      row(0..-1).border_width = 0.5
-      column(0).font_style = :bold
-      column(0).align = :left
-      column(1).align = :right
+      table(rows, width: bounds.width, cell_style: { borders: [], padding: [4, 5] }, column_widths: [170, bounds.width - 170]) do
+        columns(0).font_style = :bold
+      end
+
+      stroke_horizontal_rule
+      move_down 10
     end
   end
 
@@ -296,26 +304,22 @@ class ProductionPdf < Prawn::Document
     move_down 20
     machine_and_shift_section(production)
     move_down 20
-
+    last_operation_section(@previous_productions)
     if production.operator_allocations.any?
       operator_allocations_section(production)
       move_down 20
     end
-
     if production.bom&.operations&.any?
-      last_operation_section(production)
       move_down 20
     end
     if production.sub_productions.any?
       sub_productions_section(production)
       move_down 20
     end
-
     if production.downtimes.any?
       downtimes_section(production)
       move_down 20
     end
-
     if production.consumed_articles.any?
       consumed_articles_section(production)
       move_down 20

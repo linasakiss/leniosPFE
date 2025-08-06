@@ -7,6 +7,7 @@ module Manufacturing
     before_action :production_custom_properties, only: %i[new create show edit update]
     before_action :find_quality_check, only: %i[form_control_agent create_form_control_agent]
     before_action :set_quality_check_report_data, only: %i[quality_check_report edit_quality_check_report]
+    before_action :set_previous_productions, only: %i[show generate_pdf]
 
     def index
       current_tab = params[:tab].presence || session[:productions_tab] || 'all'
@@ -111,6 +112,8 @@ module Manufacturing
       @sensors = @production.machine.sensors.map { |sensor| ot_sensor.where_production(@production, id: sensor.reference)&.group_by { |point| point['id'] }&.compact } if @current_company.connected_factory
       @sorted_energy_consumptions_datapoints = @production.calculate_consumed_electricity
       @productions = Production.includes(:product, :user, :machine, order: :customer).where(workorder_id: @production.workorder_id).order(id: :desc).filtred_params(params)
+      step = @production.operation&.step || 0
+      @previous_productions = Production.includes(:product, :user, :machine, order: :customer).joins(:operation).where(workorder_id: @production.workorder_id).where('operations.step > ? ', step).where.not(id: @production.id)
       @quality_check = QualityCheck.find_by(production_id: @production)
       @sub_productions = @production.sub_productions
       @full_name_validation_agent = User.find_by(id: @production.validation_agent_id)&.full_name
@@ -291,7 +294,7 @@ module Manufacturing
 
     def generate_pdf
       file_name = "Production-#{Time.zone.now}.pdf"
-      pdf = ProductionPdf.new(@current_company, @production)
+      pdf = ProductionPdf.new(@current_company, @production, @previous_productions)
       send_data pdf.render,
                 filename: file_name,
                 type: 'application/pdf',
@@ -473,6 +476,16 @@ module Manufacturing
       else
         @conform_values_count = @non_conform_values_count = 0
       end
+    end
+
+    def set_previous_productions
+      step = @production.operation&.step || 0
+      @previous_productions = Production
+                              .includes(:operation, :product, :user, :machine, order: :customer)
+                              .joins(:operation)
+                              .where(workorder_id: @production.workorder_id)
+                              .where('operations.step < :step OR (operations.step = :step AND productions.id < :id)', step: step, id: @production.id)
+                              .order('operations.step DESC, productions.id DESC')
     end
   end
 end
