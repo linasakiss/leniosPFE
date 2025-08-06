@@ -54,7 +54,7 @@ en:
         global_waste_consumable: Design / Global / Machine waste
         non_conformity_consumable: Non Conformity Consumable
         proportion: Proportion
-        scrapable: Presence of Fall
+        scrapable: Presence of Scrap
         unit: Unity
         variable_consumption: Variable Consumption
         wastable: Presence Of Waste
@@ -287,8 +287,10 @@ en:
         delivery_geolocation: Delivery Geolocation
         demand_line_items: Demand Line Iitems
         duedate: Delivery Duedate
+        estimated_time: Estimated time
         note: Notice
         number: Number
+        remaining_time: Remaining time
         step: status
       packaging:
         name: Name
@@ -310,8 +312,8 @@ en:
       portal_order_item:
         product_uuid: Article
       portal_product:
-        max_quantity: Qty. order max.
-        min_quantity: Qty. order min.
+        max_quantity: Qty order max.
+        min_quantity: Qty order min.
         product: Article
         product_uuid: Article
       portal_user:
@@ -362,12 +364,12 @@ en:
         consumed_quantity: Consumed Quantity
         created_at: Beginning Date
         date: End Date
-        defective_quantity: Qty. Non-Conforming
-        defective_quantity_or_weight: Qty. / Weight Non-Conforming
+        defective_quantity: Qty Non-Conforming
+        defective_quantity_or_weight: Qty / Weight Non-Conforming
         defective_weight: Non-conforming Weight
         defective_weight_kg: Non-conforming Weight (in kg)
         duration: Machine Duration
-        global_waste: Product / Machine Waste or Scrap (in kg)
+        global_waste: Product / Machine Waste  (in kg)
         labor_productivity_rate: labor productivity rate
         labor_time: Labor Time
         machine: Machine / Line
@@ -563,9 +565,9 @@ en:
         non_conformity: Product Non Conformity
         product: Article
         quality_defect: Quality control criteria
-        quantity: Qty.
+        quantity: Qty
         reusable: Reusable
-        scrap_quantity: Qty. Fall
+        scrap_quantity: Qty Scrap
         type: Type
         unit: Unity
       workorder:
@@ -574,22 +576,24 @@ en:
         cost: Cost
         due_date: Due date
         duedate: Duedate
-        estimated_finish_datetime: End date. is.
-        estimated_remaining_duration: Duration is.
+        estimated_finish_datetime: End date is
+        estimated_remaining_duration: Duration is
+        estimated_time: Estimated time
         machine: Line / Station
         name: Name
         number: Number
         operation: Current operation
         operator_view: Operator view
-        planned_quantity: Qty. planned
+        planned_quantity: Qty planned
         produced_quantity: Quantity produced
         product: Article
         production:
           count: Count
-        quantity: Qty.
-        quantity_in_stock: Qty. in stock
+        quantity: Qty
+        quantity_in_stock: Qty in stock
         quantity_produced_in_stock: Quantity produced in stock
-        quantity_to_produce: Qty. to produce
+        quantity_to_produce: Qty to produce
+        remaining_time: Remaining time
         status: Status
         total:
           cost: Cost
@@ -1007,12 +1011,12 @@ en:
         flat_description: Tick if the consumption of this material or consumable is fixed. A fixed and non-proportional consumption, the qty or the proportion for this component will be consumed only once per OF.
         global_waste_consumable_description: Check if this consumable may have scrap or scrap that is inevitable during production
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
-        scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
+        scrapable_description: Check if this consumable may have scrap  that is inevitable during production
         update_association: Update association
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked the production operator will be asked to enter the consumption of this material manually.
         waste_description: Check if the consumption of this material  can be reused or recycled. If this box is checked, the production operator will be required to manually indicate whether the material should be stored for reuse or discarded during production declarations.
-        wasteable_description: Check if this consumable can present avoidable waste or scrap during production
-        wastes: Waste, offcuts and scrap
+        wasteable_description: Check if this consumable can present avoidable waste  during production
+        wastes: Waste and scrap
       form:
         association_type: type of consumption
         back: Back
@@ -1021,12 +1025,12 @@ en:
         global_waste_consumable_description: Check if this consumable may have scrap or scrap that is inevitable during production
         new_bom: New Bom
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
-        scrapable_description: Check if this consumable may have scrap or waste that is inevitable during production
+        scrapable_description: Check if this consumable may have scrap  that is inevitable during production
         submit_text: Add Raw Material
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked, the production operator will be asked to insert the consumption of this material manually during the declarations.
         waste_description: Check if the consumption of this material  can be reused or recycled. If this box is checked, the production operator will be required to manually indicate whether the material should be stored for reuse or discarded during production declarations.
-        wasteable_description: Check if this consumable can present avoidable waste or scrap during production
-        wastes: Waste, offcuts and scrap
+        wasteable_description: Check if this consumable can present avoidable waste during production
+        wastes: Waste and scrap
       history_association:
         association_history: Association history
       update:
@@ -1310,7 +1314,7 @@ en:
         inventory_title: BI Stock
         monthly_goal_rate: Monthly target achievement rate
         notice: Title updated successfully
-        ordered_produced_delivered: Qty. Ordered / Planned / Produced / Delivered
+        ordered_produced_delivered: Qty Ordered / Planned / Produced / Delivered
         orders_title: Orders / Sales
         production_per_family: Production by item family
         production_per_operator: Production by Team / Team Leader
@@ -3187,7 +3191,7 @@ en:
         custom_properties: Custom fields
         defective_quantity: Qty Non-Conforming
         defective_weight_kg: Non-conforming Weight (in kg)
-        global_waste: Product / Machine Waste or Scrap (in kg)
+        global_waste: Product / Machine Waste  (in kg)
         packaging: Cardboard / Pallet
         piece: Piece
         this_product_has_no_components_defined: Product BoM Process / planning not defined
@@ -3550,7 +3554,7 @@ en:
         custom_properties: Custom fields
         defective_quantity: Qty Non-Conforming
         defective_weight_kg: Non-conforming Weight (in kg)
-        global_waste: Product / Machine Waste or Scrap (in kg)
+        global_waste: Product / Machine Waste (in kg)
         select_product: Select product
         this_product_has_no_components_defined: The raw material or component of this product is not defined.
       production_operator_scanner:
@@ -3594,10 +3598,10 @@ en:
         thead:
           component: component
           create_internal_workorder: Create an internal M.O
-          quantity_in_warehouses: Qty. in stock
+          quantity_in_warehouses: Qty in stock
           required_duration: Minimum duration required
-          required_quantity: Qty. still required
-          total_required_quantity: Qty. total required
+          required_quantity: Qty still required
+          total_required_quantity: Qty total required
       workorder_extended:
         close: Close
         confirm: Are you sure to delete the production order?
@@ -3769,6 +3773,7 @@ en:
         display_in_production_board: Show in production board?
         in_production: In production
         in_warehouses: In stock
+        remaining_time: Remaining time
       create:
         internal_create_notice: Internal Order has been successfully added
       edit:
@@ -4083,6 +4088,7 @@ en:
   quantity_cannot_exceed_batch_quantity: Quantity cannot exceed batch quantity (%{batch_quantity})
   quantity_cannot_exceed_remaining_quantity: Quantity cannot exceed remaining quantity (%{remaining_quantity})
   required_quantity: Required quantity
+  reusable_quantity: Qty Reusable
   roles:
     administrator: Administrator
     finances: Finance
@@ -4473,3 +4479,4 @@ en:
       order_notice3: Order added successfully
       order_notice4: The Order has been modified successfully
       order_notice5: The order has been deleted
+  wastable_quantity: Qty Wastable

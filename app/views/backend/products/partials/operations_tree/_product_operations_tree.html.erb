@@ -1,7 +1,13 @@
 <div class="tree">
 	<ul class="tree-ul">
     <li class="tree-li">
-      <%= render 'backend/products/partials/operations_tree/product_operation_card', product: @product, quantity: local_assigns[:quantity] %>
+      <% if @product.operations.any? %>
+        <% @product.operations.each do |operation| %>
+          <%= render 'backend/products/partials/operations_tree/product_operation_card', product: @product, operation: operation, quantity: local_assigns[:quantity] %>
+        <% end %>
+      <% else %>
+        <%= render 'backend/products/partials/operations_tree/product_operation_card', product: @product, quantity: local_assigns[:quantity] %>
+      <% end %>
       <ul class="tree-ul">
         <% @bom.associations&.order(created_at: :asc).each do |association| %>
           <li class="tree-li">

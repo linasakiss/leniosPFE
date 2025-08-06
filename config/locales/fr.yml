@@ -287,8 +287,10 @@ fr:
         delivery_geolocation: Localisation de livraison
         demand_line_items: Articles commandés
         duedate: Délais
+        estimated_time: Temps estimé
         note: OF Num
         number: Numéro
+        remaining_time: Temps restant
         step: statut
       packaging:
         name: Nom
@@ -576,6 +578,7 @@ fr:
         duedate: date
         estimated_finish_datetime: Date fin. est.
         estimated_remaining_duration: Durée est.
+        estimated_time: Temps estimé
         machine: Ligne / Station
         name: Nom
         number: Numéro
@@ -590,6 +593,7 @@ fr:
         quantity_in_stock: Qté. en stock
         quantity_produced_in_stock: Quantité produite en stock
         quantity_to_produce: Qté. à produire
+        remaining_time: Temps restant
         status: Status
         total:
           cost: Coût
@@ -3769,6 +3773,7 @@ fr:
         display_in_production_board: Afficher à la production?
         in_production: En Production
         in_warehouses: En Stock
+        remaining_time: Temps restant
       create:
         internal_create_notice: Commande interne a été ajouté avec succèss
       edit:
@@ -4083,6 +4088,7 @@ fr:
   quantity_cannot_exceed_batch_quantity: La quantité ne peut pas dépasser la quantité du lot (%{batch_quantity})
   quantity_cannot_exceed_remaining_quantity: La quantité ne peut pas dépasser la quantité restante (%{remaining_quantity})
   required_quantity: Quantité requise
+  reusable_quantity: Quantité réutilisable
   roles:
     administrator: Administrateur
     finances: Finance
@@ -4473,3 +4479,4 @@ fr:
       order_notice3: La Commande a été ajoutée avec succèss
       order_notice4: La Commande a été modifiée avec succèss
       order_notice5: La commande a été supprimée
+  wastable_quantity: Quantité Déchet

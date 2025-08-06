@@ -5,278 +5,284 @@
     <small><%= t('activerecord.attributes.production.user') %> : <b> <%= @workorder&.user&.full_name %> </b></small><br>
     <small><%= t('activerecord.attributes.production.product') %> : <b> <%= @workorder&.product&.name %> </b></small><br>
     <%= form_for @production, url: form_url, html: { method: :put, data: { turbo: false } } do |f| %>
-      <% @area = @workorder.machine&.area %>
-      <% @reference = @area ?  @area : @current_company %>
-      <small><%= t('activerecord.attributes.production.area') %> : <b> <%= @reference.name %> </b></small><br>
-      <div class="row mb-0">
-        <div class="input-field col s6 xl3 offset-xl3">
-          <i class="material-icons prefix grey-text">date_range</i>
-          <%= f.text_field :date, value: Time.now, class: 'datepicker', id: 'datetime' %>
-          <%= f.label :date, class: 'active' %>
-        </div>
-        <div class="input-field col s6 xl3">
-          <i class="material-icons prefix grey-text">confirmation_number</i>
-          <%= f.text_field :number,  value: @production.number_from_id %>
-          <%= f.label :number, class: 'active' %>
-        </div>
+    <% @area = @workorder.machine&.area %>
+    <% @reference = @area ?  @area : @current_company %>
+    <small><%= t('activerecord.attributes.production.area') %> : <b> <%= @reference.name %> </b></small><br>
+    <div class="row mb-0">
+      <div class="input-field col s6 xl3 offset-xl3">
+        <i class="material-icons prefix grey-text">date_range</i>
+        <%= f.text_field :date, value: Time.now, class: 'datepicker', id: 'datetime' %>
+        <%= f.label :date, class: 'active' %>
       </div>
+      <div class="input-field col s6 xl3">
+        <i class="material-icons prefix grey-text">confirmation_number</i>
+        <%= f.text_field :number,  value: @production.number_from_id %>
+        <%= f.label :number, class: 'active' %>
+      </div>
+    </div>
 
-      <%= turbo_frame_tag 'new_production_operator_view', data: { controller: 'navigate' } do %>
-        <% if @production.bom&.operations&.where&.not(operation_type: "quality_control").any? %>
-          <div class="container row mt-2">
-            <div class="col s6 xl6 offset-xl3 offset-s3 <%= 'hide' if @production.bom&.operations&.where.not(operation_type: "quality_control").count == 1 %>">
-              <%= f.label :operation %>
-              <%= f.collection_select :operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { selected: @current_operation&.id || @workorder.current_operation_id }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: :operation_id } } %>
-            </div>
-          </div>
-        <% end %>
-        <div class="input-field <%= 'hide' if @boms.count == 1 %> ">
-          <p><%= f.label :bom %></p>
-          <%= f.collection_select :bom_id, @boms, :id, :name, { prompt: true, selected: @production.bom&.id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'bom_id' }, id: 'production_bom_id' %>
-        </div>
-      <% unless @workorder&.user %>
-        <div class="container">
-          <br>
-          <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator') },class: 'select2 browser-default', required: true %>
-          <br>
-        </div>
-      <% end %>
+    <%= turbo_frame_tag 'new_production_operator_view', data: { controller: 'navigate' } do %>
+    <% if @production.bom&.operations&.where&.not(operation_type: "quality_control").any? %>
+    <div class="container row mt-2">
+      <div class="col s6 xl6 offset-xl3 offset-s3 <%= 'hide' if @production.bom&.operations&.where.not(operation_type: "quality_control").count == 1 %>">
+        <%= f.label :operation %>
+        <%= f.collection_select :operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { selected: @current_operation&.id || @workorder.current_operation_id }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: :operation_id } } %>
+      </div>
+    </div>
+    <% end %>
+    <div class="input-field <%= 'hide' if @boms.count == 1 %> ">
+      <p><%= f.label :bom %></p>
+      <%= f.collection_select :bom_id, @boms, :id, :name, { prompt: true, selected: @production.bom&.id }, class: 'select2 browser-default', required: true, data: { action: 'change->navigate#to', url: url, param_key: 'bom_id' }, id: 'production_bom_id' %>
+    </div>
+    <% unless @workorder&.user %>
+    <div class="container">
       <br>
+      <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator') },class: 'select2 browser-default', required: true %>
+      <br>
+    </div>
+    <% end %>
+    <br>
+    <% if @workorder.product.packagings.any? %>
+    <%= f.collection_select :packaging_id, @workorder.product.packagings, :id, :name, { prompt: t('.choose_packaging'), selected: @production.packaging_id }, required: false, class: 'select2 browser-default' %>
+    <% end %>
+    <br>
+    <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
+    <div class="row mb-0">
+      <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %> <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+        <i class="material-icons prefix">add_box</i>
+        <%= f.number_field :quantity, step: 'any'%>
+        <%= f.label :quantity %>
+      </div>
+      <% end %>
       <% if @workorder.product.packagings.any? %>
-        <%= f.collection_select :packaging_id, @workorder.product.packagings, :id, :name, { prompt: t('.choose_packaging'), selected: @production.packaging_id }, required: false, class: 'select2 browser-default' %>
+
+      <div class="input-field col s6 m6" style="margin-bottom: 0px;">
+        <i class="material-icons prefix">inventory_2</i>
+        <%= f.number_field :packaging_quantity  , step: 'any', required: true, value: @production.packaging_quantity %>
+        <%= f.label :packaging_quantity, class: 'active'%>
+      </div>
       <% end %>
-      <br>
-        <%= component :duration_fields, object: @production unless CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 } %>
-        <div class="row mb-0">
-          <% unless Formula.where(formula_type: 'Quantity').any? && ((@area&.reports_production_total_weight == true && @workorder.product&.weight) || (CustomProperty.where(field_type: 'datetime').any? {|field| @reference.settings[field.internal_name] == true || @reference.settings[field.internal_name]&.to_s.to_i == 1 }) || (@area&.settings&.include?(:compteur_debut) && @area&.settings&.include?(:compteur_fin) && @area&.compteur_debut&.to_s.to_i == 1 && @area&.compteur_fin&.to_s.to_i == 1)) %>            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">add_box</i>
-              <%= f.number_field :quantity, step: 'any'%>
-              <%= f.label :quantity %>
-            </div>
-          <% end %>
-          <% if @workorder.product.packagings.any? %>
 
-            <div class="input-field col s6 m6" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">inventory_2</i>
-              <%= f.number_field :packaging_quantity  , step: 'any', required: true, value: @production.packaging_quantity %>
-              <%= f.label :packaging_quantity, class: 'active'%>
-            </div>
-          <% end %>
+      <% if @reference.reports_production_total_weight == true %>
+      <div class="input-field col s4 m3" style="margin-bottom: 0px;">
+        <i class="material-icons prefix">monitor_weight</i>
+        <%= f.number_field :total_weight, step: 0.001, required: false %>
+        <%= f.label :total_weight_with_unit %>
+      </div>
+      <% end %>
+      <% if @reference.reports_production_unit_weight == true %>
+      <div class="input-field col s4 m3" style="margin-bottom: 0px;">
+        <i class="material-icons prefix">monitor_weight</i>
+        <%= f.number_field :unit_weight, step: 0.001, required: false %>
+        <%= f.label :unit_weight_with_unit %>
+      </div>
+      <% end %>
+    </div>
+    <% if @current_operation&.operation_associations&.any? %>
+    <%= f.fields_for :sub_productions, @production.sub_productions do |sub_production_fields| %>
+    <div class="grid grid-cols-3 gap-4">
+      <span class="mt-8"><%= sub_production_fields.collection_select :product_id, @sub_production_products , :id, :name, { prompt: t('.select_product') }, { class: 'select2 browser-default' } %></span>
+      <span>
+        <%= sub_production_fields.label :quantity %>
+        <%= sub_production_fields.number_field :quantity %>
+        <%= sub_production_fields.hidden_field :operation_id, value: @current_operation.id  %>
+      </span>
+      <span class="mt-8"><%= sub_production_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit') } )%></span>
+    </div>
+    <% end %>
+    <% end %>
 
-          <% if @reference.reports_production_total_weight == true %>
-            <div class="input-field col s4 m3" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">monitor_weight</i>
-              <%= f.number_field :total_weight, step: 0.001, required: false %>
-              <%= f.label :total_weight_with_unit %>
+    <%= f.hidden_field :product_id, value: @workorder&.product&.id  %>
+    <%= f.hidden_field :workorder_id, value: @workorder&.id %>
+
+    <% if @workorder.user %>
+    <%= f.hidden_field :user_id, value: @workorder.user.id %>
+    <% end %>
+
+    <%= f.hidden_field :machine_id, value: @workorder&.machine&.id %>
+    <%= f.hidden_field :order_id, value: @workorder&.order&.id %>
+    <br>
+    <%= hidden_field_tag :back_url, @origin_path&.presence %>
+
+    <ul class="collapsible expandable">
+      <% if @reference.reports_production_labor_time == true %>
+      <li class="active">
+        <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time')  %></div>
+        <div class="collapsible-body">
+          <%= component :labor_time_fields, object: @production %>
+        </div>
+      </li>
+      <% end %>
+      <% if @area && @custom_properties.any? {|field| @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 } || @custom_properties.present? && @reference == @current_company %>
+      <li class="active">
+        <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+        <div class="collapsible-body p-4">
+          <% if @area && @custom_properties.any? {|field| @area&.settings[field.internal_name] == true || @area&.settings[field.internal_name]&.to_s.to_i == 1 } %>
+          <div class="grid grid-cols-3 gap-4">
+            <% @custom_properties.each do |field| %>
+            <% if @area.settings[field.internal_name].present? %>
+            <% if @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 %>
+            <div class="input-field">
+              <%= custom_field_input(f, field) %>
             </div>
-          <% end %>
-          <% if @reference.reports_production_unit_weight == true %>
-            <div class="input-field col s4 m3" style="margin-bottom: 0px;">
-              <i class="material-icons prefix">monitor_weight</i>
-              <%= f.number_field :unit_weight, step: 0.001, required: false %>
-              <%= f.label :unit_weight_with_unit %>
+            <% end %>
+            <% end %>
+            <% end%>
+          </div>
+          <% else %>
+          <div class="grid grid-cols-3 gap-4">
+            <% @custom_properties.each do |field| %>
+            <div class="input-field">
+              <%= custom_field_input(f, field) %>
             </div>
+            <% end%>
+          </div>
           <% end %>
         </div>
-        <% if @current_operation&.operation_associations&.any? %>
-          <%= f.fields_for :sub_productions, @production.sub_productions do |sub_production_fields| %>
-            <div class="grid grid-cols-3 gap-4">
-              <span class="mt-8"><%= sub_production_fields.collection_select :product_id, @sub_production_products , :id, :name, { prompt: t('.select_product') }, { class: 'select2 browser-default' } %></span>
-              <span>
-                <%= sub_production_fields.label :quantity %>
-                <%= sub_production_fields.number_field :quantity %>
-                <%= sub_production_fields.hidden_field :operation_id, value: @current_operation.id  %>
-              </span>
-              <span class="mt-8"><%= sub_production_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit') } )%></span>
+      </li>
+      <% end %>
+      <% if @reference.reports_production_global_waste == true || @production.wastes.any? %>
+      <li class="active">
+        <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
+        <div class="collapsible-body">
+          <div class="row">
+            <% if @reference.reports_production_global_waste == true %>
+            <div class="input-field p-4">
+              <i class="material-icons prefix">monitor_weight</i>
+              <%= f.number_field :global_waste, step: :any %>
+              <% if @current_company.global_waste.blank? %>
+              <%= f.label t('.global_waste'), class: 'active' %>
+              <% else %>
+              <%= f.label @current_company.global_waste.humanize, class: 'active' %>
+              <% end %>
             </div>
-          <% end %>
-        <% end %>
-
-        <%= f.hidden_field :product_id, value: @workorder&.product&.id  %>
-        <%= f.hidden_field :workorder_id, value: @workorder&.id %>
-
-        <% if @workorder.user %>
-          <%= f.hidden_field :user_id, value: @workorder.user.id %>
-        <% end %>
-
-        <%= f.hidden_field :machine_id, value: @workorder&.machine&.id %>
-        <%= f.hidden_field :order_id, value: @workorder&.order&.id %>
-        <br>
-        <%= hidden_field_tag :back_url, @origin_path&.presence %>
-
-        <ul class="collapsible expandable">
-          <% if @reference.reports_production_labor_time == true %>
-            <li class="active">
-              <div class="collapsible-header"><i class="material-icons">group</i><%= t('activerecord.attributes.production.labor_time')  %></div>
-              <div class="collapsible-body">
-                <%= component :labor_time_fields, object: @production %>
-              </div>
-            </li>
-          <% end %>
-          <% if @area && @custom_properties.any? {|field| @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 } || @custom_properties.present? && @reference == @current_company %>
-            <li class="active">
-              <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
-                <div class="collapsible-body p-4">
-                  <% if @area && @custom_properties.any? {|field| @area&.settings[field.internal_name] == true || @area&.settings[field.internal_name]&.to_s.to_i == 1 } %>
-                    <div class="grid grid-cols-3 gap-4">
-                      <% @custom_properties.each do |field| %>
-                        <% if @area.settings[field.internal_name].present? %>
-                          <% if @area.settings[field.internal_name] == true || @area.settings[field.internal_name]&.to_s.to_i == 1 %>
-                            <div class="input-field">
-                              <%= custom_field_input(f, field) %>
-                            </div>
-                          <% end %>
-                        <% end %>
-                      <% end%>
-                    </div>
-                  <% else %>
-                    <div class="grid grid-cols-3 gap-4">
-                      <% @custom_properties.each do |field| %>
-                        <div class="input-field">
-                          <%= custom_field_input(f, field) %>
-                        </div>
-                      <% end%>
-                    </div>
-                  <% end %>
+            <% end %>
+            <% if @production.wastes.any? %>
+            <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
+            <div class="flex">
+              <div class="flex-auto mt-2 pl-4 left-align ">
+                <%= waste_fields.label :product , class: 'ml-2 active dark:text-white text-custom_gray' %>
+                <div class="font-bold  flex py-3 justify-center h-[52px]  border-b-2 !border-gray-900 dark:text-white text-gray-700">
+                  <%= waste_fields.object.product.name %>
                 </div>
-            </li>
-          <% end %>
-          <% if @reference.reports_production_global_waste == true || @production.wastes.any? %>
-            <li class="active">
-              <div class="collapsible-header"><i class="material-icons">delete_forever</i><%= t('activerecord.attributes.production.wastes') %></div>
-              <div class="collapsible-body" >
-                <div class="row">
-                  <% if @reference.reports_production_global_waste == true %>
-                    <div class="input-field p-4" >
-                      <i class="material-icons prefix">monitor_weight</i>
-                      <%= f.number_field :global_waste, step: :any %>
-                      <% if @current_company.global_waste.blank? %>
-                        <%= f.label t('.global_waste'), class: 'active' %>
-                      <% else %>
-                        <%= f.label @current_company.global_waste.humanize, class: 'active' %>
-                      <% end %>
-                    </div>
-                  <% end %>
-                  <% if @production.wastes.any? %>
-                    <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
-                      <div class="flex">
-                        <div class="flex-auto p-2 pl-4 left-align">
-                          <%= waste_fields.label :product %>
-                          <%= waste_fields.collection_select :product_id, @workorder.product.components.distinct, :id, :name, disabled: true %>
-                          <%= waste_fields.hidden_field :product_id %>
-                        </div>
-                        <% if waste_fields.object.wastable %>
-                          <div class="flex-auto p-2 left-align">
-                            <%= waste_fields.label :quantity %>
-                            <%= waste_fields.number_field :quantity, step: :any %>
-                          </div>
-                        <% end %>
-                         <% if waste_fields.object.reusable %>
-                          <%= waste_fields.hidden_field :waste_type, value: :reusable %>
-                        <div class="flex-auto p-2 left-align">
-                            <%= waste_fields.label :quantity %>
-                            <%= waste_fields.number_field :quantity, step: :any %>
-                          </div>
-                      <% end %>
+                <%= waste_fields.hidden_field :product_id %>
+              </div>
 
+              <%= waste_fields.hidden_field :wastable, value: waste_fields.object.wastable %>
+              <%= waste_fields.hidden_field :scrapable, value: waste_fields.object.scrapable %>
+              <%= waste_fields.hidden_field :reusable, value: waste_fields.object.reusable %>
+              <% if waste_fields.object.wastable %>
+              <div class="flex-auto p-2 left-align">
+                <%= waste_fields.label  t('wastable_quantity') %>
+                <%= waste_fields.number_field :quantity, step: :any %>
+              </div>
+              <% end %>
 
-                        <% if waste_fields.object.scrapable %>
-                          <div class="flex-auto p-2 left-align">
-                            <%= waste_fields.label :scrap_quantity %>
-                            <%= waste_fields.number_field :scrap_quantity, step: :any %>
-                          </div>
-                        <% end %>
-                        <div class="flex-auto p-2 pr-4 left-align">
-                          <%= waste_fields.label :unit %>
-                          <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
-                        </div>
-                      </div>
-                    <% end %>
-                  <% else %>
-                    <%= t('.this_product_has_no_components_defined') %>
-                  <% end %>
-                </div>
+              <% if waste_fields.object.reusable %>
+              <%= waste_fields.hidden_field :waste_type, value: :reusable %>
+              <div class="flex-auto p-2 left-align">
+                <%= waste_fields.label t('reusable_quantity') %>
+                <%= waste_fields.number_field :quantity, step: :any %>
               </div>
-            </li>
-          <% end %>
-          <% if @reference.reports_production_consumed_articles == true && @production.consumed_articles.any? %>
-            <li class="<%= 'active' if @production.consumed_articles.any? %>">
-              <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
-              <div class="collapsible-body">
-                <div class="row">
-                  <% if @production.consumed_articles.any? %>
-                    <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
-                      <div class="col s4 m4 left-align">
-                        <%= consumed_article.label :product %>
-                        <%= consumed_article.collection_select :product_id, @workorder.product.components , :id, :name, disabled: true %>
-                        <%= consumed_article.hidden_field :product_id %>
-                      </div>
-                      <div class="col s4 m4  left-align">
-                        <%= consumed_article.label :quantity %>
-                        <%= consumed_article.number_field :quantity, step: :any %>
-                      </div>
-                      <div class="col s4 m4 left-align">
-                        <%= consumed_article.label :unit %>
-                        <%= consumed_article.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
-                      </div>
-                    <% end %>
-                  <% else %>
-                  <%= t('.this_product_has_no_components_defined') %>
-                  <% end %>
-                </div>
-              </div>
-            </li>
-          <% end %>
+              <% end %>
 
-          <% if @reference.reports_production_non_conformity_quantity == true || @reference.reports_production_non_conformity_weight == true %>
-            <li class="active">
-              <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity_or_weight') %></div>
-              <div class="collapsible-body">
-                <div class="grid grid-cols-2 gap-4">
-                  <% if @reference.reports_production_non_conformity_quantity == true %>
-                    <div class="input-field" style="margin-bottom: 0px;">
-                      <i class="material-icons prefix">delete_forever</i>
-                      <%= f.number_field :defective_quantity, step: 0.1 %>
-                      <% if @current_company.defective_quantity.blank? %>
-                        <%= f.label t('.defective_quantity'), class: 'active' %>
-                      <% else %>
-                        <%= f.label @current_company.defective_quantity, class: 'active' %>
-                      <% end %>
-                    </div>
-                  <% end %>
-                  <% if @reference.reports_production_non_conformity_weight == true %>
-                    <div class="input-field" style="margin-bottom: 0px;">
-                      <i class="material-icons prefix">monitor_weight</i>
-                      <%= f.number_field :defective_weight, step: :any %>
-                      <% if @current_company.defective_weight_kg.blank? %>
-                        <%= f.label t('.defective_weight_kg'), class: 'active' %>
-                      <% else %>
-                        <%= f.label @current_company.defective_weight_kg, class: 'active' %>
-                      <% end %>
-                    </div>
-                  <% end %>
-                </div>
+              <% if waste_fields.object.scrapable %>
+              <div class="flex-auto p-2 left-align">
+                <%= waste_fields.label :scrap_quantity %>
+                <%= waste_fields.number_field :scrap_quantity, step: :any %>
               </div>
-            </li>
-          <% end %>
-        </ul>
-        <% if @production.bom&.operations&.where&.not(operation_type: "quality_control")&.count > 1 %>
-          <%= turbo_frame_tag 'operation_list', data: { controller: 'navigate' } do %>
-            <div class="container row mt-2">
-              <div class="col s6 xl6">
-                <%= f.label :destination_operation %>
-                <%= f.collection_select :next_operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_next_operation'), selected: params[:next_operation_id].presence }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: 'next_operation_id' } } %>
-              </div>
-              <div class="col s6 xl6">
-                <%= f.label :destination_machine %>
-                <%= f.collection_select :next_machine_id, @machines, :id, :name, { prompt: t('.choose_next_machine'), selected: params[:next_machine_id].presence }, { class: 'select2 browser-default', id: 'current-production_machine_id' } %>
+              <% end %>
+              <div class="flex-auto p-2 pr-4 left-align">
+                <%= waste_fields.label :unit %>
+                <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
               </div>
             </div>
-          <% end %>
-        <% end %>
+            <% end %>
+            <% else %>
+            <%= t('.this_product_has_no_components_defined') %>
+            <% end %>
+          </div>
+        </div>
+      </li>
+      <% end %>
+      <% if @reference.reports_production_consumed_articles == true && @production.consumed_articles.any? %>
+      <li class="<%= 'active' if @production.consumed_articles.any? %>">
+        <div class="collapsible-header"><i class="material-icons">equalizer</i><%= t('activerecord.attributes.production.consommation_variables') %></div>
+        <div class="collapsible-body">
+          <div class="row">
+            <% if @production.consumed_articles.any? %>
+            <%= f.fields_for :consumed_articles, @production.consumed_articles do |consumed_article| %>
+            <div class="col s4 m4 left-align">
+              <%= consumed_article.label :product %>
+              <%= consumed_article.collection_select :product_id, @workorder.product.components , :id, :name, disabled: true %>
+              <%= consumed_article.hidden_field :product_id %>
+            </div>
+            <div class="col s4 m4  left-align">
+              <%= consumed_article.label :quantity %>
+              <%= consumed_article.number_field :quantity, step: :any %>
+            </div>
+            <div class="col s4 m4 left-align">
+              <%= consumed_article.label :unit %>
+              <%= consumed_article.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('.choose_unit')} )%>
+            </div>
+            <% end %>
+            <% else %>
+            <%= t('.this_product_has_no_components_defined') %>
+            <% end %>
+          </div>
+        </div>
+      </li>
       <% end %>
 
-      <%= f.submit t('.add_production'), class: 'btn-small light-green loading-trigger create-prod', id: 'submit-production',data: { turbo: false }%>
+      <% if @reference.reports_production_non_conformity_quantity == true || @reference.reports_production_non_conformity_weight == true %>
+      <li class="active">
+        <div class="collapsible-header"><i class="material-icons">blur_off</i><%= t('activerecord.attributes.production.defective_quantity_or_weight') %></div>
+        <div class="collapsible-body">
+          <div class="grid grid-cols-2 gap-4">
+            <% if @reference.reports_production_non_conformity_quantity == true %>
+            <div class="input-field" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">delete_forever</i>
+              <%= f.number_field :defective_quantity, step: 0.1 %>
+              <% if @current_company.defective_quantity.blank? %>
+              <%= f.label t('.defective_quantity'), class: 'active' %>
+              <% else %>
+              <%= f.label @current_company.defective_quantity, class: 'active' %>
+              <% end %>
+            </div>
+            <% end %>
+            <% if @reference.reports_production_non_conformity_weight == true %>
+            <div class="input-field" style="margin-bottom: 0px;">
+              <i class="material-icons prefix">monitor_weight</i>
+              <%= f.number_field :defective_weight, step: :any %>
+              <% if @current_company.defective_weight_kg.blank? %>
+              <%= f.label t('.defective_weight_kg'), class: 'active' %>
+              <% else %>
+              <%= f.label @current_company.defective_weight_kg, class: 'active' %>
+              <% end %>
+            </div>
+            <% end %>
+          </div>
+        </div>
+      </li>
+      <% end %>
+    </ul>
+    <% if @production.bom&.operations&.where&.not(operation_type: "quality_control")&.count > 1 %>
+    <%= turbo_frame_tag 'operation_list', data: { controller: 'navigate' } do %>
+    <div class="container row mt-2">
+      <div class="col s6 xl6">
+        <%= f.label :destination_operation %>
+        <%= f.collection_select :next_operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_next_operation'), selected: params[:next_operation_id].presence }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: 'next_operation_id' } } %>
+      </div>
+      <div class="col s6 xl6">
+        <%= f.label :destination_machine %>
+        <%= f.collection_select :next_machine_id, @machines, :id, :name, { prompt: t('.choose_next_machine'), selected: params[:next_machine_id].presence }, { class: 'select2 browser-default', id: 'current-production_machine_id' } %>
+      </div>
+    </div>
+    <% end %>
+    <% end %>
+    <% end %>
+
+    <%= f.submit t('.add_production'), class: 'btn-small light-green loading-trigger create-prod', id: 'submit-production',data: { turbo: false }%>
     <% end %>
   </div>
 </div>

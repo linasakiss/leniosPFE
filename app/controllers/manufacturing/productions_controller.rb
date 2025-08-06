@@ -197,7 +197,7 @@ module Manufacturing
       return unless bom
 
       @production.wastes = bom&.associations&.where('wastable = true OR scrapable = true OR reusable = true')&.map do |association|
-        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable)
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable, reusable: association.reusable)
       end
 
       return if @product.blank?
@@ -210,7 +210,7 @@ module Manufacturing
       @production = CustomPropertyDecorator.new(Production.new)
       product = Product.find(params[:product_id])
       @production.wastes = product.final_product_associations.where('wastable = true OR scrapable = true OR reusable = true').map do |association|
-        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable)
+        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable, reusable: association.reusable)
       end
       respond_to do |format|
         format.turbo_stream
@@ -233,17 +233,39 @@ module Manufacturing
       end
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
 
-      return unless params[:bom_id]
+      if params[:bom_id]
+        bom = Bom.find(params[:bom_id])
+        product = bom.product
 
-      bom = Bom.find(params[:bom_id])
-      product = bom.product
+        @production.product = product
+        @production.bom = bom
+        @boms = product.boms
 
-      @production.product = product
-      @production.bom = bom
-      @boms = product.boms
+        @production.wastes = bom.associations.where('wastable = true OR scrapable = true OR reusable = true').map do |association|
+          Waste.new(
+            product: association.component,
+            quantity: 0,
+            unit: association.unit,
+            wastable: association.wastable,
+            scrapable: association.scrapable,
+            reusable: association.reusable
+          )
+        end
 
-      @production.wastes = bom.associations.where('wastable = true OR scrapable = true OR reusable = true').map do |association|
-        Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable)
+      else
+        associations = @production.product&.default_bom&.associations&.index_by(&:component_id) || {}
+
+        updated_wastes = @production.wastes.map do |waste|
+          assoc = associations[waste.product_id]
+          if assoc
+            waste.wastable  = assoc.wastable
+            waste.scrapable = assoc.scrapable
+            waste.reusable  = assoc.reusable
+          end
+          waste
+        end
+
+        @production.wastes = updated_wastes
       end
       # @production.wastes.destroy if bom.associations.where('wastable = true OR scrapable = true').blank? if we change the prodct and the old product boms has wastable associations and there are not removed from the from when changing the product
     end
@@ -367,7 +389,7 @@ module Manufacturing
         :defective_weight,
         :global_waste,
         :bom_id,
-        wastes_attributes: %i[id product_id quantity unit scrap_quantiy waste_type],
+        wastes_attributes: %i[id product_id quantity unit scrap_quantiy waste_type wastable scrapable reusable],
         consumed_articles_attributes: %i[id product_id quantity unit],
         sub_productions_attributes: %i[id quantity defective_quantity]
       ).merge(

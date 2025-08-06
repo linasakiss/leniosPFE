@@ -287,8 +287,10 @@ de:
         delivery_geolocation: Localisation de livraison
         demand_line_items: Bestellte Artikel
         duedate: Lieferdatum
+        estimated_time: Geschätzte Zeit
         note: Notiz
         number: Anzahl
+        remaining_time: Verbleibende Zeit
         step: Status
       packaging:
         name: Name
@@ -576,6 +578,7 @@ de:
         duedate: Lieferdatum
         estimated_finish_datetime: Geschätztes Enddatum
         estimated_remaining_duration: Geschätzte Dauer
+        estimated_time: Geschätzte Zeit
         machine: Pro. Linie / Arbeitsstation
         name: Name
         number: Nummer
@@ -590,6 +593,7 @@ de:
         quantity_in_stock: Menge auf Lager
         quantity_produced_in_stock: Produzierte Menge auf Lager
         quantity_to_produce: Zu produzierende Menge
+        remaining_time: Verbleibende Zeit
         status: Status
         total:
           cost: Kosten
@@ -3769,6 +3773,7 @@ de:
         display_in_production_board: In der Produktion einblenden ?
         in_production: In der Produktion
         in_warehouses: Auf Lager
+        remaining_time: Verbleibende Zeit
       create:
         internal_create_notice: Eine interne Bestellung wurde erfolgreich hinzugefügt
       edit:
@@ -4083,6 +4088,7 @@ de:
   quantity_cannot_exceed_batch_quantity: Menge kann Chargenmenge nicht überschreiten (%{batch_quantity})
   quantity_cannot_exceed_remaining_quantity: Menge kann Restmenge nicht überschreiten (%{remaining_quantity})
   required_quantity: Erforderliche Menge
+  reusable_quantity: Wiederverwendbare Menge
   roles:
     administrator: Administrator
     finances: Finanzen
@@ -4473,3 +4479,4 @@ de:
       order_notice3: Die Bestellung wurde erfolgreich hinzugefügt
       order_notice4: Die Bestellung wurde erfolgreich geändert
       order_notice5: Die Bestellung wurde erfolgreich entfernt
+  wastable_quantity: Abbaubare Menge

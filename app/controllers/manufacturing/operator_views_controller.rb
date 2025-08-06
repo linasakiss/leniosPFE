@@ -105,7 +105,18 @@ module Manufacturing
       redirect_to operator_view_path(@machine), notice: t('.success')
     end
 
-    def edit_production; end
+    def edit_production
+      updated_wastes = @production.wastes.map do |waste|
+        assoc = @production.workorder.product.default_bom.associations.find_by(component_id: waste.product_id)
+        if assoc
+          waste.wastable = assoc.wastable
+          waste.scrapable = assoc.scrapable
+          waste.reusable = assoc.reusable
+        end
+        waste
+      end
+      @production.wastes = updated_wastes
+    end
 
     def update_production
       if @production.update(production_params)
@@ -185,7 +196,7 @@ module Manufacturing
       bom ||= @selected_bom
       return unless bom
 
-      bom.associations.where('wastable = true OR scrapable = true OR reusable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable) }
+      bom.associations.where('wastable = true OR scrapable = true OR reusable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable, scrapable: association.scrapable) }
       bom.associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
     end
 
@@ -546,7 +557,7 @@ module Manufacturing
         :status,
         :duration,
         :quantity_type,
-        wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
+        wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type wastable scrapable reusable],
         consumed_articles_attributes: %i[id product_id quantity unit],
         sub_productions_attributes: %i[id product_id quantity unit operation_id production_id defective_quantity workorder_id]
       )

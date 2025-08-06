@@ -595,6 +595,7 @@ Rails.application.routes.draw do
           get 'pending_orders'
           get '/deleted_orders', to: 'orders#deleted_orders', as: :deleted_orders
           get '/deleted_order', to: 'orders#deleted_order', as: :deleted_order
+          get 'refresh_pending_orders_total'
         end
       end
     end

@@ -1,37 +1,58 @@
 <tr>
-    <td onclick="window.location='<%= order_path order %>';">#<%= order.beautiful_number %></td>
-    <td><%= order&.customer&.name&.capitalize %></td>
-    <td class="step_name_<%= order.id %>"><%= order&.step&.capitalize %></td>
-    <td><%= l(order&.duedate, format: "%d %b, %Y") %></td>
-    <td><%= order&.note %></td>
-    <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
-    <% if order.custom_properties.blank? || order.custom_properties[custom_property.internal_name].blank? %>
-    <td><%= 'N/A' %></td>
+  <td onclick="window.location='<%= order_path order %>';">#<%= order.beautiful_number %></td>
+  <td><%= order&.customer&.name&.capitalize %></td>
+  <td class="step_name_<%= order.id %>"><%= order&.step&.capitalize %></td>
+  <td><%= l(order&.duedate, format: "%d %b, %Y") %></td>
+  <td><%= order&.note %></td>
+  <% CustomProperty.where(related_model: 'Order').each do |custom_property| %>
+  <% if order.custom_properties.blank? || order.custom_properties[custom_property.internal_name].blank? %>
+  <td><%= 'N/A' %></td>
+  <% else %>
+  <td><%= order.custom_properties[custom_property.internal_name] %></td>
+  <% end %>
+  <% end %>
+  <% order_totals = @order_totals[order.id] %>
+  <td>
+    <% if order_totals[:estimated_min] == 0 && order_totals[:estimated_max] == 0 %>
+    N/A
+    <% elsif order_totals[:estimated_min] == order_totals[:estimated_max] %>
+    <%= format_hours_and_minutes(order_totals[:estimated_min]) %>
     <% else %>
-    <td><%= order.custom_properties[custom_property.internal_name] %></td>
+    <%= format_hours_and_minutes(order_totals[:estimated_min]) %> (min) <br>
+    <%= format_hours_and_minutes(order_totals[:estimated_max]) %> (max)
+    <% end %>
+  </td>
+  <td>
+    <% if order_totals[:remaining_min] == 0 && order_totals[:remaining_max] == 0 %>
+    N/A
+    <% elsif order_totals[:remaining_min] == order_totals[:remaining_max] %>
+    <%= format_hours_and_minutes(order_totals[:remaining_min]) %>
+    <% else %>
+    <%= format_hours_and_minutes(order_totals[:remaining_min]) %> (min) <br>
+    <%= format_hours_and_minutes(order_totals[:remaining_max]) %> (max)
+    <% end %>
+  </td>
+  <td>
+    <%= link_to icon('edit'),edit_order_path(order), class: "btn-floating" %>
+    <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
+    <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2"%>
+  </td>
+  <td>
+    <% if order.step == "archived" %>
+    <%= link_to set_to_delivered_order_path(order), method: :put, remote: true, class: "unarchive_#{order.id}" do %>
+    <span class="waves-effect waves-light btn-small w-44">
+      <i class="material-icons left">unarchive</i>
+      <%= t('.unarchive') %> </span>
+    <% end %>
+    <% elsif order.step == "delivered"  %>
+    <%= link_to set_to_archived_order_path(order), method: :put, remote: true, class: "archive_#{order.id}" do %>
+    <span class="waves-effect waves-light btn-small w-44">
+      <i class="material-icons left">archive</i>
+      <%= t('.archive') %>
+    </span>
     <% end %>
     <% end %>
-    <td>
-        <%= link_to icon('edit'),edit_order_path(order), class: "btn-floating" %>
-        <%= link_to icon('history'), history_order_path(order), class: "btn-floating" %>
-        <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2"%>
-    </td>
-    <td>
-        <% if order.step == "archived" %>
-        <%= link_to set_to_delivered_order_path(order), method: :put, remote: true, class: "unarchive_#{order.id}" do %>
-        <span class="waves-effect waves-light btn-small w-44">
-            <i class="material-icons left">unarchive</i>
-            <%= t('.unarchive') %> </span>
-        <% end %>
-        <% elsif order.step == "delivered"  %>
-        <%= link_to set_to_archived_order_path(order), method: :put, remote: true, class: "archive_#{order.id}" do %>
-        <span class="waves-effect waves-light btn-small w-44">
-            <i class="material-icons left">archive</i>
-            <%= t('.archive') %>
-        </span>
-        <% end %>
-        <% end %>
 
-    </td>
+  </td>
 
 </tr>

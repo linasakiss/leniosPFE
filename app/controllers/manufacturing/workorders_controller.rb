@@ -376,7 +376,7 @@ module Manufacturing
       bom ||= selected_bom
       return unless bom
 
-      bom.associations.where('wastable = true OR scrapable = true OR reusable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, reusable: association.reusable) }
+      bom.associations.where('wastable = true OR scrapable = true OR reusable = true').each { |association| @production.wastes << Waste.new(product: association.component, quantity: 0, unit: association.unit, wastable: association.wastable, scrapable: association.scrapable, reusable: association.reusable) }
       bom.associations.where(variable_consumption: true).each { |association| @production.consumed_articles << ConsumedArticle.new(product: association.component, quantity: nil, scrap_rate: 0, unit: association.unit, cost: 0) }
     end
 
@@ -504,6 +504,16 @@ module Manufacturing
       @machine = @production.machine
       @workorder = @production.workorder
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      updated_wastes = @production.wastes.map do |waste|
+        assoc = @production.product.default_bom.associations.find_by(component_id: waste.product_id)
+        if assoc
+          waste.wastable = assoc.wastable
+          waste.scrapable = assoc.scrapable
+          waste.reusable = assoc.reusable
+        end
+        waste
+      end
+      @production.wastes = updated_wastes
     end
 
     def update_production
@@ -551,7 +561,7 @@ module Manufacturing
         :global_waste,
         :next_operation_id,
         :next_machine_id,
-        wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
+        wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type wastable scrapable reusable],
         consumed_articles_attributes: %i[id product_id quantity unit],
         sub_productions_attributes: %i[id product_id quantity unit operation_id production_id]
       ).merge!(

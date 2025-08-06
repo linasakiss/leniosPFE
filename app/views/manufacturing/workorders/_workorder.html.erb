@@ -1,4 +1,4 @@
-<% cache("workorder_#{workorder.uuid}_#{workorder.updated_at.to_i}") do %>
+<% cache("workorder_#{workorder.uuid}_#{workorder.updated_at.to_i}_#{@operation&.id}") do %>
   <% default_bom = workorder.product.default_bom %>
   <% bom_quality_operations_count = default_bom&.operations&.where&.not(operation_type: "quality_control")&.count.to_f || 0 %>
   <div class="workorder card relative flex flex-col min-w-0 break-words bg-white dark:bg-darkprimary dark:border dark:border-darkborder rounded-xl mb-1 xl:mb-0 pt-0 shadow-lg <%= 'internal' if workorder.internal %> <%= 'min-height' unless workorder.complete? %>" id="<%= dom_id(workorder) %>">
@@ -162,13 +162,10 @@
               <i class="material-icons prefix">person</i>
               <%= f.collection_select :user_id, @users, :id, :full_name, { prompt: t('.choose_collaborator'), selected: workorder.user_id } %>
             </div>
-            <% if params[:operation_id].presence %>
-            <% workorder = @workorder %>
-            <% end %>
-            <%= turbo_frame_tag 'workorder_operations', data: { controller: 'navigate' } do %>
+            <%= turbo_frame_tag "workorder_operations#{workorder.id}", data: { controller: 'navigate' } do %>
               <div class="input-field">
                 <i class="material-icons prefix">assignment</i>
-                <%= f.collection_select :operation_id, workorder.product&.default_bom&.operations&.where&.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_operation'), selected: (params[:operation_id].presence || workorder.current_operation_id) }, required: true, data: { action: 'change->navigate#to', url: production_board_path(workorder), param_key: 'operation_id' }  %>
+                <%= f.collection_select :operation_id, workorder.product&.default_bom&.operations&.where&.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_operation'), selected: (@operation&.id || workorder.current_operation_id) }, required: true, data: { action: 'change->navigate#to', url: production_board_path, param_key: 'operation_id' }  %>
               </div>
               <div class="input-field">
                 <i class="material-icons prefix">settings_applications</i>
