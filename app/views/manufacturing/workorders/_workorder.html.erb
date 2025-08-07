@@ -165,7 +165,7 @@
             <%= turbo_frame_tag "workorder_operations#{workorder.id}", data: { controller: 'navigate' } do %>
               <div class="input-field">
                 <i class="material-icons prefix">assignment</i>
-                <%= f.collection_select :operation_id, workorder.product&.default_bom&.operations&.where&.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_operation'), selected: (@operation&.id || workorder.current_operation_id) }, required: true, data: { action: 'change->navigate#to', url: production_board_path, param_key: 'operation_id' }  %>
+                <%= f.collection_select :operation_id, workorder.product&.default_bom&.operations&.where&.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_operation'), selected: params[:operation_id].presence || @operation&.id || workorder.current_operation_id }, required: true, data: { action: 'change->navigate#to', url: production_board_path(workorder_id: workorder.id), param_key: 'operation_id' }  %>
               </div>
               <div class="input-field">
                 <i class="material-icons prefix">settings_applications</i>

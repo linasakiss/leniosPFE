@@ -1,7 +1,7 @@
 <% if production.quantity %>
   <tr>
     <td><%= link_to production.batch_number, production_path(production) %></td>
-    <td><%= link_to production.product.try(:name), products_navigator_path(production.product) %></td>
+    <td><%= link_to production.safe_product.try(:name), products_navigator_path(production.safe_product) %></td>
     <td><%= production.translated_date %></td>
     <td><%= formatted_number production.quantity %></td>
     <td><%= production.human_readable_duration %></td>

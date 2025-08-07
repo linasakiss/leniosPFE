@@ -60,6 +60,9 @@ class Production < ApplicationRecord
 
   scope :recent, -> { where('date >= ?', Time.zone.today.beginning_of_day) }
 
+  # Important! To not remove or edit this scope, it is used to join productions with operations and products(we can't use direct association because the production can be created with product or operation)
+  scope :join_product, -> { left_outer_joins(:operation).joins('JOIN products ON products.id = COALESCE(productions.product_id, operations.product_id)') }
+
   before_save :clean_up_production,
               :store_old_workorder_id
 
@@ -100,6 +103,10 @@ class Production < ApplicationRecord
     self.old_operation_id = operation_id_was
     self.old_product_id = product_id_was
     self.old_quantity = quantity_was
+  end
+
+  def safe_product
+    product || operation&.product
   end
 
   def quantity_validation

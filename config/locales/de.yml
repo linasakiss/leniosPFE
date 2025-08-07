@@ -3606,6 +3606,7 @@ de:
         close: Schließen
         confirm: Sind Sie sicher, dass Sie den Produktionsauftrag löschen wollen?
         confirm_close_workorder: Möchten Sie diesen Arbeitsauftrag wirklich schließen?
+        conform: Konform
         consumed_articles: Verbrauchte Artikel
         create_all_stock_pickings: Alle Kommissionen anlegen
         downtime_machine_cost: Downtime machine cost
@@ -3619,6 +3620,8 @@ de:
         machine_hour_cost: Kosten pro Maschinenstunde
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         no_operator_assigned: Kein Bediener zugewiesen
+        non_conform: Nicht konform
+        non_conformity_percentage: Nichtkonformitäts-%
         nothing_consumed: Nichts verbraucht
         production_cost: Produktionskosten
         productions: Produktionen
@@ -3627,6 +3630,7 @@ de:
         required_components: Erforderliche Komponenten
         sub_productions: Unterproduktionen
         total: Insgesamt
+        total_non_conformity_percentage: Gesamte Nichtkonformitäts-%
         total_quantity: Gesamtmenge
         view_cost_details: Details zu den Kosten anzeigen
       workorder_inline:

@@ -271,7 +271,7 @@
     <div class="container row mt-2">
       <div class="col s6 xl6">
         <%= f.label :destination_operation %>
-        <%= f.collection_select :next_operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_next_operation'), selected: params[:next_operation_id].presence }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: 'next_operation_id' } } %>
+        <%= f.collection_select :next_operation_id, @production.bom&.operations.where.not(operation_type: "quality_control"), :id, :name, { prompt: t('.choose_next_operation'), selected: params[:next_operation_id].presence || @current_operation&.next_operation&.id }, { class: 'select2 browser-default', data: { action: 'change->navigate#to', url: url, param_key: 'next_operation_id' } } %>
       </div>
       <div class="col s6 xl6">
         <%= f.label :destination_machine %>

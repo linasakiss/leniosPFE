@@ -3606,6 +3606,7 @@ fr:
         close: Fermer
         confirm: Ete vous sur de supprimer L'ordre de fabrication ?
         confirm_close_workorder: Êtes-vous sûr de Fermer L'ordre de Fabrication ?
+        conform: Conforme
         consumed_articles: Articles consommés
         create_all_stock_pickings: Créer tous les prélèvements de stocks
         downtime_machine_cost: Coût de l'immobilisation de la machine
@@ -3619,6 +3620,8 @@ fr:
         machine_hour_cost: Coût de l'heure machine
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         no_operator_assigned: Aucun opérateur n'a été désigné
+        non_conform: Non Conforme
+        non_conformity_percentage: "% Non-Conformité"
         nothing_consumed: Rien de consommé
         production_cost: Coût de production
         productions: Productions
@@ -3627,6 +3630,7 @@ fr:
         required_components: Composants requis
         sub_productions: Sous-productions
         total: Total
+        total_non_conformity_percentage: "% Non-Conformité Totale"
         total_quantity: Quantité totale
         view_cost_details: Voir les détails des coûts
       workorder_inline:

@@ -3606,6 +3606,7 @@ pt:
         close: Perto
         confirm: Tem certeza de excluir a ordem de produção?
         confirm_close_workorder: Tem certeza de que deseja fechar esta ordem de serviço?
+        conform: Conforme
         consumed_articles: Artigos Consumidos
         create_all_stock_pickings: Criar todas as escolhas de stock
         downtime_machine_cost: Custo da máquina parada
@@ -3619,6 +3620,8 @@ pt:
         machine_hour_cost: Custo hora-máquina
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
         no_operator_assigned: Nenhum operador atribuído
+        non_conform: Não Conforme
+        non_conformity_percentage: "% de Não Conformidade"
         nothing_consumed: Nada consumido
         production_cost: Custo de produção
         productions: Produções
@@ -3627,6 +3630,7 @@ pt:
         required_components: Componentes necessários
         sub_productions: Subproduções
         total: Total
+        total_non_conformity_percentage: "% Total de Não Conformidade"
         total_quantity: Quantidade total
         view_cost_details: Ver pormenores sobre os custos
       workorder_inline:

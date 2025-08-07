@@ -3606,6 +3606,7 @@ en:
         close: Close
         confirm: Are you sure to delete the production order?
         confirm_close_workorder: Are you sure to Close this Workorder?
+        conform: Conform
         consumed_articles: Consumed Articles
         create_all_stock_pickings: Create all stock pickings
         downtime_machine_cost: Downtime machine cost
@@ -3619,6 +3620,8 @@ en:
         machine_hour_cost: Machine hour cost
         no_components: The raw materials or components needed for this product are not known. please set them from the product page. Towards
         no_operator_assigned: No Team Leader assigned
+        non_conform: Non Conform
+        non_conformity_percentage: Non Conformity %
         nothing_consumed: Nothing Consumed
         production_cost: Production cost
         productions: Productions
@@ -3627,6 +3630,7 @@ en:
         required_components: Required components
         sub_productions: Sub productions
         total: Total
+        total_non_conformity_percentage: Total Non Conformity %
         total_quantity: Total quantity
         view_cost_details: View cost details
       workorder_inline:

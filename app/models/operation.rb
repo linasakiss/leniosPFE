@@ -16,6 +16,9 @@ class Operation < ApplicationRecord
   accepts_nested_attributes_for :operations_machines, reject_if: :all_blank, allow_destroy: true
   accepts_nested_attributes_for :operation_quality_controls, reject_if: :all_blank, allow_destroy: true
 
+  scope :quality_control_operations, -> { where(operation_type: 'quality_control') }
+  scope :production_operations, -> { where.not(operation_type: 'quality_control') }
+
   before_destroy :handle_destroy
   after_commit :update_operation_associations, on: [:create]
   after_commit :reorder_operations, on: %i[create update]
@@ -73,6 +76,14 @@ class Operation < ApplicationRecord
     bom.operations&.where(step: (step - 2..step + 1))
   end
 
+  def next_operation
+    bom.operations.production_operations.where(product_id: product_id).where(step: step - 1).first
+  end
+
+  def previous_operation
+    bom.operations.production_operations.where(product_id: product_id).where(step: step + 1).first
+  end
+
   def on_update_integrations_callbacks
     return unless Make.active.any? || Serverless.active.exists?
 
@@ -83,6 +94,18 @@ class Operation < ApplicationRecord
     return unless Make.active.any? || Serverless.active.exists?
 
     Integration.on_create_callbacks(self)
+  end
+
+  def previous_operation_total_quantity(workorder)
+    first? ? workorder.quantity : workorder.productions.where(operation: previous_operation).sum(:quantity)
+  end
+
+  def operation_total_quantity(workorder)
+    workorder.productions.where(operation: self).sum(:quantity)
+  end
+
+  def non_conforming_quantity(workorder)
+    workorder.productions.where(operation: self).sum(:defective_quantity)
   end
 
   private

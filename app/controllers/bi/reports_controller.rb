@@ -238,10 +238,10 @@ module Bi
       @machines_productions_quantity = {}
       @machine_downtimes = {}
       @machines.each do |machine|
-        @machines_products_quantity[machine.name] = machine.productions.joins(:product).filtred_params(params).group('products.name').sum(:quantity)
-        @machines_productions_quantity[machine.name] = machine.productions.joins(:product).filtred_params(params).sum(:quantity)
-        @machines_products_duration[machine.name] = machine.productions.joins(:product).filtred_params(params).group('products.name').sum(:duration)
-        @machines_products_labor_time[machine.name] = machine.productions.joins(:product).filtred_params(params).group('products.name').sum(:labor_time)
+        @machines_products_quantity[machine.name] = machine.productions.join_product.filtred_params(params).group('products.name').sum(:quantity)
+        @machines_productions_quantity[machine.name] = machine.productions.join_product.filtred_params(params).sum(:quantity)
+        @machines_products_duration[machine.name] = machine.productions.join_product.filtred_params(params).group('products.name').sum(:duration)
+        @machines_products_labor_time[machine.name] = machine.productions.join_product.filtred_params(params).group('products.name').sum(:labor_time)
         @machine_downtimes[machine.name] = machine.downtimes.joins(:downtime_issue).filtred_params(params).group('downtime_issues.id').sum(:duration)
       end
       @machines_productions_quantity_percentage = hash_to_percentage(@machines_productions_quantity)

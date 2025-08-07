@@ -192,6 +192,8 @@ module Manufacturing
       if params[:next_operation_id].present?
         @operation = Operation.find(params[:next_operation_id])
         @machines = @operation.machines.presence || Machine.undeleted_machine
+      else
+        @machines = @current_operation&.next_operation&.machines&.undeleted_machine.presence || Machine.undeleted_machine
       end
       bom ||= @selected_bom
       return unless bom

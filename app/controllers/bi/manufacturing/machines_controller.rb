@@ -59,7 +59,7 @@ module Bi
 
       def productions
         @machine = Machine.find_by(name: params[:bi_machine_name])
-        @machine_productions = Production.joins(:product).filtred_params(params).where(machine_id: @machine.id)
+        @machine_productions = @machine.productions.join_product.filtred_params(params)
       end
 
       private
@@ -79,13 +79,13 @@ module Bi
       end
 
       def load_machine_production_data(machine, filter_params, context = :normal)
-        quantity_key        = context == :normal ? @machines_products_quantity        : @compared_machines_products_quantity
+        quantity_key = context == :normal ? @machines_products_quantity : @compared_machines_products_quantity
         duration_key        = context == :normal ? @machines_products_duration        : @compared_machines_products_duration
         labor_time_key      = context == :normal ? @machines_products_labor_time      : @compared_machines_products_labor_time
         total_quantity_key  = context == :normal ? @machines_productions_quantity     : @compared_machines_productions_quantity
         downtime_key        = context == :normal ? @machine_downtimes                 : @compared_machine_downtimes
 
-        productions = machine.productions.joins(:product).filtred_params(filter_params)
+        productions = machine.productions.join_product.filtred_params(filter_params)
         downtimes   = machine.downtimes.joins(:downtime_issue).filtred_params(filter_params)
 
         quantity_key[machine.name]       = productions.group('products.name').sum(:quantity)
