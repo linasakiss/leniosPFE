@@ -173,7 +173,7 @@ module Manufacturing
       if params[:operation_id].present?
         @operation = Operation.find(params[:operation_id])
         @operation_machines = @operation.machines.undeleted_machine.presence || @machines
-        @workorder = Workorder.find(params[:format])
+        @workorder = Workorder.find(params[:workorder_id])
       else
         @operation_machines = @machines
       end
@@ -351,7 +351,7 @@ module Manufacturing
         @production.product = product
         @production.bom = bom
         @production.user = @user
-        @boms = product.boms
+        @boms = product.boms.active_bom
       end
 
       @current_operation = @workorder.current_operation
@@ -372,6 +372,8 @@ module Manufacturing
       if params[:next_operation_id].present?
         @operation = Operation.find(params[:next_operation_id])
         @machines = @operation.machines.undeleted_machine.presence || Machine.undeleted_machine
+      else
+        @machines = @current_operation&.next_operation&.machines&.undeleted_machine.presence || Machine.undeleted_machine
       end
       bom ||= selected_bom
       return unless bom
@@ -403,6 +405,37 @@ module Manufacturing
     end
 
     def show
+      operations = @workorder.product.default_bom.operations&.production_operations
+      max_step = operations&.maximum(:step)
+      @operations = operations.reverse
+      productions = @workorder.productions.includes(:operation)
+      grouped_productions = productions.group_by(&:operation_id)
+
+      @operation_stats = {}
+      cummulative_defective = 0
+      @operations.each_with_index do |operation, index|
+        current_operation_productions = grouped_productions[operation.id] || []
+        total = current_operation_productions.sum(&:quantity)
+        defective = current_operation_productions.sum(&:defective_quantity)
+        cummulative_defective += defective
+        if operation.step == max_step
+          previous_total = @workorder.quantity.to_f
+        else
+          previous_op = @operations[index - 1]
+          previous_total = grouped_productions[previous_op&.id]&.sum(&:quantity).to_f || 0.0
+        end
+
+        percentage = previous_total.zero? ? 0.0 : (defective / previous_total) * 100
+        total_porcentage = @workorder.quantity.zero? ? 0.0 : (cummulative_defective / @workorder.quantity) * 100
+        @operation_stats[operation.id] = {
+          total: total,
+          defective: defective,
+          previous_total: previous_total,
+          percentage: percentage.round(2),
+          total_porcentage: total_porcentage.round(2)
+        }
+      end
+
       @new_workorder = Workorder.new
       @associations = if @workorder.bom
                         @workorder.bom.associations
@@ -504,6 +537,16 @@ module Manufacturing
       @machine = @production.machine
       @workorder = @production.workorder
       @users = current_user.has_role?(:administrator) ? User.undeleted_user.production_operators : [current_user]
+      updated_wastes = @production.wastes.map do |waste|
+        assoc = @production.product.default_bom.associations.find_by(component_id: waste.product_id)
+        if assoc
+          waste.wastable = assoc.wastable
+          waste.scrapable = assoc.scrapable
+          waste.reusable = assoc.reusable
+        end
+        waste
+      end
+      @production.wastes = updated_wastes
     end
 
     def update_production
@@ -551,7 +594,7 @@ module Manufacturing
         :global_waste,
         :next_operation_id,
         :next_machine_id,
-        wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type],
+        wastes_attributes: %i[id product_id quantity unit scrap_quantity waste_type wastable scrapable reusable],
         consumed_articles_attributes: %i[id product_id quantity unit],
         sub_productions_attributes: %i[id product_id quantity unit operation_id production_id]
       ).merge!(

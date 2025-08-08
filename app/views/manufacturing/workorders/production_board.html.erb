@@ -225,104 +225,108 @@
     };
 
     if (isMobile) {
-      mobileTabs.classList.remove('hidden');
-      desktopTabs.classList.add('hidden');
+      if (mobileTabs && desktopTabs) {
+        mobileTabs.classList.remove('hidden');
+        desktopTabs.classList.add('hidden');
 
-      const mobileTabLinks = mobileTabs.querySelectorAll('.tab-link');
-      const mobileContents = document.querySelectorAll('.tab-content');
+        const mobileTabLinks = mobileTabs.querySelectorAll('.tab-link');
+        const mobileContents = document.querySelectorAll('.tab-content');
 
-      mobileContents.forEach(content => content.classList.add('hidden'));
-      document.getElementById(defaultSectionId).classList.remove('hidden');
+        mobileContents.forEach(content => content.classList.add('hidden'));
+        const defaultSection = document.getElementById(defaultSectionId);
+        if (defaultSection) defaultSection.classList.remove('hidden');
 
-      mobileTabLinks.forEach(link => {
-        const targetId = link.getAttribute('data-target');
-        if (targetId === defaultSectionId) {
-          link.classList.add('!bg-blue-600', '!text-white');
-        } else {
-          link.classList.remove('!bg-blue-600', '!text-white');
-        }
-      });
-
-      mobileTabLinks.forEach(tab => {
-        tab.addEventListener('click', (event) => {
-          event.preventDefault();
-          const targetId = tab.getAttribute('data-target');
-
-          mobileContents.forEach(content => content.classList.add('hidden'));
-
-          const targetContent = document.getElementById(targetId);
-          if (targetContent) targetContent.classList.remove('hidden');
-
-          mobileTabLinks.forEach(link => link.classList.remove('!bg-blue-600', '!text-white'));
-          tab.classList.add('!bg-blue-600', '!text-white');
-        });
-      });
-    } else {
-      desktopTabs.classList.remove('hidden');
-      mobileTabs.classList.add('hidden');
-
-      const tabs = document.querySelectorAll('.tab-link');
-      const contents = document.querySelectorAll('.tab-content');
-      const machinesBoard = document.getElementById('machines-board');
-      let activeSections = new Set(['open-workorders', 'machines-board', 'done-workorders']);
-
-      const updateMachinesBoardClass = () => {
-        if (activeSections.has('open-workorders') && activeSections.has('done-workorders') && activeSections.has('machines-board')) {
-          machinesBoard.classList.remove('l12', 'l9', 'l10');
-          machinesBoard.classList.add('l7');
-        }
-        else if (activeSections.has('done-workorders') && activeSections.has('machines-board')) {
-          machinesBoard.classList.remove('l12', 'l7', 'l10');
-          machinesBoard.classList.add('l10');
-        }
-        else if (activeSections.has('open-workorders') && activeSections.has('machines-board')) {
-          machinesBoard.classList.remove('l12', 'l7', 'l10'); 
-          machinesBoard.classList.add('l9'); 
-        }
-        else {
-          machinesBoard.classList.remove('l9', 'l7', 'l10'); 
-          machinesBoard.classList.add('l12'); 
-        }
-      };
-
-      const updateVisibleSections = () => {
-        contents.forEach(content => content.classList.add('hidden'));
-        activeSections.forEach(sectionId => {
-          const content = document.getElementById(sectionId);
-          if (content) content.classList.remove('hidden');
-        });
-
-        updateMachinesBoardClass();
-
-        tabs.forEach(tab => {
-          const targetId = tab.getAttribute('data-target');
-          if (activeSections.has(targetId)) {
-            tab.classList.add('!bg-blue-600', '!text-white');
+        mobileTabLinks.forEach(link => {
+          const targetId = link.getAttribute('data-target');
+          if (targetId === defaultSectionId) {
+            link.classList.add('!bg-blue-600', '!text-white');
           } else {
-            tab.classList.remove('!bg-blue-600', '!text-white');
+            link.classList.remove('!bg-blue-600', '!text-white');
           }
         });
 
-        updateURLParams(activeSections);
-      };
+        mobileTabLinks.forEach(tab => {
+          tab.addEventListener('click', (event) => {
+            event.preventDefault();
+            const targetId = tab.getAttribute('data-target');
 
-      tabs.forEach(tab => {
-        tab.addEventListener('click', (event) => {
-          event.preventDefault();
-          const targetId = tab.getAttribute('data-target');
+            mobileContents.forEach(content => content.classList.add('hidden'));
 
-          activeSections.has(targetId) ? activeSections.delete(targetId) : activeSections.add(targetId);
-          updateVisibleSections();
+            const targetContent = document.getElementById(targetId);
+            if (targetContent) targetContent.classList.remove('hidden');
+
+            mobileTabLinks.forEach(link => link.classList.remove('!bg-blue-600', '!text-white'));
+            tab.classList.add('!bg-blue-600', '!text-white');
+          });
         });
-      });
-
-      const params = new URLSearchParams(window.location.search);
-      const selectedSections = params.get('selected_sections');
-      if (selectedSections) {
-        activeSections = new Set(selectedSections.split(','));
       }
+    } else {
+      if (desktopTabs && mobileTabs) {
+        desktopTabs.classList.remove('hidden');
+        mobileTabs.classList.add('hidden');
 
-      updateVisibleSections();
+        const tabs = document.querySelectorAll('.tab-link');
+        const contents = document.querySelectorAll('.tab-content');
+        const machinesBoard = document.getElementById('machines-board');
+        let activeSections = new Set(['open-workorders', 'machines-board', 'done-workorders']);
+
+        const updateMachinesBoardClass = () => {
+          if (!machinesBoard) return;
+          machinesBoard.classList.remove('l12', 'l9', 'l10', 'l7');
+
+          if (activeSections.has('open-workorders') && activeSections.has('done-workorders') && activeSections.has('machines-board')) {
+            machinesBoard.classList.add('l7');
+          }
+          else if (activeSections.has('done-workorders') && activeSections.has('machines-board')) {
+            machinesBoard.classList.add('l10');
+          }
+          else if (activeSections.has('open-workorders') && activeSections.has('machines-board')) {
+            machinesBoard.classList.add('l9');
+          }
+          else {
+            machinesBoard.classList.add('l12');
+          }
+        };
+
+        const updateVisibleSections = () => {
+          contents.forEach(content => content.classList.add('hidden'));
+          activeSections.forEach(sectionId => {
+            const content = document.getElementById(sectionId);
+            if (content) content.classList.remove('hidden');
+          });
+
+          updateMachinesBoardClass();
+
+          tabs.forEach(tab => {
+            const targetId = tab.getAttribute('data-target');
+            if (activeSections.has(targetId)) {
+              tab.classList.add('!bg-blue-600', '!text-white');
+            } else {
+              tab.classList.remove('!bg-blue-600', '!text-white');
+            }
+          });
+
+          updateURLParams(activeSections);
+        };
+
+        tabs.forEach(tab => {
+          tab.addEventListener('click', (event) => {
+            event.preventDefault();
+            const targetId = tab.getAttribute('data-target');
+
+            activeSections.has(targetId) ? activeSections.delete(targetId) : activeSections.add(targetId);
+            updateVisibleSections();
+          });
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const selectedSections = params.get('selected_sections');
+        if (selectedSections) {
+          activeSections = new Set(selectedSections.split(','));
+        }
+
+        updateVisibleSections();
+      }
     }
 
     window.matchMedia("(max-width: 995px)").addEventListener('change', () => location.reload());

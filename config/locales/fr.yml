@@ -287,8 +287,10 @@ fr:
         delivery_geolocation: Localisation de livraison
         demand_line_items: Articles commandés
         duedate: Délais
+        estimated_time: Temps estimé
         note: OF Num
         number: Numéro
+        remaining_time: Temps restant
         step: statut
       packaging:
         name: Nom
@@ -576,6 +578,7 @@ fr:
         duedate: date
         estimated_finish_datetime: Date fin. est.
         estimated_remaining_duration: Durée est.
+        estimated_time: Temps estimé
         machine: Ligne / Station
         name: Nom
         number: Numéro
@@ -590,6 +593,7 @@ fr:
         quantity_in_stock: Qté. en stock
         quantity_produced_in_stock: Quantité produite en stock
         quantity_to_produce: Qté. à produire
+        remaining_time: Temps restant
         status: Status
         total:
           cost: Coût
@@ -798,7 +802,6 @@ fr:
         issue: Raison
         labor_cost: Coût de la main-d'œuvre
         labor_time: Durée main-d'œuvre
-        last_operation: Dernière opération
         machine: Machine
         machine_and_shift: Machine et poste
         machine_cost: Coût de la machine
@@ -812,6 +815,7 @@ fr:
         order: Commande
         planned: Planifié
         planned_downtime: Arrêt planifié
+        previous_operations: Opérations précédentes
         product: Produit
         product_name: Nom du produit
         production_costs: Coûts de production
@@ -2274,7 +2278,7 @@ fr:
         oee_ooe_chart:
           no_data: Pas de données
           oee: TRG (Taux de Rendement Global)
-          oee_ooe_machine: TRG & TRE par machine / zone (en %)
+          oee_ooe_machine: TRG & TRS par machine / zone (en %)
           oee_target: Objectif TRG
           ooe: TRE (Taux de Rendement Économique)
           ooe_target: Objectif TRE
@@ -2456,7 +2460,7 @@ fr:
         navigation:
           energy: Energie
           export: Exporter
-          machine_area: Machines / Zones
+          machine_area: Zones
           machines: Machines / Lignes
           oee: TRS
           ooe: TRG
@@ -3347,7 +3351,6 @@ fr:
         hide_cost_details: Cacher les détails des coûts
         history: Historique
         labor_cost: Coût de la main-d'œuvre
-        last_operation: Dernière opération
         machine_cost: Coût de la machine
         machine_hour_cost: Coût de l'heure machine
         machine_panel: Équipe / Temps Opératoire
@@ -3355,6 +3358,7 @@ fr:
         non_valide: Invalide
         panel_heading: Rapport de Production
         performances_panel: Performances
+        previous_operations: Opérations précédentes
         production_cost: Coût de production
         production_duration: Durée de la production
         production_report_validation: Valider le rapport de production
@@ -3602,6 +3606,7 @@ fr:
         close: Fermer
         confirm: Ete vous sur de supprimer L'ordre de fabrication ?
         confirm_close_workorder: Êtes-vous sûr de Fermer L'ordre de Fabrication ?
+        conform: Conforme
         consumed_articles: Articles consommés
         create_all_stock_pickings: Créer tous les prélèvements de stocks
         downtime_machine_cost: Coût de l'immobilisation de la machine
@@ -3615,6 +3620,8 @@ fr:
         machine_hour_cost: Coût de l'heure machine
         no_components: La Matière premières ou les composantes necessaires pour ce produit, ne sont pas connues. veuillez les définir à partir de la page du produit. Vers
         no_operator_assigned: Aucun opérateur n'a été désigné
+        non_conform: Non Conforme
+        non_conformity_percentage: "% Non-Conformité"
         nothing_consumed: Rien de consommé
         production_cost: Coût de production
         productions: Productions
@@ -3623,6 +3630,7 @@ fr:
         required_components: Composants requis
         sub_productions: Sous-productions
         total: Total
+        total_non_conformity_percentage: "% Non-Conformité Totale"
         total_quantity: Quantité totale
         view_cost_details: Voir les détails des coûts
       workorder_inline:
@@ -3769,6 +3777,7 @@ fr:
         display_in_production_board: Afficher à la production?
         in_production: En Production
         in_warehouses: En Stock
+        remaining_time: Temps restant
       create:
         internal_create_notice: Commande interne a été ajouté avec succèss
       edit:
@@ -4083,6 +4092,7 @@ fr:
   quantity_cannot_exceed_batch_quantity: La quantité ne peut pas dépasser la quantité du lot (%{batch_quantity})
   quantity_cannot_exceed_remaining_quantity: La quantité ne peut pas dépasser la quantité restante (%{remaining_quantity})
   required_quantity: Quantité requise
+  reusable_quantity: Quantité réutilisable
   roles:
     administrator: Administrateur
     finances: Finance
@@ -4473,3 +4483,4 @@ fr:
       order_notice3: La Commande a été ajoutée avec succèss
       order_notice4: La Commande a été modifiée avec succèss
       order_notice5: La commande a été supprimée
+  wastable_quantity: Quantité Déchet

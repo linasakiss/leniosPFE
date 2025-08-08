@@ -223,20 +223,25 @@ class Product < ApplicationRecord
     self.quantity = warehouses_products.sum(:quantity)
   end
 
-  # clone a bom to existing product
-  def clone_bom(old_product, old_bom, bom_name = nil, bom_reference = nil)
+  # Clones specific BOM and associates it with this product
+  def clone_bom(old_bom, bom_name = nil, bom_reference = nil)
     bom_name ||= old_bom.name
-    new_bom = old_product.boms.create(name: bom_name, reference: bom_reference)
+    new_bom_status = :active
+    if boms.count == 1 && boms.first.associations.count < 1 && boms.first.operations.count < 1
+      boms.first.destroy
+      new_bom_status = :active_default
+    end
+    new_bom = boms.create(name: bom_name, reference: bom_reference, status: new_bom_status)
     old_bom.associations.each do |association|
-      new_bom.associations.create!(association.attributes.except('id', 'created_at', 'updated_at', 'final_product_id', 'bom_id').merge(final_product_id: old_product.id))
+      new_bom.associations.create!(association.attributes.except('id', 'created_at', 'updated_at', 'final_product_id', 'bom_id').merge(final_product_id: id))
     end
     old_bom.operations.each do |operation|
-      new_bom.operations.create!(operation.attributes.except('id', 'updated_at', 'created_at')).tap do |op|
+      new_bom.operations.create!(operation.attributes.except('id', 'updated_at', 'created_at', 'product_id').merge(product_id: id)).tap do |op|
         operation.operations_machines.each do |operationmachine|
-          op.operations_machines.create!(operationmachine.attributes.except('id', 'created_at', 'updated_at', 'operation_id', 'bom_id'))
+          op.operations_machines.create!(operationmachine.attributes.except('id', 'created_at', 'updated_at', 'operation_id'))
         end
         operation.operation_quality_controls.each do |operationqualitycontrol|
-          op.operation_quality_controls.create!(operationqualitycontrol.attributes.except('id', 'created_at', 'updated_at', 'operation_id', 'bom_id'))
+          op.operation_quality_controls.create!(operationqualitycontrol.attributes.except('id', 'created_at', 'updated_at', 'operation_id'))
         end
       end
     end

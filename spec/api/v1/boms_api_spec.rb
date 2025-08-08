@@ -70,7 +70,6 @@ describe '/api/v1/boms', type: :request do
           }
         ]
       }
-
       post api_v1_product_boms_url(product_reference: @product.reference, product_id: @product.id), params: {
         tag_name: 'chocolat cake',
         code: 'chocolat 8.0',

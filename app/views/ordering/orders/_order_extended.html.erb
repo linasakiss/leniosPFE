@@ -2,34 +2,34 @@
   <%= link_to icon('delete'), order, method: :delete, data: { confirm: t('.delete_confirmation') }, class: "btn-floating red accent-2", style: 'float:left;' %>
   <%= link_to icon('location_on'), order.delivery_geolocation_maps_link, class: "btn-floating blue accent-2", style: 'float:right;', target: :_blank if user_has_role_admin? %>
   <% if @current_company.features['stock_picking_view_feature'] && order.step =="stocked"  %>
-    <%= link_to icon('precision_manufacturing'), create_automatic_stock_stock_pickings_path(order_id: order.id), class: "btn-floating green tooltipped", 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), style: 'float:right; margin-right: 10px;', method: :post %>
+  <%= link_to icon('precision_manufacturing'), create_automatic_stock_stock_pickings_path(order_id: order.id), class: "btn-floating green tooltipped", 'data-position': 'centre', "data-tooltip": t('.create_all_stock_pickings'), style: 'float:right; margin-right: 10px;', method: :post %>
   <% end %>
   <% if order.partially_delivered? %>
-    <div class="right-align">
-      <%= render 'partially_delivered' %>
-    </div>
+  <div class="right-align">
+    <%= render 'partially_delivered' %>
+  </div>
   <% end %>
   <% if order.partially_produced? %>
 
-    <div class="left-align" style="position: absolute;left: 66px;top: 20px;">
-      <%= render 'partially_produced' %>
-    </div>
+  <div class="left-align" style="position: absolute;left: 66px;top: 20px;">
+    <%= render 'partially_produced' %>
+  </div>
   <% end %>
   <span class="card-title dark:!text-gray-600"><%= order&.customer&.name %></span>
   <span class="card-title dark:!text-gray-600"># <%= order.beautiful_number %></span>
   <p><%= order.note %></p>
   <% order.custom_properties&.each do |key, value| %>
-    <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>
+  <p><%= key %> : <%= value.blank? ? 'N/A' : value%> </p>
   <% end %>
   <p class="text-sm text-center text-gray-700 my-0 pt-2">
     <%= icon('person', 'tiny inline-block align-middle') %> <span class="inline-block"><%= "#{order&.ordered_by&.full_name || order&.ordered_by&.name}" %></span>
   </p>
 </div>
-<div class="card-tabs" >
+<div class="card-tabs">
   <ul id="tabs-<%= order.id %>" class="tabs tabs-fixed-width">
     <li class="tab"><a class="active" href="#tab-<%= order.id %>-1"><%= icon('local_offer', 'vertical-mid-align') %> <%= t('.articles') %></a></li>
     <% if @receptions.any? %>
-       <li class="tab"><a href="#tab-<%= order.id %>-4" class="dropdown-inside"><%= icon('call_received', 'vertical-mid-align') %> <%= t('.receptions') %></a></li>
+    <li class="tab"><a href="#tab-<%= order.id %>-4" class="dropdown-inside"><%= icon('call_received', 'vertical-mid-align') %> <%= t('.receptions') %></a></li>
     <% end %>
     <li class="tab"><a href="#tab-<%= order.id %>-2"><%= icon('settings_applications', 'vertical-mid-align') %> <%= t('.productions') %> </a></li>
     <li class="tab"><a href="#tab-<%= order.id %>-3" class="dropdown-inside"><%= icon('local_shipping', 'vertical-mid-align') %> <%= t('.deliveries') %></a></li>
@@ -57,25 +57,48 @@
               <td><strong><%= formatted_number(ordered_total  - total_produced) %></strong></td>
             </tr>
             <% order.demand_line_items.includes(:product).each do |line_item| %>
-              <tr>
-                <td><%= icon('device_hub', 'vertical-mid-align mr-1 text-sm') if line_item.product.components.any? %><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
-                <td><%= formatted_number line_item.quantity %></td>
-                <td><%= formatted_number(line_item.product.quantity) %></td>
-                <td><%= formatted_number(@line_item_stocked[line_item.id]) %></td>
-                <td><%= formatted_number line_item.workorders.sum(:produced_quantity) %></td>
-                <td><%= formatted_number line_item.workorders.sum(&:remaining) %></td>
-                <td>
-                  <% if @current_company.features['stock_picking_view_feature'] && order.step =="stocked"  %>
-                    <% if StockPicking.exists?(product_id: line_item.product_id, origin_document_id: order.id, origin_document_type: 'Order') %>
-                      <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created') do %>
-                        <i class="material-icons">check</i>
-                      <% end %>
-                    <% else %>
-                      <%= link_to t('.create_stock_picking'), create_automatic_stock_stock_pickings_path(order_id: order.id, demand_line_item_id: line_item.id), method: :post, class: 'btn', style:"background-color:##{ order.color }" %>
-                    <% end %>
-                  <% end %>
-                </td>
-              </tr>
+            <% times = @line_item_times[line_item.id] || {} %>
+
+            <tr>
+              <td><%= icon('device_hub', 'vertical-mid-align mr-1 text-sm') if line_item.product.components.any? %><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
+              <td><%= formatted_number line_item.quantity %></td>
+              <td><%= formatted_number(line_item.product.quantity) %></td>
+              <td><%= formatted_number(@line_item_stocked[line_item.id]) %></td>
+              <td><%= formatted_number line_item.workorders.sum(:produced_quantity) %></td>
+              <td><%= formatted_number line_item.workorders.sum(&:remaining) %></td>
+              <td>
+                <% if times[:estimated_min].to_f == 0 && times[:estimated_max].to_f == 0 %>
+                  N/A
+                <% elsif times[:estimated_min].to_f == times[:estimated_max].to_f %>
+                  <%= format_hours_and_minutes(times[:estimated_min]) %>
+                <% else %>
+                  <%= format_hours_and_minutes(times[:estimated_min]) %> (min) <br>
+                  <%= format_hours_and_minutes(times[:estimated_max]) %> (max)
+                <% end %>
+              </td>
+
+              <td>
+                <% if times[:remaining_min].to_f == 0 && times[:remaining_max].to_f == 0 %>
+                  N/A
+                <% elsif times[:remaining_min].to_f == times[:remaining_max].to_f %>
+                  <%= format_hours_and_minutes(times[:remaining_min]) %>
+                <% else %>
+                  <%= format_hours_and_minutes(times[:remaining_min]) %> (min) <br>
+                  <%= format_hours_and_minutes(times[:remaining_max]) %> (max)
+                <% end %>
+              </td>
+              <td>
+                <% if @current_company.features['stock_picking_view_feature'] && order.step =="stocked"  %>
+                <% if StockPicking.exists?(product_id: line_item.product_id, origin_document_id: order.id, origin_document_type: 'Order') %>
+                <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created') do %>
+                <i class="material-icons">check</i>
+                <% end %>
+                <% else %>
+                <%= link_to t('.create_stock_picking'), create_automatic_stock_stock_pickings_path(order_id: order.id, demand_line_item_id: line_item.id), method: :post, class: 'btn', style:"background-color:##{ order.color }" %>
+                <% end %>
+                <% end %>
+              </td>
+            </tr>
             <% end %>
           </table>
         </div>
@@ -84,75 +107,75 @@
         <div class="collapsible-header"><%= icon('category') %> <%= t('.required_material') %></div>
         <div class="collapsible-body">
           <% if @materials.blank? && @total_materials.blank? %>
-            <p class="bg-yellow-100 text-yellow-700 p-4 border-l-4 border-yellow-500">
-              <%= t('.no_bom_notice') %>
-            </p>
+          <p class="bg-yellow-100 text-yellow-700 p-4 border-l-4 border-yellow-500">
+            <%= t('.no_bom_notice') %>
+          </p>
           <% else %>
-            <p class="bg-blue-100 text-blue-700 p-4 border-l-4 border-blue-500 flex items-center">
-              <%= t('.blue_light_notice') %>
-            </p>
-            
-            <table class="responsive-table centered">
-              <thead>
-                <tr>
-                  <th><%= t('activerecord.attributes.material.article_name') %></th>
-                  <th><%= t('activerecord.attributes.material.material_name') %></th>
-                  <th><%= t('activerecord.attributes.material.total_quantity') %></th>
-                </tr>
-              </thead>
-              <tbody>
-          <% @materials&.each do |article_name, data| %>
-            <% next if data.blank? %>
-            <% components = data&.dig(:components) || [] %>
-            <% if components&.first.present? %>
+          <p class="bg-blue-100 text-blue-700 p-4 border-l-4 border-blue-500 flex items-center">
+            <%= t('.blue_light_notice') %>
+          </p>
+
+          <table class="responsive-table centered">
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.material.article_name') %></th>
+                <th><%= t('activerecord.attributes.material.material_name') %></th>
+                <th><%= t('activerecord.attributes.material.total_quantity') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @materials&.each do |article_name, data| %>
+              <% next if data.blank? %>
+              <% components = data&.dig(:components) || [] %>
+              <% if components&.first.present? %>
               <tr>
                 <td rowspan="<%= data[:row_count] || 1 %>"><%= article_name %></td>
                 <td style="<%= component_style(components.first) %>">
-            <%= components.first[:name] %>
+                  <%= components.first[:name] %>
                 </td>
                 <td style="<%= component_style(components.first) %>">
-            <%= components.first[:quantity] %>
+                  <%= components.first[:quantity] %>
                 </td>
               </tr>
-              
-              <%= render 'materials_tree', materials: components.first[:children] || [], level: 1 %>
-              
-              <% components[1..-1]&.each do |component| %>
-                <% next if component.blank? %>
-                <tr>
-            <td style="<%= component_style(component) %>">
-              <%= component[:name] %>
-            </td>
-            <td style="<%= component_style(component) %>">
-              <%= component[:quantity] %>
-            </td>
-                </tr>
-                <%= render 'materials_tree', materials: component[:children] || [], level: 1 %>
-              <% end %>
-            <% end %>
-          <% end %>
-              </tbody>
-            </table>
 
-            <br>
-            <h5><b><%= t('.total_required_materials') %></b></h5>
-            <table class="responsive-table centered">
-              <thead>
-          <tr>
-            <th><%= t('activerecord.attributes.material.material_name') %></th>
-            <th><%= t('activerecord.attributes.material.total_quantity') %></th>
-          </tr>
-              </thead>
-              <tbody>
-          <% @total_materials&.each do |name, quantity| %>
-            <% next if name.blank? || quantity.blank? %>
-            <tr>
-              <td><%= name %></td>
-              <td><%= quantity %></td>
-            </tr>
-          <% end %>
-              </tbody>
-            </table>
+              <%= render 'materials_tree', materials: components.first[:children] || [], level: 1 %>
+
+              <% components[1..-1]&.each do |component| %>
+              <% next if component.blank? %>
+              <tr>
+                <td style="<%= component_style(component) %>">
+                  <%= component[:name] %>
+                </td>
+                <td style="<%= component_style(component) %>">
+                  <%= component[:quantity] %>
+                </td>
+              </tr>
+              <%= render 'materials_tree', materials: component[:children] || [], level: 1 %>
+              <% end %>
+              <% end %>
+              <% end %>
+            </tbody>
+          </table>
+
+          <br>
+          <h5><b><%= t('.total_required_materials') %></b></h5>
+          <table class="responsive-table centered">
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.material.material_name') %></th>
+                <th><%= t('activerecord.attributes.material.total_quantity') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @total_materials&.each do |name, quantity| %>
+              <% next if name.blank? || quantity.blank? %>
+              <tr>
+                <td><%= name %></td>
+                <td><%= quantity %></td>
+              </tr>
+              <% end %>
+            </tbody>
+          </table>
           <% end %>
         </div>
       </li>
@@ -162,15 +185,15 @@
   <%# RECEPTIONS %>
 
   <% if @receptions.any? %>
-    <div id="tab-<%= order.id %>-4">
-      <table class="responsive-table centered">
-        <%= render 'backend/transactions/header', show_warehouse: true %>
+  <div id="tab-<%= order.id %>-4">
+    <table class="responsive-table centered">
+      <%= render 'backend/transactions/header', show_warehouse: true %>
 
-        <% @receptions.each do |transaction| %>
-          <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true %>
-        <% end %>
-      </table>
-    </div>
+      <% @receptions.each do |transaction| %>
+      <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true %>
+      <% end %>
+    </table>
+  </div>
   <% end %>
 
   <%# PRODUCTIONS %>
@@ -185,37 +208,37 @@
     </div>
     <div id="tab-<%= order.id %>-2-1-1">
       <% if @productions.any? %>
-        <div class="row">
-          <%= link_to icon('settings_applications', 'left') + "+ " + t('.add_production'),
+      <div class="row">
+        <%= link_to icon('settings_applications', 'left') + "+ " + t('.add_production'),
                       new_production_path(order_id: order.id),
                       style:"background-color:##{ order.color }",
                       class: 'btn' %>
-        </div>
-        <table class="responsive-table">
-          <%= render 'manufacturing/productions/header' %>
-            <% @productions.each do |production| %>
-              <%= render 'manufacturing/productions/production', production: production %>
-            <% end %>
-        </table>
-        <% else %>
-          <div class="row">
-            <br><%= t('.no_productions')%>
-          </div>
+      </div>
+      <table class="responsive-table">
+        <%= render 'manufacturing/productions/header' %>
+        <% @productions.each do |production| %>
+        <%= render 'manufacturing/productions/production', production: production %>
+        <% end %>
+      </table>
+      <% else %>
+      <div class="row">
+        <br><%= t('.no_productions')%>
+      </div>
       <% end %>
     </div>
 
     <div id="tab-<%= order.id %>-2-1-2">
       <% if @downtimes.any? %>
-        <table class="responsive-table">
-          <%= render 'manufacturing/downtimes/header' %>
-            <% @downtimes.each do |downtime| %>
-              <%= render 'manufacturing/downtimes/downtime', downtime: downtime %>
-            <% end %>
-        </table>
+      <table class="responsive-table">
+        <%= render 'manufacturing/downtimes/header' %>
+        <% @downtimes.each do |downtime| %>
+        <%= render 'manufacturing/downtimes/downtime', downtime: downtime %>
+        <% end %>
+      </table>
       <% else %>
-        <div class="row">
-          <br><%= t('.no_downtimes')%>
-        </div>
+      <div class="row">
+        <br><%= t('.no_downtimes')%>
+      </div>
       <% end %>
     </div>
 
@@ -225,24 +248,24 @@
       </div>
       <div class="panel-body">
         <% if @order.consumed_articles_with_waste.any? %>
-          <table class="highlight responsive-table">
-            <thead>
-              <tr>
-                <th><%= t('activerecord.attributes.consumed_article.product') %></th>
-                <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
+        <table class="highlight responsive-table">
+          <thead>
+            <tr>
+              <th><%= t('activerecord.attributes.consumed_article.product') %></th>
+              <th><%= t('activerecord.attributes.consumed_article.quantity') %></th>
 
-              </tr>
-            </thead>
-            <tbody>
-              <% @order.consumed_articles_with_waste.each do |consumed_article| %>
-                  <td><%= consumed_article[0][1] %></td>
-                  <td><%= consumed_article[1].round(5)%></td>
-                </tr>
-              <% end %>
-            </tbody>
-          </table>
+            </tr>
+          </thead>
+          <tbody>
+            <% @order.consumed_articles_with_waste.each do |consumed_article| %>
+            <td><%= consumed_article[0][1] %></td>
+            <td><%= consumed_article[1].round(5)%></td>
+            </tr>
+            <% end %>
+          </tbody>
+        </table>
         <% else %>
-          <%= t('.nothing_consumed') %>
+        <%= t('.nothing_consumed') %>
         <% end %>
       </div>
     </div>
@@ -259,17 +282,17 @@
         <div class="collapsible-header"><%= icon('local_shipping') %> <%= t('.delivered_products') %></div>
         <div class="collapsible-body">
           <% if order.partially_delivered? %>
-            <table class="responsive-table">
-              <%= render 'backend/transactions/header', show_warehouse: true %>
+          <table class="responsive-table">
+            <%= render 'backend/transactions/header', show_warehouse: true %>
 
-                <% @transactions.each do |transaction| %>
-                  <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
-                <% end %>
-            </table>
+            <% @transactions.each do |transaction| %>
+            <%= render 'backend/transactions/transaction', transaction: transaction, show_warehouse: true if transaction.product.is_final_product %>
+            <% end %>
+          </table>
           <% else %>
-            <div class="row">
-              <br><%= t('.no_deliveries')%>
-            </div>
+          <div class="row">
+            <br><%= t('.no_deliveries')%>
+          </div>
           <% end %>
         </div>
       </li>
@@ -277,26 +300,26 @@
         <div class="collapsible-header"> <%= icon 'local_offer' %> <%= t('.ordered_products') %></div>
         <div class="collapsible-body">
           <% if order.demand_line_items.any? %>
-            <table class="responsive-table centered">
-              <thead>
-                <tr>
-                  <th><%= t('activerecord.attributes.workorder.product') %></th>
-                  <th><%= t('activerecord.attributes.workorder.quantity') %></th>
-                </tr>
-              </thead>
-              <tbody>
-                <% order.demand_line_items.each do |line_item| %>
-                  <tr>
-                    <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
-                    <td><%= line_item.quantity %></td>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
+          <table class="responsive-table centered">
+            <thead>
+              <tr>
+                <th><%= t('activerecord.attributes.workorder.product') %></th>
+                <th><%= t('activerecord.attributes.workorder.quantity') %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% order.demand_line_items.each do |line_item| %>
+              <tr>
+                <td><%= link_to line_item.product.name, products_navigator_path(line_item.product) %></td>
+                <td><%= line_item.quantity %></td>
+              </tr>
+              <% end %>
+            </tbody>
+          </table>
           <% else %>
-            <div class="row">
-              <br><%= t('.no_item_order')%>
-            </div>
+          <div class="row">
+            <br><%= t('.no_item_order')%>
+          </div>
           <% end %>
         </div>
       </li>
@@ -305,7 +328,7 @@
 </div>
 
 <script type="text/javascript">
-  $(document).ready(function(){
+  $(document).ready(function() {
     $('.tabs').tabs();
     $('.tooltipped').tooltip();
     $('.collapsible').collapsible({

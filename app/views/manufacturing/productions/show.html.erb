@@ -10,7 +10,6 @@
   <div class="center-align print:hidden">
     <%= render 'partials/subnav_link', path: history_production_production_path(@production), text: t('.history'), icon_key: 'history' %>
   </div>
-
   <% if @current_company.production_report_validation_feature && user_has_role_production_admin? %>
     <% if  @production.report_status == 1 || @production.report_status == 0 %>
       <%= link_to icon('how_to_reg', 'left') + t('.edit_production_report_validation'), form_production_report_validation_production_path(@production), class: "waves-effect waves-light btn green accent-4 modal-trigger", "data-target": "edit_form_production_report_validation_modal" %>
@@ -18,17 +17,17 @@
       <%= link_to icon('how_to_reg', 'left') + t('.production_report_validation'), form_production_report_validation_production_path(@production), class: "waves-effect waves-light btn green accent-4 modal-trigger", "data-target": "form_production_report_validation_modal" %>
     <% end %>
   <% end %>
-    <% if @current_company.features['stock_picking_view_feature'] %>
-      <div class="center-align print:hidden">
-          <% if StockPicking.exists?(product_id: @production.product_id, origin_document_id: @production.id, origin_document_type: 'Production') %>
-          <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created')do %>
-            <i class="material-icons">check</i>
-          <% end %>
-        <% else %>
-          <%= link_to icon('precision_manufacturing', 'left') + t('.create_stock_picking'), create_automatic_from_production_stock_stock_pickings_path(production: @production.id), method: :post, class: 'btn blue accent-4 ' %>
+  <% if @current_company.features['stock_picking_view_feature'] %>
+    <div class="center-align print:hidden">
+      <% if StockPicking.exists?(product_id: @production.product_id, origin_document_id: @production.id, origin_document_type: 'Production') %>
+        <%= content_tag :span, class: 'btn-floating green tooltipped' , 'data-position': 'centre', "data-tooltip": t('.stock_picking_created')do %>
+          <i class="material-icons">check</i>
         <% end %>
-      </div>
-    <%end%>
+      <% else %>
+        <%= link_to icon('precision_manufacturing', 'left') + t('.create_stock_picking'), create_automatic_from_production_stock_stock_pickings_path(production: @production.id), method: :post, class: 'btn blue accent-4 ' %>
+      <% end %>
+    </div>
+  <%end%>
   <div>
     <% if user_has_role_production_admin? %>
       <%= link_to icon('delete_forever', 'left') + t('.delete_production'),  @production, method: :delete, data: { confirm: t('.confirm_delete') }, class: "btn red accent-2 print:hidden" %>
@@ -36,54 +35,49 @@
   </div>
   <%= link_to generate_production_pdf_production_path, target:'_blank' do %>
     <div class='btn' href='#'>
-        <%= icon('file_download') %>
+      <%= icon('file_download') %>
     </div>
   <% end %>
-  
   <%= link_to generate_production_excel_production_path do %>
     <div class='btn' style="margin-left: 10px;" title="<%= t('.export_excel') %>" href='#'>
-        <%= icon('table_chart') %>
+      <%= icon('table_chart') %>
     </div>
   <% end %>
 <% end %>
-  <div class="panel">
-    <div class="panel-heading">
-      <h4><%= t('.panel_heading') %> </h4>
-      <% if @production.report_status == 1 && @current_company.production_report_validation_feature %>
-        <div class="leanios-dropdown">
-          <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-green-500 to-green-600 rounded-lg font-bold">
-            <%= t('.valide') %> # <%= @production.batch_number %>
-          </div>
-
-          <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
-            <div class="font-bold"> <%= t('.validation_agent_name')%> </div>
-            <%= @full_name_validation_agent %>
-
-            <div class="font-bold"> <%= t('.comment') %> </div>
-            <%= @production&.comment %>
-          </div>
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.panel_heading') %> </h4>
+    <% if @production.report_status == 1 && @current_company.production_report_validation_feature %>
+      <div class="leanios-dropdown">
+        <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-green-500 to-green-600 rounded-lg font-bold">
+          <%= t('.valide') %> # <%= @production.batch_number %>
         </div>
-      <% elsif @production.report_status == 0 && @current_company.production_report_validation_feature %>
-        <div class="leanios-dropdown">
-          <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-red-500 to-red-600 rounded-lg font-bold">
+        <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-green-500 to-green-600 rounded-lg">
+          <div class="font-bold"> <%= t('.validation_agent_name')%> </div>
+          <%= @full_name_validation_agent %>
+          <div class="font-bold"> <%= t('.comment') %> </div>
+          <%= @production&.comment %>
+        </div>
+      </div>
+    <% elsif @production.report_status == 0 && @current_company.production_report_validation_feature %>
+      <div class="leanios-dropdown">
+        <div class="absolute right-6 top-4 p-2 text-white font-bold bg-gradient-to-r from-red-500 to-red-600 rounded-lg font-bold">
           <%= t('.non_valide') %> # <%= @production.batch_number %>
-          </div>
-
-          <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
-            <div class="font-bold"> <%= t('.validation_agent_name')%> </div>
-            <%= @full_name_validation_agent %>
-
-            <div class="font-bold"> <%= t('.comment') %> </div>
-            <%= @production&.comment %>
-          </div>
         </div>
-      <% else %>
-        <div class="absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg font-bold">
-          # <%= @production.batch_number %>
+        <div class="leanios-dropdown-content absolute right-6 top-16 p-2 text-white bg-gradient-to-r from-red-500 to-red-600 rounded-lg">
+          <div class="font-bold"> <%= t('.validation_agent_name')%> </div>
+          <%= @full_name_validation_agent %>
+          <div class="font-bold"> <%= t('.comment') %> </div>
+          <%= @production&.comment %>
         </div>
-      <% end %>
-    </div>
-    <div class="panel-body ">
+      </div>
+    <% else %>
+      <div class="absolute right-6 top-4 p-2 text-white bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg font-bold">
+        # <%= @production.batch_number %>
+      </div>
+    <% end %>
+  </div>
+  <div class="panel-body ">
     <% if current_user.has_role?(:administrator) %>
       <ul class="collapsible">
         <li>
@@ -113,9 +107,7 @@
                 <%= @production.cost&.round(2) %> <%= @current_company.settings['default_currency'] %>
               </p>
             </div>
-
             <br>
-
             <div class="grid grid-cols-3 gap-6 text-center">
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -140,14 +132,14 @@
                   <%= @current_company.settings['default_currency'] %>
                 </p>
                 <p id="labor-cost-details" class="hidden text-sm text-blue-900 dark:text-white font-semibold">
-                <% if @production.operator_allocations.any? %>
-                  <%@production.operator_allocations.each_with_index do |op_alloc, index|%>
-                   <% if index != 0 %> + <% end %>
+                  <% if @production.operator_allocations.any? %>
+                    <%@production.operator_allocations.each_with_index do |op_alloc, index|%>
+                      <% if index != 0 %> + <% end %>
                       <%= op_alloc.calculate_cost || 0 %> (<%= op_alloc.operator&.full_name %>)
-                   <%end%>
-                <% else %>
-                  <%= t('.no_operator_assigned') %>
-                <%end%>
+                    <%end%>
+                  <% else %>
+                    <%= t('.no_operator_assigned') %>
+                  <%end%>
                 </p>
               </div>
               <div>
@@ -159,7 +151,6 @@
                   <%= @production.consumed_electricity_cost&.round(2) %>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
-
                 <div id="energy-cost-details" class="hidden flex justify-center mt-4">
                   <%= link_to '#section-id', class: 'scroll-down', title: 'energy consumption details' do %>
                     <div class="animate-bounce bg-white dark:bg-slate-800 p-2 w-10 h-10 ring-1 ring-slate-900/5 dark:ring-slate-200/20 shadow-lg rounded-full">
@@ -175,20 +166,20 @@
             <div class='grid grid-cols-3 gap-6 text-center'>
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">build</span>
+                  <span class="material-icons text-blue-600 dark:text-blue-400 mr-2">build</span>
                   <%= t('.downtime_machine_cost') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
                   <%= @production.downtime_machine_cost.round(3)%>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
-               <% if @production.downtimes.any?%>
-                <p id="downtime-machine-cost-details" class="hidden text-gray-300 text-sm">
-                  <%@production.downtimes.each_with_index do |downtime,index| %>
-                   <%if index != 0 %> + <% end %> ( <%= downtime.duration %> (h) x <%= downtime.machine&.share_per_hour %> (<%= t('.machine_hour_cost')%>) )
-                   <%end%>
-                </p>
-               <%end%>
+                <% if @production.downtimes.any?%>
+                  <p id="downtime-machine-cost-details" class="hidden text-gray-300 text-sm">
+                    <%@production.downtimes.each_with_index do |downtime,index| %>
+                      <%if index != 0 %> + <% end %> ( <%= downtime.duration %> (h) x <%= downtime.machine&.share_per_hour %> (<%= t('.machine_hour_cost')%>) )
+                    <%end%>
+                  </p>
+                <%end%>
               </div>
               <div>
                 <p class="text-sm font-medium text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -196,7 +187,7 @@
                   <%= t('.raw_material_cost_without_waste') %>:
                 </p>
                 <p class="text-lg text-blue-900 dark:text-white font-semibold">
-                  <%= ((@production&.raw_material_cost || 0) - (@production&.wastes&.includes(:product).sum { |waste| waste.calculate_cost || 0 }.to_f)) %> 
+                  <%= ((@production&.raw_material_cost || 0) - (@production&.wastes&.includes(:product).sum { |waste| waste.calculate_cost || 0 }.to_f)) %>
                   <%= @current_company.settings['default_currency'] %>
                 </p>
                 <div id="raw-cost-details" class="hidden flex justify-center mt-4">
@@ -220,48 +211,48 @@
                 </p>
               </div>
             </div>
-            </div>
+          </div>
         </li>
       </ul>
     <%end%>
-      <div class="flex m-4 p-8">
-        <div class="flex-none center-align">
-          <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto">
-            <%= icon('play_arrow') %>
-          </div>
-          <p class="text-xl mt-2"><%= l(@production.started_at, format: :short) %></p>
+    <div class="flex m-4 p-8">
+      <div class="flex-none center-align">
+        <div class="rounded-full bg-lime-400 w-10 h-10 p-2 mx-auto">
+          <%= icon('play_arrow') %>
         </div>
-        <div class="center-align grow border-b-2 h-fit pb-1 text-xl">
-          <p><%= @production.human_readable_duration %></p>
-        </div>
-        <div class="flex-none center-align">
-          <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto">
-            <%= icon('stop') %>
-          </div>
-          <p class="text-xl mt-2"><%= l(@production.finished_at, format: :short) %></p>
-        </div>
+        <p class="text-xl mt-2"><%= l(@production.started_at, format: :short) %></p>
       </div>
-      <div class="row grid print:grid-rows-2 print:grid-flow-col grid-cols-1 md:grid-cols-2 gap-4">
-          <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: @production.product ? link_to(@production.product&.name, products_navigator_path(@production.product)) : 'N/A'%>
-          <%= component :info_caption, attribute: t('activerecord.attributes.production.order'), value: @production.order&.customized_number ? link_to(@production.order&.customized_number, order_path(@production.order)) : "N/A"  %>
-          <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: @production.bom ? @production.bom&.name : 'N/A' %>
-          <%= component :info_caption, attribute: t('activerecord.attributes.production.operation'), value: @production.operation ? @production.operation&.name : 'N/A' %>
-          <%= component :info_caption, attribute: t('activerecord.attributes.production.packaging'), value: @production.packaging&.name if @production.packaging %>
-        <% if @custom_properties.any? %>
-          <% @custom_properties.each do |custom_property| %>
-            <% if @production.machine.area.present? %>
-              <% if @production.custom_properties[custom_property.internal_name].present? %>
-              <%= component :info_caption, attribute: custom_property.label, value: simple_format(@production.custom_properties[custom_property.internal_name] || "N/A")  %>
-              <% end %>
-            <% else %>
+      <div class="center-align grow border-b-2 h-fit pb-1 text-xl">
+        <p><%= @production.human_readable_duration %></p>
+      </div>
+      <div class="flex-none center-align">
+        <div class="rounded-full bg-red-400 w-10 h-10 p-2 mx-auto">
+          <%= icon('stop') %>
+        </div>
+        <p class="text-xl mt-2"><%= l(@production.finished_at, format: :short) %></p>
+      </div>
+    </div>
+    <div class="row grid print:grid-rows-2 print:grid-flow-col grid-cols-1 md:grid-cols-2 gap-4">
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.product'), value: @production.product ? link_to(@production.product&.name, products_navigator_path(@production.product)) : 'N/A'%>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.order'), value: @production.order&.customized_number ? link_to(@production.order&.customized_number, order_path(@production.order)) : "N/A"  %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.bom'), value: @production.bom ? @production.bom&.name : 'N/A' %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.operation'), value: @production.operation ? @production.operation&.name : 'N/A' %>
+      <%= component :info_caption, attribute: t('activerecord.attributes.production.packaging'), value: @production.packaging&.name if @production.packaging %>
+      <% if @custom_properties.any? %>
+        <% @custom_properties.each do |custom_property| %>
+          <% if @production.machine.area.present? %>
+            <% if @production.custom_properties[custom_property.internal_name].present? %>
               <%= component :info_caption, attribute: custom_property.label, value: simple_format(@production.custom_properties[custom_property.internal_name] || "N/A")  %>
             <% end %>
+          <% else %>
+            <%= component :info_caption, attribute: custom_property.label, value: simple_format(@production.custom_properties[custom_property.internal_name] || "N/A")  %>
           <% end %>
         <% end %>
-      </div>
-      <%= component :info_caption, attribute: t('activerecord.attributes.production.notice'), value: @production.notice.presence || 'N/A' %>
+      <% end %>
     </div>
+    <%= component :info_caption, attribute: t('activerecord.attributes.production.notice'), value: @production.notice.presence || 'N/A' %>
   </div>
+</div>
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.quantities_panel') %></h4>
@@ -271,8 +262,6 @@
       <%= component :info_caption, attribute: t('activerecord.attributes.production.quantity'), value: formatted_number(@production.quantity), format: :large %>
       <%= component :info_caption, attribute: t('activerecord.attributes.production.total_qty'), value: @production.total_qty.zero? ? formatted_number(@production.total_quantity) : formatted_number(@production.total_qty), format: :large %>
       <%= component :info_caption, attribute: t('activerecord.attributes.production.total_packaging_quantity'), value: @production.packaging_quantity || 'N/A' %>
-
-
       <div class="grid grid-rows-2">
         <%= component :info_caption, attribute: t('activerecord.attributes.production.total_weight'), value: formatted_number(@production.total_weight&.round(3)) || 'N/A', unit: 'kg' %>
         <%= component :info_caption, attribute: t('activerecord.attributes.production.unit_weight'), value: formatted_number(@production.unit_weight&.round(3)) || 'N/A', unit: 'g' %>
@@ -286,7 +275,6 @@
     </div>
   </div>
 </div>
-
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.machine_panel') %></h4>
@@ -317,34 +305,34 @@
     <% end %>
   </div>
 </div>
-
-<div class="panel">
-  <div class="panel-heading">
-    <h4><%= t('.last_operation') %></h4>
+<% if @previous_productions.any? %>
+  <div class="panel">
+    <div class="panel-heading">
+      <h4><%= t('.previous_operations') %></h4>
+    </div>
+    <div class="panel-body">
+      <table class="highlight responsive-table">
+        <%= render 'header' %>
+        <tbody>
+          <% @previous_productions.each do |previous_production| %>
+            <tr class="<%= 'border-l-4 border-r-4 border-t border-b border-red-400' if previous_production.open? %>">
+              <td><%= link_to previous_production.batch_number, production_path(previous_production) %></td>
+              <td><%= link_to previous_production&.name, products_navigator_path(previous_production.product || previous_production.operation.product) if previous_production.product || previous_production.operation  %></td>
+              <td><%= I18n.l(previous_production.started_at, format: :short) %></td>
+              <td><%= previous_production.translated_date %></td>
+              <td><%= formatted_number previous_production.quantity %></td>
+              <td><%= previous_production.total_weight&.round(4) %></td>
+              <td><%= previous_production.human_readable_duration %></td>
+              <td><%= previous_production.user&.full_name %></td>
+              <td><%= previous_production&.order&.customized_number || previous_production&.workorder&.order&.customized_number %></td>
+              <td><%= previous_production&.machine.try(:name) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <div class="panel-body">
-  <% if @production.bom&.operations&.any? %>
-    <table class="highlight responsive-table">
-      <%= render 'header' %>
-      <tbody>
-        <% last_production = @productions.first %>
-        <tr class="<%= 'border-l-4 border-r-4 border-t border-b border-red-400' if last_production.open? %>">
-          <td><%= link_to last_production.batch_number, production_path(last_production) %></td>
-          <td><%= link_to last_production&.name, products_navigator_path(last_production.product || last_production.operation.product) if last_production.product || last_production.operation  %></td>
-          <td><%= I18n.l(last_production.started_at, format: :short) %></td>
-          <td><%= last_production.translated_date %></td>
-          <td><%= formatted_number last_production.quantity %></td>
-          <td><%= last_production.total_weight&.round(4) %></td>
-          <td><%= last_production.human_readable_duration %></td>
-          <td><%= last_production.user&.full_name %></td>
-          <td><%= last_production&.order&.customized_number || last_production&.workorder&.order&.customized_number %></td>
-          <td><%= last_production&.machine.try(:name) %></td>
-        </tr>
-      </tbody>
-    </table>
-  <% end %>
-  </div>
-</div>
+<%end%>
 <% if !@sub_productions.empty? %>
   <div class="panel">
     <div class="panel-heading">
@@ -372,7 +360,6 @@
     </div>
   </div>
 <% end %>
-
 <div class="panel">
   <div class="panel-heading">
     <h4><%= t('.performances_panel') %></h4>
@@ -391,72 +378,67 @@
     </div>
   </div>
 </div>
-
 <%= render 'quality_check'%>
 <%= render 'manufacturing/machines/downtimes' %>
-<div id='raw-material-id' class="scroll-mt-16"><div>
-<%= render 'consumed_articles'%>
-<%= render 'wastes' %>
-<%= render 'flows' %>
-<%= render 'counters' %>
-<%= render 'sensors' if @current_company.connected_factory %>
-<div id='section-id' class="scroll-mt-20">
-  <%= render 'energy' if @current_company.connected_factory && @sorted_energy_consumptions_datapoints&.any? %>
-</div>
-
-<% if false %>
-  <!-- Revoir code apres ajout des productions -->
-  <div class="panel">
-    <div class="panel-heading">
-      <h4><%= t('.changes') %></h4>
+<div id='raw-material-id' class="scroll-mt-16">
+  <div>
+    <%= render 'consumed_articles'%>
+    <%= render 'wastes' %>
+    <%= render 'flows' %>
+    <%= render 'counters' %>
+    <%= render 'sensors' if @current_company.connected_factory %>
+    <div id='section-id' class="scroll-mt-20">
+      <%= render 'energy' if @current_company.connected_factory && @sorted_energy_consumptions_datapoints&.any? %>
     </div>
-    <div class="panel-body">
-      <%  if @production.versions.count.positive?  %>
-        <table class="highlight responsive-table">
-          <%= render 'backend/versions/changes_header_production' %>
-          <tbody>
-            <% @production.versions.drop(1).each do |version|%>
-              <% if !version.object.nil?%>
-                <tr>
-                  <td><%= version.whodunnit %></td>
-                  <td><%= JSON.parse(version.object_changes) %> </td>
-                  <td><%= JSON.parse(version.object_changes)['updated_at'][1] %> </td>
-                </tr>
-              <% end %>
-            <% end %>
-          </tbody>
-        </table>
-        <br>
-        <div class="row center-align">
-          <%  link_to 'Liste de toutes les Changements', class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+    <% if false %>
+      <!-- Revoir code apres ajout des productions -->
+      <div class="panel">
+        <div class="panel-heading">
+          <h4><%= t('.changes') %></h4>
         </div>
-      <%  else  %>
-        <div class="row">
-          <div class="col s12 center-align">
-            <%= "Pas de changements" %>
-          </div>
+        <div class="panel-body">
+          <%  if @production.versions.count.positive?  %>
+            <table class="highlight responsive-table">
+              <%= render 'backend/versions/changes_header_production' %>
+              <tbody>
+                <% @production.versions.drop(1).each do |version|%>
+                  <% if !version.object.nil?%>
+                    <tr>
+                      <td><%= version.whodunnit %></td>
+                      <td><%= JSON.parse(version.object_changes) %> </td>
+                      <td><%= JSON.parse(version.object_changes)['updated_at'][1] %> </td>
+                    </tr>
+                  <% end %>
+                <% end %>
+              </tbody>
+            </table>
+            <br>
+            <div class="row center-align">
+              <%  link_to 'Liste de toutes les Changements', class: "waves-effect waves-light btn-flat waves-yellow modal-trigger"  %>
+            </div>
+          <%  else  %>
+            <div class="row">
+              <div class="col s12 center-align">
+                <%= "Pas de changements" %>
+              </div>
+            </div>
+          <%  end %>
         </div>
-      <%  end %>
+      </div>
+    <% end %>
+    <%= link_to 'Back', :back ,class: "print:hidden" %>
+    <div id="form_production_report_validation_modal" class="modal">
+      <%= render 'form_production_report_validation', title: t('.production_report_validation') %>
     </div>
-  </div>
-<% end %>
-<%= link_to 'Back', :back ,class: "print:hidden" %>
+    <div id="edit_form_production_report_validation_modal" class="modal">
+      <%= render 'form_production_report_validation', title: t('.edit_production_report_validation') %>
+    </div>
+    <script>
+      function toggleContent() {
+        const costDetails = document.querySelectorAll('#machine-cost-details,#raw-cost-details,#downtime-machine-cost-details, #labor-cost-details, #energy-cost-details');
 
-<div id="form_production_report_validation_modal" class="modal">
-  <%= render 'form_production_report_validation', title: t('.production_report_validation') %>
-</div>
-
-<div id="edit_form_production_report_validation_modal" class="modal">
-  <%= render 'form_production_report_validation', title: t('.edit_production_report_validation') %>
-</div>
-
-<script>
-
-function toggleContent() {
-  const costDetails = document.querySelectorAll('#machine-cost-details,#raw-cost-details,#downtime-machine-cost-details, #labor-cost-details, #energy-cost-details');
-
-  costDetails.forEach(detail => {
-    detail.classList.toggle('hidden');
-  });
-}
-</script>
+        costDetails.forEach(detail => {
+          detail.classList.toggle('hidden');
+        });
+      }
+    </script>

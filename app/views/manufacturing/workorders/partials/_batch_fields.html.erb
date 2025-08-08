@@ -45,7 +45,7 @@
               <% required_quantity = association.proportion.to_f * @packaging.quantity %>
               <%= f.number_field :quantity, value: required_quantity.round(3), step: 'any', class: 'w-6 p-2 border rounded-md text-center bg-white dark:bg-darkelement text-xl' %>
             <% else %>
-              <%= f.number_field :quantity, value: association.unallocated_component_quantity(parent_workorder).round(3), step: 'any', class: 'w-6 p-2 border rounded-md text-center bg-white dark:bg-darkelement text-xl' %>
+              <%= f.number_field :quantity, value: local_assigns[:association].flat ? local_assigns[:association].proportion.round(3) : formatted_number(association.unallocated_component_quantity(parent_workorder).round(3)), step: 'any', class: 'w-6 p-2 border rounded-md text-center bg-white dark:bg-darkelement text-xl' %>
             <% end %>
           </div>
           <div>

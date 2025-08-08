@@ -4,22 +4,24 @@
       <%= render 'backend/products/product_picture', product: product, hide_btn: true %>
     </div>
     <div class="card-content center-align p-4">
-      <span class="text-xs"><%= product.default_operation&.name %></span>
+      <% used_operation = local_assigns[:operation] || product.default_operation %>
+
+      <span class="text-xs"><%= used_operation&.name %></span>
       <span class="card-title block whitespace-normal break-words"><%= product.name %></span>
       <%= content_tag :span, formatted_number(local_assigns[:quantity].round(3)), class: 'text-2xl block whitespace-normal break-words' %>
-      <% if product.default_operation&.operations_machines&.any? && local_assigns[:quantity] %>
-        <% product.default_operation&.operations_machines.each do |operation_machine| %>
-          <dl class="info-caption d-inline p-1">
-            <%= content_tag :dt,
-                float_to_duration(operation_machine.estimated_duration(local_assigns[:quantity])),
-                class: [
-                  greatest_to_color(product.default_operation.operations_machines_durations(local_assigns[:quantity]), operation_machine.estimated_duration(local_assigns[:quantity])),
-                  smallest_to_color(product.default_operation.operations_machines_durations(local_assigns[:quantity]), operation_machine.estimated_duration(local_assigns[:quantity]))
-                ]
-              %>
-            <dd><%= operation_machine.machine.name %></dd>
-          </dl>
-        <% end %>
+      <% if used_operation&.operations_machines&.any? && local_assigns[:quantity] %>
+      <% used_operation.operations_machines.each do |operation_machine| %>
+      <dl class="info-caption d-inline p-1">
+        <%= content_tag :dt,
+          float_to_duration(operation_machine.estimated_duration(local_assigns[:quantity])),
+          class: [
+            greatest_to_color(used_operation.operations_machines_durations(local_assigns[:quantity]), operation_machine.estimated_duration(local_assigns[:quantity])),
+            smallest_to_color(used_operation.operations_machines_durations(local_assigns[:quantity]), operation_machine.estimated_duration(local_assigns[:quantity]))
+          ]
+        %>
+        <dd><%= operation_machine.machine.name %></dd>
+      </dl>
+      <% end %>
       <% end %>
     </div>
   </div>

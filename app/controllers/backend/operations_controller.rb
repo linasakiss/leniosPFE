@@ -144,7 +144,7 @@ module Backend
       @turbo_frame = params[:turbo_frame]
       @redirect_path = params[:redirect_path]
       @operation = @product.operations.new
-      @boms = @product.boms
+      @boms = @product.boms.active_bom
     end
 
     def inplace_create

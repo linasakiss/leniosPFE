@@ -287,8 +287,10 @@ de:
         delivery_geolocation: Localisation de livraison
         demand_line_items: Bestellte Artikel
         duedate: Lieferdatum
+        estimated_time: Geschätzte Zeit
         note: Notiz
         number: Anzahl
+        remaining_time: Verbleibende Zeit
         step: Status
       packaging:
         name: Name
@@ -576,6 +578,7 @@ de:
         duedate: Lieferdatum
         estimated_finish_datetime: Geschätztes Enddatum
         estimated_remaining_duration: Geschätzte Dauer
+        estimated_time: Geschätzte Zeit
         machine: Pro. Linie / Arbeitsstation
         name: Name
         number: Nummer
@@ -590,6 +593,7 @@ de:
         quantity_in_stock: Menge auf Lager
         quantity_produced_in_stock: Produzierte Menge auf Lager
         quantity_to_produce: Zu produzierende Menge
+        remaining_time: Verbleibende Zeit
         status: Status
         total:
           cost: Kosten
@@ -798,7 +802,6 @@ de:
         issue: Problem
         labor_cost: Arbeitskosten
         labor_time: Arbeitszeit
-        last_operation: Letzte Operation
         machine: Maschine
         machine_and_shift: Maschine und Schicht
         machine_cost: Maschinenkosten
@@ -812,6 +815,7 @@ de:
         order: Auftrag
         planned: Geplant
         planned_downtime: Geplanter Stillstand
+        previous_operations: Vorherige operationen
         product: Produkt
         product_name: Produktname
         production_costs: Produktionskosten
@@ -3347,7 +3351,6 @@ de:
         hide_cost_details: Kostendetails ausblenden
         history: Verlauf
         labor_cost: Arbeitskosten
-        last_operation: Letzte Operation
         machine_cost: Arbeitskosten
         machine_hour_cost: maschinen stunden kosten
         machine_panel: Maschine / Bediener / Team
@@ -3355,6 +3358,7 @@ de:
         non_valide: Nicht valide
         panel_heading: Angaben zur Produktions-ID
         performances_panel: Leistung
+        previous_operations: Vorherige operationen
         production_cost: Produktionskosten
         production_duration: Dauer der Produktion
         production_report_validation: Produktionsbericht validieren
@@ -3602,6 +3606,7 @@ de:
         close: Schließen
         confirm: Sind Sie sicher, dass Sie den Produktionsauftrag löschen wollen?
         confirm_close_workorder: Möchten Sie diesen Arbeitsauftrag wirklich schließen?
+        conform: Konform
         consumed_articles: Verbrauchte Artikel
         create_all_stock_pickings: Alle Kommissionen anlegen
         downtime_machine_cost: Downtime machine cost
@@ -3615,6 +3620,8 @@ de:
         machine_hour_cost: Kosten pro Maschinenstunde
         no_components: Die für dieses Produkt notwendigen Rohstoffe oder Bestandteile sind nicht bekannt. Bitte definieren Sie diese auf der Produktseite. zu
         no_operator_assigned: Kein Bediener zugewiesen
+        non_conform: Nicht konform
+        non_conformity_percentage: Nichtkonformitäts-%
         nothing_consumed: Nichts verbraucht
         production_cost: Produktionskosten
         productions: Produktionen
@@ -3623,6 +3630,7 @@ de:
         required_components: Erforderliche Komponenten
         sub_productions: Unterproduktionen
         total: Insgesamt
+        total_non_conformity_percentage: Gesamte Nichtkonformitäts-%
         total_quantity: Gesamtmenge
         view_cost_details: Details zu den Kosten anzeigen
       workorder_inline:
@@ -3769,6 +3777,7 @@ de:
         display_in_production_board: In der Produktion einblenden ?
         in_production: In der Produktion
         in_warehouses: Auf Lager
+        remaining_time: Verbleibende Zeit
       create:
         internal_create_notice: Eine interne Bestellung wurde erfolgreich hinzugefügt
       edit:
@@ -4083,6 +4092,7 @@ de:
   quantity_cannot_exceed_batch_quantity: Menge kann Chargenmenge nicht überschreiten (%{batch_quantity})
   quantity_cannot_exceed_remaining_quantity: Menge kann Restmenge nicht überschreiten (%{remaining_quantity})
   required_quantity: Erforderliche Menge
+  reusable_quantity: Wiederverwendbare Menge
   roles:
     administrator: Administrator
     finances: Finanzen
@@ -4473,3 +4483,4 @@ de:
       order_notice3: Die Bestellung wurde erfolgreich hinzugefügt
       order_notice4: Die Bestellung wurde erfolgreich geändert
       order_notice5: Die Bestellung wurde erfolgreich entfernt
+  wastable_quantity: Abbaubare Menge

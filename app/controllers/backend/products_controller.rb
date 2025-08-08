@@ -150,6 +150,59 @@ module Backend
 
     def estimation
       @bom = Bom.find(params[:bom_id]) if params[:bom_id]
+
+      return unless @bom && params[:quantity]
+
+      product = @bom.product
+      quantity = params[:quantity].to_f
+
+      totals = compute_product_estimates_for_estimation(product, quantity, Set.new)
+
+      @estimated_min = totals[:estimated_min]
+      @estimated_max = totals[:estimated_max]
+    end
+
+    def compute_product_estimates_for_estimation(product, quantity, visited_products)
+      return { estimated_min: 0, estimated_max: 0 } if visited_products.include?(product.id)
+
+      visited_products << product.id
+
+      total_estimated_min = 0.0
+      total_estimated_max = 0.0
+
+      product.operations.each do |operation|
+        oms = operation.operations_machines.select { |om| om.batch_size.to_f.positive? }
+        next if oms.empty?
+
+        time_per_unit_values = oms.map { |om| om.batch_duration.to_f / om.batch_size }
+        min_time_per_unit = time_per_unit_values.min
+        max_time_per_unit = time_per_unit_values.max
+
+        estimated_min = quantity * min_time_per_unit
+        estimated_max = quantity * max_time_per_unit
+
+        total_estimated_min += estimated_min
+        total_estimated_max += estimated_max
+      end
+
+      if product.default_bom&.associations
+        product.default_bom.associations.each do |assoc|
+          component = Product.find_by(id: assoc.component_id)
+          next unless component
+
+          component_quantity = assoc.proportion.to_f * quantity
+
+          component_totals = compute_product_estimates_for_estimation(component, component_quantity, visited_products)
+
+          total_estimated_min += component_totals[:estimated_min]
+          total_estimated_max += component_totals[:estimated_max]
+        end
+      end
+
+      {
+        estimated_min: total_estimated_min,
+        estimated_max: total_estimated_max
+      }
     end
 
     def history_associations; end

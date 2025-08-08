@@ -102,4 +102,14 @@ module ApplicationHelper
   def smallest_to_color(array, element)
     'green-text accent-3' if smallest_of_array?(array, element)
   end
+
+  def format_hours_and_minutes(hours)
+    return '–' if hours.nil?
+
+    total_minutes = (hours.to_f * 60).round
+    h = total_minutes / 60
+    m = total_minutes % 60
+
+    "#{h} h #{m}"
+  end
 end

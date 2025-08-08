@@ -287,8 +287,10 @@ pt:
         delivery_geolocation: Local de entrega
         demand_line_items: Itens de linha de demanda
         duedate: Atraso de entrega
+        estimated_time: Tempo estimado
         note: Perceber
         number: Número
+        remaining_time: Tempo restante
         step: status
       packaging:
         name: Nome
@@ -576,6 +578,7 @@ pt:
         duedate: Atraso de entrega
         estimated_finish_datetime: Data final. é.
         estimated_remaining_duration: A duração é.
+        estimated_time: Tempo estimado
         machine: Linha / Estação
         name: Nome
         number: Número
@@ -590,6 +593,7 @@ pt:
         quantity_in_stock: Qtd. em estoque
         quantity_produced_in_stock: Quantidade produzida em stock
         quantity_to_produce: Qtd. para produzir
+        remaining_time: Tempo restante
         status: Status
         total:
           cost: do custo
@@ -798,7 +802,6 @@ pt:
         issue: Problema
         labor_cost: Custo de mão-de-obra
         labor_time: Tempo de trabalho
-        last_operation: Última operação
         machine: Máquina
         machine_and_shift: Máquina e turno
         machine_cost: Custo da máquina
@@ -812,6 +815,7 @@ pt:
         order: Encomenda
         planned: Planejado
         planned_downtime: Tempo de inatividade planeado
+        previous_operations: operações anteriores
         product: Produto
         product_name: Nome do produto
         production_costs: Custos de produção
@@ -3347,7 +3351,6 @@ pt:
         hide_cost_details: Ocultar detalhes de custos
         history: Histórico
         labor_cost: Custo de mão de obra
-        last_operation: Última operação
         machine_cost: Custo da máquina
         machine_hour_cost: Custo hora-máquina
         machine_panel: Máquina / Operador / Equipe
@@ -3355,6 +3358,7 @@ pt:
         non_valide: Não válido
         panel_heading: Nº do Relatório de Produção
         performances_panel: Desempenho
+        previous_operations: Operações anteriores
         production_cost: Custo de produção
         production_duration: Duração da produção
         production_report_validation: Validar relatório de produção
@@ -3602,6 +3606,7 @@ pt:
         close: Perto
         confirm: Tem certeza de excluir a ordem de produção?
         confirm_close_workorder: Tem certeza de que deseja fechar esta ordem de serviço?
+        conform: Conforme
         consumed_articles: Artigos Consumidos
         create_all_stock_pickings: Criar todas as escolhas de stock
         downtime_machine_cost: Custo da máquina parada
@@ -3615,6 +3620,8 @@ pt:
         machine_hour_cost: Custo hora-máquina
         no_components: As matérias-primas ou componentes necessários para este produto não são conhecidos. por favor, defina-os na página do produto. Para
         no_operator_assigned: Nenhum operador atribuído
+        non_conform: Não Conforme
+        non_conformity_percentage: "% de Não Conformidade"
         nothing_consumed: Nada consumido
         production_cost: Custo de produção
         productions: Produções
@@ -3623,6 +3630,7 @@ pt:
         required_components: Componentes necessários
         sub_productions: Subproduções
         total: Total
+        total_non_conformity_percentage: "% Total de Não Conformidade"
         total_quantity: Quantidade total
         view_cost_details: Ver pormenores sobre os custos
       workorder_inline:
@@ -3769,6 +3777,7 @@ pt:
         display_in_production_board: Mostrar na produção?
         in_production: Em produção
         in_warehouses: Em estoque
+        remaining_time: Tempo restante
       create:
         internal_create_notice: O comando interno foi adicionado com sucesso
       edit:
@@ -4083,6 +4092,7 @@ pt:
   quantity_cannot_exceed_batch_quantity: A quantidade não pode exceder a quantidade do lote (%{batch_quantity})
   quantity_cannot_exceed_remaining_quantity: A quantidade não pode exceder a quantidade restante (%{remaining_quantity})
   required_quantity: Quantidade requerida
+  reusable_quantity: Quantidade reutilizável
   roles:
     administrator: Administrador
     finances: Finança
@@ -4473,3 +4483,4 @@ pt:
       order_notice3: Pedido adicionado com sucesso
       order_notice4: O pedido foi modificado com sucesso
       order_notice5: O pedido foi excluído
+  wastable_quantity: Quantidade desperdiçável

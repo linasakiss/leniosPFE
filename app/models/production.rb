@@ -60,6 +60,9 @@ class Production < ApplicationRecord
 
   scope :recent, -> { where('date >= ?', Time.zone.today.beginning_of_day) }
 
+  # Important! To not remove or edit this scope, it is used to join productions with operations and products(we can't use direct association because the production can be created with product or operation)
+  scope :join_product, -> { left_outer_joins(:operation).joins('JOIN products ON products.id = COALESCE(productions.product_id, operations.product_id)') }
+
   before_save :clean_up_production,
               :store_old_workorder_id
 
@@ -100,6 +103,10 @@ class Production < ApplicationRecord
     self.old_operation_id = operation_id_was
     self.old_product_id = product_id_was
     self.old_quantity = quantity_was
+  end
+
+  def safe_product
+    product || operation&.product
   end
 
   def quantity_validation
@@ -311,7 +318,7 @@ class Production < ApplicationRecord
 
     return unless operation
 
-    self.product_id = nil unless operation.last?
+    self.product_id = nil unless operation.last?(scope: Operation.production_operations)
   end
 
   def assign_workorder
@@ -602,7 +609,7 @@ class Production < ApplicationRecord
     consumed_electricity ||= 0
 
     calculate_consumed_electricity&.values&.each do |data|
-      data.each do |_name, datapoints|
+      data&.each do |_name, datapoints|
         consumed_electricity += datapoints.map { |_key, value| value }.sum.round(3)
       end
     end
@@ -663,6 +670,7 @@ class Production < ApplicationRecord
   def productivity_incl_downtimes
     return 'N/A' unless productivity
 
+    # downtime.downtime_issue.rate downtime rate affecting availability
     downtimes_duration_affecting_productivity = downtimes.unplanned_affecting_availabilty.sum { |downtime| downtime.duration * (100 - downtime.downtime_issue.rate) / 100 }
     (productivity * duration / (duration + downtimes_duration_affecting_productivity)).round(2)
   end

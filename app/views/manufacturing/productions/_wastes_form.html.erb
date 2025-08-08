@@ -1,31 +1,41 @@
 <%= f.fields_for :wastes, @production.wastes do |waste_fields| %>
-  <div class="col s4 left-align">
-      <%= waste_fields.label :product %>
-      <%= waste_fields.collection_select :product_id, @production.product.components, :id, :name, disabled: true %>
-      <%= waste_fields.hidden_field :product_id %>
+<div class="flex">
+
+  <div class="flex-auto p-2 left-align">
+
+    <%= waste_fields.label :product , class: 'ml-2 active dark:text-white text-custom_gray' %>
+    <div class="font-bold  flex py-3 justify-center h-[52px]  border-b-2 !border-gray-900 dark:text-white text-gray-700">
+      <%= waste_fields.object.product.name %>
+    </div>
+    <%= waste_fields.hidden_field :product_id %>
   </div>
   <% if waste_fields.object.wastable %>
-      <div class="col s4 left-align">
-        <%= waste_fields.label :quantity %>
-        <%= waste_fields.number_field :quantity, step: :any %>
-      </div>
+  <div class="flex-auto p-2 left-align">
+
+    <%= waste_fields.label t('wastable_quantity')%>
+    <%= waste_fields.number_field :quantity, step: :any %>
+  </div>
   <% end %>
   <% if waste_fields.object.reusable %>
-    <%= waste_fields.hidden_field :waste_type, value: :reusable %>
-      <div class="col s4 left-align">
-        <%= waste_fields.label :quantity %>
-        <%= waste_fields.number_field :quantity, step: :any %>
-      </div>
+  <%= waste_fields.hidden_field :waste_type, value: :reusable %>
+  <div class="flex-auto p-2 left-align">
+
+    <%= waste_fields.label t('reusable_quantity')%>
+    <%= waste_fields.number_field :quantity, step: :any %>
+  </div>
   <% end %>
   <% if waste_fields.object.scrapable %>
-    <%= waste_fields.hidden_field :waste_type, value: :scrapable %>
-      <div class="col s4 left-align">
-        <%= waste_fields.label :scrap_quantity %>
-        <%= waste_fields.number_field :scrap_quantity, step: :any %>
-      </div>
+  <%= waste_fields.hidden_field :waste_type, value: :common %>
+  <div class="flex-auto p-2 left-align">
+
+    <%= waste_fields.label :scrap_quantity %>
+    <%= waste_fields.number_field :scrap_quantity, step: :any %>
+  </div>
   <% end %>
-  <div class="col s4  left-align">
+  <div class="flex-auto p-2 left-align">
+
     <%= waste_fields.label :unit %>
     <%= waste_fields.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, { prompt: t('manufacturing.productions.form.choose_unit')} )%>
   </div>
+</div>
 <% end %>

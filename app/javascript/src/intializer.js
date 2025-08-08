@@ -159,6 +159,11 @@ $("i.edit-chracteristic").click(function(){
   if ($('#datetime').length) {
     MaterialDateTimePicker.create($('#datetime'));
   }
+  $('.checkbox-toggle-div').off('change').on('change', function () {
+    var target_div = $(this).data("target");
+    $('#' + target_div).toggleClass('hide');
+    $(".select2").select2();
+  });
 });
 
 document.addEventListener("turbo:render", function(event) {

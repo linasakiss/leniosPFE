@@ -84,7 +84,7 @@ module Backend
       @boms = []
       @product = Product.find(params[:product_id])
       new_bom = Bom.find params[:product][:bom_id]
-      @product.clone_bom(@product, new_bom, "clone - #{new_bom.name}")
+      @product.clone_bom(new_bom, "clone - #{new_bom.name}")
 
       redirect_to products_navigator_path(@product)
     end
@@ -101,7 +101,7 @@ module Backend
       @products = Product.all
       old_bom = Bom.find(params[:id])
       product = Product.find(bom_params[:product_id])
-      product.clone_bom(product, old_bom, bom_params[:name], bom_params[:reference])
+      product.clone_bom(old_bom, bom_params[:name], bom_params[:reference])
       redirect_to products_navigator_path(product)
     end
 

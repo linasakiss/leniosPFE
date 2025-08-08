@@ -82,6 +82,16 @@ function initialize_drag_and_drop(){
             data: "",
             success: function(data) {
               $("#loading-bar").addClass('hide');
+            
+              // Refresh the pending orders total frame
+              $.ajax({
+                url: "/orders/refresh_pending_orders_total",
+                type: "get",
+                dataType: "json",
+                success: function (response) {
+                  $("#pending_orders_totals").text(response.pending_orders_total);
+                }
+              });              
             },
             error: function(data) {
               alert('Error! please refresh the page and try again');
