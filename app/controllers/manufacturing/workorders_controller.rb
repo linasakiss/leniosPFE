@@ -405,7 +405,9 @@ module Manufacturing
     end
 
     def show
-      @operations = @workorder.product.default_bom.operations.production_operations.reverse
+      operations = @workorder.product.default_bom.operations&.production_operations
+      max_step = operations&.maximum(:step)
+      @operations = operations.reverse
       productions = @workorder.productions.includes(:operation)
       grouped_productions = productions.group_by(&:operation_id)
 
@@ -416,7 +418,7 @@ module Manufacturing
         total = current_operation_productions.sum(&:quantity)
         defective = current_operation_productions.sum(&:defective_quantity)
         cummulative_defective += defective
-        if operation.first?
+        if operation.step == max_step
           previous_total = @workorder.quantity.to_f
         else
           previous_op = @operations[index - 1]

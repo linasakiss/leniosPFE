@@ -2278,7 +2278,7 @@ fr:
         oee_ooe_chart:
           no_data: Pas de données
           oee: TRG (Taux de Rendement Global)
-          oee_ooe_machine: TRG & TRE par machine / zone (en %)
+          oee_ooe_machine: TRG & TRS par machine / zone (en %)
           oee_target: Objectif TRG
           ooe: TRE (Taux de Rendement Économique)
           ooe_target: Objectif TRE
@@ -2460,7 +2460,7 @@ fr:
         navigation:
           energy: Energie
           export: Exporter
-          machine_area: Machines / Zones
+          machine_area: Zones
           machines: Machines / Lignes
           oee: TRS
           ooe: TRG

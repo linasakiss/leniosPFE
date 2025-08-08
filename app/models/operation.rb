@@ -64,12 +64,14 @@ class Operation < ApplicationRecord
     end
   end
 
-  def first?
-    bom.operations.maximum(:step) == step
+  def first?(scope: nil)
+    relation = scope || bom.operations
+    relation.maximum(:step) == step
   end
 
-  def last?
-    step.zero?
+  def last?(scope: nil)
+    relation = scope || bom.operations
+    relation.minimum(:step) == step
   end
 
   def neighbor_operations
@@ -97,7 +99,7 @@ class Operation < ApplicationRecord
   end
 
   def previous_operation_total_quantity(workorder)
-    first? ? workorder.quantity : workorder.productions.where(operation: previous_operation).sum(:quantity)
+    first?(scope: Operation.production_operations) ? workorder.quantity : workorder.productions.where(operation: previous_operation).sum(:quantity)
   end
 
   def operation_total_quantity(workorder)

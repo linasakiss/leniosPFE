@@ -318,7 +318,7 @@ class Production < ApplicationRecord
 
     return unless operation
 
-    self.product_id = nil unless operation.last?
+    self.product_id = nil unless operation.last?(scope: Operation.production_operations)
   end
 
   def assign_workorder
