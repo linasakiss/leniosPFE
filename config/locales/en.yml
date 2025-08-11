@@ -1012,6 +1012,7 @@ en:
         global_waste_consumable_description: Check if this consumable may have scrap or scrap that is inevitable during production
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
         scrapable_description: Check if this consumable may have scrap  that is inevitable during production
+        select_operation: Select operation
         update_association: Update association
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked the production operator will be asked to enter the consumption of this material manually.
         waste_description: Check if the consumption of this material  can be reused or recycled. If this box is checked, the production operator will be required to manually indicate whether the material should be stored for reuse or discarded during production declarations.
@@ -1026,6 +1027,7 @@ en:
         new_bom: New Bom
         non_conformity_consumable_description: Tick if this material must be consumed if the product "%{product}" is declared non-compliant
         scrapable_description: Check if this consumable may have scrap  that is inevitable during production
+        select_operation: Select operation
         submit_text: Add Raw Material
         variable_consumption_description: Check if the consumption of this material or consumable is variable. If this box is checked, the production operator will be asked to insert the consumption of this material manually during the declarations.
         waste_description: Check if the consumption of this material  can be reused or recycled. If this box is checked, the production operator will be required to manually indicate whether the material should be stored for reuse or discarded during production declarations.

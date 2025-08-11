@@ -1012,6 +1012,7 @@ pt:
         global_waste_consumable_description: Verifique se este material deve ser consumido se o resíduo/sucata geral for declarado
         non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
+        select_operation: Selecionar operação
         update_association: Atualizar associação
         variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente.
         waste_description: Verifique se o consumo deste material pode ser reutilizado ou reciclado. Se esta caixa for assinalada, o operador de produção terá de indicar manualmente se o material deve ser armazenado para reutilização ou eliminado durante as declarações de produção
@@ -1026,6 +1027,7 @@ pt:
         new_bom: Nova Bom
         non_conformity_consumable_description: Marque se este material deve ser consumido caso o produto "%{product}" seja declarado não conforme
         scrapable_description: Verifique se este consumível pode ter sucata ou sucata que é inevitável durante a produção
+        select_operation: Selecionar operação
         submit_text: Adicionar Matéria Prima
         variable_consumption_description: Verifique se o consumo deste material ou consumível é variável. Se esta caixa estiver marcada, o operador de produção será solicitado a inserir o consumo deste material manualmente durante as declarações.
         waste_description: Verifique se o consumo deste material pode ser reutilizado ou reciclado. Se esta caixa for assinalada, o operador de produção terá de indicar manualmente se o material deve ser armazenado para reutilização ou eliminado durante as declarações de produção

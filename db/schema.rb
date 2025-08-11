@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2025_06_16_162853) do
+ActiveRecord::Schema.define(version: 2025_08_08_131053) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "hstore"
@@ -147,9 +147,11 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
     t.integer "order"
     t.boolean "reusable"
     t.jsonb "custom_properties", default: {}, null: false
+    t.bigint "operation_id"
     t.index ["bom_id"], name: "index_associations_on_bom_id"
     t.index ["component_id"], name: "index_associations_on_component_id"
     t.index ["final_product_id"], name: "index_associations_on_final_product_id"
+    t.index ["operation_id"], name: "index_associations_on_operation_id"
   end
 
   create_table "batch_groups", force: :cascade do |t|
@@ -1421,6 +1423,7 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
   add_foreign_key "area_downtime_categories", "areas"
   add_foreign_key "area_downtime_categories", "downtime_categories"
   add_foreign_key "associations", "boms"
+  add_foreign_key "associations", "operations"
   add_foreign_key "batch_groups", "warehouses"
   add_foreign_key "batches", "batch_groups"
   add_foreign_key "batches", "products"
@@ -1447,6 +1450,7 @@ ActiveRecord::Schema.define(version: 2025_06_16_162853) do
   add_foreign_key "inventory_items", "products"
   add_foreign_key "iterations", "workorders"
   add_foreign_key "machines_operators", "machines"
+  add_foreign_key "associations", "operations"
   add_foreign_key "machines_operators", "operators"
   add_foreign_key "operation_associations", "operations"
   add_foreign_key "operation_associations", "products"

@@ -1012,6 +1012,7 @@ de:
         global_waste_consumable_description: Prüfen Sie, ob dieses Material verbraucht werden muss, wenn der Gesamtabfall/Schrott deklariert wird
         non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
+        select_operation: Wählen Sie eine Operation
         update_association: Aktualisieren Sie die Produktzuordnung
         variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials manuell einzugeben.
         waste_description: Prüfen Sie, ob der Verbrauch dieses Materials wiederverwendet oder recycelt werden kann. Wenn dieses Kästchen angekreuzt ist, muss der Produktionsbetreiber bei den Produktionsmeldungen manuell angeben, ob das Material zur Wiederverwendung gelagert oder entsorgt werden soll.
@@ -1026,6 +1027,7 @@ de:
         new_bom: Neue Bom
         non_conformity_consumable_description: Ankreuzen wenn dieses Material verbraucht werden muss, wenn das Produkt „%{product}“ für nicht konform erklärt wird
         scrapable_description: Ankreuzen wenn dieses Verbrauchsmaterial Ausschuss oder Ausschuss enthält, der während der Produktion unvermeidlich ist
+        select_operation: Wählen Sie eine Operation
         submit_text: Rohstoff hinzufügen
         variable_consumption_description: Überprüfen Sie, ob der Verbrauch dieses Materials oder Verbrauchsmaterials variabel ist. Wenn dieses Kontrollkästchen aktiviert ist, wird der Produktionsmitarbeiter aufgefordert, den Verbrauch dieses Materials während der Deklaration manuell einzugeben.
         waste_description: Prüfen Sie, ob der Verbrauch dieses Materials wiederverwendet oder recycelt werden kann. Wenn dieses Kästchen angekreuzt ist, muss der Produktionsbetreiber bei den Produktionsmeldungen manuell angeben, ob das Material zur Wiederverwendung gelagert oder entsorgt werden soll.

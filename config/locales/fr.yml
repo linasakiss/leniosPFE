@@ -1012,6 +1012,7 @@ fr:
         global_waste_consumable_description: Cocher si cette matière doit être consommée si les déchets /rebuts globaux sont déclarés
         non_conformity_consumable_description: Côcher si cette matière doit être consommée si le produit "%{product}" est déclaré non-conforme
         scrapable_description: Côcher si ce consommable peut présenter des chutes ou rebuts inévitable lors de la production
+        select_operation: Sélectionner l'opération
         update_association: Mettre a jour l'association
         variable_consumption_description: Côcher si la consommation de cette matière ou consommable est variable. Si cette case est coché l'opérateur de la production sera demander à insérer la consommation de cette matière manuellement.
         waste_description: Côcher si la consommation de ce matériau peut être réutilisée ou recyclée. Si cette case est cochée, l'opérateur de production devra indiquer manuellement si la matière doit être stockée en vue d'une réutilisation ou mise au rebut lors des déclarations de production.
@@ -1026,6 +1027,7 @@ fr:
         new_bom: Nouveau Process
         non_conformity_consumable_description: Côcher si cette matière doit être consommée si le produit "%{product}" est déclaré non-conforme
         scrapable_description: Côcher si ce consommable peut présenter des chutes ou rebuts inévitable lors de la production
+        select_operation: Sélectionner l'opération
         submit_text: Ajouter Matiere Premiere
         variable_consumption_description: Côcher si la consommation de cette matière ou consommable est variable. Si cette case est coché l'opérateur de la production sera demander à insérer la consommation de cette matière manuellement lors des declarations.
         waste_description: Côcher si la consommation de ce matériau peut être réutilisée ou recyclée. Si cette case est cochée, l'opérateur de production devra indiquer manuellement si la matière doit être stockée en vue d'une réutilisation ou mise au rebut lors des déclarations de production.

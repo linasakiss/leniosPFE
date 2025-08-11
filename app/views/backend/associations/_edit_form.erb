@@ -29,8 +29,14 @@
 
       <div class="input-field col s3" >
         <%= f.label :unit, class: 'active' %>
-        <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s)%>
+        <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, {}, { class: "browser-default select2" })%>
       </div>
+      <% if @operations.count > 1 %>
+        <div class="input-field col s3" >
+          <%= f.label :operation_id, id: 'operation-select', class: 'active' %>
+          <%= f.collection_select :operation_id, @operations, :id, :name, { prompt: t('.select_operation'), selected: @association.operation_id }, class: 'select2 browser-default w-full' %>
+        </div>
+      <% end %>
     </div>
 
     <div class="w-fit mx-auto">

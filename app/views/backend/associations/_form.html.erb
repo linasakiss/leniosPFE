@@ -36,8 +36,12 @@
           </div>
 
           <div class="input-field">
+            <%= f.label :operation_id, id: 'operation-select', class: 'active' %>
+            <%= f.collection_select :operation_id, @operations, :id, :name, { prompt: t('.select_operation'), selected: @association.operation_id }, class: 'select2 browser-default w-full' %>
+          </div>
+          <div class="input-field">
             <%= f.label :unit, class: 'active' %>
-            <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s) %>
+            <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, {}, { class: "browser-default select2" })%>
           </div>
           <% if CustomProperty.where(related_model: 'Association').any? %>
             <% CustomProperty.where(related_model: 'Association').each do |field| %>

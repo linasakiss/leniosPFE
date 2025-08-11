@@ -75,7 +75,11 @@ class Operation < ApplicationRecord
   end
 
   def neighbor_operations
-    bom.operations&.where(step: (step - 2..step + 1))
+    if bom.operations&.production_operations&.count&. > 3
+      bom.operations&.production_operations&.where(step: (step - 2..step + 1))
+    else
+      bom.operations&.production_operations
+    end
   end
 
   def next_operation
