@@ -4,7 +4,7 @@ class ApiController < ApplicationController
   before_action :set_tenant_in_slack_notification
   before_action :find_company
   before_action :set_default_format
-  before_action :authenticate!
+  # before_action :authenticate!
 
   def ping
     render json: true

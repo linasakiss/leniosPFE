@@ -1450,7 +1450,6 @@ ActiveRecord::Schema.define(version: 2025_08_08_131053) do
   add_foreign_key "inventory_items", "products"
   add_foreign_key "iterations", "workorders"
   add_foreign_key "machines_operators", "machines"
-  add_foreign_key "associations", "operations"
   add_foreign_key "machines_operators", "operators"
   add_foreign_key "operation_associations", "operations"
   add_foreign_key "operation_associations", "products"
