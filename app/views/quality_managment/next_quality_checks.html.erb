@@ -1,0 +1,48 @@
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('.qc_stock') %>
+<% end %>
+<%= render 'tabs_header' %>
+<div class="panel">
+
+<h2 class="text-xl center text-blue-600 font-bold mb-4"><%= t('.next_quality_checks') %></h2>
+<table class="table  w-full border-collapse border border-gray-300">
+  <thead>
+    <tr>
+      <th class="border border-gray-300 px-4 py-2"><%= t('.batch_number') %></th>
+      <th class="border border-gray-300 px-4 py-2"><%= t('.product_name') %></th>
+      <th class="border border-gray-300 px-4 py-2"><%= t('.reference') %></th>
+      <th class="border border-gray-300 px-4 py-2"><%= t('.warehouse') %></th>
+      <th class="border border-gray-300 px-4 py-2"><%= t('.recheck_date') %></th>
+      <th class="border border-gray-300 px-4 py-2"><%= t('.created_at') %></th>
+      <th class="border border-gray-300 px-4 py-2"><%= t('.created_by') %></th>
+      <th class="border border-gray-300 px-4 py-2"><%= t('.actions') %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @batches.each do |batch| %>
+      <% user = @batch_info[batch.id][:user] %>
+      <% warehouse = @batch_info[batch.id][:warehouse] %>
+      <tr>
+        <td class="border border-gray-300 px-4 py-2"><%= batch.number %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= batch.product.name %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= batch.reference %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= warehouse&.name || "N/A" %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= batch.next_quality_check_date&.strftime('%Y-%m-%d') %></td>
+        <td class="border border-gray-300 px-4 py-2"><%= batch.created_at&.strftime('%Y-%m-%d') %></td>
+        <td class="border border-gray-300 px-4 py-2">  <%= [user&.firstname, user&.lastname].compact.join(" ").presence || "N/A" %></td>
+        <td class="border border-gray-300 px-4 py-2">
+          <%= link_to t('.new_quality_check'),
+            new_quality_control_warehouse_transactions_path(
+              warehouse_id: batch.transactions.first&.warehouse_id,
+              product_id: batch.product_id,
+              transaction_id: batch.transactions.first&.id
+            ),
+            class: "btn bg-green-500 hover:bg-green-700 text-white  px-2 rounded-full"
+          %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>

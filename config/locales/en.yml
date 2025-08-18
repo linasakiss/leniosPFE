@@ -1940,6 +1940,7 @@ en:
       create:
         alert: The selected item was not found. Please add it to the system first
         alert_unknown: An error has occurred
+        batch_failed_quality_check: Batch failed quality check
         created: Goods movement has been successfully created
         intern_transaction_from: internal transfer of
         intern_transaction_to: internal transfer to
@@ -1963,12 +1964,22 @@ en:
         quality_control_transaction_form:
           all_part: All part
           back: Back
+          batch_number: Batch number
+          batch_quality_report: Batch quality report
           product: Product
+          product_name: Product name
           quality_submit: Quality submit
+          quality_validation: Quality validation
+          recheck_date: Recheck date
+          reference: Reference
+          rejected: Rejected
           select_product: Select product
           select_transaction: Select transaction
           total: Total
           transaction: Transaction
+          transfer_after_quality: Transfer after quality
+          update: Update
+          validated: Validated
         transaction_form:
           add_supplier: Add supplier
           back: Back
@@ -2007,6 +2018,14 @@ en:
         quality_defect_name: Quality defect name
         type: Type
         value: Value
+      quality_report:
+        back: Back
+        batch_number: Batch number
+        batch_quality_report: Batch quality report
+        product_name: Product name
+        recheck_date: Recheck date
+        reference: Reference
+        update: Update
       transaction:
         confirm: Are you sure you want to delete this transaction?
         delete: Delete
@@ -4025,6 +4044,18 @@ en:
     machine_details:
       in_production: In production
       pending: Pending
+    next_quality_checks:
+      actions: Actions
+      batch_number: Batch number
+      created_at: Created at
+      created_by: Created by
+      new_quality_check: New quality check
+      next_quality_checks: Next quality checks
+      product_name: Product name
+      qc_stock: Qc stock
+      recheck_date: Recheck date
+      reference: Reference
+      warehouse: Warehouse
     pending_workorder:
       tooltip:
         already_produced: Already produced
@@ -4130,6 +4161,9 @@ en:
       update_printer:
         failure: Failure printer not updated
         success: printer has been updated successfully
+      update_quality_status:
+        update_failed: Update failed
+        updated_successfully: Updated successfully
     breadcrumb:
       Home: Home
       NewStockPicking: New stock picking

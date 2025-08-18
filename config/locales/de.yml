@@ -1940,6 +1940,7 @@ de:
       create:
         alert: Das ausgewählte Element wurde nicht gefunden. Bitte fügen Sie es zuerst dem System hinzu
         alert_unknown: Ein Fehler ist aufgetreten
+        batch_failed_quality_check: Batch failed quality check
         created: Die Lagerbewegung wurde erfolgreich angelegt
         intern_transaction_from: Interner Warentransfer von
         intern_transaction_to: Interner Warentransfer an
@@ -1963,12 +1964,22 @@ de:
         quality_control_transaction_form:
           all_part: Alle Teile
           back: Zurück
+          batch_number: Batch number
+          batch_quality_report: Batch quality report
           product: Produkt
+          product_name: Product name
           quality_submit: Qualität einreichen
+          quality_validation: Quality validation
+          recheck_date: Recheck date
+          reference: Reference
+          rejected: Rejected
           select_product: Produkt auswählen
           select_transaction: Transaktion auswählen
           total: Gesamt
           transaction: Transaktion
+          transfer_after_quality: Transfer after quality
+          update: Update
+          validated: Validated
         transaction_form:
           add_supplier: Lieferant hinzufügen
           back: Zurück
@@ -2007,6 +2018,14 @@ de:
         quality_defect_name: Kriterien für die Qualitätskontrolle
         type: Art
         value: Wert
+      quality_report:
+        back: Back
+        batch_number: Batch number
+        batch_quality_report: Batch quality report
+        product_name: Product name
+        recheck_date: Recheck date
+        reference: Reference
+        update: Update
       transaction:
         confirm: Sind Sie sicher, dass Sie diese Transaktion löschen möchten?
         delete: Löschen
@@ -4025,6 +4044,18 @@ de:
     machine_details:
       in_production: In der Produktion
       pending: Anhängig
+    next_quality_checks:
+      actions: Actions
+      batch_number: Batch number
+      created_at: Created at
+      created_by: Created by
+      new_quality_check: New quality check
+      next_quality_checks: Next quality checks
+      product_name: Product name
+      qc_stock: Qc stock
+      recheck_date: Recheck date
+      reference: Reference
+      warehouse: Warehouse
     pending_workorder:
       tooltip:
         already_produced: Bereits produziert
@@ -4130,6 +4161,9 @@ de:
       update_printer:
         failure: Fehlerhafter Drucker nicht aktualisiert
         success: Der Drucker wurde erfolgreich aktualisiert.
+      update_quality_status:
+        update_failed: Update failed
+        updated_successfully: Updated successfully
     breadcrumb:
       Home: Startseite
       NewStockPicking: Neue Auswahl von Aktien
