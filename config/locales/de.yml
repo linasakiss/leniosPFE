@@ -1982,6 +1982,7 @@ de:
           out_of_stock: Ausverkauft
           quantity: Menge
           select_product: Artikel auswählen
+          select_warehouse: Lager auswählen
           submit_btn: Bestätigen
           transfer_to_another_stock: In eine andere Aktie übertragen
           transfert_note: Interner Warentransfer an
@@ -2022,9 +2023,6 @@ de:
       update:
         alert: Ein Fehler ist aufgetreten
         notice: Die Lagerbewegung wurde erfolgreich geändert
-      update_destination_warehouse:
-        intern_transaction_from: Interner Warentransfer von
-        intern_transaction_to: Interner Warentransfer an
     users:
       accept:
         user_accept: Benutzeranforderung akzeptieren
@@ -2139,7 +2137,7 @@ de:
         quality_control: Qualitätskontrolle
         search: Forschen
         stock_exit: Ausverkauft
-        transfer_stock: Umbuchung in ein anderes Lager
+        transfer_stock: Umbuchung in ein anderes übertragen
         view_qr_code: qr-code anzeigen
         warehouse_text: In diesem Lager wurde keine Bewegung erfasst. Beginnen Sie mit dem Hinzufügen eines Eintrags zum Lager.
       update:

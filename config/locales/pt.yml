@@ -1982,6 +1982,7 @@ pt:
           out_of_stock: Fora de estoque
           quantity: quantidades
           select_product: Escolher item
+          select_warehouse: Selecionar o armazém
           submit_btn: Confirmar
           transfer_to_another_stock: Transferência para outro estoque
           transfert_note: Transferência interna para
@@ -2022,9 +2023,6 @@ pt:
       update:
         alert: ocorreu um erro
         notice: O movimento foi atualizado com sucesso
-      update_destination_warehouse:
-        intern_transaction_from: transferência interna de
-        intern_transaction_to: transferência interna para
     users:
       accept:
         user_accept: solicitação do usuário aceitar
@@ -2139,7 +2137,7 @@ pt:
         quality_control: Controlo de qualidade
         search: Pesquisar
         stock_exit: Fora de estoque
-        transfer_stock: Transferir para outro estoque
+        transfer_stock: Transferir para outro armazém
         view_qr_code: Ver código qr
         warehouse_text: Nenhum movimento é registrado neste armazém. Comece adicionando uma entrada de estoque.
       update:

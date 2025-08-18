@@ -1982,8 +1982,9 @@ fr:
           out_of_stock: Sortie de stock
           quantity: quantités
           select_product: Choisir l’article
+          select_warehouse: Sélectionner l'entrepôt
           submit_btn: Confirmer
-          transfer_to_another_stock: Transfert vers un autre stock
+          transfer_to_another_stock: Transfert vers un autre entrepôt
           transfert_note: Transfert interne vers
           unit_price: Prix unitaire
       index:
@@ -2022,9 +2023,6 @@ fr:
       update:
         alert: Une Erreur a eu lieu
         notice: Le mouvement a été mis à jour avec success
-      update_destination_warehouse:
-        intern_transaction_from: transfert interne de
-        intern_transaction_to: transfert interne vers
     users:
       accept:
         user_accept: demande de l'utilisateur accepter
@@ -2139,7 +2137,7 @@ fr:
         quality_control: Contrôle de qualité
         search: Rechercher
         stock_exit: Sortie de stock
-        transfer_stock: Transferer vers un autre stock
+        transfer_stock: Transferer vers un autre entrepôt
         view_qr_code: Voir le code qr
         warehouse_text: Aucun mouvement n'est enregistree sur cet entrepôt. Commencer par ajouter une entrée en Stock.
       update:

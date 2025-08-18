@@ -1982,6 +1982,7 @@ en:
           out_of_stock: Outbound Movement
           quantity: quantities
           select_product: Choose an item
+          select_warehouse: Select warehouse
           submit_btn: To confirm
           transfer_to_another_stock: Transfer to Another Stock
           transfert_note: Internal transfer to
@@ -2022,9 +2023,6 @@ en:
       update:
         alert: An error has occurred
         notice: The movement has been updated successfully
-      update_destination_warehouse:
-        intern_transaction_from: internal transfer of
-        intern_transaction_to: internal transfer to
     users:
       accept:
         user_accept: user request accept
@@ -2139,7 +2137,7 @@ en:
         quality_control: Quality control
         search: To research
         stock_exit: Outbound Movement
-        transfer_stock: Transfer to another stock
+        transfer_stock: Transfer to another warehouse
         view_qr_code: View qr code
         warehouse_text: No movement is recorded on this warehouse. Start by adding a Stock entry.
       update:

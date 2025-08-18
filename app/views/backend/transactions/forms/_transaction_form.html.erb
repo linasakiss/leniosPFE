@@ -1,24 +1,24 @@
 <%= form_for [@warehouse, @transaction] do |f| %>
   <%= hidden_field_tag :return_to, request.referer %>
-    <% if transaction.errors.any? %>
-      <div id="error_explanation">
-        <h2><%= pluralize(transaction.errors.count, "error") %> prohibited this product from being saved:</h2>
-        <ul>
-          <% transaction.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
-    <%# Batch Feature below %>
+  <% if transaction.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(transaction.errors.count, "error") %> prohibited this product from being saved:</h2>
+      <ul>
+        <% transaction.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <%# Batch Feature below %>
   <%= turbo_frame_tag 'product_batch_filter' , data: { controller: 'navigate' } do %>
     <%= component :interactive_jumbotron_panel, active: @transaction.batch_sync_link, css_class: 'batch-form bg-gray-100 dark:bg-darkelement rounded-xl pt-2 mx-2' do %>
       <div class="row">
         <div class="mx-auto text-center">
           <span class="text-xs dark:text-gray-300"><%= t('.batch_and_supplier') %></span>
-            <% if @selected_batch || params[:selected_batch] %>
-              <% @transaction.batch_sync_link = true %>
-            <% end %>
+          <% if @selected_batch || params[:selected_batch] %>
+            <% @transaction.batch_sync_link = true %>
+          <% end %>
           <%= component :switch, form: f, object: @transaction, field_key: :batch_sync_link, checked: true %>
         </div>
       </div>
@@ -56,11 +56,11 @@
                   <%= batch_fields.label :production_date %>
                   <%= batch_fields.text_field :production_date, class: 'datepicker' %>
                 </div>
-              <div class="input-field">
-                <i class="material-icons prefix">attach_money</i>
-                <%= batch_fields.label :unit_price, t('.unit_price') %>
-                <%= batch_fields.text_field :unit_price, value: batch_fields.object&.unit_price %>
-              </div>
+                <div class="input-field">
+                  <i class="material-icons prefix">attach_money</i>
+                  <%= batch_fields.label :unit_price, t('.unit_price') %>
+                  <%= batch_fields.text_field :unit_price, value: batch_fields.object&.unit_price %>
+                </div>
               </div>
               <%= batch_fields.hidden_field :product_id, value: @transaction.product_id %>
             </div>
@@ -85,88 +85,88 @@
         <% end %>
       </div>
     <% end %>
-      <div class="input-field">
-          <p><%= f.label :article %></p>
-          <%= f.collection_select :product_id, (@selected_batch_product ? [@selected_batch_product] : @products), :id, :name, { prompt: t('.select_product'), selected: @selected_batch_product ? @selected_batch_product.id : (params[:product_id] || @transaction.product_id) }, class: 'select2 browser-default', required: true,  id: 'product_select_id'%>
-      </div>
+    <div class="input-field">
+      <p><%= f.label :article %></p>
+      <%= f.collection_select :product_id, (@selected_batch_product ? [@selected_batch_product] : @products), :id, :name, { prompt: t('.select_product'), selected: @selected_batch_product ? @selected_batch_product.id : (params[:product_id] || @transaction.product_id) }, class: 'select2 browser-default', required: true,  id: 'product_select_id'%>
+    </div>
   <% end %>
-    <div class="input-field" >
-      <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
-      <%= f.label :quantity, t('.quantity') %>
-      <%= f.number_field :quantity, required: true, step: 'any' %>
-    </div>
-    <div class="input-field" >
-      <i class="material-icons prefix">timer</i>
-      <%= f.label :date, t('.date') %>
-      <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
-    </div>
-      <div class="input-field row" >
-        <% if transaction_type == 'transfert' %>
-          <div class="col s6">
-            <%= f.text_field :note , value: t('.transfert_note') %>
-          </div>
-          <div class="col s6">
-            <%= select_tag :destination_warehouse_id, options_from_collection_for_select(Warehouse.undeleted_warehouse.where.not(id: @warehouse.id), "id", "name") %>
-          </div>
-        <% else %>
-          <%= f.label :note %>
-          <%= f.text_field :note %>
-        <% end %>
+  <div class="input-field" >
+    <i class="material-icons prefix"><%= transaction_type == 'in' ? 'add_box' : 'indeterminate_check_box' %></i>
+    <%= f.label :quantity, t('.quantity') %>
+    <%= f.number_field :quantity, required: true, step: 'any' %>
+  </div>
+  <div class="input-field" >
+    <i class="material-icons prefix">timer</i>
+    <%= f.label :date, t('.date') %>
+    <%= f.text_field :date, class: 'datepicker', id: 'datetime' %>
+  </div>
+  <div class="input-field row" >
+    <% if transaction_type == 'transfert' %>
+      <div class="col s6">
+            <%= f.text_field :note , placeholder: t('.transfert_note') %>
       </div>
-    <div class="input-field" >
-      <p>
-        <% if transaction_type == 'transfert' %>
-            <%= f.hidden_field :transaction_type, value: 'out' %>
-        <% else %>
-          <%= f.hidden_field :transaction_type, value: transaction_type %>
-          <% if transaction_type == 'out' %>
-            <%= f.label :numero_de_commande %>
-            <%= f.collection_select :order_id , @orders, :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] || @transaction.order_id }, class: 'select2 browser-default' %>
-          <% end %>
-        <% end %>
-        <%= f.hidden_field :transactorable_id,  value: current_user.id %>
-        <%= f.hidden_field :transactorable_type, value: "User" %>
-      </p>
-      <% if CustomProperty.where(related_model: 'Transaction').any? %>
-        <ul class="collapsible">
-          <li class="active">
-            <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
-            <div class="collapsible-body p-4">
-              <% CustomProperty.where(related_model: 'Transaction').each do |field| %>
-                <div class="input-field">
-                  <%= custom_field_input(f, field) %>
-                </div>
-              <% end %>
-            </div>
-          </li>
-        </ul>
+      <div class="col s6">
+        <%= select_tag :destination_warehouse_id,options_from_collection_for_select(Warehouse.undeleted_warehouse.where.not(id: @warehouse.id), "id", "name"),include_blank: t('.select_warehouse'),class: 'browser-default select2' %>
+      </div>
+    <% else %>
+      <%= f.label :note %>
+      <%= f.text_field :note %>
     <% end %>
-    </div>
-    <br>
-    <div class="actions">
-      <% if transaction_type == 'in' %>
-        <%= button_tag icon('add_box', 'left') + t('.entry_in_stock'), class: 'btn' %>
-      <% elsif transaction_type == 'out' %>
-        <%= button_tag icon('indeterminate_check_box', 'left') + t('.out_of_stock'), class: 'btn red accent-2' %>
-      <% elsif transaction_type == 'transfert' %>
-        <%= button_tag icon('swap_horiz', 'left') + t('.transfer_to_another_stock'), class: 'btn amber lighten-2' %>
+  </div>
+  <div class="input-field" >
+    <p>
+      <% if transaction_type == 'transfert' %>
+        <%= f.hidden_field :transaction_type, value: 'out' %>
+      <% else %>
+        <%= f.hidden_field :transaction_type, value: transaction_type %>
+        <% if transaction_type == 'out' %>
+          <%= f.label :numero_de_commande %>
+          <%= f.collection_select :order_id , @orders, :id, :customized_number, {prompt: t('.choose_order'), selected: local_assigns[:order_id] || @transaction.order_id }, class: 'select2 browser-default' %>
+        <% end %>
       <% end %>
-    </div>
-    <br>
-    <% if action_name == 'edit' %>
-      <div class="actions">
-        <%= f.submit t('.submit_btn'), class: 'btn' %>
-      </div>
+      <%= f.hidden_field :transactorable_id,  value: current_user.id %>
+      <%= f.hidden_field :transactorable_type, value: "User" %>
+    </p>
+    <% if CustomProperty.where(related_model: 'Transaction').any? %>
+      <ul class="collapsible">
+        <li class="active">
+          <div class="collapsible-header"><i class="material-icons">arrow_drop_down</i><%= t('.custom_properties') %></div>
+          <div class="collapsible-body p-4">
+            <% CustomProperty.where(related_model: 'Transaction').each do |field| %>
+              <div class="input-field">
+                <%= custom_field_input(f, field) %>
+              </div>
+            <% end %>
+          </div>
+        </li>
+      </ul>
     <% end %>
-    <%= link_to t('.back'), request.referer %>
-    <script type="text/javascript">
-      $(document).ready(function(){
-        $('.collapsible').collapsible({accordion: false});
-        $('.datepicker').datepicker();
-        MaterialDateTimePicker.create($('#datetime'));
-        <% CustomProperty.where(related_model: 'Transaction',field_type: 5).each do |custom_property_date| %>
-          MaterialDateTimePicker.create($('#<%= custom_property_date.internal_name %>'));
-        <% end %>
-      });
-    </script>
+  </div>
+  <br>
+  <div class="actions">
+    <% if transaction_type == 'in' %>
+      <%= button_tag icon('add_box', 'left') + t('.entry_in_stock'), class: 'btn' %>
+    <% elsif transaction_type == 'out' %>
+      <%= button_tag icon('indeterminate_check_box', 'left') + t('.out_of_stock'), class: 'btn red accent-2' %>
+    <% elsif transaction_type == 'transfert' %>
+      <%= button_tag icon('swap_horiz', 'left') + t('.transfer_to_another_stock'), class: 'btn amber lighten-2' %>
+    <% end %>
+  </div>
+  <br>
+  <% if action_name == 'edit' %>
+    <div class="actions">
+      <%= f.submit t('.submit_btn'), class: 'btn' %>
+    </div>
+  <% end %>
+  <%= link_to t('.back'), request.referer %>
+  <script type="text/javascript">
+    $(document).ready(function(){
+      $('.collapsible').collapsible({accordion: false});
+      $('.datepicker').datepicker();
+      MaterialDateTimePicker.create($('#datetime'));
+      <% CustomProperty.where(related_model: 'Transaction',field_type: 5).each do |custom_property_date| %>
+        MaterialDateTimePicker.create($('#<%= custom_property_date.internal_name %>'));
+      <% end %>
+    });
+  </script>
 <% end %>
