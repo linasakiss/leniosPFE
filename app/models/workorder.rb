@@ -438,9 +438,9 @@ class Workorder < ApplicationRecord
   end
 
   def create_iterations
-    return unless product.packagings.any? && current_company.workorder_iteration_feature && iterations.empty?
+    return unless current_company.workorder_iteration_feature && iterations.empty?
 
-    packaging_quantity = product.packagings.first.quantity.to_f
+    packaging_quantity = product.default_bom.associations.sum(&:proportion)
     return if packaging_quantity.zero?
 
     (quantity / packaging_quantity).floor.times do
