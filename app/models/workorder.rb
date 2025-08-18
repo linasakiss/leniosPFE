@@ -438,15 +438,16 @@ class Workorder < ApplicationRecord
   end
 
   def create_iterations
-    return unless current_company.workorder_iteration_feature && iterations.empty?
+    return unless product.packagings.any? && current_company.workorder_iteration_feature && iterations.empty?
 
-    packaging_quantity = product.default_bom.associations.sum(&:proportion)
+    packaging_quantity = product.default_bom.associations.sum(&:proportion) * product.packagings.first.quantity.to_f
+
     return if packaging_quantity.zero?
 
     (quantity / packaging_quantity).floor.times do
       iterations.create(quantity: packaging_quantity)
     end
-    iterations.create(quantity: quantity % packaging_quantity) unless (quantity % packaging_quantity).zero?
+    # iterations.create(quantity: quantity % packaging_quantity) unless (quantity % packaging_quantity).zero?
     update_column(:current_iteration_id, iterations.order(id: :asc).first.id)
   end
 
