@@ -1728,6 +1728,7 @@ pt:
       estimate:
         estimate: Estimar
       estimation:
+        Total_estimated_time: Tempo total estimado
         estimation: Estimativa
       form:
         article_references: Referências do artigo? (Opcional)
@@ -3816,6 +3817,7 @@ pt:
         back: Retornar
       order:
         archive: Arquivo
+        remaining_time: Tempo restante
       order_extended:
         add_delivery_note: Adicionar uma nota de entrega
         add_production: Adicionar produção

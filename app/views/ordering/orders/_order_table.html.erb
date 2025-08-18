@@ -15,7 +15,7 @@
   <td>
     <% if order_totals[:estimated_min] == 0 && order_totals[:estimated_max] == 0 %>
     N/A
-    <% elsif order_totals[:estimated_min] == order_totals[:estimated_max] %>
+    <% elsif format_hours_and_minutes(order_totals[:remaining_min]) == format_hours_and_minutes(order_totals[:remaining_max]) %>
     <%= format_hours_and_minutes(order_totals[:estimated_min]) %>
     <% else %>
     <%= format_hours_and_minutes(order_totals[:estimated_min]) %> (min) <br>
@@ -25,7 +25,7 @@
   <td>
     <% if order_totals[:remaining_min] == 0 && order_totals[:remaining_max] == 0 %>
     N/A
-    <% elsif order_totals[:remaining_min] == order_totals[:remaining_max] %>
+    <% elsif format_hours_and_minutes(order_totals[:remaining_min]) == format_hours_and_minutes(order_totals[:remaining_max]) %>
     <%= format_hours_and_minutes(order_totals[:remaining_min]) %>
     <% else %>
     <%= format_hours_and_minutes(order_totals[:remaining_min]) %> (min) <br>

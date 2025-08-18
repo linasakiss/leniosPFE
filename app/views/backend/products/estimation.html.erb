@@ -9,29 +9,35 @@
 
 <div class="panel pt-1">
   <div class="row mb-0">
-    <div class="col s12 m2 offset-m5">
-      <%= render 'backend/products/estimate' %>
+  <div class="flex justify-center space-x-6 gap-x-4 mx-4">
+  <!-- Product Info Card -->
+  <div class="card rounded-xl dark:bg-darkelement w-1/4">
+    <div class="card-content center-align p-4">
+      <span class="font-bold text-center text-xl text-blue-700 block break-words">
+        <%= @product.name %>
+      </span>
+
+      <% if @estimated_min && @estimated_max %>
+        <div class="mt-2">
+          <strong> <%= t('.Total_estimated_time')%> </strong><br>
+          <% if @estimated_min == 0 && @estimated_max == 0 %>
+            N/A
+          <% elsif format_hours_and_minutes(@estimated_min) == format_hours_and_minutes(@estimated_max) %>
+            <%= format_hours_and_minutes(@estimated_min) %>
+          <% else %>
+            <%= format_hours_and_minutes(@estimated_min) %> (min) <br>
+            <%= format_hours_and_minutes(@estimated_max) %> (max)
+          <% end %>
+        </div>
+      <% end %>
     </div>
   </div>
-  <div class="product-card">
-    <div class="card ">
-      <div class=" card-content center-align p-4">
-      <span class="font-bold center text-xl text-blue-700 block whitespace-normal break-words"><%= @product.name %></span>
-        <% if @estimated_min && @estimated_max %>
-        <div class="mt-1">
-          <strong>Estimated Time:</strong><br>
-            <% if @estimated_min == 0 && @estimated_max == 0 %>
-              N/A
-            <% elsif @estimated_min == @estimated_max %>
-              <%= format_hours_and_minutes(@estimated_min) %>
-            <% else %>
-              <%= format_hours_and_minutes(@estimated_min) %> (min) <br>
-              <%= format_hours_and_minutes(@estimated_max) %> (max)
-            <% end %>
-        </div>
-      </div>
+    <div class="card rounded-xl w-1/4">
+    <div class="card-content p-4">
+      <%= render 'backend/products/estimate' %>
     </div>
-    <% end %>
+    </div>
+    </div>
   </div>
   <div class="row scroll-x">
     <%= render 'backend/products/partials/operations_tree/product_operations_tree', product: @product, quantity: params[:quantity].to_f %>

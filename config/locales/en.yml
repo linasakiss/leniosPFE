@@ -1728,6 +1728,7 @@ en:
       estimate:
         estimate: Estimate
       estimation:
+        Total_estimated_time: Total estimated time
         estimation: Estimate
       form:
         article_references: Article references? (Optional)
@@ -3816,6 +3817,7 @@ en:
         back: Return
       order:
         archive: Archive
+        remaining_time: Remaining time
       order_extended:
         add_delivery_note: Add a delivery note
         add_production: Add Production
