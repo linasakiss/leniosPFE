@@ -3033,8 +3033,8 @@ de:
         notice: Die Ausfallzeitkategorie wurde aktualisiert
     downtime_issues_import:
       new:
-        back: Back
-        import: Import
+        back: zurück
+        import: Importieren
     downtimes:
       create:
         notice: Ausfallzeit wurde erfolgreich hinzugefügt
@@ -4461,6 +4461,7 @@ de:
         back: Zurück
       index:
         add_supplier: Lieferanten hinzufügen
+        import: Importieren
         no_suppliers: Die Liste ist leer. Fügen Sie zunächst einen Lieferanten hinzu
         panel_heading: Liste der Lieferanten
       new:

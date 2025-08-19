@@ -3033,8 +3033,8 @@ fr:
         notice: La catégorie de temps d'arrêt a été mise à jour
     downtime_issues_import:
       new:
-        back: Back
-        import: Import
+        back: Retour
+        import: Importer
     downtimes:
       create:
         notice: Temps d'arrêt a été ajouté avec succès
@@ -4461,6 +4461,7 @@ fr:
         back: Retour
       index:
         add_supplier: Ajouter Fournisseur
+        import: Importer
         no_suppliers: La liste est vide. Commencer par ajouter un fournisseur
         panel_heading: Liste Des Fournisseurs
       new:

@@ -41,6 +41,7 @@ Rails.application.routes.draw do
         post 'import_associations'
         post 'import_downtime_issues'
         post 'import_productions'
+        post 'import_suppliers'
       end
     end
   end

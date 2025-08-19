@@ -3033,8 +3033,8 @@ pt:
         notice: A categoria de tempo de inatividade foi atualizada
     downtime_issues_import:
       new:
-        back: Back
-        import: Import
+        back: costas
+        import: Importar
     downtimes:
       create:
         notice: Tempo de inatividade adicionado com sucesso
@@ -4461,6 +4461,7 @@ pt:
         back: Retornar
       index:
         add_supplier: Adicionar fornecedor
+        import: Import
         no_suppliers: A lista está vazia. Comece adicionando um fornecedor
         panel_heading: Lista de fornecedores
       new:
