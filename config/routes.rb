@@ -832,6 +832,7 @@ Rails.application.routes.draw do
         resources :warehouses do
           resources :transactions, only: [:show]
           patch :update_warehouses_product_quantity, on: :collection
+          put :update_warehouses_product_quantity, on: :collection # for Sage integration, it uses PUT instead of PATCH
         end
         resources :orders do
           resources :workorders
