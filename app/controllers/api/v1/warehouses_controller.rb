@@ -47,11 +47,11 @@ module Api
 
       # Update WarehousesProduct Quantity without Transaction
       def update_warehouses_product_quantity
-        warehouse = Warehouse.undeleted_warehouse.find_by(reference: batch_params[:warehouse_ref])
-        return render_error('Warehouse not found') if warehouse.nil?
+        warehouse = Warehouse.undeleted_warehouse.find_or_create_by(reference: batch_params[:warehouse_ref])
+        warehouse.name = batch_params[:warehouse_name] if batch_params[:warehouse_name].present?
+        warehouse.save if warehouse.changed?
 
-        batch_ref = batch_params[:batch_ref]
-        return render_error('Batch Reference not found') if batch_ref.nil?
+        return render_error('Warehouse not found') if warehouse.nil?
 
         batch_number = batch_params[:batch_number]
         return render_error('Batch Number not found') if batch_number.nil?
@@ -66,7 +66,7 @@ module Api
         product = Product.find_by(reference: product_ref)
         return render_error('Product not found') if product.nil?
 
-        batch = Batch.find_or_initialize_by(reference: batch_ref)
+        batch = Batch.find_or_initialize_by(reference: batch_number)
         batch.assign_attributes(
           quantity: quantity,
           product: product,
@@ -74,15 +74,15 @@ module Api
         )
         # warehouses_product.update(quantity: quantity)
         if batch.save!
-          # batch.transactions.destroy_all
-          # Transaction.create!(
-          #   product: product,
-          #   warehouse: warehouse,
-          #   transaction_type: 'in',
-          #   quantity: quantity,
-          #   transactorable: @current_app,
-          #   batch_id: batch.id
-          # )
+          batch.product.transactions.inbound.destroy_all
+          Transaction.create!(
+            product: product,
+            warehouse: warehouse,
+            transaction_type: 'in',
+            quantity: quantity,
+            transactorable: @current_app,
+            batch_id: batch.id
+          )
           render json: batch, status: :ok
         else
           render json: { errors: batch.errors.full_messages }, status: :unprocessable_entity
@@ -117,7 +117,7 @@ module Api
       end
 
       def batch_params
-        params.permit(:warehouse_ref, :batch_ref, :batch_number, :product_ref, :quantity)
+        params.permit(:warehouse_ref, :batch_ref, :batch_number, :product_ref, :quantity, :warehouse_name)
       end
     end
   end
