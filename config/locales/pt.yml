@@ -777,6 +777,14 @@ pt:
         total_quantity: Quantidade total
         total_sell_price: Preço total de venda
         warehouse_name: Nome do Armazém
+      mrp_pdf:
+        components: Componentes
+        existing_stock: Estoque existente
+        generated_at: Gerado em %{time}
+        projected_stock: Estoque restante previsto
+        remaining_per_workorder: Quantidade restante por ordem de produção
+        required_quantity: Quantidade ainda necessária
+        title: RELATÓRIO MRP
       production_cost_pdf:
         no_chart_data: Sem dados do gráfico
         no_data: Sem dados
@@ -2933,6 +2941,9 @@ pt:
         estimated_time: Duração estimada
         planned_time: Duração planejada
         put_waiting: Aguarde
+      mrp:
+        export: Exportar
+        projected_remaining_stock: Estoque projetado
       pending_workorder:
         choose_collaborator: Escolha Operador/Equipe
         choose_machine: Máquina de Coro

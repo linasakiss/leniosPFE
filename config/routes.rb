@@ -775,6 +775,8 @@ Rails.application.routes.draw do
         collection do
           get 'board'
           get 'mrp'
+          get :export_xlsx
+          get :export_pdf
         end
         member do
           put 'set_workorder_to_waiting'

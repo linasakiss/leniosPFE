@@ -777,6 +777,14 @@ de:
         total_quantity: Gesamtmenge
         total_sell_price: Gesamtverkaufspreis
         warehouse_name: Lagername
+      mrp_pdf:
+        components: Komponente
+        existing_stock: Bestand
+        generated_at: Erstellt am %{time}
+        projected_stock: Voraussichtlicher Restbestand
+        remaining_per_workorder: Verbleibende Menge pro Arbeitsauftrag
+        required_quantity: Noch benötigte Menge
+        title: MRP-BERICHT
       production_cost_pdf:
         no_chart_data: Keine Diagrammdaten
         no_data: Keine Daten
@@ -2933,6 +2941,9 @@ de:
         estimated_time: Geschätzte Dauer
         planned_time: Geplante Dauer
         put_waiting: Auf warten setzen
+      mrp:
+        export: Export
+        projected_remaining_stock: Voraussichtlicher Restbestand
       pending_workorder:
         choose_collaborator: Machiennbediener Auswählen
         choose_machine: Maschine auswählen

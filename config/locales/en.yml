@@ -777,6 +777,14 @@ en:
         total_quantity: Total Quantity
         total_sell_price: Total selling price
         warehouse_name: Name Warehouse
+      mrp_pdf:
+        components: Component
+        existing_stock: Existing stock
+        generated_at: Generated on %{time}
+        projected_stock: Projected remaining stock
+        remaining_per_workorder: Remaining quantity per work order
+        required_quantity: Qty still required
+        title: MRP REPORT
       production_cost_pdf:
         no_chart_data: No chart data
         no_data: No data
@@ -2933,6 +2941,9 @@ en:
         estimated_time: Estimated duration
         planned_time: Planned duration
         put_waiting: Hold
+      mrp:
+        export: Export
+        projected_remaining_stock: Projected remaining stock
       pending_workorder:
         choose_collaborator: Choose Team Leader / Team
         choose_machine: Choose Machine

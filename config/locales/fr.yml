@@ -777,6 +777,14 @@ fr:
         total_quantity: Quantitée Totale
         total_sell_price: prix de vente Total
         warehouse_name: Nom Entrepôt
+      mrp_pdf:
+        components: Composant
+        existing_stock: Stock existant
+        generated_at: Généré le %{time}
+        projected_stock: Stock restant prévisionnel
+        remaining_per_workorder: Quantité restante par ordre de fabrication
+        required_quantity: Qté. encore requise
+        title: RAPPORT MRP
       production_cost_pdf:
         no_chart_data: Pas de données du graphique
         no_data: Pas de données
@@ -2933,6 +2941,9 @@ fr:
         estimated_time: Durée estimée
         planned_time: Durée planifiée
         put_waiting: Metter en attente
+      mrp:
+        export: Export
+        projected_remaining_stock: Stock restant prévisionnel
       pending_workorder:
         choose_collaborator: Choisir Opérateur / Équipe
         choose_machine: Choir Machine
