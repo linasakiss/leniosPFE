@@ -887,6 +887,21 @@ pt:
       waste_pdf:
         no_products_in_category: Nenhum produto nesta categoria
         title: Relatório de resíduos
+      workorders_pdf:
+        area: Área
+        created_at: Criado em
+        due_date: Data de vencimento
+        external: Externo
+        internal: Interno
+        machine: máquina
+        no_workorder_found: Nenhuma ordem de trabalho encontrada
+        number: Número
+        operation: Operação
+        product: Produto
+        quantity: Quantidade
+        status: Status
+        workorders: Ordens de trabalho
+        workorders_list: Lista de ordens de trabalho
   admin:
     adminusers:
       create:
@@ -1313,6 +1328,7 @@ pt:
         deleted_associations: Componente excluído
         deleted_workorder: Ordem de produção excluída
         deleted_workorders: Ordens de produção excluídas
+        liste_workorders: Lista de ordens de produção
         workorders_history: histórico de ordens de serviço
     companies:
       costum_update_title:
@@ -3457,7 +3473,7 @@ pt:
         alert: ocorreu um erro
         notice: A ordem de produção foi excluída com sucesso
       index:
-        liste_workorders: Lista de ordens de produção
+        export: Exportar
       machine:
         add_downtime: Intervalo
         add_production: Adicionar produção

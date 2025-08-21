@@ -887,6 +887,21 @@ en:
       waste_pdf:
         no_products_in_category: No products in this category
         title: Waste Report
+      workorders_pdf:
+        area: Area
+        created_at: Created at
+        due_date: Due date
+        external: External
+        internal: Internal
+        machine: Machine
+        no_workorder_found: No workorder found
+        number: Number
+        operation: Operation
+        product: Product
+        quantity: Quantity
+        status: Status
+        workorders: Workorders
+        workorders_list: Workorders list
   admin:
     adminusers:
       create:
@@ -1313,6 +1328,7 @@ en:
         deleted_associations: Deleted component
         deleted_workorder: Deleted workorder
         deleted_workorders: Deleted workorders
+        liste_workorders: List of workorders
         workorders_history: Workorders History
     companies:
       costum_update_title:
@@ -3457,7 +3473,7 @@ en:
         alert: An error has occurred
         notice: Production Order has been successfully deleted
       index:
-        liste_workorders: Liste of workorders
+        export: Export
       machine:
         add_downtime: Downtime
         add_production: Add production

@@ -887,6 +887,21 @@ fr:
       waste_pdf:
         no_products_in_category: Aucun produit dans cette catégorie
         title: Rapport sur les déchets
+      workorders_pdf:
+        area: Zone
+        created_at: Créé le
+        due_date: Date d'échéance
+        external: Externe
+        internal: Interne
+        machine: Machine
+        no_workorder_found: Aucun ordre de fabrication trouvé
+        number: Numéro
+        operation: Opération
+        product: Produit
+        quantity: Quantité
+        status: Statut
+        workorders: Ordres de fabrication
+        workorders_list: Liste des ordres de fabrication
   admin:
     adminusers:
       create:
@@ -1313,6 +1328,7 @@ fr:
         deleted_associations: Composant Supprimé
         deleted_workorder: Ordre de Fabrication Supprimée
         deleted_workorders: Ordres de Fabrication Supprimées
+        liste_workorders: liste des ordres de fabrication
         workorders_history: Historique
     companies:
       costum_update_title:
@@ -3457,7 +3473,7 @@ fr:
         alert: Une erreur s'est produite
         notice: L'Ordre de fabrication a été supprimer avec succès
       index:
-        liste_workorders: Liste des ordres de fabrication
+        export: Exporter
       machine:
         add_downtime: Temps d'arret
         add_production: Ajouter une production

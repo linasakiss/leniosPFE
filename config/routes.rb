@@ -770,6 +770,10 @@ Rails.application.routes.draw do
           get 'new_internal'
           post 'create_internal_order'
         end
+        collection do
+          get :export_pdf
+          get :export_xlsx
+        end
       end
 
       resources :aps, as: 'aps', only: [:update] do

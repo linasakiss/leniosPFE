@@ -887,6 +887,21 @@ de:
       waste_pdf:
         no_products_in_category: Keine Produkte in dieser Kategorie
         title: Abfallbericht
+      workorders_pdf:
+        area: Bereiche
+        created_at: Erstellt am
+        due_date: Fälligkeitsdatum
+        external: Extern
+        internal: Intern
+        machine: Machine
+        no_workorder_found: Kein Arbeitsauftrag gefunden
+        number: Nummer
+        operation: Vorgang
+        product: Produkt
+        quantity: Menge
+        status: Status
+        workorders: Arbeitsaufträge
+        workorders_list: Arbeitsauftragsliste
   admin:
     adminusers:
       create:
@@ -1313,6 +1328,7 @@ de:
         deleted_associations: gelöschte Komponente
         deleted_workorder: Herstellungsauftrag Gelöscht
         deleted_workorders: Herstellungsauftrag Gelöscht
+        liste_workorders: Liste der Fertigungsaufträge
         workorders_history: Geschichte der Arbeitsaufträge
     companies:
       costum_update_title:
@@ -3457,7 +3473,7 @@ de:
         alert: Ein Fehler ist aufgetreten
         notice: Der Arbeitsauftrag wurde erfolgreich gelöscht
       index:
-        liste_workorders: Liste der Fertigungsaufträge
+        export: Exportieren
       machine:
         add_downtime: Pause
         add_production: Produktion hinzufügen
