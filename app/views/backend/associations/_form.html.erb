@@ -36,10 +36,6 @@
           </div>
 
           <div class="input-field">
-            <%= f.label :operation_id, id: 'operation-select', class: 'active' %>
-            <%= f.collection_select :operation_id, @operations, :id, :name, { prompt: t('.select_operation'), selected: @association.operation_id }, class: 'select2 browser-default w-full' %>
-          </div>
-          <div class="input-field">
             <%= f.label :unit, class: 'active' %>
             <%= f.collection_select(:unit, DEFAULT_UNITS, :to_s, :to_s, {}, { class: "browser-default select2" })%>
           </div>
@@ -169,7 +165,13 @@
 				<%= f.label :order, class: 'active' %>
 				<%= f.number_field :order, value: f.object.order %>
 			</div>
-	
+
+      <% if @operations.count > 1 %>
+        <div class="input-field col s6">
+          <%= f.label :operation_id, id: 'operation-select', class: 'active' %>
+          <%= f.collection_select :operation_id, @operations, :id, :name, { prompt: t('.select_operation'), selected: @association.operation_id }, class: 'select2 browser-default w-full' %>
+        </div>
+      <% end %>
 		</div>
 
     <div class="flex items-center space-x-4">

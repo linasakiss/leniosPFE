@@ -1813,6 +1813,9 @@ de:
           stock_max: Maximaler Lager
           stock_min: Minimaler Lager
           wording: Wortlaut
+        real_time_stock_check_details:
+          real_time_stock_check: Bestandsprüfung in Echtzeit
+          submit_real_time_stock_check: Prüfen
         stock:
           in_stock: Auf Lager
           out_stock: Nicht vorrätig
@@ -1875,6 +1878,11 @@ de:
       product_picture:
         delete_confirmation: Möchten Sie dieses Produktbild wirklich löschen?
         delete_product_picture: Produktbild löschen
+      real_time_stock_check:
+        error_from_integration: Fehler bei der Integration
+        no_active_integration: Keine aktive Integration
+        no_stock_message: In keinem Lager sind Artikel vorrätig.
+        real_time_stock_check_notice: Die Lagerbestandsinformationen wurden erfolgreich aktualisiert.
       update:
         product_updated: Der Artikel wurde erfolgreich aktualisiert
       update_picture:

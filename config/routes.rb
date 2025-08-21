@@ -360,6 +360,7 @@ Rails.application.routes.draw do
           delete :destroy_picture
           get 'estimation'
           get 'history_associations'
+          get 'real_time_stock_check'
         end
       end
 

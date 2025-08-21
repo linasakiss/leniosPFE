@@ -2,7 +2,7 @@ module Backend
   class ProductsController < BackendController
     before_action :set_paper_trail_whodunnit
     before_action :check_admin_permissions!, only: %i[destroy destroy_characteristic]
-    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture destroy_picture estimation history_associations]
+    before_action :set_product, only: %i[show edit update destroy price_history destroy_characteristic update_picture destroy_picture estimation history_associations real_time_stock_check]
     before_action :decorate_product, only: %i[show edit update]
 
     def index
@@ -206,6 +206,23 @@ module Backend
     end
 
     def history_associations; end
+
+    def real_time_stock_check
+      return @alert = t('.no_active_integration') unless Serverless.active.any?
+
+      response = Serverless.active.first.real_time_stock_check(@product.reference)
+
+      return unless response
+
+      case response.status
+      when 200
+        @success = true
+        @product_quantity_per_warehouse = Oj.load(response.body)
+      when 400
+        @success = false
+        @alert = t('.error_from_integration')
+      end
+    end
 
     private
 

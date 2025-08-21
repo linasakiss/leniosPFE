@@ -1813,6 +1813,9 @@ pt:
           stock_max: Estoque máximo
           stock_min: Estoque mínimo
           wording: redação
+        real_time_stock_check_details:
+          real_time_stock_check: Verificação de stock em tempo real
+          submit_real_time_stock_check: Verificar
         stock:
           in_stock: Entrada em estoque
           out_stock: Fora de estoque
@@ -1875,6 +1878,11 @@ pt:
       product_picture:
         delete_confirmation: Tem a certeza que pretende eliminar esta imagem do produto?
         delete_product_picture: Apagar imagem do produto
+      real_time_stock_check:
+        error_from_integration: Erro de integração
+        no_active_integration: Nenhuma integração ativa
+        no_stock_message: Não há stock disponível em nenhum armazém.
+        real_time_stock_check_notice: As informações de stock foram atualizadas com sucesso.
       update:
         product_updated: O artigo foi atualizado com sucesso
       update_picture:

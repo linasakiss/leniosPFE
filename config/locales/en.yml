@@ -1813,6 +1813,9 @@ en:
           stock_max: Maximum Stock
           stock_min: Minimum Stock
           wording: Tags
+        real_time_stock_check_details:
+          real_time_stock_check: Real-time stock check
+          submit_real_time_stock_check: Check
         stock:
           in_stock: Inbound Movement
           out_stock: Outbound Movement
@@ -1875,6 +1878,11 @@ en:
       product_picture:
         delete_confirmation: Are you sure you want to delete this product picture?
         delete_product_picture: Delete product picture
+      real_time_stock_check:
+        error_from_integration: Error from integration
+        no_active_integration: No active integration
+        no_stock_message: No stock message
+        real_time_stock_check_notice: Real time stock check notice
       update:
         product_updated: the article has been updated successfully
       update_picture:

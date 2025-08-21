@@ -11,6 +11,7 @@ class Serverless < Integration
     waste_updated_web_hook_url String, default: ''
     operating_time_created_web_hook_url String, default: ''
     operating_time_updated_web_hook_url String, default: ''
+    real_time_stock_check_web_hook_url String, default: ''
     authorization String, default: ''
   end
 
@@ -102,4 +103,9 @@ class Serverless < Integration
   def on_consumed_article_update_callbacks(object); end
 
   def on_consumed_article_destroy_callbacks(object); end
+
+  def real_time_stock_check(product_reference)
+    body = { "product_reference": product_reference }
+    Faraday.post(real_time_stock_check_web_hook_url, body.to_json, headers) if real_time_stock_check_web_hook_url.present?
+  end
 end
