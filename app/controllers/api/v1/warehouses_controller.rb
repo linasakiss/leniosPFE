@@ -56,14 +56,17 @@ module Api
         batch_number = batch_params[:batch_number]
         return render_error('Batch Number not found') if batch_number.nil?
 
-        product_ref = batch_params[:product_ref]
+        product_ref = batch_product_params[:reference]
         return render_error('Product Reference not found') if product_ref.nil?
 
         quantity = product_params[:quantity]
 
         return render_error('Quantity not found') if quantity.nil?
 
-        product = Product.find_by(reference: product_ref)
+        product = Product.find_or_initialize_by(reference: product_ref)
+        product.assign_attributes(batch_product_params.compact)
+        product.save if product.changed?
+
         return render_error('Product not found') if product.nil?
 
         batch = Batch.find_or_initialize_by(reference: batch_number)
@@ -116,8 +119,12 @@ module Api
         )
       end
 
+      def batch_product_params
+        params.require(:product).permit(:name, :quantity, :is_component, :is_semi_finished, :is_final_product, :uuid, :tag_name, :reference, :code, :weight)
+      end
+
       def batch_params
-        params.permit(:warehouse_ref, :batch_ref, :batch_number, :product_ref, :quantity, :warehouse_name)
+        params.permit(:warehouse_ref, :batch_ref, :batch_number, :product_ref, :product_name, :quantity, :warehouse_name)
       end
     end
   end
