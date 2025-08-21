@@ -1,7 +1,19 @@
-<h2 class="text-xl center font-bold mb-4"><%= t('.batch_quality_report') %></h2>
+<% content_for :breadcrumb do %>
+  <%= bc_link t('backend.breadcrumb.dashboard'), root_path %>
+  <%= bc_link t('backend.breadcrumb.warehouses.index'), stock_warehouses_overview_path %>
+  <%= bc_link @batch.transactions.first.warehouse.name, warehouse_path(@batch.transactions.first.warehouse) %>
+  <%= bc_link t('backend.breadcrumb.warehouses.quality_control'), new_quality_control_warehouse_transactions_path(warehouse_id: @batch.transactions.first.warehouse.id) %>
+  <%= bc_link t('backend.breadcrumb.warehouses.quality_report'), quality_report_batch_path(@batch) %>
 
+<% end %>
+
+<div class="panel">
+  <div class="panel-heading">
+    <h4><%= t('.batch_quality_report')%> </h4>
+  </div>
+  <div class="panel-body"> 
 <table class="table-auto border-collapse border border-gray-300 w-full mb-6">
-  <thead class="bg-gray-100">
+  <thead >
     <tr>
       <th class="border border-gray-300 px-4 py-2"><%= t('.batch_number') %></th>
       <th class="border border-gray-300 px-4 py-2"><%= t('.product_name') %></th>
@@ -23,11 +35,13 @@
     </tr>
   </tbody>
 </table>
+</div>
         <%= link_to t('.back'),
           new_quality_control_warehouse_transactions_path(
             warehouse_id: @batch.transactions.first.warehouse.id,
             product_id: @batch.product.id,
             transaction_id: @batch.transactions.first&.id 
           ),
-          class: "btn bg-green-500 hover:bg-green-700 text-white py-1 px-3 rounded"
+          class: "btn bg-green-500 hover:bg-green-700 text-white  m-4 rounded-full"
         %>
+</div>

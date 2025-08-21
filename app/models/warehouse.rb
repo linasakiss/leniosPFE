@@ -95,4 +95,10 @@ class Warehouse < ApplicationRecord
     update_column(:code, WarehouseBarcodeHelper.gs1_ean_128_code)
     GenerateBarcodeWarehouse.new(self, Apartment::Tenant.current).call
   end
+  
+  def recheck_batches
+    Batch.joins(:product, :transactions)
+         .where(transactions: { warehouse_id: id })
+         .select { |b| b.recheck_alert? }
+  end
 end

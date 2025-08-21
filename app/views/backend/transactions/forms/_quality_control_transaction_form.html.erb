@@ -181,25 +181,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (submitBtn && checkbox) {
     submitBtn.addEventListener("click", (e) => {
-      // If checkbox is checked, redirect to transfer form
       if (checkbox.checked) {
-        e.preventDefault(); // prevent normal link action
+        e.preventDefault();
 
-        // Get values
         const batchId       = "<%= @batch&.id %>";
         const transactionId = "<%= params[:transaction_id] %>";
         const productId     = "<%= params[:product_id] %>";
 
-        // Build URL for new transfer
         const url = new URL("<%= new_in_place_warehouse_transactions_path(warehouse_id: @warehouse.id, type: 'transfert') %>", window.location.origin);
         url.searchParams.append("batch_id", batchId);
         url.searchParams.append("transaction_id", transactionId);
         url.searchParams.append("product_id", productId);
 
-        // Redirect to transfer form
         window.location.href = url.toString();
       }
-      // If unchecked, do nothing: normal link action happens
     });
   }
 });

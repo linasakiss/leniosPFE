@@ -117,4 +117,14 @@ class Batch < ApplicationRecord
   def handle_expiration_date_update
     product.handle_lead_time_update
   end
+
+  def last_warehouse
+    transactions.last&.warehouse
+  end
+
+  def recheck_alert?
+    return false if next_quality_check_date.blank? || product.alert_duration.blank?
+
+    Time.current >= (next_quality_check_date - product.alert_duration.days)
+  end
 end

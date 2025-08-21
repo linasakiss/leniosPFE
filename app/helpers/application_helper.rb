@@ -112,4 +112,23 @@ module ApplicationHelper
 
     "#{h} h #{m}"
   end
+
+  def format_alert_duration(days)
+    return "N/A" if days.blank? || days == 0
+
+    "#{days} days"
+  end
+
+  def alert_duration_days(batch)
+    return "N/A" if batch.next_quality_check_date.blank?
+  
+   days_diff = (Time.current.to_date - batch.next_quality_check_date.to_date).to_i
+  
+    if days_diff < 0
+      "(#{days_diff} days)"
+    else
+      "#{days_diff} days"
+    end
+  end
+  
 end
